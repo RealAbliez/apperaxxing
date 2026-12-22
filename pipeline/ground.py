@@ -2,6 +2,7 @@
 Usage: ground.py DATA_DIR  -> DATA_DIR/ground.pkl"""
 import sys, pickle, collections, multiprocessing.connection, numpy as np, shapely, shapely.ops
 from shapely import STRtree, Point, LineString, Polygon, box
+from viaduct import Viaduct
 from geom import *
 from buildings import zone
 
@@ -51,6 +52,9 @@ def main(d):
     AREA = box(-HX, -HY, HX, HY); U = shapely.union_all
     water = P['water'].intersection(AREA); ponds = [(r, r['geom'].intersection(AREA)) for r in D['water'] if polys(r['geom']) and r['geom'].area < 1500 and r['class'] in ('water', 'reflecting_pool', 'pond', 'swimming_pool', 'canal') and r['name'] is None and r['geom'].intersects(AREA)]
     PW = U([g for _, g in ponds]); B = U([r['geom'] for r in D['building'] if polys(r['geom']) and (r.get('level') or 0) >= 0 and r['class'] != 'roof']).intersection(AREA)
+    via = Viaduct(D, zf, B); zlow_ = zf; zf = via.field()
+    if via.ok:      # the lower street stops at the arch; its passage is part of the viaduct mesh
+        D['segment'] = [x for r in D['segment'] for x in ([r] if r['subtype'] != 'road' or r['class'] not in ('residential', 'unclassified', 'service') or r['geom'].intersection(via.V).length < 4 else [dict(r, geom=l) for l in lines(r['geom'].difference(via.V)) if l.length > 2])]
     segs = [r for r in D['segment'] if r['subtype'] == 'road' and r['geom'].intersects(AREA) and not FLAG(r, 'is_tunnel') and not FLAG(r, 'is_indoor') and LEVEL(r) >= 0]
     veh = [r for r in segs if r['class'] in WIDTH]
     def width(r):
@@ -90,6 +94,7 @@ def main(d):
     road = U([shapely.simplify(r['geom'], .1).buffer(width(r) / 2) for r in veh if r['class'] != 'service' and not (LEVEL(r) > 0 and r['geom'].intersects(water))])
     serv = U([shapely.simplify(r['geom'], .1).buffer(width(r) / 2) for r in veh if r['class'] == 'service'])
     road = road.buffer(3).buffer(-3).difference(B.buffer(1.0)).buffer(-.6).buffer(.6); serv = serv.buffer(1.5).buffer(-1.5).difference(B.buffer(.3)).difference(road)
+    if via.ok: road = U([road.difference(via.V), via.line.buffer(4.6).difference(B.buffer(1.)).intersection(via.V)]).buffer(.02).buffer(-.02)
     park = U([r['geom'] for r in D['infrastructure'] if r['class'] in ('parking', 'parking_space') and polys(r['geom'])]).difference(U([B, road]))
     grass = U([r['geom'] for r in D['land_use'] if r['class'] in ('grass', 'garden', 'park', 'flowerbed', 'grave_yard', 'playground', 'meadow', 'allotments', 'pitch') and r['name'] not in ('Queen Square',)] + [r['geom'] for r in D['land'] if r['class'] in ('wood', 'scrub', 'grass', 'forest', 'shrubbery') and polys(r['geom']) and r['geom'].area < 1e5])
     plaza = U([r['geom'] for r in D['land_use'] if r['class'] in ('pedestrian', 'plaza')] + [r['geom'].buffer(2.6) for r in segs if r['class'] == 'pedestrian']); foot = U([r['geom'].buffer(1.15) for r in segs if r['class'] in ('footway', 'path', 'cycleway', 'track')])
@@ -106,7 +111,7 @@ def main(d):
     out = {}
     rd = road.difference(BP); shapely.prepare(rd)
     major = [r for r in veh if r['class'] in ('trunk', 'primary', 'secondary', 'tertiary', 'unclassified', 'residential')]; oneway = lambda r: any((a.get('when') or {}).get('heading') == 'backward' and a['access_type'] == 'denied' for a in (r['access_restrictions'] or []))
-    junc = [Point(p) for p, k in collections.Counter(tuple(np.round(c, 1)) for r in major for c in (r['geom'].coords[0], r['geom'].coords[-1])).items() if k > 2]; J = U([p.buffer(7.5) for p in junc]); xing = [r['geom'] for r in D['infrastructure'] if r['class'] == 'crossing' and r['geom'].geom_type == 'Point']; X = U([p.buffer(5) for p in xing]); JX = U([J, X]); rdi = rd.buffer(-1); shapely.prepare(rd)
+    junc = [Point(p) for p, k in collections.Counter(tuple(np.round(c, 1)) for r in major for c in (r['geom'].coords[0], r['geom'].coords[-1])).items() if k > 2]; J = U([p.buffer(7.5) for p in junc]); xing = [r['geom'] for r in D['infrastructure'] if r['class'] == 'crossing' and r['geom'].geom_type == 'Point']; X = U([p.buffer(5) for p in xing]); JX = U([J, X] + ([via.mask] if via.ok else [])); rdi = rd.buffer(-1); shapely.prepare(rd)
     [shapely.prepare(g) for g in (JX, rdi)]
     cut = U([r['geom'] for r in D['water'] if r['name'] == 'New Cut' and polys(r['geom'])]).intersection(AREA); harb = water.difference(cut.buffer(.5))
     AREA10 = AREA.buffer(-10); AREA2 = AREA.buffer(-2); Bin2 = B.buffer(-.2); [shapely.prepare(g) for g in (AREA10, AREA2, Bin2)]; J_road85 = road.buffer(-.85); B4 = B.buffer(.4); [shapely.prepare(g) for g in (J_road85, B4, road, B, water, AREA)]
@@ -133,12 +138,12 @@ def main(d):
         for name, mat, g, dz in layers[part::2]:
             mb = MB(); g = shapely.set_precision(g.simplify(.04), .002)
             turn = name in ('Pavements', 'Old City lanes'); vt = STRtree([r['geom'] for r in veh])
-            for q in grid(g, 10. if name != 'Roads' else 5.):
+            for q, zq in [(q, h_) for g_, h_ in via.split(g) for q in grid(g_, 10. if name != 'Roads' else 5.)]:
                 a = 0.
                 if turn:        # flags and setts are laid along the street they belong to
                     j = vt.query_nearest(q.representative_point(), max_distance=25)
                     if len(j): l = veh[j[0]]['geom']; s_ = l.project(q.representative_point()); u, w = np.asarray(l.interpolate(max(0, s_ - 2)).coords[0]), np.asarray(l.interpolate(min(l.length, s_ + 2)).coords[0]); a = np.radians(np.round(np.degrees(np.arctan2(*(w - u)[::-1])) / 3) * 3)
-                mb.poly(q, lambda XY: zf(XY) + dz, mat, uvrot=a)
+                mb.poly(q, lambda XY: zq(XY) + dz, mat, uvrot=a)
             out[name] = mb.data(); print(name, int(g.area), len(mb.sizes), flush=True)
         return out
     # ---- kerbs
@@ -149,7 +154,7 @@ def main(d):
             for ring in [p.exterior] + list(p.interiors):
                 c = np.asarray(shapely.segmentize(ring.simplify(.05), 1.22).coords); c = c if shapely.is_ccw(ring) == (ring is p.exterior) else c[::-1]; z = zf(c)
                 n = np.zeros_like(c); dv = np.diff(c, axis=0); dv /= np.linalg.norm(dv, axis=1)[:, None] + 1e-9; nn = np.column_stack([dv[:, 1], -dv[:, 0]]); n[:-1] += nn; n[1:] += nn; n[0] = n[-1] = nn[0] + nn[-1]; n /= np.maximum(np.linalg.norm(n, axis=1), .7)[:, None]
-                edge = shapely.contains_xy(AREA.buffer(-.5), c[:, 0], c[:, 1]) & ~shapely.contains_xy(water.buffer(.6), c[:, 0], c[:, 1]); o_ = c + n * .16
+                edge = shapely.contains_xy(AREA.buffer(-.5), c[:, 0], c[:, 1]) & ~shapely.contains_xy(water.buffer(.6), c[:, 0], c[:, 1]) & ~(shapely.contains_xy(via.mask, c[:, 0], c[:, 1]) if via.ok else False); o_ = c + n * .16
                 for i in range(len(c) - 1):
                     if not (edge[i] and edge[i + 1]): continue
                     face = tuple(np.array((.70, .67, .63)) * np.clip(rk.normal(1, .13), .68, 1.35)); a, b = c[i], c[i + 1]; mb.face([(b[0], b[1], z[i + 1] - KERB - .03), (a[0], a[1], z[i] - KERB - .03), (a[0], a[1], z[i] + .012), (b[0], b[1], z[i + 1] + .012)], 'concrete', face)
@@ -358,6 +363,7 @@ def main(d):
                     x = np.linspace(-1, 1, 33); pts = [(*(b['c'] + b['ax'] * hL * s_ + pr * w), 17.2 - (1 - s_ * s_) * 5.4) for s_ in x]; m.tube(pts, .05, 'metal_dark')
                     for q in pts[1:-1]: m.tube([q, (q[0], q[1], f([q[:2]])[0] + .1)], .015, 'metal_dark', seg=4)
             out['Bridge: ' + (b['name'] or f'unnamed {bi}')] = m.data()
+        if via.ok: out['Bridge: Park Street viaduct'] = via.mesh()
         return out
     # ---- point features
     def s_features():
@@ -388,6 +394,12 @@ def main(d):
             for i, s_ in enumerate(np.arange(8, r['geom'].length, 28.)):
                 a = np.asarray(r['geom'].interpolate(s_).coords[0]); b_ = np.asarray(r['geom'].interpolate(min(s_ + .5, r['geom'].length)).coords[0]) if s_ + .5 < r['geom'].length else a + (a - np.asarray(r['geom'].interpolate(s_ - .5).coords[0])); u = (b_ - a) / (np.hypot(*(b_ - a)) + 1e-9); n = np.array((-u[1], u[0])) * (1 if i % 2 else -1); q = a + n * (width(r) / 2 + .55); pt = Point(*q)
                 if AREA.contains(pt) and not road.contains(pt) and not B4.contains(pt) and not water.contains(pt) and far(lamps, q, 17): lamps.append(tuple(q)); inst['lamp'].append((*q, zof(*q), float(np.arctan2(-n[1], -n[0])), 1.))
+        # squares, quays and park walks
+        for r in D['segment']:
+            if r['subtype'] != 'road' or r['class'] not in ('pedestrian', 'footway', 'path', 'cycleway', 'living_street') or LEVEL(r) or r['geom'].length < 12 or not r['geom'].intersects(AREA10): continue
+            for s_ in np.arange(6, r['geom'].length - 1, 9.):
+                a = np.asarray(r['geom'].interpolate(s_).coords[0]); b_ = np.asarray(r['geom'].interpolate(s_ + .5).coords[0]); u = (b_ - a) / (np.hypot(*(b_ - a)) + 1e-9); n = np.array((-u[1], u[0])); q = a + n * 1.7; pt = Point(*q)
+                if AREA10.contains(pt) and far(lamps, q, 25) and not road.contains(pt) and not water.contains(pt) and B.distance(pt) > 1.2: lamps.append(tuple(q)); inst['lamp'].append((*q, zof(*q), float(np.arctan2(-n[1], -n[0])), 1.))
         # trees: surveyed positions, then woodland / garden infill
         tr = []; NO = U([B.buffer(1.0), water, road])
         for r in D['land']:
@@ -478,7 +490,7 @@ def main(d):
                 for off in (-.72, .72):
                     for q in lines(l.offset_curve(off)): c = np.asarray(shapely.segmentize(q, 5.).coords)[:, :2]; z = zf(c); [mb.box((a + b_) / 2, (b_ - a) / (np.hypot(*(b_ - a)) + 1e-9), (za + zb) / 2 - .02, (za + zb) / 2 + .05, np.hypot(*(b_ - a)), .07, 'metal_dark', (2, 1.6, 1.3)) for a, b_, za, zb in zip(c[:-1], c[1:], z[:-1], z[1:]) if np.hypot(*(b_ - a)) > .05]
         out['Rail tracks'] = mb.data(); mb = MB()
-        for q in grid(dry.difference(PW.buffer(.3)).simplify(.3), 20.): mb.poly(q, lambda XY: zf(XY) - .32, 'paving', (.45, .45, .45))   # underlay closes hairline gaps
+        for q in grid(dry.difference(PW.buffer(.3)).simplify(.3), 20.): mb.poly(q, lambda XY: zlow_(XY) - .32, 'paving', (.45, .45, .45))   # underlay closes hairline gaps
         out['Underlay'] = mb.data()
         return out
     jobs = [s_markings, s_features, s_barriers, s_waterside, s_kerbs, s_bridges_, lambda: s_layers(0), lambda: s_layers(1), s_rails_]

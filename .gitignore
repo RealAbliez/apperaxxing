@@ -1,4 +1,6 @@
 __pycache__/
 *.blend
+!scene/**/*.blend
+!scene/*.blend
 *.blend1
 data/

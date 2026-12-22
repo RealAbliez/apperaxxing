@@ -20,12 +20,12 @@ In the main file: *Properties > Scene > Custom Properties*. All of these can be 
 
 | Property | Effect |
 |---|---|
-| `Night` 0–1 | window, shop and street lighting |
+| `Night` 0–1 | window and shop lighting, and about 2,700 street lamps |
 | `Wetness` 0–1 | wet ground and puddles |
 | `Grime` 0–2 | weathering, stains and worn road paint |
 | `Haze density`, `Haze colour` | distance haze |
 
-Harbour water moves by itself with the frame number. There are 13 still cameras and two 30-second fly-through cameras (720 frames at 24 fps).
+Harbour water moves by itself with the frame number. There are 13 still cameras and four 30-second moving cameras (720 frames at 24 fps): two aerial, one up Park Street at street level, one along the harbour at boat height.
 
 `pipeline/render.py` sets sun, sky and controls together for `morning`, `afternoon`, `golden`, `dusk` or `night`:
 
@@ -39,9 +39,9 @@ Rendering needs roughly 8 GB of memory. A GPU is strongly recommended for animat
 * **Surveyed:** footprints and positions of buildings, streets, paths, water, bridges, surveyed trees and street furniture, and ground levels.
 * **Partly estimated:** heights. Only some buildings have a mapped height or floor count, several towers use published heights, and the rest are estimated from neighbours and style.
 * **Generated:** most facades. Windows, doors, mouldings, materials and colours follow the style of each district and are not copies of the individual buildings.
-* **Modelled by hand:** the Wills Memorial Building tower, Bristol Cathedral, St Mary Redcliffe, Cabot Tower, St Peter's ruin, City Hall details, old-city church towers, SS Great Britain, The Matthew, Balmoral, Thekla, the lightship, M Shed cranes and boats, Pero's Bridge and the main statues. They were not checked against photographs.
+* **Modelled by hand:** the Park Street viaduct, the Wills Memorial Building tower, Bristol Cathedral, St Mary Redcliffe, Cabot Tower, St Peter's ruin, City Hall details, old-city church towers, SS Great Britain, The Matthew, Balmoral, Thekla, the lightship, M Shed cranes and boats, Pero's Bridge and the main statues. They were not checked against photographs.
 * Pero's Bridge is shown complete. Which way SS Great Britain's bow points is an assumption.
-* Road wear, patches, covers, some lettering and extra park trees are plausible infill, not surveyed.
+* Road wear, patches, covers, some lettering, many street lamps and extra park trees are plausible infill, not surveyed.
 * There are no cars, buses or people.
 
 ## Rebuild

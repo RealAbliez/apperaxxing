@@ -93,7 +93,7 @@ def materials(tex):
     m, n, b, c, _ = new('interior'); m.cycles.emission_sampling = 'NONE'; oi = n('ShaderNodeObjectInfo').outputs['Random']; p = n('ShaderNodeTexCoord').outputs['Object']; sp = n('ShaderNodeSeparateXYZ', {0: p}).outputs; r2 = n.math('FRACT', n.math('MULTIPLY', oi, 91.7)); r3 = n.math('FRACT', n.math('MULTIPLY', oi, 37.3)); u = n.math('ADD', sp[0], sp[1])
     cell = n('ShaderNodeCombineXYZ', {0: n.math('FLOOR', n.math('MULTIPLY', u, 2.2)), 1: n.math('FLOOR', n.math('MULTIPLY', sp[2], 2.1)), 2: n.math('MULTIPLY', oi, 50.)}).outputs[0]; wn = n('ShaderNodeTexWhiteNoise', {'Vector': cell}); goods = n('ShaderNodeHueSaturation', {'Saturation': .38, 'Value': .42, 'Color': wn.outputs['Color']}).outputs[0]
     shelf = n.math('LESS_THAN', n.math('FRACT', n.math('MULTIPLY', sp[2], 2.1)), .12); goods = n.mix(goods, (.09, .08, .075), shelf); wall = n.mix((.34, .31, .27), (.12, .13, .15), r2); zone = n.math('MULTIPLY', n.math('MULTIPLY', n.math('GREATER_THAN', sp[2], .45), n.math('LESS_THAN', sp[2], 2.1)), n.math('GREATER_THAN', r3, .35)); col = n.mix(wall, goods, zone)
-    n.set(b, 'Base Color', col); n.set(b, 'Roughness', .8); n.set(b, 'Emission Color', n.mix(col, (1, .82, .6), .5, 'MULTIPLY')); n.set(b, 'Emission Strength', n.math('MULTIPLY_ADD', c['Night'], 7., .55))
+    n.set(b, 'Base Color', col); n.set(b, 'Roughness', .8); n.set(b, 'Emission Color', n.mix(col, (1, .82, .6), .5, 'MULTIPLY')); n.set(b, 'Emission Strength', n.math('MULTIPLY_ADD', c['Night'], 1.5, .55))
     # distant buildings: windows drawn by the shader, some lit after dark
     m, n, b, c, _ = new('farwall'); m.cycles.emission_sampling = 'NONE'; uv = n('ShaderNodeSeparateXYZ', {0: n('ShaderNodeUVMap').outputs[0]}).outputs; us, vs = n.math('DIVIDE', uv[0], 2.7), n.math('DIVIDE', uv[1], 2.9); fu, fv = n.math('FRACT', us), n.math('FRACT', vs)
     win = n.math('MULTIPLY', n.math('LESS_THAN', n.math('ABSOLUTE', n.math('SUBTRACT', fu, .5)), .21), n.math('MULTIPLY', n.math('LESS_THAN', n.math('ABSOLUTE', n.math('SUBTRACT', fv, .56)), .26), n.math('GREATER_THAN', uv[1], .3))); edge = n.math('MULTIPLY', n.math('LESS_THAN', n.math('ABSOLUTE', n.math('SUBTRACT', fu, .5)), .25), n.math('LESS_THAN', n.math('ABSOLUTE', n.math('SUBTRACT', fv, .56)), .30))
@@ -225,6 +225,10 @@ def main(d, out, tex, ctx=True):
         for i, (x, y, z, r, s_) in enumerate(I):
             o = obj(k, P[k], w, (x, y, z), r, s_)
             if w == 'Boats': o.color = (*BOATC[int(rng.integers(0, 6))], 1)
+    # street lighting: one shared light, power follows the scene's Night value
+    ld = bpy.data.lights.new('Street lamp light', 'SPOT'); ld.color = (1, .76, .50); ld.spot_size = math.radians(158); ld.spot_blend = .8; ld.shadow_soft_size = .18; dr = ld.driver_add('energy').driver; dr.type = 'SCRIPTED'; dr.expression = 'max(n - .3, 0) * 2200'; v = dr.variables.new(); v.name = 'n'; v.type = 'CONTEXT_PROP'; v.targets[0].context_property = 'ACTIVE_SCENE'; v.targets[0].data_path = '["Night"]'
+    for x, y, z, r, s_ in g['inst'].get('lamp', []):
+        o = bpy.data.objects.new('Street lamp light', ld); o.location = (x + 1.4 * s_ * math.cos(r), y + 1.4 * s_ * math.sin(r), z + 7.96 * s_); coll('Street furniture/Lamp lights').objects.link(o)
     log('ground + props', len(bpy.data.objects))
     if ctx:
         c = L('context')

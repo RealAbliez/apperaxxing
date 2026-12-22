@@ -15,7 +15,8 @@ WT = {k: i for i, k in enumerate(WIN)}
 
 PASTEL = [(.93, .86, .70), (.86, .66, .52), (.62, .74, .80), (.92, .80, .55), (.80, .55, .50), (.70, .80, .68), (.95, .93, .88), (.88, .74, .78), (.55, .65, .75), (.95, .95, .93), (.90, .70, .40), (.72, .45, .42), (.60, .72, .62)]
 CREAMS = [(.93, .90, .82), (.88, .84, .74), (.95, .94, .90), (.84, .80, .72), (.90, .88, .84), (.80, .78, .74)]
-SHOPC = [(.03, .05, .09), (.05, .12, .08), (.25, .03, .04), (.02, .02, .02), (.55, .53, .48), (.10, .10, .11), (.30, .20, .10), (.04, .16, .24), (.62, .60, .10), (.65, .65, .62), (.40, .07, .20), (.08, .22, .22)]
+stone = lambda t, l: tuple(np.clip(1 + l + np.array((t[0], .2 * t[0] + .15 * t[1], -t[0])), .7, 1.25))     # natural variation: warm to cool, never green or pink
+SHOPC = [(.03, .05, .09), (.05, .12, .08), (.25, .03, .04), (.02, .02, .02), (.55, .53, .48), (.10, .10, .11), (.30, .20, .10), (.04, .16, .24), (.13, .17, .11), (.65, .65, .62), (.17, .04, .08), (.08, .22, .22)]
 W1 = (1, 1, 1)
 S = lambda **k: k
 STYLES = dict(
@@ -58,7 +59,7 @@ KNOWN = {
     'One Glass Wharf': S(style='office_glass'), 'Two Glass Wharf': S(style='office_glass'), 'Bristol City Museum & Art Gallery': S(style='civic', floors=3), 'Cabot Circus Car Park': S(style='carpark'), 'The Exchange': S(style='civic')}
 KNOWN.update({
     'Victoria Rooms': S(style='civic', floors=2, h=14., portico=(8, 4.2, 9.2), face=(.45, -.89)), 'Royal West of England Academy Of Art': S(style='civic', floors=2, h=15.), "St. George's": S(style='civic', floors=2, h=12., portico=(4, 3.4, 8.)), 'The Commercial Rooms': S(style='civic', floors=2, h=10., portico=(4, 2.6, 6.8)),
-    'The General': S(style='victorian_villa', floors=5, wall='rubble', win='arch'), 'The Passenger Shed': S(style='warehouse', wall='rubble', floors=2, h=17.), 'Engine Shed': S(style='victorian_villa', wall='rubble', floors=3), 'Bristol & Exeter House': S(style='victorian_villa', wall='ashlar', floors=3),
+    'The General': S(shop=0, style='victorian_villa', floors=5, wall='rubble', win='arch'), 'The Passenger Shed': S(style='warehouse', wall='rubble', floors=2, h=17.), 'Engine Shed': S(style='victorian_villa', wall='rubble', floors=3), 'Bristol & Exeter House': S(style='victorian_villa', wall='ashlar', floors=3),
     'Royal Fort House': S(style='georgian_stone', floors=3), 'YHA Bristol': S(style='warehouse', floors=6), 'Mud Dock': S(style='warehouse', floors=2), 'V-Shed': S(style='shed', h=9.5, wall='brick_buff', win='gdoor'), 'Las Iguanas': S(style='shed', h=9.5, wall='brick_buff', win='gdoor'), 'Riverstation': S(style='office_glass', floors=2),
     'The Fleece': S(style='warehouse', wall='rubble', floors=3), 'The Louisiana': S(style='georgian_render', floors=3), 'The Ship Inn': S(style='georgian_render', floors=3), 'Merchant Venturers Building': S(style='office_modern', wall='brick'), 'Unite House': S(style='office60', wall='brick'), 'The Island': S(style='georgian_stone', floors=4),
     'Clayton Hotel': S(style='civic', wall='ashlar', floors=6), 'The Bridewell Police Station': S(style='civic', floors=4), 'The Courtrooms': S(style='victorian_commercial', floors=3), 'The Red Lodge Museum': S(style='georgian_render', wall='rubble', floors=3), 'The Hatchet Inn': S(style='tudor'), "St Nicholas with Burton's Almshouse": S(style='tudor'),
@@ -74,6 +75,7 @@ G = {}
 
 def init(d):
     P = pickle.load(open(d + '/local.pkl', 'rb')); t = np.load(d + '/terrain.npz'); G['zf'] = Field(t['xs'], t['ys'], t['land'].astype(float)); D = P['D']; G['D'] = D
+    from viaduct import Viaduct; G['zf'] = Viaduct(D, G['zf'], shapely.union_all([r['geom'] for r in D['building'] if polys(r['geom']) and (r.get('level') or 0) >= 0 and r['class'] != 'roof' and r['geom'].distance(shapely.Point(-285, -20)) < 60])).field()
     if os.path.exists(d + '/dsm.npz'):
         q = np.load(d + '/dsm.npz'); G['dsm'] = q
     B = [r for r in D['building'] if polys(r['geom']) and not r['is_underground'] and r['geom'].within(box(-HX, -HY, HX, HY)) and (r.get('level') or 0) >= 0]
@@ -274,7 +276,7 @@ def build(i):
     if nfl > 1: sc = use / (gfh + (nfl - 1) * fh); gfh *= sc; fh *= sc
     else: gfh = use
     zt = gf + eave
-    tint = s.get('tint') or ((CREAMS if zn not in ('southville', 'kingsdown') else CREAMS + PASTEL)[int(rng.integers(0, len(CREAMS)))] if s['wall'] == 'render' else tuple(np.clip(1 + rng.normal(0, .07, 3) + rng.normal(0, .09), .7, 1.25)))
+    tint = s.get('tint') or ((CREAMS if zn not in ('southville', 'kingsdown') else CREAMS + PASTEL)[int(rng.integers(0, len(CREAMS)))] if s['wall'] == 'render' else stone(rng.normal(0, .055, 3), rng.normal(0, .09)))
     if s['wall'] == 'render' and zn in ('southville', 'kingsdown') and not s.get('tint') and rng.random() < .55: tint = PASTEL[int(rng.integers(0, len(PASTEL)))]
     if s['wall'] == 'cladding' and not s.get('tint'): tint = [(.85, .85, .83), (.35, .37, .40), (.62, .60, .56), (.2, .21, .23), (.70, .45, .30)][int(rng.integers(0, 5))]
     if s['wall'] == 'seam' and not s.get('tint'): tint = [(1.1, 1.1, 1.1), (.55, .65, .75), (.6, .7, .6), (.45, .46, .48)][int(rng.integers(0, 4))]
@@ -298,7 +300,7 @@ def build(i):
     pl = [G['places'][j] for j in G['ptree'].query(g.buffer(1.5)) if g.buffer(1.5).contains(G['places'][j]['geom'])] if A > 25 else []
     CAT = ('restaurant', 'cafe', 'bar', 'pub', 'shop', 'store', 'retail', 'bank', 'salon', 'food', 'coffee', 'bakery', 'hotel', 'barber', 'gym', 'pharmacy', 'supermarket', 'boutique', 'theatre', 'museum', 'takeaway', 'pizza', 'club', 'agent')
     pl = [p for p in pl if any(c in str((p.get('categories') or {}).get('primary') or p.get('basic_category') or '').lower() for c in CAT)]; pl.sort(key=lambda p: -(p.get('confidence') or 0))
-    shopz = zn in ('broadmead', 'cabotcircus', 'parkst', 'oldcity', 'centre'); shop = style not in ('church', 'garage', 'carpark', 'shed') and gfh > 2.6 and (r['class'] in ('retail', 'supermarket') or bool(pl) or (shopz and r['class'] in (None, 'commercial') and A < 700 and rng.random() < .5))
+    shopz = zn in ('broadmead', 'cabotcircus', 'parkst', 'oldcity', 'centre'); shop = style not in ('church', 'garage', 'carpark', 'shed', 'civic') and s.get('shop', 1) and gfh > 2.6 and (r['class'] in ('retail', 'supermarket') or bool(pl) or (shopz and r['class'] in (None, 'commercial') and A < 700 and rng.random() < .5))
     shopc = SHOPC[int(rng.integers(0, len(SHOPC)))]; names = [p['name'] for p in pl if len(p['name']) < 30]
     if r['name'] and shop and len(r['name']) < 28 and r['name'] not in names: names.insert(0, r['name'])
     minz = 0.
@@ -460,7 +462,7 @@ def build(i):
                 for k in range(4): slab(e, u0 - .35 * (3 - k), u0 + w_ + .35 * (3 - k), gf - .6 if not k else gf + .165 * k, gf + .165 * (k + 1), 0, dep + .6 + .35 * (3 - k), 'ashlar', ttint)
                 for rw_, ks in ((dep, range(nc)), (.45, (0, nc - 1))):
                     for k in ks:
-                        p = V(e, u0 + .7 + sp * k, zb, rw_)[:2]; rr_ = hc * .052; mb.lathe(p, [(rr_ * 1.35, zb), (rr_ * 1.35, zb + .22), (rr_ * 1.1, zb + .42), (rr_, zb + .5), (rr_ * 1.0, zb + hc * .35), (rr_ * .85, zb + hc * .87), (rr_ * .95, zb + hc * .88), (rr_ * .95, zb + hc * .92), (rr_ * 1.5, zb + hc)], 'ashlar', ttint, 20)
+                        p = V(e, u0 + .7 + sp * k, zb, rw_)[:2]; rr_ = hc * .052; mb.lathe(p, [(rr_ * 1.35, zb), (rr_ * 1.35, zb + .22), (rr_ * 1.1, zb + .42), (rr_, zb + .5), (rr_, zb + .55), (rr_ * .995, zb + hc * .33), (rr_ * .87, zb + hc * .85), (rr_ * .86, zb + hc * .868), (rr_ * .95, zb + hc * .872), (rr_ * .95, zb + hc * .885), (rr_ * .95, zb + hc * .92), (rr_ * 1.5, zb + hc)], 'ashlar', ttint, 20)
                 zt2 = zb + hc; slab(e, u0, u0 + w_, zt2, zt2 + 1.35, 0, dep + .55, 'ashlar', ttint); strip(e, 'cornice', u0 - .2, u0 + w_ + .2, zt2 + 1.1, .55, orn, dep + .5); za = zt2 + 1.65; ap = za + w_ * .13
                 for o1, o2, zo in ((dep + .95, 0, .0),):
                     A0, B0, C0 = V(e, u0 - .4, za, o1), V(e, u0 + w_ + .4, za, o1), V(e, L / 2, ap + .3, o1); A1, B1, C1 = V(e, u0 - .4, za, o2), V(e, u0 + w_ + .4, za, o2), V(e, L / 2, ap + .3, o2)
