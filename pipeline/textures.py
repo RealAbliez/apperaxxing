@@ -142,9 +142,9 @@ def make(name, n=2048):
         u, v = grid(n); s = np.minimum((u * 6) % 1, 1 - (u * 6) % 1); m = 1 - np.clip((s - .03) / .015, 0, 1)
         col = np.array((.50, .52, .53)) * (.85 + .2 * mid + .06 * fine)[..., None]; H = m; depth = .025; rough = .42 + .2 * mid
     elif name == 'asphalt':
-        e, r = voronoi(n, 110000, S); col = np.array((.165, .163, .160)) * (.62 + .38 * r[..., 0] + 1.5 * np.clip(r[..., 3] - .90, 0, 1) * 6 * .45 + .30 * mid)[..., None]
+        e, r = voronoi(n, 110000, S); col = np.array((.128, .127, .125)) * (.66 + .40 * r[..., 0] + 4. * np.clip(r[..., 3] - .90, 0, 1) + .10 * mid)[..., None]
         crack = np.abs(noise(n, 7, S + 5, 6, .6) - .5); ck = (1 - np.clip(crack / .0035, 0, 1)) * (noise(n, 3, S + 6) > .58)
-        patch = np.clip((noise(n, 3, S + 11, 2) - .62) * 60, 0, 1); col = lerp(col, col * .72, patch * .6); col = lerp(col, col * .4, ck)
+        patch = np.clip((noise(n, 3, S + 11, 2) - .62) * 60, 0, 1); col = lerp(col, col * .4, ck)
         H = np.clip(e * 2, 0, 1) * .5 + r[..., 1] * .3 - ck * .6; depth = .006; rough = .88 - .1 * mid
     elif name == 'paving':
         h, r, m = blocks(n, 4, 6, .0028, S, bevel=1.2)

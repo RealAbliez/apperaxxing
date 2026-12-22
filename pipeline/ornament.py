@@ -4,7 +4,7 @@ plain (Bath stone texture) and with a trailing P (painted / coloured by the inst
 import numpy as np
 from geom import MB
 W1 = (1, 1, 1)
-STONE = dict(cornice=(1.8, .55), string=(1.8, .24), hood=(1.6, .42), pediment=(1.6, .72), segped=(1.6, .62), keystone=(.26, .42), sillb=(1.4, .24), doorcase=(1.9, 3.35), quoin=(.60, .70), pilaster=(.52, 1.), pilbase=(.52, .55), pilcap=(.52, .60), baluster=(1.8, .85), dentil=(1.8, .30), buttress=(.6, 1.), urn=(.5, 1.0), arch=(1.2, .85))
+STONE = dict(cornice=(1.8, .55), string=(1.8, .24), hood=(1.6, .42), pediment=(1.6, .72), segped=(1.6, .62), keystone=(.26, .42), sillb=(1.4, .24), doorcase=(1.9, 3.35), quoin=(.60, .70), pilaster=(.52, 1.), pilbase=(.52, .55), pilcap=(.52, .60), baluster=(1.8, .85), dentil=(1.8, .30), buttress=(.6, 1.), urn=(.5, 1.0), archring=(1.2, .85))
 METAL = dict(steps=(1.7, .36), arearail=(1.5, 1.15), balconette=(1.5, 1.0), downpipe=(.11, 1.), hopper=(.32, .42), pipeclip=(.18, .08), vent=(.23, .23), alarm=(.3, .36), aerial=(1., 1.8), dish=(.65, .65), skylight=(.8, 1.2), roofrail=(1.5, 1.1), projsign=(.7, .8), tieplate=(.42, .42), hoist=(1.4, .9), fin=(.09, 1.), spandrel=(1., 1.), juliet=(1.5, 1.1), canopy=(3., .4), lantern=(.3, .6), stack=(.9, 1.4), hatch=(1.6, 2.2), bracketlamp=(.4, .5))
 SIZE = {**STONE, **{k + 'P': v for k, v in STONE.items()}, **METAL}
 
@@ -59,7 +59,7 @@ def stone(k, M):
         for i in range(6): m.lathe((a + .42 + i * .245, -.15), [(.075, .14), (.05, .18), (.045, .22), (.085, .32), (.075, .40), (.04, .55), (.045, .60), (.07, .64), (.07, .70)], M, W1, 8, cap=False)
     if k == 'buttress': m.prism([(a, -.65), (b, -.65), (b, 0), (a, 0)], 0, .58, M, W1); m.face([(a, -.65, .58), (b, -.65, .58), (b, -.42, .66), (a, -.42, .66)], M); m.prism([(a + .03, -.42), (b - .03, -.42), (b - .03, 0), (a + .03, 0)], .58, .92, M, W1); m.face([(a + .03, -.42, .92), (b - .03, -.42, .92), (b - .03, 0, 1.), (a + .03, 0, 1.)], M)
     if k == 'urn': m.lathe((0, -.15), [(.17, 0), (.17, .14), (.07, .20), (.07, .28), (.22, .48), (.24, .62), (.15, .72), (.18, .76), (.05, .88), (.06, .94), (0, 1.0)], M, W1, 12)
-    if k == 'arch':      # radiating voussoirs over an arched head
+    if k == 'archring':      # radiating voussoirs over an arched head
         r0, r1 = .60, .86; n = 11
         for i in range(n):
             t0, t1 = np.pi * (i + .04) / n, np.pi * (i + .96) / n; o = .10 if i == n // 2 else .055; e = .08 if i == n // 2 else 0; P = [(r0 * np.cos(t0), r0 * np.sin(t0)), ((r1 + e) * np.cos(t0), (r1 + e) * np.sin(t0)), ((r1 + e) * np.cos(t1), (r1 + e) * np.sin(t1)), (r0 * np.cos(t1), r0 * np.sin(t1))]

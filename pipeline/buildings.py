@@ -10,7 +10,7 @@ from geom import *
 WIN = dict(sash66=(1.05, 1.85), sash22=(1.0, 1.75), case=(1.35, 1.25), tall=(1.1, 2.1), panel=(1.5, 3.0), arch=(1.2, 2.2), lancet=(1.4, 4.0), shop=(3.0, 3.0),
            door=(1.1, 2.7), gdoor=(2.0, 2.6), dormer=(1.3, 1.5), bay=(2.3, 2.4), balcony=(3.0, 1.1), roller=(3.6, 3.4), ribbon=(2.4, 1.5), louvre=(2.4, 1.2), pot=(.3, .7), ac=(1.6, 1.2), awning=(3.0, 1.0), solar=(1.7, 1.0))
 import ornament
-WIN.update(ornament.SIZE)
+assert not set(WIN) & set(ornament.SIZE); WIN.update(ornament.SIZE)
 WT = {k: i for i, k in enumerate(WIN)}
 
 PASTEL = [(.93, .86, .70), (.86, .66, .52), (.62, .74, .80), (.92, .80, .55), (.80, .55, .50), (.70, .80, .68), (.95, .93, .88), (.88, .74, .78), (.55, .65, .75), (.95, .95, .93), (.90, .70, .40), (.72, .45, .42), (.60, .72, .62)]
@@ -38,11 +38,12 @@ STYLES = dict(
     garage=S(wall='render', trim='concrete', win='case', bay=99., fh=2.6, gfh=2.6, sill=1., para='plain', roof='flat', rear='render', surround=0, course=0),
     carpark=S(wall='concrete', trim='concrete', win='louvre', bay=2.7, fh=3.0, gfh=3.2, sill=1.1, para='plain', roof='flat', rear='concrete', surround=0, course=0, ww=2.45, wh=1.5),
     church=S(wall='rubble', trim='ashlar', win='lancet', bay=4.2, fh=9., gfh=9., sill=2.2, para='eaves', roof='gable', rear='rubble', surround=1, course=0),
+    tudor=S(wall='render', trim='timber', win='case', bay=1.9, fh=2.7, gfh=2.9, sill=.95, para='eaves', roof='gable', rear='render', surround=0, course=0, tint=(.90, .87, .78)),
     civic=S(wall='ashlar', trim='ashlar', win='tall', bay=2.9, fh=3.9, gfh=4.3, sill=.8, para='cornice', roof='hidden', rear='ashlar', surround=1, course=1))
 
 # hand-assigned styles / corrections for well known buildings (name -> overrides)
 KNOWN = {
-    'Bristol City Hall': S(style='civic', wall='brick', tint=(1.05, 1.0, .95), floors=5, h=15.5, roof='mansard', rmat='seam', rtint=(.62, .64, .66)), 'Wills Memorial Building': S(style='civic', wall='ashlar', win='lancet', floors=2, h=15, ww=1.6, wh=4.6, sill=1.2, bay=3.4),
+    'Bristol City Hall': S(style='civic', wall='brick', tint=(1.05, 1.0, .95), floors=5, h=15.5, roof='mansard', rmat='seam', rtint=(.34, .36, .38), pil=0), 'Wills Memorial Building': S(style='civic', wall='ashlar', win='lancet', floors=2, h=15, ww=1.6, wh=4.6, sill=1.2, bay=3.4),
     'Bristol Royal Infirmary': S(style='office60'), "BRI Queen's Building": S(style='office60', floors=8), 'BRI King Edward Building': S(style='georgian_brick', floors=5),
     'The Galleries': S(style='retail50', wall='brick', floors=3), 'Horizon': S(style='office_modern', floors=5), 'Marks & Spencer': S(style='retail50'), 'Primark': S(style='retail50', floors=4),
     'Debenhams': S(style='retail50', floors=5), 'Corn Exchange': S(style='civic', floors=3), 'Bristol Crown Court': S(style='civic', wall='ashlar'), 'Central Library': S(style='civic', floors=4),
@@ -53,8 +54,16 @@ KNOWN = {
     'Central Telephone Exchange': S(style='office60', floors=5), 'Bush House': S(style='warehouse', wall='rubble'), 'Bristol Cathedral Choir School': S(style='victorian_villa', floors=3),
     'Bristol Aquarium': S(style='shed', wall='cladding', h=11, win='panel', known_flat=1), 'Bristol Bus & Coach Station': S(style='office_glass', floors=2),
     'L Shed': S(style='shed', floors=2, h=9.8, wall='brick', win='case', tint=(.95, .92, .9)), 'Transit Shed W': S(style='shed', h=9.5, win='gdoor', wall='brick_buff'), "Canon's House": S(style='civic', floors=4, wall='ashlar', win='panel'), 'Lloyds Banking Group': S(style='civic', floors=4, wall='ashlar'),
-    'Llandoger Trow': S(style='tudor'), 'Christ Church': S(style='church', wall='ashlar'), 'St Nicholas': S(style='church', wall='ashlar', h=15), 'Watershed': S(style='shed', h=9.5, wall='brick_buff', win='gdoor'),
+    'The Llandoger Trow': S(style='tudor', floors=3), 'Christ Church': S(style='church', wall='ashlar'), 'St Nicholas': S(style='church', wall='ashlar', h=15), 'Watershed': S(style='shed', h=9.5, wall='brick_buff', win='gdoor'),
     'One Glass Wharf': S(style='office_glass'), 'Two Glass Wharf': S(style='office_glass'), 'Bristol City Museum & Art Gallery': S(style='civic', floors=3), 'Cabot Circus Car Park': S(style='carpark'), 'The Exchange': S(style='civic')}
+KNOWN.update({
+    'Victoria Rooms': S(style='civic', floors=2, h=14., portico=(8, 4.2, 9.2), face=(.45, -.89)), 'Royal West of England Academy Of Art': S(style='civic', floors=2, h=15.), "St. George's": S(style='civic', floors=2, h=12., portico=(4, 3.4, 8.)), 'The Commercial Rooms': S(style='civic', floors=2, h=10., portico=(4, 2.6, 6.8)),
+    'The General': S(style='victorian_villa', floors=5, wall='rubble', win='arch'), 'The Passenger Shed': S(style='warehouse', wall='rubble', floors=2, h=17.), 'Engine Shed': S(style='victorian_villa', wall='rubble', floors=3), 'Bristol & Exeter House': S(style='victorian_villa', wall='ashlar', floors=3),
+    'Royal Fort House': S(style='georgian_stone', floors=3), 'YHA Bristol': S(style='warehouse', floors=6), 'Mud Dock': S(style='warehouse', floors=2), 'V-Shed': S(style='shed', h=9.5, wall='brick_buff', win='gdoor'), 'Las Iguanas': S(style='shed', h=9.5, wall='brick_buff', win='gdoor'), 'Riverstation': S(style='office_glass', floors=2),
+    'The Fleece': S(style='warehouse', wall='rubble', floors=3), 'The Louisiana': S(style='georgian_render', floors=3), 'The Ship Inn': S(style='georgian_render', floors=3), 'Merchant Venturers Building': S(style='office_modern', wall='brick'), 'Unite House': S(style='office60', wall='brick'), 'The Island': S(style='georgian_stone', floors=4),
+    'Clayton Hotel': S(style='civic', wall='ashlar', floors=6), 'The Bridewell Police Station': S(style='civic', floors=4), 'The Courtrooms': S(style='victorian_commercial', floors=3), 'The Red Lodge Museum': S(style='georgian_render', wall='rubble', floors=3), 'The Hatchet Inn': S(style='tudor'), "St Nicholas with Burton's Almshouse": S(style='tudor'),
+    'Spike Island': S(style='office60', wall='render', floors=3), 'Hotel Du Vin': S(style='warehouse', wall='rubble', floors=4), 'Zero Degrees': S(style='warehouse', floors=3), 'Bristol Grammar School Juniors & Infants School': S(style='victorian_villa', floors=3), 'The Covered Market': S(style='civic', floors=2), 'The Glass Arcade': S(style='civic', floors=2),
+    'Trenchard Street': S(style='carpark', floors=9), 'BRI Old Building': S(style='civic', floors=4), "Bengough's Almshouses": S(style='georgian_brick', floors=2), "Colston's Almshouses": S(style='georgian_stone', wall='rubble', floors=2), 'Saint Mary-le-Port Church': S(style='church', wall='rubble'), "Brown's": S(style='victorian_commercial', wall='rubble', floors=3)})
 SKIP = {'John King', 'Pyronaut', 'Mayflower', 'Cabot Tower', 'Bristol Cathedral', 'St Mary Redcliffe', 'SS Great Britain', 'Matthew', 'Planetarium @Bristol', "St Peter's Church", 'The Cenotaph'}
 
 # published heights (m) for towers whose survey record has only a floor count or a wrong figure: (x, y, floors, height, name or None)
@@ -89,6 +98,7 @@ def init(d):
     for x, y, fl, h, nm in TOWERS:
         near = min((r for r in out if (r['num_floors'] or 0) > 9), key=lambda r: r['geom'].centroid.distance(Point(x, y))); assert near['geom'].centroid.distance(Point(x, y)) < 6, (x, y)
         near['height'] = h; near['num_floors'] = fl; near['name'] = nm or near['name']; near['tower'] = True
+    min((r for r in out if r['geom'].area > 60), key=lambda r: r['geom'].distance(Point(268.2, -224.2)))['name'] = 'The Granary'
     L = []
     for r in out:
         for g in polys(r['geom']):
@@ -224,6 +234,7 @@ def build(i):
     for k, e in enumerate(E):   # chamfered corners and short returns take the street treatment
         if not e['party'] and e['road'] > 26 and e['L'] < 7 and any(E[j % len(E)]['road'] < 26 and E[j % len(E)]['n'] @ e['n'] > -.2 for j in (k - 1, k + 1)): e['road'] = 25.
     fr = [e for e in E if e['road'] < 26]; front = max(fr, key=lambda e: e['L'] - e['road'] * .35) if fr else max((e for e in E), key=lambda e: e['L'] * (0 if e['party'] else 1))
+    if s.get('face'): front = max((e for e in E if not e['party']), key=lambda e: e['L'] * max(0, e['n'] @ np.array(s['face'])) ** 3); front['road'] = min(front['road'], 9.)
     front['front'] = True
     mid = (front['a'] + front['b']) / 2; gf = float(zf([mid + front['n'] * .5])[0]) + .12
     # ---- height
@@ -301,7 +312,7 @@ def build(i):
     # ---- which architectural dressings this building gets
     q2 = np.random.default_rng(zlib.crc32(r['id'].encode()) ^ 0x5bd1); hist = style.startswith(('georgian', 'victorian')) or style in ('civic', 'tudor'); sfx = '' if s['trim'] == 'ashlar' else 'P'; orn = ttint if s['trim'] != 'brick_buff' else (.60, .46, .29)
     rust = hist and s['wall'] in ('ashlar', 'render', 'brick') and s['para'] == 'cornice' and q2.random() < .5; rustm = 'stucco' if s['wall'] == 'render' else 'rustic'; rustt = tint if s['wall'] != 'brick' else W1
-    pil = style in ('civic', 'victorian_commercial') and nfl >= 3 and q2.random() < .6; nobs = q2.choice(['hood', 'pediment', 'key', 'mix', 'plain'], p=[.32, .16, .22, .15, .15]) if hist else 'plain'; area_ = style.startswith('georgian') and q2.random() < .6; balcn = style.startswith('georgian') and nfl > 2 and q2.random() < .28; quo = hist and s['wall'] != 'render' and s['trim'] != 'render' and q2.random() < .7
+    pil = q2.random() < .6 and style in ('civic', 'victorian_commercial') and nfl >= 3 and s.get('pil', 1); nobs = q2.choice(['hood', 'pediment', 'key', 'mix', 'plain'], p=[.32, .16, .22, .15, .15]) if hist else 'plain'; area_ = style.startswith('georgian') and q2.random() < .6; balcn = style.startswith('georgian') and nfl > 2 and q2.random() < .28; quo = hist and s['wall'] != 'render' and s['trim'] != 'render' and q2.random() < .7
     pipec = [(.03, .03, .035), (.03, .03, .035), (.16, .17, .17), (.55, .54, .50), (.06, .12, .10)][int(q2.integers(0, 5))]; accent = [(.55, .20, .10), (.10, .22, .30), (.62, .50, .20), (.20, .30, .24), (.35, .36, .38), (.12, .13, .14)][int(q2.integers(0, 6))]
     def strip(e, kind, u0, u1, z, h=None, tn=None, out=0.):
         if u1 - u0 < .3: return
@@ -378,7 +389,7 @@ def build(i):
                     dc = d_ - c; (unit(e, 'doorcase' + sfx, (a + b) / 2, c, (b - a) / 1.1 * 1.9, 3.35 * dc / 2.75, 0., orn) if street and d_ + .75 < gf + gfh + .5 and L > 3 else slab(e, a - .15, b + .15, d_, d_ + .18, 0, .10, s['trim'], ttint))
                 elif kind in ('case', 'sash22', 'sash66') : slab(e, a - .06, b + .06, c - .07, c, 0, .07, 'concrete', W1)
                 if kind == 'door' and hist: unit(e, 'steps', (a + b) / 2, c - .36, b - a + .4, .36, 0.); q2.random() < .5 and unit(e, 'bracketlamp', b + .35, c + 1.9, .4, .5, 0.)
-                if kind == 'arch' and street and style in ('warehouse', 'victorian_commercial', 'church'): unit(e, 'arch' + sfx, (a + b) / 2, c + 1.6 * (d_ - c) / 2.2, b - a, .85 * (d_ - c) / 2.2, .0, orn)
+                if kind == 'arch' and street and style in ('warehouse', 'victorian_commercial', 'church'): unit(e, 'archring' + sfx, (a + b) / 2, c + 1.6 * (d_ - c) / 2.2, b - a, .85 * (d_ - c) / 2.2, .0, orn)
                 if style == 'flats_modern' and kind == 'tall' and f > 0:
                     if (int(a * 7) % 2 or L <= 6) and b - a > 1.: unit(e, 'juliet', (a + b) / 2, c, b - a + .16, 1.1, 0., fc)
                     if street and bw - (b - a) > .8 and q2.random() < .9: unit(e, 'spandrel', b + .28, c, .42, d_ - c, 0., accent)
@@ -436,6 +447,25 @@ def build(i):
                 zf0 = gf + gfh; fn = q2.random() < .5
                 for k in range(len(cols) + 1): (fn or k % 3 == 0) and street and unit(e, 'fin', np.clip(cols[0] - bw / 2 + bw * k, .05, L - .05), zf0, .09, zt - .5 - zf0, .0, fc)
                 for f_ in range(1, nfl): slab(e, 0, L, gf + gfh + (f_ - 1) * fh - .16, gf + gfh + (f_ - 1) * fh + .10, 0, .05, 'cladding', (.42, .43, .45) if sum(fc) > .6 else (.16, .165, .175))
+            if style == 'tudor' and street and not e['over']:     # exposed oak frame
+                tb = (.30, .24, .20); hf = [gf + .05] + [gf + gfh + k_ * fh for k_ in range(nfl)]; tm = lambda *a_: slab(e, *a_, 0, .05, 'timber', tb)
+                for k_, z_ in enumerate(hf[:-1]):
+                    z2 = min(hf[k_ + 1], zt - .1); tm(0, L, z2 - .11, z2 + .11)
+                    if k_: slab(e, 0, L, z_ - .16, z_ + .10, 0, .16, 'timber', tb)
+                    for k in range(len(cols) + 1):
+                        u_ = float(np.clip(cols[0] - bw / 2 + bw * k if cols else 0, .1, L - .1)); tm(u_ - .10, u_ + .10, z_, z2)
+                        if cols and k < len(cols): [tm(cols[k] + o_ - .05, cols[k] + o_ + .05, z_, min(z2, z_ + s['sill'] - .08)) for o_ in (-.38, 0, .38)]
+            if isf and s.get('portico'):     # columned porch with pediment
+                nc, dep, hc = s['portico']; sp = min(2.9, (L - 1.5) / (nc - 1)); w_ = sp * (nc - 1) + 1.4; u0 = L / 2 - w_ / 2; zb = gf + .66
+                for k in range(4): slab(e, u0 - .35 * (3 - k), u0 + w_ + .35 * (3 - k), gf - .6 if not k else gf + .165 * k, gf + .165 * (k + 1), 0, dep + .6 + .35 * (3 - k), 'ashlar', ttint)
+                for rw_, ks in ((dep, range(nc)), (.45, (0, nc - 1))):
+                    for k in ks:
+                        p = V(e, u0 + .7 + sp * k, zb, rw_)[:2]; rr_ = hc * .052; mb.lathe(p, [(rr_ * 1.35, zb), (rr_ * 1.35, zb + .22), (rr_ * 1.1, zb + .42), (rr_, zb + .5), (rr_ * 1.0, zb + hc * .35), (rr_ * .85, zb + hc * .87), (rr_ * .95, zb + hc * .88), (rr_ * .95, zb + hc * .92), (rr_ * 1.5, zb + hc)], 'ashlar', ttint, 20)
+                zt2 = zb + hc; slab(e, u0, u0 + w_, zt2, zt2 + 1.35, 0, dep + .55, 'ashlar', ttint); strip(e, 'cornice', u0 - .2, u0 + w_ + .2, zt2 + 1.1, .55, orn, dep + .5); za = zt2 + 1.65; ap = za + w_ * .13
+                for o1, o2, zo in ((dep + .95, 0, .0),):
+                    A0, B0, C0 = V(e, u0 - .4, za, o1), V(e, u0 + w_ + .4, za, o1), V(e, L / 2, ap + .3, o1); A1, B1, C1 = V(e, u0 - .4, za, o2), V(e, u0 + w_ + .4, za, o2), V(e, L / 2, ap + .3, o2)
+                    mb.face([V(e, u0 + .2, za, dep + .5), V(e, u0 + w_ - .2, za, dep + .5), V(e, L / 2, ap, dep + .5)], 'ashlar', ttint); mb.face([A0, C0, C1, A1][::-1], 'seam', (.55, .56, .58)); mb.face([B0, B1, C1, C0][::-1], 'seam', (.55, .56, .58))
+                    for a_, b_ in ((A0, C0), (C0, B0)): a_, b_ = np.array(a_), np.array(b_); mb.face([tuple(a_ - (0, 0, .38)), tuple(b_ - (0, 0, .38)), tuple(b_), tuple(a_)], 'ashlar', ttint)
             if style in ('office60', 'flats60', 'retail50') and len(cols) > 1 and street and not e['over']:     # expressed frame
                 z0_ = gf + gfh
                 for k in range(len(cols) + 1):

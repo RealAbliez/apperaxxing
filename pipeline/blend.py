@@ -1,4 +1,4 @@
-"""Assemble the .blend. Usage: blend.py DATA_DIR OUT.blend TEXTURE_DIR [--no-context]"""
+"""Assemble the .blend. Usage: blend.py DATA_DIR OUT_DIR TEXTURE_DIR [--no-context]"""
 import sys, os, pickle, math, time, re, colorsys
 import bpy, numpy as np
 from geom import MATS, MB, MI
@@ -31,11 +31,22 @@ class N:
         return [o for o in n.outputs if o.enabled][0]
 
 
+def scene_driver(sock, prop, index=-1):
+    """tie a node value to a custom property of the active scene, so linked libraries follow the file they are used in"""
+    d = sock.driver_add('default_value', index) if index >= 0 else sock.driver_add('default_value'); d = d.driver; d.type = 'AVERAGE'; v = d.variables.new(); v.type = 'CONTEXT_PROP'; v.targets[0].context_property = 'ACTIVE_SCENE'; v.targets[0].data_path = f'["{prop}"]' + (f'[{index}]' if index >= 0 else '')
+
+
+def scene_props(sc):
+    for k, v, hi, tip in (('Night', 0., 1., 'Window, street and shop lighting'), ('Wetness', 0., 1., 'Rain-wet ground'), ('Grime', 1., 2., 'Weathering, stains and road-paint wear'), ('Haze density', 8.5e-5, .01, 'Aerial haze per metre')):
+        sc[k] = v; sc.id_properties_ui(k).update(min=0., max=hi, soft_min=0., soft_max=hi, description=tip, precision=6 if hi < .1 else 2)
+    sc['Haze colour'] = [.34, .44, .58]; sc.id_properties_ui('Haze colour').update(subtype='COLOR', min=0., max=1.)
+
+
 def controls():
     """one shared group: change (or keyframe) a value here and the whole city follows"""
     g = bpy.data.node_groups.new('CITY CONTROLS', 'ShaderNodeTree'); o = g.nodes.new('NodeGroupOutput')
     for i, (k, v) in enumerate((('Night', 0.), ('Wetness', 0.), ('Grime', 1.))):
-        g.interface.new_socket(k, in_out='OUTPUT', socket_type='NodeSocketFloat'); n = g.nodes.new('ShaderNodeValue'); n.name = n.label = k; n.outputs[0].default_value = v; n.location = (-300, -120 * i); g.links.new(n.outputs[0], o.inputs[i])
+        g.interface.new_socket(k, in_out='OUTPUT', socket_type='NodeSocketFloat'); n = g.nodes.new('ShaderNodeValue'); n.name = n.label = k; n.outputs[0].default_value = v; n.location = (-300, -120 * i); scene_driver(n.outputs[0], k); g.links.new(n.outputs[0], o.inputs[i])
     return g
 
 
@@ -168,7 +179,7 @@ BOATC = [(.02, .08, .05), (.16, .02, .02), (.02, .05, .16), (.03, .03, .03), (.1
 def haze(M):
     """aerial perspective inside every material (camera rays only): exact at edges, through glass and in animation, no compositing needed"""
     g = bpy.data.node_groups.new('ATMOSPHERE', 'ShaderNodeTree'); g.interface.new_socket('Surface', in_out='INPUT', socket_type='NodeSocketShader'); g.interface.new_socket('Surface', in_out='OUTPUT', socket_type='NodeSocketShader'); n = N(g); i = g.nodes.new('NodeGroupInput'); o = g.nodes.new('NodeGroupOutput')
-    dn = n('ShaderNodeValue'); dn.name = dn.label = 'Haze density'; dn.outputs[0].default_value = 8.5e-5; c = n('ShaderNodeRGB'); c.name = c.label = 'Haze colour'; c.outputs[0].default_value = (.34, .44, .58, 1)
+    dn = n('ShaderNodeValue'); dn.name = dn.label = 'Haze density'; dn.outputs[0].default_value = 8.5e-5; scene_driver(dn.outputs[0], 'Haze density'); c = n('ShaderNodeRGB'); c.name = c.label = 'Haze colour'; c.outputs[0].default_value = (.34, .44, .58, 1); [scene_driver(c.outputs[0], 'Haze colour', j) for j in range(3)]
     d = n('ShaderNodeCameraData').outputs['View Distance']; f = n.math('SUBTRACT', 1., n.math('EXPONENT', n.math('MULTIPLY', n.math('MULTIPLY', d, dn.outputs[0]), -1.))); f = n.math('MULTIPLY', n.math('MULTIPLY', f, .88), n('ShaderNodeLightPath').outputs['Is Camera Ray']); e = n('ShaderNodeEmission', {'Color': c.outputs[0], 'Strength': 1.}); mx = n('ShaderNodeMixShader', {0: f, 1: i.outputs[0], 2: e.outputs[0]}); g.links.new(mx.outputs[0], o.inputs[0])
     for k, m in M.items():
         if k in ('shopglass', 'roofglass'): continue
@@ -180,11 +191,22 @@ def look(cam, target):
     from mathutils import Vector; cam.rotation_euler = (Vector(target) - cam.location).to_track_quat('-Z', 'Y').to_euler()
 
 
+def write(path, ids, **k):
+    for im in bpy.data.images:
+        if im.filepath and im.library is None: im.filepath = bpy.path.abspath(im.filepath)
+    bpy.data.libraries.write(path, ids, path_remap='RELATIVE', compress=True, **k); log(os.path.basename(path), round(os.path.getsize(path) / 2 ** 20, 1), 'MB')
+
+
 def main(d, out, tex, ctx=True):
-    bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.name = 'Bristol City Centre'; sc.unit_settings.system = 'METRIC'; L = lambda f: pickle.load(open(f'{d}/{f}.pkl', 'rb')); M, ctl = materials(tex); log('materials', len(M))
-    U = L('units'); lib = bpy.data.collections.new('Unit library (instanced)')
+    """writes OUT/bristol_city_centre.blend (cameras, sun, sky, controls) linking OUT/parts/*.blend"""
+    out = os.path.abspath(out); parts = out + '/parts'; os.makedirs(parts, exist_ok=True); L = lambda f: pickle.load(open(f'{d}/{f}.pkl', 'rb'))
+    # ---- kit: materials, facade parts and repeated props, shared by every other file
+    bpy.ops.wm.read_factory_settings(use_empty=True); scene_props(bpy.context.scene); M, ctl = materials(os.path.abspath(tex)); haze(M); U = L('units'); lib = bpy.data.collections.new('Facade units (instanced)')
     for i, (k, m) in enumerate(U['win'].items()): lib.objects.link(bpy.data.objects.new(f'U{i:02d} {k}', mesh('unit ' + k, m, M)))
-    sc.collection.children.link(lib); lib.hide_render = lib.hide_viewport = True; gn = instancer(lib); P = {k: mesh(k, m, M) for k, m in U['props'].items()}; log('units')
+    gn = instancer(lib); P = {k: mesh('prop ' + k, m, M) for k, m in U['props'].items()}; kit = parts + '/kit.blend'; write(kit, set(M.values()) | set(P.values()) | {gn, lib}, fake_user=True); mk, pk_ = list(M), list(P)
+    bpy.ops.wm.read_factory_settings(use_empty=True); COL.clear(); sc = bpy.context.scene; scene_props(sc)
+    with bpy.data.libraries.load(kit, link=True) as (a, b): b.materials = list(mk); b.meshes = ['prop ' + k for k in pk_]; b.node_groups = ['Place facade units']
+    M = dict(zip(mk, b.materials)); P = dict(zip(pk_, b.meshes)); gn = b.node_groups[0]; assert all(M.values()) and all(P.values()) and gn
     NM = dict(southville='Southville', queensq='Queen Square', broadmead='Broadmead', cabotcircus='Cabot Circus', harbourside="Harbourside (Canon's Marsh)", spike='Spike Island', wapping='Wapping Wharf', templequay='Temple Quay', redcliffe='Redcliffe', cliftonwood='Cliftonwood and Hotwells', parkst='Park Street and College Green', kingsdown='Kingsdown and University', stpauls='St Pauls', oldcity='Old City', centre='The Centre', landmark='Landmarks'); BL = L('buildings') + L('landmarks')
     SG = [(*s, NM[b['zone']]) for b in BL for s in b['signs']]; signs(SG, M); log('signs', len(SG))   # first: text evaluation is slow once the scene is full
     for b in BL:
@@ -208,6 +230,15 @@ def main(d, out, tex, ctx=True):
         c = L('context')
         for k, m in c['meshes'].items(): me = mesh(k, m, M); obj(k, me, 'Context (surrounding city)')
         for x, y, z, r, s_ in c['trees']: obj('context tree', P['tree2' if s_ < .8 else 'tree1'], 'Context (surrounding city)', (x, y, z), r, s_)
+    # ---- one library per district / theme
+    files = {}; tops = {c.name: c for c in sc.collection.children}
+    for n, c in tops.items():
+        for q in (list(c.children) if n == 'Buildings' else [c]): f = f"{parts}/{q.name.lower().split(' (')[0].replace(' ', '_')}.blend"; write(f, {q}); files[f] = (q.name, n == 'Buildings')
+    # ---- main file
+    bpy.ops.wm.read_factory_settings(use_empty=True); COL.clear(); sc = bpy.context.scene; sc.name = 'Bristol City Centre'; sc.unit_settings.system = 'METRIC'; scene_props(sc); out = out + '/bristol_city_centre.blend'; bpy.ops.wm.save_as_mainfile(filepath=out)
+    for f, (n, dist) in files.items():
+        with bpy.data.libraries.load(f, link=True, relative=True) as (a, b): b.collections = [n]
+        (coll('Buildings') if dist else sc.collection).children.link(b.collections[0])
     # lighting
     w = bpy.data.worlds.new('Bristol sky'); sc.world = w; w.use_nodes = True; n = w.node_tree; n.nodes.clear(); sky = n.nodes.new('ShaderNodeTexSky'); types = [e.identifier for e in sky.bl_rna.properties['sky_type'].enum_items]; sky.sky_type = next(t for t in ('MULTIPLE_SCATTERING', 'NISHITA', 'SINGLE_SCATTERING', 'HOSEK_WILKIE') if t in types); sky.name = 'Sky'
     if hasattr(sky, 'sun_disc'): sky.sun_disc = False
@@ -223,9 +254,7 @@ def main(d, out, tex, ctx=True):
         c = bpy.data.cameras.new(k); c.lens = keys['lens']; c.clip_end = 80000; o = bpy.data.objects.new(k, c); coll('Cameras').objects.link(o); e = bpy.data.objects.new(k + ' target', None); coll('Cameras').objects.link(e); tr = o.constraints.new('TRACK_TO'); tr.target = e; tr.track_axis = 'TRACK_NEGATIVE_Z'; tr.up_axis = 'UP_Y'
         for f, p, t in keys['keys']: o.location = p; o.keyframe_insert('location', frame=f); e.location = t; e.keyframe_insert('location', frame=f)
     sc.camera = bpy.data.objects[next(iter(CAMS))]; sc.frame_start, sc.frame_end = 1, 720; sc.render.fps = 24
-    import addon_utils; addon_utils.enable('cycles'); r = sc.render;  r.use_compositing = False; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1920, 1080; r.use_persistent_data = True; cy = sc.cycles; cy.samples = 192; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 8; cy.transparent_max_bounces = 12; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 6; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; haze(M)
-    for i_ in bpy.data.images:
-        if i_.filepath: i_.filepath = '//' + os.path.relpath(bpy.path.abspath(i_.filepath), os.path.dirname(os.path.abspath(out))).replace('\\', '/')
+    import addon_utils; addon_utils.enable('cycles'); r = sc.render;  r.use_compositing = False; r.engine = 'CYCLES'; r.resolution_x, r.resolution_y = 1920, 1080; r.use_persistent_data = True; cy = sc.cycles; cy.samples = 192; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .02; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.max_bounces = 8; cy.transparent_max_bounces = 12; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 6; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
     log('saving'); bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(out), compress=True); log('saved', os.path.getsize(out) // 2 ** 20, 'MB', len(bpy.data.objects), 'objects')
 
 

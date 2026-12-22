@@ -228,6 +228,16 @@ def main(d):
             for sd in (-1.25, 1.25): [ribbon(q + n * sd + u * k, q + n * sd + u * (k + 1.), .12, 'yellow_paint') for k in np.arange(-9, 6, 2.)]
             for k in (-9, 6): ribbon(q - n * 1.25 + u * k, q + n * 1.25 + u * k, .12, 'yellow_paint')
             words('BUS STOP', q - u * 5.5, u, 1.6, 'yellow_paint')
+        for p in polys(pk.buffer(-.4)):      # parking bays
+            if p.area < 160: continue
+            m = np.asarray(p.minimum_rotated_rectangle.exterior.coords); a, b = m[1] - m[0], m[2] - m[1]; a, b = (a, b) if np.hypot(*a) > np.hypot(*b) else (b, a); La, Lb = np.hypot(*a), np.hypot(*b); ua, ub = a / La, b / Lb; o_ = np.asarray(p.minimum_rotated_rectangle.centroid.coords[0]) - a / 2 - b / 2; shapely.prepare(p)
+            rows_ = [(0., 1)] + [(k, 0) for k in np.arange(15.8, Lb - 4, 15.8)]
+            for r0, single in rows_:
+                for x in np.arange(.6, La - .5, 2.45):
+                    for y0, y1 in (((r0, r0 + 4.8),) if single else ((r0 - 4.8, r0), (r0, r0 + 4.8))):
+                        l = LineString([o_ + ua * x + ub * y0, o_ + ua * x + ub * y1])
+                        if p.contains(l):
+                            c_ = np.asarray(l.coords); n_ = ua * .045; mb.face([(*q, float(zq)) for q, zq in zip((c_[0] - n_, c_[0] + n_, c_[1] + n_, c_[1] - n_), zf(np.array((c_[0] - n_, c_[0] + n_, c_[1] + n_, c_[1] - n_))) + .012)] if ua[0] * ub[1] - ua[1] * ub[0] > 0 else [(*q, float(zq)) for q, zq in zip((c_[0] + n_, c_[0] - n_, c_[1] - n_, c_[1] + n_), zf(np.array((c_[0] + n_, c_[0] - n_, c_[1] - n_, c_[1] + n_))) + .012)], 'white_paint')
         # repairs: trench reinstatements and square patches, slightly darker or lighter than the original surface; grime along the kerb
         for r in veh:
             l = r['geom']; hw = width(r) / 2

@@ -248,7 +248,7 @@ def statues(zf):
 def cityhall(zf):
     z = 18.6 + 14.3; s = LM('City Hall unicorns and fleche', (-327., -110.), 0, z); O = np.array((-327., -110.)); g = 'gold'
     for c, a in (((-338.5, -176.0), 20), ((-292.5, -52.5), -50)):
-        x, y = np.array(c) - O; r = np.radians(a); u = np.array((np.cos(r), np.sin(r))); f = lambda p, q, h: (*(np.array((x, y)) + u * p + np.array((-u[1], u[0])) * q), z + 6.0 + h); s.box(x - 1.3, x + 1.3, y - 1.3, y + 1.3, z + 4, z + 6., 'ashlar')
+        x, y = np.array(c) - O; r = np.radians(a); u = np.array((np.cos(r), np.sin(r))); f = lambda p, q, h: (*(np.array((x, y)) + u * p + np.array((-u[1], u[0])) * q), z + 6.0 + h); s.box(x - 1.3, x + 1.3, y - 1.3, y + 1.3, z - 3, z + 6., 'ashlar'); s.box(x - 1.55, x + 1.55, y - 1.55, y + 1.55, z + 5.5, z + 5.8, 'ashlar')
         s.tube([f(-.9, 0, 1.6), f(0, 0, 2.1), f(.6, 0, 2.7)], [.42, .4, .4], g, seg=12); s.tube([f(.5, 0, 2.6), f(.9, 0, 3.5), f(1., 0, 3.9)], [.34, .22, .17], g, seg=10); s.tube([f(.95, 0, 3.95), f(1.45, 0, 3.65)], [.19, .1], g, seg=8); s.tube([f(1.15, 0, 4.0), f(1.75, 0, 5.4)], [.07, .01], g, seg=6); [s.tube([f(-.9, q, 1.4), f(-1.1, q, .7), f(-.8, q, 0)], [.2, .1, .09], g, seg=7) for q in (-.22, .22)]; [s.tube([f(.55, q, 2.5), f(1.25, q, 2.6 + k), f(1.3, q, 2.0 + k)], [.16, .09, .07], g, seg=7) for q, k in ((-.2, .15), (.2, -.1))]; s.tube([f(-1.2, 0, 1.8), f(-1.7, 0, 2.2), f(-1.8, 0, 1.2)], [.07, .13, .04], g, seg=7)
     x, y = np.array((-338., -112.)) - O; s.box(x - 1.6, x + 1.6, y - 1.6, y + 1.6, z + 1, z + 8, 'ashlar'); s.lathe(x, y, [(1.3, z + 8), (1.2, z + 11), (1.5, z + 11.1), (.1, z + 19), (0, z + 19.5)], 'seam', (.45, .62, .55), 8, False); return s.out()
 
