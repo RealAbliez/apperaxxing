@@ -5,6 +5,13 @@ A Blender scene of central Bristol for animation: a 2.2 × 2.0 km detailed area 
 
 ![Park Street](renders/cam05_afternoon.jpg)
 
+## Browser preview
+`web/` is a lighter version of the city that runs in a browser: walk or fly, jump to 13 places, play the four camera tours, and switch between day, golden hour and night. To run it from this folder:
+
+    python -m http.server 8000 -d web
+
+Then open http://localhost:8000. It needs the internet for three.js. Lighting is simpler than in Blender, trees are thinned, and small detail loads only near the camera.
+
 ## Open it
 
 1. Use **Blender 5.2** or newer.
@@ -52,6 +59,7 @@ Rendering needs roughly 9 GB of memory. On a 4-core CPU a 1920x1080 daylight sti
     python textures.py ../textures
     python units.py $D; python ground.py $D; python landmarks.py $D; python buildings.py $D; python context.py $D
     python blend.py $D ../scene ../textures
+    python web_export.py $D ../textures ../web      # browser preview data
 
 `python lidar.py $D` (before `buildings.py`) fetches Environment Agency 1 m laser-survey heights. When that file is present, building heights and roof shapes are taken from it.
 
