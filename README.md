@@ -3,7 +3,7 @@
 A Blender scene of central Bristol for animation: a 2.2 × 2.0 km detailed area centred near the Centre, with about
 55,000 simpler surrounding buildings and hills to the horizon. 1 unit = 1 metre, true north is +Y, heights are metres above sea level.
 
-![Park Street](renders/05_afternoon_0.png)
+![Park Street](renders/cam05_afternoon.jpg)
 
 ## Open it
 
@@ -32,7 +32,7 @@ Harbour water moves by itself with the frame number. There are 13 still cameras 
     python pipeline/render.py scene/bristol_city_centre.blend out --cams 3,5 --time dusk --res 3840x2160 --samples 256
     python pipeline/render.py scene/bristol_city_centre.blend out --anim "Fly 01" --frames 1-720 --time golden
 
-Rendering needs roughly 8 GB of memory. A GPU is strongly recommended for animation.
+Rendering needs roughly 9 GB of memory. On a 4-core CPU a 1920x1080 daylight still at 32 samples took about 2.5 minutes, and a dusk one with the street lamps lit took about 12, so use a GPU for animation. If you don't need the lamps to cast light, hide the *Lamp lights* collection.
 
 ## What is accurate and what is not
 

@@ -323,6 +323,8 @@ def main(d):
     P_ = pickle.load(open(d + '/local.pkl', 'rb'))
     for i, (r, c, an, L, W) in enumerate(q for q in afloat(P_['D'], P_['water']) if abs(q[1][0]) < HX and abs(q[1][1]) < HY):
         n = r['name'] or ''; k = {'Balmoral': 'balmoral', 'Thekla': 'thekla', 'John Sebastian Lightship': 'lightship', "6 O'clock Gin at The Glassboat": 'glassboat', 'The Apple': 'barge', 'Under the Stars': 'redbarge', "Three Brothers Burgers": 'redbarge'}.get(n) or ('house', 'barge')[i % 2]; out.append(vessel(n or f'Houseboat {i}', c, an, L, W, k))
+    for o in out:       # footings follow the slope of the churchyard
+        if o['name'] in ('St Mary Redcliffe', 'St Mary on the Quay portico'): v = o['mesh']['v']; v[v[:, 2] < (14.35 if 'Redcliffe' in o['name'] else v[:, 2].min() + .02), 2] -= 2.8
     pickle.dump(out, open(d + '/landmarks.pkl', 'wb'), 4); print({o['name']: (len(o['mesh']['sizes']), len(o['win'])) for o in out})
 
 
