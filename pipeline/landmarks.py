@@ -258,7 +258,7 @@ def spires(zf):
     O = []
     def T(name, c, ang, w, h, sp=0, mat='ashlar', t=W1, **k): z = zf.at(*c); s = LM(name, c, ang, z); s.tower(0, 0, w, z + h, mat=mat, t=t, **k); sp and s.spire(0, 0, w * .42, z + h, z + h + sp, t=t); O.append(s.out()); return s
     T('Christ Church tower and spire', (289.5, 167.6), 43.2, 6.2, 27, 21, belfry=4.5, pinh=0, but=.9, kind='arch', bw=1.4, n=1); T('St Nicholas tower and spire', (327.5, 33.3), 25.7, 8.2, 28, 30, belfry=6, pinh=5, but=1.4, t=(1.1, 1.1, 1.08), bw=1.6, n=2)
-    T("St Stephen's Church tower", (97.5, 30.5), 45, 7.2, 40, 0, belfry=8, pinh=9, but=1.6, t=(.95, .9, .82), bw=1.5, n=2, stages=5); T('St John the Baptist tower and spire', (166.5, 281.5), 51.8, 5.6, 21, 17, belfry=4, pinh=3, but=.8, bw=1.0, n=2); T('St Thomas the Martyr tower', (498.5, -143), 25.1, 7, 24, 0, mat='rubble', belfry=4.5, pinh=0, but=1, bw=1.1, n=2)
+    T("St Stephen's Church tower", (72.2, 74.8), 5.7, 7.0, 37, 0, belfry=8, pinh=9, but=1.6, t=(.95, .9, .82), bw=1.5, n=2, stages=5); T('St John the Baptist tower and spire', (166.5, 281.5), 51.8, 5.6, 21, 17, belfry=4, pinh=3, but=.8, bw=1.0, n=2); T('St Thomas the Martyr tower', (498.5, -143), 25.1, 7, 24, 0, mat='rubble', belfry=4.5, pinh=0, but=1, bw=1.1, n=2)
     z = zf.at(268.5, 118.5); s = LM('All Saints Church tower and cupola', (268.5, 118.5), 33.5, z); s.tower(0, 0, 5.4, z + 23, belfry=4, pinh=0, but=.6, kind='arch', bw=1.4, n=1); s.lathe(0, 0, [(2.1, z + 23), (2.1, z + 27.4), (2.4, z + 27.6)], 'ashlar', seg=8, smooth=False); s.lathe(0, 0, [(2.2 * np.cos(i), z + 27.7 + 2.6 * np.sin(i)) for i in np.linspace(0, 1.4, 8)] + [(.35, z + 31.4), (0, z + 32.4)], 'seam', (.5, .56, .55), 20); O.append(s.out())
     c = (-5.2, 144.5); z = zf.at(*c); s = LM('St Mary on the Quay portico', c, -29.5, z); [s.box(-9.5 + .35 * k, 9.5 + .35 * (4 - k) - 1.4, -7 + .0 * k, 7, z - 1 + .22 * k, z + .22 * (k + 1), 'ashlar') for k in range(5)]
     [s.column(x, y, z + 1.1, z + 10.4, .55) for x, y in [(7.6, -5.5 + 2.2 * k) for k in range(6)] + [(4.8, -5.5), (4.8, 5.5)]]; s.box(-8.6, 8.6, -6.4, 6.4, z + 10.4, z + 12.2, 'ashlar', W1, True); s.gable(-8.6, 8.9, -6.6, 6.6, z + 12.2, 2.6, 'seam', LEAD); s.wall((3.6, -5.9), (3.6, 5.9), z, z + 10.4, n=3, w=1.5, h=3.4, sill=1.4, kind='gdoor'); s.wall((-8.6, -5.9), (3.6, -5.9), z - 1, z + 10.4, n=0); s.wall((3.6, 5.9), (-8.6, 5.9), z - 1, z + 10.4, n=0); s.box(-8.6, 3.6, -5.8, 5.8, z + 9.9, z + 10.4, 'ashlar'); O.append(s.out()); return O
@@ -272,6 +272,47 @@ def tug(zf, name, c, ang, L, B, hullc, fun, z=6.25):
     v = np.array(m.v); s.m = m; s.m.v = [(*(s.ax * p[0] + s.ay * p[1]), p[2] + z) for p in v]; return s.out()
 
 
+def vessel(name, c, ang, L, B, kind, z=6.25):
+    """harbour ships and floating venues built on their surveyed outlines"""
+    from units import hull
+    s = LM(name, c, ang, z); m = MB(); P = 'paint'; WH = (.88, .88, .85)
+    bx = lambda x0, x1, w, z0, z1, col, mat=P: m.box(((x0 + x1) / 2 * L, 0), (1, 0), z0, z1, (x1 - x0) * L, w * B, mat, col)
+    def rail(x0, x1, w, z0):
+        for sg in (1, -1):
+            for h in (.55, 1.05): m.tube([(x0 * L, sg * w * B / 2, z0 + h), (x1 * L, sg * w * B / 2, z0 + h)], .02, P, WH, 4)
+            for x in np.arange(x0 * L, x1 * L, 1.6): m.tube([(x, sg * w * B / 2, z0), (x, sg * w * B / 2, z0 + 1.05)], .02, P, WH, 4)
+    def ports(x0, x1, w, zc, r=.2, step=1.9):
+        for sg in (1, -1):
+            for x in np.arange(x0 * L, x1 * L, step): m.box((x, sg * w * B / 2), (1, 0), zc - r, zc + r, r * 2.6, .06, 'glass')
+    if kind == 'balmoral':
+        hull(m, L, B, -.5, 2.5, P, (.03, .03, .035), .30, .80, 26, .86); bx(-.44, .24, .84, 2.4, 4.7, WH); ports(-.42, .23, .845, 3.7, .38); bx(-.46, .27, .96, 4.7, 4.82, (.55, .42, .28)); rail(-.46, .27, .94, 4.82); bx(-.20, .18, .56, 4.8, 7.0, WH); ports(-.19, .17, .565, 6.05, .38); bx(.08, .165, .62, 7.0, 9.1, (.45, .24, .11)); bx(.083, .168, .625, 7.9, 8.7, WH, 'glass'); bx(.07, .18, .72, 9.1, 9.22, WH)
+        m.lathe((-.06 * L, 0), [(1.25, 6.9), (1.2, 11.2), (1.3, 11.25), (1.3, 11.4)], P, (.82, .58, .22), 22); m.lathe((-.06 * L, 0), [(1.23, 10.3), (1.23, 11.2)], P, (.03, .03, .03), 22)
+        for x in (.27, -.32): m.tube([(x * L, 0, 2.5), ((x - .01) * L, 0, 17.)], [.17, .07], P, (.80, .62, .32), 8)
+        for sg in (1, -1): m.lathe((-.14 * L, sg * .36 * B), [(.1, 5.3), (.75, 5.7), (.8, 6.2), (.1, 6.25)], P, (.9, .45, .08), 10)
+    elif kind == 'thekla':
+        hull(m, L, B, -.5, 3.1, P, (.05, .055, .065), .24, .82, 26, .90); bx(-.40, .30, .72, 3.0, 4.5, (.10, .11, .12)); bx(-.42, .32, .78, 4.5, 4.62, (.32, .33, .33)); rail(-.42, .32, .76, 4.62); bx(-.44, -.20, .82, 4.5, 7.0, WH); ports(-.43, -.21, .825, 5.9, .35); bx(-.38, -.25, .62, 7.0, 9.2, WH); bx(-.377, -.247, .625, 8.0, 8.8, WH, 'glass'); m.lathe((-.42 * L, 0), [(1., 6.9), (.95, 10.), (1.05, 10.1)], P, (.60, .10, .06), 18)
+        for x, h in ((.34, 13.), (.02, 13.5)): m.tube([(x * L, 0, 3.), (x * L, 0, h)], [.17, .09], P, WH, 8)
+    elif kind == 'lightship':
+        hull(m, L, B, -.4, 2.7, P, (.52, .035, .025), .30, .80, 24, .86); bx(-.36, -.06, .62, 2.6, 4.7, WH); ports(-.35, -.07, .625, 3.7, .3); bx(.16, .27, .5, 2.6, 4.6, WH); rail(-.45, .40, .86, 2.6); m.lathe((.03 * L, 0), [(.95, 2.6), (.75, 9.6), (1.35, 9.7), (1.35, 9.85)], P, (.52, .035, .025), 16); m.lathe((.03 * L, 0), [(.85, 9.85), (.85, 11.7)], 'glass', seg=16); m.lathe((.03 * L, 0), [(1.05, 11.7), (.6, 12.4), (.12, 12.7), (.12, 13.2), (0, 13.3)], P, (.52, .035, .025), 16)
+    else:
+        col = {'glassboat': (.05, .10, .09), 'barge': (.05, .08, .16), 'redbarge': (.30, .05, .04), 'house': (.07, .16, .12)}[kind]; hull(m, L, B, -.3, 1.05, P, col, .16, .9, 22, .93); x0, x1 = (-.42, .34)
+        if kind == 'glassboat': bx(x0, x1, .86, 1., 3.5, (1, 1, 1), 'glass'); [m.box((x, 0), (1, 0), 1., 3.5, .09, B * .87, P, (.14, .15, .15)) for x in np.linspace(x0 * L, x1 * L, 15)]
+        else: bx(x0, x1, .80, 1., 3., {'barge': (.80, .78, .70), 'redbarge': (.10, .10, .11), 'house': (.55, .50, .38)}[kind]); ports(x0 + .03, x1 - .02, .805, 2.15, .40, 2.3)
+        t_ = 3.5 if kind == 'glassboat' else 3.; bx(x0 - .015, x1 + .015, .92, t_, t_ + .12, (.30, .31, .32)); bx(x1 + .03, x1 + .05, .3, 1., 1.8, (.5, .4, .3))
+    v = np.array(m.v); s.m = m; s.m.v = [(*(s.ax * p[0] + s.ay * p[1]), p[2] + z) for p in v]; return s.out()
+
+
+def afloat(D, W):
+    """buildings in the survey that are really boats: mostly over water, long and narrow"""
+    r = []
+    for b in D['building']:
+        g = b['geom']
+        if g.geom_type not in ('Polygon', 'MultiPolygon') or b['class'] in ('service', 'toilets', 'roof', 'pier') or b['name'] in ('John King', 'Pyronaut', 'Mayflower', 'Matthew', 'SS Great Britain') or not g.intersects(W) or g.intersection(W).area < .5 * g.area: continue
+        q = np.asarray(g.minimum_rotated_rectangle.exterior.coords); a, b_ = q[1] - q[0], q[2] - q[1]; a, b_ = (a, b_) if np.hypot(*a) > np.hypot(*b_) else (b_, a)
+        if np.hypot(*a) > 2.6 * np.hypot(*b_) and np.hypot(*b_) > 2: r.append((b, np.asarray(g.centroid.coords[0]), float(np.degrees(np.arctan2(a[1], a[0]))), float(np.hypot(*a)), float(np.hypot(*b_))))
+    return r
+
+
 def main(d):
     t = np.load(d + '/terrain.npz'); zf = Field(t['xs'], t['ys'], t['land'].astype(float)); g = pickle.load(open(d + '/ground.pkl', 'rb')); b = g['pero'][0] if g['pero'] else None
     out = [f(zf) for f in (wills, cathedral, redcliffe, cabot, ssgb, matthew, planetarium, stpeter, cenotaph, cityhall)] + [pero(zf, b)] + statues(zf) + spires(zf); a = np.radians(28.4); u, n = np.array((np.cos(a), np.sin(a))), np.array((-np.sin(a), np.cos(a)))
@@ -279,6 +320,9 @@ def main(d):
     B = {r['name']: r['geom'] for r in pickle.load(open(d + '/local.pkl', 'rb'))['D']['building'] if r['name'] in ('John King', 'Pyronaut', 'Mayflower')}   # M Shed working fleet
     for n, hc, fc in (('John King', (.02, .05, .03), (.55, .33, .10)), ('Pyronaut', (.45, .02, .02), (.6, .6, .58)), ('Mayflower', (.03, .03, .035), (.60, .42, .16))):
         r = np.asarray(B[n].minimum_rotated_rectangle.exterior.coords); a, b_ = r[1] - r[0], r[2] - r[1]; a, b_ = (a, b_) if np.hypot(*a) > np.hypot(*b_) else (b_, a); c = np.asarray(B[n].centroid.coords[0]); out.append(tug(zf, 'Museum boat ' + n, c, np.degrees(np.arctan2(a[1], a[0])), np.hypot(*a), np.hypot(*b_), hc, fc))
+    P_ = pickle.load(open(d + '/local.pkl', 'rb'))
+    for i, (r, c, an, L, W) in enumerate(q for q in afloat(P_['D'], P_['water']) if abs(q[1][0]) < HX and abs(q[1][1]) < HY):
+        n = r['name'] or ''; k = {'Balmoral': 'balmoral', 'Thekla': 'thekla', 'John Sebastian Lightship': 'lightship', "6 O'clock Gin at The Glassboat": 'glassboat', 'The Apple': 'barge', 'Under the Stars': 'redbarge', "Three Brothers Burgers": 'redbarge'}.get(n) or ('house', 'barge')[i % 2]; out.append(vessel(n or f'Houseboat {i}', c, an, L, W, k))
     pickle.dump(out, open(d + '/landmarks.pkl', 'wb'), 4); print({o['name']: (len(o['mesh']['sizes']), len(o['win'])) for o in out})
 
 

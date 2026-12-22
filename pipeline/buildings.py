@@ -9,6 +9,8 @@ from geom import *
 # nominal window/door unit sizes (metres) -- the units themselves are modelled in units.py
 WIN = dict(sash66=(1.05, 1.85), sash22=(1.0, 1.75), case=(1.35, 1.25), tall=(1.1, 2.1), panel=(1.5, 3.0), arch=(1.2, 2.2), lancet=(1.4, 4.0), shop=(3.0, 3.0),
            door=(1.1, 2.7), gdoor=(2.0, 2.6), dormer=(1.3, 1.5), bay=(2.3, 2.4), balcony=(3.0, 1.1), roller=(3.6, 3.4), ribbon=(2.4, 1.5), louvre=(2.4, 1.2), pot=(.3, .7), ac=(1.6, 1.2), awning=(3.0, 1.0), solar=(1.7, 1.0))
+import ornament
+WIN.update(ornament.SIZE)
 WT = {k: i for i, k in enumerate(WIN)}
 
 PASTEL = [(.93, .86, .70), (.86, .66, .52), (.62, .74, .80), (.92, .80, .55), (.80, .55, .50), (.70, .80, .68), (.95, .93, .88), (.88, .74, .78), (.55, .65, .75), (.95, .95, .93), (.90, .70, .40), (.72, .45, .42), (.60, .72, .62)]
@@ -40,20 +42,23 @@ STYLES = dict(
 
 # hand-assigned styles / corrections for well known buildings (name -> overrides)
 KNOWN = {
-    'Bristol City Hall': S(style='civic', wall='brick', tint=(1.05, 1.0, .95), floors=5, h=15.5, roof='mansard'), 'Wills Memorial Building': S(style='civic', wall='ashlar', win='lancet', floors=2, h=15, ww=1.6, wh=4.6, sill=1.2, bay=3.4),
+    'Bristol City Hall': S(style='civic', wall='brick', tint=(1.05, 1.0, .95), floors=5, h=15.5, roof='mansard', rmat='seam', rtint=(.62, .64, .66)), 'Wills Memorial Building': S(style='civic', wall='ashlar', win='lancet', floors=2, h=15, ww=1.6, wh=4.6, sill=1.2, bay=3.4),
     'Bristol Royal Infirmary': S(style='office60'), "BRI Queen's Building": S(style='office60', floors=8), 'BRI King Edward Building': S(style='georgian_brick', floors=5),
     'The Galleries': S(style='retail50', wall='brick', floors=3), 'Horizon': S(style='office_modern', floors=5), 'Marks & Spencer': S(style='retail50'), 'Primark': S(style='retail50', floors=4),
     'Debenhams': S(style='retail50', floors=5), 'Corn Exchange': S(style='civic', floors=3), 'Bristol Crown Court': S(style='civic', wall='ashlar'), 'Central Library': S(style='civic', floors=4),
     'Bristol Hippodrome': S(style='victorian_commercial', floors=4, wall='brick'), 'Bristol Old Vic': S(style='civic', floors=3), 'Bristol Beacon': S(style='victorian_commercial', wall='brick_buff', floors=4),
     'Majestic Hotel': S(style='office60'), 'Bristol Tower': S(style='office60', wall='cladding', tint=(.82, .84, .86), floors=16, fh=3.0), 'Beacon Tower': S(style='office60', floors=14),
-    'Castlemead': S(style='office60', floors=18, wall='brick_buff', fh=3.5), 'Bristol Marriott Royal Hotel': S(style='georgian_stone', floors=5), 'M Shed': S(style='shed', floors=2, wall='concrete', h=11.5, win='ribbon', known_flat=1),
+    'Castlemead': S(style='office60', floors=18, wall='brick_buff', fh=3.5), 'Bristol Marriott Royal Hotel': S(style='georgian_stone', floors=5), 'M Shed': S(style='shed', floors=2, wall='cladding', tint=(.60, .63, .66), h=11.5, win='panel', bay=3.4, fh=5.2, gfh=6., sill=.5, ww=2.7, wh=3.9, known_flat=1),
     'We The Curious': S(style='shed', wall='rubble', h=11.0, win='panel', known_flat=1), 'Arnolfini': S(style='warehouse', wall='rubble', floors=5, h=19.0), 'The Granary': S(style='warehouse', floors=9, wall='brick', h=30),
     'Central Telephone Exchange': S(style='office60', floors=5), 'Bush House': S(style='warehouse', wall='rubble'), 'Bristol Cathedral Choir School': S(style='victorian_villa', floors=3),
     'Bristol Aquarium': S(style='shed', wall='cladding', h=11, win='panel', known_flat=1), 'Bristol Bus & Coach Station': S(style='office_glass', floors=2),
-    'Transit Shed W': S(style='shed', h=9.5, win='gdoor', wall='brick_buff'), "Canon's House": S(style='civic', floors=4, wall='ashlar', win='panel'), 'Lloyds Banking Group': S(style='civic', floors=4, wall='ashlar'),
+    'L Shed': S(style='shed', floors=2, h=9.8, wall='brick', win='case', tint=(.95, .92, .9)), 'Transit Shed W': S(style='shed', h=9.5, win='gdoor', wall='brick_buff'), "Canon's House": S(style='civic', floors=4, wall='ashlar', win='panel'), 'Lloyds Banking Group': S(style='civic', floors=4, wall='ashlar'),
     'Llandoger Trow': S(style='tudor'), 'Christ Church': S(style='church', wall='ashlar'), 'St Nicholas': S(style='church', wall='ashlar', h=15), 'Watershed': S(style='shed', h=9.5, wall='brick_buff', win='gdoor'),
     'One Glass Wharf': S(style='office_glass'), 'Two Glass Wharf': S(style='office_glass'), 'Bristol City Museum & Art Gallery': S(style='civic', floors=3), 'Cabot Circus Car Park': S(style='carpark'), 'The Exchange': S(style='civic')}
 SKIP = {'John King', 'Pyronaut', 'Mayflower', 'Cabot Tower', 'Bristol Cathedral', 'St Mary Redcliffe', 'SS Great Britain', 'Matthew', 'Planetarium @Bristol', "St Peter's Church", 'The Cenotaph'}
+
+# published heights (m) for towers whose survey record has only a floor count or a wrong figure: (x, y, floors, height, name or None)
+TOWERS = [(833, 387, 18, 80., 'Castlemead'), (40, -113, 17, 61., None), (35, -120, 16, 57., None), (-14, 121, 15, 63., None), (155, 390, 17, 63., None), (245, 366, 16, 49., None)]
 
 G = {}
 
@@ -63,7 +68,8 @@ def init(d):
     if os.path.exists(d + '/dsm.npz'):
         q = np.load(d + '/dsm.npz'); G['dsm'] = q
     B = [r for r in D['building'] if polys(r['geom']) and not r['is_underground'] and r['geom'].within(box(-HX, -HY, HX, HY)) and (r.get('level') or 0) >= 0]
-    B = [r for r in B if not (r['class'] == 'roof' and r['geom'].area > 5000)]
+    from landmarks import afloat
+    boats = {q[0]['id'] for q in afloat(D, P['water'])}; B = [r for r in B if r['id'] not in boats and not (r['class'] == 'roof' and r['geom'].area > 5000)]
     by = {r['id']: r for r in B}; parts = collections.defaultdict(list)
     for p in D['building_part']:
         if p['building_id'] in by and polys(p['geom']) and p['name'] != 'Wills Memorial Tower': parts[p['building_id']].append(p)
@@ -78,6 +84,11 @@ def init(d):
                 rest = r['geom'].difference(shapely.union_all([p['geom'] for p in ps]).buffer(.05)).buffer(-.3).buffer(.3)
                 if rest.area > 12: q = dict(r); q['geom'] = rest; q['height'] = min(r['height'] or 99, 12.) if cov > .3 else r['height']; out.append(q)
         else: out.append(r)
+    for r in out:   # modelled heights far too low for the surveyed floor count lose to the floor count
+        if (r['num_floors'] or 0) >= 4 and r['height'] and r['height'] < r['num_floors'] * 2.6: r['height'] = None
+    for x, y, fl, h, nm in TOWERS:
+        near = min((r for r in out if (r['num_floors'] or 0) > 9), key=lambda r: r['geom'].centroid.distance(Point(x, y))); assert near['geom'].centroid.distance(Point(x, y)) < 6, (x, y)
+        near['height'] = h; near['num_floors'] = fl; near['name'] = nm or near['name']; near['tower'] = True
     L = []
     for r in out:
         for g in polys(r['geom']):
@@ -118,6 +129,7 @@ def classify(r, rng):
     if n in KNOWN and A > 60 and KNOWN[n]['style'] in STYLES: return KNOWN[n]['style'], dict(KNOWN[n])
     pick = lambda *a: a[int(rng.random() * len(a)) % len(a)]
     tall = (fl or 0) >= 7 or (H or 0) > 24
+    if c in ('kiosk', 'hut'): return 'container', dict(floors=1, h=3.0, tint=(.16, .24, .22))
     if c in ('garage', 'garages', 'shed', 'outbuilding', 'service', 'carport') or A < 22: return 'garage', {}
     if c in ('church', 'chapel', 'cathedral', 'mosque', 'religious') or st == 'religious': return 'church', dict(wall=pick('rubble', 'rubble', 'ashlar'))
     if c == 'parking': return 'carpark', {}
@@ -172,11 +184,17 @@ def lidar(g, z0):
     return dict(top=float(np.percentile(z, 96)), med=float(np.median(z)), eave=float(np.median(near)) if len(near) > 4 else float(np.median(z)), ridge=float(np.percentile(far, 80)))
 
 
+def approx(r):
+    """tagged height if known, for deciding which walls rise above a neighbour"""
+    return r.get('lh') or r['height'] or (r['num_floors'] * 3.2 if r['num_floors'] else None)
+
+
 def build(i):
     r = G['B'][i]; g = r['geom']; rng = np.random.default_rng(zlib.crc32(r['id'].encode()) + i % 7); zf = G['zf']
     if r['name'] in SKIP and g.area > 5: return None
     style, ov = classify(r, rng); s = dict(STYLES[style]); s.update(ov); A = g.area; cx, cy = g.centroid.coords[0]; zn = zone(cx, cy)
-    if r['name'] in KNOWN: pass
+    if r['name'] in KNOWN: s['rear'] = s['wall']
+    if r.get('tower') or (r['is_part'] and r['num_floors']): s.pop('floors', None); s.pop('h', None)
     elif r.get('facade_material') in ('brick', 'concrete'): s['wall'] = r['facade_material']
     if r['name'] not in KNOWN and r.get('facade_material') == 'stone' and s['wall'] not in ('ashlar', 'rubble'): s['wall'] = 'ashlar'
     ring = merge(list(np.asarray(g.exterior.coords)[:-1])); rings = [ring] + [merge(list(np.asarray(q.coords)[:-1])) for q in g.interiors if Polygon(q).area > 4]
@@ -189,10 +207,11 @@ def build(i):
         for k in range(len(R)):
             a, b = R[k], R[(k + 1) % len(R)]; L = np.hypot(*(b - a))
             if L < .08: continue
-            d = (b - a) / L; n = np.array((d[1], -d[0])); mid = (a + b) / 2; party = 0
+            d = (b - a) / L; n = np.array((d[1], -d[0])); mid = (a + b) / 2; party = 0; nh = []
             for t in (.2, .5, .8):
-                q = Point(*(a + d * L * t + n * .6)); party += any(j != i and G['B'][j]['geom'].contains(q) for j in G['tree'].query(q))
-            e = dict(a=a, b=b, L=L, d=d, n=n, party=party >= 2, road=99., ring=R is rings[0])
+                q = Point(*(a + d * L * t + n * .6)); hit = [j for j in G['tree'].query(q) if j != i and G['B'][j]['geom'].contains(q)]; party += bool(hit); nh += [approx(G['B'][j]) for j in hit]
+            low = max(nh) if nh and None not in nh else None; mine = approx(r); over = low if party >= 2 and low and mine and mine - low > 5 else 0
+            e = dict(a=a, b=b, L=L, d=d, n=n, over=over, party=party >= 2 and not over, road=99., ring=R is rings[0])
             if not e['party'] and L > 2.2 and e['ring']:
                 pt = Point(*mid); j = G['rtree'].query_nearest(pt, max_distance=26)
                 if len(j):
@@ -279,8 +298,20 @@ def build(i):
         if s['roof'] == 'hip': ta = p @ ax; m = min(half - abs(t), ta - ta0, ta1 - ta); return zt + max(0, m) * slope
         return zt + max(0, half - abs(t)) * slope
     if pitched: ta_ = allp @ ax; ta0, ta1 = ta_.min(), ta_.max()
+    # ---- which architectural dressings this building gets
+    q2 = np.random.default_rng(zlib.crc32(r['id'].encode()) ^ 0x5bd1); hist = style.startswith(('georgian', 'victorian')) or style in ('civic', 'tudor'); sfx = '' if s['trim'] == 'ashlar' else 'P'; orn = ttint if s['trim'] != 'brick_buff' else (.60, .46, .29)
+    rust = hist and s['wall'] in ('ashlar', 'render', 'brick') and s['para'] == 'cornice' and q2.random() < .5; rustm = 'stucco' if s['wall'] == 'render' else 'rustic'; rustt = tint if s['wall'] != 'brick' else W1
+    pil = style in ('civic', 'victorian_commercial') and nfl >= 3 and q2.random() < .6; nobs = q2.choice(['hood', 'pediment', 'key', 'mix', 'plain'], p=[.32, .16, .22, .15, .15]) if hist else 'plain'; area_ = style.startswith('georgian') and q2.random() < .6; balcn = style.startswith('georgian') and nfl > 2 and q2.random() < .28; quo = hist and s['wall'] != 'render' and s['trim'] != 'render' and q2.random() < .7
+    pipec = [(.03, .03, .035), (.03, .03, .035), (.16, .17, .17), (.55, .54, .50), (.06, .12, .10)][int(q2.integers(0, 5))]; accent = [(.55, .20, .10), (.10, .22, .30), (.62, .50, .20), (.20, .30, .24), (.35, .36, .38), (.12, .13, .14)][int(q2.integers(0, 6))]
+    def strip(e, kind, u0, u1, z, h=None, tn=None, out=0.):
+        if u1 - u0 < .3: return
+        n = max(1, int(round((u1 - u0) / WIN[kind][0]))); w = (u1 - u0) / n
+        for k in range(n): unit(e, kind, u0 + w * (k + .5), z, w, h or WIN[kind][1], out, tn)
+    def convex(e, f, at_a):   # a visible outside corner between two street-facing walls
+        return np.hypot(*((f['b'] - e['a']) if at_a else (f['a'] - e['b']))) < .4 and (f['d'][0] * e['d'][1] - f['d'][1] * e['d'][0]) * (1 if at_a else -1) > .5 and not f['party']
     uo = 0.
-    for e in E:
+    for ei, e in enumerate(E):
+        cva, cvb = convex(e, E[ei - 1], True), convex(e, E[(ei + 1) % len(E)], False)
         L = e['L']; street = e['road'] < 26; isf = e.get('front', False); fz = zf([e['a'], (e['a'] + e['b']) / 2, e['b']]); base = min(fz.min(), gf) - .5 if not minz else gf + minz
         wall = s['wall'] if (street or not e['party'] and s['rear'] == s['wall']) else s['rear']; tn = tint if wall == s['wall'] else tuple(np.clip(np.array(tint) * (.95 if s['wall'] != 'render' else 1), .55, 1.1))
         if s['rear'] == 'render' and wall == 'render': tn = tint
@@ -296,10 +327,10 @@ def build(i):
             if ww < .4: cols = []
         ops = collections.defaultdict(list)  # floor -> [(u0,u1,v0,v1,kind)]
         lo_f = -int(max(0, (gf - fz.min() - 1.2) // 2.9)) if cols else 0
-        shopf = shop and street and L > 2.8 and e['road'] < 24 and fz.max() - fz.min() < 2.4
+        shopf = shop and street and not e['over'] and L > 2.8 and e['road'] < 24 and fz.max() - fz.min() < 2.4
         for f in range(lo_f, nfl):
             z0 = gf + (0 if f <= 0 else gfh + (f - 1) * fh) + (f * 2.9 if f < 0 else 0); hh = gfh if f == 0 else (2.9 if f < 0 else fh)
-            if z0 < base + .3 and minz: continue
+            if z0 < base + .3 and minz or z0 < gf + e['over'] - .3 and e['over']: continue
             if f == 0 and shopf:
                 n_ = max(1, int(round((L - .5) / 3.4))); bw_ = (L - .5) / n_; di = int(rng.integers(0, n_))
                 for k in range(n_):
@@ -323,6 +354,8 @@ def build(i):
             O = sorted(ops[f])
             if not O: continue
             v0, v1 = min(q[2] for q in O), max(q[3] for q in O); v0 = max(v0, zc)
+            wall_, tn_ = wall, tn
+            if rust and street and f == 0 and not shopf: wall, tn = rustm, rustt
             quad(e, 0, L, zc, v0, wall, tn, uo=uo); u = 0.
             for (a, b, c, d_, kind) in O:
                 quad(e, u, a, v0, v1, wall, tn, uo=uo); quad(e, a, b, v0, c, wall, tn, uo=uo); quad(e, a, b, d_, v1, wall, tn, uo=uo); u = b
@@ -333,11 +366,27 @@ def build(i):
                 unit(e, kind, (a + b) / 2, c, b - a, d_ - c, -rd, shopc if kind == 'shop' else (SHOPC[int(rng.integers(0, 8))] if kind == 'door' else None))
                 if s['surround'] and kind in ('sash66', 'sash22', 'arch', 'tall', 'lancet') and (street or zn == 'cliftonwood'):
                     q = .15; o1 = .05
-                    slab(e, a - q, a, c, d_, 0, o1, s['trim'], ttint); slab(e, b, b + q, c, d_, 0, o1, s['trim'], ttint); slab(e, a - q, b + q, d_, d_ + .2, 0, o1 + .01, s['trim'], ttint); slab(e, a - q, b + q, c - .1, c, 0, .12, s['trim'], ttint)
-                    if style in ('georgian_stone', 'georgian_brick', 'civic') and f == 1: slab(e, a - q - .08, b + q + .08, d_ + .28, d_ + .40, 0, .22, s['trim'], ttint)
+                    slab(e, a - q, a, c, d_, 0, o1, s['trim'], ttint); slab(e, b, b + q, c, d_, 0, o1, s['trim'], ttint); slab(e, a - q, b + q, d_, d_ + .2, 0, o1 + .01, s['trim'], ttint); slab(e, a - q, b + q, c - .1, c, 0, .12, s['trim'], ttint) if f != 1 else unit(e, 'sillb' + sfx, (a + b) / 2, c - .24, b - a + .42, .24, 0., orn)
+                    top = d_ + .2; um = (a + b) / 2; wd = b - a + .44
+                    if f == 1 and nfl > 1 and kind != 'arch' and nobs != 'plain' and gf + gfh + fh * 2 - top > (.75 if nobs in ('pediment', 'mix') else .45):
+                        kd = {'hood': 'hood', 'pediment': 'pediment', 'key': 'keystone', 'mix': 'pediment' if round(a / max(bw, .1)) % 2 else 'segped'}[nobs]
+                        if kd == 'keystone': unit(e, 'keystone' + sfx, um, d_ - .02, .26, .34, .05, orn)
+                        else: unit(e, kd + sfx, um, top - .18, wd, WIN[kd][1], .03, orn)
+                    elif nobs in ('key', 'pediment') and kind != 'arch' and f != nfl - 1: unit(e, 'keystone' + sfx, um, d_ - .02, .22, .30, .05, orn)
+                    if balcn and f == 1 and kind != 'arch': unit(e, 'balconette', um, c - .06, wd + .1, 1.0, .02)
+                elif kind == 'door' and hist and b - a > .7:
+                    dc = d_ - c; (unit(e, 'doorcase' + sfx, (a + b) / 2, c, (b - a) / 1.1 * 1.9, 3.35 * dc / 2.75, 0., orn) if street and d_ + .75 < gf + gfh + .5 and L > 3 else slab(e, a - .15, b + .15, d_, d_ + .18, 0, .10, s['trim'], ttint))
                 elif kind in ('case', 'sash22', 'sash66') : slab(e, a - .06, b + .06, c - .07, c, 0, .07, 'concrete', W1)
+                if kind == 'door' and hist: unit(e, 'steps', (a + b) / 2, c - .36, b - a + .4, .36, 0.); q2.random() < .5 and unit(e, 'bracketlamp', b + .35, c + 1.9, .4, .5, 0.)
+                if kind == 'arch' and street and style in ('warehouse', 'victorian_commercial', 'church'): unit(e, 'arch' + sfx, (a + b) / 2, c + 1.6 * (d_ - c) / 2.2, b - a, .85 * (d_ - c) / 2.2, .0, orn)
+                if style == 'flats_modern' and kind == 'tall' and f > 0:
+                    if (int(a * 7) % 2 or L <= 6) and b - a > 1.: unit(e, 'juliet', (a + b) / 2, c, b - a + .16, 1.1, 0., fc)
+                    if street and bw - (b - a) > .8 and q2.random() < .9: unit(e, 'spandrel', b + .28, c, .42, d_ - c, 0., accent)
+                if style in ('office60', 'flats60') and street and kind in ('ribbon', 'case') and f > 0 and c - .95 > gf + gfh - .2: unit(e, 'spandrel', (a + b) / 2, c - .82, b - a, .74, 0., accent if style == 'office60' else (.55, .55, .52))
                 if s.get('balc') and f > 0 and kind == 'tall' and b - a > 1.2 and (int(a * 7) + f * 0) % 2 == 0 and L > 6: unit(e, 'balcony', (a + b) / 2, c - .02, min(bw * .96, 3.4), 1.1, 0.)
             quad(e, u, L, v0, v1, wall, tn, uo=uo); zc = v1
+            if wall != wall_ and gf + gfh + .12 > zc: quad(e, 0, L, zc, gf + gfh + .12, wall, tn, uo=uo); zc = gf + gfh + .12
+            wall, tn = wall_, tn_
         # wall head, following the gable
         if zc < ztl:
             if pitched:
@@ -356,14 +405,59 @@ def build(i):
                 if rng.random() < .16 and L < 9: unit(e, 'awning', L / 2, zs - .05, L * .86, 1., .02, [(.5, .05, .05), (.05, .2, .12), (.06, .1, .25), (.7, .65, .5)][int(rng.integers(0, 4))])
             elif s.get('bayw') and isf and len(cols) and bw > 2.0:
                 for f in range(min(nfl, 2)): unit(e, 'bay', cols[-1], gf + (gfh if f else 0) + (.1 if not f else -.1), 2.3, 2.6, 0., None)
-            if s['course'] and street:
+            if hist and street and s['trim'] != 'render':
+                for f in range(1, nfl):
+                    if f == 1 or q2.random() < .5: strip(e, 'string' + sfx, -.05 * cva, L + .05 * cvb, gf + gfh + (f - 1) * fh + .10, .24, orn, .0)
+            elif s['course'] and street:
                 for f in range(1, nfl): z_ = gf + gfh + (f - 1) * fh; slab(e, 0, L, z_ + .12, z_ + .30, 0, .07 if s['trim'] != 'concrete' else .12, s['trim'], ttint)
-            if s['para'] == 'cornice' and street: slab(e, -.25, L + .25, zt - 1.05, zt - .85, 0, .30, s['trim'], ttint); slab(e, -.12, L + .12, zt - 1.25, zt - 1.05, 0, .15, s['trim'], ttint)
+            if s['para'] == 'cornice' and street:
+                strip(e, 'cornice' + sfx, -.40 * cva, L + .40 * cvb, zt - 1.30, .55, orn); style in ('civic', 'victorian_commercial') and strip(e, 'dentil' + sfx, 0, L, zt - 1.58, .30, orn)
+                if style == 'civic' and L > 5 and q2.random() < .5: strip(e, 'baluster' + sfx, 0, L, zt - .02, .85, orn, -.02)
+                elif style == 'victorian_commercial' and L > 4: [unit(e, 'urn' + sfx, u_, zt, .5, 1., -.05, orn) for u_ in (.4, L - .4)]
+            elif s['para'] == 'cornice': slab(e, 0, L, zt - .12, zt, 0, .08, s['trim'], ttint)
+            z1_ = zt - (1.35 if s['para'] == 'cornice' else .3)
+            if quo and street and not e['over']:     # dressed corner stones
+                for on, u_, sg in ((cva, 0., 1), (cvb, L, -1)):
+                    if on and L > 1.5: [unit(e, 'quoin' + sfx, u_, z_, .6 * sg, .70, 0., orn) for z_ in np.arange((gf + gfh + .4) if rust or shopf else gf + .5, z1_ - .6, .70)]
+            if pil and street and len(cols) > 1 and L > 6 and not e['over']:      # giant order between the bays
+                zb = gf + gfh + .36; zt_ = zt - 1.6
+                for k in range(len(cols) + 1):
+                    u_ = np.clip(cols[0] - bw / 2 + bw * k, .32, L - .32); unit(e, 'pilbase' + sfx, u_, zb, .46, .55, 0., orn); unit(e, 'pilaster' + sfx, u_, zb + .55, .46, zt_ - .6 - zb - .55, 0., orn); unit(e, 'pilcap' + sfx, u_, zt_ - .6, .46, .60, 0., orn)
+            if area_ and street and not shopf and e['road'] > 6.5 and L > 3.5 and not s.get('bayw') and fz.max() - fz.min() < .8:     # area railings with a gap at the door
+                dr = [((q[0] + q[1]) / 2 - .95, (q[0] + q[1]) / 2 + .95) for q in ops.get(0, []) if q[4] == 'door']; u_ = .1
+                for a_, b_ in dr + [(L - .1, L)]:
+                    if a_ - u_ > .8: strip(e, 'arearail', u_, a_, float(fz.mean()) + .22, 1.15, None, 1.05)
+                    u_ = b_
+            if style == 'warehouse' and len(cols) > 1 and not e['over']:      # brick piers, corbel table, iron tie plates
+                for k in range(len(cols) + 1): slab(e, max(0, cols[0] - bw / 2 + bw * k - .22), min(L, cols[0] - bw / 2 + bw * k + .22), base, zt - .75, 0, .11, s['wall'], tint)
+                slab(e, 0, L, zt - .75, zt - .45, 0, .13, s['wall'], tint); strip(e, 'dentilP', 0, L, zt - 1.05, .30, orn)
+                if street: [unit(e, 'tieplate', cols[0] - bw / 2 + bw * k, gf + gfh + (f_ - 1) * fh + .15, .42, .42, .11) for f_ in range(1, nfl) for k in range(1, len(cols)) if q2.random() < .5]; isf and nfl > 2 and unit(e, 'hoist', L / 2, zt - 1.1, 1.4, .9, .1)
+            if style in ('office_modern', 'office_glass') and len(cols) > 1 and nfl > 1 and not e['over']:      # full-height fins and floor bands
+                zf0 = gf + gfh; fn = q2.random() < .5
+                for k in range(len(cols) + 1): (fn or k % 3 == 0) and street and unit(e, 'fin', np.clip(cols[0] - bw / 2 + bw * k, .05, L - .05), zf0, .09, zt - .5 - zf0, .0, fc)
+                for f_ in range(1, nfl): slab(e, 0, L, gf + gfh + (f_ - 1) * fh - .16, gf + gfh + (f_ - 1) * fh + .10, 0, .05, 'cladding', (.42, .43, .45) if sum(fc) > .6 else (.16, .165, .175))
+            if style in ('office60', 'flats60', 'retail50') and len(cols) > 1 and street and not e['over']:     # expressed frame
+                z0_ = gf + gfh
+                for k in range(len(cols) + 1):
+                    if style != 'flats60' or k % 2 == 0: slab(e, max(0, cols[0] - bw / 2 + bw * k - .15), min(L, cols[0] - bw / 2 + bw * k + .15), z0_, zt - .25, 0, .14, s['trim'], ttint)
+                slab(e, 0, L, zt - .30, zt + .02, 0, .20, s['trim'], ttint)
+            if style == 'retail50' and shopf and ops.get(0) and L > 5 and q2.random() < .55: strip(e, 'canopy', .1, L - .1, gf + gfh - .42, .40, (.12, .125, .13))
+            if style == 'church' and L > 6 and not e['over']:
+                for k in range(len(cols) + 1): unit(e, 'buttress', np.clip((cols[0] if cols else 0) - bw / 2 + bw * k if cols else 0, .35, L - .35), base + .3, .6, max(2., (zt - base) * .86), 0.)
+                slab(e, 0, L, base, gf + .7, 0, .10, 'ashlar', (.85, .85, .83)); slab(e, 0, L, zt - .30, zt - .05, 0, .14, 'ashlar', ttint)
+            if L > 3.2 and s['fh'] < 4.2 and not e['over'] and style not in ('office_glass', 'office_modern', 'church', 'garage', 'carpark'):     # rainwater pipe, vents, alarm box, sign
+                u_ = .17 if not cva else L - .17; zb = float(max(base + .5, fz[0 if u_ < 1 else 2])) + .05; zp = z1_ - .12
+                if zp - zb > 2 and (ei + int(A)) % 2 == 0 or not street and L > 5:
+                    if not (pil and street): unit(e, 'downpipe', u_, zb, .11, zp - zb, .02, pipec); unit(e, 'hopper', u_, zp - .05, .32, .42, .02, pipec); [unit(e, 'pipeclip', u_, z_, .18, .08, .0, pipec) for z_ in np.arange(zb + .5, zp - .3, 1.8)]
+                if street and L > 4 and q2.random() < .45: unit(e, 'alarm', L - .6 if u_ < 1 else .6, gf + gfh + .55, .3, .36, 0., [(.75, .74, .70), (.60, .08, .06), (.10, .20, .45), (.80, .65, .10)][int(q2.integers(0, 4))])
+                for _ in range(int(q2.integers(0, 3))): unit(e, 'vent', q2.uniform(.4, L - .4), gf + .3 + (0 if street else gfh * q2.integers(0, nfl)), .23, .23, .0, (.6, .58, .54)) if not shopf else None
+                if shopf and ops.get(0) and q2.random() < .55: unit(e, 'projsign', L - .35 if u_ < 1 else .35, gf + gfh - .30, .7, .8, .05, shopc)
             if s['para'] == 'eaves' and pitched and abs((e['a'] + e['b']) @ nx / 2 - (t0 + t1) / 2) > half * .7: slab(e, -.05, L + .05, zt - .16, zt - .02, 0, .16, 'metal_dark', W1)
-            if L > 4 and rng.random() < .7 and s['fh'] < 3.6 and not s.get('balc'): slab(e, .12, .22, max(base, fz[0]), zt - .3, .02, .12, 'metal_dark', W1)
+            L > 4 and rng.random()
             if style.startswith('georgian') and street or style == 'civic': slab(e, 0, L, base, gf + .45, 0, .05, 'rubble' if s['wall'] != 'render' else 'render', (.8, .8, .8))
         uo = (uo + L) % 97
     # ---- roof
+    unit_ = lambda p, z, kind, a, sx=1., sz=1., tn=W1: W.append((p[0], p[1], z, a, sx, sz, WT[kind], *tn))
     loc = lambda q: shapely.transform(q, lambda c: c - o); PL = loc(P)
     if pitched:
         rmat = 'pantile' if zn not in ('templequay',) and rng.random() < (.62 if style != 'church' else .25) else 'slate'
@@ -395,7 +489,7 @@ def build(i):
             for sg in ((-1, 1) if rng.random() < .3 or style == 'victorian_villa' else (1,)):
                 p = cen + ax * (lh - .55) * sg
                 if PL.buffer(.1).contains(Point(*p)):
-                    nw = 1.5 + .4 * int(rng.integers(0, 3)); mb.box(p, nx, zt + rh - 1.4, zt + rh + 1.15, nw, .62, 'brick' if s['wall'] != 'rubble' else 'rubble', tint if s['wall'] == 'brick' else W1); mb.box(p, nx, zt + rh + 1.15, zt + rh + 1.27, nw + .14, .76, 'concrete')
+                    nw = 1.5 + .4 * int(rng.integers(0, 3)); mb.box(p, nx, zt + rh - 1.4, zt + rh + 1.15, nw, .62, 'brick' if s['wall'] != 'rubble' else 'rubble', tint if s['wall'] == 'brick' else W1); mb.box(p, nx, zt + rh + 1.15, zt + rh + 1.27, nw + .14, .76, 'concrete'); q2.random() < .45 and unit_(p, zt + rh + .9, 'aerial', q2.uniform(0, 6.28)); q2.random() < .18 and unit_(p + front['n'] * .34, zt + rh + .2, 'dish', np.arctan2(front['d'][1], front['d'][0]))
                     for k in range(int(nw / .42)): q = p + nx * (-nw / 2 + .3 + k * .42); W.append((q[0], q[1], zt + rh + 1.27, 0., 1, 1, WT['pot'], .62, .27, .16))
             if rng.random() < .22 and slope > .4 and half > 3 and s['roof'] == 'gable':
                 p = cen + nx * half * .45 * (1 if front['n'] @ nx > 0 else -1); W.append((p[0], p[1], zt + half * .30 * slope, np.arctan2(front['d'][1], front['d'][0]), 1.1, 1.1, WT['dormer'], *fc))
@@ -429,7 +523,7 @@ def build(i):
                         for k_ in range(4): q = p + front['n'] * (-.8 + k_ * .53); W.append((q[0], q[1], zt + 2.22, 0., 1, 1, WT['pot'], .62, .27, .16))
             elif s['roof'] in ('hidden', 'mansard') and polys(core) and (A < 2500 or s['roof'] == 'mansard'):
                 k = 2.6 if s['roof'] == 'hidden' else 4.2; hh = 1.9 if s['roof'] == 'hidden' else 6.; top = PL.buffer(-1.0 - k, join_style=2)
-                for q in polys(core): mb.poly(q.difference(top.buffer(0)), lambda XY: zr + hh * np.clip(shapely.distance(shapely.points(XY), q.boundary) / k, 0, 1), 'slate')
+                for q in polys(core): mb.poly(q.difference(top.buffer(0)), lambda XY: zr + hh * np.clip(shapely.distance(shapely.points(XY), q.boundary) / k, 0, 1), s.get('rmat', 'slate'), s.get('rtint', W1))
                 mb.poly(top, zr + hh, 'seam', (.6, .6, .62))
             elif A > 180 and style not in ('garage', 'carpark', 'church'):
                 b = inner.bounds; ang = np.arctan2(front['d'][1], front['d'][0])
@@ -439,6 +533,16 @@ def build(i):
                 for _ in range(int(min(14, A / 110))):
                     p = np.array((rng.uniform(b[0], b[2]), rng.uniform(b[1], b[3])))
                     if inner.buffer(-1.4).contains(Point(*p)) and not pb.buffer(1.2).contains(Point(*p)): W.append((p[0], p[1], zr, ang, rng.uniform(.7, 1.6), rng.uniform(.7, 1.4), WT['ac'], .7, .72, .73))
+                if style in ('office60', 'office_modern', 'office_glass', 'flats_modern', 'flats60', 'retail50', 'civic'):
+                    for _ in range(int(min(5, A / 260))):
+                        p = np.array((q2.uniform(b[0], b[2]), q2.uniform(b[1], b[3])))
+                        if inner.buffer(-1.6).contains(Point(*p)) and not pb.buffer(1.2).contains(Point(*p)): unit_(p, zr, ('stack', 'skylight', 'skylight', 'hatch', 'stack')[int(q2.integers(0, 5))], ang)
+                    if style != 'civic' and nfl > 2:     # edge-protection rail set back from the parapet
+                        for q in polys(inner.buffer(-.9, join_style=2)):
+                            c = np.asarray(q.exterior.coords)[:, :2]
+                            for a, b_ in zip(c[:-1], c[1:]):
+                                l = np.hypot(*(b_ - a)); m_ = int(round(l / 1.5))
+                                if m_ > 1: [unit_(a + (b_ - a) * (j_ + .5) / m_, zr, 'roofrail', np.arctan2(*(b_ - a)[::-1]), l / m_ / 1.5) for j_ in range(m_)]
                 if rng.random() < .22:
                     for u in np.arange(b[0] + 2, b[2] - 2, 2.):
                         for v in np.arange(b[1] + 2, b[1] + (b[3] - b[1]) * .45, 2.2):

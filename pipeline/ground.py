@@ -5,7 +5,7 @@ from shapely import STRtree, Point, LineString, Polygon, box
 from geom import *
 from buildings import zone
 
-WATER_Z = 6.25; CUT_Z = 3.4; KERB = .115
+WATER_Z = 6.25; CUT_Z = 3.4; KERB = .115; W1 = (1, 1, 1)
 WIDTH = dict(trunk=7.4, primary=7.2, secondary=7.2, tertiary=6.8, unclassified=5.8, residential=5.6, living_street=5, service=3.6, unknown=3.6, busway=6.5)
 LEVEL = lambda r: max([q['value'] or 0 for q in (r['level_rules'] or [])], default=0)
 FLAG = lambda r, f: any(f in (q['values'] or []) for q in (r['road_flags'] or []))
@@ -61,6 +61,14 @@ def main(d):
     cov = U([g for _, g in cand])
     for r in segs:
         if (FLAG(r, 'is_bridge') or LEVEL(r) == 1) and r['geom'].intersects(water.buffer(2)) and not r['geom'].intersects(cov): cand.append((r['name'], r['geom'].buffer(width(r) / 2 + 1 if r in veh else 1.7, cap_style=2)))
+    wet = [k for k, (n, g) in enumerate(cand) if g.intersects(water) and g.area < 900]; done = set(); join = [c_ for k, c_ in enumerate(cand) if k not in wet]
+    for k in wet:       # footbridges surveyed as several abutting pieces become one continuous deck
+        if k in done: continue
+        grp = {k}; done.add(k); grow = True
+        while grow:
+            new = {j for j in wet if j not in done and any(cand[j][1].distance(cand[i][1]) < 7 for i in grp)}; grp |= new; done |= new; grow = bool(new)
+        join.append((next((cand[i][0] for i in sorted(grp) if cand[i][0]), None), cand[k][1] if len(grp) == 1 else U([cand[i][1] for i in grp]).buffer(3.6).buffer(-3.6)))
+    cand = join
     for n, g in cand:
         for p in polys(g):
             if not p.intersects(AREA.buffer(-15)): continue
@@ -124,21 +132,27 @@ def main(d):
         out = {}
         for name, mat, g, dz in layers[part::2]:
             mb = MB(); g = shapely.set_precision(g.simplify(.04), .002)
-            for q in grid(g, 10.): mb.poly(q, lambda XY: zf(XY) + dz, mat)
+            turn = name in ('Pavements', 'Old City lanes'); vt = STRtree([r['geom'] for r in veh])
+            for q in grid(g, 10. if name != 'Roads' else 5.):
+                a = 0.
+                if turn:        # flags and setts are laid along the street they belong to
+                    j = vt.query_nearest(q.representative_point(), max_distance=25)
+                    if len(j): l = veh[j[0]]['geom']; s_ = l.project(q.representative_point()); u, w = np.asarray(l.interpolate(max(0, s_ - 2)).coords[0]), np.asarray(l.interpolate(min(l.length, s_ + 2)).coords[0]); a = np.radians(np.round(np.degrees(np.arctan2(*(w - u)[::-1])) / 3) * 3)
+                mb.poly(q, lambda XY: zf(XY) + dz, mat, uvrot=a)
             out[name] = mb.data(); print(name, int(g.area), len(mb.sizes), flush=True)
         return out
     # ---- kerbs
     def s_kerbs():
         out = {}
-        mb = MB(); face = (.62, .60, .57)
+        mb = MB(); rk = np.random.default_rng(12)
         for p in polys(road):
             for ring in [p.exterior] + list(p.interiors):
-                c = np.asarray(shapely.segmentize(ring.simplify(.05), 6.).coords); c = c if shapely.is_ccw(ring) == (ring is p.exterior) else c[::-1]; z = zf(c)
+                c = np.asarray(shapely.segmentize(ring.simplify(.05), 1.22).coords); c = c if shapely.is_ccw(ring) == (ring is p.exterior) else c[::-1]; z = zf(c)
                 n = np.zeros_like(c); dv = np.diff(c, axis=0); dv /= np.linalg.norm(dv, axis=1)[:, None] + 1e-9; nn = np.column_stack([dv[:, 1], -dv[:, 0]]); n[:-1] += nn; n[1:] += nn; n[0] = n[-1] = nn[0] + nn[-1]; n /= np.maximum(np.linalg.norm(n, axis=1), .7)[:, None]
                 edge = shapely.contains_xy(AREA.buffer(-.5), c[:, 0], c[:, 1]) & ~shapely.contains_xy(water.buffer(.6), c[:, 0], c[:, 1]); o_ = c + n * .16
                 for i in range(len(c) - 1):
                     if not (edge[i] and edge[i + 1]): continue
-                    a, b = c[i], c[i + 1]; mb.face([(b[0], b[1], z[i + 1] - KERB - .03), (a[0], a[1], z[i] - KERB - .03), (a[0], a[1], z[i] + .012), (b[0], b[1], z[i + 1] + .012)], 'concrete', face)
+                    face = tuple(np.array((.70, .67, .63)) * np.clip(rk.normal(1, .13), .68, 1.35)); a, b = c[i], c[i + 1]; mb.face([(b[0], b[1], z[i + 1] - KERB - .03), (a[0], a[1], z[i] - KERB - .03), (a[0], a[1], z[i] + .012), (b[0], b[1], z[i + 1] + .012)], 'concrete', face)
                     mb.face([(b[0], b[1], z[i + 1] + .012), (a[0], a[1], z[i] + .012), (*o_[i], z[i] + .012), (*o_[i + 1], z[i + 1] + .012)], 'concrete', face)
         out['Kerbs'] = mb.data(); print('kerbs', len(mb.sizes), flush=True)
         return out
@@ -146,10 +160,10 @@ def main(d):
     def s_markings():
         out = {}
         mb = MB()
-        def strip(ls, w, mat, dz=.012, deck=None):
+        def strip(ls, w, mat, dz=.020, deck=None, tint=(1, 1, 1)):
             for l in ls:
                 c = np.asarray(shapely.segmentize(l, 4.).coords)[:, :2]; dv = np.gradient(c, axis=0); dv /= np.linalg.norm(dv, axis=1)[:, None] + 1e-9; n = np.column_stack([-dv[:, 1], dv[:, 0]]) * w / 2; f = deck or zf; a, b = c + n, c - n; za, zb = f(a) - KERB + dz, f(b) - KERB + dz
-                for i in range(len(c) - 1): mb.face([(*b[i], zb[i]), (*b[i + 1], zb[i + 1]), (*a[i + 1], za[i + 1]), (*a[i], za[i])], mat)
+                for i in range(len(c) - 1): mb.face([(*b[i], zb[i]), (*b[i + 1], zb[i + 1]), (*a[i + 1], za[i + 1]), (*a[i], za[i])], mat, tint)
         def dash(l, on, off): return [shapely.ops.substring(l, s_, min(s_ + on, l.length)) for s_ in np.arange(off / 2, l.length - on * .6, on + off)]
         for r in major:
             for l in runs(r['geom'], [rdi], [JX]):
@@ -170,7 +184,87 @@ def main(d):
             for sg in (-1, 1):
                 for k in np.arange(-W_ / 2 + .3, W_ / 2 - .2, .5): strip([q for q in [LineString([c + n * k + u * sg * 1.7 - u * .05, c + n * k + u * sg * 1.7 + u * .05])] if rd.contains(q)], .1, 'white_paint')
                 strip([q for q in [LineString([c + n * (-W_ / 2 + .4) + u * sg * 3, c + n * (W_ / 2 - .4) + u * sg * 3])] if rd.contains(q)], .25, 'white_paint')
-        out['Road markings'] = mb.data(); print('markings', len(mb.sizes), nz, flush=True)
+                # blister paving either side; Belisha beacons and zig-zags at zebras
+                q = c + n * sg * (W_ / 2 + .80); bl = Polygon([q + u * a_ * 1.2 + n * b_ * .6 for a_, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))])
+                if not B4.intersects(bl) and not water.intersects(bl) and not road.contains(bl.centroid): bl = shapely.orient_polygons(bl.difference(road)); mb.poly(bl, lambda XY: zf(XY) + .016, 'tactile', (1, 1, 1) if zebra else (1.05, .52, .42), uvrot=float(np.arctan2(u[1], u[0])))
+                if zebra:
+                    p_ = c + n * sg * (W_ / 2 + .55) + u * sg * 1.7; z_ = float(zf([p_])[0])
+                    if not B4.contains(Point(*p_)):
+                        for k in range(7): mb.lathe(p_, [(.045, z_ + k * .35), (.045, z_ + k * .35 + .35)], 'paint', (.92, .92, .90) if k % 2 else (.03, .03, .03), 10, cap=False)
+                        mb.lathe(p_, [(.05, z_ + 2.45), (.13, z_ + 2.52), (.16, z_ + 2.62), (.13, z_ + 2.72), (0, z_ + 2.78)], 'lamp', (1., .55, .08), 12)
+                    for off in (-W_ / 2 + .5, 0, W_ / 2 - .5):
+                        z = [c + n * (off + (.17 if i % 2 else -.17)) + u * sg * (3.4 + 2. * i) for i in range(8)]
+                        if all(rd.contains(Point(*p)) for p in z): strip([LineString(z)], .10, 'white_paint')
+        # give-way and stop lines where a street meets a more important one
+        from matplotlib.textpath import TextPath
+        rank = dict(trunk=5, primary=4, secondary=3, tertiary=2, unclassified=1, residential=0); node = collections.defaultdict(list); sigs = [r['geom'] for r in D['infrastructure'] if r['class'] == 'traffic_signals' and r['geom'].geom_type == 'Point']; SG = STRtree(sigs); ng = 0
+        def ribbon(p0, p1, w, mat='white_paint'):
+            l = LineString([p0, p1]); rd.contains(l) and strip([l], w, mat)
+        def words(txt, p, u, h=1.7, mat='white_paint'):     # road lettering, stretched for the driver approaching along u
+            t = TextPath((0, 0), txt, size=1.); R = [Polygon(q) for q in t.to_polygons() if len(q) > 3]; g = None
+            for q in sorted(R, key=lambda q: -q.area): q = q.buffer(0); g = q if g is None else g.symmetric_difference(q)
+            b = g.bounds; k = h / (b[3] - b[1]); wd = min(2.6, (b[2] - b[0]) * k * .42); kx = wd / (b[2] - b[0]); rt = np.array((u[1], -u[0]))
+            g = shapely.transform(g, lambda XY: p + (XY[:, :1] - (b[0] + b[2]) / 2) * kx * rt + (XY[:, 1:] - b[1]) * k * u)
+            if rd.contains(g): [mb.poly(shapely.orient_polygons(q), lambda XY: zf(XY) - KERB + .020, mat) for q in polys(g)]
+        for r in major:
+            for e_ in (0, -1): node[tuple(np.round(r['geom'].coords[e_], 1))].append((r, e_))
+        rw = np.random.default_rng(8)
+        for P_, S_ in node.items():
+            for r, e_ in S_:
+                oth = [q for q, _ in S_ if rank[q['class']] > rank[r['class']]]
+                if len(oth) < 2 or r['geom'].length < 16: continue
+                l = r['geom']; d0 = max(width(q) for q in oth) / 2 + .6; at = lambda s_: np.asarray(l.interpolate(s_ if e_ == 0 else l.length - s_).coords[0]); p = at(d0); u = p - at(d0 + 3.); u /= np.hypot(*u) + 1e-9; n = np.array((-u[1], u[0])); hw = width(r) / 2; one = oneway(r)
+                sig = len(SG.query(Point(*p).buffer(16), predicate='intersects')) > 0; ng += 1; lo = -hw + .55 if one else .12
+                if one and e_ == 0: continue
+                if sig: ribbon(p - u * 1.2 + n * lo, p - u * 1.2 + n * (hw - .55), .30)
+                else:
+                    for row in (0, .42): [ribbon(p - u * row + n * k, p - u * row + n * min(k + .6, hw - .5), .20) for k in np.arange(lo, hw - .7, .9)]
+                    m_ = n * ((lo + hw - .5) / 2); T_ = [p - u * 3. + m_ + n * .55, p - u * 3. + m_ - n * .55, p - u * 6.2 + m_]; [ribbon(T_[i], T_[(i + 1) % 3], .13) for i in range(3)]
+                if rw.random() < .22: words('KEEP CLEAR' if sig else 'SLOW', p - u * 11.5 + n * (0 if one else hw / 2 - .1), u)
+        for r in [q for q in D['infrastructure'] if q['class'] == 'bus_stop' and q['geom'].geom_type == 'Point']:     # bus cages
+            j = TR.query_nearest(r['geom'], max_distance=9)
+            if not len(j): continue
+            w = major[j[0]]; l = w['geom']; s_ = l.project(r['geom']); a, b = np.asarray(l.interpolate(max(0, s_ - 2)).coords[0]), np.asarray(l.interpolate(min(l.length, s_ + 2)).coords[0]); u = (b - a) / (np.hypot(*(b - a)) + 1e-9); c = np.asarray(l.interpolate(s_).coords[0]); n = np.array((-u[1], u[0])); side = np.sign((np.asarray(r['geom'].coords[0]) - c) @ n) or 1.; u, n = (u, n) if side > 0 else (-u, -n); hw = width(w) / 2; q = c + n * (hw - 1.65)
+            for sd in (-1.25, 1.25): [ribbon(q + n * sd + u * k, q + n * sd + u * (k + 1.), .12, 'yellow_paint') for k in np.arange(-9, 6, 2.)]
+            for k in (-9, 6): ribbon(q - n * 1.25 + u * k, q + n * 1.25 + u * k, .12, 'yellow_paint')
+            words('BUS STOP', q - u * 5.5, u, 1.6, 'yellow_paint')
+        # repairs: trench reinstatements and square patches, slightly darker or lighter than the original surface; grime along the kerb
+        for r in veh:
+            l = r['geom']; hw = width(r) / 2
+            for s_ in np.arange(rw.uniform(2, 14), l.length - 3, rw.uniform(9, 22)):
+                a, b = np.asarray(l.interpolate(s_).coords[0]), np.asarray(l.interpolate(min(l.length, s_ + 1.)).coords[0]); u = (b - a) / (np.hypot(*(b - a)) + 1e-9); n = np.array((-u[1], u[0])); k = rw.random(); tn = (float(rw.choice([.55, .66, .75, 1.28, 1.45])),) * 3; o_ = rw.uniform(-hw + .9, max(-hw + 1., hw - .9))
+                if k < .45: q = [LineString([a + n * o_, a + n * o_ + u * rw.uniform(3, 14)])]; w_ = rw.uniform(.45, .9)
+                elif k < .65: q = [LineString([a - n * (hw - .05), a + n * (hw - .05)])]; w_ = rw.uniform(.45, .8)
+                else: q = [LineString([a + n * o_, a + n * o_ + u * rw.uniform(.8, 2.6)])]; w_ = rw.uniform(.8, 1.7)
+                q = [x for x in q if rd.contains(x.buffer(w_ / 2, cap_style=2))]
+                if q:
+                    strip(q, w_, 'asphalt', .012, None, tn); g = q[0].buffer(w_ / 2, cap_style=2).exterior; strip([LineString(e2) for e2 in zip(g.coords[:-1], g.coords[1:])], .035, 'rubber', .014)
+        for p in polys(rd.buffer(-.13)):
+            for ring in [p.exterior] + list(p.interiors): strip([x.simplify(.05) for x in runs(ring, [AREA2], []) if x.length > 2], .24, 'asphalt', .008, None, (.60, .57, .52))
+        out['Road markings'] = mb.data(); print('markings', len(mb.sizes), nz, ng, flush=True)
+        # cast-iron covers and gully grates, draped to the surface
+        mb = MB(); IR = (2.6, 2.4, 2.2); taken_ = []
+        def plate(c, u, w, h, lift, mat='metal_dark', tn=IR):
+            n = np.array((-u[1], u[0])); P_ = [c + u * a_ * w / 2 + n * b_ * h / 2 for a_, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; z = zf(np.array(P_)) + lift; mb.face([(*p, zz) for p, zz in zip(P_, z)], mat, tn)
+        def round_(c, r_, lift, tn, mat='metal_dark', seg=20): P_ = np.array([c + r_ * np.array((np.cos(t), np.sin(t))) for t in np.arange(seg) * 2 * np.pi / seg]); mb.face([(*p, zz) for p, zz in zip(P_, zf(P_) + lift)], mat, tn)
+        for p in polys(rd):
+            for ring in [p.exterior] + list(p.interiors):
+                for s_ in np.arange(rw.uniform(3, 20), ring.length, 21.):
+                    a, b = np.asarray(ring.interpolate(s_).coords[0]), np.asarray(ring.interpolate(min(s_ + .4, ring.length)).coords[0]); u = (b - a) / (np.hypot(*(b - a)) + 1e-9); c = a + np.array((-u[1], u[0])) * .27
+                    if not rd.contains(Point(*c)): c = a - np.array((-u[1], u[0])) * .27
+                    if not AREA2.contains(Point(*c)) or not rd.contains(Point(*c)): continue
+                    plate(c, u, .50, .46, -KERB + .024, tn=(1.6, 1.5, 1.4)); plate(c, u, .42, .38, -KERB + .027, 'rubber', W1); [plate(c + u * k, u, .028, .38, -KERB + .031, tn=(3.2, 3., 2.8)) for k in np.linspace(-.18, .18, 7)]; plate(c, u, .42, .03, -KERB + .031, tn=(3.2, 3., 2.8))
+        for r in veh:
+            l = r['geom']; hw = width(r) / 2
+            for s_ in np.arange(rw.uniform(4, 25), l.length, 29.):
+                a, b = np.asarray(l.interpolate(s_).coords[0]), np.asarray(l.interpolate(min(l.length, s_ + 1.)).coords[0]); u = (b - a) / (np.hypot(*(b - a)) + 1e-9); n = np.array((-u[1], u[0])); c = a + n * rw.uniform(-hw * .55, hw * .55)
+                if rd.contains(Point(*c).buffer(.5)):
+                    if rw.random() < .6: round_(c, .40, -KERB + .022, (.45, .45, .45), 'asphalt'); round_(c, .345, -KERB + .025, (1.5, 1.4, 1.3)); round_(c, .30, -KERB + .028, IR); [plate(c + u * i * .13 + n * j * .13, u, .07, .07, -KERB + .032, tn=(3.8, 3.5, 3.2)) for i in (-1, 0, 1) for j in (-1, 0, 1)]
+                    else: plate(c, u, .82, .66, -KERB + .022, 'asphalt', (.45, .45, .45)); plate(c, u, .70, .54, -KERB + .025, tn=(1.5, 1.4, 1.3)); [plate(c + u * i * .17, u, .30 / 2 + .16, .48, -KERB + .028, tn=IR) for i in (-1, 1)]; [plate(c + u * i * .11 + n * j * .11, u, .05, .05, -KERB + .032, tn=(3.8, 3.5, 3.2)) for i in (-2, -1, 1, 2) for j in (-1, 0, 1)]
+                for sg in (-1, 1):
+                    c = a + n * sg * (hw + rw.uniform(.6, 1.7)) + u * rw.uniform(0, 9)
+                    if AREA2.contains(Point(*c)) and not B4.contains(Point(*c)) and not road.contains(Point(*c)) and not water.contains(Point(*c)): w_ = float(rw.choice([.30, .45, .62])); plate(c, u, w_ + .06, .46, .014, tn=(1.4, 1.3, 1.2)); plate(c, u, w_, .40, .018, *((('metal_dark', IR)) if rw.random() < .6 else ('concrete', (.75, .74, .72))))
+        out['Covers and gully grates'] = mb.data(); print('ironwork', len(mb.sizes), flush=True)
         return out
     # ---- water + quay walls
     def s_waterside():
@@ -189,7 +283,7 @@ def main(d):
                 if r['geom'].bounds[0] > -680 and r['geom'].bounds[2] < -600: 
                     for q in grid(p, 6): mb.poly(q, lambda XY: zf(XY) - .08, 'water')
                 else: mb.poly(p, zz - .06, 'water'); mb.poly(p, zz - .5, 'concrete')
-                rim = p.exterior.buffer(.25).difference(p); [mb.poly(q, lambda XY: zf(XY) + .1, 'concrete') for q in grid(rim, 6)]
+                rim = p.exterior.buffer(.45).difference(p); hill_ = r['geom'].bounds[0] > -680 and r['geom'].bounds[2] < -600; [mb.poly(q, lambda XY: zf(XY) + (.03 if hill_ else .1), 'rubble' if hill_ else 'concrete', (.55, .55, .50) if hill_ else (1, 1, 1)) for q in grid(rim, 6)]
         out['Ponds and pools'] = mb.data(); mb = MB(); rails = MB()
         for p in polys(harb):
             for ring in [p.exterior] + list(p.interiors):
@@ -292,13 +386,20 @@ def main(d):
                 for l in lines(r['geom']):
                     for s_ in np.arange(0, l.length, 8.): p = l.interpolate(s_); AREA.contains(p) and tr.append((p.x, p.y, int(rng.integers(0, 3)), rng.uniform(.75, 1.05)))
         T0 = list(tr)
+        qs = next(r['geom'] for r in D['land_use'] if r['name'] == 'Queen Square' and r['class'] == 'park')   # the square's perimeter avenue of London planes
+        near = qs.buffer(30); rq, bq = road.intersection(near).buffer(1.), B.intersection(near).buffer(2.); shapely.prepare(rq); shapely.prepare(bq)
+        for inset in (7.5, 16.):
+            l = qs.minimum_rotated_rectangle.buffer(-inset, join_style=2).exterior
+            for s_ in np.arange(0 if inset < 10 else 5.5, l.length, 11.):
+                p = l.interpolate(s_)
+                if not rq.contains(p) and not bq.contains(p) and far(tr, (p.x, p.y), 5.): tr.append((p.x + rng.normal(0, .3), p.y + rng.normal(0, .3), int(rng.integers(0, 2)), rng.uniform(.8, 1.05)))
         def scatter(g, sp, lo, hi, prob=1.):
             for p in polys(g):
                 b = p.bounds; shapely.prepare(p); nx_, ny = int((b[2] - b[0]) / sp) + 1, int((b[3] - b[1]) / sp) + 1; q = np.stack(np.meshgrid(np.arange(nx_), np.arange(ny)), -1).reshape(-1, 2) * sp + b[:2] + rng.uniform(0, sp * .9, (nx_ * ny, 2)); q = q[shapely.contains_xy(p, q[:, 0], q[:, 1]) & (rng.random(len(q)) < prob)]
                 for x, y in q:
                     if far(tr, (x, y), sp * .6): tr.append((x, y, int(rng.integers(0, 3)), rng.uniform(lo, hi)))
         wood = U([r['geom'] for r in D['land'] if r['class'] in ('wood', 'forest') and polys(r['geom']) and r['geom'].area < 1e5]); scatter(wood.difference(NO).intersection(AREA), 6.5, .6, 1.05)
-        scatter(yard.difference(NO).buffer(-1.5), 11, .25, .55, .45); hill = U([r['geom'] for r in D['land_use'] if r['name'] and 'Brandon Hill' in r['name']]); scatter(hill.intersection(gr).difference(NO), 15, .55, 1., .45)
+        scatter(yard.difference(NO).buffer(-1.5), 11, .25, .55, .45); hill = U([r['geom'] for r in D['land_use'] if r['name'] and 'Brandon Hill' in r['name']]); scatter(hill.intersection(gr).difference(NO), 15, .55, 1., .45); cpark = U([r['geom'] for r in D['land_use'] if r['name'] == 'Castle Park' and r['class'] == 'park']); scatter(cpark.intersection(gr).difference(NO).buffer(-2.), 17, .6, 1., .32)
         for x, y, v, s_ in tr: inst[f'tree{v}'].append((x, y, zof(x, y) - .05, float(rng.uniform(0, 6.28)), s_))
         scatter_sh = [r['geom'] for r in D['land'] if r['class'] in ('scrub', 'shrubbery') and polys(r['geom']) and r['geom'].area < 1e5] + [r['geom'] for r in D['land_use'] if r['class'] == 'flowerbed']
         for g in scatter_sh:
@@ -366,7 +467,9 @@ def main(d):
             for l in lines(r['geom'].intersection(AREA)):
                 for off in (-.72, .72):
                     for q in lines(l.offset_curve(off)): c = np.asarray(shapely.segmentize(q, 5.).coords)[:, :2]; z = zf(c); [mb.box((a + b_) / 2, (b_ - a) / (np.hypot(*(b_ - a)) + 1e-9), (za + zb) / 2 - .02, (za + zb) / 2 + .05, np.hypot(*(b_ - a)), .07, 'metal_dark', (2, 1.6, 1.3)) for a, b_, za, zb in zip(c[:-1], c[1:], z[:-1], z[1:]) if np.hypot(*(b_ - a)) > .05]
-        out['Rail tracks'] = mb.data()
+        out['Rail tracks'] = mb.data(); mb = MB()
+        for q in grid(dry.difference(PW.buffer(.3)).simplify(.3), 20.): mb.poly(q, lambda XY: zf(XY) - .32, 'paving', (.45, .45, .45))   # underlay closes hairline gaps
+        out['Underlay'] = mb.data()
         return out
     jobs = [s_markings, s_features, s_barriers, s_waterside, s_kerbs, s_bridges_, lambda: s_layers(0), lambda: s_layers(1), s_rails_]
     out = {}; inst = {}

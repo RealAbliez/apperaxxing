@@ -14,7 +14,7 @@ SIZE = dict(brick=(2.025, 2.025), brick_buff=(2.025, 2.025), ashlar=(3.6, 3.6), 
             render=(4.0, 4.0), concrete=(4.8, 4.8), cladding=(3.0, 3.0), pantile=(2.4, 2.4),
             slate=(2.4, 2.4), membrane=(6.0, 6.0), seam=(3.0, 3.0), asphalt=(5.0, 5.0),
             paving=(3.6, 3.6), setts=(2.0, 2.0), gravel=(3.0, 3.0), grass=(5.0, 5.0),
-            quay=(4.8, 4.8), timber=(2.4, 2.4), mud=(8.0, 8.0), bark=(1.0, 2.0))
+            quay=(4.8, 4.8), rustic=(3.6, 3.6), stucco=(3.6, 3.6), tactile=(1.6, 1.6), timber=(2.4, 2.4), mud=(8.0, 8.0), bark=(1.0, 2.0))
 
 
 def noise(n, scale, seed, octaves=5, gain=.5):
@@ -50,6 +50,25 @@ def blocks(n, cols, rows, joint, seed, offset=.5, jitter=0., bevel=1.5):
     return h, rnd, 1 - np.clip((d - joint / 2) / (joint * .35), 0, 1)
 
 
+def masonry(n, size, seed, rows, lengths, joint, wobble=0., split=0., round_=.02, bond=None):
+    """Walling with varied course heights and stone lengths (metres). rows/lengths = (min, max).
+    Returns edge height 0..1, per-stone randoms, mortar mask."""
+    rng = np.random.default_rng(seed); u, v = grid(n); U, V = u * size, v * size
+    if wobble: U = (U + (noise(n, 14, seed + 21, 3) - .5) * wobble * 2) % size; V = (V + (noise(n, 11, seed + 22, 3) - .5) * wobble * 2) % size
+    h = rng.uniform(*rows, 400); k = max(1, int(np.argmin(np.abs(np.cumsum(h) - size)))) + 1; h = h[:k] * size / h[:k].sum(); vb = np.concatenate([[0], np.cumsum(h)]); row = np.clip(np.searchsorted(vb, V, side='right') - 1, 0, k - 1)
+    D = np.zeros((n, n)); R = np.zeros((n, n, 4))
+    for r in range(k):
+        m = row == r
+        if not m.any(): continue
+        if bond: b_ = np.tile(bond, int(round(size / sum(bond)))); off = (r % 2) * (bond[0] / 2 if bond[0] == bond[1] else (bond[0] + bond[1]) / 2)
+        else: b_ = rng.uniform(*lengths, 400); q = max(1, int(np.argmin(np.abs(np.cumsum(b_) - size)))) + 1; b_ = b_[:q]; off = rng.uniform(0, size)
+        b_ = b_ * size / b_.sum(); ub = np.concatenate([[0], np.cumsum(b_)]); x = (U[m] + off) % size; c = np.clip(np.searchsorted(ub, x, side='right') - 1, 0, len(b_) - 1); lo, hi = vb[r], vb[r + 1]; y = V[m]; dy = np.minimum(y - lo, hi - y); rnd = rng.random((len(b_) * 2, 4)); idx = c.copy()
+        if split:   # some stones are two thinner ones on top of each other
+            sp = rng.random(len(b_)) < split; fr = rng.uniform(.38, .62, len(b_)); ys = lo + (hi - lo) * fr[c]; two = sp[c]; dy = np.where(two, np.minimum(dy, np.abs(y - ys)), dy); idx = np.where(two & (y > ys), c + len(b_), c)
+        dx = np.minimum(x - ub[c], ub[c + 1] - x); a, b = np.maximum(round_ - dx, 0), np.maximum(round_ - dy, 0); D[m] = np.where((dx < round_) & (dy < round_), round_ - np.hypot(a, b), np.minimum(dx, dy)); R[m] = rnd[idx]
+    return np.clip((D - joint / 2) / (joint * 1.6), 0, 1), R, 1 - np.clip((D - joint / 2) / (joint * .5), 0, 1)
+
+
 def voronoi(n, k, seed, stretch=1.):
     from scipy.spatial import cKDTree
     rng = np.random.default_rng(seed); g = int(np.sqrt(k))
@@ -70,24 +89,26 @@ def make(name, n=2048):
     fine, mid, big = noise(n, 180, S + 1, 3), noise(n, 24, S + 2), noise(n, 4, S + 3)
     rough = .85; depth = .004
     if name in ('brick', 'brick_buff'):
-        h, r, m = blocks(n, 9, 27, .0048, S, jitter=.003)
-        a, b, c = ((.40, .155, .09), (.27, .095, .065), (.50, .24, .14)) if name == 'brick' else ((.58, .43, .27), (.46, .33, .2), (.66, .52, .35))
+        h, r, m = masonry(n, 2.025, S, (.075, .075), None, .009, .0016, round_=.004, bond=(.225, .1125) if name == 'brick' else (.225, .225))
+        a, b, c = ((.33, .135, .085), (.215, .085, .062), (.42, .215, .135)) if name == 'brick' else ((.58, .43, .27), (.46, .33, .2), (.66, .52, .35))
         col = lerp(a, b, r[..., 0] ** 1.5); col = lerp(col, c, np.clip(r[..., 1] - .6, 0, 1) * 1.6)
         col = col * (.78 + .44 * mid[..., None]) * (.85 + .3 * fine[..., None])
-        col = lerp(col, np.array((.46, .43, .38)) * (.8 + .4 * fine[..., None]), m)
+        col = lerp(col, np.array((.34, .30, .25)) * (.8 + .4 * fine[..., None]), m)
         H = h * .8 + fine * .25 + mid * .15; depth = .007; rough = .82 + .12 * fine
-    elif name == 'ashlar':
-        h, r, m = blocks(n, 4, 12, .0018, S, bevel=2.5)
+    elif name in ('ashlar', 'rustic', 'stucco'):
+        h, r, m = masonry(n, 3.6, S, (.30, .30), (.55, .95), .006, round_=.004) if name == 'ashlar' else masonry(n, 3.6, S, (.40, .40), (.75, 1.05), .034, round_=.012)
         col = lerp((.63, .525, .365), (.52, .42, .285), r[..., 0]); col = lerp(col, (.36, .31, .24), np.clip(big - .5, 0, 1) * .9)
         col = col * (.84 + .32 * mid[..., None]) * (.93 + .14 * fine[..., None]); col = lerp(col, col * .6, m)
         H = h * .55 + mid * .25 + fine * .15; depth = .005; rough = .8 + .1 * mid
+        if name != 'ashlar': H = h ** .7 * .92 + mid * .05 + fine * .03; depth = .030
+        if name == 'stucco': col = np.ones((n, n, 3)) * (.86 + .06 * mid + .05 * fine)[..., None] * (1 - .35 * m[..., None])
     elif name in ('rubble', 'quay'):
         if name == 'rubble':
-            e, r = voronoi(n, 180, S, 1.9); h = np.clip((e - .05) * 7, 0, 1) ** .6; m = 1 - np.clip((e - .04) * 14, 0, 1)
-        else: h, r, m = blocks(n, 5, 10, .004, S, jitter=.012, bevel=3)
-        col = lerp((.27, .23, .205), (.36, .27, .22), r[..., 0]); col = lerp(col, (.22, .225, .225), np.clip(r[..., 1] * 1.6 - .7, 0, 1))
+            h, r, m = masonry(n, 3.0, S, (.10, .23), (.13, .52), .012, .012, .30, .022)
+        else: h, r, m = masonry(n, 4.8, S, (.26, .44), (.45, 1.25), .013, .008, .06, .025)
+        col = lerp((.255, .215, .19), (.345, .275, .225), r[..., 0]); col = lerp(col, (.215, .205, .20), np.clip(r[..., 1] * 1.6 - .8, 0, 1)); col = lerp(col, (.33, .215, .165), np.clip(r[..., 3] * 3 - 2.4, 0, 1))
         col = col * (.65 + .7 * mid[..., None]) * (.85 + .3 * fine[..., None]); col = lerp(col, (.34, .31, .27), m * .8)
-        H = h * .8 + mid * .3 + r[..., 2] * .15 * h; depth = .018; rough = .88 + .06 * fine
+        H = h * .55 + mid * .55 * h + r[..., 2] * .3 * h; depth = .016; rough = .88 + .06 * fine
     elif name == 'render':
         col = np.ones((n, n, 3)) * (.9 + .05 * mid + .04 * fine - .10 * np.clip(big - .55, 0, 1))[..., None]
         H = fine * .5 + mid * .4; depth = .0025; rough = .78 + .12 * fine
@@ -121,7 +142,7 @@ def make(name, n=2048):
         u, v = grid(n); s = np.minimum((u * 6) % 1, 1 - (u * 6) % 1); m = 1 - np.clip((s - .03) / .015, 0, 1)
         col = np.array((.50, .52, .53)) * (.85 + .2 * mid + .06 * fine)[..., None]; H = m; depth = .025; rough = .42 + .2 * mid
     elif name == 'asphalt':
-        e, r = voronoi(n, 40000, S); col = np.array((.105, .105, .108)) * (.65 + .55 * r[..., 0] + .3 * mid)[..., None]
+        e, r = voronoi(n, 110000, S); col = np.array((.165, .163, .160)) * (.62 + .38 * r[..., 0] + 1.5 * np.clip(r[..., 3] - .90, 0, 1) * 6 * .45 + .30 * mid)[..., None]
         crack = np.abs(noise(n, 7, S + 5, 6, .6) - .5); ck = (1 - np.clip(crack / .0035, 0, 1)) * (noise(n, 3, S + 6) > .58)
         patch = np.clip((noise(n, 3, S + 11, 2) - .62) * 60, 0, 1); col = lerp(col, col * .72, patch * .6); col = lerp(col, col * .4, ck)
         H = np.clip(e * 2, 0, 1) * .5 + r[..., 1] * .3 - ck * .6; depth = .006; rough = .88 - .1 * mid
@@ -130,8 +151,11 @@ def make(name, n=2048):
         col = lerp((.36, .335, .30), (.27, .26, .25), r[..., 0]); col = lerp(col, (.38, .31, .26), np.clip(r[..., 1] - .65, 0, 1) * 1.5)
         gum = (noise(n, 90, S + 4, 1) > .86); col = col * (.8 + .3 * mid + .14 * fine)[..., None]; col = lerp(col, col * .72, np.clip(gum + 0., 0, 1) * .5); col = lerp(col, col * .45, m)
         H = h * .6 + r[..., 2] * .15 + fine * .12; depth = .006; rough = .78 + .1 * mid
+    elif name == 'tactile':     # blister paving for crossings, 400 mm slabs
+        u, v = grid(n); fu, fv = (u * 24) % 1 - .5, (v * 24) % 1 - .5; bl = np.clip((.36 - np.hypot(fu, fv)) / .10, 0, 1); j = np.minimum(np.minimum((u * 4) % 1, 1 - (u * 4) % 1), np.minimum((v * 4) % 1, 1 - (v * 4) % 1)); m = 1 - np.clip((j - .008) / .006, 0, 1)
+        col = np.array((.46, .38, .25)) * (.72 + .3 * mid + .14 * fine + .10 * bl)[..., None]; col = lerp(col, col * .45, m); H = bl * .8 + (1 - m) * .2; depth = .007; rough = .82
     elif name == 'setts':
-        h, r, m = blocks(n, 10, 18, .007, S, jitter=.01, bevel=2.2)
+        h, r, m = masonry(n, 2.0, S, (.10, .125), (.13, .24), .011, .005, round_=.018)
         col = lerp((.25, .24, .235), (.34, .30, .27), r[..., 0]) * (.75 + .3 * mid + .2 * fine)[..., None]; col = lerp(col, (.13, .12, .10), m)
         H = h ** .6 * .85 + r[..., 2] * .15; depth = .016; rough = .72 + .15 * mid
     elif name == 'gravel':

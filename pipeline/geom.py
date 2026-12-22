@@ -6,7 +6,7 @@ OX, OY = 358600, 172900            # scene origin in British National Grid (EPSG
 HX, HY = 1100, 1000                # half extents of the detailed area (m)
 MATS = ['brick', 'brick_buff', 'ashlar', 'rubble', 'render', 'concrete', 'cladding', 'pantile', 'slate', 'membrane', 'seam', 'asphalt',
         'paving', 'setts', 'gravel', 'grass', 'quay', 'timber', 'mud', 'bark', 'glass', 'frame', 'metal_dark', 'metal', 'gold', 'white_paint',
-        'yellow_paint', 'lamp', 'water', 'leaf', 'mirror', 'sign', 'curtain', 'rubber', 'paint', 'red_glow', 'solar', 'bronze', 'roofglass', 'interior', 'shopglass', 'upaint', 'carpaint', 'person']
+        'yellow_paint', 'lamp', 'water', 'leaf', 'mirror', 'sign', 'curtain', 'rubber', 'paint', 'red_glow', 'solar', 'bronze', 'roofglass', 'interior', 'shopglass', 'upaint', 'carpaint', 'person', 'farwall', 'farland', 'rustic', 'stucco', 'tactile']
 MI = {m: i for i, m in enumerate(MATS)}
 
 

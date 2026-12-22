@@ -11,6 +11,7 @@ from mathutils import Vector
 for k, (pos, tgt, lens) in C.items():   # presets.py wins over what is stored in the file
     o = bpy.data.objects.get(k)
     if o: o.location = pos; o.data.lens = lens; o.rotation_euler = (Vector(tgt) - Vector(pos)).to_track_quat('-Z', 'Y').to_euler()
+sc.render.compositor_device = 'CPU'
 r = sc.render; r.resolution_x, r.resolution_y = map(int, a.res.split('x')); r.resolution_percentage = 100; sc.cycles.samples = a.samples; r.image_settings.file_format = 'PNG'; os.makedirs(a.out, exist_ok=True)
 if a.anim: sc.camera = next(o for o in bpy.data.objects if o.type == 'CAMERA' and o.name.startswith(a.anim)); sc.frame_start, sc.frame_end = map(int, a.frames.split('-')); r.filepath = os.path.join(os.path.abspath(a.out), a.anim.replace(' ', '_') + '_'); bpy.ops.render.render(animation=True); sys.exit()
 want = [int(x) for x in a.cams.split(',')] if a.cams else range(1, len(CAMS) + 1)

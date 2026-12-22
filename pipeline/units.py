@@ -78,6 +78,8 @@ def windows():
     m = MB(); w, d, h = 1.6, .9, 1.2; bx(m, -w / 2, w / 2, -d / 2, d / 2, .15, h, 'metal', (.8, .81, .82)); bx(m, -w / 2 - .05, w / 2 + .05, -.3, -.2, 0, .15, 'metal_dark'); bx(m, -w / 2 - .05, w / 2 + .05, .2, .3, 0, .15, 'metal_dark'); [m.lathe((x, 0), [(.33, h), (.33, h + .08), (.28, h + .08), (.27, h + .02)], 'metal_dark', seg=14) for x in (-.4, .4)]; [bx(m, -w / 2 + .08, w / 2 - .08, -d / 2 - .015, -d / 2, z, z + .04, 'metal_dark') for z in np.arange(.25, 1.1, .09)]; U['ac'] = m
     m = MB(); w = 3.; m.face([(-w / 2, -1.25, -.62), (w / 2, -1.25, -.62), (w / 2, 0, 0), (-w / 2, 0, 0)], 'upaint'); m.face([(-w / 2, 0, -.01), (w / 2, 0, -.01), (w / 2, -1.25, -.63), (-w / 2, -1.25, -.63)], 'upaint'); m.face([(-w / 2, -1.25, -.84), (w / 2, -1.25, -.84), (w / 2, -1.25, -.62), (-w / 2, -1.25, -.62)], 'upaint'); U['awning'] = m
     m = MB(); w, d = 1.7, 1.0; m.face([(-w / 2, -d / 2, .08), (w / 2, -d / 2, .08), (w / 2, d / 2, .42), (-w / 2, d / 2, .42)], 'solar', W1, [(0, 0), (1, 0), (1, 1), (0, 1)]); m.face([(-w / 2, d / 2, .4), (w / 2, d / 2, .4), (w / 2, -d / 2, .06), (-w / 2, -d / 2, .06)], 'metal'); [bx(m, x, x + .04, -.45, .45, -.15, .1, 'metal') for x in (-.7, .7)]; U['solar'] = m
+    from ornament import parts
+    U.update(parts())
     assert set(U) == set(WIN), set(WIN) ^ set(U)
     return {k: U[k].data() for k in WIN}
 
@@ -189,10 +191,10 @@ def tree(seed, H, spread, kind):
     else:
         m.tube([(0, 0, 0), (0, 0, H * .95)], [H * .02, .03], 'bark')
         for z in np.linspace(H * .1, H * .97, 70): an = rng.uniform(0, 6.28); R = (H - z) * .3 + .1; tips.extend([(np.array((np.cos(an) * R * f, np.sin(an) * R * f, z - f * .3)), np.array((np.cos(an), np.sin(an), 0))) for f in (.35, .7, 1.)])
-    T = np.array([t[0] for t in tips]); c = T.mean(0); nl = int({'plane': 34000, 'lime': 27000, 'small': 13000, 'conifer': 14000}[kind]); s0 = {'plane': .135, 'lime': .115, 'small': .085, 'conifer': .10}[kind]; idx = rng.integers(0, len(T), nl); P = T[idx] + rng.normal(0, .30 if kind == 'small' else (.95 if kind != 'conifer' else .3), (nl, 3)) * (1, 1, .85)
+    T = np.array([t[0] for t in tips]); c = T.mean(0); nl = int({'plane': 34000, 'lime': 27000, 'small': 13000, 'conifer': 14000}[kind]); s0 = {'plane': .135, 'lime': .115, 'small': .085, 'conifer': .10}[kind]; idx = rng.integers(0, len(T), nl); P = T[idx] + rng.normal(0, .30 if kind == 'small' else (.62 if kind != 'conifer' else .3), (nl, 3)) * (1, 1, .85)
     P[:, 2] = np.maximum(P[:, 2], H * .16); D = P - c; D /= np.linalg.norm(D, axis=1)[:, None] + 1e-9; N = D * .6 + rng.normal(0, .55, (nl, 3)) + (0, 0, .45); N /= np.linalg.norm(N, axis=1)[:, None]; A = np.cross(N, rng.normal(0, 1, (nl, 3))); A /= np.linalg.norm(A, axis=1)[:, None]; B = np.cross(N, A); s = s0 * rng.uniform(.7, 1.35, nl)[:, None]; br = np.clip(.75 + .35 * (D[:, 2] * .5 + .5) + rng.normal(0, .12, nl), .5, 1.4)
-    V = [P - A * s, P + B * s * .55 - N * s * .12, P + A * s, P - B * s * .55 - N * s * .12]
-    for i in range(nl): b = br[i]; m.face([tuple(v[i]) for v in V], 'leaf', (b * (1 + .12 * (i % 3 == 0)), b, b * .8), [(0, 0), (1, 0), (1, 1), (0, 1)])
+    F = [(-1, 0, 0), (-.45, .52, -.10), (.25, .62, -.16), (1.1, 0, .06), (.25, -.62, -.16), (-.45, -.52, -.10)]; V = [P + A * s * u + B * s * v * .8 + N * s * w for u, v, w in F]
+    for i in range(nl): b = br[i]; m.face([tuple(v[i]) for v in V], 'leaf', (b * (1 + .12 * (i % 3 == 0)), b, b * .8), [(0, 0)] * 6)
     return m
 
 
