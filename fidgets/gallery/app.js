@@ -64,18 +64,24 @@ async function open(t) {
   const d = $('toy'); d.style.setProperty('--f', t.field); d.style.setProperty('--fi', t.field_ink); words(t); if (!d.open) d.showModal(); $('text').scrollTop = 0; d.scrollTop = 0; if (!L) return;
   if (B) { B.orbit.dispose(); drop(B.s); B = null; } bigR ||= L.makeRenderer($('big')); $('apart').value = 0; set('xray', false); set('play', !calm); $('play').textContent = calm ? 'Paused' : 'Playing';
   const g = await L.loadToy((await glb(t)).slice(0)); if (!d.open || location.hash.slice(1) !== t.slug.replaceAll('_', '-')) return;
-  const s = L.stage(g, bigR, t.camera, { shadow: 2048 }), orbit = new OrbitControls(s.camera, $('big')); orbit.target.copy(s.center); orbit.enableDamping = true; orbit.enablePan = false; orbit.minDistance = s.dist * .35; orbit.maxDistance = s.dist * 2.2; orbit.update();
+  const s = L.stage(g, bigR, t.camera, { shadow: 2048 }), orbit = new OrbitControls(s.camera, $('big')); orbit.target.copy(s.center); orbit.enableDamping = true; orbit.enablePan = false; orbit.minDistance = s.dist * .35; orbit.maxDistance = s.dist * 4; orbit.update();
   const parts = []; s.root.traverse(o => { const n = o.userData?.name ?? o.name; if (t.explode?.[n] || t.xray?.includes(n)) parts.push({ o, n }); });
   $('xray').hidden = !(t.xray || []).length; $('apart').parentElement.hidden = !Object.values(t.explode || {}).some(e => e.some(Boolean)); $('tips').hidden = !s.fingers.length; s.showFingers(is('tips'));
-  B = { t, s, orbit, parts, at: t.camera?.hero ?? 0, apart: 0, base: s.camera.position.distanceTo(s.center) }; look();
+  // taking it apart moves the view along, so the pieces stay in the picture
+  const home = parts[0]?.o.parent ?? s.root; home.updateWorldMatrix(true, false); const V3 = s.center.constructor, zero = new V3().applyMatrix4(home.matrixWorld), lo = new V3(), hi = new V3();
+  for (const e of Object.values(t.explode || {})) { const v = new V3(...e).applyMatrix4(home.matrixWorld).sub(zero); lo.min(v); hi.max(v); }
+  const mid = lo.clone().add(hi).multiplyScalar(.5), back = hi.clone().sub(lo).length() * .5 / Math.tan((s.camera.fov || 30) * Math.PI / 360);
+  B = { mid, back, t, s, orbit, parts, at: t.camera?.hero ?? 0, apart: 0, base: s.camera.position.distanceTo(s.center) }; look();
 }
 function look() { if (!B) return; for (const p of B.parts) if (B.t.xray?.includes(p.n)) p.o.traverse(m => { if (!m.isMesh) return; m.userData.solid ||= m.material; m.userData.glass ||= Object.assign(m.material.clone(), { transparent: true, opacity: .2, depthWrite: false }); m.material = is('xray') ? m.userData.glass : m.userData.solid; m.castShadow = !is('xray'); }); }
 function big(dt) {
   if (!B) return; const c = $('big'), box = c.parentElement.getBoundingClientRect(), h = box.height - c.nextElementSibling.offsetHeight, w = box.width, r = Math.min(devicePixelRatio, 2);
   if (Math.abs(c.width - Math.floor(w * r)) > 1 || Math.abs(c.height - Math.floor(h * r)) > 1) { bigR.setPixelRatio(r); bigR.setSize(w, h, false); B.s.camera.aspect = w / h; B.s.camera.fov = w < h ? 2 * Math.atan(Math.tan(12 * Math.PI / 180) * h / w) * 180 / Math.PI : 24; B.s.camera.updateProjectionMatrix(); }
   if (is('play')) { B.at = (B.at + dt * (is('slow') ? .25 : 1)) % B.s.seconds; $('time').value = B.at / B.s.seconds; }
-  B.apart += ($('apart').value - B.apart) * Math.min(1, dt * 10); B.s.at(B.at);
-  for (const p of B.parts) { const e = B.t.explode?.[p.n]; if (e && B.apart > .001) { p.o.position.x += e[0] * B.apart; p.o.position.y += e[1] * B.apart; p.o.position.z += e[2] * B.apart; } }
+  const da = ($('apart').value - B.apart) * Math.min(1, dt * 10); B.apart += da;
+  if (Math.abs(da) > 1e-5) { const c = B.s.camera.position, away = c.clone().sub(B.orbit.target).normalize(); B.orbit.target.addScaledVector(B.mid, da); c.addScaledVector(B.mid, da).addScaledVector(away, B.back * da); }
+  for (const p of B.parts) if (p.off) { p.o.position.sub(p.off); p.off = null; } B.s.at(B.at);          // the player only writes positions that change, so take last frame's shift off first
+  for (const p of B.parts) { const e = B.t.explode?.[p.n]; if (e && B.apart > .001) { p.off = B.mid.clone().set(...e).multiplyScalar(B.apart); p.o.position.x += e[0] * B.apart; p.o.position.y += e[1] * B.apart; p.o.position.z += e[2] * B.apart; } }
   B.s.showFingers(is('tips') && B.apart < .02); B.orbit.update(); bigR.render(B.s.scene, B.s.camera);
 }
 for (const id of ['play', 'slow', 'tips', 'xray']) $(id).onclick = () => { set(id, !is(id)); if (id === 'play') $('play').textContent = is('play') ? 'Playing' : 'Paused'; look(); };
