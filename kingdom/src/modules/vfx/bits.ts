@@ -90,7 +90,7 @@ void main() {
     float churn = drip ? 0.0 : (1.0 - smoothstep(0.05, 0.34, d + (kNoise2(m * 17.0 + vec2(uTime * 1.9, -uTime * 1.3)) - 0.5) * 0.34)) * (0.55 + 0.45 * kNoise2(m * 24.0 - uTime * 2.0));
     crest = min(crest, 1.0); foot *= 1.0 - crest; float wet = 0.0;
     if (vM.w > 0.5 && vM.w < 1.5) wet = 0.80 * (1.0 - smoothstep(0.62, 0.74, length(vQ * vec2(0.85, 1.15)) + (kNoise2(vQ * 2.3 + vM.z * 20.0) - 0.5) * 0.45));      // a puddle of its own under the drip
-    float all = max(max(crest * 0.72, foot * 0.50), max(churn * 0.80, wet)); if (wet > 0.0) all = min(all, wet);
+    float all = max(max(crest * 0.72, foot * 0.50) * (drip ? 0.48 : 1.0), max(churn * 0.80, wet)); if (wet > 0.0) all = min(all, wet);
     c = mix(mix(vec3(0.045, 0.085, 0.10), vC.rgb * 0.62, churn), vC.rgb * mix(0.62, 1.0, kNoise2(m * 9.0 + vM.z * 40.0)), crest); a = all; cover = 1.0;
   } else if (vK.w > 6.5) {   // water stretches as it falls: first a sheet, then strands, then beads. f runs in seconds of fall, so every tear speeds up on its way down
     float y = 0.5 - 0.5 * vQ.y, sec = sqrt(y * vM.x / 4.9), f = (sec - uTime) * 5.0 + vM.z * 40.0, X = vQ.x * vM.y * 11.0 + vM.z * 70.0;

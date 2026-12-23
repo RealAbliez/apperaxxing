@@ -56,7 +56,7 @@ export class Vfx implements KingdomModule {
     for (const [x, y, z, r, k] of VEILS) list.push({ at: V(x - wind.x * 14, y, z - wind.y * 14), way: V(wind.x * 28, 2, wind.y * 28), life: 46, from: r * 0.7, to: r, power: 0.17 * k, albedo: 0.9, count: 5, torn: 1.9, warm: 0.3, glow: [0.085, 0.10, 0.125] });
     // what the wind takes from the rock below the gate fall
     const f = ctx.layout.waterfalls.find((w) => w.id === 'gateFall')!.top;
-    for (const [dx, dy, dz, k] of [[0, -9, 5, 1], [2.5, -15, 4, 1.1], [-2, -20, 5, 0.9], [4, -26, 4, 1.2], [1, -33, 5, 1]]) list.push({ at: V(f[0] + dx, f[1] + dy, f[2] + dz), way: V(wind.x * 15 * k, 2.5 * k, wind.y * 9), life: 13 * k, from: 0.9, to: 4.2 * k, power: 0.20, albedo: 0.95, count: 9, wind: 3, warm: 0.5, torn: 1.9 });
+    for (const [dx, dy, dz, k] of [[0, -9, 5, 1], [2.5, -15, 4, 1.1], [-2, -20, 5, 0.9], [4, -26, 4, 1.2], [1, -33, 5, 1]]) list.push({ at: V(f[0] + dx, f[1] + dy, f[2] + dz), way: V(wind.x * 15 * k, 2.5 * k, wind.y * 9), life: 13 * k, from: 1.4, to: 5.6 * k, power: 0.085, albedo: 0.95, count: 15, wind: 3, warm: 0.5, torn: 1.2 });
     for (let i = 0; i < 4; i++) { const a = i * 1.7; list.push({ at: V(pool.pos[0] + Math.cos(a) * 4, 0.4, pool.pos[2] + Math.sin(a) * 4), way: V(Math.cos(a) * 5, 3.5, Math.sin(a) * 5), life: 14, from: 1.6, to: 4.4, power: 0.16, albedo: 0.55, count: 5 }); }
     // the gutter of the alley breathes: a low haze that takes the colour of the lamps and sets the houses apart
     const line = ctx.layout.undercity.alley.points;

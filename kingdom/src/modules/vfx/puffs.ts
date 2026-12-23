@@ -23,6 +23,7 @@ void main() {
   float swing = aMore.w > 1.0 ? length(aWay.xz) * 0.30 : 0.0, ph = s * 40.0 - uTime * 0.16, bend = sin(age * (3.2 + 2.0 * s) + ph) - sin(ph), slope = cos(age * (3.2 + 2.0 * s) + ph) * (3.2 + 2.0 * s) * age;
   c.xz += bow * swing * age * bend;
   float r = mix(aSize.x, aSize.y, sqrt(age)) * (0.5 + 1.0 * k * k + 0.35 * stray);
+  c += vec3(cos(k * 44.0), 0.5 * sin(k * 71.0), sin(k * 44.0)) * r * 0.62 * smoothstep(0.02, 0.22, age);        // off the axis by about half its own size: a column with holes, not a stack
   float ang = (k - 0.5) * 1.5 + (age - 0.5) * (s < 0.5 ? 0.7 : -0.7), flip = fract(k * 7.0) < 0.5 ? -1.0 : 1.0;
   vec4 v = viewMatrix * vec4(c, 1.0); vec2 q = mat2(cos(ang), sin(ang), -sin(ang), cos(ang)) * position.xy;
   if (aMore.w > 1.0) {   // drawn out along its way, so it reads as torn strokes
@@ -47,7 +48,7 @@ void main() {
   float gone = mix(0.02, 0.86, pow(vP.y, 1.25)), a = t.g * smoothstep(gone, gone + 0.34, t.b) * vP.z * mix(smoothstep(1.0, 0.82, max(abs(vQ.x), abs(vQ.y))), kSat(1.0 - dot(vQ, vQ)), smoothstep(3.0, 7.0, vP.w));   // big veils thin out from their middle, or their cards would show     // strokes at the rim go first
   if (a < 0.006) discard;
   a *= kSat((sceneDist(ivec2(gl_FragCoord.xy), vZ) - 1.0 / gl_FragCoord.w) / (vP.w * 0.8));
-  float low = kLow(vWP.y), v = mix(smoothstep(0.18, 0.78, t.r), 0.5, 0.65 * smoothstep(0.1, 0.8, vP.y)); vec3 dir, c;
+  float low = kLow(vWP.y), v = mix(smoothstep(0.18, 0.78, t.r), 0.5, 0.34 + 0.38 * smoothstep(0.1, 0.8, vP.y)); vec3 dir, c;
   vec3 paint = mix(vec3(0.62, 0.72, 0.76), vec3(0.95, 0.80, 0.66), vL.y) * vL.x;
   if (low > 0.5) {
     // chimney smoke (no warmth of its own) stays grey over the lamps
