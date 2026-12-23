@@ -108,3 +108,70 @@ track would never have proposed.
   Note clue.io/Broad/GSEA hosts are BLOCKED in this environment; GEO is the route.
 - Negative controls that MUST score poorly: nirmatrelvir (well-powered null,
   RECOVER-VITAL) and GPCR-autoantibody neutralisation (BC007, powered null).
+
+---
+
+## 2.5 Differential expression — result: NO SIGNATURE IS RECOVERABLE
+
+Script: `pasc/differential_expression.py`. Cohort: GSE226260 / GPL34284.
+Model class: per-gene Welch t-test on log2 CPM with DESeq2 median-of-ratios size
+factors. Deliberately simple — at 37 subjects a negative-binomial GLM with
+shrunken dispersions would yield more confident-looking p-values from the same
+thin data.
+
+Retained 98 samples / 37 subjects after excluding all 5 samples of `BI4305`
+(conflicting labels; not reassigned by guesswork). 13,567 of 78,932 features
+passed the expression filter. Size factors spanned 3.51×.
+
+### The headline `[MODEL]`
+| analysis | unit of observation | n | genes at FDR < 0.05 |
+|---|---|---|---|
+| A — naive | samples | 52 PASC vs 46 Rec | **53** |
+| B — correct | subjects | 18 PASC vs 19 Rec | **0** |
+
+**All 53 hits in A are artefacts of treating samples as independent subjects.**
+Run deliberately as a paired demonstration, not as two candidate results.
+
+### Residual signal — stated honestly, in both directions
+Analysis B gives **324 genes at raw p<0.01 against 136 expected by chance**
+(~2.4× enrichment). So this is *not* "nothing is there": some real signal
+plausibly exists. It is simply too weak to survive multiple-testing correction
+at n=37. Reporting it as "no difference" would be as wrong as reporting the 53.
+
+### The top-ranked genes do not look immune-related
+Top 15 by subject-level p, mapped via STRING aliases: **BAZ2B, KMT2C, SAP130,
+NIPBL** (chromatin regulators), **DLGAP5** (mitotic spindle), **POC1A, RPGR**
+(centriole/cilium), **GOLGB1** (Golgi), **DHX29**, **SLC5A6**, **C3orf62** —
+and exactly one immune gene, **HLA-DMA**.
+
+Chromatin regulators, cell-cycle and ciliary genes are the classic signature of
+**cell-composition shift or batch effect** in bulk PBMC data, not of a coherent
+immune program.
+
+**What this does and does not establish.** It does NOT refute the submitters'
+published claim of "proinflammatory and immune exhaustion pathways": our method
+(subject-mean log-CPM t-test) differs from theirs, and at q≈0.29 none of these
+genes is individually significant, so reading biology off their identity is
+itself over-interpretation. What it does establish is that **no robust immune
+signature survives a subject-level analysis of this cohort**, and that the
+earlier cross-dataset "convergence on immune exhaustion" (§5 of the evidence
+file) remains unsupported by re-analysis — exactly as flagged there.
+
+### CONSEQUENCE FOR THE STACK — a planned component is being dropped
+**LINCS signature reversal is not supportable on this data and will not be used
+as a primary scoring method.** Signature reversal requires a disease signature;
+reversing a signature with zero FDR-significant genes would produce rankings
+driven by noise, dressed in the authority of a well-known method. Any shortlist
+built that way would be exactly the "confident wrong shortlist" this project was
+told to avoid.
+
+**Revised plan.** Drug scoring proceeds via **network proximity to a curated
+disease module** instead. Proximity does not need an expression signature; it
+needs a disease *gene set*, which can be drawn from curated sources (Open
+Targets, GWAS, literature-curated PASC genes) whose provenance is independent of
+this 37-subject cohort. The LINCS Phase II matrix (5.37 GB, downloading) is
+retained for a *secondary*, clearly-labelled check and in case a better dataset
+is found — not as a primary ranker.
+
+This is a reduction in scope relative to the Phase 2 brief, recorded as such
+rather than quietly substituted.
