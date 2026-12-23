@@ -12,6 +12,8 @@ export interface Adjust { match: string; gain?: number; fog?: number; radius?: n
 /** big soft moonlit-cloud lights far outside the city are `key` without shadow and fog 0 */
 /** a local bank of steam or mist baked into the shot's fog map: x, z, radius, amount 0..1 */
 export type Puff = [x: number, z: number, r: number, k: number];
+/** a colourist's window: a flat lit thing in the world (a sign that shouts) held down in the grade. It follows the camera. Middle, half its width and half its height as vectors in metres */
+export interface Window { at: V3; right: V3; up: V3; gain: number; /** the tube beyond this point (-1 left .. 1 right) is weaker by this factor */ weak: [from: number, gain: number]; /** 0..1 dirt along the lower edge and in the corners */ stain: number }
 export interface ShotLook {
   post: PostParams;
   moon: { /** degrees clockwise from north, degrees above the horizon */ az: number; el: number; color: RGB; /** irradiance */ power: number; /** radians: softness of its shadows */ size: number };
@@ -30,6 +32,7 @@ export interface ShotLook {
   grade: { /** saturation left in the shadows before they are tinted (1 = all): lets the tint win over warm spill */ shadowSat?: number; contrast: number; /** white point: exposed radiance that reaches 1 */ white: number; toe: number; sat: number; shadow: RGB; mid: RGB; high: RGB; /** share of colour bled between channels before the curve: how pale bright lamps burn */ bleed: number };
   /** area of the baked maps on the ground: x0, z0, x1, z1; blur of the glow in metres */ map: [number, number, number, number]; blur: [number, number]; /** below 1 lifts the quieter streets toward the busy ones */ glowGamma: number;
   adjust: Adjust[];
+  window?: Window;
   lights: NamedLight[];
 }
 export const SODIUM = lin(PALETTE.sodium), TUNGSTEN = lin(PALETTE.tungsten), GOLD = lin(PALETTE.gold), CORAL = lin(PALETTE.coral), EMBER = lin(PALETTE.ember), MOON = lin(PALETTE.moon), WHALE = lin(PALETTE.whale);

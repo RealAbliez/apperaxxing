@@ -44,3 +44,10 @@ Backs away and rises, the sea comes up behind the Wall, title in by 27.6 with 2.
 
 # Critic, shot 5, round 1: 6/10
 Stipple in lit haze, pasted ships, clean even ribs, stiff falls with a yellow block, near-identical Crown towers, title's last letter on the Spindle's foot, whale's fluke a white bar. Keep: sea higher than the city, splintered Spindle crown, whale as the only cool light.
+
+# Critic, shot 5, round 2: 7.5/10 (round 1 loses the comparison)
+Major: falls start as hard white sticks and read short. Minor: blown lamp (895,495), nibbled ribs, confetti windows, Tether openings without interiors, winch wheel, black blob (1693,541), pale dashes (1865,558). Keep: hazy moonlit sea with ships, whale and title in clear space, smoky amber depth.
+The pair was not truly blind: the critic had seen round 1. From round 3 a fresh judge compares.
+
+# Critic, shot 2, round 1: 7/10
+Rain chains, clay-doll coats, stair-stepped fine metal, floating gold railing, flat lilac haze; the forty storeys do not register. Keep: figure against amber steam, boat hull as bar, wet reflections right.

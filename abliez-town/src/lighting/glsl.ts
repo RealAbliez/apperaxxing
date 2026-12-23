@@ -44,10 +44,17 @@ float fogPhase(float c){return mix(lkHg(c,uLkPh.z),lkHg(c,uLkPh.x),uLkPh.y);}
  * saturation, then the split tone. Turquoise is found by hue before all this and kept out of the warm tone, so the whale stays the whale.
  */
 export const GRADE_GLSL = /* glsl */`
-uniform vec4 uLkG1;/* contrast, white, toe, saturation */uniform vec4 uLkG2;/* bleed, curve b, curve c, shadow saturation */uniform vec3 uLkGS,uLkGM,uLkGH;
+uniform vec4 uLkG1;/* contrast, white, toe, saturation */uniform vec4 uLkG2;/* bleed, curve b, curve c, shadow saturation */uniform vec3 uLkGS,uLkGM,uLkGH;uniform highp sampler2D uLkSky;
+uniform vec4 uLkW0,uLkW1,uLkW2;/* window: middle and on/off; picture -> window; gain, weak from, weak gain, stain */
+vec3 lkWindow(vec3 c,vec2 uv){
+  if(uLkW0.z<.5)return c;vec2 d=uv-uLkW0.xy,w=vec2(dot(uLkW1.xy,d),dot(uLkW1.zw,d)),a=abs(w);float m=smoothstep(1.03,.96,a.x)*smoothstep(1.08,.92,a.y);if(m<=0.)return c;
+  float n=textureLod(uLkSky,w*vec2(.42,.10)+.37,1.).r,n2=textureLod(uLkSky,w*vec2(1.7,.16)+.11,0.).g,wk=smoothstep(uLkW2.y-.16,uLkW2.y+.16,w.x);
+  float dirt=clamp(smoothstep(.15,-1.05,w.y+(n-.5)*1.3)*.75+smoothstep(.62,1.05,a.x+(n2-.5)*.5)*.55+.35*smoothstep(.55,.8,n2)*smoothstep(.5,-.9,w.y),0.,1.);
+  return c*mix(vec3(1.),uLkW2.x*mix(vec3(1.),uLkW2.z*vec3(1.04,.98,.86),wk)*mix(vec3(1.),vec3(.98,.90,.74)*.9,uLkW2.w*dirt)*(1.-uLkW2.w*.45*dirt),m);
+}
 vec3 lkCurve(vec3 x){vec3 z=pow(x,vec3(uLkG1.x));return z/(z*uLkG2.y+uLkG2.z);}
 vec3 grade(vec3 c,vec2 uv){
-  c=max(c,0.);float cool=min(c.g,c.b)-c.r,whale=clamp(cool/max(max(c.g,c.b),1e-5)*1.7-.25,0.,1.)*smoothstep(.015,.12,c.g);
+  c=max(lkWindow(c,uv),0.);float cool=min(c.g,c.b)-c.r,whale=clamp(cool/max(max(c.g,c.b),1e-5)*1.7-.25,0.,1.)*smoothstep(.015,.12,c.g);
   float mx=max(c.r,max(c.g,c.b)),l0=dot(c,vec3(.25,.60,.15));/* the hotter the light, the more it spills into the other layers */float bl=uLkG2.x*(.35+.65*smoothstep(.12,3.,mx));c=mix(c,vec3(l0),bl*(1.-.45*whale));
   vec3 y=lkCurve(c);float l=dot(y,vec3(.2126,.7152,.0722));y=max(mix(vec3(l),y,uLkG1.w*mix(1.,.90,smoothstep(.35,.95,l))),0.);
   float s=1.-smoothstep(0.,.21,l),h=smoothstep(.30,.85,l),m=1.-s-h;y=mix(vec3(l),y,mix(1.,uLkG2.w,max(s,0.)*(1.-whale)));vec3 t=uLkGS*max(s,0.)+uLkGM*max(m,0.)+uLkGH*h;t=mix(t,vec3(1.),whale*.85);y*=t;
