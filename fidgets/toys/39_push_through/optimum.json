@@ -1,0 +1,75 @@
+{
+ "objective": "Strain in the arms at 12 mm, percent (minimise)",
+ "model": "Each arm is a beam held level at both ends: strain 3 t d / L^2 and force 12 E I d / L^3, with a small allowance for twist (PETG, 2 GPa).",
+ "variables": [
+  {
+   "name": "Number of arms",
+   "param": "plate.part:arms",
+   "range": [
+    2,
+    5
+   ],
+   "chosen": 3.0,
+   "unit": "int"
+  },
+  {
+   "name": "Arm width",
+   "param": "plate.part:arm_w",
+   "range": [
+    1.6,
+    4
+   ],
+   "chosen": 3.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Arm thickness",
+   "param": "plate.part:arm_t",
+   "range": [
+    1.2,
+    4
+   ],
+   "chosen": 3.2,
+   "unit": "mm"
+  },
+  {
+   "name": "Arm winding",
+   "param": "plate.part:wrap",
+   "range": [
+    120,
+    420
+   ],
+   "chosen": 420.0,
+   "unit": "deg"
+  }
+ ],
+ "constraints": [
+  "push of 3 to 6 N",
+  "gap between arms at least 1.2 mm",
+  "strain at most 1.6 % (PETG yields near 3)",
+  "at least 3 arms, so the middle stays level"
+ ],
+ "candidates": 16380,
+ "feasible": 835,
+ "unit": "%",
+ "better": "lower",
+ "best": {
+  "metric": 0.662,
+  "push_n": 3.001,
+  "gap_between_arms_mm": 1.666,
+  "arm_length_mm": 131.947
+ },
+ "baseline": {
+  "what": "short arms, a third of a turn",
+  "metric": 5.066,
+  "met_every_limit": false,
+  "arms": 3.0,
+  "arm_w": 3.0,
+  "arm_t": 2.0,
+  "wrap": 120.0
+ },
+ "limits": "Twist in the arms makes the real push a little softer than this.",
+ "at_range_edge": [
+  "wrap"
+ ]
+}

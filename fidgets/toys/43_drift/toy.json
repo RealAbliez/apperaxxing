@@ -1,0 +1,113 @@
+{
+ "id": 43,
+ "slug": "drift",
+ "name": "Drift",
+ "family": "Squeeze & flex",
+ "mechanism": "Self-centring thumbstick",
+ "gesture": "Push the stick any way, let go, it comes home",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "spider.part": "bottom",
+  "stick.part": "bottom",
+  "lid.part": "top",
+  "cap.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "spider",
+   "the spring's rim sits on the step"
+  ],
+  [
+   "base",
+   "stick",
+   "the tip rocks in the cup"
+  ],
+  [
+   "base",
+   "lid",
+   "three posts hold the lid"
+  ],
+  [
+   "spider",
+   "stick",
+   "the stem fits the spring's hub, and its collar sits below"
+  ],
+  [
+   "spider",
+   "lid",
+   "the lid clamps the rim"
+  ],
+  [
+   "stick",
+   "cap",
+   "the pad clicks onto the stem"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "spider.part",
+   "thick_mm": 1.2,
+   "strain_pct": 1.4,
+   "limit_pct": 2.5,
+   "how": "arm turned and lifted at one end: t / 2 (4 q / L + 6 d / L^2)"
+  }
+ ],
+ "holds": {},
+ "xray": [
+  "lid"
+ ],
+ "explode": {
+  "spider": [
+   0,
+   0,
+   12
+  ],
+  "stick": [
+   0,
+   0,
+   24
+  ],
+  "lid": [
+   0,
+   0,
+   40
+  ],
+  "cap": [
+   0,
+   0,
+   54
+  ]
+ },
+ "camera": {
+  "az": 25,
+  "el": 26,
+  "zoom": 1,
+  "hero": 0.9
+ },
+ "tagline": "Push it anywhere and it comes home",
+ "how": "Rest your thumb in the pad and lean it any way, or roll it round in a circle. Let go and the spring brings it back to the middle.",
+ "feel": "Smooth and evenly springy all the way round.",
+ "noise": "silent",
+ "best_for": "steering your restlessness",
+ "why_optimal": "A light thumb push leans it 20 degrees with the spring strained only 1.2 percent; short spring arms reach 5.1 percent.",
+ "assembly": "Push the stick up through the spring's hub, lay the spring on its three posts with the tip in the cup, press the lid down until it clicks, then press on the pad.",
+ "refine": {
+  "spider": [
+   [
+    "x",
+    2.5
+   ],
+   [
+    "y",
+    2.5
+   ]
+  ]
+ }
+}

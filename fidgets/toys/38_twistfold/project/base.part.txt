@@ -1,0 +1,21 @@
+partdown 2
+part "Lower plate" {
+  material "PETG"
+  color "#a2607f"
+  made by print(walls: 3, infill: 25)
+
+  param sides: count = 5 in 5..8 "Number of sides"
+  param drum_r: length = 23 in 20..28 "Radius of the drum's corners"
+  param high: length = 24 in 14..30 "Height of the folded panels"
+  param twist: angle = 20 in 10..60 "Twist when open"
+  param wall: length = 0.8 in 0.8..1.4 "Panel thickness"
+  let r = drum_r - (wall + 0.06) / cos(180 deg / sides)
+  sketch side_plan on xz { half = polygon([[0, 0], [drum_r + 1.4, 0], [drum_r + 2.4, 1], [drum_r + 2.4, 2.4], [drum_r + 1.8, 3], [0, 3]]) }
+  plate = revolve(side_plan, axis: y)
+  sketch plug_plan on xy(2.6) { p = polygon(plot(i, from: 0, to: sides - 1, count: sides, at: [r * cos(360 deg * i / sides + 0 deg), r * sin(360 deg * i / sides + 0 deg)])) }
+  plug = extrude(plug_plan, 5.2)
+  sketch neck_plan on xy(6.6) { p = rect(90, 90) - polygon(plot(i, from: 0, to: sides - 1, count: sides, at: [(r - 0.85) * cos(360 deg * i / sides + 0 deg), (r - 0.85) * sin(360 deg * i / sides + 0 deg)])) }
+  neck = cut(neck_plan, depth: 1.6)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

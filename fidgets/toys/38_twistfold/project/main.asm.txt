@@ -1,0 +1,8 @@
+partdown 2
+assembly "Twistfold" {
+  use base = part("base.part")
+  use drum = part("drum.part")
+  use cap = part("cap.part")
+  joint drum_seat = fixed(base.home, drum.home, same_way: true)
+  joint cap_seat = fixed(base.home, cap.home, same_way: true)
+}

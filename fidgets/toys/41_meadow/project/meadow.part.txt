@@ -1,0 +1,14 @@
+partdown 2
+part "Meadow" {
+  material "TPU 95A" (density: 0.00121 g/mm3)
+  color "#e0529c"
+  made by print(walls: 3, infill: 100)
+
+  param pitch: length = 5.4 in 3.6..7 "Space from stalk to stalk"
+  param high: length = 11 in 8..18 "Height of the middle stalks"
+  param thick: length = 1.6 in 1.6..3 "Stalk thickness at the root"
+  // Soft pod with a gentle hill of blunt stalks, set out like a sunflower. Shaped from those three numbers.
+  meadow = import("meadow.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

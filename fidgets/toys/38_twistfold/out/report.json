@@ -1,0 +1,104 @@
+{
+ "notes": [
+  "NOTE design.json lacks \"up\". If the design starts from an imported file, set it as --help import says, before any test or tab."
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 16.0,
+ "walls": {
+  "base.part": "passes. It is 1.2 mm. It is thinnest near [2.5, -18.9, 7.8] mm.",
+  "cap.part": "passes. It is 1.2 mm. It is thinnest near [-7.3, 16.2, 33.4] mm.",
+  "drum.part": "passes. It is 0.792 mm. It is thinnest near [7, -20.7, 8.1] mm."
+ },
+ "overhangs": {
+  "base.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "593 mm2 NEEDS SUPPORT",
+    "front": "106 mm2 NEEDS SUPPORT",
+    "back": "106 mm2 NEEDS SUPPORT",
+    "left": "107 mm2 NEEDS SUPPORT",
+    "right": "84 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "cap.part": {
+   "clean_sides": [
+    "top"
+   ],
+   "others": {
+    "bottom": "595 mm2 NEEDS SUPPORT",
+    "front": "116 mm2 NEEDS SUPPORT",
+    "back": "85 mm2 NEEDS SUPPORT",
+    "left": "105 mm2 NEEDS SUPPORT",
+    "right": "106 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  },
+  "drum.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "1150 mm2 NEEDS SUPPORT",
+    "back": "1003 mm2 NEEDS SUPPORT",
+    "left": "1224 mm2 NEEDS SUPPORT",
+    "right": "815 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "drum": true,
+  "cap": true
+ },
+ "size_mm": [
+  50.8,
+  50.8,
+  40.0
+ ],
+ "longest_mm": 50.8,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "drum / cap": 0.047
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 115,
+  "source": "7175090cf66e5585"
+ },
+ "optimum": {
+  "objective": "Twist of the top on the way down, degrees (maximise)",
+  "candidates": 42432,
+  "feasible": 2092,
+  "best": {
+   "metric": 39.849,
+   "panel_stretch_pct": 5.479,
+   "crease_lean_deg": 54.047,
+   "opening_left_mm": 9.383,
+   "travel_mm": 14.4,
+   "tall_mm": 40.0
+  },
+  "baseline": {
+   "what": "almost no starting twist",
+   "metric": 35.893,
+   "met_every_limit": false,
+   "sides": 8.0,
+   "drum_r": 24.0,
+   "high": 22.0,
+   "twist": 10.0,
+   "wall": 0.9
+  }
+ },
+ "bodies": 3,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "7175090cf66e5585"
+}

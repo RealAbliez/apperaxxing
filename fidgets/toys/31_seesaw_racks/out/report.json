@@ -5,9 +5,9 @@
  "kernel_sweep": "passes.",
  "filament_g": 16.0,
  "walls": {
-  "base.part": "FAILS. It is 0.736 mm. It is thinnest near [-16.6, -0.2, 12.6] mm.",
+  "base.part": "passes. It is 0.837 mm. It is thinnest near [-16.6, -0.2, 12.6] mm.",
   "left_bar.part": "FAILS. It is 0.727 mm. It is thinnest near [-8.6, 5.6, 5.4] mm.",
-  "lid.part": "FAILS. It is 0.15 mm. It is thinnest near [24.2, -11.6, 8.9] mm.",
+  "lid.part": "passes. It is 1.15 mm. It is thinnest near [-14.5, -2.3, 10] mm.",
   "pinion.part": "passes. It is 1.283 mm. It is thinnest near [-4.5, -2.6, 5.4] mm.",
   "right_bar.part": "FAILS. It is 0.727 mm. It is thinnest near [-8.6, -5.6, 5.4] mm."
  },
@@ -17,24 +17,24 @@
     "bottom"
    ],
    "others": {
-    "top": "335 mm2 NEEDS SUPPORT",
-    "front": "190 mm2 NEEDS SUPPORT",
-    "back": "189 mm2 NEEDS SUPPORT",
-    "left": "208 mm2 NEEDS SUPPORT",
-    "right": "155 mm2 NEEDS SUPPORT"
+    "top": "359 mm2 NEEDS SUPPORT",
+    "front": "178 mm2 NEEDS SUPPORT",
+    "back": "211 mm2 NEEDS SUPPORT",
+    "left": "214 mm2 NEEDS SUPPORT",
+    "right": "166 mm2 NEEDS SUPPORT"
    },
    "prints_on": "bottom"
   },
   "left_bar.part": {
    "clean_sides": [
+    "bottom",
     "right"
    ],
    "others": {
-    "bottom": "196 mm2 NEEDS SUPPORT",
     "top": "196 mm2 NEEDS SUPPORT",
     "front": "252 mm2 NEEDS SUPPORT",
     "back": "252 mm2 NEEDS SUPPORT",
-    "left": "77 mm2 NEEDS SUPPORT"
+    "left": "73 mm2 NEEDS SUPPORT"
    },
    "prints_on": "bottom"
   },
@@ -47,7 +47,7 @@
     "right"
    ],
    "others": {
-    "bottom": "1251 mm2 NEEDS SUPPORT"
+    "bottom": "1270 mm2 NEEDS SUPPORT"
    },
    "prints_on": "top"
   },
@@ -66,14 +66,14 @@
   },
   "right_bar.part": {
    "clean_sides": [
+    "bottom",
     "right"
    ],
    "others": {
-    "bottom": "193 mm2 NEEDS SUPPORT",
     "top": "194 mm2 NEEDS SUPPORT",
     "front": "252 mm2 NEEDS SUPPORT",
     "back": "252 mm2 NEEDS SUPPORT",
-    "left": "77 mm2 NEEDS SUPPORT"
+    "left": "73 mm2 NEEDS SUPPORT"
    },
    "prints_on": "bottom"
   }
@@ -107,8 +107,8 @@
   "seconds": 4.0,
   "fps": 8,
   "fingers": 2,
-  "glb_kb": 202,
-  "source": "efc8cbbf0e063281"
+  "glb_kb": 188,
+  "source": "06f3b84d4bff0077"
  },
  "optimum": {
   "objective": "Travel of each pad, mm (maximise)",
@@ -131,15 +131,11 @@
   }
  },
  "bodies": 5,
- "fails": [
-  "walls: base.part: FAILS. It is 0.736 mm. It is thinnest near [-16.6, -0.2, 12.6] mm. (list it under flexures if it's meant to bend)",
-  "walls: left_bar.part: FAILS. It is 0.727 mm. It is thinnest near [-8.6, 5.6, 5.4] mm. (list it under flexures if it's meant to bend)",
-  "print: left_bar.part needs supports on its bottom: 196 mm2 NEEDS SUPPORT. Clean sides: ['right']",
-  "walls: lid.part: FAILS. It is 0.15 mm. It is thinnest near [24.2, -11.6, 8.9] mm. (list it under flexures if it's meant to bend)",
-  "walls: right_bar.part: FAILS. It is 0.727 mm. It is thinnest near [-8.6, -5.6, 5.4] mm. (list it under flexures if it's meant to bend)",
-  "print: right_bar.part needs supports on its bottom: 193 mm2 NEEDS SUPPORT. Clean sides: ['right']"
+ "fails": [],
+ "warnings": [
+  "walls: left_bar.part FAILS. It is 0.727 mm. It is thinnest near [-8.6, 5.6, 5.4] mm. Accepted: only at the tips of the rack teeth",
+  "walls: right_bar.part FAILS. It is 0.727 mm. It is thinnest near [-8.6, -5.6, 5.4] mm. Accepted: only at the tips of the rack teeth"
  ],
- "warnings": [],
- "pass": false,
- "source": "efc8cbbf0e063281"
+ "pass": true,
+ "source": "06f3b84d4bff0077"
 }

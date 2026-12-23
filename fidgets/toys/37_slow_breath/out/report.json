@@ -1,0 +1,86 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 12.0,
+ "walls": {
+  "base.part": "passes. It is 1.6 mm. It is thinnest near [21.8, -0.7, 1.6] mm.",
+  "bellows.part": "passes. It is 0.797 mm. It is thinnest near [12.3, 20.7, 43.5] mm."
+ },
+ "overhangs": {
+  "base.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "634 mm2 NEEDS SUPPORT",
+    "front": "253 mm2 NEEDS SUPPORT",
+    "back": "271 mm2 NEEDS SUPPORT",
+    "left": "248 mm2 NEEDS SUPPORT",
+    "right": "239 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "bellows.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "445 mm2 NEEDS SUPPORT",
+    "back": "445 mm2 NEEDS SUPPORT",
+    "left": "474 mm2 NEEDS SUPPORT",
+    "right": "475 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "bellows": true
+ },
+ "size_mm": [
+  64.0,
+  64.0,
+  45.5
+ ],
+ "longest_mm": 69.9,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 6.5,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 1250,
+  "source": "a6382d3b4d1caf8e"
+ },
+ "optimum": {
+  "objective": "Worst miss from a 5 s refill, s (minimise)",
+  "candidates": 67473,
+  "feasible": 338,
+  "best": {
+   "metric": 1.23,
+   "refill_s": 4.787,
+   "refill_tight_print_s": 6.172,
+   "refill_loose_print_s": 3.77,
+   "push_n": 8.106,
+   "air_ml": 48.304,
+   "strain_pct": 10.667
+  },
+  "baseline": {
+   "what": "plain 1 mm hole, about like a very short groove",
+   "metric": 4.819,
+   "met_every_limit": false,
+   "plug_r": 22.0,
+   "leak_w": 1.6,
+   "leak_d": 1.2,
+   "fold": 6.0,
+   "wall": 0.9
+  }
+ },
+ "bodies": 2,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "a6382d3b4d1caf8e"
+}

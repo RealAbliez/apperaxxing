@@ -1,0 +1,30 @@
+partdown 2
+part "Loops" {
+  material "PETG"
+  color "#f7a8cf"
+  made by print(walls: 3, infill: 25)
+
+  param t1: length = 1 in 0.8..2 "Outer loop thickness"
+  param t2: length = 1.3 in 0.8..2 "Middle loop thickness"
+  param t3: length = 1.7 in 0.8..2 "Inner loop thickness"
+  param gap: length = 3.8 in 2..5 "Gap that closes at each step"
+  param tall: length = 11 in 8..16 "Height"
+  let a1 = 31
+  let b1 = 26
+  let low = 0 - b1 + 1.2
+  let b2 = b1 - (gap + t1) / 2 - 0.6
+  let b3 = b2 - (gap + t2) / 2 - 0.6
+  let a2 = a1 - gap - t1 - 3.4
+  let a3 = a2 - gap - t2 - 3.4
+  let y2 = 0 - (gap + t1) / 2 + 0.6
+  let y3 = y2 - (gap + t2) / 2 + 0.6
+  // Three ovals, one inside the next, joined at the bottom. Squeezing closes the first gap, then the second.
+  sketch plan on xy { one = ellipse(w: 2 * (a1), h: 2 * (b1)) - ellipse(w: 2 * (a1 - t1), h: 2 * (b1 - t1))
+    two = ellipse(w: 2 * (a2), h: 2 * (b2), center: [0, y2]) - ellipse(w: 2 * (a2 - t2), h: 2 * (b2 - t2), center: [0, y2])
+    three = ellipse(w: 2 * (a3), h: 2 * (b3), center: [0, y3]) - ellipse(w: 2 * (a3 - t3), h: 2 * (b3 - t3), center: [0, y3]) }
+  loops = extrude(plan, tall)
+  sketch pads_plan on xy { thumb = rect(17, 3.2, corner: 1.5, center: [0, b1 + 0.4]) + rect(24, 3.4, corner: 1.6, center: [0, 0 - b1 - 0.4]) }
+  pads = extrude(pads_plan, tall)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

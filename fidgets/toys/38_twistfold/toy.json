@@ -1,0 +1,76 @@
+{
+ "id": 38,
+ "slug": "twistfold",
+ "name": "Twistfold",
+ "family": "Squeeze & flex",
+ "mechanism": "Kresling origami column",
+ "gesture": "Press and it corkscrews flat, let go and it unwinds",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "drum.part": "bottom",
+  "cap.part": "top"
+ },
+ "materials": [
+  "PETG",
+  "TPU 95A"
+ ],
+ "contacts": [
+  [
+   "base",
+   "drum",
+   "the collar grips the plug"
+  ],
+  [
+   "cap",
+   "drum",
+   "the collar grips the plug"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "drum.part",
+   "thick_mm": 0.9,
+   "strain_pct": 14,
+   "limit_pct": 25,
+   "how": "crease bending t / (2 r) over a 3 mm wide fold, plus the panel stretch that the fold can't avoid"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "cap": [
+   0,
+   0,
+   16
+  ],
+  "drum": [
+   0,
+   0,
+   6
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 24,
+  "zoom": 1,
+  "hero": 0.2
+ },
+ "tagline": "Press it and it corkscrews flat",
+ "how": "Rest your palm on the top plate and press. The folded drum twists as it goes down, turning your hand a little, and unwinds when you let go.",
+ "feel": "A press that turns into a twist.",
+ "noise": "silent",
+ "best_for": "a slow, whole-hand press",
+ "why_optimal": "The top turns 39.8 degrees on the way down while the panels stretch under 6 percent; a drum with no starting twist turns 35.9 degrees.",
+ "assembly": "Push a plate into each end of the drum until the collar's rib drops into the groove.",
+ "refine": {
+  "drum": [
+   [
+    "z",
+    3
+   ]
+  ]
+ }
+}

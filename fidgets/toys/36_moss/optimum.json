@@ -1,0 +1,64 @@
+{
+ "objective": "Squash under a 40 N squeeze, percent (maximise)",
+ "model": "Open-lattice rule: stiffness is about 26 MPa times density squared, for a gyroid of density 3.09 wall / cell. That goes into the contact formula for a ball between two flat hands.",
+ "variables": [
+  {
+   "name": "Cell size",
+   "param": "moss.part:cell",
+   "range": [
+    12,
+    20
+   ],
+   "chosen": 15.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Wall",
+   "param": "moss.part:wall",
+   "range": [
+    0.8,
+    1.6
+   ],
+   "chosen": 1.1,
+   "unit": "mm"
+  },
+  {
+   "name": "Ball radius",
+   "param": "moss.part:ball_r",
+   "range": [
+    22,
+    28
+   ],
+   "chosen": 24.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "at least 3.2 cells across, so it feels even",
+  "holes under 7.4 mm, too small for a fingertip",
+  "walls at least 1.1 mm, so every edge can be rounded blunt",
+  "wall strain at most 25 % (TPU)",
+  "at most 54 mm across"
+ ],
+ "candidates": 1071,
+ "feasible": 258,
+ "unit": "%",
+ "better": "higher",
+ "best": {
+  "metric": 9.773,
+  "squash_percent": 9.773,
+  "density_percent": 25.606,
+  "weight_g": 17.946,
+  "wall_strain_pct": 2.15,
+  "holes_mm": 6.4
+ },
+ "baseline": {
+  "what": "common 12 mm lattice",
+  "metric": 7.805,
+  "met_every_limit": false,
+  "cell": 12.0,
+  "wall": 1.0,
+  "ball_r": 25.0
+ },
+ "limits": "The density rule can be out by a factor of two for real prints. Print a small cube first and change the wall if it feels wrong."
+}

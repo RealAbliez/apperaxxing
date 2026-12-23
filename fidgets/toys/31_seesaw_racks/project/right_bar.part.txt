@@ -14,8 +14,8 @@ part "Right bar" {
   // Lower neck through the front of the case. The taller body behind it can't follow.
   sketch neck_plan on xy(2.3) { neck = rect(front + 2 - (inner - base.stroke / 2 - 6), 3.4, center: [(front + 2 + inner - base.stroke / 2 - 6) / 2, -1 * (r + 1.2 * base.m + 1.8)], corner: 0.6) }
   neck = extrude(neck_plan, 4)
-  sketch pad_plan on xy(0.6) { pad = rect(7, base.half_w - 1.4, center: [front + 3.5, -1 * (base.half_w / 2 + 0.3)], corner: 3) }
-  pad = extrude(pad_plan, 11)
+  sketch pad_plan on xy(2.3) { pad = rect(7, base.half_w - 1.4, center: [front + 3.5, -1 * (base.half_w / 2 + 0.3)], corner: 3) }
+  pad = extrude(pad_plan, 9.6)
   soft = fillet(edges(pad.end, pad.sides) + edges(pad.start, pad.sides), 1)
 
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

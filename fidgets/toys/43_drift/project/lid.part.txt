@@ -1,0 +1,15 @@
+partdown 2
+part "Lid" {
+  material "PETG"
+  color "#e0529c"
+  made by print(walls: 3, infill: 25)
+
+  sketch side_plan on xz { half = polygon([[20.4, 11.7], [28, 11.7], [28, 18.6], [27.4, 19.2], [8, 19.2], [7.2, 18.4], [7.2, 16.8], [18.6, 16.8], [20.4, 14.6]]) }
+  lid = revolve(side_plan, axis: y)
+  sketch holes_plan on xy { h = repeat(circle(r: 2.35), at: [[20.438, 11.800], [-20.438, 11.800], [-0.000, -23.600]]) }
+  holes = cut(holes_plan)
+  sketch sinks_plan on xy(19.3) { h = repeat(circle(r: 2.8), at: [[20.438, 11.800], [-20.438, 11.800], [-0.000, -23.600]]) }
+  sinks = cut(sinks_plan, depth: 2.9)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

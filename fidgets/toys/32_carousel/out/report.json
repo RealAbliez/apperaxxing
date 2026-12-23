@@ -1,9 +1,9 @@
 {
  "notes": [],
  "kernel_sweep": "passes.",
- "filament_g": 22.0,
+ "filament_g": 23.0,
  "walls": {
-  "base.part": "FAILS. It is 0.787 mm. It is thinnest near [-23.6, -16.7, 8.9] mm.",
+  "base.part": "passes. It is 0.837 mm. It is thinnest near [-23.7, -16.2, 8.9] mm.",
   "bead.part": "passes. It is 1.923 mm. It is thinnest near [-3.8, -3.1, 3.5] mm.",
   "driver.part": "passes. It is 1.923 mm. It is thinnest near [-3.1, -3.7, 3.5] mm.",
   "frame_ring.part": "passes. It is 1.054 mm. It is thinnest near [-22.8, 14.8, 2.5] mm.",
@@ -16,10 +16,10 @@
    ],
    "others": {
     "top": "2422 mm2 NEEDS SUPPORT",
-    "front": "83 mm2 NEEDS SUPPORT",
-    "back": "80 mm2 NEEDS SUPPORT",
+    "front": "84 mm2 NEEDS SUPPORT",
+    "back": "82 mm2 NEEDS SUPPORT",
     "left": "205 mm2 NEEDS SUPPORT",
-    "right": "208 mm2 NEEDS SUPPORT"
+    "right": "206 mm2 NEEDS SUPPORT"
    },
    "prints_on": "bottom"
   },
@@ -154,7 +154,7 @@
   "fps": 8,
   "fingers": 1,
   "glb_kb": 248,
-  "source": "cfe9fe8be334fc59"
+  "source": "2b0ddcada2889b2b"
  },
  "optimum": {
   "objective": "Slack in the whole train at its tightest, mm (minimise)",
@@ -179,10 +179,8 @@
   }
  },
  "bodies": 15,
- "fails": [
-  "walls: base.part: FAILS. It is 0.787 mm. It is thinnest near [-23.6, -16.7, 8.9] mm. (list it under flexures if it's meant to bend)"
- ],
+ "fails": [],
  "warnings": [],
- "pass": false,
- "source": "cfe9fe8be334fc59"
+ "pass": true,
+ "source": "2b0ddcada2889b2b"
 }

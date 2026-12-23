@@ -1,0 +1,72 @@
+{
+ "notes": [
+  "NOTE plate.part: a thin gap or wall was closed here",
+  "NOTE plate.part: faces that nearly touch were made to touch",
+  "NOTE plate.part: separate solids have become one",
+  "NOTE plate.part: these notes begin at line 20"
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 11.0,
+ "walls": {
+  "plate.part": "passes. It is 2.273 mm. It is thinnest near [-3.9, -26.8, 2.1] mm."
+ },
+ "overhangs": {
+  "plate.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "1107 mm2 NEEDS SUPPORT",
+    "front": "549 mm2 NEEDS SUPPORT",
+    "back": "700 mm2 NEEDS SUPPORT",
+    "left": "636 mm2 NEEDS SUPPORT",
+    "right": "651 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "plate": true
+ },
+ "size_mm": [
+  64.0,
+  64.0,
+  6.0
+ ],
+ "longest_mm": 64.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 1062,
+  "source": "0b042cf0175ca8b1"
+ },
+ "optimum": {
+  "objective": "Strain in the arms at 12 mm, percent (minimise)",
+  "candidates": 16380,
+  "feasible": 835,
+  "best": {
+   "metric": 0.662,
+   "push_n": 3.001,
+   "gap_between_arms_mm": 1.666,
+   "arm_length_mm": 131.947
+  },
+  "baseline": {
+   "what": "short arms, a third of a turn",
+   "metric": 5.066,
+   "met_every_limit": false,
+   "arms": 3.0,
+   "arm_w": 3.0,
+   "arm_t": 2.0,
+   "wrap": 120.0
+  }
+ },
+ "bodies": 1,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "0b042cf0175ca8b1"
+}

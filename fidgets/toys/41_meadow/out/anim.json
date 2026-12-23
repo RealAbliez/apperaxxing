@@ -1,0 +1,21 @@
+{
+ "bodies": {
+  "meadow": {
+   "morph": 14,
+   "morph_error_mm": 0.303,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 15490,
+   "file": "meadow.part",
+   "color": "#e0529c",
+   "material": "TPU 95A"
+  }
+ },
+ "seconds": 5.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 2719,
+ "source": "4a83f197c6a2e79a"
+}

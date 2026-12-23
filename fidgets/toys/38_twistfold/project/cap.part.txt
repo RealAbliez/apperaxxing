@@ -1,0 +1,17 @@
+partdown 2
+part "Upper plate" {
+  material "PETG"
+  color "#a2607f"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let r = base.drum_r - (base.wall + 0.06) / cos(180 deg / base.sides)
+  sketch side_plan on xz { half = polygon([[0, 16 + base.high], [base.drum_r + 1.4, 16 + base.high], [base.drum_r + 2.4, 15 + base.high], [base.drum_r + 2.4, 13.6 + base.high], [base.drum_r + 1.8, 13 + base.high], [0, 13 + base.high]]) }
+  plate = revolve(side_plan, axis: y)
+  sketch plug_plan on xy(8.2 + base.high) { p = polygon(plot(i, from: 0, to: base.sides - 1, count: base.sides, at: [r * cos(360 deg * i / base.sides + base.twist), r * sin(360 deg * i / base.sides + base.twist)])) }
+  plug = extrude(plug_plan, 5.2)
+  sketch neck_plan on xy(11 + base.high) { p = rect(90, 90) - polygon(plot(i, from: 0, to: base.sides - 1, count: base.sides, at: [(r - 0.85) * cos(360 deg * i / base.sides + base.twist), (r - 0.85) * sin(360 deg * i / base.sides + base.twist)])) }
+  neck = cut(neck_plan, depth: 1.6)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -14,5 +14,5 @@ def stl(m, name="part"):
     for a, b, c in f:
         p, q, r = v[a], v[b], v[c]; n = np.cross(q - p, r - p); l = np.linalg.norm(n)
         if l < 1e-9: continue
-        out.append("facet normal %.5g %.5g %.5g\nouter loop\nvertex %.6g %.6g %.6g\nvertex %.6g %.6g %.6g\nvertex %.6g %.6g %.6g\nendloop\nendfacet" % (*(n / l), *p, *q, *r))
+        out.append("facet normal %.3g %.3g %.3g\nouter loop\nvertex %.3f %.3f %.3f\nvertex %.3f %.3f %.3f\nvertex %.3f %.3f %.3f\nendloop\nendfacet" % (*(n / l), *p, *q, *r))
     return ("\n".join(out + ["endsolid " + name]) + "\n").encode()

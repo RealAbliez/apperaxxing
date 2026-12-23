@@ -1,0 +1,52 @@
+{
+ "id": 41,
+ "slug": "meadow",
+ "name": "Meadow",
+ "family": "Squeeze & flex",
+ "mechanism": "Field of flexing blades",
+ "gesture": "Stroke your thumb across and the field ripples",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "meadow.part": "bottom"
+ },
+ "materials": [
+  "TPU 95A"
+ ],
+ "contacts": [],
+ "flexures": [
+  {
+   "part": "meadow.part",
+   "thick_mm": 2,
+   "strain_pct": 14,
+   "limit_pct": 25,
+   "how": "stalk held at its root and pushed at its tip: 3 t d / (2 L^2)"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 25,
+  "el": 34,
+  "zoom": 1,
+  "hero": 0.6
+ },
+ "tagline": "Stroke it and the field ripples",
+ "how": "Drag your thumb across the stalks in any direction. They bend out of the way in a wave and stand up again behind it.",
+ "feel": "Soft, tickly and slightly springy.",
+ "noise": "silent",
+ "best_for": "quiet stroking under a desk",
+ "why_optimal": "A stroke should take about 0.698 N, the lightest at which the stalks still stand and print cleanly; thick 3 mm stalks would take 7.82 N.",
+ "assembly": "One piece in soft TPU. Print it slowly, with a little cooling, so the stalks stay straight.",
+ "refine": {
+  "meadow": [
+   [
+    "z",
+    3
+   ]
+  ]
+ },
+ "morph_tol": 0.4
+}

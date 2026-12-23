@@ -1,0 +1,31 @@
+{
+ "bodies": {
+  "base": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2944,
+   "file": "base.part",
+   "color": "#ffd9a0",
+   "material": "PETG"
+  },
+  "bellows": {
+   "morph": 2,
+   "morph_error_mm": 0.0,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 36294,
+   "file": "bellows.part",
+   "color": "#f7a8cf",
+   "material": "TPU 95A"
+  }
+ },
+ "seconds": 6.5,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 1250,
+ "source": "a6382d3b4d1caf8e"
+}

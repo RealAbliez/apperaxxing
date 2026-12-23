@@ -1,0 +1,134 @@
+{
+ "notes": [
+  "NOTE spider.part: a very thin wall or gap is left here",
+  "NOTE spider.part: separate solids have become one"
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 28.0,
+ "walls": {
+  "base.part": "passes. It is 0.837 mm. It is thinnest near [0.8, -23.8, 18.9] mm.",
+  "cap.part": "passes. It is 2.6 mm. It is thinnest near [-2.6, -0.9, 27.6] mm.",
+  "lid.part": "passes. It is 0.855 mm. It is thinnest near [18.4, 10.7, 11.7] mm.",
+  "spider.part": "passes. It is 1.1 mm. It is thinnest near [11.3, -0.4, 11.1] mm.",
+  "stick.part": "passes. It is 1.037 mm. It is thinnest near [1, -0.2, 30.1] mm."
+ },
+ "overhangs": {
+  "base.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "1069 mm2 NEEDS SUPPORT",
+    "front": "287 mm2 NEEDS SUPPORT",
+    "back": "293 mm2 NEEDS SUPPORT",
+    "left": "371 mm2 NEEDS SUPPORT",
+    "right": "372 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "cap.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "lid.part": {
+   "clean_sides": [
+    "top"
+   ],
+   "others": {
+    "bottom": "707 mm2 NEEDS SUPPORT",
+    "front": "230 mm2 NEEDS SUPPORT",
+    "back": "230 mm2 NEEDS SUPPORT",
+    "left": "224 mm2 NEEDS SUPPORT",
+    "right": "224 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  },
+  "spider.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "1728 mm2 NEEDS SUPPORT",
+    "front": "119 mm2 NEEDS SUPPORT",
+    "back": "159 mm2 NEEDS SUPPORT",
+    "left": "146 mm2 NEEDS SUPPORT",
+    "right": "146 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "stick.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "127 mm2 NEEDS SUPPORT",
+    "back": "89 mm2 NEEDS SUPPORT",
+    "left": "157 mm2 NEEDS SUPPORT",
+    "right": "117 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "spider": true,
+  "stick": true,
+  "lid": true,
+  "cap": true
+ },
+ "size_mm": [
+  56.0,
+  56.0,
+  30.4
+ ],
+ "longest_mm": 56.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "base / stick": 0.0,
+  "spider / stick": 0.05,
+  "stick / lid": 0.494,
+  "lid / cap": 0.594
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 5.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 1902,
+  "source": "4c3a66c7578cc75a"
+ },
+ "optimum": {
+  "objective": "Strain in the spring at 20 degrees of lean, percent (minimise)",
+  "candidates": 12675,
+  "feasible": 1132,
+  "best": {
+   "metric": 1.203,
+   "push_at_pad_n": 1.044,
+   "gap_between_arms_mm": 1.305,
+   "arm_length_mm": 74.665
+  },
+  "baseline": {
+   "what": "short arms, a quarter turn",
+   "metric": 5.099,
+   "met_every_limit": false,
+   "arms": 3.0,
+   "arm_w": 3.0,
+   "arm_t": 1.0,
+   "wrap": 90.0
+  }
+ },
+ "bodies": 5,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "4c3a66c7578cc75a"
+}

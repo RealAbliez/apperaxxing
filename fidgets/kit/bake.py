@@ -51,15 +51,17 @@ def quat(M):
 class Glb:
     def __init__(self): self.bin = bytearray(); self.views = []; self.acc = []; self.j = dict(asset=dict(version="2.0", generator="fidgetkit"), scene=0)
     def add(self, a, kind, target=None, minmax=False):
-        a = np.ascontiguousarray(a); comp = {np.dtype("<f4"): 5126, np.dtype("<u4"): 5125, np.dtype("<u2"): 5123, np.dtype("i1"): 5120}[a.dtype]
+        a = np.ascontiguousarray(a); comp = {np.dtype("<f4"): 5126, np.dtype("<u4"): 5125, np.dtype("<u2"): 5123, np.dtype("i1"): 5120, np.dtype("<i2"): 5122}[a.dtype]
         while len(self.bin) % 4: self.bin.append(0)
         v = dict(buffer=0, byteOffset=len(self.bin), byteLength=a.nbytes)
         if target: v["target"] = target
         if a.dtype == np.dtype("i1"): v["byteStride"] = 4
+        if a.dtype == np.dtype("<i2"): v["byteStride"] = 8
         self.views.append(v); self.bin += a.tobytes()
         x = dict(bufferView=len(self.views) - 1, componentType=comp, count=len(a), type=kind)
-        if a.dtype == np.dtype("i1"): x["normalized"] = True
-        if minmax: x["min"] = np.atleast_1d(a.min(0)).astype(float).tolist(); x["max"] = np.atleast_1d(a.max(0)).astype(float).tolist()
+        if a.dtype in (np.dtype("i1"), np.dtype("<i2")): x["normalized"] = True
+        if minmax and a.dtype == np.dtype("<i2"): x["min"] = a[:, :3].min(0).astype(int).tolist(); x["max"] = a[:, :3].max(0).astype(int).tolist()
+        elif minmax: x["min"] = np.atleast_1d(a.min(0)).astype(float).tolist(); x["max"] = np.atleast_1d(a.max(0)).astype(float).tolist()
         self.acc.append(x); return len(self.acc) - 1
     def save(self, path):
         while len(self.bin) % 4: self.bin.append(0)
@@ -133,16 +135,16 @@ def bake(toy, fps=24, max_tris=70000):
             prim = dict(attributes=dict(POSITION=g.add(pv.astype("<f4"), "VEC3", 34962, True), NORMAL=g.add(n8(pn), "VEC3", 34962)), indices=g.add(idx, "SCALAR", 34963), material=matidx[mk]); me = dict(name=name, primitives=[prim])
             if disp is not None:
                 A = (disp - disp[0]).reshape(T, -1); U, S, Vt = np.linalg.svd(A, full_matrices=False)
-                for k in range(1, min(9, len(S)) + 1):
+                for k in range(1, min(24, len(S)) + 1):
                     err = np.abs(A - (U[:, :k] * S[:k]) @ Vt[:k]).max()
-                    if err < 0.08: break
-                W = U[:, :k] * S[:k]; s = np.abs(W).max(0); s[s < 1e-9] = 1; W = W / s; H = (Vt[:k] * s[:, None]).reshape(k, -1, 3)
+                    if err < toy.meta.get("morph_tol", 0.08): break
+                W = U[:, :k] * S[:k]; s = np.maximum(np.abs(Vt[:k]).max(1), 1e-9); W = W * s; H = (Vt[:k] / s[:, None]).reshape(k, -1, 3); big = np.maximum(np.abs(W).max(0), 1e-6)      # shapes scaled to fill 16 bits; the weights carry the millimetres
                 def fnorm(vv):
                     n = np.cross(vv[f[:, 1]] - vv[f[:, 0]], vv[f[:, 2]] - vv[f[:, 0]]); return n / np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-20)
                 prim["targets"] = []
-                for h in H:
-                    a, _ = np.zeros(0), 0; q = split_normals_like(base + h, base, f, src, pf, pn) - pn
-                    prim["targets"].append(dict(POSITION=g.add(h[src].astype("<f4"), "VEC3", 34962, True), NORMAL=g.add(q.astype("<f4"), "VEC3", 34962)))
+                for h, amp in zip(H, big):
+                    q = (split_normals_like(base + h * amp, base, f, src, pf, pn) - pn) / amp
+                    prim["targets"].append(dict(POSITION=g.add(np.concatenate([np.round(h[src] * 32767), np.zeros((len(src), 1))], 1).astype("<i2"), "VEC3", 34962, True), NORMAL=g.add(n8(q), "VEC3", 34962)))
                 me["weights"] = [0.0] * k; me["extras"] = dict(targetNames=["flex%d" % i for i in range(k)]); info["bodies"][name] = dict(morph=k, morph_error_mm=round(float(err), 3))
             meshes.append(me); nodes[node]["mesh"] = meshidx[name] = len(meshes) - 1
             if disp is not None: track(node, "weights", W.reshape(-1))

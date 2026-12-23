@@ -1,0 +1,55 @@
+{
+ "id": 39,
+ "slug": "push_through",
+ "name": "Push through",
+ "family": "Squeeze & flex",
+ "mechanism": "Flat spiral flexure",
+ "gesture": "Press the middle through the plate and back again",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "plate.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [],
+ "flexures": [
+  {
+   "part": "plate.part",
+   "thick_mm": 2.4,
+   "strain_pct": 1.0,
+   "limit_pct": 2.5,
+   "how": "spiral arm held level at both ends: 3 t d / L^2"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 25,
+  "el": 26,
+  "zoom": 1,
+  "hero": 1.1
+ },
+ "tagline": "Push the middle right through, from either side",
+ "how": "Hold the rim and push the middle through with a thumb. It springs back, or a finger can push it through the other way.",
+ "feel": "Light, long and floaty, with an even pull back.",
+ "noise": "silent",
+ "best_for": "something for one thumb to do",
+ "why_optimal": "A 3 to 6 N push moves the middle 12 mm each way with the arms strained only 0.662 percent; short arms that wind only a third of a turn would reach 5.07 percent and snap.",
+ "assembly": "One flat piece, with nothing to put together.",
+ "refine": {
+  "plate": [
+   [
+    "x",
+    3
+   ],
+   [
+    "y",
+    3
+   ]
+  ]
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "bodies": {
+  "plate": {
+   "morph": 1,
+   "morph_error_mm": 0.001,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 45486,
+   "file": "plate.part",
+   "color": "#e0529c",
+   "material": "PETG"
+  }
+ },
+ "seconds": 4.0,
+ "fps": 8,
+ "fingers": 2,
+ "glb_kb": 1062,
+ "source": "0b042cf0175ca8b1"
+}

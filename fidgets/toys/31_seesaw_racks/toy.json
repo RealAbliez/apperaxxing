@@ -104,5 +104,9 @@
  "noise": "soft",
  "best_for": "listening on calls",
  "why_optimal": "Each pad travels 18.4 mm and one tooth should stand a 60 N squeeze; coarse 1.8 mm teeth leave only 16 mm in a case that still fits a palm.",
- "assembly": "Drop the pinion on its axle, lay the bars in level with each other, and press the lid on until both posts click."
+ "assembly": "Drop the pinion on its axle, lay the bars in level with each other, and press the lid on until both posts click.",
+ "walls_ok": {
+  "left_bar.part": "only at the tips of the rack teeth",
+  "right_bar.part": "only at the tips of the rack teeth"
+ }
 }

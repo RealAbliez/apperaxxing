@@ -1,0 +1,68 @@
+{
+ "objective": "Force to stroke the field, N (minimise)",
+ "model": "Every stalk is a round post pushed at its tip: force 3 E I d / L^3, strain 3 t d / (2 L^2) (TPU, 26 MPa), times the number of stalks under a thumb pad.",
+ "variables": [
+  {
+   "name": "Stalk to stalk",
+   "param": "meadow.part:pitch",
+   "range": [
+    3.6,
+    7
+   ],
+   "chosen": 5.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Middle height",
+   "param": "meadow.part:high",
+   "range": [
+    8,
+    18
+   ],
+   "chosen": 11.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Stalk thickness",
+   "param": "meadow.part:thick",
+   "range": [
+    1.6,
+    3
+   ],
+   "chosen": 1.6,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "height at most 7 times the thickness, so the stalks print upright",
+  "at least 6 stalks under a thumb, so it feels like a field",
+  "gaps at least 1.2 mm",
+  "strain at most 20 % (TPU)",
+  "at least 10 mm tall and 1.6 mm thick"
+ ],
+ "candidates": 5775,
+ "feasible": 924,
+ "unit": "N",
+ "better": "lower",
+ "best": {
+  "metric": 0.698,
+  "each_stalk_n": 0.114,
+  "stalks_under_thumb": 6.121,
+  "strain_pct": 12.0,
+  "gap_mm": 3.022,
+  "slenderness": 6.875,
+  "stalks": 66.0
+ },
+ "baseline": {
+  "what": "thick 3 mm stalks",
+  "metric": 7.82,
+  "met_every_limit": false,
+  "pitch": 5.2,
+  "high": 12.0,
+  "thick": 3.0
+ },
+ "limits": "Rubbing between stalks is left out, and makes the stroke a little firmer.",
+ "at_range_edge": [
+  "thick"
+ ]
+}

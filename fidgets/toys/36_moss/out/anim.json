@@ -1,0 +1,21 @@
+{
+ "bodies": {
+  "moss": {
+   "morph": 3,
+   "morph_error_mm": 0.06,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 43888,
+   "file": "moss.part",
+   "color": "#e0529c",
+   "material": "TPU 95A"
+  }
+ },
+ "seconds": 5.0,
+ "fps": 8,
+ "fingers": 3,
+ "glb_kb": 3045,
+ "source": "f8df93bf33f33d5f"
+}

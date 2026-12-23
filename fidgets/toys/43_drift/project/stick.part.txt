@@ -1,0 +1,16 @@
+partdown 2
+part "Stick" {
+  material "PETG"
+  color "#ffd9a0"
+  made by print(walls: 4, infill: 100)
+
+  // Round tip, a small collar under the spring's hub, and a stem for the cap.
+  sketch side_plan on xz { half = path([0, 6], arc([3, 9], radius: 3, way: ccw), line([4, 9.95]), line([3.05, 9.95]), line([3.05, 22.8]), line([0, 22.8])) }
+  stick = revolve(side_plan, axis: y)
+  sketch stem_plan on xz(0) { half = polygon([[0, 21.8 + 0], [2.4, 21.8 + 0], [2.4, 27.8 + 0], [2.8, 27.8 + 0.4], [2.8, 27.8 + 0.9], [1.5, 27.8 + 2.3], [0, 27.8 + 2.3]]) }
+  stem = revolve(stem_plan, axis: y, at: 0)
+  sketch stem_slot_plan on xy(27.8 + 2.9) { a = rect(0.9, 6.2, center: [0, 0]) }
+  stem_slot = cut(stem_slot_plan, depth: 7.4)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

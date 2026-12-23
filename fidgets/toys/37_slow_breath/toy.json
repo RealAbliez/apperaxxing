@@ -1,0 +1,65 @@
+{
+ "id": 37,
+ "slug": "slow_breath",
+ "name": "Slow breath",
+ "family": "Squeeze & flex",
+ "mechanism": "Bellows with a metered air hole",
+ "gesture": "Squash it flat, then breathe in as it slowly refills",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "bellows.part": "top"
+ },
+ "materials": [
+  "PETG",
+  "TPU 95A"
+ ],
+ "contacts": [
+  [
+   "base",
+   "bellows",
+   "the mouth stretches over the plug and seals on it"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "bellows.part",
+   "thick_mm": 0.9,
+   "strain_pct": 9,
+   "limit_pct": 25,
+   "how": "fold walls turn flat: 3 t d / L^2 for each wall, plus hoop stretch of the outer folds"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "bellows": [
+   0,
+   0,
+   18
+  ]
+ },
+ "camera": {
+  "az": 25,
+  "el": 22,
+  "zoom": 1,
+  "hero": 0.2
+ },
+ "tagline": "Press it flat and breathe in as it rises",
+ "how": "Press the bellows flat in one go, then let go and breathe in slowly while it fills. Press again as you breathe out.",
+ "feel": "A soft puff down, then a slow, steady rise under your palm.",
+ "noise": "soft",
+ "best_for": "slowing your breathing",
+ "why_optimal": "Its long groove refills it in about 5 s, and stays within 1.23 s of that if the print is a little off; a plain 1 mm hole misses by 4.82 s.",
+ "assembly": "Wet the plug and stretch the bellows' mouth over its lip.",
+ "refine": {
+  "bellows": [
+   [
+    "z",
+    2
+   ]
+  ]
+ }
+}

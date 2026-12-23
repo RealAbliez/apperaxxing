@@ -1,0 +1,61 @@
+{
+ "bodies": {
+  "base": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 3982,
+   "file": "base.part",
+   "color": "#e0529c",
+   "material": "PETG"
+  },
+  "spider": {
+   "morph": 5,
+   "morph_error_mm": 0.0,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 34596,
+   "file": "spider.part",
+   "color": "#f7a8cf",
+   "material": "PETG"
+  },
+  "stick": {
+   "max_step_deg": 16.8,
+   "max_step_mm": 2.63,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1950,
+   "file": "stick.part",
+   "color": "#ffd9a0",
+   "material": "PETG"
+  },
+  "lid": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2636,
+   "file": "lid.part",
+   "color": "#e0529c",
+   "material": "PETG"
+  },
+  "cap": {
+   "max_step_deg": 16.8,
+   "max_step_mm": 2.63,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1736,
+   "file": "cap.part",
+   "color": "#ffd9a0",
+   "material": "PETG"
+  }
+ },
+ "seconds": 5.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 1902,
+ "source": "4c3a66c7578cc75a"
+}

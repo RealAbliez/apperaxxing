@@ -1,0 +1,91 @@
+{
+ "objective": "Worst miss from a 5 s refill, s (minimise)",
+ "model": "Slow viscous air flow through a long rectangular groove, pulled in by the bellows' own spring, for three prints: as drawn, and with the groove 0.08 mm too small or too big.",
+ "variables": [
+  {
+   "name": "Plug radius",
+   "param": "base.part:plug_r",
+   "range": [
+    18,
+    24
+   ],
+   "chosen": 22.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Groove height",
+   "param": "base.part:leak_w",
+   "range": [
+    0.8,
+    1.6
+   ],
+   "chosen": 1.3,
+   "unit": "mm"
+  },
+  {
+   "name": "Groove depth",
+   "param": "base.part:leak_d",
+   "range": [
+    0.4,
+    1.2
+   ],
+   "chosen": 0.65,
+   "unit": "mm"
+  },
+  {
+   "name": "Fold",
+   "param": "base.part:fold",
+   "range": [
+    4,
+    8
+   ],
+   "chosen": 8.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Bellows wall",
+   "param": "base.part:wall",
+   "range": [
+    0.8,
+    1.4
+   ],
+   "chosen": 0.8,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "within 0.4 s of 5 s as drawn",
+  "groove at least 0.8 by 0.5 mm, so it prints",
+  "6 to 30 N to press flat",
+  "strain at most 20 % (TPU)",
+  "folds at most 62 mm across"
+ ],
+ "candidates": 67473,
+ "feasible": 338,
+ "unit": "s",
+ "better": "lower",
+ "best": {
+  "metric": 1.23,
+  "refill_s": 4.787,
+  "refill_tight_print_s": 6.172,
+  "refill_loose_print_s": 3.77,
+  "push_n": 8.106,
+  "air_ml": 48.304,
+  "strain_pct": 10.667
+ },
+ "baseline": {
+  "what": "plain 1 mm hole, about like a very short groove",
+  "metric": 4.819,
+  "met_every_limit": false,
+  "plug_r": 22.0,
+  "leak_w": 1.6,
+  "leak_d": 1.2,
+  "fold": 6.0,
+  "wall": 0.9
+ },
+ "limits": "The real refill also depends on how well the mouth seals. Widen the groove with a knife point to speed it up.",
+ "at_range_edge": [
+  "fold",
+  "wall"
+ ]
+}

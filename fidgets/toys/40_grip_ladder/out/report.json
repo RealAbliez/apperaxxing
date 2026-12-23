@@ -1,0 +1,72 @@
+{
+ "notes": [
+  "NOTE loops.part: separate solids have become one"
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 9.0,
+ "walls": {
+  "loops.part": "passes. It is 0.994 mm. It is thinnest near [18.7, 20.7, 8.5] mm."
+ },
+ "overhangs": {
+  "loops.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front"
+   ],
+   "others": {
+    "back": "815 mm2 NEEDS SUPPORT",
+    "left": "1210 mm2 NEEDS SUPPORT",
+    "right": "1210 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "loops": true
+ },
+ "size_mm": [
+  62.0,
+  56.1,
+  11.0
+ ],
+ "longest_mm": 70.1,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 5.0,
+  "fps": 8,
+  "fingers": 3,
+  "glb_kb": 1184,
+  "source": "dd3b6c6b32a440df"
+ },
+ "optimum": {
+  "objective": "Smallest jump in firmness from one step to the next, times (maximise)",
+  "candidates": 316368,
+  "feasible": 43940,
+  "best": {
+   "metric": 5.235,
+   "first_step_n": 2.02,
+   "second_step_n": 12.593,
+   "full_squeeze_n": 43.787,
+   "worst_strain_pct": 1.562,
+   "travel_mm": 9.69
+  },
+  "baseline": {
+   "what": "three equal 1 mm loops",
+   "metric": 1.539,
+   "met_every_limit": true,
+   "t1": 1.2,
+   "t2": 0.8,
+   "t3": 0.8,
+   "gap": 3.0,
+   "tall": 12.0
+  }
+ },
+ "bodies": 1,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "dd3b6c6b32a440df"
+}

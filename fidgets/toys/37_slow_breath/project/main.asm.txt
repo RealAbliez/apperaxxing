@@ -1,0 +1,6 @@
+partdown 2
+assembly "Slow breath" {
+  use base = part("base.part")
+  use bellows = part("bellows.part")
+  joint bellows_seat = fixed(base.home, bellows.home, same_way: true)
+}

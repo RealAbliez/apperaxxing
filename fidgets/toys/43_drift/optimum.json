@@ -1,0 +1,74 @@
+{
+ "objective": "Strain in the spring at 20 degrees of lean, percent (minimise)",
+ "model": "Each spiral arm is a beam whose inner end is lifted and turned: end moment E I (4 q / L + 6 d / L^2). Three or more arms add up to the same stiffness in every direction (PETG, 2 GPa).",
+ "variables": [
+  {
+   "name": "Number of arms",
+   "param": "spider.part:arms",
+   "range": [
+    3,
+    5
+   ],
+   "chosen": 3.0,
+   "unit": "int"
+  },
+  {
+   "name": "Arm width",
+   "param": "spider.part:arm_w",
+   "range": [
+    1.6,
+    4
+   ],
+   "chosen": 2.6,
+   "unit": "mm"
+  },
+  {
+   "name": "Arm thickness",
+   "param": "spider.part:arm_t",
+   "range": [
+    0.8,
+    2
+   ],
+   "chosen": 1.1,
+   "unit": "mm"
+  },
+  {
+   "name": "Arm winding",
+   "param": "spider.part:wrap",
+   "range": [
+    90,
+    330
+   ],
+   "chosen": 310.0,
+   "unit": "deg"
+  }
+ ],
+ "constraints": [
+  "1 to 3 N at the pad",
+  "gap between arms at least 1.2 mm",
+  "arms at least 1.6 mm wide and 1 mm thick"
+ ],
+ "candidates": 12675,
+ "feasible": 1132,
+ "unit": "%",
+ "better": "lower",
+ "best": {
+  "metric": 1.203,
+  "push_at_pad_n": 1.044,
+  "gap_between_arms_mm": 1.305,
+  "arm_length_mm": 74.665
+ },
+ "baseline": {
+  "what": "short arms, a quarter turn",
+  "metric": 5.099,
+  "met_every_limit": false,
+  "arms": 3.0,
+  "arm_w": 3.0,
+  "arm_t": 1.0,
+  "wrap": 90.0
+ },
+ "limits": "The lid stops the stick near 20 degrees, which protects the spring.",
+ "at_range_edge": [
+  "arms"
+ ]
+}

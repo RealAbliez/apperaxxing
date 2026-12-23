@@ -49,3 +49,19 @@ def maze(pitch, a0=100, sweep=(318, -300, 285)):
         e = a + s; seg.append((at(R[k], e), np.zeros(2), "ccw" if s > 0 else "cw")); arc(np.zeros(2), a, e, R[k]); r2 = R[k + 1] if k < 2 else 0.0; c = at((R[k] + r2) / 2, e); h = (R[k] - r2) / 2
         seg.append((at(r2, e), c, "ccw" if s > 0 else "cw")); arc(c, e, e + (180 if s > 0 else -180), h); a = e
     return start, seg, np.array(pts)
+
+
+def spiral(r0, r1, wrap, w, k=0, n=3, bury=.8, steps=90):
+    """Outline of spiral arm k of n: from the hub (r0) to the rim (r1) while turning `wrap` degrees, w wide."""
+    e = bury / (r1 - r0); u = np.linspace(-e, 1 + e, steps); a = np.radians(wrap) * u + 2 * math.pi * k / n; r = r0 + (r1 - r0) * u; P = np.stack([r * np.cos(a), r * np.sin(a)], 1); T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1) * w / 2
+    return np.r_[P + N, (P - N)[::-1]]
+
+
+def spiral_place(v, r0, r1, wrap, n):
+    """For points on a disc with spiral arms: how far along its arm each one is (0 at the hub, 1 at the rim), and the arm's direction there."""
+    r = np.hypot(v[:, 0], v[:, 1]); a = np.arctan2(v[:, 1], v[:, 0]); W = math.radians(wrap); best = np.full(len(v), 9.0); u = np.clip((r - r0) / (r1 - r0), 0, 1)
+    out = u.copy()
+    for k in range(n):
+        for m in range(-1, int(wrap / 360) + 2):
+            f = (a - 2 * math.pi * k / n + 2 * math.pi * m) / W; d = np.abs(r0 + (r1 - r0) * f - r); ok = (f > -.05) & (f < 1.05) & (d < best); best[ok] = d[ok]; out[ok] = f[ok]
+    out = np.clip(out, 0, 1); out[r <= r0] = 0; out[r >= r1] = 1; g = (r1 - r0) / W; t = np.stack([g * np.cos(a) - r * np.sin(a), g * np.sin(a) + r * np.cos(a)], 1); return out, t / np.linalg.norm(t, axis=1)[:, None]

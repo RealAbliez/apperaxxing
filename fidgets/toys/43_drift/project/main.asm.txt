@@ -1,0 +1,12 @@
+partdown 2
+assembly "Drift" {
+  use base = part("base.part")
+  use spider = part("spider.part")
+  use stick = part("stick.part")
+  use lid = part("lid.part")
+  use cap = part("cap.part")
+  joint spider_seat = fixed(base.home, spider.home, same_way: true)
+  joint stick_seat = fixed(base.home, stick.home, same_way: true)
+  joint lid_seat = fixed(base.home, lid.home, same_way: true)
+  joint cap_seat = fixed(base.home, cap.home, same_way: true)
+}

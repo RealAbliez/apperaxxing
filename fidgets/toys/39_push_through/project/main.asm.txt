@@ -1,0 +1,4 @@
+partdown 2
+assembly "Push through" {
+  use plate = part("plate.part")
+}

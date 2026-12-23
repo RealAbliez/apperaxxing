@@ -1,0 +1,71 @@
+{
+ "notes": [
+  "NOTE design.json lacks \"up\". If the design starts from an imported file, set it as --help import says, before any test or tab."
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 15.0,
+ "walls": {
+  "moss.part": "FAILS. It is 0 mm. It is thinnest near [-19.2, -9.5, 10.5] mm."
+ },
+ "overhangs": {
+  "moss.part": {
+   "clean_sides": [],
+   "others": {
+    "bottom": "137 mm2 NEEDS SUPPORT",
+    "top": "444 mm2 NEEDS SUPPORT",
+    "front": "408 mm2 NEEDS SUPPORT",
+    "back": "409 mm2 NEEDS SUPPORT",
+    "left": "455 mm2 NEEDS SUPPORT",
+    "right": "423 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "moss": true
+ },
+ "size_mm": [
+  47.3,
+  47.3,
+  43.6
+ ],
+ "longest_mm": 47.7,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 5.0,
+  "fps": 8,
+  "fingers": 3,
+  "glb_kb": 3045,
+  "source": "f8df93bf33f33d5f"
+ },
+ "optimum": {
+  "objective": "Squash under a 40 N squeeze, percent (maximise)",
+  "candidates": 1071,
+  "feasible": 258,
+  "best": {
+   "metric": 9.773,
+   "squash_percent": 9.773,
+   "density_percent": 25.606,
+   "weight_g": 17.946,
+   "wall_strain_pct": 2.15,
+   "holes_mm": 6.4
+  },
+  "baseline": {
+   "what": "common 12 mm lattice",
+   "metric": 7.805,
+   "met_every_limit": false,
+   "cell": 12.0,
+   "wall": 1.0,
+   "ball_r": 25.0
+  }
+ },
+ "bodies": 1,
+ "fails": [],
+ "warnings": [
+  "walls: moss.part FAILS. It is 0 mm. It is thinnest near [-19.2, -9.5, 10.5] mm. Accepted: only the feather edges where the lattice meets the round outside"
+ ],
+ "pass": true,
+ "source": "f8df93bf33f33d5f"
+}

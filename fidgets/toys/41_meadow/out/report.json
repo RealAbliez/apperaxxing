@@ -1,0 +1,71 @@
+{
+ "notes": [
+  "NOTE design.json lacks \"up\". If the design starts from an imported file, set it as --help import says, before any test or tab."
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 24.0,
+ "walls": {
+  "meadow.part": "passes. It is 1.158 mm. It is thinnest near [-11.5, -20.1, 9.6] mm."
+ },
+ "overhangs": {
+  "meadow.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "126 mm2 NEEDS SUPPORT",
+    "front": "882 mm2 NEEDS SUPPORT",
+    "back": "880 mm2 NEEDS SUPPORT",
+    "left": "680 mm2 NEEDS SUPPORT",
+    "right": "675 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "meadow": true
+ },
+ "size_mm": [
+  64.0,
+  50.8,
+  19.0
+ ],
+ "longest_mm": 64.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 5.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 2719,
+  "source": "4a83f197c6a2e79a"
+ },
+ "optimum": {
+  "objective": "Force to stroke the field, N (minimise)",
+  "candidates": 5775,
+  "feasible": 924,
+  "best": {
+   "metric": 0.698,
+   "each_stalk_n": 0.114,
+   "stalks_under_thumb": 6.121,
+   "strain_pct": 12.0,
+   "gap_mm": 3.022,
+   "slenderness": 6.875,
+   "stalks": 66.0
+  },
+  "baseline": {
+   "what": "thick 3 mm stalks",
+   "metric": 7.82,
+   "met_every_limit": false,
+   "pitch": 5.2,
+   "high": 12.0,
+   "thick": 3.0
+  }
+ },
+ "bodies": 1,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "4a83f197c6a2e79a"
+}

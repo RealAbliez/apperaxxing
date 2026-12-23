@@ -25,8 +25,8 @@ body = extrude(rack_plan, 6.2)
 // Lower neck through the front of the case. The taller body behind it can't follow.
 sketch neck_plan on xy(2.3) { neck = rect(front + 2 - (inner - base.stroke / 2 - 6), 3.4, center: [(front + 2 + inner - base.stroke / 2 - 6) / 2, %s * (r + 1.2 * base.m + 1.8)], corner: 0.6) }
 neck = extrude(neck_plan, 4)
-sketch pad_plan on xy(0.6) { pad = rect(7, base.half_w - 1.4, center: [front + 3.5, %s * (base.half_w / 2 + 0.3)], corner: 3) }
-pad = extrude(pad_plan, 11)
+sketch pad_plan on xy(2.3) { pad = rect(7, base.half_w - 1.4, center: [front + 3.5, %s * (base.half_w / 2 + 0.3)], corner: 3) }
+pad = extrude(pad_plan, 9.6)
 soft = fillet(edges(pad.end, pad.sides) + edges(pad.start, pad.sides), 1)
 ''' % ("0", rack(V, sign), "1" if sign > 0 else "-1", "1" if sign > 0 else "-1")
     toy(31, dict(
@@ -39,7 +39,7 @@ let wall = 2.6
 let inner = stroke + 2.2 * m + 2.3
 let half_w = r + 1.2 * m + 3.6 + 0.3 + 2.4
 let top = 8.8
-sketch plan on xy { body = rect(2 * (inner + wall), 2 * half_w, corner: 7) }
+sketch plan on xy { body = rect(2 * (inner + wall), 2 * half_w, corner: 3.6) }
 base = extrude(plan, top)
 soft = fillet(edges(base.start, base.sides), 1.4)
 sketch room_plan on xy(top) { room = rect(2 * inner, 2 * (half_w - 2.4), corner: 1) }
@@ -51,7 +51,7 @@ axle = extrude(axle_plan, 7)
 sketch step_plan on xy(1.5) { s = circle(r: 4.4) }
 step = extrude(step_plan, 0.8)
 let px = (r + m + 0.6 + inner) / 2
-''' + (lambda x: post('peg_a', -x, 0, '1.5', '10.2', 2.2, lip=.45, slot=1.1, deep=6.5) + post('peg_b', x, 0, '1.5', '10.2', 2.2, lip=.45, slot=1.1, deep=6.5))((V['m']*V['z']/2 + V['m'] + .6 + V['stroke'] + 2.2*V['m'] + 2.3)/2)),
+''' + (lambda x: post('peg_a', -x, 0, '1.5', '10.2', 2.2, lip=.45, slot=.9, deep=6.5) + post('peg_b', x, 0, '1.5', '10.2', 2.2, lip=.45, slot=.9, deep=6.5))((V['m']*V['z']/2 + V['m'] + .6 + V['stroke'] + 2.2*V['m'] + 2.3)/2)),
      pinion=dict(color=0, made="walls: 4, infill: 60", code='''
 use base = part("base.part")
 sketch plan on xy(2.35) { g = gear(base.z, module: base.m, pressure_angle: 20 deg, backlash: 0.3) - circle(r: 2.9) }
@@ -61,11 +61,11 @@ pinion = extrude(plan, 6.1)'''),
 use base = part("base.part")
 let inner = base.inner
 let yb = base.r + 1.2 * base.m + 1.8
-sketch plan on xy(8.85) { body = rect(2 * (inner + base.wall), 2 * base.half_w, corner: 7) }
+sketch plan on xy(8.85) { body = rect(2 * (inner + base.wall), 2 * base.half_w, corner: 3.6) }
 lid = extrude(plan, 3.8)
 soft = fillet(edges(lid.end, lid.sides), 1.4)
 // Two blocks close the doors above the bars' necks, so the bars can't be pulled out.
-sketch blocks_plan on xy(6.6) { b = repeat(rect(base.wall, 3.8, center: [inner + base.wall / 2, 0]), at: [[0, yb], [0, 0 - yb]]) }
+sketch blocks_plan on xy(6.6) { b = repeat(rect(base.wall - 0.6, 3.8, center: [inner + base.wall / 2 - 0.3, 0]), at: [[0, yb], [0, 0 - yb]]) }
 blocks = extrude(blocks_plan, 2.4)
 sketch holes_plan on xy { h = repeat(circle(r: 2.45), at: [[0 - base.px, 0], [base.px, 0]]) + circle(r: base.r - base.m - 0.6) }
 holes = cut(holes_plan)
@@ -82,7 +82,7 @@ def fingers(t):
     return [{"name": "first", "tip": [x - u, y, 6], "dir": [-1, -.15, -.12], "r": 7}, {"name": "second", "tip": [x + u, -y, 6], "dir": [-1, .15, -.12], "r": 7}]''',
      label=dict(tagline="Push one in and the other comes out to meet you", how="Rest two fingers on the pads. Push one in and the other slides out exactly as far, so every push sets up the next one.", feel="A smooth, geared roll with an even stop at each end.", noise="soft", best_for="listening on calls",
       why_optimal="Each pad travels {best} mm and one tooth should stand a 60 N squeeze; coarse 1.8 mm teeth leave only {base} mm in a case that still fits a palm.", assembly="Drop the pinion on its axle, lay the bars in level with each other, and press the lid on until both posts click.",
-      contacts=[["base","pinion","the pinion turns on the axle and rests on the step"],["base","left_bar","the bar slides in the case"],["base","right_bar","the bar slides in the case"],["base","lid","two posts hold the lid"],["pinion","left_bar","gear teeth"],["pinion","right_bar","gear teeth"],["lid","left_bar","the lid keeps the neck low"],["lid","right_bar","the lid keeps the neck low"],["lid","pinion","the lid keeps the pinion down"]], explode={"pinion":[0,0,16],"left_bar":[0,0,8],"right_bar":[0,0,8],"lid":[0,0,32]}, xray=["lid"], camera=dict(az=40,el=42,zoom=1,hero=1)),
+      contacts=[["base","pinion","the pinion turns on the axle and rests on the step"],["base","left_bar","the bar slides in the case"],["base","right_bar","the bar slides in the case"],["base","lid","two posts hold the lid"],["pinion","left_bar","gear teeth"],["pinion","right_bar","gear teeth"],["lid","left_bar","the lid keeps the neck low"],["lid","right_bar","the lid keeps the neck low"],["lid","pinion","the lid keeps the pinion down"]], walls_ok={"left_bar.part":"only at the tips of the rack teeth","right_bar.part":"only at the tips of the rack teeth"}, explode={"pinion":[0,0,16],"left_bar":[0,0,8],"right_bar":[0,0,8],"lid":[0,0,32]}, xray=["lid"], camera=dict(az=40,el=42,zoom=1,hero=1)),
      optimize='''
 def score(v):
     m, z, T = v["m"], v["z"], v["stroke"]; r = m * z / 2; inner = T + 2.2 * m + 2.3; out = 2 * (inner + 2.6) + 2.6 + T + 7; wide = 2 * (r + 1.2 * m + 6.3); stress = 60 / (6.1 * m * .30); room = inner - (r + m + .6)
@@ -142,7 +142,7 @@ let q = (turn_r + foot + 0.35 + 3.4) * cos(45 deg)
 sketch plan on xy { body = rect(2 * hx, 2 * hy, corner: 6) }
 base = extrude(plan, 2.4)
 soft = chamfer(edges(base.start, base.sides), 0.8)
-''' + (lambda x, y: ''.join(post('peg_%d' % k, a, b, '1.5', '6.6', 2.1, lip=.4, slot=.8, deep=4.6) for k, (a, b) in enumerate([(5, 0), (-5, 0), (x, y), (x, -y), (-x, y), (-x, -y)])))(V['run']/2 + (V['turn_r'] + V['foot'] + 3.75)*C(45), (V['turn_r'] + V['foot'] + 3.75)*C(45))),
+''' + (lambda x, y: ''.join(post('peg_%d' % k, a, b, '1.5', '6.6', 2.1, lip=.4, slot=.7, deep=4.6) for k, (a, b) in enumerate([(5, 0), (-5, 0), (x, y), (x, -y), (-x, y), (-x, -y)])))(V['run']/2 + (V['turn_r'] + V['foot'] + 3.75)*C(45), (V['turn_r'] + V['foot'] + 3.75)*C(45))),
      frame_ring=dict(color=2, bed="top", title="Outer track", code='''
 use base = part("base.part")
 let f = base.foot + 0.35

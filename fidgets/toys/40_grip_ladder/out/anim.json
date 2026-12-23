@@ -1,0 +1,21 @@
+{
+ "bodies": {
+  "loops": {
+   "morph": 3,
+   "morph_error_mm": 0.0,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.6,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 25094,
+   "file": "loops.part",
+   "color": "#f7a8cf",
+   "material": "PETG"
+  }
+ },
+ "seconds": 5.0,
+ "fps": 8,
+ "fingers": 3,
+ "glb_kb": 1184,
+ "source": "dd3b6c6b32a440df"
+}

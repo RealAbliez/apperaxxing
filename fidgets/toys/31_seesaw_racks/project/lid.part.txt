@@ -7,11 +7,11 @@ part "Lid" {
   use base = part("base.part")
   let inner = base.inner
   let yb = base.r + 1.2 * base.m + 1.8
-  sketch plan on xy(8.85) { body = rect(2 * (inner + base.wall), 2 * base.half_w, corner: 7) }
+  sketch plan on xy(8.85) { body = rect(2 * (inner + base.wall), 2 * base.half_w, corner: 3.6) }
   lid = extrude(plan, 3.8)
   soft = fillet(edges(lid.end, lid.sides), 1.4)
   // Two blocks close the doors above the bars' necks, so the bars can't be pulled out.
-  sketch blocks_plan on xy(6.6) { b = repeat(rect(base.wall, 3.8, center: [inner + base.wall / 2, 0]), at: [[0, yb], [0, 0 - yb]]) }
+  sketch blocks_plan on xy(6.6) { b = repeat(rect(base.wall - 0.6, 3.8, center: [inner + base.wall / 2 - 0.3, 0]), at: [[0, yb], [0, 0 - yb]]) }
   blocks = extrude(blocks_plan, 2.4)
   sketch holes_plan on xy { h = repeat(circle(r: 2.45), at: [[0 - base.px, 0], [base.px, 0]]) + circle(r: base.r - base.m - 0.6) }
   holes = cut(holes_plan)

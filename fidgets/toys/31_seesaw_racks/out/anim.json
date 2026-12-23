@@ -5,7 +5,7 @@
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 2980,
+   "tris": 2488,
    "file": "base.part",
    "color": "#6d6a8f",
    "material": "PETG"
@@ -25,7 +25,7 @@
    "max_step_mm": 4.16,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 1948,
+   "tris": 1970,
    "file": "left_bar.part",
    "color": "#f1ecfa",
    "material": "PETG"
@@ -35,7 +35,7 @@
    "max_step_mm": 4.16,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 1948,
+   "tris": 1968,
    "file": "right_bar.part",
    "color": "#c8e04a",
    "material": "PETG"
@@ -45,7 +45,7 @@
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 2806,
+   "tris": 2298,
    "file": "lid.part",
    "color": "#6d6a8f",
    "material": "PETG"
@@ -54,6 +54,6 @@
  "seconds": 4.0,
  "fps": 8,
  "fingers": 2,
- "glb_kb": 202,
- "source": "efc8cbbf0e063281"
+ "glb_kb": 188,
+ "source": "06f3b84d4bff0077"
 }

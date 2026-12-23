@@ -1,0 +1,23 @@
+partdown 2
+part "Bellows" {
+  material "TPU 95A" (density: 0.00121 g/mm3)
+  color "#f7a8cf"
+  made by print(walls: 3, infill: 100)
+
+  use base = part("base.part")
+  let r = base.plug_r + 0.03
+  let a = base.fold
+  let w = base.wall
+  let z0 = 11.6
+  let rn = r + 1.4
+  let zt = z0 + 4 * a
+  // Mouth that stretches over the plug's lip.
+  sketch mouth_plan on xz { half = polygon([[r, 2.5], [r + 2, 2.5], [r + 2.4, 3], [r + 2.4, z0 - 0.6], [r + 2, z0 + 0.3], [r + 1, z0 + 0.3], [r + 1, 10], [r + 1, 8.85], [r, 7.85]]) }
+  mouth = revolve(mouth_plan, axis: y)
+  sketch folds_plan on xz { f = stroke([rn, z0], line([rn + a, z0 + a]), line([rn, z0 + 2 * a]), line([rn + a, z0 + 3 * a]), line([rn, z0 + 4 * a]), width: w) }
+  folds = revolve(folds_plan, axis: y)
+  sketch roof_plan on xz { half = polygon([[0, zt - 0.4], [rn - 0.2, zt - 0.4], [rn + 0.7, zt], [rn + 0.7, zt + 1.2], [rn, zt + 1.9], [0, zt + 1.9]]) }
+  roof = revolve(roof_plan, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

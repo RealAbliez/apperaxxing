@@ -1,0 +1,91 @@
+{
+ "objective": "Twist of the top on the way down, degrees (maximise)",
+ "model": "Kresling's folding: two kinds of crease keep their length as well as they can while the drum gets shorter, which fixes how much it must twist. What they can't keep is stretch.",
+ "variables": [
+  {
+   "name": "Number of sides",
+   "param": "base.part:sides",
+   "range": [
+    5,
+    8
+   ],
+   "chosen": 5.0,
+   "unit": "int"
+  },
+  {
+   "name": "Drum radius",
+   "param": "base.part:drum_r",
+   "range": [
+    23,
+    28
+   ],
+   "chosen": 23.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Panel height",
+   "param": "base.part:high",
+   "range": [
+    14,
+    30
+   ],
+   "chosen": 24.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Starting twist",
+   "param": "base.part:twist",
+   "range": [
+    10,
+    60
+   ],
+   "chosen": 20.0,
+   "unit": "deg"
+  },
+  {
+   "name": "Panel thickness",
+   "param": "base.part:wall",
+   "range": [
+    0.8,
+    1.4
+   ],
+   "chosen": 0.8,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "creases stretch at most 6 percent",
+  "panels lean at most 58 degrees, and print without supports in TPU",
+  "at most 40 mm tall",
+  "at most 52 mm drum",
+  "the folds don't meet in the middle"
+ ],
+ "candidates": 42432,
+ "feasible": 2092,
+ "unit": "deg",
+ "better": "higher",
+ "best": {
+  "metric": 39.849,
+  "panel_stretch_pct": 5.479,
+  "crease_lean_deg": 54.047,
+  "opening_left_mm": 9.383,
+  "travel_mm": 14.4,
+  "tall_mm": 40.0
+ },
+ "baseline": {
+  "what": "almost no starting twist",
+  "metric": 35.893,
+  "met_every_limit": false,
+  "sides": 8.0,
+  "drum_r": 24.0,
+  "high": 22.0,
+  "twist": 10.0,
+  "wall": 0.9
+ },
+ "limits": "Leaves out how stiff the creases are, so the push isn't predicted.",
+ "at_range_edge": [
+  "sides",
+  "drum_r",
+  "wall"
+ ]
+}

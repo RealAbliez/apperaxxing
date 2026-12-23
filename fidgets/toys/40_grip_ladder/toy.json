@@ -1,0 +1,55 @@
+{
+ "id": 40,
+ "slug": "grip_ladder",
+ "name": "Grip ladder",
+ "family": "Squeeze & flex",
+ "mechanism": "Nested spring loops that engage one after another",
+ "gesture": "Squeeze: easy, firmer, firm",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "loops.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [],
+ "flexures": [
+  {
+   "part": "loops.part",
+   "thick_mm": 1.4,
+   "strain_pct": 1.9,
+   "limit_pct": 2.5,
+   "how": "ring squeezed across: 1.07 d t / R^2"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 12,
+  "el": 62,
+  "zoom": 1,
+  "hero": 0.2
+ },
+ "tagline": "Squeeze through three steps",
+ "how": "Squeeze it between your thumb and two fingers. The outer loop gives easily, then meets the second, then the third, and each step is firmer.",
+ "feel": "Easy, firmer, firm, with a clear edge between each.",
+ "noise": "silent",
+ "best_for": "matching a squeeze to how you feel",
+ "why_optimal": "Each step is at least 5.24 times as firm as the one before, so you can tell them apart without looking; three equal thin loops give 1.54 times.",
+ "assembly": "One flat piece, with nothing to put together.",
+ "refine": {
+  "loops": [
+   [
+    "x",
+    2
+   ],
+   [
+    "y",
+    2
+   ]
+  ]
+ }
+}

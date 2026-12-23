@@ -1,0 +1,23 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#ffd9a0"
+  made by print(walls: 3, infill: 25)
+
+  param plug_r: length = 22 in 18..24 "Radius of the plug"
+  param leak_w: length = 1.3 in 0.8..1.6 "Height of the air groove"
+  param leak_d: length = 0.65 in 0.4..1.2 "Depth of the air groove"
+  param fold: length = 8 in 4..8 "How far each fold sticks out"
+  param wall: length = 0.8 in 0.8..1.4 "Bellows wall"
+  // Plug for the bellows' mouth. Air can only get back in through one long groove round the plug.
+  sketch side_plan on xz { half = polygon([[0, 0], [plug_r + 5.5, 0], [plug_r + 6, 0.5], [plug_r + 6, 2], [plug_r + 5.6, 2.4], [plug_r, 2.4], [plug_r, 8.2], [plug_r + 0.7, 8.9], [plug_r + 0.7, 9.4], [plug_r - 0.8, 10.9], [0, 10.9]]) }
+  base = revolve(side_plan, axis: y)
+  sketch groove_plan on xy(5 + leak_w / 2) { g = circle(r: plug_r + 0.5) - circle(r: plug_r - leak_d) - polygon([[0, 0], [40, 0], [40, 7]]) }
+  groove = cut(groove_plan, depth: leak_w)
+  sketch in_plan on xy(12) { s = turn(rect(6, 1.6, center: [plug_r, 0]), 13 deg) }
+  way_in = cut(in_plan, depth: 7 + leak_w / 2)
+  sketch out_plan on xy(5 + leak_w / 2) { s = turn(rect(16, 1.6, center: [plug_r + 7.2, 0]), -3 deg) }
+  way_out = cut(out_plan, depth: 3.4 + leak_w / 2)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

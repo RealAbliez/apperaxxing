@@ -5,7 +5,7 @@
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 2788,
+   "tris": 2764,
    "file": "base.part",
    "color": "#7a5cd6",
    "material": "PETG"
@@ -155,5 +155,5 @@
  "fps": 8,
  "fingers": 1,
  "glb_kb": 248,
- "source": "cfe9fe8be334fc59"
+ "source": "2b0ddcada2889b2b"
 }

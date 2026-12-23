@@ -1,0 +1,28 @@
+partdown 2
+part "Pebble" {
+  material "PETG"
+  color "#e0529c"
+  made by print(walls: 3, infill: 25)
+
+  sketch side_plan on xz { half = polygon([[0, 0], [23, 0], [27, 4], [28, 8], [28, 9.9], [20.4, 9.9], [20.4, 2.4], [0, 2.4]]) }
+  base = revolve(side_plan, axis: y)
+  // Post with a round cup. The stick's tip rocks in it.
+  sketch post_plan on xz { half = polygon([[0, 1], [6.4, 1], [4.6, 4], [4.6, 8.2], [0, 8.2]]) }
+  cup_post = revolve(post_plan, axis: y)
+  sketch cup_plan on xz { half = path([0, 5.75], arc([3.25, 9], radius: 3.25, way: ccw), line([0, 9])) }
+  cup = cut(cup_plan, axis: y)
+  sketch peg_0_plan on xz(-11.8) { half = polygon([[20.4382, 9 + 0], [22.5382, 9 + 0], [22.5382, 16.6 + 0], [22.9382, 16.6 + 0.4], [22.9382, 16.6 + 0.9], [21.6382, 16.6 + 2.3], [20.4382, 16.6 + 2.3]]) }
+  peg_0 = revolve(peg_0_plan, axis: y, at: 20.4382)
+  sketch peg_0_slot_plan on xy(16.6 + 2.9) { a = rect(0.7, 5.6, center: [20.4382, 11.8]) }
+  peg_0_slot = cut(peg_0_slot_plan, depth: 8.9)
+  sketch peg_1_plan on xz(-11.8) { half = polygon([[-20.4382, 9 + 0], [-18.3382, 9 + 0], [-18.3382, 16.6 + 0], [-17.9382, 16.6 + 0.4], [-17.9382, 16.6 + 0.9], [-19.2382, 16.6 + 2.3], [-20.4382, 16.6 + 2.3]]) }
+  peg_1 = revolve(peg_1_plan, axis: y, at: -20.4382)
+  sketch peg_1_slot_plan on xy(16.6 + 2.9) { a = rect(0.7, 5.6, center: [-20.4382, 11.8]) }
+  peg_1_slot = cut(peg_1_slot_plan, depth: 8.9)
+  sketch peg_2_plan on xz(23.6) { half = polygon([[-4.33525e-15, 9 + 0], [2.1, 9 + 0], [2.1, 16.6 + 0], [2.5, 16.6 + 0.4], [2.5, 16.6 + 0.9], [1.2, 16.6 + 2.3], [-4.33525e-15, 16.6 + 2.3]]) }
+  peg_2 = revolve(peg_2_plan, axis: y, at: -4.33525e-15)
+  sketch peg_2_slot_plan on xy(16.6 + 2.9) { a = rect(0.7, 5.6, center: [-4.33525e-15, -23.6]) }
+  peg_2_slot = cut(peg_2_slot_plan, depth: 8.9)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

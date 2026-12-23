@@ -1,0 +1,49 @@
+{
+ "id": 36,
+ "slug": "moss",
+ "name": "Moss",
+ "family": "Squeeze & flex",
+ "mechanism": "Gyroid lattice ball",
+ "gesture": "Squeeze it and it gives, then slowly fills your hand again",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "moss.part": "bottom"
+ },
+ "materials": [
+  "TPU 95A"
+ ],
+ "contacts": [],
+ "flexures": [
+  {
+   "part": "moss.part",
+   "thick_mm": 1,
+   "strain_pct": 12,
+   "limit_pct": 25,
+   "how": "lattice walls fold; estimated from squash and wall over cell size"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 35,
+  "el": 28,
+  "zoom": 1,
+  "hero": 1.5
+ },
+ "tagline": "Squeeze it and it fills your hand again",
+ "how": "Close your hand on it. The lattice folds in on itself, so it sinks under your fingers instead of bulging, then slowly comes back.",
+ "feel": "Springy and open, like moss, and firmer toward the middle.",
+ "noise": "silent",
+ "best_for": "squeezing through something stressful",
+ "why_optimal": "It should sink about 9.77 percent under a 40 N squeeze, an easy grip; a common 12 mm lattice sinks only 7.8 percent.",
+ "assembly": "One piece in soft TPU, printed on its flat with no supports.",
+ "supports_ok": {
+  "moss.part": "gyroid walls carry themselves: only small rounded undersides inside the lattice, each bridged by the wall below"
+ },
+ "walls_ok": {
+  "moss.part": "only the feather edges where the lattice meets the round outside"
+ }
+}

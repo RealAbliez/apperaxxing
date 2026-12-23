@@ -1,0 +1,4 @@
+partdown 2
+assembly "Moss" {
+  use moss = part("moss.part")
+}

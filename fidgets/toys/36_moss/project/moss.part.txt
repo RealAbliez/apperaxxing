@@ -1,0 +1,14 @@
+partdown 2
+part "Moss" {
+  material "TPU 95A" (density: 0.00121 g/mm3)
+  color "#e0529c"
+  made by print(walls: 2, infill: 100)
+
+  param cell: length = 15 in 12..20 "Size of one lattice cell"
+  param wall: length = 1.1 in 0.8..1.6 "Wall at the outside; 35 percent thicker in the middle"
+  param ball_r: length = 24 in 22..28 "Radius of the ball"
+  // Ball of gyroid lattice, thicker toward the middle, with a flat to stand and print on. Shaped from those three numbers.
+  moss = import("moss.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
