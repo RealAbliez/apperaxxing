@@ -92,6 +92,8 @@ Three things that are easy to get wrong:
 * **Openings:** `field(skip=...)` only keeps the raised stones away; the wall surface itself continues. Leave real holes by building the wall from panels around the opening, then add reveals.
 * Raised stones look best in groups (corners, foot, around openings, under the crown) with calm wall between, not sprinkled evenly.
 
+**Loose stones** (rubble, stepping stones, fallen blocks): pass `single=True` to `block`, `hexa`, `prism` or `solid` with `stone_ivory`. Every side then shows one painted stone. Without it a big block gets several painted stones with joints, which is right for masonry only. Not with `stone_trim`: its bands have painted joints.
+
 **Carved and grown shapes: `blender/lib/sculpt.py`** (read its docstring). Cliffs, statues, trunks, broken stone: shapes are added to, cut from and melted into a distance field, then turned into clean triangles where flat planes get few and edges many, with a band of edge light along every chiselled edge. Working examples you can start from: `blender/lib/examples/rock.py` and `hand.py` (each about 10 seconds); for the kit `tower.py` and `parts.py` in the same folder. Look at them with `--view test/example_rock.glb`.
 
 You may write your own helpers in your folder. If you make a mesh without the kit, it must carry the same data:
@@ -162,6 +164,9 @@ Every custom material is made with `ctx.materials.createShader({ name, vertex, f
 | `kNoise2`, `kNoise3`, `kHash..`, `kSat`, `kLuma` | helpers |
 
 Output is linear HDR. Tone mapping, grading and sRGB encoding happen once, at the end of the frame. Never do them in a material.
+
+### 5.1b Never use an API from memory
+The user asked for this explicitly. If a call is not shown in this contract, look it up in the installed version first: `node_modules/three/src`, `node_modules/three/examples/jsm`, `node_modules/@types/three`; for Blender, numpy and others `help(...)` or `inspect.signature(...)` in the project's Python.
 
 ### 5.2 three.js r188 facts we verified in the source (do not rely on memory)
 * `WebGLRenderer({ reversedDepthBuffer: true })` is on. The define `USE_REVERSED_DEPTH_BUFFER` exists in every shader. If you write depth yourself, handle both cases (see `sky.ts`).

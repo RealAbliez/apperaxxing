@@ -125,11 +125,15 @@ def _fit(sizes, want, r, near=1.3):
     if total > want * near: cut = min(total, want * 1.15); off = (total - cut) * r.uniform(0.25, 0.75); total = cut
     return i, off, total
 
-def cell_rect(mat, w, h, r):
+def cell_rect(mat, w, h, r, single=False):
     """UV rectangle in metres (x, y, w, h) for a w x h face: one painted cell where one fits, several whole cells on a big face, the inside of a cell on a
-    small one. So paint is never stretched much, and painted joints still meet the edges."""
+    small one. So paint is never stretched much, and painted joints still meet the edges.
+    single: always one painted stone, enlarged if it must be (for loose stones, which have no joints)."""
     pat = PATTERNS.get(mat); w, h = max(w, 1e-3), max(h, 1e-3)
     if not pat or not pat['cells'] or pat['fit'] == 'free': s = pat['size'] if pat else 1.0; return (r.uniform(0, s), r.uniform(0, s), w, h)
+    if single and pat['fit'] == 'block':
+        C = np.array(pat['cells']); sx, sy = w / C[:, 2], h / C[:, 3]; cost = np.abs(np.log(sx / sy)) + 0.5 * np.maximum(np.log(np.sqrt(sx * sy)), 0) + r.uniform(0, 0.12, len(C))
+        x, y, cw, ch = C[int(np.argmin(cost))]; ww, hh = min(cw, w * 1.1), min(ch, h * 1.1); return (x + (cw - ww) * r.uniform(0.3, 0.7), y + (ch - hh) * r.uniform(0.3, 0.7), ww, hh)
     R = _rows(mat, np.array(pat['cells'])); i, oy, hh = _fit([q[1] for q in R], h, r); y, _, cells = R[i]
     if pat['fit'] == 'row': c = cells[r.integers(len(cells))]; return (c[0] + r.uniform(0, c[1]), y + oy, w, hh)
     j, ox, ww = _fit([c[1] for c in cells], w, r); return (cells[j][0] + ox, y + oy, ww, hh)
@@ -159,8 +163,9 @@ class Part:
         self.V.append(v); self.E.append(np.zeros(len(v)) if edge is None else np.asarray(edge, float)); self.W.append(np.full(len(v), wear) if np.ndim(wear) == 0 else np.asarray(wear, float))
         self.T.append(np.ones((len(v), 3)) if vtint is None else np.asarray(vtint, float)); self.nv += len(v); self.ns += 1; return self
 
-    def solid(self, corners, faces, mat, bevel=0.05, seg=2, grain=None, m=None, tint=(1, 1, 1), rnd=None, wear=0.0, sharp=25.0, uv=None, skip_faces=()):
-        """Any convex or concave solid with bevelled edges. `corners` are local coordinates; UVs come from that local space, `m` places it."""
+    def solid(self, corners, faces, mat, bevel=0.05, seg=2, grain=None, m=None, tint=(1, 1, 1), rnd=None, wear=0.0, sharp=25.0, uv=None, skip_faces=(), single=False):
+        """Any convex or concave solid with bevelled edges. `corners` are local coordinates; UVs come from that local space, `m` places it.
+        single=True for a loose stone: every side shows one painted stone without joints."""
         bm = bmesh.new(); vs = [bm.verts.new(c) for c in np.asarray(corners, float)]
         for f in faces: bm.faces.new([vs[i] for i in f])
         bm.normal_update()
@@ -180,7 +185,7 @@ class Part:
             idx = [v.index for v in f.verts]; F.append(idx); n = np.abs(np.array(f.normal) / np.array([1, 1, 1])); ax = int(np.argmax(n))
             if uv is not None: U += [uv(co[i], f.normal) for i in idx]; continue
             ua = (g if ax != g else (g + 1) % 3) if not courses else 1 - ax if ax < 2 else int(size[1] > size[0]); va = 3 - ax - ua; s = 1 if f.normal[ax] >= 0 else 0
-            if (ax, s) not in rects: rects[(ax, s)] = cell_rect(mat, size[ua], size[va], self.r)
+            if (ax, s) not in rects: rects[(ax, s)] = cell_rect(mat, size[ua], size[va], self.r, single)
             x, y, w, h = rects[(ax, s)]; U += [(x + (co[i][ua] - lo[ua]) / size[ua] * w, y + (co[i][va] - lo[va]) / size[va] * h) for i in idx]
         bm.free(); return self.mesh(co, F, mat, U, crest, tint, rnd, wear, m)
 

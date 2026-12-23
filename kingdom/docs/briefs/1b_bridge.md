@@ -33,3 +33,6 @@ From the threshold at y = 300 inwards, about 26 x 26 m around (-20, 50), softly 
 
 ## Check
 `--shots s_bridge,s_hero,s_down,s_court,bridge,courtyard --blockout upper`; from below: `--at "-46,284,120,-18,298,98,60"`. Then ask: would I dare to walk over it?
+
+## Notes from the lead (added while you work)
+* 12:43, first test arch: arch, wall and corbels look very good. The loose blocks showed painted joints as if they were made of several stones. The kit now has `single=True` (contract, "Loose stones"); check that your own `chunk()` and `solid()` do the same.
