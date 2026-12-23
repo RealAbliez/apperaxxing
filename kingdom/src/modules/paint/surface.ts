@@ -138,7 +138,8 @@ void main() {
 
   // ---- dressed stone from afar: planes first. Joints lose two thirds of their contrast, single blocks merge
   bool dressed = vLayer <= L_PAVING;
-  kCalm = dressed || vLayer == L_RUIN ? mix(0.35, 1.0, smoothstep(0.45, 0.80, abs(Ng.y))) : 0.0;
+  float level = smoothstep(0.45, 0.80, abs(Ng.y));
+  kCalm = dressed || vLayer == L_RUIN ? mix(0.35, 1.0, level) : vLayer == L_BONE ? 0.9 * smoothstep(0.55, 0.90, Ng.y) : 0.0;   // plaster is calm where it lies flat (steps, copings)
   float afar = dressed ? smoothstep(34.0, 72.0, dist) * (1.0 - low) : 0.0;
   if (afar > 0.0) { tex.rgb = mix(tex.rgb, textureLod(uPaintAlbedo, vec3(uvM * k, layer), 7.5).rgb, 0.60 * afar); data.r = mix(data.r, 1.0, 0.65 * afar); }
   // ---- a joint thinner than two pixels would break into dashes: it fades to a violet grey instead
@@ -201,7 +202,9 @@ void main() {
   // ---- along a cliff the eye squeezes all strokes into parallel lines: there the plane is one broad tone
   if (rock) {
     // value follows the form: planes that look up and towards the evening are light, planes that look down or away are violet
-    paint *= mix(vec3(0.76, 0.73, 0.83), vec3(1.20, 1.16, 1.05), smoothstep(-0.45, 0.65, dot(Ng, vec3(-0.52, 0.80, 0.30))));
+    float open = smoothstep(-0.45, 0.65, dot(Ng, vec3(-0.52, 0.80, 0.30)));
+    paint *= mix(vec3(0.76, 0.73, 0.83), vec3(1.20, 1.16, 1.05), open);
+    if (vLayer == L_ROCK) paint *= mix(vec3(1.04), vec3(1.30, 1.27, 1.20), open);   // facets can only be tinted darker, so the light ones start lighter
     float graze = smoothstep(0.62, 0.22, abs(dot(Ng, normalize(cameraPosition - vWP)))) * smoothstep(8.0, 25.0, dist);
     quiet = 1.35 - 0.70 * graze;
     if (graze > 0.0) { paint = mix(paint, textureLod(uPaintAlbedo, vec3(uvM * k, layer), 6.0).rgb, 0.45 * graze); slope *= 1.0 - graze; cavity = mix(cavity, 1.0, graze); }
@@ -252,7 +255,7 @@ void main() {
     float spread = kSat(fwidth(eg) * 1.4);
     float line = smoothstep(mix(0.52, 0.10, spread), mix(0.80, 0.55, spread), eg);
     float raw = vLayer == L_ROCK || vLayer == L_BONE ? 1.0 : 0.0;       // chiselled and grown shapes: fewer, warmer touches than dressed stone
-    line *= smoothstep(0.24, 0.50, brush.g * 0.75 + brush.r * 0.25 - raw * 0.13) * (1.0 - grown) * (1.0 - mix(0.65, 1.0, raw) * smoothstep(45.0, 200.0, dist)) * (1.0 - 0.75 * afar);   // far castles: planes first, edges second
+    line *= smoothstep(0.24, 0.50, brush.g * 0.75 + brush.r * 0.25 - raw * 0.13) * (1.0 - grown) * (1.0 - mix(0.65, 0.70, raw) * smoothstep(45.0, 200.0, dist)) * (1.0 - 0.75 * afar);   // far castles: planes first, edges second
     vec3 body = textureLod(uPaintAlbedo, vec3(uvM * k, layer), 6.0).rgb * tint;
     float close = 1.0 - smoothstep(30.0, 48.0, dist);
     vec3 lit = mix(body, vec3(kLuma(body)), 0.10) * (1.42 + 0.12 * close) + mix(vec3(0.040, 0.032, 0.020), vec3(0.075, 0.046, 0.018), raw) * (1.0 - 0.6 * low);

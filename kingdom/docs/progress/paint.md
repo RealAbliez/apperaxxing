@@ -34,3 +34,8 @@ Rebuild of everything repainted: `/opt/kingdom/venv/bin/python tools/paint/build
 * Masonry: hue drifts from stone to stone, never inside a stone. `paving_ivory`: four tones, light upper left edge, darker heart, 3 cracks. `bone_plaster`, `stone_ruin` calmer. `metal_rust`, `copper_green`: fewer, broader strokes. `bark`: longer strands, 40 % less contrast.
 * Shader, dressed stone beyond 34 to 72 m (`afar` in surface.ts): joints fade, masonry only hinted at in loose groups; `kZone` in glsl.ts then lays four fixed tones (light, half-tone, shade, deep shade) side by side. Those four colours are the place to tune s_hero.
 * Joints thinner than two pixels fade to `#5B5560` (`thin`). Edge light stronger within 30 m.
+* `kCalm` (glsl.ts, set in surface.ts): on dressed slabs and blocks the brush works only at borders. Bump, value, rim, lantern light and soot no longer break up inside one stone; that was the real source of the "camouflage" on slabs, not the painting.
+* In the zones, walls the sun only grazes leave their own spotty shadow out (`clean`), and a flat wall never gets a brushed border (`turn`).
+* After pictures: `shots/tmp/paint/s3h/` (hero, court, bridge, alley), `shots/tmp/paint/s3f/` (down, up). Crops: before `s3a/sheet1.jpg`, after `s3f/z.jpg`.
+## Left
+GPU cost not measured; `afar` adds one albedo read on dressed stone, new rock tone adds none. Cyan silhouette lines in the undercity come from the rim pass in atmosphere/post.ts, not from Paint G.

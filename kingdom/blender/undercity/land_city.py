@@ -185,9 +185,9 @@ def street(H):
     for v, x, y, z, yaw, s in H:
         if abs(x) < 14 and 98 < z < 226: V = VAR[v]; at_part(x, z).collider('House', (V['w'] * s, V['d'] * s, 3 + 2.7 * V['floors'] - 2.7), (x, -z, y), (0, 0, math.degrees(yaw)))
     k = 0
-    for i in r.permutation(len(H)):   # a dozen smoking chimneys, spread over the town
+    for i in r.permutation(len(H)):   # six smoking chimneys, away from the main street and the hand
         v, x, y, z, yaw, s = H[i]; P = PLAN[v]
-        if k >= 12 or 'chim' not in P or 'wings' in P or 'make' in P or VAR[v].get('tag') == 'shed' or math.hypot(x - lp.BX, z - lp.BZ) > 95 or V_near(x, z, smoke): continue
+        if k >= 6 or lp.dist([(x, z)], lp.STREET)[0] < 34 or 'chim' not in P or 'wings' in P or 'make' in P or VAR[v].get('tag') == 'shed' or math.hypot(x - lp.BX, z - lp.BZ) > 95 or V_near(x, z, smoke): continue
         smoke.append((x, z)); k += 1; cx, cy = P['o'] + np.array([P['chim'][0] * P['W'], P['chim'][1] * P['D']]); cs, sn = math.cos(yaw), math.sin(yaw); socket(at_part(x, z), (x + cx * cs - cy * sn, -(z - cx * sn - cy * cs), y + P['z'] + P['rise'] * 0.55 + P['chim'][2] + 0.8), 'chimney', kind='smoke')
     [(q.build(), print(q.name, q.tris, end='  ')) for q in P_.values()]; kit.finish(dist=3.0, rays=40); kit.export('undercity/land_street.glb')
 

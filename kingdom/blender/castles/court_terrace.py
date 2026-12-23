@@ -71,7 +71,7 @@ def seat(p, x0, x1):
     while x < b - 0.05:
         L = g.uniform(0.95, 1.25); L = b - x if b - x - L < 0.7 else L; prism(p, rect(x + 0.006, y - 0.22, L - 0.012, 0.50), Z1 - 0.05, Z1 + 0.28, IVORY, 0.04, 0.03, tint=tint(g), seg=1); mid = x + L / 2; eye = -18.6 < mid < -12.4
         i += 1; S = carved(L - 0.018, 0.40, 0.225, int(g.integers(1e6)), corner=(g.choice([-1, 1]), g.choice([-1, 1])) if i % 3 == 0 else None, chips=int(i % 3 == 1), crack=i % 4 == 2, voxel=0.016)
-        S.carve(p, (TRIM, 'rock_cliff'), 460 if eye else 150, 0.024, kit.mat4((mid, y + 0.03, Z1 + 0.27), (g.normal(0, 0.9), g.normal(0, 0.5), g.normal(0, 0.8))), (tuple(np.array([(0.78, 0.725, 0.71), (0.66, 0.60, 0.575), (0.64, 0.61, 0.70)][i % 3]) * tint(g, 0.05)), (0.62, 0.57, 0.60)), wear=lambda V, N, mid=mid, L=L: np.clip(N[:, 2], 0, 1) * np.clip(0.6 * np.exp(-(L / 2 - np.abs(V[:, 0] - mid)) / 0.07) + 0.05 * kit.noise(V * 1.5, 12), 0, 0.6)); x += L
+        S.carve(p, (TRIM, 'rock_cliff'), 400 if eye else 110, 0.024, kit.mat4((mid, y + 0.03, Z1 + 0.27), (g.normal(0, 0.9), g.normal(0, 0.5), g.normal(0, 0.8))), (tuple(np.array([(0.78, 0.725, 0.71), (0.66, 0.60, 0.575), (0.64, 0.61, 0.70)][i % 3]) * tint(g, 0.05)), (0.62, 0.57, 0.60)), wear=lambda V, N, mid=mid, L=L: np.clip(N[:, 2], 0, 1) * np.clip(0.6 * np.exp(-(L / 2 - np.abs(V[:, 0] - mid)) / 0.07) + 0.05 * kit.noise(V * 1.5, 12), 0, 0.6)); x += L
     p.collider('COL_Seat', (x1 - x0, 0.7, 0.48), ((x0 + x1) / 2, y, Z1))
 
 

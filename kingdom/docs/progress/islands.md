@@ -20,3 +20,5 @@ Code: `index.ts` places GLBs (`*_Grass` meshes get the swaying cloth program), `
 * light planes cannot get lighter than the rock paint (Tint only darkens)
 * no LODs for the distant islands
 * checks: `.build/islands/ray.py <cam> x,y` (1280x720) says which mesh a pixel sees; `.build/islands/stat.py picture x0 y0 x1 y1` prints value steps
+* chain 3 (to the Sundered Keep) missed the new rock; hanging.py now searches the nearest rock around the layout's end point (moved 6 m east, 6 m north). Layout.json still has the old end point
+* the pale panel at the tower foot: not identified yet, foundation is a guess

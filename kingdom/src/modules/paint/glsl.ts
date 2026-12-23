@@ -182,7 +182,7 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
 
   // ---- subtle painted rim
   float rim = pow(1.0 - kSat(dot(s.Ng, V)), 3.2);
-  rim *= smoothstep(0.35, 0.7, brush.g) * s.ao;
+  rim *= mix(smoothstep(0.35, 0.7, brush.g), 0.45, 0.9 * kCalm) * s.ao;
   vec3 rimCol = mix(uUpSky * 0.9 + uSunColor * 0.16 * kSat(dot(-V, uSunDir) + 0.5), uLoSky * 1.2 + local * 0.5, low);
   c += rimCol * rim * 0.30 * (0.3 + la);
 

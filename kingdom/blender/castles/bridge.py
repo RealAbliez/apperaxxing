@@ -175,12 +175,12 @@ def pier(p, i, full=True):
     while full and len(lost) < 9 and len(w) and w.sum() > 0:               # nine stones have dropped out, never two beside each other
         k = free[int(g.choice(len(free), p=w / w.sum()))]; lost.append(k); q = todo[k]
         for j, o in enumerate(free): w[j] = 0 if o == k or (abs(todo[o][6] - q[6]) < 1.0 and min(todo[o][3], q[3]) - max(todo[o][2], q[2]) > -0.1 and min(todo[o][5], q[5]) - max(todo[o][4], q[4]) > 0.1) or (todo[o][0] == q[0] and w[j] < 9) else w[j]
-        if w.sum() == 0: w = np.array([0.0 if o in lost else 1.0 for o in free]) if len(lost) < 7 else w
+        if w.sum() == 0: w = np.array([0.0 if o in lost else 1.0 for o in free]) if len(lost) < 9 else w
     for k, (L, t, x0, x1, q0, q1, zc, h, side_) in enumerate(todo):
         if k in lost: continue
         yaw = turn * t ** 1.5; m = kit.rot(z=yaw); pos = m @ np.array([(x0 + x1) / 2, (q0 + q1) / 2, 0]); loose = max(t - 0.25, 0); out = [(np.sign(pos[0]) * g.random(), np.sign(pos[1]) * g.random(), -0.8)] if side_ and L > 2 and g.random() < 0.10 + 0.25 * t else []
-        push = np.array([np.sign(pos[0]), np.sign(pos[1])]) * g.uniform(0, 0.05, 2) * (L > 0)
-        chunk(p, (x1 - x0 - 0.022, q1 - q0 - 0.022, h - 0.018), (s0 + bend[0] * t * t + pos[0] + push[0], bend[1] * t * t + pos[1] + push[1], zc), g.normal(0, 1, 3) * [2.4 * loose, 2.4 * loose, 3.0 * loose] + [0, 0, yaw], chips=int(g.random() < 0.3), broken=out, bevel=0.055, seg=1, tints=(tuple(np.array(stonetint(g, 0.07)) * TONE[int(g.choice(4, p=(0.4, 0.3, 0.2, 0.1)))]), (0.95, 0.89, 0.88)), rng=g)
+        push = np.array([np.sign(pos[0]), np.sign(pos[1])]) * g.uniform(0, 0.012, 2) * (L > 0)
+        chunk(p, (x1 - x0 - 0.022, q1 - q0 - 0.022, h - 0.018), (s0 + bend[0] * t * t + pos[0] + push[0], bend[1] * t * t + pos[1] + push[1], zc), g.normal(0, 1, 3) * [1.2 * loose, 1.2 * loose, 1.2 * loose] + [0, 0, yaw], chips=int(g.random() < 0.3), broken=out, bevel=0.055, seg=1, tints=(tuple(np.array(stonetint(g, 0.07)) * TONE[int(g.choice(4, p=(0.4, 0.3, 0.2, 0.1)))]), (0.95, 0.89, 0.88)), rng=g)
 
 
 # ------------------------------------------------------------------ deck
@@ -247,7 +247,7 @@ def parapet(p, k, s0, s1, ends=(True, True), broken=(False, False), missing=0.08
             if NEAR(k, k * mid) or NEAR(k, k * (x + L)) or NEAR(k, k * x):          # where visitors come close: carved profile, chips, a crack, moss in the joints
                 seed = int(g.integers(1e6)); nth = NTH[0]; NTH[0] += 1; eye = 44.0 < k * mid < 48.6; first = mid - L / 2 < a + 0.05
                 S = carved(L - 0.018, 0.42, g.uniform(0.255, 0.285), seed, corner=(g.choice([-1, 1]), -1 if g.random() < 0.6 else 1) if nth % 3 == 1 else None, chips=int(nth % 4 == 2), crack=nth % 4 == 3, ends=(int(first and k > 0 and eye), 0))
-                S.carve(p, (IVORY, 'rock_cliff'), 520 if eye else 190, 0.026, m @ kit.mat4((mid, (inn + out) / 2, 0.852), g.normal(0, 1, 3) * [0.9, 0.5, 0.8]), (tuple(COPE[(nth + 1) % 3] * np.array(stonetint(g, 0.05))), (1.0, 0.95, 0.92)), wear=joint(m @ kit.mat4((mid, 0, 0)), L, seed, 0.10 if k > 0 and k * mid > 44 else 0.30)); x += L; continue
+                S.carve(p, (IVORY, 'rock_cliff'), 480 if eye else 155, 0.026, m @ kit.mat4((mid, (inn + out) / 2, 0.852), g.normal(0, 1, 3) * [0.9, 0.5, 0.8]), (tuple(COPE[(nth + 1) % 3] * np.array(stonetint(g, 0.05))), (1.0, 0.95, 0.92)), wear=joint(m @ kit.mat4((mid, 0, 0)), L, seed, 0.10 if k > 0 and k * mid > 44 else 0.30)); x += L; continue
             h = g.uniform(0.20, 0.27); prof = [(out - 0.05, 0.0), (out + 0.11, 0.0), (out + 0.11, 0.09), (out + 0.06, 0.12), (out - 0.12, h), (inn + 0.12, h), (inn - 0.06, 0.12), (inn - 0.11, 0.09), (inn - 0.11, 0.0), (inn + 0.05, 0.0)]
             bar(p, prof, L - 0.02, TRIM, 0.03, 0.04, m @ kit.mat4((mid, 0, 0.855), g.normal(0, 1, 3) * [0.7, 0.5, 0.5]), stonetint(g, 0.08), seg=1)
         x += L

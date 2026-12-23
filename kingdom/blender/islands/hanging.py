@@ -141,10 +141,15 @@ if 'chains' in what:
     place['chains'] = []; Y = np.array([0, 1.0, 0])
     for ch in LY['chains']:  # three.js metres
         A = np.array(ch['from'], float) + [0, 8.6, 0]; B = np.array(ch['to'], float); d = unit(B - A); q = A + d * (np.linalg.norm(B - A) - 25); bl = lambda v: np.array([v[0], -v[2], v[1]]); hit = cast(bl(q - [0, 300, 0]), bl(d), every)[0]
+        moved = hit > 80
+        if hit > 80:   # the rock is not where the layout expects it: aim at the nearest place where there is some
+            for ox, oz in sorted(((x, z) for x in range(-24, 25, 3) for z in range(-24, 25, 3)), key=lambda o: math.hypot(*o)):
+                B2 = B + [ox, 0, oz]; d2 = unit(B2 - A); q2 = A + d2 * (np.linalg.norm(B2 - A) - 25); h2 = cast(bl(q2 - [0, 300, 0]), bl(d2), every)[0]
+                if h2 < 45 and 5 < cast(bl(q2 + d2 * (h2 + 0.3) - [0, 300, 0]), bl(d2), every)[0] < 80: B, d, q, hit = B2, d2, q2, h2; print('chain moved by', ox, oz); break
         for _ in range(8):  # thin blades do not carry a chain: go on until there is solid rock behind the plate
             if hit > 80: break
             deep = cast(bl(q + d * (hit + 0.3) - [0, 300, 0]), bl(d), every)[0]
-            if deep > 9: break
+            if deep > (3 if moved else 9): break
             more = cast(bl(q + d * (hit + 0.6 + deep) - [0, 300, 0]), bl(d), every)[0]
             if more > 60: break
             hit += 0.6 + deep + more

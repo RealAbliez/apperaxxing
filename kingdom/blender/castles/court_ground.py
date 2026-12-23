@@ -19,7 +19,7 @@ def inlay(p, top=0.0):
     drawn out along the line of sight from the terrace, so that from there it has its true shape."""
     away = DISC - EYE_; away /= np.linalg.norm(away); lay = np.eye(4); lay[:3, 0], lay[:3, 1], lay[:3, 2] = (away[1], -away[0], 0), (0, 0, -1), (*away, 0)
     def piece(q, t=(1, 1, 1)):
-        q = P.ccw(np.array(q, float) - [0, 0.42]); lay[:3, 3] = (*DISC, top + 0.004); P.plate(p, P.offset(q, 0.07), thick=0.05, mat=PAVE, bevel=0.004, m=lay.copy(), tint=(0.10, 0.08, 0.14)); lay[:3, 3] = (*DISC, top + 0.012); P.plate(p, q, thick=0.06, mat=GOLD, bevel=0.016, m=lay.copy(), tint=t)
+        q = P.ccw(np.array(q, float) - [0, 0.42]); lay[:3, 3] = (*DISC, top + 0.006); P.plate(p, P.offset(q, 0.07), thick=0.05, mat=PAVE, bevel=0.004, m=lay.copy(), tint=(0.10, 0.08, 0.14)); lay[:3, 3] = (*DISC, top + 0.014); P.plate(p, q, thick=0.06, mat=GOLD, bevel=0.016, m=lay.copy(), tint=t)
     side = np.array([(1.42, 0.50), (1.56, 1.10), (1.98, 2.50), (1.45, 1.92), (0.86, 1.36), (0.45, 2.02), (0.0, 3.05)]); piece(np.vstack([side, (side[:-1] * [-1, 1])[::-1]]))
     piece([(-1.40, 0.0), (1.40, 0.0), (1.42, 0.34), (-1.42, 0.34)]); oval = lambda x, y, r, n=14: P.circle(1, n) * [r, r * 1.6] + [x, y]
     for x, y in ((-2.06, 2.92), (2.06, 2.92), (0, 3.50)): piece(oval(x, y, 0.17))
@@ -47,7 +47,7 @@ def paving(p):
     ring(p, DISC, 3.42, 4.22, 18, 0.0, pale, 0.06); ring(p, DISC, 3.27, 3.42, 16, 0.2, dark, 0.1, gap=0.010, cutp=0.2, b=0.02)
     #                                                                              the dark field is ground flat, so that the gold can lie in it
     ground(p, circle(DISC, 3.34), -0.022, col=(0.22, 0.18, 0.27), wear=0.0)
-    ring(p, DISC, 2.1, 3.27, 13, 0.12, (0.30, 0.265, 0.42), 0.16, tilt=(0, 0), cutp=0.3, flat=True); ring(p, DISC, 0.0, 2.1, 7, 0.4, (0.33, 0.29, 0.45), 0.16, tilt=(0, 0), cutp=0.3, flat=True)
+    ring(p, DISC, 2.1, 3.27, 13, 0.12, (0.25, 0.225, 0.44), 0.14, tilt=(0, 0), cutp=0.3, flat=True); ring(p, DISC, 0.0, 2.1, 7, 0.4, (0.28, 0.25, 0.47), 0.14, tilt=(0, 0), cutp=0.3, flat=True)
     # round place: rings that get calmer outwards, the last one ragged
     r = 5.0; R_ = [5.0, 5.75, 6.55, 7.4, 8.05, PLACE_R + 0.05]
     for i, (a, b) in enumerate(zip(R_[:-1], R_[1:])): n = int(2 * math.pi * (a + b) / 2 / (1.0 + 0.1 * i)); ring(p, FOUNT, a, b, n, g.uniform(0, 1), dark if i == 3 else pale, 0.16 if i != 3 else 0.12, skip=(lambda c: g.random() < 0.05) if i == 4 else None)

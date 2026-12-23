@@ -4,7 +4,7 @@
 Everything of the brief exists in the engine in a first version: houses, Face, arch + rope bridge, alchemy shop, stall, washing, cables, pipes, stair, tanks, signs, props, sockets, colliders.
 Rebuild all: `/opt/kingdom/venv/bin/python blender/undercity/build.py` (30 s), or by group: south face stall life_s mid upper arch shop life_n north ground.
 Second pass done: puddle shader in alley.ts, light plan, Face with a lit room, clear view to the green shop, qa.py run.
-Review round 1 worked in (see below). Next: critic's findings of round 2. Known: about 370 k triangles; the arch crown shows only as a sliver in s_alley (frozen layout).
+Review round 1 worked in (see below). Review round 2 worked in (last section). Known: about 370 k triangles; the arch crown shows only as a sliver in s_alley (frozen layout).
 
 ## Files (blender/undercity)
 * `parts.py` kit of beams, skins, openings, roofs. `props.py` lamps, signs, goods. `houses.py` one function per plot + PLOTS. `street.py` ground. `face.py` W1. `arch.py` arch + bridge. `alchemy.py` E4. `stall.py` market stall. `life.py` washing, cables, pipes, clutter per plot. `build.py` groups -> `public/assets/undercity/alley_<group>.glb`.
@@ -21,3 +21,17 @@ Review round 1 worked in (see below). Next: critic's findings of round 2. Known:
 * `build.py settle()`: plant sockets that hang in the air slide to the nearest surface.
 * After these builds the lead has to run: `tools/bake_world.py lower`, `tools/atmosphere/bake_lights.py`, flora scatter/ivy for the undercity.
 * helpers: `.build/tallow/n.sh name "cameras"` full scene sheet, `.build/tallow/pick.py s_up "x,y;x,y"` which model is at a pixel, `.build/tallow/chk.py` sockets and double faces, `.build/tallow/ends.py` nearest wall to cable ends.
+
+## Review round 2: what was changed
+Rebuild everything touched: `.build/tallow/b.sh face ground life_s life_n south north mid upper` (about 60 s). Afterwards the lead runs `tools/bake_world.py lower`, `tools/atmosphere/bake_lights.py` and the flora scatter again.
+* **Door in the mouth** (`face`): frame, boards beside and above it, painted leaf, 5 cm gap with light on the jamb, one small window. `parts.door(gap=, mat=)`. The orange room behind it and the tins in the lips (floating leaves) are gone; one plant and a tin stand on the street.
+* **Seams** (`face`): `_joint()` gives every joint a width of 3 to 15 cm along its length and flat triangular chips; chips are painted as fresh stone.
+* **Threshold stones** (`face`, `ground`): `face.worn()`, 12 cm, bevelled, UV inside the three calmest painted stones. bone_plaster on level faces makes camouflage patches (no kCalm in the shader), stone_ruin does not.
+* **Middle distance** (`life_s`, `life_n`): `life.booth()` = glazed dipping booth of the candle maker with a figure, hand cart at z 166.5, crates with a low lantern at z 161.5.
+* **Figures** (`props.figure`, three outlines in `FIGURES`): booth, shop window E1, upper window E1.
+* **Corner lower right** (`life_s`, e1): crate, coil, mallet, bottle, tin.
+* **South end** (`south`, `life_s`): lanterns at the doors of W0 and E0, light in both doors, one lit upper window at E0.
+* **Rust wall in s_up** (`north`): E5 right wall, `sheets(clean=3)` + `plain_rust()` choose plain parts of the painting, tint 0.23.
+* **Puddles** (`src/modules/undercity/alley.ts`): strokes are rows of dabs with constant height on screen, own width, dark gaps, taper towards the viewer. Mesh 1,776 triangles lighter.
+* Saved triangles: puddle mesh, room in the mouth, rafters behind the houses (`gable`).
+* helper: `.build/tallow/blotch.py image box` measures patch contrast. State before this round: `.build/tallow/bak_r3/`.

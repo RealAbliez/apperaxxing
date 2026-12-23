@@ -186,7 +186,7 @@ vec3 kDeepAir(vec3 color, vec3 wp, vec3 v, float fl) {
   hz = mix(hz, vec3(0.040, 0.036, 0.105), corner * 0.80);                                                 // violet in the far low corners
   hz *= mix(1.0, 0.76 + 0.52 * smoothstep(0.28, 0.74, drift), outer);
   m *= mix(1.1, 0.45, clear) * (1.0 - 0.7 * corner);
-  color *= mix(mix(8.6, 1.6, smoothstep(0.62, 0.98, r)), 1.0, up);
+  color *= mix(mix(8.6, 1.6, smoothstep(0.62, 0.98, r)), 1.0, max(up, smoothstep(0.0, 0.40, uWorldMix)));
   { float l = kLuma(color); color *= mix(1.0, min(1.0, (0.55 + 0.95 * (1.0 - exp(-max(l - 0.55, 0.0) / 1.3))) / max(l, 1e-3)), step(0.55, l) * (1.0 - up)); }   // plazas and sunbeams glow, they do not burn out: eyes used to the sunset still see the lamps and roofs down there
   color = mix(color, hz, max(kSat(fl * mix(0.74, 0.30, clear)), mix(1.0, 0.80, smoothstep(2.0, 7.0, wp.y)) * outer));   // the empty ground outside the city sinks into mist, only tall things stand out of it
   return mix(color, hz * 1.55 + vec3(0.012, 0.012, 0.010), m);

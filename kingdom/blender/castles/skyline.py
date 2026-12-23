@@ -134,7 +134,7 @@ def low_wall(p, A, B, seed, detail=0):
     """Curtain wall on the far side of the island: outer face, battlements, buttresses. A to B with the outside on the right hand of a walker (z points south)."""
     a, b = np.array([A[0], -A[1], 0.]), np.array([B[0], -B[1], 0.]); mid = (a + b) / 2; d = (b - a) / np.linalg.norm(b - a); a, b = (a, b) if np.cross(d, [0, 0, 1]) @ mid > 0 else (b, a); L = np.linalg.norm(b - a); m = at((a + b) / 2, math.degrees(math.atan2((b - a)[1], (b - a)[0]))); h = 14.2
     face(p, m, (-L / 2, L / 2), (-3.5, h), y=-1.7, step=(3, 3), wear=moss(0, 4)); face(p, mul(m, (0, 0, 0), (0, 0, 180)), (-L / 2, L / 2), (-3.5, h), y=-1.7, step=(3, 3), wear=moss(0, 4)); up = lambda z, y=-1.7: (pt(m, (-L / 2, y, z)), pt(m, (L / 2, y, z)))
-    SC(p, *up(12.2), .5, .6); P.merlons(p, *up(h, -1.5), w=1.6, gap=1.2, h=1.6, d=.7, wall=.9, detail=detail, missing=(5,), broken=(6,), sill=False); p.block((L, 3.4, .3), at=(0, 0, h - .2), m=m, mat='paving_ivory', bevel=0); P.balustrade(p, *up(h, 1.5)[::-1], 1.0, .4, bay=3, detail=0, posts=False)
+    SC(p, *up(12.2), .5, .6); P.merlons(p, *up(h, -1.5), w=1.6, gap=1.2, h=1.6, d=.7, wall=.9, detail=detail, missing=(5,), broken=(6,), sill=False); p.block((L - .1, 3.34, .3), at=(0, 0, h - .2), m=m, mat='paving_ivory', bevel=0); P.balustrade(p, *up(h, 1.5)[::-1], 1.0, .4, bay=3, detail=0, posts=False)
     n = int(L / 9.5)
     for i in range(1, n): P.stepped_buttress(p, mul(m, (-L / 2 + L * i / n, -1.7, 0)), 2.1, 2.9, 11.4, foot=3.4, wear=.3)
     p.collider(f'LowWall_{seed}', (L, 3.6, 15), (a + b) / 2 - [0, 0, .5], (0, 0, math.degrees(math.atan2(d[1], d[0]))))

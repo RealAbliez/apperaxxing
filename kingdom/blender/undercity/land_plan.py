@@ -186,15 +186,18 @@ def plots(VAR):
         l, w, _, d = lane(i); g = lambda u: np.array([np.interp(u, d, l[:, 0]), np.interp(u, d, l[:, 1])]); t = g(min(q + 1.5, d[-1])) - g(max(q - 1.5, 0)); t /= np.linalg.norm(t) + 1e-9; o = np.array([t[1], -t[0]]) * side; return g(q) + o * (w / 2 + off), o
     # 1. the big houses take the corners of the squares and a place every fifty metres along the lanes
     turn = 0; want = 52; big = []
-    def try_big(x, z, yaw, own=None):
+    def try_big(x, z, yaw, own=None, only=None):
         nonlocal turn
         for k in range(len(T['big'])):
             v = T['big'][(turn + k) % len(T['big'])]
+            if only is not None and v != T['big'][only]: continue
             if min([math.hypot(x - a, z - b) for a, b, c in big if c == v] + [1e9]) < 34 or min([math.hypot(x - a, z - b) for a, b, c in big] + [1e9]) < 15: continue
             if rad(x, z) < RING[2] - 6 and fits(v, x, z, yaw, 1.0, own): put(v, x, z, yaw, r.uniform(0.96, 1.05)); big.append((x, z, v)); turn += 1; return True
         return False
     for x, z, R, c in SQUARES:
-        n = 0
+        n = 0; k_ = SQUARES.index((x, z, R, c))
+        for a in np.arange(36) / 36 * 6.283:      # a bath or a tenement first: they need the most room
+            if n < 1 and try_big(x + math.cos(a) * (R + 7.0), z + math.sin(a) * (R + 7.0), face(math.cos(a), math.sin(a)), None, 3 if k_ % 3 == 1 else 2): n += 1
         for a in np.arange(18) / 18 * 6.283 + r.uniform(0, 1):
             if n < 2 and try_big(x + math.cos(a) * (R + 6.6), z + math.sin(a) * (R + 6.6), face(math.cos(a), math.sin(a))): n += 1
     for i in range(len(LANES)):

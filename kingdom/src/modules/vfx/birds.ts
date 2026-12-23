@@ -8,7 +8,7 @@ in vec4 aRound;  // centre of the circle, own number
 in vec4 aFly;    // radius, turns per second (sign = direction), place on the circle 0..1, wing span
 in vec4 aSelf;   // own place in the flock, stretch of the circle (negative = a pale bird)
 in float aWing;  // 0 body, 1 at the wrist, 2 at the tip
-out vec3 vWP; flat out float vPale;
+out vec3 vWP; out vec2 vWing; flat out float vPale;
 vec3 path(float t) {
   float a = (t * aFly.y + aFly.z) * 6.2832, s = aRound.w;
   vec3 p = aRound.xyz + vec3(cos(a) * aFly.x, 0.0, sin(a) * aFly.x * abs(aSelf.w));
@@ -27,17 +27,21 @@ void main() {
     const float wrist = 0.21; float in_ = min(x, wrist), out_ = max(x - wrist, 0.0);
     q.x = side * (in_ * cos(a1) + out_ * cos(a1 + a2)); q.y += in_ * sin(a1) + out_ * sin(a1 + a2);
   }
-  vec3 wp = p + (r * q.x + u * q.y + f * q.z) * span; vWP = wp; vPale = aSelf.w < 0.0 ? 1.0 : 0.0;
+  vec3 wp = p + (r * q.x + u * q.y + f * q.z) * span; vWP = wp; vWing = vec2(abs(position.x) * 2.0, position.z); vPale = aSelf.w < 0.0 ? 1.0 : 0.0;
   gl_Position = projectionMatrix * viewMatrix * vec4(wp, 1.0);
 }`;
 
 const FRAG = /* glsl */ `
-in vec3 vWP; flat in float vPale; layout(location = 0) out vec4 outColor;
+in vec3 vWP; in vec2 vWing; flat in float vPale; layout(location = 0) out vec4 outColor;
 void main() {
   vec3 N = normalize(cross(dFdx(vWP), dFdy(vWP))); float low = kLow(vWP.y);
   float sun = smoothstep(0.1, 0.7, abs(dot(N, uSunDir))) * (1.0 - low);
   vec3 c = mix(vec3(0.060, 0.066, 0.105), vec3(0.42, 0.27, 0.19), sun * 0.6) * mix(1.0, 0.6, low);
-  if (vPale > 0.5) c = vec3(0.80, 0.74, 0.66) * (0.42 + 0.75 * smoothstep(0.1, 0.8, abs(N.y)));
+  if (vPale > 0.5) {      // warm grey, lighter on the shoulders, dark wing tips and tail band
+    float x = vWing.x + (kNoise2(vWing * vec2(9.0, 24.0)) - 0.5) * 0.14, tip = smoothstep(0.58, 0.72, x), tail = smoothstep(-0.20, -0.27, vWing.y) * (1.0 - tip);
+    c = mix(vec3(0.30, 0.265, 0.24), vec3(0.47, 0.42, 0.36), smoothstep(0.02, 0.10, vWing.y) * (1.0 - 0.6 * x)); c *= 0.62 + 0.5 * smoothstep(0.1, 0.9, abs(N.y));
+    c = mix(c, vec3(0.085, 0.080, 0.105), max(tip, tail * 0.7));
+  }
   outColor = vec4(kFog(c, vWP), 1.0);
 }`;
 
@@ -64,5 +68,6 @@ export function makeBirds(ctx: Ctx): Mesh {
   flock(11, [-12, 348, 10], 57, -8.5, 0.44, 1.9, 18, 1.0);        // wider, round the whole keep
   flock(2, [-13, 268, 108], 26, 6.0, 0.93, 2.1, 7, -0.7);           // the pale pair that crosses below the bridge
   flock(5, [16, 88, 104], 30, -6.0, 0.70, 1.5, 12, 0.8);          // in the light between the island and the Lees
+  flock(7, [-20.7, 57, 72], 26, 5.5, 0.172, 1.7, 11, 1.0);          // round the Bearer's fingertips, through the great sunbeam (seen from the alley)
   return rows.mesh('Birds', bird(), ctx.materials.createShader({ name: 'birds', vertex: VERT, fragment: FRAG, doubleSided: true }), 0);
 }

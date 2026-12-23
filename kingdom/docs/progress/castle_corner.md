@@ -41,3 +41,5 @@ Owner of `blender/castles/` (not bridge*/court*), `src/modules/castles/corner.ts
 * parts.sunside: large light / half-tone / shade colour by the way a face looks at the sun, on every finished part (P.NEAR for the gate corner, stronger defaults for the skyline). Replaces skyline AIR.
 * parts.RELIEF = 0.76: fewer raised stones. Total of the nine models: 428,439. No triangles without area left (parts._build turns pinched quads into triangles).
 * Crown tower: tower(ring=(start, gallery, count)) = tall corbels with arches, thick gold moulding. Shield on the ivy tower: dark teal, gold rim, own light socket SKT_light_window_90.
+* STATE AT REPORT (round 2): nine models 428,439 tris, 11.96 MB, no slivers, tsc and console clean. Before/after: shots/tmp/castles/r3/final_ba.jpg. After a rebuild: lead's tools/bake_world.py upper, agent 3's tools/flora/build_all.sh.
+  Next if continued: medallions in the hall windows are plain shapes from closer than about 40 m; ruin is narrow seen from the east; flicker finds left (hall 13.6 m2, others below 7 m2, 0.00 to 0.11 % of samples).

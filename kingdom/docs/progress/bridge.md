@@ -14,3 +14,11 @@ Files: `blender/castles/bridge_lib.py` (helpers, deck height `deck(s)`, `place()
   - double faces repaired, all `.blend` sources saved. Triangles: bridge 80 k, courtyard with terrace 139 k.
   - Rebuild: `for f in bridge bridge_stones court_ground court_terrace court_life; do /opt/kingdom/venv/bin/python blender/castles/$f.py; done` (15 s each), then `tools/flora/build_all.sh` (ivy and plants stand on these stones).
   - state: complete, looked at in s_court, s_bridge, s_hero, s_down and around the gap; pictures `shots/tmp/bridge/r1/` (before/, f3/).
+* REVIEW ROUND 2 (after `reviews/sample_round2.md`), all in the engine. Rebuild: the same five scripts as above, 15 s each; then the plants (`tools/flora/build_all.sh quick`), because paving, bay and copings changed.
+  - `broken.py`: `carved()` = coping with drip, fat roll, groove and low ridge (knocked-off corner, chips, crack, torn end). Used near the visitor on the bridge and on the terrace seat.
+  - `bridge.py`: `breach()` replaces the broken post and copings of the east bay at pier 3 (the "boulder"): courses that step down to the footing, four fallen stones, all lower than the coping. Straight copings beside s_bridge 0.98 to 1.28 m, three tones (`COPE`).
+  - `bridge.py`: `pier()` = solid heart (rock_cliff loft) to the tip, stepped courses, 9 missing stones per pier; `PH` = course heights, `TIP` = lowest point (bridge_stones.py hangs its crumbs there). `archivolt()` = roll and hood without joints on the east arches, wedge stones between; the west side has plain wedge stones only (triangles).
+  - `court_lib.py`: `lawn()` reads the height of the turf from `.build/islands/hero.glb`; `path(sunk=True)` lets slabs into it (about 2 cm proud), `earth()` = soil and moss in the joints, `SLAB` = four tones in groups, `gone` = share of missing slabs (turf there). Run court_ground.py again when the island top changes.
+  - `court_ground.py`: `inlay()` = flat gold crown over half a sun, turned towards the s_court camera. It is merged after `cull()`: before, the cull took away the stones under it.
+  - `court_terrace.py`: seat with carved copings; no moss from the general pass there.
+  - Triangles: bridge and courtyard just under 80 k and 140 k. Pictures: `shots/tmp/bridge/r2/` (before/).
