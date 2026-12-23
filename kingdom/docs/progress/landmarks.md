@@ -33,3 +33,5 @@ Files: `blender/undercity/land_*.py` -> `public/assets/undercity/land_*`, code `
 - `landmarks.ts`: all simple houses are ONE mesh with an index list written new when the camera moves (`join`), one mesh for shadows. About 80 draw calls fewer than instancing every variant.
 - `land_street.glb` in four parts (North, South, West, East), no triangles without area.
 - Rebuild: `land_city.py houses`, `land_city.py ground data`, `land_city.py street`, `land_above.py`, `land_ruins.py` (each under 45 s), then tools/atmosphere/bake_lights.py and tools/bake_world.py lower (lead).
+- 21:00 squares now try a bath or a tenement first; copper domes keep their colour from above; six smoking chimneys only, away from the main street (the new plumes of agent 7 are very bright from above). Pictures: before `shots/tmp/landmarks/r2/base/`, after `shots/tmp/landmarks/r2/k/s_down.png`, eye level `r2/j/`.
+- Open: only two baths found room; near models of the big houses have 4 to 7 k triangles; trees in the yards are simple clumps (keep 20 m from street and alley).

@@ -39,8 +39,8 @@ void main() {
   vec3 c = mix(vec3(0.060, 0.066, 0.105), vec3(0.42, 0.27, 0.19), sun * 0.6) * mix(1.0, 0.6, low);
   if (vPale > 0.5) {      // warm grey, lighter on the shoulders, dark wing tips and tail band
     float x = vWing.x + (kNoise2(vWing * vec2(9.0, 24.0)) - 0.5) * 0.14, tip = smoothstep(0.58, 0.72, x), tail = smoothstep(-0.20, -0.27, vWing.y) * (1.0 - tip);
-    c = mix(vec3(0.30, 0.265, 0.24), vec3(0.47, 0.42, 0.36), smoothstep(0.02, 0.10, vWing.y) * (1.0 - 0.6 * x)); c *= 0.62 + 0.5 * smoothstep(0.1, 0.9, abs(N.y));
-    c = mix(c, vec3(0.085, 0.080, 0.105), max(tip, tail * 0.7));
+    c = mix(vec3(0.25, 0.235, 0.215), vec3(0.42, 0.395, 0.345), smoothstep(0.02, 0.10, vWing.y) * (1.0 - 0.6 * x)); c *= 0.62 + 0.5 * smoothstep(0.1, 0.9, abs(N.y));
+    c = mix(c, vec3(0.050, 0.055, 0.066), max(tip, tail * 0.7));
   }
   outColor = vec4(kFog(c, vWP), 1.0);
 }`;
@@ -68,6 +68,6 @@ export function makeBirds(ctx: Ctx): Mesh {
   flock(11, [-12, 348, 10], 57, -8.5, 0.44, 1.9, 18, 1.0);        // wider, round the whole keep
   flock(2, [-13, 268, 108], 26, 6.0, 0.93, 2.1, 7, -0.7);           // the pale pair that crosses below the bridge
   flock(5, [16, 88, 104], 30, -6.0, 0.70, 1.5, 12, 0.8);          // in the light between the island and the Lees
-  flock(7, [-20.7, 57, 72], 26, 5.5, 0.172, 1.7, 11, 1.0);          // round the Bearer's fingertips, through the great sunbeam (seen from the alley)
+  flock(8, [-15.4, 49.5, 76.4], 26, 5.5, 0.150, 2.3, 9, 1.0);          // round the Bearer's fingertips, through the great sunbeam (seen from the alley)
   return rows.mesh('Birds', bird(), ctx.materials.createShader({ name: 'birds', vertex: VERT, fragment: FRAG, doubleSided: true }), 0);
 }

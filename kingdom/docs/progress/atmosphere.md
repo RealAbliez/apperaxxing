@@ -29,3 +29,8 @@ Bake the lights again after the last change of alley or landmarks. Then: city st
 - `edgeLight` in the composite: thin light on silhouettes on the light's side, 3 depth reads, warm above when looking against the sun, cool below (stone head, roof ridges). `rim` in post.ts, set in index.ts.
 - s_down: `kDeepAir` hides the ground outside the city completely (its rows of rubble were the ripples), tall things still stand out; slow turning mist, violet low corners, `uCorner` tints the corners of the picture when looking down.
 - s_up: haze before the islands 0.8 -> 0.58. s_court: warm-violet to blue-violet up the walls, light on copings.
+- lights baked again (command above, 22 s) at 20:40, while the alley was still changing: bake once more after its last change.
+- Final pictures of this round: `shots/tmp/atmosphere/r3/fin/`, before: `shots/tmp/atmosphere/r3/a/` and `shots/sample_r2/`. Low and Medium: `r3/q.jpg`. Fall: `r3/fall/sheet3.jpg`.
+- Values set in this round: brush step 70 % (10 % on strong contrast), extra far gold 0.40, far shade 0.64/0.64/0.79, city gain from above 8.6 (goes to 1 while the camera sinks into the clouds).
+## Open
+In the cloud layer (y 160 to 215) the roofs of `above.ts` take less mist than walls and chains around them, so the town looks like a dark disc: that shader has to take the full `kFog`.

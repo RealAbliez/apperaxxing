@@ -11,7 +11,7 @@ in vec4 aMore;   // motes: half size of the box. sparks: first speed. bubbles: r
 out vec2 vQ; out vec3 vWP; flat out vec4 vC; flat out vec4 vK; flat out vec2 vZ; flat out vec4 vM;   // colour + strength; cell, how much it covers, light 0..2, kind; water: height or size, half width, own number, puddle
 void main() {
   float kind = aRun.w, s = aAt.w, turn = uTime / aRun.y + aRun.z, f = fract(turn), t = f * aRun.y, k = fract(s * 7.31 + floor(turn) * 0.618), size = aHue.w, power = 1.0;
-  vec3 p = aAt.xyz, along = vec3(0.0); vec2 q = position.xy; bool flat_ = false; float cell = ${CELL.mote}.0, cover = 0.0, light = 1.0;
+  vec3 p = aAt.xyz, along = vec3(0.0); vec2 q = position.xy; bool flat_ = false; float cell = ${CELL.mote}.0, cover = 0.0, light = 1.0, glint = 1.0;
   float fall = sqrt(aRun.x / 4.9), hang = max(aRun.y - fall - 0.7, 0.05);       // drips: gather, let go, splash
   if (kind < 0.5) {                                                            // the drop
     float g = t - hang; cell = ${CELL.drop}.0; cover = 0.55;
@@ -38,9 +38,10 @@ void main() {
     p = vec3(aRun.x, aRun.y, aRun.z) + w * aMore.xyz + vec3(sin(uTime * 0.31 + s * 20.0), sin(uTime * 0.23 + s * 33.0), cos(uTime * 0.27 + s * 11.0)) * 0.12;
     vec3 e = smoothstep(vec3(1.0), vec3(0.72), abs(w)); power = e.x * e.y * e.z * (0.55 + 0.45 * sin(uTime * (0.6 + s) + s * 60.0)); light = 2.0;
   } else if (kind > 9.5) {                                                     // moths: quick loops round the lamp, wings blur
-    float w = uTime * (1.5 + 0.9 * s) * (s < 0.5 ? 1.0 : -1.0) + s * 60.0, far = 0.55 + 0.45 * sin(uTime * 0.83 + s * 25.0);
-    vec3 o = vec3(cos(w) + 0.35 * sin(w * 2.7), 0.55 * sin(w * 1.37 + s * 9.0) + 0.25 * sin(w * 3.9) + 0.15, sin(w) + 0.35 * cos(w * 2.3)); p += o * aMore.xyz * far;
-    float turn = w * 1.3 + s * 7.0, flap = 0.30 + 0.70 * abs(sin(uTime * (15.0 + 6.0 * s) + s * 40.0)); q.x *= flap; q = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * q; light = 1.0; cover = 0.9;
+    float w = uTime * (1.5 + 0.9 * s) * (s < 0.5 ? 1.0 : -1.0) + s * 60.0, far = 0.80 + 0.45 * sin(uTime * 0.83 + s * 25.0);
+    vec3 o = vec3(cos(w) + 0.35 * sin(w * 2.7), 0.55 * sin(w * 1.37 + s * 9.0) + 0.25 * sin(w * 3.9) + 0.15, sin(w) + 0.35 * cos(w * 2.3)); o *= aMore.xyz * far; o.xz += normalize(o.xz + 1e-4) * 0.16; p += o;
+    float turn = w * 1.3 + s * 7.0, flap = 0.30 + 0.70 * abs(sin(uTime * (15.0 + 6.0 * s) + s * 40.0)); q.x *= flap; q = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * q; light = 0.0; cover = 0.95;
+    glint = mix(0.10, 0.95, smoothstep(0.25, -0.35, dot(normalize(o), normalize(cameraPosition - aAt.xyz)))) / (0.7 + 2.0 * dot(o, o));       // dark against the lamp, gold beside and behind it
   } else if (kind > 8.5) {                                                     // drops thrown up where water lands: a new hop each round
     float a = s * 6.2832 + k * 6.2832, up = aRun.y * 4.9; p += vec3(cos(a), 0.0, sin(a)) * (0.05 + 0.40 * k) * f + vec3(aMore.x, 0.0, aMore.y) * aMore.z * (k * 2.0 - 1.0); p.y += up * t - 4.9 * t * t; cover = 0.6; light = 1.0; power = 1.0 - 0.4 * f;
   } else if (kind > 7.5) {                                                     // ripples on the water, lying flat, long side along the curtain
@@ -62,7 +63,7 @@ void main() {
   else if (dot(along, along) > 0.0) { vec2 a = (mat3(viewMatrix) * along).xy; float l = length(a); a = l > 1e-3 ? a / l : vec2(1.0, 0.0); v.xy += (a * q.x * (1.0 + l * 0.55) + vec2(-a.y, a.x) * q.y) * size; }
   else v.xy += q * size;
   vM = vec4(kind > 7.5 ? size : aRun.x, aMore.w > 0.5 && kind > 7.5 ? t - hang - fall : aMore.z, s, aMore.w);   // under a drip: seconds since the drop fell in
-  vWP = p; vQ = position.xy; vC = vec4(aHue.rgb, power); vK = vec4(cell, cover, light, kind); vZ = vec2(projectionMatrix[2][2], projectionMatrix[3][2]);
+  vWP = p; vQ = position.xy; vC = vec4(aHue.rgb * glint, power); vK = vec4(cell, cover, light, kind); vZ = vec2(projectionMatrix[2][2], projectionMatrix[3][2]);
   gl_Position = power < 0.004 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * v;
 }`;
 
@@ -134,7 +135,7 @@ export class Bits {
   }
 
   moths(at: Vector3, n: number, reach: number): void {
-    for (let i = 0; i < n; i++) this.rows.add([at.x, at.y, at.z, this.r()], [0, 1, 0, 10], [0.95, 0.80, 0.58, 0.036 + 0.016 * this.r()], [reach, reach * 0.8, reach, 0]);
+    for (let i = 0; i < n; i++) this.rows.add([at.x, at.y, at.z, this.r()], [0, 1, 0, 10], [1.0, 0.66, 0.34, 0.034 + 0.016 * this.r()], [reach, reach * 0.8, reach, 0]);
   }
 
   /** A slow drip into standing water: two rings run out, a few drops hop. `at` = where it lets go, `moment` = a time in seconds at which it lands, `own` = it has made its own small puddle. */

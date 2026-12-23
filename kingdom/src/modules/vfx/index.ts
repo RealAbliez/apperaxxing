@@ -37,7 +37,7 @@ export class Vfx implements KingdomModule {
     for (const s of of('smoke')) {
       if (s.source.includes('land_')) {      // the chimneys of the town: thin torn plumes, long enough to be seen from the bridges
         const i = list.length, far = 0.75 + 0.5 * ((i * 0.618) % 1);
-        list.push({ at: s.position, way: V(wind.x * 27 * far + Math.sin(i * 2.4) * 9, 13, wind.y * 27 * far + Math.cos(i * 2.4) * 9), life: 21 + (i % 5) * 1.5, from: 0.7, to: 6.2 * far, power: 0.26, albedo: 0.26, count: 24, wind: 12 * far, warm: 0.35, glow: [0.34, 0.13, 0.035], torn: 1.6 });
+        list.push({ at: s.position, way: V(wind.x * 27 * far + Math.sin(i * 2.4) * 9, 13, wind.y * 27 * far + Math.cos(i * 2.4) * 9), life: 21 + (i % 5) * 1.5, from: 0.7, to: 6.2 * far, power: 0.36, albedo: 0.46, count: 24, wind: 12 * far, warm: 0.35, glow: [0.34, 0.13, 0.035], torn: 1.6 });
         continue;
       }
       const near = s.source.includes('alley'), hood = s.detail === 'hood' || s.detail === 'stove';
@@ -51,9 +51,9 @@ export class Vfx implements KingdomModule {
     }
     for (const s of of('mist')) if (s.detail === 'fountain') list.push({ at: s.position, way: V(0.5, 0.5, 0.3), life: 6, from: 0.8, to: 1.9, power: 0.10, albedo: 0.7, count: 6 });
     const pool = ctx.layout.undercity.pool;     // where the great fall lands as drizzle
-    for (let i = 0; i < 9; i++) { const a = i * 2.4, q = 2 + (i % 3) * 3.5; list.push({ at: V(pool.pos[0] + Math.cos(a) * q, 1, pool.pos[2] + Math.sin(a) * q), way: V(Math.cos(a) * 9 + 3, 3.5, Math.sin(a) * 9 + 2), life: 17 + (i % 4) * 2, from: 3, to: 8.5, power: 0.17, albedo: 0.7, count: 7, torn: 1.25 }); }
+    for (let i = 0; i < 9; i++) { const a = i * 2.4, q = 2 + (i % 3) * 3.5; list.push({ at: V(pool.pos[0] + Math.cos(a) * q, 1, pool.pos[2] + Math.sin(a) * q), way: V(Math.cos(a) * 9 + 3, 3.5, Math.sin(a) * 9 + 2), life: 17 + (i % 4) * 2, from: 3.2, to: 9.5, power: 0.20, albedo: 1.0, count: 7, torn: 1.25, warm: 0.3, glow: [0.10, 0.13, 0.13] }); }
     // veils that drift between the island and the town
-    for (const [x, y, z, r, k] of VEILS) list.push({ at: V(x - wind.x * 14, y, z - wind.y * 14), way: V(wind.x * 28, 2, wind.y * 28), life: 46, from: r * 0.7, to: r, power: 0.12 * k, albedo: 0.8, count: 5, torn: 2.4, warm: 0.2 });
+    for (const [x, y, z, r, k] of VEILS) list.push({ at: V(x - wind.x * 14, y, z - wind.y * 14), way: V(wind.x * 28, 2, wind.y * 28), life: 46, from: r * 0.7, to: r, power: 0.22 * k, albedo: 0.9, count: 5, torn: 2.4, warm: 0.3, glow: [0.085, 0.10, 0.125] });
     // what the wind takes from the rock below the gate fall
     const f = ctx.layout.waterfalls.find((w) => w.id === 'gateFall')!.top;
     for (const [dx, dy, dz, k] of [[0, -9, 5, 1], [2.5, -15, 4, 1.1], [-2, -20, 5, 0.9], [4, -26, 4, 1.2], [1, -33, 5, 1]]) list.push({ at: V(f[0] + dx, f[1] + dy, f[2] + dz), way: V(wind.x * 15 * k, 2.5 * k, wind.y * 9), life: 13 * k, from: 0.9, to: 4.2 * k, power: 0.20, albedo: 0.95, count: 9, wind: 3, warm: 0.5, torn: 1.9 });
@@ -75,7 +75,7 @@ export class Vfx implements KingdomModule {
       if (h !== null && s.source.includes('alley')) b.drip(V(s.position.x + 0.09, s.position.y, s.position.z - 0.06), ground.below(V(s.position.x + 0.09, s.position.y - 0.06, s.position.z - 0.06), 22) ?? h, 3.7 + (i * 0.83) % 2.3);
     });
     for (const s of of('mist')) if (s.detail === 'fountain') this.fountain(b, V(s.position.x, L.levels.upper, s.position.z));
-    for (const s of of('light')) if (s.source.includes('alley_face') && s.detail === 'amber') b.moths(s.position, 7, 0.42);
+    for (const s of of('light')) if (s.source.includes('alley_face') && s.detail === 'amber') b.moths(s.position, 9, 0.42);
     for (const s of of('light')) if (s.source.includes('alley_stall') && s.detail === 'amber') b.moths(s.position, 3, 0.34);
     for (const s of of('bubble')) {
       if (s.detail !== 'vat') continue;
@@ -90,7 +90,7 @@ export class Vfx implements KingdomModule {
     b.loose();
     const gold: [number, number, number] = [1.0, 0.86, 0.55], g = L.heroCastle.gate.pos, tree = L.tree.pos;
     b.motes(V(28.5, 5, 139), V(5, 5, 6), 90, [1.1, 0.9, 0.6]);
-    b.motes(V(-7, 50, 91), V(13, 17, 14), 150, [1.5, 1.2, 0.8], 0.085);      // the sunbeam at the Bearer's fingertips
+    b.motes(V(-7, 50, 91), V(13, 18, 14), 210, [1.7, 1.35, 0.85], 0.10);      // the sunbeam at the Bearer's fingertips
     b.motes(V(33.6, 2.6, 168), V(2.2, 2.6, 20), 70, [0.9, 0.9, 0.8]);
     b.motes(V(g[0], 304, g[2] + 2), V(4, 4, 9), 60, gold); b.motes(V(g[0], 304, 45), V(12, 4, 13), 60, gold);
     b.motes(V(-18, 303, 100), V(5, 3.5, 24), 90, gold); b.motes(V(tree[0], tree[1] + 6, tree[2]), V(9, 6, 7), 60, gold);

@@ -130,8 +130,8 @@ def squares(at_part):
     r = kit.rng(77)
     for x, z, yaw, n in lp.market(): base = np.array([x, -z, lp.level(x, z) + 0.17]); stall(at_part(x, z), kit.mat4(base, (0, 0, math.degrees(yaw))), base, math.degrees(yaw), n, r, False)
     for k, (x, z, R, c) in enumerate(lp.SQUARES):
-        p = at_part(x, z); y = lp.level(x, z) + 0.1; col = COL[c]; at = (x, -z); lk.ring_course(p, 2.1, 0.14, y - 0.3, y + 0.32, 9, at, k * 13); lk.ring_course(p, 1.45, 0.14, y + 0.30, y + 0.74, 7, at, k * 29); h = r.uniform(3.4, 4.6)
-        p.lathe([(0.86, y + 0.7), (0.80, y + 1.0), (0.66, y + 1.15), (0.60, y + h * 0.75), (0.63, y + h), (0.35, y + h + 0.12), (0.0, y + h + 0.10)], (*at, 0), 'stone_ruin', seg=10, bevel=0.0, tint=(1, 1.05, 1.05)); p.collider('Stump', (3.2, 3.2, h), (*at, y))
+        p = at_part(x, z); y = lp.level(x, z) + 0.1; col = COL[c]; at = (x, -z); lk.ring_course(p, 2.1, 0.5, y - 0.3, y + 0.32, 9, at, k * 13); lk.ring_course(p, 1.45, 0.5, y + 0.30, y + 0.74, 7, at, k * 29); h = r.uniform(3.4, 4.6)
+        p.lathe([(0.86, y + 0.7), (0.80, y + 1.0), (0.66, y + 1.15), (0.60, y + h * 0.75), (0.63, y + h), (0.35, y + h + 0.12), (0.03, y + h + 0.13)], (*at, 0), 'stone_ruin', seg=10, bevel=0.0, tint=(1, 1.05, 1.05)); p.collider('Stump', (3.2, 3.2, h), (*at, y))
         for a in np.radians(np.arange(4) * 90 + k * 23): d = np.array([math.cos(a), math.sin(a), 0]); o = np.array([*at, y + h * 0.86]); bar(p, o, o + d * 1.75 + (0, 0, 0.25), 0.15); bar(p, o - (0, 0, 0.9), o + d * 1.1 + (0, 0, 0.12), 0.11); lantern(p, o + d * 1.6 - (0, 0, 0.02), col, 0.5)
 
 

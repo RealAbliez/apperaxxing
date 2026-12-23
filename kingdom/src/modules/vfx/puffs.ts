@@ -28,7 +28,7 @@ void main() {
     vec2 a = (mat3(viewMatrix) * (aWay.xyz + vec3(uWind.x, 0.0, uWind.y) * aRun.z * age * 1.6 + vec3(bow.x, 0.0, bow.y) * swing * (bend + slope))).xy; float l = length(a) / max(length(aWay.xyz), 1e-3); a = l > 1e-3 ? normalize(a) : vec2(1.0, 0.0); ang *= 0.35;
     float s_ = mix(1.0, aMore.w, kSat(l * 1.4)); q = mat2(cos(ang), sin(ang), -sin(ang), cos(ang)) * position.xy; q = vec2(q.x * s_, q.y / sqrt(s_)); q = mat2(a, vec2(-a.y, a.x)) * q;
   }
-  vG = aMore.rgb * pow(1.0 - age, 2.5);
+  vG = aMore.rgb * (aSize.y > 9.0 ? 1.0 : pow(1.0 - age, 2.5));     // very large ones are veils of haze with a light of their own
   v.xy += q * r; vWP = c + (vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]) * q.x + vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]) * q.y) * r;
   vQ = vec2(position.x * flip, position.y);
   float dist = -v.z;
