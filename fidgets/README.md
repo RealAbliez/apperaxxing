@@ -116,7 +116,7 @@ Fifty printable fidget toys, each built on a different mechanism, with CAD, an a
 
 Every toy had to pass all of these:
 
-- walls at least 0.8 mm thick, except listed springs
+- walls at least 0.8 mm thick, except listed springs and, on toys 2, 13, 19, 24, 30, 31, 36 and 45, thin spots at tooth tips, peg tips and tapering edges. The checker flags those and I accepted them, so look at them first on a test print
 - no two parts passing through each other at any sampled moment of the animation, beyond 0.1 mm or so where they touch
 - no part able to slide out in any of 26 directions, unless a clip holds it
 - bending strain within the plastic's limit (2.5 % for PETG, 25 % for TPU)
