@@ -45,8 +45,10 @@ export interface CityLight {
   flicker?: number;
   /** moving/animated lights: mutate pos/power as a pure function of film time */
   update?(self: CityLight, t: number): void;
-  /** diffuse-only bounce fill (no highlight, wrapped cosine) */
+  /** diffuse-only bounce fill (no highlight, wrapped cosine). Fills do not glow in fog */
   fill?: boolean;
+  /** multiplier on its mirror-like highlight, default 1. 0 = never seen reflected: for lights that only tint the air and still glow in fog */
+  spec?: number;
   name?: string;
 }
 

@@ -148,8 +148,9 @@ export class FilmRenderer implements FilmRendererAPI {
   /** points spread through the volume the camera (and the mirror) sees, for choosing cube faces */
   private seen = new Float32Array(3 * 3000);
   private seenPoints(e: View, h: number | null): number {
-    const o = this.seen; let n = 0; const add = (x: number, y: number, z: number) => { if (n < o.length) { o[n++] = x; o[n++] = y; o[n++] = z; } }; add(e.eye[0], e.eye[1], e.eye[2]);
-    for (let y = -1; y <= 1; y += 0.5) for (let x = -1; x <= 1; x += 0.25) for (let d = 0.6; d < Math.min(e.far, 500); d *= 1.5) { const a = d * (x * 1.05 + e.P[8]) / e.P[0], b = d * (y * 1.05 + e.P[9]) / e.P[5], px = e.eye[0] + d * e.F[0] + a * e.R[0] + b * e.U[0], py = e.eye[1] + d * e.F[1] + a * e.R[1] + b * e.U[1], pz = e.eye[2] + d * e.F[2] + a * e.R[2] + b * e.U[2]; add(px, py, pz); if (h !== null && py < h) add(px, 2 * h - py, pz); }
+    const o = this.seen, { eye: E, F, R, U, P } = e, far = Math.min(e.far, 500), top = o.length - 6; o[0] = E[0]; o[1] = E[1]; o[2] = E[2]; let n = 3;
+    for (let k = 0; k < 45; k++) { const a = ((k % 9 * 0.25 - 1) * 1.05 + P[8]) / P[0], b = (((k / 9 | 0) * 0.5 - 1) * 1.05 + P[9]) / P[5], x = F[0] + a * R[0] + b * U[0], y = F[1] + a * R[1] + b * U[1], z = F[2] + a * R[2] + b * U[2];
+      for (let d = 0.6; d < far && n <= top; d *= 1.5) { o[n] = E[0] + d * x; o[n + 1] = E[1] + d * y; o[n + 2] = E[2] + d * z; n += 3; if (h !== null && o[n - 2] < h) { o[n] = o[n - 3]; o[n + 1] = 2 * h - o[n - 2]; o[n + 2] = o[n - 1]; n += 3; } } }
     return n / 3;
   }
 

@@ -116,11 +116,11 @@ void main(){
     #ifndef SECONDARY
     if(i==0&&v>0.&&nl>0.&&uKeyContact>0)v*=ssClear(P,N,L,vz,min(d*.5,clamp(vz*.03,.08,1.5)),uKeyContact,r4);
     #endif
-    I*=v;dif+=I*w;if(nl>0.)spc+=glint(I,L,V,N,nl,nv,min(1.,(l5.y>1.01?al2:al)+.5*l4.w/d+.0015),F0,comp,1.-l5.x*mask,80.*l5.y);
+    I*=v;dif+=I*w;if(nl>0.)spc+=glint(I,L,V,N,nl,nv,min(1.,(l5.y>1.01?al2:al)+.5*l4.w/d+.0015),F0,comp,(1.-l5.x*mask)*l5.z,80.*l5.y);
   }
   for(int i=uNS;i<uNFl;i++){
     vec4 l0=texelFetch(uLights,ivec2(0,i),0);vec3 L=l0.xyz-P;float d2=dot(L,L);if(d2>l0.w*l0.w)continue;vec4 l2=texelFetch(uLights,ivec2(2,i),0),l4=texelFetch(uLights,ivec2(4,i),0),l5=texelFetch(uLights,ivec2(5,i),0);float d=sqrt(d2);L/=d;float nl=dot(N,L),w=nl>0.?nl*(1.-.5*tr):-nl*tr;if(w<=0.)continue;
-    vec3 I=reach(l0,texelFetch(uLights,ivec2(1,i),0),d2)*lobeOf(l2,texelFetch(uLights,ivec2(3,i),0).x,-L);dif+=I*w;if(nl>0.)spc+=glint(I,L,V,N,nl,nv,min(1.,(l5.y>1.01?al2:al)+.5*l4.w/d+.0015),F0,comp,1.-l5.x*mask,80.*l5.y);
+    vec3 I=reach(l0,texelFetch(uLights,ivec2(1,i),0),d2)*lobeOf(l2,texelFetch(uLights,ivec2(3,i),0).x,-L);dif+=I*w;if(nl>0.)spc+=glint(I,L,V,N,nl,nv,min(1.,(l5.y>1.01?al2:al)+.5*l4.w/d+.0015),F0,comp,(1.-l5.x*mask)*l5.z,80.*l5.y);
   }
   for(int i=uNFl;i<uNL;i++){vec4 l0=texelFetch(uLights,ivec2(0,i),0);vec3 L=l0.xyz-P;float d2=dot(L,L);if(d2>l0.w*l0.w)continue;dif+=reach(l0,texelFetch(uLights,ivec2(1,i),0),d2)*(max(0.,dot(N,L)/sqrt(d2)*.6+.4)*(.3+.7*contact));}
   vec3 em=E.rgb;

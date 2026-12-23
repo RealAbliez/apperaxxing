@@ -50,7 +50,7 @@ async function refreshSaved() { if (!exporter) return; state.clear(); const ids 
 const renderFilm = () => own(async signal => {
   const o = eo(), ex = exporter!; for (const id of ['rh', 'rp', 'clear']) $<HTMLSelectElement>(id).disabled = true; note('go', 'Pause'); try {
     const c = await ex.codecs(); if (!c.video) { note('rnote', 'This browser cannot encode video. Use a recent Chrome or Edge on a computer.'); return; }
-    await ex.run(o, p => { state.set(p.shot, `Frame ${p.frame} of ${p.frames}`); list(); $<HTMLProgressElement>('rbar').value = (p.frame + p.pass / p.passes) / p.frames; hud.textContent = `Shot ${p.shot}, frame ${p.frame} of ${p.frames}, pass ${p.pass} of ${p.passes}`; note('rnote', `${p.secPerFrame.toFixed(1)} s per frame. About ${hm(p.etaSec)} left for the whole film.`); }, signal);
+    await ex.run(o, p => { state.set(p.shot, `Frame ${p.frame} of ${p.frames}`); list(); $<HTMLProgressElement>('rbar').value = (p.frame + p.pass / p.passes) / p.frames; hud.textContent = `Shot ${p.shot}, frame ${p.frame} of ${p.frames}, pass ${p.pass} of ${p.passes}`; note('rnote', `${p.secPerFrame.toFixed(1)} s per frame. About ${hm(p.etaSec)} left for the whole film.${p.note ? ' ' + p.note : ''}`); }, signal);
     if (signal.aborted) { note('rnote', 'Paused. Finished shots are saved in this browser.'); return; } note('rnote', 'Adding sound and joining the shots.'); mp4 = await ex.join(o, () => {}); $<HTMLButtonElement>('save-mp4').disabled = false; note('rnote', `The film is ready: ${(mp4!.size / 1048576).toFixed(1)} MB.`);
   } finally { const m = mp4; await refreshSaved(); mp4 = m; $<HTMLButtonElement>('save-mp4').disabled = !m; for (const id of ['rh', 'rp', 'clear']) $<HTMLSelectElement>(id).disabled = false; } });
 
