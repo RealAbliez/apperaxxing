@@ -1,0 +1,51 @@
+{
+ "objective": "Grip left on a loose print, mm (maximise)",
+ "model": "Reach of each sloped tongue less the drawn gap and 0.45 mm of print error; jam limit for a tile pushed at its edge with friction 0.3; walls behind each groove.",
+ "variables": [
+  {
+   "name": "Tile to tile",
+   "param": "base.part:pitch",
+   "range": [
+    14,
+    20
+   ],
+   "chosen": 15.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Tongue",
+   "param": "base.part:tongue",
+   "range": [
+    0.8,
+    2.2
+   ],
+   "chosen": 1.55,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "tiles don't jam when pushed at one edge",
+  "frame at most 62 mm across",
+  "tiles at least 15 mm, about a thumb tip",
+  "at least 0.7 mm of tile above and below a groove",
+  "1.2 mm of frame behind a groove"
+ ],
+ "candidates": 899,
+ "feasible": 144,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 0.8,
+  "frame_mm": 57.0,
+  "tile_rattle_deg": 2.337,
+  "wall_behind_groove_mm": 4.1
+ },
+ "baseline": {
+  "what": "0.9 mm tongues",
+  "metric": 0.15,
+  "met_every_limit": false,
+  "pitch": 17.0,
+  "tongue": 0.9
+ },
+ "limits": "Assumes the tiles print flat. A lifted corner would drag."
+}

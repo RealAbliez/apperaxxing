@@ -1,0 +1,20 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#2f8f5b"
+  made by print(walls: 3, infill: 25)
+
+  let floor_z = 2.6
+  sketch plan on xy { plate = path([10.8167, 18.0000], line([7.7262, 19.8571]), arc([-7.7262, 19.8571], through: [0, 22.0000]), line([-10.8167, 18.0000]), arc([10.8167, 18.0000], through: [0, -21.0000])) }
+  plate = extrude(plan, floor_z)
+  soft = fillet(edges(plate.start, plate.sides), 1)
+  // Two rails keep the slider straight. The wheel holds it down.
+  sketch rails_plan on xy(floor_z - 0.5) { rails = rect(4, 26, corner: 1.4, center: [-9.35, 1]) + rect(4, 26, corner: 1.4, center: [9.35, 1]) }
+  rails = extrude(rails_plan, 4.3)
+  sketch axle_plan on xz(0) { half = polygon([[0, 1 + 0], [3.6, 1 + 0], [3.6, 10.2 + 0], [4.1, 10.2 + 0.5], [4.1, 10.2 + 1], [2.7, 10.2 + 2.4], [0, 10.2 + 2.4]]) }
+  axle = revolve(axle_plan, axis: y, at: 0)
+  sketch axle_slot_plan on xy(10.2 + 3) { a = rect(1.6, 8.8, center: [0, 0]) }
+  axle_slot = cut(axle_slot_plan, depth: 12)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

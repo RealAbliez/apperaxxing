@@ -1,0 +1,20 @@
+partdown 2
+part "Hub" {
+  material "PETG"
+  color "#f2efdf"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  sketch low_plan on xy(3) { low = circle(r: 5.8, center: [base.wobble, 0]) }
+  low = extrude(low_plan, 5.4)
+  sketch side_plan on xz { half = polygon([[0, 8.2], [7.9, 8.2], [7.9, 12], [10, 14.1], [10, 16.2], [9, 17.2], [0, 17.2]]) }
+  top = revolve(side_plan, axis: y)
+  sketch bore_plan on xz { half = polygon([[0, 2], [3.65, 2], [3.65, 12.8], [4.7, 12.8], [4.7, 20], [0, 20]]) }
+  sketch arm_plan on xy(14.1) { arm = slot(from: [0, 0], to: [-11.5, 0], width: 10) - circle(r: 5) }
+  arm = extrude(arm_plan, 3.1)
+  bore = cut(bore_plan, axis: y)
+  sketch bowl_plan on xz(0) { half = path([-11.5, 17.2 - 1], arc([-7.1, 17.2 + 0.227449], radius: 8.5, way: ccw), line([-11.5, 17.2 + 0.227449])) }
+  bowl = cut(bowl_plan, axis: y, at: -11.5)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,65 @@
+{
+ "id": 16,
+ "slug": "ticktock",
+ "name": "Ticktock",
+ "family": "Click & snap",
+ "mechanism": "Anchor escapement",
+ "gesture": "Turn the wheel; the anchor rocks tick, tock",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "wheel.part": "bottom",
+  "anchor.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "wheel",
+   "anchor",
+   "the teeth push the anchor's two noses"
+  ],
+  [
+   "base",
+   "wheel",
+   "turns on its post"
+  ],
+  [
+   "base",
+   "anchor",
+   "rocks on its post"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "wheel": [
+   0,
+   0,
+   16
+  ],
+  "anchor": [
+   0,
+   0,
+   26
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 50,
+  "zoom": 1,
+  "hero": 0.7
+ },
+ "tagline": "Whirl the wheel and it goes tick, tock",
+ "how": "Whirl the wheel by its knob and rest another finger on the end bar. Each tooth pushes one side of the anchor out and the other side in, so the bar taps from side to side.",
+ "feel": "An even left and right tapping under one fingertip.",
+ "noise": "soft",
+ "best_for": "keeping a rhythm while you think",
+ "why_optimal": "The anchor swings 5.25 degrees each way without ever jamming; a wheel with common 1 mm teeth gives 0.",
+ "assembly": "Press the wheel and the anchor onto their posts until each one clicks. Set the anchor's noses between the teeth.",
+ "loop_note": "the wheel's teeth are alike; its knob comes round again after two loops"
+}

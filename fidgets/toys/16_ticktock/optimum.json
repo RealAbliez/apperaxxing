@@ -1,0 +1,77 @@
+{
+ "objective": "Swing of the tick bar each way, degrees (maximise)",
+ "model": "The real contact: the wheel's outline is marched round against the anchor's two noses, and the anchor moves only when a tooth pushes it.",
+ "variables": [
+  {
+   "name": "Teeth",
+   "param": "base.part:teeth",
+   "range": [
+    8,
+    16
+   ],
+   "chosen": 8.0,
+   "unit": ""
+  },
+  {
+   "name": "Half tooth height",
+   "param": "base.part:depth",
+   "range": [
+    1,
+    2.6
+   ],
+   "chosen": 1.8,
+   "unit": "mm"
+  },
+  {
+   "name": "Wheel to anchor",
+   "param": "base.part:pivot",
+   "range": [
+    22,
+    23.5
+   ],
+   "chosen": 23.5,
+   "unit": "mm"
+  },
+  {
+   "name": "Wheel centre to nose",
+   "param": "base.part:reach",
+   "range": [
+    14.6,
+    17.4
+   ],
+   "chosen": 15.6,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "never jams, at any wheel angle",
+  "tick and tock within 1.6 degrees of each other",
+  "no single push over 45 % of the swing, so it doesn't jar",
+  "0.8 mm between wheel and anchor hub",
+  "at most 62 mm long with the bar"
+ ],
+ "candidates": 1620,
+ "feasible": 305,
+ "unit": "deg",
+ "better": "higher",
+ "best": {
+  "metric": 5.25,
+  "left_deg": 5.25,
+  "right_deg": -5.25,
+  "largest_step_deg": 4.5
+ },
+ "baseline": {
+  "what": "small 1 mm teeth",
+  "metric": 0.0,
+  "met_every_limit": false,
+  "teeth": 12.0,
+  "depth": 1.0,
+  "pivot": 22.5,
+  "reach": 15.2
+ },
+ "limits": "Friction sets how crisp each tap feels, and that changes as the parts wear in.",
+ "at_range_edge": [
+  "teeth",
+  "pivot"
+ ]
+}

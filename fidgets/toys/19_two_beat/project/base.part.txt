@@ -1,0 +1,37 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#2f8f5b"
+  made by print(walls: 3, infill: 25)
+
+  param crank: length = 1.85 in 1..3 "Crank throw"
+  param pin_r: length = 3.1 in 1.6..3.4 "Crank pin radius"
+  let floor_z = 2.6
+  let bar_z = floor_z + 0.3
+  let lid_z = bar_z + 5 + 3.6
+  let half = 24
+  sketch plan on xy { body = rect(2 * half, 42, corner: 15) }
+  body = extrude(plan, lid_z - 0.2)
+  soft = fillet(edges(body.start, body.sides), 2)
+  // The channel is open at both ends for the bar, and on top until the lid goes on.
+  sketch room_plan on xy(lid_z) { room = rect(2 * half - 9, 24.6, corner: 8) + rect(2 * half + 10, 12.6) }
+  room = cut(room_plan, depth: lid_z - floor_z)
+  sketch peg_0_plan on xz(-15.8) { half = polygon([[-12, lid_z - 5 + 0], [-10.1, lid_z - 5 + 0], [-10.1, lid_z + 1.4 + 0], [-9.7, lid_z + 1.4 + 0.4], [-9.7, lid_z + 1.4 + 0.9], [-11, lid_z + 1.4 + 2.3], [-12, lid_z + 1.4 + 2.3]]) }
+  peg_0 = revolve(peg_0_plan, axis: y, at: -12)
+  sketch peg_0_slot_plan on xy(lid_z + 1.4 + 2.9) { a = rect(0.9, 5.2, center: [-12, 15.8]) }
+  peg_0_slot = cut(peg_0_slot_plan, depth: 7.9)
+  sketch peg_1_plan on xz(-15.8) { half = polygon([[12, lid_z - 5 + 0], [13.9, lid_z - 5 + 0], [13.9, lid_z + 1.4 + 0], [14.3, lid_z + 1.4 + 0.4], [14.3, lid_z + 1.4 + 0.9], [13, lid_z + 1.4 + 2.3], [12, lid_z + 1.4 + 2.3]]) }
+  peg_1 = revolve(peg_1_plan, axis: y, at: 12)
+  sketch peg_1_slot_plan on xy(lid_z + 1.4 + 2.9) { a = rect(0.9, 5.2, center: [12, 15.8]) }
+  peg_1_slot = cut(peg_1_slot_plan, depth: 7.9)
+  sketch peg_2_plan on xz(15.8) { half = polygon([[-12, lid_z - 5 + 0], [-10.1, lid_z - 5 + 0], [-10.1, lid_z + 1.4 + 0], [-9.7, lid_z + 1.4 + 0.4], [-9.7, lid_z + 1.4 + 0.9], [-11, lid_z + 1.4 + 2.3], [-12, lid_z + 1.4 + 2.3]]) }
+  peg_2 = revolve(peg_2_plan, axis: y, at: -12)
+  sketch peg_2_slot_plan on xy(lid_z + 1.4 + 2.9) { a = rect(0.9, 5.2, center: [-12, -15.8]) }
+  peg_2_slot = cut(peg_2_slot_plan, depth: 7.9)
+  sketch peg_3_plan on xz(15.8) { half = polygon([[12, lid_z - 5 + 0], [13.9, lid_z - 5 + 0], [13.9, lid_z + 1.4 + 0], [14.3, lid_z + 1.4 + 0.4], [14.3, lid_z + 1.4 + 0.9], [13, lid_z + 1.4 + 2.3], [12, lid_z + 1.4 + 2.3]]) }
+  peg_3 = revolve(peg_3_plan, axis: y, at: 12)
+  sketch peg_3_slot_plan on xy(lid_z + 1.4 + 2.9) { a = rect(0.9, 5.2, center: [12, -15.8]) }
+  peg_3_slot = cut(peg_3_slot_plan, depth: 7.9)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

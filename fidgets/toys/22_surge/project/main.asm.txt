@@ -1,0 +1,9 @@
+partdown 2
+assembly "Surge" {
+  use base = part("base.part")
+  use driver = part("driver.part")
+  use driven = part("driven.part")
+  joint driver_seat = fixed(base.home, driver.home, same_way: true)
+  frame driven_at_0 = place(origin: [25.5, 0, 0], z: [0, 0, 1], x: [cos(0 deg), sin(0 deg), 0])
+  joint driven_0 = fixed(driven_at_0, driven.home, same_way: true)
+}

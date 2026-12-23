@@ -1,0 +1,10 @@
+partdown 2
+assembly "Two beat" {
+  use base = part("base.part")
+  use bar = part("bar.part")
+  use wheel = part("wheel.part")
+  use lid = part("lid.part")
+  joint bar_seat = fixed(base.home, bar.home, same_way: true)
+  joint wheel_seat = fixed(base.home, wheel.home, same_way: true)
+  joint lid_seat = fixed(base.home, lid.home, same_way: true)
+}

@@ -1,0 +1,14 @@
+partdown 2
+part "Stone" {
+  material "PETG"
+  color "#c3b1f5"
+  made by print(walls: 4, infill: 40)
+
+  param ridge: length = 3.4 in 1.6..4 "Ridge to ridge"
+  param deep: length = 0.8 in 0.3..1 "Height of the texture"
+  param dish_r: length = 12 in 9..14 "Radius of the thumb dish"
+  // Lopsided pebble with a thumb dish on top and four grounds round it: ridges, dots, waves and smooth. Shaped from those three numbers.
+  stone = import("stone.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

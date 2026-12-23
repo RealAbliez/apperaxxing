@@ -1,0 +1,39 @@
+{
+ "bodies": {
+  "base": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 5564,
+   "file": "base.part",
+   "color": "#2f8f5b",
+   "material": "PETG"
+  },
+  "driver": {
+   "max_step_deg": 22.5,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 3716,
+   "file": "driver.part",
+   "color": "#ff8a3c",
+   "material": "PETG"
+  },
+  "driven": {
+   "max_step_deg": 51.9,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 3714,
+   "file": "driven.part",
+   "color": "#f2efdf",
+   "material": "PETG"
+  }
+ },
+ "seconds": 4.0,
+ "fps": 8,
+ "fingers": 2,
+ "glb_kb": 249,
+ "source": "b8644067e7f95365"
+}

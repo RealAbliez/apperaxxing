@@ -1,0 +1,9 @@
+partdown 2
+assembly "Thumb maze" {
+  use cup = part("cup.part")
+  use plate = part("plate.part")
+  use button = part("button.part")
+  joint plate_seat = fixed(cup.home, plate.home, same_way: true)
+  frame button_at_0 = place(origin: [-4.37593, 24.8172, 0], z: [0, 0, 1], x: [cos(0 deg), sin(0 deg), 0])
+  joint button_0 = fixed(button_at_0, button.home, same_way: true)
+}

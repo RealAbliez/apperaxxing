@@ -1,0 +1,8 @@
+partdown 2
+assembly "Snap slide" {
+  use base = part("base.part")
+  use key = part("key.part")
+  use slider = part("slider.part")
+  joint key_seat = fixed(base.home, key.home, same_way: true)
+  joint slider_seat = fixed(base.home, slider.home, same_way: true)
+}

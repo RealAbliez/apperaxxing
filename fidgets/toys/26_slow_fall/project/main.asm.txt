@@ -1,0 +1,9 @@
+partdown 2
+assembly "Whirl down" {
+  use column = part("column.part")
+  use nut = part("nut.part")
+  use cap = part("cap.part")
+  frame nut_at_0 = place(origin: [0, 0, 5.2], z: [0, 0, 1], x: [cos(0 deg), sin(0 deg), 0])
+  joint nut_0 = fixed(nut_at_0, nut.home, same_way: true)
+  joint cap_seat = fixed(column.home, cap.home, same_way: true)
+}

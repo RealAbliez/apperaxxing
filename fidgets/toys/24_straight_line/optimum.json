@@ -1,0 +1,51 @@
+{
+ "objective": "Straight stroke of the button, mm (maximise)",
+ "model": "Stroke is the ring's pitch diameter. Undercut limit 2 / sin^2 of the pressure angle, tip clash limit of 12 teeth between ring and gear, and the wall outside the ring.",
+ "variables": [
+  {
+   "name": "Tooth module",
+   "param": "body.part:m",
+   "range": [
+    0.8,
+    1.6
+   ],
+   "chosen": 1.1,
+   "unit": "mm"
+  },
+  {
+   "name": "Teeth on the rolling gear",
+   "param": "body.part:z",
+   "range": [
+    10,
+    26
+   ],
+   "chosen": 20.0,
+   "unit": ""
+  }
+ ],
+ "constraints": [
+  "no undercut teeth",
+  "ring and gear differ by at least 12 teeth, so tips don't clash",
+  "at most 58 mm across",
+  "1.6 mm of plastic round the hub",
+  "teeth at least 1.25 mm thick"
+ ],
+ "candidates": 697,
+ "feasible": 133,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 44.0,
+  "across_mm": 57.95,
+  "plastic_round_hub_mm": 5.525,
+  "tooth_mm": 1.327
+ },
+ "baseline": {
+  "what": "18 teeth at module 0.9",
+  "metric": 32.4,
+  "met_every_limit": false,
+  "m": 0.9,
+  "z": 18.0
+ },
+ "limits": "Backlash lets the button stray about 0.2 mm from the line, which the slot hides."
+}

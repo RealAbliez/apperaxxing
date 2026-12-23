@@ -1,0 +1,39 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#5c6f9e"
+  made by print(walls: 3, infill: 25)
+
+  // Palm bar. Each key's root snaps over its own post, and a soft bump under each key stops it quietly.
+  param grow: ratio = 1.19 in 1..1.3 "Each leaf's thickness over the last"
+  param leaf_len: length = 24 in 18..30 "Leaf length"
+  param leaf_t: length = 0.95 in 0.8..1.5 "Softest leaf"
+  param travel: length = 2.4 in 2..4 "Travel"
+  let floor_z = 3
+  let under = 3.4 + travel
+  sketch plan on xy { plate = round(polygon([[-38, -10], [-20, -4], [0, -2], [20, -3], [38, -9], [38, 29], [0, 34], [-38, 28]]), 7) }
+  plate = extrude(plan, floor_z)
+  soft = fillet(edges(plate.end, plate.sides) + edges(plate.start, plate.sides), 1)
+  sketch blocks_plan on xy(floor_z - 0.5) { b = repeat(rect(15, 9, corner: 2), at: [[-27.3, 18], [-9.1, 22], [9.1, 23], [27.3, 19]]) }
+  blocks = extrude(blocks_plan, under - floor_z + 0.5)
+  sketch stops_plan on xy(floor_z - 0.5) { s = repeat(circle(r: 2.6), at: [[-27.3, -4], [-9.1, 2.4], [9.1, 3.4], [27.3, -3]]) }
+  stops = extrude(stops_plan, 0.9)
+  sketch post_0_plan on xz(-18) { half = polygon([[-27.3, 4 + 0], [-24.9, 4 + 0], [-24.9, under + 3.2 + 0], [-24.45, under + 3.2 + 0.45], [-24.45, under + 3.2 + 0.95], [-25.8, under + 3.2 + 2.35], [-27.3, under + 3.2 + 2.35]]) }
+  post_0 = revolve(post_0_plan, axis: y, at: -27.3)
+  sketch post_0_slot_plan on xy(under + 3.2 + 2.95) { a = rect(1.1, 6.3, center: [-27.3, 18]) }
+  post_0_slot = cut(post_0_slot_plan, depth: 7.95)
+  sketch post_1_plan on xz(-22) { half = polygon([[-9.1, 4 + 0], [-6.7, 4 + 0], [-6.7, under + 3.2 + 0], [-6.25, under + 3.2 + 0.45], [-6.25, under + 3.2 + 0.95], [-7.6, under + 3.2 + 2.35], [-9.1, under + 3.2 + 2.35]]) }
+  post_1 = revolve(post_1_plan, axis: y, at: -9.1)
+  sketch post_1_slot_plan on xy(under + 3.2 + 2.95) { a = rect(1.1, 6.3, center: [-9.1, 22]) }
+  post_1_slot = cut(post_1_slot_plan, depth: 7.95)
+  sketch post_2_plan on xz(-23) { half = polygon([[9.1, 4 + 0], [11.5, 4 + 0], [11.5, under + 3.2 + 0], [11.95, under + 3.2 + 0.45], [11.95, under + 3.2 + 0.95], [10.6, under + 3.2 + 2.35], [9.1, under + 3.2 + 2.35]]) }
+  post_2 = revolve(post_2_plan, axis: y, at: 9.1)
+  sketch post_2_slot_plan on xy(under + 3.2 + 2.95) { a = rect(1.1, 6.3, center: [9.1, 23]) }
+  post_2_slot = cut(post_2_slot_plan, depth: 7.95)
+  sketch post_3_plan on xz(-19) { half = polygon([[27.3, 4 + 0], [29.7, 4 + 0], [29.7, under + 3.2 + 0], [30.15, under + 3.2 + 0.45], [30.15, under + 3.2 + 0.95], [28.8, under + 3.2 + 2.35], [27.3, under + 3.2 + 2.35]]) }
+  post_3 = revolve(post_3_plan, axis: y, at: 27.3)
+  sketch post_3_slot_plan on xy(under + 3.2 + 2.95) { a = rect(1.1, 6.3, center: [27.3, 19]) }
+  post_3_slot = cut(post_3_slot_plan, depth: 7.95)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

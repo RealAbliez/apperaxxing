@@ -1,0 +1,25 @@
+partdown 2
+part "Cover" {
+  material "PETG"
+  color "#a4d8a0"
+  made by print(walls: 3, infill: 25)
+
+  use rotor = part("rotor.part")
+  let r = rotor.ring_r
+  let deck = rotor.mean + rotor.lift + 4.9
+  // The cover hangs its own snap post down through the wheel.
+  sketch side_plan on xz { half = polygon([[0, deck], [r + 5.6, deck], [r + 5.6, 6.4], [r + 7.8, 6.4], [r + 7.8, deck + 1.6], [r + 6.4, deck + 3], [0, deck + 3]]) }
+  cover = revolve(side_plan, axis: y)
+  sketch holes_plan on xy { h = spin(circle(r: 2.95, center: [r, 0]), count: rotor.pins) }
+  holes = cut(holes_plan)
+  sketch hub_plan on xy(6.3) { hub = circle(r: 7) }
+  hub = extrude(hub_plan, deck - 6)
+  sketch post_plan on xz(0) { half = polygon([[0, 7 - 0], [3.6, 7 - 0], [3.6, 2.4 - 0], [4.1, 2.4 - 0.5], [4.1, 2.4 - 1], [2.7, 2.4 - 2.4], [0, 2.4 - 2.4]]) }
+  post = revolve(post_plan, axis: y, at: 0)
+  sketch post_slot_plan on xz { a = rect(1.6, 12, center: [0, 2.4 - -3]) }
+  post_slot = cut(post_slot_plan, both: true, depth: 8.8)
+  sketch bowl_plan on xz(0) { half = path([0, deck + 3 - 1.4], arc([10.45, deck + 3 + 0.301973], radius: 32.9321, way: ccw), line([0, deck + 3 + 0.301973])) }
+  bowl = cut(bowl_plan, axis: y, at: 0)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

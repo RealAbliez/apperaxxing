@@ -1,0 +1,61 @@
+{
+ "objective": "Skin movement each second at a 30 mm/s stroke, mm (maximise)",
+ "model": "Simple model of a fingertip: skin sinks into a gap by gap^2 / (8 x 0.55 mm) until it touches the bottom, then counts how many gaps pass each second. The dish is matched to a thumb about 24 mm across.",
+ "variables": [
+  {
+   "name": "Ridge to ridge",
+   "param": "stone.part:ridge",
+   "range": [
+    1.6,
+    4
+   ],
+   "chosen": 3.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Texture height",
+   "param": "stone.part:deep",
+   "range": [
+    0.3,
+    1
+   ],
+   "chosen": 0.8,
+   "unit": "mm"
+  },
+  {
+   "name": "Dish radius",
+   "param": "stone.part:dish_r",
+   "range": [
+    9,
+    14
+   ],
+   "chosen": 12.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "ridges at least 1 mm wide, so a 0.4 mm nozzle draws them",
+  "sides at most 45 degrees, so nothing feels sharp",
+  "texture at most 0.8 mm high"
+ ],
+ "candidates": 4125,
+ "feasible": 2134,
+ "unit": "mm/s",
+ "better": "higher",
+ "best": {
+  "metric": 7.013,
+  "sinks_mm": 0.795,
+  "ridges_each_second": 8.824,
+  "steepest_side_deg": 36.472,
+  "ridge_width_mm": 1.53
+ },
+ "baseline": {
+  "what": "fine 1.6 mm ridges",
+  "metric": 3.08,
+  "met_every_limit": false,
+  "ridge": 1.6,
+  "deep": 0.3,
+  "dish_r": 10.0
+ },
+ "limits": "This is geometry, not a study of touch. Which texture feels best is personal."
+}

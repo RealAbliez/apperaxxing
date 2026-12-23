@@ -1,0 +1,49 @@
+{
+ "bodies": {
+  "base": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 5272,
+   "file": "base.part",
+   "color": "#f1ecfa",
+   "material": "PETG"
+  },
+  "slider[0]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 7.08,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 640,
+   "file": "slider.part",
+   "color": "#7a5cd6",
+   "material": "PETG"
+  },
+  "slider[1]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 7.08,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 640,
+   "file": "slider.part",
+   "color": "#7a5cd6",
+   "material": "PETG"
+  },
+  "arm": {
+   "max_step_deg": 22.5,
+   "max_step_mm": 7.08,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 3216,
+   "file": "arm.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  }
+ },
+ "seconds": 4.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 165,
+ "source": "0f983ad6de00b36d"
+}

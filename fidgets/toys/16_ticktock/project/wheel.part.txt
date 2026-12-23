@@ -1,0 +1,23 @@
+partdown 2
+part "Wheel" {
+  material "PETG"
+  color "#ffc53d"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let n = base.teeth
+  let z0 = base.floor_z + 0.8
+  let rim = formula(a, is: base.mean + base.depth * cos(n * a))
+  sketch plan on xy(z0) { wheel = polygon(plot(i, from: 0, to: 12 * n - 1, count: 12 * n, at: [(base.mean + base.depth * cos(30 deg * i)) * cos(30 deg * i / n), (base.mean + base.depth * cos(30 deg * i)) * sin(30 deg * i / n)])) - circle(r: 3.85) }
+  wheel = extrude(plan, 6)
+  sketch sink_plan on xz { half = polygon([[0, z0 + 3.6], [4.9, z0 + 3.6], [4.9, z0 + 8], [0, z0 + 8]]) }
+  // A round knob with a dish, set off centre so one finger can whirl it.
+  sketch knob_plan on xy(z0 + 5) { knob = circle(r: 4.4, center: [0, -8.6]) }
+  knob = extrude(knob_plan, 5)
+  soft = fillet(edges(knob.end, knob.sides), 1)
+  sink = cut(sink_plan, axis: y)
+  sketch bowl_plan on xz(8.6) { half = path([0, z0 + 10 - 0.8], arc([3.74, z0 + 10 + 0.180226], radius: 7.625, way: ccw), line([0, z0 + 10 + 0.180226])) }
+  bowl = cut(bowl_plan, axis: y, at: 0)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

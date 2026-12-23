@@ -1,0 +1,25 @@
+partdown 2
+part "Key 1" {
+  material "PETG"
+  color "#3d6df2"
+  made by print(walls: 4, infill: 60)
+
+  use base = part("base.part")
+  let t = base.leaf_t
+  let z0 = base.under + 0.05
+  let y0 = 18
+  let tip = y0 - 4.5 - base.leaf_len
+  // Printed on its side, so the leaf bends along unbroken lines of plastic.
+  sketch side_plan on place(origin: [-35.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0]) {
+    root = rect(9, 3, center: [y0, z0 + 1.5], corner: 0.6)
+    leaf = rect(base.leaf_len + 2, t, center: [y0 - 4.5 - base.leaf_len / 2, z0 + t / 2])
+    cap = path([tip + 1, z0], line([tip - 11, z0]), spline([[tip - 14, z0 + 3], [tip - 11, z0 + 6.5], [tip - 3, z0 + 5], [tip + 3, z0 + 5.6], [tip + 4, z0 + 3], [tip + 1, z0]]))
+    side = round(root + leaf + cap, 0.6)
+  }
+  key = extrude(side_plan, 16.4)
+  soft = chamfer(edges(key.start, key.sides) + edges(key.end, key.sides), 0.4)
+  sketch bore_plan on xy { bore = polygon([[-27.3, y0 - 3.7], [-23.6, y0], [-27.3, y0 + 3.7], [-31, y0]]) }
+  bore = cut(bore_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

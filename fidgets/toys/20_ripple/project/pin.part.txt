@@ -1,0 +1,14 @@
+partdown 2
+part "Pin" {
+  material "PETG"
+  color "#ff8a3c"
+  made by print(walls: 4, infill: 100)
+
+  use rotor = part("rotor.part")
+  // Round foot below the deck, round head above it: too wide to leave either way once the cover is on.
+  let tall = rotor.lift * 2 + 8.4
+  sketch side_plan on xz { half = path([0, 0], line([1.4, 0]), arc([3.7, 2.3], center: [1.4, 2.3], way: ccw), line([3.7, 2.9]), line([2.6, 4]), line([2.6, tall - 1.8]), arc([0.8, tall], center: [0.8, tall - 1.8], way: ccw), line([0, tall])) }
+  pin = revolve(side_plan, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

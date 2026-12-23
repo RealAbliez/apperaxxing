@@ -1,0 +1,9 @@
+partdown 2
+assembly "Straight line" {
+  use body = part("body.part")
+  use wheel = part("wheel.part")
+  use gear = part("gear.part")
+  joint wheel_seat = fixed(body.home, wheel.home, same_way: true)
+  frame gear_at_0 = place(origin: [11, 0, 0], z: [0, 0, 1], x: [cos(0 deg), sin(0 deg), 0])
+  joint gear_0 = fixed(gear_at_0, gear.home, same_way: true)
+}

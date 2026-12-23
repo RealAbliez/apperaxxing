@@ -1,0 +1,74 @@
+{
+ "objective": "Step in push from one key to the next (maximise)",
+ "model": "Four tip-loaded leaves whose thickness grows by the cube root of the step, so that every key has the same travel.",
+ "variables": [
+  {
+   "name": "Thickness ratio",
+   "param": "base.part:grow",
+   "range": [
+    1,
+    1.3
+   ],
+   "chosen": 1.19,
+   "unit": "x"
+  },
+  {
+   "name": "Leaf length",
+   "param": "base.part:leaf_len",
+   "range": [
+    18,
+    30
+   ],
+   "chosen": 24.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Softest leaf",
+   "param": "base.part:leaf_t",
+   "range": [
+    0.8,
+    1.5
+   ],
+   "chosen": 0.95,
+   "unit": "mm"
+  },
+  {
+   "name": "Travel",
+   "param": "base.part:travel",
+   "range": [
+    2,
+    4
+   ],
+   "chosen": 2.4,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "softest key at least 1.2 N",
+  "firmest key at most 6 N",
+  "strain in the thickest leaf at most 1.1 %",
+  "leaves at most 26 mm, so the keys reach the fingertips",
+  "at least 2.4 mm of travel"
+ ],
+ "candidates": 66495,
+ "feasible": 3866,
+ "unit": "x",
+ "better": "higher",
+ "best": {
+  "metric": 1.685,
+  "softest_n": 1.221,
+  "firmest_n": 5.841,
+  "worst_strain_pct": 1.001,
+  "thickest_mm": 1.601
+ },
+ "baseline": {
+  "what": "four equal leaves",
+  "metric": 1.0,
+  "met_every_limit": true,
+  "grow": 1.0,
+  "leaf_len": 24.0,
+  "leaf_t": 1.0,
+  "travel": 3.0
+ },
+ "limits": "Leaf thickness matters as its cube: a slicer that rounds 1.05 mm to 0.9 mm would shift a whole step. Check the first print."
+}

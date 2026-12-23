@@ -1,0 +1,67 @@
+{
+ "bodies": {
+  "base": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 6398,
+   "file": "base.part",
+   "color": "#5c6f9e",
+   "material": "PETG"
+  },
+  "key_1": {
+   "morph": 1,
+   "morph_error_mm": 0.008,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 7748,
+   "file": "key_1.part",
+   "color": "#3d6df2",
+   "material": "PETG"
+  },
+  "key_2": {
+   "morph": 1,
+   "morph_error_mm": 0.008,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 8442,
+   "file": "key_2.part",
+   "color": "#8fb4ff",
+   "material": "PETG"
+  },
+  "key_3": {
+   "morph": 1,
+   "morph_error_mm": 0.008,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 9324,
+   "file": "key_3.part",
+   "color": "#8fb4ff",
+   "material": "PETG"
+  },
+  "key_4": {
+   "morph": 1,
+   "morph_error_mm": 0.008,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 7752,
+   "file": "key_4.part",
+   "color": "#ffc53d",
+   "material": "PETG"
+  }
+ },
+ "seconds": 4.0,
+ "fps": 24,
+ "fingers": 4,
+ "glb_kb": 1018,
+ "source": "d750688c6c6d7c0d"
+}

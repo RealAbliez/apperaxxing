@@ -1,0 +1,25 @@
+partdown 2
+part "Cage" {
+  material "PETG"
+  color "#a4d8a0"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("axle.part")
+  let r = base.r
+  let tall = 2 * base.face + 0.2
+  // An open ring between the wheels. It carries the two middle gears on snap pins.
+  sketch side_plan on xz { half = polygon([[r + 2.6, 0 - tall / 2], [r + 9.2, 0 - tall / 2], [r + 9.8, 0 - tall / 2 + 1], [r + 9.8, tall / 2 - 1], [r + 9.2, tall / 2], [r + 2.6, tall / 2]]) }
+  cage = revolve(side_plan, axis: y)
+  sketch window_plan on xz { w = polygon([[-11, 0 - tall / 2 + 3], [11, 0 - tall / 2 + 3], [11, tall / 2 - 12.4], [2, tall / 2 - 3.2], [-2, tall / 2 - 3.2], [-11, tall / 2 - 12.4]], corner: 1.5) }
+  windows = cut(window_plan)
+  // Flat-sided room for the two middle gears, open above and below.
+  sketch room_plan on xy { room = rect(2 * base.face + 3.7, 2 * (r + base.m) + 1) }
+  room = cut(room_plan)
+  sketch hole_plan on yz { h = circle(d: 5.3) }
+  holes = cut(hole_plan)
+  sketch sink_plan on yz(r + 10) { s = circle(d: 8.2) }
+  sinks = cut(sink_plan, depth: 2.1)
+  sink_b = mirror(sinks, across: yz)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

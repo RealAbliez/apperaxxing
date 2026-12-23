@@ -1,0 +1,59 @@
+{
+ "bodies": {
+  "base": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2980,
+   "file": "base.part",
+   "color": "#6d6a8f",
+   "material": "PETG"
+  },
+  "pinion": {
+   "max_step_deg": 36.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 808,
+   "file": "pinion.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "left_bar": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 4.16,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1948,
+   "file": "left_bar.part",
+   "color": "#f1ecfa",
+   "material": "PETG"
+  },
+  "right_bar": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 4.16,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1948,
+   "file": "right_bar.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "lid": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2806,
+   "file": "lid.part",
+   "color": "#6d6a8f",
+   "material": "PETG"
+  }
+ },
+ "seconds": 4.0,
+ "fps": 8,
+ "fingers": 2,
+ "glb_kb": 202,
+ "source": "efc8cbbf0e063281"
+}

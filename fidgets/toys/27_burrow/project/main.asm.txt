@@ -1,0 +1,14 @@
+partdown 2
+assembly "Burrow" {
+  use shell_0 = part("shell_0.part")
+  use shell_1 = part("shell_1.part")
+  use shell_2 = part("shell_2.part")
+  use shell_3 = part("shell_3.part")
+  use shell_4 = part("shell_4.part")
+  use shell_5 = part("shell_5.part")
+  joint shell_1_seat = fixed(shell_0.home, shell_1.home, same_way: true)
+  joint shell_2_seat = fixed(shell_0.home, shell_2.home, same_way: true)
+  joint shell_3_seat = fixed(shell_0.home, shell_3.home, same_way: true)
+  joint shell_4_seat = fixed(shell_0.home, shell_4.home, same_way: true)
+  joint shell_5_seat = fixed(shell_0.home, shell_5.home, same_way: true)
+}

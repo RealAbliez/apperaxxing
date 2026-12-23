@@ -1,0 +1,18 @@
+partdown 2
+part "Lid" {
+  material "PETG"
+  color "#2f8f5b"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let z0 = base.lid_z
+  sketch plan on xy(z0) { lid = rect(2 * base.half, 42, corner: 15) - circle(r: 10.55) - repeat(circle(r: 2.15), at: [[-12, 15.8], [12, 15.8], [-12, -15.8], [12, -15.8]]) }
+  lid = extrude(plan, 3)
+  soft = fillet(edges(near: [base.half, 0, z0 + 3]), 1)
+  sketch cone_plan on xz { cone = polygon([[0, z0 - 0.1], [11.95, z0 - 0.1], [11.95, z0], [10.55, z0 + 1.4], [0, z0 + 1.4]]) }
+  cone = cut(cone_plan, axis: y)
+  sketch sinks_plan on xy(z0 + 3) { s = repeat(circle(r: 3), at: [[-12, 15.8], [12, 15.8], [-12, -15.8], [12, -15.8]]) }
+  sinks = cut(sinks_plan, depth: 1.8)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

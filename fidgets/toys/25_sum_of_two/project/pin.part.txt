@@ -1,0 +1,17 @@
+partdown 2
+part "Snap pin" {
+  material "PETG"
+  color "#6b7f6a"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("axle.part")
+  let a = base.r + 9.7
+  sketch head_plan on xy(0 - a) { head = circle(r: 3.9) }
+  head = extrude(head_plan, 1.6)
+  sketch shank_plan on xz(0) { half = polygon([[0, 0 - a + 1 + 0], [2.4, 0 - a + 1 + 0], [2.4, 0 - base.face * base.slim + 0.2 + 0], [2.8, 0 - base.face * base.slim + 0.2 + 0.4], [2.8, 0 - base.face * base.slim + 0.2 + 0.9], [1.5, 0 - base.face * base.slim + 0.2 + 2.3], [0, 0 - base.face * base.slim + 0.2 + 2.3]]) }
+  shank = revolve(shank_plan, axis: y, at: 0)
+  sketch shank_slot_plan on xy(0 - base.face * base.slim + 0.2 + 2.9) { a = rect(1, 6.2, center: [0, 0]) }
+  shank_slot = cut(shank_slot_plan, depth: 9.9)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

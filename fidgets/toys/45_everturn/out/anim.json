@@ -1,8 +1,8 @@
 {
  "bodies": {
   "sun_frame[0]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.09,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.04,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 5228,
@@ -11,8 +11,8 @@
    "material": "PETG"
   },
   "sun_frame[1]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.09,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.04,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 5228,
@@ -21,8 +21,8 @@
    "material": "PETG"
   },
   "sun_frame[2]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.09,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.04,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 5228,
@@ -31,8 +31,8 @@
    "material": "PETG"
   },
   "sea_filler[0]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.09,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.04,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 4226,
@@ -41,8 +41,8 @@
    "material": "PETG"
   },
   "sea_filler[1]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.09,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.04,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 4226,
@@ -51,8 +51,8 @@
    "material": "PETG"
   },
   "sea_filler[2]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.09,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.04,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 4226,
@@ -61,8 +61,8 @@
    "material": "PETG"
   },
   "sea_pin[0]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.7,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.25,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 334,
@@ -71,8 +71,8 @@
    "material": "PETG"
   },
   "sea_pin[1]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.7,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.25,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 334,
@@ -81,8 +81,8 @@
    "material": "PETG"
   },
   "sea_pin[2]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.7,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.25,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 334,
@@ -91,8 +91,8 @@
    "material": "PETG"
   },
   "sea_frame[0]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.7,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.25,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 7080,
@@ -101,8 +101,8 @@
    "material": "PETG"
   },
   "sea_frame[1]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.7,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.25,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 7080,
@@ -111,8 +111,8 @@
    "material": "PETG"
   },
   "sea_frame[2]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.7,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.25,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 7080,
@@ -121,8 +121,8 @@
    "material": "PETG"
   },
   "sun_filler[0]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.7,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.25,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1940,
@@ -131,8 +131,8 @@
    "material": "PETG"
   },
   "sun_filler[1]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.7,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.25,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1940,
@@ -141,8 +141,8 @@
    "material": "PETG"
   },
   "sun_filler[2]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.7,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.25,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1940,
@@ -151,8 +151,8 @@
    "material": "PETG"
   },
   "sun_pin[0]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.09,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.04,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 334,
@@ -161,8 +161,8 @@
    "material": "PETG"
   },
   "sun_pin[1]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.09,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.04,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 334,
@@ -171,8 +171,8 @@
    "material": "PETG"
   },
   "sun_pin[2]": {
-   "max_step_deg": 13.1,
-   "max_step_mm": 3.09,
+   "max_step_deg": 4.4,
+   "max_step_mm": 1.04,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 334,
@@ -182,7 +182,7 @@
   }
  },
  "seconds": 8.0,
- "fps": 8,
- "glb_kb": 380,
+ "fps": 24,
+ "glb_kb": 443,
  "source": "96d012efbac17e77"
 }

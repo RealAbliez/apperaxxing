@@ -1,0 +1,128 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 19.0,
+ "walls": {
+  "base.part": "passes. It is 0.9 mm. It is thinnest near [26.4, -5.3, 2.5] mm.",
+  "key_1.part": "FAILS. It is 0.697 mm. It is thinnest near [-19.3, 6.5, 6.1] mm.",
+  "key_2.part": "passes. It is 0.793 mm. It is thinnest near [-9.1, 17.9, 8.5] mm.",
+  "key_3.part": "passes. It is 0.793 mm. It is thinnest near [9.1, 18.9, 8.5] mm.",
+  "key_4.part": "passes. It is 0.794 mm. It is thinnest near [27.3, 23.1, 8.4] mm."
+ },
+ "overhangs": {
+  "base.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "1994 mm2 NEEDS SUPPORT",
+    "front": "238 mm2 NEEDS SUPPORT",
+    "back": "252 mm2 NEEDS SUPPORT",
+    "left": "148 mm2 NEEDS SUPPORT",
+    "right": "148 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "key_1.part": {
+   "clean_sides": [
+    "bottom",
+    "front",
+    "left",
+    "right"
+   ],
+   "others": {
+    "top": "567 mm2 NEEDS SUPPORT",
+    "back": "62 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "right"
+  },
+  "key_2.part": {
+   "clean_sides": [
+    "bottom",
+    "front",
+    "left",
+    "right"
+   ],
+   "others": {
+    "top": "567 mm2 NEEDS SUPPORT",
+    "back": "62 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "right"
+  },
+  "key_3.part": {
+   "clean_sides": [
+    "bottom",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {
+    "top": "563 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "right"
+  },
+  "key_4.part": {
+   "clean_sides": [
+    "bottom",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {
+    "top": "560 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "right"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "key_1": true,
+  "key_2": true,
+  "key_3": true,
+  "key_4": true
+ },
+ "size_mm": [
+  76.0,
+  58.4,
+  12.4
+ ],
+ "longest_mm": 76.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 24,
+  "fingers": 4,
+  "glb_kb": 1018,
+  "source": "d750688c6c6d7c0d"
+ },
+ "optimum": {
+  "objective": "Step in push from one key to the next (maximise)",
+  "candidates": 66495,
+  "feasible": 3866,
+  "best": {
+   "metric": 1.685,
+   "softest_n": 1.221,
+   "firmest_n": 5.841,
+   "worst_strain_pct": 1.001,
+   "thickest_mm": 1.601
+  },
+  "baseline": {
+   "what": "four equal leaves",
+   "metric": 1.0,
+   "met_every_limit": true,
+   "grow": 1.0,
+   "leaf_len": 24.0,
+   "leaf_t": 1.0,
+   "travel": 3.0
+  }
+ },
+ "bodies": 5,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "d750688c6c6d7c0d"
+}

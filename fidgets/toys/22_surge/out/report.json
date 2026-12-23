@@ -1,0 +1,103 @@
+{
+ "notes": [
+  "NOTE driver.part: faces that nearly touch were made to touch",
+  "NOTE driven.part: faces that nearly touch were made to touch"
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 11.0,
+ "walls": {
+  "base.part": "passes. It is 1.22 mm. It is thinnest near [-0.9, -4.8, 3.6] mm.",
+  "driven.part": "passes. It is 1.352 mm. It is thinnest near [4.6, -0.9, 9.4] mm.",
+  "driver.part": "passes. It is 1.352 mm. It is thinnest near [4.6, -0.9, 9.4] mm."
+ },
+ "overhangs": {
+  "base.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "1670 mm2 NEEDS SUPPORT",
+    "front": "32 mm2 NEEDS SUPPORT",
+    "back": "32 mm2 NEEDS SUPPORT",
+    "left": "119 mm2 NEEDS SUPPORT",
+    "right": "116 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "driven.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "226 mm2 NEEDS SUPPORT",
+    "front": "107 mm2 NEEDS SUPPORT",
+    "back": "107 mm2 NEEDS SUPPORT",
+    "left": "87 mm2 NEEDS SUPPORT",
+    "right": "90 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "driver.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "226 mm2 NEEDS SUPPORT",
+    "front": "107 mm2 NEEDS SUPPORT",
+    "back": "107 mm2 NEEDS SUPPORT",
+    "left": "87 mm2 NEEDS SUPPORT",
+    "right": "90 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "driver": true,
+  "driven": true
+ },
+ "size_mm": [
+  62.5,
+  36.0,
+  13.8
+ ],
+ "longest_mm": 62.5,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "base / driver": 0.2,
+  "base / driven": 0.2,
+  "driver / driven": 0.266
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 249,
+  "source": "b8644067e7f95365"
+ },
+ "optimum": {
+  "objective": "Fastest over slowest speed of the driven gear (maximise)",
+  "candidates": 1071,
+  "feasible": 453,
+  "best": {
+   "metric": 5.994,
+   "module_mm": 1.159,
+   "steepest_push_deg": 49.835,
+   "wall_by_hub_mm": 1.304,
+   "longest_reach_mm": 64.028
+  },
+  "baseline": {
+   "what": "gentle ovals",
+   "metric": 2.25,
+   "met_every_limit": true,
+   "half_long": 14.0,
+   "ecc": 0.2
+  }
+ },
+ "bodies": 3,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "b8644067e7f95365"
+}

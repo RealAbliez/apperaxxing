@@ -1,0 +1,21 @@
+partdown 2
+part "Middle gear" {
+  material "PETG"
+  color "#2f8f5b"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("axle.part")
+  let f = base.face
+  sketch teeth_a on xy(0 - base.big) { g = turn(gear(base.z, module: base.m * base.big / base.face, pressure_angle: 25 deg, backlash: 0.6), base.phase) & circle(r: (base.r + 0.72 * base.m) * base.big / base.face) }
+  sketch teeth_b on xy(0 - f * base.slim) { g = turn(gear(base.z, module: base.m * base.slim, pressure_angle: 25 deg, backlash: 0.6 * base.slim), base.phase) & circle(r: (base.r + 0.72 * base.m) * base.slim) }
+  teeth = loft([teeth_a, teeth_b])
+  sketch cone_plan on xz { half = polygon([[2 * base.r - 0.2 - base.big, 0 - base.big], [2 * base.r - 3.2, 0 - 3], [3 * base.r, 0 - 3], [3 * base.r, 0 - base.big]]) }
+  cone = cut(cone_plan, axis: y)
+
+  sketch back_plan on xy(0 - f - 1.6) { back = circle(r: base.r - 1.4 * base.m) }
+  back = extrude(back_plan, 1.8)
+  sketch bore_plan on xy { b = circle(d: 5.3) }
+  bore = cut(bore_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

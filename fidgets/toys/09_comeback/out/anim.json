@@ -1,8 +1,8 @@
 {
  "bodies": {
   "base": {
-   "max_step_deg": 49.0,
-   "max_step_mm": 5.88,
+   "max_step_deg": 17.7,
+   "max_step_mm": 4.35,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 6284,
@@ -11,8 +11,8 @@
    "material": "PETG"
   },
   "shell": {
-   "max_step_deg": 49.0,
-   "max_step_mm": 5.88,
+   "max_step_deg": 17.7,
+   "max_step_mm": 4.35,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 14218,
@@ -22,8 +22,8 @@
   }
  },
  "seconds": 6.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 344,
+ "glb_kb": 352,
  "source": "c431635c896874c7"
 }

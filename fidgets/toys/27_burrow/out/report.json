@@ -1,0 +1,170 @@
+{
+ "notes": [
+  "NOTE shell_0.part: a hair-thin gap or wall is left here",
+  "NOTE shell_0.part: these notes begin at line 22",
+  "NOTE shell_1.part: a hair-thin gap or wall is left here",
+  "NOTE shell_1.part: these notes begin at line 23",
+  "NOTE shell_2.part: a hair-thin gap or wall is left here",
+  "NOTE shell_2.part: these notes begin at line 23",
+  "NOTE shell_3.part: a hair-thin gap or wall is left here",
+  "NOTE shell_3.part: these notes begin at line 23",
+  "NOTE shell_4.part: a hair-thin gap or wall is left here",
+  "NOTE shell_4.part: these notes begin at line 23"
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 28.0,
+ "walls": {
+  "shell_0.part": "passes. It is 0.811 mm. It is thinnest near [-22.9, -22.2, 0.4] mm.",
+  "shell_1.part": "passes. It is 0.811 mm. It is thinnest near [-21.3, -20.4, 0.4] mm.",
+  "shell_2.part": "passes. It is 0.811 mm. It is thinnest near [-19.7, -18.6, 0.4] mm.",
+  "shell_3.part": "passes. It is 0.811 mm. It is thinnest near [-19.1, -15.6, 0.4] mm.",
+  "shell_4.part": "passes. It is 0.811 mm. It is thinnest near [-15, -16.5, 0.4] mm.",
+  "shell_5.part": "passes. It is 10.201 mm. It is thinnest near [0, 0, 0] mm."
+ },
+ "overhangs": {
+  "shell_0.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "526 mm2 NEEDS SUPPORT",
+    "back": "526 mm2 NEEDS SUPPORT",
+    "left": "524 mm2 NEEDS SUPPORT",
+    "right": "524 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "shell_1.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "414 mm2 NEEDS SUPPORT",
+    "back": "414 mm2 NEEDS SUPPORT",
+    "left": "408 mm2 NEEDS SUPPORT",
+    "right": "408 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "shell_2.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "377 mm2 NEEDS SUPPORT",
+    "back": "377 mm2 NEEDS SUPPORT",
+    "left": "371 mm2 NEEDS SUPPORT",
+    "right": "371 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "shell_3.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "337 mm2 NEEDS SUPPORT",
+    "back": "336 mm2 NEEDS SUPPORT",
+    "left": "333 mm2 NEEDS SUPPORT",
+    "right": "333 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "shell_4.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "301 mm2 NEEDS SUPPORT",
+    "back": "301 mm2 NEEDS SUPPORT",
+    "left": "296 mm2 NEEDS SUPPORT",
+    "right": "296 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "shell_5.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "263 mm2 NEEDS SUPPORT",
+    "back": "263 mm2 NEEDS SUPPORT",
+    "left": "259 mm2 NEEDS SUPPORT",
+    "right": "259 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "shell_0": true,
+  "shell_1": true,
+  "shell_2": true,
+  "shell_3": true,
+  "shell_4": true,
+  "shell_5": true
+ },
+ "size_mm": [
+  62.0,
+  62.0,
+  12.0
+ ],
+ "longest_mm": 62.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "shell_2 / shell_3": 0.154,
+  "shell_0 / shell_1": 0.154,
+  "shell_1 / shell_2": 0.154,
+  "shell_3 / shell_4": 0.154,
+  "shell_4 / shell_5": 0.154,
+  "shell_0 / shell_2": 1.941,
+  "shell_1 / shell_3": 1.941,
+  "shell_2 / shell_4": 1.941,
+  "shell_3 / shell_5": 1.941,
+  "shell_0 / shell_3": 3.977,
+  "shell_1 / shell_4": 3.977,
+  "shell_2 / shell_5": 3.977,
+  "shell_0 / shell_4": 6.092,
+  "shell_1 / shell_5": 6.092,
+  "shell_0 / shell_5": 8.225
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 5.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 292,
+  "source": "6ab97d0bfdcf0ff0"
+ },
+ "optimum": {
+  "objective": "How far it opens, mm (maximise)",
+  "candidates": 95370,
+  "feasible": 1454,
+  "best": {
+   "metric": 36.574,
+   "each_step_mm": 7.315,
+   "overlap_left_mm": 1.285,
+   "spare_taper_on_loose_print_mm": 0.202,
+   "middle_half_width_mm": 20.25
+  },
+  "baseline": {
+   "what": "6 degree taper",
+   "metric": 23.786,
+   "met_every_limit": false,
+   "taper": 6.0,
+   "air": 0.5,
+   "wall": 1.5,
+   "high": 12.0
+  }
+ },
+ "bodies": 6,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "6ab97d0bfdcf0ff0"
+}

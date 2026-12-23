@@ -1,0 +1,29 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#5c6f9e"
+  made by print(walls: 3, infill: 25)
+
+  // Open plate with two snap posts. The tick bar hangs out over the end, under your fingertip.
+  param teeth: count = 8 in 8..18 "Teeth"
+  param depth: length = 1.8 in 0.8..2.8 "Half the tooth height"
+  param pivot: length = 23.5 in 19..26 "Wheel to anchor"
+  param reach: length = 15.6 in 14..19 "Wheel centre to each nose"
+  let floor_z = 3
+  let mean = 13.4
+  sketch plan on xy { plate = path([17.8356, 7.8830], line([9.1465, 27.5426]), arc([-9.1465, 27.5426], through: [0, 33.5000]), line([-17.8356, 7.8830]), arc([17.8356, 7.8830], through: [0, -19.5000])) }
+  plate = extrude(plan, floor_z)
+  soft = fillet(edges(plate.end, plate.sides), 1)
+  sketch pad_plan on xy { pads = circle(r: 6) + circle(r: 5.4, center: [0, pivot]) }
+  pads = extrude(pad_plan, floor_z + 0.6)
+  sketch axle_plan on xz(0) { half = polygon([[0, 0.5 + 0], [3.6, 0.5 + 0], [3.6, floor_z + 4.6 + 0], [4.1, floor_z + 4.6 + 0.5], [4.1, floor_z + 4.6 + 1], [2.7, floor_z + 4.6 + 2.4], [0, floor_z + 4.6 + 2.4]]) }
+  axle = revolve(axle_plan, axis: y, at: 0)
+  sketch axle_slot_plan on xy(floor_z + 4.6 + 3) { a = rect(1.6, 8.8, center: [0, 0]) }
+  axle_slot = cut(axle_slot_plan, depth: 12)
+  sketch staff_plan on xz(0 - pivot) { half = polygon([[0, 0.5 + 0], [3.2, 0.5 + 0], [3.2, floor_z + 4.6 + 0], [3.7, floor_z + 4.6 + 0.5], [3.7, floor_z + 4.6 + 1], [2.3, floor_z + 4.6 + 2.4], [0, floor_z + 4.6 + 2.4]]) }
+  staff = revolve(staff_plan, axis: y, at: 0)
+  sketch staff_slot_plan on xy(floor_z + 4.6 + 3) { a = rect(1.4, 8, center: [0, pivot]) }
+  staff_slot = cut(staff_slot_plan, depth: 12)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

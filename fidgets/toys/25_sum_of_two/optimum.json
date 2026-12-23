@@ -1,0 +1,66 @@
+{
+ "objective": "Load a tooth can carry at the rim, N (maximise)",
+ "model": "Lewis bending of straight bevel teeth at mid face, using Tredgold's equivalent spur gear, at a cautious 9 MPa for printed PETG.",
+ "variables": [
+  {
+   "name": "Tooth module",
+   "param": "axle.part:m",
+   "range": [
+    0.8,
+    1.8
+   ],
+   "chosen": 1.7,
+   "unit": "mm"
+  },
+  {
+   "name": "Teeth",
+   "param": "axle.part:z",
+   "range": [
+    10,
+    20
+   ],
+   "chosen": 14.0,
+   "unit": ""
+  },
+  {
+   "name": "Small end over big end",
+   "param": "axle.part:slim",
+   "range": [
+    0.56,
+    0.8
+   ],
+   "chosen": 0.56,
+   "unit": ""
+  }
+ ],
+ "constraints": [
+  "no undercut",
+  "at most 44 mm across",
+  "1.2 mm of plastic between the teeth and the axle",
+  "tooth at least 0.9 mm thick at its small end",
+  "a count that puts a tooth opposite a gap at both middle gears"
+ ],
+ "candidates": 3003,
+ "feasible": 188,
+ "unit": "N",
+ "better": "higher",
+ "best": {
+  "metric": 30.693,
+  "across_mm": 43.4,
+  "plastic_by_axle_mm": 2.124,
+  "small_end_tooth_mm": 1.159,
+  "face_mm": 7.405
+ },
+ "baseline": {
+  "what": "module 1 teeth",
+  "metric": 10.82,
+  "met_every_limit": false,
+  "m": 1.0,
+  "z": 16.0,
+  "slim": 0.64
+ },
+ "limits": "Printed bevel teeth touch in patches at first and share the load better once run in.",
+ "at_range_edge": [
+  "slim"
+ ]
+}

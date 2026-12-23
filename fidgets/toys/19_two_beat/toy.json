@@ -1,0 +1,75 @@
+{
+ "id": 19,
+ "slug": "two_beat",
+ "name": "Two beat",
+ "family": "Pulse & mesh",
+ "mechanism": "Scotch yoke with opposed pads",
+ "gesture": "Turn the knob; two pads pulse against your fingertips in turn",
+ "hands": 2,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "bar.part": "bottom",
+  "wheel.part": "top",
+  "lid.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "bar",
+   "wheel",
+   "the pin slides in the slot"
+  ],
+  [
+   "base",
+   "bar",
+   "the bar slides in its channel"
+  ],
+  [
+   "base",
+   "lid",
+   "four pegs hold the lid"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [
+  "lid"
+ ],
+ "explode": {
+  "bar": [
+   0,
+   0,
+   14
+  ],
+  "wheel": [
+   0,
+   0,
+   30
+  ],
+  "lid": [
+   0,
+   0,
+   42
+  ]
+ },
+ "camera": {
+  "az": 25,
+  "el": 44,
+  "zoom": 1,
+  "hero": 0.5
+ },
+ "tagline": "Two pads that nudge your fingers in turn",
+ "how": "Hold the ends between finger and thumb and turn the dished wheel with your other thumb. A pin in a slot slides one bar, so the pads push out left, then right.",
+ "feel": "A calm beat that moves from one fingertip to the other.",
+ "noise": "soft",
+ "best_for": "settling down before a task",
+ "why_optimal": "The pads move 3.7 mm for an easy turn of the wheel; a small 1 mm crank moves them 2 mm.",
+ "assembly": "Lay the bar in the open base, drop the wheel's pin into its slot, and press the lid down over the four pegs.",
+ "walls_ok": {
+  "base.part": "only at the tips of the small snap pegs"
+ }
+}

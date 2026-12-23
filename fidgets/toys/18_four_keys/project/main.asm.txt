@@ -1,0 +1,12 @@
+partdown 2
+assembly "Four keys" {
+  use base = part("base.part")
+  use key_1 = part("key_1.part")
+  use key_2 = part("key_2.part")
+  use key_3 = part("key_3.part")
+  use key_4 = part("key_4.part")
+  joint key_1_seat = fixed(base.home, key_1.home, same_way: true)
+  joint key_2_seat = fixed(base.home, key_2.home, same_way: true)
+  joint key_3_seat = fixed(base.home, key_3.home, same_way: true)
+  joint key_4_seat = fixed(base.home, key_4.home, same_way: true)
+}

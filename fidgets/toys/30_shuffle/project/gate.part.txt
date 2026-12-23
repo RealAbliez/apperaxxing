@@ -1,0 +1,21 @@
+partdown 2
+part "Gate" {
+  material "PETG"
+  color "#7a5cd6"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let h = base.h
+  let y0 = h + 0.05
+  let mid = base.mid
+  sketch plan on xy(base.floor_z + 0.05) { bar = rect(2 * h + 2 * base.rim, base.rim + 14, corner: 4, center: [0, h + base.rim - (base.rim + 14) / 2]) & rect(200, base.rim, center: [0, y0 + base.rim / 2]) }
+  bar = extrude(plan, base.top_z - base.floor_z - 0.05)
+  sketch slot_plan on yz { g = polygon([[h - 0.1, mid - base.tongue - 0.45], [h + base.tongue + 0.35, mid], [h - 0.1, mid + base.tongue + 0.45]]) }
+  groove = cut(slot_plan, both: true, depth: 2 * h - 3)
+  sketch holes_plan on xy { s = repeat(circle(r: 1.75), at: [[0 - h - 2.6, h + 2.6], [h + 2.6, h + 2.6]]) }
+  holes = cut(holes_plan)
+  sketch sinks_plan on xy(base.top_z) { s = repeat(circle(r: 2.05), at: [[0 - h - 2.6, h + 2.6], [h + 2.6, h + 2.6]]) }
+  sinks = cut(sinks_plan, depth: base.top_z - mid - 1.2)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

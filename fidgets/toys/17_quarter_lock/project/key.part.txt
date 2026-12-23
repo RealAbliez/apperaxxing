@@ -1,0 +1,15 @@
+partdown 2
+part "Key" {
+  material "PETG"
+  color "#ffc53d"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  sketch plan on xy(base.pocket + 0.1) { key = rect(25, 7, corner: 3.4) + circle(r: 7.7) - circle(r: 2.95) }
+  key = extrude(plan, 3.3)
+  sketch peg_plan on xy(base.pocket + 2.15) { peg = rect(9.2, 9.2, corner: 0.8) }
+  peg_hole = cut(peg_plan, depth: 2.05)
+  soft = chamfer(edges(near: [12.5, 0, base.pocket + 3.4]), 0.5)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

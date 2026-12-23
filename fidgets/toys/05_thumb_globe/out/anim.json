@@ -21,7 +21,7 @@
    "material": "PETG"
   },
   "dots": {
-   "max_step_deg": 20.6,
+   "max_step_deg": 7.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -31,7 +31,7 @@
    "material": "PETG"
   },
   "ridges": {
-   "max_step_deg": 20.6,
+   "max_step_deg": 7.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -41,7 +41,7 @@
    "material": "PETG"
   },
   "key": {
-   "max_step_deg": 20.6,
+   "max_step_deg": 7.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -52,8 +52,8 @@
   }
  },
  "seconds": 7.2,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 1154,
+ "glb_kb": 1163,
  "source": "3218a24eff40d16a"
 }

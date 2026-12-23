@@ -13,7 +13,7 @@
    "material": "PETG"
   },
   "crank": {
-   "max_step_deg": 36.4,
+   "max_step_deg": 12.1,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -23,7 +23,7 @@
    "material": "PETG"
   },
   "star": {
-   "max_step_deg": 43.9,
+   "max_step_deg": 17.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -34,8 +34,8 @@
   }
  },
  "seconds": 8.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 966,
+ "glb_kb": 973,
  "source": "ad07486caf4c7fde"
 }

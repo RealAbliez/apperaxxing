@@ -1,0 +1,65 @@
+{
+ "objective": "Width of the opening, mm (maximise)",
+ "model": "Exact geometry of wedge leaves that slide along each other's edges: the opening is a regular polygon. The rim's twist follows from a peg in a straight guide and a radial slot.",
+ "variables": [
+  {
+   "name": "Number of leaves",
+   "param": "base.part:leaves",
+   "range": [
+    5,
+    8
+   ],
+   "chosen": 6.0,
+   "unit": "int"
+  },
+  {
+   "name": "Slide of each leaf",
+   "param": "base.part:open_r",
+   "range": [
+    8,
+    18
+   ],
+   "chosen": 14.25,
+   "unit": "mm"
+  },
+  {
+   "name": "Peg distance",
+   "param": "base.part:pin_r",
+   "range": [
+    18,
+    25
+   ],
+   "chosen": 21.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "at most 66 mm across",
+  "rim turns at most 40 degrees",
+  "leaves stay under the rim when open",
+  "at least 2 mm of leaf on each side of its peg",
+  "walls between guides at least 1.2 mm",
+  "at least 6 leaves, so it reads as an eye"
+ ],
+ "candidates": 2460,
+ "feasible": 230,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 24.682,
+  "rim_turn_deg": 37.483,
+  "across_mm": 66.0,
+  "leaf_beside_peg_mm": 7.661,
+  "wall_between_guides_mm": 1.45,
+  "ring_covers_mm": 3.15
+ },
+ "baseline": {
+  "what": "eight leaves with a small slide",
+  "metric": 17.554,
+  "met_every_limit": true,
+  "leaves": 8.0,
+  "open_r": 9.5,
+  "pin_r": 21.0
+ },
+ "limits": "The leaves need clean, straight edges. Lift marks on them would drag."
+}

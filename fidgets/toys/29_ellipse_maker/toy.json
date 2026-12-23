@@ -1,0 +1,60 @@
+{
+ "id": 29,
+ "slug": "ellipse_maker",
+ "name": "Ellipse maker",
+ "family": "Slide & trace",
+ "mechanism": "Trammel of Archimedes",
+ "gesture": "Swing the arm; two sliders cross and the end draws an ellipse",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "slider.part": "bottom",
+  "arm.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "slider",
+   "the sliders run in the slots"
+  ],
+  [
+   "slider",
+   "arm",
+   "the arm turns on the pins"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "slider": [
+   0,
+   0,
+   8
+  ],
+  "arm": [
+   0,
+   0,
+   22
+  ]
+ },
+ "camera": {
+  "az": 25,
+  "el": 48,
+  "zoom": 1,
+  "hero": 0.45
+ },
+ "tagline": "A crank that draws an ellipse in the air",
+ "how": "Swing the arm with a fingertip in its dish. The two sliders take turns to cross the middle, and your finger travels round a smooth oval.",
+ "feel": "Long and lazy one way, quick and short the other.",
+ "noise": "soft",
+ "best_for": "long calls",
+ "why_optimal": "The sliders stay straight to within 2.15 degrees even as they cross the open middle; short 10 mm sliders tilt 3.43 degrees and catch.",
+ "assembly": "Slide one slider into each slot from its open end, set the arm over both pins and press until they click.",
+ "loop_note": ""
+}

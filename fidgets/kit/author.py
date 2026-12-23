@@ -1,15 +1,24 @@
 """Writes one toy's folder from a compact description, so that every toy has the same files in the same form."""
-import json, re, subprocess, sys
+import json, math, re, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent; CAT = {t["id"]: t for t in json.loads((ROOT / "catalog.json").read_text())}
 
 
-def post(name, x, y, z0, z1, r, lip=0.5, slot=1.6, deep=9):
+def post(name, x, y, z0, z1, r, lip=0.5, slot=1.6, deep=9, up=1):
     """A split snap post: straight to z1, then a coned head `lip` proud. What it holds needs a bore r + 0.25 and a ledge at z1 - 0.2.
     z0 and z1 may be CAD expressions."""
     P = [(0, z0, 0), (r, z0, 0), (r, z1, 0), (r + lip, z1, lip), (r + lip, z1, lip + .5), (r - .9, z1, lip + 1.9), (0, z1, lip + 1.9)]
+    if up < 0:                 # the same post hanging down: z1 is then below z0
+        cone = ", ".join("[%g, %s - %g]" % (x + a, b, c) for a, b, c in P)
+        return "sketch %s_plan on xz(%g) { half = polygon([%s]) }\n%s = revolve(%s_plan, axis: y, at: %g)\nsketch %s_slot_plan on xz { a = rect(%g, %g, center: [%g, %s - %g]) }\n%s_slot = cut(%s_slot_plan, both: true, depth: %g)\n" % (name, -y, cone, name, name, x, name, slot, deep + lip + 2.5, x, z1, (lip + 2.5 - deep) / 2, name, name, 2 * r + 2 * lip + .6)
     return "sketch %s_plan on xz(%g) { half = polygon([%s]) }\n%s = revolve(%s_plan, axis: y, at: %g)\nsketch %s_slot_plan on xy(%s + %g) { a = rect(%g, %g, center: [%g, %g]) }\n%s_slot = cut(%s_slot_plan, depth: %g)\n" % (
-        name, -y, ", ".join("[%g, %s + %g]" % (x + a, b, c) for a, b, c in P), name, name, x, name, z1, lip + 2.5, slot, 2 * r + 4, x, y, name, name, deep + lip + 2.5)
+        name, -y, ", ".join("[%g, %s + %g]" % (x + a, b, c) for a, b, c in P), name, name, x, name, z1, lip + 2.5, slot, 2 * r + 2 * lip + .6, x, y, name, name, deep + lip + 2.5)
+
+
+def egg(r0, r1, d):
+    """Outline round two circles: r0 at the origin and r1 at [0, d]."""
+    q = math.asin((r0 - r1) / d); c, k = math.cos(q), math.sin(q)
+    return "path([%.4f, %.4f], line([%.4f, %.4f]), arc([%.4f, %.4f], through: [0, %.4f]), line([%.4f, %.4f]), arc([%.4f, %.4f], through: [0, %.4f]))" % (r0*c, r0*k, r1*c, d + r1*k, -r1*c, d + r1*k, d + r1, -r0*c, r0*k, r0*c, r0*k, -r0)
 
 
 def poly(pts): return "[" + ", ".join("[%.4g, %.4g]" % tuple(p) for p in pts) + "]"

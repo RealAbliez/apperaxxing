@@ -1,0 +1,31 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#8fb4ff"
+  made by print(walls: 3, infill: 25)
+
+  param drop: length = 3.2 in 1..4 "How deep the lock sits"
+  param arm_t: length = 0.9 in 0.8..1.6 "Spring arm thickness"
+  param wrap: angle = 100 in 60..115 "How far each spring arm wraps"
+  let press = drop + 0.45
+  let step_z = 2.6 + press + 0.5
+  let high = step_z + arm_t + press + 0.4
+  let pocket = high + 1.2
+  sketch plan on xy { oblong = rect(50, 38, corner: 17) }
+  base = extrude(plan, 6.6)
+  soft = fillet(edges(base.start, base.sides), 1.6)
+  sketch well_plan on xy(6.6) { well = circle(r: 17.4) }
+  well = cut(well_plan, depth: 4)
+  sketch step_plan on xy(2) { step = circle(r: 10) }
+  step = extrude(step_plan, step_z - 2)
+  sketch stem_plan on xy(2) { stem = circle(r: 5.8) }
+  stem = extrude(stem_plan, pocket - 2)
+  sketch tenon_plan on xy(6) { tenon = rect(8.8, 8.8, corner: 1) }
+  tenon = extrude(tenon_plan, pocket + 2 - 6)
+  sketch post_plan on xz(0) { half = polygon([[0, pocket + 2 + 0], [2.7, pocket + 2 + 0], [2.7, pocket + 3.6 + 0], [3.15, pocket + 3.6 + 0.45], [3.15, pocket + 3.6 + 0.95], [1.8, pocket + 3.6 + 2.35], [0, pocket + 3.6 + 2.35]]) }
+  post = revolve(post_plan, axis: y, at: 0)
+  sketch post_slot_plan on xy(pocket + 3.6 + 2.95) { a = rect(1.2, 6.9, center: [0, 0]) }
+  post_slot = cut(post_slot_plan, depth: 7.95)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,112 @@
+{
+ "id": 25,
+ "slug": "sum_of_two",
+ "name": "Sum of two",
+ "family": "Pulse & mesh",
+ "mechanism": "Bevel differential",
+ "gesture": "Roll two thumbwheels; the middle turns by their average",
+ "hands": 2,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "axle.part": "bottom",
+  "low.part": "bottom",
+  "high.part": "top",
+  "cage.part": "bottom",
+  "spider.part": "top",
+  "pin.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "low",
+   "spider",
+   "meshing teeth"
+  ],
+  [
+   "high",
+   "spider",
+   "meshing teeth"
+  ],
+  [
+   "cage",
+   "spider",
+   "the gear turns on its pin"
+  ],
+  [
+   "spider",
+   "pin",
+   "the pin holds the gear"
+  ],
+  [
+   "cage",
+   "pin",
+   "the pin's head sits in the ring"
+  ],
+  [
+   "axle",
+   "low",
+   "turns on the axle"
+  ],
+  [
+   "axle",
+   "high",
+   "turns on the axle"
+  ],
+  [
+   "low",
+   "cage",
+   "the ring turns on the wheel"
+  ],
+  [
+   "high",
+   "cage",
+   "the ring turns under the wheel"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "high": [
+   0,
+   0,
+   30
+  ],
+  "low": [
+   0,
+   0,
+   -26
+  ],
+  "axle": [
+   0,
+   0,
+   -48
+  ],
+  "spider[0]": [
+   0,
+   0,
+   0
+  ]
+ },
+ "camera": {
+  "az": 30,
+  "el": 26,
+  "zoom": 1,
+  "hero": 2.9
+ },
+ "tagline": "Two wheels, and a middle that adds them up",
+ "how": "Roll the top and bottom wheels with finger and thumb. Turn them together and the middle comes along. Turn them against each other and the middle stands still while its gears spin.",
+ "feel": "Smooth gears that keep changing who does the work.",
+ "noise": "soft",
+ "best_for": "when one motion gets dull",
+ "why_optimal": "Each tooth can take 30.7 N at the rim before it reaches a modest stress; smaller module 1 teeth take 10.8 N.",
+ "assembly": "Pin the two middle gears into the ring, hold the ring between the wheels so the teeth meet, push the axle up through everything and press until it clicks.",
+ "walls_ok": {
+  "low.part": "only at the tips of the small ends of the teeth",
+  "high.part": "only at the tips of the small ends of the teeth",
+  "spider.part": "only at the tips of the small ends of the teeth"
+ }
+}

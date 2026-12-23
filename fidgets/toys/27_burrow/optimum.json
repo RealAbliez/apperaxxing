@@ -1,0 +1,75 @@
+{
+ "objective": "How far it opens, mm (maximise)",
+ "model": "Tapered shells stop when the gap between them is used up: travel is gap over tan(taper). A loose printer adds 0.15 mm to every gap, and the shells must still catch.",
+ "variables": [
+  {
+   "name": "Taper",
+   "param": "shell_0.part:taper",
+   "range": [
+    2,
+    7
+   ],
+   "chosen": 4.3,
+   "unit": "deg"
+  },
+  {
+   "name": "Gap",
+   "param": "shell_0.part:air",
+   "range": [
+    0.35,
+    0.8
+   ],
+   "chosen": 0.55,
+   "unit": "mm"
+  },
+  {
+   "name": "Wall",
+   "param": "shell_0.part:wall",
+   "range": [
+    1.2,
+    2.2
+   ],
+   "chosen": 1.6,
+   "unit": "mm"
+  },
+  {
+   "name": "Height",
+   "param": "shell_0.part:high",
+   "range": [
+    8,
+    16
+   ],
+   "chosen": 12.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "gap at least 0.45 mm so the shells print apart",
+  "walls at least 1.6 mm",
+  "shells still overlap when open",
+  "still catches with every gap 0.15 mm looser",
+  "a middle wide enough for a thumb",
+  "at most 12 mm thick when closed"
+ ],
+ "candidates": 95370,
+ "feasible": 1454,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 36.574,
+  "each_step_mm": 7.315,
+  "overlap_left_mm": 1.285,
+  "spare_taper_on_loose_print_mm": 0.202,
+  "middle_half_width_mm": 20.25
+ },
+ "baseline": {
+  "what": "6 degree taper",
+  "metric": 23.786,
+  "met_every_limit": false,
+  "taper": 6.0,
+  "air": 0.5,
+  "wall": 1.5,
+  "high": 12.0
+ },
+ "limits": "The catch is only a taper of a few tenths of a millimetre, so check the first print by pushing hard before you give it to anyone."
+}

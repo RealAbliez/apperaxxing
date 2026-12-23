@@ -1,0 +1,66 @@
+{
+ "objective": "Travel of each pad, mm (maximise)",
+ "model": "Case and bar lengths follow from the travel and the tooth size. Tooth bending by the Lewis formula (form factor 0.30) for a hard 60 N push on one tooth.",
+ "variables": [
+  {
+   "name": "Tooth module",
+   "param": "base.part:m",
+   "range": [
+    0.9,
+    1.8
+   ],
+   "chosen": 1.1,
+   "unit": "mm"
+  },
+  {
+   "name": "Teeth",
+   "param": "base.part:z",
+   "range": [
+    12,
+    18
+   ],
+   "chosen": 12.0,
+   "unit": "int"
+  },
+  {
+   "name": "Travel",
+   "param": "base.part:stroke",
+   "range": [
+    12,
+    24
+   ],
+   "chosen": 18.4,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "at most 80 mm long with a pad out",
+  "at most 38 mm wide",
+  "tooth stress at most 30 MPa at 60 N (PETG yields near 45)",
+  "room for a post on each side of the pinion",
+  "pinion at least 12 mm across"
+ ],
+ "candidates": 4270,
+ "feasible": 490,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 18.4,
+  "longest_mm": 79.44,
+  "wide_mm": 28.44,
+  "tooth_stress_60N_mpa": 29.806,
+  "room_for_post_mm": 14.82
+ },
+ "baseline": {
+  "what": "coarse 1.8 mm teeth",
+  "metric": 16.0,
+  "met_every_limit": false,
+  "m": 1.8,
+  "z": 12.0,
+  "stroke": 16.0
+ },
+ "limits": "Assumes one tooth takes the whole push, which is the worst case.",
+ "at_range_edge": [
+  "z"
+ ]
+}

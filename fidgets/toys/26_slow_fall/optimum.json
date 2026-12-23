@@ -1,0 +1,62 @@
+{
+ "objective": "Time to spin down at middling friction, s (maximise)",
+ "model": "A ring sliding down a steep screw: gravity along the twist, less friction, against the ring's mass and its spin. Friction from 0.15 to 0.35.",
+ "variables": [
+  {
+   "name": "Travel for each turn",
+   "param": "column.part:lead",
+   "range": [
+    20,
+    70
+   ],
+   "chosen": 34.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Column radius",
+   "param": "column.part:core_r",
+   "range": [
+    6,
+    12
+   ],
+   "chosen": 10.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Column height",
+   "param": "column.part:tall",
+   "range": [
+    36,
+    56
+   ],
+   "chosen": 50.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "at least 9 degrees steeper than the angle where a rough print would stick",
+  "column 14 to 20 mm thick, leaving weight in the ring",
+  "at most 50 mm of column",
+  "twist gentle enough to print without supports"
+ ],
+ "candidates": 7293,
+ "feasible": 2072,
+ "unit": "s",
+ "better": "higher",
+ "best": {
+  "metric": 0.258,
+  "fall_s": 0.258,
+  "fall_slippery_s": 0.248,
+  "fall_rough_s": 0.276,
+  "degrees_above_sticking": 9.129
+ },
+ "baseline": {
+  "what": "steep 60 mm twist",
+  "metric": 0.161,
+  "met_every_limit": true,
+  "lead": 60.0,
+  "core_r": 8.0,
+  "tall": 46.0
+ },
+ "limits": "The first idea was a two second fall. This physics shows that a free ring can't be that slow without sticking on some prints, so about a quarter of a second is the honest best."
+}

@@ -1,0 +1,102 @@
+{
+ "notes": [
+  "NOTE design.json lacks \"up\". If the design starts from an imported file, set it as --help import says, before any test or tab."
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 34.0,
+ "walls": {
+  "cap.part": "passes. It is 3.2 mm. It is thinnest near [-0.6, 5, 58.2] mm.",
+  "column.part": "passes. It is 2.152 mm. It is thinnest near [-4.5, -1.1, 60] mm.",
+  "nut.part": "passes. It is 6.307 mm. It is thinnest near [-1.5, 11.6, 9.1] mm."
+ },
+ "overhangs": {
+  "cap.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "96 mm2 NEEDS SUPPORT",
+    "back": "97 mm2 NEEDS SUPPORT",
+    "left": "96 mm2 NEEDS SUPPORT",
+    "right": "96 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  },
+  "column.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "1554 mm2 NEEDS SUPPORT",
+    "front": "922 mm2 NEEDS SUPPORT",
+    "back": "925 mm2 NEEDS SUPPORT",
+    "left": "955 mm2 NEEDS SUPPORT",
+    "right": "935 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "nut.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "left",
+    "right"
+   ],
+   "others": {
+    "back": "6 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "column": true,
+  "nut": true,
+  "cap": true
+ },
+ "size_mm": [
+  48.0,
+  48.0,
+  61.0
+ ],
+ "longest_mm": 74.9,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "nut / cap": 0.2,
+  "column / nut": 0.2
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 5.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 998,
+  "source": "53203f39950a3ab3"
+ },
+ "optimum": {
+  "objective": "Time to spin down at middling friction, s (maximise)",
+  "candidates": 7293,
+  "feasible": 2072,
+  "best": {
+   "metric": 0.258,
+   "fall_s": 0.258,
+   "fall_slippery_s": 0.248,
+   "fall_rough_s": 0.276,
+   "degrees_above_sticking": 9.129
+  },
+  "baseline": {
+   "what": "steep 60 mm twist",
+   "metric": 0.161,
+   "met_every_limit": true,
+   "lead": 60.0,
+   "core_r": 8.0,
+   "tall": 46.0
+  }
+ },
+ "bodies": 3,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "53203f39950a3ab3"
+}

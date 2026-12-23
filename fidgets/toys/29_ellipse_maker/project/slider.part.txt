@@ -1,0 +1,22 @@
+partdown 2
+part "Slider" {
+  material "PETG"
+  color "#7a5cd6"
+  made by print(walls: 4, infill: 60)
+
+  use base = part("base.part")
+  let z0 = base.floor_z + 0.15
+  let w = base.slot_w / 2
+  let d = base.deep * 0.6
+  let arm_z = base.floor_z + base.deep + base.air + 0.9
+  sketch end_plan on yz { s = polygon([[0 - w - d, z0], [w + d, z0], [w + d, z0 + 0.9], [w, z0 + 0.9 + d], [w, arm_z - 0.1], [0 - w, arm_z - 0.1], [0 - w, z0 + 0.9 + d], [0 - w - d, z0 + 0.9]]) }
+  slider = extrude(end_plan, base.slider_l, both: true)
+  sketch ends_plan on xy { round_off = rect(40, 40) - rect(base.slider_l, 2 * (w + d) + 1, corner: 2.4) }
+  ends = cut(ends_plan)
+  sketch pin_plan on xz(0) { half = polygon([[0, arm_z - 2 + 0], [2.3, arm_z - 2 + 0], [2.3, arm_z + 2.6 + 0], [2.75, arm_z + 2.6 + 0.45], [2.75, arm_z + 2.6 + 0.95], [1.4, arm_z + 2.6 + 2.35], [0, arm_z + 2.6 + 2.35]]) }
+  pin = revolve(pin_plan, axis: y, at: 0)
+  sketch pin_slot_plan on xy(arm_z + 2.6 + 2.95) { a = rect(1.1, 6.1, center: [0, 0]) }
+  pin_slot = cut(pin_slot_plan, depth: 7.95)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

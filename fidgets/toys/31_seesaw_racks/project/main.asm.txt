@@ -1,0 +1,12 @@
+partdown 2
+assembly "Push and return" {
+  use base = part("base.part")
+  use pinion = part("pinion.part")
+  use left_bar = part("left_bar.part")
+  use right_bar = part("right_bar.part")
+  use lid = part("lid.part")
+  joint pinion_seat = fixed(base.home, pinion.home, same_way: true)
+  joint left_bar_seat = fixed(base.home, left_bar.home, same_way: true)
+  joint right_bar_seat = fixed(base.home, right_bar.home, same_way: true)
+  joint lid_seat = fixed(base.home, lid.home, same_way: true)
+}

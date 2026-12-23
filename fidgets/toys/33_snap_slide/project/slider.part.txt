@@ -1,0 +1,20 @@
+partdown 2
+part "Slider" {
+  material "PETG"
+  color "#c8e04a"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  sketch end_plan on yz { s = polygon([[-12.9, 5.7], [12.9, 5.7], [12.9, 6.7], [10.8, 8.8], [10.8, 11.8], [-10.8, 11.8], [-10.8, 8.8], [-12.9, 6.7]]) }
+  slider = extrude(end_plan, 28, both: true)
+  sketch round_plan on xy { r = rect(60, 60) - rect(28, 26, corner: 5) }
+  rounding = cut(round_plan)
+  sketch holes_plan on xy { h = repeat(circle(r: 2.45), at: [[-6.375, 0], [6.375, 0]]) }
+  holes = cut(holes_plan)
+  sketch sinks_plan on xy(11.8) { h = repeat(circle(r: 3), at: [[-6.375, 0], [6.375, 0]]) }
+  sinks = cut(sinks_plan, depth: 2.6)
+  sketch grip_plan on xy(11.8) { g = repeat(rect(1.4, 16, corner: 0.6), at: [[-11, 0], [11, 0]]) }
+  grip = cut(grip_plan, depth: 0.8)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

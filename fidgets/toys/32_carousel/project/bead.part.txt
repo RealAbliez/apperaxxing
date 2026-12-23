@@ -1,0 +1,16 @@
+partdown 2
+part "Bead" {
+  material "PETG"
+  color "#c8e04a"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let f = base.foot
+  let n = base.neck
+  sketch side_plan on xz { half = polygon([[0, 2.5], [f - 0.3, 2.5], [f, 2.8], [f, 4.4], [n, 4.4 + f - n], [n, 8.95], [f - 0.5, 10.45 - 0.5], [f - 0.5, 11.4], [f - 1.6, 12.5], [0, 12.5]]) }
+  bead = revolve(side_plan, axis: y)
+  sketch bowl_plan on xz(0) { half = path([0, 12.5 - 0.4], arc([2.2, 12.5 + 0.0883124], radius: 5.2, way: ccw), line([0, 12.5 + 0.0883124])) }
+  bowl = cut(bowl_plan, axis: y, at: 0)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

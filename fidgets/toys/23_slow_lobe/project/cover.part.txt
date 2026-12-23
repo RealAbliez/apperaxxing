@@ -1,0 +1,15 @@
+partdown 2
+part "Cover" {
+  material "PETG"
+  color "#a4d8a0"
+  made by print(walls: 3, infill: 25)
+
+  let z0 = 8.8
+  sketch plan on xy(z0) { cover = round(circle(r: 25.4) - spin(circle(r: 4, center: [28, 0]), count: 16), 0.8) - circle(r: 8.2) - spin(turn(slot(from: [15.4, 0], to: [18.6, 0], width: 6), 30 deg), count: 6) }
+  cover = extrude(plan, 3)
+  // Six pegs reach down through the disc's holes and pass on only its slow turn.
+  sketch pegs_plan on xy(z0 + 0.5) { pegs = spin(circle(r: 1.7, center: [11.2, 0]), count: 6) }
+  pegs = extrude(pegs_plan, 5.6, down: true)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

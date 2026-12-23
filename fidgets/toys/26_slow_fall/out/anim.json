@@ -1,0 +1,39 @@
+{
+ "bodies": {
+  "column": {
+   "max_step_deg": 49.4,
+   "max_step_mm": 28.65,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 46496,
+   "file": "column.part",
+   "color": "#7a5cd6",
+   "material": "PETG"
+  },
+  "nut": {
+   "max_step_deg": 143.7,
+   "max_step_mm": 24.75,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 18242,
+   "file": "nut.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "cap": {
+   "max_step_deg": 49.4,
+   "max_step_mm": 28.65,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1310,
+   "file": "cap.part",
+   "color": "#7a5cd6",
+   "material": "PETG"
+  }
+ },
+ "seconds": 5.0,
+ "fps": 8,
+ "fingers": 2,
+ "glb_kb": 998,
+ "source": "53203f39950a3ab3"
+}

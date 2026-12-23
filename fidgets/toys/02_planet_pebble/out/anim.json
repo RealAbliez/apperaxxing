@@ -11,7 +11,7 @@
    "material": "PETG"
   },
   "sun": {
-   "max_step_deg": 25.9,
+   "max_step_deg": 8.7,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -21,8 +21,8 @@
    "material": "PETG"
   },
   "planet[0]": {
-   "max_step_deg": 13.0,
-   "max_step_mm": 1.63,
+   "max_step_deg": 4.3,
+   "max_step_mm": 0.54,
    "loop_gap_mm": 28.8,
    "loop_gap_deg": 0.0,
    "tris": 11540,
@@ -31,8 +31,8 @@
    "material": "PETG"
   },
   "planet[1]": {
-   "max_step_deg": 13.0,
-   "max_step_mm": 1.63,
+   "max_step_deg": 4.3,
+   "max_step_mm": 0.54,
    "loop_gap_mm": 28.8,
    "loop_gap_deg": 0.0,
    "tris": 11540,
@@ -41,8 +41,8 @@
    "material": "PETG"
   },
   "planet[2]": {
-   "max_step_deg": 13.0,
-   "max_step_mm": 1.63,
+   "max_step_deg": 4.3,
+   "max_step_mm": 0.54,
    "loop_gap_mm": 28.8,
    "loop_gap_deg": 0.0,
    "tris": 11540,
@@ -51,8 +51,8 @@
    "material": "PETG"
   },
   "planet[3]": {
-   "max_step_deg": 13.0,
-   "max_step_mm": 1.63,
+   "max_step_deg": 4.3,
+   "max_step_mm": 0.54,
    "loop_gap_mm": 28.8,
    "loop_gap_deg": 0.0,
    "tris": 11540,
@@ -62,8 +62,8 @@
   }
  },
  "seconds": 6.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 740,
+ "glb_kb": 755,
  "source": "eff19cb5f0be4511"
 }

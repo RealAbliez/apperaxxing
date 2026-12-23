@@ -1,0 +1,22 @@
+partdown 2
+part "Axle" {
+  material "PETG"
+  color "#6b7f6a"
+  made by print(walls: 3, infill: 25)
+
+  param m: length = 1.7 in 1..1.8 "Tooth module at the big end"
+  param z: count = 14 in 12..20 "Teeth on every gear"
+  param slim: ratio = 0.56 in 0.55..0.75 "Small end over big end"
+  let phase = 0 deg
+  let r = m * z / 2
+  let face = r - 0.15
+  let big = r + 1.05
+  sketch foot_plan on xy(0 - face - 8.2) { foot = circle(r: 7) }
+  foot = extrude(foot_plan, 2)
+  sketch axle_plan on xz(0) { half = polygon([[0, 0 - face - 7 + 0], [3.1, 0 - face - 7 + 0], [3.1, face + 4.6 + 0], [3.6, face + 4.6 + 0.5], [3.6, face + 4.6 + 1], [2.2, face + 4.6 + 2.4], [0, face + 4.6 + 2.4]]) }
+  axle = revolve(axle_plan, axis: y, at: 0)
+  sketch axle_slot_plan on xy(face + 4.6 + 3) { a = rect(1.3, 7.8, center: [0, 0]) }
+  axle_slot = cut(axle_slot_plan, depth: 12)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

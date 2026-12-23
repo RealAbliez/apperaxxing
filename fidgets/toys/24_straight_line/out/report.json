@@ -1,0 +1,101 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 25.0,
+ "walls": {
+  "body.part": "FAILS. It is 0.399 mm. It is thinnest near [-10.9, -17.8, 14.4] mm.",
+  "gear.part": "passes. It is 1.727 mm. It is thinnest near [9.7, -4, 14.2] mm.",
+  "wheel.part": "FAILS. It is 0 mm. It is thinnest near [-13.5, -19, 9.9] mm."
+ },
+ "overhangs": {
+  "body.part": {
+   "clean_sides": [
+    "top"
+   ],
+   "others": {
+    "bottom": "116 mm2 NEEDS SUPPORT",
+    "front": "537 mm2 NEEDS SUPPORT",
+    "back": "521 mm2 NEEDS SUPPORT",
+    "left": "515 mm2 NEEDS SUPPORT",
+    "right": "515 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  },
+  "gear.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "271 mm2 NEEDS SUPPORT",
+    "front": "109 mm2 NEEDS SUPPORT",
+    "back": "109 mm2 NEEDS SUPPORT",
+    "left": "107 mm2 NEEDS SUPPORT",
+    "right": "88 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "wheel.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "1826 mm2 NEEDS SUPPORT",
+    "front": "205 mm2 NEEDS SUPPORT",
+    "back": "205 mm2 NEEDS SUPPORT",
+    "left": "200 mm2 NEEDS SUPPORT",
+    "right": "190 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "body": true,
+  "wheel": true,
+  "gear": true
+ },
+ "size_mm": [
+  57.6,
+  57.6,
+  23.4
+ ],
+ "longest_mm": 57.9,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "wheel / gear": 0.2,
+  "body / wheel": 0.24,
+  "body / gear": 0.272
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 278,
+  "source": "d619130387354f1e"
+ },
+ "optimum": {
+  "objective": "Straight stroke of the button, mm (maximise)",
+  "candidates": 697,
+  "feasible": 133,
+  "best": {
+   "metric": 44.0,
+   "across_mm": 57.95,
+   "plastic_round_hub_mm": 5.525,
+   "tooth_mm": 1.327
+  },
+  "baseline": {
+   "what": "18 teeth at module 0.9",
+   "metric": 32.4,
+   "met_every_limit": false,
+   "m": 0.9,
+   "z": 18.0
+  }
+ },
+ "bodies": 3,
+ "fails": [],
+ "warnings": [
+  "walls: body.part FAILS. It is 0.399 mm. It is thinnest near [-10.9, -17.8, 14.4] mm. Accepted: only at the tips of the teeth"
+ ],
+ "pass": true,
+ "source": "d619130387354f1e"
+}

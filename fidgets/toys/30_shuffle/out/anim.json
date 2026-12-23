@@ -1,0 +1,109 @@
+{
+ "bodies": {
+  "base": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2776,
+   "file": "base.part",
+   "color": "#7a5cd6",
+   "material": "PETG"
+  },
+  "gate": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 624,
+   "file": "gate.part",
+   "color": "#7a5cd6",
+   "material": "PETG"
+  },
+  "tile_1": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1280,
+   "file": "tile_1.part",
+   "color": "#c3b1f5",
+   "material": "PETG"
+  },
+  "tile_2": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 638,
+   "file": "tile_2.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "tile_3": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1602,
+   "file": "tile_3.part",
+   "color": "#f1ecfa",
+   "material": "PETG"
+  },
+  "tile_4": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 970,
+   "file": "tile_4.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "tile_5": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 9.67,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 854,
+   "file": "tile_5.part",
+   "color": "#c3b1f5",
+   "material": "PETG"
+  },
+  "tile_6": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 9.67,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1918,
+   "file": "tile_6.part",
+   "color": "#f1ecfa",
+   "material": "PETG"
+  },
+  "tile_7": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1490,
+   "file": "tile_7.part",
+   "color": "#f1ecfa",
+   "material": "PETG"
+  },
+  "tile_8": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 9.67,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 718,
+   "file": "tile_8.part",
+   "color": "#c3b1f5",
+   "material": "PETG"
+  }
+ },
+ "seconds": 6.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 283,
+ "source": "554752e2e4c62bf7"
+}

@@ -1,0 +1,227 @@
+{
+ "notes": [
+  "WARNING gate.part:16 Fault found: the solid touches itself.",
+  "NOTE gate.part: a fault is at [24.3, 22.55, 2.05] mm",
+  "NOTE gate.part: the solid touches itself here",
+  "NOTE gate.part: these notes begin at line 16",
+  "ERROR [\"main.asm\"] The check \"no_collisions(sweep: [])\" is UNKNOWN. A part is incomplete or has a fault."
+ ],
+ "kernel_sweep": "UNKNOWN. A part is incomplete or has a fault.",
+ "filament_g": 24.0,
+ "walls": {
+  "base.part": "FAILS. It is 0 mm. It is thinnest near [-21.5, 22.5, 9.3] mm.",
+  "gate.part": "FAILS. It is 0.000006 mm. It is thinnest near [24.3, 22.6, 4.6] mm.",
+  "tile_1.part": "passes. It is 1.84 mm. It is thinnest near [-7, -4.8, 3.1] mm.",
+  "tile_2.part": "passes. It is 0.9 mm. It is thinnest near [-2.8, 1.5, 9.1] mm.",
+  "tile_3.part": "passes. It is 1.84 mm. It is thinnest near [-4.8, -7, 3.1] mm.",
+  "tile_4.part": "passes. It is 1.84 mm. It is thinnest near [-7, -4.8, 3.1] mm.",
+  "tile_5.part": "passes. It is 1.84 mm. It is thinnest near [-4.8, -7, 3.1] mm.",
+  "tile_6.part": "passes. It is 1.84 mm. It is thinnest near [-4.8, -7, 3.1] mm.",
+  "tile_7.part": "passes. It is 1.84 mm. It is thinnest near [-4.8, -7, 3.1] mm.",
+  "tile_8.part": "passes. It is 1.84 mm. It is thinnest near [-4.8, -7, 3.1] mm."
+ },
+ "overhangs": {
+  "base.part": {
+   "clean_sides": [
+    "bottom",
+    "front"
+   ],
+   "others": {
+    "top": "867 mm2 NEEDS SUPPORT",
+    "back": "145 mm2 NEEDS SUPPORT",
+    "left": "186 mm2 NEEDS SUPPORT",
+    "right": "244 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "gate.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back"
+   ],
+   "others": {
+    "left": "18 mm2 NEEDS SUPPORT",
+    "right": "18 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "tile_1.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "tile_2.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "tile_3.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "tile_4.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "tile_5.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "tile_6.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "tile_7.part": {
+   "clean_sides": [
+    "bottom",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {
+    "top": "98 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "tile_8.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "gate": true,
+  "tile_1": true,
+  "tile_2": true,
+  "tile_3": true,
+  "tile_4": true,
+  "tile_5": true,
+  "tile_6": true,
+  "tile_7": true,
+  "tile_8": true
+ },
+ "size_mm": [
+  57.0,
+  57.0,
+  11.2
+ ],
+ "longest_mm": 57.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "base / tile_5": 0.15,
+  "base / tile_6": 0.15,
+  "base / tile_8": 0.15,
+  "gate / tile_8": 0.2,
+  "gate / tile_6": 0.2,
+  "gate / tile_5": 0.2,
+  "tile_2 / tile_5": 0.3,
+  "tile_2 / tile_6": 0.3,
+  "tile_3 / tile_5": 0.3,
+  "tile_3 / tile_6": 0.3,
+  "tile_4 / tile_5": 0.3,
+  "tile_4 / tile_8": 0.3,
+  "tile_5 / tile_6": 0.3,
+  "tile_5 / tile_7": 0.3,
+  "tile_5 / tile_8": 0.3,
+  "tile_6 / tile_8": 0.3,
+  "tile_7 / tile_8": 0.3,
+  "tile_2 / tile_8": 0.3,
+  "tile_3 / tile_8": 0.3,
+  "tile_4 / tile_6": 0.3,
+  "tile_6 / tile_7": 0.3,
+  "tile_1 / tile_6": 2.579
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 6.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 290,
+  "source": "f8e9af64e43a126c"
+ },
+ "optimum": {
+  "objective": "Grip left on a loose print, mm (maximise)",
+  "candidates": 899,
+  "feasible": 144,
+  "best": {
+   "metric": 0.8,
+   "frame_mm": 57.0,
+   "tile_rattle_deg": 2.337,
+   "wall_behind_groove_mm": 4.1
+  },
+  "baseline": {
+   "what": "0.9 mm tongues",
+   "metric": 0.15,
+   "met_every_limit": false,
+   "pitch": 17.0,
+   "tongue": 0.9
+  }
+ },
+ "bodies": 10,
+ "fails": [
+  "build: WARNING gate.part:16 Fault found: the solid touches itself."
+ ],
+ "warnings": [
+  "walls: base.part FAILS. It is 0 mm. It is thinnest near [-21.5, 22.5, 9.3] mm. Accepted: only at the tips of the small pegs",
+  "walls: gate.part FAILS. It is 0.000006 mm. It is thinnest near [24.3, 22.6, 4.6] mm. Accepted: only beside the small pegs"
+ ],
+ "pass": false,
+ "source": "f8e9af64e43a126c"
+}

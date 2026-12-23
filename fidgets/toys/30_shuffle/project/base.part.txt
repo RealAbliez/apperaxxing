@@ -1,0 +1,36 @@
+partdown 2
+part "Frame" {
+  material "PETG"
+  color "#7a5cd6"
+  made by print(walls: 3, infill: 25)
+
+  param pitch: length = 15 in 14..20 "Tile to tile"
+  param tongue: length = 1.55 in 0.8..2.2 "How far each tongue reaches in"
+  let floor_z = 2
+  let h = 1.5 * pitch
+  let mid = floor_z + 3.9
+  let top_z = mid + 3.4
+  let rim = 6
+  sketch plan on xy { body = rect(2 * h + 2 * rim, 2 * h + 2 * rim, corner: 4) }
+  base = extrude(plan, top_z)
+  soft = fillet(edges(base.end, base.sides) + edges(base.start, base.sides), 1.2)
+  sketch room_plan on xy(top_z) { room = rect(2 * h, 2 * h, corner: 1) + rect(2 * h + 2 * rim + 2, rim + 1, center: [0, h + rim / 2 + 0.5]) }
+  room = cut(room_plan, depth: top_z - floor_z)
+  // Tongues on the left and front walls, a groove in the right wall. The back wall is the gate that goes on last.
+  sketch left_plan on xz { g = polygon([[0 - h - 0.5, mid - tongue - 0.65], [0 - h + tongue - 0.15, mid], [0 - h - 0.5, mid + tongue + 0.65]]) }
+  left = extrude(left_plan, 2 * h - 2, both: true)
+  sketch front_plan on yz { g = polygon([[0 - h - 0.5, mid - tongue - 0.65], [0 - h + tongue - 0.15, mid], [0 - h - 0.5, mid + tongue + 0.65]]) }
+  front = extrude(front_plan, 2 * h - 2, both: true)
+  sketch right_plan on xz { g = polygon([[h - 0.1, mid - tongue - 0.45], [h + tongue + 0.35, mid], [h - 0.1, mid + tongue + 0.45]]) }
+  right = cut(right_plan, both: true, depth: 2 * h)
+  sketch peg_0_plan on xz(-25.1) { half = polygon([[-25.1, 1 + 0], [-23.6, 1 + 0], [-23.6, mid + 1.4 + 0], [-23.2, mid + 1.4 + 0.4], [-23.2, mid + 1.4 + 0.9], [-24.5, mid + 1.4 + 2.3], [-25.1, mid + 1.4 + 2.3]]) }
+  peg_0 = revolve(peg_0_plan, axis: y, at: -25.1)
+  sketch peg_0_slot_plan on xy(mid + 1.4 + 2.9) { a = rect(0.8, 4.4, center: [-25.1, 25.1]) }
+  peg_0_slot = cut(peg_0_slot_plan, depth: 7.9)
+  sketch peg_1_plan on xz(-25.1) { half = polygon([[25.1, 1 + 0], [26.6, 1 + 0], [26.6, mid + 1.4 + 0], [27, mid + 1.4 + 0.4], [27, mid + 1.4 + 0.9], [25.7, mid + 1.4 + 2.3], [25.1, mid + 1.4 + 2.3]]) }
+  peg_1 = revolve(peg_1_plan, axis: y, at: 25.1)
+  sketch peg_1_slot_plan on xy(mid + 1.4 + 2.9) { a = rect(0.8, 4.4, center: [25.1, 25.1]) }
+  peg_1_slot = cut(peg_1_slot_plan, depth: 7.9)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

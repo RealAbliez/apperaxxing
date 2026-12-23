@@ -1,0 +1,21 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#7a5cd6"
+  made by print(walls: 3, infill: 25)
+
+  param leaves: count = 6 in 5..8 "Number of leaves"
+  param open_r: length = 14.25 in 8..18 "How far each leaf slides"
+  param pin_r: length = 21 in 18..25 "Distance of the pegs from the middle"
+  let rw = pin_r + 6
+  let deck = 4.2
+  sketch side_plan on xz { half = polygon([[0, 0], [rw + 4.6, 0], [rw + 5.6, 1], [rw + 5.6, 2.6], [rw + 2, 2.6], [rw + 2, 4], [rw + 2.7, 4.7], [rw + 2.7, 5.1], [rw + 2, 5.8], [rw + 2, 7.4], [rw + 0.3, 7.4], [rw + 0.3, deck], [0, deck]]) }
+  base = revolve(side_plan, axis: y)
+  // One straight guide for each leaf's peg.
+  sketch guide_plan on xy(deck) { g = spin(slot(from: [0 - open_r / 2 - 0.9, pin_r], to: [open_r / 2 + 0.9, pin_r], width: 3.5), count: leaves) }
+  guides = cut(guide_plan, depth: 2.4)
+  sketch floor_bowl_plan on xz(0) { half = path([0, deck - 1.4], arc([13.2, deck + 0.298938], radius: 52.1286, way: ccw), line([0, deck + 0.298938])) }
+  floor_bowl = cut(floor_bowl_plan, axis: y, at: 0)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

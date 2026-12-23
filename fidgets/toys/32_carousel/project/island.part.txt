@@ -1,0 +1,24 @@
+partdown 2
+part "Island" {
+  material "PETG"
+  color "#c3b1f5"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let f = base.foot + 0.35
+  let n = base.neck + 0.35
+  let e = base.run / 2
+  let r = base.turn_r
+  sketch foot_plan on xy(2.45) { s = slot(from: [0 - e, 0], to: [e, 0], width: 2 * (r - f)) }
+  foot = extrude(foot_plan, 2.4)
+  sketch slope_plan on xy(4.74) { s = slot(from: [0 - e, 0], to: [e, 0], width: 2 * (r - f)) }
+  slope = extrude(slope_plan, f - n, draft: -45 deg)
+  sketch top_plan on xy(4.74 + f - n - 0.01) { s = slot(from: [0 - e, 0], to: [e, 0], width: 2 * (r - n)) }
+  top = extrude(top_plan, 8.75 - 4.73 - f + n)
+  sketch holes_plan on xy { h = repeat(circle(r: 2.35), at: [[5, 0], [-5, 0]]) }
+  holes = cut(holes_plan)
+  sketch sinks_plan on xy(8.75) { h = repeat(circle(r: 2.8), at: [[5, 0], [-5, 0]]) }
+  sinks = cut(sinks_plan, depth: 2.35)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

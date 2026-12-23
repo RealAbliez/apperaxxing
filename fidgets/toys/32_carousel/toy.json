@@ -1,0 +1,111 @@
+{
+ "id": 32,
+ "slug": "carousel",
+ "name": "Carousel",
+ "family": "Slide & trace",
+ "mechanism": "Closed track of captive beads that push each other round",
+ "gesture": "Push one bead and the whole train moves round the loop",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "frame_ring.part": "top",
+  "island.part": "top",
+  "bead.part": "bottom",
+  "driver.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "frame_ring",
+   "four posts hold it"
+  ],
+  [
+   "base",
+   "island",
+   "two posts hold it"
+  ],
+  [
+   "base",
+   "bead",
+   "beads rest on the floor"
+  ],
+  [
+   "base",
+   "driver",
+   "rests on the floor"
+  ],
+  [
+   "bead",
+   "bead",
+   "beads push each other"
+  ],
+  [
+   "bead",
+   "driver",
+   "beads push each other"
+  ],
+  [
+   "frame_ring",
+   "bead",
+   "the lip holds the foot"
+  ],
+  [
+   "frame_ring",
+   "driver",
+   "the lip holds the foot"
+  ],
+  [
+   "island",
+   "bead",
+   "the lip holds the foot"
+  ],
+  [
+   "island",
+   "driver",
+   "the lip holds the foot"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "island": [
+   0,
+   0,
+   10
+  ],
+  "frame_ring": [
+   0,
+   0,
+   26
+  ],
+  "bead": [
+   0,
+   0,
+   14
+  ],
+  "driver": [
+   0,
+   0,
+   14
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 46,
+  "zoom": 1,
+  "hero": 0.7
+ },
+ "tagline": "Push one bead and the whole train goes round",
+ "how": "Put a fingertip on the tall bead and push it round the track. It pushes the bead in front, which pushes the next, all the way round to its own back.",
+ "feel": "A soft patter as the beads close up on the bends.",
+ "noise": "soft",
+ "best_for": "endless circles with one finger",
+ "why_optimal": "The whole train has only 1.24 mm of slack, just enough never to jam on the bends; beads picked by eye leave 8.77 mm.",
+ "assembly": "Press the island on, drop the beads round it, then press the outer track on until its four posts click."
+}

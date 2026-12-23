@@ -1,0 +1,15 @@
+partdown 2
+part "Peg" {
+  material "PETG"
+  color "#c8e04a"
+  made by print(walls: 4, infill: 100)
+
+  use base = part("base.part")
+  let x = 0 - base.open_r / 2
+  sketch foot_plan on xy(1.95) { s = slot(from: [x - 0.9, base.pin_r], to: [x + 0.9, base.pin_r], width: 3.2) }
+  foot = extrude(foot_plan, 5.4)
+  sketch pin_plan on xy(7.2) { c = circle(r: 1.5, center: [x, base.pin_r]) }
+  pin = extrude(pin_plan, 2.1)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -111,6 +111,31 @@ def read_stl(path):
     return a["v"].astype(np.float64)
 
 
+def refine(tris, cuts):
+    """Adds points where the mesh crosses evenly spaced planes: cuts = [["y", 2.5], ...], an axis and the spacing. The mesh stays closed."""
+    v, i = np.unique(np.round(np.asarray(tris, float).reshape(-1, 3), 4), axis=0, return_inverse=True); f = i.reshape(-1, 3); f = f[(f[:, 0] != f[:, 1]) & (f[:, 1] != f[:, 2]) & (f[:, 0] != f[:, 2])]
+    for axis, step in cuts:
+        k = "xyz".index(axis); lo, hi = v[:, k].min(), v[:, k].max(); n = max(1, int(round((hi - lo) / step)))
+        for h in lo + (hi - lo) * (np.arange(1, n) + .0137) / n:
+            side = np.where(np.abs(v[:, k] - h) < 2e-3, 0, np.sign(v[:, k] - h)); s = side[f]; cut = (s.min(1) < 0) & (s.max(1) > 0); new = {}; out = [f[~cut]]
+            pts = []
+            def mid(p, q):
+                e = (min(p, q), max(p, q))
+                if e not in new: u = (h - v[e[0], k]) / (v[e[1], k] - v[e[0], k]); new[e] = len(v) + len(pts); pts.append(v[e[0]] + u * (v[e[1]] - v[e[0]]))
+                return new[e]
+            add = []
+            for t in f[cut]:
+                r = side[t]
+                if 0 in r:
+                    while r[0] != 0: t, r = np.roll(t, -1), np.roll(r, -1)
+                    m = mid(t[1], t[2]); add += [(t[0], t[1], m), (t[0], m, t[2])]
+                else:
+                    while not (r[0] != r[1] and r[0] != r[2]): t, r = np.roll(t, -1), np.roll(r, -1)
+                    a, b = mid(t[0], t[1]), mid(t[0], t[2]); add += [(t[0], a, b), (a, t[1], t[2]), (a, t[2], b)]
+            if add: f = np.vstack([out[0], np.array(add)]); v = np.vstack([v, np.array(pts)])
+    return v[f]
+
+
 def write_stl(path, tris):
     t = np.asarray(tris, np.float32); n = np.cross(t[:, 1] - t[:, 0], t[:, 2] - t[:, 0])
     n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-20)
@@ -169,7 +194,9 @@ class Toy:
             return read_stl(f)
         with ThreadPoolExecutor(4) as ex: got = dict(zip(first.values(), ex.map(one, first.values()))); meshes = [got[first[re.sub(r"\[\d+\]", "", n)]] for n in names]
         mark.write_text(tag); self._bodies = {}
+        fine = self.meta.get("refine", {})                                            # a flexing part needs points all along its flat faces, or it can't bend smoothly
         for n, tr in zip(names, meshes):
+            size = fine.get(re.sub(r"\[\d+\]", "", n)); tr = refine(tr, size) if size else tr
             pf = self.body_file(n); src = self.file_text(pf) if pf else ""
             c = re.search(r'^\s*color\s+"(#[0-9a-fA-F]{6})"', src, re.M); m = re.search(r'^\s*material\s+"([^"]+)"', src, re.M)
             self._bodies[n] = dict(file=pf, color=c.group(1) if c else "#b8bcc2", material=m.group(1) if m else "", tris=tr, n=len(tr))

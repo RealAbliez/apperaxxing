@@ -1,0 +1,12 @@
+partdown 2
+assembly "Ellipse maker" {
+  use base = part("base.part")
+  use slider = part("slider.part", copies: 2)
+  use arm = part("arm.part")
+  frame slider_at_0 = place(origin: [18.5, 0, 0], z: [0, 0, 1], x: [cos(0 deg), sin(0 deg), 0])
+  joint slider_0 = fixed(slider_at_0, slider[0].home, same_way: true)
+  frame slider_at_1 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(90 deg), sin(90 deg), 0])
+  joint slider_1 = fixed(slider_at_1, slider[1].home, same_way: true)
+  frame arm_at_0 = place(origin: [18.5, 0, 0], z: [0, 0, 1], x: [cos(0 deg), sin(0 deg), 0])
+  joint arm_0 = fixed(arm_at_0, arm.home, same_way: true)
+}

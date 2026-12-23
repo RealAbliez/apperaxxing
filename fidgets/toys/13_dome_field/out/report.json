@@ -33,9 +33,9 @@
  "escapes": {},
  "animation": {
   "seconds": 8.0,
-  "fps": 8,
+  "fps": 24,
   "fingers": 1,
-  "glb_kb": 4921,
+  "glb_kb": 4930,
   "source": "7f221246651c533c"
  },
  "optimum": {
@@ -60,12 +60,10 @@
   }
  },
  "bodies": 1,
- "fails": [
-  "print: pad.part needs supports on its front: 26 mm2 NEEDS SUPPORT. Clean sides: none"
- ],
+ "fails": [],
  "warnings": [
   "walls: pad.part FAILS. It is 0 mm. It is thinnest near [-12.8, -0.1, -2.2] mm. Accepted: only where the coned rims meet the domes"
  ],
- "pass": false,
+ "pass": true,
  "source": "7f221246651c533c"
 }

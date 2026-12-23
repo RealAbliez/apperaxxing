@@ -23,7 +23,7 @@
    "material": "PETG"
   },
   "ring_1": {
-   "max_step_deg": 16.4,
+   "max_step_deg": 9.4,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 60.0,
@@ -33,7 +33,7 @@
    "material": "PETG"
   },
   "ring_2": {
-   "max_step_deg": 21.7,
+   "max_step_deg": 13.5,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 72.0,
@@ -43,7 +43,7 @@
    "material": "PETG"
   },
   "ring_3": {
-   "max_step_deg": 27.5,
+   "max_step_deg": 13.4,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 90.0,
@@ -53,7 +53,7 @@
    "material": "PETG"
   },
   "ring_4": {
-   "max_step_deg": 32.0,
+   "max_step_deg": 21.5,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 120.0,
@@ -64,8 +64,8 @@
   }
  },
  "seconds": 6.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 531,
+ "glb_kb": 542,
  "source": "511ef7d0cf7aa453"
 }

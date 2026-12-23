@@ -225,7 +225,7 @@ def fingers(t):
     return [{"name": "thumb", "tip": [p[0], p[1], z + .3], "dir": [.1, .35, -1], "r": 6.5}]''',
  label=dict(tagline="Pop seven domes, turn it over, pop them back", how="Press each dome with your thumb until it pops through. When all seven are down, turn the pad over and they're ready again.", feel="Soft rubber that gives way all at once. The domes at the back are firmer.", noise="soft", best_for="long journeys",
   why_optimal="Each dome stands {best} times as high as it is thick, against {base} for a usual shallow button; it needs about 5.5 to stay popped.", assembly="Prints in one piece from soft TPU, standing on its flat edge with a brim.",
-  loop_note="", flexures=[dict(part="pad.part",thick_mm=0.8,strain_pct=14,limit_pct=25,how="dome turned inside out: about twice t / R of the sphere")], walls_ok={"pad.part":"only where the coned rims meet the domes"}, camera=dict(az=12,el=50,zoom=1,hero=.33)),
+  supports_ok={"pad.part":"26 mm2 at the undersides of the outer lobes, which curve in gently above the bed"}, loop_note="", flexures=[dict(part="pad.part",thick_mm=0.8,strain_pct=14,limit_pct=25,how="dome turned inside out: about twice t / R of the sphere")], walls_ok={"pad.part":"only where the coned rims meet the domes"}, camera=dict(az=12,el=50,zoom=1,hero=.33)),
  optimize='''
 def score(v):
     a, h, t = v["dome_r"], v["dome_h"], v["dome_t"]; R = (a * a + h * h) / (2 * h); lam = 2 * (3 * (1 - .48 ** 2)) ** .25 * math.sqrt(h / t); strain = 2 * t / R * 100

@@ -1,0 +1,66 @@
+{
+ "id": 27,
+ "slug": "burrow",
+ "name": "Burrow",
+ "family": "Slide & trace",
+ "mechanism": "Nested telescoping shells",
+ "gesture": "Push through your palm and the rings cascade out the other side",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": true,
+ "print_side": {
+  "shell_0.part": "bottom",
+  "shell_1.part": "bottom",
+  "shell_2.part": "bottom",
+  "shell_3.part": "bottom",
+  "shell_4.part": "bottom",
+  "shell_5.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "shell_0",
+   "shell_1",
+   "each shell's foot catches in the one outside it, which is the stop you feel"
+  ],
+  [
+   "shell_1",
+   "shell_2",
+   "each shell's foot catches in the one outside it, which is the stop you feel"
+  ],
+  [
+   "shell_2",
+   "shell_3",
+   "each shell's foot catches in the one outside it, which is the stop you feel"
+  ],
+  [
+   "shell_3",
+   "shell_4",
+   "each shell's foot catches in the one outside it, which is the stop you feel"
+  ],
+  [
+   "shell_4",
+   "shell_5",
+   "each shell's foot catches in the one outside it, which is the stop you feel"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 25,
+  "el": 30,
+  "zoom": 1,
+  "hero": 2.2
+ },
+ "tagline": "Push through your hand and rings cascade out",
+ "how": "Hold the outer shell and push the middle through with a finger. The shells climb out one after another into a tower. Push from the other side and they nest again.",
+ "feel": "A run of soft catches, one for each shell.",
+ "noise": "soft",
+ "best_for": "fidgeting under a desk",
+ "why_optimal": "It opens out by 36.6 mm from a flat 12 mm disc, and no shell can slip past the next; a common 6 degree taper gives 23.8 mm.",
+ "assembly": "Prints assembled. Push the middle gently from below to free the shells, one by one."
+}

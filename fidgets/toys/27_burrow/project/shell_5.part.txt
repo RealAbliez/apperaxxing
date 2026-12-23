@@ -1,0 +1,22 @@
+partdown 2
+part "Middle" {
+  material "PETG"
+  color "#c3b1f5"
+  made by print(walls: 3, infill: 20)
+
+  use base = part("shell_0.part")
+  let taper = base.taper
+  let high = base.high
+  let wall = base.wall
+  let step = base.step
+  let a = 31 - 5 * step
+  let q = 0.36
+  // Tapered soft-square shell. Its wide foot can't pass the shell outside it, and a small sloped lip keeps the shell inside from dropping out.
+  sketch out_plan on xy { o = rect(2 * a, 2 * a, corner: 2 * a * q) }
+  body = extrude(out_plan, high, draft: taper)
+  foot = chamfer(edges(body.start, body.sides), 1.7)
+  sketch bowl_plan on xz(0) { half = path([0, high - 1.8], arc([14.3, high + 0.387015], radius: 47.8444, way: ccw), line([0, high + 0.387015])) }
+  bowl = cut(bowl_plan, axis: y, at: 0)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

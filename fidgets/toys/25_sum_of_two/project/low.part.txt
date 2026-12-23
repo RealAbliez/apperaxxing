@@ -1,0 +1,23 @@
+partdown 2
+part "Lower wheel" {
+  material "PETG"
+  color "#ff8a3c"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("axle.part")
+  let f = base.face
+  sketch teeth_a on xy(0 - base.big) { g = turn(gear(base.z, module: base.m * base.big / base.face, pressure_angle: 25 deg, backlash: 0.6), base.phase) & circle(r: (base.r + 0.72 * base.m) * base.big / base.face) }
+  sketch teeth_b on xy(0 - f * base.slim) { g = turn(gear(base.z, module: base.m * base.slim, pressure_angle: 25 deg, backlash: 0.6 * base.slim), base.phase) & circle(r: (base.r + 0.72 * base.m) * base.slim) }
+  teeth = loft([teeth_a, teeth_b])
+  sketch cone_plan on xz { half = polygon([[2 * base.r - 0.2 - base.big, 0 - base.big], [2 * base.r - 3.2, 0 - 3], [3 * base.r, 0 - 3], [3 * base.r, 0 - base.big]]) }
+  cone = cut(cone_plan, axis: y)
+
+  sketch side_plan on xz { half = polygon([[0, 0 - f - 8.4], [base.r + 8.6, 0 - f - 8.4], [base.r + 9.6, 0 - f - 7.4], [base.r + 9.6, 0 - f - 1.4], [base.r + 8.6, 0 - f - 0.4], [base.r + 2.2, 0 - f - 0.4], [base.r + 2.2, 0 - base.big], [0, 0 - base.big]]) }
+  wheel = revolve(side_plan, axis: y)
+  sketch grip_plan on xy { g = spin(circle(r: 3.4, center: [base.r + 12, 0]), count: 18) }
+  grips = cut(grip_plan)
+  sketch bore_plan on xz { half = polygon([[0, 0 - f - 9], [7.3, 0 - f - 9], [7.3, 0 - f - 6.1], [3.35, 0 - f - 2.1], [3.35, 0], [0, 0]]) }
+  bore = cut(bore_plan, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

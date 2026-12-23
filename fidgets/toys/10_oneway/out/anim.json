@@ -1,8 +1,8 @@
 {
  "bodies": {
   "core": {
-   "morph": 2,
-   "morph_error_mm": 0.079,
+   "morph": 3,
+   "morph_error_mm": 0.0,
    "max_step_deg": 0.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
@@ -13,7 +13,7 @@
    "material": "PETG"
   },
   "wheel": {
-   "max_step_deg": 7.5,
+   "max_step_deg": 2.6,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 87.27,
@@ -34,8 +34,8 @@
   }
  },
  "seconds": 4.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 366,
+ "glb_kb": 428,
  "source": "60b16cb5fbdb662e"
 }

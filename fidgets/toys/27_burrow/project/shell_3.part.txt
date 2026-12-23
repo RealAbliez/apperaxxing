@@ -1,0 +1,28 @@
+partdown 2
+part "Shell 4" {
+  material "PETG"
+  color "#c8e04a"
+  made by print(walls: 3, infill: 20)
+
+  use base = part("shell_0.part")
+  let taper = base.taper
+  let high = base.high
+  let wall = base.wall
+  let step = base.step
+  let a = 31 - 3 * step
+  let q = 0.36
+  // Tapered soft-square shell. Its wide foot can't pass the shell outside it, and a small sloped lip keeps the shell inside from dropping out.
+  sketch out_plan on xy { o = rect(2 * a, 2 * a, corner: 2 * a * q) }
+  body = extrude(out_plan, high, draft: taper)
+  foot = chamfer(edges(body.start, body.sides), 1.7)
+  let w = a - wall
+  frame up = place(origin: [0, 0, 1.94], z: [0, 0, -1], x: [1, 0, 0])
+  sketch room_plan on up { r = rect(2 * w, 2 * w, corner: 2 * a * q - wall) }
+  room = cut(room_plan, depth: high, draft: taper)
+  sketch lip_plan on xy(1.95) { r = rect(2 * w, 2 * w, corner: 2 * a * q - wall) }
+  lip = cut(lip_plan, depth: 1.14, draft: 44 deg)
+  sketch land_plan on xy(0.82) { r = rect(2 * w - 2.2, 2 * w - 2.2, corner: 2 * a * q - wall - 1.1) }
+  land = cut(land_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,50 @@
+{
+ "objective": "Travel of the pads, mm (maximise)",
+ "model": "Drive torque through a turn against 4 N on a pad, with friction of 0.3 at the pin and in the channel; bending stress across the pin's printed layers.",
+ "variables": [
+  {
+   "name": "Crank throw",
+   "param": "base.part:crank",
+   "range": [
+    0.5,
+    3
+   ],
+   "chosen": 1.85,
+   "unit": "mm"
+  },
+  {
+   "name": "Pin radius",
+   "param": "base.part:pin_r",
+   "range": [
+    1.6,
+    3.4
+   ],
+   "chosen": 3.1,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "at most 12 N·mm to turn against a 4 N press",
+  "pin stress under 0.9 MPa, since it's loaded across its layers",
+  "the yoke fits between the walls",
+  "pin at least 4 mm thick"
+ ],
+ "candidates": 969,
+ "feasible": 100,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 3.7,
+  "peak_torque_nmm": 11.444,
+  "guide_load_n": 0.154,
+  "pin_stress_mpa": 0.889
+ },
+ "baseline": {
+  "what": "1 mm crank",
+  "metric": 2.0,
+  "met_every_limit": false,
+  "crank": 1.0,
+  "pin_r": 2.6
+ },
+ "limits": "Assumes the two fingers press lightly. A hard pinch on both pads will stall it, which is harmless."
+}

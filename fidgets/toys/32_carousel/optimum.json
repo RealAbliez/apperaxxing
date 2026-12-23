@@ -1,0 +1,65 @@
+{
+ "objective": "Slack in the whole train at its tightest, mm (minimise)",
+ "model": "Beads touch in a straight line, not along the curve, so the train is longest on the bends. The true spacing is solved at six places along the track.",
+ "variables": [
+  {
+   "name": "Bead foot radius",
+   "param": "base.part:foot",
+   "range": [
+    3.6,
+    5.4
+   ],
+   "chosen": 5.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Turn radius",
+   "param": "base.part:turn_r",
+   "range": [
+    11,
+    17
+   ],
+   "chosen": 14.5,
+   "unit": "mm"
+  },
+  {
+   "name": "Straight length",
+   "param": "base.part:run",
+   "range": [
+    12,
+    30
+   ],
+   "chosen": 16.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "at least 0.10 mm between beads everywhere",
+  "at most 72 by 46 mm",
+  "island wide enough for its posts",
+  "at least 120 mm of track, a full finger circle",
+  "bead feet at least 8 mm across"
+ ],
+ "candidates": 4693,
+ "feasible": 22,
+ "unit": "mm",
+ "better": "lower",
+ "best": {
+  "metric": 1.236,
+  "beads": 12.0,
+  "slack_least_mm": 1.236,
+  "slack_most_mm": 1.345,
+  "gap_each_mm": 0.103,
+  "wide_mm": 61.3,
+  "deep_mm": 45.3
+ },
+ "baseline": {
+  "what": "beads picked by eye",
+  "metric": 8.765,
+  "met_every_limit": false,
+  "foot": 4.4,
+  "turn_r": 14.0,
+  "run": 22.0
+ },
+ "limits": "A printer that makes beads 0.1 mm too big would use up the slack. If the train is tight, scale the beads to 99 percent."
+}

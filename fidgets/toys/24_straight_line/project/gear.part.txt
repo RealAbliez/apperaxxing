@@ -1,0 +1,17 @@
+partdown 2
+part "Rolling gear" {
+  material "PETG"
+  color "#ff8a3c"
+  made by print(walls: 3, infill: 25)
+
+  use body = part("body.part")
+  sketch plan on xy(11.8) { g = gear(body.z, module: body.m, pressure_angle: 25 deg, backlash: 0.4) - circle(r: 3.25) }
+  gear = extrude(plan, 4.8)
+  sketch sink_plan on xz { half = polygon([[0, 13.8], [4.1, 13.8], [4.1, 20], [0, 20]]) }
+  sink = cut(sink_plan, axis: y)
+  // The button stands right over the pitch line. That point of the gear runs dead straight.
+  sketch button_plan on xz { half = path([body.r, 15.6], line([body.r + 1.5, 15.6]), line([body.r + 3.4, 17.5]), line([body.r + 3.4, 21.6]), arc([body.r + 1.6, 23.4], center: [body.r + 1.6, 21.6], way: ccw), line([body.r, 23.4])) }
+  button = revolve(button_plan, axis: y, at: body.r)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

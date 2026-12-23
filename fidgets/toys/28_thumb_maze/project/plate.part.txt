@@ -1,0 +1,24 @@
+partdown 2
+part "Maze plate" {
+  material "PETG"
+  color "#7a5cd6"
+  made by print(walls: 3, infill: 25)
+
+  use cup = part("cup.part")
+  let r = cup.out
+  let f = cup.foot_r + 0.35
+  let n = cup.neck_r + 0.35
+  sketch plan on xy(2.5) { disc = circle(r: r) }
+  plate = extrude(plan, 4.9)
+  edge = chamfer(edges(plate.end, plate.sides), 1)
+  // One groove, no wrong turns: wide below for the foot, sloped in to the neck.
+  frame under = place(origin: [0, 0, 2.5], z: [0, 0, -1], x: [1, 0, 0])
+  sketch neck_plan on xy { path_line = stroke([-4.3759, 24.8172], arc([12.6000, 21.8238], center: [0.0000, 0.0000], way: ccw), arc([8.4000, 14.5492], center: [10.5000, 18.1865], way: ccw), arc([-16.5448, 2.9173], center: [0.0000, 0.0000], way: cw), arc([-8.2724, 1.4586], center: [-12.4086, 2.1880], way: cw), arc([8.2724, -1.4586], center: [0.0000, 0.0000], way: ccw), arc([0.0000, -0.0000], center: [4.1362, -0.7293], way: ccw), width: 2 * n) + circle(r: n) + circle(r: n, center: [-4.3759, 24.8172]) }
+  neck = cut(neck_plan)
+  sketch foot_plan on xy(3.9) { path_line = stroke([-4.3759, 24.8172], arc([12.6000, 21.8238], center: [0.0000, 0.0000], way: ccw), arc([8.4000, 14.5492], center: [10.5000, 18.1865], way: ccw), arc([-16.5448, 2.9173], center: [0.0000, 0.0000], way: cw), arc([-8.2724, 1.4586], center: [-12.4086, 2.1880], way: cw), arc([8.2724, -1.4586], center: [0.0000, 0.0000], way: ccw), arc([0.0000, -0.0000], center: [4.1362, -0.7293], way: ccw), width: 2 * f) + circle(r: f) + circle(r: f, center: [-4.3759, 24.8172]) }
+  foot = cut(foot_plan, depth: 3)
+  sketch slope_plan on place(origin: [0, 0, 3.89], z: [0, 0, -1], x: [1, 0, 0]) { path_line = stroke([-4.3759, -24.8172], arc([12.6000, -21.8238], center: [0.0000, -0.0000], way: cw), arc([8.4000, -14.5492], center: [10.5000, -18.1865], way: cw), arc([-16.5448, -2.9173], center: [0.0000, -0.0000], way: ccw), arc([-8.2724, -1.4586], center: [-12.4086, -2.1880], way: ccw), arc([8.2724, 1.4586], center: [0.0000, -0.0000], way: cw), arc([0.0000, 0.0000], center: [4.1362, 0.7293], way: cw), width: 2 * f) + circle(r: f) + circle(r: f, center: [-4.3759, -24.8172]) }
+  slope = cut(slope_plan, depth: f - n, draft: 45 deg)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

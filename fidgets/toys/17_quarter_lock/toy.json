@@ -1,0 +1,96 @@
+{
+ "id": 17,
+ "slug": "quarter_lock",
+ "name": "Quarter lock",
+ "family": "Click & snap",
+ "mechanism": "Sprung bayonet: push, twist, release",
+ "gesture": "Push in, twist a quarter, let it spring up into the notch",
+ "hands": 2,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "spring.part": "bottom",
+  "top.part": "bottom",
+  "key.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "key",
+   "the key sits on the square peg and the post holds it"
+  ],
+  [
+   "base",
+   "spring",
+   "the spring stands in its well"
+  ],
+  [
+   "spring",
+   "top",
+   "the spring pushes the top up"
+  ],
+  [
+   "top",
+   "key",
+   "the key rests in its pocket"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "spring.part",
+   "thick_mm": 1,
+   "strain_pct": 1.6,
+   "limit_pct": 2.5,
+   "how": "arm held level at both ends: 3 t d / L^2"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "spring": [
+   0,
+   0,
+   14
+  ],
+  "top": [
+   0,
+   0,
+   30
+  ],
+  "key": [
+   0,
+   0,
+   48
+  ]
+ },
+ "camera": {
+  "az": 25,
+  "el": 36,
+  "zoom": 1,
+  "hero": 1.0
+ },
+ "tagline": "Press, twist, and feel it drop home",
+ "how": "Press the top down, twist it a quarter turn and let go. A spring lifts it, and the key drops into the next pocket, so the two halves sit crossed. Do it again to line them up.",
+ "feel": "A springy press, a free turn, then a firm drop into place.",
+ "noise": "click",
+ "best_for": "marking the start and end of a task",
+ "why_optimal": "The key sits 3.2 mm deep, so a sideways knock can't undo it, for a press of 4 to 9 N. The usual shallow lock is 1.2 mm.",
+ "assembly": "Drop the spring over the base's step, wall up. Add the top, push the key over the square peg, and press until the post clicks.",
+ "loop_note": "",
+ "refine": {
+  "spring": [
+   [
+    "x",
+    3
+   ],
+   [
+    "y",
+    3
+   ]
+  ]
+ }
+}

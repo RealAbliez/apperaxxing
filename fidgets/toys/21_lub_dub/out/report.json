@@ -1,0 +1,100 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 13.0,
+ "walls": {
+  "base.part": "passes. It is 1.2 mm. It is thinnest near [-0.4, -0.7, 1.2] mm.",
+  "slider.part": "passes. It is 3.15 mm. It is thinnest near [7.1, 0.8, 5.3] mm.",
+  "wheel.part": "passes. It is 1.002 mm. It is thinnest near [-14.9, 8.4, 8.7] mm."
+ },
+ "overhangs": {
+  "base.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "1025 mm2 NEEDS SUPPORT",
+    "front": "101 mm2 NEEDS SUPPORT",
+    "back": "52 mm2 NEEDS SUPPORT",
+    "left": "244 mm2 NEEDS SUPPORT",
+    "right": "244 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "slider.part": {
+   "clean_sides": [
+    "bottom",
+    "back"
+   ],
+   "others": {
+    "top": "385 mm2 NEEDS SUPPORT",
+    "front": "149 mm2 NEEDS SUPPORT",
+    "left": "126 mm2 NEEDS SUPPORT",
+    "right": "126 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "wheel.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "top"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "slider": true,
+  "wheel": true
+ },
+ "size_mm": [
+  42.0,
+  54.4,
+  13.3
+ ],
+ "longest_mm": 58.7,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "slider / wheel": 0.217,
+  "base / wheel": 0.24,
+  "base / slider": 0.25
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 192,
+  "source": "8d86e4dbe29adb4f"
+ },
+ "optimum": {
+  "objective": "Strong beat, mm (maximise)",
+  "candidates": 31824,
+  "feasible": 1242,
+  "best": {
+   "metric": 4.4,
+   "pressure_angle_deg": 29.06,
+   "tightest_curve_mm": 4.98,
+   "rest_deg": 129.25
+  },
+  "baseline": {
+   "what": "narrow 90 degree beat",
+   "metric": 2.6,
+   "met_every_limit": true,
+   "strong": 2.6,
+   "weak": 1.4,
+   "wide": 90.0,
+   "start_r": 11.0
+  }
+ },
+ "bodies": 3,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "8d86e4dbe29adb4f"
+}

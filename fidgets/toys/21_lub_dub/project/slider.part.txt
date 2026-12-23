@@ -1,0 +1,18 @@
+partdown 2
+part "Slider" {
+  material "PETG"
+  color "#ff8a3c"
+  made by print(walls: 3, infill: 25)
+
+  // One wide pad, a flat bar with a slot round the axle, and a pin that follows the groove.
+  param start_r: length = 10.5 in 9..13 "Groove radius at rest"
+  sketch bar_plan on xy(2.9) { bar = rect(14.2, 43, corner: 2, center: [0, 8]) - slot(from: [0, -5], to: [0, 1], width: 7.9) }
+  bar = extrude(bar_plan, 3.4)
+  sketch pad_plan on xy(2.9) { pad = round(path([-12, 25.4], line([12, 25.4]), line([12, 28.4]), arc([-12, 28.4], through: [0, 33.4]), line([-12, 25.4])), 1.4) }
+  pad = extrude(pad_plan, 10.4)
+  soft = fillet(edges(pad.end, pad.sides), 1.4)
+  sketch pin_plan on xy(6) { pin = circle(r: 2, center: [0, start_r]) }
+  pin = extrude(pin_plan, 3.3)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,105 @@
+{
+ "notes": [
+  "NOTE base.part: the round may not be built the way that was meant",
+  "NOTE base.part: the round cuts through the far edge of a face",
+  "NOTE base.part: these notes begin at line 23"
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 12.0,
+ "walls": {
+  "base.part": "passes. It is 0.85 mm. It is thinnest near [-25.5, -11.2, 9.4] mm.",
+  "key.part": "passes. It is 0.837 mm. It is thinnest near [-7.2, -0.2, 11.7] mm.",
+  "slider.part": "passes. It is 0.928 mm. It is thinnest near [9.4, 0, 11.8] mm."
+ },
+ "overhangs": {
+  "base.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "716 mm2 NEEDS SUPPORT",
+    "front": "355 mm2 NEEDS SUPPORT",
+    "back": "355 mm2 NEEDS SUPPORT",
+    "left": "19 mm2 NEEDS SUPPORT",
+    "right": "18 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "key.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "24 mm2 NEEDS SUPPORT",
+    "back": "24 mm2 NEEDS SUPPORT",
+    "left": "59 mm2 NEEDS SUPPORT",
+    "right": "61 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "slider.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "top"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "key": true,
+  "slider": true
+ },
+ "size_mm": [
+  54.0,
+  35.0,
+  11.8
+ ],
+ "longest_mm": 54.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "base / key": 0.046,
+  "base / slider": 0.3
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 5.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 1005,
+  "source": "366f5660ee86ae87"
+ },
+ "optimum": {
+  "objective": "Strain in the leaves, percent (minimise)",
+  "candidates": 115830,
+  "feasible": 299,
+  "best": {
+   "metric": 0.476,
+   "push_n": 2.874,
+   "pull_into_stop_n": 0.609,
+   "travel_mm": 17.0,
+   "crest_radius_mm": 1.525
+  },
+  "baseline": {
+   "what": "short 36 mm leaves",
+   "metric": 0.889,
+   "met_every_limit": false,
+   "leaf": 1.2,
+   "span": 36.0,
+   "bite": 0.8,
+   "pitch": 4.0,
+   "tall": 5.0
+  }
+ },
+ "bodies": 3,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "366f5660ee86ae87"
+}

@@ -1,0 +1,65 @@
+{
+ "id": 20,
+ "slug": "ripple",
+ "name": "Ripple",
+ "family": "Pulse & mesh",
+ "mechanism": "Swashplate with a ring of pins",
+ "gesture": "Turn the base; a wave runs round your palm",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "rotor.part": "bottom",
+  "cover.part": "top",
+  "pin.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "rotor",
+   "pin",
+   "the pins rest on the track"
+  ],
+  [
+   "cover",
+   "pin",
+   "the pins slide in their holes"
+  ],
+  [
+   "rotor",
+   "cover",
+   "the wheel turns on the cover's post"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "cover": [
+   0,
+   0,
+   26
+  ],
+  "pin": [
+   0,
+   0,
+   12
+  ]
+ },
+ "camera": {
+  "az": 25,
+  "el": 34,
+  "zoom": 1,
+  "hero": 0.9
+ },
+ "tagline": "A wave that runs round and round your palm",
+ "how": "Cup the pins in your palm and turn the lower wheel with your fingers. A tilted track lifts each pin in turn, so a wave travels round.",
+ "feel": "A ripple of small round bumps going round in a circle.",
+ "noise": "soft",
+ "best_for": "under the table in long meetings",
+ "why_optimal": "Neighbouring pins never differ by more than 0.932 mm, so it feels like one wave; with six pins the steps are 1.8 mm.",
+ "assembly": "Drop the pins into the upturned cover, feet up, lower the wheel onto its post and press until it clicks.",
+ "loop_note": ""
+}

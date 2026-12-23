@@ -318,9 +318,9 @@
  "escapes": {},
  "animation": {
   "seconds": 5.0,
-  "fps": 8,
+  "fps": 24,
   "fingers": 1,
-  "glb_kb": 236,
+  "glb_kb": 273,
   "source": "00c16d4c2c226b58"
  },
  "optimum": {

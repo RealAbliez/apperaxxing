@@ -1,0 +1,30 @@
+partdown 2
+part "Tile, ridges" {
+  material "PETG"
+  color "#c8e04a"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let p = base.pitch
+  let b = p / 2 - 0.15
+  let t = base.tongue
+  let c = t + 0.35
+  let mid = base.floor_z + 0.3 + 3.6
+  let top_z = mid + 3.6
+  sketch plan on xy(mid - 3.6) { tile = rect(2 * b, 2 * b, corner: 2.6) }
+  tile = extrude(plan, 7.2)
+  soft = chamfer(edges(tile.end, tile.sides) + edges(tile.start, tile.sides), 0.7)
+  // Grooves on the left and front sides, tongues on the right and back: every tile locks to its neighbours and to the frame.
+  sketch groove_x_plan on xz { g = polygon([[0 - b - 0.1, mid - c - 0.1], [0 - b + c, mid], [0 - b - 0.1, mid + c + 0.1]]) }
+  groove_x = cut(groove_x_plan)
+  sketch groove_y_plan on yz { g = polygon([[0 - b - 0.1, mid - c - 0.1], [0 - b + c, mid], [0 - b - 0.1, mid + c + 0.1]]) }
+  groove_y = cut(groove_y_plan)
+  sketch tongue_x_plan on xz { g = polygon([[b - 0.5, mid - t - 0.5], [b + t, mid], [b - 0.5, mid + t + 0.5]]) }
+  tongue_x = extrude(tongue_x_plan, 2 * b - 5.4, both: true)
+  sketch tongue_y_plan on yz { g = polygon([[b - 0.5, mid - t - 0.5], [b + t, mid], [b - 0.5, mid + t + 0.5]]) }
+  tongue_y = extrude(tongue_y_plan, 2 * b - 5.4, both: true)
+  sketch mark_plan on xy(top_z) { m = repeat(rect(9.6, 1.3), at: [[0, -4.4], [0, -2.2], [0, 0], [0, 2.2], [0, 4.4]]) }
+  mark = cut(mark_plan, depth: 0.8)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

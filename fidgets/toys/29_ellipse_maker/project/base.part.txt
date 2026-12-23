@@ -1,0 +1,28 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#f1ecfa"
+  made by print(walls: 3, infill: 25)
+
+  param reach: length = 18.5 in 9..20 "Pin to pin on the arm"
+  param slider_l: length = 16 in 9..20 "Slider length"
+  param slot_w: length = 5 in 5..9 "Width of the slots at the top"
+  param half: length = 28 in 22..32 "Half the base"
+  let floor_z = 2.4
+  let deep = 3.6
+  let air = 0.3
+  let w = slot_w / 2 + air
+  sketch plan on xy { body = rect(2 * half, 2 * half, corner: 0.72 * half) }
+  base = extrude(plan, floor_z + deep + air + 0.6)
+  soft = fillet(edges(base.start, base.sides), 1.4)
+  top_soft = fillet(edges(base.end, base.sides), 1)
+  // Two crossed slots, wider below, so the sliders can't lift out. The arm keeps them from reaching the open ends.
+  sketch slot_plan on yz {
+    s = polygon([[0 - w - deep * 0.6, floor_z], [w + deep * 0.6, floor_z], [w + deep * 0.6, floor_z + 1.1], [w, floor_z + 1.1 + deep * 0.6], [w, 20], [0 - w, 20], [0 - w, floor_z + 1.1 + deep * 0.6], [0 - w - deep * 0.6, floor_z + 1.1]]) }
+  slot_x = cut(slot_plan)
+  sketch slot_b_plan on xz {
+    s = polygon([[0 - w - deep * 0.6, floor_z], [w + deep * 0.6, floor_z], [w + deep * 0.6, floor_z + 1.1], [w, floor_z + 1.1 + deep * 0.6], [w, 20], [0 - w, 20], [0 - w, floor_z + 1.1 + deep * 0.6], [0 - w - deep * 0.6, floor_z + 1.1]]) }
+  slot_y = cut(slot_b_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

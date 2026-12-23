@@ -1,0 +1,12 @@
+partdown 2
+part "Pinion" {
+  material "PETG"
+  color "#c8e04a"
+  made by print(walls: 4, infill: 60)
+
+  use base = part("base.part")
+  sketch plan on xy(2.35) { g = gear(base.z, module: base.m, pressure_angle: 20 deg, backlash: 0.3) - circle(r: 2.9) }
+  pinion = extrude(plan, 6.1)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

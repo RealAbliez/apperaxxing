@@ -1,0 +1,61 @@
+{
+ "objective": "Depth the key sits in its pocket, mm (maximise)",
+ "model": "Three curved arms held level at both ends: force 12 E I d / L^3 and strain 3 t d / L^2 each, pressed just past the pocket.",
+ "variables": [
+  {
+   "name": "Lock depth",
+   "param": "base.part:drop",
+   "range": [
+    1,
+    3.6
+   ],
+   "chosen": 3.2,
+   "unit": "mm"
+  },
+  {
+   "name": "Arm thickness",
+   "param": "base.part:arm_t",
+   "range": [
+    0.8,
+    1.6
+   ],
+   "chosen": 0.9,
+   "unit": "mm"
+  },
+  {
+   "name": "Arm wrap",
+   "param": "base.part:wrap",
+   "range": [
+    60,
+    115
+   ],
+   "chosen": 100.0,
+   "unit": "deg"
+  }
+ ],
+ "constraints": [
+  "press of 4 to 9 N",
+  "spring strain at most 2 %",
+  "arms don't touch each other",
+  "at most 21 mm thick, which allows a 3.2 mm lock"
+ ],
+ "candidates": 6804,
+ "feasible": 795,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 3.2,
+  "press_n": 4.228,
+  "strain_pct": 1.954,
+  "arm_length_mm": 22.459
+ },
+ "baseline": {
+  "what": "shallow lock",
+  "metric": 1.2,
+  "met_every_limit": false,
+  "drop": 1.2,
+  "arm_t": 0.8,
+  "wrap": 80.0
+ },
+ "limits": "Curved arms also twist, so a real one will be somewhat softer than this."
+}

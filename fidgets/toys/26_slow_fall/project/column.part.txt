@@ -1,0 +1,14 @@
+partdown 2
+part "Column" {
+  material "PETG"
+  color "#7a5cd6"
+  made by print(walls: 3, infill: 25)
+
+  param lead: length = 34 in 20..70 "Travel for each whole turn"
+  param core_r: length = 10 in 6..12 "Column radius"
+  param tall: length = 50 in 36..56 "Column height"
+  // Twisted five-lobed column on a wide foot, shaped from those three numbers.
+  column = import("column.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

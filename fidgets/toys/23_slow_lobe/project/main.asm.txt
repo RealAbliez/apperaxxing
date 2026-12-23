@@ -1,0 +1,11 @@
+partdown 2
+assembly "Slow lobe" {
+  use base = part("base.part")
+  use disc = part("disc.part")
+  use cover = part("cover.part")
+  use hub = part("hub.part")
+  frame disc_at_0 = place(origin: [1.3, 0, 0], z: [0, 0, 1], x: [cos(0 deg), sin(0 deg), 0])
+  joint disc_0 = fixed(disc_at_0, disc.home, same_way: true)
+  joint cover_seat = fixed(base.home, cover.home, same_way: true)
+  joint hub_seat = fixed(base.home, hub.home, same_way: true)
+}

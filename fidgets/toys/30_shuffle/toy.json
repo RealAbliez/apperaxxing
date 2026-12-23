@@ -1,0 +1,281 @@
+{
+ "id": 30,
+ "slug": "shuffle",
+ "name": "Shuffle",
+ "family": "Slide & trace",
+ "mechanism": "Captive sliding tiles",
+ "gesture": "Push tiles round the empty square, no picture to solve",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "gate.part": "bottom",
+  "tile_1.part": "bottom",
+  "tile_2.part": "bottom",
+  "tile_3.part": "bottom",
+  "tile_4.part": "bottom",
+  "tile_5.part": "bottom",
+  "tile_6.part": "bottom",
+  "tile_7.part": "bottom",
+  "tile_8.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "gate",
+   "two pegs hold the gate"
+  ],
+  [
+   "base",
+   "tile_1",
+   "tongue in groove, resting on the floor"
+  ],
+  [
+   "base",
+   "tile_2",
+   "tongue in groove, resting on the floor"
+  ],
+  [
+   "base",
+   "tile_3",
+   "tongue in groove, resting on the floor"
+  ],
+  [
+   "base",
+   "tile_4",
+   "tongue in groove, resting on the floor"
+  ],
+  [
+   "base",
+   "tile_5",
+   "tongue in groove, resting on the floor"
+  ],
+  [
+   "base",
+   "tile_6",
+   "tongue in groove, resting on the floor"
+  ],
+  [
+   "base",
+   "tile_7",
+   "tongue in groove, resting on the floor"
+  ],
+  [
+   "base",
+   "tile_8",
+   "tongue in groove, resting on the floor"
+  ],
+  [
+   "gate",
+   "tile_1",
+   "tongue in groove"
+  ],
+  [
+   "gate",
+   "tile_2",
+   "tongue in groove"
+  ],
+  [
+   "gate",
+   "tile_3",
+   "tongue in groove"
+  ],
+  [
+   "gate",
+   "tile_4",
+   "tongue in groove"
+  ],
+  [
+   "gate",
+   "tile_5",
+   "tongue in groove"
+  ],
+  [
+   "gate",
+   "tile_6",
+   "tongue in groove"
+  ],
+  [
+   "gate",
+   "tile_7",
+   "tongue in groove"
+  ],
+  [
+   "gate",
+   "tile_8",
+   "tongue in groove"
+  ],
+  [
+   "tile_1",
+   "tile_2",
+   "tongue in groove"
+  ],
+  [
+   "tile_1",
+   "tile_3",
+   "tongue in groove"
+  ],
+  [
+   "tile_1",
+   "tile_4",
+   "tongue in groove"
+  ],
+  [
+   "tile_1",
+   "tile_5",
+   "tongue in groove"
+  ],
+  [
+   "tile_1",
+   "tile_6",
+   "tongue in groove"
+  ],
+  [
+   "tile_1",
+   "tile_7",
+   "tongue in groove"
+  ],
+  [
+   "tile_1",
+   "tile_8",
+   "tongue in groove"
+  ],
+  [
+   "tile_2",
+   "tile_3",
+   "tongue in groove"
+  ],
+  [
+   "tile_2",
+   "tile_4",
+   "tongue in groove"
+  ],
+  [
+   "tile_2",
+   "tile_5",
+   "tongue in groove"
+  ],
+  [
+   "tile_2",
+   "tile_6",
+   "tongue in groove"
+  ],
+  [
+   "tile_2",
+   "tile_7",
+   "tongue in groove"
+  ],
+  [
+   "tile_2",
+   "tile_8",
+   "tongue in groove"
+  ],
+  [
+   "tile_3",
+   "tile_4",
+   "tongue in groove"
+  ],
+  [
+   "tile_3",
+   "tile_5",
+   "tongue in groove"
+  ],
+  [
+   "tile_3",
+   "tile_6",
+   "tongue in groove"
+  ],
+  [
+   "tile_3",
+   "tile_7",
+   "tongue in groove"
+  ],
+  [
+   "tile_3",
+   "tile_8",
+   "tongue in groove"
+  ],
+  [
+   "tile_4",
+   "tile_5",
+   "tongue in groove"
+  ],
+  [
+   "tile_4",
+   "tile_6",
+   "tongue in groove"
+  ],
+  [
+   "tile_4",
+   "tile_7",
+   "tongue in groove"
+  ],
+  [
+   "tile_4",
+   "tile_8",
+   "tongue in groove"
+  ],
+  [
+   "tile_5",
+   "tile_6",
+   "tongue in groove"
+  ],
+  [
+   "tile_5",
+   "tile_7",
+   "tongue in groove"
+  ],
+  [
+   "tile_5",
+   "tile_8",
+   "tongue in groove"
+  ],
+  [
+   "tile_6",
+   "tile_7",
+   "tongue in groove"
+  ],
+  [
+   "tile_6",
+   "tile_8",
+   "tongue in groove"
+  ],
+  [
+   "tile_7",
+   "tile_8",
+   "tongue in groove"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "gate": [
+   0,
+   10,
+   14
+  ]
+ },
+ "camera": {
+  "az": 15,
+  "el": 56,
+  "zoom": 1,
+  "hero": 0.55
+ },
+ "tagline": "Eight tiles to push about, and nothing to solve",
+ "how": "Push any tile into the empty square. Each tile has its own texture, so there's a new one under your thumb after every move, and they can't fall out.",
+ "feel": "Smooth slides that end in a soft stop, over eight different textures.",
+ "noise": "soft",
+ "best_for": "restless hands during a film",
+ "why_optimal": "Tongues still hold by 0.8 mm even on a loose print, and the tiles are long enough not to jam; the usual 0.9 mm tongues hold by 0.15 mm.",
+ "assembly": "Slide the eight tiles in from the open back, tongues to the right and back, then press the gate down over its two pegs.",
+ "loop_note": "",
+ "walls_ok": {
+  "base.part": "only at the tips of the small pegs",
+  "gate.part": "only beside the small pegs"
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "id": 34,
+ "slug": "iris",
+ "name": "Iris",
+ "family": "Slide & trace",
+ "mechanism": "Iris diaphragm",
+ "gesture": "Twist the rim; eight leaves close like an eye",
+ "hands": 2,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "leaf.part": "bottom",
+  "peg.part": "bottom",
+  "rim.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "leaf",
+   "leaves slide on the deck"
+  ],
+  [
+   "base",
+   "peg",
+   "each peg runs in its guide"
+  ],
+  [
+   "leaf",
+   "leaf",
+   "each leaf slides along the next"
+  ],
+  [
+   "leaf",
+   "peg",
+   "the peg sits in the leaf"
+  ],
+  [
+   "rim",
+   "peg",
+   "the peg runs in the rim's slot"
+  ],
+  [
+   "rim",
+   "leaf",
+   "the rim keeps the leaves down"
+  ],
+  [
+   "base",
+   "rim",
+   "the rim clicks over the base's lip and turns on it"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "rim.part",
+   "thick_mm": 2.4,
+   "strain_pct": 1.6,
+   "limit_pct": 2.5,
+   "how": "skirt piece springs out 0.45 mm once, over a slit 5 mm deep and the curve beside it"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "leaf": [
+   0,
+   0,
+   14
+  ],
+  "peg": [
+   0,
+   0,
+   26
+  ],
+  "rim": [
+   0,
+   0,
+   42
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 58,
+  "zoom": 1,
+  "hero": 1.3
+ },
+ "tagline": "Twist the rim and it opens like an eye",
+ "how": "Hold the base and twist the rim. All the leaves slide along each other and open onto a small bowl, then close again without a gap.",
+ "feel": "A smooth twist with everything moving at once.",
+ "noise": "soft",
+ "best_for": "opening and closing while you decide",
+ "why_optimal": "It opens 24.7 mm wide with a short twist and shuts completely, with every leaf in one flat layer; the usual eight small leaves give 17.6 mm.",
+ "assembly": "Lay the leaves in a ring on the base, drop a peg through each into its guide, then press the rim down until it clicks all round."
+}

@@ -1,0 +1,10 @@
+partdown 2
+assembly "Quarter lock" {
+  use base = part("base.part")
+  use spring = part("spring.part")
+  use top = part("top.part")
+  use key = part("key.part")
+  joint spring_seat = fixed(base.home, spring.home, same_way: true)
+  joint top_seat = fixed(base.home, top.home, same_way: true)
+  joint key_seat = fixed(base.home, key.home, same_way: true)
+}

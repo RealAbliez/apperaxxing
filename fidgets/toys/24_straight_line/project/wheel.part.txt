@@ -1,0 +1,25 @@
+partdown 2
+part "Wheel" {
+  material "PETG"
+  color "#f2efdf"
+  made by print(walls: 3, infill: 25)
+
+  use body = part("body.part")
+  let out = body.out
+  let hold = out - 2.4
+  sketch rim_plan on xy { rim = round(circle(r: out + 1.4) - spin(circle(r: 4, center: [out + 4.2, 0]), count: 20), 0.8) }
+  wheel = extrude(rim_plan, 5)
+  sketch pillar_plan on xy(4) { pillar = circle(r: 5.6, center: [body.r, 0]) }
+  pillar = extrude(pillar_plan, 7.6)
+  // Six springy tabs snap into a groove inside the body, so the wheel turns but can't drop out.
+  sketch tabs_plan on xz { half = polygon([[hold - 1.9, 4.5], [hold - 0.25, 4.5], [hold - 0.25, 7.9], [hold + 0.25, 8.4], [hold + 0.25, 8.8], [hold - 0.6, 9.9], [hold - 1.9, 9.9]]) }
+  tabs = revolve(tabs_plan, axis: y)
+  sketch gaps_plan on xy(11) { gaps = spin(rect(4, 9, center: [hold, 0]), count: 6) }
+  gaps = cut(gaps_plan, depth: 6)
+  sketch staff_plan on xz(0) { half = polygon([[11, 8 + 0], [14, 8 + 0], [14, 14 + 0], [14.45, 14 + 0.45], [14.45, 14 + 0.95], [13.1, 14 + 2.35], [11, 14 + 2.35]]) }
+  staff = revolve(staff_plan, axis: y, at: 11)
+  sketch staff_slot_plan on xy(14 + 2.95) { a = rect(1.2, 7.5, center: [11, 0]) }
+  staff_slot = cut(staff_slot_plan, depth: 9.95)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

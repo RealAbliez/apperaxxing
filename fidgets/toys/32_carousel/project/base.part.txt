@@ -1,0 +1,43 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#7a5cd6"
+  made by print(walls: 3, infill: 25)
+
+  param foot: length = 5 in 3.6..5.4 "Radius of a bead's foot"
+  param turn_r: length = 14.5 in 11..17 "Radius of the turns"
+  param run: length = 16 in 12..30 "Length of the straights"
+  let neck = foot - 1.9
+  let hx = run / 2 + turn_r + foot + 0.35 + 2.8
+  let hy = turn_r + foot + 0.35 + 2.8
+  let q = (turn_r + foot + 0.35 + 3.4) * cos(45 deg)
+  sketch plan on xy { body = rect(2 * hx, 2 * hy, corner: 6) }
+  base = extrude(plan, 2.4)
+  soft = chamfer(edges(base.start, base.sides), 0.8)
+  sketch peg_0_plan on xz(0) { half = polygon([[5, 1.5 + 0], [7.1, 1.5 + 0], [7.1, 6.6 + 0], [7.5, 6.6 + 0.4], [7.5, 6.6 + 0.9], [6.2, 6.6 + 2.3], [5, 6.6 + 2.3]]) }
+  peg_0 = revolve(peg_0_plan, axis: y, at: 5)
+  sketch peg_0_slot_plan on xy(6.6 + 2.9) { a = rect(0.8, 5.6, center: [5, 0]) }
+  peg_0_slot = cut(peg_0_slot_plan, depth: 7.5)
+  sketch peg_1_plan on xz(0) { half = polygon([[-5, 1.5 + 0], [-2.9, 1.5 + 0], [-2.9, 6.6 + 0], [-2.5, 6.6 + 0.4], [-2.5, 6.6 + 0.9], [-3.8, 6.6 + 2.3], [-5, 6.6 + 2.3]]) }
+  peg_1 = revolve(peg_1_plan, axis: y, at: -5)
+  sketch peg_1_slot_plan on xy(6.6 + 2.9) { a = rect(0.8, 5.6, center: [-5, 0]) }
+  peg_1_slot = cut(peg_1_slot_plan, depth: 7.5)
+  sketch peg_2_plan on xz(-16.4402) { half = polygon([[24.4402, 1.5 + 0], [26.5402, 1.5 + 0], [26.5402, 6.6 + 0], [26.9402, 6.6 + 0.4], [26.9402, 6.6 + 0.9], [25.6402, 6.6 + 2.3], [24.4402, 6.6 + 2.3]]) }
+  peg_2 = revolve(peg_2_plan, axis: y, at: 24.4402)
+  sketch peg_2_slot_plan on xy(6.6 + 2.9) { a = rect(0.8, 5.6, center: [24.4402, 16.4402]) }
+  peg_2_slot = cut(peg_2_slot_plan, depth: 7.5)
+  sketch peg_3_plan on xz(16.4402) { half = polygon([[24.4402, 1.5 + 0], [26.5402, 1.5 + 0], [26.5402, 6.6 + 0], [26.9402, 6.6 + 0.4], [26.9402, 6.6 + 0.9], [25.6402, 6.6 + 2.3], [24.4402, 6.6 + 2.3]]) }
+  peg_3 = revolve(peg_3_plan, axis: y, at: 24.4402)
+  sketch peg_3_slot_plan on xy(6.6 + 2.9) { a = rect(0.8, 5.6, center: [24.4402, -16.4402]) }
+  peg_3_slot = cut(peg_3_slot_plan, depth: 7.5)
+  sketch peg_4_plan on xz(-16.4402) { half = polygon([[-24.4402, 1.5 + 0], [-22.3402, 1.5 + 0], [-22.3402, 6.6 + 0], [-21.9402, 6.6 + 0.4], [-21.9402, 6.6 + 0.9], [-23.2402, 6.6 + 2.3], [-24.4402, 6.6 + 2.3]]) }
+  peg_4 = revolve(peg_4_plan, axis: y, at: -24.4402)
+  sketch peg_4_slot_plan on xy(6.6 + 2.9) { a = rect(0.8, 5.6, center: [-24.4402, 16.4402]) }
+  peg_4_slot = cut(peg_4_slot_plan, depth: 7.5)
+  sketch peg_5_plan on xz(16.4402) { half = polygon([[-24.4402, 1.5 + 0], [-22.3402, 1.5 + 0], [-22.3402, 6.6 + 0], [-21.9402, 6.6 + 0.4], [-21.9402, 6.6 + 0.9], [-23.2402, 6.6 + 2.3], [-24.4402, 6.6 + 2.3]]) }
+  peg_5 = revolve(peg_5_plan, axis: y, at: -24.4402)
+  sketch peg_5_slot_plan on xy(6.6 + 2.9) { a = rect(0.8, 5.6, center: [-24.4402, -16.4402]) }
+  peg_5_slot = cut(peg_5_slot_plan, depth: 7.5)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

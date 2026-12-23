@@ -1,0 +1,101 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 10.0,
+ "walls": {
+  "anchor.part": "passes. It is 2.499 mm. It is thinnest near [-3.3, 17.3, 7.8] mm.",
+  "base.part": "passes. It is 1.334 mm. It is thinnest near [-0.8, 18.8, 3] mm.",
+  "wheel.part": "passes. It is 1.951 mm. It is thinnest near [0.2, -5.3, 12.7] mm."
+ },
+ "overhangs": {
+  "anchor.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "back"
+   ],
+   "others": {
+    "front": "50 mm2 NEEDS SUPPORT",
+    "left": "123 mm2 NEEDS SUPPORT",
+    "right": "123 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "base.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "1239 mm2 NEEDS SUPPORT",
+    "front": "36 mm2 NEEDS SUPPORT",
+    "back": "37 mm2 NEEDS SUPPORT",
+    "left": "202 mm2 NEEDS SUPPORT",
+    "right": "199 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "wheel.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "391 mm2 NEEDS SUPPORT",
+    "front": "70 mm2 NEEDS SUPPORT",
+    "back": "70 mm2 NEEDS SUPPORT",
+    "left": "70 mm2 NEEDS SUPPORT",
+    "right": "70 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "wheel": true,
+  "anchor": true
+ },
+ "size_mm": [
+  39.0,
+  62.0,
+  13.8
+ ],
+ "longest_mm": 62.6,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "wheel / anchor": 0.0,
+  "base / wheel": 0.2,
+  "base / anchor": 0.2
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 24,
+  "fingers": 2,
+  "glb_kb": 209,
+  "source": "97a5619d7c84813b"
+ },
+ "optimum": {
+  "objective": "Swing of the tick bar each way, degrees (maximise)",
+  "candidates": 1620,
+  "feasible": 305,
+  "best": {
+   "metric": 5.25,
+   "left_deg": 5.25,
+   "right_deg": -5.25,
+   "largest_step_deg": 4.5
+  },
+  "baseline": {
+   "what": "small 1 mm teeth",
+   "metric": 0.0,
+   "met_every_limit": false,
+   "teeth": 12.0,
+   "depth": 1.0,
+   "pivot": 22.5,
+   "reach": 15.2
+  }
+ },
+ "bodies": 3,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "97a5619d7c84813b"
+}

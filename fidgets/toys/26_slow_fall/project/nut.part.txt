@@ -1,0 +1,11 @@
+partdown 2
+part "Nut" {
+  material "PETG"
+  color "#c8e04a"
+  made by print(walls: 4, infill: 100)
+
+  // Heavy ring. Its bore is the column's star with 0.4 mm of air all round.
+  nut = import("nut.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

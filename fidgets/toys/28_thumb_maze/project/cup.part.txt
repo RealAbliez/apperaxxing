@@ -1,0 +1,19 @@
+partdown 2
+part "Cup" {
+  material "PETG"
+  color "#7a5cd6"
+  made by print(walls: 3, infill: 25)
+
+  param pitch: length = 8.4 in 6.5..11 "Groove to groove"
+  param foot_r: length = 3 in 2.2..4 "Radius of the button's foot"
+  param neck_r: length = 1.8 in 1.4..2.6 "Radius of its neck"
+  let out = 3 * pitch + foot_r + 2.6
+  let top = 7.6
+  // Shallow cup. Its rim snaps over the maze plate in eight springy pieces.
+  sketch side_plan on xz { half = polygon([[0, 0], [out + 1.2, 0], [out + 2.2, 1], [out + 2.2, top - 0.6], [out + 1.6, top], [out - 0.1, top], [out - 0.45, top - 0.35], [out + 0.25, top - 1.05], [out + 0.25, 2.4], [0, 2.4]]) }
+  cup = revolve(side_plan, axis: y)
+  sketch slits_plan on xy(top) { s = spin(rect(5, 1.4, center: [out + 1, 0]), count: 8) }
+  slits = cut(slits_plan, depth: top - 2.4)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

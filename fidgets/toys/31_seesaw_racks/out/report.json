@@ -1,0 +1,145 @@
+{
+ "notes": [
+  "NOTE pinion.part: line 8: A gear of under 17 teeth needs undercut roots, which aren't drawn, so its mate's tips may hit them. Use more teeth, a `shift:`, or a larger `pressure_angle:`."
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 16.0,
+ "walls": {
+  "base.part": "FAILS. It is 0.736 mm. It is thinnest near [-16.6, -0.2, 12.6] mm.",
+  "left_bar.part": "FAILS. It is 0.727 mm. It is thinnest near [-8.6, 5.6, 5.4] mm.",
+  "lid.part": "FAILS. It is 0.15 mm. It is thinnest near [24.2, -11.6, 8.9] mm.",
+  "pinion.part": "passes. It is 1.283 mm. It is thinnest near [-4.5, -2.6, 5.4] mm.",
+  "right_bar.part": "FAILS. It is 0.727 mm. It is thinnest near [-8.6, -5.6, 5.4] mm."
+ },
+ "overhangs": {
+  "base.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "335 mm2 NEEDS SUPPORT",
+    "front": "190 mm2 NEEDS SUPPORT",
+    "back": "189 mm2 NEEDS SUPPORT",
+    "left": "208 mm2 NEEDS SUPPORT",
+    "right": "155 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "left_bar.part": {
+   "clean_sides": [
+    "right"
+   ],
+   "others": {
+    "bottom": "196 mm2 NEEDS SUPPORT",
+    "top": "196 mm2 NEEDS SUPPORT",
+    "front": "252 mm2 NEEDS SUPPORT",
+    "back": "252 mm2 NEEDS SUPPORT",
+    "left": "77 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "lid.part": {
+   "clean_sides": [
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {
+    "bottom": "1251 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  },
+  "pinion.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "54 mm2 NEEDS SUPPORT",
+    "back": "54 mm2 NEEDS SUPPORT",
+    "left": "52 mm2 NEEDS SUPPORT",
+    "right": "52 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "right_bar.part": {
+   "clean_sides": [
+    "right"
+   ],
+   "others": {
+    "bottom": "193 mm2 NEEDS SUPPORT",
+    "top": "194 mm2 NEEDS SUPPORT",
+    "front": "252 mm2 NEEDS SUPPORT",
+    "back": "252 mm2 NEEDS SUPPORT",
+    "left": "77 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "pinion": true,
+  "left_bar": true,
+  "right_bar": true,
+  "lid": true
+ },
+ "size_mm": [
+  70.2,
+  28.4,
+  12.6
+ ],
+ "longest_mm": 79.4,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "base / left_bar": 0.001,
+  "base / right_bar": 0.001,
+  "base / pinion": 0.05,
+  "pinion / left_bar": 0.22,
+  "pinion / right_bar": 0.22,
+  "left_bar / lid": 0.3,
+  "right_bar / lid": 0.3,
+  "pinion / lid": 0.4
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 202,
+  "source": "efc8cbbf0e063281"
+ },
+ "optimum": {
+  "objective": "Travel of each pad, mm (maximise)",
+  "candidates": 4270,
+  "feasible": 490,
+  "best": {
+   "metric": 18.4,
+   "longest_mm": 79.44,
+   "wide_mm": 28.44,
+   "tooth_stress_60N_mpa": 29.806,
+   "room_for_post_mm": 14.82
+  },
+  "baseline": {
+   "what": "coarse 1.8 mm teeth",
+   "metric": 16.0,
+   "met_every_limit": false,
+   "m": 1.8,
+   "z": 12.0,
+   "stroke": 16.0
+  }
+ },
+ "bodies": 5,
+ "fails": [
+  "walls: base.part: FAILS. It is 0.736 mm. It is thinnest near [-16.6, -0.2, 12.6] mm. (list it under flexures if it's meant to bend)",
+  "walls: left_bar.part: FAILS. It is 0.727 mm. It is thinnest near [-8.6, 5.6, 5.4] mm. (list it under flexures if it's meant to bend)",
+  "print: left_bar.part needs supports on its bottom: 196 mm2 NEEDS SUPPORT. Clean sides: ['right']",
+  "walls: lid.part: FAILS. It is 0.15 mm. It is thinnest near [24.2, -11.6, 8.9] mm. (list it under flexures if it's meant to bend)",
+  "walls: right_bar.part: FAILS. It is 0.727 mm. It is thinnest near [-8.6, -5.6, 5.4] mm. (list it under flexures if it's meant to bend)",
+  "print: right_bar.part needs supports on its bottom: 193 mm2 NEEDS SUPPORT. Clean sides: ['right']"
+ ],
+ "warnings": [],
+ "pass": false,
+ "source": "efc8cbbf0e063281"
+}

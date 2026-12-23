@@ -1,0 +1,73 @@
+{
+ "objective": "Strong beat, mm (maximise)",
+ "model": "Lift from smooth 64 u^3 (1 - u)^3 pulses; pressure angle and tightest curve of the groove's centre line, checked every 2 degrees.",
+ "variables": [
+  {
+   "name": "Strong beat",
+   "param": "wheel.part:strong",
+   "range": [
+    2,
+    5
+   ],
+   "chosen": 4.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Soft beat",
+   "param": "wheel.part:weak",
+   "range": [
+    1,
+    3.4
+   ],
+   "chosen": 2.2,
+   "unit": "mm"
+  },
+  {
+   "name": "Turn for the strong beat",
+   "param": "wheel.part:wide",
+   "range": [
+    70,
+    150
+   ],
+   "chosen": 125.0,
+   "unit": "deg"
+  },
+  {
+   "name": "Groove radius at rest",
+   "param": "slider.part:start_r",
+   "range": [
+    9,
+    13
+   ],
+   "chosen": 10.5,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "pressure angle at most 30 degrees",
+  "groove curves no tighter than 2.9 mm, so a 2 mm pin can follow",
+  "soft beat half to 0.62 of the strong one",
+  "at least a third of a turn of rest",
+  "groove stays inside the wheel"
+ ],
+ "candidates": 31824,
+ "feasible": 1242,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 4.4,
+  "pressure_angle_deg": 29.06,
+  "tightest_curve_mm": 4.98,
+  "rest_deg": 129.25
+ },
+ "baseline": {
+  "what": "narrow 90 degree beat",
+  "metric": 2.6,
+  "met_every_limit": true,
+  "strong": 2.6,
+  "weak": 1.4,
+  "wide": 90.0,
+  "start_r": 11.0
+ },
+ "limits": "The beat's speed is set by your thumb. 0.2 mm of play in the groove softens the turn from push to pull."
+}

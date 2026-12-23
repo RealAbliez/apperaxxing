@@ -1,0 +1,136 @@
+{
+ "id": 18,
+ "slug": "four_keys",
+ "name": "Four keys",
+ "family": "Click & snap",
+ "mechanism": "Four leaf keys with graded stiffness",
+ "gesture": "Drum four fingers, each key firmer than the last",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "key_1.part": "right",
+  "key_2.part": "right",
+  "key_3.part": "right",
+  "key_4.part": "right"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "key_1",
+   "the post holds the key's root, and the bump stops the key"
+  ],
+  [
+   "base",
+   "key_2",
+   "the post holds the key's root, and the bump stops the key"
+  ],
+  [
+   "base",
+   "key_3",
+   "the post holds the key's root, and the bump stops the key"
+  ],
+  [
+   "base",
+   "key_4",
+   "the post holds the key's root, and the bump stops the key"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "key_1.part",
+   "thick_mm": 1,
+   "strain_pct": 1.2,
+   "limit_pct": 2.5,
+   "how": "tip-loaded leaf: 3 t d / (2 L^2)"
+  },
+  {
+   "part": "key_2.part",
+   "thick_mm": 1,
+   "strain_pct": 1.2,
+   "limit_pct": 2.5,
+   "how": "tip-loaded leaf: 3 t d / (2 L^2)"
+  },
+  {
+   "part": "key_3.part",
+   "thick_mm": 1,
+   "strain_pct": 1.2,
+   "limit_pct": 2.5,
+   "how": "tip-loaded leaf: 3 t d / (2 L^2)"
+  },
+  {
+   "part": "key_4.part",
+   "thick_mm": 1,
+   "strain_pct": 1.2,
+   "limit_pct": 2.5,
+   "how": "tip-loaded leaf: 3 t d / (2 L^2)"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "key_1": [
+   0,
+   0,
+   14
+  ],
+  "key_2": [
+   0,
+   0,
+   14
+  ],
+  "key_3": [
+   0,
+   0,
+   14
+  ],
+  "key_4": [
+   0,
+   0,
+   14
+  ]
+ },
+ "camera": {
+  "az": -150,
+  "el": 42,
+  "zoom": 1,
+  "hero": 0.45
+ },
+ "tagline": "Four keys, each firmer than the last",
+ "how": "Lay four fingers on the keys and drum. Each key bends on its own leaf, a little stiffer than the one before, and lands on a soft bump.",
+ "feel": "Springy, with a clear climb in effort from finger to finger.",
+ "noise": "soft",
+ "best_for": "drumming fingers in a meeting",
+ "why_optimal": "Each key takes 1.69 times the push of its neighbour. People can usually feel a step of about 1.2; four equal leaves give 1.",
+ "assembly": "Press each key's root over its post until it clicks: thinnest leaf on the left, thickest on the right.",
+ "refine": {
+  "key_1": [
+   [
+    "y",
+    2
+   ]
+  ],
+  "key_2": [
+   [
+    "y",
+    2
+   ]
+  ],
+  "key_3": [
+   [
+    "y",
+    2
+   ]
+  ],
+  "key_4": [
+   [
+    "y",
+    2
+   ]
+  ]
+ }
+}

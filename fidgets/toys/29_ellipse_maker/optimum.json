@@ -1,0 +1,76 @@
+{
+ "objective": "Tilt of a slider in its slot, degrees (minimise)",
+ "model": "Slider length against 0.3 mm of play each side; the room between the two sliders as they pass the middle; and how much slot still guides a slider while it crosses the other one.",
+ "variables": [
+  {
+   "name": "Pin to pin",
+   "param": "base.part:reach",
+   "range": [
+    9,
+    24
+   ],
+   "chosen": 18.5,
+   "unit": "mm"
+  },
+  {
+   "name": "Slider length",
+   "param": "base.part:slider_l",
+   "range": [
+    9,
+    22
+   ],
+   "chosen": 16.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Slot width",
+   "param": "base.part:slot_w",
+   "range": [
+    5,
+    9
+   ],
+   "chosen": 5.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Half the base",
+   "param": "base.part:half",
+   "range": [
+    22,
+    32
+   ],
+   "chosen": 28.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "at least 1.4 mm of slot guides each end while crossing",
+  "sliders never closer than 0.4 mm",
+  "sliders stay inside the base",
+  "base at most 56 mm across",
+  "arm's end stays within 52 mm of the middle"
+ ],
+ "candidates": 101277,
+ "feasible": 154,
+ "unit": "deg",
+ "better": "lower",
+ "best": {
+  "metric": 2.148,
+  "guide_each_side_of_crossing_mm": 3.04,
+  "sliders_nearest_mm": 0.421,
+  "end_margin_mm": 1.5
+ },
+ "baseline": {
+  "what": "short 10 mm sliders",
+  "metric": 3.434,
+  "met_every_limit": false,
+  "reach": 14.0,
+  "slider_l": 10.0,
+  "slot_w": 6.6,
+  "half": 27.0
+ },
+ "limits": "Leaves out dust. A first few turns by hand will smooth the slots.",
+ "at_range_edge": [
+  "slot_w"
+ ]
+}

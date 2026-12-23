@@ -1,0 +1,23 @@
+partdown 2
+part "Turning rim" {
+  material "PETG"
+  color "#f1ecfa"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let rw = base.rw
+  sketch side_plan on xz { half = polygon([[base.pin_r - 3.6, 7.7], [rw + 3, 7.7], [rw + 3, 4.7], [rw + 2.25, 3.95], [rw + 2.25, 3.4], [rw + 2.7, 2.95], [rw + 5, 2.95], [rw + 6, 3.9], [rw + 6, 10.4], [rw + 4.8, 11.6], [base.pin_r - 2.4, 11.6], [base.pin_r - 3.6, 10.4]]) }
+  rim = revolve(side_plan, axis: y)
+  let r1 = sqrt(base.pin_r * base.pin_r + base.open_r * base.open_r / 4)
+  frame under = place(origin: [0, 0, 7.7], z: [0, 0, -1], x: [1, 0, 0])
+  sketch slot_plan on under { s = spin(slot(from: [0, base.pin_r - 0.1], to: [0, r1 + 0.1], width: 3.4), count: base.leaves) }
+  slots = cut(slot_plan, depth: 2)
+  sketch grip_plan on xy { g = spin(circle(r: 4, center: [rw + 9, 0]), count: 24) }
+  grips = cut(grip_plan)
+  // Slits let the skirt spring over the base's lip.
+  frame low = place(origin: [0, 0, 7.6], z: [0, 0, 1], x: [1, 0, 0])
+  sketch slit_b_plan on low { s = spin(rect(8, 1.2, center: [rw + 5, 0]), count: 8) }
+  slits = cut(slit_b_plan, depth: 5)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

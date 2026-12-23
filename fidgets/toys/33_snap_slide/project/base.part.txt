@@ -1,0 +1,30 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#6d6a8f"
+  made by print(walls: 3, infill: 25)
+
+  param leaf: length = 1.4 in 0.8..1.6 "Leaf thickness"
+  param span: length = 46 in 34..46 "Leaf length"
+  param bite: length = 0.6 in 0.4..1.2 "Depth of each notch"
+  param pitch: length = 4.25 in 3.5..6 "Stop to stop"
+  param tall: length = 5 in 3.6..5.4 "Leaf width"
+  let y0 = 2.8
+  let yl = y0 + 1.2
+  let back = yl + leaf + bite + 0.7
+  let deck = 5.4
+  let hl = span / 2 + 4
+  sketch plan on xy { body = rect(2 * hl, 35, corner: 9) - rect(span, 2 * back, corner: 0.8) }
+  base = extrude(plan, 9.8)
+  soft = fillet(edges(base.start, base.sides) , 1.2)
+  // Dovetail track for the slider, open at both ends.
+  sketch track_plan on yz { s = polygon([[-13.3, deck], [13.3, deck], [13.3, 6.85], [11.2, 8.95], [11.2, 20], [-11.2, 20], [-11.2, 8.95], [-13.3, 6.85]]) }
+  track = cut(track_plan)
+  top_soft = chamfer(edges(near: [0, 17.5, 9.8]), 1)
+  top_soft_b = chamfer(edges(near: [0, -17.5, 9.8]), 1)
+  // Two leaves held at both ends, each with one round bump at its middle.
+  sketch leaf_plan on xy { l = repeat(rect(span + 1, leaf), at: [[0, yl + leaf / 2], [0, 0 - yl - leaf / 2]]) + repeat(circle(r: 1.2), at: [[0, y0 + 1.2 + 0.05], [0, 0 - y0 - 1.25]]) }
+  leaves = extrude(leaf_plan, tall)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

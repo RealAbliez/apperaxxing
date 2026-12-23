@@ -1,0 +1,89 @@
+{
+ "objective": "Strain in the leaves, percent (minimise)",
+ "model": "Leaf held at both ends and pushed at its middle: force 192 E I d / L^3, strain 12 t d / L^2 (PETG, 2 GPa). The slope of the notch and friction of 0.25 turn that into the push you feel.",
+ "variables": [
+  {
+   "name": "Leaf thickness",
+   "param": "base.part:leaf",
+   "range": [
+    0.8,
+    1.6
+   ],
+   "chosen": 1.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Leaf length",
+   "param": "base.part:span",
+   "range": [
+    34,
+    46
+   ],
+   "chosen": 46.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Notch depth",
+   "param": "base.part:bite",
+   "range": [
+    0.4,
+    1.2
+   ],
+   "chosen": 0.6,
+   "unit": "mm"
+  },
+  {
+   "name": "Stop to stop",
+   "param": "base.part:pitch",
+   "range": [
+    3.5,
+    6
+   ],
+   "chosen": 4.25,
+   "unit": "mm"
+  },
+  {
+   "name": "Leaf width",
+   "param": "base.part:tall",
+   "range": [
+    3.6,
+    5.4
+   ],
+   "chosen": 5.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "push of 2 to 4 N",
+  "pulls into a stop with at least 0.6 N after friction",
+  "notch at least 0.6 mm deep",
+  "crests round enough for the bump",
+  "room for four steps of travel",
+  "leaf at most 46 mm"
+ ],
+ "candidates": 115830,
+ "feasible": 299,
+ "unit": "%",
+ "better": "lower",
+ "best": {
+  "metric": 0.476,
+  "push_n": 2.874,
+  "pull_into_stop_n": 0.609,
+  "travel_mm": 17.0,
+  "crest_radius_mm": 1.525
+ },
+ "baseline": {
+  "what": "short 36 mm leaves",
+  "metric": 0.889,
+  "met_every_limit": false,
+  "leaf": 1.2,
+  "span": 36.0,
+  "bite": 0.8,
+  "pitch": 4.0,
+  "tall": 5.0
+ },
+ "limits": "Friction of printed plastic varies from about 0.15 to 0.35, so the push can differ by a third.",
+ "at_range_edge": [
+  "span"
+ ]
+}

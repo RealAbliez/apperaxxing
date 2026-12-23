@@ -1,0 +1,37 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#6d6a8f"
+  made by print(walls: 3, infill: 25)
+
+  param m: length = 1.1 in 0.9..1.8 "Tooth module"
+  param z: count = 12 in 12..18 "Teeth on the pinion"
+  param stroke: length = 18.4 in 12..24 "Travel of each bar"
+  let r = m * z / 2
+  let wall = 2.6
+  let inner = stroke + 2.2 * m + 2.3
+  let half_w = r + 1.2 * m + 3.6 + 0.3 + 2.4
+  let top = 8.8
+  sketch plan on xy { body = rect(2 * (inner + wall), 2 * half_w, corner: 7) }
+  base = extrude(plan, top)
+  soft = fillet(edges(base.start, base.sides), 1.4)
+  sketch room_plan on xy(top) { room = rect(2 * inner, 2 * (half_w - 2.4), corner: 1) }
+  room = cut(room_plan, depth: top - 2)
+  sketch doors_plan on xy(top) { d = repeat(rect(wall + 4, 4.2, center: [inner + wall / 2, 0]), at: [[0, r + 1.2 * m + 1.8], [0, 0 - r - 1.2 * m - 1.8]]) }
+  doors = cut(doors_plan, depth: top - 2)
+  sketch axle_plan on xy(1.5) { a = circle(r: 2.6) }
+  axle = extrude(axle_plan, 7)
+  sketch step_plan on xy(1.5) { s = circle(r: 4.4) }
+  step = extrude(step_plan, 0.8)
+  let px = (r + m + 0.6 + inner) / 2
+  sketch peg_a_plan on xz(0) { half = polygon([[-15.71, 1.5 + 0], [-13.51, 1.5 + 0], [-13.51, 10.2 + 0], [-13.06, 10.2 + 0.45], [-13.06, 10.2 + 0.95], [-14.41, 10.2 + 2.35], [-15.71, 10.2 + 2.35]]) }
+  peg_a = revolve(peg_a_plan, axis: y, at: -15.71)
+  sketch peg_a_slot_plan on xy(10.2 + 2.95) { a = rect(1.1, 5.9, center: [-15.71, 0]) }
+  peg_a_slot = cut(peg_a_slot_plan, depth: 9.45)
+  sketch peg_b_plan on xz(0) { half = polygon([[15.71, 1.5 + 0], [17.91, 1.5 + 0], [17.91, 10.2 + 0], [18.36, 10.2 + 0.45], [18.36, 10.2 + 0.95], [17.01, 10.2 + 2.35], [15.71, 10.2 + 2.35]]) }
+  peg_b = revolve(peg_b_plan, axis: y, at: 15.71)
+  sketch peg_b_slot_plan on xy(10.2 + 2.95) { a = rect(1.1, 5.9, center: [15.71, 0]) }
+  peg_b_slot = cut(peg_b_slot_plan, depth: 9.45)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

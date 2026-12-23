@@ -1,0 +1,8 @@
+partdown 2
+assembly "Lub dub" {
+  use base = part("base.part")
+  use slider = part("slider.part")
+  use wheel = part("wheel.part")
+  joint slider_seat = fixed(base.home, slider.home, same_way: true)
+  joint wheel_seat = fixed(base.home, wheel.home, same_way: true)
+}

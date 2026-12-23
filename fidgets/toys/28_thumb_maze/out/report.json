@@ -1,0 +1,102 @@
+{
+ "notes": [
+  "NOTE plate.part: the solid touches itself here",
+  "NOTE plate.part: these notes begin at line 21"
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 19.0,
+ "walls": {
+  "button.part": "passes. It is 1.236 mm. It is thinnest near [-2.1, -1.9, 3.1] mm.",
+  "cup.part": "FAILS. It is 0.492 mm. It is thinnest near [-19.8, -23.3, 7.4] mm.",
+  "plate.part": "passes. It is 1.695 mm. It is thinnest near [-19.8, 3.5, 2.5] mm."
+ },
+ "overhangs": {
+  "button.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "14 mm2 NEEDS SUPPORT",
+    "back": "14 mm2 NEEDS SUPPORT",
+    "left": "14 mm2 NEEDS SUPPORT",
+    "right": "14 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "cup.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "946 mm2 NEEDS SUPPORT",
+    "front": "359 mm2 NEEDS SUPPORT",
+    "back": "360 mm2 NEEDS SUPPORT",
+    "left": "364 mm2 NEEDS SUPPORT",
+    "right": "357 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "plate.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "599 mm2 NEEDS SUPPORT",
+    "back": "314 mm2 NEEDS SUPPORT",
+    "left": "651 mm2 NEEDS SUPPORT",
+    "right": "572 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  }
+ },
+ "watertight": {
+  "cup": true,
+  "plate": true,
+  "button": true
+ },
+ "size_mm": [
+  66.0,
+  66.0,
+  11.0
+ ],
+ "longest_mm": 66.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "cup / button": 0.15,
+  "plate / button": 0.311
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 7.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 249,
+  "source": "a67ddedc5d0e393c"
+ },
+ "optimum": {
+  "objective": "Length of the path, mm (maximise)",
+  "candidates": 11362,
+  "feasible": 22,
+  "best": {
+   "metric": 280.012,
+   "across_mm": 66.0,
+   "wall_between_grooves_mm": 1.7,
+   "foot_overlap_mm": 0.5
+  },
+  "baseline": {
+   "what": "small, coarse disc",
+   "metric": 233.34,
+   "met_every_limit": false,
+   "pitch": 7.0,
+   "foot_r": 2.6,
+   "neck_r": 1.8
+  }
+ },
+ "bodies": 3,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "a67ddedc5d0e393c"
+}

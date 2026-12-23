@@ -1,0 +1,117 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 21.0,
+ "walls": {
+  "bar.part": "passes. It is 2.305 mm. It is thinnest near [1.7, 5.4, 4.6] mm.",
+  "base.part": "FAILS. It is 0.536 mm. It is thinnest near [-12.7, -16, 15.2] mm.",
+  "lid.part": "passes. It is 1.2 mm. It is thinnest near [13.4, 14, 12.7] mm.",
+  "wheel.part": "passes. It is 6.19 mm. It is thinnest near [4.9, -0.4, 6.2] mm."
+ },
+ "overhangs": {
+  "bar.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "567 mm2 NEEDS SUPPORT",
+    "front": "243 mm2 NEEDS SUPPORT",
+    "back": "243 mm2 NEEDS SUPPORT",
+    "left": "326 mm2 NEEDS SUPPORT",
+    "right": "328 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "base.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "389 mm2 NEEDS SUPPORT",
+    "front": "73 mm2 NEEDS SUPPORT",
+    "back": "76 mm2 NEEDS SUPPORT",
+    "left": "60 mm2 NEEDS SUPPORT",
+    "right": "64 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "lid.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "wheel.part": {
+   "clean_sides": [
+    "top"
+   ],
+   "others": {
+    "bottom": "338 mm2 NEEDS SUPPORT",
+    "front": "50 mm2 NEEDS SUPPORT",
+    "back": "52 mm2 NEEDS SUPPORT",
+    "left": "49 mm2 NEEDS SUPPORT",
+    "right": "49 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "bar": true,
+  "wheel": true,
+  "lid": true
+ },
+ "size_mm": [
+  65.7,
+  42.0,
+  16.6
+ ],
+ "longest_mm": 65.7,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "bar / wheel": 0.25,
+  "base / bar": 0.3,
+  "wheel / lid": 0.34,
+  "bar / lid": 0.584,
+  "base / wheel": 0.7
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 24,
+  "fingers": 3,
+  "glb_kb": 269,
+  "source": "10756b1a4ec14675"
+ },
+ "optimum": {
+  "objective": "Travel of the pads, mm (maximise)",
+  "candidates": 969,
+  "feasible": 100,
+  "best": {
+   "metric": 3.7,
+   "peak_torque_nmm": 11.444,
+   "guide_load_n": 0.154,
+   "pin_stress_mpa": 0.889
+  },
+  "baseline": {
+   "what": "1 mm crank",
+   "metric": 2.0,
+   "met_every_limit": false,
+   "crank": 1.0,
+   "pin_r": 2.6
+  }
+ },
+ "bodies": 4,
+ "fails": [],
+ "warnings": [
+  "walls: base.part FAILS. It is 0.536 mm. It is thinnest near [-12.7, -16, 15.2] mm. Accepted: only at the tips of the small snap pegs"
+ ],
+ "pass": true,
+ "source": "10756b1a4ec14675"
+}

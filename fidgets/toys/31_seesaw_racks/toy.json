@@ -1,0 +1,108 @@
+{
+ "id": 31,
+ "slug": "seesaw_racks",
+ "name": "Push and return",
+ "family": "Slide & trace",
+ "mechanism": "Two racks on one pinion",
+ "gesture": "Push one side in, the other side comes out",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "pinion.part": "bottom",
+  "left_bar.part": "bottom",
+  "right_bar.part": "bottom",
+  "lid.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "pinion",
+   "the pinion turns on the axle and rests on the step"
+  ],
+  [
+   "base",
+   "left_bar",
+   "the bar slides in the case"
+  ],
+  [
+   "base",
+   "right_bar",
+   "the bar slides in the case"
+  ],
+  [
+   "base",
+   "lid",
+   "two posts hold the lid"
+  ],
+  [
+   "pinion",
+   "left_bar",
+   "gear teeth"
+  ],
+  [
+   "pinion",
+   "right_bar",
+   "gear teeth"
+  ],
+  [
+   "lid",
+   "left_bar",
+   "the lid keeps the neck low"
+  ],
+  [
+   "lid",
+   "right_bar",
+   "the lid keeps the neck low"
+  ],
+  [
+   "lid",
+   "pinion",
+   "the lid keeps the pinion down"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [
+  "lid"
+ ],
+ "explode": {
+  "pinion": [
+   0,
+   0,
+   16
+  ],
+  "left_bar": [
+   0,
+   0,
+   8
+  ],
+  "right_bar": [
+   0,
+   0,
+   8
+  ],
+  "lid": [
+   0,
+   0,
+   32
+  ]
+ },
+ "camera": {
+  "az": 40,
+  "el": 42,
+  "zoom": 1,
+  "hero": 1
+ },
+ "tagline": "Push one in and the other comes out to meet you",
+ "how": "Rest two fingers on the pads. Push one in and the other slides out exactly as far, so every push sets up the next one.",
+ "feel": "A smooth, geared roll with an even stop at each end.",
+ "noise": "soft",
+ "best_for": "listening on calls",
+ "why_optimal": "Each pad travels 18.4 mm and one tooth should stand a 60 N squeeze; coarse 1.8 mm teeth leave only 16 mm in a case that still fits a palm.",
+ "assembly": "Drop the pinion on its axle, lay the bars in level with each other, and press the lid on until both posts click."
+}

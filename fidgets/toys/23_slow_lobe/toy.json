@@ -1,0 +1,83 @@
+{
+ "id": 23,
+ "slug": "slow_lobe",
+ "name": "Slow lobe",
+ "family": "Pulse & mesh",
+ "mechanism": "Cycloidal reducer",
+ "gesture": "Whirl the centre fast; the outer cover creeps",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "disc.part": "bottom",
+  "cover.part": "top",
+  "hub.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "disc",
+   "the lobes roll round the pins"
+  ],
+  [
+   "disc",
+   "cover",
+   "the pegs ride in the disc's holes"
+  ],
+  [
+   "disc",
+   "hub",
+   "the disc turns on the hub's off-centre step"
+  ],
+  [
+   "base",
+   "hub",
+   "turns on the axle"
+  ],
+  [
+   "cover",
+   "hub",
+   "the lid turns round the hub"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [
+  "cover"
+ ],
+ "explode": {
+  "disc": [
+   0,
+   0,
+   12
+  ],
+  "cover": [
+   0,
+   0,
+   24
+  ],
+  "hub": [
+   0,
+   0,
+   42
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 52,
+  "zoom": 1,
+  "hero": 0.6
+ },
+ "tagline": "Whirl the middle and the lid creeps",
+ "how": "Whirl the crank with one finger. The lobed disc under the lid wobbles round the fixed pins, and the lid creeps the other way, one lobe for each whirl.",
+ "feel": "A deep, even wobble under a light crank.",
+ "noise": "soft",
+ "best_for": "long, slow calls",
+ "why_optimal": "The disc wobbles 1.3 mm each way with no sharp points on its lobes; a common shallow lobe gives 0.6 mm.",
+ "assembly": "Drop in the lobed disc, lay the lid's pegs through its six holes, and press the crank down over the axle until it clicks.",
+ "loop_note": "after half a turn of the lid, the eight lobes, six pegs and sixteen grips all land on their neighbours"
+}

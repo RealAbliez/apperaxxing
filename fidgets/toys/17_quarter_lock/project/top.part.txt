@@ -1,0 +1,20 @@
+partdown 2
+part "Top" {
+  material "PETG"
+  color "#3d6df2"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let z0 = base.high
+  let shelf = base.pocket + base.drop
+  sketch plan on xy(z0) { oblong = rect(50, 38, corner: 17) - circle(r: 6.2) }
+  top = extrude(plan, base.drop + 5.4)
+  soft = fillet(edges(near: [25, 0, z0 + base.drop + 5.4]), 2)
+  // Shelf, and a cross of pockets that the key drops into every quarter turn.
+  sketch shelf_plan on xy(z0 + base.drop + 5.4) { room = circle(r: 13.6) }
+  shelf_cut = cut(shelf_plan, depth: z0 + base.drop + 5.4 - shelf)
+  sketch cross_plan on xy(shelf) { cross = rect(26, 7.8, corner: 1.4) + rect(7.8, 26, corner: 1.4) + circle(r: 8.2) }
+  cross = cut(cross_plan, depth: base.drop)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

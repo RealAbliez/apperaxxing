@@ -1,0 +1,65 @@
+{
+ "id": 22,
+ "slug": "surge",
+ "name": "Surge",
+ "family": "Pulse & mesh",
+ "mechanism": "Elliptical gears",
+ "gesture": "Turn one gear steadily; the other surges and lingers",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "driver.part": "bottom",
+  "driven.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "driver",
+   "driven",
+   "meshing teeth"
+  ],
+  [
+   "base",
+   "driver",
+   "turns on its axle"
+  ],
+  [
+   "base",
+   "driven",
+   "turns on its axle"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "driver": [
+   0,
+   0,
+   14
+  ],
+  "driven": [
+   0,
+   0,
+   14
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 52,
+  "zoom": 1,
+  "hero": 0.9
+ },
+ "tagline": "Turn one steadily and the other surges",
+ "how": "Turn one oval gear at an even pace and rest a finger on the other. It races through half of every turn and lingers through the rest.",
+ "feel": "A swell that builds and fades once every turn.",
+ "noise": "soft",
+ "best_for": "listening when you'd rather be moving",
+ "why_optimal": "The second gear runs 5.99 times faster at its quickest than at its slowest; gentler ovals give 2.25.",
+ "assembly": "Press one gear on, line up the two long ends so they point the same way, and press on the other.",
+ "loop_note": ""
+}

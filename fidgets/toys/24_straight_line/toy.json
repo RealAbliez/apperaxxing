@@ -1,0 +1,78 @@
+{
+ "id": 24,
+ "slug": "straight_line",
+ "name": "Straight line",
+ "family": "Pulse & mesh",
+ "mechanism": "Tusi couple (gear rolling in a ring twice its size)",
+ "gesture": "Circle the wheel; the button under your thumb runs dead straight",
+ "hands": 2,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "body.part": "top",
+  "wheel.part": "bottom",
+  "gear.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "body",
+   "gear",
+   "meshing teeth, and the button runs in the slot"
+  ],
+  [
+   "wheel",
+   "gear",
+   "the gear turns on its post"
+  ],
+  [
+   "body",
+   "wheel",
+   "six tabs hold the wheel in the body"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "wheel.part",
+   "thick_mm": 1.65,
+   "strain_pct": 2.0,
+   "limit_pct": 2.5,
+   "how": "tab bends in 0.25 mm once: 3 t d / (2 L^2), L 5.4"
+  }
+ ],
+ "holds": {},
+ "xray": [
+  "body"
+ ],
+ "explode": {
+  "body": [
+   0,
+   0,
+   26
+  ],
+  "gear": [
+   0,
+   0,
+   10
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 46,
+  "zoom": 1,
+  "hero": 0.4
+ },
+ "tagline": "Circle the wheel and the button runs dead straight",
+ "how": "Turn the lower wheel with your fingers and rest your thumb on the button. A gear rolls inside a ring of twice its size, and one point on it never leaves a straight line.",
+ "feel": "A long, smooth glide from side to side.",
+ "noise": "soft",
+ "best_for": "a slow, steady rhythm while you listen",
+ "why_optimal": "The button glides 44 mm from end to end in a body you can still close a hand round; an 18-tooth gear at module 0.9 gives 32.4 mm.",
+ "assembly": "Press the gear onto the wheel's post with its button pointing outward along the slot, then snap the body down over the wheel.",
+ "walls_ok": {
+  "gear.part": "only at the tips of the teeth",
+  "body.part": "only at the tips of the teeth"
+ }
+}

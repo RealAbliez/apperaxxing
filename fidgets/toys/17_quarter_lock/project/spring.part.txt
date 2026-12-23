@@ -1,0 +1,20 @@
+partdown 2
+part "Spring" {
+  material "PETG"
+  color "#ffc53d"
+  made by print(walls: 4, infill: 100)
+
+  use base = part("base.part")
+  let t = base.arm_t
+  let polar = formula(q, a, is: [q * cos(a), q * sin(a)])
+  // Three flat arms join the ring that sits on the base to the wall that carries the top. The wall can sink as they bend.
+  sketch arms_plan on xy(base.step_z + 0.05) {
+    arm = stroke(polar(16, 0 deg), spline(plot(i, from: 1, to: 8, count: 8, at: polar(16 - 5.2 * i / 8, base.wrap * i / 8))), width: 3)
+    all = spin(arm, count: 3) - circle(r: 9) + (circle(r: 17) - circle(r: 15.2)) + (circle(r: 11.2) - circle(r: 6.2))
+  }
+  arms = extrude(arms_plan, t)
+  sketch wall_plan on xy(base.step_z) { wall = circle(r: 17) - circle(r: 15.2) }
+  wall = extrude(wall_plan, t + base.press + 0.35)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

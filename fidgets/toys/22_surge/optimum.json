@@ -1,0 +1,51 @@
+{
+ "objective": "Fastest over slowest speed of the driven gear (maximise)",
+ "model": "Two equal ovals rolling about their foci: speed ratio (1 + e) / (1 - e) each way. 21 teeth spaced by true arc length; steepest push is the 25 degree tooth plus the outline's own slope.",
+ "variables": [
+  {
+   "name": "Half long axis",
+   "param": "base.part:half_long",
+   "range": [
+    12,
+    17
+   ],
+   "chosen": 12.75,
+   "unit": "mm"
+  },
+  {
+   "name": "Ovalness",
+   "param": "base.part:ecc",
+   "range": [
+    0.1,
+    0.6
+   ],
+   "chosen": 0.42,
+   "unit": ""
+  }
+ ],
+ "constraints": [
+  "steepest push at most 50 degrees",
+  "1.3 mm of plastic beside the hub",
+  "at most 74 mm across as the gears swing",
+  "teeth at least 1.5 mm thick"
+ ],
+ "candidates": 1071,
+ "feasible": 453,
+ "unit": "x",
+ "better": "higher",
+ "best": {
+  "metric": 5.994,
+  "module_mm": 1.159,
+  "steepest_push_deg": 49.835,
+  "wall_by_hub_mm": 1.304,
+  "longest_reach_mm": 64.028
+ },
+ "baseline": {
+  "what": "gentle ovals",
+  "metric": 2.25,
+  "met_every_limit": true,
+  "half_long": 14.0,
+  "ecc": 0.2
+ },
+ "limits": "An odd number of teeth lets both gears be the same part. The 50 degree push happens at two points in each turn and needs a light touch."
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "Button" {
+  material "PETG"
+  color "#c8e04a"
+  made by print(walls: 3, infill: 25)
+
+  use cup = part("cup.part")
+  let f = cup.foot_r
+  let n = cup.neck_r
+  sketch side_plan on xz { half = polygon([[0, 2.55], [f - 0.3, 2.55], [f, 2.85], [f, 3.75], [n, 3.75 + f - n], [n, 7.5], [n + 1.5, 9], [n + 1.5, 10.2], [n + 0.7, 11], [0, 11]]) }
+  button = revolve(side_plan, axis: y)
+  sketch bowl_plan on xz(0) { half = path([0, 11 - 0.6], arc([2.86, 11 + 0.134791], radius: 5.93333, way: ccw), line([0, 11 + 0.134791])) }
+  bowl = cut(bowl_plan, axis: y, at: 0)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

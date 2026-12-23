@@ -1,0 +1,146 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 25.0,
+ "walls": {
+  "cover.part": "passes. It is 1.887 mm. It is thinnest near [-1.7, -0.3, 0] mm.",
+  "pin.part": "passes. It is 5.195 mm. It is thinnest near [-0.7, 2.5, 10.2] mm.",
+  "rotor.part": "passes. It is 3.4 mm. It is thinnest near [4.5, -1.8, 2.6] mm."
+ },
+ "overhangs": {
+  "cover.part": {
+   "clean_sides": [
+    "top"
+   ],
+   "others": {
+    "bottom": "974 mm2 NEEDS SUPPORT",
+    "front": "390 mm2 NEEDS SUPPORT",
+    "back": "390 mm2 NEEDS SUPPORT",
+    "left": "431 mm2 NEEDS SUPPORT",
+    "right": "432 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  },
+  "pin.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "26 mm2 NEEDS SUPPORT",
+    "back": "26 mm2 NEEDS SUPPORT",
+    "left": "26 mm2 NEEDS SUPPORT",
+    "right": "26 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "rotor.part": {
+   "clean_sides": [
+    "bottom",
+    "left"
+   ],
+   "others": {
+    "top": "1747 mm2 NEEDS SUPPORT",
+    "front": "113 mm2 NEEDS SUPPORT",
+    "back": "114 mm2 NEEDS SUPPORT",
+    "right": "65 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "rotor": true,
+  "cover": true,
+  "pin[0]": true,
+  "pin[1]": true,
+  "pin[2]": true,
+  "pin[3]": true,
+  "pin[4]": true,
+  "pin[5]": true,
+  "pin[6]": true,
+  "pin[7]": true,
+  "pin[8]": true,
+  "pin[9]": true,
+  "pin[10]": true,
+  "pin[11]": true
+ },
+ "size_mm": [
+  53.4,
+  54.0,
+  23.4
+ ],
+ "longest_mm": 54.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "rotor / pin[3]": 0.02,
+  "rotor / pin[0]": 0.02,
+  "rotor / pin[11]": 0.02,
+  "rotor / pin[9]": 0.02,
+  "rotor / pin[7]": 0.02,
+  "rotor / pin[1]": 0.02,
+  "rotor / pin[5]": 0.02,
+  "rotor / pin[4]": 0.02,
+  "rotor / pin[2]": 0.02,
+  "rotor / pin[10]": 0.02,
+  "rotor / pin[8]": 0.02,
+  "rotor / pin[6]": 0.02,
+  "rotor / cover": 0.24,
+  "cover / pin[6]": 0.34,
+  "cover / pin[11]": 0.34,
+  "cover / pin[1]": 0.34,
+  "cover / pin[9]": 0.34,
+  "cover / pin[3]": 0.34,
+  "cover / pin[2]": 0.34,
+  "cover / pin[10]": 0.34,
+  "cover / pin[5]": 0.34,
+  "cover / pin[7]": 0.34,
+  "cover / pin[8]": 0.34,
+  "cover / pin[0]": 0.34,
+  "cover / pin[4]": 0.34,
+  "pin[3] / pin[4]": 0.885,
+  "pin[2] / pin[3]": 0.885,
+  "pin[8] / pin[9]": 0.885,
+  "pin[9] / pin[10]": 0.885,
+  "pin[5] / pin[6]": 0.885,
+  "pin[0] / pin[11]": 0.885,
+  "pin[0] / pin[1]": 0.885,
+  "pin[6] / pin[7]": 0.885,
+  "pin[7] / pin[8]": 0.885,
+  "pin[1] / pin[2]": 0.885,
+  "pin[10] / pin[11]": 0.886,
+  "pin[4] / pin[5]": 0.886
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 24,
+  "fingers": 1,
+  "glb_kb": 252,
+  "source": "85a20a0027506ac0"
+ },
+ "optimum": {
+  "objective": "Biggest height difference between neighbouring pins, mm (minimise)",
+  "candidates": 2574,
+  "feasible": 243,
+  "best": {
+   "metric": 0.932,
+   "pin_travel_mm": 3.6,
+   "tilt_deg": 6.419,
+   "between_feet_mm": 0.882,
+   "jam_margin": 0.413
+  },
+  "baseline": {
+   "what": "six pins",
+   "metric": 1.8,
+   "met_every_limit": true,
+   "lift": 1.8,
+   "pins": 6.0,
+   "ring_r": 16.5
+  }
+ },
+ "bodies": 14,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "85a20a0027506ac0"
+}

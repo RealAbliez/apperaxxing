@@ -1,0 +1,26 @@
+partdown 2
+part "Anchor" {
+  material "PETG"
+  color "#eef1f7"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let z0 = base.floor_z + 0.8
+  let p = base.pivot
+  let half = (floor(base.teeth / 4) - 0.5) * 180 deg / base.teeth
+  let reach = base.reach
+  let nose = [reach * sin(half), reach * cos(half)]
+  sketch plan on xy(z0) {
+    arms = stroke([0 - nose[0], nose[1]], spline([[0 - nose[0] * 0.92, nose[1] + 4], [0 - 2, p]]), width: 3.2) + stroke([nose[0], nose[1]], spline([[nose[0] * 0.92, nose[1] + 4], [2, p]]), width: 3.2)
+    noses = circle(r: 1.6, center: [0 - nose[0], nose[1]]) + circle(r: 1.6, center: nose)
+    hub = circle(r: 7, center: [0, p])
+    bar = polygon([[-2.6, p], [2.6, p], [9.5, p + 14], [9.5, p + 19], [-9.5, p + 19], [-9.5, p + 14]], corner: [0, 0, 2.4, 2.4, 2.4, 2.4])
+    outline = round(arms + noses + hub + bar, 1.2) - circle(r: 3.45, center: [0, p])
+  }
+  anchor = extrude(plan, 6)
+  sketch sink_plan on xz(0 - p) { half = polygon([[0, z0 + 3.6], [4.5, z0 + 3.6], [4.5, z0 + 8], [0, z0 + 8]]) }
+  sink = cut(sink_plan, axis: y)
+  top = fillet(edges(near: [0, p + 19, z0 + 6]), 1)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

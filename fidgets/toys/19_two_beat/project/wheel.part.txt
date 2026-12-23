@@ -1,0 +1,17 @@
+partdown 2
+part "Wheel" {
+  material "PETG"
+  color "#f2efdf"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let z0 = base.bar_z + 5 + 0.3
+  sketch side_plan on xz { half = polygon([[0, z0], [11.6, z0], [11.6, z0 + 1.2], [10.2, z0 + 2.9], [10.2, z0 + 7.4], [9.2, z0 + 8.4], [0, z0 + 8.4]]) }
+  wheel = revolve(side_plan, axis: y)
+  sketch pin_plan on xy(z0 + 0.5) { pin = circle(r: base.pin_r, center: [base.crank, 0]) }
+  pin = extrude(pin_plan, 5.2, down: true)
+  sketch bowl_plan on xz(0) { half = path([4.6, z0 + 8.4 - 1.1], arc([9.22, z0 + 8.4 + 0.252273], radius: 8.56818, way: ccw), line([4.6, z0 + 8.4 + 0.252273])) }
+  bowl = cut(bowl_plan, axis: y, at: 4.6)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

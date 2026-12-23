@@ -1,0 +1,39 @@
+{
+ "bodies": {
+  "body": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 5896,
+   "file": "body.part",
+   "color": "#2f8f5b",
+   "material": "PETG"
+  },
+  "wheel": {
+   "max_step_deg": 22.5,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 3764,
+   "file": "wheel.part",
+   "color": "#f2efdf",
+   "material": "PETG"
+  },
+  "gear": {
+   "max_step_deg": 22.5,
+   "max_step_mm": 4.29,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2676,
+   "file": "gear.part",
+   "color": "#ff8a3c",
+   "material": "PETG"
+  }
+ },
+ "seconds": 4.0,
+ "fps": 8,
+ "fingers": 2,
+ "glb_kb": 278,
+ "source": "d619130387354f1e"
+}

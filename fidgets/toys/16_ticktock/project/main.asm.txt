@@ -1,0 +1,8 @@
+partdown 2
+assembly "Ticktock" {
+  use base = part("base.part")
+  use wheel = part("wheel.part")
+  use anchor = part("anchor.part")
+  joint wheel_seat = fixed(base.home, wheel.home, same_way: true)
+  joint anchor_seat = fixed(base.home, anchor.home, same_way: true)
+}

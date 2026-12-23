@@ -1,0 +1,72 @@
+{
+ "id": 28,
+ "slug": "thumb_maze",
+ "name": "Thumb maze",
+ "family": "Slide & trace",
+ "mechanism": "Captive slider in a one-path labyrinth",
+ "gesture": "Slide the button along the groove, in and out, by feel",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "cup.part": "bottom",
+  "plate.part": "top",
+  "button.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "cup",
+   "plate",
+   "the cup's rim snaps over the plate"
+  ],
+  [
+   "plate",
+   "button",
+   "the button's foot slides in the groove"
+  ],
+  [
+   "cup",
+   "button",
+   "the foot rides on the cup's floor"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "cup.part",
+   "thick_mm": 2,
+   "strain_pct": 2.3,
+   "limit_pct": 2.5,
+   "how": "rim piece bends out 0.4 mm once: about 3 t d / (2 L^2), L 5, eased by its curve"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "plate": [
+   0,
+   0,
+   18
+  ],
+  "button": [
+   0,
+   0,
+   8
+  ]
+ },
+ "camera": {
+  "az": 15,
+  "el": 58,
+  "zoom": 1,
+  "hero": 1.9
+ },
+ "tagline": "One long path in, and the same path out",
+ "how": "Slide the button along the groove with a fingertip. There is only one way to go, winding in to the middle and back out, so you never have to look or decide.",
+ "feel": "Smooth curves with a turn to look forward to.",
+ "noise": "silent",
+ "best_for": "listening, or calming down",
+ "why_optimal": "It fits 280 mm of path into a disc you can hold; tighter 7 mm rings give 233 mm.",
+ "assembly": "Drop the button into the upturned maze plate, press the cup over the back until its rim clicks, and turn it over."
+}

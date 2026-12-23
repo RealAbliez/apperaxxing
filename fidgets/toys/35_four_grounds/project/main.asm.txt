@@ -1,0 +1,4 @@
+partdown 2
+assembly "Four grounds" {
+  use stone = part("stone.part")
+}

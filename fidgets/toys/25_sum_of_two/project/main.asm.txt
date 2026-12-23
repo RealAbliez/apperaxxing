@@ -1,0 +1,19 @@
+partdown 2
+assembly "Sum of two" {
+  use axle = part("axle.part")
+  use low = part("low.part")
+  use high = part("high.part")
+  use cage = part("cage.part")
+  use spider = part("spider.part", copies: 2)
+  use pin = part("pin.part", copies: 2)
+  joint low_seat = fixed(axle.home, low.home, same_way: true)
+  joint high_seat = fixed(axle.home, high.home, same_way: true)
+  joint cage_seat = fixed(axle.home, cage.home, same_way: true)
+  // Each middle gear's own z points inward along the cage's x, toward the middle.
+  frame right = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame left = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  joint spider_0 = fixed(right, spider[0].home, same_way: true)
+  joint spider_1 = fixed(left, spider[1].home, same_way: true)
+  joint pin_0 = fixed(right, pin[0].home, same_way: true)
+  joint pin_1 = fixed(left, pin[1].home, same_way: true)
+}

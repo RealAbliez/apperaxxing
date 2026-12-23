@@ -1,0 +1,35 @@
+{
+ "id": 35,
+ "slug": "four_grounds",
+ "name": "Four grounds",
+ "family": "Slide & trace",
+ "mechanism": "One-piece worry stone with a mapped texture gradient",
+ "gesture": "Rub your thumb through four textures and a cool smooth dish",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "stone.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 35,
+  "el": 42,
+  "zoom": 1,
+  "hero": 1.6
+ },
+ "tagline": "Four textures and a smooth dish in one stone",
+ "how": "Rest your thumb in the dish, or let a finger wander round the edge. Ridges fade into dots, dots into waves, and waves into smooth ground.",
+ "feel": "Fine and ticklish in one place, calm and smooth in the next.",
+ "noise": "silent",
+ "best_for": "meetings, buses, anywhere quiet",
+ "why_optimal": "At a normal stroke the ridges press a fingertip in and out by 7.01 mm each second in all; fine 1.6 mm ridges manage 3.08 mm.",
+ "assembly": "One piece. Print it on its flat base."
+}

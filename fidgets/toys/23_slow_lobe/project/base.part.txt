@@ -1,0 +1,25 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#6b7f6a"
+  made by print(walls: 3, infill: 25)
+
+  param pins: count = 9 in 7..14 "Fixed pins"
+  param wobble: length = 1.3 in 0.6..2 "Wobble of the lobed disc"
+  param pin_r: length = 1.8 in 1.5..3 "Pin radius"
+  let circle_r = 19
+  let floor_z = 2.6
+  sketch plan on xy { plate = circle(r: 24) }
+  plate = extrude(plan, floor_z)
+  soft = fillet(edges(plate.start, plate.sides), 1)
+  sketch wall_plan on xy(floor_z - 0.5) { wall = circle(r: 24) - circle(r: 21.6) }
+  wall = extrude(wall_plan, 6.3)
+  sketch pins_plan on xy(floor_z - 0.5) { p = spin(circle(r: pin_r, center: [circle_r, 0]), count: pins) }
+  pins_up = extrude(pins_plan, 6.1)
+  sketch axle_plan on xz(0) { half = polygon([[0, 1 + 0], [3.4, 1 + 0], [3.4, 13 + 0], [3.9, 13 + 0.5], [3.9, 13 + 1], [2.5, 13 + 2.4], [0, 13 + 2.4]]) }
+  axle = revolve(axle_plan, axis: y, at: 0)
+  sketch axle_slot_plan on xy(13 + 3) { a = rect(1.6, 8.4, center: [0, 0]) }
+  axle_slot = cut(axle_slot_plan, depth: 12)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,63 @@
+{
+ "objective": "Wobble of the disc, mm each way (maximise)",
+ "model": "Curvature of the epitrochoid behind the lobes, less the pin's radius: no cusp or undercut may form. Webs in the hub and round the six holes come from the same numbers.",
+ "variables": [
+  {
+   "name": "Fixed pins",
+   "param": "base.part:pins",
+   "range": [
+    7,
+    14
+   ],
+   "chosen": 9.0,
+   "unit": ""
+  },
+  {
+   "name": "Wobble",
+   "param": "base.part:wobble",
+   "range": [
+    0.5,
+    2
+   ],
+   "chosen": 1.3,
+   "unit": "mm"
+  },
+  {
+   "name": "Pin radius",
+   "param": "base.part:pin_r",
+   "range": [
+    1.5,
+    3
+   ],
+   "chosen": 1.8,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "lobes no sharper than 0.8 mm",
+  "shape ratio at most 0.8, for even contact",
+  "webs at least 0.85 mm",
+  "at least nine pins, for a real slow-down",
+  "pins at least 3.6 mm thick"
+ ],
+ "candidates": 3968,
+ "feasible": 898,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 1.3,
+  "sharpness_ratio": 0.616,
+  "tightest_lobe_mm": 4.958,
+  "thinnest_web_mm": 0.85,
+  "turns_per_lid_turn": 8.0
+ },
+ "baseline": {
+  "what": "shallow lobes",
+  "metric": 0.6,
+  "met_every_limit": true,
+  "pins": 11.0,
+  "wobble": 0.6,
+  "pin_r": 2.0
+ },
+ "limits": "0.2 mm of clearance all round adds a little rattle that the model leaves out."
+}

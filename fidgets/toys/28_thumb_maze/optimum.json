@@ -1,0 +1,61 @@
+{
+ "objective": "Length of the path, mm (maximise)",
+ "model": "True length of the path. Walls, the foot's grip under the groove's edges and the disc's size come from the same numbers, with 0.35 mm of air all round.",
+ "variables": [
+  {
+   "name": "Groove to groove",
+   "param": "cup.part:pitch",
+   "range": [
+    6.5,
+    11
+   ],
+   "chosen": 8.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Foot radius",
+   "param": "cup.part:foot_r",
+   "range": [
+    2.2,
+    4
+   ],
+   "chosen": 3.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Neck radius",
+   "param": "cup.part:neck_r",
+   "range": [
+    1.4,
+    2.6
+   ],
+   "chosen": 1.8,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "walls between grooves at least 1.2 mm",
+  "foot still held on a loose print",
+  "neck at least 3.6 mm thick",
+  "at most 66 mm across"
+ ],
+ "candidates": 11362,
+ "feasible": 22,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 280.012,
+  "across_mm": 66.0,
+  "wall_between_grooves_mm": 1.7,
+  "foot_overlap_mm": 0.5
+ },
+ "baseline": {
+  "what": "small, coarse disc",
+  "metric": 233.34,
+  "met_every_limit": false,
+  "pitch": 7.0,
+  "foot_r": 2.6,
+  "neck_r": 1.8
+ },
+ "limits": "It assumes the same three-ring path. Turns have a radius of half the spacing, which a fingertip follows easily."
+}

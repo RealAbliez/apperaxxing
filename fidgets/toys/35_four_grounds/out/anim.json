@@ -1,0 +1,19 @@
+{
+ "bodies": {
+  "stone": {
+   "max_step_deg": 10.5,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 27576,
+   "file": "stone.part",
+   "color": "#c3b1f5",
+   "material": "PETG"
+  }
+ },
+ "seconds": 9.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 496,
+ "source": "9300d0eed8410d56"
+}

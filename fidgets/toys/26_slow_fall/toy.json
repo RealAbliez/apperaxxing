@@ -1,0 +1,60 @@
+{
+ "id": 26,
+ "slug": "slow_fall",
+ "name": "Whirl down",
+ "family": "Slide & trace",
+ "mechanism": "Steep multi-start screw that a nut rides down by gravity",
+ "gesture": "Tip it; the nut spins down, tip it back",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "column.part": "bottom",
+  "nut.part": "bottom",
+  "cap.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "column",
+   "nut",
+   "the ring rides on the twist"
+  ],
+  [
+   "column",
+   "cap",
+   "the post holds the cap"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "nut": [
+   0,
+   0,
+   20
+  ],
+  "cap": [
+   0,
+   0,
+   40
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 20,
+  "zoom": 1,
+  "hero": 0.05
+ },
+ "tagline": "Turn it over and the ring spins itself down",
+ "how": "Hold the two discs and turn it over. The heavy ring slides down the twisted column, and the twist makes it spin all the way.",
+ "feel": "A whirr and a soft landing, then you turn it over again.",
+ "noise": "soft",
+ "best_for": "watching while you think",
+ "why_optimal": "The ring takes about 0.258 s to spin down and still won't stick on a rough print; a common steep twist drops it in 0.161 s.",
+ "assembly": "Slide the ring over the column, then press the cap on until the post clicks.",
+ "loop_note": ""
+}

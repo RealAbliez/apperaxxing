@@ -1,0 +1,24 @@
+partdown 2
+part "Body" {
+  material "PETG"
+  color "#2f8f5b"
+  made by print(walls: 3, infill: 25)
+
+  param m: length = 1.1 in 0.9..1.4 "Tooth module"
+  param z: count = 20 in 14..24 "Teeth on the rolling gear"
+  let r = m * z / 2
+  let out = m * z + 1.25 * m + 4.2
+  let deck = 17.2
+  sketch side_plan on xz { half = polygon([[0, 5.4], [out - 0.8, 5.4], [out, 6.2], [out, deck + 1.6], [out - 1.6, deck + 3.2], [0, deck + 3.2]]) }
+  body = revolve(side_plan, axis: y)
+  sketch bore_plan on xz { half = polygon([[0, 5], [out - 2.4, 5], [out - 2.4, 7.6], [out - 1.8, 8.2], [out - 1.8, 9], [out - 2.4, 9.6], [out - 2.4, 11.5], [0, 11.5]]) }
+  bore = cut(bore_plan, axis: y)
+  sketch gear_plan on xy(deck) { g = turn(gear(2 * z, module: m, inside: true, pressure_angle: 25 deg, backlash: 0.4), 0 deg) }
+  teeth = cut(gear_plan, depth: deck - 11)
+  sketch slot_plan on xy { s = slot(from: [-2 * r, 0], to: [2 * r, 0], width: 7.4) }
+  slot = cut(slot_plan)
+  sketch groove_plan on xy(deck + 3.2) { groove = slot(from: [-2 * r, 0], to: [2 * r, 0], width: 12) }
+  groove = cut(groove_plan, depth: 1)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

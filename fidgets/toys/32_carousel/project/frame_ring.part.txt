@@ -1,0 +1,28 @@
+partdown 2
+part "Outer track" {
+  material "PETG"
+  color "#7a5cd6"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let f = base.foot + 0.35
+  let n = base.neck + 0.35
+  let e = base.run / 2
+  let r = base.turn_r
+  let q = base.q
+  sketch plan on xy(2.45) { body = rect(2 * base.hx, 2 * base.hy, corner: 6) - slot(from: [0 - e, 0], to: [e, 0], width: 2 * (r + n)) }
+  ring = extrude(plan, 6.3)
+  soft = fillet(edges(near: [0, base.hy, 8.75]), 1)
+  frame under = place(origin: [0, 0, 2.45], z: [0, 0, -1], x: [1, 0, 0])
+  sketch foot_plan on under { s = slot(from: [0 - e, 0], to: [e, 0], width: 2 * (r + f)) }
+  foot = cut(foot_plan, depth: 2.3)
+  frame upper = place(origin: [0, 0, 4.74], z: [0, 0, -1], x: [1, 0, 0])
+  sketch slope_plan on upper { s = slot(from: [0 - e, 0], to: [e, 0], width: 2 * (r + f)) }
+  slope = cut(slope_plan, depth: f - n + 0.01, draft: 45 deg)
+  sketch holes_plan on xy { h = repeat(circle(r: 2.35), at: [[e + q, q], [e + q, 0 - q], [0 - e - q, q], [0 - e - q, 0 - q]]) }
+  holes = cut(holes_plan)
+  sketch sinks_plan on xy(8.75) { h = repeat(circle(r: 2.8), at: [[e + q, q], [e + q, 0 - q], [0 - e - q, q], [0 - e - q, 0 - q]]) }
+  sinks = cut(sinks_plan, depth: 2.35)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

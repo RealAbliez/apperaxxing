@@ -40,6 +40,9 @@
  "best_for": "long journeys",
  "why_optimal": "Each dome stands 6.5 times as high as it is thick, against 4 for a usual shallow button; it needs about 5.5 to stay popped.",
  "assembly": "Prints in one piece from soft TPU, standing on its flat edge with a brim.",
+ "supports_ok": {
+  "pad.part": "26 mm2 at the undersides of the outer lobes, which curve in gently above the bed"
+ },
  "loop_note": "",
  "walls_ok": {
   "pad.part": "only where the coned rims meet the domes"

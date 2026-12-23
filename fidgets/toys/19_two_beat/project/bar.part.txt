@@ -1,0 +1,21 @@
+partdown 2
+part "Bar" {
+  material "PETG"
+  color "#ff8a3c"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let z0 = base.bar_z
+  let e = base.crank
+  let r = base.pin_r + 0.25
+  let far = base.half + e + 0.5
+  sketch bar_plan on xy(z0) { bar = move(rect(2 * far + 4, 12) + rect(4 * r + 3, 2 * (e + r) + 5, corner: 3) - slot(from: [0, 0 - e - 0.2], to: [0, e + 0.2], width: 2 * r), [e, 0]) }
+  bar = extrude(bar_plan, 5)
+  sketch pads_plan on xy(z0) { pad = round(path([far, -14], line([far + 3, -14]), arc([far + 3, 14], through: [far + 6.5, 0]), line([far, 14]), line([far, -14])), 1.2)
+    other = turn(pad, 180 deg)
+    both = move(pad + other, [e, 0]) }
+  pads = extrude(pads_plan, 9.6)
+  soft = fillet(edges(near: [e + far + 6.5, 0, z0 + 9.6]) + edges(near: [e - far - 6.5, 0, z0 + 9.6]), 1.6)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,66 @@
+{
+ "id": 21,
+ "slug": "lub_dub",
+ "name": "Lub dub",
+ "family": "Pulse & mesh",
+ "mechanism": "Edge cam with a double-beat profile",
+ "gesture": "Turn the wheel and a pad beats twice, then rests",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "slider.part": "bottom",
+  "wheel.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "slider",
+   "wheel",
+   "the pin runs in the groove"
+  ],
+  [
+   "base",
+   "slider",
+   "the slider runs between the rails"
+  ],
+  [
+   "base",
+   "wheel",
+   "the wheel turns on the axle"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [
+  "wheel"
+ ],
+ "explode": {
+  "slider": [
+   0,
+   0,
+   12
+  ],
+  "wheel": [
+   0,
+   0,
+   28
+  ]
+ },
+ "camera": {
+  "az": -160,
+  "el": 46,
+  "zoom": 1,
+  "hero": 0.35
+ },
+ "tagline": "A pad that beats twice, then rests",
+ "how": "Turn the wheel with your thumb and rest a finger on the pad. A groove under the wheel pushes the pad out hard, then softly, then lets it rest, like a heartbeat.",
+ "feel": "Strong, soft, rest. Strong, soft, rest.",
+ "noise": "soft",
+ "best_for": "slowing down when you're wound up",
+ "why_optimal": "The strong beat lifts your finger 4.4 mm and never pushes at a steeper angle than 30 degrees; the usual narrow 90 degree beat manages 2.6 mm.",
+ "assembly": "Lay the slider between the rails, then press the wheel onto the axle with the slider's pin in its groove."
+}

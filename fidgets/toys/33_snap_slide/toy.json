@@ -1,0 +1,80 @@
+{
+ "id": 33,
+ "slug": "snap_slide",
+ "name": "Snap slide",
+ "family": "Slide & trace",
+ "mechanism": "Flat slider with flexure detents",
+ "gesture": "Slide the two plates; they glide, then snap to the next stop",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "key.part": "bottom",
+  "slider.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "slider",
+   "the slider runs in the dovetail"
+  ],
+  [
+   "base",
+   "key",
+   "the leaves' bumps ride on the notches"
+  ],
+  [
+   "key",
+   "slider",
+   "the key is pinned to the slider"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "base.part",
+   "thick_mm": 1.4,
+   "strain_pct": 0.5,
+   "limit_pct": 2.5,
+   "how": "leaf held at both ends, pushed at its middle: 12 t d / L^2"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "slider": [
+   0,
+   0,
+   16
+  ],
+  "key": [
+   0,
+   0,
+   -14
+  ]
+ },
+ "camera": {
+  "az": 25,
+  "el": 40,
+  "zoom": 1,
+  "hero": 0.75
+ },
+ "tagline": "It glides, then drops into the next stop",
+ "how": "Hold the frame and push the slider with your thumb. It climbs a little, then two hidden leaves pull it into the next of five stops.",
+ "feel": "Five soft snaps, like a magnet slider with no magnets.",
+ "noise": "click",
+ "best_for": "counting breaths or thoughts",
+ "why_optimal": "It takes a push of 2 to 4 N to leave a stop while the leaves bend only 0.476 percent; short 36 mm leaves bend 0.889 percent.",
+ "assembly": "Slide the slider in from one end, then press the notched key up from below until both pins click. The key stops it from leaving the track.",
+ "refine": {
+  "base": [
+   [
+    "x",
+    3
+   ]
+  ]
+ }
+}

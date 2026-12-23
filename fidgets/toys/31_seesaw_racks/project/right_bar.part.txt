@@ -1,0 +1,22 @@
+partdown 2
+part "Right bar" {
+  material "PETG"
+  color "#c8e04a"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  let r = base.r
+  let inner = base.inner
+  let front = inner + base.wall + 2.6 + base.stroke / 2
+  let y0 = 0
+  sketch rack_plan on xy(2.3) { teeth = polygon([[-13.6200, -11.5200], [11.6200, -11.5200], [11.6200, -7.9200], [9.8638, -7.9200], [9.0030, -5.5550], [8.2758, -5.5550], [7.4150, -7.9200], [6.4080, -7.9200], [5.5472, -5.5550], [4.8200, -5.5550], [3.9592, -7.9200], [2.9523, -7.9200], [2.0915, -5.5550], [1.3643, -5.5550], [0.5035, -7.9200], [-0.5035, -7.9200], [-1.3643, -5.5550], [-2.0915, -5.5550], [-2.9523, -7.9200], [-3.9592, -7.9200], [-4.8200, -5.5550], [-5.5472, -5.5550], [-6.4080, -7.9200], [-7.4150, -7.9200], [-8.2758, -5.5550], [-9.0030, -5.5550], [-9.8638, -7.9200], [-13.6200, -7.9200]]) }
+  body = extrude(rack_plan, 6.2)
+  // Lower neck through the front of the case. The taller body behind it can't follow.
+  sketch neck_plan on xy(2.3) { neck = rect(front + 2 - (inner - base.stroke / 2 - 6), 3.4, center: [(front + 2 + inner - base.stroke / 2 - 6) / 2, -1 * (r + 1.2 * base.m + 1.8)], corner: 0.6) }
+  neck = extrude(neck_plan, 4)
+  sketch pad_plan on xy(0.6) { pad = rect(7, base.half_w - 1.4, center: [front + 3.5, -1 * (base.half_w / 2 + 0.3)], corner: 3) }
+  pad = extrude(pad_plan, 11)
+  soft = fillet(edges(pad.end, pad.sides) + edges(pad.start, pad.sides), 1)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

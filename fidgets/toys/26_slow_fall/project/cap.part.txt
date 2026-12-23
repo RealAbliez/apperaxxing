@@ -1,0 +1,13 @@
+partdown 2
+part "Cap" {
+  material "PETG"
+  color "#7a5cd6"
+  made by print(walls: 3, infill: 25)
+
+  use column = part("column.part")
+  let z0 = 5 + column.tall
+  sketch side_plan on xz { half = polygon([[4.85, z0], [22.4, z0], [24, z0 + 1.6], [24, z0 + 4], [22, z0 + 6], [6.2, z0 + 6], [6.2, z0 + 3.2], [4.85, z0 + 3.2]]) }
+  cap = revolve(side_plan, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

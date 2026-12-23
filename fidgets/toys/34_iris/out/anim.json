@@ -1,0 +1,149 @@
+{
+ "bodies": {
+  "base": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 4594,
+   "file": "base.part",
+   "color": "#7a5cd6",
+   "material": "PETG"
+  },
+  "leaf[0]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1284,
+   "file": "leaf.part",
+   "color": "#c3b1f5",
+   "material": "PETG"
+  },
+  "leaf[1]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1284,
+   "file": "leaf.part",
+   "color": "#c3b1f5",
+   "material": "PETG"
+  },
+  "leaf[2]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1284,
+   "file": "leaf.part",
+   "color": "#c3b1f5",
+   "material": "PETG"
+  },
+  "leaf[3]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1284,
+   "file": "leaf.part",
+   "color": "#c3b1f5",
+   "material": "PETG"
+  },
+  "leaf[4]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1284,
+   "file": "leaf.part",
+   "color": "#c3b1f5",
+   "material": "PETG"
+  },
+  "leaf[5]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1284,
+   "file": "leaf.part",
+   "color": "#c3b1f5",
+   "material": "PETG"
+  },
+  "peg[0]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 420,
+   "file": "peg.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "peg[1]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 420,
+   "file": "peg.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "peg[2]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 420,
+   "file": "peg.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "peg[3]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 420,
+   "file": "peg.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "peg[4]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 420,
+   "file": "peg.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "peg[5]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 1.71,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 420,
+   "file": "peg.part",
+   "color": "#c8e04a",
+   "material": "PETG"
+  },
+  "rim": {
+   "max_step_deg": 4.7,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 5532,
+   "file": "rim.part",
+   "color": "#f1ecfa",
+   "material": "PETG"
+  }
+ },
+ "seconds": 4.0,
+ "fps": 8,
+ "fingers": 2,
+ "glb_kb": 283,
+ "source": "b60cfa6545aa7f50"
+}

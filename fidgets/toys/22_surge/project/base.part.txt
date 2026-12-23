@@ -1,0 +1,25 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#2f8f5b"
+  made by print(walls: 3, infill: 25)
+
+  param half_long: length = 12.75 in 12..16 "Half the long axis of each gear"
+  param ecc: ratio = 0.42 in 0.1..0.6 "How oval the gears are"
+  let floor_z = 3
+  sketch plan on xy { plate = slot(from: [0, 0], to: [2 * half_long, 0], width: 36) }
+  plate = extrude(plan, floor_z)
+  soft = fillet(edges(plate.end, plate.sides) + edges(plate.start, plate.sides), 1)
+  sketch pads_plan on xy { pads = repeat(circle(r: 5.5), at: [[0, 0], [2 * half_long, 0]]) }
+  pads = extrude(pads_plan, floor_z + 0.6)
+  sketch axle_a_plan on xz(0) { half = polygon([[0, 1 + 0], [3.4, 1 + 0], [3.4, floor_z + 4.4 + 0], [3.9, floor_z + 4.4 + 0.5], [3.9, floor_z + 4.4 + 1], [2.5, floor_z + 4.4 + 2.4], [0, floor_z + 4.4 + 2.4]]) }
+  axle_a = revolve(axle_a_plan, axis: y, at: 0)
+  sketch axle_a_slot_plan on xy(floor_z + 4.4 + 3) { a = rect(1.6, 8.4, center: [0, 0]) }
+  axle_a_slot = cut(axle_a_slot_plan, depth: 12)
+  sketch axle_b_plan on xz(0) { half = polygon([[25.5, 1 + 0], [28.9, 1 + 0], [28.9, floor_z + 4.4 + 0], [29.4, floor_z + 4.4 + 0.5], [29.4, floor_z + 4.4 + 1], [28, floor_z + 4.4 + 2.4], [25.5, floor_z + 4.4 + 2.4]]) }
+  axle_b = revolve(axle_b_plan, axis: y, at: 25.5)
+  sketch axle_b_slot_plan on xy(floor_z + 4.4 + 3) { a = rect(1.6, 8.4, center: [25.5, 0]) }
+  axle_b_slot = cut(axle_b_slot_plan, depth: 12)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
