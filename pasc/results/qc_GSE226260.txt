@@ -1,0 +1,61 @@
+
+========================================================================
+GPL24676: 228 samples
+========================================================================
+  metadata fields present: age, cell type, channel_count, contact_address, contact_city, contact_country, contact_department, contact_institute, contact_laboratory, contact_name, contact_state, contact_zip/postal_code, data_processing, data_row_count, description, ethnicity, extract_protocol_ch1, gcid, gender, geo_accession, instrument_model, last_update_date, library_selection, library_source, library_strategy, molecule_ch1, organism_ch1, pasc severity, pasc status, platform_id, relation, source_name_ch1, status, subject id, submission_date, supplementary_file_1, taxid_ch1, timepoint, tissue, title, type, vaccine product
+
+  -- sample-level pasc status --
+     MISSING      142
+     PASC         72
+     NOPASC       14
+
+  -- subject level --
+     !! 142 sample(s) carry NO subject id -- these
+        cannot be assigned to a person, so they cannot be used in any
+        analysis that must avoid pseudoreplication. Excluded below.
+        their pasc status: MISSING=142
+     unique subjects        : 36
+     samples with subject id: 86
+     samples per subject    : min 1, max 5, mean 2.39
+     distribution           : 1 sample(s) x6, 2 sample(s) x15, 3 sample(s) x11, 4 sample(s) x3, 5 sample(s) x1
+
+  -- subject-level pasc status (the n that actually matters) --
+     PASC         28
+     NOPASC       8
+
+  -- covariate balance across pasc status (one row per subject) --
+     gender:
+        NOPASC     Female=6 (75%), Male=2 (25%)
+        PASC       Female=24 (86%), Male=4 (14%)
+     ethnicity:
+        NOPASC     Not Hispanic or Latino=8 (100%)
+        PASC       Not Hispanic or Latino=28 (100%)
+     vaccine product:
+        NOPASC     Moderna=3 (38%), unknown=3 (38%), Pfizer=2 (25%)
+        PASC       Pfizer=12 (43%), Moderna=12 (43%), unknown=3 (11%), none listed in Epic=1 (4%)
+     age:
+        NOPASC     n=7 mean=39.0 min=27 max=49 unknown=1
+        PASC       n=27 mean=47.3 min=27 max=70 unknown=1
+
+========================================================================
+GPL34284: 103 samples
+========================================================================
+  metadata fields present: channel_count, contact_address, contact_city, contact_country, contact_department, contact_institute, contact_laboratory, contact_name, contact_state, contact_zip/postal_code, current long_covid_status, data_processing, data_row_count, description, extract_protocol_ch1, geo_accession, instrument_model, last_update_date, library_selection, library_source, library_strategy, molecule_ch1, organism_ch1, platform_id, relation, source_name_ch1, status, submission_date, supplementary_file_1, taxid_ch1, time of_blood_draw, tissue, title, type
+
+  -- sample-level current long_covid_status --
+     PASC         52
+     Recovered    51
+
+  !! no subject id -- CANNOT assess repeated measures
+
+========================================================================
+PLATFORM x LABEL (confounding check)
+========================================================================
+  GPL24676   MISSING=142, PASC=72, NOPASC=14
+  GPL34284   PASC=52, Recovered=51
+
+  Interpretation: a platform carrying only one label would make the
+  batch effect inseparable from the disease effect. Both labels present
+  on both platforms means platform can be modelled as a covariate.
+    GPL24676: labels present = ['MISSING', 'NOPASC', 'PASC']  -> !! PARTIAL
+    GPL34284: labels present = ['PASC', 'Recovered']  -> !! PARTIAL
