@@ -37,9 +37,9 @@ void main() {
   vec3 ax = aBottom.xyz - aTop.xyz; float len = length(ax); ax /= len; vec3 s = normalize(cross(ax, vec3(0.0, 0.0, 1.0))), u = cross(s, ax);
   float h = fract(aSeed.x + uTime * 0.0035 * (0.5 + aSeed.w)), r = mix(aTop.w, aBottom.w, h) * sqrt(aSeed.z) * 0.85, a = aSeed.y * 6.2831 + uTime * 0.03 * (aSeed.w - 0.5);
   vec3 c = mix(aTop.xyz, aBottom.xyz, h) + (s * cos(a) + u * sin(a)) * r + vec3(sin(uTime * 0.31 + aSeed.w * 40.0), sin(uTime * 0.23 + aSeed.y * 40.0), cos(uTime * 0.27 + aSeed.w * 23.0)) * 0.35;
-  vec4 p = viewMatrix * vec4(c, 1.0); float d = -p.z, size = max(0.018 + 0.03 * aSeed.w, d * 0.0011);
+  vec4 p = viewMatrix * vec4(c, 1.0); float d = -p.z, size = clamp(0.018 + 0.03 * aSeed.w, d * 0.0011, d * 0.0030);      // never a disc in front of the eye
   p.xy += position.xy * vec2(1.0, 1.0) * size * 2.0 - vec2(0.0, size); vQ = position.xy * 2.0 - vec2(0.0, 1.0);
-  vA = smoothstep(0.6, 2.0, d) * (1.0 - smoothstep(30.0, 55.0, d)) * (0.35 + 0.65 * sin(uTime * (0.5 + aSeed.w) + aSeed.y * 50.0) * 0.5 + 0.3) * smoothstep(0.0, 0.1, h);
+  vA = smoothstep(1.2, 4.0, d) * (1.0 - smoothstep(30.0, 55.0, d)) * (0.35 + 0.65 * sin(uTime * (0.5 + aSeed.w) + aSeed.y * 50.0) * 0.5 + 0.3) * smoothstep(0.0, 0.1, h);
   gl_Position = vA < 0.01 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * p;
 }`;
 const DUST_FRAG = /* glsl */ `

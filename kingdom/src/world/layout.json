@@ -652,9 +652,9 @@
   },
   "s_hero": {
    "label": "Sample: castle corner from the air",
-   "pos": [-117, 313, 175],
-   "look": [-12, 337.5, 58],
-   "fov": 46
+   "pos": [54, 317, 206],
+   "look": [-14, 342, 47],
+   "fov": 51
   },
   "s_bridge": {
    "label": "Sample: bridge at eye height",

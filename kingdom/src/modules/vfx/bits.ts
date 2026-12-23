@@ -45,7 +45,8 @@ void main() {
     power = smoothstep(-0.25, 0.6, sin(uTime * (0.55 + 0.35 * s) + s * 40.0)) ; light = 0.0;
   }
   vec4 v = viewMatrix * vec4(p, 1.0); float dist = -v.z, px = projectionMatrix[1][1] * 0.5 * uResolution.y / max(dist, 0.1), least = kind < 0.5 ? 4.5 : kind < 1.5 ? 2.0 : kind > 4.5 && kind < 5.5 ? 2.6 : kind > 6.5 ? 1.0 : 3.0;
-  float want = max(size * px, least), grow = want / max(size * px, 1e-4); power *= pow(1.0 / grow, 1.25) * smoothstep(0.25, 1.4, dist); size *= grow;
+  bool mote = kind > 4.5 && kind < 5.5; float most = mote ? 0.0030 * uResolution.y : 1e4;     // dust right before the eye must not turn into a pale disc
+  float want = clamp(size * px, least, max(most, least)), grow = want / max(size * px, 1e-4); power *= pow(min(1.0 / grow, 1.0), 1.25) * (mote ? smoothstep(1.0, 3.2, dist) : smoothstep(0.25, 1.4, dist)); size *= grow;
   if ((kind < 0.5 || kind > 6.5) && grow > 1.0) q.y /= grow;
   if (flat_) { p.xz += q * size; v = viewMatrix * vec4(p, 1.0); }
   else if (dot(along, along) > 0.0) { vec2 a = (mat3(viewMatrix) * along).xy; float l = length(a); a = l > 1e-3 ? a / l : vec2(1.0, 0.0); v.xy += (a * q.x * (1.0 + l * 0.55) + vec2(-a.y, a.x) * q.y) * size; }
