@@ -11,3 +11,4 @@ Files: `blender/undercity/land_*.py` -> `public/assets/undercity/land_*`, code `
 - hand + plinth + life in engine (land_bearer.glb). Rebuild: `/opt/kingdom/venv/bin/python blender/undercity/land_bearer.py 0.12 40000`. Next: city (land_city.py), nave.
 
 - city v1 in engine: land_plan.py (plan), land_city.py [houses|ground|street|data] -> land_houses/ground/street.glb + land_city.json; landmarks.ts draws it. Next: tune lights, nave (land_nave.py), fallen spire, refine.
+- nave in engine: land_nave.py -> land_nave.glb. Next: fallen spire (land_spire.py), green water shader for the palm, brighter far glitter, smoke sockets, close-up checks, qa.

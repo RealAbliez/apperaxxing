@@ -52,3 +52,4 @@ Sockets `SKT_light_*` with radius and intensity: amber 70 %, green around E4 (2-
 
 ## Notes from the lead (added while you work)
 * 18:12: the stone face, the stall and the lit windows are excellent. The middle of `s_alley` is too dark and too empty: between the face and the far green light there is nothing to read. Add 3 or 4 warm lamps at different heights that light walls and ground, laundry across the alley at 5 to 7 m against the lighter sky, one lit doorway on the left behind the face, wet stones that reflect the lamps.
+* 18:15, `s_up` at full size is a superb picture. Faults: (1) three thick cables end in mid-air (picture positions 440,645 / 610,915 / 110,240 of 1920x1080): every cable needs a real support at both ends (pole, wall hook, roof ridge) and must be thinner, 3 to 4 cm. (2) The two dark posts at the left are heavy bars across the picture: move them 1 m to the left or make them slimmer.
