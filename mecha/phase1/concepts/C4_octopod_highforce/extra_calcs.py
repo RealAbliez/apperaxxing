@@ -174,6 +174,9 @@ def main():
     for k, v in L['mass'].items(): print(f'    {k:40}{v:6.0f} kg')
     print(f"  leg total {L['total']:.0f} kg; concept.yaml lists {listed} kg -> {'OK' if listed >= L['total']-15 else 'UNDER-LISTED'}; eight legs {8*listed*1.15/M*100:.0f} % of machine")
     print(f"  if mill-type cylinders were used: +{(L['hip']['mill_kg']+L['knee']['mill_kg']-L['hip']['kg']-L['knee']['kg'])*8*1.15/1e3:.1f} t on the machine")
+    cp = regait(c, PAIR); wp, fp = f.walking(cp); Lp = leg_design(cp, fp); g3 = {}
+    for k in ('hip', 'knee', 'yaw'): g3[k] = f"{Lp[k]['n']}x{Lp[k]['bore']}/{Lp[k]['rod']} at {Lp[k]['bar']} bar"
+    print(f"  check at two-leg-gait torques on 25 deg ({Lp['T_hip']:.0f}/{Lp['T_knee']:.0f}/{Lp['T_yaw']:.0f} kNm): {g3}, leg {Lp['total']:.0f} kg; fixed 160/110 yaw pair would run at {L['yaw']['bar']*Lp['T_yaw']/L['T_yaw']:.0f} bar")
     Pcr = math.pi**2*210e9*math.pi*(L['hip']['rod']/1e3)**4/64/(2*L['hip']['stroke']+0.5)**2/1e3; print(f"  hip rod Euler load {Pcr:.0f} kN, FoS {Pcr/L['hip']['push_kN']:.1f}")
 
     P_('2. ARM, SLEW, FRAME sizing check (LC2 stall x 1.25)')

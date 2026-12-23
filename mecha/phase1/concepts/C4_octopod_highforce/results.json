@@ -2,12 +2,12 @@
  "name": "C4_octopod_highforce",
  "walking": {
   "level": {
-   "min_margin_m": 2.417,
-   "min_margin_after_losing_a_stance_leg_m": 0.815
+   "min_margin_m": 2.859,
+   "min_margin_after_losing_a_stance_leg_m": 1.054
   },
   "slope25": {
-   "min_margin_m": 1.471,
-   "min_margin_after_losing_a_stance_leg_m": 0.016
+   "min_margin_m": 1.879,
+   "min_margin_after_losing_a_stance_leg_m": 0.232
   },
   "mass_kg": 72024,
   "weight_kN": 706.6,
@@ -16,59 +16,126 @@
    0.04,
    1.99
   ],
-  "worst_leg_vertical_kN": 266.0,
-  "worst_foot_pressure_kPa": 443.0,
+  "worst_leg_vertical_kN": 251.5,
+  "worst_foot_pressure_kPa": 419.0,
   "static_all_feet_pressure_kPa": 147.0,
   "slip_fos_25deg": 1.5
  },
  "joints": {
-  "hip_pitch_kNm": 769,
-  "knee_kNm": 362,
-  "hip_yaw_kNm": 287,
+  "hip_pitch_kNm": 770,
+  "knee_kNm": 373,
+  "hip_yaw_kNm": 291,
   "infeasible_poses": [],
+  "stance_reach_range_m": [
+   1.8,
+   2.01
+  ],
   "levelling_foot_height_range_m": 1.06
  },
  "mining": {
   "working_force_kN": 98.9,
   "stall_force_kN": 147.5,
   "LC1_working": {
-   "tipping_fos": 1.72,
-   "tip_case_[point,force_dir]": [
-    "high",
-    270
-   ],
-   "sliding_fos": 1.33,
-   "slide_case_[point,force_dir,slope_dir]": [
-    "high_side_L",
-    210,
-    240
-   ]
+   "axis_horizontal": {
+    "tipping_fos": 1.66,
+    "tip_case": [
+     "high",
+     [
+      15,
+      1
+     ]
+    ],
+    "sliding_fos": 1.31,
+    "slide_case": [
+     "high",
+     [
+      -15,
+      1
+     ],
+     180
+    ]
+   },
+   "any": {
+    "tipping_fos": 1.72,
+    "tip_case": [
+     "high",
+     270
+    ],
+    "sliding_fos": 1.04,
+    "slide_case": [
+     "high_side_R",
+     210,
+     225
+    ]
+   }
   },
   "LC1w_worn_picks": {
-   "tipping_fos": 1.46,
-   "tip_case_[point,force_dir]": [
-    "high",
-    270
-   ],
-   "sliding_fos": 1.11,
-   "slide_case_[point,force_dir,slope_dir]": [
-    "high_side_L",
-    300,
-    180
-   ]
+   "axis_horizontal": {
+    "tipping_fos": 1.3,
+    "tip_case": [
+     "high",
+     [
+      30,
+      1
+     ]
+    ],
+    "sliding_fos": 1.09,
+    "slide_case": [
+     "high",
+     [
+      60,
+      -1
+     ],
+     180
+    ]
+   },
+   "any": {
+    "tipping_fos": 1.46,
+    "tip_case": [
+     "high",
+     270
+    ],
+    "sliding_fos": 1.0,
+    "slide_case": [
+     "high",
+     180,
+     225
+    ]
+   }
   },
   "LC2_stall": {
-   "tipping_fos": 1.17,
-   "tip_case_[point,force_dir]": [
-    "high_side_R",
-    315
-   ],
-   "sliding_fos": 1.32,
-   "slide_case_[point,force_dir,slope_dir]": [
-    "high_side_L",
-    210,
-    240
-   ]
+   "axis_horizontal": {
+    "tipping_fos": 1.23,
+    "tip_case": [
+     "side_R",
+     [
+      30,
+      1
+     ]
+    ],
+    "sliding_fos": 1.18,
+    "slide_case": [
+     "high_side_L",
+     [
+      0,
+      1
+     ],
+     270
+    ]
+   },
+   "any": {
+    "tipping_fos": 1.17,
+    "tip_case": [
+     "high_side_R",
+     315
+    ],
+    "sliding_fos": 0.94,
+    "slide_case": [
+     "high",
+     0,
+     90
+    ]
+   }
   },
   "cog_mine": [
    0.54,

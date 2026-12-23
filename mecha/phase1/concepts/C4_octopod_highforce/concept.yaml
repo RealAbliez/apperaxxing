@@ -1,5 +1,6 @@
 # C4 octopod, high-force tool. Units m, kg, kN. Listed masses EXCLUDE the 15 % growth allowance (added by firstpass.py).
-# Feet are given in the mining stance; the walking gait moves the body 0.6 m rearward over the feet. Basis tags: S# = SOURCES.md, B/C = excerpt grade, [A] = assumption.
+# Calculator revision P1-0.2. Feet are given in the mining stance; the walking gait moves the body 0.6 m rearward over the feet.
+# One leg swings at a time here (sets slope margin and leg loads); extra_calcs.py also checks a two-leg gait for 0.25 m/s on level ground. Basis tags: S# = SOURCES.md, B/C = excerpt grade, [A] = assumption.
 # power_kW is set by a pump torque limit below the tool's 220 kW rating so that LC1 sliding passes at catalogue 40 rpm; max force and UCS rating are catalogue.
 name: C4_octopod_highforce
 legs:
@@ -29,11 +30,10 @@ leg_geometry:
   nominal_reach_m: 1.8
   femur_joint_height_m: 1.7
 body_level_capability_deg: 5
-hip_x_offset_m: 0.3
 gait:
   stride_m: 0.8
-  phases: [[L1, R4], [L2, R3], [L4, R1], [L3, R2]]
-  body_shift_xy_per_phase: [[-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0]]
+  phases: [[L4], [L3], [L2], [L1], [R4], [R3], [R2], [R1]]
+  body_shift_xy_per_phase: [[-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0]]
 masses:
 - name: cutting tool
   kg: 5900

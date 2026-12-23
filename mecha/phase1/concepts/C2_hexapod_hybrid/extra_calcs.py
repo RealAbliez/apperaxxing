@@ -9,13 +9,12 @@ c = yaml.safe_load(open(HERE/'concept.yaml')); P = f.P; G = 9.81; H_MINE = 1.5  
 r0 = f.run(c); M = r0['walking']['mass_kg']; W = M*G/1000; lg = c['leg_geometry']
 A_, B_, CX, RE, H = (lg[k] for k in ('femur_m', 'tibia_m', 'coxa_m', 'nominal_reach_m', 'femur_joint_height_m'))
 FEET = {l['id']: np.array(l['foot'], float) for l in c['legs']}
-HIP = {i: np.array([p[0]-math.copysign(math.sqrt(2.1**2-(abs(p[1])-1.05)**2), p[0]) if i[1] != '2' else p[0], math.copysign(1.05 if i[1] != '2' else 1.0, p[1])]) for i, p in FEET.items()}
+HY = {'1': 1.2, '2': 1.4, '3': 1.2}            # hip-yaw axis offset from centreline (hull 2.4 m wide at corners, 2.8 m at mid)
+HIP = {i: np.array([p[0]-math.copysign(math.sqrt(max(0, 2.1**2-(abs(p[1])-HY[i[1]])**2)), p[0]) if i[1] != '2' else p[0], math.copysign(HY[i[1]], p[1])]) for i, p in FEET.items()}
 from scipy.optimize import nnls
-def fload(pts, q, w):
-    """equal-stiffness, compression-only foot loads: minimum sum of squares with f>=0. (firstpass falls back to plain nnls, which
-    returns any balancing set, often three legs, and overstates the worst leg: change request CR-2)"""
-    pts = np.array(pts, float); A = np.vstack([np.ones(len(pts)), pts.T]); K = 1e3
-    return nnls(np.vstack([A*K, np.eye(len(pts))]), np.r_[w*np.array([1, q[0], q[1]])*K, np.zeros(len(pts))])[0]
+fload = f.loads                                  # least-norm, compression-only (P1-0.2)
+def fewest(pts, q, w):                           # plain NNLS: a balancing set on the fewest feet (uneven-ground bound)
+    pts = np.array(pts, float); return nnls(np.vstack([np.ones(len(pts)), pts.T]), w*np.array([1, q[0], q[1]]))[0]
 def head(t): print(f'\n=== {t} ===')
 u2 = lambda d: np.array([math.cos(math.radians(d)), math.sin(math.radians(d))])
 
@@ -30,7 +29,7 @@ def orbit3(pts):                # one-harmonic closed path through three mid-pha
     p = np.array(pts, float); m = p.mean(0); k = np.arange(3); a = 2/3*(p*np.cos(2*np.pi*k/3)[:, None]).sum(0); b = 2/3*(p*np.sin(2*np.pi*k/3)[:, None]).sum(0)
     return lambda t: m+a*math.cos(2*math.pi*(t-.5)/3)+b*math.sin(2*math.pi*(t-.5)/3)
 SLOPE = dict(name='slope/rough 0.10 m/s, 5 feet down', phases=WAVE, orb=orbit(-.1, .5, .5), stride=1.0, clear=.20, v=.10)
-LEVEL = dict(name='level 0.25 m/s, 4 feet down', phases=PAIR, orb=orbit3([[-.21, -.03], [-.17, -.18], [-.53, -.45]]), stride=1.2, clear=.15, v=.25)
+LEVEL = dict(name='level 0.25 m/s, 4 feet down', phases=PAIR, orb=orbit3([[-.08, .03], [-.09, -.20], [-.32, -.24]]), stride=1.2, clear=.15, v=.25)
 def cc(g): d = copy.deepcopy(c); d['gait'] = {'stride_m': g['stride'], 'phases': g['phases']}; return d
 def cycle_s(g): n = len(g['phases']); return g['stride']*n/(n-1)/g['v']      # stance lasts n-1 phases
 def trap(u, r=.20):             # unit move with 20 % ramps: peak speed 1.25 x mean
@@ -51,7 +50,7 @@ def tip(pts, q):
     return best
 def r09(cg, g, lean, ck, frs=np.linspace(0, 1, 9)):
     """every phase, 9 instants, 12 push directions, each stance leg lost in turn (joints locked, leg carries nothing)"""
-    d = cc(g); worst = dict(m5=9, ml=9, tilt=0, bad=0, neg=0, n=0, fmax=0)
+    d = cc(g); worst = dict(m5=9, ml=9, tilt=0, bad=0, neg=0, n=0, fmax=0, ev=[])
     for ph in range(len(g['phases'])):
         for fr in frs:
             sh = g['orb'](ph+fr); ft = f.gait_feet(d, ph, fr)
@@ -66,8 +65,10 @@ def r09(cg, g, lean, ck, frs=np.linspace(0, 1, 9)):
                     worst['neg'] += 1; sw = max(SW, key=lambda v: -float(np.dot(S@v-a, n))); dist = -float(np.dot(S@sw-a, n))
                     if dist < .3: worst['bad'] += 1; continue
                     t = math.atan(hh/dist)                       # tilt until the lifted (locked) foot lands
-                    if f.margin(p+[S@sw], q-n*cg[2]*math.tan(t)) < 0: worst['bad'] += 1
-                    else: worst['tilt'] = max(worst['tilt'], math.degrees(t))
+                    q2 = q-n*cg[2]*math.tan(t)
+                    if f.margin(p+[S@sw], q2) < 0: worst['bad'] += 1; continue
+                    worst['tilt'] = max(worst['tilt'], math.degrees(t))
+                    worst['ev'].append((W*(-m*t+cg[2]*t*t/2), float(fload(p+[S@sw], q2, W)[-1]), t, dist, -m, ph, fr, x, az))   # energy kJ, settled load kN
     return worst
 cgw = f.masses(c, 'walk')[1]; lean = 25-c['body_level_capability_deg']
 head('2. Support margin through the whole swing; loss of all power (R08); loss of one stance leg (R09)')
@@ -106,26 +107,24 @@ print(f'femur angle {deg(rng[0][0]):.0f}..{deg(rng[0][1]):.0f} deg, knee {deg(rn
 
 # --- 4. leg loads while mining -----------------------------------------------------------------------------------
 def mining_leg_loads(lc):
-    """locked legs, least-norm non-negative vertical loads; tool force x 1.25 in every direction, 10 deg slope in 24 directions.
-    where the pivot is already past balance (FoS<1 without stabilisers) nnls residual is reported"""
+    """locked legs, vertical loads balancing weight + every axis_horizontal tool force (firstpass.tool_forces), slope in 24 directions"""
     t = c['tool']; D = P['cutting_model']; m, cg = f.masses(c, 'mine'); cg = np.array(cg); w = m*G/1000; th = math.radians(10)
     F0 = (f.working_force_kN(t) if lc == 'LC1' else t['max_cutting_force_kN'])*D['tool_dynamic_factor']; out = (0,)
-    pts = np.array([l['foot'] for l in c['legs']], float)
-    if lc == 'LC2': pts = np.vstack([pts, c['stabilisers']])
+    pts = [l['foot'] for l in c['legs']]+(c['stabilisers'] if lc == 'LC2' else [])
     for cn, p in t['cut_points'].items():
-        face = np.array((t.get('face_normal') or {}).get(cn, [-1, 0, 0]), float); e1 = np.cross(face, [0, 0, 1.]); e2 = np.cross(face, e1); p = np.array(p, float)
-        for a in range(0, 360, 15):
-            F = (math.cos(math.radians(a))*e1+math.sin(math.radians(a))*e2)*F0+face*F0
+        face = np.array((t.get('face_normal') or {}).get(cn, [-1, 0, 0]), float); p = np.array(p, float)
+        for a, F in f.tool_forces(t, face, F0, D['normal_to_cutting_ratio'], 'axis_horizontal'):
             for s in range(0, 360, 15):
-                g = w*np.array([math.sin(th)*u2(s)[0], math.sin(th)*u2(s)[1], -math.cos(th)]); R = F+g
-                Mo = np.cross(cg, g)+np.cross(p, F); N = -R[2]; q = np.array([-Mo[1], Mo[0]])/N*-1    # centre of pressure
-                q = np.array([-Mo[1]/R[2], Mo[0]/R[2]]); fz = fload(pts, q, N); i = int(fz.argmax())
-                if fz.max() > out[0]: out = (float(fz.max()), i, cn, a, s, float(np.hypot(*R[:2])/N))
+                g = w*np.array([math.sin(th)*u2(s)[0], math.sin(th)*u2(s)[1], -math.cos(th)]); R = F+g; N = -R[2]
+                Mo = np.cross(cg, g)+np.cross(p, F); q = np.array([Mo[1], -Mo[0]])/N
+                if f.margin(pts, q) <= 0: continue
+                fz = fload(pts, q, N)[:len(c['legs'])]; i = int(fz.argmax())
+                if fz[i] > out[0]: out = (float(fz[i]), i, cn, a, s, float(np.hypot(*R[:2])/N))
     return out
 head('4. Leg loads while mining (legs locked)')
-ids = [l['id'] for l in c['legs']]+['brace']; MIN = {}
+ids = [l['id'] for l in c['legs']]; MIN = {}
 for lc in ('LC1', 'LC2'):
-    o = mining_leg_loads(lc); MIN[lc] = o; print(f"{lc}: worst foot {o[0]:.0f} kN at {ids[o[1]]}, tool at '{o[2]}', force dir {o[3]} deg, slope dir {o[4]} deg, horizontal/vertical {o[5]:.2f}, foot pressure {o[0]/c['foot_area_m2']:.0f} kPa")
+    o = mining_leg_loads(lc); MIN[lc] = o; print(f"{lc}: worst foot {o[0]:.0f} kN at {ids[o[1]]}, tool at '{o[2]}', force case {o[3]}, slope dir {o[4]} deg, horizontal/vertical {o[5]:.2f}, foot pressure {o[0]/c['foot_area_m2']:.0f} kPa")
 
 # --- 5. joint loads, cylinders -----------------------------------------------------------------------------------
 KF = P['calc']['horiz_to_vert_leg_load']; LD = P['calc']['leg_dynamic_factor']
@@ -150,7 +149,7 @@ for lc in ('LC1', 'LC2'):
 # uneven-ground bound: same LC2 case but carried by the fewest feet that can balance it
 def bound_legs(lc):
     global fload
-    keep = fload; fload = f.loads; o = mining_leg_loads(lc); fload = keep; return o
+    keep = fload; fload = fewest; o = mining_leg_loads(lc); fload = keep; return o
 mb = bound_legs('LC2'); mk = 300/350                    # rare stall on uneven ground is allowed 350 bar, so scale to the 300 bar target
 y, th, kn, r, z, k = pose('L3', FEET['L3'], np.zeros(2), H_MINE-H)
 add(th, kn, r, z, k, mk*mb[0], mk*mb[5]*mb[0], 'LC2 on three feet x 300/350')
@@ -188,7 +187,26 @@ def cylp(n, th, kn, T):
     q = CY[n]; x = q['sg']*(th if n == 'hip' else kn)+q['off']; L = math.sqrt(q['a']**2+q['b']**2-2*q['a']*q['b']*math.cos(x)); arm = q['a']*q['b']*math.sin(x)/L
     F = -q['sg']*T/arm; return (F/q['Ac'] if F > 0 else -F/q['Ar'])/100, F, arm
 tb = [(r*mb[0]-z*s*mb[5]*mb[0], (r-k[0])*mb[0]-(z-k[1])*s*mb[5]*mb[0]) for s in (-1, 1)]
-print(f"uneven-ground bound for LC2 (three feet carry it): {mb[0]:.0f} kN on one foot = {mb[0]/c['foot_area_m2']:.0f} kPa; hip {max(cylp('hip',th,kn,t[0])[0] for t in tb):.0f} bar, knee {max(cylp('knee',th,kn,t[1])[0] for t in tb):.0f} bar (relief setting 350 bar)")
+print(f"uneven-ground bound for LC2 (fewest feet carry it): {mb[0]:.0f} kN on one foot = {mb[0]/c['foot_area_m2']:.0f} kPa; hip {max(cylp('hip',th,kn,t[0])[0] for t in tb):.0f} bar, knee {max(cylp('knee',th,kn,t[1])[0] for t in tb):.0f} bar (relief setting 350 bar)")
+
+# --- 5b. landing load when a stance leg is lost (R09) ---------------------------------------------------------------
+y, th, kn, r, z, k = pose('L2', FEET['L2'], np.zeros(2), 0.0); BETA = 1.4e6                  # oil bulk modulus kN/m2 incl. hoses, assumption
+comp = 0; RELIEF = 400.0; Fcap = 1e9
+for n, lev_ in (('hip', r), ('knee', r-k[0])):
+    q = CY[n]; _, _, arm = cylp(n, th, kn, 1.0); kc = BETA*q['Ac']/(q['L0']+q['st']/2-.5); comp += (lev_/arm)**2/kc
+    A_loaded = q['Ac'] if -q['sg']*lev_ > 0 else q['Ar']; Fcap = min(Fcap, RELIEF*100*A_loaded*arm/abs(lev_)) if abs(lev_) > .05 else Fcap
+KFOOT = 1/(1.5*comp)                                                                          # 50 % extra compliance for structure and ground
+head('5b. R09 landing: the lifted, hydraulically locked foot catches the machine')
+print(f"foot vertical stiffness about {KFOOT/1000:.1f} MN/m (oil columns + 50 %), foot force at which the {RELIEF:.0f} bar cylinder shock valves open {Fcap:.0f} kN")
+for g, l, ck in ((SLOPE, lean, math.cos(math.radians(25))), (SLOPE, 0, 1), (LEVEL, 0, 1)):
+    w = r09(cgw, g, l, ck); rows = []
+    for E, Fs, t, dist, d, ph, fr, x, az in w['ev']:
+        Fp = Fs+math.sqrt(Fs*Fs+2*KFOOT*E); xs = 0.0
+        if Fp > Fcap: xs = max(0, (E-(Fcap-Fs)**2/2/KFOOT))/max(1e-6, Fcap-Fs) if Fcap > Fs else 9; Fp = Fcap
+        rows.append((math.degrees(t+xs/dist), math.degrees(t), xs, Fp, Fs, E, ph, fr, x, az))
+    a = max(rows, key=lambda v: v[0]); b = max(rows, key=lambda v: v[3])
+    print(f"{g['name']}, {'25 deg' if l else 'level'}: worst total tilt {a[0]:.1f} deg (free fall {a[1]:.1f} deg + shock-valve yield {1000*a[2]:.0f} mm; energy {a[5]:.0f} kJ, settled load {a[4]:.0f} kN); "
+          f"peak landing load {b[3]:.0f} kN = {b[3]/c['foot_area_m2']:.0f} kPa; cases over 10 deg: {sum(v[0]>10 for v in rows)} of {w['n']}")
 
 # --- 6. quasi-static power, flow and regeneration over a gait cycle ------------------------------------------------
 KG = 1.15; m_f, m_t, m_ft = KG*(540+540), KG*(460+460*.5), KG*340        # leg masses: femur+hip cyl, tibia+half knee cyl, foot
@@ -227,3 +245,123 @@ for g, gr_, nm in ((LEVEL, 0, 'level 0.25 m/s'), (SLOPE, 25, 'up 25 deg 0.10 m/s
     for a, n in ((4, 'hip'), (7, 'knee')):
         print(f"   {n}: stance max {X[:,:,a][st].max():.0f} bar, {X[:,:,a+1][st].max():.0f} l/min; swing max {X[:,:,a][sw].max():.0f} bar, {X[:,:,a+1][sw].max():.0f} l/min, {1000*X[:,:,a+2].max():.0f} mm/s; peak joint-side power {np.abs(X[:,:,2 if a==4 else 3]).max():.0f} kW")
     print(f"   yaw: stance torque max {X[:,:,10].max():.0f} kNm (without the 0.47 side-load case), speed max {X[:,:,11].max():.2f} rad/s = {X[:,:,11].max()*9.55:.1f} rpm")
+
+# --- 7. electro-hydrostatic units: demand against what can be bought -----------------------------------------------
+head('7. Electro-hydrostatic units (18 off): duty, candidates')
+yr = []; yt = 0
+for g, grads in ((SLOPE, [np.zeros(2)]+[lev*u2(a) for a in range(0, 360, 30)]), (LEVEL, [np.zeros(2)])):
+    for gr in grads:
+        for ph in range(len(g['phases'])):
+            for fr in np.linspace(0, 1, 5):
+                sh = g['orb'](ph+fr)
+                for i in FEET:
+                    ft, up = foot_at(g, ph, fr, i); y, *_ , = pose(i, ft, sh, dzs(ft, sh, gr)-up); v0 = FEET[i]-HIP[i]; y0 = math.atan2(v0[1], v0[0]); yr.append((y-y0+math.pi)%(2*math.pi)-math.pi)
+ym_ = max(map(abs, yr)); AY = math.pi/4*(2*.16**2-.09**2); XA = .40*math.cos(ym_)
+yaw_flow = max(cycle(g, s_, 0)[0][:, :, 11].max() for g, s_ in ((LEVEL, 0), (SLOPE, 25), (SLOPE, -25)))*.40*AY*6e4
+print(f"yaw: range +/-{math.degrees(ym_):.0f} deg, two push-pull 160/90 cylinders on 0.40 m pins, arm at end of range {XA:.2f} m: {Tyaw} kNm (firstpass, worst load at longest reach) -> {Tyaw/XA/AY/100:.0f} bar; peak flow {yaw_flow:.0f} l/min (equal both ways: ideal for a closed loop)")
+PK = {'hip': (125, 2850, 3250), 'knee': (180, 2500, 2900), 'yaw': (125, 2850, 3250)}        # A4VG cc, max speed continuous / limited, RE 92003 excerpt (B)
+FL = {}
+for n, a in (('hip', 5), ('knee', 8)): FL[n] = max(cycle(g, s_, 0)[0][:, :, a].max() for g, s_ in ((LEVEL, 0), (SLOPE, 25), (SLOPE, -25)))
+FL['yaw'] = yaw_flow
+stq = {n: max(X_[:, :, a][X_[:, :, 0] == 0].max() for X_ in [cycle(g, s_, 0)[0] for g, s_ in ((LEVEL, 0), (SLOPE, 25), (SLOPE, -25))]) for n, a in (('hip', 5), ('knee', 8))}
+for n, (cc_, n1, n2) in PK.items():
+    print(f"{n}: peak flow {FL[n]:.0f} l/min against A4VG{cc_} {cc_*n1*.95/1000:.0f} continuous / {cc_*n2*.95/1000:.0f} short-term l/min")
+print(f"motor: peak coincident joint power is the 'peak joint-side power' of section 6 (<= 20 kW); worst static pressure x worst stance flow (not coincident) hip {CY['hip']['p']*stq['hip']/600:.0f}, knee {CY['knee']['p']*stq['knee']/600:.0f} kW. Candidate Danfoss EM-PMI240-T180-2200: 44 kW, 192 Nm continuous, 700 Nm peak, 85 kg (B)")
+print("Rexroth CytroForce: <=1100-1200 kN, 0.8 m/s, 1.0 m, IP65, industrial (A/B). Hip needs %.0f kN: outside it. CytroMotion: 5-40 C, IP50 (A, RE 62290): fails R16." % abs(CY['hip']['F']))
+
+# --- 8. cutting arm and slew ---------------------------------------------------------------------------------------
+head('8. Drum drive, slew hold and boom check')
+t = c['tool']; q_ = 380.0; print(f"drum: {t['power_kW']} kW at 380 l/min = {t['power_kW']*600/q_:.0f} bar; pump shaft {t['power_kW']/.90:.0f} kW, {t['power_kW']/.90/2100*9549:.0f} Nm at 2100 rpm; displacement {q_/2100/.95*1000:.0f} cm3 (A11VLO190 class)")
+xs_ = -.25; Fw = f.working_force_kN(t)*1.25; Fs_ = t['max_cutting_force_kN']*1.25
+for nme, F_ in (('working', Fw), ('stall', Fs_)):
+    Ts = F_*(max(p[0] for p in t['cut_points'].values())-xs_); print(f"slew hold, {nme} side feed: {Ts:.0f} kNm on the 1.6 m ring; 4 drives, ratio 8.2, need {Ts/8.2/4:.1f} kNm each (Bonfiglioli 711T class 20 kNm stall, B)")
+b_, h_, tt_ = .50, .65, .016; Iz = 2*h_*tt_*((b_-tt_)/2)**2+2*tt_*b_**3/12; Mz = Fs_*4.6; print(f"boom root sideways bending at stall {Mz:.0f} kNm, box 650x500x16: {Mz/(Iz/(b_/2))/1000:.0f} MPa (S690QL, fatigue detail to be checked in Phase 2)")
+
+for n, (x, z) in {'high': (4.1, 6.0), 'low': (4.1, .5), 'reach': (5.0, 3.0), 'side': (4.6, 1.5)}.items():
+    dd = math.hypot(x-1.1-.6, z-2.4); print(f"   arm reach {n}: shoulder (0.6, 2.4) crouched to wrist {dd:.2f} m, boom 3.2 + stick 2.4 m: {'ok' if 1.0 < dd < 5.4 else 'OUT OF REACH'}")
+# --- 9. engine, hybrid against direct drive ------------------------------------------------------------------------
+head('9. Engine, fuel, and what the hybrid is worth')
+pw = r0['power']; d_ = c['drive']; ts = P['duty']['time_split']; h8 = 8; sfc, rho = P['calc']['diesel_sfc_kg_kwh'], P['calc']['diesel_density_kg_l']
+print(f"engine shaft needed {pw['engine_shaft_kW_needed']} kW at rated cut; Volvo Penta TAD884VE 250 kW at 2200 rpm (A, engine-range PDF); battery covers short peaks; fuel {pw['shift_fuel_L']} L/shift, tank 500 L")
+W1 = W; eps = P['calc']['specific_resistance']
+def fuel(kind, wt):
+    v = d_['speed_level_m_s']
+    if kind == 'hybrid': cut, walk, idle, k = t['power_kW']/d_['tool_drive_efficiency']+29, wt*v*eps/.60+25, 25, 1/.90
+    else: cut, walk, idle, k = t['power_kW']/.811+20, wt*v*eps/.35+20, 20+6, 1.04             # engine shaft; 4 % sfc penalty off the best point; 6 kW idle friction
+    return h8*(ts['cutting']*cut*.75+ts['repositioning_walking']*walk+ts['clearing']*.4*cut+ts['idle_or_service']*idle)*k*sfc/rho
+add_kg = {'generator': 395, 'battery': 650, 'DC bus, inverters, cable': 600, 'drum e-motor': 210, '18 electro-hydrostatic units': 2070+2220+1650}
+sub_kg = {'2 engine-driven pumps + gearbox': 420, '18 valve sections with lock valves': 810, 'pipework and hoses': 500, 'extra oil and tank': 450}
+dm = (sum(add_kg.values())-sum(sub_kg.values()))*1.15
+reg = {k: v[1] for k, v in REG.items()}; e_walk = h8*ts['repositioning_walking']*(.7*-reg['level 0.25 m/s']+.15*-reg['up 25 deg 0.10 m/s']+.15*-reg['down 25 deg 0.10 m/s'])
+marm = 1.15*(2000+1100+1200+3050); e_arm = marm*G*3.0/3.6e6*40*h8*ts['cutting']                     # 40 lowerings of 3 m per cutting hour, assumption
+rec = (e_walk+e_arm)*.6*.6; Lreg = rec/.90*sfc/rho
+fh_, fd_ = fuel('hybrid', W), fuel('direct', W-dm*G/1000)
+print(f"hybrid parts add {sum(add_kg.values())} kg and remove {sum(sub_kg.values())} kg: net +{dm/1000:.1f} t with growth")
+print(f"fuel per shift: hybrid {fh_:.0f} L; direct diesel-hydraulic, {dm/1000:.1f} t lighter, {fd_:.0f} L; hybrid saves {fd_-fh_:.0f} L = {100*(fd_-fh_)/fd_:.0f} % before regeneration")
+print(f"regeneration: braking work in walking {e_walk:.0f} kWh + arm lowering {e_arm:.0f} kWh per shift; {rec:.0f} kWh returned at 60 % x 60 % = {Lreg:.1f} L ({100*Lreg/fh_:.1f} %)")
+for a_, b2 in ((.60, .35), (.50, .40)):
+    fw = lambda e, wt, k: h8*ts['repositioning_walking']*wt*d_['speed_level_m_s']*eps/e*k*sfc/rho; print(f"   walking part only: electro-hydrostatic {a_:.2f} -> {fw(a_, W, 1/.9):.0f} L, valve control {b2:.2f} -> {fw(b2, W-dm*G/1000, 1.04):.0f} L")
+fc = lambda: h8*ts['cutting']*.75*sfc/rho
+print(f"   cutting part only: hybrid {fc()*(t['power_kW']/.77+29)/.9:.0f} L, direct {fc()*(t['power_kW']/.811+20)*1.04:.0f} L")
+
+# --- 10. cooling ------------------------------------------------------------------------------------------------------
+head('10. Cooling at rated cut, 35 deg C')
+Pe = pw['engine_shaft_kW_needed']; Qf = Pe*sfc*42.8/3.6; el = Pe*(1-.90)+t['power_kW']/.77*(1-.975*.96); hy = t['power_kW']/.77*.975*.96-t['power_kW']
+print(f"fuel heat {Qf:.0f} kW; jacket + charge air about 32 % = {.32*Qf:.0f} kW (assumption); generator, inverters, motors {el:.0f} kW (65 C loop); hydraulic {hy:.0f} kW; total to coolers {.32*Qf+el+hy:.0f} kW")
+print(f"air for a 25 K rise {(.32*Qf+el+hy)/1.006/25/1.12:.1f} m3/s at 35 C; reversing fan and wide-fin cores needed in limestone dust")
+
+# --- 11. loss of engine / all power ------------------------------------------------------------------------------------
+head('11. Power loss')
+use = 70*.6; print(f"battery 2 x 35 kWh in series, about 700 V, usable {use:.0f} kWh (60 %)")
+print(f"finish one step at {pw['walk_level_kW']} kW for {cycle_s(LEVEL)/3:.1f} s = {pw['walk_level_kW']*cycle_s(LEVEL)/3/3600:.2f} kWh; lower the body 0.9 m: {W*.9/3600:.2f} kWh is released, about 5 kW x 60 s = 0.08 kWh of control; walk 100 m clear of the face at 0.25 m/s = {pw['walk_level_kW']*400/3600:.0f} kWh")
+print(f"battery power for that {pw['walk_level_kW']} kW = {pw['walk_level_kW']/70:.1f} C continuous (pack rating TO VERIFY); battery also lost: pilot-operated lock valves and spring brakes hold every joint; margins as section 2")
+
+# --- 12. sensitivity ------------------------------------------------------------------------------------------------------
+head('12. Sensitivity +/-20 %')
+MU0 = (f.S['mu_mine']['value'], f.S['mu_walk']['value'])
+def sens(k):
+    nm, d, fac = k; f.S['mu_mine']['value'], f.S['mu_walk']['value'] = MU0        # workers are reused: always reset
+    if nm == 'friction': f.S['mu_mine']['value'] = MU0[0]*fac; f.S['mu_walk']['value'] = MU0[1]*fac
+    if nm == 'mass':
+        for i in d['masses']: i['kg'] *= fac
+    if nm == 'CoG height':
+        for i in d['masses']:
+            for kk in ('pos', 'pos_walk', 'pos_mine'):
+                if kk in i: i[kk] = [i[kk][0], i[kk][1], i[kk][2]*fac]
+    w, fv = f.walking(d); m = f.mining(d); return nm, fac, w, m
+if __name__ == '__main__':
+    from concurrent.futures import ProcessPoolExecutor
+    jobs = [('base', copy.deepcopy(c), 1.0)]+[(n, copy.deepcopy(c), x) for n in ('friction', 'mass', 'CoG height') for x in (.8, 1.2)]
+    with ProcessPoolExecutor() as ex:
+        for nm, fac, w, m in ex.map(sens, jobs):
+            A, Bm = m['LC1_working']['axis_horizontal'], m['LC2_stall']['axis_horizontal']
+            print(f"{nm} x{fac}: LC1 tip {A['tipping_fos']} slide {A['sliding_fos']}; LC2 tip {Bm['tipping_fos']} slide {Bm['sliding_fos']}; slope margin {w['slope25']['min_margin_m']} m, slip FoS {w['slip_fos_25deg']}; worst leg {w['worst_leg_vertical_kN']} kN")
+    for u in (80, 100, 120):
+        q2 = f.icr(t['power_kW'], u, t['ucs_limit_MPa'])*P['rock']['density_t_m3']['value']; print(f"rock {u} MPa: {q2:.1f} t/h net" + ('' if u <= t['ucs_limit_MPa'] else '  (above the KR 165 110 MPa rating: no output claimed)'))
+
+    # --- 13. cost ---------------------------------------------------------------------------------------------------------
+    head('13. Cost to prototype (GBP M; every rate except staff and steel is a C2 assumption, no quotations)')
+    kg = {i['name']: i['kg'] for i in c['masses']}; st = sum(v for n, v in kg.items() if any(s in n for s in ('frame', 'coxa', 'femur', 'tibia', 'foot', 'boom', 'stick', 'spades', 'guards')))+1300
+    items = {'staff 185 person-years x 0.12': 185*.12, f'steelwork {st/1000:.1f} t x 20/kg': st*20/1e6, '18 electro-hydrostatic units x 65k': 18*.065, 'their development and qualification': 1.6, '24 leg cylinders x 20k': .48,
+             'engine, generator, battery, inverters, HV': .55, 'drum, drum drive, arm hydraulics, slew': .55, 'cab, ROPS/FOPS design tests': .7, 'controls, sensors, safety PLC': 1.0, 'assembly and test 25 000 h x 65': 1.6,
+             'single-leg and foot test rigs': 3.0, 'spares and one spare leg': 1.2, 'quarry trials, site, plant hire 9 months': 2.2, 'certification, independent safety review, insurance': 1.6}
+    for n, v in items.items(): print(f'   {n}: {v:.2f}')
+    s_ = sum(items.values()); print(f"   subtotal {s_:.1f}; contingency 25 % {s_*.25:.1f}; total {s_*1.25:.1f}. Hybrid-specific part (18 units, their development, generator, battery, HV) about {18*.065+1.6+.45:.1f} before contingency, against about 0.6 for engine pumps and valves")
+    head('14. Cab ROPS test loads, ISO 3471 crawler row above 59.5 t (S1)')
+    print(f"mass {M/1000:.1f} t: lateral {10*M/1000:.0f} kN, lateral energy {2.03*M/1000:.0f} kJ, vertical {19.61*M/1000:.0f} kN, longitudinal {8*M/1000:.0f} kN (standard does not cover legged machines)")
+
+    # --- 15. design variants on the same machine (information, not the submitted concept) ------------------------------------
+    head('15. Variants')
+    def var(k): return k[0], f.mining(k[1]), f.production(k[1])
+    def scale(d, kgout): s = 1-kgout/sum(i['kg'] for i in d['masses']); [i.update(kg=i['kg']*s) for i in d['masses']]
+    V = []; d = copy.deepcopy(c); d['stabilisers'] = []; V.append(('drum, no claw or spades', d))
+    d = copy.deepcopy(c); d['tool']['power_kW'] = 160; V.append(('drum at rated 160 kW', d))
+    d = copy.deepcopy(c); scale(d, sum(add_kg.values())-sum(sub_kg.values())); V.append(('drum, hybrid parts removed', d))
+    e = copy.deepcopy(c); e['tool'].update(type='chain', model='KEMROC EK 160', power_kW=150, max_cutting_force_kN=80.0, drum_diameter_m=.85, rpm=60, ucs_limit_MPa=120)     # S2 catalogue
+    for i in e['masses']:
+        if i['name'].startswith('KR 165'): i['kg'] = 3700+250
+    V.append(('EK 160 chain, claw and spades', e)); d = copy.deepcopy(e); d['stabilisers'] = []; d['masses'] = [i for i in d['masses'] if 'rear spades' not in i['name']]; V.append(('EK 160 chain, no claw or spades', d))
+    d = copy.deepcopy(d); scale(d, .15*sum(i['kg'] for i in d['masses'])); V.append(('EK 160 chain, no claw or spades, 15 % lighter', d))
+    for n, m, p in map(var, V):
+            A, Bm = m['LC1_working']['axis_horizontal'], m['LC2_stall']['axis_horizontal']; print(f"{n}: {m['mass_t']} t; LC1 {A['tipping_fos']} / {A['sliding_fos']}; LC2 {Bm['tipping_fos']} / {Bm['sliding_fos']}; {p['UCS100']['net_t_h']} t/h at 100 MPa")
+    d = copy.deepcopy(c); d['gait'].pop('body_shift_xy_per_phase'); w, fv = f.walking(d); print(f"no body sway: worst leg {fv:.0f} kN, slope margin {w['slope25']['min_margin_m']} m, after losing a leg {w['slope25']['min_margin_after_losing_a_stance_leg_m']} m")

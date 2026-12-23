@@ -82,6 +82,7 @@ def legs():
     for j,v in T.items():
         a=np.array(v); real=a[a[:,0]<=.1001]; res[j]=a
         print(f'{j:5}: angle range {a[:,2].min():.0f} to {a[:,2].max():.0f} deg; torque with 0.47 Fv horizontal {a[:,1].min():.0f} to {a[:,1].max():.0f} kNm; with 0.10 Fv {real[:,1].min():.0f} to {real[:,1].max():.0f} kNm')
+    global legs_min; legs_min=(rr[:,0].min(),np.array(T['knee'])[:,2].min())
     print('common calculator values:',R['joints'])
     return res
 def cyl(D,d): return math.pi/4*(D/1e3)**2, math.pi/4*((D/1e3)**2-(d/1e3)**2)
@@ -104,6 +105,27 @@ def cylinders(res):
         # calculator's worst torque at whichever angle: use mid-range arm
         print(f"      capacity at mid angle {n*p*A1*geo((lo+hi)/2)[1]:.0f} kNm against calculator worst {need} kNm; pressure there {need/(n*A1*geo((lo+hi)/2)[1])/100:.0f} bar; no-horizontal-force mean pressure is about half")
         s['_geo']=geo
+
+def carry():
+    hd("4b Can the hip carry the calculator's worst torque? (P1-0.2 reach, worst leg load, +/-0.47 Fv horizontal)")
+    H=L['femur_joint_height_m']; half=np.linalg.norm(FEET['L1']); sl=math.tan(math.radians(c['body_level_capability_deg'])); fh=.47*FV; a,b=L['femur_m'],L['tibia_m']; w={}
+    for r0 in (R['joints']['stance_reach_range_m'][0],L['nominal_reach_m'],R['joints']['stance_reach_range_m'][1]):
+        for z in (H-half*sl,H,H+half*sl):
+            k=f.ik(L,r0,-z); th=math.degrees(math.atan2(k[1],k[0])); kn=180-(th-math.degrees(math.atan2(-z-k[1],r0-k[0])))
+            for s in (-1,1):
+                for j,T,ang in (('hip',FV*r0+s*fh*z,th),('knee',FV*(r0-k[0])+s*fh*(z+k[1]),kn)):
+                    y=x['cylinders'][j]; A1,A3=cyl(y['bore'],y['rod']); arm_=y['_geo'](ang)[1]; A=A1 if T*y['push_sign']>=0 else A3; pr=abs(T)/(y['n']*A*arm_)/100
+                    q=y['q'] if j=='hip' else 0; xc,zc=q*k[0]/a,q*k[1]/a; Ml=abs(FV*(r0-xc)+s*fh*(z+zc))
+                    if j not in w or pr>w[j][0]: w[j]=(pr,T,r0,z,ang,arm_,abs(T)/arm_/y['n'],Ml)
+                    if j=='hip': w['box']=max(w.get('box',0),Ml)
+                    if j=='knee' and r0>.6: w['knee_ok']=max(w.get('knee_ok',0),pr)
+    p,T,r0,z,ang,ar,F,_=w['hip']; print(f"hip worst pose: {T:.0f} kNm at reach {r0} m, foot {z:.2f} m below joint, femur {ang:.0f} deg, arm {ar:.2f} m: {F:.0f} kN per cylinder = {p:.0f} bar (pump and port relief 350, Liebherr series rating 380)")
+    d=.10; print(f'cylinder pin 100 mm, double shear {F*1e3/2/(math.pi/4*d*d)/1e6:.0f} MPa; spherical bearing SKF GE 100 class C0 3050 kN (B): static factor {3050/F:.1f}')
+    Rp=2*F+FV*1.11; print(f'hip pivot pin 180 mm: bound {Rp:.0f} kN, double shear {Rp*1e3/2/(math.pi/4*.18**2)/1e6:.0f} MPa, bush pressure over 2 x 160 mm {Rp*1e3/(.18*.32)/1e6:.0f} MPa')
+    Z=lambda b_,h_,t_: (b_*h_**3-(b_-2*t_)*(h_-2*t_)**3)/12/(h_/2)
+    print(f"femur box 420x320x16 at cylinder lug: {w['box']:.0f} kNm -> {w['box']*1e3/Z(.32,.42,.016)/1e6:.0f} MPa, FoS on 690 MPa {690/(w['box']*1e3/Z(.32,.42,.016)/1e6):.1f}")
+    print(f"mast and coxa cheeks 2 x 30 x 900 mm: {T:.0f} kNm -> {T*1e3/(2*.03*.9**2/6)/1e6:.0f} MPa; tibia at knee 450x320x16: {R['joints']['knee_kNm']} kNm -> {R['joints']['knee_kNm']*1e3/Z(.32,.45,.016)/1e6:.0f} MPa, FoS {690/(R['joints']['knee_kNm']*1e3/Z(.32,.45,.016)/1e6):.1f}")
+    p,T,r0,z,ang,ar,F,_=w['knee']; print(f"knee worst calculator pose: {T:.0f} kNm at reach {r0} m, knee angle {ang:.0f} deg needs {p:.0f} bar -> NOT carried there; gait pairing in section 3 never goes below {legs_min[0]:.2f} m reach or {legs_min[1]:.0f} deg. Other calculator poses need up to {w['knee_ok']:.0f} bar")
 
 # ---------------------------------------------------------------- 5 gait timing, flow, pumps
 def gait():
@@ -170,11 +192,11 @@ def hydro(mode,Tb,ts,lift=None,N=40,half=True):
 # ---------------------------------------------------------------- 6 engine and cooling
 def engine():
     hd('6 Engine, cooling'); p=R['power']; d=c['drive']
-    print('calculator:',p); need=p['engine_shaft_kW_needed']; print(f"Volvo Penta TAD883VE 235 kW: margin {235/need:.2f}; mass +20 % -> {235/(need*1.17):.2f}")
+    print('calculator:',p); need=p['engine_shaft_kW_needed']; print(f"Volvo Penta TAD884VE 250 kW: margin {250/need:.2f}; mass +20 % -> {250/(need*1.17):.2f}")
     walk=max(p['walk_level_kW'],p['walk_25deg_kW'])-d['aux_kW']; descend=W*.1*math.sin(math.radians(25))
     oilw=walk*(1-d['actuation_efficiency'])+15; oilb=96/d['tool_drive_efficiency']-96+.35*96+10
     print(f'oil heat: walking {oilw:.0f} kW, 25 deg descent {oilw*.4+descend:.0f} kW, breaking {oilb:.0f} kW -> oil cooler {1.15*max(oilw,oilb):.0f} kW at 35 degC air, 75 degC oil (UA {1.15*max(oilw,oilb)/40:.1f} kW/K)')
-    print(f'engine coolant + charge air about 0.60 x 235 = {0.6*235:.0f} kW (A, TO VERIFY on engine data sheet); air flow for total at 20 K rise {(0.6*235+1.15*max(oilw,oilb))/(1.005*1.146*20):.1f} m3/s')
+    print(f'engine coolant + charge air about 0.60 x 250 = {0.6*250:.0f} kW (A, TO VERIFY on engine data sheet); air flow for total at 20 K rise {(0.6*250+1.15*max(oilw,oilb))/(1.005*1.146*20):.1f} m3/s')
     print(f"fuel tank for 1.5 shifts: {p['shift_fuel_L']*1.5:.0f} l")
 
 # ---------------------------------------------------------------- 7 power loss
@@ -199,24 +221,26 @@ def four_leg_margin(mode):
     return mm
 
 # ---------------------------------------------------------------- 8 loss of a stance leg
-def arrest(e,arms,clr,Fa,hc):
+def arrest(e,arms,clr,Fa,hc,ke=0.):
     """added tilt at which pad absorbers (constant relief force Fa each, contact after closing clr) have taken all the energy
-    released by weight W rotating about the remaining support line; e = CoG distance past that line, arms = pad distances from it"""
+    released by weight W rotating about the remaining support line; e = CoG distance past that line, arms = pad distances from it, clr = pad clearance (one value or one per pad)"""
+    cl=np.broadcast_to(clr,len(arms))
     for th in np.linspace(0,math.radians(30),601):
-        E=W*(e*math.sin(th)+hc*(1-math.cos(th))); D=sum(Fa*max(0,a*math.sin(th)-clr*math.cos(th)) for a in arms)
-        if th>0 and D>=E: return th,E,max(0,max(arms)*math.sin(th)-clr)
+        E=ke+W*(e*math.sin(th)+hc*(1-math.cos(th))); D=sum(Fa*max(0,a*math.sin(th)-k_*math.cos(th)) for a,k_ in zip(arms,cl))
+        if th>0 and D>=E and Fa*sum(a for a,k_ in zip(arms,cl) if a*math.sin(th)>k_)>=W*(e+hc*th): return th,E,max(0,max(a*math.sin(th)-k_ for a,k_ in zip(arms,cl)))
     return math.radians(30),E,9.
-def pads_at(s,u,tan_b,clr):
-    k=x['skid']; out=[]
-    for sx in (-k['x'],k['x']):
+def pads_at(s,u,tan_b,clr,drop=(0,0)):
+    """pad positions with each link lowered to clr above local ground; drop = extra ground depth under rear, front pads. Second value: clearance left, larger where the link is too short"""
+    k=x['skid']; out=[]; gap=[]
+    for sx,dr in zip((-k['x'],k['x']),drop):
         for sy in (-1,1):
             y=sy*2.9
             for _ in range(60):
-                dep=min(max(k['hinge_z']+tan_b*(np.array([sx,y])@u)-clr,0.05),k['link']*.98); y=.5*y+.5*sy*(k['hinge_y']+math.sqrt(k['link']**2-dep**2))
-            out.append(np.array([sx,y])+s)
-    return out
-def leg_loss():
-    hd('8 R09 loss of one stance leg'); k=x['skid']; cg=np.array(R['walking']['cog_walk']); lv=c['body_level_capability_deg']; Fa=k['force_kN']; hc=cg[2]
+                want=k['hinge_z']+dr+tan_b*(np.array([sx,y])@u)-clr; dep=min(max(want,0.05),k['link']*.98); y=.5*y+.5*sy*(k['hinge_y']+math.sqrt(k['link']**2-dep**2))
+            out.append(np.array([sx,y])+s); gap.append(clr+max(0,want-dep))
+    return out,gap
+def leg_loss(fk):
+    hd('8 R09 loss of one stance leg'); k=x['skid']; cg=np.array(R['walking']['cog_walk']); lv=c['body_level_capability_deg']; Fa=k['force_kN']; hc=cg[2]; vb={m:v[1] for m,v in fk.items()}
     def cases(mode,moving):
         S,sh=(x['stride_level_m'],x['body_shift_level']) if mode=='level' else (x['stride_slope_m'],x['body_shift_slope']); sh=np.array(sh,float); cc=copy.deepcopy(c); cc['gait']['stride_m']=S
         for ph in ((1,3) if moving else range(4)):
@@ -227,29 +251,30 @@ def leg_loss():
                 for az in ([None] if mode=='level' else range(0,360,15)):
                     u=np.zeros(2) if az is None else np.array([math.cos(math.radians(az)),math.sin(math.radians(az))]); yield a,s,u,cg[:2]+s+hc*math.tan(0 if az is None else math.radians(25-lv))*u
     def run(mode,moving,clr,sel,label):
-        n=need=unp=0; T=E_=st=0; mg=9; tb=0 if mode=='level' else math.tan(math.radians(lv))
+        n=need=unp=0; T=E_=st=0; ke=.5*M*vb[mode]**2/1e3 if moving else 0.; mg=9; tb=0 if mode=='level' else math.tan(math.radians(lv))
         for a,s,u,q in cases(mode,moving):
-            P=pads_at(s,u,tb,clr)
+            sets=[pads_at(s,u,tb,clr)] if sel=='all' else [pads_at(s,u,tb,clr,d) for d in ((.5,0),(0,.5))]
             for lost in a:
                 keep=[a[i] for i in a if i!=lost]; 
-                for pr in ([P] if sel=='all' else [P[:2],P[2:]]):
+                for pr,gp in sets:
                     n+=1
                     if len(keep)==3:
                         if f.margin(keep,q)>=0: continue
                         H=f.hull(keep); A,B=max(((A,B) for A,B in zip(H,np.roll(H,-1,0))),key=lambda ab:np.array([(ab[1]-ab[0])[1],-(ab[1]-ab[0])[0]])@(q-ab[0])/np.linalg.norm(ab[1]-ab[0]))
                     else: A,B=keep
                     need+=1; tt=(B-A)/np.linalg.norm(B-A); nn=np.array([-tt[1],tt[0]]); nn=nn if (q-A)@nn>=0 else -nn; e=(q-A)@nn
-                    near=[p for p in pr if (p-A)@nn>.4]
+                    near=[p for p in pr if (p-A)@nn>.4]; ng=[g for p,g in zip(pr,gp) if (p-A)@nn>.4]
                     if not near: unp+=1; continue
-                    th,E,sk=arrest(e,[(p-A)@nn for p in near],clr,Fa,hc); T=max(T,math.degrees(th)); E_=max(E_,E); st=max(st,sk); mg=min(mg,f.margin([A,B]+near,q+nn*hc*math.sin(th)))
+                    th,E,sk=arrest(e,[(p-A)@nn for p in near],ng,Fa,hc,ke); T=max(T,math.degrees(th)); E_=max(E_,E); st=max(st,sk); mg=min(mg,f.margin([A,B]+near,q+nn*hc*math.sin(th)))
         ok='PASS' if unp==0 and T<=10 and mg>=0 and st<=k['stroke_m'] else 'FAIL'
         print(f"{mode}, {label}, clearance {clr:.2f} m: {n} cases, {need} need arrest, {unp} have no pad on the falling side; worst tilt {T:.1f} deg, stroke {st:.2f} m, energy {E_:.0f} kJ, static margin after {mg:.2f} m -> {ok}")
     for mode in ('level','slope25'):
         for clr in (k['clearance_m'],k['clearance_max_m']): run(mode,False,clr,'all','one leg swinging, 4 pads ready')
-        run(mode,True,k['clearance_max_m'],'all','body moving on 4 legs, 4 pads ready'); run(mode,True,k['clearance_edge_m'],'pair','body moving, only front or rear pads ready (0.5 m edge under the others)')
+        run(mode,True,k['clearance_max_m'],'all','body moving on 4 legs, 4 pads ready'); [run(mode,mv,k['clearance_max_m'],'edge',lb+' at a 0.5 m edge, front or rear pads lowered over the drop') for mv,lb in ((False,'one leg swinging'),(True,'body moving'))]
     belly=L['femur_joint_height_m']-.35
+    print(f'landing load: each pad absorber relieves at {Fa} kN; worst case three pads = {3*Fa} kN = {3*Fa/W:.1f} x weight. Free fall onto rigid pads (no absorber) from 0.20 m clearance would arrive at about {math.sqrt(2*G*.10):.1f} m/s at the CoG. Moving cases include {.5*M*vb["level"]**2/1e3:.0f} kJ of body motion.')
     print(f'without pads: 2 feet remain, always falls. Bare belly at {belly:.2f} m clearance, contact 2.2 m from the tip line: {math.degrees(math.atan(belly/2.2)):.0f} deg -> FAILS. Belly at 0.30 m ride height: {math.degrees(math.atan(.30/2.2)):.0f} deg plus crush, prepared floor only, and it cannot cross a 0.5 m step.')
-    print(f"swing with one pad left over a 0.5 m drop: {math.degrees(math.atan((0.5+k['clearance_m'])/2.3)):.0f} deg -> would FAIL, hence the interlock: no leg lifts until all four pads read <= {k['clearance_max_m']} m above local ground.")
+    print(f"swing with one pad left over a 0.5 m drop (not lowered): {math.degrees(math.atan((0.5+k['clearance_m'])/2.3)):.0f} deg -> would FAIL, hence the interlock: no leg lifts and no body move starts until all four pads read <= {k['clearance_max_m']} m above local ground.")
 
 # ---------------------------------------------------------------- 9 arm
 def arm():
@@ -263,17 +288,16 @@ def arm():
         t=np.array(tip); hb=mb*(e[0]-sh[0])/2+ms*((e[0]+w[0])/2-sh[0])+mt*((w[0]+t[0])/2-.15-sh[0]); hs=ms*(w[0]-e[0])/2+mt*((w[0]+t[0])/2-.15-e[0])
         F=c['tool']['feed_force_kN']*1.25; mom=lambda o:-( (t-o)[0]*(-F*d[1])-(t-o)[1]*(-F*d[0]) )
         rows.append((nme,t,e,w,hb,hs,mom(sh),mom(e))); print(f'{nme}: shoulder hold {hb:.0f}, feed adds {-mom(sh):+.0f} kNm; elbow hold {hs:.0f}, feed adds {-mom(e):+.0f} kNm')
-    Tb,Ts=a['shoulder_cap_kNm'],a['elbow_cap_kNm']; Fm=0; Fmin=1e9
+    Tb,Ts=a['shoulder_cap_kNm'],a['elbow_cap_kNm']; print(f'port-relief caps: shoulder {Tb} up / {a["shoulder_down_cap_kNm"]} down kNm, elbow {Ts} kNm. Force across the tool in the vertical plane that the caps allow:')
+    vm=0
     for nme,t,e,w,hb,hs,_,_ in rows:
-        for q in range(0,360,10):
-            u=np.array([math.cos(math.radians(q)),math.sin(math.radians(q))]); o1=(t-sh)[0]*u[1]-(t-sh)[1]*u[0]; o2=(t-e)[0]*u[1]-(t-e)[1]*u[0]
-            lim=1e9
-            for o,hold,cap in ((o1,hb,Tb),(o2,hs,Ts)):          # joint torque = hold + F*o (reaction on tip along u is -u) kept within +/-cap
-                if abs(o)>1e-6: lim=min(lim,(cap+hold)/abs(o) if o<0 else (cap-hold)/abs(o)) if True else lim
-            if lim<1e8: Fm=max(Fm,lim if lim<400 else 0); Fmin=min(Fmin,lim)
-    print(f'with caps {Tb}/{Ts} kNm: tip force {Fmin:.0f} kN (weakest direction) up to {Fm:.0f} kN in kinematically strong directions')
-    print(f"the calculator's LC2 uses {c['tool']['max_cutting_force_kN']} kN; an open-ended boom relief alone cannot guarantee it in singular directions, so a load-limiting pin/relief on the breaker cradle is required (see report)")
-    print(f"sliding limit on 10 deg floor (level force, mu 0.6): {(R['mining']['mass_t']*G*(.6*math.cos(math.radians(10))-math.sin(math.radians(10)))):.0f} kN: above this the feet slide before the machine tips at z=6 m? tip limit {R['mining']['mass_t']*G*(2.6+R['mining']['cog_mine'][0]-R['mining']['cog_mine'][2]*math.tan(math.radians(10)))/6:.0f} kN")
+        lx,le=(t-sh)[0],(t-e)[0]; up=min((Tb-hb)/lx,(Ts-hs)/max(le,.1)); dn=min((a['shoulder_down_cap_kNm']+hb)/lx,(Ts+hs)/max(le,.1)); vm=max(vm,up,dn); print(f'  {nme}: lifting {up:.0f} kN, pressing down {dn:.0f} kN')
+    F=c['tool']['max_cutting_force_kN']; print('  sideways: slew relief '+str(a['slew_cap_kNm'])+' kNm caps the tip at '+', '.join(f'{n} {a["slew_cap_kNm"]/math.hypot(p[0],p[1]):.0f} kN' for n,p in c['tool']['cut_points'].items())+f'; along the tool: feed-slide relief {F} kN')
+    old=f.tool_forces
+    for lab,sel in (('along tool / 45 deg',lambda q:abs(q)<=45),('sideways',lambda q:60<=abs(q)<=90),('vertical',lambda q:q==999)):
+        for Fm in (80,100,130):
+            cc=copy.deepcopy(c); cc['tool']['max_cutting_force_kN']=Fm; f.tool_forces=lambda *z,s=sel:[q for q in old(*z) if s(q[0])]; m=f.mining(cc)['LC2_stall']['axis_horizontal']; print(f"  LC2 {lab} {Fm} kN: tipping {m['tipping_fos']}, sliding {m['sliding_fos']}")
+    f.tool_forces=old
 
 # ---------------------------------------------------------------- 10 operator, ROPS, flyrock, rake
 def operator():
@@ -304,7 +328,7 @@ def sens():
             print(nme,s,keys(f.run(cc))); f.S['mu_walk']['value'],f.S['mu_mine']['value']=o
     for F in (30,60,80):
         cc=copy.deepcopy(c); cc['tool']['feed_force_kN']=F; r=f.run(cc)['mining']['LC1_working']['axis_horizontal']; print('feed force',F,'kN: LC1',r['tipping_fos'],r['sliding_fos'])
-    for F in (75,100,120):
+    for F in (60,70,100):
         cc=copy.deepcopy(c); cc['tool']['max_cutting_force_kN']=F; r=f.run(cc)['mining']['LC2_stall']['axis_horizontal']; print('peak force',F,'kN: LC2',r['tipping_fos'],r['sliding_fos'])
     cc=copy.deepcopy(c); cc['stabilisers']=[]; r=f.run(cc)['mining']['LC2_stall']['axis_horizontal']; print('LC2 without skids:',r['tipping_fos'],r['sliding_fos'])
     cc=copy.deepcopy(c); cc['gait']['body_shift_xy_per_phase']=x['body_shift_level']; cc['gait']['stride_m']=x['stride_level_m']; print('level gait with its own smaller shift: margin',f.run(cc)['walking']['level']['min_margin_m'])
@@ -316,4 +340,4 @@ def cost():
     for k,v in x['cost_MGBP'].items(): t+=v; print(f'{k:55}{v:6.2f}')
     k=x['contingency']; print(f"{'subtotal':55}{t:6.2f}\n{'contingency '+str(int(k*100))+' %':55}{t*k:6.2f}\n{'TOTAL':55}{t*(1+k):6.2f}")
 if __name__=='__main__':
-    blow(); rates(); res=legs(); cylinders(res); fk=gait(); engine(); power_loss(fk); leg_loss(); arm(); operator(); sens(); cost()
+    blow(); rates(); res=legs(); cylinders(res); carry(); fk=gait(); engine(); power_loss(fk); leg_loss(fk); arm(); operator(); sens(); cost()
