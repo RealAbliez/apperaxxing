@@ -31,6 +31,8 @@ export class App {
   private readonly timer = new Timer();
   private readonly errors: string[] = [];
   private readonly params = new URLSearchParams(location.search);
+  /** Drawing size that ignores the window, for the speed test. */
+  fixedSize: [number, number] | null = null;
 
   constructor(private readonly host: HTMLElement) {
     const level = parseQuality(this.params.get('q'), 'high');
@@ -83,7 +85,11 @@ export class App {
     this.applyQuality(ctx.quality.level);
     this.resize();
     addEventListener('resize', () => this.resize());
-    if (ctx.shotMode) this.installShotApi(); else this.loop();
+    if (ctx.shotMode) { this.installShotApi(); return; }
+    const c = layout.cameras[this.params.get('cam') ?? 's_bridge'] ?? layout.cameras.bridge;
+    ctx.camera.fov = c.fov; ctx.camera.position.fromArray(c.pos); ctx.camera.updateProjectionMatrix(); ctx.camera.lookAt(new Vector3().fromArray(c.look));
+    this.timer.connect(document);
+    this.resume();
   }
 
   private async place(path: string, at: string | [number, number, number], o: { shadow?: boolean; collide?: 'col' | 'mesh' | 'none' } = {}): Promise<LoadedModel> {
@@ -114,10 +120,10 @@ export class App {
 
   resize(): void {
     const { renderer, camera, quality } = this.ctx;
-    const w = this.host.clientWidth || innerWidth, h = this.host.clientHeight || innerHeight;
-    const dpr = this.ctx.shotMode ? 1 : Math.min(devicePixelRatio, quality.maxPixelRatio);
+    const [w, h] = this.fixedSize ?? [this.host.clientWidth || innerWidth, this.host.clientHeight || innerHeight];
+    const dpr = this.ctx.shotMode || this.fixedSize ? 1 : Math.min(devicePixelRatio, quality.maxPixelRatio);
     renderer.setPixelRatio(dpr);
-    renderer.setSize(w, h);
+    renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     this.atmosphere.pipeline.resize(Math.round(w * dpr), Math.round(h * dpr), quality);
@@ -134,8 +140,10 @@ export class App {
     this.atmosphere.pipeline.render(ctx.scene, ctx.camera, ctx.quality);
   }
 
-  private loop(): void {
-    this.timer.connect(document);
+  step(dt: number, t: number): void { this.frame(dt, t); }
+  stop(): void { this.ctx.renderer.setAnimationLoop(null); }
+
+  resume(): void {
     this.ctx.renderer.setAnimationLoop((now) => {
       this.timer.update(now);
       this.frame(Math.min(this.timer.getDelta(), 0.1), this.timer.getElapsed());

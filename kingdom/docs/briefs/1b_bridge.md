@@ -22,7 +22,7 @@ From the threshold at y = 300 inwards, about 26 x 26 m around (-20, 50), softly 
 * **Stair to the wall-walk** along the inside of the west wall, from about (-44, 36) up to the ivy tower's door at 14 m, two flights, thick solid balustrade, a small arch under the landing with a wooden door.
 * **Fountain** (-7, 49), radius 4.2: eight-sided basin, a stem of three carved bowls, gold crown on top, water surface for agent 2's water material (name the material `water`), wet moss.
 * Against the wall between tower and gate: a gardener's lean-to with teal slates and timber posts, a wall spout with a stone trough, two stone benches, big planters with topiary sockets, a hand-cart with flower pots, stacked firewood. All chunky, rounded, a little crooked. 25-35 k triangles in all.
-* A low retaining wall and steps where the ground meets the first terrace (`terraces[1]`, y = 7, edge at z = 30) with the blind arcade 5.4 m high, and the great stair itself: 12 m wide, 35 steps, solid stepped cheeks with planters.
+* The first terrace (`terraces[1]`, y = 7, south edge at z = 30): retaining wall with a blind arcade 5.4 m high, balustrade, floor (paving near the edge, lawn behind), and the **great stair**: 12 m wide, 35 steps, solid stepped cheeks with planters. It is the second focal point of the wide courtyard view. The second terrace and everything on it is agent 1a's.
 
 ## Rules
 * All positions from `src/world/layout.json`. Deck height function: write it once and share it (the player walks on it; the flora agent needs it: also export the deck as a clean collider).

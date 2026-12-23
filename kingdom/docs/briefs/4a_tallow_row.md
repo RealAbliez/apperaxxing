@@ -4,25 +4,29 @@ You build forty-five metres of crooked, glowing, lived-in alley. It is poor, cle
 Own: `blender/undercity/` (except files starting with `land`), `src/modules/undercity/alley.ts`, `public/assets/undercity/` (except `land*`). Agent 4b builds the giant hand, the old nave and the city around you.
 
 ## Pictures you are building for
-1. **`s_alley`** at (33.3, 1.7, 177), looking north: a narrow canyon of leaning houses. Left foreground a giant half-buried stone face whose mouth is somebody's front door, warm light behind its teeth. Right foreground a market stall with a patched awning. Middle: a broken old-kingdom arch, twice as big as anything people build today, spanning the alley, with a rope bridge and laundry slung between its stumps. **Focal point: the neon-green alchemy shop at the bend behind the arch**, steam curling through its light. Beyond it haze and a hint of a sun shaft.
-2. **`s_up`** at (35.4, 1.5, 141), looking up to the north-west: roof edges, pipes and laundry as a dark frame around a hazy teal gap with the island far above. West side is low here (roofs below about 6 m), so the view opens.
-3. The same alley walked in the other direction must be finished too. No stage-set backs within 12 m of the path.
+The plan is tested in grey boxes: see `shots/tmp/alley/s_alley.png`, `s_up.png`, `back.png` and `tallowRow()` in `src/blockout/lower.ts` (every plot with its numbers). Keep that composition.
+1. **`s_alley`** (camera at (34.9, 1.7, 185.8), looking north): a narrow canyon of leaning houses. Left foreground a giant half-buried **stone face** whose mouth is somebody's front door, warm light behind its teeth. Right foreground a **market stall** with a patched awning in front of an amber shop window. Middle: the canyon narrows, laundry and a rope bridge overhead, a broken old-kingdom arch twice as big as anything people build today. **Focal point: the neon-green alchemy shop that closes the view straight ahead behind the arch**, steam curling through its light. A giant chain hangs in the strip of teal haze above.
+2. **`s_up`** (camera at (30.6, 1.55, 145.6), at the turn, looking up to the north-west): roof edges, a stub of the arch, a rope and pipes as a dark frame; beyond them the hand of the Bearer, two giant chains, and the island in the bright hole in the clouds. The houses on the north-west side are low here (roofs below about 5 m), so the view opens.
+3. **Back view** (`--at "27.4,1.7,134,33,3.6,150,64"`): the alley seen from its other end, with the arch and the shop's side. Must be finished too. No stage-set backs within 12 m of the path.
 
-## Plan (three.js x, z; alley centre line in `undercity.alley.points`, 4 m wide)
+## Plan (three.js x, z; centre line in `undercity.alley.points`, 4 m wide)
+The alley runs straight north from z = 189 to z = 152, passes under the arch at z = 151.4, meets the alchemy shop and turns left (north-west) towards the Drizzle. "Set back" is measured from the edge of the 4 m path.
 West side, south to north:
-* **W1** z 179-172: candle-maker's house, 3 storeys, timber and rust, awning, racks of hanging candles.
-* **W2** z 171-163: **the Face.** Old-kingdom statue head (`bone_plaster`, 6.5-7 m high), sunk to the chin and tilted back about 12 degrees, calm, eyes closed, one cheek broken away, nose worn. The open mouth is a door with a crooked lamp and two steps; a shack sits on its brow like a hat, a stove pipe comes out behind the ear, plants in tins on the lower lip. Sculpt it from an implicit surface or layered forms with a voxel remesh. Your own face: not from any film, game or real monument.
-* **W3** z 162-153: four storeys, each overhanging the last by 0.4-0.8 m, propped by raking beams, a cantilevered box window, a ladder.
-* west pier of the **arch** (z about 150, 13 m to the crown if it were whole, `stone_ruin` blocks of 1-2 m, `voussoirs`): one half springs far over the alley, the other is a stump; ribs stick out; shacks lean on it.
-* **W4** z 147-138: one storey plus a stair (22 steps, along the wall) up to a platform and the **rope bridge** (y about 6.5) that crosses to the east side.
-* **W5** z 137-127: low sheds, water tanks, pipes with a drip.
+* **W0** z 192-183: two quiet storeys, set back 1 m: dark frame at the picture's edge.
+* **W1** z 180.5-172.5: **the Face.** Old-kingdom statue head (`bone_plaster`, about 7 m high), centre 4.7 m from the centre line, sunk to the chin, tilted back about 12 degrees and **turned about 35 degrees towards the south, so the camera sees a three-quarter view**: calm, eyes closed, one cheek broken away, nose worn. The open mouth is a door with a crooked lamp and two steps; a shack sits on its brow like a hat, a stove pipe comes out behind the ear, plants in tins on the lower lip. Sculpt it from an implicit surface or layered forms with a voxel remesh. Your own face: not from any film, game or real monument.
+* **W2** z 171.6-163.4: candle-maker's house, 3 storeys, timber, racks of hanging candles, awning.
+* **W3** z 162.6-154: four storeys, each overhanging the last by 0.4-0.8 m, propped by raking beams, a cantilevered box window, a ladder.
+* west pier of the **arch** (z = 151.4, 13 m to the crown if it were whole, `stone_ruin` blocks of 1-2 m, `voussoirs`): this half springs far over the alley; the east one is a stump. Ribs stick out; shacks lean on it; a **rope bridge** (y about 6.5) and laundry hang between the stumps.
+* **W4** z 148.6-142.4: one storey, set back 0.5 m, with an outside stair (22 steps) to a platform and the rope bridge.
+* **W5, W6** z 141-124: low sheds, water tanks, pipes with a drip, set back 0.8-1 m.
 East side:
-* **E1** z 179-172: three storeys, plaster and patches, shutters, a pulley with a basket.
-* **E2** z 171-164: **market stall** pushing 1 m into the alley: posts, patched awning (`cloth_patch`, colours in Tint), a counter with sloped crates of odd vegetables, dried fish, jars with small glowing things, scales, baskets, sacks; behind it a shop with a wide amber window.
-* **E3** z 163-154: four storeys leaning over the alley (about 5 degrees), rusted sheets, a magenta sign (tube shaped like a moth or a cup) and a stack of pipes.
+* **E0** z 192-183: two storeys, set back 1 m, dark.
+* **E1** z 181.4-172.8, set back 2.2 m: **market stall** in front, 2.6 m from the centre line: posts, patched awning (`cloth_patch`, colours in Tint), a counter with sloped crates of odd vegetables, dried fish, jars with small glowing things, scales, baskets, sacks. Behind it a shop with a wide amber window.
+* **E2** z 171.6-163.8: three storeys, plaster and patches, shutters, a pulley with a basket.
+* **E3** z 163-154.8: four storeys leaning over the alley (about 5 degrees), rusted sheets, a magenta sign (tube shaped like a moth or a cup) and a stack of pipes.
 * east pier of the arch.
-* **E4** z 147-137: **the alchemy shop.** Its front turns to face you across the bend. Big round window with thick bars, behind it green vats and glass columns; a copper still on a balcony, coiled pipes, a leaning brick chimney, rows of coloured bottles, a glowing green tube sign (bottle), barrels with green drips, a steam vent.
-* **E5** z 136-126: tanks and a workshop front; the alley opens towards the Drizzle.
+* **E4: the alchemy shop**, centre (36.4, 143.6), front facing south and turned about 17 degrees towards the west, 8 m wide, two storeys, chimney to 13 m: it closes the view. Big round window (2.7 m) with thick bars, behind it green vats and glass columns; a copper still on a balcony, coiled pipes, a leaning brick chimney, rows of coloured bottles, a glowing green tube sign (bottle), barrels with green drips, a steam vent.
+* **E5, E6** z 138.5-122: tanks and a workshop front, set back 0.9 m; the alley opens towards the Drizzle.
 Heights vary between 5 and 13 m; the skyline must not be a straight edge.
 
 ## Kit first (`blender/undercity/parts.py`)
@@ -44,4 +48,4 @@ Sockets `SKT_light_*` with radius and intensity: amber 70 %, green around E4 (2-
 * Order: rough volumes in engine from both cameras → light plan → arch, Face, alchemy shop → houses → stall and props → ground → second pass on the weakest third.
 
 ## Check
-`--shots s_alley,s_up --only undercity,atmosphere` and with neighbours; also `--at "31.6,1.7,131,36.4,3.4,152,64"` (looking back) and a view from a roof. Blurred thumbnail: does the green shop win? Is there one dark, quiet area on each side?
+`--shots s_alley,s_up --only undercity,atmosphere` and with neighbours; also the back view and a view from a roof. Blurred thumbnail: does the green shop win? Is there one dark, quiet area on each side?

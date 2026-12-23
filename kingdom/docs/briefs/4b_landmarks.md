@@ -1,7 +1,7 @@
 # Agent 4b: the Bearer, the old nave and the city around them
 
 You build what makes the undercity a *place*: the colossal stone hand everybody lives under, the ribs of the cathedral-city it belonged to, and the ember-bed of roofs that fills the basin.
-Own: `blender/undercity/land*.py`, `src/modules/undercity/landmarks.ts`, `public/assets/undercity/land*`. Agent 4a builds Tallow Row (centre line `undercity.alley.points`) in detail: keep everything of yours at least 9 m away from that line between z = 124 and z = 182. Their parts kit (`blender/undercity/parts.py`) may help you later.
+Own: `blender/undercity/land*.py`, `src/modules/undercity/landmarks.ts`, `public/assets/undercity/land*`. Agent 4a builds Tallow Row (centre line `undercity.alley.points`) in detail: keep everything of yours at least 9 m away from that line between z = 122 and z = 192. Their parts kit (`blender/undercity/parts.py`) may help you later.
 
 ## Pictures you are building for
 * **`s_down`** and `down`: from the cliff 300 m above. Through torn cloud you see a dark bowl full of tiny warm lights: the main street is one bright amber vein, side alleys are threads, a green pool here, a magenta corner there, and in the middle a giant stone hand reaching up at you.

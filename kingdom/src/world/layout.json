@@ -491,14 +491,16 @@
   },
   "alley": {
    "name": "Tallow Row",
-   "_comment": "sample alley, runs north, parallel to the main street, and opens on the Drizzle",
+   "_comment": "sample alley: runs north straight at the alchemy shop, then turns left towards the Drizzle, with the Bearer in view",
    "points": [
-    [34, 180],
-    [31, 169],
-    [33, 158],
-    [37, 147],
-    [36, 136],
-    [31, 124]
+    [35, 189],
+    [34.4, 177],
+    [33.4, 165],
+    [33.4, 154],
+    [31.6, 147],
+    [28.4, 140.5],
+    [26.6, 131],
+    [27, 119]
    ],
    "width": 4.0
   },
@@ -583,10 +585,11 @@
    "r1": 5
   },
   {
-   "top": [-30, 230, 262],
-   "bottom": [34, 0, 131],
-   "r0": 5,
-   "r1": 7
+   "top": [-36, 230, 268],
+   "bottom": [28, 0, 137],
+   "r0": 4.5,
+   "r1": 6.5,
+   "note": "lands in Tallow Row behind the arch"
   }
  ],
  "spawn": {
@@ -644,7 +647,7 @@
   },
   "s_bridge": {
    "label": "Sample: bridge at eye height",
-   "pos": [-15.6, 302.3, 118],
+   "pos": [-15.6, 301.9, 118],
    "look": [-19.4, 312.5, 70],
    "fov": 60
   },
@@ -662,15 +665,15 @@
   },
   "s_alley": {
    "label": "Sample: undercity alley",
-   "pos": [33.3, 1.7, 177],
-   "look": [33.4, 4.6, 150],
-   "fov": 62
+   "pos": [34.9, 1.7, 185.8],
+   "look": [34.0, 4.6, 150],
+   "fov": 56
   },
   "s_up": {
    "label": "Sample: view up from the alley",
-   "pos": [35.4, 1.5, 141],
-   "look": [16, 62, 92],
-   "fov": 74
+   "pos": [30.6, 1.55, 145.6],
+   "look": [10, 46, 96],
+   "fov": 72
   }
  },
  "ledge": {

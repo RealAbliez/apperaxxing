@@ -64,9 +64,9 @@ export function streets(b: Builder, glow: Builder, L: Layout): void {
   const u = L.undercity, r = rng(77), avoid = (x: number, z: number, pad: number) =>
     distPath(x, z, u.street.points) < u.street.width / 2 + pad || distPath(x, z, u.alley.points) < u.alley.width / 2 + pad
     || Math.hypot(x - u.bearer.pos[0], z - u.bearer.pos[2]) < u.bearer.plazaRadius + pad || Math.hypot(x - u.pool.pos[0], z - u.pool.pos[2]) < u.pool.radius + pad
-    || Math.hypot(x - u.fallenSpire.pos[0], z - u.fallenSpire.pos[2]) < 8;
+    || Math.hypot(x - u.fallenSpire.pos[0], z - u.fallenSpire.pos[2]) < 8 || distPath(x, z, u.alley.points) < 10.5;
   // rows facing the main street and the alley
-  for (const [pts, half, minF, maxF] of [[u.street.points, u.street.width / 2, 2, 4], [u.alley.points, u.alley.width / 2, 2, 4]] as const) {
+  for (const [pts, half, minF, maxF] of [[u.street.points, u.street.width / 2, 2, 4]] as const) {
     const c = new CatmullRomCurve3(pts.map((p) => new Vector3(p[0], 0, p[1]))), len = c.getLength();
     for (const side of [-1, 1]) for (let s = 2.4; s < len - 2; ) {
       const w = 4 + r() * 2.6, p = c.getPointAt(Math.min(1, (s + w / 2) / len)), t = c.getTangentAt(Math.min(1, (s + w / 2) / len)), d = 4.4 + r() * 1.6;
@@ -171,7 +171,7 @@ export function people(b: Builder, spots: [number, number, number][]): void {
 
 export function clutter(b: Builder, glow: Builder, L: Layout): void {
   const r = rng(13), u = L.undercity;
-  for (const [pts, half, n] of [[u.street.points, u.street.width / 2, 34], [u.alley.points, u.alley.width / 2, 12]] as const) {
+  for (const [pts, half, n] of [[u.street.points, u.street.width / 2, 34]] as const) {
     const c = new CatmullRomCurve3(pts.map((p) => new Vector3(p[0], 0, p[1])));
     for (let i = 0; i < n; i++) {
       const f = (i + 0.5) / n, p = c.getPointAt(f), t = c.getTangentAt(f), s = i % 2 ? 1 : -1;
@@ -193,4 +193,44 @@ export function clutter(b: Builder, glow: Builder, L: Layout): void {
       }
     }
   }
+}
+
+/** Tallow Row by hand: one plot per house, so the two alley cameras can be composed before anything is modelled. */
+export function tallowRow(b: Builder, glow: Builder, L: Layout): void {
+  const c = new CatmullRomCurve3(L.undercity.alley.points.map((p) => new Vector3(p[0], 0, p[1]))), N = 200;
+  const at = (z: number) => { let k = 0, m = 1e9; for (let i = 0; i <= N; i++) { const d = Math.abs(c.getPointAt(i / N).z - z); if (d < m) { m = d; k = i / N; } } return { p: c.getPointAt(k), t: c.getTangentAt(k) }; };
+  /** side: 1 west, -1 east. out: metres from the centre line to the front. */
+  const spot = (side: number, z: number, out: number) => { const { p, t } = at(z); return { x: p.x + t.z * out * side, z: p.z - t.x * out * side, yaw: Math.atan2(-t.z * side, t.x * side) }; };
+  const r = rng(31), skins = ['wood_plank', 'metal_rust', 'plaster_grime', 'wood_plank', 'metal_rust'] as const;
+  const house = (side: number, z0: number, z1: number, floors: number[], o: { set?: number; turn?: number; over?: number; depth?: number; lean?: number; win?: string[] } = {}): void => {
+    const w = z0 - z1, d = o.depth ?? 5, s = spot(side, (z0 + z1) / 2, 2.1 + (o.set ?? 0) + d / 2), yaw = s.yaw + (o.turn ?? 0), cs = Math.cos(yaw), sn = Math.sin(yaw); let y = 0, push = 0;
+    floors.forEach((h, i) => {
+      const x = s.x + sn * push, z = s.z + cs * push, W = w * (0.98 + r() * 0.05);
+      b.box(W, h, d, skins[Math.floor(r() * 5)], { at: [x, y, z], rot: [0, yaw, (o.lean ?? 0) * 0.5] }, undefined, 1.02); b.box(W + 0.3, 0.24, d + 0.3, 'wood_beam', { at: [x, y + h - 0.12, z], rot: [0, yaw, 0] });
+      if (o.win?.[i]) for (const q of i % 2 ? [-0.22, 0.24] : [0.1]) glow.box(1.0, 1.1, 0.1, 'moss', { at: [x + cs * q * W + sn * (d / 2 + 0.06), y + 1.0, z - sn * q * W + cs * (d / 2 + 0.06)], rot: [0, yaw, 0] }, o.win[i]);
+      y += h; push += (o.over ?? 0.4) * (0.7 + r() * 0.6);
+    });
+    b.add(gable(w * 1.12, 1.4 + r() * 1.6, d * 1.2, r() < 0.5), r() < 0.5 ? 'metal_rust' : 'shingle_scrap', { at: [s.x + sn * push * 0.8, y - 0.05, s.z + cs * push * 0.8], rot: [0.05, yaw, (r() - 0.5) * 0.14] });
+  };
+  const A = AMBER, X = '';
+  house(1, 192, 183.4, [3, 2.7], { set: 1.0, win: [X, A] }); house(1, 171.6, 163.4, [3, 2.7, 2.7], { win: [X, A, X] }); house(1, 162.6, 154, [2.9, 2.7, 2.6, 2.6], { over: 0.5, win: [X, A, X, A] }); house(1, 148.6, 142.4, [2.7], { set: 0.5, win: [A] }); house(1, 141, 133, [2.4], { set: 0.8 }); house(1, 132, 124, [2.6], { set: 1 });
+  house(-1, 192, 183.4, [3, 2.8], { set: 1.0, win: [X, X] }); house(-1, 181.4, 172.8, [3.1, 2.7], { set: 2.2, win: [A, X] }); house(-1, 171.6, 163.8, [3, 2.8, 2.6], { win: [X, X, A] }); house(-1, 163, 154.8, [2.9, 2.8, 2.7, 2.6], { over: 0.5, win: [X, X, MAGENTA, A] });
+  house(-1, 138.5, 130.5, [3, 2.4], { set: 0.9 }); house(-1, 129.5, 122, [2.8], { set: 0.9, win: [A] });
+  // the stone face with a door in its mouth and a shack for a hat
+  const f = spot(1, 176.4, 4.7), F = (a: number, y: number, d: number): [number, number, number] => [f.x + Math.cos(f.yaw) * a + Math.sin(f.yaw) * d, y, f.z - Math.sin(f.yaw) * a + Math.cos(f.yaw) * d];
+  b.blob(3.6, 'bone_plaster', { at: F(0, 2.9, 0), scale: [0.94, 1.12, 0.92], rot: [-0.2, f.yaw, 0] }, undefined, 0.03, 3); b.box(0.9, 2.3, 1.2, 'bone_plaster', { at: F(0, 2.7, 2.9), rot: [-0.3, f.yaw, 0] }, undefined, 0.6);
+  for (const q of [-1.35, 1.35]) b.box(1.7, 0.5, 0.6, 'bone_plaster', { at: F(q, 4.6, 2.75), rot: [-0.3, f.yaw, q * 0.08] }); glow.box(1.3, 1.9, 0.3, 'moss', { at: F(0, 0.15, 3.05), rot: [0, f.yaw, 0] }, A);
+  b.box(4.6, 2.4, 3.4, 'wood_plank', { at: F(0.2, 6.2, -0.4), rot: [0, f.yaw + 0.12, 0.06] }); b.add(gable(5.6, 1.6, 4.2), 'shingle_scrap', { at: F(0.1, 8.5, -0.4), rot: [0, f.yaw + 0.12, 0.05] }); glow.box(0.8, 0.8, 0.1, 'moss', { at: F(0.8, 7, 1.4), rot: [0, f.yaw + 0.12, 0] }, A);
+  // market stall
+  const m = spot(-1, 177, 2.6); b.box(4.4, 0.95, 1.3, 'wood_plank', { at: [m.x, 0, m.z], rot: [0, m.yaw, 0] }); b.box(5, 0.12, 2.8, 'cloth_patch', { at: [m.x + 0.3, 2.7, m.z], rot: [0.26, m.yaw, 0.03] }, '#A5667A'); for (const q of [-2.1, 2.1]) b.box(0.12, 2.8, 0.12, 'wood_beam', { at: [m.x + Math.cos(m.yaw) * q + Math.sin(m.yaw) * 0.8, 0, m.z - Math.sin(m.yaw) * q + Math.cos(m.yaw) * 0.8] });
+  glow.blob(0.2, 'moss', { at: [m.x - 0.3, 2.35, m.z] }, A, 0);
+  // the broken arch
+  const { p } = at(151.4); for (const q of [-1, 1]) { b.box(3, q < 0 ? 7.4 : 5.6, 3, 'stone_ruin', { at: [p.x + q * 4.3, -0.3, 151.4] }, undefined, 0.9); }
+  b.tube([new Vector3(p.x - 4.3, 6.6, 151.4), new Vector3(p.x - 3.7, 9.6, 151.4), new Vector3(p.x - 1.9, 12, 151.4), new Vector3(p.x + 0.4, 13.2, 151.4)], 1.05, 7, 'stone_ruin'); b.tube([new Vector3(p.x + 4.3, 5, 151.4), new Vector3(p.x + 3.9, 7.6, 151.4), new Vector3(p.x + 3.2, 9.2, 151.4)], 1.0, 7, 'stone_ruin');
+  b.tube([new Vector3(p.x - 4, 7.2, 153), new Vector3(p.x, 6.4, 153), new Vector3(p.x + 4, 7, 153)], 0.32, 5, 'rope'); for (let i = 0; i < 5; i++) b.box(0.8, 1.2, 0.05, 'cloth_patch', { at: [p.x - 2.6 + i * 1.2, 4.6 + (i % 2) * 0.2, 157.5 - i * 0.2] }, ['#C98A5A', '#7E9C93', '#A5667A', '#C9B27C', '#5F6F95'][i]);
+  // alchemy shop: closes the straight part of the alley, round green window, sign, copper still, chimney
+  const e = { x: 36.4, z: 143.6 }, ey = -0.3, E = (a: number, y: number, d: number): [number, number, number] => [e.x + Math.cos(ey) * a + Math.sin(ey) * d, y, e.z - Math.sin(ey) * a + Math.cos(ey) * d];
+  b.box(8, 4.4, 6, 'plaster_grime', { at: E(0, 0, 0), rot: [0, ey, 0] }, undefined, 1.02); b.box(8.6, 0.26, 6.6, 'wood_beam', { at: E(0, 4.3, 0), rot: [0, ey, 0] }); b.box(6.4, 3, 5.4, 'wood_plank', { at: E(0.5, 4.5, 0.4), rot: [0, ey, 0.04] }); b.add(gable(7.6, 2.6, 6.4), 'metal_rust', { at: E(0.4, 7.4, 0.4), rot: [0, ey, 0.05] });
+  glow.cyl(1.35, 1.35, 0.14, 20, 'moss', { at: E(-0.9, 2.5, 3.1), rot: [Math.PI / 2, ey, 0] }, GREEN); glow.box(0.5, 1.1, 0.12, 'moss', { at: E(-3.6, 3.7, 3.7), rot: [0, ey, 0] }, GREEN); b.blob(1.0, 'copper_green', { at: E(2.3, 5.7, 3.6), scale: [1, 1.2, 1] }, undefined, 0); b.box(2.6, 0.2, 1.8, 'wood_beam', { at: E(2.3, 4.4, 3.8), rot: [0, ey, 0] }); b.cyl(0.55, 0.42, 6.4, 9, 'brick_soot', { at: E(3.0, 7, -1.2), rot: [0, 0, 0.09] });
+  b.box(1.1, 2.1, 0.14, 'wood_plank', { at: E(1.6, 0, 3.05), rot: [0, ey, 0] }, '#6f9a94');
 }

@@ -79,6 +79,11 @@ Read its docstring and signatures first (400 lines). It makes bevelled, slightly
 
 **Its one big idea:** every texture has a table of painted cells (`blender/lib/patterns.json`: stones, planks, tiles, in metres). The kit maps each modelled stone onto one painted stone, and `field()` raises real blocks exactly where the painting shows one. So painted edges and modelled edges always agree. Keep it that way: **UVs are metres**, never stretched more than about 25 %.
 
+Three things that are easy to get wrong:
+* **Closed round walls:** give the wall a length in UV metres that is a multiple of 8 (scale u inside `surf`), so painting and brush marks meet without a seam, and put the start of u on the side nobody looks at (north-east above).
+* **Openings:** `field(skip=...)` only keeps the raised stones away; the wall surface itself continues. Leave real holes by building the wall from panels around the opening, then add reveals.
+* Raised stones look best in groups (corners, foot, around openings, under the crown) with calm wall between, not sprinkled evenly.
+
 You may write your own helpers in your folder. If you make a mesh without the kit, it must carry the same data:
 
 ### 4.3 Vertex data
@@ -126,6 +131,7 @@ One class per folder, exported from `index.ts`, implementing `KingdomModule` (`s
 * `ctx.place('castles/x.glb', 'hero')` loads, adds, and registers shadows, colliders, sockets and lights. Use it for every static assembly.
 * Shadows: three.js lights and `castShadow` are **not** used. Register casters with `ctx.shadows.add(object, { wind })`.
 * `ctx.lights.add(...)` for small lights that do not come from a socket.
+* A material that other builders' models need too (`water`): `ctx.assets.provide('water', material)` in your `load`. Every mesh with that Blender material name gets it, in all models.
 * Everything animated is a function of the time `t` passed to `update` or of `uTime`, so screenshots are repeatable.
 * Respect `ctx.quality` (Low, Medium, High): `foliageDensity`, `lodScale`, `volumetricSteps`...
 * No per-frame allocations. Dispose what you replace.
@@ -183,15 +189,15 @@ A castle corner with bridge, tree and ivy, and one undercity alley, to final qua
 ### Lower: Tallow Row
 | Piece | Where | Owner |
 |---|---|---|
-| Alley, 4 m wide, about 45 m long | centre line `undercity.alley.points`, from z = 180 to z = 136 | 4a |
-| Broken old-kingdom arch across the alley | about z = 150, 13 high, 2x castle scale | 4a |
+| Alley, 4 m wide, about 45 m long | centre line `undercity.alley.points`, z = 189 to z = 122; straight to the arch, then left | 4a |
+| Broken old-kingdom arch across the alley | z = 151.4, 13 high, 2x castle scale | 4a |
 | 8-10 stacked shacks, alchemy shop, market stall, stairs, rope bridge, pipes, laundry, signs, props | both sides | 4a |
 | A giant stone face, half buried, used as somebody's front door | one side, near the stall | 4a |
 | Ground: wet cobbles, puddles, gutter | whole alley plus 2 m under every wall | 4a |
 
 | The Bearer, the old nave, the city that fills the basin | `undercity.*` in the layout | 4b |
 
-Behind and above it: haze, the gap in the clouds, the hero island's underside, a sun shaft crossing the alley near z = 131-140 (agent 6), drips and steam (agent 7, later).
+Behind and above it: haze, the gap in the clouds, the hero island's underside, a sun shaft landing in the alley near (28, 137) (agent 6), drips and steam (agent 7, later).
 
 ### Review cameras
 `s_hero` (corner from the air), `s_bridge` (bridge at eye height), `s_court` (inside the gate), `s_down` (from the bridge gap to the undercity), `s_alley` (undercity street level), `s_up` (from the alley to the island). They stand in for the six final cameras until the whole world exists. Everything visible in them must be finished.

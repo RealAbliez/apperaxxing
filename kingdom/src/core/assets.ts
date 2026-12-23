@@ -1,5 +1,5 @@
 /** Asset loading with real progress. Every GLB is unpacked the same way: materials by name, sockets, colliders. */
-import { BufferAttribute, BufferGeometry, Mesh, Object3D, Quaternion, Vector3, type Texture, type WebGLRenderer } from 'three';
+import { BufferAttribute, BufferGeometry, Mesh, Object3D, Quaternion, Vector3, type Material, type Texture, type WebGLRenderer } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
@@ -20,6 +20,9 @@ export class AssetStore {
   private readonly ktx2 = new KTX2Loader();
   private readonly loaded = new Map<string, { got: number; total: number }>();
   private readonly models = new Map<string, Promise<LoadedModel>>();
+  /** Materials that a module supplies for everybody ('water', ...), and the meshes waiting for them. */
+  private readonly provided = new Map<string, Material>();
+  private readonly byMaterial = new Map<string, Mesh[]>();
   onProgress: (fraction: number, label: string) => void = () => {};
 
   constructor(renderer: WebGLRenderer, private readonly library: () => MaterialLibrary) {
@@ -71,22 +74,35 @@ export class AssetStore {
     return p;
   }
 
+  /** Use this material for every mesh whose Blender material is called `name`, in all models loaded before or after. */
+  provide(name: string, material: Material): void {
+    this.provided.set(name, material);
+    this.byMaterial.get(name)?.forEach((m) => { m.material = material; });
+  }
+
   private async loadModel(path: string): Promise<LoadedModel> {
     const data = await this.bytes(path);
     const gltf = await this.gltf.parseAsync(data, '');
     const root = gltf.scene;
     root.name = path;
     root.updateMatrixWorld(true);
-    const sockets: Socket[] = [], colliders: Mesh[] = [];
+    const sockets: Socket[] = [], colliders: Mesh[] = [], named: [Mesh, string][] = [];
     root.traverse((o) => {
       if (o.name.startsWith('SKT_')) sockets.push(readSocket(o, path));
       const mesh = o as Mesh;
       if (!mesh.isMesh) return;
       if (inCollider(o)) { mesh.visible = false; colliders.push(mesh); return; }
       const mat = Array.isArray(mesh.material) ? mesh.material[0] : mesh.material;
-      prepareGeometry(mesh.geometry, mat.name.replace(/\.\d+$/, ''));
+      const name = mat.name.replace(/\.\d+$/, '');
+      named.push([mesh, name]);
+      prepareGeometry(mesh.geometry, name);
     });
     this.library().assign(root);
+    for (const [mesh, name] of named) {
+      if (name in SURFACE_LAYERS || name === 'surface' || name === 'cloth' || name === 'glow') continue;
+      const list = this.byMaterial.get(name) ?? []; list.push(mesh); this.byMaterial.set(name, list);
+      const mat = this.provided.get(name); if (mat) mesh.material = mat;
+    }
     return { root, sockets, colliders };
   }
 }

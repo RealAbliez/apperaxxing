@@ -44,3 +44,9 @@ Own: `src/modules/paint/`, `tools/paint/`, `public/assets/paint/`. Read `STYLE_G
 * Tile preview: 2 x 2 repeats next to the palette, at 100 % and at 25 %. Look for repeats, noise, mud.
 * In the engine: `public/assets/test/kit.glb` (tower, wall, arch, planks) with `--view test/kit.glb --world upper` and `--world lower`; the blockout with `--blockout all --shots s_bridge,s_hero,s_alley`; and the other agents' models as they arrive.
 * Compare against the words "hand-painted, chunky, calm, confident". Then ask: would an Arcane background painter sign this?
+
+## Notes from the lead (added while you work)
+* **Brush seam on round towers.** `kBrush` samples at 0.42 tiles per metre, so where a closed wall meets itself (u = 0 and u = 24 m) the brush marks jump and a vertical line shows in half-light. Use brush tiles of 2, 4, 8, 16 m (powers of two). Modellers make every closed wall a multiple of 8 m around, so the near scales then match. For the far scales blend in a projection that has no seam, or fade them near a seam.
+* The light border on the test tower (`test/kit2.glb`, closed tower with window, banner and stepped roof) looks scratched: many thin parallel lines. It should be a few broad dabs with a torn edge.
+* A test model with all special cases is at `public/assets/test/kit2.glb`.
+* **Lead's look at the first tiles (12:02):** superb start. Stone, slates, rock, door, signs and stained glass set the standard: do not lose their calm and their confident strokes. To improve: `turf` repeats one tuft shape everywhere and reads as fish scales (want broad calm colour patches, tufts only in clusters, about 40 % of the area); `moss` and the lichen on `bark` and verdigris on `gold_aged` look like confetti (want larger, softer dabs that merge, dark underside, a few light ones on top); `paving_ivory` has slightly too many dark slivers in the joints.

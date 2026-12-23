@@ -36,7 +36,7 @@ One link model (5.5 x 3.4 m, bar 0.9 m, worn flat at the contact, rust and verdi
 
 ## 8. Water
 * Stream: from the culvert in the castle wall (x = 22, z = 63) 4-5 m over stones to the lip.
-* **Gate waterfall** (`waterfalls[0]`): leaves the lip as one clear sheet, hits a rock shelf about 9 m down, splits into three to five strands, breaks into threads, and is mist after about 120 m. Own shader (`ctx.materials.createShader`): long flowing brush strokes at two or three speeds, bright foam strokes, soft teal in the thick parts, edges torn by the brush map, thinning to nothing with fall distance; mist as a few large soft cards at the shelf and at the end. It must read as painted water, not as scrolling noise and not as a white ribbon. Same material for the small falls on the west, east and Abbey sides, and for the fountain surface (`water` material: tell the lead what to assign).
+* **Gate waterfall** (`waterfalls[0]`): leaves the lip as one clear sheet, hits a rock shelf about 9 m down, splits into three to five strands, breaks into threads, and is mist after about 120 m. Own shader (`ctx.materials.createShader`): long flowing brush strokes at two or three speeds, bright foam strokes, soft teal in the thick parts, edges torn by the brush map, thinning to nothing with fall distance; mist as a few large soft cards at the shelf and at the end. It must read as painted water, not as scrolling noise and not as a white ribbon. Same material for the small falls on the west, east and Abbey sides, and for the fountain surface (call `ctx.assets.provide('water', yourPoolMaterial)` in `load`: every mesh with the Blender material `water` gets it).
 * `SKT_mist_*` and `SKT_sound_waterfall` sockets.
 
 ## Rules

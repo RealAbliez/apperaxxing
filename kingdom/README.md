@@ -19,8 +19,10 @@ Open the address it prints. Click the picture to look around with the mouse.
 | W A S D + mouse | fly |
 | Space / left Ctrl | up / down |
 | left Shift | five times faster |
+| 1 to 6 | jump to the six review cameras |
 
 Add `?q=low`, `?q=medium` or `?q=high` to the address to change the quality level, and `?blockout=all` to see the grey-box layout of both worlds.
+Add `?bench=1` to measure FPS and GPU time on your own computer at 1920 x 1080 (about 90 seconds; the results stay in your browser).
 Walking with collision, the opening flight, sound and a settings menu come in step 5.
 
 ## Where things are

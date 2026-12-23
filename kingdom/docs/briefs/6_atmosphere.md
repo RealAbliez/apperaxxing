@@ -32,3 +32,6 @@ Own: `src/modules/atmosphere/`, `tools/atmosphere/`, `public/assets/atmosphere/`
 * `--blockout all --shots hero,bridge,courtyard,down,street,up,s_hero,s_bridge,s_court,s_down,s_alley,s_up` in small sizes. Judge the sky with `--at "0,330,300,0,380,-200,70"` and other directions (north, west into the sun, east, straight along the horizon).
 * Agent 5 replaces flat colours with painted textures while you work; that is expected. Coordinate through the numbers in the style guide, not by editing their files.
 * Read your own pictures as a painter: is there one focal point, are there three values, is the sky calmer than the castle?
+
+## Notes from the lead (added while you work)
+* First sky band (12:02): beautiful, exactly the right painter's hand. Keep the big warm cumulus and the swirl of strokes around the sun. Watch out for: small detached dashes along the horizon near the sun (they read as birds or dirt), and the straight lower edge of the cloud banks (hide it in the cloud sea).

@@ -2,6 +2,9 @@
 import { Euler, Vector3 } from 'three';
 import type { Ctx, KingdomModule } from '../../core/types';
 
+/** Keys 1 to 6. */
+const VIEWS = ['s_hero', 's_bridge', 's_court', 's_down', 's_alley', 's_up'];
+
 export class Player implements KingdomModule {
   readonly name = 'player' as const;
   private readonly keys = new Set<string>();
@@ -12,7 +15,12 @@ export class Player implements KingdomModule {
     if (ctx.shotMode) return;
     const el = ctx.renderer.domElement;
     el.addEventListener('click', () => { void el.requestPointerLock(); });
-    addEventListener('keydown', (e) => this.keys.add(e.code));
+    addEventListener('keydown', (e) => {
+      this.keys.add(e.code);
+      const c = ctx.layout.cameras[VIEWS[Number(e.code.replace('Digit', '')) - 1]];
+      if (!c) return;
+      ctx.camera.fov = c.fov; ctx.camera.updateProjectionMatrix(); ctx.camera.position.fromArray(c.pos); ctx.camera.lookAt(c.look[0], c.look[1], c.look[2]); this.velocity.set(0, 0, 0);
+    });
     addEventListener('keyup', (e) => this.keys.delete(e.code));
     addEventListener('mousemove', (e) => {
       if (document.pointerLockElement !== el) return;
