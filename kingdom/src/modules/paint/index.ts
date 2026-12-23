@@ -15,7 +15,7 @@ import { SURFACE_FRAG, SURFACE_VERT } from './surface';
 const LAYER_DEFAULTS: Record<SurfaceId, [string, number, number, number, number]> = {
   stone_ivory: ['#DCCBA8', 0.25, 0.0, 0, 0.20], stone_trim: ['#E8D8B6', 0.25, 0.04, 0, 0.14],
   stone_frieze: ['#E8D8B6', 1.0, 0.04, 0, 0.12], paving_ivory: ['#BFAE8F', 0.25, 0.05, 0, 0.16],
-  slate_teal: ['#3F8283', 0.33, 0.16, 0, 0.18], gold_aged: ['#C9973F', 0.5, 0.9, 1, 0.18],
+  slate_teal: ['#3F8283', 1 / 3, 0.16, 0, 0.18], gold_aged: ['#C9973F', 0.5, 0.9, 1, 0.18],
   rock_cliff: ['#9C8674', 0.125, 0.0, 0, 0.30], turf: ['#5F8D3B', 0.2, 0.0, 0, 0.30],
   bark: ['#73594A', 0.4, 0.0, 0, 0.26], cloth_royal: ['#1F5F68', 1.0, 0.05, 0, 0.12],
   stone_ruin: ['#566268', 0.2, 0.05, 0, 0.22], cobble_wet: ['#424A4F', 0.25, 0.55, 0, 0.22],
@@ -25,6 +25,8 @@ const LAYER_DEFAULTS: Record<SurfaceId, [string, number, number, number, number]
   shingle_scrap: ['#54443F', 0.4, 0.1, 0, 0.2], cloth_patch: ['#C9B9A0', 0.5, 0.0, 0, 0.16],
   rope: ['#8A7250', 1.0, 0.0, 0, 0.1], moss: ['#6F8438', 0.4, 0.0, 0, 0.3],
   door_royal: ['#4A5A50', 0.5, 0.08, 0, 0.14], bone_plaster: ['#6E7A78', 0.125, 0.04, 0, 0.26],
+  sign_atlas: ['#8A6A4A', 0.5, 0.02, 0, 0.12], glass_stained: ['#D9A860', 1.0, 0.5, 0, 0.06],
+  brick_soot: ['#6A4038', 0.4, 0.02, 0, 0.2], copper_green: ['#4F8F7C', 0.5, 0.45, 0.6, 0.18], glass_window: ['#FFC27A', 1.0, 0.4, 0, 0.06],
 };
 
 function placeholderArrays(): { albedo: DataArrayTexture; data: DataArrayTexture } {
@@ -133,7 +135,7 @@ export function createMaterialLibrary(U: SharedUniforms): MaterialLibrary {
       }`,
   });
 
-  const special = new Map<string, Material>([['glow', glow], ['glass_stained', glow], ['glass_window', glow]]);
+  const special = new Map<string, Material>([['glow', glow]]);
 
   const get = (id: SurfaceId | SpecialId): Material => {
     if (id === 'cloth_royal' || id === 'cloth_patch') return cloth;

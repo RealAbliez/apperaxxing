@@ -20,12 +20,14 @@ export class Blockout implements KingdomModule {
     falls(water, L);
     for (const g of glow.spots) {
       const vat = g.at[1] > 20 && g.tint === '#4CF07A';
-      ctx.lights.add({ position: new Vector3(...g.at), color: new Color(g.tint), radius: vat ? 30 : 6.5, intensity: vat ? 9 : 0.42 });
+      ctx.lights.add({ position: new Vector3(...g.at), color: new Color(g.tint), radius: vat ? 22 : 5.5, intensity: vat ? 3.2 : 0.11 });
     }
     people(up, [[-18.4, 301.5, 112], [-20.6, 301.2, 92], [-19, 300, 74], [4, 300, 40], [-8, 300, 34]]);
     people(low, [[3.5, 0, 202], [-3.6, 0, 186], [-1.4, 0, 168], [2.4, 0, 150], [31.5, 0, 168], [36, 0, 146], [-6, 0, 101]]);
     const group = [up.build(ctx.materials.surface, 'blockout-upper'), low.build(ctx.materials.surface, 'blockout-lower'), glow.build(ctx.materials.get('glow'), 'blockout-glow'), water.build(ctx.materials.cloth, 'blockout-water')];
-    group.forEach((m) => { ctx.scene.add(m); if (m.name !== 'blockout-water') ctx.shadows.add(m); });
+    const part = new URLSearchParams(location.search).get('blockout') ?? 'all';
+    group.forEach((m, i) => {
+      if ((part === 'upper' && (i === 1 || i === 2)) || (part === 'lower' && (i === 0 || i === 3))) return; ctx.scene.add(m); if (m.name !== 'blockout-water') ctx.shadows.add(m); });
     group.slice(0, 2).forEach((m) => ctx.collision.addStatic(m));
   }
 }

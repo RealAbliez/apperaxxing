@@ -116,7 +116,7 @@ Colours are *painted albedo targets*, before lighting. Pick from these lists. Mi
 | Stair riser x tread | 0.20 x 0.34 m (chunky) |
 | Lantern | 0.45-0.65 m tall |
 | Giant chain link | about 5.5 x 3.4 m, bar 0.9 m thick |
-| The Bearer (stone hand) | about 26 m tall |
+| The Bearer (stone hand) | 42 m tall |
 
 Put a 1.75 m figure in at least one of your own review renders.
 

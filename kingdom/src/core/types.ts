@@ -1,5 +1,5 @@
 import type { Camera, Color, Object3D, PerspectiveCamera, Scene, Vector3, WebGLRenderer } from 'three';
-import type { AssetStore } from './assets';
+import type { AssetStore, LoadedModel } from './assets';
 import type { Layout } from './layout';
 import type { QualitySettings } from './quality';
 import type { SharedUniforms } from './uniforms';
@@ -21,7 +21,7 @@ export interface KingdomModule {
 }
 
 export type ModuleName =
-  | 'paint' | 'atmosphere' | 'islands' | 'castles' | 'flora' | 'undercity' | 'vfx' | 'player' | 'blockout';
+  | 'paint' | 'atmosphere' | 'islands' | 'castles' | 'flora' | 'undercity' | 'vfx' | 'player' | 'blockout' | 'viewer';
 
 /** Marker placed in Blender as an empty called SKT_<kind>_<detail>_<nn>. Position is in world space. */
 export interface Socket {
@@ -72,6 +72,9 @@ export interface Ctx {
   readonly shadows: ShadowRegistry;
   readonly collision: CollisionRegistry;
   readonly lights: LightRegistry;
+  /** Put a GLB into the scene at an anchor ('hero' = 0,300,0 or 'lees' = 0,0,0) or a position, and register everything it brings:
+   *  shadows, COL_ colliders, SKT_ sockets (in world space) and SKT_light lights. Returns the model that was placed. */
+  place(path: string, at: string | [number, number, number], options?: { shadow?: boolean; collide?: 'col' | 'mesh' | 'none' }): Promise<LoadedModel>;
   /** All sockets from all loaded GLBs. Filled during `init`, complete once every module has been initialised. */
   readonly sockets: Socket[];
   quality: QualitySettings;

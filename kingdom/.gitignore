@@ -10,3 +10,5 @@ __pycache__/
 # raw exports and texture working files are rebuilt by the pipeline
 .build/
 shots/tmp/
+# test models for looking at the shader
+public/assets/test/

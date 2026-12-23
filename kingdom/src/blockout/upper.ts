@@ -6,11 +6,24 @@ export function towerShape(b: Builder, t: Pick<TowerDef, 'r' | 'h' | 'roof' | 'l
   const { r, h, roof } = t, lean = (t.lean * Math.PI) / 180, kind = t.top ?? 'witch';
   const rot: [number, number, number] = [lean * 0.4, 0, -lean];
   b.lathe([[r * 1.36, -6], [r * 1.32, 0], [r * 1.12, h * 0.1], [r, h * 0.3], [r * 0.92, h * 0.62], [r * 0.94, h * 0.84], [r * 1.02, h * 0.87], [r * 1.26, h * 0.92], [r * 1.28, h], [r * 1.1, h], [r * 1.1, h - 0.5], [0, h - 0.5]], 20, 'stone_ivory', { at, rot });
+  const E = new Euler(rot[0], 0, rot[2], 'YXZ'), at0 = new Vector3(...at);
+  if (r > 2.6) for (let y = 6, i = 0; y < h * 0.84; y += 5.5, i++) { // stair windows every 5.5 m give the eye a ruler
+    const a = 0.9 + (i % 3) * 0.75 + (i % 2) * 2.2, k = y / h, R = r * (k < 0.3 ? 1.12 - (k - 0.1) * 0.6 : 1 - (k - 0.3) * 0.25);
+    const q = new Vector3(Math.cos(a) * R, y, Math.sin(a) * R).applyEuler(E).add(at0); b.box(0.9, 2.1, 0.5, 'metal_dark', { at: [q.x, q.y, q.z], rot: [0, Math.PI / 2 - a, 0] }, '#8f86a8');
+  }
   const up = new Vector3(0, h - 0.6, 0).applyEuler(new Euler(rot[0], 0, rot[2], 'YXZ'));
   const top: [number, number, number] = [at[0] + up.x, at[1] + up.y, at[2] + up.z], R: [number, number, number] = [rot[0] * 2.2, 0, rot[2] * 2.2];
   const P = (x: number, y: number, z: number) => new Vector3(x, y, z).applyEuler(new Euler(R[0], 0, R[2], 'YXZ')).add(new Vector3(...top));
   let tip = roof;
-  if (kind === 'crown') { // open stone crown: eight flying ribs meeting under a tall pinnacle, a gold sun hanging inside
+  if (kind === 'garden') { // open parapet with a little orchard on top
+    for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2, q = P(Math.cos(a) * r * 1.2, 0.4, Math.sin(a) * r * 1.2); b.box(0.7, 3.2, 0.7, 'stone_trim', { at: [q.x, q.y, q.z] }); }
+    const o = P(0, 3.6, 0); b.lathe([[r * 1.34, 0], [r * 1.34, 0.8], [r * 1.12, 0.8], [r * 1.12, 0]], 20, 'gold_aged', { at: [o.x, o.y, o.z] });
+    ([[-0.45, 5.6, 0.1, 0.62], [0.42, 6.6, -0.2, 0.7], [0.05, 8.6, 0.35, 0.55]] as const).forEach(([x, y, z, q]) => { const c = P(x * r, y, z * r); b.blob(q * r, 'turf', { at: [c.x, c.y, c.z], scale: [1.1, 0.85, 1] }, undefined, 0.14, y); });
+    gold = false;
+  } else if (kind === 'broken') { // a storm took the roof: jagged rim, one standing slab, a tree growing inside
+    for (let i = 0; i < 9; i++) { const a = (i / 9) * Math.PI * 2, k = 1.5 + 5.5 * Math.pow(Math.max(0, Math.sin(a * 0.5 + 0.4)), 3) + (i % 3); const q = P(Math.cos(a) * r * 1.12, -0.5, Math.sin(a) * r * 1.12); b.box(r * 0.72, k, 1.3, 'stone_ivory', { at: [q.x, q.y, q.z], rot: [0, -a + Math.PI / 2, 0] }, undefined, 0.8); }
+    const c = P(-r * 0.2, 5.5, 0); b.blob(r * 0.85, 'turf', { at: [c.x, c.y, c.z], scale: [1.2, 0.8, 1.1] }, undefined, 0.16, 3); gold = false;
+  } else if (kind === 'crown') { // open stone crown: eight flying ribs meeting under a tall pinnacle, a gold sun hanging inside
     for (let i = 0; i < 8; i++) {
       const a = (i / 8) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a), k = roof * 0.62;
       b.tube([P(c * r * 1.2, 0, s * r * 1.2), P(c * r * 1.42, k * 0.3, s * r * 1.42), P(c * r * 1.12, k * 0.66, s * r * 1.12), P(c * r * 0.55, k * 0.92, s * r * 0.55), P(0, k, 0)], r * 0.12, 6, 'stone_trim');
@@ -19,7 +32,7 @@ export function towerShape(b: Builder, t: Pick<TowerDef, 'r' | 'h' | 'roof' | 'l
     const q = P(0, roof * 0.58, 0); b.lathe([[r * 0.42, 0], [r * 0.3, roof * 0.08], [r * 0.18, roof * 0.2], [0, roof * 0.46]], 10, 'slate_teal', { at: [q.x, q.y, q.z] });
     const o = P(0, roof * 0.27, 0); b.blob(r * 0.42, 'gold_aged', { at: [o.x, o.y, o.z] }, '#fff2c0', 0); tip = roof * 1.02;
   } else {
-    const prof: Record<Exclude<TowerTop, 'crown'>, [number, number][]> = {
+    const prof: Record<Exclude<TowerTop, 'crown' | 'garden' | 'broken'>, [number, number][]> = {
       witch: [[r * 1.42, -0.5], [r * 1.05, roof * 0.12], [r * 0.68, roof * 0.34], [r * 0.34, roof * 0.64], [r * 0.09, roof * 0.93], [0, roof]],
       needle: [[r * 1.3, -0.4], [r * 0.8, roof * 0.1], [r * 0.5, roof * 0.3], [r * 0.22, roof * 0.65], [0, roof]],
       helm: [[r * 1.4, -0.4], [r * 1.18, roof * 0.2], [r * 0.95, roof * 0.36], [r * 0.6, roof * 0.42], [r * 0.56, roof * 0.52], [r * 0.7, roof * 0.55], [r * 0.3, roof * 0.76], [0, roof]],
@@ -35,11 +48,11 @@ export function towerShape(b: Builder, t: Pick<TowerDef, 'r' | 'h' | 'roof' | 'l
 
 export function island(b: Builder, d: IslandDef): void {
   const seg = 72, rnd = rng(d.seed), rows: Vector3[][] = [];
-  const lobes = Array.from({ length: 5 }, (_, i) => ({ k: i + 2, a: rnd() * 6.28, w: (0.11 / (i + 1)) * (0.6 + rnd()) }));
+  const lobes = Array.from({ length: 5 }, (_, i) => ({ k: i + 2, a: rnd() * 6.28, w: (0.11 / (i + 1)) * (0.6 + rnd()) * (d.rough ?? 1) }));
   const outline = (a: number) => 1 + lobes.reduce((s, l) => s + Math.sin(a * l.k + l.a) * l.w, 0);
   const tips = Array.from({ length: d.tips }, (_, i) => ({ x: (rnd() - 0.5) * 0.7 * (i ? 1 : 0.3), z: (rnd() - 0.5) * 0.7 * (i ? 1 : 0.3), depth: i ? 0.55 + rnd() * 0.25 : 1 }));
   // shelf profile: [fraction of depth, radius fraction]
-  const prof: [number, number][] = [[-0.004, 0.0], [-0.004, 0.55], [0.0, 0.93], [0.012, 1.0], [0.05, 0.98], [0.075, 0.86], [0.2, 0.8], [0.235, 0.63], [0.38, 0.53], [0.42, 0.4], [0.62, 0.27], [0.66, 0.19], [0.86, 0.08], [1.0, 0.0]];
+  const prof: [number, number][] = [[0.0004, 0.0], [0.0004, 0.55], [0.0012, 0.93], [0.012, 1.0], [0.05, 0.98], [0.075, 0.86], [0.2, 0.8], [0.235, 0.63], [0.38, 0.53], [0.42, 0.4], [0.62, 0.27], [0.66, 0.19], [0.86, 0.08], [1.0, 0.0]];
   prof.forEach(([f, k], i) => {
     const row: Vector3[] = [];
     for (let j = 0; j <= seg; j++) {
@@ -119,11 +132,11 @@ export function heroCastle(b: Builder, L: Layout): void {
     const pos: number[] = [];
     t.poly.forEach((p, k) => {
       const q = t.poly[(k + 1) % t.poly.length], base = Y + c.terraces[i - 1].y - 1, top = Y + t.y;
-      pos.push(p[0] * 1.04, base, p[1] * 1.04, p[0], top, p[1], q[0] * 1.04, base, q[1] * 1.04, q[0] * 1.04, base, q[1] * 1.04, p[0], top, p[1], q[0], top, q[1]);
-      pos.push(cx, top, cz, q[0], top, q[1], p[0], top, p[1]);
+      pos.push(p[0] * 1.03, base, p[1] * 1.03, q[0] * 1.03, base, q[1] * 1.03, p[0], top, p[1], q[0] * 1.03, base, q[1] * 1.03, q[0], top, q[1], p[0], top, p[1]);
+      pos.push(cx, top, cz, p[0], top, p[1], q[0], top, q[1]);
     });
     const g = new BufferGeometry(); g.setAttribute('position', new Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
-    b.add(g, 'paving_ivory');
+    b.add(g, 'stone_ivory');
   });
   c.towers.forEach((t) => towerShape(b, t, [t.pos[0], Y + t.pos[1], t.pos[2]]));
   c.walls.forEach((w) => wall(b, w.from[0], w.from[1], w.to[0], w.to[1], Y - 1, w.h + 1));
@@ -141,10 +154,11 @@ export function heroCastle(b: Builder, L: Layout): void {
   b.cyl(5.6, 5.6, 0.5, 28, 'gold_aged', { at: [h.pos[0] - 2, Y + h.pos[1] + ht * 0.72, h.pos[2] + d / 2 + 4.0], rot: [Math.PI / 2, 0, 0] });
   for (let i = -3; i <= 3; i++) b.box(1.8, ht * 0.86, 3.4, 'stone_trim', { at: [h.pos[0] + i * 6 - 2, Y + h.pos[1], h.pos[2] + d / 2 + 1.2] }, undefined, 0.55);
   for (const f of c.stairs) { const n = 18; for (let i = 0; i < n; i++) b.box(f.width, f.rise * (i + 1) / n + 0.3, Math.abs(f.z1 - f.z0) / n + 0.02, 'paving_ivory', { at: [f.x, Y + f.y - 0.3, f.z0 + (f.z1 - f.z0) * (i + 0.5) / n] });
-    for (const q of [-1, 1]) { b.box(1.5, f.rise + 1.4, Math.abs(f.z1 - f.z0) + 1, 'stone_trim', { at: [f.x + q * (f.width / 2 + 0.75), Y + f.y - 0.4, (f.z0 + f.z1) / 2] }); b.box(2.4, 3, 2.4, 'stone_trim', { at: [f.x + q * (f.width / 2 + 0.75), Y + f.y, f.z0 + 1] }); b.blob(1.2, 'turf', { at: [f.x + q * (f.width / 2 + 0.75), Y + f.y + 4, f.z0 + 1] }); } }
+    for (const q of [-1, 1]) { for (let k = 0; k < 4; k++) b.box(1.5, f.rise * (k + 1) / 4 + 0.9, Math.abs(f.z1 - f.z0) / 4 + 0.05, 'stone_trim', { at: [f.x + q * (f.width / 2 + 0.75), Y + f.y - 0.4, f.z0 + (f.z1 - f.z0) * (k + 0.5) / 4] }); b.box(2.2, 1.9, 2.2, 'stone_trim', { at: [f.x + q * (f.width / 2 + 0.75), Y + f.y, f.z0 + 1] }); b.blob(1.0, 'turf', { at: [f.x + q * (f.width / 2 + 0.75), Y + f.y + 2.6, f.z0 + 1] }); } }
   const F = c.fountain; b.lathe([[F.radius, 0], [F.radius, 0.9], [F.radius - 0.6, 0.9], [F.radius - 0.7, 0.4], [0.8, 0.4], [0.6, 2.4], [1.9, 2.9], [1.9, 3.1], [0.4, 2.9], [0.3, 4.6], [0, 5.2]], 24, 'stone_trim', { at: [F.pos[0], Y, F.pos[2]] });
-  for (let i = 0; i < 9; i++) { const x = -37 + i * 5.2; if (Math.abs(x - c.stairs[0].x) < 9) continue; b.arch(5.2, 6.6, 1.2, 3.4, 2.6, 'stone_trim', { at: [x, Y, 32.5] }); }
-  b.box(26, 0.12, 40, 'paving_ivory', { at: [-10, Y - 0.04, 46] });
+  for (let i = 0; i < 9; i++) { const x = -37 + i * 5.2; if (Math.abs(x - c.stairs[0].x) < 9) continue; b.arch(5.2, 5.4, 1.2, 3.2, 2.0, 'stone_trim', { at: [x, Y, 32.6] }); }
+  for (let i = 0; i < 9; i++) { const f = i / 8; b.box(7.5, 0.14, 4.4, 'paving_ivory', { at: [-20 + 21 * f * f * (3 - 2 * f), Y - 0.02 + i * 0.001, 62 - 21 * f], rot: [0, 0.5 * Math.sin(f * Math.PI), 0] }); }
+  b.cyl(8.5, 8.5, 0.1, 28, 'paving_ivory', { at: [F.pos[0], Y - 0.01, F.pos[2]] });
   // courtyard houses against the walls
   const rnd = rng(9);
   ([[-44, 36, 12, 9, 9, 0.4], [36, 40, 14, 10, 9, -0.2], [48, 18, 10, 12, 9, -1.3], [-50, -6, 9, 13, 9, 1.4]] as const).forEach(([x, z, sx, sy, sz, ry]) => {
@@ -200,9 +214,9 @@ function ring() {
 }
 
 export function tree(b: Builder, L: Layout): void {
-  const t = L.tree, [x, y, z] = t.pos, V = (a: number, c: number, d: number) => new Vector3(x + a, y + c, z + d);
-  b.tube([V(0.6, -2, 0.4), V(0, 1, 0), V(-1.6, 4.5, 0.8), V(-0.6, 8, 2.2), V(-2.4, 11.5, 2.8)], 1.7, 9, 'bark', undefined, 0.42);
-  b.tube([V(-1.2, 6, 1.6), V(1.8, 9, 0.4), V(4.4, 11.4, -1)], 0.8, 7, 'bark', undefined, 0.4); b.tube([V(-1.4, 8.4, 2.4), V(-5, 11, 4.4), V(-7, 13.4, 5)], 0.8, 7, 'bark', undefined, 0.4);
-  for (const [dx, dz] of [[3.4, 1.6], [-3.6, 0.6], [1, 3.8], [-1.6, -3.2]]) b.tube([V(0, 1.4, 0), V(dx * 0.5, 0.5, dz * 0.5), V(dx, -0.8, dz)], 0.75, 6, 'bark', undefined, 0.3);
-  ([[-2.6, 14.5, 3, 5.2, '#ffffff'], [4.6, 13.4, -1.2, 4.2, '#d8f0c0'], [-7.6, 14.6, 5.4, 4.2, '#e6f6cc'], [0.6, 17.8, 1.4, 4.4, '#fff8d8'], [-4.6, 11.8, 8, 3, '#cfe6b8']] as const).forEach(([dx, dy, dz, r, c], i) => b.blob(r, 'turf', { at: [x + dx, y + dy, z + dz], scale: [1.12, 0.74, 1.08] }, c, 0.14, i * 3.1));
+  const t = L.tree, [x, y, z] = t.pos, k = t.height / 22, V = (a: number, c: number, d: number) => new Vector3(x + a * k, y + c * k, z + d * k);
+  b.tube([V(0.6, -2, 0.4), V(0, 1, 0), V(-1.6, 4.5, 0.8), V(-0.6, 8, 2.2), V(-2.4, 11.5, 2.8)], 1.9 * k, 9, 'bark', undefined, 0.42);
+  b.tube([V(-1.2, 6, 1.6), V(1.8, 9, 0.4), V(4.4, 11.4, -1)], 0.9 * k, 7, 'bark', undefined, 0.4); b.tube([V(-1.4, 8.4, 2.4), V(-5, 11, 4.4), V(-7, 13.4, 5)], 0.9 * k, 7, 'bark', undefined, 0.4);
+  for (const [dx, dz] of [[3.4, 1.6], [-3.6, 0.6], [1, 3.8], [-1.6, -3.2]]) b.tube([V(0, 1.4, 0), V(dx * 0.5, 0.5, dz * 0.5), V(dx, -0.8, dz)], 0.8 * k, 6, 'bark', undefined, 0.3);
+  ([[-2.6, 14.5, 3, 5.2, '#ffffff'], [4.6, 13.4, -1.2, 4.2, '#d8f0c0'], [-7.6, 14.6, 5.4, 4.2, '#e6f6cc'], [0.6, 17.8, 1.4, 4.4, '#fff8d8'], [-4.6, 11.8, 8, 3, '#cfe6b8']] as const).forEach(([dx, dy, dz, r, c], i) => b.blob(r * k, 'turf', { at: [x + dx * k, y + dy * k, z + dz * k], scale: [1.12, 0.74, 1.08] }, c, 0.14, i * 3.1));
 }

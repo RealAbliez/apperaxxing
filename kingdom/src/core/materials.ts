@@ -29,14 +29,20 @@ export const SURFACE_LAYERS = {
   moss: 21,
   door_royal: 22,     // studded timber doors, U along the plank
   bone_plaster: 23,   // the Bearer and other statues: smooth, weathered, monumental
+  sign_atlas: 24,     // undercity picture signs: 4 x 4 cells of 0.5 m, no letters
+  glass_stained: 25,  // castle windows: U,V 0..1 over the whole window, painted leading, glows softly
+  brick_soot: 26,     // sooty brick: chimneys, alchemy shops
+  copper_green: 27,   // copper with verdigris: pipes, stills, tanks, domes
+  glass_window: 28,   // undercity panes: U,V 0..1 over the window; Tint = light colour, dark Tint = unlit
 } as const;
+
+/** Layers that glow. Everything else reflects light only. */
+export const GLOWING_LAYERS: readonly SurfaceId[] = ['glass_stained', 'glass_window'];
 
 export type SurfaceId = keyof typeof SURFACE_LAYERS;
 
 /** Everything that needs its own shader. Not merged into the surface material. */
 export type SpecialId =
-  | 'glass_stained'   // castle windows: painted lead pattern, warm light behind
-  | 'glass_window'    // undercity windows, lit or dark (Tint picks the colour)
   | 'glow'            // emissive bulbs, tubes, vats: Tint is the colour
   | 'leaf_canopy' | 'leaf_ivy' | 'leaf_fern' | 'leaf_flower' | 'grass'
   | 'water';
@@ -67,7 +73,7 @@ export interface MaterialLibrary {
 
 /** Per-vertex data. See docs/CONTRACT.md for how Blender writes it. */
 export const ATTRIBUTES = {
-  /** COLOR_0 from Blender attribute "Paint": R ambient occlusion, G edge highlight, B random per part, A wear (or sway weight for cloth and leaves) */
+  /** COLOR_0 from Blender attribute "Paint": R ambient occlusion, G edge highlight, B random per part, A overgrowth: moss above, grime below (sway weight for cloth and leaves) */
   paint: 'aPaint',
   /** COLOR_1 from Blender attribute "Tint": RGB multiplies the albedo, A = surface layer / 255 (written by the packer) */
   tint: 'aTint',

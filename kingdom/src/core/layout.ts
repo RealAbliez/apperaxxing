@@ -3,9 +3,9 @@ import raw from '../world/layout.json';
 export type Vec3 = [number, number, number];
 export type Vec2 = [number, number];
 
-export interface IslandDef { id: string; name: string; pos: Vec3; radius: Vec2; depth: number; tips: number; seed: number; far?: boolean }
+export interface IslandDef { id: string; name: string; pos: Vec3; radius: Vec2; depth: number; tips: number; seed: number; rough?: number; far?: boolean }
 export interface BridgeDef { id: string; from: Vec3; to: Vec3; width: number; arch: number; spans: number; gap?: { at: number; size: number; stones?: number } }
-export type TowerTop = 'witch' | 'needle' | 'helm' | 'ogee' | 'crown';
+export type TowerTop = 'witch' | 'needle' | 'helm' | 'ogee' | 'crown' | 'garden' | 'broken';
 export interface TowerDef { id: string; pos: Vec3; r: number; h: number; roof: number; lean: number; top: TowerTop; note?: string }
 export interface ShotDef { label: string; pos: Vec3; look: Vec3; fov: number }
 
@@ -31,7 +31,7 @@ export interface Layout {
     street: { points: Vec2[]; width: number };
     naveArches: { z: number; x: number; broken: 'none' | 'left' | 'right' | 'top' }[];
     arch: { halfSpan: number; height: number; pier: number };
-    bearer: { pos: Vec3; height: number; plazaRadius: number };
+    bearer: { pos: Vec3; height: number; plazaRadius: number; yaw: number };
     alley: { name: string; points: Vec2[]; width: number };
     pool: { name: string; pos: Vec3; radius: number };
     fallenSpire: { pos: Vec3; height: number; tilt: number };

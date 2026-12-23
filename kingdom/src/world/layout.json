@@ -26,7 +26,8 @@
    "radius": [92, 79],
    "depth": 178,
    "tips": 3,
-   "seed": 11
+   "seed": 11,
+   "rough": 0.3
   },
   {
    "id": "halfway",
@@ -274,25 +275,26 @@
     "h": 31,
     "roof": 18,
     "lean": 1.0,
-    "top": "helm"
+    "top": "ogee"
    },
    {
     "id": "west",
     "pos": [-60, 0, 8],
     "r": 5.2,
-    "h": 34,
-    "roof": 20,
+    "h": 32,
+    "roof": 19,
     "lean": -1.0,
-    "top": "witch"
+    "top": "ogee"
    },
    {
     "id": "east",
     "pos": [62, 0, -6],
     "r": 6.2,
-    "h": 44,
-    "roof": 24,
+    "h": 27,
+    "roof": 6,
     "lean": 1.4,
-    "top": "witch"
+    "top": "broken",
+    "note": "broken stump, a tree grows out of it"
    },
    {
     "id": "north",
@@ -307,19 +309,20 @@
     "id": "keepW",
     "pos": [-24, 16, -18],
     "r": 6.0,
-    "h": 58,
-    "roof": 30,
+    "h": 64,
+    "roof": 33,
     "lean": -1.0,
     "top": "witch"
    },
    {
     "id": "keepE",
-    "pos": [28, 16, -12],
-    "r": 5.2,
-    "h": 46,
-    "roof": 26,
-    "lean": 1.6,
-    "top": "ogee"
+    "pos": [38, 7, 8],
+    "r": 5.8,
+    "h": 33,
+    "roof": 13,
+    "lean": 1.0,
+    "top": "garden",
+    "note": "flat top with a roof garden"
    },
    {
     "id": "chapel",
@@ -332,20 +335,20 @@
    },
    {
     "id": "crown",
-    "pos": [6, 16, -24],
+    "pos": [19, 16, -27],
     "r": 9.6,
-    "h": 88,
-    "roof": 40,
-    "lean": 0.7,
+    "h": 86,
+    "roof": 56,
+    "lean": 0.9,
     "note": "the tallest spire, off-centre",
     "top": "crown"
    },
    {
     "id": "crownS",
-    "pos": [15, 16, -14],
+    "pos": [29.6, 16, -18],
     "r": 3.0,
-    "h": 72,
-    "roof": 24,
+    "h": 64,
+    "roof": 26,
     "lean": 2.0,
     "note": "slender stair turret fused to the crown tower",
     "top": "needle"
@@ -399,9 +402,9 @@
   "stairs": [
    {
     "_comment": "flights: centre x, z at the foot, z at the top, y at the foot, rise, width",
-    "x": 3,
-    "z0": 43,
-    "z1": 30,
+    "x": 1,
+    "z0": 41,
+    "z1": 29,
     "y": 0,
     "rise": 7,
     "width": 12
@@ -409,22 +412,22 @@
    {
     "x": 2,
     "z0": 21,
-    "z1": 8,
+    "z1": 7,
     "y": 7,
     "rise": 9,
-    "width": 9
+    "width": 10
    }
   ],
   "fountain": {
-   "pos": [-4, 0, 51],
+   "pos": [-7, 0, 49],
    "radius": 4.2
   }
  },
  "tree": {
   "id": "gateTree",
-  "pos": [-3.5, 300, 76],
-  "height": 21,
-  "canopy": 17,
+  "pos": [4.5, 300, 77],
+  "height": 15.5,
+  "canopy": 14.5,
   "lean": [-0.25, 0.35]
  },
  "undercity": {
@@ -483,7 +486,8 @@
   "bearer": {
    "pos": [-4, 0, 80],
    "height": 42,
-   "plazaRadius": 20
+   "plazaRadius": 20,
+   "yaw": 28
   },
   "alley": {
    "name": "Tallow Row",
@@ -518,23 +522,23 @@
  "chains": [
   {
    "from": [-34, 0, 84],
-   "to": [-42, 214, 18],
-   "sag": 5
+   "to": [-40, 250, 16],
+   "sag": 6
   },
   {
    "from": [30, 0, 74],
-   "to": [34, 206, 18],
-   "sag": 5
+   "to": [34, 246, 17],
+   "sag": 6
   },
   {
    "from": [68, 0, 186],
-   "to": [112, 204, 180],
-   "sag": 8
+   "to": [112, 238, 180],
+   "sag": 9
   },
   {
    "from": [-76, 0, 188],
-   "to": [-138, 222, 150],
-   "sag": 8
+   "to": [-138, 255, 150],
+   "sag": 9
   }
  ],
  "waterfalls": [
@@ -567,15 +571,16 @@
  "shafts": [
   {
    "top": [-86, 230, 252],
-   "bottom": [-7, 0, 97],
+   "bottom": [13, 0, 46],
    "r0": 7,
-   "r1": 11
+   "r1": 10,
+   "note": "crosses the Bearer's fingertips"
   },
   {
    "top": [-58, 230, 292],
-   "bottom": [1, 0, 164],
-   "r0": 5,
-   "r1": 7
+   "bottom": [-1, 0, 140],
+   "r0": 4,
+   "r1": 5
   },
   {
    "top": [-30, 230, 262],
@@ -597,45 +602,81 @@
  "cameras": {
   "hero": {
    "label": "Hero castle wide",
-   "pos": [-62, 322, 232],
-   "look": [3, 343, -10],
-   "fov": 46
+   "pos": [-122, 318, 372],
+   "look": [14, 312, -10],
+   "fov": 45
   },
   "bridge": {
    "label": "Bridge at eye height",
-   "pos": [-15.4, 302.0, 119],
-   "look": [-19.0, 311.5, 70],
+   "pos": [-15.7, 301.0, 130.5],
+   "look": [-17.5, 315, 70],
    "fov": 62
   },
   "courtyard": {
    "label": "Castle courtyard",
-   "pos": [-17, 301.7, 57],
-   "look": [6, 319, 4],
-   "fov": 66
+   "pos": [-19, 301.7, 59],
+   "look": [3, 315, 6],
+   "fov": 68
   },
   "down": {
    "label": "View down to the undercity",
-   "pos": [-12.4, 303.4, 101],
-   "look": [-4, 0, 190],
-   "fov": 60
+   "pos": [7, 302.2, 84.5],
+   "look": [1, 215, 150],
+   "fov": 66
   },
   "street": {
    "label": "Undercity main street",
-   "pos": [0.4, 1.75, 166],
-   "look": [-3.5, 18.5, 82],
-   "fov": 60
+   "pos": [-1.4, 1.75, 166],
+   "look": [-3.8, 19, 82],
+   "fov": 56
   },
   "up": {
    "label": "View up from the undercity",
-   "pos": [-1.2, 1.6, 124],
-   "look": [-6, 78, 66],
-   "fov": 78
+   "pos": [-0.4, 1.6, 136],
+   "look": [-5, 70, 62],
+   "fov": 62
+  },
+  "s_hero": {
+   "label": "Sample: castle corner from the air",
+   "pos": [-94, 316, 150],
+   "look": [-17, 326, 66],
+   "fov": 44
+  },
+  "s_bridge": {
+   "label": "Sample: bridge at eye height",
+   "pos": [-15.6, 302.3, 118],
+   "look": [-19.4, 312.5, 70],
+   "fov": 60
+  },
+  "s_court": {
+   "label": "Sample: inside the gate",
+   "pos": [-9, 301.8, 38],
+   "look": [-26, 309.5, 64],
+   "fov": 64
+  },
+  "s_down": {
+   "label": "Sample: view down from the bridge gap",
+   "pos": [-12.9, 303.4, 98],
+   "look": [14, 200, 92],
+   "fov": 62
+  },
+  "s_alley": {
+   "label": "Sample: undercity alley",
+   "pos": [33.3, 1.7, 177],
+   "look": [33.4, 4.6, 150],
+   "fov": 62
+  },
+  "s_up": {
+   "label": "Sample: view up from the alley",
+   "pos": [35.4, 1.5, 141],
+   "look": [16, 62, 92],
+   "fov": 74
   }
  },
  "ledge": {
   "_comment": "Rock promontory east of the gate that carries the great tree.",
-  "pos": [-3, 299.6, 75],
-  "radius": [8.5, 7.5],
+  "pos": [3.5, 299.6, 76.5],
+  "radius": [9, 8],
   "depth": 36
  }
 }
