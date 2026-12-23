@@ -66,27 +66,48 @@ def facets(c, D, n, sep, angles, light, dark, amt=.24, op=.62, L=(1.1, 2.3), W=(
         C = mix(c.at(D, fx, fy).mean(0)[None].repeat(m, 0), light if up else dark, amt); c.paint(fx % s, fy % s, a0 + r.normal(0, 4, m), ln, np.full(m, wd), jitter(r, C, .006, .003), op=op, dry=.12, rag=.32, soft=4, bristles=18, h=.6, streak=.010)
 
 
+def ledges(c, tops, widths, lean=.42, wob=.30, seed=5):
+    """Rock split into slanted beds, every bed cut into tall facets by leaning cuts. Returns facet ids, bed ids, 0..1 up inside the bed, and a turn per facet: -1 looks away from the light, +1 towards it."""
+    r = np.random.default_rng(c.seed * 17 + seed); s = c.size; T = np.asarray(tops, float) * s; nb = len(T)
+    kx = np.linspace(0, s, 17)[:-1] + r.uniform(-.16, .16, 16); out = np.zeros((c.n, c.n), np.int32); bed = np.zeros_like(out); f = np.zeros((c.n, c.n), F); hang = []; first = 0; turn = []
+    for b in range(nb): hang.append(np.interp(c.x, np.r_[kx, kx[0] + s], np.r_[z := np.cumsum(r.normal(0, .30, 16)) * .5, z[0]] - z.mean(), period=s) * wob * 2)         # every bed has its own stepped upper edge
+    for b in range(nb):
+        lo, hi = T[b] + hang[b], (T[b + 1] if b + 1 < nb else T[0] + s) + hang[(b + 1) % nb]; y = (c.y - lo) % s; h = (hi - lo) % s; m = y < h; g = np.where(m, y / np.maximum(h, .1), 0)
+        w = []
+        while sum(w) < s: w.append(r.uniform(*widths))
+        w = np.array(w) * s / sum(w); x0 = np.cumsum(w) - w[0] + r.uniform(0, s); k = len(w); ln = r.uniform(-lean, lean, k); idx = np.zeros((c.n, c.n), int) - 1; best = np.full((c.n, c.n), 99., F)
+        for a in range(k):                                                                                                                        # the nearest cut on the left decides
+            d = (c.x - (x0[a] + ln[a] * (g - .5) * (hi - lo).mean()) + .05 * c.noise(.9, 70 + a, 2)) % s; q = d < best; best[q] = d[q]; idx[q] = a
+        out[m] = first + idx[m]; bed[m] = b; f[m] = g[m]; first += k; t = np.where(np.arange(k) % 2, 1., -1.) * r.uniform(.35, 1., k); turn.append(np.where(r.random(k) < .25, 0, t))
+    return out, bed, f, np.concatenate(turn).astype(F)
+
+
 def rock_cliff():
-    """Calm cliff paint: wide patches of tone and short broad strokes in several directions over faint slanted layers. The models bring the planes, so this stays quiet.
-    No long parallel strokes and no rows of small cracks: in shade they turned into planks. The shader tilts the layers when it projects the paint."""
-    c = Canvas(size('rock_cliff'), seed=22); r = c.r; s = c.size; N = 4
-    p = c.y / s * N + .50 * c.noise(3.4, 1, 2, 1.3) + .16 * c.noise(1.3, 2, 2, 1.6) + .34 * np.sin(2 * np.pi * c.y / s + 1.0); i = np.floor(p).astype(int); f = (p - i).astype(F); ids = (i % N).astype(np.int32)
-    tone = jitter(r, np.stack([hexc(h) for h in ('#A08C79', '#A8947E', '#98867C', '#A28E79')]), .005, .003); D = tone[ids]; soft = sstep(.0, .45, f)[..., None]; D = D * soft + mix(tone[(ids - 1) % N], D, .5) * (1 - soft)
-    D = mix(D, '#C8B08E', .56 * sstep(.05, .75, c.noise(2.9, 6, 2, 1.15))); D = mix(D, '#7A6E84', .52 * sstep(.05, .75, c.noise(2.5, 7, 2, 1.1))); D = mix(D, '#AE8C7A', .14 * sstep(.2, .8, c.noise(2.1, 8, 2, 1.2)))
-    broken = sstep(-.1, .5, c.noise(1.8, 9, 2)); D = mix(D, '#CBB694', .20 * sstep(.70, .98, f) * broken); D = mix(D, '#6A5A64', .30 * sstep(.26, .02, f) * broken)
-    A = (24 * c.noise(2.2, 5, 2, 1.2) + 10 * c.noise(.9, 15, 1)).astype(F)
-    c.fill('#7c6c6c').under(D, .8); c.use_ids(ids)
-    wash(c, D, .50, .32, 1.35, .60, ang=A, spread=22, op=.94, h=.35, j=(.014, .004), bristles=18, soft=2.5)
-    x, y = c.spots(.44, .30); n = len(x); cross = r.random(n) < .34; ln = np.where(r.random(n) < .25, r.uniform(1.2, 1.9, n), r.uniform(.42, .95, n))                  # lengths differ a lot, every third stroke crosses
-    c.paint(x, y, c.at(A, x, y) + np.where(cross, r.choice([58, -62, 84, -38], n), 0) + r.normal(0, 13, n), ln, r.uniform(.22, .46, n), jitter(r, c.at(D, x, y), .016, .005), op=r.uniform(.45, .85, n), dry=r.uniform(.2, .6, n), rag=.45, soft=2.5, bristles=16, h=.55, bend=r.uniform(-.12, .12, n))
-    facets(c, D, 20, 1.25, [-32, 26, 48, -54, 66, 88, -74], '#D2BE9C', '#6A5C6C', .24, .60, (1.2, 2.4), (.34, .54))
-    x, y = c.spots(.85, .62); n = len(x); m = r.random(n) < .5                                                                                  # a few loose touches over the planes, never in rows
-    c.paint(x[m], y[m], r.choice([10, -22, 38, 70, -60], m.sum()) + r.normal(0, 9, m.sum()), r.uniform(.35, .95, m.sum()), r.uniform(.12, .26, m.sum()), jitter(r, mix(c.at(D, x, y)[m], pick(r, m.sum(), ['#C79F86', '#8B84A0', '#CDB488', '#A9A08E'], [1.2, 1.4, 1, 1]), .42), .012, .004), op=r.uniform(.22, .46, m.sum()), dry=.5, rag=.9, soft=4, bristles=12, h=.6)
-    for k in range(2):                                                                                                                          # two long, quiet ledges per 8 m, torn and uneven, with a lit lip below
-        L = r.uniform(1.8, 2.8); q = np.linspace(0, 1, int(L / .12)); x0, y0 = r.uniform(0, s), (k + r.uniform(.2, .8)) * s / 2; yy = y0 + np.cumsum(r.normal(0, .020, len(q))) + .16 * np.sin(q * 5 + r.uniform(0, 6)) + q * L * r.uniform(-.12, .12); P = np.stack([x0 + q * L, yy], 1)
-        w = np.interp(q, [0, .25, .5, .75, 1], [.1, 1, .45, .9, .1]) * r.uniform(.7, 1.25, len(q)); c.line(P, w * .24, '#6A5C6C', op=.24, h=.1, dry=.4, rag=.8, step=.5, bristles=9); c.line((P + [.05, -.19])[3:-3], w[3:-3] * .16, '#CDB899', op=.26, h=.8, dry=.5, rag=.8, step=.45, bristles=8)
-    rifts(c, (78,), '#66586A', '#C9B395', W=.13, length=(1.8, 2.6), op=.22)
-    foot = sstep(.10, .0, f) * broken; c.M += c.blur(f, .10) * .020 + c.noise(1.6, 14, 2, 1.3) * .022; c.cav = np.clip(1 - .22 * c.blur(foot, .05), 0, 1) * c.cav; return c, dict(lo=.18)
+    """Chiselled cliff paint. Three slanted beds of unequal height, each cut into tall facets of 1 to 3 m, each facet in ONE close tone: towards the light or away from it.
+    A torn light upper edge, a calm middle with visible diagonal strokes, a darker foot. Value follows the facet and nothing else: soft patches read as camouflage.
+    Facets are never outlined, or they turn into crazy paving."""
+    c = Canvas(size('rock_cliff'), seed=22); r = c.r; s = c.size; n = c.n
+    ids, bed, f, turn = ledges(c, (.02, .43, .66), (1.3, 4.2), wob=.42); k = len(turn); t = turn[ids]
+    tone = jitter(r, pick(r, k, ['#A08C79', '#A5927C', '#9B897C'], [3, 2, 2]), .006, .002); D = tone[ids]; D = mix(D, '#C6B293', .34 * np.clip(t, 0, 1)); D = mix(D, '#76666C', .34 * np.clip(-t, 0, 1))
+    hem = 1 + .5 * c.noise(.9, 11, 2); up, foot = sstep(.86, 1.0, f + .04 * hem), sstep(.42, .0, f * hem)
+    D = mix(D, '#CDB899', .30 * up); D = mix(D, '#6A5A5F', .34 * foot)
+    A = np.where(turn > 0, r.uniform(48, 64, k), r.uniform(-62, -46, k)).astype(F)[ids]                                                                # strokes lean with the facet
+    c.fill('#8f7d72').under(D, .95); c.use_ids(ids)
+    form(c, D, .34, .20, 1.05, .34, ang=A, spread=6, op=.92, inside=.93, h=.4, j=(.009, .003), bristles=16, soft=2.4, two=.2)
+    form(c, D, .38, .25, .85, .20, ang=A, spread=9, op=.60, inside=.86, h=.6, j=(.019, .004), bristles=12, soft=2.0, two=.2, dry=.5)             # the strokes one is meant to see
+    x, y = c.spots(.66, .52); m = r.random(len(x)) < .45; nn = m.sum()                                                                          # a few loose colour touches
+    c.paint(x[m], y[m], c.at(A, x, y)[m] + r.normal(0, 8, nn), r.uniform(.35, .85, nn), r.uniform(.09, .18, nn), jitter(r, mix(c.at(D, x, y)[m], pick(r, nn, ['#B99A84', '#8B84A0', '#BBA685', '#9C9484'], [1.2, 1.2, 1, 1]), .30), .008, .003), op=r.uniform(.3, .55, nn), dry=.5, rag=.8, soft=2, bristles=9, h=.7)
+    for Q, _, _ in borders(c, bed * 1000 + ids, .40, .10):
+        if Q[-1, 0] < Q[0, 0]: Q = Q[::-1]
+        d = Q[-1] - Q[0]; L = np.linalg.norm(d); m = len(Q); q = np.linspace(0, 1, m)
+        if abs(d[1]) < .75 * L:                                                                                                                  # upper edge of a bed: a shadow line that thins out, broken light under it
+            if r.random() < .55: c.line(Q + [0, .03], np.interp(q, [0, .4, 1], [.2, 1, .2]) * r.uniform(.05, .10), jitter(r, hexc('#66565F')[None], .01)[0], op=r.uniform(.30, .55), h=.05, dry=.4, rag=.7, step=.34, bristles=6)
+            if r.random() < .62:
+                a = r.uniform(0, .4); b = min(1, a + r.uniform(.35, .7)); w = (q >= a) & (q <= b)
+                if w.sum() > 2: c.line(Q[w] - [0, .055], np.interp(q[w], [a, (a + b) / 2, b], [.4, 1.1, .3]) * r.uniform(.05, .085), jitter(r, pick(r, 1, ['#DCC8A4', '#CDB899', '#D3BBA0'], [2, 2, 1]), .01)[0], op=r.uniform(.5, .8), h=.9, dry=.45, rag=.7, step=.36, bristles=7)
+        elif r.random() < .28 and m > 6:                                                                                                         # leaning cut: mostly only a change of tone
+            a = r.integers(0, m // 2); c.line(Q[a:a + m // 2] + [.03, 0], np.linspace(.055, .02, len(Q[a:a + m // 2])), '#CDB899', op=.45, h=.9, dry=.5, rag=.7, step=.36, bristles=6)
+    c.M += c.blur((t * .5 + .5) * .012 + sstep(.0, .06, f) * sstep(1.0, .95, f) * .018, .025); c.cav = np.clip(1 - .22 * sstep(.10, .0, f), 0, 1) * np.ones((n, n), F); return c, dict(lo=.20)
 
 
 def gold_aged():
@@ -131,14 +152,14 @@ def turf():
 
 
 def bark():
-    c = Canvas(size('bark'), seed=41); r = c.r; k = 13; ph = c.x / c.size * k + 1.25 * c.noise(1.1, 1, 2, .32) + .34 * c.noise(.5, 2, 1, .35); f = np.abs((ph % 1) * 2 - 1); brk = c.noise(.46, 3, 2, .55); H = (sstep(.05, .75, f) * (.70 + .30 * brk)) * .055; rib = np.floor(ph).astype(int) % k
+    c = Canvas(size('bark'), seed=41); r = c.r; k = 13; ph = c.x / c.size * k + 1.0 * c.noise(1.5, 1, 1, .30) + .22 * c.noise(.6, 2, 1, .35); f = np.abs((ph % 1) * 2 - 1); brk = c.noise(.46, 3, 2, .55); H = (sstep(.05, .75, f) * (.70 + .30 * brk)) * .055; rib = np.floor(ph).astype(int) % k
     D = jitter(r, pick(r, k, ['#73594A', '#7F6552', '#69514A', '#7A6258'], [3, 2, 2, 1.5]), .012)[rib]; D = mix(D, '#927459', .50 * sstep(.0, .8, c.noise(.8, 4, 2, .4))); D = mix(D, '#5A4648', .55 * sstep(.0, .8, c.noise(.7, 5, 2, .4))); D = mix(D, '#7D6B78', .40 * sstep(.2, .9, c.noise(.9, 6, 2, .5)))
-    D, ang, ao = relief(c, H, D, '#AE9072', '#54413E', '#463540', .75, .6, .95, ao=.03, up=(-.9, .3)); b = c.blur(ph, .05); g = np.degrees(np.arctan2(1.0, -np.gradient(b, 1 / c.ppm, axis=0) / np.maximum(np.gradient(b, 1 / c.ppm, axis=1), 2.0))).astype(F); g = np.clip(g, 62, 118); c.fill('#46363A')
+    D, ang, ao = relief(c, H, D, '#A2866B', '#5C4843', '#503F48', .50, .38, .58, ao=.03, up=(-.9, .3)); b = c.blur(ph, .05); g = np.degrees(np.arctan2(1.0, -np.gradient(b, 1 / c.ppm, axis=0) / np.maximum(np.gradient(b, 1 / c.ppm, axis=1), 2.0))).astype(F); g = np.clip(g, 62, 118); c.fill('#46363A')
     wash(c, D, .07, .13, .46, .080, ang=g, spread=4, op=.94, h=.4); form(c, D, .052, .11, .32, .042, ang=g, spread=6, op=.82, inside=0, h=.6)
     v = sstep(.22, .62, c.noise(.85, 18, 2, .55)) * sstep(.12, .50, f); growth(c, v, '#56513F', '#7F8460', '#A3A681', L=(.09, .19), W=(.045, .085), ang=g, spread=20, body=.62, soft=6, thin=.72)          # lichen on the ribs
-    x, y = c.spots(.05, .16); q = c.at(f, x, y); m = q < .16; strokes(c, x[m], y[m], c.at(g, x, y)[m], (.16, .50), (.014, .034), ['#3b2d36', '#46363A', '#3a3345'], [2, 2, 1.2], (.55, .9), 4, j=(.014, .004), bristles=4, h=.05)
-    m = (q > .80) & (r.random(len(q)) < .62); strokes(c, x[m] - .008, y[m], c.at(g, x, y)[m], (.10, .34), (.011, .026), ['#BD9F7C', '#A98B6C', '#C6A98C', '#B3978A'], [2, 2, 1, 1], (.45, .85), 4, j=(.018, .004), bristles=4, h=.9)
-    c.M += H * .55; c.cav = sstep(.02, .42, f); return c, dict(lo=.14)
+    x, y = c.spots(.05, .16); q = c.at(f, x, y); m = q < .16; strokes(c, x[m], y[m], c.at(g, x, y)[m], (.16, .50), (.014, .034), ['#493a42', '#504043', '#48404f'], [2, 2, 1.2], (.40, .70), 4, j=(.014, .004), bristles=4, h=.05)
+    m = (q > .80) & (r.random(len(q)) < .42); strokes(c, x[m] - .008, y[m], c.at(g, x, y)[m], (.10, .34), (.011, .026), ['#A98D70', '#9C8066', '#B0967C', '#A0887E'], [2, 2, 1, 1], (.40, .70), 4, j=(.018, .004), bristles=4, h=.9)
+    c.M += H * .36; c.cav = .35 + .65 * sstep(.02, .42, f); return c, dict(lo=.18)
 
 
 def moss():

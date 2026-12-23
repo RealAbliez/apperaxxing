@@ -35,21 +35,44 @@ def outside_circle(P_, c, r):
 def area(P_): x, y = P_[:, 0], P_[:, 1]; return abs(np.sum(x * np.roll(y, -1) - y * np.roll(x, -1))) / 2
 
 
-def flag(p, o, z=0.0, col=(1, 1, 1), wear=0.0, tilt=None, h=0.0, base=-0.13, gap=None, cutp=0.75, mat=PAVE, b=0.03):
+def flag(p, o, z=0.0, col=(1, 1, 1), wear=0.0, tilt=None, h=0.0, base=-0.13, gap=None, cutp=0.75, mat=PAVE, b=0.03, var=0.014):
     """One flagstone lying flat with its top at z."""
     g = p.r; o = ccw(o); 
     if area(o) < 0.10: return
     o = cut_corners(inset(o, g.uniform(0.006, 0.020) if gap is None else gap), g, 0.03, 0.11, cutp * 0.65); surf = lambda U, V, D: np.c_[U, V, D + z]
-    stone(p, o, surf, h + g.uniform(-0.014, 0.014), base, mat, b, col, wear, tuple(g.normal(0, 0.007, 2)) if tilt is None else tilt, rings=2)
+    stone(p, o, surf, h + g.uniform(-var, var), base, mat, b, col, wear, tuple(g.normal(0, 0.007, 2)) if tilt is None else tilt, rings=2)
 
 
-def path(p, line, width, course=(0.65, 1.1), across=(0.8, 1.4), ragged=0.18, avoid=(), col=(1, 1, 1), drop=0.04, z=0.0, wear=None):
+_LAWN = []
+def lawn(P_):
+    """Height of the lawn (agent 2's turf inside the walls) at plan points."""
+    from scipy.interpolate import LinearNDInterpolator, NearestNDInterpolator
+    if not _LAWN:
+        import trimesh
+        s = trimesh.load(os.path.join(ROOT, '.build', 'islands', 'hero.glb'), process=False, force='scene'); V = []
+        for n in s.graph.nodes_geometry:
+            if 'Turf' not in n: continue
+            M, q = s.graph[n]; v = trimesh.transform_points(s.geometry[q].vertices, M); V.append(np.c_[v[:, 0], -v[:, 2], v[:, 1]])
+        V = np.vstack(V); V = V[(np.abs(V[:, 2] + 0.12) < 0.12) & (np.abs(V[:, 0] + 10) < 60) & (np.abs(V[:, 1] + 35) < 50)]; V = V[np.unique(np.round(V[:, :2], 2), axis=0, return_index=True)[1]]; _LAWN.extend([LinearNDInterpolator(V[:, :2], V[:, 2]), NearestNDInterpolator(V[:, :2], V[:, 2])])
+    q = np.atleast_2d(P_); z = _LAWN[0](q); return np.where(np.isnan(z), _LAWN[1](q), z)
+
+
+SLAB = np.array([(0.99, 0.97, 0.92), (0.88, 0.84, 0.76), (0.79, 0.75, 0.69), (0.73, 0.69, 0.78)])      # four tones of the garden slabs; neighbours belong together
+def slabtone(g, c): k = kit.noise(np.array([[c[0] * 0.42, c[1] * 0.42, 1.7]]), 77)[0] * 2.6 + 1.25 + g.normal(0, 0.55); return SLAB[int(np.clip(round(k), 0, 3))] * tint(g, 0.05)
+
+
+def earth(p, outline, dz=0.007, step=0.8, mat=PAVE, col=(0.50, 0.44, 0.40), wear=0.55):
+    """Earth and moss under slabs that are let into the lawn: a skin that follows the turf."""
+    surf = lambda U, V, D: np.c_[U, V, lawn(np.c_[U, V]) + dz + D * 0.2]; wall(p, surf, ccw(outline), (), mat, step, wander=0.012, tint=col, wear=(lambda V: np.clip(wear + 0.5 * kit.noise(V * 0.8, 9), 0, 1)) if mat == PAVE else 0.0)
+
+
+def path(p, line, width, course=(0.65, 1.1), across=(0.8, 1.4), ragged=0.18, avoid=(), col=(1, 1, 1), drop=0.04, z=0.0, wear=None, sunk=False, gone=0.0):
     """Flagstones in courses across a curved path. width = metres (number or function of the fraction along it). avoid = [(centre, radius)]."""
     g = p.r; C = kit.resample(np.asarray(line, float), 0.25); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]; L = d[-1]; T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; W = width if callable(width) else (lambda f: width)
     def at(s, q): s = min(max(s, 0), L); c = np.array([np.interp(s, d, C[:, 0]), np.interp(s, d, C[:, 1])]); t = np.array([np.interp(s, d, T[:, 0]), np.interp(s, d, T[:, 1])]); return c + np.array([t[1], -t[0]]) * q
     cuts = [0.0]
     while cuts[-1] < L - 0.5: cuts.append(cuts[-1] + g.uniform(*course))
-    cuts[-1] = L; bow = lambda k, q: cuts[k] + 0.09 * math.sin(q * 0.9 + k * 1.7) + 0.05 * math.sin(q * 2.1 + k * 3.7); prev = []
+    cuts[-1] = L; bow = lambda k, q: cuts[k] + (0.024 if sunk else 0.09) * math.sin(q * 0.9 + k * 1.7) + (0.014 if sunk else 0.05) * math.sin(q * 2.1 + k * 3.7); prev = []
     for k in range(len(cuts) - 1):
         w = W((cuts[k] + cuts[k + 1]) / 2 / L) / 2
         for _ in range(12):
@@ -62,17 +85,20 @@ def path(p, line, width, course=(0.65, 1.1), across=(0.8, 1.4), ragged=0.18, avo
             o = np.array([at(bow(k, a), a), at(bow(k + 1, a), a), at(bow(k + 1, m), m), at(bow(k + 1, b), b), at(bow(k, b), b), at(bow(k, m), m)])
             for c, r in avoid: o = None if o is None or np.linalg.norm(o.mean(0) - c) < r else outside_circle(o, np.asarray(c, float), r)
             if o is None: continue
+            if sunk:                                                       # let into the lawn: hardly higher than the turf; here and there one is missing and grass has moved in
+                if edge < 0.95 and area(o) > 0.6 and g.random() < gone: earth(p, inset(ccw(o), 0.02), 0.012, 0.6, 'turf', (0.90, 0.92, 0.86)); p.socket(f'SKT_plant_grass_slab{int(g.integers(1e5))}', (*o.mean(0), float(lawn(o.mean(0))[0]) + 0.01), scale=0.6); continue
+                flag(p, o, float(lawn(o.mean(0))[0]) + 0.017, slabtone(g, o.mean(0)), 0.0, var=0.004, tilt=tuple(g.normal(0, 0.003, 2)), gap=g.uniform(0.012, 0.022)); continue
             pale = 1.0 if edge < 0.45 else 0.90; flag(p, o, z, tint(g, 0.12, np.array(col) * pale), 0.0)
 
 
-def ring(p, c, r0, r1, n, a0=0.0, col=(1, 1, 1), var=0.10, z=0.0, skip=None, arc=(0, 2 * math.pi), jit=0.12, **k):
+def ring(p, c, r0, r1, n, a0=0.0, col=(1, 1, 1), var=0.10, z=0.0, skip=None, arc=(0, 2 * math.pi), jit=0.12, flat=False, **k):
     """One ring of n stones."""
     g = p.r; A = np.linspace(arc[0], arc[1], n + 1) + a0; A[1:-1] += g.uniform(-jit, jit, n - 1) * (arc[1] - arc[0]) / n; full = arc[1] - arc[0] > 6.28
     if full: A[-1] = A[0] + 2 * math.pi
     for i in range(n):
         a, b = A[i], A[i + 1]; m = max(1, int(math.ceil((b - a) * r1 / 0.9))); t = np.linspace(a, b, m + 1); q = lambda r, t: np.stack([c[0] + r * np.cos(t), c[1] + r * np.sin(t)], 1); o = np.vstack([q(r1, t), q(r0, t[::-1])]) if r0 > 0.05 else np.vstack([q(r1, t), [c]])
         if skip is not None and skip(o.mean(0)): continue
-        flag(p, o, z, tint(g, var, col), **k)
+        flag(p, o, z, tint(g, var, col), var=0.0 if flat else 0.014, **k)
 
 
 def ground(p, outline, z, col=(0.82, 0.76, 0.74), wear=0.7, step=1.0, mat=PAVE):

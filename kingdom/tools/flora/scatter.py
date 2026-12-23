@@ -9,6 +9,7 @@ import numpy as np
 from scipy import ndimage as ndi
 from scipy.spatial import cKDTree
 from cards import INDEX, Cards, Group, LAYOUT, unit, write
+from eye import rays
 from canopy import crown
 from skeleton import Mass
 from world import World, thin, ROOT
@@ -112,7 +113,7 @@ def upper():
     # middle grass: the hem of the long grass, scattered patches
     P, N, D = G.points(.21, lambda D, P: show(P) * (step(1.9, .6, foot(D) + (fbm(P, 2.3, 4) - .5) * 2.4) * .85 + (~inside(P)) * step(.50, .60, fbm(P, 9, 5)) * .72 + inside(P) * step(.56, .64, fbm(P, 6, 15)) * .7), r, soft); A.grass(P, N, .38, ('grass_mid0', 'grass_mid1'), 1.04)
     # short grass: keeps the lawn from being a flat colour, thin in the calm middle
-    P, N, D = G.points(.23, lambda D, P: show(P) * ((~inside(P)) * (.02 + .75 * step(.47, .56, fbm(P, 9, 5))) + inside(P) * (.02 + .70 * step(.53, .61, fbm(P, 6, 15)))), r, soft); A.grass(P, N, .21, ('grass_low0', 'grass_low1', 'grass_low1', 'grass_low0', 'grass_low1', 'grass_low0', 'grass_low1', 'grass_low0', 'grass_low1', 'lawn0'), 1.08)
+    P, N, D = G.points(.23, lambda D, P: show(P) * ((~inside(P)) * (.02 + .75 * step(.47, .56, fbm(P, 9, 5))) + inside(P) * (.02 + .70 * step(.53, .61, fbm(P, 6, 15)))), r, soft); A.grass(P, N, .21, ('grass_low0', 'grass_low1', 'grass_low1', 'grass_low0', 'grass_low1', 'grass_low0', 'grass_low1', 'grass_low0', 'grass_low1'), 1.08)
     # ferns: the big one in the corner, smaller ones beside it, always in the shade of a wall or rock
     shade = lambda P: step(.25, .7, 1 - W.sky(P + UP * .3, np.broadcast_to(UP, P.shape), 7, 20)) if len(P) else np.zeros(0)
     P, N, D = G.points(.95, lambda D, P: show(P) * step(1.3, .4, foot(D)) * step(.16, .42, D['corner'] + (fbm(P, 4, 41) - .5) * .5), r, soft); off = G.off[D['i'][:, 0], D['i'][:, 1]]; A.fern(P, N, np.interp(D['corner'], [.2, .6], [.55, 1.15]) * r.uniform(.8, 1.2, len(P)), off)
@@ -123,10 +124,10 @@ def upper():
     P, N, D = G.points(2.6, lambda D, P: (~inside(P)) * show(P) * (step(2.2, .8, np.minimum(D['rock'], D['wall'])) * .34) * step(1.2, 2.5, rim(D)), r, soft)
     for i, q in enumerate(P[:60]): A.shrub(q - UP * .15, r.uniform(.9, 2.0), r.uniform(.95, 1.15), .80, seed=i + 60)
     # flowers in small drifts: one colour each, on the sunny side of things
-    kinds = [(('flower_coral0', 'flower_coral1'), .46), (('flower_butter0', 'flower_butter1'), .40), (('flower_white0',), .38), (('flower_lilac0',), .78)]; fo = np.array(LAYOUT['heroCastle']['fountain']['pos'], float); seeds = [(fo + [math.cos(a) * q, 0, math.sin(a) * q], k) for a, q, k in ((.35, 9.0, 0), (.95, 9.6, 2), (1.75, 9.2, 1), (2.5, 9.6, 0), (3.1, 9.2, 3), (3.8, 10, 2), (5.6, 9.4, 1), (6.1, 10, 3))]
-    P, N, D = G.points(4.4, lambda D, P: show(P) * (step(3.5, 1.0, foot(D)) * .75 + (~inside(P)) * .16), r, soft); seeds += [(p, int(r.choice(4, p=[.22, .30, .28, .20]))) for p in P]; S = np.array([s for s, _ in seeds]); K = np.array([k for _, k in seeds]); T = cKDTree(S[:, [0, 2]]); rad = r.uniform(.9, 2.0, len(S))
-    def drift(D, P): d, i = T.query(P[:, [0, 2]]); D['k'] = K[i]; return step(1, .2, d / rad[i] + (fbm(P, 1.2, 51) - .5) * .8) * step(.18, .4, foot(D))
-    P, N, D = G.points(.33, drift, r, soft)
+    kinds = KINDS; fo = np.array(LAYOUT['heroCastle']['fountain']['pos'], float); seeds = [(fo + [math.cos(a) * q, 0, math.sin(a) * q], k) for a, q, k in ((.35, 9.0, 0), (.95, 9.6, 2), (1.75, 9.2, 1), (2.5, 9.6, 0), (3.1, 9.2, 3), (3.8, 10, 2), (5.6, 9.4, 1), (6.1, 10, 3))]
+    P, N, D = G.points(6.2, lambda D, P: show(P) * (step(3.5, 1.0, foot(D)) * .8 + (~inside(P)) * .22), r, soft); seeds += [(p, int(r.choice(5, p=[.16, .20, .26, .16, .22]))) for p in P]; S = np.array([s for s, _ in seeds]); K = np.array([k for _, k in seeds]); T = cKDTree(S[:, [0, 2]]); rad = r.uniform(1.0, 2.1, len(S))
+    def drift(D, P): d, i = T.query(P[:, [0, 2]]); D['k'] = K[i]; return step(1, .72, d / rad[i] + (fbm(P, 1.4, 51) - .5) * .7) * step(.18, .4, foot(D))          # clear groups with an edge, no single dots
+    P, N, D = G.points(.30, drift, r, soft)
     for k, (c, s) in enumerate(kinds): q = D['k'] == k; A.flower(P[q], N[q], s, c)
     P, N, D = G.points(.55, lambda D, P: show(P) * (step(1.5, .3, rim(D)) * step(.5, .7, fbm(P, 5, 61)) * .9 + step(.8, .2, D['rock']) * .35), r, soft); A.cushion(P, N, .42, ('heather',), 1.05, .03)
     # moss and small leaves right at the foot of walls and between roots, mushrooms where it stays damp
@@ -142,8 +143,50 @@ def upper():
     P, N, D = B.points(.16, lambda D, P: (step(.012, .03, D['deep']) * step(1.6, .2, edge(D)) * .5 + step(.10, .03, edge(D)) * .45) * step(.36, .6, fbm(P, 4, 93)), r, q); A.cushion(P, N, r.uniform(.12, .26, len(P)), tone=1.0, sink=.2)
     P, N, D = B.points(.85, lambda D, P: step(.22, .06, edge(D)) * step(.5, .68, fbm(P, 5, 95)), r, q); A.fern(P, N, r.uniform(.30, .62, len(P)), B.off[D['i'][:, 0], D['i'][:, 1]])
     P, N, D = B.points(.7, lambda D, P: step(.3, .06, edge(D)) * step(.62, .72, fbm(P, 4, 97)), r, q); A.flower(P, N, .30, ('flower_butter1', 'flower_white0'))
+    # the hem of the paving: tufts and clover root in the turf and lie 10 to 20 cm over the edge. The border comes from the models, so it is right again after every build
+    E = Ground(W, (-56, 24, 46, 68), .07, -2.6, 2.2); gh = ndi.gaussian_filter(E.D['hard'], 2); to = -np.stack([np.gradient(gh, axis=0), np.zeros(E.S), np.gradient(gh, axis=1)], -1); toward = lambda D: unit(to[D['i'][:, 0], D['i'][:, 1]] + 1e-7)
+    hem = lambda D, P: inside(P) * (D['hard'] < .11) * (.55 + .45 * step(.35, .55, fbm(P, 1.7, 131)))
+    P, N, D = E.points(.11, hem, r, E.soft); q = toward(D); A.grass(P + q * .08, N, r.uniform(.24, .42, len(P)) * np.interp(fbm(P, 2.2, 133), [.3, .7], [.75, 1.2]), ('grass_low0', 'grass_low1', 'grass_mid0', 'grass_low1'), 1.06, q * .62, 1, wild=.18); print(f'[scatter] hem of the paving: {len(P)} tufts')
+    P, N, D = E.points(.30, lambda D, P: hem(D, P) * step(.44, .58, fbm(P, 2.6, 135)), r, E.soft); q = toward(D); P2 = P + q * .07; t, _ = W.cast(P2 + q * .08 + UP * .5, np.broadcast_to(-UP, P2.shape)); P2[:, 1] = np.maximum(P[:, 1], P2[:, 1] + np.where(t > .3, .5 - t, 0)); A.mat(P2, np.broadcast_to(UP, P2.shape), r.uniform(.30, .46, len(P)), .96)
+    P, N, D = E.points(.42, lambda D, P: hem(D, P) * step(.52, .64, fbm(P, 3.1, 137)), r, E.soft); A.cushion(P + toward(D) * .06, N, r.uniform(.16, .28, len(P)), tone=1.02, sink=.15)
+    # what the air camera sees from far: the lawn east of the castle
+    F = Garden(W, r); meadow(F, G, r, [('long', 73, 41, 7, 3.6, .3), ('long', 66, 50, 4.5, 2.6, .2), ('long', 80, 28, 7, 3.4, 1.2), ('long', 70, 22, 6, 2.6, .5), ('long', 86, 0, 6, 3.2, 1.3), ('long', 72, 4, 7, 3, .1), ('long', 58, 38, 3, 4.5, 0), ('long', 80, -14, 8, 4, .4), ('ivory', 69, 45, 3.6, 1.5, .25), ('teal', 77.5, 34, 3.4, 1.6, 1.0), ('gold', 74, 15, 3.0, 1.3, .3), ('ivory', 82, 23, 3.0, 1.3, 1.1), ('teal', 63, 46, 2.6, 1.3, .2), ('teal', 80, 5, 3.4, 1.5, .4), ('gold', 65, 31, 2.4, 1.2, .3)],
+           [(62.5, 41, 2.6), (64.6, 39.4, 1.8), (60.8, 49, 1.9), (77.5, 21, 2.5), (75.2, 19.6, 1.7), (83.6, 30, 2.0), (70, 9.5, 2.3), (72.4, 8.4, 1.6), (86.5, 9, 1.9), (68.5, 36, 1.7), (79, -4, 2.6)], keep=lambda P: ~inside(P) & (P[:, 0] > 54)); hang(F, r); far = [Cards().extend(c, move=HERO) for c in (F.tufts, F.leaves, F.shrubs)]
+    halfway(r, far)
     sockets(W, A, r)
-    at = lambda c: Cards().extend(c, move=HERO); print(f'[scatter] {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); small, tall = split(A.tufts, .5); write('flora/ground.bin', [Group('ground', 'quad', at(small), 70), Group('ground', 'card', at(tall), 90), Group('ground', 'long', at(A.leaves), 90), Group('canopy', 'quad', at(A.shrubs), 110)])
+    at = lambda c: Cards().extend(c, move=HERO); print(f'[scatter] {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); small, tall = split(A.tufts, .5); write('flora/ground.bin', [Group('ground', 'quad', at(small), 52), Group('ground', 'card', at(tall), 60), Group('ground', 'long', at(A.leaves), 60), Group('canopy', 'quad', at(A.shrubs), 110), Group('drift', 'quad', far[0], 0 or 60), Group('drift', 'long', far[1], 60), Group('canopy', 'quad', far[2], 60)])
+
+KINDS = [(('flower_coral0', 'flower_coral1'), .46), (('flower_butter0', 'flower_butter1'), .40), (('flower_white0',), .40), (('flower_lilac0',), .78), (('flower_teal0', 'flower_teal1'), .42)]; NAMES = dict(coral=0, gold=1, ivory=2, lilac=3, teal=4)
+
+def meadow(F, G, r, drifts, shrubs, keep=None):
+    """Planned lawn for places that are mostly seen from the air: drifts of long grass and flowers as ellipses (kind, x, z, half length, half width, turn) with a frayed edge, round shrubs (x, z, size)."""
+    keep = keep or (lambda P: np.ones(len(P), bool))
+    for kind, x, z, a, b, turn in drifts:
+        def dens(D, P): u, v = P[:, 0] - x, P[:, 2] - z; c, s_ = math.cos(turn), math.sin(turn); D['e'] = np.hypot((u * c + v * s_) / a, (v * c - u * s_) / b) + (fbm(P, 2.4, 141) - .5) * .8; return keep(P) * (D['e'] < 1) * step(.15, .5, np.minimum(D['wall'], D['rock']) + .2)
+        P, N, D = G.points(.46 if kind == 'long' else .38, dens, r, G.soft & (np.abs(G.x[:, None] - x) < 1.6 * max(a, b)) & (np.abs(G.z[None] - z) < 1.6 * max(a, b))); e = np.clip(D['e'], 0, 1)
+        if kind == 'long': F.grass(P, N, np.interp(e, [0, .6, 1], [1.25, 1.0, .5]), ('grass_long0', 'grass_long1', 'grass_long0'), 1.10, np.array([.22, 0, -.05]) * np.ones((len(P), 1)), wild=.16)
+        else: cells, size = KINDS[NAMES[kind]]; F.flower(P, N, size * 1.45 * np.interp(e, [0, 1], [1.1, .8]), cells, 1.12); k = r.random(len(P)) < .5; F.grass(P[k], N[k], .42, ('grass_mid0', 'grass_mid1'), 1.0)
+    for i, (x, z, size) in enumerate(shrubs):
+        a, b = int((x - G.box[0]) / G.h), int((z - G.box[1]) / G.h)
+        if not G.soft[a, b]: print('[scatter] shrub without turf', x, z); continue
+        F.shrub(np.array([x, G.y[a, b] - .12 * size, z]), size, r.uniform(.94, 1.12), .84, seed=i + 200)
+
+def halfway(r, far):
+    """Halfway Rock: the middle from the landing to the shrine stays clear, everything grows at the rim, around the stones and in a few drifts."""
+    I = next(i for i in LAYOUT['islands'] if i['id'] == 'halfway'); W = World(['islands/halfway.glb']); F, A = Garden(W, r), Garden(W, r); G = Ground(W, (-14, -13, 14, 13), .12, -3, 2.4); clear = lambda P: (np.abs(P[:, 0]) > 2.3 + .5 * np.sin(P[:, 2])) | (P[:, 2] > 5.5); foot = lambda D: np.minimum(D['wall'], D['rock'])
+    meadow(F, G, r, [('long', 6.5, 4.6, 4.2, 2.0, -.5), ('long', 8.0, -4.4, 3.0, 2.0, .7), ('long', -7.5, -3.4, 2.4, 3.8, .2), ('long', -2.5, 8.8, 4.0, 1.4, .1), ('ivory', 4.6, 7.6, 2.0, 1.0, -.3), ('teal', 9.6, .6, 1.3, 2.0, .1), ('gold', 5.0, -1.8, 1.5, .9, .4), ('teal', -5.6, 1.6, 1.7, 1.0, .3), ('ivory', -6.4, -6.6, 1.8, 1.0, .5)], [(9.9, 3.6, 1.7), (8.6, 5.0, 1.15), (-9.2, .6, 1.6), (4.4, -7.8, 1.3), (-4.6, 7.2, 1.2)], clear)
+    P, N, D = G.points(.24, lambda D, P: clear(P) * np.clip(step(.7, .1, foot(D)) + step(1.0, .15, D['rim']) * .7 + step(.52, .62, fbm(P, 3.2, 151)) * .6, 0, 1), r, G.soft); A.grass(P, N, np.interp(np.minimum(foot(D), D['rim']), [0, 1], [.46, .24]), ('grass_mid0', 'grass_mid1', 'grass_low1', 'grass_low0'), 1.05); F.tufts.extend(A.tufts)
+    P, N, D = G.points(.7, lambda D, P: clear(P) * step(.6, .1, foot(D)) * .7, r, G.soft); F.fern(P, N, r.uniform(.4, .75, len(P)), G.off[D['i'][:, 0], D['i'][:, 1]])
+    P, N, D = G.points(.55, lambda D, P: step(.4, .1, D['rim']) * step(.40, .6, fbm(P, 4, 153)), r, G.soft); F.trail(P, unit(G.out[D['i'][:, 0], D['i'][:, 1]] * [1, 0, 1] + 1e-6), r.uniform(.8, 2.0, len(P)))
+    for c, q in zip(far, (F.tufts, F.leaves, F.shrubs)): c.extend(q, move=I['pos'])
+
+def hang(F, r):
+    """Roots and near cliff as s_down sees them: moss where rain runs down, ferns in the crooks, bunches of vines."""
+    W = World(['islands/roots.glb', 'islands/hero*.glb', 'castles/bridge*.glb', 'flora/tree_gate.glb']); X, Y = np.meshgrid(np.arange(-60, 1100, 5.5), np.arange(-40, 1120, 5.5)); px = np.stack([X.ravel(), Y.ravel()], 1); eye, d = rays('s_down', px); eye = eye - HERO; t, f = W.cast(np.broadcast_to(eye, d.shape), d); k = (f >= 0) & (t < 78) & (t > 9) & np.isin(W.mat[f], ('bark', 'rock_cliff')); P, N, t = (eye + d * t[:, None])[k], W.N[f[k]], t[k]; N = np.where((N * d[k]).sum(1)[:, None] > 0, -N, N); bark = W.mat[f[k]] == 'bark'
+    up = N[:, 1] + .35 * (-(N * d[k]).sum(1)); w = fbm(P + P[:, 1:2] * [.6, 0, .5], 4.2, 161); print(f'[scatter] s_down sees {len(P)} places on roots and cliff, {bark.mean():.0%} root')
+    m = np.nonzero(r.random(len(P)) < step(.44, .60, w) * step(-.15, .35, up))[0]; m = m[thin(P[m], .42, r)]; F.green = np.array([1.06, .98, .62]); F.mat(P[m], N[m], r.uniform(.7, 1.25, len(m)), .92); q = m[r.random(len(m)) < .7]; F.cushion(P[q], unit(N[q] + UP * .5), r.uniform(.45, .85, len(q)), tone=1.02, sink=.18); F.green = np.ones(3)
+    m = np.nonzero((r.random(len(P)) < step(.46, .62, w)) & (up > -.05))[0]; m = m[thin(P[m], 2.3, r)]; F.fern(P[m], N[m], np.interp(t[m], [12, 60], [.7, 1.5]) * r.uniform(.8, 1.25, len(m)), N[m] * [1, 0, 1], 1.0, fronds=(6, 9))
+    m = np.nonzero((np.abs(N[:, 1]) < .75) & (r.random(len(P)) < step(.40, .62, fbm(P, 5, 165))))[0]; m = m[thin(P[m], 2.6, r)]; b = np.repeat(m, 5); F.trail(P[b] + r.normal(0, .28, (len(b), 3)), unit(N[b] * [1, 0, 1] + 1e-6), np.minimum(r.gamma(4, .75, len(b)), 5.0), .92); print(f'[scatter] roots: {len(m)} bunches of vines')
 
 def split(c, size):
     """Small plants get two triangles, big ones enough to bend."""
@@ -197,6 +240,15 @@ def lower():
             if not np.isfinite(t[0]) or t[0] > 1.6 or W.mat[i[0]] in ('glass_window', 'moss') or abs(W.N[i[0], 1]) > .5: continue
             nn = W.N[i[0]] * [1, 0, 1]; out.append(dict(group=g, at=(O + d * t[0]).tolist(), n=(nn / np.linalg.norm(nn)).tolist(), size=float(w), hue=hue))
     json.dump(out, open(f'{ROOT}/.build/flora/fungus.json', 'w')); print(f'[scatter] {len(out)} fungus brackets')
+    # the near eave at the left of s_up: one fern that hangs over the edge and a vine beside it. The place comes from the picture, so it stays on the roof when the house changes
+    ys = np.arange(560, 1040, 3.); t, d = [], []
+    for x in (262, 205, 318, 285):                                             # the outline of the roof: first thing below the sky
+        eye, q = rays('s_up', np.c_[np.full(len(ys), x), ys]); u, _ = W.cast(np.broadcast_to(eye, q.shape), q); i = min(int(np.argmax(u < 7)) + 2, len(ys) - 1); t.append(u[i]); d.append(q[i])
+    t, d = np.array(t), np.array(d)
+    if (t < 7).all():
+        P = eye + d * t[:, None]; o = unit((eye - P[0]) * [1, 0, 1]); P = P + UP * .05; A.fern(P[:1] - o * .05, UP[None], .55, o[None], .85, fronds=(9, 10)); A.cushion(P[[0, 1, 3]], np.broadcast_to(UP, (3, 3)), np.array([.26, .20, .22]), tone=.8)
+        b = np.array([2, 2, 2, 3, 3, 1]); A.trail(P[b] + r.normal(0, .05, (6, 3)), np.broadcast_to(o, (6, 3)), np.array([.95, .70, .55, .50, .62, .42]), .8)
+    else: print('[scatter] s_up: no eave there', t)
     sockets(W, A, r); small, tall = split(A.tufts, .5); print(f'[scatter] lower: {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); write('flora/lees.bin', [Group('ground', 'quad', small, 90), Group('ground', 'card', tall, 90), Group('ground', 'long', A.leaves, 90)])
 
 if __name__ == '__main__':

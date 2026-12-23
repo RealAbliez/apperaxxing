@@ -62,7 +62,7 @@ class Wall:
         tint = None
         if patch: u0, u1, v0, v1 = patch; tint = lambda u, v: 1 + np.outer((np.asarray(u) > u0) & (np.asarray(u) < u1) & (np.asarray(v) > v0) & (np.asarray(v) < v1), [.10, .09, .06])
         for sf, holes, wr, sd, tp in ((P.flat(a, b, batter=bat), s.ho, moss(spouts, .7), 0., tint), (P.flat(ai, bi, batter=batI), s.hi, moss([L - q for q in spouts], .85), 1.7, None)):
-            court = sd > 0; ws = P.wash(sf, 5 + int(L) + court, (11.6, zt), tone=(1, 1, 1) if court else (.90, .875, .865) if L > 50.5 and s.A[0] < -50 else (.97, .955, .95), inner=(lambda q: np.ones(len(q))) if court else None, runs=(1, L - 1, 3.6)); tn = ws if tp is None else (lambda u, v, a=ws, b=tp: a(u, v) * b(u, v))
+            court = sd > 0; ws = P.wash(sf, 5 + int(L) + court, (11.6, zt), tone=(1, 1, 1) if court else (.90, .875, .865) if L > 50.5 and s.A[0] < -50 else (.97, .955, .95), inner=(lambda q: np.ones(len(q))) if court else None, runs=(1, L - 1, 3.6), zones=((5.0, 11.95, (.80, .755, .85)),) if court else ()); tn = ws if tp is None else (lambda u, v, a=ws, b=tp: a(u, v) * b(u, v))
             P.skin(p, sf, (0, L), (-3.2, zt), holes, cols=ws.cols, step=(1.5, 1.4), wear=wr, wander=.05, uv0=(sd, sd), tint=tn); c = P.clump(int(s.r.integers(999)), 3.4, .1, .5); xs = [(h[:, 0].min(), h[:, 0].max(), h[:, 1].min(), h[:, 1].max()) for h in holes]
             def rel(u, v):
                 q = .24 * c(u, v) + .22 * np.clip(1 - v / 3.5, 0, 1)
@@ -76,7 +76,7 @@ class Wall:
         P.string_course(p, a + [0, 0, 11.55], b + [0, 0, 11.55], .20, .36, gold=True); n = int(L / 1.62); P.corbels(p, a + [0, 0, zt], b + [0, 0, zt], n, out=.62, h=.95, w=.44, detail=1, top=.26)
         q = [(-.05, 0), (.70, .0), (.80, .10), (.80, .22), (.66, .32), (-.05, .32)]; p.sweep(q, np.linspace(a, b, int(L / 3)) + [0, 0, zt - .02], TRIM, bevel=.04)
         P.merlons(p, a + [.2, -.22, zt - .30], b + [-.2, -.22, zt - .30], w=1.45, gap=1.05, h=1.55, d=.72, wall=1.40, missing=missing, broken=broken)
-        P.string_course(p, ai + [0, 0, 11.9], bi + [0, 0, 11.9], .22, .40); P.string_course(p, ai + [0, 0, zt - .32], bi + [0, 0, zt - .32], .34, .44)
+        P.band_course(p, ai + [0, 0, 4.5], bi + [0, 0, 4.5]); P.string_course(p, ai + [0, 0, 11.9], bi + [0, 0, 11.9], .22, .40); P.string_course(p, ai + [0, 0, zt - .32], bi + [0, 0, zt - .32], .34, .44)
         x0, x1 = open_[0], L - open_[1]; k = int(round((x1 - x0) / 2.3))
         for i in range(k): w = (x1 - x0) / k; p.block((w - .014, .46, .92), at=(x0 + w * (i + .5), T2 - .12, zt - .02), bevel=.05, seg=1, wear=.15); 
         p.sweep([(.33, 0), (.36, .13), (.22, .24), (-.22, .24), (-.36, .13), (-.33, 0)], np.linspace([x0, T2 - .12, zt + .86], [x1, T2 - .12, zt + .86], k + 1), TRIM, bevel=.03, caps=True)
@@ -99,7 +99,7 @@ def east():
     for x, sl in ((3.6, 0), (9.1, 1), (12.0, 0), (17.0, 1), (20.0, 0), (cv + 8.4, 0), (cv + 11.4, 1), (L - 4.6, 0)): w.blind(x, 2.35, 3.7, 6.9, slit=bool(sl))
     m = w.o(cv - 1.2, 5.6); w.cut_o(cv - 1.2, 5.6, P.window(w.p, m, .44, 2.2, 'slot')); w.cut_o(cv + 1.9, 6.4, P.window(w.p, w.o(cv + 1.9, 6.4), .44, 2.2, 'slot'))
     BI = [17.2, cv - 3.4, cv + 4.0, L - 8]
-    for x, z, ww, h, k in ((12.6, 6.0, 1.9, 4.2, 'double'), (4.9, 7.0, 1.0, 3.0, 'lancet'), (21.0, 7.2, 1.0, 3.0, 'lancet'), (cv + .2, 5.6, 1.9, 4.2, 'double'), (L - 11, 6.4, 1.0, 3.2, 'lancet')): w.cut_i(x, z, P.window(w.p, w.i(x, z), ww, h, k, gold=k == 'double', tint=P.LIT)); w.stop(x, T2, z + h / 2, 1.2 + ww * .6)
+    for x, z, ww, h, k in ((12.6, 6.0, 1.9, 4.2, 'double'), (4.9, 7.0, 1.0, 3.0, 'lancet'), (21.0, 7.2, 1.0, 3.0, 'lancet'), (cv + .2, 6.05, 1.9, 4.2, 'double'), (L - 11, 6.4, 1.0, 3.2, 'lancet')): w.cut_i(x, z, P.window(w.p, w.i(x, z), ww, h, k, gold=k == 'double', tint=P.LIT)); w.stop(x, T2, z + h / 2, 1.2 + ww * .6)
     w.cut_i(12.6, 0, P.door(w.p, w.i(12.6, .0, .05), 1.4, 2.8)); w.stop(12.6, T2, 1.5, 1.7); w.cut_i(cv + 8.0, 0, P.door(w.p, w.i(cv + 8.0, .0, .05), 1.4, 2.8))
     for x, z in ((10.6, 3.9), (19.2, 4.2), (cv - 2.4, 4.4), (cv + 6.0, 4.0)): w.lamp(x, z)
     w.bay(8.9, 6.7); w.gallery(9.6, 20.6)

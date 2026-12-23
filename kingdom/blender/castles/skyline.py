@@ -1,9 +1,9 @@
 """Great hall, second terrace and the towers behind the gate -> castles/sky_hall.glb, sky_keep.glb, sky_east.glb, sky_west.glb.
 python skyline.py [hall|keep|east|west ...]      World = hero anchor: Blender x = X, y = -Z, z = Y - 300."""
 import sys, time; sys.path[:0] = ['/home/user/apperaxxing/kingdom/blender/castles']
-import towers as T, parts as P, kit, numpy as np, math
+import towers as T, parts as P, kit, ruin, numpy as np, math
 from parts import GOLD, TRIM, IVORY, at, mul, pt
-P.FAR = True; AIR = np.array([[.90, .91, .97], [.70, .745, .865]])      # everything here stands 50 to 120 m behind the gate: a cooler, greyer ivory. First row in half-tone, second in full sun, where the bright end of the grade would swallow a small step
+P.FAR = True; AIR = np.array([[.95, .945, .985], [.97, .94, .90]])      # everything here stands 50 to 120 m behind the gate: a little cooler in half-tone (first row), warm in full sun (second row)
 _solid = kit.Part.solid; SUN = np.array(P.LAYOUT['sun']['toSun'], float)[[0, 2, 1]] * [1, -1, 1]; SUN /= np.linalg.norm(SUN)
 def air(p):
     """Colour of distance on all stone of a finished part, by the way each point faces the sun."""
@@ -39,7 +39,7 @@ def hall():
     P.gable(p, mul(F, (0, -1.25, 8.3)), 8.6, 6.6, .9, crockets=5, finial_s=1.4, hole=[P.circle(1.0, 14, 0, 2.6)]); P.rose(p, mul(F, (0, -1.2, 10.9)), .95, 6, frame=.34, rim=True, detail=1); P.keystone(p, mul(F, (0, .0, 9.45)), 1.4, 1.9, .5) if False else None
     zg = 13.0; A, Hh = 12.4, 23.0; ho.append(P.shift(P.arch(A, Hh, 10.2, 9, .05), (0, zg))); C = P.arch_curve(A, Hh, 10.2, 11, .05, base=0); mR = mul(F, (0, 0, zg))
     P.wedges(p, C, .95, -.16, .6, mR, size=1.15, key=1.35, keyout=.2, bevel=.07); P.moulding(p, P._outer(P.arch_curve(A, Hh, 10.2, 11, .05, jambs=False), 1.05), m=mR, s=1.7, y=-.02); P.moulding(p, P._outer(C, -.16), [(x * .17, y * .17) for x, y in P.ROLL], GOLD, mR, y=.42, bevel=0); P.reveal(p, P.offset(P.arch(A, Hh, 10.2, 9, .05), .03), .3, 1.3, mR)
-    zr = 24.6; hr = [P.shift(P.rose(p, mul(F, (0, 1.15, zr)), 5.35, 12, frame=.62, detail=2, tint=(2.4, 1.9, 1.2)), (0, zr))]
+    zr = 24.6; hr = [P.shift(P.rose(p, mul(F, (0, 1.15, zr)), 5.35, 12, frame=.62, detail=2, tint=P.LIT), (0, zr))]
     for i in range(5): x = -4.6 + 2.3 * i; hr.append(P.shift(P.window(p, mul(F, (x, 1.15, zg + .9)), 1.35, 3.9, 'lancet', detail=1, sill=False), (x, zg + .9)))
     for s in (-1, 1): hr.append(P.shift(P.window(p, mul(F, (s * 1.5, 1.15, zr + 6.6)), .9, 2.3, 'lancet', detail=1, sill=False), (s * 1.5, zr + 6.6)))
     face(p, F, (-A / 2 - .1, A / 2 + .1), (zg - .1, zg + Hh), hr, y=1.15, step=(1.4, 1.4))
@@ -53,9 +53,9 @@ def hall():
     P.gable_roof(p, mul(F, (0, .9, BH + .1)), 15.2, 17.5, 11.2, over=.6, scale=1.9)
     # ---- body
     S = at((0, yf, z0), 0); wins = [-15.4, -10.9, 11.0, 15.4, 19.7]; hs = []
-    for i, x in enumerate(wins): hs.append(P.shift(P.window(p, mul(S, (x, 0, 8.5)), 2.5, 17.5, 'double', detail=1, rise=3.4, tint=(1.9, 1.5, .95)), (x, 8.5))); hs.append(P.shift(P.window(p, mul(S, (x, 0, 2.6)), 1.0, 3.0, 'lancet', detail=1), (x, 2.6))); P.moulding(p, P._outer(P.arch_curve(2.5, 17.5, 3.4, 6, jambs=False), .5), m=mul(S, (x, 0, 8.5)), s=1.5)
+    for i, x in enumerate(wins): hs.append(P.shift(P.window(p, mul(S, (x, 0, 8.5)), 2.6, 17.5, 'double', detail=1, rise=3.4), (x, 8.5))); hs.append(P.shift(P.window(p, mul(S, (x, 0, 2.6)), 1.0, 3.0, 'lancet', detail=1), (x, 2.6))); P.moulding(p, P._outer(P.arch_curve(2.6, 17.5, 3.4, 6, jambs=False), .42), m=mul(S, (x, 0, 8.5)), s=1.3)
     for xa, xb in ((x0, -7.9), (7.9, x1)): face(p, S, (xa, xb), (-1, HT), [q for q in hs if xa < q[:, 0].mean() < xb], relief=.16, wear=moss(0, 4)); SC(p, pt(S, (xa, 0, 7.3)), pt(S, (xb, 0, 7.3)), .3, .45); SC(p, pt(S, (xa, 0, HT - 1.2)), pt(S, (xb, 0, HT - 1.2)), .5, .7, gold=True); P.corbels(p, pt(S, (xa, 0, HT + .3)), pt(S, (xb, 0, HT + .3)), int((xb - xa) / 1.9), out=.9, h=1.0, w=.6, detail=1); P.balustrade(p, pt(S, (xa, -.62, HT + .3)), pt(S, (xb, -.62, HT + .3)), 1.3, .4, bay=2.2, detail=0)
-    for x in (-17.9, -13.15, 13.2, 17.55, 21.9): q = mul(S, (x, .1, 0)); P.buttress(p, q, 1.5, 2.3, HT - 3.5, stages=(.35, .7), detail=1, shrink=.72, wear=.4); P.pinnacle(p, mul(q, (0, -.95, HT - 4.4)), 1.15, 8.0 + (x % 1.7), crockets=0, detail=1)
+    for x in (-17.9, -13.15, 13.2, 17.55, 21.9): q = mul(S, (x, .1, 0)); P.stepped_buttress(p, q, 1.15, 1.75, HT - 3.5, steps=((1.0, .27), (.80, .66), (.60, 1.0)), foot=1, wide=.05); P.pinnacle(p, mul(q, (0, -.62, HT - 5.2)), .95, 8.0 + (x % 1.7), crockets=0, detail=1)
     Wm = at((x0, -hz, z0), -90); hw = []
     for x, z, ww, hh in ((-5.6, 9, 2.5, 13.5), (0, 9, 2.9, 17.5), (5.6, 9, 2.5, 13.5)): hw.append(P.shift(P.window(p, mul(Wm, (x, 0, z)), ww, hh, 'double', detail=1, rise=3.4), (x, z))); P.moulding(p, P._outer(P.arch_curve(ww, hh, 3.4, 6, jambs=False), .5), m=mul(Wm, (x, 0, z)), s=1.5)
     face(p, Wm, (-DP / 2, DP / 2), (-1, HT), hw, relief=.2, wear=moss(0, 4)); SC(p, pt(Wm, (-DP / 2, 0, 7.3)), pt(Wm, (DP / 2, 0, 7.3)), .3, .45); SC(p, pt(Wm, (-DP / 2, 0, HT - .5)), pt(Wm, (DP / 2, 0, HT - .5)), .5, .7, gold=True)
@@ -106,23 +106,17 @@ def garden_top(t, roof):
     for k, (x, y, q) in enumerate(((-.42, .12, 1.0), (.40, -.30, .8))): p.socket(f'SKT_plant_tree_{k + 1:02d}', (x * r, y * r, t.zp - .15), scale=q, height=round(r * 1.25 * q, 1))
     p.socket('SKT_plant_flower_01', (0, 0, t.zp))
 
-def broken_top(t, roof):
-    p, r, h = t.p, t.r, t.h
-    for i in range(14):
-        a = i / 14 * 360; k = 1.2 + 5.6 * max(0, math.sin(math.radians(a) * .5 + .4)) ** 3 + p.r.uniform(0, 1.3); w = 2 * math.pi * r / 14 + .02; q = at((math.sin(math.radians(a)) * r * .98, -math.cos(math.radians(a)) * r * .98, h - 2.2), a); k2 = k * p.r.uniform(.6, 1.0); y = .55; p.hexa(np.array([(-w / 2, -y, 0), (w / 2, -y, 0), (w / 2, y, 0), (-w / 2, y, 0), (-w / 2, -y, k + 2.2), (w / 2, -y, k2 + 2.2), (w / 2, y, k2 + 2.0), (-w / 2, y, k + 2.0)]), IVORY, bevel=.10, m=q, wear=.2)
-    p.lathe([(r * .97, h - 1.9), (r * .5, h - 1.2), (0, h - 1.0)], mat='turf', seg=14, bevel=0); p.socket('SKT_plant_tree_01', (-.8, .2, h - 1.1), scale=1.1, height=round(r * 1.5, 1))
-
-def tower(p, c, id, seed, wins, bands=((.2, 'plain'), (.62, 'gold')), relief=0, slots=6, az0=0, dormers=(), ribs=0, banners=(), bend=2.5, detail=1, scale=None):
+def tower(p, c, id, seed, wins, bands=((.2, 'plain'), (.62, 'gold')), relief=0, slots=6, az0=0, dormers=(), ribs=0, banners=(), bend=2.5, detail=1, scale=None, ring=None):
     """One layout tower. wins = (az, height fraction, w, h, kind)."""
-    D = TW[id]; r, h = D['r'], D['h']; t = T.Tower(r, h, seed, detail, foot=-1.5 if D['pos'][1] else -3.5)
+    D = TW[id]; r, h = D['r'], D['h']; t = T.Tower(r, h, seed, detail, foot=-1.5 if D['pos'][1] else -3.5, zc=h - ring[0] if ring else None)
+    if ring: t.zt = h - ring[1]          # tall corbels: where they start, where the gallery stands on them, how many
     for az, f, w, hh, k in wins: t.window(az, f * h, w, hh, k)
     n = int((h * .84 - 5) / 6.2); t.slots([5 + 6.2 * i for i in range(n)], az0, w=.75, h=2.6)
     for az, f, w, hh in banners: t.banner(az, f * h, w, hh, nx=5, nz=10, out=.7)
     t.shaft(bands=bands); top = D['top']; q = top in ('crown', 'garden', 'broken')
-    if top != 'broken': t.crown(roofed=not q, merl=1.5)
+    t.crown(n=ring[2] if ring else None, roofed=not q, merl=1.5, band=TRIM if ring else IVORY)
     if top == 'crown': crown_top(t, D['roof'])
     elif top == 'garden': garden_top(t, D['roof'])
-    elif top == 'broken': broken_top(t, D['roof'])
     else: t.roof(top, D['roof'], bend=bend, toward=(math.cos(seed), math.sin(seed)), dormers=dormers, ribs=ribs, finial=1.3, scale=scale)
     t.collider(id); x, y, z = D['pos']; b = sum(len(f) - 2 for f in t.p.F); t.place(p, c, (x, -z, y), D['lean'], wobble=.07); print(' ', id, b); return t
 
@@ -130,12 +124,12 @@ def keep():
     kit.reset(); p = kit.Part('CAS_SkyKeep', 81); c = kit.Part('CAS_SkyKeep_Cloth', 82)
     tower(p, c, 'keepW', 3, ((-20, .80, 1.8, 5.2, 'double'), (-62, .62, 1.3, 4.4, 'lancet'), (18, .60, 1.3, 4.4, 'lancet'), (-40, .40, 1.8, 5.4, 'double'), (30, .82, 1.3, 4.0, 'lancet'), (-75, .82, 1.3, 4.0, 'lancet')), bands=((.17, 'plain'), (.54, 'carved'), (.76, 'gold')), dormers=((-25, .07, 2.1), (55, .08, 2.0), (-85, .12, 1.8)), banners=((-2, .76, 2.6, 11),))
     big = [(a, .74, 1.9, 9.0, 'double') for a in (-74, -37, 0, 37, 74)] + [(a, .50, 1.6, 6.0, 'double') for a in (-55, -15, 25)] + [(-35, .30, 1.6, 5.4, 'double'), (10, .30, 1.6, 5.4, 'double')]
-    tower(p, c, 'crown', 5, big, bands=((.16, 'plain'), (.44, 'gold'), (.68, 'carved'), (.88, 'gold')), az0=20); tower(p, c, 'crownS', 8, ((-20, .86, .9, 3.4, 'lancet'), (30, .86, .9, 3.4, 'lancet')), bands=((.3, 'gold'), (.6, 'plain'), (.82, 'gold')), dormers=((-15, .05, 1.2),), ribs=0, bend=4)
+    tower(p, c, 'crown', 5, big, bands=((.16, 'plain'), (.44, 'gold'), (.68, 'carved')), az0=20, ring=(8.6, 4.2, 20)); tower(p, c, 'crownS', 8, ((-20, .86, .9, 3.4, 'lancet'), (30, .86, .9, 3.4, 'lancet')), bands=((.3, 'gold'), (.6, 'plain'), (.82, 'gold')), dormers=((-15, .05, 1.2),), ribs=0, bend=4)
     tower(p, c, 'north', 9, ((-20, .7, 1.4, 4.6, 'lancet'),), dormers=()); done(p, c, 'castles/sky_keep.glb')
 def east():
     kit.reset(); p = kit.Part('CAS_SkyEast', 91); c = kit.Part('CAS_SkyEast_Cloth', 92)
     tower(p, c, 'se', 13, ((-28, .60, 1.5, 4.6, 'double'), (12, .34, 1.2, 3.8, 'lancet'), (-65, .36, 1.2, 3.8, 'lancet'), (-150, .5, 1.3, 4, 'lancet')), ribs=8, dormers=((-30, .10, 1.8),), bands=((.2, 'plain'), (.52, 'carved')), banners=((8, .80, 2.0, 7.5),), relief=1)
-    tower(p, c, 'keepE', 14, ((-25, .66, 1.6, 5, 'double'), (20, .5, 1.2, 4, 'lancet'), (-70, .5, 1.2, 4, 'lancet')), bands=((.24, 'plain'), (.62, 'gold'))); tower(p, c, 'east', 15, ((-30, .6, 1.3, 4, 'lancet'),), bands=((.3, 'plain'), (.7, 'plain')))
+    tower(p, c, 'keepE', 14, ((-25, .66, 1.6, 5, 'double'), (20, .5, 1.2, 4, 'lancet'), (-70, .5, 1.2, 4, 'lancet')), bands=((.24, 'plain'), (.62, 'gold'))); ruin.ruin(p, c, TW['east'], 15)
     low_wall(p, (50, 53), (62, 0), 1); low_wall(p, (62, -12), (20, -62), 2); done(p, c, 'castles/sky_east.glb')
 def west():
     kit.reset(); p = kit.Part('CAS_SkyWest', 95); c = kit.Part('CAS_SkyWest_Cloth', 96)
@@ -147,8 +141,8 @@ def low_wall(p, A, B, seed):
     a, b = np.array([A[0], -A[1], 0.]), np.array([B[0], -B[1], 0.]); mid = (a + b) / 2; d = (b - a) / np.linalg.norm(b - a); a, b = (a, b) if np.cross(d, [0, 0, 1]) @ mid > 0 else (b, a); L = np.linalg.norm(b - a); m = at((a + b) / 2, math.degrees(math.atan2((b - a)[1], (b - a)[0]))); h = 14.2
     face(p, m, (-L / 2, L / 2), (-3.5, h), y=-1.7, step=(3, 3), wear=moss(0, 4)); face(p, mul(m, (0, 0, 0), (0, 0, 180)), (-L / 2, L / 2), (-3.5, h), y=-1.7, step=(3, 3), wear=moss(0, 4)); up = lambda z, y=-1.7: (pt(m, (-L / 2, y, z)), pt(m, (L / 2, y, z)))
     SC(p, *up(12.2), .5, .6); P.merlons(p, *up(h, -1.5), w=1.6, gap=1.2, h=1.6, d=.7, wall=.9, detail=1, missing=(5,), broken=(6,), sill=False); p.block((L, 3.4, .3), at=(0, 0, h - .2), m=m, mat='paving_ivory', bevel=0); P.balustrade(p, *up(h, 1.5)[::-1], 1.0, .4, bay=3, detail=0, posts=False)
-    n = int(L / 8.5)
-    for i in range(1, n): P.buttress(p, mul(m, (-L / 2 + L * i / n, -1.7, 0)), 1.6, 1.7, 10.8, stages=(.5,), detail=1, foot=3.4, wear=.5)
+    n = int(L / 9.5)
+    for i in range(1, n): P.stepped_buttress(p, mul(m, (-L / 2 + L * i / n, -1.7, 0)), 2.1, 2.9, 11.4, foot=3.4, wear=.3)
     p.collider(f'LowWall_{seed}', (L, 3.6, 15), (a + b) / 2 - [0, 0, .5], (0, 0, math.degrees(math.atan2(d[1], d[0]))))
 
 if __name__ == '__main__':

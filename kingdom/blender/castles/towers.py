@@ -29,7 +29,7 @@ class Tower:
         s.zc = h - (0.42 + 0.68 * r) if zc is None else zc                                  # where the crown starts to swell
         s.zt = max(h - 2.75 if detail > 1 else h * .925, s.zc + 1.2)                        # top of the corbels
         k = min(foot, -1.0); z = [k, 0, h * .05, h * .1, h * .2, h * .3, h * .62, s.zc]; f = [1.36 + (0.05 if k < -5 else 0), 1.32, 1.22, 1.13, 1.04, 1.0, 0.92, 0.95]; s._R = PchipInterpolator(z, np.array(f) * r)
-        s.open, s.bands = [], []; s.tone, s.court = (1, 1, 1), detail > 1                   # factor on the wall colour; does its north side look into the courtyard?
+        s.open, s.bands = [], []; s.zones = (); s.tone, s.court = (1, 1, 1), detail > 1                   # factor on the wall colour; does its north side look into the courtyard?
 
     # ---- where things are
     def R(s, z): return s._R(np.clip(z, min(s.foot, -1.0), s.zc))
@@ -60,10 +60,10 @@ class Tower:
                 if z + o[:, 1].max() < z0 or z + o[:, 1].min() > z1: continue
                 u0 = ((az - SEAM) % 360) / 360 * N; holes.append(np.c_[u0 + np.arcsin(np.clip(o[:, 0] / float(s.R(z)), -.95, .95)) * N / (2 * math.pi), z + o[:, 1]])
             def wr(u, v):
-                az = SEAM + np.asarray(u) / N * 360; north = np.clip(np.cos(np.radians(az - 165)) * 1.1 - 0.25, 0, 1); v = np.asarray(v, float); w = 0.55 * np.clip(1 - v / 4.5, 0, 1) ** 1.3 + north * (0.30 + 0.35 * np.clip(1 - v / 12, 0, 1)); w += 0.20 * np.clip((v - s.zc + 1.5) / 1.5, 0, 1)
+                az = SEAM + np.asarray(u) / N * 360; north = np.clip(np.cos(np.radians(az - 165)) * 1.1 - 0.25, 0, 1); v = np.asarray(v, float); w = 0.55 * np.clip(1 - v / 4.5, 0, 1) ** 1.3 + north * (0.30 + 0.35 * np.clip(1 - v / 12, 0, 1)); w += 0.20 * np.clip((v - s.zc + 1.5) / 1.5, 0, 1); w = .30 * np.clip(1 - v / 3.0, 0, 1) if P.FAR else w
                 return np.clip(w * (0.65 + 0.6 * kit.noise(np.c_[np.cos(np.radians(az)) * r * .3, np.sin(np.radians(az)) * r * .3, v * .18], 5)), 0, .9)
             wf = wear or wr; inner = (lambda q: np.clip(q[:, 1] / np.maximum(np.hypot(q[:, 0], q[:, 1]), .1) * 1.8 + .35, 0, 1)) if s.court else None
-            tn = P.wash(surf, 17 + int(s.r * 10), [zs[i + 1]] + [z + o[:, 1].min() for az, z, o in s.open if z0 < z < z1][:3], tone=s.tone, inner=inner, runs=(0, N, 5.5) if s.detail > 1 else None, **({} if s.detail > 1 else dict(amount=.30, size=17, foot=.7))); P.skin(p, surf, (0, N), (z0, z1), holes, step=step, cols=tn.cols, closed=True, wear=wf, tint=tn, wander=0.035, uv0=(0, i * 1.7))
+            tn = P.wash(surf, 17 + int(s.r * 10), [zs[i + 1]] + [z + o[:, 1].min() for az, z, o in s.open if z0 < z < z1][:3], tone=s.tone, inner=inner, zones=s.zones, runs=(0, N, 5.5) if s.detail > 1 else None, **({} if s.detail > 1 else dict(amount=.30, size=17, foot=.7))); P.skin(p, surf, (0, N), (z0, z1), holes, step=step, cols=tn.cols, closed=True, wear=wf, tint=tn, wander=0.035, uv0=(0, i * 1.7))
             if s.detail > 1:
                 c = P.clump(int(s.rng.integers(999)), 3.2, 0.12, 0.5)
                 def rel(u, v):
@@ -79,6 +79,8 @@ class Tower:
         if kind == 'carved':
             H = 1.0; s.frieze(R + 0.10, z, H, sg)
             for zz, k in ((z - 0.22, 1), (z + H - 0.03, 1.25)): R2 = float(s.R(zz)); P.ring(p, [(R2 - .1, zz), (R2 + .22 * k, zz + .04), (R2 + .30 * k, zz + .15), (R2 + .16, zz + .26), (R2 - .1, zz + .30)], seg=sg, bevel=b * .7)
+        elif kind == 'broad':      # pale dressed stone with a drip lip: hides a value step of the wall
+            R1 = float(s.R(z + .8)); P.ring(p, [(R - .1, z), (R + .13, z), (R + .19, z + .07), (R1 + .17, z + .60), (R1 + .36, z + .70), (R1 + .36, z + .84), (R1 + .2, z + .95), (R1 - .1, z + 1.0)], seg=sg, bevel=b * .8)
         else:
             P.ring(p, [(R - .15, z - q * .5), (R + .12, z - q * .5), (R + .30, z - q * .1), (R + .30, z + q * .22), (R + .10, z + q * .5), (R - .15, z + q * .62)], seg=sg, bevel=b)
             if kind == 'gold': P.ring(p, [(R + .06, z - q * .5 - .20), (R + .19, z - q * .5 - .13), (R + .19, z - q * .5 - .03), (R + .06, z - q * .5 + .03)], mat=GOLD, seg=sg, bevel=b * .4)
@@ -89,7 +91,7 @@ class Tower:
         s.p.mesh(V, F, 'stone_frieze', U)
 
     # ---- the crown
-    def crown(s, n=None, broken=None, missing=None, merl=1.7, roofed=True, frieze=True):
+    def crown(s, n=None, broken=None, missing=None, merl=1.7, roofed=True, frieze=True, band=IVORY):
         """Corbels, small arches, gallery, battlements. Merlons stand between z = h - 1.9 and h - 0.2; the roof sits above on a drum."""
         p, r, h, d = s.p, s.r, s.h, s.detail; rs = float(s.R(s.zc)); Rc = r * s.over; n = n or (int(np.clip(round(2 * math.pi * Rc / 2.6), 12 if not P.FAR else 10, 18 if not P.FAR else 14)) if d else 10); zt = s.zt; hc = zt - s.zc; out = Rc - rs; w = min(0.9, 2 * math.pi * rs / n * 0.42); sg = max(n * 2, 36) if d > 1 else 20
         for i in range(n): a = 360 / n * (i + .5); P.corbel(p, P.at((math.sin(math.radians(a)) * (rs - .05), -math.cos(math.radians(a)) * (rs - .05), zt), a), w * s.rng.uniform(.95, 1.05), out - .02, hc * s.rng.uniform(.94, 1.03), d)
@@ -103,7 +105,7 @@ class Tower:
         P.ring(p, [(Rc - .2, z - .06), (Rc + .16, z - .04), (Rc + .22, z + .10), (Rc + .04, z + .22), (Rc - .2, z + .22)], seg=sg, bevel=.04 if d > 1 else 0)
         P.ring(p, [(Rc - .02, z + .20), (Rc + .15, z + .22), (Rc + .17, z + .34), (Rc + .02, z + .40)], mat=GOLD, seg=sg, bevel=.02 if d > 1 else 0); z += .36
         if d > 1 and frieze and zp - z > .6: s.frieze(Rc + .02, z, zp - z, sg)
-        else: P.ring(p, [(Rc + .01, z), (Rc + .01, zp)], mat=IVORY, seg=sg, bevel=0)
+        else: P.ring(p, [(Rc + .01, z), (Rc + .01, zp)], mat=band, seg=sg, bevel=0); p.E[-1] = -np.ones(len(p.E[-1]))      # both edges lie in mouldings: no baked shade
         P.ring(p, [(Rc - .1, zp - .08), (Rc + .20, zp - .04), (Rc + .24, zp + .10), (Rc + .1, zp + .2), (Rc - .75, zp + .2), (Rc - .75, zp - 1.2)], seg=sg, bevel=.04 if d > 1 else 0); zp += .18; s.zp, s.Rc = zp, Rc
         k = max(8, int(round(2 * math.pi * Rc / (2.75 if d > 1 else 3.2)))); wm = 2 * math.pi * Rc / k * .60
         for i in range(k):

@@ -81,7 +81,7 @@ def dormer(p, x, y, z, w=1.2, h=1.1, d=1.4, lit=None, tint=COOL):
 # ================================================================== west side
 def W0():
     """Firewood seller. Two quiet, dark storeys at the edge of the picture."""
-    p = house(8.6, 5, [dict(h=3.0, f=('v', dict(opens=[door(1.6, tint=TEAL), win(-1.8, 1.0, 1.1, 1.05, None, [(-1, 170), (1, 20)])], tint=(0.46, 0.54, 0.62), odd=[(OLD, 0.12)])), r=('v', dict(tint=(0.42, 0.5, 0.58))), braces={'r': [((0.3, 0.4), (3.4, 2.5))]}),
+    p = house(8.6, 5, [dict(h=3.0, f=('v', dict(opens=[door(1.6, tint=TEAL, hatch=AMBER), win(-1.8, 1.0, 1.1, 1.05, None, [(-1, 170), (1, 20)])], tint=(0.46, 0.54, 0.62), odd=[(OLD, 0.12)])), r=('v', dict(tint=(0.42, 0.5, 0.58))), braces={'r': [((0.3, 0.4), (3.4, 2.5))]}),
         dict(h=2.7, over=0.5, f=('plaster', dict(opens=[win(1.5, 0.85, 1.0, 1.1, AMBER, [(1, 165)])], wounds=[rag(rng(4), 1.8, 1.1, 0.8, 0.45)], tint=PLAS_D)), r=('u', dict(tint=(0.44, 0.52, 0.6))), mids={'f': [4.3]})], 'UND_House_W0', 11, lambda p, S: gable(p, S, 2.2, 'x', skin='shingles', skin2='sheets', tint=ROOF, wall_tint=COOL))
     return close(p)
 
@@ -136,8 +136,8 @@ def W6():
 # ================================================================== east side
 def E0():
     """Net mender. Dark sheets below, boards above."""
-    p = house(8.6, 5, [dict(h=3.0, f=('sheet', dict(opens=[door(-1.8, tint=OLD), win(1.8, 1.0, 1.2, 0.95, None)], tint=RUST_D, odd=[(RUST, 0.2)])), l=('sheet', dict(tint=RUST_D))),
-        dict(h=2.8, over=0.5, f=('u', dict(opens=[win(-1.6, 0.8, 1.0, 1.1, None, [(-1, 170), (1, 15)])], tint=(0.44, 0.52, 0.6))), l=('u', dict(tint=(0.44, 0.52, 0.6))))], 'UND_House_E0', 71, lambda p, S: gable(p, S, 2.0, 'x', skin='sheets', tint=RUST_D, wall_tint=COOL))
+    p = house(8.6, 5, [dict(h=3.0, f=('sheet', dict(opens=[door(-1.8, tint=(0.80, 0.52, 0.42), hatch=AMBER), win(1.8, 1.0, 1.2, 0.95, None)], tint=RUST_D, odd=[(RUST, 0.2)])), l=('sheet', dict(tint=RUST_D))),
+        dict(h=2.8, over=0.5, f=('u', dict(opens=[win(-1.6, 0.8, 1.0, 1.1, pane('#FFB057', 0.82), [(-1, 170), (1, 15)])], tint=(0.44, 0.52, 0.6))), l=('u', dict(tint=(0.44, 0.52, 0.6))))], 'UND_House_E0', 71, lambda p, S: gable(p, S, 2.0, 'x', skin='sheets', tint=RUST_D, wall_tint=COOL))
     return p
 
 def E1():
@@ -146,6 +146,7 @@ def E1():
         dict(h=2.8, over=0.45, f=('plaster', dict(opens=[win(-1.9, 0.85, 1.05, 1.15, None, [(-1, 168), (1, 28)], paint=TEAL), win(2.6, 0.85, 1.05, 1.15, AMBER, [(-1, 20), (1, 160)], paint=TEAL)], wounds=[rag(rng(21), 4.7, 0.62, 0.95, 0.34, 13), rag(rng(5), 0.95, 2.05, 0.36, 0.28, 9)], tint=PLAS)), braces={'f': [((0.25, 0.3), (1.0, 2.4)), ((8.5, 0.3), (7.8, 2.4))]})], 'UND_House_E1', 81, lambda p, S: gable(p, S, 2.3, 'x', (0.6, 0.4), skin='shingles', skin2='sheets', tint=ROOF, wall_tint=COOL))
     for x in (-4.0, -1.9, 3.0, 4.1): knee(p, (x, -0.10, 2.0), (x, -0.5, 3.05))
     for i, (x, h, R) in enumerate(((-0.08, 0.34, 0.10), (0.14, 0.24, 0.09), (0.36, 0.44, 0.07), (0.62, 0.20, 0.12), (1.38, 0.30, 0.11), (1.66, 0.46, 0.08), (1.90, 0.22, 0.10), (2.08, 0.36, 0.07))): turn(p, [(R * 0.9, 0), (R, h * 0.5), (R * 0.8, h * 0.8), (R * 0.4, h * 0.86), (R * 0.45, h, 1), (0, h)], 'metal_dark', 8, at=(x, 0.035, 0.90), tint=(0.35, 0.30, 0.28), scale=(1, 0.35, 1))
+    pr.figure(p, (1.27, 0.066, 0.86), 'reach', 0.94, flip=True); S = p.stack[1].front; pr.figure(p, S.frame(S.W / 2 + 2.52, 0.86, -0.076), 'lean', 0.90)
     pr.hanging(p, ((-0.22, 0.05, 2.28), (0.62, 0.05, 2.28)), 0.84, 0.52, '#8A4A3A', 0.0, 4, 3); pr.hanging(p, ((1.42, 0.05, 2.28), (2.22, 0.05, 2.28)), 0.80, 0.44, '#8A4A3A', 0.0, 4, 5)
     return p
 
@@ -169,8 +170,8 @@ def E3():
 
 def E5():
     """Tank keeper: bricks below, rust above, one big tank."""
-    p = house(8.0, 5, [dict(h=3.0, f=('brick', dict(opens=[door(2.4, tint=TEAL), win(-1.2, 1.0, 1.5, 1.0, None, grid=(4, 2))], tint=(0.75, 0.8, 0.9))), r=('brick', dict(tint=(0.7, 0.76, 0.86))), l=('brick', dict(tint=(0.7, 0.76, 0.86)))),
-        dict(h=2.4, over=0.4, f=('sheet', dict(opens=[win(1.4, 0.7, 1.0, 1.05, None, [(1, 165)])], tint=RUST, odd=[(TEAL, 0.15), (RUST_D, 0.3)])), r=('sheet', dict(tint=RUST_D)), l=('u', dict(tint=(0.46, 0.54, 0.6))), mids={'f': [3.2]}, k=('v', dict(tint=(0.4, 0.48, 0.56), width=(0.3, 0.42))))], 'UND_House_E5', 111, lambda p, S: gable(p, S, 1.7, 'y', (0.5, 0.6), skin='shingles', skin2='sheets', tint=ROOF, wall_tint=(0.46, 0.52, 0.58)))
+    p = house(8.0, 5, [dict(h=3.0, f=('brick', dict(opens=[door(2.4, tint=TEAL), win(-1.2, 1.0, 1.5, 1.0, None, grid=(4, 2))], tint=(0.75, 0.8, 0.9))), r=('brick', dict(tint=(0.50, 0.58, 0.70))), l=('brick', dict(tint=(0.7, 0.76, 0.86)))),
+        dict(h=2.4, over=0.4, f=('sheet', dict(opens=[win(1.4, 0.7, 1.0, 1.05, None, [(1, 165)])], tint=RUST, odd=[(TEAL, 0.15), (RUST_D, 0.3)])), r=('sheet', dict(tint=(0.23, 0.23, 0.27), size=(0.64, 0.80), clean=3, vary=0.16, slip=0.03)), l=('u', dict(tint=(0.46, 0.54, 0.6))), mids={'f': [3.2]}, k=('v', dict(tint=(0.4, 0.48, 0.56), width=(0.3, 0.42))))], 'UND_House_E5', 111, lambda p, S: gable(p, S, 1.7, 'y', (0.5, 0.6), skin='shingles', skin2='sheets', tint=ROOF, wall_tint=(0.46, 0.52, 0.58)))
     return p
 
 def E6():

@@ -43,12 +43,14 @@ if __name__ == '__main__':
         n = skeleton.FAR.get(isl['id'], 0)
         if not n: continue
         W = World([f"islands/{isl['id']}.glb"]) if n else None; r = np.random.default_rng(isl['seed'] + 3); R = np.array(isl['radius'], float); at = np.array(isl['pos'], float); got = []; big = isl.get('far', False)
+        for style, seed, h, x, z in skeleton.ISLE.get(isl['id'], []):
+            y, mat = ground(W, x, z, 200); k = skeleton.tree(seed, h, style); c = np.array(GREENS[1]); got.append((x, z)); near.extend(crown(k['masses'], k['leaf'], .95, seed=seed, tints=[c, c * .95]), move=at + [x, y - .1, z]); places.append(dict(style=style, seed=seed, h=h, at=(at - HERO + [x, y - .1, z]).tolist(), far=0)); n += 1
         for _ in range(200):
             if len(got) >= n * (2 if big else 1): break
             a = r.uniform(0, 6.28); q = r.uniform(.25, .80); x, z = math.cos(a) * R[0] * q, math.sin(a) * R[1] * q
             if isl['id'] == 'halfway' and (z < 1 or abs(x) < 4 or q < .5): continue
             y, mat = ground(W, x, z, 200)
-            if mat != 'turf' or any(math.hypot(x - u, z - v) < (6 if not big else 10) for u, v in got): continue
+            if mat != 'turf' or any(math.hypot(x - u, z - v) < (5 if not big else 10) for u, v in got): continue
             got.append((x, z)); h = r.uniform(5.5, 10) * (1.7 if big else 1) * (.62 if isl['id'] == 'halfway' else 1); style = 'broad' if r.random() < .6 else 'slim'; seed = int(r.integers(20, 90)); k = skeleton.tree(seed, h, style); c = np.array(GREENS[int(r.integers(0, 4))]); full = isl['id'] == 'halfway'
             (near if full else far).extend(crown(k['masses'], k['leaf'] * (1 if full else 2.5), .9 if full else .62, seed=seed, tints=[c, c * .95], twigs=.05, fill=full), move=at + [x, y - .1, z]); places.append(dict(style=style, seed=seed, h=h, at=(at - HERO + [x, y - .1, z]).tolist(), far=0 if full else 1))
         for _ in range(n * 4):                                                 # bushes around them, so the far lawns are not bare

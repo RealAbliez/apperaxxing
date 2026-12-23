@@ -62,10 +62,10 @@ def vertex_normals(V, T): n = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T
 
 def box_uv(V, T, FN): ax = np.argmax(np.abs(FN), 1); P = V[T]; return np.where((ax == 0)[:, None, None], P[..., [1, 2]], np.where((ax == 1)[:, None, None], P[..., [0, 2]], P[..., [0, 1]])).reshape(-1, 2)
 
-def add(part, V, T, mat, G=None, tint=None, wear=0.0, rnd=None, uv=None):
-    """Triangles into a kit.Part. tint(P, N) -> colour per vertex, wear(P, N) -> overgrowth per vertex."""
+def add(part, V, T, mat, G=None, tint=None, wear=0.0, rnd=None, uv=None, facet=(1, 1, 1)):
+    """Triangles into a kit.Part. facet = one colour per triangle (strata.tones), tint(P, N) -> colour per vertex, wear(P, N) -> overgrowth per vertex."""
     N, FN = vertex_normals(V, T); c = tint(V, N) if callable(tint) else tint; w = np.clip(wear(V, N), 0, 1) if callable(wear) else wear
-    part.mesh(V, T.tolist(), mat, box_uv(V, T, FN) if uv is None else uv, G, (1, 1, 1), sculpt._planes(V, T, FN, part.r) if rnd is None else rnd, w, None, None if c is None else np.clip(c, 0, 1)); return part
+    part.mesh(V, T.tolist(), mat, box_uv(V, T, FN) if uv is None else uv, G, facet, sculpt._planes(V, T, FN, part.r) if rnd is None else rnd, w, None, None if c is None else np.clip(c, 0, 1)); return part
 
 
 def chunk(obj, label, names):

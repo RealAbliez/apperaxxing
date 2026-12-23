@@ -43,6 +43,7 @@ export class Atmosphere implements KingdomModule {
   readonly pipeline: FramePipeline;
   private readonly own: ReturnType<typeof ownUniforms>;
   private readonly keyLow = new Vector3(-0.32, 0.86, 0.40).normalize();
+  private readonly edge = new Vector3(); private readonly gapDir = new Vector3(-0.70, 0.70, 0.10).normalize();
   private readonly sunCol = hex('#FFE2BC', 2.35);
   private readonly lowCol = hex('#8FC7C4', 0.62);
   private sky: Awaited<ReturnType<typeof loadSky>> | null = null;
@@ -137,6 +138,12 @@ export class Atmosphere implements KingdomModule {
       g.uSaturation.value = 1.1 + 0.06 * m;
       g.uBloom.value = 0.12 + 0.16 * m;
       g.uVignette.value = 0.24 + 0.14 * m;
+    }
+    { const e = ctx.camera.matrixWorld.elements; g.uCorner.value.w = 0.75 * (1 - m) * Math.min(1, Math.max(0, (e[9] - 0.55) / 0.3)); }   // looking down into the Lees the corners sink into violet
+    {   // edge light: the low sun above, the pale gap in the clouds below. Strongest when we look against it
+      const v = this.edge.copy(m < 0.5 ? U.uSunDir.value : this.gapDir).transformDirection(ctx.camera.matrixWorldInverse), l = Math.hypot(v.x, v.y) || 1, R = this.pipeline.rim, k = Math.min(1, Math.abs(m - 0.5) * 3);
+      R.uRim.value.x = v.x / l; R.uRim.value.y = v.y / l;
+      if (m < 0.5) { const s = Math.min(1, Math.max(0, (0.12 - v.z) / 0.35)); R.uRim.value.w = k * (0.12 + 0.88 * s); R.uRimCol.value.set(0.62, 0.40, 0.19); } else { R.uRim.value.w = k; R.uRimCol.value.set(0.060, 0.135, 0.145); }
     }
     g.uAoTint.value.copy(hex('#5A4A78')).lerp(hex('#142A38'), m);
   }

@@ -100,9 +100,9 @@ def ring_course(p, ro, ri, z0, z1, n, at=(0, 0), start=0.0, miss=(), jit=0.05, b
 
 
 # ------------------------------------------------------------------ houses
-def plan_house(seed, w=5.0, d=5.0, floors=3, roof=None, wall=None, roofmat=None, stone=False, lit=0.35, extras=(), rise=None, axis=None, lean=None, out=0.35, h0=2.9, h=2.65, green=0.07, magenta=0.07, blind=''):
+def plan_house(seed, w=5.0, d=5.0, floors=3, roof=None, wall=None, roofmat=None, stone=False, lit=0.35, extras=(), rise=None, axis=None, lean=None, out=0.35, h0=2.9, h=2.65, green=0.07, magenta=0.07, blind='', row=False):
     """Everything about a house that both levels of detail must agree on. blind = sides without windows (l r k)."""
-    r = rng(seed); H = dict(seed=seed, w=w, d=d, F=[], extras=set(extras), roof=roof or ('gable', 'gable', 'gable', 'shed', 'barrel')[int(r.integers(5))], axis=axis or 'xy'[int(r.integers(2))], rise=rise or r.uniform(1.6, 3.0), lean=(lean if lean is not None else r.uniform(1.5, 5.0), r.uniform(0, 6.28)), roofmat=ROOFS[int(r.integers(len(ROOFS)))] if roofmat is None else roofmat)
+    r = rng(seed); H = dict(seed=seed, w=w, d=d, F=[], row=row, extras=set(extras), roof=roof or ('gable', 'gable', 'gable', 'shed', 'barrel')[int(r.integers(5))], axis=axis or 'xy'[int(r.integers(2))], rise=rise or r.uniform(1.6, 3.0), lean=(lean if lean is not None else r.uniform(1.5, 5.0), r.uniform(0, 6.28)), roofmat=ROOFS[int(r.integers(len(ROOFS)))] if roofmat is None else roofmat)
     z, o = 0.0, np.zeros(2); W, D = w, d; base = wall or WALLS[int(r.integers(len(WALLS)))]
     for i in range(floors):
         hh = (h0 if i == 0 else h) * r.uniform(0.95, 1.1); wm = ('stone_ruin', '#6A757A') if stone and i == 0 else (base if r.random() < 0.6 else WALLS[int(r.integers(len(WALLS)))]); f = dict(z0=z, z1=z + hh, o=o.copy(), x=W / 2, y=D / 2, sx=r.uniform(-0.02, 0.10), sy=r.uniform(-0.02, 0.10), wall=wm, win=[], yaw=0)
@@ -113,8 +113,10 @@ def plan_house(seed, w=5.0, d=5.0, floors=3, roof=None, wall=None, roofmat=None,
             for k, u in enumerate(slots):
                 if k == dk or r.random() < (0.12 if side == 'f' else 0.35): continue
                 q = r.random(); c = AMBERS[int(r.integers(5))] if q > green + magenta else OTHER['green'] if q < green else OTHER['magenta']; f['win'].append((side, u, 0.95 + r.uniform(-0.1, 0.15), r.uniform(0.7, 1.15), r.uniform(0.95, 1.35), c if r.random() < lit * (1.25 if side == 'f' else 0.8) else None))
+        if row: f['sx'] = 0.0
         H['F'].append(f); z += hh; o = o + (r.uniform(-0.25, 0.25), -out * r.uniform(0.3, 1.2) * 0.5); W += r.uniform(0.1, 0.45); D += out * r.uniform(0.4, 1.2)
-    H['z'], H['o'], H['W'], H['D'] = z, o, W - 0.25, D - 0.2; H['chim'] = (r.uniform(-0.32, 0.32), r.uniform(-0.3, 0.3), r.uniform(1.4, 2.6), 'brick_soot' if r.random() < 0.55 else 'metal_dark'); H['flip'] = r.random() < 0.5; return H
+        if row: o[0] = 0.0; W = w
+    H['z'], H['o'], H['W'], H['D'] = z, o, W - (0.0 if row else 0.25), D - 0.2; H['chim'] = (r.uniform(-0.32, 0.32), r.uniform(-0.3, 0.3), r.uniform(1.4, 2.6), 'brick_soot' if r.random() < 0.55 else 'metal_dark'); H['flip'] = r.random() < 0.5; return H
 
 def _walls(f):
     x, y, X, Y, z0, z1, (a, b) = f['x'], f['y'], f['x'] + f['sx'], f['y'] + f['sy'], f['z0'], f['z1'], f['o']; lo, hi = z0 - (1.0 if z0 == 0 else 0.0), z1
@@ -141,18 +143,19 @@ def _slope(p, bl, br, tr, tl, mat, tint, sag, lod, thick=0.13):
     return P
 
 def _roof(p, H, lod):
-    r = rng(H['seed'] + 7); z, (a, b), x, y, mat, tint = H['z'], H['o'], H['W'] / 2, H['D'] / 2, H['roofmat'][0], tn(*H['roofmat']); rise, over = H['rise'], 0.5; sag = r.uniform(0.08, 0.28); f = H['F'][-1]; wall, wt = f['wall'][0], tn(*f['wall'])
+    r = rng(H['seed'] + 7); z, (a, b), x, y, mat, tint = H['z'], H['o'], H['W'] / 2, H['D'] / 2, H['roofmat'][0], tn(*H['roofmat']); rise, over = H['rise'], 0.5; row = H.get('row'); ox = 0.07 if row and H['axis'] == 'x' else over; oy = 0.07 if row and H['axis'] == 'y' else over; sag = r.uniform(0.08, 0.28); f = H['F'][-1]; wall, wt = f['wall'][0], tn(*f['wall'])
     if wall == 'stone_ruin': wall, wt = 'wood_plank', tn('wood_plank', '#5B4B48')
     skins = []
     if H['roof'] == 'gable':
         ax = H['axis'] == 'x'; M = np.eye(3) if ax else rot(0, 0, 90); X, Y = (x, y) if ax else (y, x); g = lambda u, v, w: np.array([a, b, 0]) + M @ np.array([u, v, w]); s = r.uniform(-0.25, 0.25) * Y; dz = r.uniform(-0.3, 0.3)
         for sd in (-1, 1):
-            e = Y + over; k = (Y + over) / Y; zl = z - rise * (k - 1) * 0.8; L, R = -X - over, X + over
+            e = Y + oy; k = (Y + oy) / Y; zl = z - rise * (k - 1) * 0.8; L, R = -X - ox, X + ox
             q = (g(L, -e, zl), g(R, -e, zl), g(R, s, z + rise + dz), g(L, s, z + rise - dz)) if sd < 0 else (g(R, e, zl), g(L, e, zl), g(L, s, z + rise - dz), g(R, s, z + rise + dz)); skins.append(_slope(p, *q, mat, tint if sd < 0 or r.random() < 0.7 else tn('metal_rust', '#8A6048') if mat == 'metal_rust' else tuple(np.array(tint) * 0.85), sag, lod))
         for sd in (-1, 1):   # gable walls
             e = X - 0.04; V = [g(sd * e, -Y * sd * -1 * -1, z - 0.1), g(sd * e, Y * sd, z - 0.1), g(sd * e, s, z + rise + dz * sd - 0.1)]; V = [g(sd * e, -Y * sd, z - 0.1), V[1], V[2]]; o = p.r.uniform(0, 3, 2); p.mesh(V, [(0, 1, 2)], wall, [o + (0, 0), o + ((0, 2 * Y) if wall == 'wood_plank' else (2 * Y, 0)), o + ((rise, Y) if wall == 'wood_plank' else (Y, rise))], None, wt, p.r.random())
             if not lod and rise > 2.0 and Y > 1.9: S = Patch(g(sd * (e + 0.02), -Y * sd, z - 0.1), g(sd * (e + 0.02), Y * sd, z - 0.1), g(sd * (e + 0.02), Y * sd, z + rise), g(sd * (e + 0.02), -Y * sd, z + rise)); _window(p, S, Y + s * sd * -0.0, 0.45, 0.6, 0.7, AMBERS[0] if r.random() < 0.4 else None, 0)
-        if not lod: bar(p, g(-X - over - 0.05, s, z + rise - dz + 0.02), g(X + over + 0.05, s, z + rise + dz + 0.02), 0.30, 0.16, 'metal_dark' if mat == 'metal_rust' else 'wood_beam')
+        if not lod: bar(p, g(-X - ox - 0.05, s, z + rise - dz + 0.02), g(X + ox + 0.05, s, z + rise + dz + 0.02), 0.30, 0.16, 'metal_dark' if mat == 'metal_rust' else 'wood_beam')
+        else: quadbox(p, _bar8(g(-X - ox, s, z + rise - dz), g(X + ox, s, z + rise + dz), 0.36, 0.2), 'stone_ruin', (1.25, 1.25, 1.2), 'blr')
     elif H['roof'] == 'shed':
         k = 1 if H['flip'] else -1; e = over; hi, lo = z + rise * 0.8, z + 0.15; q = [np.array((a - x - e, b - y - e, lo)), np.array((a + x + e, b - y - e, lo)), np.array((a + x + e, b + y + e, hi)), np.array((a - x - e, b + y + e, hi))]
         if k > 0: q = [np.array((2 * a - v[0], 2 * b - v[1], v[2])) for v in q]
@@ -182,9 +185,55 @@ def _roof(p, H, lod):
         q = [(a - x - 0.25, b - y - 0.25, z + 0.12), (a + x + 0.25, b - y - 0.25, z + 0.12), (a + x + 0.25, b + y + 0.25, z + 0.12), (a - x - 0.25, b + y + 0.25, z + 0.12)]; skins.append(_slope(p, *[np.array(v) for v in q], 'wood_plank', (0.6, 0.62, 0.68), 0.05, lod, 0.2))
         if not lod:
             for i in range(4): A, B = np.array(q[i]) * 0.97 + np.array([a, b, z]) * 0.03, np.array(q[(i + 1) % 4]) * 0.97 + np.array([a, b, z]) * 0.03; bar(p, A + (0, 0, 0.9), B + (0, 0, 0.9), 0.09); bar(p, A - (0, 0, 0.1), A + (0, 0, 1.0), 0.11, up=(1, 0, 0)); bar(p, (A + B) / 2 - (0, 0, 0.1), (A + B) / 2 + (0, 0, 0.95), 0.09, up=(1, 0, 0))
-        k = 1 if H['flip'] else -1; n = 6 if lod else 10; tx, ty = a + x * 0.45 * k, b + y * 0.35; T = [(1.0, 0.5), (1.06, 1.3), (1.0, 2.1), (0.15, 2.8)] if not lod else [(1.05, 0.5), (1.05, 2.0), (0.2, 2.7)]; p.lathe([(u, v + z) for u, v in T], (tx, ty, 0), 'metal_rust' if H['flip'] else 'wood_plank', seg=n, bevel=0, tint=(0.75, 0.75, 0.8))
+        k = 1 if H['flip'] else -1; n = 6 if lod else 10; tx, ty = a + x * 0.45 * k, b + y * 0.35; T = [(1.0, 0.5), (1.06, 1.3), (1.0, 2.1), (0.15, 2.8)] if not lod else [(1.05, 0.5), (1.05, 2.0), (0.2, 2.7)]; p.lathe([(u, v + z) for u, v in T[:-1]], (tx, ty, 0), 'metal_rust' if H['flip'] else 'wood_plank', seg=n, bevel=0, tint=(0.75, 0.75, 0.8)); p.lathe([(T[-2][0] + 0.12, T[-2][1] + z - 0.05), (0.02, T[-1][1] + z)], (tx, ty, 0), 'stone_ruin', seg=n, bevel=0, tint=(1.15, 1.15, 1.1))
         if not lod: [bar(p, (tx + i * 0.6, ty + j * 0.6, z), (tx + i * 0.6, ty + j * 0.6, z + 0.6), 0.12, up=(1, 0, 0)) for i in (-1, 1) for j in (-1, 1)]
     return skins
+
+def _bar8(a, b, w, h):
+    a, b = np.asarray(a, float), np.asarray(b, float); return corners(np.linalg.norm(b - a) / 2, w / 2, -h / 2, h / 2) @ kit.look_along(b - a, (0, 0, 1)).T + (a + b) / 2
+
+def roof_z(H, u, v):
+    """Height of the roof above the wall top at (u, v) from the roof's middle, or None where it is not a plain slope."""
+    if H['roof'] == 'gable': return H['rise'] * (1 - abs(v if H['axis'] == 'x' else u) / ((H['D'] if H['axis'] == 'x' else H['W']) / 2))
+    if H['roof'] == 'flat': return 0.12
+    return None
+
+def dormer(p, H, u, sd, lod, col=None, w=1.5):
+    """Small gabled window on the slope of an x-gable, u metres from the middle, on side sd (-1 = front)."""
+    a, b = H['o']; Y = H['D'] / 2; v = 0.62 * Y; z0 = H['z'] + roof_z(H, u, v) - 0.1; zt = z0 + 1.25; back = 0.12 * Y; y0, y1 = b + sd * v, b + sd * back; C = np.array([(a + u - w / 2, min(y0, y1), z0), (a + u + w / 2, min(y0, y1), z0), (a + u + w / 2, max(y0, y1), z0), (a + u - w / 2, max(y0, y1), z0)] * 1); C = np.vstack([C, C + (0, 0, zt - z0)])
+    quadbox(p, C, 'wood_plank', tn('wood_plank', '#6A5142'), 'bt'); e = sd * 0.3; r_ = 0.75
+    for s in (-1, 1):
+        q = [np.array(k, float) for k in ((a + u + s * (w / 2 + 0.2), y0 + e, zt - 0.1), (a + u + s * (w / 2 + 0.2), y1, zt - 0.1), (a + u, y1, zt + r_), (a + u, y0 + e, zt + r_))]; q = q if (s > 0) == (sd < 0) else [q[1], q[0], q[3], q[2]]; _slope(p, *q, H['roofmat'][0], tn(*H['roofmat']), 0, 1, 0.1)
+    G = [np.array(k, float) for k in ((a + u - w / 2, y0 + sd * 0.01, zt), (a + u + w / 2, y0 + sd * 0.01, zt), (a + u, y0 + sd * 0.01, zt + r_))]; G = G if sd < 0 else [G[1], G[0], G[2]]; p.mesh(G, [(0, 1, 2)], 'wood_plank', [(0, 0), (w, 0), (w / 2, r_)], None, tn('wood_plank', '#6A5142'))
+    P = Patch(*[np.array(k, float) for k in ((a + u - sd * -1 * -w / 2 * -1 * -1, y0, z0), (a + u + w / 2 * (1 if sd < 0 else -1), y0, z0), (a + u + w / 2 * (1 if sd < 0 else -1), y0, zt), (a + u - w / 2 * (1 if sd < 0 else -1), y0, zt))]) if False else Patch(*[np.array((a + u + w / 2 * m * (1 if sd < 0 else -1), y0, h), float) for m, h in ((-1, z0), (1, z0), (1, zt), (-1, zt))]); _window(p, P, w / 2, 0.35, 0.75, 0.75, col, lod)
+
+def build_any(p, H, lod=0):
+    """A plain house, a cluster of wings, or a special building."""
+    if 'make' in H: return H['make'](p, H, lod)
+    if 'wings' not in H: return build_house(p, H, lod)
+    for W, x, y, yaw in H['wings']: q = kit.Part('w', seed=W['seed']); build_house(q, W, lod); p.merge(q, kit.mat4((x, y, 0), (0, 0, yaw)), vary=False)
+    for W, u, sd in H.get('dormers', ()): q = kit.Part('w', seed=int(abs(u) * 10) + 3); dormer(q, H['wings'][W][0], u, sd, lod, AMBERS[int(abs(u * 7)) % 5] if int(abs(u * 13)) % 3 else None); p.merge(q, kit.mat4((*H['wings'][W][1:3], 0), (0, 0, H['wings'][W][3])), vary=False)
+    if 'extra' in H: H['extra'](p, H, lod)
+    return p
+
+def wings(H):
+    """[(plan, x, y, yaw degrees)] of any house."""
+    return H['wings'] if 'wings' in H else [(H, 0.0, 0.0, 0.0)]
+
+def bath(p, H, lod):
+    """The bath of the quarter: a drum of old stone under a round copper roof with a lantern on top. Steam and light come out of the slits."""
+    R = H['R']; n = 12 if lod else 24; z = 4.6; b = 0 if lod else 0.03; cu = tn('copper_green', '#5F9A88')
+    p.lathe([(R + 0.45, -1.2), (R + 0.4, 0.9), (R + 0.02, 1.15), (R - 0.12, z - 0.3), (R + 0.45, z)], mat='stone_ruin', seg=n, bevel=b, tint=(1, 1.03, 1.03))
+    p.lathe([(R + 0.5, z - 0.05), (R + 0.42, z + 0.3), (R * 0.93, z + 1.5), (R * 0.74, z + 2.7), (R * 0.48, z + 3.5), (R * 0.27, z + 3.85)], mat='copper_green', seg=n, bevel=0, tint=(0.95, 1, 1))
+    for a in np.radians(np.arange(0, 360, 45) + 10):   # ribs on the dome
+        q = [np.array([math.cos(a) * r_, math.sin(a) * r_, z + h]) for r_, h in ((R + 0.45, 0.28), (R * 0.94, 1.55), (R * 0.75, 2.76), (R * 0.28, 3.95))]
+        for u, v in zip(q[:-1], q[1:]): quadbox(p, _bar8(u, v, 0.34, 0.24), 'stone_ruin', (1.3, 1.3, 1.25), 'blr')
+    r_ = R * 0.27; p.lathe([(r_, z + 3.6), (r_, z + 4.9)], mat='glow', seg=8, bevel=0, tint=light('#FFC070', 0.55)); p.lathe([(r_ + 0.45, z + 4.85), (r_ + 0.35, z + 5.0), (0.12, z + 6.3)], mat='copper_green', seg=8, bevel=0)
+    for a in np.arange(8) * math.pi / 4: quadbox(p, corners(0.12, 0.12, z + 3.6, z + 4.95, o=(math.cos(a) * r_ * 1.02, math.sin(a) * r_ * 1.02)), 'stone_ruin', (1.1, 1.1, 1.1), 'bt')
+    for k, a in enumerate(np.radians(np.arange(0, 360, 45) + 32)):   # tall slits in the drum
+        d, t = np.array([math.cos(a), math.sin(a), 0]), np.array([-math.sin(a), math.cos(a), 0]); c = d * (R + 0.06); P = Patch(*[c + t * s * 0.6 + np.array([0, 0, h]) for s, h in ((-1, 0), (1, 0), (1, z), (-1, z))]); _window(p, P, 0.6, 1.7, 0.7, 1.7, AMBERS[k % 5] if k % 3 else None, lod)
+    for W, x, y, yaw in H['annex']: q = kit.Part('w', seed=W['seed']); build_house(q, W, lod); p.merge(q, kit.mat4((x, y, 0), (0, 0, yaw)), vary=False)
+    return p
 
 def build_house(p, H, lod=0):
     r = rng(H['seed'] + 3)
@@ -216,12 +265,14 @@ def build_house(p, H, lod=0):
                 for s in (-0.8, 0.8): bar(p, (a + s * x, g['o'][1] - g['y'] - 0.02, z0 - 1.0), (a + s * x, b - y - 0.02, z0 - 0.12), 0.15, 0.15, up=(1, 0, 0), skip='rl')
     skins = _roof(p, H, lod); cx, cy, ch, cm = H['chim']; a, b = H['o'] + np.array([cx * H['W'], cy * H['D']]); z = H['z']; top = z + H['rise'] * 0.55 + ch
     if cm == 'brick_soot':
-        C = corners(0.42, 0.42, z - 0.2, top, 0.32, 0.32, (a, b), (a + 0.12, b)); (quadbox if lod else lambda p, C, m, t, s: pt.hexa(p, C, m, 0.05, skip=s, tint=t))(p, C, cm, (0.8, 0.8, 0.85), 'b')
+        e = 0.5 if lod else 0.42; C = corners(e, e, z - 0.2, top, e - 0.1, e - 0.1, (a, b), (a + 0.12, b)); (quadbox if lod else lambda p, C, m, t, s: pt.hexa(p, C, m, 0.05, skip=s, tint=t))(p, C, cm, (0.8, 0.8, 0.85), 'b')
         if not lod: pt.hexa(p, corners(0.45, 0.45, top - 0.35, top - 0.12, o=(a + 0.12, b)), 'stone_ruin', 0.05); p.lathe([(0.17, top - 0.1), (0.15, top + 0.5), (0.26, top + 0.55), (0.05, top + 0.8)], (a + 0.12, b, 0), 'metal_dark', seg=7, bevel=0)
     else:
-        if lod: quadbox(p, corners(0.16, 0.16, z, top + 0.4, o=(a, b)), cm, (1, 1, 1), 'b')
+        if lod: quadbox(p, corners(0.3, 0.3, z, top + 0.3, o=(a, b)), cm, (1, 1, 1), 'b')
         else: p.tube([(a, b, z - 0.2), (a, b, top - 0.5), (a + 0.12, b, top), (a + 0.1, b, top + 0.6)], [0.17, 0.17, 0.17, 0.17], cm, seg=7); p.lathe([(0.34, top + 0.55), (0.05, top + 0.85)], (a + 0.1, b, 0), 'metal_rust', seg=7, bevel=0)
-    if 'smoke' in H['extras']: pass
+    if lod and roof_z(H, 0, 0) is not None:   # painted shadow of the chimney, only for the view from far above
+        u0, v0 = cx * H['W'], cy * H['D']; du = 1.5 if u0 < 0 else -1.5; sp = [(u0, v0 - 0.5), (u0 + du, v0 - 0.4), (u0 + du, v0 + 0.5), (u0, v0 + 0.5)]; sp = sp if du > 0 else sp[::-1]; ro = [roof_z(H, *q) for q in sp]
+        if H['roof'] == 'flat' or H['axis'] == 'x' or u0 * (u0 + du) > 0: p.mesh([(H['o'][0] + q[0], H['o'][1] + q[1], z + max(h, 0) + 0.10) for q, h in zip(sp, ro)], [(0, 1, 2, 3)], H['roofmat'][0] if H['roof'] != 'flat' else 'wood_plank', sp, None, (0.02, 0.02, 0.02), 0.5)
     if 'leanto' in H['extras']:
         f = H['F'][0]; s = 1 if H['flip'] else -1; x0 = f['o'][0] + s * f['x']; w, d, hh = 1.9, f['y'] * 1.3, 2.1; C = corners(w / 2, d / 2, -1, hh, w / 2 - 0.05, d / 2, (x0 + s * w / 2 * 0.9, 0.3))
         quadbox(p, C, 'wood_plank' if lod else 'metal_rust', (0.6, 0.62, 0.7), 'bt'); q = [np.array(v, float) for v in ((x0 + s * (w + 0.35), 0.3 - s * (d / 2 + 0.3), hh - 0.1), (x0 + s * (w + 0.35), 0.3 + s * (d / 2 + 0.3), hh - 0.1), (x0, 0.3 + s * (d / 2 + 0.3), hh + 1.0), (x0, 0.3 - s * (d / 2 + 0.3), hh + 1.0))]; _slope(p, *q, 'metal_rust', (0.8, 0.75, 0.75), 0.06, lod, 0.08)

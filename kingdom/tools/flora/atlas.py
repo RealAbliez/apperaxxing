@@ -17,7 +17,8 @@ SIZE = 2048
 
 # ------------------------------------------------------------------ colours (style guide 2.1, foliage, moss, accents)
 TREE = Ramp((0, '#1F4745'), (.20, '#2B5641'), (.38, '#417341'), (.55, '#64923D'), (.76, '#93B047'), (1, '#CBD55F'))
-IVY = Ramp((0, '#1D4244'), (.22, '#29543F'), (.45, '#3F7340'), (.65, '#649044'), (.85, '#9BB653'), (1, '#CDD873'))
+IVY = Ramp((0, '#1D4244'), (.22, '#27503E'), (.42, '#346541'), (.62, '#4F8145'), (.82, '#7BA24A'), (1, '#A6C062'))
+TEAL = Ramp((0, '#2F6B72'), (.35, '#4F9A98'), (.65, '#8CC6BA'), (1, '#D8EDDF'))
 FERN = Ramp((0, '#1F4745'), (.25, '#2C5A40'), (.5, '#4C8440'), (.72, '#7DA545'), (1, '#BFCF5C'))
 GRASS = Ramp((0, '#2A5743'), (.25, '#3F7442'), (.5, '#668F3E'), (.75, '#98B14A'), (1, '#D3D671'))
 MOSS = Ramp((0, '#2F4A36'), (.3, '#4C6B38'), (.6, '#6F8438'), (.85, '#A8B34A'), (1, '#C8CC6A'))
@@ -78,16 +79,16 @@ def leaf6():
 # ------------------------------------------------------------------ ivy
 def ivy_leaf(c, x, y, ang, L, tone, hue=0.0, lobes=5, light=UP, shadow=.3, veins=.85, ramp=IVY, wide=1.0, rim=.9):
     """Three or five lobes that share one stalk. ang = where the tip points."""
-    r = c.r; J = [(0, 1.0, .56)]; J = [(-122, .46, .58), (122, .46, .58)] * (lobes == 5) + [(-62, .76, .50), (62, .76, .50)] + J; h = hue + r.normal(0, .004); k = 0
+    r = c.r; J = [(0, 1.0, .80)]; J = [(-124, .56, .74), (124, .56, .74)] * (lobes == 5) + [(-60, .84, .66), (60, .84, .66)] + J; L = L * .86; h = hue + r.normal(0, .004); k = 0
     for a, l, w in J:
         s = 1 if a > 0 else -1 if a < 0 else 0; l_ = L * l * r.uniform(.93, 1.07); toward = math.sin(math.radians(light - (ang + a)))
-        c.leaf(x, y, ang + a * wide + r.normal(0, 3), l_, l_ * w * r.uniform(.95, 1.08), ramp, tone + .05 * math.cos(math.radians(light - ang - a)) + r.normal(0, .018), hue=h, bend=.07 * s, curl=-.03 * s, shape=(.40, 1.02), fold=.10, contrast=.15, rim=rim, midrib=veins, strokes=4, shadow=shadow if k == 0 else shadow * .45, light=light, wob=.16); k += 1
+        c.leaf(x, y, ang + a * wide + r.normal(0, 3), l_, l_ * w * r.uniform(.95, 1.08), ramp, tone + .05 * math.cos(math.radians(light - ang - a)) + r.normal(0, .018), hue=h, bend=.07 * s, curl=-.03 * s, shape=(.44, .98), fold=.10, contrast=.13, rim=rim, midrib=veins, strokes=4, shadow=shadow if k == 0 else shadow * .45, light=light, wob=.16); k += 1
     return c
 
-def ivy0(): c = Cell(256, 1, 21); return ivy_leaf(c, .50, .24, 90, .72, .52, lobes=5)
-def ivy1(): c = Cell(256, 1, 22); return ivy_leaf(c, .50, .20, 88, .77, .60, .004, lobes=3, wide=.92)
-def ivy2(): c = Cell(256, 1, 23); return ivy_leaf(c, .49, .25, 93, .70, .44, -.006, lobes=5, wide=1.06)
-def ivy3(): c = Cell(256, 1, 24); return ivy_leaf(c, .51, .16, 90, .80, .70, .008, lobes=3, wide=.74)
+def ivy0(): c = Cell(256, 1, 21); return ivy_leaf(c, .50, .33, 90, .72, .50, lobes=5)
+def ivy1(): c = Cell(256, 1, 22); return ivy_leaf(c, .50, .27, 88, .77, .58, .002, lobes=5, wide=.94)
+def ivy2(): c = Cell(256, 1, 23); return ivy_leaf(c, .49, .34, 93, .70, .42, -.006, lobes=5, wide=1.05)
+def ivy3(): c = Cell(256, 1, 24); return ivy_leaf(c, .51, .20, 90, .80, .68, .002, lobes=3, wide=.86)
 
 def patch(seed, tone, n=26, ring=.40):
     """A mass of ivy flat on the wall: leaves overlap like tiles, tips down. Its card hangs, so 'up' in the painting is down on the wall."""
@@ -187,13 +188,16 @@ def poppy(seed, n):
 def flower_coral0(): return poppy(51, 3)
 def flower_coral1(): return poppy(52, 5)
 
-def daisy(seed, n, ramp, heart, R=(.085, .115), petals=8):
+def daisy(seed, n, ramp, heart, R=(.085, .115), petals=8, wide=.55):
     c = Cell(256, 1, seed)
-    for x, y, a in stalks(c, n, (.38, .84), .32): bloom(c, x, y, c.r.uniform(*R), ramp, .62, petals, heart=heart, wide=.55)
+    for x, y, a in stalks(c, n, (.38, .84), .32): bloom(c, x, y, c.r.uniform(*R), ramp, .62, petals, heart=heart, wide=wide)
     return c
 def flower_butter0(): return daisy(53, 4, BUTTER, GOLD)
 def flower_butter1(): return daisy(54, 6, BUTTER, GOLD, (.07, .095), 6)
-def flower_white0(): return daisy(57, 5, WHITE, BUTTER, (.08, .105), 9)
+def flower_white0(): return daisy(57, 7, WHITE, BUTTER, (.09, .12), 7, .75)
+
+def flower_teal0(): return daisy(58, 7, TEAL, BUTTER, (.105, .13), 5, .95)
+def flower_teal1(): return daisy(59, 9, TEAL, WHITE, (.09, .115), 5, .95)
 
 def flower_lilac0():
     """Bells along upright spikes."""
@@ -280,7 +284,7 @@ def layout():
     for i, n in enumerate(names): T[n] = (i % 5 * 384, i // 5 * 384, 384, 384)
     T['blade0'], T['blade1'] = (1920, 0, 64, 384), (1984, 0, 64, 384)
     for i, n in enumerate(['fern0', 'fern1', 'strand0', 'strand1', 'grass_long0', 'grass_long1', 'broad', 'flower_lilac0']): T[n] = (i * 256, 768, 256, 512)
-    small = ['ivy0', 'ivy1', 'ivy2', 'ivy3', 'grass_mid0', 'grass_mid1', 'grass_low0', 'grass_low1', 'flower_coral0', 'flower_coral1', 'flower_butter0', 'flower_butter1', 'flower_white0', 'cover', 'moss0', 'moss1', 'mushroom0', 'mushroom1', 'shelf0', 'shelf1', 'box0', 'box1', 'lawn0', 'heather']
+    small = ['ivy0', 'ivy1', 'ivy2', 'ivy3', 'grass_mid0', 'grass_mid1', 'grass_low0', 'grass_low1', 'flower_coral0', 'flower_coral1', 'flower_butter0', 'flower_butter1', 'flower_white0', 'cover', 'moss0', 'moss1', 'mushroom0', 'mushroom1', 'flower_teal0', 'flower_teal1', 'box0', 'box1', 'lawn0', 'heather']
     for i, n in enumerate(small): T[n] = (i % 8 * 256, 1280 + i // 8 * 256, 256, 256)
     return T
 

@@ -44,7 +44,7 @@ uniform int uDebug;
 uniform vec4 uLayerFlat[32];
 uniform vec4 uLayerVariety[32];
 
-const int L_IVORY = 0, L_TRIM = 1, L_FRIEZE = 2, L_PLANK = 13, L_BEAM = 14, L_BARK = 8, L_DOOR = 22;
+const int L_IVORY = 0, L_TRIM = 1, L_FRIEZE = 2, L_PLANK = 13, L_BEAM = 14, L_BARK = 8, L_DOOR = 22, L_PAVING = 3;
 const int L_GOLD = 5, L_ROCK = 6, L_TURF = 7, L_MUD = 12, L_IRON = 16, L_MOSS = 21, L_BONE = 23, L_STAINED = 25, L_COPPER = 27, L_PANE = 28;
 
 /** How the layers of the island rock slope: metres up per metre along x and z. */
@@ -120,11 +120,13 @@ void main() {
   vec4 brush = rock ? kBrushG(SLANT * uvM, dist, SLANT * dux, SLANT * duy) : kBrushG(uvM, dist, dux, duy);
   if (rock) {
     vec2 cell = region(uvM * k, (kWide.rg - 0.5) * 0.075);
-    // every region has its own stroke direction, or the strokes would look like planks: any direction from above and below, up to 60 degrees off level on faces
-    float a = (kHash22(cell + 7.0).x - 0.5) * (axis == 1 ? 6.2832 : 2.1); mat2 turn = mat2(cos(a), sin(a), -sin(a), cos(a));
+    // the painted facets have a light upper edge and a dark foot, so on faces a region may only lean a little; from above and below any direction is right
+    float a = (kHash22(cell + 7.0).x - 0.5) * (axis == 1 ? 6.2832 : 0.7); mat2 turn = mat2(cos(a), sin(a), -sin(a), cos(a));
+    if (kHash22(cell + 3.0).y > 0.5) turn = turn * mat2(-1.0, 0.0, 0.0, 1.0);     // half of them mirrored
     uvM = turn * uvM + kHash22(cell) / k; dux = turn * dux; duy = turn * duy;
   } else if (vLayer == L_BONE || vLayer == L_TURF || vLayer == L_MUD || vLayer == L_MOSS || vLayer == L_GOLD || vLayer == L_IRON || vLayer == L_COPPER)
     uvM = shuffled(uvM * k, (brush.rg - 0.5) * 0.10 * k) / k;
+  if (rock) { float crisp = mix(1.0, 0.55, smoothstep(25.0, 90.0, dist)); dux *= crisp; duy *= crisp; }   // from afar the facets of the painting stay readable
   vec4 tex = textureGrad(uPaintAlbedo, vec3(uvM * k, layer), dux * k, duy * k);
   vec4 data = textureGrad(uPaintData, vec3(uvM * k, layer), dux * k, duy * k);
   if (second > 0.01) {
@@ -133,6 +135,14 @@ void main() {
   }
   vec4 flatCol = uLayerFlat[vLayer];
   if (flatCol.w > 0.5) { tex.rgb = flatCol.rgb; data = vec4(1.0, 0.0, 0.5, 0.5); }
+
+  // ---- dressed stone from afar: planes first. Joints lose two thirds of their contrast, single blocks merge
+  bool dressed = vLayer <= L_PAVING;
+  float afar = dressed ? smoothstep(34.0, 72.0, dist) * (1.0 - low) : 0.0;
+  if (afar > 0.0) { tex.rgb = mix(tex.rgb, textureLod(uPaintAlbedo, vec3(uvM * k, layer), 7.5).rgb, 0.60 * afar); data.r = mix(data.r, 1.0, 0.65 * afar); }
+  // ---- a joint thinner than two pixels would break into dashes: it fades to a violet grey instead
+  float thin = dressed ? smoothstep(0.35, 0.95, max(length(dux), length(duy)) / 0.017) : 0.0;
+  tex.rgb = mix(tex.rgb, max(tex.rgb, vec3(0.105, 0.091, 0.117)), thin);
 
   vec3 paint = tex.rgb;
   float cavity = data.r;
@@ -147,7 +157,8 @@ void main() {
     float seen = 1.0 - smoothstep(1.5, 3.4, lod);
     if (seen > 0.0) {
       vec4 h = cellRandom(uvM * k, layer);
-      if (h.x >= 0.0) own = (h * 2.0 - 1.0) * seen;
+      if (vLayer == L_PAVING && h.x >= 0.0) h.x = floor(h.x * 4.0) / 3.0;        // a slab is one tone out of four
+      if (h.x >= 0.0) own = (h * 2.0 - 1.0) * seen * (1.0 - 0.6 * afar);
       paint *= 1.0 + own.x * variety.x + own.y * variety.y * vec3(0.85, 0.0, -1.15);
     }
   }
@@ -187,9 +198,11 @@ void main() {
 
   // ---- along a cliff the eye squeezes all strokes into parallel lines: there the plane is one broad tone
   if (rock) {
+    // value follows the form: planes that look up and towards the evening are light, planes that look down or away are violet
+    paint *= mix(vec3(0.76, 0.73, 0.83), vec3(1.20, 1.16, 1.05), smoothstep(-0.45, 0.65, dot(Ng, vec3(-0.52, 0.80, 0.30))));
     float graze = smoothstep(0.62, 0.22, abs(dot(Ng, normalize(cameraPosition - vWP)))) * smoothstep(8.0, 25.0, dist);
-    quiet = 1.0 - 0.75 * graze;
-    if (graze > 0.0) { paint = mix(paint, textureLod(uPaintAlbedo, vec3(uvM * k, layer), 6.0).rgb, 0.80 * graze); slope *= 1.0 - graze; cavity = mix(cavity, 1.0, graze); }
+    quiet = 1.35 - 0.70 * graze;
+    if (graze > 0.0) { paint = mix(paint, textureLod(uPaintAlbedo, vec3(uvM * k, layer), 6.0).rgb, 0.45 * graze); slope *= 1.0 - graze; cavity = mix(cavity, 1.0, graze); }
   }
 
   // ---- cliffs: layers of 3 to 9 m with their own tone, so a face still reads as two or three values from far away
@@ -197,7 +210,7 @@ void main() {
     float h = vWP.y + dot(vWP.xz, DIP) + (kNoise2(vWP.xz * 0.05) - 0.5) * 5.0 + (brush.r - 0.5) * 0.5;
     float bed = smoothstep(0.38, 0.62, kNoise2(vec2(h * 0.21, 3.7))) - 0.5 + (kNoise2(vec2(h * 0.55, 9.1)) - 0.5) * 0.5;
     bed *= 1.0 - smoothstep(0.55, 0.85, Ng.y);
-    paint *= 1.0 + bed * vec3(0.26, 0.27, 0.22) * (1.0 - grown);
+    paint *= 1.0 + bed * vec3(0.12, 0.13, 0.10) * (1.0 - grown);
   }
 
   // ---- wood above gets light through the pigment: tints can only darken, and timber in violet shade would sink to black
@@ -208,10 +221,16 @@ void main() {
   if (vLayer <= L_FRIEZE && low < 0.99) {
     vec2 w2 = kPlanar(vWP, Ng);
     float g = kNoise2(w2 * vec2(0.24, 0.42) + 11.3) * 0.62 + kNoise2(w2 * vec2(0.62, 1.05) + 4.4) * 0.38;
-    g += own.w * 0.13 + (kWide.r - 0.5) * 0.10 + (brush.r - 0.5) * 0.07;            // stone by stone close by, dab by dab from afar
+    g = 0.5 + (g - 0.5) * 0.40 + own.w * 0.24 + (kWide.r - 0.5) * 0.03;             // whole stones, never patches inside a stone
     float half1 = smoothstep(0.59, 0.63, g), half2 = smoothstep(0.685, 0.72, g);
     vec3 mean = uLayerFlat[vLayer].rgb;
-    kSunPaint = (vLayer == L_IVORY ? 1.10 : 0.94) * pow(clamp(paint / mean, 0.25, 1.5), vec3(0.65)) * mix(vec3(1.0), vec3(0.85, 0.80, 0.73), half1) * mix(vec3(1.0), vec3(0.82, 0.75, 0.66), half2);
+    kSunPaint = (vLayer == L_IVORY ? 1.10 : 0.94) * pow(clamp(paint / mean, 0.25, 1.5), vec3(0.65)) * mix(vec3(1.0), vec3(0.88, 0.84, 0.78), half1) * mix(vec3(1.0), vec3(0.86, 0.80, 0.73), half2);
+    kZone = afar;
+    if (afar > 0.0) {   // a painter hints at the masonry in a few places only: loose groups of blocks, the rest of the wall stays calm
+      vec2 q = uvM / vec2(1.45, 0.72); q.x += 0.5 * mod(floor(q.y), 2.0);
+      float some = smoothstep(0.50, 0.66, kNoise2(uvM * vec2(0.10, 0.13) + 2.7)), tone = kHash22(floor(q) + 9.0).x - 0.5;
+      paint *= 1.0 + (tone * 0.30 * some + (brush.g - 0.5) * 0.16 + (kWide.g - 0.5) * 0.10) * afar * vec3(0.92, 1.0, 1.12);
+    }
     paint *= mix(vec3(1.0), vec3(0.93, 0.915, 0.92), half1);
   }
 
@@ -221,7 +240,7 @@ void main() {
   float far = smoothstep(4.0, 60.0, dist);
   vec2 wall = kPlanar(vWP, Ng);
   float wash = kNoise2(wall * 0.11) * 0.65 + kNoise2(wall * 0.031 + 7.7) * 0.35 - 0.5;
-  albedo *= 1.0 + (paintIn.b - 0.5) * 0.14 + wash * 0.22 + (brush.g - 0.5) * mix(0.05, 0.17, far) * quiet;
+  albedo *= 1.0 + (paintIn.b - 0.5) * 0.14 + wash * (dressed || rock ? 0.09 : 0.22) + (brush.g - 0.5) * mix(0.05, dressed ? 0.09 : 0.17, far) * quiet;
   albedo = mix(albedo, albedo * vec3(1.06, 0.99, 0.90), kSat(wash * 2.2));
   albedo = mix(albedo, albedo * vec3(0.94, 0.985, 1.09), kSat(-wash * 2.2));
 
@@ -231,10 +250,11 @@ void main() {
     float spread = kSat(fwidth(eg) * 1.4);
     float line = smoothstep(mix(0.52, 0.10, spread), mix(0.80, 0.55, spread), eg);
     float raw = vLayer == L_ROCK || vLayer == L_BONE ? 1.0 : 0.0;       // chiselled and grown shapes: fewer, warmer touches than dressed stone
-    line *= smoothstep(0.24, 0.50, brush.g * 0.75 + brush.r * 0.25 - raw * 0.13) * (1.0 - grown) * (1.0 - mix(0.65, 1.0, raw) * smoothstep(45.0, 200.0, dist));   // far castles: planes first, edges second
+    line *= smoothstep(0.24, 0.50, brush.g * 0.75 + brush.r * 0.25 - raw * 0.13) * (1.0 - grown) * (1.0 - mix(0.65, 1.0, raw) * smoothstep(45.0, 200.0, dist)) * (1.0 - 0.75 * afar);   // far castles: planes first, edges second
     vec3 body = textureLod(uPaintAlbedo, vec3(uvM * k, layer), 6.0).rgb * tint;
-    vec3 lit = mix(body, vec3(kLuma(body)), 0.10) * 1.42 + mix(vec3(0.040, 0.032, 0.020), vec3(0.075, 0.046, 0.018), raw) * (1.0 - 0.6 * low);
-    albedo = mix(albedo, min(lit, vec3(0.92)), line * 0.80);
+    float close = 1.0 - smoothstep(30.0, 48.0, dist);
+    vec3 lit = mix(body, vec3(kLuma(body)), 0.10) * (1.42 + 0.12 * close) + mix(vec3(0.040, 0.032, 0.020), vec3(0.075, 0.046, 0.018), raw) * (1.0 - 0.6 * low);
+    albedo = mix(albedo, min(lit, vec3(0.92)), line * mix(0.80, 0.94, close));
     cavity = mix(cavity, 1.0, line);
   }
 
@@ -246,6 +266,7 @@ void main() {
   if (own.z != 0.0) kTilt = bumped(Ng, dpx, dpy, dux, duy, own.zw * variety.z) - Ng;
   s.N = kDabNormal(N, brush, info.w * mix(0.45, 1.0, far) * quiet);
   s.ao = paintIn.r * mix(0.62, 1.0, cavity);
+  s.ao = max(s.ao, 0.52 * thin);
   s.gloss = info.y * (1.0 - grown);
   s.metal = info.z * (1.0 - grown);
   s.translucency = 0.0;

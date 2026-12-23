@@ -54,6 +54,12 @@ def bend(L, keep, reach=22.0):
         if q.min() < keep: P[m] = f + d[m] / np.maximum(q[m], 1e-6)[:, None] * (keep + q[m] * (reach - keep) / reach)[:, None]
     for _ in range(12): P[8:-8] = (P[:-16] + P[8:-8] * 2 + P[16:]) / 4
     return kit.resample(P, 1.0)
+RING = (0.0, 150.0, 121.0)     # the broken ring wall of the old city: the town stays inside it, a few shanties lean against the outside
+def ring_open(a):
+    """Is the ring wall gone at this angle (radians, x = cos, z = sin)?"""
+    p = np.array([RING[0] + RING[2] * math.cos(a), RING[1] + RING[2] * math.sin(a)]); q = math.degrees(a) % 360
+    if min(dist([p], l)[0] - w / 2 for l, w, _ in LANES) < 2.6 or min(dist([p], CANAL)[0], dist([p], CANAL2)[0]) < CW / 2 + 2.6: return True
+    return any(x < q < y for x, y in ((14, 21), (62, 68), (97, 128), (152, 170), (196, 214), (262, 292), (318, 330)))
 OLD = [(l, w, b) for l, w, b in LANES]
 def refine():
     """Bend lanes and canal. Call it after plots()."""
@@ -116,12 +122,13 @@ def plots(VAR):
         if np.hypot(x - HAND[0], z - HAND[1]) < 34 and z > 84: c = min(c, 2)
         return c
     def free(b, own=None, gap=0.1):
-        p = np.array([(b[0] + sx * b[3] * math.cos(b[2]) + sy * b[4] * math.sin(b[2]), b[1] - sx * b[3] * math.sin(b[2]) + sy * b[4] * math.cos(b[2])) for sx in (-1, 0, 1) for sy in (-1, 0, 1)]); xs, zs = p[:, 0], p[:, 1]
+        p = np.array([(b[0] + sx * b[3] * math.cos(b[2]) + sy * b[4] * math.sin(b[2]), b[1] - sx * b[3] * math.sin(b[2]) + sy * b[4] * math.cos(b[2])) for sx in np.linspace(-1, 1, 3 if b[3] < 3.3 else 7) for sy in np.linspace(-1, 1, 3 if b[4] < 3.4 else 7)]); xs, zs = p[:, 0], p[:, 1]
         a = dist(p, ALLEY)[(zs > 114) & (zs < 200)]
         if len(a) and a.min() < 9.6: return False
         if min(dist(p, CANAL).min(), dist(p, CANAL2).min()) < CW / 2 + 0.6 or np.hypot(xs - POOL[0], zs - POOL[1]).min() < U['pool']['radius'] + 1.2 or np.hypot(xs - HAND[0], zs - HAND[1]).min() < U['bearer']['plazaRadius'] + 0.6: return False
         for i, (l, w) in enumerate(every):
             if dist(p, l).min() < w / 2 + (0.1 if i == own else 0.3): return False
+        if abs(np.hypot(xs - RING[0], zs - RING[1]) - RING[2]).min() < 3.2: return False
         for q in SQUARES:
             if np.hypot(xs - q[0], zs - q[1]).min() < q[2] - 0.8: return False
         # the fallen spire lies here, and the nave stands beside the street
@@ -139,7 +146,7 @@ def plots(VAR):
         V = VAR[v]; b = (x, z, yaw, (V['w'] / 2 + 0.15) * s, (V['d'] / 2 + 0.2) * s); y = min(level(x + sx * b[3], z + sz * b[4]) for sx in (-0.7, 0.7) for sz in (-0.7, 0.7)) + 0.15 if h is None else h
         grid.setdefault((int(x // 12), int(z // 12)), []).append(len(boxes)); boxes.append(b); out.append((v, x, y, z, yaw, s))
     def pick(lo, hi, want=None):
-        c = [i for i, V in enumerate(VAR) if lo <= V['floors'] <= hi]; return int(c[int(r.integers(len(c)))]) if c else None
+        c = [i for i, V in enumerate(VAR) if lo <= V['floors'] <= hi and V.get('tag', 'old') == 'old']; return int(c[int(r.integers(len(c)))]) if c else None
     def walk(L, w, own, lo, hi, skip, set_=0.25, main=False):
         d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(L, axis=0), axis=1))]; last = [-1, -1]
         for side in (-1, 1):
@@ -158,7 +165,7 @@ def plots(VAR):
     walk(STREET, 7.6, 0, 2, 4, 0.03, 0.55, True)
     # the main street is a closed row: whatever still fits into a gap goes there, narrow houses last
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(STREET, axis=0), axis=1))]; at_ = lambda q: np.array([np.interp(q, d, STREET[:, 0]), np.interp(q, d, STREET[:, 1])])
-    for v in sorted(range(len(VAR)), key=lambda i: -VAR[i]['w']):
+    for v in sorted((i for i, V in enumerate(VAR) if V.get('tag', 'old') == 'old'), key=lambda i: -VAR[i]['w']):
         V = VAR[v]
         for side in (-1, 1):
             for q in np.arange(1, d[-1] - 1, 0.7):
@@ -166,19 +173,111 @@ def plots(VAR):
                     c = at_(q); t = at_(min(q + 1.5, d[-1])) - at_(q - 1.0); t /= np.linalg.norm(t); o = 3.8 + V['d'] / 2 + back; X, Z = c[0] + t[1] * o * side, c[1] - t[0] * o * side; yaw = math.atan2(-t[1] * side, t[0] * side)
                     top = 9 if Z > 158.5 else 2 if Z > 152 or Z < 134 else 1
                     if V['floors'] <= min(top, cap(X, Z)) and free((X, Z, yaw, V['w'] / 2, V['d'] / 2), 0): put(v, X, Z, yaw, 0.97); break
-    n0 = len(out)
-    for i, (l, w, busy) in enumerate(LANES): walk(l, w, i + 1, 1 if busy < 0.6 else 2, 4 if busy < 0.6 else 5, 0.05 + 0.12 * (1 - busy))
+    n0 = len(out); rad = lambda x, z: math.hypot(x - RING[0], z - RING[1]); T = {t: [i for i, V in enumerate(VAR) if V.get('tag', 'old') == t] for t in ('old', 'row', 'mid', 'big', 'shed')}; kind = {}
+    face = lambda ox, oz: math.atan2(-ox, -oz)      # the front looks against the outward direction
+    fits = lambda v, x, z, yaw, s=1.0, own=None, gap=0.1: cap(x, z) >= VAR[v]['floors'] and free((x, z, yaw, VAR[v]['w'] / 2 * s, VAR[v]['d'] / 2 * s), own, gap)
+    def lane(i):
+        l, w, busy = LANES[i]; return l, w, busy, np.r_[0, np.cumsum(np.linalg.norm(np.diff(l, axis=0), axis=1))]
+    def spot(i, q, side, off):
+        """Point beside lane i at length q, off metres from its edge, with the outward direction."""
+        l, w, _, d = lane(i); g = lambda u: np.array([np.interp(u, d, l[:, 0]), np.interp(u, d, l[:, 1])]); t = g(min(q + 1.5, d[-1])) - g(max(q - 1.5, 0)); t /= np.linalg.norm(t) + 1e-9; o = np.array([t[1], -t[0]]) * side; return g(q) + o * (w / 2 + off), o
+    # 1. the big houses take the corners of the squares and a place every fifty metres along the lanes
+    turn = 0; want = 52; big = []
+    def try_big(x, z, yaw, own=None):
+        nonlocal turn
+        for k in range(len(T['big'])):
+            v = T['big'][(turn + k) % len(T['big'])]
+            if min([math.hypot(x - a, z - b) for a, b, c in big if c == v] + [1e9]) < 34 or min([math.hypot(x - a, z - b) for a, b, c in big] + [1e9]) < 15: continue
+            if rad(x, z) < RING[2] - 6 and fits(v, x, z, yaw, 1.0, own): put(v, x, z, yaw, r.uniform(0.96, 1.05)); big.append((x, z, v)); turn += 1; return True
+        return False
+    for x, z, R, c in SQUARES:
+        n = 0
+        for a in np.arange(18) / 18 * 6.283 + r.uniform(0, 1):
+            if n < 2 and try_big(x + math.cos(a) * (R + 6.6), z + math.sin(a) * (R + 6.6), face(math.cos(a), math.sin(a))): n += 1
+    for i in range(len(LANES)):
+        L_ = lane(i)[3][-1]
+        for side in (-1, 1):
+            q = r.uniform(6, 40)
+            while q < L_ - 8:
+                p, o = spot(i, q, side, 6.4)
+                if len(big) < want and try_big(*p, face(*o) + r.normal(0, 0.03), i + 1): q += r.uniform(38, 60)
+                else: q += 2.5
     n1 = len(out)
-    # courtyards and back rows, thinning out up the slopes
+    # 2. rows of three to five with shared walls, front corner to front corner, each house a little turned towards the lane
+    rows = 0
+    for i in range(len(LANES)):
+        L_ = lane(i)[3][-1]
+        for side in (-1, 1):
+            q = r.uniform(1.5, 6)
+            while q < L_ - 10:
+                n = int(r.integers(3, 6)); C0, _ = spot(i, q, side, 0.45); run = []; u = q; last = -1; S_ = float(r.choice([0.98, 1.0, 1.25])) if dist([C0], ALLEY)[0] > 20 else 1.0
+                for k in range(n):
+                    c = [v for v in T['row'] if v != last and VAR[v]['floors'] <= (4 if rad(*C0) < 80 else 3 if rad(*C0) < 100 else 2)]; v = c[int(r.integers(len(c)))]; s = S_ * r.uniform(0.98, 1.03); W = VAR[v]['w'] * s
+                    if u + W > L_ - 1: break
+                    C1, _ = spot(i, u + W, side, 0.45); t = (C1 - C0) / (np.linalg.norm(C1 - C0) + 1e-9); o = np.array([t[1], -t[0]]) * side; back = r.choice([0.0, 0.0, 0.18, 0.4]); m = C0 + t * W / 2 + o * (VAR[v]['d'] * s / 2 + back)
+                    if rad(*m) > RING[2] + 12 or not fits(v, *m, face(*o), s, i + 1): break
+                    run.append((v, *m, face(*o), s)); C0 = C0 + t * (W - 0.06); u += W; last = v
+                if len(run) >= 3 and r.random() < 0.93:
+                    for h in run: put(*h[:3], h[3], h[4])
+                    rows += 1; q = u + r.choice([1.4, 2.2, 3.2, 9.0, 13.0], p=[0.28, 0.26, 0.2, 0.16, 0.1])
+                else: q += 1.7
+    n2 = len(out)
+    # 3. single houses in what is left along the lanes, small, middle-sized or a third bigger
+    def single(x, z, far): 
+        c = T['mid'] if r.random() < 0.62 and far < 112 else T['old']; c = [v for v in c if VAR[v]['floors'] <= min(cap(x, z), 5 if far < 60 else 4 if far < 85 else 2 if far < 108 else 1)]; return c[int(r.integers(len(c)))] if c else None
+    for i in range(len(LANES)):
+        L_ = lane(i)[3][-1]
+        for side in (-1, 1):
+            q = r.uniform(1, 4)
+            while q < L_ - 2:
+                p, _ = spot(i, q, side, 3.0); v = single(*p, rad(*p))
+                if v is not None:
+                    s = r.uniform(1.2, 1.32) if v < 14 and r.random() < 0.8 and dist([p], ALLEY)[0] > 24 and dist([p], STREET)[0] > 22 else r.uniform(0.94, 1.05); p, o = spot(i, q, side, VAR[v]['d'] * s / 2 + r.uniform(0.3, 1.4)); yaw = face(*o) + r.normal(0, 0.05)
+                    if rad(*p) < 138 and fits(v, *p, yaw, s, i + 1): put(v, *p, yaw, s); q += VAR[v]['w'] * s + r.uniform(0.6, 3.0); continue
+                q += 1.3
+    n3 = len(out)
+    # 4. second rows behind the first: they stand back to back with it or around small yards, thinning out towards the wall
     paths = np.vstack([l for l, w, b in LANES]); tang = np.vstack([np.gradient(l, axis=0) for l, w, b in LANES])
+    for _ in range(2600):      # rows in the second line
+        a, q = r.uniform(0, 6.283), math.sqrt(r.random()) * 108; p = np.array([RING[0] + math.cos(a) * q, RING[1] + math.sin(a) * q]); k = int(np.argmin(np.linalg.norm(paths - p, axis=1))); t = tang[k] / np.linalg.norm(tang[k]); o = p - paths[k]; sd = 1 if o @ np.array([t[1], -t[0]]) > 0 else -1; o = np.array([t[1], -t[0]]) * sd; run = []; bend_ = r.uniform(-0.06, 0.06); last = -1
+        for _k in range(int(r.integers(3, 5))):
+            c = [v for v in T['row'] if v != last and VAR[v]['floors'] <= (3 if q < 80 else 2)]; v = c[int(r.integers(len(c)))]; W = VAR[v]['w']; m = p + t * W / 2 + o * r.choice([0, 0, 0.3])
+            if not fits(v, *m, face(*o), 1.0, None, 0.7): break
+            run.append((v, *m, face(*o), 1.0)); p = p + t * (W - 0.06); last = v; c_, s_ = math.cos(bend_), math.sin(bend_); t = np.array([t[0] * c_ - t[1] * s_, t[0] * s_ + t[1] * c_]); o = np.array([o[0] * c_ - o[1] * s_, o[0] * s_ + o[1] * c_])
+        if len(run) >= 3: rows += 1; n2 += len(run); [put(*h) for h in run]
     for _ in range(9000):
-        a, q = r.uniform(0, 6.283), math.sqrt(r.random()) * 178; x, z = BX + math.cos(a) * q, BZ + math.sin(a) * q * 0.95
-        if r.random() < (q - 58) / 104: continue
-        k = int(np.argmin((paths[:, 0] - x) ** 2 + (paths[:, 1] - z) ** 2)); t = tang[k]; yaw = math.atan2(-t[1], t[0]) + int(r.integers(4)) * math.pi / 2 + r.normal(0, 0.14); c = cap(x, z); hi = 4 if q < 85 else 2 if q < 125 else 1; v = pick(1, min(hi, c))
+        a, q = r.uniform(0, 6.283), math.sqrt(r.random()) * 152; x, z = RING[0] + math.cos(a) * q, RING[1] + math.sin(a) * q
+        if q > 112 and r.random() > (0.10 if q < 132 else 0.0): continue
+        k = int(np.argmin((paths[:, 0] - x) ** 2 + (paths[:, 1] - z) ** 2)); t = tang[k]; yaw = math.atan2(-t[1], t[0]) + int(r.integers(4)) * math.pi / 2 + r.normal(0, 0.07); v = single(x, z, q)
         if v is None: continue
-        V = VAR[v]; s = r.uniform(0.9, 1.05)
-        if free((x, z, yaw, V['w'] / 2 * s, V['d'] / 2 * s), gap=0.5): put(v, x, z, yaw, s)
-    print('houses: street', n0, 'lanes', n1 - n0, 'yards', len(out) - n1, 'all', len(out)); return out, boxes
+        s = r.uniform(1.18, 1.32) if v < 14 and r.random() < 0.8 and q < 112 and dist([(x, z)], ALLEY)[0] > 24 and dist([(x, z)], STREET)[0] > 22 else r.uniform(0.92, 1.05)
+        if fits(v, x, z, yaw, s, None, 0.7): put(v, x, z, yaw, s)
+    n4 = len(out)
+    # 5. sheds against backs and sides
+    for h in list(out[n0:n4]):
+        v, x, y, z, yaw, s = h
+        if r.random() > 0.5: continue
+        V = VAR[v]; w = T['shed'][int(r.integers(len(T['shed'])))]; S = VAR[w]; f = np.array([math.sin(yaw), math.cos(yaw)]); e = np.array([math.cos(yaw), -math.sin(yaw)]); side = r.random() < 0.35 and V.get('tag') != 'row'
+        if side: k = 1 if r.random() < 0.5 else -1; p = np.array([x, z]) + e * k * (V['w'] * s / 2 + S['d'] / 2 + 0.12) + f * r.uniform(-1, 1); yy = math.atan2(e[0] * k, e[1] * k)
+        else: p = np.array([x, z]) - f * (V['d'] * s / 2 + S['d'] / 2 + 0.12) + e * r.uniform(-0.8, 0.8); yy = yaw + math.pi
+        if fits(w, *p, yy, 0.94, None, -0.32) and rad(*p) < 134: put(w, *p, yy, 1.0, min(y, level(*p) + 0.15))
+    N = n4; bigs = sum(VAR[h[0]].get('tag') == 'big' for h in out); mids = sum(VAR[h[0]].get('tag') == 'mid' or h[5] > 1.15 for h in out)
+    print(f'houses {N}: street {n0}, big {bigs} ({100 * bigs // N} %), a third bigger {mids} ({100 * mids // N} %), {n2 - n1} in {rows} rows ({100 * (n2 - n1) // N} %), sheds {len(out) - n4}'); return out, boxes
+
+def yards(H, VAR, n=170):
+    """[(x, z, free radius, angle of the lane)]: open places between the houses, for washing, trees and awnings. Call it after tidy()."""
+    r = kit.rng(91); B = np.array([(h[1], h[3], h[4], VAR[h[0]]['w'] / 2 * h[5], VAR[h[0]]['d'] / 2 * h[5]) for h in H]); out = []; every = [(STREET, 11.0), (ALLEY, 26.0)] + [(l, w) for l, w, _ in LANES]
+    for _ in range(9000):
+        a, q = r.uniform(0, 6.283), math.sqrt(r.random()) * 114; x, z = RING[0] + math.cos(a) * q, RING[1] + math.sin(a) * q
+        if out and min((x - o[0]) ** 2 + (z - o[1]) ** 2 for o in out) < 36: continue
+        c, s = np.cos(B[:, 2]), np.sin(B[:, 2]); dx, dz = x - B[:, 0], z - B[:, 1]; u, v = np.abs(dx * c - dz * s) - B[:, 3], np.abs(dx * s + dz * c) - B[:, 4]; R = np.where((u < 0) & (v < 0), -1, np.hypot(np.maximum(u, 0), np.maximum(v, 0))).min()
+        if R < 1.7: continue
+        R = min([R] + [dist([(x, z)], l)[0] - w / 2 - 0.3 for l, w in every] + [dist([(x, z)], C)[0] - CW / 2 - 2.6 for C in (CANAL, CANAL2)] + [math.hypot(x - q_[0], z - q_[1]) - q_[2] for q_ in SQUARES] + [math.hypot(x - f[0], z - f[1]) - 9 for f in FEET] + [np.hypot(*(np.array([x, z]) - POOL)) - 13, np.hypot(*(np.array([x, z]) - HAND)) - 23, math.hypot(x - DIAL[0], z - DIAL[1]) - 18])
+        lx, lz = (x - SPIRE[0]) * math.cos(0.7) - (z - SPIRE[1]) * math.sin(0.7), (x - SPIRE[0]) * math.sin(0.7) + (z - SPIRE[1]) * math.cos(0.7)
+        if R < 1.7 or (abs(lz) < 9 and -13 < lx < 31) or (abs(x) < 19 and z > 98) or (abs(x) < 20 and z < 62): continue
+        k = int(np.argmin(np.hypot(dx, dz))); out.append((x, z, min(R, 5.0), B[k, 2]))
+        if len(out) >= n: break
+    print('yards', len(out)); return out
 
 def lamps():
     """[(x, y, z, colour, strength, radius, kind)]: lamp posts along the street and lanes. kind 0 = post, 1 = square."""
@@ -208,9 +307,14 @@ def lamps():
     return res
 
 if __name__ == '__main__':
-    import cv2, json
-    VAR = [dict(w=w, d=d, floors=f) for w, d, f in ((4.6, 4.6, 1), (6, 5, 1), (4.2, 4.6, 2), (5.4, 5, 2), (5, 5, 3), (4.4, 5, 3), (6, 5.4, 3), (4.6, 4.8, 4), (5, 5, 5))]; H, B = plots(VAR); refine(); H = tidy(H, VAR); B = [(h[1], h[3], h[4], VAR[h[0]]['w'] / 2, VAR[h[0]]['d'] / 2) for h in H]; im = np.full((1000, 1000, 3), 40, np.uint8); q = lambda x, z: (int(500 + (x - BX) * 2.8), int(500 + (z - BZ) * 2.8))
-    for L, w in [(CANAL, CW), (CANAL2, CW)]: cv2.polylines(im, [np.array([q(*p) for p in L])], 0, (120, 90, 20), 15)
-    for l, w in [(STREET, 7.6), (ALLEY, 4)] + [(l, w) for l, w, _ in LANES]: cv2.polylines(im, [np.array([q(*p) for p in l])], 0, (90, 110, 120), int(w * 2.8))
-    for (v, x, y, z, yaw, s), b in zip(H, B): c, sn = math.cos(yaw), math.sin(yaw); cv2.fillPoly(im, [np.array([q(x + a * b[3] * c + d * b[4] * sn, z - a * b[3] * sn + d * b[4] * c) for a, d in ((-1, -1), (1, -1), (1, 1), (-1, 1))])], (60 + 35 * VAR[v]['floors'],) * 3)
-    lm = lamps(); print('lamps', len(lm)); [cv2.circle(im, q(l[0], l[2]), 3, dict(amber=(60, 160, 255), green=(90, 255, 90), magenta=(200, 60, 255))[l[3]], -1) for l in lm]; cv2.circle(im, q(*HAND), 24, (200, 220, 220), -1); cv2.circle(im, q(*POOL), 26, (150, 120, 40), -1); cv2.imwrite('/home/user/apperaxxing/kingdom/shots/tmp/landmarks/plan.png', im)
+    import cv2
+    from land_city_plan import VAR, PLAN
+    H, B = plots(VAR); refine(); H = tidy(H, VAR); Y = yards(H, VAR); im = np.full((1100, 1100, 3), 40, np.uint8); k = 3.4; q = lambda x, z: (int(550 + (x - BX) * k), int(550 + (z - 150) * k))
+    for L, w in [(CANAL, CW), (CANAL2, CW)]: cv2.polylines(im, [np.array([q(*p) for p in L])], 0, (120, 90, 20), int(CW * k))
+    for l, w in [(STREET, 7.6), (ALLEY, 4)] + [(l, w) for l, w, _ in LANES]: cv2.polylines(im, [np.array([q(*p) for p in l])], 0, (90, 110, 120), int(w * k))
+    for v, x, y, z, yaw, s in H:
+        V = VAR[v]; c, sn = math.cos(yaw), math.sin(yaw); a, d = V['w'] / 2 * s, V['d'] / 2 * s; col = dict(old=(110, 110, 110), row=(90, 140, 200), mid=(170, 190, 120), big=(230, 230, 240), shed=(80, 70, 90))[V.get('tag', 'old')]; P = np.array([q(x + i * a * c + j * d * sn, z - i * a * sn + j * d * c) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]); cv2.fillPoly(im, [P], col); cv2.polylines(im, [P], 1, (30, 30, 30), 1)
+    for x, z, R, a in Y: cv2.circle(im, q(x, z), int(R * k), (60, 130, 70), 1)
+    for a in np.radians(np.arange(0, 360, 1.5)): cv2.circle(im, q(RING[0] + RING[2] * math.cos(a), RING[1] + RING[2] * math.sin(a)), 5, (200, 120, 160), -1) if not ring_open(a) else None
+    for l in lamps(): cv2.circle(im, q(l[0], l[2]), 2, dict(amber=(60, 160, 255), green=(90, 255, 90), magenta=(200, 60, 255))[l[3]], -1)
+    cv2.circle(im, q(*HAND), 24, (200, 220, 220), -1); cv2.circle(im, q(*POOL), 26, (150, 120, 40), -1); cv2.imwrite('/home/user/apperaxxing/kingdom/shots/tmp/landmarks/plan.png', im)

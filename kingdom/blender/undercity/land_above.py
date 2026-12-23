@@ -2,7 +2,7 @@
 
     python blender/undercity/land_above.py        (after land_city.py data, 20 s)
 -> land_above.png   RGB = sqrt(light / RANGE) one metre above the street, with houses in the way
--> land_sun.png     R = sunlight on the ground with the shadow of the Bearer, G = how built-up the place is, B = courtyards and streets
+-> land_sun.png     R = sunlight on the ground with the shadow of the Bearer, G = how built-up the place is, B = up to which height (20 m = 1) a place lies in the shadow of its neighbours
 Both cover SIZE x SIZE metres around the middle of the basin; row 0 = north. The engine only uses them when the camera is above the town.
 """
 import json, math, sys
@@ -35,6 +35,22 @@ def splat(occ, X, Y, R, seed):
             out[j, i] = s / 6
     return x0, y0, out
 
+@nb.njit(parallel=True, cache=True)
+def shadow_height(hgt, who, dx, dz, slope, reach):
+    """How high the shadow of other houses reaches at every pixel. (dx, dz) = one pixel towards the light, slope = metres the ray climbs per pixel."""
+    H, W = hgt.shape; out = np.zeros((H, W), np.float32)
+    for j in nb.prange(H):
+        for i in range(W):
+            m = 0.0
+            for k in range(1, reach):
+                u, v = int(i + dx * k + 0.5), int(j + dz * k + 0.5)
+                if u < 0 or v < 0 or u >= W or v >= H: break
+                if who[v, u] == who[j, i]: continue
+                q = hgt[v, u] - k * slope
+                if q > m: m = q
+            out[j, i] = m
+    return out
+
 def pools():
     """[(x, z, radius m, strength, colour)]: about thirty places where people meet. They are what the eye finds from three hundred metres."""
     r = kit.rng(33); P = [(x, z, 15 if c == 'amber' else 13, 2.3 if c == 'amber' else 1.3, c) for x, z, R, c in lp.SQUARES]
@@ -50,9 +66,12 @@ def pools():
 def main():
     plan = json.load(open(OUT + 'land_city.json')); import land_city_plan as lc
     occ = np.zeros((N, N), np.uint8)
-    for v, x, y, z, yaw, s in plan['houses']:
-        P = lc.PLAN[v]; c, sn = math.cos(yaw), math.sin(yaw); w, d = P['F'][0]['x'] * s, P['F'][0]['y'] * s
-        cv2.fillPoly(occ, [np.round(px([(x + a * w * c + b * d * sn, z - a * w * sn + b * d * c) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])).astype(np.int32)], 1)
+    hgt, who = np.zeros((N, N), np.float32), np.zeros((N, N), np.int32)
+    for ih, (v, x, y, z, yaw, s) in enumerate(plan['houses']):
+        c, sn = math.cos(yaw), math.sin(yaw)
+        for P, wx, wy, wa in lk.wings(lc.PLAN[v]):
+            w, d = P['F'][0]['x'], P['F'][0]['y']; ca, sa = math.cos(math.radians(wa)), math.sin(math.radians(wa)); C = [((wx + a * w * ca - b * d * sa) * s, (wy + a * w * sa + b * d * ca) * s) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; Q = np.round(px([(x + a * c - b * sn, z - a * sn - b * c) for a, b in C])).astype(np.int32)
+            cv2.fillPoly(occ, [Q], 1); h_ = (P['z'] + P['rise'] * 0.55) * s + y; q = np.zeros((N, N), np.uint8); x0, y0 = np.maximum(Q.min(0) - 1, 0); x1, y1 = Q.max(0) + 2; sub = q[y0:y1, x0:x1]; cv2.fillPoly(sub, [Q - (x0, y0)], 1); hgt[y0:y1, x0:x1] = np.where(sub > 0, np.maximum(hgt[y0:y1, x0:x1], h_), hgt[y0:y1, x0:x1]); who[y0:y1, x0:x1] = np.where(sub > 0, ih + 1, who[y0:y1, x0:x1])
     lp.refine()
     for x, z, yaw, _ in lp.market(): c, sn = math.cos(yaw), math.sin(yaw); cv2.fillPoly(occ, [np.round(px([(x + a * 1.5 * c + b * 0.8 * sn, z - a * 1.5 * sn + b * 0.8 * c) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])).astype(np.int32)], 1)
     g = np.stack(np.meshgrid((np.arange(N) + 0.5) / S + X0, (np.arange(N) + 0.5) / S + Z0), -1); da = lp.dist(g[280:780, 500:720].reshape(-1, 2), lp.ALLEY).reshape(500, 220); zz = g[280:780, 500:720, 1]
@@ -81,8 +100,9 @@ def main():
             for f in P[m.faces[keep]]: cv2.fillConvexPoly(shade, f, 255)
     shade = cv2.GaussianBlur(cv2.resize(shade, (N, N), interpolation=cv2.INTER_AREA).astype(np.float32) / 255, (0, 0), 0.8); sun *= 1 - shade * 0.94
     built = np.clip(cv2.GaussianBlur(occ.astype(np.float32), (0, 0), 3.2) * 1.6, 0, 1)
+    l = np.array([-0.50, 0.60]); q_ = math.hypot(*l); low = cv2.GaussianBlur(shadow_height(hgt, who, l[0] / q_, l[1] / q_, 0.95 / S, 90), (0, 0), 0.9) / 20.0      # the soft light of the opening comes from the south-west
     enc = lambda a: np.clip(a * 255 + 0.5, 0, 255).astype(np.uint8)
-    cv2.imwrite(OUT + 'land_above.png', enc(np.sqrt(np.clip(L / RANGE, 0, 1)))[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 9]); cv2.imwrite(OUT + 'land_sun.png', np.stack([0 * enc(built), enc(built), enc(sun)], -1), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+    cv2.imwrite(OUT + 'land_above.png', enc(np.sqrt(np.clip(L / RANGE, 0, 1)))[..., ::-1], [cv2.IMWRITE_PNG_COMPRESSION, 9]); cv2.imwrite(OUT + 'land_sun.png', np.stack([enc(low), enc(built), enc(sun)], -1), [cv2.IMWRITE_PNG_COMPRESSION, 9])
     json.dump([[round(float(v), 2) if not isinstance(v, str) else v for v in p] for p in PO], open(OUT + 'land_pools.json', 'w'), separators=(',', ':')); print('pools', len(PO), 'light max', L.max())
     a = enc(np.sqrt(np.clip(L / RANGE, 0, 1)))[..., ::-1].copy(); a[occ > 0] = (70, 60, 50); b = np.stack([enc(built * 0.4)] * 2 + [enc(sun)], -1); cv2.imwrite('/home/user/apperaxxing/kingdom/shots/tmp/landmarks/r1/map.jpg', np.hstack([a, b]))
 

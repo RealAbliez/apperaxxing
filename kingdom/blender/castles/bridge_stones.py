@@ -58,7 +58,7 @@ for k, s, q, h, r, z in (('D', 32.55, 1.75, -0.70, (14, -10, 20), 1.0), ('D', 33
     put(k, s, q, h, np.array(r) + g.uniform(-6, 6, 3), z, None, 0.09 + 0.012 * -h)
 # the last crumbs under the piers
 for i in (1, 2, 3):
-    for j in range(2): put('E', B.PIER[i] + g.uniform(-0.8, 0.8), g.uniform(-0.9, 0.9), -16.4 - 1.9 * j + g.uniform(-0.4, 0.4), g.uniform(-1, 1, 3) * (40, 40, 180), 1.0 - 0.32 * j, None, 0.18)
+    for j in range(2): put('E', B.PIER[i] + g.uniform(-0.8, 0.8), g.uniform(-0.9, 0.9), B.TIP - 0.5 - 1.3 * j + g.uniform(-0.15, 0.15), g.uniform(-1, 1, 3) * (40, 40, 180), 1.0 - 0.32 * j, None, 0.18)
 if __name__ == '__main__':
     for p in MODELS.values(): print(p.name, p.tris); p.build()
     kit.finish(dist=1.2, strength=0.45); kit.save('blender/castles/bridge_stones.blend'); kit.export('castles/bridge_stones.glb')

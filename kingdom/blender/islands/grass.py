@@ -23,6 +23,21 @@ def build(part):
     o = part.build(); me = o.data; me.polygons.foreach_set('use_smooth', np.ones(len(me.polygons), bool)); me.normals_split_custom_set_from_vertices(np.vstack(part.normals).tolist())
     L = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', L); a = me.color_attributes['Paint'].data; c = np.empty(len(L) * 4, np.float32); a.foreach_get('color', c); c = c.reshape(-1, 4); c[:, 0] = np.concatenate(part.shade)[L]; a.foreach_set('color', c.ravel()); print(f'[grass] {part.name}: {len(me.polygons):,} tris'); return o
 
+def leaves(part, B, D, L, W, N, tint, sway, light=0.0):
+    """Small folded leaves, two triangles each: B foot, D direction, N the side they show. sway = weight of the stem where they sit."""
+    n = len(B); D = unit(D); S = unit(np.cross(D, N)); L, W = np.asarray(L)[:, None], np.asarray(W)[:, None]; up = unit(np.cross(S, D)); P = np.stack([B, B + D * L * 0.42 + S * W * 0.5 - up * W * 0.16, B + D * L, B + D * L * 0.42 - S * W * 0.5 - up * W * 0.16], 1); V = P.reshape(-1, 3)
+    T = (np.array([(0, 1, 2), (0, 2, 3)])[None] + np.arange(n)[:, None, None] * 4).reshape(-1, 3); q = np.cross(V[T[:, 1]] - V[T[:, 0]], V[T[:, 2]] - V[T[:, 0]]); bad = np.einsum('ij,ij->i', q, np.repeat(N, 2, 0)) < 0; T[bad] = T[bad][:, ::-1]; t = np.array([0, .6, 1.0, .6]); k = tint[:, None] * np.array([.72, .92, 1.0, .92])[None, :, None]
+    part.mesh(V, T.tolist(), 'turf', (np.c_[V[:, 0] + V[:, 1], V[:, 2]])[T].reshape(-1, 2), np.repeat(light * np.ones(n), 4) * np.tile(t, n), (1, 1, 1), np.repeat(part.r.random(n), 2), np.repeat(np.asarray(sway) * np.ones(n), 4) + np.tile(t, n) * 0.05, None, np.clip(k.reshape(-1, 3), 0, 1)); part.normals = getattr(part, 'normals', []) + [np.repeat(unit(N), 4, 0)]; part.shade = getattr(part, 'shade', []) + [np.tile([.6, .9, 1.0, .9], n)]; return part
+
+def vine(leaf, stem, P, size=0.45, per=7.0, wide=0.34, seed=1, stiff=1.0, light=0.5, out=None):
+    """A leafy vine along the path P (from its root to its free end)."""
+    g = kit.rng(seed); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; L = d[-1]; w = lambda s: np.clip(s / 11, 0, 1) ** 1.4 * 0.8 * stiff; seg = 4
+    stem.tube(P, 0.05 * size / 0.45 * (1 - 0.6 * d / L) + 0.015, 'bark', seg=seg, caps=False, vtint=np.full((len(P) * seg, 3), [0.62, 0.66, 0.50]), wear=np.repeat(w(d), seg), rnd=g.random())
+    n = int(L * per); s = np.sort(g.uniform(0, 1, n)) ** 0.92 * L; B = np.stack([np.interp(s, d, P[:, k]) for k in range(3)], 1); taper = np.interp(s / L, [0, 0.25, 0.8, 1.0], [0.85, 1.0, 0.72, 0.42]); a = g.uniform(0, 6.283, n); R = np.stack([np.cos(a), np.sin(a), 0 * a], 1)
+    if out is not None: R = unit(R + out * 0.7)
+    D = R * g.uniform(0.35, 1.1, (n, 1)) - [0, 0, 1] * g.uniform(0.35, 1.1, (n, 1)); N = unit(R * 0.9 + [0, 0, 0.75]); C = GREEN[g.choice(4, n, p=[.45, .3, .13, .12])] * g.uniform(0.80, 1.0, (n, 1)) * np.interp(s / L, [0, 1], [1.0, 0.86])[:, None]
+    leaves(leaf, B + R * (wide * taper * g.uniform(0.0, 0.7, n))[:, None], D, size * taper * g.uniform(0.7, 1.25, n), size * 0.78 * taper * g.uniform(0.75, 1.2, n), N, C, w(s), light * (g.random(n) < 0.35))
+
 GREEN = np.array([[1.0, 0.97, 0.84], [0.86, 0.92, 0.92], [1.0, 0.92, 0.58], [0.68, 0.82, 0.88]])   # Tint is stored as 0..1; brighter tips come from the edge light (Paint.G)
 
 def along(part, V, w, density, size=1.0, seed=1, stand=1.0, hang=1.0, near=None):

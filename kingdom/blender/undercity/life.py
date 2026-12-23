@@ -21,24 +21,29 @@ def south():
     def w0(q):
         for i in range(26): pr_log(q, (-3.3 + (i % 9) * 0.27 + 0.13 * (i // 9 % 2), -0.42, 0.10 + (i // 9) * 0.225), 0.13)
         q.collider('Logs', (2.8, 0.8, 0.8), (-2.2, -0.42, 0)); pr.barrel(q, (3.6, -0.5, 0), 1.0); pr.crate(q, (3.0, -0.4, -0.03), (0.6, 0.5, 0.4), open_=False)
+        pr.lantern(q, (0.55, -0.52, 2.18), 'amber', 'cage', light=(4.4, 0.34), hang=0.24, s=0.9); beam(q, [(0.55, -0.02, 2.60), (0.55, -0.62, 2.63)], 0.05, 0.06, 'metal_dark', c=0.008, ends=(0, 1), step=9)
     sub(p, 'W0', w0, 2)
     def e0(q):
         pr.hang_net(q, (-0.4, -0.12, 2.6), (3.9, -0.12, 2.75), 1.5); pr.coil(q, (0.2, -0.5, 0.0), 0.3, 4, 0.04); pr.crate(q, (3.5, -0.45, -0.03), (0.7, 0.5, 0.36)); pr.sign(q, (-3.0, -0.45, 5.2), (0, 0))
+        pr.lantern(q, (-0.72, -0.50, 2.10), 'amber', 'drum', light=(4.2, 0.32), hang=0.16); beam(q, [(-0.72, -0.02, 2.62), (-0.72, -0.60, 2.65)], 0.05, 0.06, 'metal_dark', c=0.008, ends=(0, 1), step=9); pr.sock(q, 'light_window', (-1.6, -1.25, 4.2), radius=3.6, intensity=0.22)
     sub(p, 'E0', e0, 3)
     def e1(q):
         pr.sign(q, (-3.95, -0.05, 2.75), (2, 2), size=0.70); pipe(q, [(-4.1, -0.62, 5.7), (-4.1, -0.62, 3.6), (-4.14, -0.16, 3.0), (-4.14, -0.16, -0.1)], 0.075, 'metal_dark', tint=COOL)
         pipe(q, [(4.15, -0.65, 6.1), (4.15, -0.65, 3.5), (3.9, -0.2, 2.95), (3.9, -0.2, 0.5), (3.9, -0.55, 0.12)], 0.08, 'metal_rust', tint=(0.55, 0.56, 0.62)); pr.sock(q, 'drip_pipe', (3.9, -0.6, 0.12)); pr.sock(q, 'plant_fern', (3.75, -0.25, 0.05)); pr.sock(q, 'light_window', (1.0, -0.75, 1.6), radius=7.8, intensity=1.31)
         for x, k in ((2.3, 0), (2.62, 1), (2.9, 2)): pr.tin_plant(q, (x, -0.66, 3.90), k, 1.0)
-        gutter(q, (-4.6, -1.13, 5.62), (4.6, -1.13, 5.66), 0.10, tint=COOL)
+        # by the rain pipe: what the cooper left when the light went
+        pr.crate(q, (4.28, -0.92, -0.03), (0.66, 0.50, 0.38), (0, 0, 14), open_=False, tint=(0.95, 0.93, 0.90)); pr.coil(q, (4.62, -1.62, -0.02), 0.25, 3, 0.036); pr.mallet(q, (4.10, -1.42, 0.06), (4.20, -1.10, 0.62)); pr.bottle(q, (4.36, -0.98, 0.375), 0.30, 0.062, '#A98BE0', 0.22); pr.tin(q, (4.12, -0.86, 0.375), 0.07, 0.12, tint=(0.75, 0.70, 0.68))
+        q.collider('Crate', (0.7, 0.6, 0.5), (4.28, -0.92, 0)); gutter(q, (-4.6, -1.13, 5.62), (4.6, -1.13, 5.66), 0.10, tint=COOL)
     sub(p, 'E1', e1, 4)
     def w2(q):
-        pr.sign(q, (-3.85, -0.15, 2.72), (1, 1), size=0.72)
+        pr.sign(q, (-3.85, -0.12, 3.62), (1, 1), size=0.72)
         box(q, (1.5, 0.42, 0.07), (-1.7, -0.55, 0.46), mat='wood_plank', tint=(0.75, 0.76, 0.8)); [box(q, (0.09, 0.36, 0.46), (x, -0.55, 0), mat='wood_plank', tint=OLD) for x in (-2.3, -1.1)]
         turn(q, [(0.20, 0), (0.23, 0.02, 1), (0.25, 0.30), (0.27, 0.32, 1), (0.23, 0.32, 1), (0.2, 0.25), (0, 0.25)], 'metal_dark', 12, at=(-2.0, -0.55, 0.53), cap=False); turn(q, [(0, 0.27), (0.21, 0.27)], 'stone_trim', 10, at=(-2.0, -0.55, 0.53), tint=fine('#E8C98C'), calm=pr.SMOOTH, cap=False)
         for i in range(5): turn(q, [(0.05, 0), (0.05, 0.12 + 0.03 * (i % 3)), (0, 0.13 + 0.03 * (i % 3))], 'stone_trim', 8, at=(-1.45 + i * 0.12, -0.5 - 0.06 * (i % 2), 0.53), tint=fine(('#EAD9BE', '#D98A5A', '#E8C98C')[i % 3]), calm=pr.SMOOTH)
         pr.barrel(q, (0.75, -0.42, -0.02), 0.9); pr.bucket(q, (1.3, -0.5, -0.03)); pr.broom(q, (3.35, -0.3, 0.0), (3.55, -0.08, 1.5)); pr.crate(q, (3.6, -0.42, -0.03), (0.55, 0.42, 0.34), (0, 0, 10))
         for x, k in ((1.62, 0), (1.95, 2), (2.24, 1)): pr.tin_plant(q, (x, -0.66, 3.83), k)
-        pr.sock(q, 'light_window', (-0.9, -0.7, 1.5), radius=6.0, intensity=0.88); pr.sock(q, 'plant_fern', (-3.9, -0.2, 0.05)); pr.vane(q, (0.3, -0.9, 10.55), 0, 35)
+        pr.sock(q, 'light_window', (-0.9, -0.7, 1.5), radius=6.0, intensity=0.88); pr.vane(q, (0.3, -0.9, 10.55), 0, 35)
+        booth(q); pr.cart(q, mat4((0.95, -1.62, 0.0), (0, 0, 8))); q.collider('Cart', (1.5, 1.0, 1.2), (0.95, -1.62, 0))
     sub(p, 'W2', w2, 5)
     def e2(q):
         pr.board(q, (0.75, -0.09, 1.75), (0, 3), 0.62); pr.barrel(q, (-3.2, -0.45, -0.02), 1.0); pr.barrel(q, (-2.5, -0.40, -0.02), 0.86); pr.bucket(q, (-3.2, -0.45, 0.81), 0.9)
@@ -47,6 +52,20 @@ def south():
         for x, k in ((0.3, 1), (0.62, 0), (0.95, 2)): pr.tin_plant(q, (x, -1.02, 6.46), k)
         q.collider('Barrels', (1.4, 0.7, 0.9), (-2.85, -0.4, 0)); pr.lantern(q, (1.6, -0.95, 4.42), 'amber', 'cage', light=(5.4, 0.61), hang=0.28, s=0.9); beam(q, [(1.6, -0.22, 5.10), (1.6, -1.05, 5.13)], 0.05, 0.06, 'metal_dark', c=0.008, ends=(0, 1), step=9); beam(q, [(1.6, -0.24, 4.98), (1.6, -0.72, 5.10)], 0.03, 0.035, 'metal_dark', c=0.006, ends=(0, 0), step=9)
     sub(p, 'E2', e2, 6); return p
+
+def booth(q):
+    """The candle maker's dipping booth: a glazed box in front of the south corner of the shop. Its lit window looks straight down the alley to the camera of s_alley, he stands behind it at the vat."""
+    r = q.r; x0, x1, y0, y1, h = -4.14, -3.36, -1.12, -0.06, 2.30; W = y1 - y0; g = (0.66, 0.68, 0.72); S = Patch((x0, y1, 0), (x0, y0, 0), (x0, y0, h), (x0, y1, h)); E = Patch((x0, y0, 0), (x1, y0, 0), (x1, y0, h - 0.06), (x0, y0, h - 0.06)); N = Patch((x1, y0, 0), (x1, y1, 0), (x1, y1, h), (x1, y0, h))
+    for P, holes in ((S, [(0.10, 0.86, W - 0.10, 2.10)]), (E, [(0.16, 0.95, 0.64, 1.85)]), (N, [])): backing(q, P, holes, d=-0.03); planks(q, P, 'v', width=(0.15, 0.24), holes=holes, tint=g, odd=[(H.TEAL, 0.2)], ends=0.02)
+    H.wall(q, E, 'v', [H.win(0.01, 0.95, 0.46, 0.88, AMBER, grid=(2, 3), frame=0.07)], tint=g) if False else pr_window(q, E.frame(0.40, 0.95), 0.46, 0.88, (2, 3))
+    m = S.frame(W / 2, 0.86); window(q, m, W - 0.22, 1.22, AMBER, (2, 2), part=(0.395, 0.31, 0.605, 0.465), frame=0.08, deep=0.10, sill=True, tint=(0.92, 0.88, 0.84), paint=None)
+    pr.figure(q, m @ mat4((-0.10, 0.092, 0.0)), 'work', 1.12, side=0.024); f = m @ mat4((0.30, 0.088, 0.0)); turn(q, [(0.12, 0), (0.15, 0.24, 1), (0.13, 0.25), (0, 0.25)], 'metal_dark', 8, m=f, scale=(1, 0.2, 1), tint=(0.5, 0.36, 0.3))
+    for i in range(5): X = -0.36 + 0.17 * i; turn(q, [(0, -0.26), (0.018, -0.24), (0.021, -0.04), (0, 0)], 'metal_dark', 5, m=m @ mat4((X, 0.080, 1.20 - 0.02 * (i % 2))), scale=(1, 0.4, 1), tint=(0.62, 0.42, 0.32), cap=False)      # dipped candles drying over his head
+    for x, y in ((x0, y0), (x1, y0), (x0, y1)): beam(q, [(x, y, -0.15), (x, y, h + 0.04)], 0.12, 0.12, up=(0, -1, 0), tint=shade(OLD, r), ends=(0, 0), step=9)
+    for y in (y0, y1): beam(q, [(x0 - 0.10, y, h), (x1 + 0.10, y, h)], 0.12, 0.13, tint=shade(OLD, r), ends=(1, 1), step=9)
+    R = Patch((x0 - 0.22, y0 - 0.24, h + 0.02), (x1 + 0.16, y0 - 0.24, h + 0.02), (x1 + 0.16, y1 + 0.02, h + 0.44), (x0 - 0.22, y1 + 0.02, h + 0.44)); backing(q, R, d=-0.01); sheets(q, R, (0.62, 0.7), tint=(0.50, 0.52, 0.60), t=0.02); U = Patch(R.q[1], R.q[0], R.q[3], R.q[2]); backing(q, U, d=0.02, tint=(0.4, 0.36, 0.34)); plate(q, S, [[(0.0, h), (W, h), (0.0, h + 0.40)]], 0.03, 'metal_rust', grid=0, tint=(0.42, 0.44, 0.52))
+    pr.sock(q, 'light_window', (x0 - 0.75, (y0 + y1) / 2 - 0.1, 1.35), radius=4.2, intensity=0.62); q.collider('Booth', (0.9, 1.2, 2.4), ((x0 + x1) / 2, (y0 + y1) / 2, 0))
+def pr_window(q, m, w, h, grid): window(q, m, w, h, AMBER, grid, frame=0.065, deep=0.07, sill=False, tint=(0.92, 0.88, 0.84))
 
 def pr_log(q, a, R): turn(q, [(0, -0.42), (R * 0.93, -0.42), (R, -0.40, 1), (R, 0.40, 1), (R * 0.93, 0.42), (0, 0.42)], 'wood_beam', 7, at=a, r=(90 + q.r.uniform(-3, 3), 0, q.r.uniform(-3, 3)), tint=shade((0.9, 0.85, 0.8), q.r, 0.2), uv='v', cap=False)
 
@@ -63,7 +82,7 @@ def north():
     pole('W4', (2.6, 2.3, 3.6), (2.62, 2.28, 5.25), [((1.9, 2.3, 4.05), 4.75)]); pole('E5', (3.35, -1.05, 4.6), (3.30, -1.10, 6.25), [((3.35, -0.30, 4.95), 4.95), ((3.33, -0.40, 5.45), 5.6)]); cable(p, at('W4', (2.62, 2.28, 5.32)), at('E5', (3.30, -1.10, 6.32)), 0.10)
     pole('W6', (0.1, -0.52, 2.2), (0.1, -0.72, 4.05), [((0.1, -0.02, 2.45), 2.45), ((0.1, -0.4, 3.55), 3.6)]); pole('E6', (0.5, -0.52, 2.0), (0.5, -0.66, 4.3), [((0.5, 0.02, 2.3), 2.3), ((0.5, -0.1, 2.75), 2.8)]); cable(p, at('W6', (0.1, -0.72, 4.12)), at('E6', (0.5, -0.66, 4.37)), 0.30)
     def w3(q):
-        pr.sign(q, (-3.75, -0.15, 2.65), (1, 3), size=0.66); pr.crate(q, (3.2, -0.5, -0.03), (0.7, 0.5, 0.42), (0, 0, 7), open_=False); pr.coil(q, (3.2, -0.5, 0.40), 0.26, 3); pr.barrel(q, (-1.35, -0.42, -0.02), 0.95); pr.bucket(q, (0.2, -0.45, -0.03), 0.95)
+        pr.sign(q, (-3.75, -0.15, 2.65), (1, 3), size=0.66); pr.crate(q, (3.2, -0.5, -0.03), (0.7, 0.5, 0.42), (0, 0, 7), open_=False); pr.coil(q, (3.2, -0.5, 0.40), 0.26, 3); pr.chest(q, (-3.45, -1.35, -0.03), (0.62, 0.50, 0.42), (0, 0, 9)); pr.chest(q, (-3.42, -1.32, 0.395), (0.50, 0.42, 0.32), (0, 0, -12)); pr.lantern(q, (-2.86, -1.30, 0.24), 'amber', 'cage', light=(5.2, 0.72), hang=0.0, s=0.8, hook=False); pr.barrel(q, (-1.35, -0.42, -0.02), 0.95); pr.bucket(q, (0.2, -0.45, -0.03), 0.95)
         for i in range(4): pr.hang_coil(q, (0.2 + i * 0.62, -0.14, 2.62), 0.20)
         pr.vane(q, (2.2, -1.2, 12.35), 0, -25); pr.sock(q, 'light_window', (2.2, -1.1, 4.3), radius=6.0, intensity=0.70); pr.sock(q, 'plant_moss', (0, -0.6, 2.9)); pr.birdcage(q, (0.65, -1.95, 5.55), 1.0); beam(q, [(0.65, -1.0, 6.17), (0.65, -2.1, 6.2)], 0.05, 0.06, 'metal_dark', c=0.008)
     sub(p, 'W3', w3, 7)

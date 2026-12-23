@@ -70,6 +70,23 @@ def coping(L, w=0.40, h=0.26, seed=0, chips=1, crack=False, ends=(0, 0), roll=0.
     return S
 
 
+def carved(L, w=0.42, h=0.27, seed=0, corner=None, chips=0, crack=False, ends=(0, 0), voxel=0.017):
+    """Coping for the eye: drip, hollow, a fat roll along both edges with a groove behind it, and a low ridge between them. L metres along x, on z = 0,
+    centred on y = 0. corner = (end, side): that corner was knocked off. ends: 1 = that end is torn."""
+    g = kit.rng(1900 + seed); e = L / 2; S = Broken((-e - 0.06, -w - 0.08, -0.05), (e + 0.06, w + 0.08, h + 0.07), voxel); a = 0.20; t = w - 0.13
+    S.convex([(0, 0, -1), (0, 1, 0), (0, -1, 0), (0, a, 1), (0, -a, 1), (1, 0, 0), (-1, 0, 0)], [0, w - 0.035, w - 0.035, h, h, e, e], ((-e, -w, 0), (e, w, h)), round=0.02)
+    for s in (-1, 1):
+        S.tube([(-L, s * (w + 0.012), 0.082), (L, s * (w + 0.012), 0.082)], 0.036, op='cut', k=0.008); S.tube([(-e, s * (w - 0.052), 0.168), (e, s * (w - 0.052), 0.168)], 0.070, k=0.0)
+        S.tube([(-L, s * (t - 0.012), h - a * t + 0.006), (L, s * (t - 0.012), h - a * t + 0.006)], 0.027, op='cut', k=0.006)
+    S.plane((1, 0, 0), e, k=0.05); S.plane((-1, 0, 0), e, k=0.05)
+    if corner is not None: S.tear((corner[0], corner[1] * 0.85, 0.75), 0.0, 0.035, seed, 0.20, at=(corner[0] * (e - 0.13), corner[1] * (w - 0.10), h - 0.10))
+    for i in range(chips): s = g.choice([-1, 1]); x = g.uniform(-0.3, 0.3) * L; S.tear((g.uniform(-0.25, 0.25), s, 0.6), 0.0, 0.03, seed + 9 + i, 0.14, at=(x, s * (w - 0.055), 0.215)) if False else S.ellipsoid((x, s * (w + 0.035), 0.20), (g.uniform(0.10, 0.17), 0.085, 0.10), r=(g.uniform(-25, 25), 0, g.uniform(-15, 15)), op='cut', k=0.0)
+    if ends[0]: S.tear((-1, g.uniform(-0.3, 0.3), 0.35), e - 0.14, 0.07, seed + 5, 0.30)
+    if ends[1]: S.tear((1, g.uniform(-0.3, 0.3), 0.35), e - 0.14, 0.07, seed + 6, 0.30)
+    if crack: x = g.uniform(-0.2, 0.2) * L; y = np.linspace(-w - 0.02, w + 0.02, 8); S.crack(np.c_[x + g.uniform(-0.04, 0.04, 8) + 0.12 * y, y, h - a * np.abs(y) - 0.002], 0.018)
+    return S
+
+
 def cap(w=0.56, h=0.26, seed=0, chip=True, dome=0.10):
     """Square cap of a post, seen from above: a drip roll, a hollow, a low pyramid with a boss; one corner has gone."""
     g = kit.rng(700 + seed); S = Broken((-w - 0.10, -w - 0.10, -0.05), (w + 0.10, w + 0.10, h + dome + 0.10)); a = dome / w

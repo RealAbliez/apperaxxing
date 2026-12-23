@@ -1,16 +1,21 @@
-"""Hero island -> public/assets/islands/hero.glb   (needs .build/islands/hero_body.npz from hero_body.py)"""
+"""Hero island -> public/assets/islands/hero.glb   (needs .build/islands/hero_shelves.npz and hero_under.npz from hero_body.py, and hero_south.glb)"""
 import sys, time; sys.path[:0] = ['/home/user/apperaxxing/kingdom/blender/islands', '/home/user/apperaxxing/kingdom/blender/lib']
 import bpy, math, numpy as np
-import grass, kit, mesh, turf
+import grass, kit, mesh, strata, turf
 from hero_shape import *
 from kit import noise
 from mesh import smooth
-t0 = time.time(); kit.reset(); B = np.load(kit.ROOT + '/.build/islands/hero_body.npz'); V, T, G = B['V'], B['T'], B['G']
+t0 = time.time(); kit.reset(); ROCK = [np.load(kit.ROOT + f'/.build/islands/hero_{k}.npz') for k in ('shelves', 'under')]; ROCK = [[B['V'], B['T'], B['G']] for B in ROCK]
+def outer(k):
+    """Drops what nobody can see: the plate under the lawn and everything that is buried in the other mass."""
+    V, T, G = ROCK[k]; N = mesh.vertex_normals(V, T)[1]; c = V[T].mean(1); hid = (N[:, 2] > 0.6) & (lawn_coast.inside(c[:, 0], c[:, 1]) < -5) & (c[:, 2] > top_height(c[:, 0], c[:, 1]) - 2.2); T = T[~hid]; seen = mesh.visible_from_outside(V, T, [(ROCK[1 - k][0], ROCK[1 - k][1])], rays=60); used, T2 = np.unique(T[seen], return_inverse=True); print('[outer]', len(ROCK[k][1]), '->', seen.sum()); return V[used], T2.reshape(-1, 3), G[used]
+ROCK = [outer(0), outer(1)]
 
 def rock_tint(P, N):
-    z = P[:, 2]; d = np.clip(-z / 178, 0, 1)[:, None]; t = np.ones((len(P), 3)); bed = noise(np.c_[P[:, 0] * 0.012, P[:, 1] * 0.012, (z + 0.13 * P[:, 0]) * 0.16], 5)[:, None]
-    t *= 1 - 0.09 * smooth(0, 0.7, bed) * [0.2, 0.7, 1.5] - 0.09 * smooth(0, 0.7, -bed) * [1.2, 0.8, 0.2]; t *= 1 - d * [0.20, 0.22, 0.10]; soil = smooth(-3.2, -1.2, z)[:, None]; return t * (1 - soil) + soil * np.array([0.60, 0.50, 0.42])
-def moss(P, N): z = P[:, 2]; return smooth(0.45, 0.85, N[:, 2]) * smooth(-60, -8, z) * 0.75 * (0.6 + 0.5 * noise(P * 0.11, 9)) + 0.35 * smooth(-7, -2, z) * (N[:, 2] > -0.3) * smooth(0, 0.6, noise(P * 0.13, 4))
+    """Slow changes only: warmer and cooler beds, cooler towards the tips, earth under the lawn. The value plan comes from strata.tones."""
+    z = P[:, 2]; d = np.clip(-z / 178, 0, 1)[:, None]; bed = noise(np.c_[P[:, 0] * 0.012, P[:, 1] * 0.012, (z + 0.13 * P[:, 0]) * 0.16], 5)[:, None]; t = 1 - 0.08 * smooth(0, 0.7, bed) * [0.2, 0.7, 1.5] - 0.08 * smooth(0, 0.7, -bed) * [1.2, 0.8, 0.2]
+    t = t * (1 - d * [0.16, 0.18, 0.06]); soil = smooth(-1.9, -0.9, z)[:, None]; return t * (1 - soil) + soil * np.array([0.60, 0.50, 0.42])
+def moss(P, N): z = P[:, 2]; return smooth(0.35, 0.75, N[:, 2]) * smooth(-34, -4, z) * 0.75 * (0.5 + 0.6 * noise(P * 0.11, 9)) + 0.30 * smooth(-4.5, -1.5, z) * (N[:, 2] > -0.3) * smooth(0.1, 0.6, noise(P * 0.13, 4))
 def grounded(sk):
     """Plants stand on something: the finished south side, the body or the lawn. A socket over the void moves towards the island, or goes."""
     name, M, extra = sk
@@ -24,11 +29,11 @@ def grounded(sk):
 def solid_ground():
     from embreex.mesh_construction import TriangleMesh
     from embreex.rtcore_scene import EmbreeScene
-    import trimesh; sc = EmbreeScene(); parts = [V[T]]; m = trimesh.load(kit.ROOT + '/.build/islands/hero_south.glb')
+    import trimesh; sc = EmbreeScene(); parts = [V[T] for V, T, _ in ROCK]; m = trimesh.load(kit.ROOT + '/.build/islands/hero_south.glb')
     for n in m.graph.nodes_geometry: A, k = m.graph[n]; W = m.geometry[k].vertices @ A[:3, :3].T + A[:3, 3]; parts.append(np.c_[W[:, 0], -W[:, 2], W[:, 1]][m.geometry[k].faces])
     TriangleMesh(sc, np.concatenate(parts).astype(np.float32)); return sc
 SOLID = solid_ground()
-p = kit.Part('ISL_Hero_Rock', seed=2); mesh.add(p, V, T, 'rock_cliff', G, rock_tint, moss); p.build()
+p = kit.Part('ISL_Hero_Rock', seed=2); [mesh.add(p, V, T, 'rock_cliff', G, rock_tint, moss, facet=strata.tones(V, T, seed=7 + k, **(dict(lift=0.10) if k == 0 else dict(contrast=1.35, lift=0.04, far=True)))) for k, (V, T, G) in enumerate(ROCK)]; p.build()
 q = kit.Part('ISL_Hero_Turf', seed=3); w = kit.Part('ISL_Hero_Grass', seed=4)
 def tufts(P): x, z = P[:, 0], -P[:, 1]; return np.where((z > 5) & (x < 62), 2.5, np.where(z > -30, 1.2, 0.5))   # per metre: dense where people and cameras come close
 turf.lawn(q, lawn_coast, top_height, seed=5, step=lip_step, lip=lip_amount, grass=(w, tufts, dict(near=lambda P: (P[:, 1] < -45) & (P[:, 0] > -60) & (P[:, 0] < 40))))

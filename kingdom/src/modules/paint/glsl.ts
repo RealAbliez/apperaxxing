@@ -24,6 +24,8 @@ vec3 kTilt = vec3(0.0);
 vec4 kWide = vec4(0.5);
 /** Pigment as it answers to the sun only. Bright stone sits on the shoulder of the tone curve, where paint loses its contrast: here it gets it back. */
 vec3 kSunPaint = vec3(1.0);
+/** 0..1: far castle walls are painted in fixed zones (light, half-tone, shade, deep shade) with a brushed border. Set by the surface shader for ivory stone. */
+float kZone = 0.0;
 
 /**
  * World-anchored brush marks. uvMetres = surface coordinates in metres. R threshold, G value variation, BA dab tilt.
@@ -150,6 +152,16 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
 
   float body = 1.0 - s.metal * 0.45;
   vec3 c = (kPigment(mix(s.albedo, rich, band * 0.55) * mix(vec3(1.0), kSunPaint, (1.0 - low) * mix(0.45, 1.0, smoothstep(0.50, 0.95, lit))), key + local) + cool * amb) * body;
+
+  // ---- castles from afar: a painter picks four tones for a round tower and lays them side by side
+  if (kZone > 0.0) {
+    float sunny = smoothstep(-0.02, 0.06, x) * hit, full = smoothstep(0.23, 0.34, x), away = smoothstep(-0.36, -0.56, x + j * 0.06);
+    vec3 sunSide = mix(vec3(0.60, 0.50, 0.385), vec3(0.94, 0.81, 0.61), full);
+    vec3 offSide = mix(vec3(0.34, 0.30, 0.41), vec3(0.235, 0.205, 0.30), away) * mix(shadeTint * 0.75 + 0.12, vec3(1.0), pow(occ, 0.55));
+    vec3 z = pow(s.albedo / vec3(0.716, 0.597, 0.392), vec3(0.8)) * mix(offSide, sunSide * mix(0.75, 1.0, s.ao), sunny);
+    z *= mix(vec3(1.0), vec3(1.07, 0.95, 0.90), 4.0 * sunny * (1.0 - sunny) * 0.6);
+    c = mix(c, z + s.albedo * local, 0.8 * kZone);
+  }
 
   // ---- soft stepped highlight for metal, wet and polished surfaces
   if (s.gloss > 0.02) {

@@ -33,6 +33,20 @@ float kCascade(highp sampler2DShadow map, int i, vec3 wp, vec3 n, float softness
   return s * 0.125;
 }
 
+// What the light functions tell each other within one fragment. Order of calls: kKeyShadow, kVolume, kAmbient.
+float kSunSeen = 1.0;    // how much sun arrives here
+float kCloudVeil = 0.0;  // how much of it a passing cloud takes away
+vec3 kAmbTone = vec3(1.0);
+
+/** One soft cloud shadow over the east side of the hero castle: gate, hall front and crown stay the bright place of the picture. */
+float kCloudOver(vec3 wp) {
+  if (uWorldMix > 0.5 || wp.y < 250.0) return 0.0;
+  vec2 d = wp.xz - vec2(58.0, 52.0); float up = wp.y - 300.0;
+  d.x += up * 0.35; d.y -= up * 0.12;                                              // it falls in along the sun
+  float e = length(d / vec2(39.0, 34.0)) + (kNoise2(wp.xz * 0.075 + wp.y * 0.04) - 0.5) * 0.34;
+  return (1.0 - smoothstep(0.62, 1.06, e)) * (1.0 - smoothstep(20.0, 34.0, up + (kNoise2(wp.xz * 0.16 + 9.0) - 0.5) * 9.0));
+}
+
 /** Key-light shadow, 0 = in shadow. n = geometric normal, softness in metres. */
 float kKeyShadow(vec3 wp, vec3 n, float viewDist, float softness) {
   float s = 1.0, deep = 1.0;
@@ -49,7 +63,8 @@ float kKeyShadow(vec3 wp, vec3 n, float viewDist, float softness) {
     s = kCascade(uShadowMap[2], 2, wp, n, softness);
     s = mix(s, 1.0, smoothstep(uShadowInfo[2].x * 0.8, uShadowInfo[2].x, viewDist));
   }
-  return s * deep;
+  kCloudVeil = kCloudOver(wp); kSunSeen = s * deep * (1.0 - 0.80 * kCloudVeil);
+  return kSunSeen;
 }
 
 /** Three-way ambient: sky from above, coloured sides, bounce from below. */
@@ -63,7 +78,7 @@ vec3 kAmbient(vec3 n, float low) {
     float slope = 0.5 + 0.5 * dot(n, vec3(-0.80, 0.0, 0.60));
     b *= mix(mix(0.42, 1.0, smoothstep(0.25, 0.85, up)) * mix(0.55, 1.75, slope), 1.0, uWorldMix);
   }
-  return mix(a, b, low);
+  return mix(a * kAmbTone, b, low);
 }
 
 /** One of the two light volumes. q = 0..1 inside its box. */
@@ -73,10 +88,17 @@ float kInBox(vec3 q) { vec3 e = smoothstep(vec3(0.0), vec3(0.03), q) * smoothste
 vec4 kVolume(vec3 wp, vec3 n, out vec3 dir) {
   dir = vec3(0.0); vec4 r = vec4(0.0, 0.0, 0.0, 1.0);
   if (wp.y > 90.0) {
+    float eye = distance(wp, cameraPosition), far = smoothstep(55.0, 130.0, eye) * (1.0 - uWorldMix), facing = kSat(dot(n, uSunDir));
+    // shade is warm violet near the ground and blue violet up at the battlements; from far away it is deeper, so towers turn
+    kAmbTone = mix(vec3(1.06, 0.99, 0.94), vec3(0.90, 0.95, 1.08), smoothstep(301.0, 322.0, wp.y)) * mix(vec3(1.0), vec3(0.64, 0.64, 0.79), far * smoothstep(290.0, 300.0, wp.y)) * mix(vec3(1.0), vec3(0.84, 0.86, 1.04), kCloudVeil);
+    vec3 gold = uSunColor * vec3(1.16, 0.93, 0.56) * (pow(facing, 0.75) * kSunSeen * far * 0.16);     // golden hour: seen from afar the sunlit planes gather more gold than a wall next to you
+    if (wp.y < 299.0) gold += vec3(0.46, 0.29, 0.17) * smoothstep(-0.10, 0.90, dot(n, vec3(-0.80, -0.36, 0.48))) * smoothstep(299.0, 286.0, wp.y) * (1.0 - uWorldMix);   // the lit cloud sea shines up at the western planes of the rock
+    gold += uSunColor * vec3(1.20, 0.88, 0.52) * max(smoothstep(0.30, 0.75, n.y), smoothstep(0.40, 0.95, -n.x) * 0.7) * (1.0 - 0.6 * abs(dot(n, normalize(cameraPosition - wp)))) * mix(0.70, 1.0, kSunSeen) * smoothstep(309.0, 312.5, wp.y) * (1.0 - far) * 0.95;   // battlements and wall tops catch a warm edge
+    if (max(gold.r, gold.g) > 0.0) { r.rgb = gold; dir = uSunDir; }
     if (uCourtMin.w <= 0.0) return r;
     vec3 q = (wp + n * 0.45 - uCourtMin.xyz) / uCourtSize; if (any(lessThan(q, vec3(0.0))) || any(greaterThan(q, vec3(1.0)))) return r;
-    vec3 v = texture(uCourtVol, q).rgb; r.rgb = v * v * uCourtMin.w;
-    vec2 d = uLaneLine.xy + uLaneLine.zw * dot(wp.xz - uLaneLine.xy, uLaneLine.zw) - wp.xz; dir = normalize(vec3(d.x, 300.5 - wp.y, d.y) + 1e-3) * 0.5;   // bounce comes from the lane
+    vec3 v = texture(uCourtVol, q).rgb; r.rgb += v * v * uCourtMin.w;
+    vec2 d = uLaneLine.xy + uLaneLine.zw * dot(wp.xz - uLaneLine.xy, uLaneLine.zw) - wp.xz; vec3 lane3 = normalize(vec3(d.x, 300.5 - wp.y, d.y) + 1e-3) * 0.5; float cl = kLuma(v * v) * uCourtMin.w, gl = kLuma(gold); dir = mix(lane3, dir, gl / (gl + cl + 1e-4));   // bounce comes from the lane
     float lane = (1.0 - smoothstep(uLaneHalf, uLaneHalf + 1.5, length(d))) * smoothstep(0.35, 0.80, n.y) * step(-46.0, wp.x);
     if (lane > 0.0) r.rgb += uSunColor * vec3(1.18, 1.0, 0.72) * lane * kKeyShadow(wp + n * 0.06, n, distance(wp, cameraPosition), 0.14);   // low sun only grazes the ground; a painter lets the lane glow
     return r;
@@ -146,21 +168,27 @@ float kLowHaze(vec3 a, vec3 b) {
 
 /** The air over the Lees as you look down into it: teal, lighter where the evening falls in at the rim, deep in the middle, with sheets of mist drifting at two heights. */
 vec3 kDeepAir(vec3 color, vec3 wp, vec3 v, float fl) {
-  float r = distance(wp.xz, uGap.xy) / uGap.z;
-  vec3 hz = mix(vec3(0.024, 0.090, 0.106), vec3(0.088, 0.222, 0.258), smoothstep(0.15, 1.35, r));
-  float up = kSat(wp.y / 120.0), m = 0.0;
+  float r = distance(wp.xz, uGap.xy) / uGap.z, up = kSat(wp.y / 120.0), m = 0.0;
+  float clear = 1.0 - smoothstep(0.62, 1.0, r);                                                            // the air over the city itself is thin
+  vec3 hz = mix(vec3(0.026, 0.092, 0.106), vec3(0.082, 0.205, 0.236), smoothstep(0.15, 1.20, r));
+  float torn = 0.0, drift = 0.0;
   if (v.y < -0.05) {
     vec2 a = (cameraPosition + v * max((cameraPosition.y - 34.0) / -v.y, 0.0)).xz, b = (cameraPosition + v * max((cameraPosition.y - 92.0) / -v.y, 0.0)).xz;
     float s1 = kNoise2(a * 0.017 + uTime * 0.004) * 0.65 + kNoise2(a * 0.052 - uTime * 0.007) * 0.35, s2 = kNoise2(b * 0.012 - uTime * 0.005) * 0.7 + kNoise2(b * 0.040) * 0.3;
     m = smoothstep(0.48, 0.80, s1) * 0.20 * (1.0 - smoothstep(20.0, 40.0, wp.y)) + smoothstep(0.50, 0.82, s2) * 0.22 * (1.0 - smoothstep(75.0, 100.0, wp.y));
+    torn = kNoise2(wp.xz * 0.021 + 5.0) - 0.5;
+    // outside the city the mist turns slowly around the opening: broad arcs, pulled along the turn like one stroke of a wide brush
+    vec2 q = a - uGap.xy; float ql = length(q) / uGap.z, w = 1.9 * ql - uTime * 0.003; q = mat2(cos(w), sin(w), -sin(w), cos(w)) * q;
+    drift = kNoise2(q * 0.0125 + 3.0) * 0.62 + kNoise2(q * 0.030 + 8.0) * 0.38;
   }
-  float clear = 1.0 - smoothstep(0.62, 1.0, r);                                                            // the air over the city itself is thin
-  float torn = v.y < -0.05 ? kNoise2(wp.xz * 0.021 + 5.0) - 0.5 : 0.0, outer = smoothstep(0.74, 1.22, r + torn * 0.42) * (1.0 - up);
-  hz *= 1.0 + torn * 0.55 * outer;
-  m *= mix(1.75, 0.45, clear);
-  color *= mix(mix(7.4, 1.6, smoothstep(0.62, 0.98, r)), 1.0, up);
-  { float l = kLuma(color); color *= mix(1.0, min(1.0, (0.55 + 0.95 * (1.0 - exp(-max(l - 0.55, 0.0) / 1.3))) / max(l, 1e-3)), step(0.55, l) * (1.0 - up)); }                                      // plazas and sunbeams glow, they do not burn out                                        // eyes used to the sunset still see the lamps and roofs down there
-  color = mix(color, hz, max(kSat(fl * mix(0.74, 0.38, clear)), 0.92 * outer));   // the empty ground outside the city sinks into mist
+  float outer = smoothstep(0.70, 1.04, r + torn * 0.30) * (1.0 - up);
+  float corner = smoothstep(1.05, 1.95, r + (drift - 0.5) * 0.5);
+  hz = mix(hz, vec3(0.040, 0.036, 0.105), corner * 0.80);                                                 // violet in the far low corners
+  hz *= mix(1.0, 0.76 + 0.52 * smoothstep(0.28, 0.74, drift), outer);
+  m *= mix(1.1, 0.45, clear) * (1.0 - 0.7 * corner);
+  color *= mix(mix(11.0, 1.8, smoothstep(0.62, 0.98, r)), 1.0, up);
+  { float l = kLuma(color); color *= mix(1.0, min(1.0, (0.55 + 0.95 * (1.0 - exp(-max(l - 0.55, 0.0) / 1.3))) / max(l, 1e-3)), step(0.55, l) * (1.0 - up)); }   // plazas and sunbeams glow, they do not burn out: eyes used to the sunset still see the lamps and roofs down there
+  color = mix(color, hz, max(kSat(fl * mix(0.74, 0.30, clear)), mix(1.0, 0.80, smoothstep(2.0, 7.0, wp.y)) * outer));   // the empty ground outside the city sinks into mist, only tall things stand out of it
   return mix(color, hz * 1.55 + vec3(0.012, 0.012, 0.010), m);
 }
 
@@ -183,7 +211,7 @@ vec3 kFog(vec3 color, vec3 wp) {
   vec3 fromAbove = mix(color, lo, fl);
   if (low > 0.0 && below < 1.0) fromAbove = mix(fromAbove, kDeepAir(color, wp, v, fl), low);
   fromAbove = mix(fromAbove, air, fu);
-  vec3 fromBelow = mix(mix(color, uFogGold, fu * 0.8), lo, fl);
+  vec3 fromBelow = mix(mix(color, uFogGold, fu * 0.58), lo, fl);
   vec3 c = mix(fromAbove, fromBelow, below);
   // ---- inside the cloud layer
   if (uCloudFog > 1e-4) c = mix(c, mix(air * vec3(0.92, 0.88, 0.95), lo * 2.2 + uFogGold * 0.05 * kSat(v.y + 0.3), below), 1.0 - exp(-uCloudFog * dist));

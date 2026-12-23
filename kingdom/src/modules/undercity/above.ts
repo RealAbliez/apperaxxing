@@ -43,28 +43,43 @@ const FRAG = /* glsl */ `
 in vec3 vWP; centroid in vec3 vN; in vec2 vUvM; centroid in vec4 vPaint; centroid in vec3 vTint; flat in int vLayer; flat in vec2 vHouse;
 layout(location = 0) out vec4 outColor;
 uniform vec4 uLayerFlat[32];
-const vec3 ROOF = vec3(0.093, 0.122, 0.138), WALL = vec3(0.034, 0.047, 0.060);    // #566268, #343D45
+const vec3 ROOF_PALE = vec3(0.270, 0.323, 0.300), ROOF_DARK = vec3(0.034, 0.047, 0.060), EDGE = vec3(0.352, 0.202, 0.098);     // #8E9A95, #343D45, #A07C58
+const vec3 WALL = vec3(0.034, 0.047, 0.060);    // #566268, #343D45
 void main() {
   vec4 paint = clamp(vPaint, 0.0, 1.0); vec3 tint = clamp(vTint, 0.0, 4.0), N = normalize(vN); if (!gl_FrontFacing) N = -N; float dist = distance(cameraPosition, vWP);
   bool ground = vLayer == 11 || vLayer == 12, isHouse = vHouse.x > 0.5, stone = vLayer == 10 || vLayer == 23;
   vec4 brush = kBrush(N.y > 0.55 && !isHouse ? vWP.xz : vUvM * vec2(0.6, 1.6), dist);
   vec4 f = uLayerFlat[vLayer]; vec3 alb = f.w > 0.5 ? f.rgb : textureLod(uPaintAlbedo, vec3(vUvM * uLayerInfo[vLayer].x, float(vLayer)), 8.0).rgb; alb *= tint;
   float la = max(kLuma(alb), 0.004), top = smoothstep(0.25, 0.55, N.y);
-  if (isHouse) {   // slate, rust and timber keep their hue, but every roof is lighter than every wall
-    float own = vHouse.y; vec3 hue = max(mix(vec3(1.0), alb / la, 0.95), 0.25);
-    alb = mix(WALL, ROOF * (0.62 + 0.85 * own * own), top) * hue;
+  float warm = 0.0, glint = 0.0;
+  if (isHouse) {   // slate, rust and timber keep a breath of their hue; every gable has one pale and one dark side
+    float own = vHouse.y; vec3 hue = max(mix(vec3(1.0), alb / la, own > 0.80 ? 1.0 : 0.62), 0.25);
+    warm = smoothstep(0.10, 0.34, kLuma(townLamp(vWP.xz, 4.2)));                 // a light pool within about eight metres
+    float side = smoothstep(-0.04, 0.04, dot(N.xz, vec2(-0.64, 0.77)) + (brush.r - 0.5) * 0.03), lid = smoothstep(0.93, 0.99, N.y);
+    vec3 roof = mix(ROOF_DARK, ROOF_PALE, max(side, lid * 0.55)) * mix(0.75, 1.0, warm) * (0.62 + 0.38 * fract(own * 7.7));
+    roof *= mix(vec3(1.12, 0.98, 0.84), vec3(0.94, 1.0, 1.10), fract(own * 3.1));
+    vec2 cell = floor(vUvM / vec2(2.3, 1.15) + vec2(own * 17.0, 0.0)); float h = fract(sin(dot(cell, vec2(12.99, 78.23)) + own * 41.0) * 4375.5);   // mended places
+    roof *= h > 0.88 ? 1.32 : h < 0.13 ? 0.72 : 1.0;
+    bool chimney = (vLayer == 26 || vLayer == 16) && N.y > 0.6;
+    alb = mix(WALL, roof, top) * hue; if (chimney) alb = ROOF_PALE * 1.05;
+    if (top > 0.5 && kLuma(tint) < 0.05) alb = roof * 0.45;                       // the short shadow of a chimney
+    if (stone && top > 0.5) alb = ROOF_PALE * 0.72;                               // ridge stones and lids
+    glint = top * smoothstep(0.80, 0.90, paint.g + (brush.g - 0.5) * 0.10);
+    alb = mix(alb, mix(ROOF_PALE * 0.9, EDGE, warm), glint * (vLayer == 16 ? 0.0 : 1.0));
   } else if (vLayer == 11) alb = mix(alb, vec3(0.115, 0.135, 0.140), 0.7);      // streets and squares
   else if (vLayer == 12) alb = vec3(0.036, 0.050, 0.054) + alb * 0.3;          // mud between the houses
   else if (stone) alb *= 1.05;
-  else if (vLayer == 19) alb = alb * 1.3 + 0.01;                                // awnings are the colour spots of the squares
+  else if (vLayer == 19) alb = mix(alb, vec3(la), 0.25) * mix(0.62, 1.3, smoothstep(0.10, 0.34, kLuma(townLamp(vWP.xz, 4.2)))) + 0.01;                                // awnings are the colour spots of the squares
+  else if (vLayer == 9) alb = mix(vec3(0.030, 0.062, 0.050), vec3(0.075, 0.120, 0.062), smoothstep(-0.2, 0.7, N.y - 0.45 * N.x));   // yard trees: dark clumps with a pale cap
   alb *= 0.80 + 0.42 * brush.g;
 
   // cool light from the opening above, in three steps, so that both slopes of a roof differ
   float q = dot(N, normalize(vec3(-0.50, 0.62, 0.60))) + (brush.r - 0.5) * 0.14;
-  float tone = 0.34 + 0.36 * smoothstep(0.20, 0.34, q) + 0.46 * smoothstep(0.72, 0.86, q);
+  float shade = smoothstep(-0.8, 0.5, textureLod(uTownSun, townUv(vWP.xz), 0.0).b * 20.0 - vWP.y + (brush.r - 0.5));    // the houses to the south-west stand in the light
+  float tone = isHouse && top > 0.5 ? 0.86 : 0.34 + 0.36 * smoothstep(0.20, 0.34, q) + 0.46 * smoothstep(0.72, 0.86, q);
   float built = textureLod(uTownSun, townUv(vWP.xz), 0.0).g;
   float ao = mix(0.45, 1.0, paint.r) * (ground ? 1.0 - 0.72 * built : 1.0) * (N.y < 0.3 && isHouse ? 0.75 + 0.05 * min(vWP.y, 9.0) : 1.0);
-  vec3 c = alb * vec3(0.62, 0.92, 1.0) * tone * ao * 0.62;
+  tone *= 1.0 - 0.46 * shade; vec3 c = alb * vec3(0.62, 0.92, 1.0) * tone * ao * 0.62;
 
   // lamps: they lie on streets, climb the walls and catch the eaves
   vec2 torn = (brush.ba - 0.5) * 1.6; vec3 lamp;
@@ -81,15 +96,31 @@ void main() {
   c += (alb * 0.8 + 0.02) * vec3(1.0, 0.62, 0.27) * sun * 1.35;      // warm and quiet: the main street stays the brightest thing in town
 
   if (vLayer == 28) c = mix(c, tint * tint * vec3(1.5, 1.2, 0.9), smoothstep(0.10, 0.45, max(tint.r, max(tint.g, tint.b))));
-  outColor = vec4(townAir(clamp(c, 0.0, 24.0), vWP), 1.0);
+  c = townAir(clamp(c, 0.0, 24.0), vWP);
+  float away = distance(vWP.xz, vec2(0.0, 150.0));
+#ifdef RUIN
+  {   // the old city stands in the mist: strongest at its broken crown, gone at its foot; the sides that look at the opening hold a little light
+    vec3 mist = kFog(vec3(0.0), vWP), dark = vec3(0.013, 0.019, 0.030); float rise = 1.0 - paint.a, nearby = 1.0 - smoothstep(118.0, 150.0, away);
+    float k = mix(0.30, 0.55, nearby) * mix(0.10, 1.0, smoothstep(0.05, 0.62, rise)) * (0.78 + 0.44 * paint.b) * (0.86 + 0.28 * brush.g), lit = smoothstep(0.35, 0.72, q) * mix(0.4, 1.0, paint.r) * (0.7 + 0.6 * paint.b);
+    c = mix(mist, dark * (1.0 + 1.2 * paint.g), k) + mist * lit * mix(0.30, 0.85, nearby) * smoothstep(0.0, 0.5, rise) + c * nearby * 0.35;
+  }
+#else
+  if (ground || vLayer == 6) {   // the empty slopes: wide strokes, and violet where no light of the town arrives
+    float far = smoothstep(116.0, 170.0, away); vec4 wide = kBrush(vWP.xz * 0.22, dist); float n = kNoise2(vWP.xz * 0.016 + 3.7);
+    c *= mix(1.0, 0.80 + 0.26 * n + 0.22 * (wide.g - 0.5), far); c = mix(c, vec3(0.027, 0.019, 0.078) + c * 0.35, far * smoothstep(0.30, 0.80, n * 0.55 + (away - 116.0) / 190.0) * 0.55);
+  }
+#endif
+  outColor = vec4(c, 1.0);
 }`;
 
 export class FromAbove {
   readonly uniforms = { uTownLight: { value: new Texture() }, uTownSun: { value: new Texture() }, uTownBox: { value: new Vector4(0, 0, 1, 1) } };
   private material: ShaderMaterial | null = null;
   private cloth: ShaderMaterial | null = null;
+  private ruin: ShaderMaterial | null = null;
   private readonly meshes: Mesh[] = [];
   private readonly low: Material[] = [];
+  private readonly ruins = new Set<Mesh>();
   high = false;
 
   async load(ctx: Ctx, centre: readonly [number, number]): Promise<void> {
@@ -105,17 +136,19 @@ export class FromAbove {
   ready(ctx: Ctx): void {
     this.material = ctx.materials.createShader({ name: 'town-from-above', vertex: VERT, fragment: `${TOWN_GLSL}\n${FRAG}`, uniforms: this.uniforms });
     this.cloth = ctx.materials.createShader({ name: 'town-cloth-from-above', vertex: VERT, fragment: `${TOWN_GLSL}\n${FRAG}`, uniforms: this.uniforms, doubleSided: true });
+    this.ruin = ctx.materials.createShader({ name: 'town-ruin-from-above', vertex: VERT, fragment: `#define RUIN 1\n${TOWN_GLSL}\n${FRAG}`, uniforms: this.uniforms });
     const box = new Box3(), size = new Vector3(), surface = ctx.materials.surface;
     ctx.scene.updateMatrixWorld();
     ctx.scene.traverse((o: Object3D) => {
       const m = o as Mesh; if (!m.isMesh || (m.material !== surface && m.material !== ctx.materials.cloth)) return;
-      if (!m.name.startsWith('UND_City') && !m.name.startsWith('UND_Lamp')) { box.setFromObject(m); box.getSize(size); if (box.isEmpty() || box.max.y > 75 || box.min.y > 40) return; }
+      const ruin = m.name.startsWith('UND_Ruin') || !!m.parent?.name.startsWith('UND_Ruin'); if (ruin) this.ruins.add(m);
+      if (!ruin && !m.name.startsWith('UND_City') && !m.name.startsWith('UND_Lamp')) { box.setFromObject(m); box.getSize(size); if (box.isEmpty() || box.max.y > 75 || box.min.y > 40) return; }
       this.meshes.push(m); this.low.push(m.material as Material);
     });
   }
 
   update(ctx: Ctx): void {
     const want = ctx.camera.position.y > HIGH; if (want === this.high || !this.material) return;
-    this.high = want; for (let i = 0; i < this.meshes.length; i++) this.meshes[i].material = !want ? this.low[i] : this.low[i] === ctx.materials.cloth ? this.cloth! : this.material;
+    this.high = want; for (let i = 0; i < this.meshes.length; i++) this.meshes[i].material = !want ? this.low[i] : this.low[i] === ctx.materials.cloth ? this.cloth! : this.ruins.has(this.meshes[i]) ? this.ruin! : this.material;
   }
 }

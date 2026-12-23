@@ -7,7 +7,7 @@ interface Chain { links: number[][]; foot: number[]; head: number[]; pull: numbe
 /** kind, x, y, z, size, yaw, tilt x, tilt z, phase */
 type Drifter = number[];
 const PLACE = raw as unknown as { chains: Chain[]; rocks: Drifter[] };
-export const HANGING = ['islands/roots.glb', 'islands/rootlets.glb', 'islands/chain.glb', 'islands/rocks.glb'];
+export const HANGING = ['islands/roots.glb', 'islands/rootlets.glb', 'islands/vines.glb', 'islands/chain.glb', 'islands/rocks.glb'];
 const UP = new Vector3(0, 1, 0), ONE = new Vector3(1, 1, 1);
 
 /** The meshes below a named node. glTF splits a mesh with several materials into children. */
@@ -28,8 +28,7 @@ export class Hanging {
   async init(ctx: Ctx): Promise<void> {
     this.group.name = 'islands-hanging';
     await ctx.place('islands/roots.glb', 'hero');
-    const thin = await ctx.place('islands/rootlets.glb', 'hero', { shadow: false });
-    thin.root.traverse((o) => { if ((o as Mesh).isMesh) (o as Mesh).material = ctx.materials.cloth; });   // sways, weight in Paint.A
+    for (const file of ['islands/rootlets.glb', 'islands/vines.glb']) (await ctx.place(file, 'hero', { shadow: false })).root.traverse((o) => { if ((o as Mesh).isMesh) (o as Mesh).material = ctx.materials.cloth; });   // sways, weight in Paint.A
     await this.chains(ctx);
     await this.rocks(ctx);
     ctx.scene.add(this.group);

@@ -70,23 +70,27 @@ function puddle(ctx: Ctx, uLamp: { value: Vector4[] }, uLampColor: { value: Colo
         vec2 D = vWP.xz - cameraPosition.xz, q = vec2(length(D), atan(D.x, -D.y) * 6.0);      // seen from the viewer: metres away, and sideways
         float wash = kNoise2(vec2(q.x * 4.0, q.y * 0.9) + 3.0);
         vec3 c = vec3(0.0100, 0.0205, 0.0265) * (0.80 + 0.55 * wash) + kAmbient(R, 1.0) * vec3(0.15, 0.23, 0.25) * smoothstep(0.15, 0.80, R.y) * (0.30 + 0.70 * vol.a) * fr;
-        // lamps: one soft upright stroke each
+        // lamps: one upright stroke each, laid down in flat horizontal dabs. It is widest under the lamp and tapers towards the viewer;
+        // every dab has its own width and a thin dark gap to the next one (rows keep the same height on screen at every distance)
+        float row = 72.0 * (cameraPosition.y - vWP.y) / max(q.x, 0.4) + 1.6 * (kNoise2(vec2(q.y * 2.6, q.x * 1.7)) - 0.5) + uTime * mix(0.05, 0.9, flow), id = floor(row), cell = fract(row);
+        vec2 dab = fract(sin(vec2(id * 12.9898, id * 78.233) + 3.1) * 437.585);
         vec2 Rh = normalize(R.xz + 1e-5); float sum = 0.0, core = 0.0; vec3 tone = vec3(0.0);
         for (int i = 0; i < ${MAX_LAMPS}; i++) {
           vec3 L = uLamp[i].xyz - vWP; float d = length(L); if (uLamp[i].w <= 0.0 || d > 26.0) continue; L /= d;
           float side = (Rh.x * L.z - Rh.y * L.x) / max(length(L.xz), 1e-3), front = dot(Rh, L.xz); if (front <= 0.0) continue;
-          float w = (0.10 + 0.13 * uLamp[i].w) / d + 0.012, e = (R.y - L.y) / (R.y > L.y ? 0.34 : 0.22);
-          float a = exp(-side * side / (w * w)) * exp(-e * e) * smoothstep(26.0, 5.0, d);
-          sum += a; tone += uLampColor[i] * a; core = max(core, exp(-side * side / (w * w * 0.30)) * exp(-e * e * 1.8) * smoothstep(9.0, 3.5, d));
+          float below = R.y - L.y, taper = 1.0 - 0.72 * smoothstep(-0.05, 0.42, below);
+          float w = ((0.085 + 0.10 * uLamp[i].w) / d + 0.008) * taper * mix(0.62, 1.25, dab.x), e = below / (below > 0.0 ? 0.30 : 0.16); side += (dab.y - 0.5) * w * 0.8;
+          float far = smoothstep(26.0, 5.0, d), a = exp(-pow(abs(side / w), 1.6)) * exp(-e * e) * far;
+          sum += a; tone += uLampColor[i] * a; core = max(core, exp(-side * side / (w * w * 0.16)) * exp(-e * e * 3.0) * smoothstep(9.0, 3.5, d));
         }
-        // the stroke is whole in the middle and falls apart into dabs outwards: at its flanks, and where the water ends
-        float loose = max(smoothstep(0.25, 0.70, edge), 1.0 - smoothstep(0.10, 0.75, sum));
-        vec2 dq = vec2(q.x * mix(5.5, 9.0, flow) + uTime * mix(0.05, 1.2, flow), q.y * 1.25);
-        float dabs = smoothstep(0.36, 0.60, kNoise2(dq) * 0.86 + brush.r * 0.16);
-        float lit = (1.0 - exp(-1.5 * sum)) * mix(1.0, dabs, loose) * mix(1.0, 0.45, flow);
+        // gaps between the dabs: a hair line under the lamp, wide where the stroke thins out and where the water ends
+        float loose = max(smoothstep(0.25, 0.70, edge), 1.0 - smoothstep(0.08, 0.70, sum)), g = mix(0.10, 0.34, loose) + 0.10 * (brush.r - 0.5), px = clamp(fwidth(row), 0.02, 0.45);
+        float dabs = smoothstep(g - px, g + px, cell) * (1.0 - smoothstep(1.0 - px, 1.0, cell)) * mix(1.0, step(0.28, dab.y), loose);
+        dabs = mix(dabs, 1.0 - g, smoothstep(0.30, 0.45, fwidth(row)));
+        float lit = kSat(sum * 1.15) * kSat(sum * 1.15) * (3.0 - 2.0 * kSat(sum * 1.15)) * mix(0.10, 1.0, dabs) * mix(1.0, 0.45, flow);
         tone /= max(sum, 1e-3);
-        c = mix(c, tone * 0.62, kSat(lit * 0.92) * mix(0.55, 1.0, fr));
-        c += vec3(1.0, 0.63, 0.25) * kLuma(tone) * smoothstep(0.45, 0.90, core) * mix(1.0, dabs, 0.35) * 0.95 * (1.0 - flow);
+        c = mix(c, tone * 0.56, kSat(lit * 0.92) * mix(0.55, 1.0, fr));
+        c += vec3(1.0, 0.63, 0.25) * kLuma(tone) * smoothstep(0.35, 0.90, core) * dabs * 0.85 * (1.0 - flow);
         // the water climbs the stones: a thin broken light line
         float lip = smoothstep(0.30, 0.55, stands) * (1.0 - smoothstep(0.55, 0.80, stands)) + smoothstep(0.70, 0.78, edge) * (1.0 - smoothstep(0.80, 0.86, edge));
         c += (kAmbient(vec3(0.0, 1.0, 0.0), 1.0) * 0.16 + vol.rgb * 0.10) * lip * step(0.42, brush.g);

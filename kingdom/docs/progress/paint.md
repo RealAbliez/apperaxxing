@@ -26,3 +26,11 @@ Backup of the scripts before this round: `.build/paint/bak/`.
 * Checked in the complete scene: all six cameras, console clean, tsc clean. Pictures: `shots/tmp/paint/r5/`, before: `shots/tmp/paint/r1a/` and `shots/sample_r1b/`.
 ## Left
 Region borders in rock paint are visible as soft patches within about 10 m. GPU cost still only counted, not measured.
+
+## Round 3 (after the second review)
+Backup of scripts and shader before this round: `.build/paint/bak3/`. Before pictures: `shots/tmp/paint/s3a/`.
+Rebuild of everything repainted: `/opt/kingdom/venv/bin/python tools/paint/build.py --layers rock_cliff,bone_plaster,paving_ivory,stone_ruin,stone_ivory,metal_rust,copper_green,bark --encode` (40 s).
+* `rock_cliff` new (`ledges` in layers_nature.py): three slanted beds cut into leaning facets, one tone each, light torn upper edge, diagonal strokes, dark foot. No outlines, or it turns into crazy paving. The shader keeps "up" up on faces (regions lean 20 degrees at most, half are mirrored) and gives planes a tone by where they look.
+* Masonry: hue drifts from stone to stone, never inside a stone. `paving_ivory`: four tones, light upper left edge, darker heart, 3 cracks. `bone_plaster`, `stone_ruin` calmer. `metal_rust`, `copper_green`: fewer, broader strokes. `bark`: longer strands, 40 % less contrast.
+* Shader, dressed stone beyond 34 to 72 m (`afar` in surface.ts): joints fade, masonry only hinted at in loose groups; `kZone` in glsl.ts then lays four fixed tones (light, half-tone, shade, deep shade) side by side. Those four colours are the place to tune s_hero.
+* Joints thinner than two pixels fade to `#5B5560` (`thin`). Edge light stronger within 30 m.

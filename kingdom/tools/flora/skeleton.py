@@ -93,6 +93,11 @@ def tree(seed, height, style='broad'):
         sway = d(a0) * h * .05; axis = smooth([(0, -.5, 0), sway * .2, sway + [0, h * .22, 0], sway * -.6 + [0, h * .44, 0], sway * .7 + [0, h * .66, 0], [0, h * .86, 0]], 6); M, L = [], []; n = 5
         for i in range(n): f = i / (n - 1); a = a0 + i * 2.4; w = h * np.interp(f, [0, .3, 1], [.125, .165, .085]) * r.uniform(.9, 1.1); p = np.array([0, h * (.34 + .54 * f), 0]) + d(a) * w * .42 * (1 - f * .8); M.append(Mass(p, (w, w * 1.32, w), seed * 7 + i, 5, .44)); s = axis[np.argmin(np.abs(axis[:, 1] - p[1] * .82))]; L.append((np.array([s, (s + p) / 2 + [0, .1 * h * .3, 0], p]), [.035 * h * (1 - f * .6), .02 * h, .006 * h]))
         strands, thick, wide, roots = 1, (.05 * h, .042 * h, .032 * h, .02 * h), (0, 0, 0, 0), 5
+    elif style == 'twist':                                                     # small, bent by the wind: an S of a trunk, flat clouds on the lee side
+        lean = d(.25 + .5 * (seed % 3 - 1)) * h; axis = smooth([(0, -.5, 0), (0, 0, 0), lean * .15 + [0, h * .13, 0], lean * .02 + [0, h * .29, 0], lean * .20 + [0, h * .42, 0], lean * .17 + [0, h * .56, 0]], 6); M, L = [], []; top = axis[-1]; side = np.array([-lean[2], 0, lean[0]])
+        for i, (q, s_, y, w, flat) in enumerate(((.36, .02, .74, .25, .50), (-.10, .12, .66, .17, .58), (.13, -.08, .93, .185, .56), (.62, .10, .60, .15, .52), (.30, -.24, .62, .15, .55))):
+            p = lean * q + side * s_ + [0, h * y, 0]; w = w * h * r.uniform(.94, 1.08); M.append(Mass(p, (w, w * flat, w * .88), seed * 7 + i, 6)); m = (top + p) / 2 + [0, -h * .05, 0] + side * s_ * .2; L.append((np.array([top - [0, h * .10, 0], top * .55 + m * .45, m, p]), [.052 * h, .042 * h, .028 * h, .008 * h]))
+        strands, thick, wide, roots = 3, (.066 * h, .055 * h, .046 * h, .044 * h), (.095 * h, .055 * h, .044 * h, .044 * h), 7
     else:
         lean = d(a0) * h * .10; axis = smooth([(0, -.5, 0), (0, 0, 0), lean * .9 + [0, h * .15, 0], lean * .4 + [0, h * .30, 0], lean * 1.1 + [0, h * .40, 0]], 6); M, L = [], []; top = axis[-1]
         for i, (q, y, w) in enumerate(((.04, .80, .27), (.34, .64, .235), (.33, .58, .22), (.36, .66, .20), (.20, .90, .15), (.14, .60, .22))):
@@ -101,5 +106,6 @@ def tree(seed, height, style='broad'):
     g = dict(name=f'{style}{seed}', masses=M, axis=axis, limbs=L if strands > 1 else [(np.array([axis[-2], axis[-1], axis[-1] + [0, .05 * h, 0]]), [.02 * h, .014 * h, .006 * h])] + L, twigs=[], leaf=np.clip(h * .085, .55, 1.0), density=1.25, base=.07 * h + .1, height=h); g['strands'], g['thick'], g['wide'], g['roots'] = strands, thick, wide, roots; return g
 
 # (style, seed, height, x, z, turn, far) in hero space; the height of the ground comes from the raw island
-PLACES = [('broad', 3, 8.4, -69, 33, 0, 0), ('slim', 5, 9.4, 3.8, 56.8, 0, 0), ('slim', 6, 7.4, 6.6, 58.0, 0, 0), ('broad', 4, 6.2, 31, 48, 0, 0), ('slim', 7, 9.5, -79, 14, 0, 0), ('broad', 8, 6.0, -78, 24, 0, 0), ('slim', 9, 8.0, 60, 57, 0, 0)]
+PLACES = [('broad', 3, 8.4, -69, 33, 0, 0), ('slim', 5, 9.4, 3.8, 56.8, 0, 0), ('slim', 6, 7.4, 6.6, 58.0, 0, 0), ('broad', 4, 6.2, 31, 48, 0, 0), ('slim', 7, 9.5, -79, 14, 0, 0), ('broad', 8, 6.0, -78, 24, 0, 0), ('slim', 9, 8.0, 60, 57, 0, 0), ('twist', 16, 9.2, 81, 19.5, 0, 0)]
+ISLE = dict(halfway=[('twist', 19, 6.6, 6.4, -5.4)])          # planned trees on other islands: style, seed, height, x, z on that island
 FAR = dict(abbey=5, sundered=3, wick=3, orrery=4, twins=5, farA=6, farB=4, halfway=1)          # trees on the other islands

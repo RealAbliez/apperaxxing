@@ -32,3 +32,9 @@ Owner of `blender/castles/` (not bridge*/court*), `src/modules/castles/corner.ts
 * kit.sweep turns end caps inwards (lead informed); parts.py closes them itself.
 * STATE AT REPORT (round 1): nine models 429,324 tris, about 11.1 MB. skyline.py `air()` = distance colour by the way a point faces the sun (stronger in full sun). Sheet: shots/tmp/castles/before_after.jpg. tsc and console clean.
   Next if continued: qa still lists "flicker" (0.1 to 0.2 %, buttress weatherings at z about 5.1) and 296 slivers in the skyline; the south windows of the gate could use lampglass too. Old script versions: .build/castles/bak/ (may be deleted).
+
+## Round 2 of the critic loop (new s_hero)
+* Rebuild as before: `P=/opt/kingdom/venv/bin/python; cd blender/castles; for f in corner_tower gatehouse turret walls skyline; do $P $f.py; done`. Old script versions: .build/castles/bak3/.
+* parts.skin(hide=.40): wall points under frames take the shade of the open wall next to them (they caused the dark smudges). Far models: AOLOW floor for occlusion, wash without rain runs, never below LEAST on faces that can see the sun.
+* ruin.py: the broken east tower as a torn shell. SKT_plant_tree_01 moved inside at (-2.7, 1.0): agent 3 must run tools/flora/trees.py + blender/flora/small_trees.py, the old tree stands too high now.
+* parts.tallglass (panels amber / teal), stepped_buttress, band_course, band kind 'broad', wash zones = value steps on courtyard walls.

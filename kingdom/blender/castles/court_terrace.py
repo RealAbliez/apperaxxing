@@ -67,10 +67,11 @@ VIEW = (-20.2, -9.2)                                                            
 
 def seat(p, x0, x1):
     """A broad, low wall to sit on, worn by centuries of doing just that."""
-    g = p.r; x = x0 + 0.3; y = FACE + 0.02; b = x1 - 0.3
+    g = p.r; x = x0 + 0.3; y = FACE + 0.02; b = x1 - 0.3; i = 0
     while x < b - 0.05:
-        L = g.uniform(1.3, 2.2); L = b - x if b - x - L < 0.8 else L; prism(p, rect(x + 0.006, y - 0.22, L - 0.012, 0.50), Z1 - 0.05, Z1 + 0.28, IVORY, 0.04, 0.03, tint=tint(g), seg=1)
-        bar(p, [(0.38, 0.0), (0.38, 0.12), (0.30, 0.20), (-0.30, 0.20), (-0.38, 0.12), (-0.38, 0.0)], L - 0.014, TRIM, 0.04, 0.05, kit.mat4((x + L / 2, y + 0.03, Z1 + 0.27), (g.normal(0, 0.9), g.normal(0, 0.6), g.normal(0, 0.6))), None) if False else coping(L - 0.012, 0.38, 0.20, int(g.integers(1e6)), chips=int(g.integers(0, 3)), crack=g.random() < 0.3, roll=0.045).carve(p, (TRIM, 'rock_cliff'), 260, 0.034, kit.mat4((x + L / 2, y + 0.03, Z1 + 0.27), (g.normal(0, 0.9), g.normal(0, 0.6), g.normal(0, 0.6))), (tint(g, 0.10, (0.63, 0.59, 0.64)), (0.7, 0.66, 0.68)), wear=lambda V, N: np.clip(N[:, 2], 0, 1) * np.clip(0.02 + 0.6 * kit.noise(V * 1.1, 12), 0, 0.5)); x += L
+        L = g.uniform(0.95, 1.25); L = b - x if b - x - L < 0.7 else L; prism(p, rect(x + 0.006, y - 0.22, L - 0.012, 0.50), Z1 - 0.05, Z1 + 0.28, IVORY, 0.04, 0.03, tint=tint(g), seg=1); mid = x + L / 2; eye = -18.6 < mid < -12.4
+        i += 1; S = carved(L - 0.018, 0.40, 0.225, int(g.integers(1e6)), corner=(g.choice([-1, 1]), g.choice([-1, 1])) if i % 3 == 0 else None, chips=int(i % 3 == 1), crack=i % 4 == 2, voxel=0.016)
+        S.carve(p, (TRIM, 'rock_cliff'), 560 if eye else 240, 0.024, kit.mat4((mid, y + 0.03, Z1 + 0.27), (g.normal(0, 0.9), g.normal(0, 0.5), g.normal(0, 0.8))), (tuple(np.array([(0.60, 0.555, 0.565), (0.52, 0.475, 0.47), (0.50, 0.48, 0.56)][i % 3]) * tint(g, 0.05)), (0.62, 0.57, 0.60)), wear=lambda V, N, mid=mid, L=L: np.clip(N[:, 2], 0, 1) * np.clip(0.75 * np.exp(-(L / 2 - np.abs(V[:, 0] - mid)) / 0.10) + 0.25 * kit.noise(V * 1.5, 12), 0, 0.7)); x += L
     p.collider('COL_Seat', (x1 - x0, 0.7, 0.48), ((x0 + x1) / 2, y, Z1))
 
 

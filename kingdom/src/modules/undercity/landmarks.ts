@@ -8,7 +8,7 @@ import type { Ctx } from '../../core/types';
 import { FromAbove, TOWN_GLSL } from './above';
 
 /** GLBs authored in place, relative to the undercity anchor (0, 0, 0). */
-const MODELS: string[] = ['undercity/land_bearer.glb', 'undercity/land_ground.glb', 'undercity/land_street.glb', 'undercity/land_nave.glb', 'undercity/land_spire.glb'];
+const MODELS: string[] = ['undercity/land_bearer.glb', 'undercity/land_ground.glb', 'undercity/land_street.glb', 'undercity/land_nave.glb', 'undercity/land_spire.glb', 'undercity/land_ruins.glb'];
 const HOUSES = 'undercity/land_houses.glb', PLAN = 'undercity/land_city.json', POOLS = 'undercity/land_pools.json';
 /** Houses closer than this are drawn with beams, frames and stairs (metres, times lodScale). */
 const NEAR = 68;

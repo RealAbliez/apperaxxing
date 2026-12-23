@@ -238,3 +238,47 @@ def cowl(p, at, R=0.26, gap=0.12, mat='metal_rust', tint=(0.6, 0.6, 0.65)):
     x, y, z = at; turn(p, [(0.0, gap + 0.05), (R * 0.96, gap), (R, gap + 0.025, 1), (R * 0.5, gap + 0.13), (0.0, gap + 0.20)], mat, 10, at=at, tint=tint, cap=False)
     for a in (0.3, 2.4, 4.5): p.tube([(x + R * 0.45 * math.cos(a), y + R * 0.45 * math.sin(a), z - 0.12), (x + R * 0.6 * math.cos(a), y + R * 0.6 * math.sin(a), z + gap + 0.03)], 0.012, 'metal_dark', seg=4)
     return p
+
+
+# ------------------------------------------------------------------ people, only as painted shapes behind lit glass
+FIGURES = dict(  # outlines in metres, feet line at 0, counter-clockwise
+    work=[(-0.27, 0.0), (0.23, 0.0), (0.24, 0.20), (0.21, 0.36), (0.34, 0.31), (0.50, 0.33), (0.60, 0.39), (0.58, 0.45), (0.48, 0.42), (0.36, 0.42), (0.25, 0.53), (0.17, 0.60), (0.18, 0.65), (0.25, 0.66), (0.26, 0.72), (0.30, 0.755), (0.265, 0.80), (0.29, 0.83), (0.19, 0.855), (0.17, 0.92), (0.06, 0.955), (-0.05, 0.92), (-0.09, 0.83), (-0.15, 0.80), (-0.17, 0.74), (-0.12, 0.70), (-0.04, 0.70), (-0.05, 0.62), (-0.17, 0.55), (-0.26, 0.40), (-0.30, 0.20)],
+    reach=[(-0.26, 0.0), (0.24, 0.0), (0.25, 0.30), (0.24, 0.50), (0.31, 0.62), (0.40, 0.80), (0.47, 0.98), (0.46, 1.08), (0.40, 1.07), (0.38, 0.98), (0.29, 0.82), (0.20, 0.70), (0.11, 0.70), (0.10, 0.76), (0.15, 0.80), (0.17, 0.88), (0.24, 0.93), (0.12, 0.97), (0.10, 1.05), (-0.02, 1.08), (-0.12, 1.03), (-0.14, 0.94), (-0.12, 0.84), (-0.07, 0.77), (-0.09, 0.70), (-0.22, 0.64), (-0.29, 0.50), (-0.33, 0.26), (-0.31, 0.08)],
+    lean=[(-0.38, 0.0), (0.36, 0.0), (0.37, 0.07), (0.24, 0.12), (0.27, 0.30), (0.22, 0.44), (0.08, 0.50), (0.07, 0.55), (0.14, 0.62), (0.15, 0.74), (0.09, 0.83), (0.02, 0.86), (0.03, 0.93), (-0.04, 0.95), (-0.08, 0.89), (-0.06, 0.85), (-0.13, 0.78), (-0.14, 0.64), (-0.07, 0.55), (-0.08, 0.50), (-0.22, 0.44), (-0.28, 0.30), (-0.25, 0.12), (-0.39, 0.07)])
+def figure(p, at, kind, s=1.0, flip=False, rim='#A8481A', ink=(0.36, 0.25, 0.23), side=0.018):
+    """Somebody between the lamp and the window: a dark shape with a thin warm edge on the side of the light. at = matrix or point, 1 cm in front of the glass, front = -y."""
+    m = np.asarray(at, float) if np.ndim(at) == 2 else mat4(at); Q = np.array(FIGURES[kind], float) * s; Q[:, 0] *= -1 if flip else 1; Q = Q[::-1] if flip else Q; T = geometry.tessellate_polygon([[(x, z, 0) for x, z in Q]])
+    F = [tuple(f) if K._area(Q[list(f)]) > 0 else tuple(f)[::-1] for f in T]
+    for y, off, c in ((0.0, (0, 0), rim), (-0.006, (side, -0.6 * side), ink)): X = Q + off; X[:, 1] = np.where(Q[:, 1] < 0.02, Q[:, 1], X[:, 1]); p.mesh(np.c_[X[:, 0], np.full(len(X), y), X[:, 1]], F, 'glass_window' if c == rim else 'metal_dark', [(0.40 + 0.18 * (X[i, 0] / s + 0.5), 0.31 + 0.13 * X[i, 1] / s) for f in F for i in f], tint=K.pane(c, 0.9) if c == rim else c, m=m)
+    return p
+
+def cart(p, m, load=True, tint=(0.80, 0.80, 0.82)):
+    """Two-wheeled hand cart resting on its leg. Local x = its length, handles towards -x."""
+    q = Part_('ct', p); r = p.r; R = 0.40; tl = -5; B = mat4((0, 0, 0.52), (0, tl, 0)); b = kit.Part('cb', 3)
+    for y in (-0.33, 0.33): beam(b, [(-1.45, y, -0.03), (0.72, y, 0.0)], 0.065, 0.085, tint=shade(tint, r), ends=(1, 1), step=9, c=0.012)
+    for i in range(5): box(b, (0.26, 0.80, 0.03), (-0.52 + i * 0.27, 0, 0.045), mat='wood_plank', c=0.008, grain='y', tint=shade(tint, r, 0.2))
+    for y in (-0.40, 0.40):
+        for i in range(2): box(b, (1.36, 0.028, 0.115), (0.02, y, 0.08 + i * 0.13), (0, r.uniform(-1.5, 1.5), 0), mat='wood_plank', c=0.007, tint=shade(tint, r, 0.2))
+        for x in (-0.55, 0.05, 0.62): box(b, (0.05, 0.05, 0.40), (x, y * 1.06, -0.02), mat='wood_plank', c=0.008, tint=shade(tint, r), skip='bt')
+    box(b, (0.028, 0.80, 0.24), (0.68, 0, 0.08), mat='wood_plank', c=0.007, grain='y', tint=shade(tint, r)); q.merge(b, B, vary=False)
+    for y in (-0.52, 0.52):
+        a = np.linspace(0, 2 * math.pi, 15); C = np.array((0.12, y, R)); q.tube([C + (R * 0.92 * math.cos(t), 0, R * 0.92 * math.sin(t)) for t in a], 0.040, 'wood_beam', seg=5, caps=False, tint=shade(tint, r)); ring(q, C, (0, 1, 0), R * 0.965, 0.05, 0.022, 'metal_dark', 14); turn(q, [(0.0, -0.09), (0.07, -0.09), (0.085, -0.05, 1), (0.085, 0.05, 1), (0.07, 0.09), (0, 0.09)], 'wood_beam', 8, at=tuple(C), r=(90, 0, 0), tint=tint)
+        for i in range(7): t = i / 7 * 2 * math.pi + 0.3; beam(q, [C + (0.06 * math.cos(t), 0, 0.06 * math.sin(t)), C + (R * 0.92 * math.cos(t), 0, R * 0.92 * math.sin(t))], 0.034, 0.045, up=(0, 1, 0), tint=shade(tint, r), ends=(0, 0), step=9, c=0.008)
+    q.tube([(0.12, -0.56, R), (0.12, 0.56, R)], 0.028, 'metal_dark', seg=6); beam(q, [(-0.70, 0.0, 0.46), (-0.76, 0.0, 0.0)], 0.06, 0.06, tint=tint, ends=(0, 2), step=9)
+    if load: sack(q, (0.36, 0.12, 0.62), 0.78, tint='#9C8A6C'); chest(q, (-0.20, -0.06, 0.58), (0.52, 0.46, 0.32), (0, tl, 6)); chest(q, (-0.17, -0.02, 0.905), (0.42, 0.36, 0.24), (0, tl, -10))
+    p.merge(q, m); return p
+
+def chest(p, at, size=(0.5, 0.4, 0.3), r=(0, 0, 0), tint=OLD):
+    """Closed crate for the distance: boards as whole boxes, two battens. A fifth of crate()."""
+    w, d, h = size; q = Part_('ch', p); [box(q, (w, d, h / 2 - 0.004), (0, 0, i * h / 2), mat='wood_plank', c=0.009, tint=shade(tint, p.r, 0.2), skip='b' if i else 'bt') for i in (0, 1)]
+    for x in (-w * 0.38, w * 0.38): box(q, (0.06, d + 0.03, h + 0.012), (x, 0, 0), mat='wood_plank', c=0.007, tint=shade(tint, p.r), skip='brl')
+    p.merge(q, mat4(at, r)); return p
+
+def mallet(p, head, foot, tint=OLD):
+    """Cooper's mallet leaning on something: head at the ground end."""
+    a, b = np.array(head, float), np.array(foot, float); d = unit(b - a); p.tube([a - d * 0.05, b], 0.017, 'wood_plank', seg=6, tint=(1, 0.95, 0.9)); M = np.eye(4); M[:3, :3] = kit.look_along(np.cross(d, (0, 0, 1)), d) @ rot(0, 90, 0); M[:3, 3] = a
+    turn(p, [(0.0, -0.13), (0.062, -0.13), (0.070, -0.115, 1), (0.074, 0.0), (0.070, 0.115, 1), (0.062, 0.13), (0, 0.13)], 'wood_beam', 10, m=M, tint=(1, 0.95, 0.88), cap=False); [ring(p, a + M[:3, 2] * k, M[:3, 2], 0.070, 0.022, 0.006, 'metal_dark', 10) for k in (-0.085, 0.085)]; return p
+
+def bottle(p, at, h=0.30, R=0.062, col='#C9A6FF', k=0.35):
+    """Corked bottle with a faintly glowing liquid."""
+    turn(p, [(0.0, 0), (R * 0.95, 0.004), (R, h * 0.10), (R, h * 0.42), (R * 0.72, h * 0.60), (R * 0.32, h * 0.70), (R * 0.30, h * 0.90), (R * 0.42, h * 0.92, 1), (R * 0.40, h * 0.96, 1)], 'glass_window', 10, at=at, tint=K.pane(col, k + 0.35), calm=PANE, cap=False); turn(p, [(R * 0.27, h * 0.94), (R * 0.30, h * 1.05, 1), (0, h * 1.06)], 'wood_plank', 7, at=at, tint=(1, 0.9, 0.8), cap=False); return p

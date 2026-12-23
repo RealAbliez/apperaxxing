@@ -133,7 +133,7 @@ def on(p, P, a, b, w, t, d=0.0, sink=0.02, **k):
 
 
 # ------------------------------------------------------------------ boards on a patch
-def boards(p, P, Q, D=0.0, t=0.045, mat='wood_plank', c=0.012, along='v', back=0.03, tint=(1, 1, 1), wear=0.0, rnd=None, m=None, vtint=None):
+def boards(p, P, Q, D=0.0, t=0.045, mat='wood_plank', c=0.012, along='v', back=0.03, tint=(1, 1, 1), wear=0.0, rnd=None, m=None, vtint=None, rects=None):
     """Many thin bevelled pieces at once. Q (N, 4, 2): corners in (u, v): bottom left, bottom right, top right, top left. D: distance from the wall, per piece or per corner."""
     Q = np.asarray(Q, float).reshape(-1, 4, 2); N = len(Q)
     if not N: return p
@@ -143,7 +143,7 @@ def boards(p, P, Q, D=0.0, t=0.045, mat='wood_plank', c=0.012, along='v', back=0
     f0 = np.array([(8, 9, 10, 11)] + [(4 + i, 4 + (i + 1) % 4, 8 + (i + 1) % 4, 8 + i) for i in range(4)] + [(i, (i + 1) % 4, 4 + (i + 1) % 4, 4 + i) for i in range(4)]); F = (np.arange(N)[:, None, None] * 12 + f0).reshape(-1, 4)
     w, h = (la[:, 0, 0] + la[:, 2, 0]) / 2, (la[:, 1, 0] + la[:, 3, 0]) / 2; U = np.empty((N, 9, 4, 2)); ko = _SQ[None]; ki = _SQ[None] + _IN[None] * np.minimum(np.stack([e[:, 0, 0] / w, e[:, 0, 0] / h], 1), 0.3)[:, None]
     for i in range(N):
-        uv = _rect(p, mat, w[i], h[i], along); o, q = uv(ko[0, :, 0], ko[0, :, 1]), uv(ki[i, :, 0], ki[i, :, 1]); U[i, 0] = q; side = (o - q) * 1.6
+        uv = _rect(p, mat, w[i], h[i], along) if rects is None else (lambda a, b, R=rects[i]: np.stack([R[0] + a * R[2], R[1] + b * R[3]], -1)); o, q = uv(ko[0, :, 0], ko[0, :, 1]), uv(ki[i, :, 0], ki[i, :, 1]); U[i, 0] = q; side = (o - q) * 1.6
         for s in range(4): j = (s + 1) % 4; U[i, 1 + s] = (o[s], o[j], q[j], q[s]); U[i, 5 + s] = (o[s] + side[s], o[j] + side[j], o[j], o[s])
     R = np.repeat(p.r.random(N) if rnd is None else np.broadcast_to(rnd, (N,)), 9); T = np.repeat(np.broadcast_to(np.asarray(tint, float), (N, 3)), 9, 0); wear = np.repeat(np.broadcast_to(wear, (N,)), 12) if np.ndim(wear) <= 1 else wear
     p.mesh(V, F.tolist(), mat, U.reshape(-1, 2), G, T, R, wear, m, vtint); return p
@@ -195,8 +195,9 @@ def planks(p, P, along='v', width=(0.20, 0.31), t=0.045, holes=(), tint=COOL, od
                 T.append(shade(c, r, vary))
     return boards(p, P, Q, np.array(D), t, mat, along=along, tint=np.array(T), back=back) if Q else p
 
-def sheets(p, P, size=(0.95, 1.05), t=0.022, holes=(), tint=COOL, odd=(), lap=0.07, area=None, mat='metal_rust', miss=0.0, slip=0.02, vary=0.10, d=0.0):
-    """Overlapping metal sheets, each a little out of line. Upper sheets hang over the lower ones."""
+def sheets(p, P, size=(0.95, 1.05), t=0.022, holes=(), tint=COOL, odd=(), lap=0.07, area=None, mat='metal_rust', miss=0.0, slip=0.02, vary=0.10, d=0.0, clean=None):
+    """Overlapping metal sheets, each a little out of line. Upper sheets hang over the lower ones.
+    clean = number of sheets with a verdigris streak; all others use the parts of the painting that are plain rust."""
     r = p.r; A = area or (0, 0, P.W, P.H); rows = _cuts(r, A[1], A[3], (size[1] * 0.8, size[1] * 1.15), [h[i] for h in holes for i in (1, 3)] if len(holes) == 1 else ()); Q, D, T = [], [], []
     for j, (a, b) in enumerate(zip(rows[:-1], rows[1:])):
         for i, (u0, u1) in enumerate(zip(*(lambda C: (C[:-1], C[1:]))(_cuts(r, A[0], A[2], (size[0] * 0.75, size[0] * 1.2))))):
@@ -208,7 +209,13 @@ def sheets(p, P, size=(0.95, 1.05), t=0.022, holes=(), tint=COOL, odd=(), lap=0.
                     if z < share: c = col; break
                     z -= share
                 T.append(shade(c, r, vary))
-    return boards(p, P, Q, np.array(D), t, mat, c=0.010, along='u', tint=np.array(T), back=0.02) if Q else p
+    return boards(p, P, Q, np.array(D), t, mat, c=0.010, along='u', tint=np.array(T), back=0.02, rects=None if clean is None else plain_rust(r, len(Q), clean)) if Q else p
+
+def plain_rust(r, n, streaks):
+    """Places on metal_rust (x, y, w, h in metres) without verdigris, and `streaks` pieces, well apart, with one streak."""
+    A = ((1.69, 0.95, 0.55, 0.72), (1.45, 1.74, 0.56, 0.70), (0.57, 1.75, 0.49, 0.69), (0.02, 1.30, 0.72, 0.37))[:3]; R = [A[int(r.integers(3))] for _ in range(n)]
+    for i in range(streaks): R[int((i + 0.5) * n / streaks + r.uniform(-0.8, 0.8)) % n] = (0.43, 0.04, 0.63, 0.64)
+    return R
 
 def corrugated(p, P, area=None, wave=0.17, amp=0.028, length=1.5, tint=COOL, both=False, holes=(), mat='metal_rust', width=1.05, d=0.0, ragged=0.03):
     """Wavy sheets, about one metre wide. For roofs, fences and patches."""
@@ -387,10 +394,11 @@ def shutter(p, m, w, h, side, tint, slats=False):
     for f in (0.17, 0.80): on(q, P, (0.03, h * f), (w - 0.03, h * f + r.uniform(-0.02, 0.02)), 0.09, 0.03, d=0.02, ends=(2, 2), tint=tint, c=0.01, step=9); on(q, B, (0.03, h * f), (w - 0.03, h * f), 0.09, 0.03, d=0.02, ends=(2, 2), tint=tint, c=0.01, step=9)
     p.merge(q, m); return p
 
-def door(p, m, w=0.95, h=2.05, tint=OLD, frame_tint=OLD, frame=0.17, ajar=0.0, hatch=None, step=True, side=1, planks_n=4, straps=True, dark=True):
-    """Crooked plank door. ajar = opening angle. hatch = light colour of the small window in it. side = hinge side."""
-    r = p.r; x = w / 2; m = np.asarray(m); q = kit.Part('d', int(r.integers(1e6))); P = Patch((-w, 0, 0.02), (0, 0, 0), (0, 0, h), (-w, 0, h - 0.03)) if side > 0 else Patch((0, 0, 0), (w, 0, 0.02), (w, 0, h - 0.03), (0, 0, h)); W = P.W; hh = [(W * 0.33, h * 0.66, W * 0.67, h * 0.82)] if hatch else []
-    planks(q, P, width=(w / planks_n * 0.8, w / planks_n * 1.2), t=0.05, holes=hh, tint=tint, ends=0.02, back=0.03, vary=0.10); backing(q, P, d=-0.01, tint=(0.2, 0.2, 0.24)) if not hatch else quad(q, P(np.array([hh[0][0] - .03, hh[0][2] + .03, hh[0][2] + .03, hh[0][0] - .03]), np.array([hh[0][1] - .03, hh[0][1] - .03, hh[0][3] + .03, hh[0][3] + .03]), 0.0), [(0.36, 0.28), (0.64, 0.28), (0.64, 0.50), (0.36, 0.50)], 'glass_window', tint=pane(hatch))
+def door(p, m, w=0.95, h=2.05, tint=OLD, frame_tint=OLD, frame=0.17, ajar=0.0, hatch=None, step=True, side=1, planks_n=4, straps=True, dark=True, gap=0.0, mat='wood_plank'):
+    """Crooked plank door. ajar = opening angle. hatch = light colour of the small window in it. side = hinge side. gap = light shows this wide at the lock side, half of it above and below."""
+    r = p.r; x = w / 2; m = np.asarray(m); q = kit.Part('d', int(r.integers(1e6))); b_, t_ = 0.6 * gap, h - 0.4 * gap; P = Patch((-w + gap, 0, 0.02 + b_), (0, 0, b_), (0, 0, t_), (-w + gap, 0, t_ - (0 if gap else 0.03))) if side > 0 else Patch((0, 0, b_), (w - gap, 0, 0.02 + b_), (w - gap, 0, t_ - (0 if gap else 0.03)), (0, 0, t_)); W = P.W; hh = [(W * 0.33, h * 0.66, W * 0.67, h * 0.82)] if hatch else []
+    planks(q, P, width=(w / planks_n * 0.8, w / planks_n * 1.2), t=0.05, holes=hh, tint=tint, mat=mat, ends=0.02, back=0.03, vary=0.10); backing(q, P, d=-0.01, tint=(0.2, 0.2, 0.24)) if not hatch else quad(q, P(np.array([hh[0][0] - .03, hh[0][2] + .03, hh[0][2] + .03, hh[0][0] - .03]), np.array([hh[0][1] - .03, hh[0][1] - .03, hh[0][3] + .03, hh[0][3] + .03]), 0.0), [(0.36, 0.28), (0.64, 0.28), (0.64, 0.50), (0.36, 0.50)], 'glass_window', tint=pane(hatch))
+    if hatch and gap: a, b, c_, d_ = hh[0]; on(q, P, ((a + c_) / 2, b), ((a + c_) / 2, d_), 0.028, 0.03, d=0.0, ends=(0, 0), step=9, c=0.006, tint=tint); on(q, P, (a, (b + d_) / 2), (c_, (b + d_) / 2), 0.028, 0.03, d=0.0, ends=(0, 0), step=9, c=0.006, tint=tint); [on(q, P, (a - 0.05, v), (c_ + 0.05, v), 0.055, 0.035, d=0.045, ends=(1, 1), step=9, c=0.01, tint=frame_tint) for v in (b - 0.02, d_ + 0.02)]
     for f in (0.14, 0.86): on(q, P, (0.02, h * f), (W - 0.02, h * f + r.uniform(-0.02, 0.02)), 0.13, 0.045, d=0.04, tint=tint, c=0.012, step=9)
     on(q, P, (0.06, h * 0.18), (W - 0.06, h * 0.82), 0.12, 0.035, d=0.04, tint=tint, c=0.012, step=9)
     if straps:
@@ -459,7 +467,7 @@ def gable(p, S, rise=2.0, axis='x', over=(0.45, 0.4), sag=0.14, skin='shingles',
         else: planks(p, P, tint=tint, odd=odd, holes=h, ends=0.06, t=0.04)
         if under:  # what you see from the street: boards under the eaves and rafter ends
             n = max(3, int(P.W / 1.2)); u = np.linspace(0, P.W, n + 1); lo = P(u, np.zeros(n + 1), -0.05); hi = P(u, np.full(n + 1, min(P.H, eo * 1.5 + 0.5)), -0.05); p.mesh(np.vstack([lo, hi]), [(i + 1, i, i + n + 1, i + n + 2) for i in range(n)], 'wood_plank', [q for i in range(n) for q in ((u[i + 1], 0), (u[i], 0), (u[i], 0.9), (u[i + 1], 0.9))], tint=tuple(np.array(boards_tint) * 0.55)); beam(p, [P(0.0, 0.03, -0.035), P(P.W, 0.03, -0.035)], 0.06, 0.16, up=P.n, tint=shade(boards_tint, r), step=1.6, c=0.012)
-            if rafters:
+            if rafters and not (X and s > 0):      # nobody sees the eaves behind the houses
                 for i in range(int(P.W / rafters)): q = (i + 0.5 + r.uniform(-0.1, 0.1)) * rafters; A, B = P(q, 0.02 + r.uniform(0, 0.05), -0.12), P(q, eo * 1.25 + 0.4, -0.12); beam(p, [A, B], 0.10, 0.13, up=P.n, tint=shade(boards_tint, r), ends=(2, 0), step=9, c=0.014)
     for g, l in ((0, L0), (1, L1)):  # barge boards along the gable edges, wall inside the triangle
         for P in out:

@@ -1,7 +1,7 @@
 /** Frame pipeline: HDR scene with depth, ambient occlusion, bloom, one grading and tone-mapping step, anti-aliasing. */
 import {
   DepthFormat, DepthTexture, FloatType, HalfFloatType, LinearFilter, LinearSRGBColorSpace, Matrix4, NearestFilter, NoToneMapping, PerspectiveCamera,
-  RGBAFormat, Scene, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, type WebGLRenderer,
+  RGBAFormat, Scene, UnsignedByteType, Vector2, Vector3, Vector4, WebGLRenderTarget, type WebGLRenderer,
 } from 'three';
 import type { QualitySettings } from '../../core/quality';
 import type { SharedUniforms } from '../../core/uniforms';
@@ -12,10 +12,10 @@ import { AirMarch } from './march';
 import { DEPTH_FUNCS, Pass } from './pass';
 
 export class FramePipeline {
-  private main!: WebGLRenderTarget; private ao!: WebGLRenderTarget; private aoB!: WebGLRenderTarget; private ldr!: WebGLRenderTarget;
+  private main!: WebGLRenderTarget; private ao!: WebGLRenderTarget; private aoB!: WebGLRenderTarget; private ldr!: WebGLRenderTarget; private brushed: WebGLRenderTarget | null = null;
   private readonly down: WebGLRenderTarget[] = []; private readonly up: WebGLRenderTarget[] = [];
   private readonly aoPass: Pass; private readonly aoBlur: Pass; private readonly downPass: Pass; private readonly upPass: Pass;
-  private readonly composite: Pass; private readonly aa: Pass;
+  private readonly composite: Pass; private readonly aa: Pass; private readonly brush: Pass;
   readonly march: AirMarch;
   private size = new Vector2(1, 1); private msaa = -1; private readonly invProj = { value: new Matrix4() };
   private readonly black: WebGLRenderTarget; private depthCopy!: WebGLRenderTarget;
@@ -23,7 +23,12 @@ export class FramePipeline {
     uExposure: { value: 1 },
     uLift: { value: new Vector3(0.012, 0.012, 0.022) }, uGamma: { value: new Vector3(1, 1, 1) }, uGain: { value: new Vector3(1, 1, 1) },
     uSaturation: { value: 1.08 }, uContrast: { value: 1.04 }, uVignette: { value: 0.28 }, uBloom: { value: 0.16 }, uAoTint: { value: hex('#5A4A78') }, uAoAmount: { value: 0.85 },
+    /** Colour and strength of the picture's corners. */
+    uCorner: { value: new Vector4(0.18, 0.145, 0.286, 0) },
   };
+
+  /** Thin light along silhouettes: direction on the screen, width in pixels at 1080 lines, strength; and its colour. */
+  readonly rim = { uRim: { value: new Vector4(0, 1, 2.5, 0) }, uRimCol: { value: new Vector3() } };
 
   constructor(private readonly renderer: WebGLRenderer, private readonly U: SharedUniforms) {
     renderer.toneMapping = NoToneMapping;             // the single tone-mapping step lives in the composite pass
@@ -83,7 +88,7 @@ export class FramePipeline {
         for (int k = 0; k < 4; k++) { ivec2 o = ivec2(k & 1, k >> 1); vec4 q = texelFetch(tAir, clamp(i + o, ivec2(0), hi), 0); vec2 b = mix(1.0 - f, f, vec2(o)); float w = b.x * b.y / (0.02 + abs(q.a - z) / z); s += vec4(q.rgb, 1.0) * w; }
         return s.rgb / max(s.a, 1e-5);
       }
-      uniform sampler2D tColor, tAO, tBloom; uniform float uExposure, uSaturation, uContrast, uVignette, uBloom, uAoAmount, uWorldMix; uniform vec3 uLift, uGamma, uGain, uAoTint;
+      uniform sampler2D tColor, tAO, tBloom; uniform float uExposure, uSaturation, uContrast, uVignette, uBloom, uAoAmount, uWorldMix; uniform vec3 uLift, uGamma, uGain, uAoTint; uniform vec4 uCorner;
       vec3 tone(vec3 x) { // filmic curve with a soft shoulder, hue preserving
         float p = max(x.r, max(x.g, x.b)); vec3 r = x / max(p, 1e-5);
         float t = p * (2.2 * p + 0.34) / (p * (2.05 * p + 0.72) + 0.30);
@@ -91,11 +96,19 @@ export class FramePipeline {
         return r * clamp(t, 0.0, 1.0);
       }
       ${K_TONE}
+      uniform vec4 uRim; uniform vec3 uRimCol;
+      /** 1 on the edge of a thing that stands well in front of what lies behind it, on the side the light comes from. */
+      float edgeLight() {
+        float z = -viewPos(vUv).z; if (z > 160.0) return 0.0; vec2 o = uRim.xy * uRim.z * uTexel * mix(1.0, 0.55, smoothstep(15.0, 80.0, z));
+        float gap = max(1.6, z * 0.12), a = -viewPos(vUv + o).z - z, b = -viewPos(vUv + o * 0.5).z - z;
+        return (smoothstep(gap, gap * 2.0, a) * 0.5 + smoothstep(gap, gap * 2.0, b) * 0.5) * smoothstep(1.0, 2.5, z) * (1.0 - smoothstep(90.0, 160.0, z));
+      }
       void main() {
         vec4 src = texture(tColor, vUv); vec3 c = src.rgb; float ao = texture(tAO, vUv).r;
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
         ao = mix(1.0, ao, uAoAmount * (1.0 - smoothstep(1.0, 3.5, l)) * ${ATMO2 ? 'clamp(src.a, 0.0, 1.0)' : '1.0'});   // alpha: how much of the solid picture shows through the clouds
         c *= mix(uAoTint * 1.1, vec3(1.0), ao);
+        if (uRim.w > 0.0) { float e = edgeLight(); if (e > 0.0) c += uRimCol * e * uRim.w * (0.35 + 1.3 * min(sqrt(max(dot(c, vec3(0.2126, 0.7152, 0.0722)), 0.0)), 1.0)); }
         if (uAir > 0.0) c += airLight();
         c += texture(tBloom, vUv).rgb * uBloom;
         vec2 q = vUv - 0.5; c *= 1.0 - uVignette * smoothstep(0.12, 0.62, dot(q, q) * 1.35);
@@ -106,9 +119,28 @@ export class FramePipeline {
         float y = max(dot(c, vec3(0.2126, 0.7152, 0.0722)), 1e-4), k = y < 0.42 ? pow(y / 0.42, uContrast) * 0.42 : 1.0 - 0.58 * pow((1.0 - y) / 0.58, uContrast);
         c = clamp(c * (k / y), 0.0, 1.0);
         c = mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+        c = mix(c, uCorner.rgb * (0.55 + 0.9 * dot(c, vec3(0.3, 0.59, 0.11))), uCorner.a * smoothstep(0.20, 0.50, dot(q, q)));
         c += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
         outColor = vec4(c, 1.0);
-      }`, { tColor: { value: null }, tAO: { value: null }, tBloom: { value: null }, tAir: { value: null }, uAir: { value: 0 }, tDepth: { value: null }, uInvProj: this.invProj, uTexel: texel, uWorldMix: U.uWorldMix, ...this.grade });
+      }`, { tColor: { value: null }, tAO: { value: null }, tBloom: { value: null }, tAir: { value: null }, uAir: { value: 0 }, tDepth: { value: null }, uInvProj: this.invProj, uTexel: texel, uWorldMix: U.uWorldMix, ...this.grade, ...this.rim });
+    /**
+     * Far things as a painter puts them down: every pixel takes the colour of the calmest of the four squares around it (Kuwahara), so joints, leaves and
+     * tiles melt into dabs while edges stay. Nothing nearer than 45 m, not the sky. 36 colour reads and one of depth.
+     */
+    this.brush = new Pass('brush', /* glsl */ `${DEPTH_FUNCS}
+      uniform sampler2D tSrc; uniform float uStep;
+      void main() {
+        vec3 own = texture(tSrc, vUv).rgb; float z = -viewPos(vUv).z, k = smoothstep(45.0, 90.0, z) * (1.0 - step(1500.0, z)) * mix(1.0, 0.35, smoothstep(210.0, 280.0, z));   // beyond that a house is only a few dabs anyway
+        if (k <= 0.0) { outColor = vec4(own, 1.0); return; }
+        vec2 px = uTexel * uStep; vec4 sum = vec4(0.0); vec3 M = vec3(0.0), Q = vec3(0.0);
+        for (int s = 0; s < 4; s++) {
+          vec2 d = vec2(s & 1, s >> 1) * 2.0 - 1.0; vec3 m = vec3(0.0), q = vec3(0.0);
+          for (int y = 0; y < 3; y++) for (int x = 0; x < 3; x++) { vec3 c = texture(tSrc, vUv + d * vec2(x, y) * px).rgb; m += c; q += c * c; }
+          M += m; Q += q; m /= 9.0; vec3 v = abs(q / 9.0 - m * m); float w = 1.0 / (1e-5 + pow(v.r + v.g + v.b, 2.0)); sum += vec4(m, 1.0) * w;
+        }
+        M /= 36.0; vec3 V = abs(Q / 36.0 - M * M); float rich = sqrt((V.r + V.g + V.b) / 3.0);   // joints and leaves are faint contrasts and melt; windows, lamps and gold are strong ones and stay
+        outColor = vec4(mix(own, sum.rgb / sum.a, k * mix(1.0, 0.15, smoothstep(0.05, 0.13, rich))), 1.0);
+      }`, { tSrc: { value: null }, tDepth: { value: null }, uInvProj: this.invProj, uTexel: { value: new Vector2() }, uStep: { value: 1 } });
     this.aa = new Pass('fxaa', /* glsl */ `
       uniform sampler2D tSrc; uniform vec2 uTexel;
       float L(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
@@ -129,7 +161,7 @@ export class FramePipeline {
   resize(w: number, h: number, q: QualitySettings): void {
     if (this.size.x === w && this.size.y === h && this.msaa === q.msaa) return;
     this.size.set(w, h); this.msaa = q.msaa;
-    [this.main, this.depthCopy, this.ao, this.aoB, this.ldr, ...this.down, ...this.up].forEach((t) => { t?.depthTexture?.dispose(); t?.dispose(); });
+    [this.main, this.depthCopy, this.ao, this.aoB, this.ldr, this.brushed, ...this.down, ...this.up].forEach((t) => { t?.depthTexture?.dispose(); t?.dispose(); });
     this.down.length = this.up.length = 0;
     const depth = new DepthTexture(w, h, FloatType); depth.format = DepthFormat; depth.minFilter = depth.magFilter = NearestFilter;
     this.main = new WebGLRenderTarget(w, h, { type: HalfFloatType, format: RGBAFormat, samples: q.msaa, depthTexture: depth });
@@ -141,6 +173,7 @@ export class FramePipeline {
     const small = () => new WebGLRenderTarget(hw, hh, { type: HalfFloatType, depthBuffer: false });
     this.ao = small(); this.aoB = small();
     this.ldr = new WebGLRenderTarget(w, h, { type: UnsignedByteType, depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter });
+    this.brushed = q.level === 'low' ? null : this.ldr.clone();
     for (let i = 0, x = hw, y = hh; i < 6 && x > 8 && y > 8; i++, x >>= 1, y >>= 1) {
       this.down.push(new WebGLRenderTarget(x, y, { type: HalfFloatType, depthBuffer: false }));
       this.up.push(new WebGLRenderTarget(x, y, { type: HalfFloatType, depthBuffer: false }));
@@ -185,9 +218,15 @@ export class FramePipeline {
     }
     const c = this.composite.material.uniforms; const keep = c.uAoAmount.value;
     c.tColor.value = this.main.texture; c.tAO.value = aoTex; c.tBloom.value = bloom; c.uAoAmount.value = aoAmount;
+    this.rim.uRim.value.z = 2.6 * h / 1080;
     c.tAir.value = air ?? this.black.texture; c.uAir.value = air ? 1 : 0; c.tDepth.value = this.main.depthTexture;
     this.composite.render(r, this.ldr); c.uAoAmount.value = keep;
-    const a = this.aa.material.uniforms; a.tSrc.value = this.ldr.texture; a.uTexel.value.set(1 / w, 1 / h);
+    let picture = this.ldr;
+    if (this.brushed) {
+      const b = this.brush.material.uniforms; b.tSrc.value = this.ldr.texture; b.tDepth.value = this.main.depthTexture; b.uTexel.value.set(1 / w, 1 / h); b.uStep.value = Math.min(1.5, Math.max(0.6, h / 1080));
+      this.brush.render(r, this.brushed); picture = this.brushed;
+    }
+    const a = this.aa.material.uniforms; a.tSrc.value = picture.texture; a.uTexel.value.set(1 / w, 1 / h);
     this.aa.render(r, null);
   }
 }

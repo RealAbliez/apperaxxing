@@ -4,12 +4,14 @@ from common import *
 
 def masonry(name, seed, bases, w, light, dark, crev, drift=(), grad=(.42, .40), rad=(.02, .055), wob=.010, chips=.10, under='#7b6a74', under2='#a08a7a',
             st=((.17, .085, .42, .13, 10, .9, 1.0, .45), (.21, .10, .40, .12, 16, .75, .85, .6)), jw=(.012, .030), jop=(.30, .85), miss=.18, bottom=(.03, .055), top=(.014, .028),
-            topn=(1, 3), leftn=(1, 2), topop=(.55, .95), pil=(.035, .02), ang=0, basej=(.014, .003, .08), before=None, spread2=0, laid=.45):
+            topn=(1, 3), leftn=(1, 2), topop=(.55, .95), pil=(.035, .02), ang=0, basej=(.014, .003, .08), before=None, spread2=0, laid=.45, slant=0., heart=0.):
     """Painted stones on the cells of patterns.json. st = stroke passes (dx, dy, L, W, spread, opacity, inside, thickness)."""
     c = Canvas(size(name), seed=seed); r = c.r; t = c.cells(cells(name), radius=rad, wobble=wob, chips=chips); c.t = t
     base = jitter(r, pick(r, t.n, bases, w), *basej); D = base[t.id]
-    for i, (col, amt, per) in enumerate(drift): D = mix(D, col, amt * sstep(.12, .85, c.noise(per, 20 + i, 2)))
-    b = t.b + c.noise(.5, 3) * .12; D = mix(D, light, grad[0] * sstep(.45, 1.05, b)); D = mix(D, dark, grad[1] * sstep(.45, -.1, b)); c.base = base
+    mid = np.stack([t.C[:, 0] + t.C[:, 2] / 2, t.C[:, 1] + t.C[:, 3] / 2], 1)
+    for i, (col, amt, per) in enumerate(drift):                              # hue drifts from stone to stone, never inside one stone: patches in a stone look like camouflage
+        q = c.noise(per, 20 + i, 2); D = mix(D, col, amt * sstep(.12, .85, .85 * c.at(q, mid[:, 0], mid[:, 1])[t.id] + .15 * q))
+    b = t.b + c.noise(.5, 3) * .08 + slant * (.5 - t.a); D = mix(D, light, grad[0] * sstep(.45, 1.05, b)); D = mix(D, dark, grad[1] * sstep(.45, -.1, b)); D = mix(D, dark, heart * sstep(.06, .26, t.sd)); c.base = base
     A = np.broadcast_to(np.asarray(ang, F), (t.n,)) + r.normal(0, spread2, t.n); A = A[t.id].astype(F)
     c.fill(under); wash(c, mix(np.broadcast_to(hexc(under), D.shape), under2, .5 + .5 * c.noise(.6, 9)), c.size / 18, c.size / 40, c.size / 8, c.size / 33, op=.7)
     c.under(D, laid, sstep(.004, .016, t.sd))
@@ -28,7 +30,7 @@ def stone_ivory():
                    drift=[('#EAD7A6', .26, 1.5), ('#B9AFB6', .42, 1.6), ('#E0BD9E', .28, 1.1)], basej=(.014, .0022, .07), laid=.60,
                    st=((.17, .085, .42, .13, 12, .9, 1.0, .5), (.21, .10, .40, .12, 18, .8, .85, .7)), under='#7b6a74')
     r = c.r; x, y = c.spots(.34, .22); m = (r.random(len(x)) < .55) & (c.at(t.sd, x, y) > .05); n = m.sum()                   # a few confident dabs of half-tone and butter inside the stones
-    c.paint(x[m], y[m], r.normal(0, 16, n), r.uniform(.22, .46, n), r.uniform(.07, .13, n), jitter(r, mix(c.base[c.at(t.id, x, y)[m].astype(int)], pick(r, n, ['#BFA582', '#C7AFA0', '#F0DDB4', '#B9AFB6'], [3, 1.5, 2, 1]), .42), .010, .003), op=r.uniform(.4, .75, n), dry=.45, rag=.8, clip=c.at(c.ids, x, y)[m], bristles=9, h=.8)
+    c.paint(x[m], y[m], r.normal(0, 16, n), r.uniform(.22, .46, n), r.uniform(.07, .13, n), jitter(r, mix(c.base[c.at(t.id, x, y)[m].astype(int)], pick(r, n, ['#BFA582', '#C7AFA0', '#F0DDB4', '#B9AFB6'], [3, 1.5, 2, 1]), .24), .010, .003), op=r.uniform(.4, .75, n), dry=.45, rag=.8, clip=c.at(c.ids, x, y)[m], bristles=9, h=.8)
     cracks(c, [(*r.uniform(0, 4, 2), r.choice([20, 70, 110, 160]) + r.normal(0, 12)) for _ in range(6)], '#6A5C6E', '#F3E4C6')
     return c, {}
 
@@ -39,13 +41,13 @@ def stone_trim():
     return c, {}
 
 def paving_ivory():
-    c, t = masonry('paving_ivory', 11, ['#BFAE8F', '#CBBB9C', '#B3A284', '#C4AD90', '#B4AAA0', '#CDB98F'], [4, 2.5, 2, 1.3, 1.6, 1], '#E3D3B2', '#93836F', ['#5B5560', '#54505c', '#5f6350', '#66596a'],
-                   drift=[('#D8C391', .28, 1.7), ('#9C949C', .42, 1.5), ('#C9A386', .25, 1.2)], grad=(.12, .12), rad=(.03, .08), wob=.014, chips=.18, under='#5d5660', under2='#6f6a5c',
-                   st=((.20, .11, .46, .15, 14, .9, 1.0, .45), (.24, .12, .42, .13, 26, .7, .88, .6)), jw=(.014, .036), jop=(.35, .9), miss=.15, bottom=(.03, .06), top=(.014, .03), pil=(.05, .022), spread2=22, laid=.75)
-    r = c.r; wear = sstep(.04, .24, t.sd)                                    # feet polish the middle of every slab, dirt gathers at its edges
-    dabs(c, shade(c.base, .055, .92)[t.id], .24, .42, .12, 0, spread=35, op=.34, where=wear * .8, clip='cell')
-    m = sstep(.020, -.01, t.sd) * sstep(.05, .6, c.noise(.9, 41, 2)); dabs(c, '#6F8438', .045, .075, .035, 0, 80, op=.8, where=m, j=(.05, .012), h=.8); dabs(c, '#A8B34A', .07, .05, .022, 0, 80, op=.7, where=m, j=(.04, .012), h=.9)
-    cracks(c, [(*r.uniform(0, 4, 2), r.uniform(0, 180)) for _ in range(7)], '#5B5560', '#E3D3B2', W=.012, length=(.3, .9)); return c, {}
+    """Flagstones: every slab one tone out of four, a light upper left edge, a slightly darker heart, few scratches."""
+    c, t = masonry('paving_ivory', 11, ['#CDBD9D', '#C0AF90', '#B2A187', '#C4B093'], [3, 3, 2, 2], '#E6D7B6', '#93836F', ['#5B5560', '#5B5560', '#615c62', '#66596a'],
+                   drift=[('#D3BF94', .20, 1.7), ('#A39A9E', .26, 1.5)], grad=(.26, .16), rad=(.03, .08), wob=.012, chips=.16, under='#5d5660', under2='#6f6a5c',
+                   st=((.20, .11, .50, .16, 12, .9, 1.0, .45), (.30, .16, .46, .14, 15, .5, .92, .6)), jw=(.014, .034), jop=(.45, .9), miss=.08, bottom=(.03, .06), top=(.022, .042), topn=(2, 3), leftn=(2, 3), topop=(.6, .95), pil=(.05, .022),
+                   spread2=20, laid=.85, basej=(.006, .002, .05), slant=.55, heart=.17)
+    r = c.r; m = sstep(.020, -.01, t.sd) * sstep(.05, .6, c.noise(.9, 41, 2)); dabs(c, '#6F8438', .045, .075, .035, 0, 80, op=.8, where=m, j=(.05, .012), h=.8); dabs(c, '#A8B34A', .07, .05, .022, 0, 80, op=.7, where=m, j=(.04, .012), h=.9)
+    cracks(c, [(*r.uniform(0, 4, 2), r.uniform(0, 180)) for _ in range(3)], '#5B5560', '#E3D3B2', W=.012, length=(.3, .8)); return c, {}
 
 def slate_teal():
     name = 'slate_teal'; c = Canvas(size(name), seed=7); r = c.r; C = np.array(cells(name), F); n = len(C); s = c.size                 # +v runs DOWN the roof

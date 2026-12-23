@@ -24,6 +24,7 @@ export const LOOKS: Record<string, Look> = {
   mass: { turn: 0.0, face: 0.2, puff: 0.3, translucency: 0.2, sway: 0.0, flutter: 0.0, leafy: 0.2, lift: 0.14 },
   clump: { turn: 0.3, face: 0.1, puff: 0.35, translucency: 0.2, sway: 0.0, flutter: 0.0, leafy: 0.12, lift: 0.3 },
   hang: { turn: 0.55, face: 0.35, puff: 0.35, translucency: 0.45, sway: 0.22, flutter: 0.03, leafy: 0.3, lift: 0.2 },
+  drift: { turn: 0.45, face: 0.12, puff: 0.2, translucency: 0.5, sway: 0.28, flutter: 0.02, leafy: 0.3, lift: 0.3 },
   ground: { turn: 0.35, face: 0.12, puff: 0.15, translucency: 0.5, sway: 0.28, flutter: 0.02, leafy: 0.3, lift: 0.3 },
 };
 

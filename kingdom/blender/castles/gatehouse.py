@@ -4,11 +4,12 @@ import parts as P, kit, numpy as np, math
 from parts import GOLD, TRIM, IVORY
 t0 = time.time(); kit.reset(); g = P.LAYOUT['heroCastle']['gate']; W, H, D, TOP = g['width'], g['height'], g['depth'], g['top'] + .3; X0, Y0 = g['pos'][0], -(g['pos'][2] + D / 2)
 p = kit.Part('CAS_Gatehouse', 31); c = kit.Part('CAS_Gatehouse_Cloth', 32); S = P.at((0, 0, 0), 0); N = P.at((0, D, 0), 180); B = 7.2; r = p.r
+NZ = np.array([.78, .725, .83])      # courtyard front above the band: a middle to dark violet ivory, so that arch, frieze and frames stand out light
 wear = lambda u, v: np.clip(.6 * np.clip(1 - np.asarray(v) / 3.5, 0, 1) ** 1.4 * (.7 + .6 * kit.noise(np.c_[np.asarray(u) * .4, np.asarray(v) * .3, np.zeros(len(v))], 3)), 0, .8)
 wearN = lambda u, v: np.clip(wear(u, v) * 1.2 + .22 * np.clip(kit.noise(np.c_[np.asarray(u) * .35, np.asarray(v) * .2, np.zeros(len(v))], 8) + .3, 0, 1), 0, .85)
 def wall(m, holes, z0, z1, relief, wr, y=0.12, x=B, seed=0):
     sf = lambda u, v, d: (np.c_[np.asarray(u, float), y - np.asarray(d, float) - .05 * np.clip(1 - np.asarray(v) / 6, 0, 1) * 6, np.asarray(v, float), np.ones(len(np.atleast_1d(u)))] @ np.asarray(m).T)[:, :3]
-    tn = P.wash(sf, 40 + int(seed * 9), (13.6, z1, 15.7), inner=(lambda q: np.ones(len(q))) if seed else None, runs=(-x, x, 3.0), size=7); P.skin(p, sf, (-x, x), (z0, z1), holes, cols=tn.cols, wear=wr, wander=.03, uv0=(0, seed), tint=tn); P.stones(p, sf, (-x, x), (z0, z1), relief, depth=(.03, .085), holes=holes, margin=.34, bevel=.05, uv0=(0, seed), wear=wr, tint=tn)
+    tn = P.wash(sf, 40 + int(seed * 9), (13.6, z1, 15.7), inner=(lambda q: np.ones(len(q))) if seed else None, runs=(-x, x, 3.0), size=7, zones=((5.0, 60, NZ),) if seed else ()); P.skin(p, sf, (-x, x), (z0, z1), holes, cols=tn.cols, wear=wr, wander=.03, uv0=(0, seed), tint=tn); P.stones(p, sf, (-x, x), (z0, z1), relief, depth=(.03, .085), holes=holes, margin=.34, bevel=.05, uv0=(0, seed), wear=wr, tint=tn)
 near = lambda c0, hs: lambda u, v: np.maximum(.28 * c0(u, v), max((.45 * np.clip(1.4 - np.hypot(np.maximum(np.abs(u - (h.min(0)[0] + h.max(0)[0]) / 2) - np.ptp(h[:, 0]) / 2, 0), np.maximum(np.abs(v - (h.min(0)[1] + h.max(0)[1]) / 2) - np.ptp(h[:, 1]) / 2, 0)), 0, 1) for h in hs), key=lambda a: a.sum()))
 
 # ---------------------------------------------------------------- south front
@@ -21,10 +22,10 @@ zg = 15.72; P.corbels(p, (-6.0, .12, zg), (6.0, .12, zg), 9, out=1.05, h=1.0, w=
 for i in range(6): p.block((2.02, 1.35, .30), at=(-5.05 + i * 2.02, -.38, zg - .02), mat=TRIM, bevel=.06)
 P.moulding(p, [(-6.1, zg - .08), (6.1, zg - .08)], [(x * .075, y * .075) for x, y in P.ROLL], GOLD, m=S, y=-1.05, bevel=0)
 P.balustrade(p, (-6.0, -.84, zg + .26), (6.0, -.84, zg + .26), .80, .30, bay=2.0)
-for x, h, k in ((-2.8, 2.65, 'lancet'), (0, 2.85, 'lancet'), (2.8, 2.65, 'lancet')): hs.append(P.shift(P.window(p, P.at((x, .10, zg + .62), 0), 1.45, h, k, gold=True, frame=.30, tint=(2.6, 1.9, 1.05)), (x, zg + .62)))
+for x, h, k in ((-2.8, 2.65, 'lancet'), (0, 2.85, 'lancet'), (2.8, 2.65, 'lancet')): hs.append(P.shift(P.window(p, P.at((x, .10, zg + .62), 0), 1.45, h, k, gold=True, frame=.30, tint=P.LIT), (x, zg + .62)))
 wall(S, hs, -3, TOP, near(P.clump(5, 3, .1, .5), hs), wear)
 P.string_course(p, (-6.5, .12, TOP - .32), (6.5, .12, TOP - .32), .42, .55, gold=True)
-GH, GW = 7.6, 12.6; zr = 2.55; ro = P.rose(p, P.at((0, .10, TOP + zr), 0), 1.42, 8, frame=.42, tint=(2.8, 2.0, 1.0)); P.gable(p, P.at((0, .10, TOP + .15), 0), GW, GH, .8, crockets=5, hole=[P.shift(ro, (0, zr - .15))], finial_s=1.25)
+GH, GW = 7.6, 12.6; zr = 2.55; ro = P.rose(p, P.at((0, .10, TOP + zr), 0), 1.42, 8, frame=.42, tint=P.LIT); P.gable(p, P.at((0, .10, TOP + .15), 0), GW, GH, .8, crockets=5, hole=[P.shift(ro, (0, zr - .15))], finial_s=1.25)
 P.emblem(p, P.at((0, -.07, TOP + 5.2), 0), 1.35, thick=.2)
 for s in (-1, 1):       # slim piers that lean towards each other, with pinnacles
     q = P.at((s * 6.45, .10, 0), 0, roll=-s * .9); P.buttress(p, q, 1.25, 1.75, 17.4, stages=(.34, .72), top='slope', shrink=.80, foot=3.2, wear=.45); P.pinnacle(p, P.mul(q, (0, -.42, 16.6)), 1.05, 7.2 if s < 0 else 6.4, crockets=4)
@@ -38,12 +39,16 @@ for q in hood[[0, -1]]: p.block((.55, .5, .5), at=(q[0], -.12, q[1] - .42), m=N,
 za = 14.0; a, b = P.pt(N, (-6.6, .12, za)), P.pt(N, (6.6, .12, za)); P.corbels(p, a, b, 8, out=1.55, h=1.35, w=.52, top=.28)
 for i in range(7): p.block((1.86, 1.85, .30), at=(-5.58 + i * 1.86, -.65, za - .30), m=N, mat='paving_ivory', bevel=.05)
 P.balustrade(p, P.pt(N, (-6.6, -1.32, za - .02)), P.pt(N, (6.6, -1.32, za - .02)), 1.05, .32, bay=1.9, wear=.25)
-hn.append(P.shift(P.door(p, P.at(P.pt(N, (-4.55, .12, za)), 180), 1.25, 2.7, step=False), (-4.55, za)))
+hn.append(P.shift(P.window(p, P.at(P.pt(N, (-4.45, .10, za + .06)), 180), 1.6, 3.7, 'double', sill=False, gold=True, tint=P.LIT), (-4.45, za + .06)))      # glazed door to the gallery
 hn.append(P.shift(P.window(p, P.at(P.pt(N, (3.75, .10, za + .75)), 180), 1.9, 3.9, 'double', gold=True, tint=P.LIT), (3.75, za + .75)))
-P.sun_disc(p, P.at(P.pt(N, (-.35, .10, za + 3.0)), 180), 1.42); hn.append(P.shift(P.window(p, P.at(P.pt(N, (-2.55, .12, za + 1.0)), 180), .42, 1.9, 'slot'), (-2.55, za + 1.0)))
+P.sun_disc(p, P.at(P.pt(N, (-.35, .10, za + 3.0)), 180), 1.42)
 wall(N, hn, -3, TOP, near(P.clump(9, 3, .1, .5), hn), wearN, seed=1.3)
 P.string_course(p, P.pt(N, (-6.5, .12, TOP - .32)), P.pt(N, (6.5, .12, TOP - .32)), .42, .55)
-rn = P.rose(p, P.at(P.pt(N, (0, .10, TOP + 2.5)), 180), 1.05, 6, frame=.34, tint=P.LIT); P.gable(p, P.at(P.pt(N, (0, .10, TOP + .15)), 180), GW, GH, .8, crockets=4, hole=[P.shift(rn, (0, 2.35))], finial_s=1.0)
+rn = P.rose(p, P.at(P.pt(N, (0, .10, TOP + 2.5)), 180), 1.05, 6, frame=.34, tint=P.LIT); P.gable(p, P.at(P.pt(N, (0, .10, TOP + .15)), 180), GW, GH, .8, crockets=4, hole=[P.shift(rn, (0, 2.35))], finial_s=1.0, tint=lambda u, v: np.repeat([[.90, .855, .945]], len(np.atleast_1d(u)), 0))
+C_ = P.arch_curve(W, H, min(W * .86, H * .6), 12, .05, grow=2 * .55 + .42, jambs=False); zf = 11.22; xf = float(np.interp(zf + .95, C_[len(C_) // 2:, 1][::-1], C_[len(C_) // 2:, 0][::-1]))      # carved band under the gallery, left and right of the arch
+xl = float(np.interp(zf, C_[len(C_) // 2:, 1][::-1], C_[len(C_) // 2:, 0][::-1])); print('frieze from', round(xf, 2), round(xl, 2))
+for a, b in ((-6.9, -xl), (xl, 6.9)): P.frieze(p, P.pt(N, (a, .12, zf)), P.pt(N, (b, .12, zf)), .95, .08)
+for a, b in ((-7.15, -5.35), (5.35, 7.15)): P.band_course(p, P.pt(N, (a, .12, 4.5)), P.pt(N, (b, .12, 4.5)))
 for i, (x, z) in enumerate(((-5.35, 5.6), (5.35, 5.6))): P.lantern_bracket(p, P.at(P.pt(N, (x, .1, z)), 180), .95, .95, name=f'SKT_light_amber_{3 + i:02d}', radius=6, intensity=1.0)
 for x in (-2.9, 1.75): P.lantern_bracket(p, P.at(P.pt(N, (x, .1, za + 3.0 if x < 0 else za + 1.9)), 180), .6, .6, name=f'SKT_light_amber_{7 if x < 0 else 8:02d}', radius=4, intensity=.7) if x > 0 else None
 P.gable_roof(p, P.at((0, .85, TOP + .15), 0), GW - .5, D - 1.7, GH - .35, over=.55, scale=1.3)
