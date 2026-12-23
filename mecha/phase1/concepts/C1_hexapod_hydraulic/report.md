@@ -1,124 +1,139 @@
-# C1: six legs, central diesel, hydraulic (against calculator and requirements P1-0.2)
+# C1: six legs, central diesel, hydraulic (fix 1, against calculator and requirements P1-0.4)
 
-## 1. Description and why the legs are where they are
-A 62.3 t (15 % growth included) six-legged machine. A slewing torso carries the cab at the front centre, a cutting arm on the right shoulder with a KEMROC EK 160 chain cutter, and a brace/rake arm on the left. One 285 kW diesel drives three equal pumps. Each leg has yaw, hip and knee joints, each moved by a pair of cylinders (36 leg cylinders).
+## 1. What changed and why
+Independent review found the leg cylinders over pressure inside their own stance range, the mass 5-6 t light, and a machine that could go over after losing a leg if the ground under the lifted foot was 0.15 m low. All three are fixed on paper. The price is 11 t.
 
-- **Footprint 6.6 x 5.0 m, middle feet at 6.2 m.** Leg torque barely changes with footprint (744-754 kNm at best over 6.4-8.0 m length, in a sweep on calculator P1-0.1), so the footprint was set by mining stability. A shorter one loses tipping margin; a longer one adds frame and foot-height range for nothing.
-- **One leg in the air at a time, always.** A gait lifting two legs also reaches 0.25 m/s, but losing a leg in it puts the machine over (my simulation: not arrested). It is rejected.
-- **Levelling limited to 15 deg.** At 20 deg the hip cylinders cannot give both the range and the force (about 500-600 bar needed). The body therefore leans 10 deg on a 25 deg slope.
-- **EK 160 over the drums.** The chain cutter's larger diameter and lack of sideways feed give the lowest reaction. On this same machine the EKT 160 drum gives LC1 1.38 / 1.03, the KR 165 1.42 / 1.08 and the 220 kW EK 220 0.91 / 0.99: all fail.
-
-**Can the mass come down?** Not usefully. There is no ballast, so mass follows from the parts. I removed 1.5 t (one slew drive, lighter boom, 800 mm cutter, smaller tanks, smaller knee cylinders), from 63.8 t. LC1 has spare margin but LC2 does not: at 0.9 x mass, LC2 tipping drops to 1.05 and fails (needs 1.10). The floor for this footprint is about 59 t.
-
-## 2. Key figures
-| Figure | Value | Basis |
+| Figure | Before (P1-0.2) | Now (P1-0.4) |
 |---|---|---|
-| Mass, weight | 62.3 t, 611 kN; legs 3.55 t each before growth (39 % of machine) | bottom-up list, 29 items |
-| Worst leg load / foot pressure | 275 kN / 459 kPa; standing 170 kPa | firstpass |
-| Hip, knee, yaw torque | 768, 610, 264 kNm | firstpass |
-| Cylinder pressure at those torques | hip 323, knee 345, yaw 298 bar (350 rated) | extra_calcs 1 |
-| Slope margin, 25 deg | 1.14 m (needs 0.30) | firstpass |
-| LC1 tipping / sliding | **1.67 / 1.51** (any direction: 1.66 / 1.26) | firstpass |
-| LC2 tipping / sliding | **1.17 / 1.07** (any direction: 1.17 / 0.98), no brace credit | firstpass |
-| Worn picks (information) | 1.30 / 1.21 | firstpass |
-| Net output at 50 / 75 / 100 MPa | 48 / 31 / 15.6 t/h; shift average 29 / 18 / 9.4 | firstpass |
-| Walking | 0.25 m/s level at 168 kW mean shaft; 0.10 m/s on 25 deg | extra_calcs 3, 5 |
-| Pump flow, walking peak | 930 l/min of 1 072 available | extra_calcs |
-| Oil heat | 137 kW walking, 56 kW cutting; 175 kW cooler | extra_calcs 5 |
-| Engine, fuel | 285 kW for 238 kW needed; 299 L/shift, 400 L tank | firstpass, S-C1-1 |
+| Mass; one leg before growth | 62.3 t; 3.55 t | **73.3 t; 4.85 t** |
+| Hip, knee, yaw torque, kNm | 768, 610, 264 | 876, 604, 282 |
+| Peak cylinder pressure at design load, bar (limit 320) | 323, 345, 298 over part of the range (reviewer: 377 hip, 395 knee) | **304, 285, 299 over every pose** |
+| Leg steel at design load, MPa (limit 180) | 200-230, side bending ignored | 170 femur, 170 tibia, side bending and twist included |
+| Slope margin, 25 deg | 1.14 m | 1.47 m |
+| **Margin after losing a stance leg**, 25 deg / level | -0.53 / -0.17 m | **+0.08 / +0.06 m** |
+| Highest leg load after the loss | 374 kN | 377 / 370 kN (389 kN in my timed simulation), needing at most 210 bar of 350 |
+| Worst / standing foot pressure | 459 / 170 kPa | 419 / 184 kPa, foot area 0.60 to 0.65 m2 |
+| LC1 tipping / sliding | 1.67 / 1.51 | 2.16 / 1.82 |
+| LC2 tipping / sliding | 1.17 / 1.07 | 1.40 / 1.32 |
 
-**Walking sizes the oil cooler, not cutting.** My first hydraulic layout (one pressure per side) needed about 540 kW mean at the pumps to walk level. The final one needs 132 kW, using a longer stride, a gentler swing profile and three hydraulic measures: separate pressure rails for loaded and swinging legs, one cylinder of each pair by-passed during swing, and regenerative extension. These use standard valve functions, but the leg selector blocks are custom manifolds.
+Part of the LC1/LC2 gain is not design: the calculator now derives the tool heading, and EK 160 speed rose from 60 to 65 rpm (S2b), which lowers working force from 56.2 to 51.9 kN. The old design scores 2.17 / 1.69 and 1.41 / 1.23 on that basis.
 
-## 3. Losing a leg mid-step, or all power
-**Losing one stance leg (R09).** With one leg already lifted, the centre of gravity can fall outside the four remaining feet. It is therefore *not* statically stable in the normal gait; the lifted foot catches it. No control action is needed: holding valves freeze the lifted leg where it is.
+## 2. The design
+A slewing torso carries the cab front centre, a cutting arm on the right shoulder with a KEMROC EK 160 chain cutter, and a brace/rake arm on the left. One 285 kW diesel drives four equal pumps. Six legs with yaw, hip and knee joints, two cylinders each (36 leg cylinders).
 
-| Gait | Margin after loss | Tilt when foot lands | Landing | Tilt after leg gives |
+- **Footprint 5.4 x 4.8 m, middle feet at 5.8 m** (was 6.6 x 5.0 m). Leg-loss margin barely depends on footprint in my optimisation: a 6.6 x 5.0 m footprint gave the same result within 0.01 m in a trial run. A smaller one needs less foot height range, so the body can be levelled further.
+- **Levelling 23.5 deg** (was 15). This is the strongest lever for leg loss. A longer femur (2.4 m, was 1.8), tibia 2.2 m and new pin positions make it possible; the old hip geometry could not.
+- **Front and rear legs point 75 deg outward**, nearly sideways, which cuts hip and knee travel and oil flow.
+- **Hip cylinders 2 x 180/125, knee 2 x 190/130, yaw 2 x 140/90 mm.**
+- **Torso frame 5.6 t** (was 4.3), scaled from the Cat 374 swing frame at 6.45 t.
+- **Passive slew relief at 300 kNm.** Stall needs 266 kNm; 744 kNm would slide or tip the machine. The relief therefore opens first, by a factor of 2.5, with no control action (R13).
+
+## 3. Losing a leg, or all power
+**How it stays stable.** One leg is in the air at a time (order L3, L2, L1, R3, R2, R1). Before each lift the body sways up to 0.30 m so that the weight sits inside *any* four of the five remaining feet. A linear programme finds the sway path with the lowest body speed that holds the margin at every instant and slope direction, within 0.05 g. The lifted foot is not needed to catch the machine, so low ground under it no longer matters.
+
+| Gait | Speed | Stride, sway | Margin after loss, firstpass / my timed simulation | Pressure needed after loss |
 |---|---|---|---|---|
-| Level, 0.25 m/s | -0.14 m | 5.0 deg | 0.48 m/s, 6 kJ, 105 kN | 5.5 deg |
-| 25 deg, 0.10 m/s, lift <= 0.20 m | -0.40 m | 5.7 deg | 0.74 m/s, 20 kJ, 325 kN | **8.1 deg** |
-| 25 deg, secure gait, 0.031 m/s | 0.00 m | none | none | none |
+| 25 deg slope | 0.102 m/s | 1.6 m, 0.30 m | **+0.08 / +0.058 m** | 210 bar |
+| Level | 0.252 m/s | 2.0 m, 0.23 m | **+0.06 / +0.061 m** | 170 bar |
+| Step crossing, level, 0.65 m lift | 0.102 m/s | 1.6 m, 0.30 m | +0.134 / +0.136 m | 186 bar |
 
-Landing force assumes 0.10 m stopping travel; at 0.05 m it is 528 kN. The 380 bar port reliefs open at about 303 kN and cap it, so the leg sinks up to 0.11 m. Once caught, the margin is at least 0.59 m. The skid is never the first contact.
+Pressure is checked pose by pose for each surviving leg, using the load split that minimises it. Legs that reach relief yield and pass load on, so such a split is reachable, but that settling is not simulated.
 
-The common tool gives a worse margin (-0.53 m, phase-end feet). Repeating the sum by hand with that value: 28.6 kJ, 166 kN static share, 0.21 m of leg travel, **9.1 deg final tilt**. That passes the 10 deg limit with only 0.9 deg to spare. With a 0.25 m lift the landing tilt rose from 5.7 to 7.1 deg, so **lift on slopes must be limited to 0.20 m**; higher obstacles need the secure gait. The model is quasi-static with point masses, and needs a dynamic simulation and a drop test.
+**This is a thin margin and it depends on control.**
+- A centre-of-gravity error of 0.05 m leaves +0.03 m on the slope and +0.01 m on level ground. More sway buys more margin: a sway path exists for 0.30 m on the slope at 0.10 m/s, but with more oil flow and leg range, which I have not sized. On level ground the limit is about 0.08 m at 0.25 m/s and 0.15 m at 0.20 m/s.
+- Levelling of only 21 deg instead of 23.5 loses the slope margin (-0.01 m).
+- **There is no passive fallback.** If the sway is missing and the foot lands on ground 0.15 m low, my estimate of final tilt is 11 deg on level and 14 deg on the slope, both over the 10 deg limit. Sway and levelling are therefore safety functions: the machine must refuse to lift a leg until the sway is measured as complete.
+- The analysis is quasi-static. The sudden load transfer needs a dynamic simulation and a drop test.
 
-**Losing all power (R08).** Valves on each cylinder lock every joint. Five feet stay down, and the margin is at least 1.14 m. At an assumed 1 ml/min leakage the body sinks under 1 mm in 10 minutes.
+**All power lost (R08).** Valves on each cylinder lock every joint. Five feet are down and the margin is at least 1.47 m (1.42 m in my simulation). At an assumed 1 ml/min leakage the body sinks under 1 mm in 10 minutes.
 
-## 4. Main parts
+## 4. Hydraulics and power
+Swaying a 73 t body with cylinders sized for the design leg load takes much more oil: peak 1 819 l/min (was 930), above 1 623 l/min for only 5 % of the time.
+
+| Item | Value |
+|---|---|
+| Pumps | 4 x 190 cc at 1 980 rpm, 1 430 l/min (was 3) |
+| Accumulators | 50 l; worst step needs 4.4 l and 192 kJ, about 15 l and 300 kJ usable |
+| Shaft power | cutting 238 kW; level walk 262 kW mean, 526 kW peak; slope 208 mean, 441 peak |
+| Engine | 285 kW: 9 % above level-walk mean. Peaks come from the accumulators |
+| Oil heat | 226 kW walking, 56 kW cutting; cooler 230 kW, so **no margin for continuous level walking** |
+| Fuel | 317 L/shift (firstpass), 320 L with my walking power; 400 L tank |
+
+Two pressure rails (loaded and swinging legs), a by-passed cylinder in swing, and regenerative extension are kept. The foot peaks at 3.3 m/s in the level swing, which is fast.
+
+**Output** (calculator, low to high): 33-48 t/h at 50 MPa, 21-31 at 75, **10.8-17.7 at 100 MPa** net while cutting. The low figure uses the three chain-cutter field rates found (S13).
+
+## 5. Main parts
 | Part | Maker, model | Mass kg | Grade |
 |---|---|---|---|
-| Cutter | KEMROC EK 160, 150 kW, 80 kN, 120 MPa limit | 3 650 | A (S2) |
-| Engine | Volvo Penta TAD1182VE Stage V, 285 kW at 1 800 rpm | 1 036 dry | A (S-C1-1) |
-| Pumps, 3 off | Bosch Rexroth A11VO190, 2 100 rpm limit, used at 1 980 | about 100 each | B, 1997 edition (S-C1-4) |
-| Main valves | Bosch Rexroth M7-22, 380/420 bar, 400 l/min | 19.5 per section | A (S-C1-5) |
-| Swing drives, 3 off | GFB 36 T3 (Rexroth, now ZF), 17.5 kNm | 225 each | B/C (S-C1-6) |
-| Slew bearing | Liebherr KUD01600 | 323 | B (S-C1-7) |
-| Hose-rupture and holding valves | Bucher ESV, 420 bar | in leg services | B (S-C1-10) |
-| Knee and boom cylinders | 160/110, same size as Komatsu PC490 boom cylinder | 239 (own estimate) | size B (S-C1-9) |
-| Hip 200/125, yaw 140/90 cylinders | excavator-type, made to order | 300, 130 (own estimate) | maker TO VERIFY |
+| Cutter | KEMROC EK 160, 150 kW, 80 kN, 65 rpm | 3 650 | A (S2, S2b) |
+| Engine | Volvo Penta TAD1182VE Stage V, 285 kW at 1 800 rpm | 1 036 dry (a newer sheet says 1 057) | A |
+| Pumps, 4 off | Bosch Rexroth A11VO190, limit 2 100 rpm | about 100 each | B, 1997 edition |
+| Main valves | Bosch Rexroth M7-22, 380/420 bar, 400 l/min | 19.5 per section | A |
+| Slew drives, 3 off | GFB 36 T3 (Rexroth, now ZF), 17.5 kNm | 225 each | B/C |
+| Slew bearing | Liebherr KUD01600 | 323 or 274, sources differ | B, TO VERIFY |
+| Holding valves | Bucher ESV, 420 bar | in leg services | B |
+| Knee cylinders | 190/130, the bore and rod of the Hitachi ZX490 arm cylinder | 409 (own estimate) | size B |
+| Hip 180/125, yaw 140/90 cylinders | excavator type, made to order | 357, 150 (own estimates) | maker TO VERIFY |
 
-Sources: S-C1-1 volvopenta.com engine range 47712422. S-C1-4 RA 92500 excerpt. S-C1-5 RE 64295. S-C1-6 RE 77201 and distributor excerpts. S-C1-7, S-C1-9, S-C1-10 search excerpts of maker pages. S-C1-8 Volvo EC500 Electric boom 4 368 kg and arm 2 416 kg, excerpt. Rexroth's CDH1/CDH2 cylinders are marked "blocked for new application", so they are not used.
+If only mill-type cylinders are available (Rexroth CDH2 table, itself blocked for new use and rated 250 bar), hip and knee sets add roughly 0.35 t per leg, about 2.5 t in total with growth.
 
-## 5. Requirements
+## 6. Requirements
 | ID | Result | Status |
 |---|---|---|
-| R01, R02 | cab in torso; legs, torso, two arms | pass by layout, no CAD yet |
-| R03 | 1.14 m | pass |
-| R04 | 1.50 at mu 0.70 | pass; needs mu >= 0.61 |
-| R05 | 0.65 m lift in secure gait, level, no infeasible poses | pass (level ground only) |
-| R06 | 170 / 459 kPa | pass; about 505 kPa for an instant in a leg-loss landing |
-| R07 | 0.251 / 0.101 m/s | pass, no margin on slope |
-| R08 | 1.14 m | pass |
-| R09 | 8.1 deg (9.1 deg with common-tool margin) | pass, **marginal**, relies on lift limit |
-| R10 | rated 120 MPa; 6.2 m3/h modelled at 100 MPa | pass on paper; demonstration outstanding |
-| R11 | 15.6 t/h net at 100 MPa | target |
-| R12 | 0.5-6.0 m reached with 3-link arm | pass (kinematics) |
-| R13 | 1.67 / 1.51 | pass |
-| R14 | 1.17 / 1.07 | pass, **marginal** |
-| R15 | 1.34 shifts per tank | pass; water is refilled by hose |
+| R01, R02 | cab in torso; legs, torso, two arms | pass by layout, no CAD |
+| R03 | 1.47 m | pass |
+| R04 | 1.50 at friction 0.70 (1.32 with 0.05 g, reviewer A) | pass |
+| R05 | 0.65 m lift, level, no infeasible poses | pass on level ground |
+| R06 | 184 / 419 kPa | pass; relies on active load sharing |
+| R07 | 0.252 / 0.102 m/s | pass, no reserve |
+| R08 | 1.47 m | pass |
+| R09 | +0.08 m slope, +0.06 m level; 210 of 350 bar | **pass on static margin, thin; depends on sway control** |
+| R10 | maker's rating 120 MPa, but maker's mining page says up to 80 MPa | **not assessable until a cutting trial** |
+| R11 | 10.8-17.7 t/h net at 100 MPa | target |
+| R12 | 0.5-6.0 m reached | pass (kinematics) |
+| R13 | 2.16 / 1.82; passive slew relief | pass |
+| R14 | 1.40 / 1.32, no brace credit | pass |
+| R15 | 1.25 shifts per tank | pass |
 | R16 | cooler sized at 35 deg C; cold start not studied | not assessable yet |
-| R17 | needs 623 kN lateral, 126 kJ, 1 221 kN vertical | not assessable; machine exceeds the 50 t scope of ISO 12117-2 (excerpt) |
-| R18, R19 | no noise, vibration or dust data; no cab layout | not assessable yet |
+| R17 | 733 kN lateral, 149 kJ, 1 438 kN vertical | not assessable; above the 50 t scope of ISO 12117-2 (excerpt) |
+| R18, R19 | no noise, vibration, dust or cab layout data | not assessable yet |
 | R20 | 0.88 m3/min | pass on assumed cycle |
-| R21 | GBP 41 M | pass; upper range fails |
-| R22 | all parts exist; hip/yaw cylinders and leg manifolds made to order | pass, confirm quotes |
-| R23 | heaviest module 24 t (all six legs), 3.0 m wide | pass |
+| R21 | GBP 41.5 M; 49-57 M with reviewer C's 200-250 person-years | **not demonstrated** |
+| R22 | all parts exist; leg cylinders and manifolds made to order | pass, confirm quotes |
+| R23 | heaviest module 33.5 t (all legs), 3.0 m wide | pass |
+| R24 | cut point about 1.8 m ahead of the front feet; FOPS II cab | not assessable; needs face survey rule |
+| R25 | slope checked in 24 directions, walking straight only | not assessed: turning, transitions, steps on a slope |
+| R26 | each leg has hand-pump ports and manual lock release (design intent) | not assessed |
+| R27 | suppression mass carried; 520 L of oil near the engine | not assessed |
+| R28 | friction limits known: 0.61 on 25 deg, about 0.46 for LC2 | not assessed; needs ground sensing |
 
-## 6. Sensitivity (+/-20 %)
+## 7. Sensitivity (+/-20 %)
 | Change | LC1 tip / slide | LC2 tip / slide | Other |
 |---|---|---|---|
-| Friction -20 % | 1.67 / **1.21 fail** | 1.17 / **0.94 fail** | slope slip **1.20 fail** |
-| Friction +20 % | 1.67 / 1.82 | 1.17 / 1.28 | slope slip 1.80 |
-| Mass -20 % | **1.33 / 1.23 fail** | **0.94 / 0.98 fail** | hip 614 kNm |
-| Mass +20 % | 2.00 / 1.71 | 1.41 / 1.30 | hip 922 kNm, **over cylinder rating** |
-| CoG height +20 % / -20 % | 1.61 / 1.51; 1.72 / 1.51 | 1.13 / 1.06; 1.21 / 1.07 | slope margin 1.05; 1.24 m |
-| Rock +20 % (60/90/120 MPa) | unchanged | unchanged | 40 / 21 / 8 t/h |
-| Rock -20 % (40/60/80 MPa) | unchanged | unchanged | 60 / 40 / 27 t/h |
+| Friction -20 % / +20 % | 2.16 / 1.45; 2.16 / 2.18 | 1.40 / 1.05; 1.40 / 1.58 | slope slip **1.20 fail**; 1.80 |
+| Mass -20 % | 1.73 / 1.58 | 1.12 / **0.95 fail** | hip 701 kNm |
+| Mass +20 % | 2.59 / 1.98 | 1.68 / 1.55 | hip 1 051 kNm, about 365 bar: **fail**; 503 kPa: **fail** |
+| CoG height -20 % / +20 % | 2.23 / 1.82; 2.09 / 1.81 | 1.44 / 1.33; 1.35 / 1.31 | leg-loss margin 0.11; 0.05 m |
+| Rock +20 % (60/90/120 MPa) | unchanged | unchanged | 28-40 / 14-22 / 6-11 t/h |
+| Rock -20 % (40/60/80 MPa) | unchanged | unchanged | 41-60 / 28-40 / 19-28 t/h |
 
-Putting the brace pad on the ground does not raise the LC2 minimum, because the worst cases are at the machine's side.
+With worn picks (information) LC1 is 1.69 / 1.57. For any force direction, sliding is 1.47 in LC1 and 1.02 in LC2. Other KEMROC tools on this machine still fail: EKT 160 drum LC2 sliding 0.71, KR 165 0.66, EK 220 chain 0.36.
 
-## 7. Cost to prototype (GBP M, all my assumptions except the two common rates)
-Engineering, software and safety case, 150 person-years at 120k: 18.0. Fabricated steel, 30 t at 20/kg: 0.6. Hydraulics and 45 cylinders 1.3. Engine, electrics, sensors 0.9. Cutter 0.45. Cab and tests 0.7. Leg and foot rigs 2.0. Hardware-in-loop rig 1.2. Assembly hall 2.2. Trials 1.8. Assessment and insurance 1.2. Transport and rework 1.3. Subtotal 31.7, contingency 30 % 9.5, **total 41.1 (range 33-53)**.
+## 8. Cost to prototype (GBP M, my assumptions except the common staff and steel rates)
+Engineering, 150 person-years at 120k: 18.0. Steel, 33 t at 20/kg: 0.66. Hydraulics 1.5. Engine, electrics, sensors 0.9. Cutter 0.45. Cab and tests 0.7. Leg and foot rigs 2.0. Hardware-in-loop rig 1.2. Assembly hall 2.2. Trials 1.8. Assessment and insurance 1.2. Transport and rework 1.3. Subtotal 31.9, contingency 30 % 9.6, **total 41.5**.
 
-## 8. Top risks
-1. Friction below about 0.56 on the bench (0.61 on slopes) fails stability. Test first, on a foot rig.
-2. EK 160 at 100 MPa: the maker's table says 120 MPa, but its text describes mining at 15-80 MPa. Needs a cutting trial.
-3. Leg mass: 3.55 t is an estimate; each extra 100 kg per leg adds 0.7 t and raises every torque.
-4. Knee cylinder at 345 of 350 bar, with 0.91 of 0.92 m stroke used in the secure gait: no room for growth.
-5. R09 landing: dynamic effects could use up the 0.9 deg margin.
-6. Two-rail hydraulics and 18-joint control: no crewed hydraulic walker near this mass was found.
-7. Packaging of four cylinders above each femur is unproven until CAD.
-8. Weld fatigue: 200-230 MPa at design torque needs detailed assessment.
+## 9. Still failing, marginal or open
+1. **Leg loss depends on sway and levelling control**, with 0.06-0.08 m to spare. No passive fallback.
+2. **EK 160 in 100 MPa rock is unproven.** Needs a trial.
+3. Friction 20 % low fails slope slip. Test on a foot rig first.
+4. Hip cylinders at 304 bar leave about 5 % for growth beyond the 15 % allowance.
+5. Only 0.16 m of ground clearance under the uphill hip on 25 deg; rubble may touch it.
+6. Cooler and engine have almost no reserve in continuous level walking.
+7. Four cylinders above each femur, and the coxa (700 kg, an estimate with no stress check), are unproven until CAD.
+8. Not done: dynamics, turning gait, steps on a slope, losing a leg while cutting, fatigue, FE. No CAD or multibody model exists.
 
-## 9. Assumptions
-Common ones are in params.yaml. Mine: by-passed swing cylinder; overrunning loads draw 30 % of flow; yaw swing at 80 bar; walking drag 0.05 g; swing-leg moment 30 kNm; pump efficiency 0.88; cylinder mass from tube and rod geometry; services 1 380 kg; cab 2 000 kg; engine heat 0.55 x shaft power; rake cycle 30 s, 45 % fill; auxiliaries 28 kW; torso slews to 90 deg for side walls.
+## 10. Assumptions and TO VERIFY
+Common assumptions are in params.yaml. Mine: overrunning loads draw 30 % of flow; yaw swing at 150 bar; walking drag 0.05 g; pump efficiency 0.88; cylinder mass from tube and rod geometry; steel factors 1.5 and 1.4 for lugs; hoses and line oil 1 380 kg; cab 2 000 kg; rake cycle 30 s at 45 % fill; auxiliaries 28 kW. To verify: pump, drive and bearing data from current sheets, bearing moment capacity, cylinder supplier, engine rating at 35 deg C and 400 m.
 
-## 10. TO VERIFY
-Drive, pump and bearing data from current maker sheets, including slew-bearing moment capacity; hip and yaw cylinder supplier; engine rating at 35 deg C and 400 m; 50 t scope of ISO 12117-2; EK 160 hardness limit in face mining; water use for dust suppression; cutter noise.
-
-## 11. Failed or marginal
-- Failed and changed: 20 deg levelling; two-legs-up gait; single-pressure hydraulics; EKT 160, KR 165 and EK 220 tools.
-- Marginal: R07 on slope, R09, R14, knee cylinder, all friction-dependent results at -20 %.
-- Not checked: turning gait, stepping up while on a slope, losing a leg while cutting, structural FE, dynamics. No CAD or multibody model exists. Joint torques are static.
-
-Rerun from the repository root: `python mecha/phase1/common/firstpass.py mecha/phase1/concepts/C1_hexapod_hydraulic/concept.yaml`, then `python mecha/phase1/concepts/C1_hexapod_hydraulic/extra_calcs.py` (about 5 minutes).
+Rerun from the repository root: `python mecha/phase1/common/firstpass.py mecha/phase1/concepts/C1_hexapod_hydraulic/concept.yaml`, then `python mecha/phase1/concepts/C1_hexapod_hydraulic/extra_calcs.py` (85-110 s on 4 cores).

@@ -2,173 +2,193 @@
  "name": "C1_hexapod_hydraulic",
  "walking": {
   "level": {
-   "min_margin_m": 1.665,
-   "min_margin_after_losing_a_stance_leg_m": -0.167
+   "min_margin_m": 1.664,
+   "min_margin_after_losing_a_stance_leg_m": 0.134,
+   "worst_leg_static_kN_after_loss": 367.3
   },
   "slope25": {
-   "min_margin_m": 1.143,
-   "min_margin_after_losing_a_stance_leg_m": -0.53
+   "min_margin_m": 1.471,
+   "min_margin_after_losing_a_stance_leg_m": 0.08,
+   "worst_leg_static_kN_after_loss": 377.1
   },
-  "mass_kg": 62279,
-  "weight_kN": 611.0,
+  "mass_kg": 73342,
+  "weight_kN": 719.5,
   "cog_walk": [
-   0.04,
+   0.01,
    0.0,
-   2.06
+   2.08
   ],
-  "worst_leg_vertical_kN": 275.3,
-  "worst_foot_pressure_kPa": 459.0,
-  "static_all_feet_pressure_kPa": 170.0,
+  "worst_leg_vertical_kN": 272.3,
+  "worst_foot_pressure_kPa": 419.0,
+  "static_all_feet_pressure_kPa": 184.0,
   "slip_fos_25deg": 1.5
  },
  "joints": {
-  "hip_pitch_kNm": 768,
-  "knee_kNm": 610,
-  "hip_yaw_kNm": 264,
+  "hip_pitch_kNm": 876,
+  "knee_kNm": 604,
+  "hip_yaw_kNm": 282,
   "infeasible_poses": [],
   "stance_reach_range_m": [
-   1.05,
-   1.54
+   0.97,
+   1.7
   ],
-  "levelling_foot_height_range_m": 2.22
+  "levelling_foot_height_range_m": 3.14
  },
  "mining": {
-  "working_force_kN": 56.2,
+  "working_force_kN": 51.9,
   "stall_force_kN": 80.0,
+  "slew_deg": {
+   "high": 0.0,
+   "low": 0.0,
+   "reach": 0.0,
+   "side_front": -15.8,
+   "side_front_left": 26.2,
+   "side_wall": -55.6
+  },
+  "heading_basis": "derived from arm geometry",
   "LC1_working": {
    "axis_horizontal": {
-    "tipping_fos": 1.67,
+    "tipping_fos": 2.158,
     "tip_case": [
-     "side_wall",
-     [
-      0,
-      1
-     ]
-    ],
-    "sliding_fos": 1.51,
-    "slide_case": [
      "side_front",
      [
-      -15,
-      1
+      0,
+      1,
+      -1
+     ]
+    ],
+    "sliding_fos": 1.816,
+    "slide_case": [
+     "side_wall",
+     [
+      -30,
+      1,
+      -1
      ],
-     225
+     145
     ]
    },
    "any": {
-    "tipping_fos": 1.66,
+    "tipping_fos": 2.155,
     "tip_case": [
-     "side_wall",
+     "side_front_left",
      285
     ],
-    "sliding_fos": 1.26,
+    "sliding_fos": 1.468,
     "slide_case": [
      "side_front",
      210,
-     225
+     215
     ]
    }
   },
   "LC1w_worn_picks": {
    "axis_horizontal": {
-    "tipping_fos": 1.3,
+    "tipping_fos": 1.689,
     "tip_case": [
-     "side_wall",
-     [
-      15,
-      1
-     ]
-    ],
-    "sliding_fos": 1.21,
-    "slide_case": [
      "side_front",
      [
-      0,
-      1
+      15,
+      1,
+      -1
+     ]
+    ],
+    "sliding_fos": 1.57,
+    "slide_case": [
+     "side_wall",
+     [
+      60,
+      -1,
+      -1
      ],
-     225
+     145
     ]
    },
    "any": {
-    "tipping_fos": 1.36,
+    "tipping_fos": 1.767,
     "tip_case": [
-     "side_wall",
-     285
+     "high",
+     270
     ],
-    "sliding_fos": 1.03,
+    "sliding_fos": 1.279,
     "slide_case": [
      "side_front",
-     225,
-     225
+     210,
+     215
     ]
    }
   },
   "LC2_stall": {
    "axis_horizontal": {
-    "tipping_fos": 1.17,
+    "tipping_fos": 1.399,
     "tip_case": [
-     "side_wall",
+     "side_front",
      [
       0,
-      1
+      1,
+      -1
      ]
     ],
-    "sliding_fos": 1.07,
+    "sliding_fos": 1.319,
     "slide_case": [
      "side_front",
      [
-      -15,
-      1
+      0,
+      1,
+      -1
      ],
-     225
+     215
     ]
    },
    "any": {
-    "tipping_fos": 1.17,
+    "tipping_fos": 1.397,
     "tip_case": [
-     "side_wall",
+     "side_front_left",
      285
     ],
-    "sliding_fos": 0.98,
+    "sliding_fos": 1.015,
     "slide_case": [
-     "reach",
-     210,
-     225
+     "side_front",
+     225,
+     210
     ]
    }
   },
   "cog_mine": [
-   0.43,
+   0.34,
    -0.02,
-   2.44
+   2.38
   ],
-  "mass_t": 62.3
+  "mass_t": 73.3
  },
  "production": {
   "UCS50": {
    "net_m3_h": 19.2,
    "net_t_h": 48.1,
-   "shift_avg_t_h": 28.8
+   "shift_avg_t_h": 28.8,
+   "low_net_t_h": 33.2
   },
   "UCS75": {
-   "net_m3_h": 12.3,
-   "net_t_h": 30.8,
-   "shift_avg_t_h": 18.5
+   "net_m3_h": 12.5,
+   "net_t_h": 31.1,
+   "shift_avg_t_h": 18.7,
+   "low_net_t_h": 21.3
   },
   "UCS100": {
-   "net_m3_h": 6.2,
-   "net_t_h": 15.6,
-   "shift_avg_t_h": 9.4
+   "net_m3_h": 7.1,
+   "net_t_h": 17.7,
+   "shift_avg_t_h": 10.6,
+   "low_net_t_h": 10.8
   }
  },
  "power": {
-  "walk_level_kW": 181,
-  "walk_25deg_kW": 132,
+  "walk_level_kW": 240,
+  "walk_25deg_kW": 172,
   "cutting_kW": 226,
-  "peak_drive_kW": 226,
-  "engine_shaft_kW_needed": 237,
-  "shift_energy_kWh": 1134,
-  "shift_fuel_L": 299
+  "peak_drive_kW": 240,
+  "engine_shaft_kW_needed": 252,
+  "shift_energy_kWh": 1205,
+  "shift_fuel_L": 317
  },
- "specific_mass_t_per_t_h_100MPa": 3.99
+ "specific_mass_t_per_t_h_100MPa": 4.14
 }

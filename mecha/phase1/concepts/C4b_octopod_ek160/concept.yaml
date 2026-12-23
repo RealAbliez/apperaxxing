@@ -1,0 +1,183 @@
+# C4b (lead): the C4 machine unchanged except for the cutter, KEMROC EK 160 in place of EK 220. Calculator revision P1-0.4. SI: kg, m, kN. x forward, y left, z up from foot plane; origin at body centre.
+# Growth of 15 % is added by the common calculator, not here. [A] = assumption, (B)/(C) = source grade, S# = sources/SOURCES.md.
+name: C4b_octopod_ek160
+legs:
+- id: L1
+  foot: [4.5, 3.4]
+- id: L2
+  foot: [1.33, 3.4]
+- id: L3
+  foot: [-1.83, 3.4]
+- id: L4
+  foot: [-5.0, 3.4]
+- id: R1
+  foot: [4.5, -3.4]
+- id: R2
+  foot: [1.33, -3.4]
+- id: R3
+  foot: [-1.83, -3.4]
+- id: R4
+  foot: [-5.0, -3.4]
+stabilisers: [[-6.2, 2.3], [-6.2, -2.3]]
+spade_shear_kN: 25
+slew:
+  axis: [1.0, 0]
+  arm_offset_y: 0.0
+foot_area_m2: 0.6
+leg_geometry:
+  coxa_m: 0.45
+  femur_m: 1.5
+  tibia_m: 1.9
+  nominal_reach_m: 1.8
+  femur_joint_height_m: 1.7
+body_level_capability_deg: 5
+gait:
+  stride_m: 0.8
+  phases: [[L4], [L3], [L2], [L1], [R4], [R3], [R2], [R1]]
+  body_shift_xy_per_phase: [[-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0]]
+masses:
+- name: cutting tool
+  kg: 3650
+  pos: [4.8, 0.0, 3.0]
+  pos_walk: [3.8, 0.0, 1.8]
+  pos_mine: [4.95, 0.0, 6.0]
+  slews: true
+  basis: S2b catalogue mass; CoG 0.75 m behind drum centre [A]
+- name: tool adapter, quick-hitch and pins
+  kg: 350
+  pos: [3.7, 0.0, 3.2]
+  pos_walk: [3.2, 0.0, 2.9]
+  pos_mine: [3.8, 0.0, 6.0]
+  slews: true
+  basis: 'A: scaled from 50 t class hitch'
+- name: stick with stick and tilt cylinders
+  kg: 2300
+  pos: [3.6, 0.0, 3.8]
+  pos_walk: [3.2, 0.0, 3.8]
+  pos_mine: [3.1, 0.0, 5.2]
+  slews: true
+  basis: steel 1.7 m x 700 kg/m, cylinders 840 kg, linkage 270 kg (extra_calcs 2)
+- name: boom with two lift cylinders, hoses
+  kg: 3400
+  pos: [2.6, 0.0, 3.7]
+  pos_walk: [2.4, 0.0, 3.9]
+  pos_mine: [2.1, 0.0, 4.2]
+  slews: true
+  basis: steel 2.6 m x 890 kg/m (Cat 374 boom, review C), cylinders 830 kg, hoses 250 kg
+- name: brace and rake arm with blade
+  kg: 3200
+  pos: [2.9, -1.15, 2.3]
+  pos_walk: [2.6, -1.15, 2.6]
+  pos_mine: [3.2, -1.15, 2.2]
+  slews: true
+  basis: 'A: 14-16 t class excavator front scaled for 100 kN tip load'
+- name: torso frame and arm mounts
+  kg: 5000
+  pos: [0.8, 0.0, 2.9]
+  slews: true
+  basis: 2.6 x 2.2 x 1.3 m box, mean 22 mm plate plus arm bosses; between first estimate (3 900) and Cat 374 swing frame (6 450, review C)
+- name: cab with ROPS/FOPS, seat, filters, HVAC
+  kg: 2400
+  pos: [0.9, 1.1, 3.9]
+  slews: true
+  basis: 'A: 50 t class cab about 1.0 t plus 1.4 t guard for ROPS loads in extra_calcs 10'
+- name: slew ring, two slew cylinders, lock pin, hose loop
+  kg: 1450
+  pos: [1.0, 0.0, 2.15]
+  basis: ring 762 kg Liebherr KUD01800-050VJ15 (B) + cylinders, bolts, stops, travel lock 690 kg
+- name: engine with aftertreatment, mounts, coupling
+  kg: 1750
+  pos: [-2.9, 0.0, 2.3]
+  basis: TAD1385VE 1 215 kg (C) + aftertreatment, mounts, gearbox 535 kg [A]
+- name: cooling pack and fans
+  kg: 930
+  pos: [-3.8, 0.0, 2.4]
+  basis: 'A: 1.7 kg per kW rejected at 0.25 m/s walking, 35 deg C'
+- name: pumps and pump gearbox
+  kg: 800
+  pos: [-2.1, 0.0, 2.2]
+  basis: 3 x A11VLO260 at 138 kg (B) + splitter gearbox 380 kg [A]
+- name: fuel, DEF and tank
+  kg: 650
+  pos: [-1.4, 0.0, 2.0]
+  basis: 550 l x 0.84 + 40 l DEF + tank 145 kg
+- name: hydraulic oil and reservoir
+  kg: 1350
+  pos: [-0.9, 0.0, 2.0]
+  basis: 1 100 l oil in tank, lines, cylinders x 0.87 + tank 400 kg
+- name: central valves, accumulators, hoses, swivel loop
+  kg: 1500
+  pos: [-0.3, 0.0, 2.0]
+  basis: 'A: main blocks 600, hoses 550, accumulators 350'
+- name: hip frame
+  kg: 10200
+  pos: [-0.2, 0.0, 1.6]
+  basis: geometry x density at 180 MPa with leg yaw torque (extra_calcs 2)
+- name: rear spades with cylinders (2)
+  kg: 1300
+  pos: [-4.4, 0.0, 1.3]
+  basis: A
+- name: electrics, controls, batteries
+  kg: 500
+  pos: [-0.5, 0.0, 2.3]
+  basis: A
+- name: access, guards, fire suppression, water tank
+  kg: 1500
+  pos: [-1.0, 0.0, 2.3]
+  basis: 'A: 700 l water for dust sprays at shift start + 800 kg guards and fixed fire suppression'
+- name: leg L1
+  kg: 2800
+  pos: [4.5, 2.24, 1.25]
+  basis: built up in extra_calcs 1 from cylinders, S690 sections, foot
+- name: leg L2
+  kg: 2800
+  pos: [1.33, 2.24, 1.25]
+  basis: built up in extra_calcs 1 from cylinders, S690 sections, foot
+- name: leg L3
+  kg: 2800
+  pos: [-1.83, 2.24, 1.25]
+  basis: built up in extra_calcs 1 from cylinders, S690 sections, foot
+- name: leg L4
+  kg: 2800
+  pos: [-5.0, 2.24, 1.25]
+  basis: built up in extra_calcs 1 from cylinders, S690 sections, foot
+- name: leg R1
+  kg: 2800
+  pos: [4.5, -2.24, 1.25]
+  basis: built up in extra_calcs 1 from cylinders, S690 sections, foot
+- name: leg R2
+  kg: 2800
+  pos: [1.33, -2.24, 1.25]
+  basis: built up in extra_calcs 1 from cylinders, S690 sections, foot
+- name: leg R3
+  kg: 2800
+  pos: [-1.83, -2.24, 1.25]
+  basis: built up in extra_calcs 1 from cylinders, S690 sections, foot
+- name: leg R4
+  kg: 2800
+  pos: [-5.0, -2.24, 1.25]
+  basis: built up in extra_calcs 1 from cylinders, S690 sections, foot
+tool:
+  type: chain
+  model: 'KEMROC EK 160 (S2b: 150 kW, 65 rpm, 120 MPa, 3 650 kg)'
+  power_kW: 150
+  max_cutting_force_kN: 80.0
+  ucs_limit_MPa: 120
+  drum_diameter_m: 0.85
+  rpm: 65
+  cut_points:
+    high: [5.7, 0, 6.0]
+    low: [5.4, 0, 0.5]
+    reach: [6.2, 0, 3.0]
+    side_L: [5.5, 2.8, 3.0]
+    side_R: [5.5, -2.8, 3.0]
+    high_side_L: [5.4, 1.4, 6.0]
+    high_side_R: [5.4, -1.4, 6.0]
+drive:
+  speed_level_m_s: 0.25
+  speed_slope_m_s: 0.1
+  actuation_efficiency: 0.45
+  tool_drive_efficiency: 0.78
+  engine_to_drive_efficiency: 0.93
+  aux_kW: 35
+  hold_kW: 5
