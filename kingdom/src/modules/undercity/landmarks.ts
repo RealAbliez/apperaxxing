@@ -7,7 +7,7 @@ import { LIGHT_COLORS } from '../../core/lights';
 import type { Ctx } from '../../core/types';
 
 /** GLBs authored in place, relative to the undercity anchor (0, 0, 0). */
-const MODELS: string[] = ['undercity/land_bearer.glb', 'undercity/land_ground.glb', 'undercity/land_street.glb', 'undercity/land_nave.glb'];
+const MODELS: string[] = ['undercity/land_bearer.glb', 'undercity/land_ground.glb', 'undercity/land_street.glb', 'undercity/land_nave.glb', 'undercity/land_spire.glb'];
 const HOUSES = 'undercity/land_houses.glb', PLAN = 'undercity/land_city.json';
 /** Houses closer than this are drawn with beams, frames and stairs (metres, times lodScale). */
 const NEAR = 88;
@@ -38,9 +38,11 @@ void main() {
   float keep = pow(min(px / want, 1.0), 0.75);
   float close = mix(smoothstep(8.0, 60.0, d) * 0.8 + 0.2, smoothstep(50.0, 130.0, d), min(aLook.z, 1.0));
   if (aLook.z > 1.5) close = smoothstep(130.0, 230.0, d);   // near by, the real windows do the work
+  close *= mix(1.0, 4.5, smoothstep(110.0, 260.0, d));           // three hundred metres of haze lie in between
   float beat = 0.88 + 0.12 * sin(uTime * (1.3 + 2.4 * aLook.w) + aLook.w * 60.0) * sin(uTime * 0.7 + aLook.w * 23.0);
   vec3 cols[3] = vec3[3](vec3(1.0, 0.42, 0.10), vec3(0.16, 0.95, 0.32), vec3(1.0, 0.16, 0.55));
-  vC = cols[int(aLook.x + 0.5)] * aLook.y * keep * close * beat;
+  vec3 col = cols[int(aLook.x + 0.5)]; if (aLook.x < 0.5) col = mix(col, vec3(1.0, 0.62, 0.27), fract(aLook.w * 7.3) * 0.8);   // from ember to candle
+  vC = col * aLook.y * keep * close * beat;
   vec4 v = viewMatrix * vec4(p, 1.0);
   v.xy += position.xy * aSpot.w * want / max(px, 1e-3);
   v.z += min(0.6, d * 0.02);
@@ -57,7 +59,7 @@ void main() {
   float core = exp(-r * r * 22.0), halo = (1.0 - r) * (1.0 - r);
   vec3 c = vC * (halo * 0.34 + core * 1.25) + vec3(0.9, 0.75, 0.45) * core * 0.5 * kLuma(vC);
   vec3 through = kFog(vec3(1.0), vWP) - kFog(vec3(0.0), vWP);   // only what the haze lets pass: the haze itself is painted by the surfaces behind
-  outColor = vec4(c * uGlowGain * pow(kSat(through.g), 0.7), 0.0);
+  outColor = vec4(c * uGlowGain * pow(kSat(through.g), 0.7), 1.0);
 }`;
 
 const WATER_VERT = /* glsl */ `
@@ -81,6 +83,23 @@ void main() {
   outColor = vec4(kFog(kPaintLight(s, vWP, brush, dist), vWP), 1.0);
 }`;
 
+/** The green water in the palm: slow light in the pool, streaks that run down the trickles. */
+const PALM_VERT = /* glsl */ `
+in vec4 aTint; out vec3 vWP; out vec3 vT; out vec2 vQ; out vec3 vN;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vWP = w.xyz; vT = aTint.rgb; vQ = uv; vN = normal; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const PALM_FRAG = /* glsl */ `
+in vec3 vWP; in vec3 vT; in vec2 vQ; in vec3 vN;
+layout(location = 0) out vec4 outColor;
+void main() {
+  vec2 q = vWP.xz * 1.3;
+  float a = kNoise2(q + uTime * vec2(0.13, 0.07)), b = kNoise2(q * 2.1 + a * 1.5 - uTime * vec2(0.09, 0.16));
+  float s = kNoise2(vec2(vQ.x * 7.0, vWP.y * 0.9 + uTime * 1.6)), t = kNoise2(vec2(vQ.x * 3.0, vWP.y * 2.2 + uTime * 2.3));
+  float pool = 0.35 + 0.55 * smoothstep(0.35, 0.62, a) + 0.8 * smoothstep(0.60, 0.66, b), fall = 0.35 + 0.9 * smoothstep(0.42, 0.60, s) * (0.5 + t);
+  float k = abs(vN.y) > 0.9 ? pool : fall;
+  vec3 c = vT * k * 1.5 + vec3(0.25, 0.6, 0.12) * vT.g * smoothstep(1.0, 1.7, k);
+  outColor = vec4(kFog(c, vWP), 1.0);
+}`;
+
 export class Landmarks {
   private plan!: CityPlan;
   private readonly near: InstancedMesh[] = [];
@@ -99,9 +118,11 @@ export class Landmarks {
 
   async init(ctx: Ctx): Promise<void> {
     const water = ctx.materials.createShader({ name: 'canal', vertex: WATER_VERT, fragment: WATER_FRAG });
+    const palm = ctx.materials.createShader({ name: 'palm-water', vertex: PALM_VERT, fragment: PALM_FRAG });
     for (const m of MODELS) {
       const { root } = await ctx.place(m, 'lees', { shadow: m !== MODELS[1] });
-      if (m === MODELS[1]) root.traverse((o) => { if (o.name.startsWith('UND_Canal')) o.traverse((c) => { if ((c as Mesh).isMesh) (c as Mesh).material = water; }); });
+      for (const [name, mat] of [['UND_Canal', water], ['UND_BearerPool', palm]] as const)
+        root.traverse((o) => { if (o.name.startsWith(name)) o.traverse((c) => { if ((c as Mesh).isMesh) (c as Mesh).material = mat; }); });
     }
     await this.city(ctx);
     await this.lamps(ctx);

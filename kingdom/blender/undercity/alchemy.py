@@ -5,16 +5,16 @@ CU = (0.85, 0.80, 0.70)
 
 def flask(p, at, R=0.1, h=0.3, col='#8CFF7A', kind=0, glow=0.5):
     """Bottle: 0 round flask, 1 straight, 2 squat jar. Glass is painted as light."""
-    t = light(col, glow)
-    if kind == 0: turn(p, [(0.0, 0.0), (R * 0.75, 0.02), (R, R * 0.9), (R * 0.7, R * 1.7), (R * 0.26, R * 2.0), (R * 0.24, h)], 'glow', 8, at=at, tint=t, cap=False)
-    elif kind == 1: turn(p, [(0.0, 0.0), (R * 0.8, 0.0), (R * 0.82, h * 0.62), (R * 0.35, h * 0.76), (R * 0.33, h)], 'glow', 7, at=at, tint=t, cap=False)
-    else: turn(p, [(0.0, 0.0), (R * 0.95, 0.01), (R * 1.05, h * 0.5), (R * 0.9, h * 0.86), (R * 0.7, h * 0.92)], 'glow', 8, at=at, tint=t, cap=False)
+    t = pane(col, 0.62 + glow)
+    if kind == 0: turn(p, [(0.0, 0.0), (R * 0.75, 0.02), (R, R * 0.9), (R * 0.7, R * 1.7), (R * 0.26, R * 2.0), (R * 0.24, h)], 'glass_window', 8, at=at, calm=pr.PANE, tint=t, cap=False)
+    elif kind == 1: turn(p, [(0.0, 0.0), (R * 0.8, 0.0), (R * 0.82, h * 0.62), (R * 0.35, h * 0.76), (R * 0.33, h)], 'glass_window', 7, at=at, calm=pr.PANE, tint=t, cap=False)
+    else: turn(p, [(0.0, 0.0), (R * 0.95, 0.01), (R * 1.05, h * 0.5), (R * 0.9, h * 0.86), (R * 0.7, h * 0.92)], 'glass_window', 8, at=at, calm=pr.PANE, tint=t, cap=False)
     x, y, z = at; c = {0: 0.3, 1: 0.4, 2: 0.8}[kind] * R; turn(p, [(c, h - 0.02), (c * 1.15, h, 1), (c * 1.05, h + 0.05), (0, h + 0.055)], 'wood_plank', 7, at=at, tint=(0.8, 0.7, 0.6), cap=False); return p
 
 def column(p, at, R=0.34, z1=5.6, col=GREEN, deep='#4BE07A'):
     """Glass column in iron hoops, liquid glowing inside, brass cap."""
     x, y, z = at; h = z1 - z; n = max(3, int(h / 1.1))
-    turn(p, [(R * 0.86, 0.12), (R * 0.90, h * 0.3), (R * 0.88, h * 0.7), (R * 0.84, h - 0.15)], 'glow', 12, at=at, tint=light(deep, 0.42), cap=False); turn(p, [(R * 0.30, 0.1), (R * 0.32, h - 0.1)], 'glow', 6, at=(x, y - R * 0.62, z), tint=light(col, 0.85), cap=False)
+    turn(p, [(R * 0.86, 0.12), (R * 0.90, h * 0.3), (R * 0.88, h * 0.7), (R * 0.84, h - 0.15)], 'glass_window', 12, at=at, calm=pr.PANE, tint=pane(deep, 1.0), cap=False); turn(p, [(R * 0.30, 0.1), (R * 0.32, h - 0.1)], 'glow', 6, at=(x, y - R * 0.62, z), tint=light(col, 0.62), cap=False)
     for i in range(n + 1): ring(p, (x, y, z + 0.12 + (h - 0.24) * i / n), (0, 0, 1), R * 0.92, 0.10, 0.06, 'metal_dark', 12)
     for i in range(4): a = math.radians(45 + 90 * i); p.tube([(x + math.cos(a) * R * 1.02, y + math.sin(a) * R * 1.02, z), (x + math.cos(a) * R * 1.02, y + math.sin(a) * R * 1.02, z + h)], 0.026, 'metal_dark', seg=5)
     turn(p, [(R * 1.35, -0.16), (R * 1.35, -0.02, 1), (R * 1.0, 0.14)], 'copper_green', 12, at=at, tint=CU); turn(p, [(R * 1.05, h - 0.12), (R * 1.25, h, 1), (R * 0.95, h + 0.2), (R * 0.35, h + 0.5), (R * 0.3, h + 0.62, 1)], 'copper_green', 12, at=at, tint=CU); return p
@@ -22,6 +22,10 @@ def column(p, at, R=0.34, z1=5.6, col=GREEN, deep='#4BE07A'):
 def still(p, at, R=0.95):
     """Copper still: belly, swan neck, coil."""
     x, y, z = at; turn(p, [(R * 0.72, 0.0), (R * 0.80, 0.08, 1), (R, 0.55), (R * 0.97, 0.95), (R * 1.03, 1.0, 1), (R * 1.03, 1.08, 1), (R * 0.93, 1.12), (R * 0.72, 1.5), (R * 0.34, 1.8), (R * 0.27, 2.1), (R * 0.36, 2.16, 1), (R * 0.36, 2.26, 1), (R * 0.24, 2.3)], 'copper_green', 18, at=at, tint=CU); return p
+
+def drip(p, x, y, s, a, l):
+    """Green that ran over the rim and down the staves: a tapering tongue with a fat drop at its end."""
+    q = [(0.27, 0.86), (0.325, 0.89), (0.355, 0.78), (0.385, 0.5 + l * 0.2), (0.375, 0.24 + l * 0.6), (0.36, 0.17 + l * 0.6)]; p.tube([(x + math.cos(a + 0.05 * math.sin(i * 2.0)) * R * s, y + math.sin(a + 0.05 * math.sin(i * 2.0)) * R * s, h * s) for i, (R, h) in enumerate(q)], [0.05, 0.05, 0.036, 0.022, 0.034, 0.012], 'glass_window', seg=6, tint=pane(GREEN_DEEP, 0.95)); F = p.fm; n = len(F) - 1; uv = p.UV[-1]; p.UV[-1] = np.array(uv) * 0 + (0.5, 0.4)
 
 def E4():
     p = H.house(8.0, 6.0, [dict(h=4.35, f=('plaster', dict(opens=[H.hole(-0.9, 1.10, 2.85, 2.85), H.door(2.45, 1.05, 2.15, tint=H.TEAL, hatch=GREEN)], wounds=[rag(rng(3), 5.35, 3.35, 0.7, 0.4, 12), rag(rng(6), 0.75, 0.95, 0.5, 0.42, 11)], tint=H.PLAS_D)), l=('brick', dict(tint=(0.62, 0.70, 0.80), wear=0.2)), r=('brick', dict(tint=(0.62, 0.70, 0.80))), k=('v', dict(tint=(0.4, 0.48, 0.56), width=(0.3, 0.42))), mids={'f': [5.05]}, braces={'f': [((0.25, 0.3), (1.3, 1.5)), ((7.8, 2.6), (6.9, 4.1))]}),
@@ -37,7 +41,7 @@ def E4():
     X = lambda x, y, z: tuple((M @ np.array((x, y, z, 1)))[:3])
     quad(p, [X(-1.5, 0.95, -1.5), X(1.5, 0.95, -1.5), X(1.5, 0.95, 1.5), X(-1.5, 0.95, 1.5)], [(0.37, 0.30), (0.63, 0.30), (0.63, 0.48), (0.37, 0.48)], 'glass_window', tint=pane('#1FA552', 0.75))
     for x, R0, z0, z1 in ((-0.72, 0.30, -1.25, 0.55), (0.10, 0.36, -1.35, 0.95), (0.88, 0.26, -1.2, 0.35)): o = X(x, 0.62, z0); column(p, o, R0, o[2] + z1 - z0)
-    for a in (0, 90, 45, 135) if False else (0, 60, 120): u = np.array((math.cos(math.radians(a + 8)), 0, math.sin(math.radians(a + 8)))) * R; beam(p, [X(*(-u + (0, 0.10, 0))), X(*(u + (0, 0.10, 0)))], 0.11, 0.09, 'metal_dark', up=tuple(M[:3, 1]), c=0.015, ends=(0, 0), step=9)
+    for a in (0, 90): u = np.array((math.cos(math.radians(a + 8)), 0, math.sin(math.radians(a + 8)))) * R; beam(p, [X(*(-u + (0, 0.10, 0))), X(*(u + (0, 0.10, 0)))], 0.11, 0.09, 'metal_dark', up=tuple(M[:3, 1]), c=0.015, ends=(0, 0), step=9)
     p.tube([X(math.cos(a) * 0.55, 0.06, math.sin(a) * 0.55) for a in np.linspace(0, 2 * math.pi, 21)], 0.05, 'metal_dark', seg=6, caps=False)
     pr.sock(p, 'light_green', X(-0.2, -1.1, 0.1), radius=11.0, intensity=1.9); pr.sock(p, 'bubble_vat', X(0.1, 0.6, 0.0)); pr.sock(p, 'sound_steam', X(1, -0.5, 0))
     # the great column on the corner: seen through the arch from far away
@@ -46,7 +50,7 @@ def E4():
     column(p, (cx, cy, 4.62), 0.40, 9.3); column(p, (cx + 0.88, cy + 0.05, 4.62), 0.24, 7.1)
     pipe(p, [(cx, cy, 9.9), (cx, cy, 10.6), (cx + 1.0, cy + 0.6, 10.7), (cx + 1.4, 1.2, 9.6)], 0.09, 'copper_green', tint=CU); pipe(p, [(cx + 0.88, cy + 0.05, 7.7), (cx + 0.88, cy + 0.05, 8.1), (cx + 0.05, cy + 0.42, 8.3)], 0.06, 'copper_green', tint=CU)
     for z in (6.2, 8.4): beam(p, [(cx + 0.45, 0.2, z), (cx - 0.05, cy + 0.35, z)], 0.07, 0.10, 'metal_dark', ends=(0, 0), step=9)
-    pr.sock(p, 'light_green', (cx - 0.5, cy - 0.9, 7.0), radius=9.0, intensity=1.2); pr.sock(p, 'steam_column', (cx, cy, 10.75))
+    pr.sock(p, 'light_green', (cx - 0.5, cy - 0.9, 7.0), radius=10.0, intensity=1.3); pr.sock(p, 'light_green', (-2.2, -4.6, 2.6), radius=9.0, intensity=0.9); pr.sock(p, 'steam_column', (cx, cy, 10.75))
     rail(p, [(cx - 0.6, cy - 0.68, 4.48), (0.0, cy - 0.68, 4.48)], 0.8, tint=OLD, every=0.95)
     # balcony on the other side: the still
     q = Patch((0.75, -1.75, 4.42), (3.95, -1.75, 4.42), (3.95, 0.0, 4.42), (0.75, 0.0, 4.42)); deck(p, q, tint=(0.6, 0.66, 0.68))
@@ -77,7 +81,7 @@ def E4():
     # barrels with green drips, vent, step lamp
     for x, y, s, g in ((-3.2, -0.75, 1.0, 1), (-3.95, -0.45, 0.92, 0), (-3.55, -1.35, 0.8, 1), (3.75, -0.65, 1.0, 0)):
         pr.barrel(p, (x, y, 0), s, r.uniform(0, 90))
-        if g: turn(p, [(0.0, 0.0), (0.27 * s, 0.0)], 'glow', 10, at=(x, y, 0.83 * s), tint=light(GREEN_DEEP, 0.5), cap=False); [p.tube([(x + math.cos(a) * 0.30 * s, y + math.sin(a) * 0.30 * s, 0.86 * s), (x + math.cos(a) * 0.36 * s, y + math.sin(a) * 0.36 * s, 0.6 * s), (x + math.cos(a) * 0.36 * s, y + math.sin(a) * 0.36 * s, l * s)], [0.03, 0.022, 0.03], 'glow', seg=5, tint=light(GREEN, 0.4)) for a, l in ((-1.9, 0.35), (-1.3, 0.5), (-2.5, 0.2))]
+        if g: turn(p, [(0.0, 0.0), (0.27 * s, 0.0)], 'glass_window', 10, at=(x, y, 0.845 * s), calm=pr.PANE, tint=pane(GREEN_DEEP, 1.0), cap=False); [drip(p, x, y, s, a, l) for a, l in ((-1.9, 0.35), (-1.3, 0.5), (-2.5, 0.2))]
     pipe(p, [(3.4, -0.25, -0.1), (3.4, -0.25, 1.4), (4.25, -0.25, 1.9), (4.25, -0.25, 6.2), (3.7, 0.8, 7.2)], 0.13, 'metal_rust', tint=(0.6, 0.62, 0.66)); pr.sock(p, 'steam_vent', (-2.6, -1.6, 0.1)); box(p, (0.8, 0.6, 0.08), (-2.55, -1.6, 0.0), mat='metal_dark', c=0.02); [box(p, (0.05, 0.5, 0.03), (-2.85 + i * 0.12, -1.6, 0.08), mat='metal_rust', c=0.008, tint=(0.5, 0.5, 0.5)) for i in range(6)]
     pr.sock(p, 'light_amber', (2.45, -1.2, 2.5), radius=4.0, intensity=0.4); pr.lantern(p, (3.35, -0.45, 2.45), 'amber', 'jar', hang=0.2); pr.sock(p, 'drip_pipe', (4.25, -0.4, 2.0)); pr.sock(p, 'plant_mushroom', (-3.9, -0.15, 0.1)); return p
 

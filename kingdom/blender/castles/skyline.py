@@ -6,11 +6,13 @@ from parts import GOLD, TRIM, IVORY, at, mul, pt
 HC = P.LAYOUT['heroCastle']; TW = {t['id']: t for t in HC['towers']}
 moss = lambda z0, h=4., k=.5: lambda u, v: np.clip(k * np.clip(1 - (np.asarray(v) - z0) / h, 0, 1) * (.7 + .7 * kit.noise(np.c_[np.asarray(u) * .3, np.asarray(v) * .2, np.zeros(len(v))], 4)), 0, .8)
 
+def SC(p, a, b, *k, **q): return P.string_course(p, a, b, *k, step=5.5, **q)
+
 def face(p, m, x, z, holes=(), y=0.0, step=(2.0, 2.2), relief=.0, wear=None, uv0=(0, 0)):
     """Flat wall in the frame m from x[0]..x[1], z[0]..z[1], set back by y."""
     M = np.asarray(m); sf = lambda u, v, d: (np.c_[np.asarray(u, float), y - np.asarray(d, float), np.asarray(v, float), np.ones(len(np.atleast_1d(u)))] @ M.T)[:, :3]
-    P.skin(p, sf, x, z, list(holes), step=step, wear=wear, wander=.05, uv0=uv0)
-    if relief: c = P.clump(int(p.r.integers(999)), 3.5, .1, .5); P.stones(p, sf, x, z, lambda u, v: relief * c(u, v) + .02, depth=(.05, .14), holes=list(holes), margin=.4, bevel=.06, uv0=uv0, wear=wear)
+    tn = P.wash(sf, int(p.r.integers(99)), (z[1],)); P.skin(p, sf, x, z, list(holes), step=step, wear=wear, wander=.05, uv0=uv0, tint=tn)
+    if relief: c = P.clump(int(p.r.integers(999)), 3.5, .1, .5); P.stones(p, sf, x, z, lambda u, v: relief * c(u, v) + .02, depth=(.05, .14), holes=list(holes), margin=.4, bevel=.06, uv0=uv0, wear=wear, tint=tn)
 
 def hall():
     kit.reset(); p = kit.Part('CAS_Hall', 71); c = kit.Part('CAS_Hall_Cloth', 72); h = HC['hall']; W, HT, DP = h['size']; hx, z0, hz = h['pos']; x0, x1 = hx - W / 2, hx + W / 2; yf, yb = -hz - DP / 2, -hz + DP / 2; ze = z0 + HT; po = HC['portal']; px, _, pz = po['pos']; F = at((px, -pz, z0), 0)
@@ -26,30 +28,30 @@ def hall():
     P.gable(p, mul(F, (0, -1.25, 8.3)), 8.6, 6.6, .9, crockets=5, finial_s=1.4, hole=[P.circle(1.0, 14, 0, 2.6)]); P.rose(p, mul(F, (0, -1.2, 10.9)), .95, 6, frame=.34, rim=True, detail=1); P.keystone(p, mul(F, (0, .0, 9.45)), 1.4, 1.9, .5) if False else None
     zg = 13.0; A, Hh = 12.4, 23.0; ho.append(P.shift(P.arch(A, Hh, 10.2, 9, .05), (0, zg))); C = P.arch_curve(A, Hh, 10.2, 11, .05, base=0); mR = mul(F, (0, 0, zg))
     P.wedges(p, C, .95, -.16, .6, mR, size=1.15, key=1.35, keyout=.2, bevel=.07); P.moulding(p, P._outer(P.arch_curve(A, Hh, 10.2, 11, .05, jambs=False), 1.05), m=mR, s=1.7, y=-.02); P.moulding(p, P._outer(C, -.16), [(x * .17, y * .17) for x, y in P.ROLL], GOLD, mR, y=.42, bevel=0); P.reveal(p, P.offset(P.arch(A, Hh, 10.2, 9, .05), .03), .3, 1.3, mR)
-    zr = 24.6; hr = [P.shift(P.rose(p, mul(F, (0, 1.15, zr)), 5.35, 12, frame=.62, detail=2, tint=(1.0, .88, .66)), (0, zr))]
+    zr = 24.6; hr = [P.shift(P.rose(p, mul(F, (0, 1.15, zr)), 5.35, 12, frame=.62, detail=2, tint=(2.4, 1.9, 1.2)), (0, zr))]
     for i in range(5): x = -4.6 + 2.3 * i; hr.append(P.shift(P.window(p, mul(F, (x, 1.15, zg + .9)), 1.35, 3.9, 'lancet', detail=1, sill=False), (x, zg + .9)))
     for s in (-1, 1): hr.append(P.shift(P.window(p, mul(F, (s * 1.5, 1.15, zr + 6.6)), .9, 2.3, 'lancet', detail=1, sill=False), (s * 1.5, zr + 6.6)))
     face(p, F, (-A / 2 - .1, A / 2 + .1), (zg - .1, zg + Hh), hr, y=1.15, step=(1.4, 1.4))
     a, b = pt(F, (-6.6, .0, zg)), pt(F, (6.6, .0, zg)); P.corbels(p, a, b, 9, out=1.15, h=1.1, w=.55, detail=1, top=.28); p.block((13.6, 1.5, .34), at=(0, -.45, zg - .08), m=F, mat=TRIM, bevel=.07); P.balustrade(p, pt(F, (-6.6, -.9, zg + .22)), pt(F, (6.6, -.9, zg + .22)), 1.15, .36, bay=2.2, detail=2)
     for i in range(6): x = -5.5 + 2.2 * i; ho.append(P.shift(P.window(p, mul(F, (x, 0, 37.4)), .85, 2.5, 'lancet', detail=1, sill=False), (x, 37.4)))
     face(p, F, (-w2, w2), (-1, BH), ho, step=(1.6, 1.6), relief=.28, wear=moss(0, 3, .4))
-    P.string_course(p, pt(F, (-w2, 0, 36.55)), pt(F, (w2, 0, 36.55)), .34, .5, gold=True); P.string_course(p, pt(F, (-w2, 0, BH - .3)), pt(F, (w2, 0, BH - .3)), .5, .65, gold=True)
-    ro = P.rose(p, mul(F, (0, 0, BH + 3.7)), 1.7, 8, frame=.5); P.gable(p, mul(F, (0, 0, BH + .2)), 15.6, 11.6, 1.1, crockets=6, coping=.8, hole=[P.shift(ro, (0, 3.5))], finial_s=2.3); P.emblem(p, mul(F, (0, -.18, BH + 7.6)), 1.6, thick=.2)
+    SC(p, pt(F, (-w2, 0, 36.55)), pt(F, (w2, 0, 36.55)), .34, .5, gold=True); SC(p, pt(F, (-w2, 0, BH - .3)), pt(F, (w2, 0, BH - .3)), .5, .65, gold=True)
+    ro = P.rose(p, mul(F, (0, 0, BH + 3.7)), 1.7, 8, frame=.5, detail=1); P.gable(p, mul(F, (0, 0, BH + .2)), 15.6, 11.6, 1.1, crockets=6, coping=.8, hole=[P.shift(ro, (0, 3.5))], finial_s=2.3); P.emblem(p, mul(F, (0, -.18, BH + 7.6)), 1.6, thick=.2)
     for s in (-1, 1): q = mul(F, (s * 8.35, .3, 0)); P.buttress(p, q, 2.3, 2.5, 36.5, stages=(.33, .62, .84), detail=2, shrink=.80, foot=1.0, wear=.3); P.pinnacle(p, mul(q, (0, -.8, 35.6)), 2.0, 14.5 if s < 0 else 13.0, crockets=4)
     for s in (-1, 1): a, b = ((w2, 0, 0), (w2, 7, 0)) if s > 0 else ((-w2, 7, 0), (-w2, 0, 0)); P.skin(p, P.flat(pt(F, a), pt(F, b)), (0, 7), (-1, BH + .2), step=(2.4, 2.4))
     P.gable_roof(p, mul(F, (0, .9, BH + .1)), 15.2, 17.5, 11.2, over=.6, scale=1.9)
     # ---- body
     S = at((0, yf, z0), 0); wins = [-15.4, -10.9, 11.0, 15.4, 19.7]; hs = []
-    for i, x in enumerate(wins): hs.append(P.shift(P.window(p, mul(S, (x, 0, 8.5)), 2.5, 17.5, 'double', detail=1, rise=3.4, tint=(1.0, .86, .6)), (x, 8.5))); hs.append(P.shift(P.window(p, mul(S, (x, 0, 2.6)), 1.0, 3.0, 'lancet', detail=1), (x, 2.6))); P.moulding(p, P._outer(P.arch_curve(2.5, 17.5, 3.4, 6, jambs=False), .5), m=mul(S, (x, 0, 8.5)), s=1.5)
-    for xa, xb in ((x0, -7.9), (7.9, x1)): face(p, S, (xa, xb), (-1, HT), [q for q in hs if xa < q[:, 0].mean() < xb], relief=.16, wear=moss(0, 4)); P.string_course(p, pt(S, (xa, 0, 7.3)), pt(S, (xb, 0, 7.3)), .3, .45); P.string_course(p, pt(S, (xa, 0, HT - 1.2)), pt(S, (xb, 0, HT - 1.2)), .5, .7, gold=True); P.corbels(p, pt(S, (xa, 0, HT + .3)), pt(S, (xb, 0, HT + .3)), int((xb - xa) / 1.9), out=.9, h=1.0, w=.6, detail=1); P.balustrade(p, pt(S, (xa, -.62, HT + .3)), pt(S, (xb, -.62, HT + .3)), 1.3, .4, bay=2.2, detail=1)
+    for i, x in enumerate(wins): hs.append(P.shift(P.window(p, mul(S, (x, 0, 8.5)), 2.5, 17.5, 'double', detail=1, rise=3.4, tint=(1.9, 1.5, .95)), (x, 8.5))); hs.append(P.shift(P.window(p, mul(S, (x, 0, 2.6)), 1.0, 3.0, 'lancet', detail=1), (x, 2.6))); P.moulding(p, P._outer(P.arch_curve(2.5, 17.5, 3.4, 6, jambs=False), .5), m=mul(S, (x, 0, 8.5)), s=1.5)
+    for xa, xb in ((x0, -7.9), (7.9, x1)): face(p, S, (xa, xb), (-1, HT), [q for q in hs if xa < q[:, 0].mean() < xb], relief=.16, wear=moss(0, 4)); SC(p, pt(S, (xa, 0, 7.3)), pt(S, (xb, 0, 7.3)), .3, .45); SC(p, pt(S, (xa, 0, HT - 1.2)), pt(S, (xb, 0, HT - 1.2)), .5, .7, gold=True); P.corbels(p, pt(S, (xa, 0, HT + .3)), pt(S, (xb, 0, HT + .3)), int((xb - xa) / 1.9), out=.9, h=1.0, w=.6, detail=1); P.balustrade(p, pt(S, (xa, -.62, HT + .3)), pt(S, (xb, -.62, HT + .3)), 1.3, .4, bay=2.2, detail=1)
     for x in (-17.9, -13.15, 13.2, 17.55, 21.9): q = mul(S, (x, .1, 0)); P.buttress(p, q, 1.5, 2.3, HT - 3.5, stages=(.35, .7), detail=1, shrink=.72, wear=.4); P.pinnacle(p, mul(q, (0, -.95, HT - 4.4)), 1.15, 8.0 + (x % 1.7), crockets=0, detail=1)
     Wm = at((x0, -hz, z0), -90); hw = []
     for x, z, ww, hh in ((-5.6, 9, 2.5, 13.5), (0, 9, 2.9, 17.5), (5.6, 9, 2.5, 13.5)): hw.append(P.shift(P.window(p, mul(Wm, (x, 0, z)), ww, hh, 'double', detail=1, rise=3.4), (x, z))); P.moulding(p, P._outer(P.arch_curve(ww, hh, 3.4, 6, jambs=False), .5), m=mul(Wm, (x, 0, z)), s=1.5)
-    face(p, Wm, (-DP / 2, DP / 2), (-1, HT), hw, relief=.2, wear=moss(0, 4)); P.string_course(p, pt(Wm, (-DP / 2, 0, 7.3)), pt(Wm, (DP / 2, 0, 7.3)), .3, .45); P.string_course(p, pt(Wm, (-DP / 2, 0, HT - .5)), pt(Wm, (DP / 2, 0, HT - .5)), .5, .7, gold=True)
-    rw = P.rose(p, mul(Wm, (0, 0, HT + 5.2)), 2.1, 8, frame=.55); P.gable(p, mul(Wm, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=7, coping=.8, hole=[P.shift(rw, (0, 5.1))], finial_s=1.9)
+    face(p, Wm, (-DP / 2, DP / 2), (-1, HT), hw, relief=.2, wear=moss(0, 4)); SC(p, pt(Wm, (-DP / 2, 0, 7.3)), pt(Wm, (DP / 2, 0, 7.3)), .3, .45); SC(p, pt(Wm, (-DP / 2, 0, HT - .5)), pt(Wm, (DP / 2, 0, HT - .5)), .5, .7, gold=True)
+    rw = P.rose(p, mul(Wm, (0, 0, HT + 5.2)), 2.1, 8, frame=.55, detail=1); P.gable(p, mul(Wm, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=7, coping=.8, hole=[P.shift(rw, (0, 5.1))], finial_s=1.9)
     for x in (-8.3, -2.8, 2.8, 8.3, 10.8): P.buttress(p, mul(Wm, (x, .1, 0)), 1.3, 1.9, HT - 6 if abs(x) < 10 else HT - 2, stages=(.4, .75), detail=1, wear=.3)
-    Em = at((x1, -hz, z0), 90); face(p, Em, (-DP / 2, DP / 2), (-1, HT), relief=.0); P.gable(p, mul(Em, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=6, coping=.8, finial_s=1.6); P.string_course(p, pt(Em, (-DP / 2, 0, HT - .5)), pt(Em, (DP / 2, 0, HT - .5)), .5, .7)
-    Nm = at((hx, yb, z0), 180); face(p, Nm, (-W / 2, W / 2), (-1, HT), step=(3, 3)); P.string_course(p, pt(Nm, (-W / 2, 0, HT - .5)), pt(Nm, (W / 2, 0, HT - .5)), .5, .7)
+    Em = at((x1, -hz, z0), 90); face(p, Em, (-DP / 2, DP / 2), (-1, HT), relief=.0); P.gable(p, mul(Em, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=6, coping=.8, finial_s=1.6); SC(p, pt(Em, (-DP / 2, 0, HT - .5)), pt(Em, (DP / 2, 0, HT - .5)), .5, .7)
+    Nm = at((hx, yb, z0), 180); face(p, Nm, (-W / 2, W / 2), (-1, HT), step=(3, 3)); SC(p, pt(Nm, (-W / 2, 0, HT - .5)), pt(Nm, (W / 2, 0, HT - .5)), .5, .7)
     P.gable_roof(p, mul(Wm, (0, 1.0, HT + .1)), DP - .4, W - 2, h['roof'], over=.9, scale=2.1, sag=.25)
     for x in (-14.2, 12.4, 17.6): P.dormer(p, at((x, yf + 2.6, ze + 3.4), 0), 2.0, 3.0, back=3.2, detail=1)
     # ---- second terrace: retaining wall and floor
@@ -57,11 +59,11 @@ def hall():
     for i in range(n):
         a, b = np.r_[poly[i], 0], np.r_[poly[(i + 1) % n], 0]; L = np.linalg.norm(b - a); az = math.degrees(math.atan2(*(b - a)[1::-1])); m = at(a, az); near = i in (0, 1, 6); hl = []
         if i == 0:
-            for x in (4.2, 9.0, 13.8, 42.2, 47.0, 51.8): O = P.arch(2.9, 6.6, 2.7, 6); q = mul(m, (x, -.55, zb + 1.6)); hl.append(P.shift(O, (x, zb + 1.6))); P.wedges(p, P.arch_curve(2.9, 6.6, 2.7, 6), .5, -.12, .4, q, size=.8, bevel=.06); P.reveal(p, P.offset(O, .02), 0, .9, q); P.plate(p, P.offset(O, .05), thick=.1, y=.85, mat=IVORY, bevel=0, sides=False, m=q)
+            for x in (4.2, 9.0, 13.8, 42.2, 47.0, 51.8): O = P.arch(2.9, 6.6, 2.7, 6); q = mul(m, (x, -.55, zb + 1.6)); hl.append(P.shift(O, (x, zb + 1.6))); P.wedges(p, P.arch_curve(2.9, 6.6, 2.7, 6), .5, -.12, .4, q, size=.8, bevel=.06); P.reveal(p, P.offset(O, .02), 0, .9, q); P.panel(p, P.offset(O, .05), .85, q)
         face(p, m, (0, L), (zb, zt - .1), hl, y=-.55 if i == 0 else -.5, relief=.16 if near else 0, step=(2.4, 2.4), wear=moss(zb, 5, .7)); up = lambda z, y=-.5: (pt(m, (0, y, z)), pt(m, (L, y, z)))
-        P.string_course(p, *up(zt - 1.5), .3, .45); P.string_course(p, *up(zt - .35), .45, .5, gold=near)
+        SC(p, *up(zt - 1.5), .3, .45); SC(p, *up(zt - .35), .45, .5, gold=near)
         segs = [(0, L)] if i else [(0, ld[0] - poly[0][0]), (ld[1] - poly[0][0], L)]
-        for s0, s1 in segs: P.balustrade(p, pt(m, (s0, -.55, zt)), pt(m, (s1, -.55, zt)), 1.2, .42, bay=2.4, detail=1); p.collider(f'TerraceRail_{i}_{int(s0)}', (s1 - s0, .5, 1.3), pt(m, ((s0 + s1) / 2, -.55, zt)), (0, 0, az))
+        for s0, s1 in segs: P.balustrade(p, pt(m, (s0, -.55, zt)), pt(m, (s1, -.55, zt)), 1.2, .42, bay=2.4, detail=1 if i in (0, 1, 6) else 0, posts=i in (0, 1, 6)); p.collider(f'TerraceRail_{i}_{int(s0)}', (s1 - s0, .5, 1.3), pt(m, ((s0 + s1) / 2, -.55, zt)), (0, 0, az))
         for k in range(1, max(2, int(L / 9.6))): x = L * k / max(2, int(L / 9.6)); w = a + (b - a) * x / L; ld[0] - 1 < w[0] < ld[1] + 1 and i == 0 or P.buttress(p, mul(m, (x, -.5, zb)), 1.5, 1.5, zt - zb - 1.9, stages=(.55,), detail=1, foot=0, wear=.6)
         p.block((1.7, 1.7, zt - zb + 1.7), at=pt(m, (0, -.45, zb)), r=(0, 0, az), mat=IVORY, bevel=.1); p.block((2.0, 2.0, .35), at=pt(m, (0, -.45, zt + 1.6)), r=(0, 0, az), mat=TRIM, bevel=.08); p.lathe([(.55, 0), (.75, .5), (.5, .95), (0, 1.1)], at=pt(m, (0, -.45, zt + 1.95)), mat=GOLD if near else TRIM, seg=10, bevel=0)
     x = np.arange(-34, 40, 3.5); G = np.array([(a, b) for a in x for b in np.arange(-10, 50, 3.5)]); G = G[P.inside(G, poly) & (P.edge_dist(G, poly) > 1.2)]; B = P.dense(poly, 3.5); Q, Tn = P._cdt(np.vstack([G, B]), [list(range(len(G), len(G) + len(B)))]); Tn = Tn[P.inside(Q[Tn].mean(1), poly)]; e = Q[Tn]; ar = (e[:, 1, 0] - e[:, 0, 0]) * (e[:, 2, 1] - e[:, 0, 1]) - (e[:, 2, 0] - e[:, 0, 0]) * (e[:, 1, 1] - e[:, 0, 1]); Tn[ar < 0] = Tn[ar < 0][:, ::-1]; p.mesh(np.c_[Q, np.full(len(Q), zt)], Tn.tolist(), 'paving_ivory', Q[Tn].reshape(-1, 2), wear=np.clip(1 - P.edge_dist(Q, poly) / 4, 0, .5))
@@ -86,11 +88,16 @@ def crown_top(t, roof):
     for i in range(12): a = i / 12 * 2 * math.pi; u, v = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)]); P.plate(p, [u * r * .38 - v * .45, u * r * (.74 if i % 2 else .60), u * r * .38 + v * .45], thick=.3, y=-.15, mat=GOLD, bevel=.06, m=q, back=True)
     p.tube([(0, 0, zs + .4 * r), (0, 0, z0 + k - .5)], .13, GOLD, seg=5, caps=False)
 
+def crown_leaves(p, c, R, seed):
+    """Treetop seen from afar: overlapping leaf masses, lighter on top and to the west."""
+    r = kit.rng(seed); c = np.asarray(c, float); p.blob(R * .72, c, 'turf', scale=(1.1, 1.0, .8), noise_amp=.22, freq=2.0, sub=2, tint=(.50, .66, .62))
+    for i in range(9): a, e = i * 2.4 + r.uniform(-.3, .3), r.uniform(-.35, 1.0); d = np.array([math.cos(a) * math.sqrt(1 - .8 * e * e), math.sin(a) * math.sqrt(1 - .8 * e * e), e * .72]); q = .46 + .16 * r.random(); k = .95 + .25 * e - .10 * d[0]; p.blob(R * q, c + d * R * .72, 'turf', scale=(1.1, 1.05, .78), noise_amp=.30, freq=2.8, sub=3, tint=(k * 1.02, k * 1.04, k * .80))
+
 def garden_top(t, roof):
     p, r, h = t.p, t.r, t.h; R = r * 1.15; ze = t.zp + 3.4
     for i in range(12): a = 30 * i; P.plate(p, P.rect(.8, 3.4), thick=.7, bevel=.07, m=at((math.sin(math.radians(a)) * R, -math.cos(math.radians(a)) * R, t.zp), a), back=True) if i % 3 != 1 else None
     p.lathe([(r * 1.08, ze), (r * 1.26, ze + .1), (r * 1.30, ze + .55), (r * 1.10, ze + .7), (r * .95, ze + .6), (r * .95, ze)], mat=TRIM, seg=24, bevel=.05); p.lathe([(r * 1.28, ze + .2), (r * 1.35, ze + .32), (r * 1.29, ze + .48)], mat=GOLD, seg=24, bevel=0); p.lathe([(R, t.zp - .4), (0, t.zp - .3)], mat='turf', seg=16, bevel=0)
-    for x, y, z, s in ((-.45, .1, 4.6, .60), (.42, -.2, 5.4, .66), (.05, .35, 7.6, .52), (-.1, -.5, 3.6, .5)): p.tube([(x * r * .4, y * r * .4, t.zp - .4), (x * r * .8, y * r * .8, t.zp + z * .5), (x * r, y * r, t.zp + z)], [.45, .32, .15], 'bark', seg=6); p.blob(s * r, (x * r, y * r, t.zp + z), 'turf', scale=(1.1, 1, .8), noise_amp=.18, sub=3)
+    for x, y, z, s in ((-.45, .1, 4.6, .60), (.42, -.2, 5.4, .66), (.05, .35, 7.6, .52), (-.1, -.5, 3.6, .5)): p.tube([(x * r * .4, y * r * .4, t.zp - .4), (x * r * .8, y * r * .8, t.zp + z * .5), (x * r, y * r, t.zp + z)], [.45, .32, .15], 'bark', seg=6); crown_leaves(p, (x * r, y * r, t.zp + z), s * r * 1.05, int(z * 10))
     p.socket('SKT_plant_flower_01', (0, 0, t.zp))
 
 def broken_top(t, roof):
@@ -98,7 +105,7 @@ def broken_top(t, roof):
     for i in range(14):
         a = i / 14 * 360; k = 1.2 + 5.6 * max(0, math.sin(math.radians(a) * .5 + .4)) ** 3 + p.r.uniform(0, 1.3); w = 2 * math.pi * r / 14 + .02; q = at((math.sin(math.radians(a)) * r * .98, -math.cos(math.radians(a)) * r * .98, h - 2.2), a); k2 = k * p.r.uniform(.6, 1.0); y = .55; p.hexa(np.array([(-w / 2, -y, 0), (w / 2, -y, 0), (w / 2, y, 0), (-w / 2, y, 0), (-w / 2, -y, k + 2.2), (w / 2, -y, k2 + 2.2), (w / 2, y, k2 + 2.0), (-w / 2, y, k + 2.0)]), IVORY, bevel=.10, m=q, wear=.2)
     p.tube([(0, 0, h - 5), (-.6, .3, h), (-1.6, .4, h + 3.4)], [1.0, .7, .4], 'bark', seg=8)
-    for x, y, z, s in ((-1.4, 0, 5.0, .62), (1.5, 1.2, 4.0, .5), (-.2, -1.8, 6.6, .5)): p.blob(s * r, (x, y, h + z), 'turf', scale=(1.15, 1, .8), noise_amp=.18, sub=3)
+    for x, y, z, s in ((-1.4, 0, 5.0, .62), (1.5, 1.2, 4.0, .5), (-.2, -1.8, 6.6, .5)): crown_leaves(p, (x, y, h + z), s * r * 1.05, int(z * 10))
 
 def tower(p, c, id, seed, wins, bands=((.2, 'plain'), (.62, 'gold')), relief=0, slots=6, az0=0, dormers=(), ribs=0, banners=(), bend=2.5, detail=1, scale=None):
     """One layout tower. wins = (az, height fraction, w, h, kind)."""
@@ -134,7 +141,7 @@ def low_wall(p, A, B, seed):
     """Curtain wall on the far side of the island: outer face, battlements, buttresses. A to B with the outside on the right hand of a walker (z points south)."""
     a, b = np.array([A[0], -A[1], 0.]), np.array([B[0], -B[1], 0.]); mid = (a + b) / 2; d = (b - a) / np.linalg.norm(b - a); a, b = (a, b) if np.cross(d, [0, 0, 1]) @ mid > 0 else (b, a); L = np.linalg.norm(b - a); m = at((a + b) / 2, math.degrees(math.atan2((b - a)[1], (b - a)[0]))); h = 14.2
     face(p, m, (-L / 2, L / 2), (-3.5, h), y=-1.7, step=(3, 3), wear=moss(0, 4)); face(p, mul(m, (0, 0, 0), (0, 0, 180)), (-L / 2, L / 2), (-3.5, h), y=-1.7, step=(3, 3), wear=moss(0, 4)); up = lambda z, y=-1.7: (pt(m, (-L / 2, y, z)), pt(m, (L / 2, y, z)))
-    P.string_course(p, *up(12.2), .5, .6); P.merlons(p, *up(h, -1.5), w=1.6, gap=1.2, h=1.6, d=.7, wall=.9, detail=1, missing=(5,), broken=(6,), sill=False); p.block((L, 3.4, .3), at=(0, 0, h - .2), m=m, mat='paving_ivory', bevel=0); P.balustrade(p, *up(h, 1.5)[::-1], 1.0, .4, bay=3, detail=1, posts=False)
+    SC(p, *up(12.2), .5, .6); P.merlons(p, *up(h, -1.5), w=1.6, gap=1.2, h=1.6, d=.7, wall=.9, detail=1, missing=(5,), broken=(6,), sill=False); p.block((L, 3.4, .3), at=(0, 0, h - .2), m=m, mat='paving_ivory', bevel=0); P.balustrade(p, *up(h, 1.5)[::-1], 1.0, .4, bay=3, detail=1, posts=False)
     n = int(L / 8.5)
     for i in range(1, n): P.buttress(p, mul(m, (-L / 2 + L * i / n, -1.7, 0)), 1.6, 1.7, 10.8, stages=(.5,), detail=1, foot=3.4, wear=.5)
     p.collider(f'LowWall_{seed}', (L, 3.6, 15), (a + b) / 2 - [0, 0, .5], (0, 0, math.degrees(math.atan2(d[1], d[0]))))

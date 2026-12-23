@@ -74,7 +74,7 @@ for sx, sz, f in ((-1, 196, 1.0), (1, 178, 1.0), (-1, 178, 0.55), (1, 196, 0.3))
     a = next(q for q in U['naveArches'] if q['z'] == sz); A = np.array([a['x'] + sx * 11.5, -sz, zc]); t = np.linspace(0, 1, 14)[:, None]; C = A + (B - A) * t; C[:, 2] = zc + (B[2] - zc) * np.sin(t[:, 0] * math.pi / 2) ** 0.85; C = C[:max(4, int(14 * f))]; d = B - A; rib(v, C, np.array([-d[1], d[0], 0]), 1.2, 1.0, 1.15, 0.07, (0, f < 1))
 v.lathe([(0.2, -2.0), (0.75, -1.5), (1.0, -0.9), (1.45, -0.5), (1.45, 0.3), (0.9, 0.7), (0.4, 0.8)], tuple(B - (0, 0, 0.3)), 'stone_ruin', seg=10, bevel=0.06, tint=OLD)
 for i in range(11):   # a web of vault stones that did not fall
-    u, w_ = v.r.uniform(0.15, 0.8), v.r.uniform(-0.5, 0.5); A = np.array([-12.0, -196 + 9 * u + w_ * 3, zc]); o = A + (B - A) * u; o[2] = zc + (B[2] - zc) * math.sin(u * math.pi / 2) ** 0.85 + 0.75; v.block((1.7, 1.3, 0.5), tuple(o), (v.r.uniform(-8, 8), -35 * (1 - u), 20), 'stone_ruin', bevel=0.07, jitter=0.06, tint=OLD)
+    u, w_ = v.r.uniform(0.15, 0.8), v.r.uniform(-0.5, 0.5); A = np.array([-12.0, -196 + 9 * u + w_ * 3, zc]); o = A + (B - A) * u; o[2] = zc + (B[2] - zc) * math.sin(u * math.pi / 2) ** 0.85 + 0.75; v.block((1.7, 1.3, 0.5), tuple(o), (v.r.uniform(-8, 8), -35 * (1 - u), 20), 'stone_ruin', bevel=0.07, jitter=0.06, single=True, tint=OLD)
 lantern(v, tuple(B - (0, 0, 2.9)), '#FFC070', 0.9); pt.rope(v, B - (0, 0, 2.2), B - (0, 0, 2.9), 0, 0.04, 3); socket(v, tuple(B - (0, 0, 3.6)), 'amber', 11, 1.4); moss(v, 0.3)
 
 # ---- fallen things beside the complete arch: drums, blocks, a broken capital. Low, so every finger stays visible
@@ -84,8 +84,8 @@ def drum(x, z, R, L, yaw, lying=True, sink=0.25):
     q.V[0] *= 1 + 0.02 * kit.noise(q.V[0] * 1.3, 4)[:, None]; m = kit.mat4((x, -z, R - sink if lying else -sink), (90, 0, yaw) if lying else (r.uniform(-5, 5), r.uniform(-5, 5), yaw)); d.merge(q, m); d.collider('Drum', (2 * R, L if lying else 2 * R, 2 * R if lying else L), (x, -z, -sink), (0, 0, yaw))
 for a in ((7.6, 137.5, 1.35, 2.1, 25), (9.9, 139.6, 1.3, 1.9, 70), (8.4, 151.5, 1.45, 2.2, -20), (-8.2, 136.5, 1.3, 2.0, 60), (-10.6, 146.6, 1.5, 2.3, 10), (-7.4, 148.9, 1.2, 1.4, 0, False), (11.4, 147.2, 1.4, 1.5, 0, False), (17, 100, 1.4, 2.2, 40), (-19.5, 98, 1.4, 2, 15), (-22, 101.5, 1.3, 1.5, 0, False)): drum(*a)
 for x, z in ((6.8, 154.6), (10.6, 153.2), (12, 143), (-9.0, 140.0), (-12, 142), (-6.9, 151.6), (9.0, 145.4), (-11.8, 150.2), (13.0, 136.5), (18.5, 104), (15, 97.5), (-17, 103.5), (-24, 97)):
-    s = r.uniform(0.8, 1.7); d.block((s * 1.3, s, s * 0.85), (x, -z, -0.2), (r.uniform(-16, 16), r.uniform(-16, 16), r.uniform(0, 180)), 'stone_ruin', bevel=0.09, jitter=0.09, tint=pt.shade(OLD, r))
-    for _ in range(3): q = r.uniform(0.25, 0.55); d.block((q * 1.3, q, q * 0.9), (x + r.uniform(-1.6, 1.6), -z + r.uniform(-1.6, 1.6), -0.08), tuple(r.uniform(-20, 20, 2)) + (r.uniform(0, 180),), 'stone_ruin', bevel=0.05, jitter=0.05, tint=pt.shade(OLD, r))
+    s = r.uniform(0.8, 1.7); d.block((s * 1.3, s, s * 0.85), (x, -z, -0.2), (r.uniform(-16, 16), r.uniform(-16, 16), r.uniform(0, 180)), 'stone_ruin', bevel=0.09, jitter=0.09, single=True, tint=pt.shade(OLD, r))
+    for _ in range(3): q = r.uniform(0.25, 0.55); d.block((q * 1.3, q, q * 0.9), (x + r.uniform(-1.6, 1.6), -z + r.uniform(-1.6, 1.6), -0.08), tuple(r.uniform(-20, 20, 2)) + (r.uniform(0, 180),), 'stone_ruin', bevel=0.05, jitter=0.05, single=True, tint=pt.shade(OLD, r))
 q = kit.Part('cap', seed=5); [pt.hexa(q, lk.corners(a * 1.6, a * 1.6, z0, z0 + 0.55, b * 1.6, b * 1.6), 'stone_ruin', 0.09, tint=OLD) for a, b, z0 in ((0.98, 1.16, 0), (1.18, 1.42, 0.55), (1.46, 1.46, 1.1))]; d.merge(q, kit.mat4((-10.2, -138.2, 1.35), (108, 14, 30)))
 C = half(6, 0, 11, 0, 0, 1, 0.5); q = kit.Part('arc', seed=6); rib(q, C, YD, 1.5, 1.8, 1.1, 0.09, (0, 1)); d.merge(q, kit.mat4((16.6, -155.0, 0.35), (-82, 0, 118)) @ kit.mat4((-6, 0, 0))); moss(d, 0.7)
 
@@ -104,7 +104,7 @@ g = np.linspace(-0.5, 2.8, 12); rib(w, np.stack([RC[0] + 1.6 * np.cos(g), 0 * g,
 for x in (-12.4, -5.9, 6.6, 12.2):   # buttresses towards the street
     n = 9 if abs(x) < 8 else 6
     for k in range(n): z = k * 1.5 - 1; pt.hexa(w, lk.corners(0.95, 1.0 - 0.05 * k, z, z + 1.5, 0.93, 1.0 - 0.05 * (k + 1), (x, -TH / 2 - 0.75 + 0.05 * k)) + r.uniform(-0.03, 0.03, (8, 3)), 'stone_ruin', 0.09, skip='k' if k < n - 1 else '', tint=pt.shade(OLD, r))
-for x, z in ((-7, 3.0), (-3.5, 4.2), (4, 3.6), (8, 5.2), (0.5, 5), (-10.5, 4.4), (11.5, 3.4)): s = r.uniform(1.0, 1.9); w.block((s * 1.3, s, s), (x, -z, -0.3), tuple(r.uniform(-20, 20, 2)) + (r.uniform(0, 180),), 'stone_ruin', bevel=0.09, jitter=0.1, tint=pt.shade(OLD, r))
+for x, z in ((-7, 3.0), (-3.5, 4.2), (4, 3.6), (8, 5.2), (0.5, 5), (-10.5, 4.4), (11.5, 3.4)): s = r.uniform(1.0, 1.9); w.block((s * 1.3, s, s), (x, -z, -0.3), tuple(r.uniform(-20, 20, 2)) + (r.uniform(0, 180),), 'stone_ruin', bevel=0.09, jitter=0.1, single=True, tint=pt.shade(OLD, r))
 w.collider('RoseWall', (WW, TH + 1.5, 12), (0, 0, -1)); moss(w, 0.55)
 # a lit nest in the rose: somebody lives in the window
 h = kit.Part('nest', seed=77); lk.build_house(h, lk.plan_house(77, 3.0, 2.8, 1, 'gable', h0=2.2, lit=1, rise=1.6, axis='y', lean=2, wall=('wood_plank', '#6A5142'), roofmat=('metal_rust', '#7A6458'))); w.merge(h, kit.mat4((-0.6, -0.4, RC[1] - RR + 1.05))); socket(w, (-0.6, -2.6, RC[1] - RR + 2.4), 'amber', 8, 1.2); w.deform(lambda V: V @ kit.rot(-4.5, 0, 0).T); w.deform(lambda V: V @ kit.rot(0, 0, 6).T + np.array([0, -55.6, 0]))

@@ -30,7 +30,7 @@ class Mass:
 
 def gate():
     """The gate tree: 15.5 m high, 14.5 m wide, leaning out over the edge."""
-    M = [Mass(sdy(.5, .3, 12.7), (3.15, 2.15, 2.9), 3, 6), Mass(sdy(-4.2, 1.5, 9.7), (3.0, 1.85, 2.7), 5, 6), Mass(sdy(4.5, -.4, 10.0), (2.75, 1.75, 2.5), 7, 5), Mass(sdy(1.5, 3.1, 7.6), (1.95, 1.2, 1.8), 9, 4), Mass(sdy(-6.4, -.4, 7.0), (1.55, .98, 1.45), 11, 4)]
+    M = [Mass(sdy(.5, .3, 12.7), (3.15, 2.15, 2.9), 3, 6), Mass(sdy(-4.2, 1.5, 9.7), (3.0, 1.85, 2.7), 5, 6), Mass(sdy(4.5, -.4, 10.0), (2.75, 1.75, 2.5), 7, 5), Mass(sdy(1.5, 3.1, 7.6), (1.95, 1.2, 1.8), 9, 4), Mass(sdy(-6.4, -.4, 7.0), (1.55, .98, 1.45), 11, 4), Mass(sdy(-2.7, 2.7, 11.6), (1.25, .85, 1.2), 13, 3), Mass(sdy(6.7, -1.2, 8.7), (1.2, .75, 1.1), 15, 3)]
     axis = smooth([sdy(0, 0, -1.2), sdy(.05, 0, .2), sdy(.95, .05, 1.7), sdy(1.20, .30, 3.2), sdy(.45, .62, 4.7), sdy(-.25, .80, 5.8)], 8)
     limbs = [  # path in s, d, y; radii. Each carries on one strand of the trunk and bends like an elbow
         ([(-.25, .80, 5.0), (-1.7, 1.2, 6.3), (-2.2, 1.1, 7.7), (-3.9, 1.5, 8.2), (-4.6, 1.6, 9.6)], [.52, .42, .34, .24, .10]),
@@ -92,14 +92,14 @@ def tree(seed, height, style='broad'):
     if style == 'slim':
         sway = d(a0) * h * .05; axis = smooth([(0, -.5, 0), sway * .2, sway + [0, h * .22, 0], sway * -.6 + [0, h * .44, 0], sway * .7 + [0, h * .66, 0], [0, h * .86, 0]], 6); M, L = [], []; n = 5
         for i in range(n): f = i / (n - 1); a = a0 + i * 2.4; w = h * np.interp(f, [0, .3, 1], [.115, .15, .075]); p = np.array([0, h * (.34 + .56 * f), 0]) + d(a) * w * .55 * (1 - f * .8); M.append(Mass(p, (w, w * .92, w), seed * 7 + i, 5)); s = axis[np.argmin(np.abs(axis[:, 1] - p[1] * .82))]; L.append((np.array([s, (s + p) / 2 + [0, .1 * h * .3, 0], p]), [.035 * h * (1 - f * .6), .02 * h, .006 * h]))
-        strands, thick, wide, roots = 1, (.05 * h, .042 * h, .032 * h, .02 * h), (0, 0), 5
+        strands, thick, wide, roots = 1, (.05 * h, .042 * h, .032 * h, .02 * h), (0, 0, 0, 0), 5
     else:
         lean = d(a0) * h * .10; axis = smooth([(0, -.5, 0), (0, 0, 0), lean * .9 + [0, h * .15, 0], lean * .4 + [0, h * .30, 0], lean * 1.1 + [0, h * .40, 0]], 6); M, L = [], []; top = axis[-1]
         for i, (q, y, w) in enumerate(((.04, .80, .27), (.34, .64, .235), (.33, .58, .22), (.36, .66, .20))):
             a = a0 + 1.0 + (i - 1) * 2.09 + r.normal(0, .25); p = lean * .8 + d(a) * h * q + [0, h * y, 0]; w = w * h * r.uniform(.92, 1.08); M.append(Mass(p, (w, w * .66, w), seed * 7 + i, 5)); m = (top + p) / 2 + d(a) * h * .05 - [0, h * .04, 0]; L.append((np.array([top - [0, h * .08, 0], top * .6 + m * .4, m, p]), [.050 * h, .040 * h, .028 * h, .008 * h]))
         strands, thick, wide, roots = 3, (.062 * h, .052 * h, .046 * h, .048 * h), (.085 * h, .052 * h, .042 * h, .045 * h), 6
-    g = dict(name=f'{style}{seed}', masses=M, axis=axis, limbs=L if strands > 1 else [(axis[3:], np.interp(np.linspace(0, 1, len(axis) - 3), [0, 1], [.05 * h, .014 * h]))] + L, twigs=[], leaf=np.clip(h * .085, .55, 1.0), density=1.25, base=.07 * h + .1, height=h); g['strands'], g['thick'], g['wide'], g['roots'] = strands, thick, wide, roots; return g
+    g = dict(name=f'{style}{seed}', masses=M, axis=axis, limbs=L if strands > 1 else [(np.array([axis[-2], axis[-1], axis[-1] + [0, .05 * h, 0]]), [.02 * h, .014 * h, .006 * h])] + L, twigs=[], leaf=np.clip(h * .085, .55, 1.0), density=1.25, base=.07 * h + .1, height=h); g['strands'], g['thick'], g['wide'], g['roots'] = strands, thick, wide, roots; return g
 
 # (style, seed, height, x, z, turn, far) in hero space; the height of the ground comes from the raw island
-PLACES = [('broad', 3, 8.4, -69, 33, 0, 0), ('slim', 5, 10.5, -39.2, 48.6, 0, 0), ('slim', 6, 8.6, -42.0, 45.4, 0, 0), ('broad', 4, 6.2, 31, 48, 0, 0), ('slim', 7, 9.5, -79, 14, 0, 0), ('broad', 8, 6.0, -78, 24, 0, 0), ('slim', 9, 8.0, 60, 57, 0, 0)]
+PLACES = [('broad', 3, 8.4, -69, 33, 0, 0), ('slim', 5, 9.4, 3.8, 56.8, 0, 0), ('slim', 6, 7.4, 6.6, 58.0, 0, 0), ('broad', 4, 6.2, 31, 48, 0, 0), ('slim', 7, 9.5, -79, 14, 0, 0), ('broad', 8, 6.0, -78, 24, 0, 0), ('slim', 9, 8.0, 60, 57, 0, 0)]
 FAR = dict(abbey=5, sundered=3, wick=3, orrery=4, twins=5, farA=6, farB=4, halfway=1)          # trees on the other islands

@@ -39,7 +39,7 @@ if 'roots' in what:
     LIST = [(-101, 5, 46, .85, 1), (-84.5, 13, 168, 1.35, 1), (-77.5, 6, 58, .7, 0), (-66, 9, 74, 1.0, 1), (-56, 7, 42, .7, 0), (-39, 12, 80, 1.0, 1), (-124, 14, 78, 1.05, 1), (-140, 8, 50, .8, 0), (-158, 10, 66, .95, 1), (178, 9, 44, .75, 0), (152, 12, 72, .9, 1), (-12, 9, 60, .9, 0), (28, 10, 70, .9, 1), (70, 9, 52, .8, 0), (112, 11, 62, .9, 0)]
     kit.reset(); parts = {}; free = []
     for i, (az, d0, ln, r0, pair) in enumerate(LIST):
-        n = max(int(ln / 2.6), 14); s = np.linspace(0, 1, n); a = az + 5 * noise(np.c_[s * 1.7, s * 0 + i, s * 0], 3) + 3 * noise(np.c_[s * 5, s * 0 + i, s * 0], 4); r = surface(az, -d0); z = -d0 + 1.0 - ln * np.maximum(s - 0.03, 0) ** 1.04; out = r - (3.2 * r0 + 1.5) + (3.2 * r0 + 2.4) * smooth(0, 14 / ln, s); D = np.stack([np.cos(np.radians(a)), np.sin(np.radians(a))], 1); P = np.c_[AX + D * out[:, None] * (1 - 0.10 * s)[:, None], z]
+        n = max(int(ln / 2.6), 14); s = np.linspace(0, 1, n); a = az + 5 * noise(np.c_[s * 1.7, s * 0 + i, s * 0], 3) + 3 * noise(np.c_[s * 5, s * 0 + i, s * 0], 4); r = min(surface(a[0], -d0 + q) for q in (0, 1.0, -1.5)); z = -d0 + 1.0 - ln * np.maximum(s - 0.03, 0) ** 1.04; out = r - (3.2 * r0 + 1.5) + (3.2 * r0 + 2.4) * smooth(0, 14 / ln, s); D = np.stack([np.cos(np.radians(a)), np.sin(np.radians(a))], 1); P = np.c_[AX + D * out[:, None] * (1 - 0.10 * s)[:, None], z]
         rad = r0 * (1.15 - 0.25 * smooth(0, 0.12, s)) * (1 - s) ** 0.62 * (0.12 + 0.88 * smooth(0, 6.5 / ln, s)) + 0.07; Q = hug(P, rad); Q[2:] += np.c_[noise(np.c_[z[2:] / 9, 0 * z[2:] + i, 0 * z[2:]], 8), noise(np.c_[z[2:] / 9, 0 * z[2:] + i, 0 * z[2:]], 9), 0 * z[2:]] * 0.8; Q = hug(kit.smooth_path(Q[:: 2] if n > 20 else Q, 3), np.interp(np.linspace(0, 1, len(kit.smooth_path(Q[:: 2] if n > 20 else Q, 3))), s, rad)); m = len(Q); t = np.linspace(0, 1, m); rad = np.interp(t, s, rad)
         key = 'South' if -125 < az < -30 else 'North' if az > 20 and az < 160 else 'West' if az < -100 or az > 100 else 'East'; p = parts.setdefault(key, kit.Part('ISL_Roots_' + key, seed=30 + len(parts)))
         def root(Q, rad, seg, col): c = np.repeat((np.array(col)[None] * (1 - 0.28 * np.linspace(0, 1, len(Q))[:, None]) * (0.90 + 0.18 * g.random((len(Q), 1)))), seg, 0); p.tube(Q, rad, 'bark', seg=seg, vtint=np.clip(c, 0, 1), wear=np.repeat(0.30 * smooth(0.30, 0.0, np.linspace(0, 1, len(Q))) + 0.05, seg))
@@ -51,7 +51,7 @@ if 'roots' in what:
     kit.finish(smooth=60, dist=2.5); kit.export('islands/roots.glb')
     # thin ones: side roots that leave the big ones, and a fringe under the grass lip. Paint.A = sway weight
     kit.reset(); fr = {}
-    def thin(key, Q, r0, seg, stiff): p = fr.setdefault(key, kit.Part('ISL_Rootlets_' + key, seed=40 + len(fr))); n = len(Q); t = np.linspace(0, 1, n); L = np.linalg.norm(np.diff(Q, axis=0), axis=1).sum(); w = smooth(0.35, 1.0, t) * min(1, L / 14) * stiff; p.tube(Q, r0 * (1 - t) ** 0.8 + 0.03, 'bark', seg=seg, caps=False, vtint=np.repeat(np.ones((n, 3)) * g.uniform(0.7, 1.0) * [1.0, 0.92, 0.86], seg, 0), wear=np.repeat(w, seg), rnd=g.random())
+    def thin(key, Q, r0, seg, stiff): p = fr.setdefault(key, kit.Part('ISL_Rootlets_' + key, seed=40 + len(fr))); n = len(Q); t = np.linspace(0, 1, n); L = np.linalg.norm(np.diff(Q, axis=0), axis=1).sum(); w = smooth(0.35, 1.0, t) * min(1, L / 14) * stiff; p.tube(Q, r0 * (1 - t) ** 0.7 + 0.045, 'bark', seg=seg, caps=False, vtint=np.repeat(np.ones((n, 3)) * g.uniform(0.7, 1.0) * [1.0, 0.92, 0.86], seg, 0), wear=np.repeat(w, seg), rnd=g.random())
     for Q, rad, key in free:
         for _ in range(int(3 + len(Q) / 12)):
             i = int(g.uniform(0.12, 0.9) * len(Q)); L = g.uniform(3, 15) * (0.5 + rad[i]); a = g.uniform(0, 6.283); t = np.linspace(0, 1, 8)[:, None]; d = np.array([math.cos(a), math.sin(a), 0]); thin(key, Q[i] + d * (rad[i] * 0.6 + 1.5 * L ** 0.4 * np.sin(np.minimum(t * 1.7, 1.57))) - [0, 0, 1] * t ** 1.5 * L + 0.3 * np.c_[np.sin(t * 7 + a), np.cos(t * 6 + a), 0 * t] * t, 0.09 + 0.10 * min(rad[i], 1), 5, 0.9)
@@ -60,8 +60,8 @@ if 'roots' in what:
         q, o = lawn_coast.at(s, 1.0); az = math.degrees(math.atan2(*(q - AX)[::-1])); s += g.exponential(3.4) if -170 < az < -10 else g.exponential(8)
         if lip_amount(np.array([[*q, 0]]))[0] < 0.7: continue
         for _ in range(g.integers(1, 4)):
-            L = g.uniform(1.6, 3.4) if g.random() < 0.72 else g.uniform(4, 8.5); d = np.r_[dirv(o + g.uniform(-40, 40)), 0]; q2 = q + dirv(o + 90) * g.uniform(-0.8, 0.8); z0 = float(top_height(q2[:1], q2[1:2])[0]) - 0.7; t = np.linspace(0, 1, 7)[:, None]; a = g.uniform(0, 6)
-            thin('West' if az < -115 or az > 135 else 'South' if az < -35 else 'East', np.r_[q2, z0] + d * (-0.9 + 1.25 * np.minimum(t * 3, 1) - 0.25 * t) - [0, 0, 1] * t ** 1.15 * L + 0.17 * np.c_[np.sin(t * 5 + a), np.cos(t * 7 + a), 0 * t] * t * L ** 0.6, g.uniform(0.05, 0.11), 4, 0.8)
+            L = g.uniform(1.6, 3.4) if g.random() < 0.72 else g.uniform(3.5, 6.5); d = np.r_[dirv(o + g.uniform(-40, 40)), 0]; q2 = q + dirv(o + 90) * g.uniform(-0.8, 0.8); z0 = float(top_height(q2[:1], q2[1:2])[0]) - 0.7; t = np.linspace(0, 1, 7)[:, None]; a = g.uniform(0, 6)
+            thin('West' if az < -115 or az > 135 else 'South' if az < -35 else 'East', np.r_[q2, z0] + d * (-0.9 + 1.25 * np.minimum(t * 3, 1) - 0.25 * t) - [0, 0, 1] * t ** 1.15 * L + 0.17 * np.c_[np.sin(t * 5 + a), np.cos(t * 7 + a), 0 * t] * t * L ** 0.6, g.uniform(0.07, 0.13), 4, 0.8)
     for p in fr.values(): p.build()
     kit.finish(smooth=80, dist=1.5); kit.export('islands/rootlets.glb')
 
@@ -82,7 +82,7 @@ if 'chains' in what:
     for t in np.arange(8) / 8 * 6.283: p.lathe([(0, -0.62), (0.26, -0.55), (0.34, -0.3), (0.34, 0.2), (0, 0.2)], (math.cos(t) * 2.45, math.sin(t) * 2.45, -0.25), 'metal_dark', seg=8, bevel=0.05, tint=(1.0, 0.7, 0.55))
     t = np.linspace(0, 6.2832, 21); p.tube(np.c_[0 * t, np.cos(t) * 1.35, np.sin(t) * 1.35 - 2.3], 0.42, 'metal_dark', seg=8, caps=False, tint=(1.0, 0.8, 0.66)); p.build()
     # rock collar around the plate, so that it is driven in and not glued on
-    o = Rock((-6, -6, -2), (6, 6, 4), 0.16, seed=77, beds=(1, 3)); [o.boulder((math.cos(t) * 4.0, math.sin(t) * 4.0, 0.75 + g.uniform(-0.5, 0.3)), (g.uniform(2.4, 3.8), g.uniform(1.6, 2.4), g.uniform(1.8, 3)), (float(g.uniform(-20, 20)), float(g.uniform(-20, 20)), float(math.degrees(t) + 90)), sides=10) for t in np.arange(8) / 8 * 6.283 + 0.3]; o.commit(); V, T, G = mesh.reduce(o, 1100, 0.14, islands=True); q = kit.Part('ISL_ChainCollar', seed=4); mesh.add(q, V, T, 'rock_cliff', G, lambda P, N: np.ones((len(P), 3)) * [0.84, 0.82, 0.9]); q.build()
+    o = Rock((-8, -8, -2.5), (8, 8, 24), 0.22, seed=77, beds=(2, 6)); [o.blade((math.cos(t) * 2.6, math.sin(t) * 2.6, 22), (math.cos(t) * 2.5, math.sin(t) * 2.5, z), math.degrees(t), w, 5.5, point=0.8, thin=0.8, breaks=0.6, chips=1.5, cut=[12, -8]) for t, z, w in ((0.2, 0.2, 7), (2.2, -0.9, 6), (3.9, 0.5, 8), (5.3, -0.3, 5))]; o.commit(); V, T, G = mesh.reduce(o, 1700, 0.16, islands=True); q = kit.Part('ISL_ChainCollar', seed=4); mesh.add(q, V, T, 'rock_cliff', G, lambda P, N: np.ones((len(P), 3)) * [0.84, 0.82, 0.9]); q.build()
     # foot: a carved old-kingdom block with an iron ring. Pull direction = Blender (0, -0.25, 1) roughly; stands at the origin
     p = kit.Part('ISL_ChainFoot', seed=5); p.block((10.5, 10.0, 2.6), (0, 0, -1.2), (0, 0, 3), 'stone_ruin', bevel=0.16, jitter=0.12, wear=0.5); p.block((8.3, 7.9, 2.3), (0.1, 0.1, 1.35), (0, 0, -4), 'stone_ruin', bevel=0.16, jitter=0.10, wear=0.25); p.block((6.2, 6.0, 2.0), (0, 0, 3.6), (1.5, -2, 5), 'stone_ruin', bevel=0.2, jitter=0.12, taper=(0.86, 0.86), wear=0.15)
     for x in (-1, 1):
@@ -124,7 +124,12 @@ if 'rocks' in what:
     drift(hx, 283, hz, 101, 90, 128, 96, 11, 2.1, -14); drift(hx, 262, hz, 86, 78, 72, 30, 10, 2.6, -20); drift(hx, 268, hz, 100, 86, 214, 158, 11, 2.7, 16); drift(hx, 236, hz, 60, 62, 128, 60, 11, 2.4, 26, 1.4); drift(hx, 286, hz, 112, 98, 330, 385, 8, 2.2, -10); drift(hx, 252, hz, 80, 74, 300, 245, 7, 2.6, 12)
     drift(-16, 283, 137, 19, 18, 150, 320, 9, 1.0, -8, 1.2); drift(-152, 272, 142, 56, 50, 20, 100, 8, 2.0, -12); drift(-196, 300, -46, 34, 31, 60, 200, 6, 1.4, 10); drift(186, 326, -38, 44, 40, 170, 60, 7, 1.8, -10); drift(128, 246, 176, 48, 44, 200, 290, 7, 1.9, 8)
     seg = [(np.array(b['from'], float), np.array(b['to'], float), b['width']) for b in LY['bridges']]
+    ch = [(np.array(c['from'], float), np.array(c['to'], float)) for c in LY['chains']]
     def clear(p, s):
+        for A, B in ch:
+            u = np.clip((p - A) @ (B - A) / ((B - A) @ (B - A)), 0, 1.1)
+            if np.linalg.norm(A + u * (B - A) - p) < 9 + 3 * s: return False
+        if abs(p[0] - 24) < 8 + 3 * s and 66 < p[2] < 96: return False  # the waterfall
         for A, B, w in seg:
             u = np.clip((p - A) @ (B - A) / ((B - A) @ (B - A)), 0, 1); q = A + u * (B - A) - p
             if math.hypot(q[0], q[2]) < w / 2 + 2 + 3 * s and -4 < -q[1] < 14: return False

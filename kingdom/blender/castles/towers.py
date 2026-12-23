@@ -13,7 +13,7 @@ import numpy as np
 from scipy.interpolate import PchipInterpolator
 GOLD, TRIM, IVORY, SLATE = P.GOLD, P.TRIM, P.IVORY, P.SLATE
 SEAM = 135.0                                                     # the painting of round walls starts at the north-east
-WOODTINT = (0.62, 0.60, 0.66)
+WOODTINT = (1.25, 1.12, 1.10)
 
 ROOFS = {   # radius / r, height / roof: same proportions as the approved blockout
     'witch': [(1.42, 0.0), (1.10, 0.10), (0.80, 0.25), (0.53, 0.45), (0.31, 0.66), (0.13, 0.88), (0.045, 1.0)],
@@ -40,7 +40,7 @@ class Tower:
 
     # ---- openings and things on the shaft
     def window(s, az, z, w=1.2, h=3.0, kind='lancet', **k):
-        half = w / 2 + (0.34 if kind != 'slot' else 0.1); R = float(s.R(z + h / 2)); m = s.m(az, z, 0.75 * (R - math.sqrt(R * R - half * half))); s.cut(az, z, P.window(s.p, m, w, h, kind, detail=s.detail, **k)); return m
+        k.setdefault('tint', P.LIT if 95 < az % 360 < 265 else (1.7, 1.4, .95)); half = w / 2 + (0.34 if kind != 'slot' else 0.1); R = float(s.R(z + h / 2)); m = s.m(az, z, 0.75 * (R - math.sqrt(R * R - half * half))); s.cut(az, z, P.window(s.p, m, w, h, kind, detail=s.detail, **k)); return m
     def door(s, az, z, w=1.3, h=2.7, **k): m = s.m(az, z, 0.06, tilt=False); s.cut(az, z, P.door(s.p, m, w, h, detail=s.detail, **k)); return m
     def slots(s, zs, az0, step=62, w=0.42, h=2.0, skip=(), jit=6):
         for i, z in enumerate(zs):
@@ -61,16 +61,16 @@ class Tower:
                 u0 = ((az - SEAM) % 360) / 360 * N; holes.append(np.c_[u0 + np.arcsin(np.clip(o[:, 0] / float(s.R(z)), -.95, .95)) * N / (2 * math.pi), z + o[:, 1]])
             def wr(u, v):
                 az = SEAM + np.asarray(u) / N * 360; north = np.clip(np.cos(np.radians(az - 165)) * 1.1 - 0.25, 0, 1); v = np.asarray(v, float); w = 0.55 * np.clip(1 - v / 4.5, 0, 1) ** 1.3 + north * (0.30 + 0.35 * np.clip(1 - v / 12, 0, 1)); w += 0.20 * np.clip((v - s.zc + 1.5) / 1.5, 0, 1)
-                return np.clip(w * (0.65 + 0.6 * kit.noise(np.c_[np.asarray(u) * .3, v * .18, np.zeros(len(v))], 5)), 0, .9)
-            wf = wear or wr; P.skin(p, surf, (0, N), (z0, z1), holes, step=step, closed=True, wear=wf, wander=0.035, uv0=(0, i * 1.7))
+                return np.clip(w * (0.65 + 0.6 * kit.noise(np.c_[np.cos(np.radians(az)) * r * .3, np.sin(np.radians(az)) * r * .3, v * .18], 5)), 0, .9)
+            wf = wear or wr; tn = P.wash(surf, 17 + int(s.r * 10), [zs[i + 1]] + [z + o[:, 1].min() for az, z, o in s.open if z0 < z < z1][:3]); P.skin(p, surf, (0, N), (z0, z1), holes, step=step, closed=True, wear=wf, tint=tn, wander=0.035, uv0=(0, i * 1.7))
             if s.detail > 1:
                 c = P.clump(int(s.rng.integers(999)), 3.2, 0.12, 0.5)
                 def rel(u, v):
-                    az = SEAM + np.asarray(u) / N * 360; v = np.asarray(v, float); q = 0.02 + 0.24 * c(u, v) + 0.24 * np.clip(1 - v / 5, 0, 1) + 0.35 * np.clip((v - s.zc + 2.4) / 2.0, 0, 1)
+                    az = SEAM + np.asarray(u) / N * 360; v = np.asarray(v, float); q = 0.22 * c(u, v) + 0.24 * np.clip(1 - v / 5, 0, 1) + 0.35 * np.clip((v - s.zc + 2.4) / 2.0, 0, 1)
                     for h in holes: x, z = (h.min(0) + h.max(0)) / 2; hw = (h.max(0) - h.min(0)) / 2; dx = np.maximum(np.abs(np.asarray(u) - x) - hw[0], 0); dz = np.maximum(np.abs(v - z) - hw[1], 0); q = np.maximum(q, 0.5 * np.clip(1.5 - np.hypot(dx, dz), 0, 1))
                     for a, w, c0, c1 in calm: q = np.where((np.abs((az - a + 180) % 360 - 180) < w) & (v > c0) & (v < c1), q * 0.25, q)
                     return q * relief
-                P.stones(p, surf, (0, N), (z0, z1), rel, depth=(0.03, 0.12), holes=holes, margin=0.30, bevel=0.05, uv0=(0, i * 1.7), closed=True, wear=wf)
+                P.stones(p, surf, (0, N), (z0, z1), rel, depth=(0.03, 0.09), holes=holes, margin=0.30, bevel=0.05, uv0=(0, i * 1.7), closed=True, wear=wf, tint=tn)
         for z, kind in bands: s.band(z * s.h if z < 1.5 else z, kind)
 
     def band(s, z, kind='plain', h=None):
@@ -82,8 +82,9 @@ class Tower:
             P.ring(p, [(R - .15, z - q * .5), (R + .12, z - q * .5), (R + .30, z - q * .1), (R + .30, z + q * .22), (R + .10, z + q * .5), (R - .15, z + q * .62)], seg=sg, bevel=b)
             if kind == 'gold': P.ring(p, [(R + .06, z - q * .5 - .20), (R + .19, z - q * .5 - .13), (R + .19, z - q * .5 - .03), (R + .06, z - q * .5 + .03)], mat=GOLD, seg=sg, bevel=b * .4)
     def frieze(s, R, z, H=1.0, seg=44, R1=None):
-        n = seg; a = np.linspace(0, 2 * math.pi, n + 1); rep = round(2 * math.pi * R / H); R1 = R if R1 is None else R1; V = np.vstack([np.c_[np.cos(a) * R, np.sin(a) * R, np.full(n + 1, z)], np.c_[np.cos(a) * R1, np.sin(a) * R1, np.full(n + 1, z + H)]]); F, U = [], []
-        for i in range(n): F.append((i, i + 1, i + n + 2, i + n + 1)); U += [(rep * i / n, 0), (rep * (i + 1) / n, 0), (rep * (i + 1) / n, 1), (rep * i / n, 1)]
+        n = seg; a = np.linspace(0, 2 * math.pi, n + 1); rep = round(2 * math.pi * R / H); R1 = R if R1 is None else R1; Q = [0.0, .22, .5, .78, 1.0]; V = np.vstack([np.c_[np.cos(a) * (R + (R1 - R) * t), np.sin(a) * (R + (R1 - R) * t), np.full(n + 1, z + H * t)] for t in Q]); F, U = [], []; N = n + 1
+        for j in range(4):
+            for i in range(n): F.append((j * N + i, j * N + i + 1, j * N + N + i + 1, j * N + N + i)); U += [(rep * i / n, Q[j]), (rep * (i + 1) / n, Q[j]), (rep * (i + 1) / n, Q[j + 1]), (rep * i / n, Q[j + 1])]
         s.p.mesh(V, F, 'stone_frieze', U)
 
     # ---- the crown

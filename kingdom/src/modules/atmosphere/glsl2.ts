@@ -41,7 +41,7 @@ float kKeyShadow(vec3 wp, vec3 n, float viewDist, float softness) {
   } else if (viewDist < uShadowInfo[1].x && uShadowInfo[1].w > 0.5) {
     s = kCascade(uShadowMap[1], 1, wp, n, softness);
     float f = smoothstep(uShadowInfo[1].x * 0.86, uShadowInfo[1].x, viewDist);
-    if (f > 0.0 && uShadowInfo[2].w > 0.5) s = mix(s, kCascade(uShadowMap[2], 2, wp, n, softness), f);
+    if (f > 0.0) s = mix(s, uShadowInfo[2].w > 0.5 ? kCascade(uShadowMap[2], 2, wp, n, softness) : 1.0, f);
   } else if (viewDist < uShadowInfo[2].x && uShadowInfo[2].w > 0.5) {
     s = kCascade(uShadowMap[2], 2, wp, n, softness);
     s = mix(s, 1.0, smoothstep(uShadowInfo[2].x * 0.8, uShadowInfo[2].x, viewDist));
@@ -79,7 +79,8 @@ vec4 kVolume(vec3 wp, vec3 n, out vec3 dir) {
     }
   }
   // pools with darkness between them: faint light falls away faster than nature allows, and where many lamps meet the eye closes a little
-  float lum = kLuma(r.rgb); r.rgb *= 1.30 * pow(lum + 1e-4, 0.38) / (1.0 + 0.36 * lum);
+  r.a = mix(0.34, 1.0, r.a);           // even the narrowest lane keeps a readable teal shade
+  float lum = kLuma(r.rgb); r.rgb *= 1.95 * pow(lum + 1e-4, 0.38) / (1.0 + 0.36 * lum);
   return r;
 }
 
@@ -138,8 +139,8 @@ vec3 kDeepAir(vec3 color, vec3 wp, vec3 v, float fl) {
     float s1 = kNoise2(a * 0.017 + uTime * 0.004) * 0.65 + kNoise2(a * 0.052 - uTime * 0.007) * 0.35, s2 = kNoise2(b * 0.012 - uTime * 0.005) * 0.7 + kNoise2(b * 0.040) * 0.3;
     m = smoothstep(0.48, 0.80, s1) * 0.20 * (1.0 - smoothstep(20.0, 40.0, wp.y)) + smoothstep(0.50, 0.82, s2) * 0.22 * (1.0 - smoothstep(75.0, 100.0, wp.y));
   }
-  color *= 5.0 - 4.0 * up;                                        // eyes used to the sunset still see the lamps and roofs down there
-  color = mix(color, hz, kSat(fl * 0.66));
+  color *= 4.0 - 3.0 * up;                                        // eyes used to the sunset still see the lamps and roofs down there
+  color = mix(color, hz, kSat(fl * 0.74));
   return mix(color, hz * 1.55 + vec3(0.012, 0.012, 0.010), m);
 }
 

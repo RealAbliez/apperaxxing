@@ -33,7 +33,7 @@ export class KeyShadows implements ShadowRegistry {
   private readonly plain: ShaderMaterial;
   private readonly swaying: ShaderMaterial;
   /** View distance where each cascade ends, in metres. */
-  splits = [26, 110, 620];
+  private splits = [26, 110, 620];
   count = MAX_CASCADES;
 
   constructor(private readonly renderer: WebGLRenderer, private readonly U: SharedUniforms) {
@@ -57,6 +57,7 @@ export class KeyShadows implements ShadowRegistry {
     this.targets.forEach((t) => { t.depthTexture?.dispose(); t.dispose(); });
     const reversed = this.renderer.capabilities.reversedDepthBuffer;
     this.count = count;
+    this.splits = count >= 3 ? [26, 110, 620] : count === 2 ? [44, 420, 420] : [300, 300, 300];   // two maps must still reach the far towers
     this.targets = Array.from({ length: count }, (_, i) => {
       const t = new WebGLRenderTarget(size, size, { format: RedFormat, type: UnsignedByteType, minFilter: NearestFilter, magFilter: NearestFilter });
       const d = new DepthTexture(size, size, FloatType);

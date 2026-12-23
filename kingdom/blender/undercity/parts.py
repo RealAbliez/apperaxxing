@@ -387,7 +387,7 @@ def shutter(p, m, w, h, side, tint, slats=False):
     for f in (0.17, 0.80): on(q, P, (0.03, h * f), (w - 0.03, h * f + r.uniform(-0.02, 0.02)), 0.09, 0.03, d=0.02, ends=(2, 2), tint=tint, c=0.01, step=9); on(q, B, (0.03, h * f), (w - 0.03, h * f), 0.09, 0.03, d=0.02, ends=(2, 2), tint=tint, c=0.01, step=9)
     p.merge(q, m); return p
 
-def door(p, m, w=0.95, h=2.05, tint=OLD, frame_tint=OLD, frame=0.17, ajar=0.0, hatch=None, step=True, side=1, planks_n=4, straps=True):
+def door(p, m, w=0.95, h=2.05, tint=OLD, frame_tint=OLD, frame=0.17, ajar=0.0, hatch=None, step=True, side=1, planks_n=4, straps=True, dark=True):
     """Crooked plank door. ajar = opening angle. hatch = light colour of the small window in it. side = hinge side."""
     r = p.r; x = w / 2; m = np.asarray(m); q = kit.Part('d', int(r.integers(1e6))); P = Patch((-w, 0, 0.02), (0, 0, 0), (0, 0, h), (-w, 0, h - 0.03)) if side > 0 else Patch((0, 0, 0), (w, 0, 0.02), (w, 0, h - 0.03), (0, 0, h)); W = P.W; hh = [(W * 0.33, h * 0.66, W * 0.67, h * 0.82)] if hatch else []
     planks(q, P, width=(w / planks_n * 0.8, w / planks_n * 1.2), t=0.05, holes=hh, tint=tint, ends=0.02, back=0.03, vary=0.10); backing(q, P, d=-0.01, tint=(0.2, 0.2, 0.24)) if not hatch else quad(q, P(np.array([hh[0][0] - .03, hh[0][2] + .03, hh[0][2] + .03, hh[0][0] - .03]), np.array([hh[0][1] - .03, hh[0][1] - .03, hh[0][3] + .03, hh[0][3] + .03]), 0.0), [(0.36, 0.28), (0.64, 0.28), (0.64, 0.50), (0.36, 0.50)], 'glass_window', tint=pane(hatch))
@@ -397,7 +397,7 @@ def door(p, m, w=0.95, h=2.05, tint=OLD, frame_tint=OLD, frame=0.17, ajar=0.0, h
         for f in (0.14, 0.86): a, b = (W - 0.0, 0.25 * W) if side > 0 else (0.0, 0.75 * W); on(q, P, (a, h * f), (b, h * f), 0.055, 0.02, d=0.085, sink=0.005, mat='metal_dark', c=0.006, step=9)
     kx = W * 0.14 if side > 0 else W * 0.86; o = P(kx, h * 0.47, 0.10); q.tube([o + (0.055 * math.cos(a), -0.01, 0.055 * math.sin(a) - 0.05) for a in np.linspace(0, 2 * math.pi, 9)], 0.011, 'metal_dark', seg=5, caps=False); turn(q, [(0.035, 0), (0.035, 0.015, 1), (0.0, 0.03)], 'metal_dark', 7, at=tuple(P(kx, h * 0.47, 0.05)), r=(90, 0, 0))
     p.merge(q, m @ mat4((x * side, 0.09, 0), (0, 0, -ajar * side))); s = r.uniform(-0.03, 0.03, 4)
-    quad(p, [(-x - .05, 0.30, -0.02), (x + .05, 0.30, -0.02), (x + .05, 0.30, h + .05), (-x - .05, 0.30, h + .05)], [(0, 0), (1, 0), (1, 2), (0, 2)], 'wood_plank', tint=(0.12, 0.13, 0.17), m=m)
+    if dark: quad(p, [(-x - .05, 0.30, -0.02), (x + .05, 0.30, -0.02), (x + .05, 0.30, h + .05), (-x - .05, 0.30, h + .05)], [(0, 0), (1, 0), (1, 2), (0, 2)], 'wood_plank', tint=(0.12, 0.13, 0.17), m=m)
     for sd in (-1, 1): X = sd * (x + frame * 0.45); beam(p, [(X + s[0], 0.03, -0.08), (X + s[1], 0.03, h + 0.04)], frame, 0.26, up=(0, 1, 0), ends=(0, 0), tint=shade(frame_tint, r), m=m)
     beam(p, [(-x - frame - 0.12, 0.0, h + frame * 0.55 + s[2]), (x + frame + 0.12, 0.0, h + frame * 0.55 + s[3])], 0.32, frame * 1.3, ends=(1, 1), tint=shade(frame_tint, r), m=m, sag=0.02, step=9)
     if step: box(p, (w + 0.35, 0.46, 0.16), (0, -0.16, -0.12), (0, r.uniform(-1, 1), r.uniform(-2, 2)), mat='stone_ruin', c=0.03, m=m, skip='b')

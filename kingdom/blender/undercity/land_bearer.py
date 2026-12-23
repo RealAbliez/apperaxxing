@@ -49,21 +49,21 @@ def shore(z, n=36):
 zs = np.arange(13.4, 17.5, 0.1); z = max([q for q in zs if s.value(np.array([[0.35, -1.9, q]]))[0] > 0.05 and shore(q)[1].max() < 5] or [14.4]); z -= 0.12; c, R = shore(z); n = len(R); A = np.arange(n) / n * 2 * math.pi; print('pool level', round(z, 2), 'size', R.min().round(1), R.max().round(1))
 water = kit.Part('UND_BearerPool', seed=6); D = np.stack([np.cos(A), np.sin(A), 0 * A], 1); rings = [c[None] + D * 0.02, c + D * (R * 0.5)[:, None], c + D * (R * 0.85)[:, None], c + D * (R + 0.12)[:, None]]; Fw = [(j * n + i, (j + 1) * n + i, (j + 1) * n + (i + 1) % n, j * n + (i + 1) % n) for j in range(3) for i in range(n)]
 gc = [np.array(pt.lin(h)) * k for h, k in (('#C6FF8A', 0.55), ('#7CF08A', 0.50), ('#35D06A', 0.42), ('#1C8A58', 0.30))]; rnd = kit.rng(3).uniform(0.75, 1.25, (4, n)); rnd[0] = 1
-water.mesh(np.vstack(rings), Fw, 'glow', [(0, 0)] * (4 * len(Fw)), None, (1, 1, 1), 0.3, 0.0, vtint=np.vstack([np.outer(rnd[i], gc[i]) for i in range(4)]))
+water.mesh(np.vstack(rings), Fw, 'water', [tuple(np.vstack(rings)[i][:2]) for q in Fw for i in q], None, (1, 1, 1), 0.3, 0.0, vtint=np.vstack([np.outer(rnd[i], gc[i]) for i in range(4)]))
 def seep(pts, w0=0.34, w1=0.10, bright=0.5):
     """A glowing trickle that clings to the stone."""
     P, g = settle(s, kit.resample(kit.smooth_path(pts, 6), 0.45), 0.025); m = len(P); T = np.gradient(P, axis=0); S = np.cross(T, g); S /= np.linalg.norm(S, axis=1)[:, None]; f = np.linspace(0, 1, m); w = (w0 + (w1 - w0) * f) * (1 + 0.4 * np.sin(np.arange(m) * 1.9)); V = np.vstack([P - S * w[:, None], P + g * 0.05, P + S * w[:, None]]); Fq = [(j * m + i + 1, j * m + i, (j + 1) * m + i, (j + 1) * m + i + 1) for j in (0, 1) for i in range(m - 1)]
     col = np.outer(bright * (1 - 0.75 * f), pt.lin('#5CE07A')); v = np.vstack([col * 0.35, col, col * 0.35]); a, b, cc = V[Fq[0][0]], V[Fq[0][1]], V[Fq[0][2]]
     if np.dot(np.cross(b - a, cc - b), g[0]) < 0: Fq = [q[::-1] for q in Fq]
-    water.mesh(V, Fq, 'glow', [(0, 0)] * (4 * len(Fq)), None, (1, 1, 1), 0.6, 0.0, vtint=v); socket(water, P[-1] + g[-1] * 0.1, 'palm', kind='drip')
+    uvs = np.stack([np.r_[-w, 0 * w, w] + 20, np.tile(np.arange(m) * 0.45, 3)], 1); water.mesh(V, Fq, 'water', [tuple(uvs[i]) for q in Fq for i in q], None, (1, 1, 1), 0.6, 0.0, vtint=v); socket(water, P[-1] + g[-1] * 0.1, 'palm', kind='drip')
 lip = min(range(n), key=lambda i: abs(A[i] - 1.42 * math.pi)); e = c + D[lip] * R[lip]
-seep([e + (0, 0.3, 0.1), e + (0.1, -0.6, 0.1), e + (0.3, -1.4, -1.6), (0.9, -4.6, 9.5), (0.7, -3.4, 6.0), (0.9, -3.2, 4.9)], 0.36, 0.12, 0.26); seep([e + (-1.2, 0.5, 0.05), e + (-1.5, -0.6, -0.4), (-1.9, -4.4, 11.0), (-1.6, -3.9, 8.2)], 0.22, 0.07, 0.18); seep([e + (1.5, 0.6, 0.05), (2.4, -4.3, 13.2), (2.7, -4.6, 10.4), (2.5, -3.6, 7.6)], 0.18, 0.07, 0.18)
-socket(water, (0.3, -3.2, z + 1.6), 'green', 12, 3.2); socket(water, (0.6, -5.4, z - 2.5), 'green', 7, 0.9); socket(water, (0.3, -2.0, z), 'palm', kind='bubble')
+seep([e + (0, 0.3, 0.1), e + (0.1, -0.6, 0.1), e + (0.3, -1.4, -1.6), (0.9, -4.6, 9.5), (0.7, -3.4, 6.0), (0.9, -3.2, 4.9)], 0.40, 0.14, 1.0); seep([e + (-1.2, 0.5, 0.05), e + (-1.5, -0.6, -0.4), (-1.9, -4.4, 11.0), (-1.6, -3.9, 8.2)], 0.22, 0.07, 0.6); seep([e + (1.5, 0.6, 0.05), (2.4, -4.3, 13.2), (2.7, -4.6, 10.4), (2.5, -3.6, 7.6)], 0.18, 0.07, 0.6)
+socket(water, (0.3, -3.2, z + 1.6), 'green', 10, 1.5); socket(water, (0.6, -5.4, z - 2.5), 'green', 6, 0.6); socket(water, (0.3, -2.0, z), 'palm', kind='bubble')
 
 # ================================================================== plinth: three rings of old-kingdom blocks, one side sunk
 pl = kit.Part('UND_BearerPlinth', seed=9); g = pl.r
 for i, (ro, ri, z0, z1, k, miss) in enumerate([(12.6, 8.6, -0.8, 1.35, 27, (18, 19)), (10.2, 6.6, 1.3, 2.75, 22, (15,)), (8.1, 4.4, 2.7, 4.05, 18, (12,)), (6.2, 3.4, 4.0, 5.0, 14, ())]): lk.ring_course(pl, ro, ri, z0, z1, k, start=i * 5.3 + g.uniform(0, 3), miss=miss, jit=0.06, bevel=0.11, wear=0.25 if i == 0 else 0.12)
-for i, (a, d, sz) in enumerate([(252, 13.6, 1.7), (262, 15.2, 1.2), (238, 14.6, 1.0), (244, 12.9, 0.8), (30, 14.4, 1.3), (128, 14.0, 1.5), (118, 16, 0.9), (330, 14.6, 1.1)]): q = math.radians(a); pl.block((sz * 1.4, sz, sz * 0.9), (d * math.cos(q), d * math.sin(q), -0.25), (g.uniform(-14, 14), g.uniform(-14, 14), g.uniform(0, 360)), 'stone_ruin', bevel=0.1, jitter=0.08, wear=0.3)
+for i, (a, d, sz) in enumerate([(252, 13.6, 1.7), (262, 15.2, 1.2), (238, 14.6, 1.0), (244, 12.9, 0.8), (30, 14.4, 1.3), (128, 14.0, 1.5), (118, 16, 0.9), (330, 14.6, 1.1)]): q = math.radians(a); pl.block((sz * 1.4, sz, sz * 0.9), (d * math.cos(q), d * math.sin(q), -0.25), (g.uniform(-14, 14), g.uniform(-14, 14), g.uniform(0, 360)), 'stone_ruin', bevel=0.1, jitter=0.08, wear=0.3, single=True)
 pl.sweep([(0, -0.35), (0.42, -0.3), (0.5, 0.0), (0.42, 0.3), (0, 0.35)], np.c_[np.stack([np.cos(np.linspace(0, 2 * math.pi, 33)[:-1]), np.sin(np.linspace(0, 2 * math.pi, 33)[:-1])], 1) * 8.05, np.full(32, 3.55)], 'stone_ruin', bevel=0.06, closed_path=True)
 pl.collider('BearerPlinthA', (22.5, 22.5, 2.2), (0, 0, -0.8), (0, 0, 22)); pl.collider('BearerPlinthB', (18, 18, 1.5), (0, 0, 1.3), (0, 0, 40)); pl.collider('BearerPlinthC', (14.2, 14.2, 1.4), (0, 0, 2.7)); pl.collider('BearerWrist', (9.5, 7, 40), (0, 0, 3))
 

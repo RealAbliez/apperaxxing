@@ -175,6 +175,8 @@ def parapet(p, k, s0, s1, ends=(True, True), broken=(False, False), missing=0.08
         L = g.uniform(1.25, 2.1); L = b - x if b - x - L < 0.7 else L; r = [(x + 0.008, inn + g.uniform(-0.012, 0.012)), (x + L - 0.008, inn + g.uniform(-0.012, 0.012)), (x + L - 0.008, out + g.uniform(-0.012, 0.012)), (x + 0.008, out + g.uniform(-0.012, 0.012))]; mid = x + L / 2
         if f0 < mid < f1: prism(p, r, -0.12, g.uniform(0.07, 0.20), IVORY, 0.05, 0.05, m=m, tint=stonetint(g), slope=(g.uniform(-0.05, 0.05), g.uniform(-0.08, 0.08)), seg=1)
         elif (f0 - 1.6 < mid < f1 + 1.6): prism(p, r, -0.12, g.uniform(0.42, 0.62), IVORY, 0.05, 0.05, m=m, tint=stonetint(g), slope=(g.uniform(-0.1, 0.1), g.uniform(-0.08, 0.08)), seg=1)
+        elif L > 1.45 and g.random() < 0.62 and s1 - s0 > 4:                       # pierced stone: the sun draws a quatrefoil on the deck
+            P.plate(p, P.rect(L - 0.016, 0.98, 0, -0.12), [P.lobes(0.235, 4, 4, z=0.44)], thick=out - inn, y=0, mat=IVORY, bevel=0.035, m=m @ kit.mat4((mid, out, 0), (0, 0, 180)) if False else m @ kit.mat4((mid, inn, 0)), back=True, tint=stonetint(g, 0.06))
         else: prism(p, r, -0.12, 0.86, IVORY, 0.045, 0.03, m=m, tint=stonetint(g), seg=1, top=True)
         x += L
     x = a - 0.02
@@ -205,26 +207,28 @@ BAY = np.array([(1.62, OUT - 0.06), (0.92, 4.52), (-0.92, 4.52), (-1.62, OUT - 0
 def bay(p, i, k, lamp):
     g = p.r; s0 = PIER[i]; m = kit.mat4((s0, 0, 0)) @ side(k); B_ = BAY
     grow = lambda d, z: np.c_[B_ + np.array([(d * 1.0, 0), (d * 0.45, d), (-d * 0.45, d), (-d * 1.0, 0)]), np.full(4, z)]
-    levels = [(0.10, 0.0), (0.12, -0.30), (0.02, -0.38), (-0.10, -0.62), (-0.16, -0.70), (-0.30, -0.74), (-0.34, -1.02), (-0.44, -1.12), (-0.60, -1.16), (-0.66, -1.44), (-0.80, -1.58), (-0.92, -2.05)]
+    levels = [(0.015, 0.004), (0.095, 0.0), (0.12, -0.30), (0.02, -0.38), (-0.10, -0.62), (-0.16, -0.70), (-0.30, -0.74), (-0.34, -1.02), (-0.44, -1.12), (-0.60, -1.16), (-0.66, -1.44), (-0.80, -1.58), (-0.92, -2.05)]
     rings = []
     for d, z in levels: q = grow(d, z); q[:, 1] = np.maximum(q[:, 1], WALL - 0.02); q[[0, 3], 1] = WALL - 0.05; rings.append(q)
-    edge = [0.6, 0.9, 0.2, 0.2, 0.9, 0.2, 0.2, 0.9, 0.2, 0.2, 0.7, 0.0]
+    edge = [0.0, 0.8, 0.9, 0.2, 0.2, 0.9, 0.2, 0.2, 0.9, 0.2, 0.2, 0.7, 0.0]
     loft(p, rings[::-1], TRIM, edge[::-1], closed=False, m=m)
-    q0 = grow(0.10, 0.0); p.mesh(np.vstack([q0[:, :3], [(-1.7, CLEAR - 0.05, 0), (1.7, CLEAR - 0.05, 0)]]) - [0, 0, 0.05], [(0, 1, 2, 3, 4, 5)], PAVE, [(x, y) for x, y, _ in np.vstack([q0, [(-1.7, 3, 0), (1.7, 3, 0)]])], None, (0.7, 0.66, 0.7), None, 0.7, m)
+    q0 = grow(0.10, 0.0); p.mesh(np.vstack([q0[:, :3], [(-1.7, CLEAR + 0.10, 0), (1.7, CLEAR + 0.10, 0)]]) - [0, 0, 0.075], [(0, 1, 2, 3, 4, 5)], PAVE, [(x, y) for x, y, _ in np.vstack([q0, [(-1.7, 3, 0), (1.7, 3, 0)]])], None, (0.7, 0.66, 0.7), None, 0.7, m)
     surf = lambda U, V, D: np.c_[U, V, D - 0.05]
     for a, b in ((-1.36, -0.46), (-0.44, 0.42), (0.44, 1.36)):
         o = clip2(clip2(np.array([(a, 3.06), (b, 3.06), (b, 4.04), (a, 4.04)]), (0.79, 0.61), 3.02), (-0.79, 0.61), 3.02); tmp = kit.Part('t', int(g.integers(1e6))); stone(tmp, inset(ccw(o), 0.015), surf, g.uniform(-0.01, 0.015), -0.1, PAVE, 0.028, stonetint(g), 0.1); p.merge(tmp, m)
     inner = np.array([(1.62 - 0.50, CLEAR + 0.02), (0.66, 3.98), (-0.66, 3.98), (-1.62 + 0.50, CLEAR + 0.02)]); O = grow(0, 0)[:, :2]; O[0] += [0.02, 0]; O[3] -= [0.02, 0]
     for a in range(3):
         quad = [O[a], O[a + 1], inner[a + 1], inner[a]]; prism(p, ccw(np.array(quad)), -0.10, 0.86, IVORY, 0.04, 0.03, m=m, tint=stonetint(g), seg=1)
-        n = (O[a + 1] - O[a]); n = np.array([n[1], -n[0]]) / np.linalg.norm(n); quad = [O[a] + n * 0.10, O[a + 1] + n * 0.10, inner[a + 1] - n * 0.10, inner[a] - n * 0.10]; prism(p, ccw(np.array(quad)), 0.855, 1.10, TRIM, 0.05, 0.07, m=m, tint=stonetint(g, 0.06), seg=1, bottom=False)
+        n = (O[a + 1] - O[a]); n = np.array([n[1], -n[0]]) / np.linalg.norm(n); quad = [O[a] + n * 0.10, O[a + 1] + n * 0.10, inner[a + 1] - n * 0.10, inner[a] - n * 0.10]; quad = np.array(quad); parts_ = 2
+        for b in range(parts_):                                                    # two or three copings per side, one of them chipped
+            u0, u1 = b / parts_ + (0.004 if b else 0), (b + 1) / parts_ - (0.004 if b < parts_ - 1 else 0); piece = ccw(np.array([quad[0] + (quad[1] - quad[0]) * u0, quad[0] + (quad[1] - quad[0]) * u1, quad[3] + (quad[2] - quad[3]) * u1, quad[3] + (quad[2] - quad[3]) * u0])); prism(p, piece, 0.855, 1.10 + g.uniform(-0.025, 0.02), TRIM, 0.06, 0.08, m=m @ kit.mat4((0, 0, 0), (0, 0, g.normal(0, 0.4))), tint=stonetint(g, 0.12), seg=2 if i == 3 else 1, slope=tuple(g.normal(0, 0.012, 2)), wear=lambda V: np.clip(0.30 + 0.8 * kit.noise(V * 1.1, 17), 0, 0.55))
     q = m @ kit.mat4((0, 4.20, 0)); W = 0.46
     if i == 3 and k > 0: chunk(p, (0.92, 0.92, 1.36), (0, 0, 0.56), (0, 0, 2), 2, [(0.5, -0.2, 1.0)], 0.35, 0.05, m=q, tints=(stonetint(g), (0.98, 0.93, 0.90)), seg=1); return
     sq = lambda w: [(w, -w), (w, w), (-w, w), (-w, -w)]
     prism(p, sq(W), -0.1, 1.42 if lamp else 1.30, TRIM, 0.07, 0.05, m=q, taper=0.94, tint=stonetint(g, 0.05)); prism(p, sq(W + 0.10), 1.36 if lamp else 1.24, 1.58 if lamp else 1.46, TRIM, 0.06, 0.06, bottom=True, m=q)
     if not lamp: prism(p, sq(0.32), 1.44, 1.60, TRIM, 0.05, 0.04, m=q); p.lathe([(0.16, 1.58), (0.13, 1.70), (0.30, 1.84), (0.36, 2.04), (0.28, 2.24), (0.10, 2.34), (0.0, 2.36)], mat=TRIM, seg=12, bevel=0.03, m=q); return
     prism(p, sq(0.30), 1.56, 1.74, TRIM, 0.05, 0.05, m=q)
-    p.lathe([(0.23, 1.70), (0.24, 1.80), (0.15, 1.88), (0.19, 1.98), (0.10, 2.08), (0.075, 2.30), (0.07, 2.62), (0.12, 2.68), (0.12, 2.74), (0.06, 2.80)], mat=GOLD, seg=8, bevel=0.0, m=q)
+    p.lathe([(0.23, 1.70), (0.24, 1.80), (0.15, 1.88), (0.19, 1.98), (0.10, 2.08), (0.075, 2.30), (0.07, 2.62), (0.12, 2.68), (0.12, 2.74), (0.06, 2.80)], mat=GOLD, seg=12, bevel=0.0, m=q)
     lamp_head(p, q @ kit.mat4((0, 0, 2.76)), 1.05, f'SKT_light_amber_bridge{i}{"ew"[k < 0]}')
 
 
@@ -292,7 +296,7 @@ _parts = {}
 def moss(V, N_, W):
     """Where green grows: joints and edges of the deck, feet of the parapet, ledges, tops of the hanging stones, more on the shaded east side."""
     q, h = V[:, 1], V[:, 2]; up = np.clip(N_[:, 2], 0, 1); n = kit.noise(V * 0.45, 21) * 0.5 + kit.noise(V * 1.3, 22) * 0.25; east = 0.12 * np.sign(q)
-    low = ramp(-h, 6.0, 9.0) * up ** 3 * 0.42; led = up * ((h < -0.2) & (h > -5.9)) * 0.5; foot = ramp(np.abs(q), 2.3, 3.0) * (np.abs(q) < 3.75) * (h > -0.3) * np.clip(1 - h / 0.45, 0, 1) * 0.75; under = ramp(-h, 6.8, 8.6) * 0.22 + ((h < -0.9) & (h > -2.2)) * 0.12
+    low = ramp(-h, 6.0, 9.0) * up ** 3 * 0.42; led = up * ((h < -0.2) & (h > -5.9)) * 0.5; foot = ramp(np.abs(q), 2.3, 3.0) * (np.abs(q) < 3.75) * (h > -0.3) * np.clip(1 - h / 0.45, 0, 1) * 0.75; cope = (h > 0.8) * (np.abs(q) < 4.7) * 0.10 * up; foot = foot + cope; under = ramp(-h, 6.8, 8.6) * 0.22 + ((h < -0.9) & (h > -2.2)) * 0.12
     return np.maximum(W, np.clip(low + led + foot + under + east + n, 0, 0.9) * (low + led + foot + under > 0.04))
 
 

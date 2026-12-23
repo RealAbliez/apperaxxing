@@ -17,3 +17,4 @@ Owner of `blender/castles/` (not bridge*/court*), `src/modules/castles/corner.ts
 * `turret.py`, `walls.py [east|west]` exist and are in the engine (turret, wall_east with culvert at x = 22, opening z -0.95..2.25, wall_west). Next: south front + skyline (`skyline.py`), then second passes.
 * COMPLETE FIRST VERSION of everything in the engine: `skyline.py [hall|keep|east|west]` adds hall with portal and rose, terrace 2, all skyline towers, far curtain walls.
   Rebuild all: `P=/opt/kingdom/venv/bin/python; for f in corner_tower gatehouse turret walls "skyline.py hall" ...; do $P blender/castles/$f; done`. Next: qa.py, second passes on s_bridge, s_court, s_hero.
+* Second pass done: vertex colour wash on walls (parts.wash), lit windows (parts.LIT), readable friezes and recess panels (parts.panel). Next: cut triangles (524k -> about 440k), inner banners, close-up checks.

@@ -38,6 +38,7 @@ def guides():
     T += [Tongue(tower((66, -.2), (63, 4), (58, 9), (56, 14), (60, 19), (67, 23.6)), (2.8, 3.1, 2.5, 1.7, 1.2, .5), .22, .07),
           Tongue(tower((70, -.2), (84, 2.6), (98, 6.2), (105, 10.6), (102, 15.4), (105, 19.4), (111, 22.0)), (2.9, 3.4, 3.0, 2.1, 1.4, 1.2, .9), .22, .065),
           Tongue(tower((120, -1.5), (134, 2), (149, 5), (157, 9), (152, 13), (156, 16)), (2.6, 3.0, 2.6, 1.8, 1.1, .4), .28, .055),
+          Tongue(tower((92, -.4), (100, 1.4), (110, 3.6), (120, 6.4), (127, 9.0)), (3.0, 3.0, 2.4, 1.5, .5), .22, .05), Tongue(tower((75, -.4), (74, 3.4), (72, 7.4), (68, 11), (70, 13.6)), (2.6, 2.6, 2.1, 1.3, .4), .25, .05),
           Tongue(tower((56, -.2), (44, 2.4), (33, 5.6), (24, 8.4), (22, 12)), (1.6, 1.7, 1.2, .8, .3), .35, .045),
           Tongue(tower((76, .4), (80, -3), (88, -6.5), (84, -9.5)), (2.4, 2.0, 1.3, .4), .40, .04), Tongue(tower((116, .2), (120, -4), (112, -8)), (2.0, 1.5, .5), .45, .035),
           # inner side, seen from the terrace
@@ -57,9 +58,9 @@ def guides():
         T += [Tongue(wall(3, 1, (9, 15.4), (9.5, 12), (8.8, 8), (9.2, 5)), (2.8, 2.6, 1.6, .4), .3, .035), Tongue(wall(3, 1, (31, 15.4), (31.4, 11.5), (30.6, 8)), (3.0, 2.4, .5), .3, .035)]
     if 'castles/court_terrace.glb' in W_NAMES:                                 # terrace front: roots between the arches, over the balustrade in front of the camera
         for x, h, w in ((-37.9, 6.5, 1.8), (-27.2, 8.6, 2.2), (-6.1, 5.0, 1.4), (12.4, 8.8, 2.3), (33.8, 7, 1.9)): T.append(climb(np.array([x, 0, 30.6]), h, w, np.array([1, 0, 0]), int(abs(x)) % 40))
-        T += [Tongue([(-17.0, 0, 30.8), (-17.6, 3.5, 30.6), (-17.0, 6.6, 30.6), (-17.7, 8.4, 30.5), (-17.4, 8.9, 30.0), (-17.9, 8.0, 29.7)], (1.7, 1.8, 1.4, 1.3, 1.1, .4), .28, .05, leaf=.8), Tongue([(-9.6, 5.8, 30.7), (-9.9, 7.4, 30.5), (-9.5, 8.7, 30.4), (-9.9, 8.9, 30.0), (-9.8, 8.2, 29.7)], (.8, 1.2, 1.1, .8, .3), .32, .035, leaf=.76)]
+        T += [Tongue([(-17.0, 0, 30.8), (-17.6, 3.5, 30.6), (-17.0, 6.6, 30.6), (-17.7, 8.4, 30.5), (-17.4, 8.9, 30.0), (-17.9, 8.0, 29.7)], (1.7, 1.8, 1.4, 1.3, 1.1, .4), .28, .05, leaf=.68), Tongue([(-16.0, 5.6, 30.7), (-16.5, 7.4, 30.5), (-16.1, 8.6, 30.45), (-16.4, 8.95, 30.0), (-16.2, 8.3, 29.7)], (.9, 1.1, .9, .7, .3), .22, .03, leaf=.58), Tongue([(-9.6, 5.8, 30.7), (-9.9, 7.4, 30.5), (-9.5, 8.7, 30.4), (-9.9, 8.9, 30.0), (-9.8, 8.2, 29.7)], (.8, 1.2, 1.1, .8, .3), .32, .035, leaf=.62)]
     # bridge: garlands over the parapets, thick where the stone is broken (the gap), a few pale ones near the ends
-    for side, runs in ((-1, ((.93, .76, 1.35), (.56, .43, 1.5), (.25, .13, .9))), (1, ((.86, .70, 1.0), (.66, .60, 1.2), (.40, .24, 1.35), (.08, .015, 1.1)))):
+    for side, runs in ((-1, ((.94, .76, 1.7), (.56, .43, 1.5), (.25, .13, .9))), (1, ((.885, .70, 1.75), (.66, .60, 1.2), (.40, .24, 1.35), (.08, .015, 1.1)))):
         for a, c, w in runs: n = 5; t = np.linspace(a, c, n); T.append(Tongue(bridge(*[(t[i], side * (3.25 + .25 * math.sin(i * 2.4 + a * 9)), .85 + .35 * math.sin(i * 1.7 + c * 11)) for i in range(n)]), w * np.array([.75, 1, .8, .9, .35]), .32, .035, leaf=.74))
     return T
 
@@ -85,27 +86,28 @@ def grow(T, W, seed=1):
         X = unit(np.cross(np.gradient(q, axis=0), N)); ph = r.uniform(0, 6.3); n_st = 3 if t.w.max() > 1.5 else 2
         for k in range(n_st):                                                  # several stems side by side, crossing now and then
             o = (np.sin(s * (.55 + .12 * k) + ph + k * 2.4) * .55 + (k - (n_st - 1) / 2) * .5) * w * .42; e = 1 - .22 * k; c = max(int(m * e), 5); p = q[:c] + X[:c] * o[:c, None]; _, j = tree.query(p, k=5); p = SP[j].mean(1); nn = unit(SN[j].mean(1)); a = 1 - f[:c] / f[c - 1]
-            wood.append((p + nn * .03, t.wood * (1 - .3 * k) * (.22 + .78 * a ** .8))); nodes.append((p, .24 + .30 * a, .35 + .6 * a, np.full(c, gi)))
+            wood.append((p + nn * .03, t.wood * (1 - .3 * k) * (.22 + .78 * a ** .8))); nodes.append((p, .28 + .32 * a, .35 + .6 * a, np.full(c, gi)))
             # side shoots fan out, longer in the middle, always a little upwards
             b = np.nonzero(r.random(c) < .21 / (.50 + t.bare))[0]; b = b[b > 1]
             if len(b):
                 sd = np.where(r.random(len(b)) < .5, -1, 1); along = unit(np.gradient(q, axis=0))[b]; ang = np.radians(r.uniform(28, 82, len(b))); D = along * np.cos(ang)[:, None] + X[b] * (np.sin(ang) * sd)[:, None]; ln = w[b] * r.uniform(.6, 1.35, len(b)); st = max(int(ln.max() / .16), 3); PP, NN = creep(p[b], D, st, tree, SP, SN, r)
                 for z in range(len(b)):
-                    c2 = max(int(ln[z] / .16), 2); pp = PP[z, :c2]; a2 = 1 - np.linspace(0, 1, c2); far = np.linalg.norm(pp - pp[0], axis=1) < ln[z] * 1.2 + .3; pp, a2 = pp[far], a2[far]; wood.append((pp + NN[z, :c2][far] * .02, .018 * (.3 + .7 * a2))); nodes.append((pp, (.12 + .36 * a2) * (1.2 - .5 * t.bare), (.10 + .45 * a2) * (.5 + .5 * a[b[z]]), np.full(len(pp), gi)))
+                    c2 = max(int(ln[z] / .16), 2); pp = PP[z, :c2]; a2 = 1 - np.linspace(0, 1, c2); far = np.linalg.norm(pp - pp[0], axis=1) < ln[z] * 1.2 + .3; pp, a2 = pp[far], a2[far]; wood.append((pp + NN[z, :c2][far] * .02, .018 * (.3 + .7 * a2))); nodes.append((pp, (.13 + .40 * a2) * (1.2 - .5 * t.bare), (.10 + .45 * a2) * (.5 + .5 * a[b[z]]), np.full(len(pp), gi)))
     NP, NR, NA, NG = (np.concatenate(x) for x in zip(*nodes)); print(f'[ivy] {len(wood)} stems, {len(NP):,} nodes, {time.time() - t0:.1f}s')
 
     # --- how thick is the green at every place: strongest node decides, noise frays the rim
-    kt = cKDTree(NP); d, i = kt.query(SP, k=8, distance_upper_bound=.9); i_ = np.minimum(i, len(NP) - 1); c = np.where(np.isfinite(d), 1 - d / NR[i_], -1); b = c.argmax(1); row = np.arange(len(SP)); cov = c[row, b]; own = i_[row, b]; age = NA[own]; thick = np.clip((c > 0).sum(1) / 8, 0, 1); keep = cov + r.normal(0, .12, len(SP)) > .05
+    kt = cKDTree(NP); d, i = kt.query(SP, k=8, distance_upper_bound=.9); i_ = np.minimum(i, len(NP) - 1); c = np.where(np.isfinite(d), 1 - d / NR[i_], -1); b = c.argmax(1); row = np.arange(len(SP)); cov = c[row, b]; own = i_[row, b]; age = NA[own]; thick = np.clip((c > 0).sum(1) / 8, 0, 1); keep = cov + r.normal(0, .07, len(SP)) > .06
     P, N, cov, own, age, thick = SP[keep], SN[keep], cov[keep], own[keep], age[keep], thick[keep]; tint = np.stack([t.tint for t in T])[NG[own]]; rootdir = unit(P - NP[own] + r.normal(0, .02, P.shape))
-    mids = thin(P, .62, r); ct = cKDTree(P[mids]); dc, ic = ct.query(P); k = min(14, len(P)); Nm = unit(N[cKDTree(P).query(P, k=k)[1]].mean(1) + 1e-3); puff = np.clip(1 - (dc / .46) ** 2, 0, 1); bulge = unit(Nm + (P - P[mids][ic]) * 1.15 + UP * .22)
+    leafy = np.array([t.leaf for t in T])[NG[own]]; mids = thin(P, .62, r); ct = cKDTree(P[mids]); dc, ic = ct.query(P); k = min(14, len(P)); Nm = unit(N[cKDTree(P).query(P, k=k)[1]].mean(1) + 1e-3); puff = np.clip(1 - (dc / .46) ** 2, 0, 1); bulge = unit(Nm + (P - P[mids][ic]) * 1.15 + UP * .22)
     C, under, hang = Cards(), Cards(), Cards(); body = .06 + (.05 + .30 * puff) * np.clip(thick * .6 + age * .7, 0, 1); far = W.sky(P + Nm * .25, Nm, 4.0, 24)
+    court = (P[:, 2] > 25) & (P[:, 2] < np.interp(P[:, 0], [-60, -36, -28, -6, 47], [8.5, 55.6, 63, 64.6, 57.6])) & (P[:, 1] < 16); tint = tint * np.where(court, 1.34, 1)[:, None]          # the court lies in shade: a lighter green keeps the ivy alive there
     # --- the dark layer right on the wall
-    u = thin(P, .33, r); flat = (Nm[u] * N[u]).sum(1) > .90; u = u[flat & (cov[u] > .30) & (thick[u] > .62)]; n = len(u); g = unit(-UP * .8 + rootdir[u] * .5 + r.normal(0, .35, (n, 3))); g = unit(g - Nm[u] * (g * Nm[u]).sum(1)[:, None]); sz = r.uniform(.62, .95, n)
+    u = thin(P, .30, r); flat = (Nm[u] * N[u]).sum(1) > .90; u = u[flat & (cov[u] > .26) & (thick[u] > .5)]; n = len(u); g = unit(-UP * .8 + rootdir[u] * .5 + r.normal(0, .35, (n, 3))); g = unit(g - Nm[u] * (g * Nm[u]).sum(1)[:, None]); sz = r.uniform(.62, .95, n)
     under.add(P[u] - g * (sz * .46)[:, None] + Nm[u] * (.05 + .3 * body[u])[:, None], g, Nm[u], sz, ['ivy_mass0' if x < .6 else 'ivy_mass1' for x in r.random(n)], bulge[u], 1, -.12, 0, far[u] * .62, 1, 0, 0, tint[u] * np.array([.80, .90, .98]))
     # --- leaves like roof tiles, two loose layers
-    for layer, (gap, lift, dark) in enumerate(((.105, .25, .70), (.125, 1.0, 1.0))):
-        q = thin(P, np.interp(age, [0, 1], [.85, 1.25]) * gap, np.random.default_rng(seed + 7 + layer)); q = q[(cov[q] > .02) & (r.random(len(q)) < np.interp(thick[q], [0, .6], [.75, 1]))]; n = len(q); a = age[q]; young = np.clip(1 - a * 1.2 - cov[q] * .3, 0, 1)
-        size = np.interp(a, [0, .3, 1], [.115, .175, .245]) * r.uniform(.74, 1.26, n) * (1.05 if layer else .95) * np.array([t.leaf for t in T])[NG[own[q]]]; g = -UP * .75 + rootdir[q] * np.interp(cov[q], [0, 1], [.95, .2])[:, None] + r.normal(0, .36, (n, 3)); g = unit(g - Nm[q] * (g * Nm[q]).sum(1)[:, None] + 1e-4); tip = unit(g + Nm[q] * r.uniform(.12, .55, n)[:, None]); face = unit(Nm[q] + UP * .22 + r.normal(0, .16, (n, 3)))
+    for layer, (gap, lift, dark) in enumerate(((.135, .25, .70), (.135, 1.0, 1.0))):
+        q = thin(P, np.interp(age, [0, 1], [.85, 1.25]) * gap * leafy ** 1.3, np.random.default_rng(seed + 7 + layer)); q = q[(cov[q] > .02) & (r.random(len(q)) < np.interp(thick[q], [0, .6], [.75, 1]))]; q = q[cKDTree(P[q]).query(P[q], k=5)[0][:, 4] < .34 * leafy[q] + .06]; n = len(q); a = age[q]; young = np.clip(1 - a * 1.2 - cov[q] * .3, 0, 1)
+        size = np.interp(a, [0, .3, 1], [.125, .195, .27]) * r.uniform(.74, 1.26, n) * (1.05 if layer else .95) * np.array([t.leaf for t in T])[NG[own[q]]]; g = -UP * .75 + rootdir[q] * np.interp(cov[q], [0, 1], [.95, .2])[:, None] + r.normal(0, .36, (n, 3)); g = unit(g - Nm[q] * (g * Nm[q]).sum(1)[:, None] + 1e-4); tip = unit(g + Nm[q] * (r.uniform(.12, .55, n) + .85 * np.clip(Nm[q, 1], 0, 1))[:, None]); face = unit(Nm[q] + UP * .22 + r.normal(0, .16, (n, 3)))
         cell = np.where(r.random(n) < young, np.where(r.random(n) < .6, 'ivy3', 'ivy1'), np.where(r.random(n) < .5, 'ivy0', np.where(r.random(n) < .6, 'ivy2', 'ivy1'))); v = (.92 + .42 * puff[q] * np.clip(bulge[q, 1] * 1.2 + .35, 0, 1) + .30 * young + r.normal(0, .06, n)) * (.88 if not layer else 1); tone = tint[q] * v[:, None] * np.stack([1.02 + .14 * young + .10 * puff[q], np.ones(n), 1.02 - .22 * young - .10 * puff[q]], 1)
         C.add(P[q] + Nm[q] * (body[q] * lift + r.uniform(0, .035, n))[:, None] - tip * (size * .22)[:, None], tip, face, size, list(cell), unit(bulge[q] + r.normal(0, .10, (n, 3))), r.uniform(.88, 1.1, n), r.uniform(-.05, .35, n), r.uniform(.15, .5, n), far[q] * dark * (.62 + .38 * puff[q]), 1, 0, 1, np.clip(tone, 0, 2))
     # --- strands where the wall ends below
@@ -118,5 +120,5 @@ def grow(T, W, seed=1):
 
 if __name__ == '__main__':
     W = World(['castles/*.glb', 'islands/hero*.glb']); W_NAMES += list(set(W.obj)) + W.files; T = guides(); C, U, H, wood = grow(T, W, 3); at = lambda c: Cards().extend(c, move=HERO)
-    write('flora/ivy.bin', [Group('ivy', 'quad', at(U), 24), Group('ivy', 'fold', at(C), 16), Group('hang', 'card', at(H), 40)])
+    write('flora/ivy.bin', [Group('mass', 'quad', at(U), 40), Group('ivy', 'fold', at(C), 26), Group('hang', 'card', at(H), 40)])
     big = [(p, q) for p, q in wood if len(p) > 6 and q[0] > .024]; np.savez(f'{ROOT}/.build/flora/ivy_wood.npz', n=[len(p) for p, _ in big], P=np.concatenate([p for p, _ in big]), R=np.concatenate([q for _, q in big]))

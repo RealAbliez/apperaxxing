@@ -8,3 +8,5 @@ Code `src/modules/atmosphere/`, painters and light bake `tools/atmosphere/`, fil
 - 18:15 view down is teal with sheets of mist (`kDeepAir`), beams fade when seen from above, ceiling from below is one soft mass with a torn, transparent rim (no puffs), sky in the gap shows its strokes, calmer cloud heads, contrast curve in the grade (s_hero spread 0.49), fall strip smooth.
 ## Next
 Low and Medium, close look at clouds and horizon, city readable from above, light bake.
+- 18:40 city readable from above (`kDeepAir` gain, march starts at the roofs), halos instead of a brown veil in the streets (`march.ts`), pools with darkness between them (`kVolume`), Low keeps shadows on far towers (2 cascades: 44 / 420 m), rim frays into vapour, light bake reads alley + landmarks + city plan.
+- lights: `/opt/kingdom/venv/bin/python tools/atmosphere/bake_lights.py` (about 25 s). Needs the raw GLBs in `.build/undercity/` and `public/assets/undercity/land_city.json`. When more than a quarter of the baked lamps has moved, the engine ignores the file and falls back to light without shadow: bake again.

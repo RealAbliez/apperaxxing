@@ -41,7 +41,7 @@ export class AirMarch {
           sum += vec3(1.0, 0.70, 0.36) * (1.0 - exp(-lit * phase * 0.017)) * 0.62 * uStrength.x * (1.0 - low) * (1.0 - 0.85 * smoothstep(0.25, 0.60, -dir.y));   // no golden veil over the teal below
         }
         // from above the ray starts where it meets the roofs, so every street of lanterns glows up through the mist
-        float from = uEye.y > 60.0 && dir.y < -0.08 ? (uEye.y - 46.0) / -dir.y : 0.0, gain = from > 0.0 ? mix(9.0, 1.0, low) : low;
+        float from = uEye.y > 60.0 && dir.y < -0.08 ? (uEye.y - 46.0) / -dir.y : 0.0, gain = from > 0.0 ? mix(17.0, 1.0, low) : low;
         if (gain > 0.02 && from < D && uLightVolScale + uBakeOn > 0.0) {
           float end = min(D - from, 95.0), prev = 0.0;
           for (int i = 0; i < STEPS; i++) {
@@ -49,7 +49,8 @@ export class AirMarch {
             vec3 p = uEye + dir * (from + t), l = vec3(0.0);
             if (uBakeOn > 0.5) { vec3 q = (p - uBakeMin) / uBakeSize; float k = kInBox(q); if (k > 0.0) { vec3 v = texture(uBakeVol, q).rgb; l += v * v * 6.0 * k; } }
             if (uLightVolScale > 0.0) { vec3 q = (p - uLightVolMin) / uLightVolSize; float k = kInBox(q); if (k > 0.0) { vec3 v = texture(uLightVol, q).rgb; l += v * v * uLightVolScale * k; } }
-            sum += l * (0.30 + 0.70 * exp(-max(p.y, 0.0) / 9.0)) * exp(-t * 0.011) * dt * 0.0068 * uStrength.y * gain;
+            float lum = kLuma(l); l *= lum / (lum + mix(0.10, 0.85, low));                        // a halo around each lamp, not a brown veil over the whole street
+            sum += l * (0.30 + 0.70 * exp(-max(p.y, 0.0) / 9.0)) * exp(-t * 0.011) * dt * 0.0080 * uStrength.y * gain;
           }
         }
         outColor = vec4(sum, D * w);

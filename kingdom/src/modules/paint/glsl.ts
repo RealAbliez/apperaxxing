@@ -63,9 +63,13 @@ float kRamp(float x) {
  * (amber on rust turns pure red). Here light and pigment of a similar hue meet half-way; opposite hues still multiply.
  */
 vec3 kPigment(vec3 albedo, vec3 light) {
-  vec3 m = albedo * light;
   float la = max(kLuma(albedo), 1e-4), ll = max(kLuma(light), 1e-4);
   vec3 ca = albedo / la - 1.0, cl = light / ll - 1.0;
+  // neon would paint a whole wall in one hue: green and magenta give way a little, and every light pales near its source
+  float neon = kSat(max(-cl.r, -cl.g) * 1.4);
+  cl /= 1.0 + length(cl) * (0.10 + 0.42 * neon) + 0.22 * max(ll - 0.4, 0.0);
+  light = max(1.0 + cl, 0.0) * ll;
+  vec3 m = albedo * light;
   float na = length(ca), nl = length(cl);
   float same = kSat(dot(ca, cl) / max(na * nl, 1e-4)) * smoothstep(0.04, 0.34, na) * smoothstep(0.04, 0.34, nl);
   vec3 meet = (1.0 + 0.5 * (ca + cl)) * kLuma(m);

@@ -39,7 +39,7 @@ def flag(p, o, z=0.0, col=(1, 1, 1), wear=0.0, tilt=None, h=0.0, base=-0.13, gap
     """One flagstone lying flat with its top at z."""
     g = p.r; o = ccw(o); 
     if area(o) < 0.10: return
-    o = cut_corners(inset(o, g.uniform(0.012, 0.030) if gap is None else gap), g, 0.03, 0.11, cutp); surf = lambda U, V, D: np.c_[U, V, D + z]
+    o = cut_corners(inset(o, g.uniform(0.006, 0.020) if gap is None else gap), g, 0.03, 0.11, cutp); surf = lambda U, V, D: np.c_[U, V, D + z]
     stone(p, o, surf, h + g.uniform(-0.014, 0.014), base, mat, b, col, wear, tuple(g.normal(0, 0.007, 2)) if tilt is None else tilt, rings=2)
 
 
@@ -75,7 +75,7 @@ def ring(p, c, r0, r1, n, a0=0.0, col=(1, 1, 1), var=0.10, z=0.0, skip=None, arc
         flag(p, o, z, tint(g, var, col), **k)
 
 
-def ground(p, outline, z, col=(0.60, 0.57, 0.60), wear=0.7, step=1.0, mat=PAVE):
+def ground(p, outline, z, col=(0.82, 0.76, 0.74), wear=0.7, step=1.0, mat=PAVE):
     """Earth and mortar under the stones: a flat sheet, mossy."""
     surf = lambda U, V, D: np.c_[U, V, D + z]; wall(p, surf, ccw(outline), (), mat, step, wander=0.012, tint=col, wear=lambda V: np.clip(wear + 0.35 * kit.noise(V * 0.6, 9), 0, 1))
 

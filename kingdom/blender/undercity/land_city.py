@@ -56,17 +56,17 @@ def ribbon(p, L, w, mat, y=0.07, ragged=0.35, across=4, crown=0.05, step=2.0, ti
 def ground():
     kit.reset(); R, n = 330, 190; s = np.linspace(-1, 1, n + 1); w = np.sign(s) * (0.55 * np.abs(s) + 0.45 * np.abs(s) ** 3.2) * R; X, Z = np.meshgrid(lp.BX + w, lp.BZ + w); Y = lp.ground(X, Z); rr = np.hypot(X - lp.BX, Z - lp.BZ)
     # rubble ledges where the old walls end: the slope breaks into steps
-    k = np.clip((rr - 112) / 30, 0, 1); st = 3.4; q = (Y + 1.3 * kit.noise(np.stack([X.ravel() / 13, Z.ravel() / 13, 0 * X.ravel()], 1), 3).reshape(X.shape)) / st; f = np.floor(q) + np.clip((q % 1 - 0.55) / 0.3, 0, 1); Y = Y * (1 - k) + (f * st) * k
+    k = np.clip((rr - 112) / 30, 0, 1); st = 4.6; q = (Y + 1.3 * kit.noise(np.stack([X.ravel() / 13, Z.ravel() / 13, 0 * X.ravel()], 1), 3).reshape(X.shape)) / st; f = np.floor(q) + np.clip((q % 1 - 0.55) / 0.3, 0, 1); Y = Y * (1 - k) + (f * st) * k
     p = kit.Part('UND_Basin', seed=1); V = np.stack([X.ravel(), -Z.ravel(), Y.ravel()], 1); parts_ = {}
     F = []; mats = []
     slope = np.hypot(*np.gradient(Y, axis=(0, 1))) / np.maximum(np.gradient(X, axis=1), 0.1)
     for j in range(n):
         for i in range(n):
             if rr[j, i] > R * 1.02: continue
-            a = j * (n + 1) + i; F.append((a + n + 1, a + n + 2, a + 1, a)); mats.append('stone_ruin' if slope[j, i] > 0.95 and rr[j, i] > 105 else 'mud')
-    for m in ('mud', 'stone_ruin'):
+            a = j * (n + 1) + i; F.append((a + n + 1, a + n + 2, a + 1, a)); mats.append('rock_cliff' if slope[max(j - 1, 0):j + 2, max(i - 1, 0):i + 2].max() > 0.7 and rr[j, i] > 108 else 'mud')
+    for m in ('mud', 'rock_cliff'):
         g = [f for f, q_ in zip(F, mats) if q_ == m]; ids = np.unique(np.array(g)); inv = {v: i for i, v in enumerate(ids)}; 
-        uv = [(V[i][0], V[i][1]) for f in g for i in f] if m == 'mud' else [(math.atan2(V[i][1] + lp.BZ, V[i][0]) * 150, V[i][2] * 1.3) for f in g for i in f]; p.mesh(V[ids], [tuple(inv[i] for i in f) for f in g], m, uv, None, (0.95, 0.95, 1.0) if m == 'mud' else (0.85, 0.9, 1), 0.5, 0.35 if m == 'stone_ruin' else 0.0)
+        uv = [(V[i][0], V[i][1]) for f in g for i in f] if m == 'mud' else [(math.atan2(V[i][1] + lp.BZ, V[i][0]) * 150, V[i][2] * 1.3) for f in g for i in f]; p.mesh(V[ids], [tuple(inv[i] for i in f) for f in g], m, uv, None, (0.95, 0.95, 1.0) if m == 'mud' else (0.30, 0.36, 0.42), 0.5, 0.25 if m == 'rock_cliff' else 0.0)
     p.build(); print('basin', p.tris); q = kit.Part('UND_Lanes', seed=2)
     ribbon(q, lp.STREET, 8.6, 'cobble_wet', 0.06, across=6, crown=0.10)
     for l, w_, b in lp.LANES: ribbon(q, l, w_ + 0.5, 'cobble_wet', 0.10, across=4, step=2.4)
@@ -110,7 +110,7 @@ def street(H):
     at = lambda q: (np.array([np.interp(q, d, S[:, 0]), np.interp(q, d, S[:, 1])]), unit([np.interp(q + 1, d, S[:, 0]) - np.interp(q - 1, d, S[:, 0]), np.interp(q + 1, d, S[:, 1]) - np.interp(q - 1, d, S[:, 1])]))
     B3 = lambda c, h: np.array([c[0], -c[1], h])
     for i, q in enumerate(np.arange(5, d[-1] - 6, 6.5)):
-        c, t = at(q); m = np.array([t[1], -t[0]]); hot = 126 < c[1] < 159
+        c, t = at(q); m = np.array([t[1], -t[0]]); hot = 126 < c[1] < 170
         if not hot and i % 2 == 0: lamp_line(p, B3(c - m * 4.6, r.uniform(5.2, 6.6)), B3(c + m * 4.6 + t * r.uniform(-3, 3), r.uniform(5.2, 6.6)), r.uniform(0.7, 1.3), 1.5, cols=('#FFC070', '#FFB050', '#FFD08A', '#FFC070', '#F060B0'), light_every=5, intensity=0.6, radius=6)
         elif not hot: ribbons(p, B3(c - m * 4.6, r.uniform(4.6, 8)), B3(c + m * 4.6 + t * r.uniform(-3, 3), r.uniform(4.6, 8)), 0.7, 1.15, (0.8, 1.2))
     for i, q in enumerate(np.arange(4, d[-1] - 4, 4.6)):
@@ -126,8 +126,14 @@ def street(H):
                 a = r.uniform(-1.6, 1.6); b = r.uniform(-0.2, 0.7); g = (M @ np.array([a, b, 0, 1]))[:3]; z = r.uniform(0.5, 0.85)
                 if r.random() < 0.55: pt.box(p, (z, z, z * 0.9), g, (0, 0, yaw + r.uniform(-25, 25)), 'wood_plank', c=0.03, tint=pt.shade((0.9, 0.85, 0.85), r)); (pt.box(p, (z * 0.7, z * 0.7, z * 0.6), g + (0.05, 0.05, z * 0.9), (0, 0, yaw + r.uniform(-25, 25)), 'wood_plank', c=0.03) if r.random() < 0.4 else None)
                 else: p.lathe([(z * 0.36, 0), (z * 0.46, z * 0.5), (z * 0.36, z)], g, 'wood_plank', seg=9, bevel=0.0, tint=(0.85, 0.8, 0.8)); p.lathe([(z * 0.36, z * 0.98), (0.01, z * 0.98)], g, 'wood_plank', seg=9, bevel=0)
+    smoke = []; V_near = lambda x, z, L: any((x - a) ** 2 + (z - b) ** 2 < 900 for a, b in L)
     for v, x, y, z, yaw, s in H:
         if abs(x) < 14 and 98 < z < 226: V = VAR[v]; p.collider('House', (V['w'] * s, V['d'] * s, 3 + 2.7 * V['floors'] - 2.7), (x, -z, y), (0, 0, math.degrees(yaw)))
+    k = 0
+    for i in r.permutation(len(H)):   # a dozen smoking chimneys, spread over the town
+        v, x, y, z, yaw, s = H[i]; P = PLAN[v]
+        if k >= 12 or math.hypot(x - lp.BX, z - lp.BZ) > 95 or V_near(x, z, smoke): continue
+        smoke.append((x, z)); k += 1; cx, cy = P['o'] + np.array([P['chim'][0] * P['W'], P['chim'][1] * P['D']]); cs, sn = math.cos(yaw), math.sin(yaw); socket(p, (x + cx * cs - cy * sn, -(z - cx * sn - cy * cs), y + P['z'] + P['rise'] * 0.55 + P['chim'][2] + 0.8), 'chimney', kind='smoke')
     p.build(); print('street', p.tris); kit.finish(dist=3.0, rays=40); kit.export('undercity/land_street.glb')
 
 
@@ -135,7 +141,7 @@ def data(H):
     L = lp.lamps(); r = kit.rng(8); spr, wins = [], []; ci = {'amber': 0, 'green': 1, 'magenta': 2}
     main = lambda x, z: lp.dist([(x, z)], lp.STREET)[0] < 5.5
     # seen from the island the street itself is one warm vein: wide soft spots that only exist from far away
-    for i, (x, z) in enumerate(kit.resample(lp.STREET, 3.6)): spr.append((x, 1.5, z, 5.2, 0, r.uniform(0.30, 0.55), 2))
+    for i, (x, z) in enumerate(kit.resample(lp.STREET, 3.6)): spr.append((x + r.uniform(-1.5, 1.5), 1.5, z, r.uniform(3.5, 6), 0, 0.09 + 0.30 * r.random() ** 2, 2))
     for l, w, b in lp.LANES:
         for x, z in kit.resample(l, 7.5):
             if math.hypot(x - lp.BX, z - lp.BZ) < 125 and r.random() < 0.35 + 0.5 * b: spr.append((x, lp.level(x, z) + 1.5, z, 3.4, 0, r.uniform(0.10, 0.24), 2))
@@ -146,7 +152,9 @@ def data(H):
             W_ = lk._walls(f)
             for side, u, vv, w, h, c in f['win']:
                 if not c: continue
-                q = W_[side](u, vv + (1 if i == 0 else 0) + h / 2, 1.0) * s; X, Z = x + q[0] * cs - q[1] * sn, z - q[0] * sn - q[1] * cs; col = 1 if c == lk.OTHER['green'] else 2 if c == lk.OTHER['magenta'] else 0; spr.append((X, y + q[2], Z, r.uniform(0.55, 0.9), col, r.uniform(0.7, 2.0), 1)); wins.append((X, y + q[2], Z, col, side == 'f'))
+                q = W_[side](u, vv + (1 if i == 0 else 0) + h / 2, 1.0) * s; X, Z = x + q[0] * cs - q[1] * sn, z - q[0] * sn - q[1] * cs; col = 1 if c == lk.OTHER['green'] else 2 if c == lk.OTHER['magenta'] else 0; spr.append((X, y + q[2], Z, r.uniform(0.55, 0.9), col, 0.35 + 2.2 * r.random() ** 3, 1)); wins.append((X, y + q[2], Z, col, side == 'f'))
+    # the hand is the heart of the picture, also from far above: its palm glows, candles ring the plinth
+    hx, hz = lp.HAND; spr.append((hx + 0.6, 19, hz + 4.5, 4.6, 1, 0.26, 2)); [spr.append((hx + 13.5 * math.cos(a), 2.2, hz + 13.5 * math.sin(a), 1.2, 0, r.uniform(0.5, 1.3), 2)) for a in np.arange(0, 6.28, 0.42)]
     # a few window lights, spread evenly over the town
     pick, used = [], []
     for i in r.permutation(len(wins)):

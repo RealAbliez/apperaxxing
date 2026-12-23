@@ -28,6 +28,7 @@ from scipy.interpolate import PchipInterpolator
 LAYOUT = json.load(open(os.path.join(kit.ROOT, 'src', 'world', 'layout.json')))
 GOLD, TRIM, IVORY, SLATE = 'gold_aged', 'stone_trim', 'stone_ivory', 'slate_teal'
 WARM = (1.0, 0.84, 0.56)       # light behind stained glass in the evening
+LIT = (4.0, 2.5, 0.9)         # lamps already burn behind windows on the shaded side
 DARK = (0.20, 0.17, 0.26)      # tint for deep holes: violet, never black
 SLATE_W, SLATE_H = 3.0 / 11, 0.3
 
@@ -130,7 +131,7 @@ def skin(p, surf, u, v, holes=(), step=(1.25, 1.25), rows=(), cols=(), closed=Fa
         right = np.nonzero(Q[:, 0] > u1 - 1e-6)[0]; left = np.nonzero(Q[:, 0] < u0 + 1e-6)[0]; m = np.arange(len(Q)); V = V.copy()
         for i in right: m[i] = left[np.argmin(np.abs(Q[left, 1] - Q[i, 1]))]
         T = m[T]
-    p.mesh(V, T.tolist(), mat, uv, rnd=0.5, wear=0.0 if wear is None else wear(Q[:, 0], Q[:, 1]), vtint=None if tint is None else tint(Q[:, 0], Q[:, 1])); return p
+    p.mesh(V, T.tolist(), mat, uv, rnd=0.5, wear=0.0 if wear is None else wear(Q[:, 0], Q[:, 1]), vtint=None if tint is None else tint(Q[:, 0], Q[:, 1])); p._skin = (Q, p.E[-1]); return p
 
 def clump(seed, scale=3.0, lo=0.0, hi=0.45):
     """Mask 0..1 in groups, so that raised stones sit together and leave calm wall between."""
@@ -148,6 +149,10 @@ def stones(p, surf, u, v, relief, depth=(0.03, 0.09), holes=(), margin=0.04, bev
         near = inside(g, q) | (edge_dist(g, q) < margin); ok &= ~near.reshape(len(A), -1).any(1); ok &= ~((q[:, 0].min() > a) & (q[:, 0].max() < a + w) & (q[:, 1].min() > b) & (q[:, 1].max() < b + h))
     A = A[ok]; n = len(A)
     if not n: return p
+    if getattr(p, '_skin', None) is not None:                       # points of the wall that end up under a stone: finish() must not take their darkness for shade
+        Q, E = p._skin; k = np.zeros(len(Q), bool); e = 0.10
+        for x, y, ww, hh in A: k |= (Q[:, 0] > x - e) & (Q[:, 0] < x + ww + e) & (Q[:, 1] > y - e) & (Q[:, 1] < y + hh + e)
+        E[k] = -1.0
     a, b, w, h = A.T; g = 0.010; hh = r.uniform(*depth, n); be = np.minimum(bevel * r.uniform(0.8, 1.25, n), hh * 0.8); sx, sy = np.array([-1, 1, 1, -1]), np.array([-1, -1, 1, 1]); cx, cy = a + w / 2, b + h / 2
     jit = r.uniform(-0.012, 0.012, (n, 4, 2)); hit = r.random((n, 4)) < chip * 0.5; jit[..., 0] -= sx * hit * r.uniform(0.03, 0.10, (n, 4)); jit[..., 1] -= sy * hit * r.uniform(0.02, 0.07, (n, 4)); til = r.uniform(-0.22, 0.22, (n, 4)) * hh[:, None]
     rings = []; up = np.minimum(hh + 0.02, 0.10)
@@ -198,6 +203,23 @@ def plate(p, outer, holes=(), thick=0.3, mat=TRIM, bevel=0.04, m=None, y=0.0, ba
     if bow is not None: V[:, 1] += bow(V[:, 0], V[:, 2])
     p.mesh(V, F, mat, np.array(U), edge=np.array(E), tint=tint, rnd=rnd, wear=wear, m=m); return p
 
+def panel(p, outline, y, m=None, holes=(), mat=IVORY, step=0.9, tint=(1, 1, 1), wear=0.0, uv0=None):
+    """Back of a recess: flat, but with points inside, so that shade from the edges stays at the edges."""
+    q = dense(ccw(outline), step); H = [dense(ccw(h), step) for h in holes]; lo, hi = q.min(0), q.max(0); X, Y = np.meshgrid(np.arange(lo[0] + step / 2, hi[0], step), np.arange(lo[1] + step / 2, hi[1], step)); G = np.stack([X.ravel(), Y.ravel()], 1)
+    if len(G): k = inside(G, q) & (edge_dist(G, q) > step * 0.35); [k.__iand__(~inside(G, h) & (edge_dist(G, h) > step * 0.35)) for h in H]; G = G[k]
+    pts, loops, n = [G], [], len(G)
+    for l in [q] + H: loops.append(list(range(n, n + len(l)))); pts.append(l); n += len(l)
+    Q, T = _cdt(np.vstack(pts), loops); c = Q[T].mean(1); ok = inside(c, q); [ok.__iand__(~inside(c, h)) for h in H]; T = T[ok]; e = Q[T]; ar = (e[:, 1, 0] - e[:, 0, 0]) * (e[:, 2, 1] - e[:, 0, 1]) - (e[:, 2, 0] - e[:, 0, 0]) * (e[:, 1, 1] - e[:, 0, 1]); T = T[np.abs(ar) > 1e-8]; ar = ar[np.abs(ar) > 1e-8]; T[ar < 0] = T[ar < 0][:, ::-1]
+    o = p.r.uniform(0, 4, 2) if uv0 is None else np.asarray(uv0); p.mesh(np.c_[Q[:, 0], np.full(len(Q), y), Q[:, 1]], T.tolist(), mat, (Q + o)[T].reshape(-1, 2), rnd=0.5, tint=tint, wear=wear, m=m); return p
+
+def wash(surf, seed, ledges=(), amount=1.0):
+    """Vertex colour of a wall: broad warm and cool patches, a deeper foot, and grey-violet runs under every ledge (heights in v). Use for skin and stones alike."""
+    def f(u, v):
+        u, v = np.atleast_1d(np.asarray(u, float)), np.atleast_1d(np.asarray(v, float)); q = np.asarray(surf(u, v, np.zeros(len(u)))); a = kit.noise(q / 5.5, seed); b = kit.noise(q / 2.6 + 9.1, seed + 1); s = np.clip(kit.noise(q * [0.95, 0.95, 0.10] + 3.3, seed + 2) + 0.15, 0, 1); run = np.zeros(len(v))
+        for l in ledges: run = np.maximum(run, np.where(v < l, np.clip(1 - (l - v) / 4.2, 0, 1) ** 1.2, 0))
+        t = np.ones((len(u), 3)) * [0.95, 0.915, 0.87]; t += amount * (np.outer(a, [0.045, -0.01, -0.095]) + np.outer(b, [0.065, 0.06, 0.04])); t *= 1 - amount * np.outer(run * s, [0.30, 0.27, 0.16]); t *= 1 - amount * np.outer(np.clip(1 - v / 7, 0, 1) ** 1.5, [0.10, 0.09, 0.04]); return t
+    return f
+
 def _convex(P): e = np.roll(P, -1, 0) - P; f = np.roll(e, -1, 0); return bool(np.all(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0] > -1e-9))
 
 def reveal(p, outline, y0, y1, m=None, mat=TRIM, splay=0.0, tint=(1, 1, 1), closed=True, wear=0.0):
@@ -241,6 +263,26 @@ def arch_curve(w, h, rise=None, n=9, fat=0.06, base=0.0, grow=0.0, jambs=True):
     return _outer(c, grow) if grow else c
 
 
+# ------------------------------------------------------------------ finishing
+_kit_finish = kit.finish
+def finish(*a, **k):
+    """kit.finish, then wall points hidden under raised stones take the shade of their open neighbours (they carry -1 in the edge channel)."""
+    import bpy
+    _kit_finish(*a, **k)
+    for o in bpy.context.scene.objects:
+        if o.type != 'MESH' or 'Paint' not in o.data.color_attributes: continue
+        me = o.data; at_ = me.color_attributes['Paint'].data; c = np.empty(len(me.loops) * 4, np.float32); at_.foreach_get('color', c); c = c.reshape(-1, 4)
+        if not (c[:, 1] < 0).any(): continue
+        L = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', L); n = len(me.vertices); R = np.zeros(n); R[L] = c[:, 0]; bad = np.zeros(n, bool); bad[L[c[:, 1] < 0]] = True; e = np.empty(len(me.edges) * 2, np.int32); me.edges.foreach_get('vertices', e); e = e.reshape(-1, 2)
+        for _ in range(12):
+            if not bad.any(): break
+            w = np.zeros(n); t = np.zeros(n)
+            for i, j in ((0, 1), (1, 0)): g = ~bad[e[:, j]]; np.add.at(w, e[g, i], 1); np.add.at(t, e[g, i], R[e[g, j]])
+            f = bad & (w > 0); R[f] = t[f] / w[f]; bad &= ~f
+        R[bad] = 0.9; m = c[:, 1] < 0; c[m, 0] = R[L[m]]; c[m, 1] = 0; at_.foreach_set('color', c.ravel())
+kit.finish = finish
+
+
 # ------------------------------------------------------------------ trim
 HOOD = [(0.10, -0.06), (0.10, 0.08), (0.03, 0.20), (-0.09, 0.22), (-0.13, 0.10), (-0.13, -0.06)]   # profile across a hood mould: x towards the opening, y out of the wall
 ROLL = [(math.cos(a) * 1.0, math.sin(a) * 1.0) for a in np.linspace(-0.35 * math.pi, 1.35 * math.pi, 8)]
@@ -264,8 +306,10 @@ def string_course(p, a, b, out=0.24, h=0.42, mat=TRIM, gold=False, m=None, step=
 def frieze(p, a, b, h=1.0, out=0.06, m=None, trim=True):
     """Carved band with a moulding above and below, bottom edge from a to b."""
     a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b - a); n = max(1, int(round(L / 2.0))); x = (b - a) / L; o = np.cross(x, [0, 0, 1]); F, U, V = [], [], []; rep = max(1, round(L / h)); u0 = p.r.integers(4)
-    for i in range(n + 1): q = a + (b - a) * i / n + o * out; V += [q, q + [0, 0, h]]
-    for i in range(n): F.append((2 * i, 2 * i + 2, 2 * i + 3, 2 * i + 1)); U += [(u0 + rep * i / n, 0), (u0 + rep * (i + 1) / n, 0), (u0 + rep * (i + 1) / n, 1), (u0 + rep * i / n, 1)]
+    R = [0.0, 0.22, 0.5, 0.78, 1.0]; k = len(R)
+    for i in range(n + 1): q = a + (b - a) * i / n + o * out; V += [q + [0, 0, h * t] for t in R]
+    for i in range(n):
+        for j in range(k - 1): F.append((k * i + j, k * i + k + j, k * i + k + j + 1, k * i + j + 1)); U += [(u0 + rep * i / n, R[j]), (u0 + rep * (i + 1) / n, R[j]), (u0 + rep * (i + 1) / n, R[j + 1]), (u0 + rep * i / n, R[j + 1])]
     p.mesh(V, F, 'stone_frieze', U, m=m)
     if trim:
         P = np.linspace(a, b, n + 1); k = [(-0.05, 0), (out + 0.10, 0.02), (out + 0.14, 0.12), (out + 0.02, 0.2), (-0.05, 0.2)]; p.sweep(k, P - [0, 0, 0.18], TRIM, bevel=0.025, m=m); p.sweep([(x * 1.35, y * 1.15) for x, y in k], P + [0, 0, h - 0.03], TRIM, bevel=0.025, m=m)
@@ -311,11 +355,11 @@ def merlon(p, m, w=1.3, d=0.7, h=1.7, broken=False, detail=2, cap=True, new=Fals
 def merlons(p, a, b, w=1.35, gap=1.15, h=1.7, d=0.7, missing=(), broken=(), m=None, detail=2, cap=True, wall=0.0, sill=True):
     """Battlements from a to b on top of a wall. missing / broken = indices. wall = height of the solid parapet below the gaps."""
     a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b - a); x = (b - a) / L; az = math.degrees(math.atan2(x[1], x[0])); n = max(1, int(round((L + gap) / (w + gap)))); s = (L + gap) / n; ww = s - gap; B = np.eye(4) if m is None else np.asarray(m)
-    if wall > 0: q = int(max(1, round(L / 2.6))); [p.block((L / q - 0.012, d, wall), at=a + x * L * (i + 0.5) / q, r=(0, 0, az), m=B, bevel=0.05 if detail > 1 else 0) for i in range(q)]
+    if wall > 0: q = int(max(1, round(L / 2.6))); [p.block((L / q - 0.012, d, wall), at=a + x * L * (i + 0.5) / q, r=(0, 0, az), m=B, bevel=0.05 if detail > 1 else 0, seg=1) for i in range(q)]
     for i in range(n):
         c = a + x * (i * s + ww / 2) + [0, 0, wall]; q = B @ at(c, az, roll=p.r.uniform(-0.9, 0.9)); lk = ww * p.r.uniform(0.94, 1.03)
         if i not in missing: merlon(p, q, lk, d, h * p.r.uniform(0.96, 1.03), i in broken, detail, cap)
-        if sill and i < n - 1 and detail > 0: p.block((gap + 0.06, d + 0.16, 0.16), at=a + x * (i * s + ww + gap / 2) + [0, 0, wall - 0.02], r=(0, 0, az), mat=TRIM, bevel=0.04 if detail > 1 else 0, m=B)
+        if sill and i < n - 1 and detail > 0: p.block((gap + 0.06, d + 0.16, 0.16), at=a + x * (i * s + ww + gap / 2) + [0, 0, wall - 0.02], r=(0, 0, az), mat=TRIM, bevel=0.04 if detail > 1 else 0, seg=1, m=B)
     return p
 
 def pinnacle(p, m, w=1.0, h=5.0, shaft=0.42, detail=2, gold=True, crockets=3):
@@ -392,7 +436,7 @@ def window(p, m, w=1.2, h=3.0, kind='lancet', detail=2, depth=0.5, tint=WARM, si
     r = p.r; O, lights = tracery(kind, w, h, rise, n=7 if detail > 1 else 4); f = frame
     if kind == 'slot':
         if detail > 1:
-            C = arch_curve(w, h, rise, 4); wedges(p, C, f, -0.05, 0.34, m, size=0.62, bevel=0.04); reveal(p, offset(O, 0.02), 0.10, depth + 0.25, m, splay=0.0, tint=(0.80, 0.77, 0.86)); p.block((w + 2 * f + 0.12, 0.42, 0.24), at=(0, 0.06, -0.22), m=m, mat=TRIM, bevel=0.05)
+            C = arch_curve(w, h, rise, 4); wedges(p, C, f, -0.05, 0.34, m, size=0.98, bevel=0.04); reveal(p, offset(O, 0.02), 0.10, depth + 0.25, m, splay=0.0, tint=(0.80, 0.77, 0.86)); p.block((w + 2 * f + 0.12, 0.42, 0.24), at=(0, 0.06, -0.22), m=m, mat=TRIM, bevel=0.05)
             p.mesh(np.c_[O[:, 0], np.full(len(O), depth + 0.2), O[:, 1]], [tuple(range(len(O)))], TRIM, O * 0.5, tint=DARK, rnd=0.2, m=m)
         else:
             plate(p, offset(O, f * 0.8), [O], thick=0.3, y=-0.09, bevel=0.0, m=m); reveal(p, offset(O, 0.02), 0.05, 0.4, m, tint=(0.7, 0.66, 0.78)); p.mesh(np.c_[O[:, 0], np.full(len(O), 0.38), O[:, 1]], [tuple(range(len(O)))], TRIM, O * 0.5, tint=DARK, rnd=0.2, m=m)
@@ -532,7 +576,7 @@ def balustrade(p, a, b, h=1.1, thick=0.34, m=None, detail=2, posts=True, bay=1.9
     if posts:
         for i in range(n + 1):
             if (i == 0 and not ends[0]) or (i == n and not ends[1]): continue
-            q = B @ at(a + x * s * i, az); p.block((pw, pw, h + 0.12), m=q, mat=TRIM, bevel=0.05); p.block((pw * 1.3, pw * 1.3, 0.16), at=(0, 0, h + 0.09), m=q, mat=TRIM, bevel=0.045); p.lathe([(pw * 0.42, h + 0.22), (pw * 0.5, h + 0.36), (pw * 0.34, h + 0.52), (0, h + 0.58)], mat=TRIM, seg=8, bevel=0, m=q) if detail > 1 else None
+            q = B @ at(a + x * s * i, az); p.block((pw, pw, h + 0.12), m=q, mat=TRIM, bevel=0.05, seg=1); p.block((pw * 1.3, pw * 1.3, 0.16), at=(0, 0, h + 0.09), m=q, mat=TRIM, bevel=0.045, seg=1); p.lathe([(pw * 0.42, h + 0.22), (pw * 0.5, h + 0.36), (pw * 0.34, h + 0.52), (0, h + 0.58)], mat=TRIM, seg=8, bevel=0, m=q) if detail > 1 else None
     return p
 
 def balcony(p, m, w=4.0, out=1.7, h=1.1, detail=2, brackets=3, wear=0.3):

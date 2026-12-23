@@ -11,16 +11,19 @@ export interface Look {
   /** Metres of sway at the free end in full wind. */
   sway: number;
   flutter: number;
+  /** How much single leaves move the border between light and shade. Low = calm masses. */
+  leafy: number;
   /** Lifts the light direction for leaves, so crowns get light tops although the sun is low. */
   lift: number;
 }
 
 export const LOOKS: Record<string, Look> = {
-  canopy: { turn: 0.75, face: 0.16, puff: 0.42, translucency: 0.55, sway: 0.5, flutter: 0.05, lift: 0.42 },
-  far: { turn: 0.8, face: 0.12, puff: 0.42, translucency: 0.45, sway: 0.0, flutter: 0.0, lift: 0.45 },
-  ivy: { turn: 0.0, face: 0.55, puff: 0.1, translucency: 0.3, sway: 0.03, flutter: 0.05, lift: 0.12 },
-  hang: { turn: 0.55, face: 0.35, puff: 0.35, translucency: 0.45, sway: 0.22, flutter: 0.03, lift: 0.2 },
-  ground: { turn: 0.35, face: 0.12, puff: 0.15, translucency: 0.5, sway: 0.28, flutter: 0.02, lift: 0.3 },
+  canopy: { turn: 0.75, face: 0.16, puff: 0.42, translucency: 0.55, sway: 0.5, flutter: 0.05, leafy: 0.17, lift: 0.60 },
+  far: { turn: 0.8, face: 0.12, puff: 0.42, translucency: 0.45, sway: 0.0, flutter: 0.0, leafy: 0.12, lift: 0.45 },
+  ivy: { turn: 0.22, face: 0.55, puff: 0.1, translucency: 0.3, sway: 0.03, flutter: 0.05, leafy: 0.3, lift: 0.12 },
+  mass: { turn: 0.0, face: 0.2, puff: 0.3, translucency: 0.2, sway: 0.0, flutter: 0.0, leafy: 0.2, lift: 0.14 },
+  hang: { turn: 0.55, face: 0.35, puff: 0.35, translucency: 0.45, sway: 0.22, flutter: 0.03, leafy: 0.3, lift: 0.2 },
+  ground: { turn: 0.35, face: 0.12, puff: 0.15, translucency: 0.5, sway: 0.28, flutter: 0.02, leafy: 0.3, lift: 0.3 },
 };
 
 const CARD_VERT = /* glsl */ `
@@ -110,7 +113,9 @@ vec3 leafLight(vec3 albedo, vec3 soft, float value, vec3 N, vec3 wp, vec4 brush,
   vec3 L = normalize(uKeyDir + vec3(0.0, LIFT, 0.0));
   float mine = 1.0 - abs(low - uWorldMix);
 
-  float nd = dot(N, L), x = nd + j * 0.22 + value * 0.34 + (vMisc.x - 0.5) * 0.16;
+  float away = CALM * smoothstep(12.0, 75.0, dist);                    // from afar a crown is a few masses, not a thousand leaves
+  value *= 1.0 - away;
+  float nd = dot(N, L), x = nd + j * 0.22 + value * LEAFY + (vMisc.x - 0.5) * 0.16;
   vec3 out_ = wp + uKeyDir * (vLight.z + 0.25);                         // the own crown is in vLight.y, the map only adds what stands outside it
   float cover = kKeyShadow(out_, N, dist, mix(0.08, 0.2, kSat(dist / 40.0)));
   cover = smoothstep(0.12, 0.88, cover + j * 0.3);
@@ -123,9 +128,9 @@ vec3 leafLight(vec3 albedo, vec3 soft, float value, vec3 N, vec3 wp, vec4 brush,
   key *= mix(1.0, step(0.5, uWorldMix), step(0.5, low));
 
   // in light the leaves turn yellow and keep every stroke, in shade they turn teal and melt together
-  float quiet = (1.0 - kSat(lit * 1.6 + through)) * 0.55;
+  float quiet = max((1.0 - kSat(lit * 1.6 + through)) * 0.55, away);
   vec3 pig = mix(albedo, soft, quiet);
-  vec3 warmPig = pig * vec3(1.14, 1.06, 0.80), coolPig = pig * vec3(0.80, 0.97, 1.10);
+  vec3 warmPig = pig * mix(vec3(1.14, 1.06, 0.80), vec3(0.78, 0.88, 0.86), low), coolPig = pig * vec3(0.80, 0.97, 1.10);
   float la = kLuma(pig);
   vec3 shadeTint = mix(uUpShade, uLoShade, low), shadeHue = shadeTint / max(kLuma(shadeTint), 1e-3);
   vec3 dir; vec4 vol = kVolume(wp, N, dir);
@@ -139,6 +144,7 @@ vec3 leafLight(vec3 albedo, vec3 soft, float value, vec3 N, vec3 wp, vec4 brush,
     vec3 d = uPointPos[i].xyz - wp; float l = length(d); if (l > r) continue;
     float at = 1.0 - l / r; local += uPointColor[i] * at * at * kRamp(dot(N, d / max(l, 1e-3)) + j * 0.12);
   }
+  local *= mix(1.0, 0.55, low);                                         // below, plants stay quiet: lamps belong to people
   if (low > 0.5) key += uShaftColor * kShaft(wp, N, j * 0.5);
 
   vec3 c = kPigment(warmPig, key * lit + local) + warmPig * vec3(1.25, 1.15, 0.45) * key * (through * 0.5 + back * 0.5) + cool * amb * (1.0 + value * 0.5);

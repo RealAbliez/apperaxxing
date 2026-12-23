@@ -15,11 +15,17 @@ def ground(W, x, z, top=90.0):
 
 if __name__ == '__main__':
     t = time.time(); g = skeleton.gate(); C = crown(g['masses'], g['leaf'], g['density'], seed=4, warm_at=(skeleton.sdy(-5.6, .8, 8.4), 1.7, .5), tints=[(1.05, 1.02, .92), (1.03, 1, .95), (.95, 1.0, 1.02), (1.0, 1.0, .98), (1.04, .98, .92)]); hero = Cards().extend(C, move=LAYOUT['tree']['pos'])
-    near, far, places = Cards(), Cards(), []; W = World(['islands/hero.glb', 'castles/court_ground.glb'])
+    # old man's beard: thin shoots that hang from the undersides
+    r = np.random.default_rng(6); vines = Cards()
+    for m in g['masses'][:5]:
+        n = int(5 * m.r[0]); a = r.uniform(0, 6.28, n); q = np.sqrt(r.uniform(.1, .85, n)); P = m.at + np.stack([np.cos(a) * q * m.r[0], -m.r[1] * .55 * np.sqrt(1 - q * q * .8), np.sin(a) * q * m.r[2]], 1); f = np.stack([np.cos(a), np.zeros(n), np.sin(a)], 1)
+        vines.add(P + np.array([0, .3, 0]), np.array([0, -1.0, 0]) + r.normal(0, .05, (n, 3)), f, r.uniform(.8, 2.3, n), list(np.where(r.random(n) < .5, 'strand0', 'strand1')), f + [0, .2, 0], .8, 0, 0, .6, .7, 0, 1, (.95, 1, .85))
+    vines = Cards().extend(vines, move=LAYOUT['tree']['pos'])
+    near, far, places = Cards(), Cards(), []; W = World(['islands/hero*.glb', 'castles/*.glb'])
     for i, (style, seed, h, x, z, turn, _) in enumerate(skeleton.PLACES):
         y, mat = ground(W, x, z)
-        if not np.isfinite(y) or abs(y) > 4: print('[trees] no ground for', style, x, z, y, mat); continue
-        k = skeleton.tree(seed, h, style); tint = np.array(GREENS[i % 4]); near.extend(crown(k['masses'], k['leaf'], k['density'], seed=seed, tints=[tint, tint * .97, tint * [1.04, 1, .92]]), move=HERO + [x, y - .05, z]); places.append(dict(style=style, seed=seed, h=h, at=[x, y - .05, z], far=0))
+        if not np.isfinite(y) or abs(y) > 1.6: print('[trees] no ground for', style, x, z, y, mat); continue
+        k = skeleton.tree(seed, h, style); tint = np.array(GREENS[i % 4]); near.extend(crown(k['masses'], k['leaf'], k['density'] * .8, seed=seed, tints=[tint, tint * .97, tint * [1.04, 1, .92]]), move=HERO + [x, y - .05, z]); places.append(dict(style=style, seed=seed, h=h, at=[x, y - .05, z], far=0))
     for isl in LAYOUT['islands']:
         n = skeleton.FAR.get(isl['id'], 0)
         if not n: continue
@@ -31,9 +37,9 @@ if __name__ == '__main__':
             y, mat = ground(W, x, z, 200)
             if mat != 'turf' or any(math.hypot(x - u, z - v) < (6 if not big else 10) for u, v in got): continue
             got.append((x, z)); h = r.uniform(5.5, 10) * (1.7 if big else 1) * (.62 if isl['id'] == 'halfway' else 1); style = 'broad' if r.random() < .6 else 'slim'; seed = int(r.integers(20, 90)); k = skeleton.tree(seed, h, style); c = np.array(GREENS[int(r.integers(0, 4))]); full = isl['id'] == 'halfway'
-            (near if full else far).extend(crown(k['masses'], k['leaf'] * (1 if full else 1.9), .9, seed=seed, tints=[c, c * .95], twigs=.05, fill=full), move=at + [x, y - .1, z]); places.append(dict(style=style, seed=seed, h=h, at=(at - HERO + [x, y - .1, z]).tolist(), far=0 if full else 1))
-        for _ in range(n * 6):                                                 # bushes around them, so the far lawns are not bare
+            (near if full else far).extend(crown(k['masses'], k['leaf'] * (1 if full else 2.5), .9 if full else .62, seed=seed, tints=[c, c * .95], twigs=.05, fill=full), move=at + [x, y - .1, z]); places.append(dict(style=style, seed=seed, h=h, at=(at - HERO + [x, y - .1, z]).tolist(), far=0 if full else 1))
+        for _ in range(n * 4):                                                 # bushes around them, so the far lawns are not bare
             a = r.uniform(0, 6.28); q = r.uniform(.3, .92); x, z = math.cos(a) * R[0] * q, math.sin(a) * R[1] * q; y, mat = ground(W, x, z, 200)
             if mat != 'turf' or isl['id'] == 'halfway': continue
-            s = r.uniform(.9, 2.2) * (1.6 if big else 1); far.extend(crown([Mass((0, s * .45, 0), (s, s * .75, s), int(r.integers(1, 999)), 4)], s * .75, .8, seed=int(r.integers(1, 999)), tints=[np.array(GREENS[int(r.integers(0, 4))]) * r.uniform(.85, 1.05)], twigs=0, fill=False), move=at + [x, y, z])
-    json.dump(places, open(f'{ROOT}/.build/flora/places.json', 'w')); print(f'[trees] gate {hero.n}, near {near.n}, far {far.n} cards, {time.time() - t:.1f}s'); write('flora/trees.bin', [Group('canopy', 'card', hero, 0), Group('canopy', 'card', near, 40), Group('far', 'quad', far, 250)])
+            s = r.uniform(.9, 2.2) * (1.6 if big else 1); far.extend(crown([Mass((0, s * .45, 0), (s, s * .75, s), int(r.integers(1, 999)), 4)], s * .85, .55, seed=int(r.integers(1, 999)), tints=[np.array(GREENS[int(r.integers(0, 4))]) * r.uniform(.85, 1.05)], twigs=0, fill=False), move=at + [x, y, z])
+    json.dump(places, open(f'{ROOT}/.build/flora/places.json', 'w')); print(f'[trees] gate {hero.n}, near {near.n}, far {far.n} cards, {time.time() - t:.1f}s'); write('flora/trees.bin', [Group('canopy', 'card', hero, 0), Group('hang', 'card', vines, 0), Group('canopy', 'card', near, 70), Group('far', 'quad', far, 250)])

@@ -12,3 +12,4 @@ Files: `blender/undercity/land_*.py` -> `public/assets/undercity/land_*`, code `
 
 - city v1 in engine: land_plan.py (plan), land_city.py [houses|ground|street|data] -> land_houses/ground/street.glb + land_city.json; landmarks.ts draws it. Next: tune lights, nave (land_nave.py), fallen spire, refine.
 - nave in engine: land_nave.py -> land_nave.glb. Next: fallen spire (land_spire.py), green water shader for the palm, brighter far glitter, smoke sockets, close-up checks, qa.
+- spire, palm water, far glitter in engine. All items of the brief exist. Now refining: s_down balance, qa, hand close-up, street rows, triangles.

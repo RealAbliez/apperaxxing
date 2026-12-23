@@ -4,6 +4,7 @@ from parts import *
 def frame_at():
     P = K_PATH; T = np.gradient(P, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; return P, T
 from parts import _PATH as K_PATH
+kit.MATERIALS = [*kit.MATERIALS, 'puddle']      # own shader, provided by src/modules/undercity/alley.ts
 
 def height(x, z, t):
     """three.js x, z and distance from the centre line (west positive)."""
@@ -17,3 +18,38 @@ def ground():
     F = [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(len(s) - 1) for j in range(n - 1)]; A = W[list(F[0])]; F = F if np.cross(A[1] - A[0], A[2] - A[0])[2] > 0 else [f[::-1] for f in F]
     UV = np.stack([np.repeat(s, n), tt], 1); p.mesh(W, F, 'cobble_wet', [tuple(UV[i]) for f in F for i in f], tint=(0.9, 0.94, 1.0), rnd=0.5, wear=np.clip(0.45 * np.exp(-((np.abs(tt) - 2.6) / 0.9) ** 2) + 0.35 * np.exp(-(tt + 0.15) ** 2 / 0.08), 0, 1))
     p.collider('Ground', (26, 82, 1.0), (32, -154, -1.03)); return p
+
+def _at(z, t):
+    """Point of the alley at depth z (three.js), t metres west of the centre line."""
+    x, zz, _ = spot(1, z, t); return x, zz
+
+# z, metres west of the centre, half width across, half length along
+PUDDLES = [(182.6, -0.9, 1.05, 1.15), (180.2, 1.15, 0.75, 1.0), (176.6, 0.75, 0.8, 1.9), (171.0, -0.55, 0.85, 1.3), (166.3, 0.5, 0.6, 1.5), (160.2, -0.4, 0.75, 1.7), (155.0, 0.35, 0.9, 1.4), (150.6, -0.35, 1.3, 1.3), (147.4, 0.9, 1.0, 1.1), (142.6, -1.1, 0.9, 1.2), (137.4, 0.7, 1.0, 1.6), (130.5, -0.5, 1.1, 1.7)]
+
+def puddles():
+    p = kit.Part('UND_Puddles', 9)
+    for i, (z, t, a, b) in enumerate(PUDDLES):
+        n, m = 5, 20; x0, z0 = _at(z, t); V = [(x0, -z0, 0)]; W = [0.0]; yaw = 0.0
+        for k in range(1, n + 1):
+            for j in range(m): f = j / m * 2 * math.pi; r = k / n * (1 + 0.16 * math.sin(3 * f + i) + 0.10 * math.sin(5 * f + 2.1 * i)); x, zz = _at(z + math.sin(f) * r * b, t + math.cos(f) * r * a); V.append((x, -zz, 0)); W.append(k / n)
+        V = np.array(V, float); h = height(np.array([x0]), np.array([z0]), np.array([t]))[0]; V[:, 2] = h + 0.028
+        F = [(0, 1 + j, 1 + (j + 1) % m) for j in range(m)] + [(1 + (k - 1) * m + j, 1 + k * m + j, 1 + k * m + (j + 1) % m, 1 + (k - 1) * m + (j + 1) % m) for k in range(1, n) for j in range(m)]; A = V[list(F[0])]; F = F if np.cross(A[1] - A[0], A[2] - A[0])[2] > 0 else [f[::-1] for f in F]
+        p.mesh(V, F, 'puddle', [tuple(V[q][:2]) for f in F for q in f], wear=np.array(W), rnd=0.2)
+    Z = np.linspace(191, 121, 120); V, W = [], []   # the trickle in the gutter
+    for z in Z:
+        c = -0.15 + 0.05 * math.sin(z * 0.9)
+        for t, w in ((c - 0.13, 1.05), (c, 0.15), (c + 0.13, 1.05)): x, zz = _at(z, t); V.append((x, -zz, height(np.array([x]), np.array([zz]), np.array([-0.15]))[0] + 0.022)); W.append(w * 0.9)
+    V = np.array(V); F = [(i * 3 + j, i * 3 + j + 1, i * 3 + j + 4, i * 3 + j + 3) for i in range(len(Z) - 1) for j in range(2)]; A = V[list(F[0])]; F = F if np.cross(A[1] - A[0], A[2] - A[0])[2] > 0 else [f[::-1] for f in F]
+    p.mesh(V, F, 'puddle', [tuple(V[q][:2]) for f in F for q in f], wear=np.array(W), rnd=0.8); return p
+
+def slabs():
+    """Old-kingdom paving between the cobbles, planks over the gutter, straw, a drain."""
+    p = kit.Part('UND_Slabs', 10); r = p.r; H_ = lambda x, z, t: height(np.array([x]), np.array([z]), np.array([t]))[0]
+    for z, t, w, d, a in ((184.2, 1.35, 1.9, 1.7, 8), (183.0, -2.3, 1.7, 1.9, -12), (178.9, 0.55, 1.5, 1.6, 20), (172.6, 1.2, 1.8, 1.5, -6), (169.4, -1.15, 1.6, 1.8, 10), (163.0, 1.0, 1.7, 1.9, 4), (157.6, 0.9, 1.6, 1.5, -14), (152.8, -1.3, 1.9, 1.7, 6), (149.2, 1.5, 1.8, 1.8, 24), (145.2, -1.2, 1.7, 1.5, -18), (140.0, -0.9, 1.8, 1.7, 30), (134.0, 1.3, 1.6, 1.8, 12), (127.5, -1.2, 1.8, 1.6, -5)):
+        x, zz = _at(z, t); p.block((w, d, 0.34), at=(x, -zz, H_(x, zz, t) - 0.30 + r.uniform(-0.012, 0.012)), r=(r.uniform(-1.6, 1.6), r.uniform(-1.6, 1.6), a), mat='stone_ruin', bevel=0.06, jitter=0.05, tint=shade((0.50, 0.55, 0.60), r, 0.12), wear=0.45, single=True)
+    for z, n, a in ((179.6, 3, 4), (167.6, 2, -8), (159.0, 3, 6), (146.2, 3, -20), (138.6, 2, 12)):
+        for i in range(n): x, zz = _at(z + (i - n / 2) * 0.27, -0.15); box(p, (1.25 * r.uniform(0.9, 1.15), 0.24, 0.05), (x, -zz, H_(x, zz, 0.6) + 0.02), (0, r.uniform(-2, 2), a + r.uniform(-4, 4)), mat='wood_plank', c=0.012, tint=shade((0.70, 0.72, 0.76), r, 0.2))
+    V, F, U = [], [], []   # straw: single fat stalks where goods are unloaded
+    for cz, ct, sp, n in ((179.0, -2.0, 1.1, 60), (186.0, 2.2, 0.9, 36), (168.5, 1.6, 0.7, 34), (143.5, 1.7, 0.7, 30), (137.0, -1.8, 0.8, 30)):
+        for i in range(n): x, zz = _at(cz + r.normal() * sp * 0.6, ct + r.normal() * sp * 0.45); a = r.uniform(0, 6.28); l = r.uniform(0.10, 0.24); d = np.array((math.cos(a), math.sin(a), 0)) * l; s = np.array((-math.sin(a), math.cos(a), 0)) * 0.009; o = np.array((x, -zz, H_(x, zz, ct) + 0.012 + 0.012 * r.random())); k = len(V); V += [o - d - s, o + d - s, o + d + s + (0, 0, 0.012), o - d + s + (0, 0, 0.004)]; F.append((k, k + 1, k + 2, k + 3)); U += [(0, 0), (l * 2, 0), (l * 2, 0.02), (0, 0.02)]
+    p.mesh(np.array(V), F, 'rope', U, tint=(1.0, 0.92, 0.62), edge=np.full(len(V), 0.3)); return p

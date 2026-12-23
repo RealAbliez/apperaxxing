@@ -11,7 +11,7 @@ def rnd_arch(w, h, z0, n=9): a = np.linspace(0, math.pi, n + 1); return np.vstac
 
 class Wall:
     def __init__(s, name, A, B, seed):
-        s.A, s.B = np.array([A[0], -A[1], 0.]), np.array([B[0], -B[1], 0.]); s.L = float(np.linalg.norm(s.B - s.A)); d = (s.B - s.A) / s.L; s.az = math.degrees(math.atan2(d[1], d[0])); s.p = kit.Part(name, seed); s.r = kit.rng(seed + 3); s.ho, s.hi = [], []; s.lamps = 0; s.stops = 0
+        s.A, s.B = np.array([A[0], -A[1], 0.]), np.array([B[0], -B[1], 0.]); s.L = float(np.linalg.norm(s.B - s.A)); d = (s.B - s.A) / s.L; s.az = math.degrees(math.atan2(d[1], d[0])); s.p = kit.Part(name, seed); s.c = kit.Part(name + '_Cloth', seed + 1); s.r = kit.rng(seed + 3); s.ho, s.hi = [], []; s.lamps = 0; s.stops = 0
     def o(s, x, z=0., out=0.): return P.at((x, -T2 - float(bat(z)) - out, z), 0)
     def i(s, x, z=0., out=0.): return P.at((x, T2 + float(batI(z)) + out, z), 180)          # local x of the courtyard face runs the other way
     def cut_o(s, x, z, q): s.ho.append(P.shift(q, (x, z)))
@@ -24,8 +24,7 @@ class Wall:
         for q in (-1, 1): s.p.block((.62, .42, .30), at=(q * (w / 2 + .15), .0, h - w * .95 - .28), m=m, mat=TRIM, bevel=.06)
         hole = []
         if slit: k = P.window(s.p, P.mul(m, (0, y - .02, h * .30)), .40, 2.1, 'slot'); hole = [P.shift(k, (0, h * .30))]
-        g = P.offset(O, .03); sf = lambda u, v, d: (np.c_[np.asarray(u, float), y - np.asarray(d, float), np.asarray(v, float), np.ones(len(np.atleast_1d(u)))] @ m.T)[:, :3]
-        q = P.ccw(g); lo, hi = q.min(0), q.max(0); out = np.vstack([q, q[:1]]); P.plate(s.p, g, hole, thick=.1, y=y, mat=IVORY, bevel=0, m=m, sides=False, wear=.12, tint=(.97, .95, 1.0))
+        P.panel(s.p, P.offset(O, .04), y, m, hole, wear=.10, tint=(1.02, .99, 1.02))
         s.p.block((w + .5, .55, .26), at=(0, .02 - float(bat(z0)) * .5, -.24), m=m, mat=TRIM, bevel=.07, wear=.4); s.stop(x, -T2, z0 + h * .5, w * .62)
 
     def build(s, open_=(0, 0), butt=(), buttI=(), missing=(), broken=(), patch=None, culvert=None, spouts=()):
@@ -40,15 +39,17 @@ class Wall:
             for k, x in enumerate((-1.3, 1.5)): p.socket(f'SKT_plant_fern_{k + 1:02d}', (culvert + x * 1.5, y0 - .1, .2))
         tint = None
         if patch: u0, u1, v0, v1 = patch; tint = lambda u, v: 1 + np.outer((np.asarray(u) > u0) & (np.asarray(u) < u1) & (np.asarray(v) > v0) & (np.asarray(v) < v1), [.10, .09, .06])
-        for sf, holes, wr, sd, tn in ((P.flat(a, b, batter=bat), s.ho, moss(spouts, .7), 0., tint), (P.flat(ai, bi, batter=batI), s.hi, moss([L - q for q in spouts], .85), 1.7, None)):
+        for sf, holes, wr, sd, tp in ((P.flat(a, b, batter=bat), s.ho, moss(spouts, .7), 0., tint), (P.flat(ai, bi, batter=batI), s.hi, moss([L - q for q in spouts], .85), 1.7, None)):
+            ws = P.wash(sf, 5 + int(L), (11.6, zt)); tn = ws if tp is None else (lambda u, v, a=ws, b=tp: a(u, v) * b(u, v))
             P.skin(p, sf, (0, L), (-3.2, zt), holes, step=(1.5, 1.4), wear=wr, wander=.05, uv0=(sd, sd), tint=tn); c = P.clump(int(s.r.integers(999)), 3.4, .1, .5); xs = [(h[:, 0].min(), h[:, 0].max(), h[:, 1].min(), h[:, 1].max()) for h in holes]
             def rel(u, v):
-                q = .02 + .26 * c(u, v) + .22 * np.clip(1 - v / 3.5, 0, 1)
+                q = .24 * c(u, v) + .22 * np.clip(1 - v / 3.5, 0, 1)
                 for a0, a1, b0, b1 in xs: q = np.maximum(q, .35 * np.clip(1.3 - np.hypot(np.maximum(np.maximum(a0 - u, u - a1), 0), np.maximum(np.maximum(b0 - v, v - b1), 0)), 0, 1))
                 return q
-            P.stones(p, sf, (0, L), (-.8, 13.0), rel, holes=holes, margin=.42, bevel=.05, uv0=(sd, sd), wear=wr, tint=tn)
-        for x, h in butt: P.buttress(p, s.o(x, 5.2), 1.5 + s.r.uniform(-.12, .15), 1.75, h, stages=(.42, .78), foot=3.2, wear=.6)
-        for x in buttI: P.buttress(p, s.i(x, 4), 1.05, .75, 11.5, stages=(.5,), foot=3.2, wear=.25)
+            P.stones(p, sf, (0, L), (-.8, 13.0), rel, depth=(.03, .075), holes=holes, margin=.42, bevel=.045, uv0=(sd, sd), wear=wr, tint=tn)
+        ground = lambda m: (m.__setitem__((2, 3), 0.0), m)[1]
+        for x, h in butt: P.buttress(p, ground(s.o(x, 5.2)), 1.5 + s.r.uniform(-.12, .15), 1.95, h, stages=(.40, .76), foot=3.2, wear=.6)
+        for x in buttI: P.buttress(p, ground(s.i(x, 4)), 1.05, .75, 11.6, stages=(.5,), foot=3.2, wear=.25)
         # head of the wall: corbel table and battlements outside, moulding and plain parapet inside
         P.string_course(p, a + [0, 0, 11.55], b + [0, 0, 11.55], .20, .36, gold=True); n = int(L / 1.62); P.corbels(p, a + [0, 0, zt], b + [0, 0, zt], n, out=.62, h=.95, w=.44, detail=1, top=.26)
         q = [(-.05, 0), (.70, .0), (.80, .10), (.80, .22), (.66, .32), (-.05, .32)]; p.sweep(q, np.linspace(a, b, int(L / 3)) + [0, 0, zt - .02], TRIM, bevel=.04)
@@ -59,7 +60,7 @@ class Wall:
         p.sweep([(.33, 0), (.36, .13), (.22, .24), (-.22, .24), (-.36, .13), (-.33, 0)], np.linspace([x0, T2 - .12, zt + .86], [x1, T2 - .12, zt + .86], k + 1), TRIM, bevel=.03, caps=True)
         for x in (x0, x1):
             if 1 < x < L - 1: p.block((.62, .62, 1.35), at=(x, T2 - .12, zt - .02), mat=TRIM, bevel=.06); p.block((.8, .8, .2), at=(x, T2 - .12, zt + 1.3), mat=TRIM, bevel=.06); p.blob(.26, (x, T2 - .12, zt + 1.68), TRIM, sub=2, noise_amp=0)
-        fl = lambda u, v, d: np.stack([np.asarray(u, float), np.asarray(v, float), HW + np.asarray(d, float)], -1); P.skin(p, fl, (0, L), (-T2, T2), mat='paving_ivory', step=(2, 1.7), wear=lambda u, v: .6 * np.clip(np.abs(v) - .7, 0, 1)); P.stones(p, fl, (0, L), (-T2 + .3, T2 - .3), .22, depth=(.02, .05), bevel=.03, mat='paving_ivory')
+        fl = lambda u, v, d: np.stack([np.asarray(u, float), np.asarray(v, float), HW + np.asarray(d, float)], -1); P.skin(p, fl, (0, L), (-T2, T2), mat='paving_ivory', step=(2, 1.7), wear=lambda u, v: .6 * np.clip(np.abs(v) - .7, 0, 1)); P.stones(p, fl, (0, L), (-T2 + .3, T2 - .3), .45, depth=(.02, .05), bevel=.03, mat='paving_ivory')
         for x in spouts: P.gargoyle(p, P.mul(s.o(x, 13.35), (0, -.45, 0)), .72); P.gargoyle(p, P.mul(s.i(x + 3.1, 13.2), (0, -.35, 0)), .55)
         # collision
         if culvert: p.collider('WallA', (culvert - 1.8, 4.6, HW), ((culvert - 1.8) / 2, -.2, -.6)); p.collider('WallB', (L - culvert - 1.8, 4.6, HW), ((L + culvert + 1.8) / 2, -.2, -.6)); p.collider('WallC', (3.8, 4.6, HW - 1.6), (culvert, -.2, 1.5)); p.collider('WallGrate', (3.6, .3, 3), (culvert, -2, -.95))
@@ -67,7 +68,7 @@ class Wall:
         p.collider('WalkFloor', (L, 3.4, .5), (L / 2, 0, HW - .5)); p.collider('ParapetOut', (L, .7, 2.4), (L / 2, -T2 - .2, HW)); p.collider('ParapetIn', (x1 - x0, .5, 1.2), ((x0 + x1) / 2, T2 - .12, HW)); return s
     def done(s, file):
         p = s.p; sag = int(s.r.integers(1e5)); p.deform(lambda v: v + np.c_[np.zeros(len(v)), .10 * kit.noise(np.c_[v[:, 0] / 9, np.zeros(len(v)), np.zeros(len(v))], sag), np.clip(v[:, 2] / 14, 0, 1) * .16 * kit.noise(np.c_[v[:, 0] / 8, np.zeros(len(v)), np.ones(len(v))], sag + 1)]); p.wobble(.045, 6.0, sag)
-        q = kit.Part(p.name, 5); q.merge(p, kit.mat4(s.A, (0, 0, s.az)), vary=False); print(p.name, 'tris', sum(len(f) - 2 for f in q.F)); q.build(); kit.finish(); kit.export(file)
+        q = kit.Part(p.name, 5); q.merge(p, kit.mat4(s.A, (0, 0, s.az)), vary=False); k = kit.Part(s.c.name, 6); k.merge(s.c, kit.mat4(s.A, (0, 0, s.az)), vary=False); k.build(); print(p.name, 'tris', sum(len(f) - 2 for f in q.F)); q.build(); kit.finish(); kit.export(file)
 
 W = P.LAYOUT['heroCastle']['walls']
 def east():
@@ -76,9 +77,10 @@ def east():
     for x, sl in ((3.6, 0), (9.1, 1), (12.0, 0), (17.0, 1), (20.0, 0), (cv + 8.4, 0), (cv + 11.4, 1), (L - 4.6, 0)): w.blind(x, 2.35, 3.7, 6.9, slit=bool(sl))
     m = w.o(cv - 1.2, 5.6); w.cut_o(cv - 1.2, 5.6, P.window(w.p, m, .44, 2.2, 'slot')); w.cut_o(cv + 1.9, 6.4, P.window(w.p, w.o(cv + 1.9, 6.4), .44, 2.2, 'slot'))
     BI = [8.4, 17.2, cv - 3.4, cv + 4.0, L - 8]
-    for x, z, ww, h, k in ((12.6, 6.0, 1.9, 4.2, 'double'), (4.9, 7.0, 1.0, 3.0, 'lancet'), (21.0, 7.2, 1.0, 3.0, 'lancet'), (cv + .2, 5.6, 1.9, 4.2, 'double'), (L - 11, 6.4, 1.0, 3.2, 'lancet')): w.cut_i(x, z, P.window(w.p, w.i(x, z), ww, h, k, gold=k == 'double')); w.stop(x, T2, z + h / 2, 1.2 + ww * .6)
+    for x, z, ww, h, k in ((12.6, 6.0, 1.9, 4.2, 'double'), (4.9, 7.0, 1.0, 3.0, 'lancet'), (21.0, 7.2, 1.0, 3.0, 'lancet'), (cv + .2, 5.6, 1.9, 4.2, 'double'), (L - 11, 6.4, 1.0, 3.2, 'lancet')): w.cut_i(x, z, P.window(w.p, w.i(x, z), ww, h, k, gold=k == 'double', tint=P.LIT)); w.stop(x, T2, z + h / 2, 1.2 + ww * .6)
     w.cut_i(12.6, 0, P.door(w.p, w.i(12.6, .0, .05), 1.4, 2.8)); w.stop(12.6, T2, 1.5, 1.7); w.cut_i(cv + 8.0, 0, P.door(w.p, w.i(cv + 8.0, .0, .05), 1.4, 2.8))
     for x, z in ((10.6, 3.9), (19.2, 4.2), (cv - 2.4, 4.4), (cv + 6.0, 4.0)): w.lamp(x, z)
+    P.banner(w.c, w.p, w.i(8.4, 11.1, .74), 1.35, 5.6, nx=6, nz=14, seed=4, out=.35)
     w.build(butt=[(x, h) for x, h in zip(B, (10.6, 11.2, 10.2, 10.9, 10.5))], buttI=BI, missing=(8,), broken=(9, 15), patch=(17.5, 21.5, 9.5, 14.2), culvert=cv, spouts=(10.5, cv + 9.9))
     for k, x in enumerate((1.6, 15.8, cv - 2.9)): w.p.socket(f'SKT_ivy_root_{k + 1:02d}', (x, -T2 - .9, 0))
     for k, x in enumerate((6.8, 23.5)): w.p.socket(f'SKT_ivy_root_{k + 4:02d}', (x, T2 + .5, 0))
@@ -88,9 +90,10 @@ def west():
     B = [7.4, 16.2, 24.2, 33.0, 41.6]
     for x, sl in ((4.6, 0), (10.4, 0), (13.3, 1), (18.9, 1), (21.7, 0), (27.0, 0), (30.2, 1), (36.0, 1), (38.9, 0), (44.4, 0)): w.blind(x, 2.35 if x != 27.0 else 2.5, 3.7, 7.0 if x < 30 else 6.8, slit=bool(sl))
     BI = [6.8, 14.8, 23.4]
-    for x, z, ww, h, k in ((L - 11.2, 9.0, 1.0, 2.7, 'lancet'), (L - 18.6, 7.0, 1.9, 4.2, 'double'), (L - 28.6, 6.6, 1.0, 3.1, 'lancet'), (11, 6.4, 1.9, 4.2, 'double'), (18.2, 7.2, 1.0, 3.0, 'lancet')): w.cut_i(x, z, P.window(w.p, w.i(x, z), ww, h, k, gold=k == 'double')); w.stop(x, T2, z + h / 2, 1.2 + ww * .6)
+    for x, z, ww, h, k in ((L - 11.2, 9.0, 1.0, 2.7, 'lancet'), (L - 18.6, 7.0, 1.9, 4.2, 'double'), (L - 28.6, 6.6, 1.0, 3.1, 'lancet'), (11, 6.4, 1.9, 4.2, 'double'), (18.2, 7.2, 1.0, 3.0, 'lancet')): w.cut_i(x, z, P.window(w.p, w.i(x, z), ww, h, k, gold=k == 'double', tint=P.LIT)); w.stop(x, T2, z + h / 2, 1.2 + ww * .6)
     w.cut_i(L - 28.6, 0, P.door(w.p, w.i(L - 28.6, 0, .05), 1.5, 2.9)); w.stop(L - 28.6, T2, 1.5, 1.8)
     for x, z in ((L - 13.4, 8.9), (L - 20.9, 6.0), (L - 26.6, 4.0), (13.5, 4.2)): w.lamp(x, z)
+    P.banner(w.c, w.p, w.i(L - 14.9, 13.2, .02), 1.5, 4.6, nx=6, nz=14, seed=9, out=.55)
     w.build(open_=(0, 9.0), butt=[(x, h) for x, h in zip(B, (10.4, 11.0, 10.3, 11.1, 10.6))], buttI=BI, missing=(6,), broken=(7, 14), patch=(13.5, 18.0, 9.2, 14.2), spouts=(11.8, 34.4))
     for k, x in enumerate((L - 4.2, 25.6)): w.p.socket(f'SKT_ivy_root_{k + 1:02d}', (x, -T2 - .9, 0))
     for k, x in enumerate((L - 15.5, 5.0)): w.p.socket(f'SKT_ivy_root_{k + 3:02d}', (x, T2 + .5, 0))

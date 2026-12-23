@@ -46,6 +46,7 @@ void main() {
   float dist = distance(cameraPosition, vWP), x = (vFlow.x - 0.5) * vSpan.x, fallen = vFlow.y, id = vFlow.z * 37.0, tau = vSpan.y;
   float far = kSat(dist / 220.0);
   // three layers of strokes at their own speeds; far away only the broad ones are left
+  x *= mix(1.0, 0.5, far);
   float wob = (kNoise2(vec2(tau * 1.1 - uTime * 0.9, id)) - 0.5) * 0.7;
   float a = kNoise2(vec2((x + wob) * 0.85 + id, tau * 1.0 - uTime * 0.95));
   float b = kNoise2(vec2((x - wob) * 2.1 + id * 1.7, tau * 1.6 - uTime * 1.6));
@@ -91,7 +92,7 @@ void main() {
   float r = length(vPuff.xy), id = vPuff.z * 19.0;
   vec4 br = texture(uBrush, vPuff.xy * 0.42 + id);
   float puff = kNoise2(vPuff.xy * 2.1 + id + vPuff.w * 0.8) * 0.6 + kNoise2(vPuff.xy * 4.4 - id) * 0.25 + br.r * 0.30;
-  float a = smoothstep(0.18, 0.80, (1.0 - r) * (0.55 + 0.95 * puff)) * vA * softEdge(vZ, 5.0);
+  float a = smoothstep(0.18, 0.80, (1.0 - r) * (0.55 + 0.95 * puff)) * vA * softEdge(vZ, 5.0) * (1.0 - 0.6 * uWorldMix);
   if (a < 0.006) discard;
   float sun = smoothstep(0.2, 0.8, kKeyShadow(vWP, uSunDir, distance(cameraPosition, vWP), 0.6) + (br.r - 0.5) * 0.5) * (1.0 - uWorldMix * 0.4);
   outColor = vec4(kFog(paintWater(0.62 + 0.25 * puff, 0.0, sun * (0.6 + 0.4 * puff), vWP.y), vWP), a);
@@ -109,7 +110,8 @@ void main() {
   vec3 n = normalize(vN + vec3(br.b - 0.5, 0.0, br.a - 0.5) * 0.35 + vec3(b2.b - 0.5, 0.0, b2.a - 0.5) * 0.30);
   float fres = pow(1.0 - kSat(dot(n, V)), 3.0), ring = kNoise2(p * vec2(1.6, 1.1) + b2.rg * 1.3);
   float sun = kKeyShadow(vWP + vN * 0.05, vN, dist, 0.1); sun = smoothstep(0.15, 0.85, sun + (br.r - 0.5) * 0.4);
-  float value = 0.26 + 0.42 * smoothstep(0.52, 0.72, ring * 0.7 + br.r * 0.4) + 0.12 * (br.g - 0.5) + length(uFlow) * 0.16 * smoothstep(0.45, 0.65, b2.r);
+  float crest = kNoise2(vec2(p.x * 0.9 + p.y * 0.35, p.y * 3.4 - p.x * 0.8) + b2.rg * 0.9 + uTime * 0.12);   // long, thin crests instead of patches
+  float value = 0.27 + 0.10 * ring + 0.26 * smoothstep(0.66, 0.80, crest * 0.8 + br.r * 0.3) + 0.12 * (br.g - 0.5) + length(uFlow) * 0.16 * smoothstep(0.45, 0.65, b2.r);
   vec3 c = paintWater(value, 0.6, sun, vWP.y), sky = mix(vec3(0.62, 0.70, 0.62), vec3(0.10, 0.20, 0.21), kLow(vWP.y));
   c = mix(c, sky, kSat(fres * 0.75 + 0.06));
   float g = smoothstep(0.90, 0.97, dot(reflect(-V, n), uSunDir) + (br.r - 0.5) * 0.12) * sun * (1.0 - kLow(vWP.y));
@@ -138,13 +140,13 @@ export class Water {
       const out = w.id === 'gateFall' ? new Vector3(0.05, 0, 1).normalize() : new Vector3(top.x - home.pos[0], 0, top.z - home.pos[2]).normalize(), side = new Vector3(out.z, 0, -out.x);
       const S: Strand[] = [], W = w.width, D = w.drop, p = (s: number, y: number, o: number) => top.clone().addScaledVector(side, s * W).addScaledVector(out, o).setY(top.y + y);
       const shelf = w.id === 'gateFall' ? 9 : 0, lip = w.id === 'gateFall' ? 0.75 : 0.2;
-      S.push({ at: p(0, lip, -0.5), out, speed: 1.6, width: W * 0.98, spread: 0.10, from: 0, length: shelf ? shelf + 0.6 : D * 0.8, solid: shelf ? 1 : 0.8, seed: 0.13 + k, curl: 0.5, whole: shelf > 0 }, { at: p(0.04, lip - 0.1, -0.7), out, speed: 1.25, width: W * 0.8, spread: 0.05, from: 0, length: shelf ? shelf + 0.4 : D * 0.6, solid: 0.9, seed: 0.57 + k, curl: 0.35, whole: shelf > 0 });
+      S.push({ at: p(0, lip, -0.5), out, speed: 1.6, width: W * 0.98, spread: 0.10, from: 0, length: shelf ? shelf + 0.6 : D * 0.9, solid: 1, seed: 0.13 + k, curl: 0.5, whole: shelf > 0 }, { at: p(0.04, lip - 0.1, -0.7), out, speed: 1.25, width: W * 0.8, spread: 0.05, from: 0, length: shelf ? shelf + 0.4 : D * 0.6, solid: 0.9, seed: 0.57 + k, curl: 0.35, whole: shelf > 0 });
       const edge = shelf ? 4.9 : 0.4, y0 = shelf ? -shelf + 0.5 : -1;
       // unequal strands: one carries most of the water, the thin ones break up first
       ([[-0.06, 0.62, 1.0, 1.0, 3.3], [0.40, 0.34, 0.72, 0.9, 3.9], [-0.55, 0.26, 0.60, 0.85, 2.7], [0.78, 0.16, 0.40, 0.75, 4.4], [0.16, 0.5, 0.86, 0.62, 2.2], [-0.30, 0.18, 0.48, 0.8, 4.6]] as const).forEach(([s, wd, len, solid, speed], i) => S.push({ at: p(s, y0 + (i % 3) * 0.25, edge - Math.abs(s) * 1.1), out: out.clone().addScaledVector(side, s * 0.22).normalize(), speed, width: W * wd * 1.25, spread: 0.030 + 0.012 * i, from: shelf, length: (D - shelf) * len, solid, seed: 0.21 * i + 0.9 + k, curl: 0.7 }));
       group.add(this.ribbons(S, w.id));
       const puffs: [Vector3, number, number, number, number][] = [];
-      if (shelf) for (let i = 0; i < 13; i++) puffs.push([p(((i * 0.37) % 1) * 1.5 - 0.75, -shelf + 0.3 + (i % 3) * 0.6, 3.0 + (i % 4) * 0.9), 2.0 + (i % 3) * 0.9, 3, 5 + (i % 4), 0.42]);
+      if (shelf) for (let i = 0; i < 16; i++) puffs.push([p(((i * 0.37) % 1) * 1.5 - 0.75, -shelf + 0.3 + (i % 3) * 0.6, 3.0 + (i % 4) * 0.9), 2.0 + (i % 3) * 0.9, 3, 5 + (i % 4), 0.75]);
       for (let i = 0; i < 16; i++) { const f = 0.34 + 0.62 * (i / 15); puffs.push([p(((i * 0.618) % 1 - 0.5) * (1.2 + 2 * f), -D * f, 6 + 9 * f), 6 + 11 * f, 9, 15 + (i % 5) * 2, 0.30 - 0.10 * Math.abs(f - 0.7)]); }
       group.add(this.puffs(puffs, w.id));
       ctx.sockets.push({ name: `SKT_sound_waterfall_${k}`, kind: 'sound', detail: 'waterfall', position: p(0, -shelf, 2), up: new Vector3(0, 1, 0), forward: out.clone(), scale: 1, source: 'islands', extras: { radius: w.width * 12 } });
@@ -170,15 +172,15 @@ export class Water {
     const COL = 9, pos: number[] = [], nor: number[] = [], flow: number[] = [], span: number[] = [], idx: number[] = [], G = 9.0;
     for (const s of strands) {
       const rows = Math.max(12, Math.round(s.length / 3.2)), base = pos.length / 3, side = new Vector3(s.out.z, 0, -s.out.x), t0 = Math.sqrt((2 * s.from) / G);
-      for (let i = 0; i <= rows; i++) {
-        const f = (i / rows) ** 1.35, y = s.length * f, t = Math.sqrt((2 * y) / G + (s.from ? 0.04 : 0)), run = s.speed * Math.min(t, 1.3 + 0.35 * t), w = s.width * (1 + s.spread * y / Math.max(s.width, 1) * 1.6) * (i === 0 ? 0.94 : 1);
-        const lean = 0.35 * Math.sin(s.seed * 9 + y * 0.06) * Math.min(y / 25, 1.6), fade = s.solid * (s.whole ? 1 - 0.35 * f * f : (1 - Math.max(0, (f - 0.10) / 0.90)) ** 0.85 * (s.from ? Math.min(1, 0.02 + y / 1.6) : 1));
+      for (let i = s.from ? -3 : 0; i <= rows; i++) {   // rows below 0 run over the rock shelf before the water drops again
+        const back = Math.max(0, -i) * 0.95, f = (Math.max(i, 0) / rows) ** 1.35, y = s.length * f, t = Math.sqrt((2 * y) / G + (s.from ? 0.04 : 0)), run = s.speed * Math.min(t, 1.3 + 0.35 * t), w = s.width * (1 + s.spread * y / Math.max(s.width, 1) * 1.6) * (i <= 0 ? 0.94 : 1);
+        const lean = 0.35 * Math.sin(s.seed * 9 + y * 0.06) * Math.min(y / 25, 1.6), fade = s.solid * (s.whole ? 1 - 0.35 * f * f : (1 - Math.max(0, (f - 0.10) / 0.90)) ** 0.85 * (i === -3 ? 0.1 : 1));
         for (let j = 0; j < COL; j++) {
           const u = j / (COL - 1), q = u * 2 - 1, bulge = s.curl * (1 - q * q) * Math.min(w * 0.2, 1.6);
-          const p = s.at.clone().addScaledVector(side, q * w / 2 + lean).addScaledVector(s.out, run + bulge); p.y -= y;
-          const nn = s.out.clone().addScaledVector(side, q * s.curl * 1.1); nn.y = i < 3 && !s.from ? 1 - i * 0.3 : 0.12; nn.normalize();
-          pos.push(p.x, p.y, p.z); nor.push(nn.x, nn.y, nn.z); flow.push(u, s.from + y, s.seed % 1, fade); span.push(w, t0 + t);
-          if (i < rows && j < COL - 1) { const a = base + i * COL + j; idx.push(a, a + COL, a + 1, a + 1, a + COL, a + COL + 1); }
+          const p = s.at.clone().addScaledVector(side, q * w / 2 + lean).addScaledVector(s.out, run + bulge * (back ? 0.3 : 1) - back); p.y -= y - back * 0.12;
+          const nn = s.out.clone().addScaledVector(side, q * s.curl * 1.1); nn.y = i < 3 && !s.from ? 1 - i * 0.3 : back ? 1.6 : 0.12; nn.normalize();
+          pos.push(p.x, p.y, p.z); nor.push(nn.x, nn.y, nn.z); flow.push(u, (s.whole || s.from ? 0 : 12) + s.from + y - back, s.seed % 1, fade); span.push(w, t0 + t - back * 0.14);
+          if (i < rows && j < COL - 1) { const a = base + (i + (s.from ? 3 : 0)) * COL + j; idx.push(a, a + COL, a + 1, a + 1, a + COL, a + COL + 1); }
         }
       }
     }

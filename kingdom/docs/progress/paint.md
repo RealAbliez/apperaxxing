@@ -5,9 +5,10 @@ Cell layouts come from `blender/lib/patterns.json` and must not change.
 
 ## State
 * All 29 layers, brush map, shader, loader in the engine.
-* 18:10 new calm `rock_cliff`: broad strokes along layers; the shader tilts all layers by one dip (`DIP`) and gives beds of 3 to 9 m their own tone. Lichen on `bark` and verdigris on `gold_aged` are soft patches now, gold has far fewer slivers.
+* 17:58 new calm `rock_cliff`: broad strokes along layers; the shader tilts all layers by one dip (`DIP`) and gives beds of 3 to 9 m their own tone. Lichen on `bark` and verdigris on `gold_aged` are soft patches now, gold has far fewer slivers.
 
 ## Next
 bone_plaster and shaft edge on the hand, shadow edges close up, moss overgrowth, close-ups of every layer on real models.
-* 18:30 bone_plaster calmer (broad vertical strokes, no twig cracks), light shaft edge uses the broad dabs, cast shadow edges use larger shapes, edge light fades beyond 45 m, turf is calm from 5 m on.
-* 19:00 moss is now rounded cushions with a dark rim; white sparks and black dots on far bevels fixed (centroid + clamp in surface.ts; other shaders with vertex data need the same); stones differ more in shade, warm and cool strokes in shade.
+* 18:05 bone_plaster calmer (broad vertical strokes, no twig cracks), light shaft edge uses the broad dabs, cast shadow edges use larger shapes, edge light fades beyond 45 m, turf is calm from 5 m on.
+* 18:10 moss is now rounded cushions with a dark rim; white sparks and black dots on far bevels fixed (centroid + clamp in surface.ts; other shaders with vertex data need the same); stones differ more in shade, warm and cool strokes in shade.
+* 18:20 coloured light is tamed in `kPigment` so neon does not turn walls into one hue. Next: check neon, final looks, report.

@@ -93,8 +93,18 @@ void main() {
 
   // ---- where on the painting are we: metres in U and V. Rock and statues are projected along their dominant axis.
   vec2 uvM = vUvM, dux = dFdx(vUvM), duy = dFdy(vUvM);
+  vec2 uv2 = vec2(0.0), d2x = vec2(0.0), d2y = vec2(0.0); float second = 0.0;
   if (vLayer == L_ROCK || vLayer == L_BONE) {
     vec3 n = abs(Ng) + (kNoise3(vWP * 0.9) - 0.5) * 0.22;         // the seam between projections wanders
+    // near the seam the neighbouring projection fades in, half and half on the seam itself
+    float hi = max(n.x, max(n.y / 1.15, n.z)), lo = min(n.x, min(n.y / 1.15, n.z)), mid = n.x + n.y / 1.15 + n.z - hi - lo;
+    second = 0.5 * (1.0 - smoothstep(0.0, 0.30, hi - mid));
+    if (n.y / 1.15 == mid) { uv2 = vWP.xz; d2x = dpx.xz; d2y = dpy.xz; }
+    else {
+      bool alongX = n.x == mid;
+      uv2 = alongX ? vWP.zy : vWP.xy; d2x = alongX ? dpx.zy : dpx.xy; d2y = alongX ? dpy.zy : dpy.xy;
+      if (vLayer == L_ROCK) { uv2.y += dot(vWP.xz, DIP); d2x.y += dot(dpx.xz, DIP); d2y.y += dot(dpy.xz, DIP); }
+    }
     if (n.y > max(n.x, n.z) * 1.15) { uvM = vWP.xz; dux = dpx.xz; duy = dpy.xz; }
     else if (n.x > n.z) { uvM = vWP.zy; dux = dpx.zy; duy = dpy.zy; }
     else { uvM = vWP.xy; dux = dpx.xy; duy = dpy.xy; }
@@ -105,9 +115,14 @@ void main() {
   float k = info.x, layer = float(vLayer);
   vec4 brush = kBrush(uvM, dist);
   if (vLayer == L_ROCK || vLayer == L_BONE || vLayer == L_TURF || vLayer == L_MUD || vLayer == L_MOSS || vLayer == L_GOLD || vLayer == L_IRON || vLayer == L_COPPER)
-    uvM = shuffled(uvM * k, (brush.rg - 0.5) * 0.10 * k) / k;
+    uvM = (vLayer == L_ROCK ? vec2(shuffled(uvM * k, (brush.rg - 0.5) * 0.10 * k).x, uvM.y * k)      // cliffs: only sideways, so the layers run on
+                            : shuffled(uvM * k, (brush.rg - 0.5) * 0.10 * k)) / k;
   vec4 tex = textureGrad(uPaintAlbedo, vec3(uvM * k, layer), dux * k, duy * k);
   vec4 data = textureGrad(uPaintData, vec3(uvM * k, layer), dux * k, duy * k);
+  if (second > 0.01) {
+    tex = mix(tex, textureGrad(uPaintAlbedo, vec3(uv2 * k, layer), d2x * k, d2y * k), second);
+    data = mix(data, vec4(1.0, 0.0, 0.5, 0.5), second);
+  }
   vec4 flatCol = uLayerFlat[vLayer];
   if (flatCol.w > 0.5) { tex.rgb = flatCol.rgb; data = vec4(1.0, 0.0, 0.5, 0.5); }
 

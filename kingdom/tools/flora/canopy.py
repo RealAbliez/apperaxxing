@@ -37,7 +37,7 @@ def even(P, gap, r, weight=None):
                 if j > i: keep[j] = False
     return o[keep]
 
-def crown(masses, leaf=1.15, density=1.0, seed=1, warm_at=None, flat=.30, twigs=.10, tints=None, hang=.5, fill=True):
+def crown(masses, leaf=1.15, density=1.0, seed=1, warm_at=None, flat=.30, twigs=.10, tints=None, hang=.5, fill=True, clip=False):
     """Cards for a list of skeleton.Mass."""
     r = np.random.default_rng(seed); C = Cards(); all_lobes = np.concatenate([m.lobes() for m in masses])
     for mi, m in enumerate(masses):
@@ -53,12 +53,12 @@ def crown(masses, leaf=1.15, density=1.0, seed=1, warm_at=None, flat=.30, twigs=
         mn = unit((P - (m.at - [0, m.r[1] * .30, 0])) / m.r ** 2 * m.r.mean()); shade = unit(mn * .62 + N * .55 + r.normal(0, .10, (n, 3)))          # round like the mass first, like its lobe second
         occ, sun, ex = light(P + N * .10, shade, all_lobes)
         low = N[:, 1] < -.25; top = N[:, 1] > .25; roll = r.random(n); cell = np.array(['leaf0', 'leaf1', 'leaf2'])[r.integers(0, 3, n)].astype(object)
-        fan = (roll < .42) & ~low; cell[fan] = np.array(['leaf3', 'leaf4'])[r.integers(0, 2, fan.sum())]; tw = (roll > 1 - twigs) & ~low; cell[tw] = 'leaf6'; hg = low & (roll < .75); cell[hg] = 'leaf5'
+        fan = (roll < .42) & ~low & (not clip); cell[fan] = np.array(['leaf3', 'leaf4'])[r.integers(0, 2, fan.sum())]; tw = (roll > 1 - twigs) & ~low; cell[tw] = 'leaf6'; hg = low & (roll < .75) & (not clip); cell[hg] = 'leaf5'
         if warm_at is not None: far = np.linalg.norm(P - np.asarray(warm_at[0]), axis=1); cell[(far < warm_at[1]) & (r.random(n) < warm_at[2]) & ~low] = 'leaf7'
-        size = leaf * r.uniform(.78, 1.22, n) * np.where(tw, .82, 1) * np.where(top, 1.02, .96); face = unit(N * .9 + UP * .15 + r.normal(0, .38, (n, 3)))
+        size = leaf * r.uniform(.78, 1.22, n) * np.where(tw, .82, 1) * np.where(top, 1.02, .96); face = unit(N * .9 + UP * .15 + r.normal(0, .38 if not clip else .18, (n, 3)))
         grow = unit(UP - face * (face @ UP)[:, None] + r.normal(0, .34, (n, 3))); side = N * [1, .35, 1]; grow[fan] = unit(side[fan] * .75 + UP * .75 + r.normal(0, .28, (fan.sum(), 3))); grow[tw] = unit(side[tw] * 1.0 + UP * .65 + r.normal(0, .3, (tw.sum(), 3))); grow[hg] = unit(side[hg] * .8 - UP * .8 + r.normal(0, .25, (hg.sum(), 3)))
         flatN = np.abs((face * grow).sum(1)) > .8; face[flatN] = unit(np.cross(grow[flatN], r.normal(size=(flatN.sum(), 3))))
-        centre = np.where(np.isin(cell, ['leaf0', 'leaf1', 'leaf2', 'leaf7']), .5, .22); at = P + N * r.uniform(-.26, .10, n)[:, None] * leaf - grow * (size * centre)[:, None]
+        centre = np.where(np.isin(cell, ['leaf0', 'leaf1', 'leaf2', 'leaf7']), .5, .22); at = P + N * (r.uniform(-.26, .10, n) if not clip else r.uniform(-.30, -.12, n))[:, None] * leaf - grow * (size * centre)[:, None]
         h = np.clip((P[:, 1] - m.at[1]) / m.r[1] * .5 + .5, 0, 1); v = (1 + r.normal(0, .06, n)); T = tint * (v * np.interp(h, [0, .5, 1], [.80, .98, 1.10]))[:, None] * np.stack([np.interp(h, [0, 1], [.92, 1.06]), np.ones(n), np.interp(h, [0, 1], [1.12, .90])], 1)
         C.add(at, grow, face, size, list(cell), shade, 1.0, r.uniform(.05, .45, n), 0, occ, sun, ex, np.interp(h, [0, 1], [.75, 1]), T.clip(0, 2))
         if fill:                                                               # dark leaves inside: nothing shines through the middle

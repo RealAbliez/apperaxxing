@@ -15,7 +15,7 @@ def steps(p, x0, x1, y0, y1, z0, n, rise, flare=0, slab=(1.6, 2.9)):
         e = 0.42 * max(0, flare - i); a, b = x0 - e, x1 + e; x = a; off = g.uniform(0.4, 1)
         while x < b - 0.05:
             L = g.uniform(*slab) * (off if x == a else 1); L = b - x if b - x - L < 0.9 else L; mid = abs((x + L / 2 - (x0 + x1) / 2) / ((x1 - x0) / 2)); s = g.normal(0, 0.006)
-            bar(p, STEP(0, 0), L - 0.012, TRIM if False else PAVE, 0.028, 0.03, kit.mat4((x + L / 2, y0 + i * d + g.uniform(-0.012, 0.012), z0 + (i + 1) * h + s), (0, g.normal(0, 0.15), 0)), tint(g, 0.10, (1, 1, 1) if mid < 0.5 else (0.94, 0.93, 0.96)), seg=1, wear=0.35 * ramp(mid, 0.72, 1.0)); x += L
+            bar(p, STEP(0, 0), L - 0.012, TRIM if False else PAVE, 0.028, 0.03, kit.mat4((x + L / 2, y0 + i * d + g.uniform(-0.012, 0.012), z0 + (i + 1) * h + s), (0, g.normal(0, 0.15), 0)), tint(g, 0.10, (1, 1, 1) if mid < 0.5 else (0.94, 0.93, 0.96)), seg=1, skip=(2, 3), caps=False, wear=0.35 * ramp(mid, 0.72, 1.0)); x += L
         if e:                                                                     # returns of the wide bottom steps
             for s, xx in ((-1, a), (1, b)): prism(p, ccw([(xx, y0 + i * d + 0.02), (xx - s * 0.5, y0 + i * d + 0.02), (xx - s * 0.5, y0 + i * d + 1.6), (xx, y0 + i * d + 1.6)]), z0 - 0.2, z0 + (i + 1) * h - 0.004, PAVE, 0.03, 0.03, tint=tint(g), seg=1)
 
@@ -23,7 +23,7 @@ def steps(p, x0, x1, y0, y1, z0, n, rise, flare=0, slab=(1.6, 2.9)):
 def urn(p, at, s=1.0, k=0):
     """Fat stone planter on a foot; the earth sits just under the rim."""
     g = p.r; m = kit.mat4(at, (g.normal(0, 0.8), g.normal(0, 0.8), g.uniform(0, 90)), s)
-    p.lathe([(0.34, 0.0), (0.36, 0.10), (0.22, 0.20), (0.20, 0.28), (0.34, 0.38), (0.52, 0.58), (0.60, 0.82), (0.58, 0.92), (0.66, 0.96), (0.67, 1.06), (0.56, 1.08), (0.52, 0.98)], mat=TRIM, seg=16, bevel=0.03, m=m)
+    p.lathe([(0.34, 0.0), (0.36, 0.10), (0.22, 0.20), (0.20, 0.28), (0.34, 0.38), (0.52, 0.58), (0.60, 0.82), (0.58, 0.92), (0.66, 0.96), (0.67, 1.06), (0.56, 1.08), (0.52, 0.98)], mat=TRIM, seg=14, bevel=0.0, m=m)
     p.lathe([(0.605, 0.72), (0.635, 0.75), (0.635, 0.83), (0.61, 0.86)], mat=GOLD, seg=16, bevel=0.0, m=m); p.lathe([(0.55, 0.985), (0.3, 1.03), (0.0, 1.06)], mat='moss', seg=12, bevel=0, m=m, tint=(0.72, 0.62, 0.55))
     p.socket(f'SKT_plant_{"topiary" if k % 2 == 0 else "flower"}_{int(g.integers(1e5))}', P.pt(m, (0, 0, 1.03)), scale=1.1 * s)
 
@@ -35,7 +35,7 @@ def arcade(p, x0, x1, lamps=(), wells=()):
     for i in range(n):
         c = x0 + w * (i + 0.5); m = kit.mat4((c, FACE, 0)); hw = w / 2 - 0.5
         wall(p, surf(-0.52), ccw(rect(c - hw, 0.3, 2 * hw, 5.4)), (), IVORY, 1.3, (g.uniform(0, 4), 0.35), 0.015, lambda u, v, a, b: 0.22, (0.03, 0.07), 0.03, (0.93, 0.91, 0.96), wear=lambda V: np.clip(0.55 - V[:, 2] * 0.22 + 0.5 * kit.noise(V * 0.8, 4), 0, 0.8))
-        P.reveal(p, A, -0.02, 0.54, m, IVORY); C = P.arch_curve(w - 1.35, 5.1 - 0.42, 2.1, 7, base=0) + [0, 0.42]; P.moulding(p, C, P.HOOD, TRIM, m, s=1.15); bar(p, STEP(-0.1, 0), w - 1.3, TRIM, 0.03, 0.03, kit.mat4((c, FACE, 0.52)), tint(g), seg=1)
+        P.reveal(p, A, -0.02, 0.54, m, IVORY); C = P.arch_curve(w - 1.35, 5.1 - 0.42, 2.1, 7, base=0) + [0, 0.42]; P.moulding(p, C, P.HOOD, TRIM, m, s=1.15, bevel=0.0); bar(p, STEP(-0.1, 0), w - 1.3, TRIM, 0.03, 0.03, kit.mat4((c, FACE, 0.52)), tint(g), seg=1)
         P.plate(p, P.offset(P.lobes(0.30, 3, 4, z=4.55 - 0.9), 0.0), thick=0.10, y=0.45, mat=TRIM, bevel=0.03, m=m) if i % 2 else P.emblem(p, m @ kit.mat4((0, 0.42, 3.35)), 0.9, TRIM, thick=0.12, sun=False, detail=1)
     for i in range(n + 1):
         c = x0 + w * i; hw = 0.36 if 0 < i < n else 0.30; c += 0.22 if i == 0 else -0.22 if i == n else 0; m = kit.mat4((c, FACE, 0)); y = 0.30; r_ = lambda a, o: [(-a, -o), (a, -o), (a, 0.05), (-a, 0.05)]
@@ -60,7 +60,21 @@ def rail(p, x0, x1, near):
     for i, x in enumerate(X):                                                     # heavy posts, some with a planter
         g = p.r; m = kit.mat4((x + (0.3 if i == 0 else -0.3 if i == n else 0), FACE + 0.02, Z1 - 0.05)); sq = lambda w: [(-w, -w), (w, -w), (w, w), (-w, w)]; prism(p, sq(0.36), 0, 1.16, TRIM, 0.06, 0.03, m=m, tint=tint(g, 0.06), seg=1); prism(p, sq(0.46), 1.12, 1.34, TRIM, 0.06, 0.07, bottom=True, m=m, tint=tint(g, 0.05), seg=1)
         if i % 2 == 0 and near[0] - 12 < x < near[1] + 12: urn(p, P.pt(m, (0, 0, 1.33)), 0.62, i // 2)
-        else: p.lathe([(0.22, 1.32), (0.30, 1.42), (0.34, 1.58), (0.26, 1.74), (0.0, 1.82)], mat=TRIM, seg=10, bevel=0.03, m=m)
+        else: ball(p, m, 0.27, z=1.32)
+
+
+VIEW = (-20.2, -9.2)                                                              # the low place in the balustrade where people sit and look over the courtyard
+
+def seat(p, x0, x1):
+    """A broad, low wall to sit on, worn by centuries of doing just that."""
+    g = p.r; x = x0 + 0.3; y = FACE + 0.02; b = x1 - 0.3
+    while x < b - 0.05:
+        L = g.uniform(1.3, 2.2); L = b - x if b - x - L < 0.8 else L; prism(p, rect(x + 0.006, y - 0.22, L - 0.012, 0.50), Z1 - 0.05, Z1 + 0.28, IVORY, 0.04, 0.03, tint=tint(g), seg=1)
+        bar(p, [(0.38, 0.0), (0.38, 0.12), (0.30, 0.20), (-0.30, 0.20), (-0.38, 0.12), (-0.38, 0.0)], L - 0.014, TRIM, 0.04, 0.05, kit.mat4((x + L / 2, y + 0.03, Z1 + 0.27), (g.normal(0, 0.9), g.normal(0, 0.6), g.normal(0, 0.6))), tint(g, 0.12, (0.94, 0.92, 0.93)), seg=1, wear=lambda V: np.clip(0.42 + 0.7 * kit.noise(V * 0.9, 12), 0, 0.8)); x += L
+    p.collider('COL_Seat', (x1 - x0, 0.7, 0.48), ((x0 + x1) / 2, y, Z1))
+
+
+def ball(p, m, r, mat=TRIM, z=0.0): t = np.linspace(-1.25, math.pi / 2, 7); p.lathe([(r * 0.62, z), (r * 0.62, z + r * 0.12)] + [(max(r * math.cos(a), 0), z + r * 1.05 + r * math.sin(a)) for a in t], mat=mat, seg=14, bevel=0, m=m)
 
 
 def great(p):
@@ -82,12 +96,12 @@ def great(p):
 
 def floor(p):
     g = p.r; ground(p, np.array([(XW + 0.4, FACE + 0.1), (S0 + 0.1, FACE + 0.1), (S0 + 0.1, -STAIR['z1'] + 0.02), (S1 - 0.1, -STAIR['z1'] + 0.02), (S1 - 0.1, FACE + 0.1), (XE - 0.3, FACE + 0.1), (XE, -26.6), (SX + 8, -26.4), (SX + 7, -24.8), (SX - 6, -24.8), (SX - 7, -26.4), (XW, -26.6)]), Z1 - 0.06, step=1.6)
-    turf = POLY.copy(); turf[0] += [0.5, 0.4]; turf[1] += [-0.5, 0.4]; surf = lambda U, V, D: np.c_[U, V, Z1 - 0.075 + D * 6]; wall(p, surf, ccw(turf), (), 'turf', 3.2, wander=0.010)
+    turf = POLY.copy(); turf[0] += [0.5, 0.4]; turf[1] += [-0.5, 0.4]; surf = lambda U, V, D: np.c_[U, V, Z1 - 0.115 + D * 3]; wall(p, surf, ccw(turf), (), 'turf', 3.2, wander=0.010)
     k = -STAIR['z1'] + 0.03; trim = lambda o: o
     for y, w, xa, xb in ((-28.85, 2.05, XW + 0.6, S0 + 0.05), (-28.85, 2.05, S1 - 0.05, XE - 0.6)): path(p, [(xa, y - 0.55), (xb, y - 0.55)], w, across=(0.9, 1.1), course=(1.0, 1.9), ragged=0.0, z=Z1, drop=0)
     path(p, [(XW + 0.8, -27.45), (XE - 0.8, -27.45)], 1.72, across=(0.8, 1.0), course=(0.9, 1.7), ragged=0.14, z=Z1, drop=0.03); path(p, [(S0 + 0.1, -28.62), (S1 - 0.1, -28.62)], 0.70, across=(0.7, 0.8), course=(1.0, 1.8), ragged=0.0, z=Z1, drop=0)
     path(p, [(SX - 6.5, -25.8), (SX + 8, -25.8)], 1.55, across=(0.75, 0.9), course=(0.9, 1.7), ragged=0.10, z=Z1, drop=0.02)
-    V = [(x, y, z) for z in (Z1, Z1 - 1) for x, y in POLY]; n = len(POLY); p.collider_mesh('COL_Terrace', [(x, max(y, -STAIR['z1'] - 0.0) if False else y + (0.0), z) for x, y, z in V], [tuple(range(n))[::-1], tuple(range(n, 2 * n))])
+    N_ = [POLY[0], (SX - SW / 2, EDGE), (SX - SW / 2, -STAIR['z1']), (SX + SW / 2, -STAIR['z1']), (SX + SW / 2, EDGE)] + list(POLY[1:]); n = len(N_); p.collider_mesh('COL_Terrace', [(x, y, z) for z in (Z1, Z1 - 1) for x, y in N_], [tuple(range(n)), tuple(range(n, 2 * n))[::-1]] + [(i + n, (i + 1) % n + n, (i + 1) % n, i) for i in range(n)])
 
 
 def sides(p):
@@ -102,7 +116,7 @@ def sides(p):
 
 def upper(p):
     """Second flight: a solid block of stone with sloping parapets, and the landing before the portal."""
-    g = p.r; x, w = FLIGHT['x'], FLIGHT['width']; y0, y1, z0 = -FLIGHT['z0'], -FLIGHT['z1'], float(FLIGHT['y']); n = int(round(FLIGHT['rise'] / 0.2)); steps(p, x - w / 2, x + w / 2, y0, y1, z0, n, FLIGHT['rise'], flare=2, slab=(1.8, 3.4)); top = z0 + FLIGHT['rise']; yb = -HC['portal']['pos'][2] + 0.2; LW = 7.5; T = 0.75
+    g = p.r; x, w = FLIGHT['x'], FLIGHT['width']; y0, y1, z0 = -FLIGHT['z0'], -FLIGHT['z1'], float(FLIGHT['y']); n = int(round(FLIGHT['rise'] / 0.2)); steps(p, x - w / 2, x + w / 2, y0, y1, z0, n, FLIGHT['rise'], flare=2, slab=(2.6, 4.2)); top = z0 + FLIGHT['rise']; yb = -HC['portal']['pos'][2] + 0.2; LW = 7.5; T = 0.75
     ang = math.degrees(math.atan2(FLIGHT['rise'], y1 - y0)); sl = math.hypot(FLIGHT['rise'], y1 - y0)
     for s in (-1, 1):
         xo, xi = x + s * (w / 2 + T), x + s * w / 2; out = np.array([(y0 - 0.5, z0 - 0.3), (y1, z0 - 0.3), (y1, top + 0.75), (y1 - 0.4, top + 0.75), (y0 - 0.1, z0 + 0.95), (y0 - 0.5, z0 + 0.95)])
@@ -117,10 +131,11 @@ def upper(p):
         P.string_course(p, (a, y1 + 0.02, top - 0.42), (b, y1 + 0.02, top - 0.42), 0.26, 0.42); P.balustrade(p, (a + 0.3, y1 + 0.2, top), (b - 0.2, y1 + 0.2, top), 1.05, 0.34, detail=1); e0, e1 = ((xs - s * 0.2, y1 + 0.2, top), (xs - s * 0.2, yb, top)); P.balustrade(p, e0, e1, 1.05, 0.34, detail=1)
         p.collider(f'COL_Flight{s}', (T, y1 - y0 + 1, 0.1), (x + s * (w / 2 + T / 2), (y0 + y1) / 2, z0)) if False else None
     m = kit.Part('t', 5); path(p, [(x - LW + 0.1, (y1 + yb) / 2 + 0.05), (x + LW - 0.1, (y1 + yb) / 2 + 0.05)], yb - y1 - 0.12, across=(0.9, 1.2), course=(1.0, 1.7), ragged=0.0, z=top, drop=0); ground(p, rect(x - LW, y1 + 0.05, 2 * LW, yb - y1), top - 0.06, step=2.0)
+    for s_ in (-1, 1): xr = x + s_ * (w / 2 + T / 2); p.collider_mesh('COL_FlightRail', [(a, y, z) for a in (xr - T / 2, xr + T / 2) for y, z in ((y0 - 0.5, z0 + 1.1), (y1, top + 1.1), (y1, z0 - 1), (y0 - 0.5, z0 - 1))], [(0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0), (0, 1, 2, 3), (7, 6, 5, 4)])
     p.collider_mesh('COL_UpperFlight', [(a, y, z) for a in (x - w / 2, x + w / 2) for y, z in ((y0, z0), (y1, top), (y1, z0 - 1), (y0, z0 - 1))], [(0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0), (0, 1, 2, 3), (7, 6, 5, 4)]); p.collider('COL_Landing', (2 * LW, yb - y1, 1), (x, (y1 + yb) / 2, top - 1))
 
 
 kit.reset(); W, E, G, F, S, U_ = (kit.Part('CRT_' + n, 30 + i) for i, n in enumerate(('ArcadeWest', 'ArcadeEast', 'GreatStair', 'TerraceFloor', 'TerraceSides', 'UpperFlight')))
-arcade(W, XW, S0, lamps=(3, 8)); arcade(E, S1, XE, lamps=(1, 6)); rail(W, XW + 0.2, S0 + 0.0, (-32, -4)); rail(E, S1 - 0.0, XE - 0.2, (0, 0)); great(G); floor(F); sides(S); upper(U_)
+arcade(W, XW, S0, lamps=(3, 8)); arcade(E, S1, XE, lamps=(1, 6)); rail(W, XW + 0.2, VIEW[0], (-30, -19)); rail(W, VIEW[1], S0, (-9, -4)); seat(W, *VIEW); rail(E, S1 - 0.0, XE - 0.2, (0, 0)); great(G); floor(F); sides(S); upper(U_)
 for q in (W, E, G, F, S, U_): finish_paint(q, moss_up(0.16, 0.0, 8, (1.1, 0.5))) if q in (W, E, G) else finish_paint(q, moss_up(0.14, 0.0, 9)); print(q.name, q.tris); q.build()
 kit.finish(rays=36, dist=4.0); kit.export('castles/court_terrace.glb')

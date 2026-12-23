@@ -4,7 +4,7 @@ import type { LoadedModel } from '../../core/assets';
 import type { Ctx } from '../../core/types';
 
 /** GLBs authored in place, relative to the hero anchor (0, 300, 0). */
-const MODELS = ['castles/bridge.glb', 'castles/court_ground.glb', 'castles/court_terrace.glb'];
+const MODELS = ['bridge', 'court_ground', 'court_terrace', 'court_life'].map((n) => `castles/${n}.glb`);
 const STONES = 'castles/bridge_stones.glb';
 
 /** One drifting stone: where it rests and how it moves. */

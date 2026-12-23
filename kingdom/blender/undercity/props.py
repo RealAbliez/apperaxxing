@@ -110,11 +110,15 @@ def crate(p, at, size=(0.62, 0.45, 0.30), r=(0, 0, 0), tint=OLD, open_=True, sla
     p.merge(q, mat4(at, r)); return p
 
 def sack(p, at, s=1.0, full=True, tint='#B59A6E', goods=None):
-    c = cloth(tint); prof = [(0.17, 0.0), (0.25, 0.05), (0.27, 0.20), (0.24, 0.36), (0.20, 0.44)] + ([(0.23, 0.49, 1), (0.21, 0.51, 1), (0.17, 0.45)] if goods else [(0.09, 0.50), (0.06, 0.53), (0.12, 0.60, 1), (0.0, 0.58)])
-    q = Part_('s', p); turn(q, prof, 'cloth_patch', 10, tint=c, calm=CALM, cap=False); q.deform(lambda V: V * (1.08, 0.94, 1) + 0.02 * np.stack([noise(V * 5 + 1, 3), noise(V * 5 + 7, 4), 0 * V[:, 0]], 1))
-    if goods: turn(q, [(0.19, 0.43), (0.10, 0.49), (0.0, 0.51)], 'stone_trim', 10, tint=fine(goods), calm=(0.4, 0.2, 0.3, 0.3), cap=False)
-    else: ring(q, (0, 0, 0.525), (0, 0, 1), 0.065, 0.03, 0.02, 'rope', 7)
-    q.W = [w * 0 for w in q.W]; p.merge(q, mat4(at, (p.r.uniform(-4, 4), p.r.uniform(-4, 4), p.r.uniform(0, 360)), s)); return p
+    """Slumped sack: fat foot, creased sides, an open rolled rim or a tied ear."""
+    c = cloth(tint); prof = [(0.19, 0.0), (0.285, 0.035), (0.31, 0.13), (0.285, 0.26), (0.235, 0.36), (0.205, 0.42)] + ([(0.235, 0.455, 1), (0.245, 0.49, 1), (0.215, 0.50, 1), (0.18, 0.45)] if goods else [(0.12, 0.47), (0.05, 0.51), (0.045, 0.54), (0.12, 0.62, 1), (0.10, 0.65), (0.0, 0.58)])
+    q = Part_('s', p); turn(q, prof, 'cloth_patch', 15, tint=c, cap=False); r = p.r; k = r.uniform(0, 6)
+    def slump(V): a = np.arctan2(V[:, 1], V[:, 0]); h = V[:, 2]; f = 1 + 0.055 * np.sin(5 * a + k + h * 4) * np.clip(h * 6, 0, 1) + 0.10 * noise(V * 3.4 + k, 3); return np.stack([V[:, 0] * f * 1.1 + 0.10 * h * h, V[:, 1] * f * 0.92, h * (1 + 0.10 * np.sin(a + k) * np.clip(h * 3, 0, 1))], 1)
+    q.deform(slump)
+    if goods:
+        for i in range(16): a = i * 2.4; R = 0.045 * math.sqrt(i) + 0.01; turn(q, [(0.0, 0.0), (0.045, 0.02), (0.04, 0.05), (0.0, 0.07)], 'stone_trim', 7, at=(R * math.cos(a) + 0.02, R * math.sin(a) * 0.9, 0.44 + 0.05 * (1 - R / 0.2)), tint=shade(fine(goods), r, 0.2), calm=(0.4, 0.2, 0.3, 0.3), cap=False)
+    else: ring(q, (0.025, 0, 0.525), (0, 0, 1), 0.05, 0.03, 0.02, 'rope', 7)
+    q.W = [w * 0 for w in q.W]; p.merge(q, mat4(at, (r.uniform(-4, 4), r.uniform(-4, 4), r.uniform(0, 360)), s)); return p
 
 def bucket(p, at, s=1.0, tint=(0.75, 0.76, 0.8), water=False, r=(0, 0, 0)):
     q = Part_('b', p); turn(q, [(0.11, 0.0), (0.115, 0.012, 1), (0.155, 0.26), (0.165, 0.28, 1), (0.150, 0.28, 1), (0.112, 0.05), (0, 0.05)], 'metal_rust', 11, tint=tint, cap=False); q.tube([(-0.16, 0, 0.25), (-0.13, 0.02, 0.38), (0, 0.03, 0.43), (0.13, 0.02, 0.38), (0.16, 0, 0.25)], 0.010, 'metal_dark', seg=4); p.merge(q, mat4(at, r, s)); return p
@@ -122,17 +126,17 @@ def bucket(p, at, s=1.0, tint=(0.75, 0.76, 0.8), water=False, r=(0, 0, 0)):
 def broom(p, foot, head, tint='#C9B27C'):
     a, b = np.array(foot, float), np.array(head, float); d = unit(b - a); p.tube([a + d * 0.3, b], 0.016, 'wood_plank', seg=5, tint=OLD); M = np.eye(4); M[:3, :3] = kit.look_along(d) @ rot(0, 90, 0); M[:3, 3] = a; turn(p, [(0.13, 0.0), (0.10, 0.18), (0.045, 0.34, 1), (0.03, 0.40)], 'rope', 8, m=M, tint=(1.0, 0.9, 0.7), scale=(1.4, 0.6, 1)); return p
 
-SMOOTH = (0.4, 0.2, 0.3, 0.3)
+SMOOTH = (0.4, 0.2, 0.3, 0.3); PANE = (0.39, 0.31, 0.22, 0.16)
 def veg(p, at, kind, s=1.0):
     r = p.r; x = (r.uniform(-20, 20), r.uniform(-20, 20), r.uniform(0, 360)); q = Part_('v', p)
     if kind == 'squash':
-        turn(q, [(0.0, 0.0), (0.07, 0.01), (0.10, 0.05), (0.085, 0.10), (0.03, 0.115), (0.0, 0.10)], 'stone_trim', 10, tint=fine(('#D08A45', '#C9973F', '#B8683A')[int(r.integers(3))]), calm=SMOOTH, cap=False); V = q.V[-1]; a = np.arctan2(V[:, 1], V[:, 0]); V[:, :2] *= (1 + 0.10 * np.cos(a * 5))[:, None]; q.tube([(0, 0, 0.10), (0.012, 0, 0.15)], 0.012, 'wood_plank', seg=4)
-    elif kind == 'turnip': turn(q, [(0.0, -0.09), (0.012, -0.05), (0.05, 0.0), (0.062, 0.045), (0.03, 0.085), (0.0, 0.09)], 'stone_trim', 8, tint=fine('#A5667A'), calm=SMOOTH, cap=False); sprig(q, (0, 0, 0.08), 4, 0.16, 0.2, int(r.integers(99)), LEAF[1], 0.022)
+        turn(q, [(0.0, 0.0), (0.07, 0.01), (0.10, 0.05), (0.085, 0.10), (0.03, 0.115), (0.0, 0.10)], 'stone_trim', 15, tint=fine(('#D08A45', '#C9973F', '#B8683A')[int(r.integers(3))]), calm=SMOOTH, cap=False); V = q.V[-1]; a = np.arctan2(V[:, 1], V[:, 0]); V[:, :2] *= (1 + 0.10 * np.cos(a * 5))[:, None]; q.tube([(0, 0, 0.10), (0.012, 0, 0.15)], 0.012, 'wood_plank', seg=4)
+    elif kind == 'turnip': turn(q, [(0.0, -0.09), (0.012, -0.05), (0.05, 0.0), (0.062, 0.045), (0.03, 0.085), (0.0, 0.09)], 'stone_trim', 11, tint=fine('#A5667A'), calm=SMOOTH, cap=False); sprig(q, (0, 0, 0.08), 4, 0.16, 0.2, int(r.integers(99)), LEAF[1], 0.022)
     elif kind == 'root': P = [(0, 0, 0), (0.015, 0.005, 0.10), (-0.01, 0.01, 0.20), (0.01, 0, 0.29)]; q.tube(P, [0.030, 0.036, 0.024, 0.006], 'stone_trim', seg=6, tint=fine(('#C98A5A', '#D9C49A', '#8E6A9A')[int(r.integers(3))])); x = (90 + r.uniform(-8, 8), r.uniform(-10, 10), r.uniform(-25, 25))
     elif kind == 'shroom': turn(q, [(0.022, 0.0), (0.018, 0.07), (0.075, 0.062, 1), (0.066, 0.095), (0.03, 0.125), (0, 0.13)], 'stone_trim', 8, tint=fine(('#C9705A', '#7E9C93', '#D9C49A')[int(r.integers(3))]), calm=SMOOTH, cap=False)
     elif kind == 'cabbage':
-        turn(q, [(0.0, 0.0), (0.07, 0.02), (0.095, 0.075), (0.07, 0.14), (0.0, 0.16)], 'moss', 8, tint=(0.9, 1.0, 0.75), cap=False); V = q.V[-1]; V += 0.02 * noise(V * 14, 2)[:, None] * np.sign(V)
-    else: turn(q, [(0.0, 0.0), (0.045, 0.012), (0.056, 0.05), (0.036, 0.095), (0.0, 0.11)], 'stone_trim', 7, tint=fine(('#E8D8B6', '#9FBFB5', '#D9B98C')[int(r.integers(3))]), calm=SMOOTH, cap=False)
+        turn(q, [(0.0, 0.0), (0.07, 0.02), (0.095, 0.075), (0.088, 0.11), (0.06, 0.145), (0.0, 0.16)], 'moss', 12, tint=(0.62, 0.86, 0.60), cap=False); V = q.V[-1]; V *= (1 + 0.16 * noise(V * 16, 2))[:, None]
+    else: turn(q, [(0.0, 0.0), (0.045, 0.012), (0.056, 0.05), (0.036, 0.095), (0.0, 0.11)], 'stone_trim', 10, tint=fine(('#E8D8B6', '#9FBFB5', '#D9B98C')[int(r.integers(3))]), calm=SMOOTH, cap=False)
     p.merge(q, mat4(at, x, s * r.uniform(0.88, 1.15))); return p
 
 def fish(p, at, L=0.42, tint='#8FA5A0', yaw=0.0):
@@ -147,7 +151,7 @@ def scales(p, at, s=1.0):
     p.merge(q, mat4(at, (0, 0, p.r.uniform(-30, 30)), s)); return p
 
 def jar(p, at, h=0.24, R=0.075, col='#7DF0C0', k=0.30):
-    turn(p, [(0.0, 0), (R * 0.95, 0.005), (R, h * 0.5), (R * 0.9, h * 0.82), (R * 0.62, h * 0.9)], 'glow', 8, at=at, tint=K.light(col, k), cap=False); turn(p, [(R * 0.7, h * 0.88), (R * 0.75, h * 0.9, 1), (R * 0.72, h * 1.02, 1), (0, h * 1.04)], 'metal_rust', 8, at=at, tint=(0.6, 0.6, 0.65), cap=False); return p
+    turn(p, [(0.0, 0), (R * 0.95, 0.005), (R, h * 0.5), (R * 0.9, h * 0.82), (R * 0.62, h * 0.9)], 'glass_window', 8, at=at, tint=K.pane(col, 0.55 + k), calm=PANE, cap=False); turn(p, [(R * 0.7, h * 0.88), (R * 0.75, h * 0.9, 1), (R * 0.72, h * 1.02, 1), (0, h * 1.04)], 'metal_rust', 8, at=at, tint=(0.6, 0.6, 0.65), cap=False); return p
 
 def sign(p, at, cell, r=(0, 0, 0), size=0.72, bracket=0.55, tint=(0.95, 0.95, 0.95)):
     """Painted picture sign hanging from an iron arm. at = wall end of the arm; the arm runs along local -y, the board faces +-x."""
@@ -220,4 +224,11 @@ def hang_net(p, a, b, drop=1.4, n=11, m=5):
             P = [q((i + (j if s > 0 else m - j)) / n, j / m) for j in range(m + 1) if 0 <= (i + (j if s > 0 else m - j)) <= n]
             if len(P) > 1: p.tube(P, 0.009, 'rope', seg=3, caps=False, tint=(0.6, 0.66, 0.66))
     for i in range(6): turn(p, [(0, -0.05), (0.05, 0), (0, 0.05)], 'stone_trim', 6, at=tuple(q(i / 5, 0.03)), tint=fine('#C98A5A'), calm=SMOOTH)
+    return p
+
+def board(p, at, cell, size=0.62, tint=(0.8, 0.8, 0.8)):
+    """Picture sign nailed flat to a wall."""
+    x, y, z = at; w = size / 2; u, v = cell[0] * 0.5, cell[1] * 0.5; quad(p, [(x - w, y - 0.05, z), (x + w, y - 0.05, z), (x + w, y - 0.05, z + size), (x - w, y - 0.05, z + size)], [(u + .01, v + .01), (u + .49, v + .01), (u + .49, v + .49), (u + .01, v + .49)], 'sign_atlas', tint=tint)
+    for d in (-0.03, size - 0.03): box(p, (size + 0.12, 0.10, 0.06), (x, y - 0.03, z + d), (0, p.r.uniform(-1.5, 1.5), 0), mat='wood_beam', c=0.01, tint=OLD)
+    for d in (-w - 0.02, w + 0.02): box(p, (0.055, 0.09, size), (x + d, y - 0.03, z), mat='wood_beam', c=0.01, tint=OLD)
     return p

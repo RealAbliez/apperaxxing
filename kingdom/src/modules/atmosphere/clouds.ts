@@ -194,7 +194,7 @@ function dress(field: CloudField, layout: Layout, density: number): Puff[] {
   // free clouds and wisps in the air, drifting at their own speed
   for (let i = 0; i < 26 * density; i++) { const t = rnd() * TAU, r = between(2200, 4600); add(Kind.Free, cx + Math.sin(t) * r, between(360, 1000), cz + Math.cos(t) * r, between(260, 620), 0.92, between(1.2, 2.4)); }
   for (let i = 0; i < 16; i++) { const t = rnd() * TAU, r = between(420, 1200); add(Kind.Wisp, cx + Math.sin(t) * r, between(212, 330), cz + Math.cos(t) * r, between(120, 330), between(0.16, 0.34), between(2.5, 5)); }
-  for (let i = 0; i < 9; i++) { const t = rnd() * TAU, r = field.edge(t) * between(0.72, 1.02); add(Kind.Wisp, cx + Math.sin(t) * r, field.top - between(-8, 30), cz + Math.cos(t) * r, between(50, 110), between(0.14, 0.3), between(0.5, 1.2)); }
+  for (let i = 0; i < 9; i++) { const t = rnd() * TAU, r = field.edge(t) * between(0.72, 1.02); add(Kind.Wisp, cx + Math.sin(t) * r, field.top - between(-8, 30), cz + Math.cos(t) * r, between(50, 110), between(0.14, 0.3), between(0.5, 1.2)); puffs[puffs.length - 1].cell += 4; }
   for (let i = 0; i < 26; i++) { const t = rnd() * TAU, r = field.radius * 0.7 * Math.sqrt(rnd()); add(Kind.Veil, cx + Math.sin(t) * r, field.top - between(-12, 34), cz + Math.cos(t) * r, between(36, 90), between(0.35, 0.7), between(0.3, 0.9)); }
   return puffs;
 }
@@ -336,7 +336,7 @@ void main() {
   vec3 N = normalize(vR * n.x + vU * n.y + vF * nz);
   if (kind > 0.5 && kind < 4.5) N = normalize(N - vec3(0.0, 0.30 * smoothstep(0.3, 0.8, vF.y), 0.0));                 // from above, let one side fall into shade
   float L = kCloudLight(N, t.b * (kind < 0.5 ? 0.72 + 0.28 * smoothstep(0.1, 0.6, vQ.y) : 1.0), vD.z);
-  if (kind > 1.5 && kind < 2.5) L = mix(0.30 + 0.62 * L, 0.20 + 0.36 * L, vFringe);                       // vapour is never dark
+  if (kind > 1.5 && kind < 2.5) L = mix(0.30 + 0.62 * L, 0.15 + 0.13 * L, vFringe);                       // vapour is never dark
   else if (kind > 0.5 && kind < 4.5) {                                     // neighbours share one large light, so they read as one bank, not as a heap of balls
     float open; vec3 S = kSeaForm(vWP.xz * 0.8 + 31.0, open);
     L = mix(L, kCloudLight(normalize(S + vec3(vR.x, 0.0, vR.z) * n.x * 0.5), 0.55 + 0.45 * open, vD.z), 0.42);
@@ -344,5 +344,6 @@ void main() {
   L += kCloudRim(nz, t.a, normalize(vWP - cameraPosition)) * vD.z;
   float thin = (1.0 - smoothstep(0.22, 0.72, nz)) * smoothstep(0.30, 0.75, t.a) + (1.0 - smoothstep(0.35, 0.9, t.a)) * 0.6;
   vec3 c = kCloudHead(L, N, vWP, thin);
+  c = mix(c, kOnScreen(mix(vec3(0.50, 0.50, 0.66), vec3(0.74, 0.64, 0.74), kSat(L * 1.6))), 0.85 * vFringe);   // lilac, so thin vapour over teal never turns khaki
   outColor = vec4(kFog(c, vWP) * a, a);
 }`;

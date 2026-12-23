@@ -45,12 +45,15 @@ class Garden:
     def __init__(self, W, r, green=(1, 1, 1), dist=4.0, moist=0.0): self.W, self.r, self.green, self.dist = W, r, np.asarray(green, float), dist; self.tufts, self.leaves, self.shrubs = Cards(), Cards(), Cards()
     def sky(self, P, N): return .30 + .70 * self.W.sky(P + UP * .12, unit(N + UP), self.dist, 20)
 
+    bright = None
+    def lift(self, P): return 1.0 if self.bright is None else (1 + .32 * self.bright(P))[:, None]
+
     def grass(self, P, N, size, cells, tone=1.0, lean=None, each=1, stiff=.7, wild=.22):
         r = self.r; n = len(P)
         if not n: return
         P, N = np.repeat(P, each, 0), np.repeat(N, each, 0); size = np.repeat(np.broadcast_to(size, n), each) * r.uniform(.74, 1.26, n * each); lean = np.zeros((n, 3)) if lean is None else lean; lean = np.repeat(lean, each, 0); m = len(P); P = P + r.normal(0, .06, (m, 3)) * [1, 0, 1] * (each > 1); a = r.uniform(0, 2 * math.pi, m); f = np.stack([np.cos(a), np.zeros(m), np.sin(a)], 1); g = unit(UP + lean + r.normal(0, wild, (m, 3)) * [1, .2, 1]); f = unit(f - g * (f * g).sum(1)[:, None])
         w = fbm(P, 9, 31); t = np.stack([.88 + .26 * w, .95 + .10 * w, 1.02 - .22 * w], 1) * (np.broadcast_to(tone, m) if np.ndim(tone) == 0 else np.repeat(tone, each))[:, None] * r.uniform(.90, 1.10, m)[:, None] * self.green; c = np.array(cells)[r.integers(0, len(cells), m)]
-        self.tufts.add(P - g * .02 * size[:, None], g, f, size, list(c), unit(N * .8 + UP * .5 + f * .1), r.uniform(.85, 1.15, m), r.uniform(.0, .45, m), 0, self.sky(P, N), 1, 0, stiff, np.clip(t, 0, 2))
+        self.tufts.add(P - g * .02 * size[:, None], g, f, size, list(c), unit(N * .8 + UP * .5 + f * .1), r.uniform(.85, 1.15, m), r.uniform(.0, .45, m), 0, self.sky(P, N), 1, 0, stiff, np.clip(t * self.lift(P), 0, 2))
 
     def fern(self, P, N, size, off=None, tone=1.0, cells=('fern0', 'fern1'), fronds=(6, 10)):
         r = self.r; n = len(P)
@@ -59,13 +62,13 @@ class Garden:
         if off is not None: d = unit(d + unit(off + 1e-6)[i] * .55)                                                        # away from the wall
         rise = r.uniform(.75, 1.5, m); g = unit(d + UP * rise[:, None]); f = unit(np.cross(np.cross(g, UP) + 1e-5, g)); f *= np.sign(f[:, 1:2] + 1e-9); sz = s * r.uniform(.80, 1.15, m); o = self.sky(P, N)[i]
         t = self.green * (r.uniform(.88, 1.12, n)[i] * r.uniform(.93, 1.07, m) * tone)[:, None]
-        self.leaves.add(P[i] + d * .03, g, f, sz, list(np.array(cells)[r.integers(0, len(cells), m)]), unit(UP * 1.0 + d * .55 + f * .25), r.uniform(.92, 1.15, m), -r.uniform(.62, .98, m), .22, o * np.interp(rise, [.75, 1.5], [.82, 1]), 1, 0, .55, np.clip(t, 0, 2))
+        self.leaves.add(P[i] + d * .03, g, f, sz, list(np.array(cells)[r.integers(0, len(cells), m)]), unit(UP * 1.0 + d * .55 + f * .25), r.uniform(.92, 1.15, m), -r.uniform(.62, .98, m), .22, o * np.interp(rise, [.75, 1.5], [.82, 1]), 1, 0, .55, np.clip(t * self.lift(P[i]), 0, 2))
 
     def flower(self, P, N, size, cell, tone=1.0, each=1):
         r = self.r; n = len(P)
         if not n: return
         P, N = np.repeat(P, each, 0), np.repeat(N, each, 0); m = len(P); a = r.uniform(0, 6.28, m); f = np.stack([np.cos(a), np.zeros(m), np.sin(a)], 1); g = unit(UP + r.normal(0, .12, (m, 3))); f = unit(f - g * (f * g).sum(1)[:, None]); sz = np.repeat(np.broadcast_to(size, n), each) * r.uniform(.78, 1.2, m); cell = cell if isinstance(cell, (list, tuple, np.ndarray)) else [cell]
-        self.tufts.add(P, g, f, sz, list(np.array(cell)[r.integers(0, len(cell), m)]), unit(N + UP + f * .2), 1, r.uniform(0, .25, m), 0, np.minimum(self.sky(P, N) * 1.1, 1), 1, 0, .8, tone)
+        self.tufts.add(P, g, f, sz, list(np.array(cell)[r.integers(0, len(cell), m)]), unit(N + UP + f * .2), 1, r.uniform(0, .25, m), 0, np.minimum(self.sky(P, N) * 1.1, 1), 1, 0, .8, np.clip(np.ones((m, 3)) * tone * self.lift(P), 0, 2))
 
     def cushion(self, P, N, size, cells=('moss0', 'moss1'), tone=1.0, sink=.10):
         """Low mounds: two or three crossed cards."""
@@ -83,7 +86,7 @@ class Garden:
     def shrub(self, P, size, tone=1.0, tall=1.0, seed=1):
         """Clipped evergreen: a round or pointed body of small leaves."""
         R = size / 2; M = [Mass(np.asarray(P) + UP * R * tall * .92, (R, R * tall, R), seed, 5, .42)] if tall < 1.3 else [Mass(np.asarray(P) + UP * R * (.7 + 1.05 * k), (R * (1 - .27 * k), R * .85, R * (1 - .27 * k)), seed + k, 4, .4) for k in range(3)]
-        c = crown(M, size * .30, .8, seed, twigs=0, tints=[self.green * tone]); q = c.all(); q['cell'] = np.where(self.r.random(c.n) < .5, INDEX['box0'], INDEX['box1']); q['sway'] = np.full(c.n, .06); c.d = {k: [v] for k, v in q.items()}; self.shrubs.extend(c)
+        c = crown(M, size * .30, 1.0, seed, twigs=0, clip=True, tints=[self.green * tone * (1.35 if self.bright is not None and self.bright(np.asarray(P)[None])[0] else 1.05)]); q = c.all(); q['cell'] = np.where(self.r.random(c.n) < .5, INDEX['box0'], INDEX['box1']); q['sway'] = np.full(c.n, .06); c.d = {k: [v] for k, v in q.items()}; self.shrubs.extend(c)
 
     def trail(self, P, D, length, tone=1.0):
         """Shoots that spill over an edge along D and then hang."""
@@ -97,16 +100,17 @@ def upper():
     t0 = time.time(); r = np.random.default_rng(11); W = World(['castles/*.glb', 'islands/hero*.glb', 'islands/ledge*.glb', 'flora/tree_gate.glb']); A = Garden(W, r); G = Ground(W, (-96, -92, 96, 90), .25, -2.6, 2.2)
     # inside the walls: a triangle fan is not needed, the lawn between the four corner towers is enough
     inside = lambda P: (P[:, 2] < np.interp(P[:, 0], [-60, -36, -28, -6, 47, 62], [8, 57, 62, 65, 56, 0])) & (P[:, 0] > np.interp(P[:, 2], [-60, 8, 57], [-32, -60, -36])) & (P[:, 0] < 60) & (P[:, 2] > -60)
+    A.bright = lambda P: inside(P).astype(float)
     show = lambda P: step(-30, 5, P[:, 2]) * .85 + .15                         # what the sample cameras see gets the detail
     print(f'[scatter] ground {G.g.mean():.0%}, {time.time() - t0:.1f}s'); rim = lambda D: np.minimum(D['rim'], 90)
     foot = lambda D: np.minimum(np.minimum(D['wall'], D['rock'] * 1.1), D['bark'] * 1.3)
     soft = G.soft
 
     # long grass: at wall feet, around rocks and roots, in drifts outside the walls, along the rim
-    P, N, D = G.points(.27, lambda D, P: show(P) * (step(1.0, .25, foot(D) + (fbm(P, 3.1, 3) - .5) * 1.5) + (~inside(P)) * (step(.55, .64, fbm(P, 11, 5)) * .75 + step(2.6, .6, rim(D)) * .75)), r, soft); d = foot(D); big = np.interp(d, [0, .5, 1.6], [.86, .66, .52]) * np.interp(fbm(P, 5, 9), [.25, .75], [.75, 1.25]); out = G.out[D['i'][:, 0], D['i'][:, 1]]; near = step(2.2, .3, rim(D))[:, None]
+    P, N, D = G.points(.27, lambda D, P: show(P) * (step(1.25, .35, foot(D) + (fbm(P, 3.1, 3) - .5) * 1.7) + (~inside(P)) * (step(.55, .64, fbm(P, 11, 5)) * .75 + step(2.6, .6, rim(D)) * .75)), r, soft); d = foot(D); big = np.interp(d, [0, .5, 1.6], [.86, .66, .52]) * np.interp(fbm(P, 5, 9), [.25, .75], [.75, 1.25]); out = G.out[D['i'][:, 0], D['i'][:, 1]]; near = step(2.2, .3, rim(D))[:, None]
     A.grass(P, N, big, ('grass_long0', 'grass_long0', 'grass_long1', 'grass_mid0'), .98, unit(out + 1e-6) * near * .75)
     # middle grass: the hem of the long grass, scattered patches
-    P, N, D = G.points(.21, lambda D, P: show(P) * (step(1.9, .6, foot(D) + (fbm(P, 2.3, 4) - .5) * 2.4) * .85 + (~inside(P)) * step(.50, .60, fbm(P, 9, 5)) * .72 + inside(P) * step(.60, .68, fbm(P, 6, 15)) * .6), r, soft); A.grass(P, N, .38, ('grass_mid0', 'grass_mid1'), 1.04)
+    P, N, D = G.points(.21, lambda D, P: show(P) * (step(1.9, .6, foot(D) + (fbm(P, 2.3, 4) - .5) * 2.4) * .85 + (~inside(P)) * step(.50, .60, fbm(P, 9, 5)) * .72 + inside(P) * step(.56, .64, fbm(P, 6, 15)) * .7), r, soft); A.grass(P, N, .38, ('grass_mid0', 'grass_mid1'), 1.04)
     # short grass: keeps the lawn from being a flat colour, thin in the calm middle
     P, N, D = G.points(.23, lambda D, P: show(P) * ((~inside(P)) * (.02 + .75 * step(.47, .56, fbm(P, 9, 5))) + inside(P) * (.02 + .70 * step(.53, .61, fbm(P, 6, 15)))), r, soft); A.grass(P, N, .21, ('grass_low0', 'grass_low1', 'grass_low1', 'lawn0'), 1.08)
     # ferns: the big one in the corner, smaller ones beside it, always in the shade of a wall or rock
@@ -120,7 +124,7 @@ def upper():
     for i, q in enumerate(P[:60]): A.shrub(q - UP * .15, r.uniform(.9, 2.0), r.uniform(.95, 1.15), .80, seed=i + 60)
     # flowers in small drifts: one colour each, on the sunny side of things
     kinds = [(('flower_coral0', 'flower_coral1'), .46), (('flower_butter0', 'flower_butter1'), .40), (('flower_white0',), .38), (('flower_lilac0',), .78)]; fo = np.array(LAYOUT['heroCastle']['fountain']['pos'], float); seeds = [(fo + [math.cos(a) * 5.4, 0, math.sin(a) * 5.4], k) for a, k in ((.6, 2), (2.0, 1), (3.7, 3), (5.2, 0))]
-    P, N, D = G.points(5.5, lambda D, P: show(P) * (step(3.5, 1.0, foot(D)) * .75 + (~inside(P)) * .16), r, soft); seeds += [(p, int(r.choice(4, p=[.22, .30, .28, .20]))) for p in P]; S = np.array([s for s, _ in seeds]); K = np.array([k for _, k in seeds]); T = cKDTree(S[:, [0, 2]]); rad = r.uniform(.9, 2.0, len(S))
+    P, N, D = G.points(4.4, lambda D, P: show(P) * (step(3.5, 1.0, foot(D)) * .75 + (~inside(P)) * .16), r, soft); seeds += [(p, int(r.choice(4, p=[.22, .30, .28, .20]))) for p in P]; S = np.array([s for s, _ in seeds]); K = np.array([k for _, k in seeds]); T = cKDTree(S[:, [0, 2]]); rad = r.uniform(.9, 2.0, len(S))
     def drift(D, P): d, i = T.query(P[:, [0, 2]]); D['k'] = K[i]; return step(1, .2, d / rad[i] + (fbm(P, 1.2, 51) - .5) * .8) * step(.18, .4, foot(D))
     P, N, D = G.points(.33, drift, r, soft)
     for k, (c, s) in enumerate(kinds): q = D['k'] == k; A.flower(P[q], N[q], s, c)
@@ -139,7 +143,7 @@ def upper():
     P, N, D = B.points(.85, lambda D, P: step(.22, .06, edge(D)) * step(.5, .68, fbm(P, 5, 95)), r, q); A.fern(P, N, r.uniform(.30, .62, len(P)), B.off[D['i'][:, 0], D['i'][:, 1]])
     P, N, D = B.points(.7, lambda D, P: step(.3, .06, edge(D)) * step(.62, .72, fbm(P, 4, 97)), r, q); A.flower(P, N, .30, ('flower_butter1', 'flower_white0'))
     sockets(W, A, r)
-    at = lambda c: Cards().extend(c, move=HERO); print(f'[scatter] {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); small, tall = split(A.tufts, .5); write('flora/ground.bin', [Group('ground', 'quad', at(small), 32), Group('ground', 'card', at(tall), 32), Group('ground', 'long', at(A.leaves), 40), Group('canopy', 'quad', at(A.shrubs), 60)])
+    at = lambda c: Cards().extend(c, move=HERO); print(f'[scatter] {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); small, tall = split(A.tufts, .5); write('flora/ground.bin', [Group('ground', 'quad', at(small), 48), Group('ground', 'card', at(tall), 48), Group('ground', 'long', at(A.leaves), 64), Group('canopy', 'quad', at(A.shrubs), 110)])
 
 def split(c, size):
     """Small plants get two triangles, big ones enough to bend."""
@@ -168,12 +172,12 @@ def spill(W, P, reach=.45, drop=1.0):
 
 def lower():
     """Tallow Row: few, tough plants. Dark teal green, only where water runs or light falls."""
-    t0 = time.time(); r = np.random.default_rng(21); W = World(['undercity/alley*.glb']); A = Garden(W, r, green=(.80, .92, .96), dist=3.0); L = np.array(LAYOUT['undercity']['alley']['points'], float); t = np.linspace(0, len(L) - 1, 200); C = np.stack([np.interp(t, np.arange(len(L)), L[:, k]) for k in (0, 1)], 1); lane = cKDTree(C)
+    t0 = time.time(); r = np.random.default_rng(21); W = World(['undercity/alley*.glb']); A = Garden(W, r, green=(.62, .76, .82), dist=3.0); L = np.array(LAYOUT['undercity']['alley']['points'], float); t = np.linspace(0, len(L) - 1, 200); C = np.stack([np.interp(t, np.arange(len(L)), L[:, k]) for k in (0, 1)], 1); lane = cKDTree(C)
     G = Ground(W, (16, 114, 46, 194), .08, -.8, .45, top=1.7, wall=.25, soft=('cobble_wet', 'mud', 'moss')); on = lambda P: lane.query(P[:, [0, 2]])[0] < 3.6; foot = lambda D: D['wall']; off = lambda D: G.off[D['i'][:, 0], D['i'][:, 1]]
     damp = [np.asarray(m)[:3, 3] for n, m, e in W.sockets if n.startswith('SKT_drip')]; dt = cKDTree(np.array(damp)[:, [0, 2]]) if damp else None; wet = lambda P: step(2.6, .5, dt.query(P[:, [0, 2]])[0]) if dt else np.zeros(len(P))
     P, N, D = G.points(1.1, lambda D, P: on(P) * step(.45, .1, foot(D)) * np.clip(step(.58, .74, fbm(P, 5, 3)) * .8 + wet(P) * .7, 0, 1), r); A.fern(P, N, r.uniform(.32, .75, len(P)), off(D), .95)
     P, N, D = G.points(.24, lambda D, P: on(P) * step(.40, .06, foot(D)) * np.clip(step(.48, .66, fbm(P, 3.5, 5)) * .7 + wet(P) * .4, 0, 1), r); A.grass(P, N, np.interp(foot(D), [0, .4], [.32, .16]), ('grass_mid0', 'grass_mid1', 'grass_low0'), .92)
-    P, N, D = G.points(.22, lambda D, P: on(P) * (step(.35, .06, foot(D)) * step(.38, .6, fbm(P, 3, 7)) * .8 + step(.02, .05, D['deep']) * .03 + wet(P) * .25), r); A.cushion(P, N, r.uniform(.13, .30, len(P)), tone=.86, sink=.2)
+    P, N, D = G.points(.22, lambda D, P: on(P) * (step(.30, .06, foot(D)) * step(.48, .68, fbm(P, 3, 7)) * .5 + wet(P) * .15), r); A.cushion(P, N, r.uniform(.13, .30, len(P)), tone=.86, sink=.2)
     P, N, D = G.points(.8, lambda D, P: on(P) * step(.35, .08, foot(D)) * np.clip(wet(P) * .8 + step(.7, .8, fbm(P, 4, 9)) * .6, 0, 1), r); A.flower(P, N, .28, ('mushroom1', 'mushroom1', 'mushroom0'), (.86, .90, .95))
     # old stone: moss on its ledges, ferns in its joints, shoots that hang into the lane
     stone = np.isin(W.mat, ('stone_ruin', 'bone_plaster', 'stone_trim')) & (W.N[:, 1] > .45); q, n, f = W.samples(near=np.c_[C[:, 0], np.full(len(C), 5.0), C[:, 1]], radius=9.0, gap=.30, seed=4, faces=stone); hi = q[:, 1] > .5; q, n = q[hi], n[hi]; k = r.random(len(q)) < step(.42, .62, fbm(q, 2.2, 13)) * .7; A.cushion(q[k], n[k], r.uniform(.18, .40, k.sum()), tone=.88, sink=.2)
