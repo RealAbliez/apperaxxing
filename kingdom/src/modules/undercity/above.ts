@@ -78,7 +78,7 @@ void main() {
   float sun = hand ? smoothstep(6.0, 14.0, vWP.y) * 0.55 : townSun(vWP + vec3(torn.x, 0.0, torn.y) * 0.5, 0.0);
   float ndl = dot(N, normalize(vec3(-0.08, 1.0, 1.25))) + (brush.r - 0.5) * 0.16;
   sun *= smoothstep(0.04, 0.30, ndl) * 0.62 + smoothstep(0.55, 0.78, ndl) * 0.38;
-  c += (alb * 0.8 + 0.035) * vec3(1.0, 0.72, 0.36) * sun * 2.2;
+  c += (alb * 0.8 + 0.02) * vec3(1.0, 0.62, 0.27) * sun * 1.35;      // warm and quiet: the main street stays the brightest thing in town
 
   if (vLayer == 28) c = mix(c, tint * tint * vec3(1.5, 1.2, 0.9), smoothstep(0.10, 0.45, max(tint.r, max(tint.g, tint.b))));
   outColor = vec4(townAir(clamp(c, 0.0, 24.0), vWP), 1.0);

@@ -671,8 +671,8 @@
   "s_down": {
    "label": "Sample: view down from the bridge gap",
    "pos": [-11.5, 303.7, 98.5],
-   "look": [22, 200, 93],
-   "fov": 60
+   "look": [16.5, 200, 99.5],
+   "fov": 55
   },
   "s_alley": {
    "label": "Sample: undercity alley",
@@ -682,8 +682,8 @@
   },
   "s_up": {
    "label": "Sample: view up from the alley",
-   "pos": [30.6, 1.55, 145.6],
-   "look": [4.9, 44, 98.45],
+   "pos": [31.0, 1.55, 145.1],
+   "look": [6.3, 44, 97.7],
    "fov": 66
   }
  },

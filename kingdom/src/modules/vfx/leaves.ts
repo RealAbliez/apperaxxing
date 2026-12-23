@@ -25,7 +25,7 @@ void main() {
   p.xz += uWind.xy * aTo.w * slide;
   vec3 a = vec3(1.1 * sin(w * 1.25 + 0.6) + sin(w * 0.7), w * 1.1 + s * 20.0, 0.9 * cos(w * 1.7)) * vec3(air, 1.0, air);
   if (rest > 0.0 || air < 1.0) a.y = mix(s * 20.0 + aTo.w * slide * 2.0, a.y, air);
-  mat3 M = turn(a); float size = clamp(aRun.w, 0.0095 * min(distance(p, cameraPosition), 50.0), 0.034 * distance(p, cameraPosition) + 0.10 * (1.0 - air)) * smoothstep(0.0, 0.03, f) * (1.0 - (aRun.y < 0.5 ? smoothstep(0.88, 1.0, f) : smoothstep(aRun.y - 1.2, aRun.y - 0.1, rest)));
+  mat3 M = turn(a); float size = clamp(aRun.w, 0.0095 * min(distance(p, cameraPosition), 50.0), 0.024 * distance(p, cameraPosition) + 0.10 * (1.0 - air)) * smoothstep(0.0, 0.03, f) * (1.0 - (aRun.y < 0.5 ? smoothstep(0.88, 1.0, f) : smoothstep(aRun.y - 1.2, aRun.y - 0.1, rest)));
   vec3 q = position; q.y += (0.16 * position.x * position.x + 0.22 * position.z * position.z) * (1.5 + (0.5 * sin(w * 2.0) - 0.5) * air);
   p += M * q * size; p.y += 0.055 * (1.0 - air);
   vWP = p; vN = M * normalize(vec3(-position.x * 0.5, 1.0, -position.z * 0.7)); vUv2 = position.xz; vHue = vec4(aHue.rgb, s);
@@ -43,7 +43,7 @@ void main() {
     float sun = kKeyShadow(vWP, N, distance(vWP, cameraPosition), 0.06), nl = dot(N, uSunDir);
     l = kAmbient(N, 0.0) * 1.1 + uSunColor * sun * (smoothstep(0.0, 0.5, nl) * 0.9 + smoothstep(0.0, 0.6, -nl) * 0.45 + 0.15);   // light also shines through
   } else l = kAmbient(N, 1.0) + kVolume(vWP, N, dir).rgb + uShaftColor * kShaft(vWP, vec3(-0.35, 0.80, 0.45), 0.0);
-  outColor = vec4(kFog(c * l, vWP), 1.0);
+  outColor = vec4(kFog(c * l * mix(0.86, 0.5, low), vWP), 1.0);
 }`;
 
 function leaf(): BufferGeometry {

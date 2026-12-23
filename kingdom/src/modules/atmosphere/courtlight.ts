@@ -9,7 +9,7 @@ import { hex } from '../../core/uniforms';
 export const COURT_RANGE = 3;
 export interface Lane { middle: number; half: number; east: number; lowest: number }
 /** Across the sun's direction: the fountain lies at 33.1, the roundel before the gate at about 47. */
-export const LANE: Lane = { middle: 39.8, half: 7.3, east: -25, lowest: 299 };
+export const LANE: Lane = { middle: 41.5, half: 8.0, east: -25, lowest: 299 };
 
 const MIN = [-62, 299, 8], SIZE = [114, 21, 68], CELL = 0.6;
 
