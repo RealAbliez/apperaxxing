@@ -65,6 +65,8 @@ function bake() {
   row = 0; ROWS.forEach((n, r) => { let s = 0; for (let j = 0; j < n; j += 7) for (let i = 40; i < 400; i += 13) { const q = ((row + j) * W + i) * 4, c = r === 0 ? [0, yC(i / (W - 1)) * L, a[q + 2]] : [a[q], r === 1 ? 0 : 0.012 * L * (i / (W - 1)) ** 2, a[q + 2]]; s += (a[q] - c[0]) * b[q] + (a[q + 1] - c[1]) * b[q + 1]; } if (s < 0) for (let j = 0; j < n; j++) for (let i = 0; i < W; i++) { const q = ((row + j) * W + i) * 4; b[q] = -b[q]; b[q + 1] = -b[q + 1]; b[q + 2] = -b[q + 2]; } row += n; });
   const T = (d: Float32Array) => { const t = new THREE.DataTexture(d as unknown as BufferSource & Float32Array<ArrayBuffer>, W, H, THREE.RGBAFormat, THREE.FloatType); t.minFilter = t.magFilter = THREE.NearestFilter; t.needsUpdate = true; return t; }; return atlas = { A: T(a), B: T(b) };
 }
+/** roll of the tail blades against the body: near side down, so shot 5 looks onto them */
+const TWIST = '-.46';
 const VERT = /* glsl */`
 in vec4 aP;   /* u0, v, region (0 body, 1 flipper, 2 fluke) + 4*mirror, class (0 skin, 1 halo, 2 shed) */
 in vec4 aR;   /* random: threshold/brightness, size, phase, speed */
@@ -83,11 +85,15 @@ void main(){
   if(cls>1.5){float life=11.;age=fract(t/life+aR.z)*life;t-=age;}
   float sp=rg<.5?.021:rg<1.5?.034:.055,u=fract(aP.x+(cls>1.5?0.:t*sp*(.75+.5*aR.w))),v=aP.y,ends=smoothstep(0.,.02,u)*smoothstep(1.,.96,u);
   v+=(rg<.5?.0035:.006)*sin(u*21.+aR.z*6.28+t*.23)*(.3+aR.w);if(rg<.5)v=fract(v);
-  float r0=rg<.5?0.:rg<1.5?256.:352.,n=rg<.5?256.:96.;vec4 A=bil(uA,u,v,r0,n),B=bil(uB,u,v,r0,n);vec3 p=A.xyz,N=normalize(B.xyz+1e-5);float bri=A.w*ends;
+  float r0=rg<.5?0.:rg<1.5?256.:352.,n=rg<.5?256.:96.;vec4 A=bil(uA,u,v,r0,n),B=bil(uB,u,v,r0,n);vec3 p=A.xyz,N=normalize(B.xyz+1e-5),plate=vec3(0.);float bri=A.w*ends;
   if(cls>.5&&cls<1.5){float h=-log(max(aR.x,.002))*3.2;vec3 d=n3(p*.05+vec3(0,t*.11,aR.z*9.));p+=N*h+d*(1.2+h*.5);bri=.09+.10*A.w;}
   if(rg<.5){bend(p,N,p.z,t);}
   else if(rg<1.5){float w=u*u;p.y+=(mir>0.?uBend.x:uBend.y)*w*${FLIPPER.toFixed(1)};vec4 q=(mir>0.?uFR:uFL)*vec4(p,1.);N=mat3(mir>0.?uFR:uFL)*N;if(mir<0.)N=N;p=q.xyz;}
-  else{p.x*=mir;N.x*=mir;float e=uBend.z,c=cos(e),s=sin(e);p=vec3(p.x,p.y*c-p.z*s,p.z*c+p.y*s);p.z+=${(0.452 * L).toFixed(1)};bend(p,N,${(0.452 * L).toFixed(1)},t);}
+  else{p.x*=mir;N.x*=mir;
+    /* the blades are not a flat plate: tips trail behind the stroke, and the tail stock twists so one blade is always turned to the eye */
+    float uu=u*u;p.y+=(uBend.w+.10*mir*sin(uBend.z*3.+.8))*uu*${FLUKE.toFixed(1)};p.z+=.10*uu*uBend.w*${FLUKE.toFixed(1)};N=normalize(vec3(N.x-2.*uBend.w*u*mir*N.y,N.y,N.z));
+    float tw=${TWIST},ct=cos(tw),st=sin(tw);p.xy=vec2(p.x*ct-p.y*st,p.x*st+p.y*ct);N.xy=vec2(N.x*ct-N.y*st,N.x*st+N.y*ct);vec2 pl=normalize(vec2(-2.*uBend.w*u*mir,1.));plate=vec3(pl.x*ct-pl.y*st,pl.x*st+pl.y*ct,0.);
+    float e=uBend.z,c=cos(e),s=sin(e);plate=vec3(plate.x,plate.y*c,plate.y*s);p=vec3(p.x,p.y*c-p.z*s,p.z*c+p.y*s);p.z+=${(0.452 * L).toFixed(1)};bend(p,N,${(0.452 * L).toFixed(1)},t);}
   float jit=(cls<.5?(rg<.5?.5:.9):1.4);p+=(vec3(h1(aR.z*917.),h1(aR.w*533.),h1(aR.x*771.+aR.z*37.))-.5)*jit;
   float fade=1.;
   if(cls>1.5){p.z+=uSpeed.z*age;vec3 d=n3(p*.028+vec3(aR.z*20.,uT*.05,aR.w*13.));p+=d*(.6+2.6*age)+vec3((aR.w-.5)*age*5.,-.5*age+(aR.x-.5)*age*5.5,(h1(aR.y*331.)-.5)*age*9.);fade=exp(-age*.42)*smoothstep(0.,.6,age);bri=(.25+.7*A.w)*(.5+aR.y);}
@@ -99,7 +105,8 @@ void main(){
   float nv=dot(Nw,V),face=mix(.10,1.,smoothstep(-.2,.4,nv)),rim=1.+.7*pow(1.-abs(nv),3.);if(cls>.5)face=.75,rim=1.;
   if(rg>.5&&cls<.5)face=mix(.5,1.,smoothstep(-.3,.3,nv));
   float spark=step(.985,aR.y)*3.2*(.55+.45*sin(uT*(1.2+aR.w*2.)+aR.z*40.)),tw=.8+.2*sin(uT*(.8+2.*aR.w)+aR.z*60.);
-  float I=bri*face*rim*(.35+1.3*aR.x*aR.x+spark)*tw*drop*fade*uGain;
+  float open=1.;if(rg>1.5&&cls<1.5){float fo=abs(dot(normalize(mat3(uM)*plate),V));open=clamp(fo*2.1,.16,1.);} /* a blade seen on edge piles its points up: they share the light of the area they cover */
+  float I=open*bri*face*rim*(.35+1.3*aR.x*aR.x+spark)*tw*drop*fade*uGain;
   float d=uDust*(.7+.7*aR.y),px=d*uPxPerRad/dist,sz=clamp(px,1.,14.);
   vec3 deep=vec3(.13,.52,.47),mid=vec3(${lin(PALETTE.whale).map(x => x.toFixed(3)).join(',')}),hot=vec3(.80,1.,.95);float q=clamp(bri*.85*rim*(.6+.6*aR.x)+spark*.12,0.,1.6);vec3 c=mix(deep,mid,smoothstep(.02,.42,q));c=mix(c,hot,.18+.72*smoothstep(.55,1.3,q));
   vCol=vec4(c*I*min(1.,px*px/(sz*sz)),0.);vW=w.xyz;vPx=sz;gl_PointSize=sz;gl_Position=projectionMatrix*viewMatrix*w;if(I<.004||dist<1.)gl_Position=vec4(2,2,2,1);
@@ -129,7 +136,7 @@ export function makeWhale(o: WhaleOpts = {}) {
     U.uT.value = t; const w = whaleAt(t); if (at) U.uM.value.copy(at); else { e.set(w.pitch, -w.heading, -w.roll, 'YXZ'); U.uM.value.makeRotationFromEuler(e).setPosition(...w.pos); } U.uSpeed.value.z = w.speed;
     const b = TAU * t / WHALE_BEAT; for (const s of [1, -1]) { // flippers: out, down and back, sculling half a beat apart from the tail, never quite together
       const f = b - 1.1 + (s > 0 ? 0 : 0.35), dn = 0.52 + 0.17 * Math.sin(f), sw = 0.60 + 0.10 * Math.sin(f + 1.2), tw = -0.18 + 0.20 * Math.cos(f); const M = new THREE.Matrix4().makeTranslation(root[0] * 0.90 * s, root[1] * 0.96, root[2]).multiply(new THREE.Matrix4().makeScale(s, 1, 1)).multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(0, -sw, -dn, 'YZX'))).multiply(new THREE.Matrix4().makeRotationX(tw)); (s > 0 ? U.uFR : U.uFL).value.copy(M); (s > 0 ? (U.uBend.value.x = 0.10 * Math.sin(f - 1.1)) : (U.uBend.value.y = 0.10 * Math.sin(f - 1.1))); }
-    U.uBend.value.z = -0.34 * Math.cos(b - 1.9 * 1.15 - 0.5);
+    U.uBend.value.z = -0.34 * Math.cos(b - 1.9 * 1.15 - 0.5); U.uBend.value.w = 0.10 - 0.20 * Math.sin(b - 1.9 * 1.15 - 0.5);
   };
   return { points: pts, update, uniforms: U };
 }

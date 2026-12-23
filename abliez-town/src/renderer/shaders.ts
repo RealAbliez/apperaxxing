@@ -185,7 +185,7 @@ void main(){
   #ifdef OBLIQUE
   t0=min(t1,max(0.,(uPlane-uEye.y)/max(rd.y,1e-4)));
   #endif
-  float len=max(t1-t0,1e-3);vec4 b=bn4(ivec2(5,53)),b2=bn4(ivec2(47,19));float j=fract(b.x+uS1.w),T=1.,ph=fogPhase(dot(-uMoonDir,-rd));vec3 S=vec3(0.);tau[0]=0.;float ta=t0;
+  float len=max(t1-t0,1e-3);vec4 b=bn4(ivec2(5,53)),b2=bn4(ivec2(47,19));float j=fract(uS1.w+(b.x-.5)*(uN<12.?1.:1.5/uN)/* the passes do the stratifying; a full-step dither never averages out and left worm-like stipple in lit haze. Few passes (preview) still need it */),T=1.,ph=fogPhase(dot(-uMoonDir,-rd));vec3 S=vec3(0.);tau[0]=0.;float ta=t0;
   for(int i=0;i<STEPS;i++){float x1=float((i+1)*(i+1))/float(STEPS*STEPS)*len+t0,dt=x1-ta,t=ta+dt*fract(j+float(i)*.618034);vec3 p=uEye+rd*t;float sg=fogSigma(p),e=exp(-sg*dt);vec3 in_=fogAmbient(p,rd);if(luma(uMoonE)>0.)in_+=uMoonE*(ph*dirVis1(uMoonMap,uMoonM,uMoonI,p,1.));S+=in_*(T*(1.-e));T*=e;tau[i+1]=tau[i]+sg*dt;ta=x1;}
   /* Glow of every light of this pass. In the angle seen from the light, 1/d^2 cancels and the integrand is smooth: a few points suffice, and shadowed lights show their shafts.
      Every light steps evenly through its integral from visit to visit. Shadowed ones are dithered by one step, and their light sample is spread over its own share of the lamp, so a shaft's edge is soft and not a row of copies. */
