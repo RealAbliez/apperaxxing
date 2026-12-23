@@ -78,14 +78,22 @@ function buttress(b: GeoBuilder, B: Buttress, r: Rng, lights: Lit[]) {
   for (let i = 0; i < n; i++) { const tgt = B.top * ((i + 1) / n + r.range(-0.07, 0.07)), y1 = i === n - 1 ? B.top : rows.filter(q => q > y + 40).reduce((a, q) => Math.abs(q - tgt) < Math.abs(a - tgt) ? q : a, 1e9), d1 = i === n - 1 ? (B.kind === 'major' ? (B.slim ? 14 : 24) : B.kind === 'shaft' ? B.d + 18 : Math.max(16, d * 0.62)) : d * (B.slim ? 0.5 : r.range(0.66, 0.82)); st.push({ y0: y, y1, d0: d, d1, w }); y = y1; d = d1 - r.range(5, 12) * (B.kind === 'major' ? 1 : 0.5); w *= r.range(0.84, 0.94); if (d < 16) d = 16; }
   const s = B.s, Z = (q: typeof st[0], yy: number) => batter(yy) + lerp(q.d0, q.d1, (yy - q.y0) / (q.y1 - q.y0));
   b.set({ mat: MAT.stainedConcrete, ao: 1 });
+  /** what eighty years of leaks do to a rib: long black runs, a stretch or two that never dries, the shadow of the crest on its head, slime on its foot */
+  const mx = (q: number) => Math.max(...PLAN.secAt(q).tone), bal = clamp(((mx(s - 30) + mx(s + 30)) / 2 / mx(s + 700)) ** 1.9, 0.3, 1.1) * (s > 700 ? 0.74 : 0.95); // never paler than the wall it stands on
+  const sd = B.seed % 997, weather = (u: number, y: number) => bal * (1 - 0.72 * smoothstep(0.4, 0.68, noise2(u / 8.5 + sd, y / 210 + sd))) * lerp(0.18, 1.16, smoothstep(0.3, 0.68, noise1(y / 170 + sd * 0.37, sd))) * (1 - 0.6 * smoothstep(820, 985, y)) * (1 - 0.4 * smoothstep(330, 70, y)) * (0.86 + 0.28 * noise2(u / 3, y / 14, sd));
   for (const q of st) {
     const h = q.w / 2, c = q.w * 0.14, rs = rows.filter(v => v > q.y0 + 1 && v < q.y1 - 1); rs.unshift(q.y0); rs.push(q.y1);
+    // corners knocked off in clusters; the notch belongs to a height, so neighbouring lifts agree
+    const chip = (y: number, e: number) => { const u = hash2((y * 3) | 0, (B.seed + e * 71) % 9973); return noise1(y / 95 + e * 9, B.seed % 997) > 0.47 && u > 0.5 ? (u - 0.5) * 2 * Math.min(11, q.w * 0.3) : 0; };
     for (let k = 0; k + 1 < rs.length; k++) {
-      const y0 = rs[k], y1 = rs[k + 1], z0 = Z(q, y0), z1 = Z(q, y1), pour = (hash2(k, B.seed) - 0.5) * 0.18 + 0.06; b.s.grime = 0.12 + 0.3 * hash2(k, B.seed + 1);
-      const col: [number, number, number, number, number][] = [[-h, -22, -h, -c, 0], [-h, -c, -h + c, 0, 1], [-h + c, 0, h - c, 0, 2], [h - c, 0, h, -c, 1], [h, -c, h, -22, 0]]; // x, dz from the front
-      for (const [xa, za, xb, zb, kind] of col) { const back = 8, p0: V3 = [xa, y0, za === -22 ? back : z0 + za], p1: V3 = [xb, y0, zb === -22 ? back : z0 + zb], p2: V3 = [xb, y1, zb === -22 ? back : z1 + zb], p3: V3 = [xa, y1, za === -22 ? back : z1 + za];
-        const m = kind === 2 && q.w > 26 ? 3 : 1; for (let i = 0; i < m; i++) { const f = (A: V3, C: V3, t: number): V3 => [lerp(A[0], C[0], t), lerp(A[1], C[1], t), lerp(A[2], C[2], t)], P = [f(p0, p1, i / m), f(p0, p1, (i + 1) / m), f(p3, p2, (i + 1) / m), f(p3, p2, i / m)] as V3[]; const nn = crossN(P[0], P[1], P[3]); const id = P.map(v => { b.s.tint = mulT(tone(s + v[0] + (kind === 0 ? v[2] * 0.7 * Math.sign(v[0]) : 0) + 700, v[1], pour), (kind === 1 ? 1.15 : 1) * (nn[0] < -0.3 ? 1.4 : nn[0] > 0.3 ? 0.42 : 1.02)); return b.vert(v, nn, v[0] + v[2] * (kind === 0 ? 1 : 0) + s, v[1], kind === 1 ? 0.5 : 0); }); b.tri(id[0], id[1], id[2]); b.tri(id[0], id[2], id[3]); } }
+      const y0 = rs[k], y1 = rs[k + 1], z0 = Z(q, y0), z1 = Z(q, y1), pour = (hash2(k, B.seed) - 0.5) * 0.3; b.s.grime = 0.3 + 0.5 * hash2(k, B.seed + 1);
+      const O = (y: number, z: number): [number, number][] => { const a = chip(y, 0), e = chip(y, 1); return [[-h, 8], [-h, z - c - a], [-h + c * 0.8 + a, z], [h - c * 0.8 - e, z], [h, z - c - e], [h, 8]]; }, A = O(y0, z0), C = O(y1, z1);
+      for (let e = 0; e < 5; e++) { const side = e === 0 || e === 4, deep = Math.abs(A[e][1] - A[e + 1][1]), m = e === 0 ? Math.max(1, Math.round(deep / 15)) : e === 4 ? Math.max(1, Math.round(deep / 40)) : e === 2 && q.w > 20 ? Math.round(q.w / 11) : 1;
+        for (let i = 0; i < m; i++) { const f = (P: [number, number][], y: number, t: number): V3 => [lerp(P[e][0], P[e + 1][0], t), y, lerp(P[e][1], P[e + 1][1], t)], P = [f(A, y0, i / m), f(A, y0, (i + 1) / m), f(C, y1, (i + 1) / m), f(C, y1, i / m)]; const nn = crossN(P[0], P[1], P[3]);
+          const id = P.map(v => { b.s.tint = mulT(tone(s + v[0] + (side ? v[2] * 0.7 * Math.sign(v[0]) : 0) + 700, v[1], pour), weather(v[0] + v[2], v[1]) * (nn[0] < -0.3 ? 1.12 : nn[0] > 0.3 ? 0.4 : 0.84)); return b.vert(v, nn, v[0] + v[2] * (side ? 1 : 0) + s, v[1], e === 1 || e === 3 ? 0.5 : 0); }); b.tri(id[0], id[1], id[2]); b.tri(id[0], id[2], id[3]); } }
     }
+    // patches: squares cut out and filled with whatever concrete there was that year
+    for (let i = 0, m = Math.round((q.y1 - q.y0) / (B.kind === 'major' ? 70 : 130)); i < m; i++) { if (r.chance(0.35)) continue; const y = r.range(q.y0 + 14, q.y1 - 14), z = Z(q, y), hh = r.range(7, 34), k = r.chance(0.55) ? r.range(0.35, 0.6) : r.range(1.05, 1.35); b.s.tint = mulT(tone(s + 700, y, 0), k); if (r.chance(0.7)) { const dd = r.range(8, 26); b.box([-h, y, r.range(dd * 0.5, Math.max(dd * 0.5, z - c - dd * 0.4))], [1.4, hh, dd]); } else b.box([r.range(-h, h) * 0.5, y, z], [Math.min(q.w * 0.5, r.range(5, 16)), hh, 1.2]); }
     const zt = Z(q, q.y1); b.s.tint = mulT(tone(s, q.y1 - 3, 0.1), 1.1); b.quad([-h, q.y1, zt], [h, q.y1, zt], [h, q.y1, 0], [-h, q.y1, 0]); // setback
     if (q !== st[st.length - 1]) { b.s.tint = tone(s, q.y1, 0.12); b.box([0, q.y1 + 0.6, zt + 0.2], [q.w + 2.4, 3.2, 2.2]); if (B.kind === 'major' && r.chance(0.75)) { const n = r.chance(0.25) ? 1 : 0; for (let i = 0; i < n; i++) lamp(b, [r.range(-h, h), q.y1 + 4, zt - 1], 1.1, SODIUM, 16); if (r.chance(0.55)) { b.set({ mat: MAT.concrete }); hutBlock(b, r, 0, q.y1, zt - 7, q.w * 0.5); } } }
     if (B.kind === 'major') { // rebates and a service slit up the front
@@ -93,6 +101,9 @@ function buttress(b: GeoBuilder, B: Buttress, r: Rng, lights: Lit[]) {
     }
   }
   const zTop = Z(st[st.length - 1], B.top);
+  if (B.broken) { // where it snapped: teeth of concrete, bars bent over, a slab that has not fallen yet
+    for (let i = 0; i < 9; i++) { const w = B.w / 6, x = lerp(-0.42, 0.42, i / 8) * B.w; b.set({ mat: MAT.stainedConcrete, tint: mulT(tone(s + x + 700, B.top - 8, 0), r.range(0.3, 0.75)), grime: 0.8 }); b.at([x, B.top - 2, zTop * r.range(0.3, 0.8)], () => b.box([0, 0, 0], [w, r.range(8, 44), zTop * r.range(0.25, 0.6)]), 0, 0, r.range(-0.16, 0.16)); }
+    b.set({ mat: MAT.rustMetal, tint: '#5a4034' }); for (let i = 0; i < 8; i++) { const x = r.range(-0.5, 0.5) * B.w, z = zTop * r.range(0.4, 1); beam(b, [x, B.top, z], [x + r.range(-9, 9), B.top + r.range(12, 34), z + r.range(2, 12)], 0.8); } return; }
   if (B.kind === 'major') head(b, r, s, B.w * 0.9, zTop, lights, B.seed, gateSide(B.s));
   else if (B.top < 900) { b.set({ mat: MAT.concrete, tint: tone(s, B.top - 5, 0.1) }); bx(b, 0, B.top, zTop * 0.55, B.w * 0.8, r.range(8, 16), zTop * 0.6); lamp(b, [0, B.top + 3, zTop], 1.1, SODIUM, 14); }
 }
@@ -148,20 +159,23 @@ function zigzag(b: GeoBuilder, r: Rng, x: number, y0: number, y1: number, zf: (x
 }
 function gateBay(b: GeoBuilder, bay: Bay, sec: Section, r: Rng, lights: Lit[]) {
   const g = GATES[bay.gate!], hw = g.w / 2, y0 = g.sill, y1 = g.sill + g.h, hole: Hole = { x0: -hw, x1: hw, y0, ys: y1, crown: y1 + 0.1, depth: 30 }, f = face(b, bay, sec, [hole]), s = f.s, z = f.zf(y0 + 1), zb = z - 30;
-  const paint = bay.gate === 0 ? '#7a3325' : bay.gate === 1 ? '#2b5650' : '#6a6048';
+  const asleep = bay.gate === 0; // the whale's head passes in front of this one: no lamps, no red, only its shape and its water
+  const paint = asleep ? '#35332f' : bay.gate === 1 ? '#2b5650' : '#6a6048';
   // steel leaf: a shallow barrel of plates, girders and uprights
   const nx = 10, ny = 9, bulge = (v: number) => zb + 4 + 13 * Math.sin(Math.PI * (0.12 + 0.8 * v)); for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const xa = lerp(-hw, hw, i / nx), xb = lerp(-hw, hw, (i + 1) / nx), ya = lerp(y0, y1, j / ny), yb = lerp(y0, y1, (j + 1) / ny), wear = fbm2(i * 0.6 + bay.seed, j * 0.5, 3); b.set({ mat: wear > 0.56 ? MAT.rustMetal : MAT.paintedMetal, tint: mixT(mulT(hexT(paint), 0.8 + 0.5 * r.next()), [0.42, 0.26, 0.17], smoothstep(0.42, 0.7, wear + 0.18 * (1 - j / ny))), grime: 0.8 }); b.quad([xa, ya, bulge(j / ny)], [xb, ya, bulge(j / ny)], [xb, yb, bulge((j + 1) / ny)], [xa, yb, bulge((j + 1) / ny)]); }
   for (let j = 0; j <= ny; j++) { b.set({ mat: MAT.rustMetal, tint: mulT(hexT(paint), 0.75) }); b.box([0, lerp(y0 + 1.5, y1 - 1.5, j / ny), bulge(j / ny) + 1.4], [g.w, 2.6, 3.4]); } for (let i = 0; i <= 5; i++) { const x = lerp(-hw + 2, hw - 2, i / 5); for (let j = 0; j < 3; j++) beam(b, [x, lerp(y0, y1, j / 3), bulge(j / 3) + 1.5], [x, lerp(y0, y1, (j + 1) / 3), bulge((j + 1) / 3) + 1.5], 2.6, 4); }
   // piers and guide slots, lintel, hoist house
   b.set({ mat: MAT.stainedConcrete, grime: 0.5 }); for (const e of [-1, 1]) { b.s.tint = tone(s + e * hw, y1, 0.12); b.box([e * (hw + 5), (y0 + y1) / 2 + 14, z + 3], [13, g.h + 74, 22]); b.s.tint = [0.24, 0.25, 0.25]; b.box([e * (hw - 1.2), (y0 + y1) / 2, z - 6], [3, g.h, 7]); }
   b.s.tint = tone(s, y1 + 12, 0.16); b.box([0, y1 + 10, z + 4], [g.w + 34, 22, 26]); b.box([0, y1 + 23, z + 6], [g.w + 40, 5, 32]); b.s.tint = mulT(tone(s, y1 + 30, 0), 0.86); bx(b, 0, y1 + 25.5, z + 4, g.w * 0.86, 17, 20); for (let i = 0; i < 5; i++) { const x = lerp(-.36, .36, i / 4) * g.w; b.set({ mat: MAT.corrugated, tint: '#59544c' }); b.quad([x - g.w * .085, y1 + 42.5, z + 14], [x + g.w * .085, y1 + 42.5, z + 14], [x + g.w * .085, y1 + 49, z + 4], [x - g.w * .085, y1 + 49, z + 4]); }
-  fquad(b, [-g.w * 0.41, y1 + 29, z + 14.2], [g.w * 0.41, y1 + 29, z + 14.2], [g.w * 0.41, y1 + 40, z + 14.2], [-g.w * 0.41, y1 + 40, z + 14.2], { style: 5, bay: 4, floor: 5.5, lit: 0.72 });
+  fquad(b, [-g.w * 0.41, y1 + 29, z + 14.2], [g.w * 0.41, y1 + 29, z + 14.2], [g.w * 0.41, y1 + 40, z + 14.2], [-g.w * 0.41, y1 + 40, z + 14.2], { style: 5, bay: 4, floor: 5.5, lit: asleep ? 0 : 0.72 });
   for (const e of [-1, 1]) { b.set({ mat: MAT.rustMetal, tint: '#5a4438' }); b.cyl([e * g.w * 0.3, y1 + 52, z + 2], [e * g.w * 0.3, y1 + 52, z + 6], 7, 7, 14); b.set({ mat: MAT.bareSteel, tint: '#333' }); beam(b, [e * g.w * 0.3 + 6, y1 + 50, z + 8], [e * g.w * 0.3 + 6, y1 - 20, z - 8], 0.9); }
   // spill lip: a trough on brackets, undercroft of raking struts
   b.set({ mat: MAT.stainedConcrete }); b.s.tint = tone(s, y0 - 6, 0.05); b.box([0, y0 - 5, z + 12], [g.w + 26, 9, 30]); for (let i = 0; i < 7; i++) { const x = lerp(-hw - 4, hw + 4, i / 6); b.s.tint = tone(s + x, y0 - 40, 0); beam(b, [x, y0 - 8, z + 24], [x, y0 - 62, batter(y0 - 62) + 1], 5, 6); } b.s.tint = [0.2, 0.21, 0.2]; 
+  if (!asleep) {
   for (let i = 0; i < 5; i++) { const x = lerp(-.4, .4, i / 4) * g.w; lamp(b, [x, y1 + 8, z + 18.4], 1.8, SODIUM, 26); lights.push({ x, y: y1 - 8, z: z + 20, p: 1500, r: 4, c: LS.sodium }); }
   for (const e of [-1, 1]) { lamp(b, [e * (hw + 6), y1 + 54, z + 14], 3, CORAL, 24, 0.41); lights.push({ x: e * (hw + 6), y: y1 + 55, z: z + 20, p: 260, r: 3, c: LS.coral }); lights.push({ x: e * g.w * 0.3, y: y1 + 62, z: z + 44, p: 1500, r: 5, c: LS.tungsten }); lamp(b, [e * g.w * 0.3, y1 + 52, z + 20], 1.6, TUNG, 24); } for (const e of [-1, 1]) { flood(b, lights, e * hw * 0.72, y0 + 5, z + 22, 13000, 34, LS.sodium, 0.34); flood(b, lights, e * (hw - 8), y0 - 150, batter(y0 - 150) + 46, 34000, 20, LS.sodium, 0.13); }
-  const L = g.label, lh = L.length > 1 ? 33 : 72, tw = textWidth(L, lh); label(b, L, -tw / 2 + (L.length > 1 ? 9 : 6), y1 + 74, lh, s, f.zf, bay.seed, 0.95);
+  }
+  const L = g.label, lh = L.length > 1 ? 33 : 72, tw = textWidth(L, lh); label(b, L, -tw / 2 + (L.length > 1 ? 9 : 6), y1 + 74, lh, s, f.zf, bay.seed, asleep ? 0.3 : 0.95);
   return f;
 }
 function label(b: GeoBuilder, text: string, x: number, y: number, h: number, s: number, zf: (y: number) => number, seed: number, keep: number) {
@@ -189,7 +203,7 @@ function bayBody(b: GeoBuilder, bay: Bay, r: Rng, lights: Lit[]) {
     if (bay.type === 'flat') { const n = r.int(2, 5); for (let i = 0; i < n; i++) { const w = r.range(8, 30), h = r.range(8, 40), x = r.range(-free + w / 2, free - w / 2), y = r.range(120, 900), z = f.zf(y); b.set({ mat: r.chance(0.6) ? MAT.concrete : MAT.rustMetal, tint: mulT(tone(f.s + x, y, 0), r.range(0.72, 1.35)), grime: 0.5 }); b.box([x, y, z], [w, h, 1.8]); } }
   }
   // villages on the open face, clumped by a slow noise so there are long bare stretches
-  if (bay.type !== 'gate' && bay.type !== 'letters' && bay.type !== 'plug') { const k = noise1(f.s / 420, 31); if (k > 0.58 || Math.abs(bay.s0 / R - GATES[0].a) < 0.06) { const n = r.int(1, 2); for (let i = 0; i < n; i++) { const tr = sec.terraces.filter(t => t.y < 440), hang = tr.length && r.chance(0.6), h = r.range(14, 52), y = hang ? r.pick(tr).y - h - 2 : r.range(60, 330), w = r.range(34, free * 1.8); if (bay.type === 'flat' || bay.type === 'pipes') huts += village(b, r, r.range(-.3, .3) * free, y, w, h, (_, yy) => f.zf(yy) + (bay.type === 'pipes' ? free / 4 : 0), lights); } } }
+  if (bay.type !== 'gate' && bay.type !== 'letters' && bay.type !== 'plug') { const k = noise1(f.s / 420, 31); if (k > 0.58 && Math.abs((bay.s0 + bay.s1) / 2 / R - GATES[0].a) > 0.05) { const n = r.int(1, 2); for (let i = 0; i < n; i++) { const tr = sec.terraces.filter(t => t.y < 440), hang = tr.length && r.chance(0.6), h = r.range(14, 52), y = hang ? r.pick(tr).y - h - 2 : r.range(60, 330), w = r.range(34, free * 1.8); if (bay.type === 'flat' || bay.type === 'pipes') huts += village(b, r, r.range(-.3, .3) * free, y, w, h, (_, yy) => f.zf(yy) + (bay.type === 'pipes' ? free / 4 : 0), lights); } } }
   if (bay.type !== 'gate' && bay.type !== 'plug' && r.chance(0.42)) zigzag(b, r, r.sign() * (free - 8), r.range(20, 200), r.range(380, 900), (_, y) => f.zf(y));
   terraces(b, bay, sec, hw + 0.6, f.s, r, lights); return huts;
 }
@@ -215,7 +229,7 @@ export async function buildWall(ctx: CityContext, range?: [number, number]) {
   for (let i = 0; i < PLAN.bays.length; i++) {
     const bay = PLAN.bays[i], s = (bay.s0 + bay.s1) / 2, a = s / R; if (range && (a < range[0] || a > range[1])) continue; const sh = shotsFor(a); if (!sh.length) { flush(); continue; } if (b && (sh.join() !== tag.join() || b.triangles > 26000)) flush(); tag = sh; b ??= new GeoBuilder('wall' + i); const B = b, r = new Rng(bay.seed), L: Lit[] = [];
     frame(B, s, () => { huts += bayBody(B, bay, r, L); crest(B, bay, r); if (r.chance(0.3) && bay.type !== 'gate') crane(B, r, r.range(-20, 20), -40, r.range(46, 78), r.range(52, 96), r.range(-0.6, 0.6) + (r.chance(0.5) ? Math.PI : 0)); });
-    emit(sh, s, L); const L2: Lit[] = []; frame(B, bay.s0, () => buttress(B, PLAN.butts[i], new Rng(PLAN.butts[i].seed), L2)); emit(sh, bay.s0, L2); await ctx.yield('the Wall');
+    emit(sh, s, L); const L2: Lit[] = []; const rib = PLAN.butts[i]; if (rib.top > 0) { frame(B, rib.s, () => buttress(B, rib, new Rng(rib.seed), L2)); emit(sh, rib.s, L2); } await ctx.yield('the Wall');
   }
   flush(); for (let a = -0.4; a < 0.86; a += 0.1) { const sh = shotsFor(a); if (sh.length && !range) emit(sh, a * R, [{ x: 0, y: 170, z: 560, p: 30000 * (0.6 + 0.8 * noise1(a * 9, 5)), r: 60, c: [1, 0.66, 0.42], fill: true, name: 'wall-bounce' }]); }
   for (const [s0, s1, y0, y1] of [[-760, -440, 40, 400], [1720, 2080, 40, 420]] as const) { const a = (s0 + s1) / 2 / R, sh = shotsFor(a); if (!sh.length || (range && (a < range[0] || a > range[1]))) continue; const c = new GeoBuilder('incline' + s0), L: Lit[] = []; incline(c, new Rng(s1), s0, s1, y0, y1, L); ctx.add(c.build(ctx.materials, 'wall:incline'), { shots: sh }); emit(sh, (s0 + s1) / 2, L); tris += c.triangles; }

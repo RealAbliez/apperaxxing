@@ -1,6 +1,6 @@
 /** The Wall on paper: bays, buttresses, terraces, stains and leaks. Pure and cheap, so other modules can read LEAKS without building geometry. s = arc length in metres from due north, + = east. */
 import { WALL } from '../core/canon';
-import { Rng, clamp, fbm2, lerp, noise1, noise2, smoothstep } from '../core/rng';
+import { Rng, clamp, fbm2, hash2, lerp, noise1, noise2, smoothstep } from '../core/rng';
 import type { V3 } from '../core/types';
 import type { T3 } from './util';
 
@@ -8,7 +8,7 @@ export const R = WALL.radius;
 export type BayType = 'flat' | 'arch' | 'slots' | 'gate' | 'pipes' | 'plug' | 'letters';
 export interface Terrace { y: number; d: number }
 export interface Bay { s0: number; s1: number; type: BayType; sec: number; seed: number; gate?: number }
-export interface Buttress { s: number; w: number; kind: 'major' | 'rib' | 'shaft'; d: number; slim?: boolean; top: number; seed: number; sec: number }
+export interface Buttress { s: number; w: number; kind: 'major' | 'rib' | 'shaft'; d: number; slim?: boolean; /** snapped off at `top` */ broken?: boolean; /** 0 = never built, or gone */ top: number; seed: number; sec: number }
 export interface Section { s0: number; s1: number; terraces: Terrace[]; tone: T3; seed: number; damp: number }
 export interface Gate { a: number; w: number; h: number; sill: number; label: string }
 export interface Leak { /** lip where water leaves the concrete */ pos: V3; /** unit vector away from the Wall */ out: V3; width: number; /** metres it falls before it hits a ledge or the foot */ fall: number; /** 0..1: 1 = a gate that never closed, 0.2 = a weep that wets the wall */ strength: number; a: number; kind: 'gate' | 'plug' | 'sluice' | 'crack' }
@@ -43,6 +43,8 @@ function plan() {
     butts.push({ s: c.s0, w: giant ? r.range(78, 104) : k === 'major' ? r.range(30, 52) : k === 'rib' ? r.range(12, 24) : r.range(20, 28), kind: k, slim: c.type === 'gate' || prev?.type === 'gate', d: giant ? r.range(130, 190) : k === 'major' ? r.range(60, 118) : k === 'rib' ? r.range(22, 52) : r.range(18, 30), top: k === 'major' ? 1000 : r.weighted([[r.range(560, 800), 1.4], [955, 2]]), seed: r.int(1, 1e6), sec: id });
     bays.push({ ...c, sec: id, seed: r.int(1, 1e6) }); sec!.s1 = c.s1;
   });
+  // no two ribs alike: some never built, some snapped off half way, widths from a pilaster to a tower, all a little off their marks. From each rib's own seed, so the leaks stay where they are
+  butts.forEach((B, i) => { const h = (k: number) => hash2(B.seed % 9973, k); if (B.kind === 'major') { if (!B.slim) B.w *= lerp(0.72, 1.55, h(1) ** 1.4); return; } if (bays[i].type === 'letters' || h(2) < 0.24) { B.top = 0; return; } B.s += (h(3) - 0.5) * 38; B.w *= Math.exp(lerp(-0.6, 0.62, h(4))); B.d *= lerp(0.8, 1.7, h(5)); if (h(6) < 0.36) { B.broken = true; B.top = lerp(210, 640, h(7)); } });
   // a gate's section must not have terraces across the leaf
   for (const b of bays) if (b.type === 'gate' || b.type === 'letters' || b.type === 'plug') sections[b.sec].terraces = sections[b.sec].terraces.filter(t => t.y < 330 || t.y > 850);
   const secAt = (q: number) => { for (const x of sections) if (q >= x.s0 && q < x.s1) return x; return sections[q < 0 ? 0 : sections.length - 1]; };
@@ -76,7 +78,7 @@ export function rake(s: number, y: number) { let k = 1; for (const B of PLAN.but
 /** painted tone of the concrete, sRGB tint, at arc length s and height y. `pour` shifts it per lift */
 export function tone(s: number, y: number, pour = 0, open = false): T3 {
   const sec = PLAN.secAt(s), m = fbm2(s / 230, y / 340, 4, 11), m2 = fbm2(s / 34, y / 120, 3, 23), v = noise2(s / 7.5, y / 300, 5), v2 = noise2(s / 19, y / 420, 6);
-  let k = 0.9 + (m - 0.5) * 1.05 + (m2 - 0.5) * 0.42 + pour; k *= campaign(sec, s, y); if (open) k *= 0.42 + 0.58 * rake(s, y); { const q = Math.abs(s - LETTERS.a * R) / (LETTERS.w / 2); if (q < 1.02 && y > 500 && y < 830) k = lerp(k, 0.62 * k * 0.66 / Math.max(...sec.tone), smoothstep(500, 560, y) * smoothstep(830, 790, y)); } const c: T3 = [sec.tone[0] * k, sec.tone[1] * k, sec.tone[2] * k];
+  let k = 0.9 + (m - 0.5) * 1.05 + (m2 - 0.5) * 0.42 + pour; k *= campaign(sec, s, y); if (open) k *= 0.42 + 0.58 * rake(s, y); { const q = Math.abs(s - LETTERS.a * R) / (LETTERS.w / 2); if (q < 1.3 && y > 440 && y < 900) k = lerp(k, 0.5 * k * 0.66 / Math.max(...sec.tone), smoothstep(440, 580, y) * smoothstep(900, 780, y) * smoothstep(1.3, 0.92, q + 0.2 * (noise2(s / 40, y / 60, 9) - 0.5))); } const c: T3 = [sec.tone[0] * k, sec.tone[1] * k, sec.tone[2] * k];
   const mix = (t: T3, w: number) => { w = clamp(w); c[0] += (t[0] - c[0]) * w; c[1] += (t[1] - c[1]) * w; c[2] += (t[2] - c[2]) * w; };
   mix(DAMP, smoothstep(0.56, 0.82, v) * 0.36 * (0.3 + 0.7 * sec.damp)); mix(LIME, smoothstep(0.7, 0.9, v2) * 0.24);
   for (const t of sec.terraces) { const d = t.y - y; if (d > 0 && d < 130) mix(DAMP, smoothstep(130 * (0.25 + 0.75 * noise1(s / 11, t.y | 0)), 0, d) * 0.6); }
