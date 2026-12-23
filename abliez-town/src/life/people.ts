@@ -8,12 +8,24 @@ import { Figure, type FigureSpec } from './figure';
 import { walk, type ArmFK, type GaitOpt, type Pose } from './rig';
 import { aim, umbrella } from './carry';
 import { grip } from './heroFigure';
+import { SHOTS } from '../layout/shots';
 const TAU = Math.PI * 2;
 export const HOLD: ArmFK = { flex: 0.75, abd: 0.30, twist: 0.45, elbow: 1.35 };
 export interface Cast { p: V3; /** radians clockwise from north */ heading: number; shots: ShotId[]; act: (f: Figure, t: number) => Pose; cast?: boolean; with?: (f: Figure) => void }
+/** the lens at sampled times over a shot, and its mirror image below the wet ground, seen from a figure standing at `m` */
+export function lensFrom(shot: ShotId, m: THREE.Matrix4, step = 0.5): { t: number; eyes: V3[] }[] {
+  const S = SHOTS[shot - 1], inv = m.clone().invert(), out: { t: number; eyes: V3[] }[] = []; for (let t = S.start; t <= S.end + 1e-6; t += step) { const e = S.camera(Math.min(t, S.end - 1e-3)).pos, eyes: V3[] = [[...e] as V3]; if (S.reflectY !== null) eyes.push([e[0], 2 * S.reflectY - e[1], e[2]]); out.push({ t, eyes: eyes.map(q => new THREE.Vector3(...q).applyMatrix4(inv).toArray() as V3) }); } return out;
+}
+/** the same for things that never move, built in world space: closed solids lose the sides the lens never sees (leaves and cloth are two-sided and stay whole) */
+export function unseen<T extends THREE.Object3D>(o: T, shot: ShotId): T {
+  const E = lensFrom(shot, new THREE.Matrix4()).flatMap(v => v.eyes); o.traverse(x => { const m = x as THREE.Mesh; if (!m.isMesh || (m as THREE.InstancedMesh).isInstancedMesh || !/:(surface|sign|tube)$/.test(m.name)) return; const g = m.geometry, q = g.attributes.position.array, ix = g.index!.array, id: number[] = [];
+    for (let i = 0; i < ix.length; i += 3) { const a = ix[i] * 3, b = ix[i + 1] * 3, c = ix[i + 2] * 3, ux = q[b] - q[a], uy = q[b + 1] - q[a + 1], uz = q[b + 2] - q[a + 2], vx = q[c] - q[a], vy = q[c + 1] - q[a + 1], vz = q[c + 2] - q[a + 2], nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx; if (E.some(e => nx * (e[0] - q[a]) + ny * (e[1] - q[a + 1]) + nz * (e[2] - q[a + 2]) > 0)) id.push(ix[i], ix[i + 1], ix[i + 2]); }
+    g.setIndex(new THREE.BufferAttribute(new (ix.constructor as new (a: number[]) => Uint32Array)(id), 1)); }); return o;
+}
 export function person(ctx: CityContext, spec: FigureSpec, o: Cast): Figure {
   // the damp gets into everybody's lungs: scarves and masks are worn over the nose. (No face is ever visible in this film.)
-  const f = new Figure({ snood: ['#2a2622', '#3a2a24', '#23303a', '#33352c', '#1f2628'][spec.seed % 5], ...spec }, ctx); f.group.position.set(...o.p); f.group.rotation.y = Math.PI - o.heading; o.with?.(f); ctx.add(f.group, { shots: o.shots, cast: o.cast ?? true }); ctx.onUpdate(t => f.update(o.act(f, t), t), o.shots); return f;
+  const f = new Figure({ snood: ['#2a2622', '#3a2a24', '#23303a', '#33352c', '#1f2628'][spec.seed % 5], ...spec }, ctx); f.group.position.set(...o.p); f.group.rotation.y = Math.PI - o.heading; if (o.shots.length === 1 && o.shots[0] === 2) { f.group.updateMatrix(); f.cull(lensFrom(2, f.group.matrix).map(v => ({ p: o.act(f, v.t), ...v }))); } // the street is the one crowded shot: half of everybody is never seen
+  o.with?.(f); ctx.add(f.group, { shots: o.shots, cast: o.cast ?? true }); ctx.onUpdate(t => f.update(o.act(f, t), t), o.shots); return f;
 }
 /** a plain umbrella over the right (or left) shoulder. lean > 0 tips it forward, which also hides whoever comes toward the lens */
 export function brolly(ctx: CityContext, f: Figure, o: { color?: string; seed?: number; lean?: number; side?: 'L' | 'R'; toward?: number; radius?: number; seg?: [number, number] } = {}) {

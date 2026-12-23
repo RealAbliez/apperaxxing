@@ -22,9 +22,9 @@ const L: ShotLook = {
     // a thin cold edge on her right shoulder, sleeve and umbrella: level, from her right and a little behind, clear of the steam. Its range ends just past her and it stays above the deck. (Never `fill`: fills ignore the cone and it would flood the fish stall)
     { name: 'c-rim', pos: [2.7, 16.5, -26.4], aim: [-1.15, 15.9, -24.6], cone: [5, 10], color: hex('#b9c6d0', 1), power: 250, radius: 0.12, range: 5.6, key: true, fog: 0 },
     { name: 'a-coral', pos: [4.7, 18.2, -40.5], aim: [2.4, 14, -31], color: tone(CORAL, 1), power: 9, radius: 0.9, range: 26, fog: 0.5 },
-    // the cold half of the picture: sea-green and ink-blue air behind the stall, and a cold slot of sky on the left-hand walls. spec: 0 = no highlight: they tint the air and must never be seen mirrored in the wet deck. key = in every pass and without shadow: otherwise the renderer makes them shadowed guests from 16 passes up and their glow in the fog, the cold depth, is lost
-    { name: 'c-mid', pos: [5.5, 19.5, -52], color: hex('#1f5c58', 1), power: 38, radius: 1.2, range: 40, fog: 3, key: true, spec: 0 },
-    { name: 'c-far', pos: [10.5, 21, -80], color: hex('#1c4f5c', 1), power: 150, radius: 2, range: 75, fog: 3, key: true, spec: 0 },
+    // the cold half of the picture: sea-green and ink-blue air behind the stall, and a cold slot of sky on the left-hand walls. spec: 0 = no highlight: they tint the air (slate and sea green, never turquoise: that is the whale's) and must never be seen mirrored in the wet deck. key = in every pass and without shadow: otherwise the renderer makes them shadowed guests from 16 passes up and their glow in the fog, the cold depth, is lost
+    { name: 'c-mid', pos: [5.5, 19.5, -52], color: hex('#2b4a49', 1), power: 33, radius: 1.2, range: 40, fog: 3, key: true, spec: 0 },
+    { name: 'c-far', pos: [10.5, 21, -80], color: hex('#25404c', 1), power: 125, radius: 2, range: 75, fog: 3, key: true, spec: 0 },
     { name: 'c-left', pos: [-6.2, 24, -30], aim: [-7.5, 15, -24], cone: [40, 80], color: hex('#356a94', 1), power: 120, radius: 1.5, range: 30, fog: 1, key: true, spec: 0 },
     { name: 'c-fore', pos: [2.5, 25, -15], aim: [0, 14, -20], cone: [35, 75], color: hex('#33688c', 1), power: 22, radius: 2, range: 30, fog: 0.5, key: true, spec: 0 },
     { name: 'd-far', pos: [8.6, 21, -70], color: tone(SODIUM, 1), power: 40, radius: 0.6, range: 26, fog: 0.8 },

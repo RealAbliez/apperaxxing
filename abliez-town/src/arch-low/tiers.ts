@@ -12,7 +12,9 @@ import * as P from './parts';
 import { K, MAT, PAINTS, PALETTE, PLASTERS, V3, bar, brass, clamp, conc, glow, j, lerp, light, noise2, paint, plaster, rubber, rust, sheet, v3, wood } from './util';
 
 const F = 2133.3, H0 = 15.6; // pixels per unit slope at 1920, height of the lens
-const ROOM = [['#ff9a48', 6], ['#ffae58', 5], ['#ff8636', 3], ['#ffc684', 1.5]] as const;
+/* deep amber: the cold air in front of them adds blue, and anything paler ends up pink */ const ROOM = [['#ff7d20', 6], ['#ff9232', 5], ['#ff6a18', 3], ['#ffb060', 1.5]] as const;
+/** the patch of the 1920 frame behind the HIGH WATER sign: rooms stay dark there so its letters can be read */
+const behindSign = (x: number, y: number, D: number) => { const px = 1270 + (x / D - 0.008) * F, v = (y - EYE[1]) / D; return px > 1168 && px < 1356 && v > 0.112 && v < 0.147; };
 /** radiance of a room: most are dim, a few burn. `up` 0..1 = how high in the frame */
 const room = (r: Rng, up: number, D: number) => (D < 255 ? 2.6 * Math.pow(D / 60, 0.78) : 8 * Math.pow(D / 255, 1.5)) * 2.6 * Math.pow(10, r.range(-0.8, 0.22)) * lerp(1, 0.38, clamp(up));
 
@@ -29,7 +31,7 @@ function lean(k: K, t: Lean) {
       const yf = y + f * t.fh, up = (yf - H0) / (0.176 * t.D), nb = Math.max(1, Math.round((w - 0.2) / 1.05)), bw = (w - 0.2) / nb;
       b.with(conc(0.95, '#4a4a45'), () => b.box([cx, yf + 0.06, zz + 0.09], [w + r.range(0.02, 0.22), 0.13, 0.24], { omit: 'z' }));
       for (let i = 0; i < nb; i++) {
-        const c = X(0.1 + (i + 0.5) * bw), ww = bw * r.range(0.52, 0.76), wh = r.range(0.95, 1.4), wy = yf + 0.8, on = noise2(yf * 0.21 + sd0, i * 0.8 + t.D, 5) > 0.27 && r.chance(lerp(0.88, 0.62, clamp(up))), E = room(r, up, t.D), col = r.weighted(ROOM as never) as string;
+        const c = X(0.1 + (i + 0.5) * bw), ww = bw * r.range(0.52, 0.76), wh = r.range(0.95, 1.4), wy = yf + 0.8, on = noise2(yf * 0.21 + sd0, i * 0.8 + t.D, 5) > 0.27 && r.chance(lerp(0.88, 0.62, clamp(up))) && !behindSign(c, wy + 0.6, t.D), E = room(r, up, t.D), col = r.weighted(ROOM as never) as string;
         const q = (a: number, e: number, y0: number, y1: number, z: number) => b.quad([c + a * ww / 2, y0, zz + z], [c + e * ww / 2, y0, zz + z], [c + e * ww / 2, y1, zz + z], [c + a * ww / 2, y1, zz + z]);
         b.with(paint('#101214', 0.9, { ao: 0.4 }), () => q(-1.18, 1.18, wy - 0.07, wy + wh + 0.07, 0.012));
         if (on) b.with(glow('#ff8a40', E * 0.17), () => { for (const y0 of [yf + 0.02, yf + t.fh - 0.16]) b.quad([c - bw * 0.56, y0, zz + 0.225], [c + bw * 0.56, y0, zz + 0.225], [c + bw * 0.56, y0 + 0.13, zz + 0.225], [c - bw * 0.56, y0 + 0.13, zz + 0.225]); }); // its light on the slabs above and below: the storeys count themselves
@@ -50,7 +52,7 @@ function lean(k: K, t: Lean) {
 function tower(k: K, D: number, xa: number, xb: number, fh: number, dens: number) {
   const { b, r } = k, z = EYE[1] - D, top = H0 + 0.3 * D + 20, w = xb - xa, bay = Math.max(2.1, 5.2 * D / F), nb = Math.max(1, Math.floor(w / bay)), sd = r.int(1, 9999); b.with(conc(0.95, '#34383a'), () => b.box([(xa + xb) / 2, (STREET + top) / 2, z - 8], [w, top - STREET, 16], { omit: 'zyY' }));
   for (let y = STREET + 9, f = 0; y < top - fh; y += fh, f++) { const up = (y - H0) / (0.176 * D); if (f % 7 === 3) { b.with(conc(0.95, '#4a4e50'), () => b.box([(xa + xb) / 2, y, z + 0.3], [w + 0.8, 0.5, 0.8], { omit: 'z' })); }
-    for (let i = 0; i < nb; i++) { const x = xa + (i + 0.5) * w / nb, X0 = x / D * F; if (Math.abs(X0) > 90) continue; if (noise2(f * 0.23 + sd, i * 0.7, 3) < 0.3 || !r.chance(dens * lerp(1, 0.55, clamp(up)))) continue; const ww = Math.max(1.1, 2.2 * D / F), wh = Math.min(fh * 0.55, Math.max(1.2, 2.6 * D / F)); b.with(glow(r.weighted(ROOM as never) as string, room(r, up, D)), () => b.quad([x - ww / 2, y + 0.9, z + 0.05], [x + ww / 2, y + 0.9, z + 0.05], [x + ww / 2, y + 0.9 + wh, z + 0.05], [x - ww / 2, y + 0.9 + wh, z + 0.05])); } }
+    for (let i = 0; i < nb; i++) { const x = xa + (i + 0.5) * w / nb, X0 = x / D * F; if (Math.abs(X0) > 90 || behindSign(x, y + 1.5, D)) continue; if (noise2(f * 0.23 + sd, i * 0.7, 3) < 0.3 || !r.chance(dens * lerp(1, 0.55, clamp(up)))) continue; const ww = Math.max(1.1, 2.2 * D / F), wh = Math.min(fh * 0.55, Math.max(1.2, 2.6 * D / F)); b.with(glow(r.weighted(ROOM as never) as string, room(r, up, D)), () => b.quad([x - ww / 2, y + 0.9, z + 0.05], [x + ww / 2, y + 0.9, z + 0.05], [x + ww / 2, y + 0.9 + wh, z + 0.05], [x - ww / 2, y + 0.9 + wh, z + 0.05])); } }
 }
 /** plan x that lands on a column of the 1920 frame at distance D */
 const col = (px: number, D: number) => 0.008 * D + (px - 1270) / F * D;
