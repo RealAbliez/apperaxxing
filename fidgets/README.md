@@ -2,8 +2,8 @@
 
 Fifty printable fidget toys, each built on a different mechanism, with CAD, an animated 3D model, a short film and print files for every one.
 
-- [See all fifty moving](https://claude.ai/artifact/HZ7s7bLkzGEe4mYcT4skZM) (private page: only you can open it until you share it)
-- [Open the CAD collection](https://claude.ai/artifact/5FmetttPefXXVdN3P6U5U4) (also private)
+- [See all fifty moving](https://fifty-fidget-toys.vercel.app)
+- [Open the CAD collection](https://claude.ai/artifact/5FmetttPefXXVdN3P6U5U4) (private until its owner shares it)
 
 **Nothing here has been printed or tried by people yet.** All 50 toys pass the computer checks below. Those are calculations, so read them as estimates. Have someone qualified check a design before anyone relies on it, above all for a child. Small parts can choke a child under three.
 
