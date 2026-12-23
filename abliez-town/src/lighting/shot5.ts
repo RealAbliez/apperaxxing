@@ -11,13 +11,13 @@ const L: ShotLook = {
   dome: 1,
   sky: { zenith: hex('#0B1622', 0.006), horizon: hex('#22384a', 0.016), halo: 0.10, haloColor: tone([0.60, 0.72, 0.86], 1), cover: 0.55, cloud: hex('#5d7080', 0.016), city: hex('#C8601A', 0.0008), bank: [-104, 14], bankColor: tone([0.58, 0.73, 0.92], 0.30), bankTight: 7 },
   fog: { sigma: 0.0009, fall: 95, ground: 8, layer: 0.0062, top: 88, soft: 42, billow: 170, air: 0.000075, airFall: 1400, tile: [1500, 420], lumpy: 0.8, wind: [4, 0.3, 1.5], steam: 0, steamY: 0, steamFall: 1, puffs: [], g1: 0.78, share: 0.55, g2: -0.12 },
-  haze: { glow: [0.10, 0.094, 0.087], glowFall: 85, base: hex('#27424A', 0.0010), sky: hex('#335a78', 0.012), skyFrom: 25, skyTo: 240, moon: 1.6, far: [0.74, 1.0, 1.06], farDist: 4200 },
+  haze: { glow: [0.13, 0.118, 0.105], glowFall: 85, base: hex('#27424A', 0.0010), sky: hex('#3c5563', 0.0085), skyFrom: 25, skyTo: 240, moon: 1.6, far: [0.74, 1.0, 1.06], farDist: 4200 },
   grade: { contrast: 1.18, white: 11, toe: 1, sat: 1.04, shadowSat: 0.85, shadow: [0.84, 1.0, 1.16], mid: [1.04, 1.0, 0.95], high: [1.0, 0.985, 0.95], bleed: 0.22 },
   map: [-3400, -3050, 4600, 2300], blur: [45, 210], glowGamma: 0.7, 
-  adjust: [{ match: '^wall', gain: 1.6 }, { match: '^crown', gain: 2 }, { match: '^whale', gain: 8, fog: 0.4 }],
+  adjust: [{ match: '^wall', gain: 2.4, fog: 2 }, { match: '^crown', gain: 2 }, { match: '^whale', gain: 8, fog: 0.4 }],
   lights: [
     // a bank of moonlit cloud far in the west, a little our side of the Wall: rakes its ribs and gates, and draws the left edges of Crown, Spindle and Tether
-    { name: 'm-rake', pos: [-7000, 2200, -600], color: tone([0.56, 0.72, 0.95], 1), power: 5e7, radius: 300, range: 4e4, key: true, fog: 0 },
+    { name: 'm-rake', pos: [-7000, 2200, -600], aim: [1330, 600, -2330], cone: [10, 19], color: tone([0.62, 0.73, 0.88], 1), power: 3.6e7, radius: 300, range: 4e4, key: true, fog: 0 },
     // the whale's turquoise on roofs and mist
     ...([['w-pool-a', 260, 0.8], ['w-pool-b', 0, 1], ['w-pool-c', -260, 0.6]] as const).map(([name, along, k]) => ({ name, pos: [0, 0, 0] as V3, at: pool(along), color: tone(WHALE, 1), power: 52000 * k, radius: 90, range: 1000, key: true, fog: 1.4 })),
   ],

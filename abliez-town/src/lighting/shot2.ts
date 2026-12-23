@@ -16,7 +16,8 @@ const L: ShotLook = {
   ],
   lights: [
     { name: 'k-rim', pos: [1.05, 18.0, -31.8], aim: [-1.05, 15.3, -24.6], cone: [16, 34], color: tone(TUNGSTEN, 1), power: 26, radius: 0.22, key: true, shadow: true, fog: 0.6 },
-    { name: 'c-rim', pos: [2.9, 17.2, -29.2], aim: [-1.0, 15.3, -24.8], cone: [9, 17], color: hex('#a4c8de', 1), power: 60, radius: 0.15, key: true, fill: true, fog: 0 }, // cold edge on the figure's right side, under the umbrella; `fill` keeps it out of the steam
+    // a thin cold edge on her right shoulder, sleeve and umbrella. Nearly level, narrow, and its range ends just past her, so it can never reach the deck; `fill` keeps it out of the steam
+    { name: 'c-rim', pos: [2.9, 16.35, -29.2], aim: [-1.15, 15.8, -24.6], cone: [4, 8.5], color: hex('#b9c6d0', 1), power: 160, radius: 0.12, range: 7.7, key: true, fill: true, fog: 0 },
     { name: 'a-coral', pos: [4.7, 18.2, -40.5], aim: [2.4, 14, -31], color: tone(CORAL, 1), power: 9, radius: 0.9, range: 26, fog: 1.2 },
     // the cold half of the picture: sea-green and ink-blue air behind the stall, and a cold slot of sky on the left-hand walls
     { name: 'c-mid', pos: [0.6, 23, -52], color: hex('#2f7480', 1), power: 95, radius: 1.2, range: 40, fog: 3 },
