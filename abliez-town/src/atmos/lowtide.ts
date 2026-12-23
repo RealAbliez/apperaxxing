@@ -4,7 +4,7 @@ import { MOUTH, STILTS } from '../layout/lowtide';
 import { SHOTS } from '../layout/shots';
 import { Rng } from '../core/rng';
 import type { Leak } from '../arch-high/wallplan';
-import { makeFalls } from './falls';
+import { makeOutfalls } from './outfall';
 import { dropUniforms, makeRain } from './rain';
 import { makeSteam, type Plume } from './steam';
 import { late } from './stage';
@@ -23,7 +23,7 @@ export function canalPlumes(): Plume[] {
 }
 export async function buildLowtideAir(ctx: CityContext) {
   const cam = SHOTS[0].camera(3), amb: V3 = [0.009, 0.010, 0.011]; let set: ((t: number) => void) | null = null;
-  ctx.addForward(makeFalls(MOUTH.outfalls.map(([x, y, R]): Leak => ({ pos: [x, y - R * 0.7, MOUTH.z + 1.2], out: [0, 0, 1], width: R * 1.5, fall: y - R * 0.7, strength: 0.9, a: 0, kind: 'gate' })), 0.05, 0.03), { shots: [1] });
+  ctx.addForward(makeOutfalls(MOUTH.outfalls.map(([x, y, R]): Leak => ({ pos: [x, y - R * 0.7, MOUTH.z + 1.2], out: [0, 0, 1], width: R * 1.5, fall: y - R * 0.7, strength: 0.9, a: 0, kind: 'gate' })), 0.05, 0.03), { shots: [1] });
   late(ctx, 1, bank => {
     const D = dropUniforms(ctx, { ambient: amb, haze: 0.006, grid: bank.grid([-30, -1, 290], [30, 17, 404], 3.4) }, bank); set = t => D.set(t, 1);
     const rain = makeRain({ seed: 'rain1', slant: [0.3, 0, 0.6], haze: 0.006, ambient: amb, roof: null, grid: {}, layers: [{ box: [6, 5, 7], n: 6000, from: 1.0, gain: 3.2 }, { box: [18, 11, 22], n: 26000, from: 5, gain: 5 }, { box: [44, 18, 62], n: 24000, from: 22, gain: 22 }] }, D.u);
