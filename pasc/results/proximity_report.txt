@@ -1,0 +1,29 @@
+Network-proximity screen: compounds x mechanism modules
+========================================================================
+Served model: claude-opus-5. Distances/z-scores are [MODEL] output.
+Graph and modules are [MEASURED]/curated; see their own build reports.
+
+compounds: 471  (mean target-set size 3.8)
+modules  : 8  (sizes 53-637)
+
+[full_channel] 17336 nodes, 282733 edges, loaded in 0.5s
+  antiviral_interferon       module_n= 288 bfs=0.05s scored=937
+  autoantibody_igg           module_n=  67 bfs=0.05s scored=937
+  autonomic_cholinergic      module_n= 511 bfs=0.04s scored=849
+  coagulation_fibrinolysis   module_n= 180 bfs=0.04s scored=930
+  complement                 module_n=  53 bfs=0.03s scored=942
+  mitochondrial_nad          module_n=  94 bfs=0.03s scored=937
+  neuroinflammation          module_n= 637 bfs=0.04s scored=906
+  tcell_exhaustion           module_n= 176 bfs=0.03s scored=942
+
+[physical] 13996 nodes, 145498 edges, loaded in 0.3s
+  antiviral_interferon       module_n= 276 bfs=0.02s scored=903
+  autoantibody_igg           module_n=  64 bfs=0.02s scored=903
+  autonomic_cholinergic      module_n= 449 bfs=0.03s scored=814
+  coagulation_fibrinolysis   module_n= 162 bfs=0.03s scored=896
+  complement                 module_n=  52 bfs=0.03s scored=908
+  mitochondrial_nad          module_n=  79 bfs=0.03s scored=904
+  neuroinflammation          module_n= 577 bfs=0.03s scored=872
+  tcell_exhaustion           module_n= 159 bfs=0.02s scored=908
+
+written -> /home/user/apperaxxing/pasc/results/proximity_scores.tsv  (14488 rows)
