@@ -29,6 +29,7 @@ LAYOUT = json.load(open(os.path.join(kit.ROOT, 'src', 'world', 'layout.json')))
 GOLD, TRIM, IVORY, SLATE = 'gold_aged', 'stone_trim', 'stone_ivory', 'slate_teal'
 WARM = (1.0, 0.84, 0.56)       # light behind stained glass in the evening
 LIT = (1.0, 0.70, 0.36)       # lamps already burn behind windows on the shaded side (the packer cuts tints at 1). window() puts a SKT_light_window in front of these
+RELIEF = 0.76                  # factor on all raised stones: calm walls, and the triangles go to the openings
 AOLOW = 0.42                   # beyond the gate occlusion never goes darker than this
 FAR = False                    # skyline.py: bevels with fewer rings, nobody comes closer than 50 m
 DARK = (0.20, 0.17, 0.26)      # tint for deep holes: violet, never black
@@ -173,7 +174,7 @@ def stones(p, surf, u, v, relief, depth=(0.03, 0.09), holes=(), margin=0.04, bev
     for iu in range(math.floor((u0 + uv0[0]) / s) - 1, math.ceil((u1 + uv0[0]) / s) + 1):
         for iv in range(math.floor((v0 + uv0[1]) / s) - 1, math.ceil((v1 + uv0[1]) / s) + 1): A.append(C + [iu * s - uv0[0], iv * s - uv0[1], 0, 0])
     A = np.vstack(A); a, b, w, h = A.T; ok = (b >= v0) & (b + h <= v1 + 1e-6) & ((a >= u0 - 1e-6) & (a < u1 - 1e-6) if closed else (a >= u0) & (a + w <= u1)); A = A[ok]; a, b, w, h = A.T; cu, cv = a + w / 2, b + h / 2
-    ok = r.random(len(A)) < (relief(cu, cv) if callable(relief) else relief)
+    ok = r.random(len(A)) < (relief(cu, cv) if callable(relief) else relief) * (RELIEF if mat == IVORY else 1.0)
     for q in holes:
         q = ccw(q); g = np.stack([np.clip(np.linspace(0, 1, 5)[None, :, None] * w[:, None, None] + a[:, None, None], None, None).repeat(4, 2), (np.linspace(0, 1, 4)[None, None, :] * h[:, None, None] + b[:, None, None]).repeat(5, 1)], -1).reshape(-1, 2)
         near = inside(g, q) | (edge_dist(g, q) < margin); ok &= ~near.reshape(len(A), -1).any(1); ok &= ~((q[:, 0].min() > a) & (q[:, 0].max() < a + w) & (q[:, 1].min() > b) & (q[:, 1].max() < b + h))
@@ -269,6 +270,20 @@ def wash(surf, seed, ledges=(), amount=0.42, tone=(1, 1, 1), inner=None, foot=1.
         else: i = np.zeros((len(u), 1))
         o = t * fo * (1 - np.outer(run, [0.26, 0.24, 0.15]) * min(1, amount * 1.6)) * np.asarray(tone); return np.where(i > .5, o, np.maximum(o, LEAST))
     f.cols = tuple(c for x, l, h, d, k in R for c in (x - d, x, x + d)); return f
+
+SUN = np.array(LAYOUT['sun']['toSun'], float)[[0, 2, 1]] * [1, -1, 1]; SUN /= np.linalg.norm(SUN)
+def sunside(p, shade=(.66, .645, .80), half=(.905, .868, .885), sun=(1.0, .955, .865), court=False):
+    """Large values on all stone of a finished part, by the way each point faces the sun: light, half-tone, shade, so that a tower turns even where the light is flat.
+    court = leave faces that look north alone (they have value zones of their own)."""
+    V = np.vstack(p.V); N = np.zeros_like(V); st = np.zeros(len(V), bool)
+    for f, m in zip(p.F, p.fm):
+        q = V[list(f)]; N[list(f)] += np.cross(q[1] - q[0], q[2] - q[0]) if len(f) == 3 else np.cross(q[2] - q[0], q[3] - q[1])
+        if m.startswith('stone'): st[list(f)] = True
+    N /= np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]; d = N @ SUN; ss = lambda a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((d - a) / (b - a), 0, 1))[:, None]; k0, k1 = ss(-.25, .22), ss(.28, .70); c = np.asarray(shade) * (1 - k0) + np.asarray(half) * k0; c = c * (1 - k1) + np.asarray(sun) * k1
+    if court: w = np.clip(1.2 - 2.4 * N[:, 1:2], 0, 1); c = 1 - w + c * w
+    c = np.where(st[:, None], c, 1.0); n = np.cumsum([len(t) for t in p.T])[:-1]; p.T = [np.asarray(t) * a for t, a in zip(p.T, np.split(c, n))]
+
+NEAR = dict(shade=(.74, .72, .85), half=(.93, .90, .905), sun=(1.0, .975, .92), court=True)      # sunside for the gate corner
 
 def _convex(P): e = np.roll(P, -1, 0) - P; f = np.roll(e, -1, 0); return bool(np.all(e[:, 0] * f[:, 1] - e[:, 1] * f[:, 0] > -1e-9))
 
@@ -483,9 +498,9 @@ def stepped_buttress(p, m, w=1.9, out=2.6, h=11.0, steps=((1.0, .40), (.62, .72)
     """Heavy pier in clear steps: every step carries a thick sloped cap with a lip, lighter than the wall. steps = (depth, top) as parts of out and h. Reads from 200 m."""
     r = p.r; z0 = -foot
     for i, (d, t) in enumerate(steps):
-        o, z1 = d * out, t * h; o1 = steps[i + 1][0] * out if i + 1 < len(steps) else 0.0; wi = w * (1 - wide * i); rise = (o - o1) * 1.35 + .1; zs = z1 - rise; b = .30 - .03 * i; k = 1.05 if i == 0 else 1.0
+        o, z1 = d * out, t * h; o1 = steps[i + 1][0] * out if i + 1 < len(steps) else 0.0; wi = w * (1 - wide * i); rise = (o - o1) * 1.35 + .1; zs = z1 - rise; b = .38 - .07 * i; k = 1.05 if i == 0 else 1.0
         c = [(-wi / 2 * k, -o * k, z0), (wi / 2 * k, -o * k, z0), (wi / 2 * k, b, z0), (-wi / 2 * k, b, z0), (-wi / 2, -o, zs + .05), (wi / 2, -o, zs + .05), (wi / 2, b, zs + .05), (-wi / 2, b, zs + .05)]; p.hexa(np.array(c) + r.uniform(-.02, .02, (8, 3)), IVORY, bevel=.07, m=m, wear=wear if i == 0 else 0, seg=1)
-        e = .15; a = np.array([(-o - e, zs - .06), (-o - e, zs + .30), (-o1 + .02, z1 + .34), (b - .02, z1 + .34), (b - .02, zs - .06)]); x = wi / 2 + e; n = len(a); V = np.vstack([np.c_[np.full(n, -x), a], np.c_[np.full(n, x), a]]) + np.r_[r.uniform(-.015, .015, (n, 3)), r.uniform(-.015, .015, (n, 3))] * [1, 1, 0]
+        e = .15; a = np.array([(-o - e, zs - .06), (-o - e, zs + .30), (-o1 + .02, z1 + .34), (b - .035, z1 + .34), (b - .035, zs - .06)]); x = wi / 2 + e; n = len(a); V = np.vstack([np.c_[np.full(n, -x), a], np.c_[np.full(n, x), a]]) + np.r_[r.uniform(-.015, .015, (n, 3)), r.uniform(-.015, .015, (n, 3))] * [1, 1, 0]
         p.solid(V, [tuple(range(n))[::-1] if area(a) > 0 else tuple(range(n)), tuple(range(n, 2 * n)) if area(a) > 0 else tuple(range(n, 2 * n))[::-1]] + [((j, (j + 1) % n, (j + 1) % n + n, j + n) if area(a) > 0 else (j + n, (j + 1) % n + n, (j + 1) % n, j)) for j in range(n)], TRIM, bevel=.06, seg=1, m=m); z0 = zs - .1
     return p
 
@@ -576,7 +591,7 @@ def rose(p, m, r=1.6, petals=10, detail=2, tint=WARM, frame=0.42, depth=0.5, rim
         elif tint is LIT and FAR: k = ccw(g); p.mesh(np.c_[k[:, 0], np.full(len(k), 0.15 + th * 0.75), k[:, 1]], [tuple(range(len(k)))], 'glow', [(0, 0)] * len(k), tint=TEAL[i % 3], rnd=p.r.random(), m=m)
         else: glass(p, g, 0.15 + th * 0.75, m, tint, box=None)
     if rim:
-        c = circle(r, n)[::-1]; c = np.vstack([c, c[:1]]); s = 0.62 if r < 3 else 1.1; k = int(round(2 * math.pi * r / s)); a = np.linspace(0, 2 * np.pi, k + 1) + 0.1
+        c = circle(r, n)[::-1]; c = np.vstack([c, c[:1]]); s = (0.62 if r < 3 else 1.1) * (1.5 if FAR else 1); k = int(round(2 * math.pi * r / s)); a = np.linspace(0, 2 * np.pi, k + 1) + 0.1
         for i in range(k): t = np.linspace(a[i] + 0.004, a[i + 1] - 0.004, 3); o = p.r.uniform(0, 0.05); plate(p, np.vstack([np.stack([np.cos(t), np.sin(t)], 1) * r, (np.stack([np.cos(t), np.sin(t)], 1) * (r + frame * (1 + o)))[::-1]]), y=-0.08 - o * 0.5, thick=0.42, bevel=0.05, m=m)
         A = np.array([[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1.0]]); R = r + frame; e = 1 + 0.15 * r / 1.6; p.lathe([(R + 0.16 * e, -0.05), (R + 0.17 * e, 0.12), (R + 0.06 * e, 0.24 * e), (R - 0.03, 0.22 * e), (R - 0.06, 0.05)], mat=TRIM, seg=n, bevel=0.03, m=np.asarray(m) @ A)
         p.lathe([(r + 0.015, -0.12), (r - 0.05, 0.0), (r - 0.03, 0.06), (r + 0.03, 0.06)][::-1] if False else [(r + 0.05, 0.02), (r + 0.06, 0.13), (r - 0.0, 0.15), (r - 0.045, 0.07), (r - 0.03, -0.06)], mat=GOLD, seg=n, bevel=0, m=np.asarray(m) @ A)
@@ -660,7 +675,7 @@ def gable_roof(p, m, w, l, h, over=0.35, scale=1.2, detail=2, thick=0.22, ridge=
     x = w / 2 + over; dz = h * over / (w / 2); y0, y1 = -over, l
     for s in (-1, 1): e0, e1 = np.array([s * x, y0, -dz]), np.array([s * x, y1, -dz]); r0, r1 = np.array([0, y0, h]), np.array([0, y1, h]); q = (e0, e1, r1, r0) if s > 0 else (e1, e0, r0, r1); slates_plane(p, *q, scale=scale, m=m, sag=sag, wear=wear, lip=detail > 0)
     if ridge:
-        n = max(2, int(l / 1.2)); P = np.stack([np.zeros(n), np.linspace(y0, y1, n), h - sag * np.sin(np.linspace(0, math.pi, n)) + 0.06], 1); p.sweep([(0.20, -0.16), (0.12, 0.06), (0.0, 0.13), (-0.12, 0.06), (-0.20, -0.16)], P, GOLD, bevel=0.02, m=m)
+        n = max(2, int(l / (3.5 if FAR else 1.2))); P = np.stack([np.zeros(n), np.linspace(y0, y1, n), h - sag * np.sin(np.linspace(0, math.pi, n)) + 0.06], 1); p.sweep([(0.20, -0.16), (0.12, 0.06), (0.0, 0.13), (-0.12, 0.06), (-0.20, -0.16)], P, GOLD, bevel=0.02, m=m)
     return p
 
 def dormer(p, m, w=1.7, h=2.4, back=2.6, detail=2, tint=WARM, roof=None):
@@ -746,7 +761,7 @@ def gable(p, m, w=10.0, h=8.0, thick=0.8, crockets=5, detail=2, hole=None, copin
     if detail > 0:                                                  # a dense surface, so that shade from the coping stays near the coping
         M = np.eye(4) if m is None else np.asarray(m); surf = lambda u, v, d: np.c_[np.asarray(u, float), -np.asarray(d, float), np.asarray(v, float), np.ones(len(np.atleast_1d(u)))] @ M.T[:, :3]; e = w / 2; g = 2.0
         cut = [np.array([(-e, 0), (0, h), (0, h + g), (-e - g, h + g), (-e - g, 0)]), np.array([(e, 0), (e + g, 0), (e + g, h + g), (0, h + g), (0, h)])]; H = [ccw(q) for q in (hole or [])]
-        skin(p, surf, (-e, e), (min(base, 0.0), h - 0.05), H + cut, step=(1.1, 1.1), mat=mat, tint=tint); stones(p, surf, (-e, e), (0, h), 0.12, holes=H + cut, margin=0.3, bevel=0.045, mat=mat, tint=tint)
+        skin(p, surf, (-e, e), (min(base, 0.0), h - 0.05), H + cut, step=(2.2, 2.2) if FAR else (1.1, 1.1), mat=mat, tint=tint); stones(p, surf, (-e, e), (0, h), 0.12, holes=H + cut, margin=0.3, bevel=0.045, mat=mat, tint=tint)
     else: plate(p, P, hole or [], thick=thick, bevel=0.0, m=m, mat=mat)
     L = math.hypot(w / 2, h); n = np.array([h, w / 2]) / L; steps = max(3, int(L / (1.5 if detail > 1 and not FAR else 2.8))); r = p.r; o = coping
     for s in (-1, 1):
@@ -760,10 +775,10 @@ def relief(p, m, w=2.7, h=4.3, s=1.0):
     """Heraldic stone on a wall: a pointed niche with a gold-rimmed shield, crown and sun, held by two curling fronds. Local origin = middle of its foot on the wall surface."""
     m = mul(m, s=s); O = arch(w, h, w * 0.92, 6); C = arch_curve(w, h, w * 0.92, 6); wedges(p, C[1:-1], 0.36, -0.20, 0.55, m, size=0.62, key=1.4, keyout=0.12); sp = h - w * 0.92
     for k in (-1, 1): p.lathe([(0.24, 0), (0.24, 0.22), (0.15, 0.34), (0.14, sp - 0.40), (0.25, sp - 0.10), (0.27, sp + 0.02)], at=(k * (w / 2 + 0.14), -0.14, 0), mat=TRIM, seg=10, bevel=0.02, m=m); p.lathe([(0.17, 0), (0.19, 0.06), (0.17, 0.12)], at=(k * (w / 2 + 0.14), -0.14, sp - 0.52), mat=GOLD, seg=10, bevel=0, m=m)
-    panel(p, offset(O, 0.05), 0.06, m, tint=(0.72, 0.68, 0.80), step=0.7); reveal(p, offset(O, 0.02), -0.12, 0.08, m); moulding(p, _outer(arch_curve(w, h, w * 0.92, 6, jambs=False), 0.40), HOOD, m=m, y=-0.16)
+    panel(p, offset(O, 0.05), 0.06, m, tint=(0.50, 0.46, 0.60), step=0.7); reveal(p, offset(O, 0.02), -0.12, 0.08, m); moulding(p, _outer(arch_curve(w, h, w * 0.92, 6, jambs=False), 0.40), HOOD, m=m, y=-0.16)
     p.block((w + 1.0, 0.72, 0.30), at=(0, 0.02, -0.28), m=m, mat=TRIM, bevel=0.07); p.block((w + 0.5, 0.46, 0.26), at=(0, 0.06, -0.52), m=m, mat=TRIM, bevel=0.07); [corbel(p, mul(m, (k * w * 0.36, 0.1, -0.50)), 0.36, 0.42, 0.7) for k in (-1, 1)]
     a = w * 0.36; t = np.linspace(0, 1, 7); z0, z1 = 0.62, 0.62 + a * 2.35; q = np.stack([a * np.cos(t * math.pi / 2) ** 0.75, z1 - a * 0.75 - (z1 - a * 0.75 - z0) * np.sin(t * math.pi / 2)], 1); S = np.vstack([[(-a, z1), (-a * 0.5, z1 - 0.10), (0, z1 + 0.06), (a * 0.5, z1 - 0.10), (a, z1)], q[:-1], [(0, z0)], (q[:-1] * [-1, 1])[::-1]])
-    plate(p, S, thick=0.30, y=-0.16, bevel=0.05, m=m); plate(p, offset(ccw(S), 0.09), [offset(ccw(S), -0.05)], thick=0.30, y=-0.26, mat=GOLD, bevel=0.035, m=m); emblem(p, mul(m, (0, -0.30, z0 + (z1 - z0) * 0.56)), a * 1.42, thick=0.14)
+    plate(p, S, thick=0.30, y=-0.16, bevel=0.05, m=m, tint=(.20, .42, .47)); plate(p, offset(ccw(S), 0.09), [offset(ccw(S), -0.05)], thick=0.30, y=-0.26, mat=GOLD, bevel=0.035, m=m); emblem(p, mul(m, (0, -0.30, z0 + (z1 - z0) * 0.56)), a * 1.42, thick=0.14)
     for k in (-1, 1):
         x = k * a; P_ = np.array([(k * 0.12, -0.10, z0 - 0.28), (x * 0.8, -0.16, z0 - 0.10), (x * 1.30, -0.18, z0 + 0.42), (x * 1.34, -0.18, z0 + 1.0), (x * 1.16, -0.20, z0 + 1.42), (x * 1.32, -0.22, z0 + 1.66)]); c = kit.smooth_path(P_, 2); p.tube(c, np.interp(np.linspace(0, 1, len(c)), [0, .3, .8, 1], [.07, .13, .10, .14]), TRIM, seg=6, m=m)
         for i, z in enumerate((0.15, 0.62)): crocket(p, (x * (1.12 + 0.18 * i), z0 + z, -0.20), 0.34, m, lean=k * 60)

@@ -102,13 +102,13 @@ def head(p, tris=34000, voxel=0.036):
     p.T[-1] = np.clip(T, 0, 1.6); return p
 
 def worn(p, size, at, r=(0, 0, 0), tint=(0.6, 0.66, 0.72), m=None, dish=0.018, c=0.032):
-    """Thick threshold stone in one calm tone (the paint of the statues, not the blotched ruin blocks): hollow in the middle, soft bevel with painted light, two chipped corners."""
+    """Thick threshold stone in one calm tone, the inside of a single painted stone (stone_ruin: the shader keeps its level faces free of blotches, bone_plaster it does not): hollow in the middle, soft bevel with painted light, two chipped corners."""
     w, d, h = size; jr = p.r; n = 5; X = np.linspace(-w / 2, w / 2, n + 1); Y = np.linspace(-d / 2, d / 2, 4); q = kit.Part('w', int(jr.integers(1e6)))
     ring_ = [(x, Y[0]) for x in X] + [(X[-1], y) for y in Y[1:]] + [(x, Y[-1]) for x in X[-2::-1]] + [(X[0], y) for y in Y[-2:0:-1]]; R = np.array(ring_) + jr.uniform(-0.012, 0.012, (len(ring_), 2)); corner = [0, n]; k = np.zeros(len(R)); k[corner] = 1
     for i in corner: R[i] *= (0.95, 0.92)
     inn = lambda e: R - np.sign(R) * np.minimum(e, np.abs(R)) * np.stack([np.abs(R[:, 0]) > w * 0.46, np.abs(R[:, 1]) > d * 0.40], 1); zt = lambda Q: h - dish * np.clip(1 - (Q[:, 0] / (w * 0.42)) ** 2, 0, 1) - 0.012 * k
     rows = [np.c_[R, np.zeros(len(R))], np.c_[R, zt(R) - c], np.c_[inn(c * 0.35), zt(R) - c * 0.35], np.c_[inn(c), zt(R)]]; V = np.vstack(rows + [[(0, 0, h - dish)]]); m_ = len(R); F = [(a * m_ + i, a * m_ + (i + 1) % m_, (a + 1) * m_ + (i + 1) % m_, (a + 1) * m_ + i) for a in range(3) for i in range(m_)] + [(3 * m_ + i, 3 * m_ + (i + 1) % m_, 4 * m_) for i in range(m_)]
-    E = np.r_[np.zeros(m_), 0.35 * np.ones(m_), np.ones(m_), np.zeros(m_ + 1)]; q.mesh(V, F, 'bone_plaster', [(V[i][0], V[i][1] + V[i][2]) for f in F for i in f], E, tint=tint, wear=np.r_[0.7 * np.ones(m_), np.zeros(3 * m_ + 1)]); M_ = mat4(at, r); p.merge(q, M_ if m is None else np.asarray(m) @ M_, vary=False); return p
+    E = np.r_[np.zeros(m_), 0.35 * np.ones(m_), np.ones(m_), np.zeros(m_ + 1)]; U = kit.cell_rect('stone_ruin', w + 0.1, d + 0.1, jr, single=True); q.mesh(V, F, 'stone_ruin', [(U[0] + U[2] * (0.5 + V[i][0] / (w + 0.12)), U[1] + U[3] * (0.5 + V[i][1] / (d + 0.12))) if f[-1] >= 3 * m_ or V[i][2] > h - 1.2 * c else (U[0] + U[2] * (0.5 + V[i][0] / (w + 0.12)), U[1] + U[3] * (0.5 + V[i][1] / (d + 0.12)) - 0.6 * (h - V[i][2]) * np.sign(V[i][1] + 1e-6) * -1) for f in F for i in f], E, tint=tint, wear=np.r_[0.7 * np.ones(m_), np.zeros(3 * m_ + 1)]); M_ = mat4(at, r); p.merge(q, M_ if m is None else np.asarray(m) @ M_, vary=False); return p
 
 def W1():
     p = kit.Part('UND_Face_W1', 171); r = p.r; head(p)
@@ -116,12 +116,12 @@ def W1():
     M = mat4((0.0, -2.16, 0.20), (-6, 0, 2)); w, hgt = 0.94, 1.60; P = Patch((-1.02, 0.14, -0.30), (1.02, 0.14, -0.30), (1.02, 0.14, 2.35), (-1.02, 0.14, 2.35)); hole = [(1.02 - w / 2 - 0.05, 0.0, 1.02 + w / 2 + 0.05, 0.30 + hgt + 0.04)]
     q = kit.Part('dw', 5); planks(q, P, 'v', width=(0.15, 0.24), holes=hole, tint=(0.50, 0.48, 0.48), ends=0.0, vary=0.16); [on(q, P, (u, 0.2), (u + 0.02, 2.3), 0.07, 0.03, d=0.045, tint=OLD, ends=(0, 0), step=9, c=0.01) for u in (0.36, 1.70)]
     quad(q, [(-w / 2 - 0.02, 0.30, -0.02), (w / 2 + 0.02, 0.30, -0.02), (w / 2 + 0.02, 0.30, hgt + 0.03), (-w / 2 - 0.02, 0.30, hgt + 0.03)], [(0.38, 0.30), (0.62, 0.30), (0.62, 0.46), (0.38, 0.46)], 'glass_window', tint=pane('#FFA646', 0.95))
-    door(q, np.eye(4), w, hgt, tint=tone('#5C8C86', 'plaster_grime'), mat='plaster_grime', frame_tint=(0.92, 0.88, 0.84), frame=0.17, ajar=1.5, hatch=AMBER, step=False, side=-1, dark=False, gap=0.05)
-    turn(q, [(0.0, 0.0), (0.05, 0.0), (0.075, 0.02, 1), (0.055, 0.09), (0.03, 0.13, 1), (0, 0.14)], 'gold_aged', 9, at=(0.74, -0.20, 1.18), tint=(0.8, 0.75, 0.7), cap=False); q.tube([(0.74, 0.12, 1.40), (0.74, -0.20, 1.40), (0.74, -0.20, 1.31)], 0.014, 'metal_dark', seg=4)      # a bell beside the door
+    door(q, np.eye(4), w, hgt, tint=(0.30, 0.60, 0.66), mat='bone_plaster', frame_tint=(0.92, 0.88, 0.84), frame=0.17, ajar=1.5, hatch=AMBER, step=False, side=-1, dark=False, gap=0.05)
+    quad(q, [(w / 2 - 0.016, 0.165, 0.03), (w / 2 - 0.016, 0.070, 0.03), (w / 2 - 0.022, 0.070, hgt - 0.02), (w / 2 - 0.022, 0.165, hgt - 0.02)], [(0.40, 0.31), (0.44, 0.31), (0.44, 0.46), (0.40, 0.46)], 'glass_window', tint=pane('#FFB860', 1.0))      # light of the room on the jamb, seen through the gap at the lock
     p.merge(q, M, vary=False)
     for i in range(6): x = -0.55 + i * 0.22; box(p, (0.20, 0.22, 0.30 + r.uniform(-0.05, 0.05)), T((x, -2.62 + 0.16 * abs(x) ** 2, 1.90 - 0.12 * abs(x))), (-11 + r.uniform(-4, 4), r.uniform(-5, 5), 0), mat='bone_plaster', c=0.035, taper=(1.05, 1.0), tint=(0.9, 0.88, 0.8)) if i != 3 else None
     # worn threshold in the mouth, one step before it, both hollowed by feet
-    for y, top, wd, dp, th in ((-2.66, 0.20, 1.30, 1.10, 0.34), (-3.52, 0.10, 1.62, 0.74, 0.40)): worn(p, (wd, dp, th), (0.03, y, top - th), (0, r.uniform(-0.6, 0.6), r.uniform(-3, 3)), (0.62, 0.68, 0.74))
+    for y, top, wd, dp, th in ((-2.66, 0.20, 1.30, 1.10, 0.34), (-3.52, 0.10, 1.62, 0.74, 0.40)): worn(p, (wd, dp, th), (0.03, y, top - th), (0, r.uniform(-0.6, 0.6), r.uniform(-3, 3)), (1.0, 1.0, 0.98))
     pr.lantern(p, (1.18, -3.28, 2.02), 'amber', 'cage', light=(8.5, 1.5), hang=0.22, s=1.05); p.tube([T((1.16, -2.20, 2.72)), (1.18, -3.32, 2.70)], 0.032, 'metal_dark', seg=6); a_, b_ = np.array(T((1.16, -2.20, 2.72))), np.array((1.18, -3.32, 2.70)); p.tube([T((1.16, -2.25, 2.20)), a_ + (b_ - a_) * 0.72], 0.022, 'metal_dark', seg=6)
     pr.sock(p, 'light_window', (-0.1, -2.5, 1.1), radius=5.5, intensity=1.1)
     pr.tin_plant(p, (-1.04, -3.30, 0.0), 1, 1.0); pr.tin(p, (-1.30, -3.12, 0.0), 0.13, 0.22, tint=(0.6, 0.8, 0.85))      # they stand on the street beside the step

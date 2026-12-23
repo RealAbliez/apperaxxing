@@ -12,6 +12,6 @@ for cam in ('s_hero', 's_bridge', 's_court', 's_down', 's_alley', 's_up'):
     for f, look, tri, n, (X, Y, Z, R) in G:
         d = np.array([X, Y, Z]) - p; D = max(0, np.linalg.norm(d) - R)
         if any(d @ v < -R for v in N) or D > REACH.get(look, [1e9])[0] or (look == 'clump' and D + 2 * R <= SWAP - 8): continue
-        a, b, k = LOD[look]; a, b = a * Q[1], b * Q[1]; s = min(1, max(0, (D - a) / (b - a))); q = Q[0]; dens = 1 if look in ('mass', 'clump', 'far') else min(1, .4 + .6 * q) if look == 'canopy' else q
-        m = re.search(r'LOW: Record.*?\}', src); out[f + '/' + look] = out.get(f + '/' + look, 0) + math.ceil(n * min(1, (1 + (k - 1) * s * s * (3 - 2 * s)) * dens)) * tri; calls += 1
+        a, b, k = LOD[look]; a, b = a * Q[1], b * Q[1]; s = min(1, max(0, (D - a) / (b - a))); q = Q[0]; dens = min(1, .2 + .8 * q) if look in ('mass', 'clump', 'far', 'canopy') else max(.5, q)
+        out[f + '/' + look] = out.get(f + '/' + look, 0) + math.ceil(n * min(1, (1 + (k - 1) * s * s * (3 - 2 * s)) * dens)) * tri; calls += 1
     print(f'{cam:9s} {sum(out.values()) / 1000:6.0f}k  {calls} calls  ' + '  '.join(f'{k} {v / 1000:.0f}' for k, v in sorted(out.items(), key=lambda q: -q[1])))

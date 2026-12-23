@@ -16,8 +16,8 @@ strata.shelf(s, oval((3.4, -73.4), (7.9, 7.4)), 48, -4.4, -10.6, [6, 10, 14], [0
 strata.spire(s, (3.6, -72.4), (6.4, 6.6), -8, (4.8, -67.5), -39, 33, 6, 3, spurs=5, round=0.3)
 
 # ---- buttress: two broken courses and pointed blades hold the foot of the tower
-strata.shelf(s, oval(TOWER, (9.6, 9.6), -182, -22), 27, -2.6, -9.0, [5, 8, 11], [0.35, 0.4, 0.25], 41, t=6, dz=1.8, rim=0.8, foot=1.6, layers=(1, 2), step=0.3, jitter=0.5, gap=0.0)
-strata.shelf(s, oval(TOWER, (8.6, 8.6), -186, -18), 25, -8.4, -17.5, [6, 9, 12], [0.35, 0.4, 0.25], 42, t=6, dz=2.4, rim=1.1, foot=2.6, layers=(1, 3), step=0.35, jitter=0.6, gap=0.0)
+strata.shelf(s, oval(TOWER, (9.6, 9.6), -214, -22), 32, -2.6, -9.0, [5, 8, 11], [0.35, 0.4, 0.25], 41, t=6, dz=1.8, rim=0.8, foot=1.6, layers=(1, 2), step=0.3, jitter=0.5, gap=0.0)
+strata.shelf(s, oval(TOWER, (8.6, 8.6), -216, -18), 30, -8.4, -17.5, [6, 9, 12], [0.35, 0.4, 0.25], 42, t=6, dz=2.4, rim=1.1, foot=2.6, layers=(1, 3), step=0.35, jitter=0.6, gap=0.0)
 for a, w, t, top, dep, r0 in ((-160, 7.5, 6, -13.0, 36, 8.2), (-126, 8.5, 7, -14.5, 49, 7.6), (-94, 10, 8, -12.5, 58, 7.0), (-62, 7, 6, -14.2, 41, 8.0), (-38, 6.5, 6, -12.5, 33, 8.4), (-110, 4, 3.6, -15, 31, 10.2), (-78, 4.4, 3.8, -16, 36, 9.8)):
     O = dirv(a); p0 = TOWER + O * r0; p1 = TOWER + O * r0 * 0.42 + [0, 3]; s.blade(np.r_[p0, top], np.r_[p1, -dep], a + g.uniform(-9, 9), w, t, breaks=0.25, chips=1.2, point=0.10, thin=0.16, step=0.3, cut=[g.choice([-1, 1]) * 48], round=0.25, k=0.25, seed=int(g.integers(1e9)))
 core(s, [(12, (-33, -61), (8.0, 8.0)), (30, (-33, -59), (6, 6)), (50, (-33, -57), (2, 2))])
@@ -34,7 +34,7 @@ V, T, G = mesh.reduce(s, tris, 0.22, long=5.0, islands=True); strata.planes; pri
 # ---- outcrops: two or three tilted slabs that come out of the ground, with crumbs beside them
 kit.reset(); p = kit.Part('ISL_HeroSouth', seed=4); deep = lambda P, N: 1 - np.clip(-P[:, 2:] / 120, 0, 1) * [0.20, 0.22, 0.08]
 def t_south(P, N): a = np.hypot(P[:, 0] + 33, P[:, 1] + 62) < 17; t = deep(P, N); soil = (smooth(-3.0, -1.0, P[:, 2]) * (N[:, 2] < 0.75) * ~a * (np.abs(P[:, 0] - 22) > 5.5))[:, None]; wet = (np.exp(-((P[:, 0] - 22.5) / 4.5) ** 2) * smooth(-40, -3, P[:, 2]) * (P[:, 1] > -76))[:, None]; t = t * (1 - soil) + soil * np.array([0.60, 0.50, 0.42]); return t * (1 - 0.34 * wet * [1.0, 0.75, 0.7])
-mesh.add(p, V, T, 'rock_cliff', G, t_south, look.moss(-26, -4, 0.55), facet=strata.tones(V, T, seed=9, lift=0.10)); p.build()
+mesh.add(p, V, T, 'rock_cliff', G, t_south, look.moss(-26, -4, 0.55), facet=strata.tones(V, T, seed=9, lift=0.05, vary=0.21, contrast=1.5)); p.build()
 q = kit.Part('ISL_HeroOutcrops', seed=5)
 for i, (x, z, k) in enumerate(OUTCROPS):
     o = Rock((-4.5, -4.5, -2.5), (4.5, 4.5, 4.5), 0.11, seed=40 + i, beds=(0.7, 2.2)); a = g.uniform(0, 360); lean = dirv(a) * 1.1; n = 2 + (i % 2) + (k > 1)

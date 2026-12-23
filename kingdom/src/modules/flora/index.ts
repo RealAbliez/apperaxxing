@@ -42,7 +42,7 @@ export class Flora implements KingdomModule {
     for (const [look, o] of Object.entries(LOOKS)) {
       this.lod[look] = { value: new Vector4(...LOD[look], 1) };
       const f = (v: number) => v.toFixed(4);
-      const defines: Record<string, string | number> = { TURN: f(o.turn), FACE: f(o.face), PUFF: f(o.puff), TRANSLUCENCY: f(o.translucency), SWAY: f(o.sway), SWAY_ROOT: look === 'canopy' ? '1.0' : '0.0', FLUTTER: f(o.flutter), LIFT: f(o.lift), LEAFY: f(o.leafy), CALM: look === 'clump' ? '0.8' : look === 'canopy' || look === 'far' || look === 'ivy' ? '0.55' : '0.25' };
+      const defines: Record<string, string | number> = { TURN: f(o.turn), FACE: f(o.face), PUFF: f(o.puff), TRANSLUCENCY: f(o.translucency), SWAY: f(o.sway), SWAY_ROOT: look === 'canopy' ? '1.0' : '0.0', FLUTTER: f(o.flutter), LIFT: f(o.lift), LEAFY: f(o.leafy), CALM: look === 'clump' || look === 'ivy' ? '0.8' : look === 'canopy' || look === 'far' ? '0.55' : '0.25' };
       if (look === 'clump') defines.APPEAR = f(SWAP);
       if (look === 'ivy') defines.VANISH = f(SWAP * 1.2);
       if (look === 'ground' || look === 'drift' || look === 'hang') defines.GROUND = 1;
@@ -63,7 +63,7 @@ export class Flora implements KingdomModule {
   setQuality(_ctx: Ctx, q: QualitySettings): void {
     for (const m of Object.values(this.materials)) { if (m.alphaToCoverage !== q.msaa > 0) { m.alphaToCoverage = q.msaa > 0; m.needsUpdate = true; } }
     this.uCut.value = q.msaa > 0 ? 0.02 : 0.5;
-    for (const [look, l] of Object.entries(this.lod)) { const [a, b, c] = LOD[look]; l.value.set(a * q.lodScale, b * q.lodScale, c, look === 'mass' || look === 'clump' || look === 'far' ? 1 : look === 'canopy' ? Math.min(1, 0.4 + 0.6 * q.foliageDensity) : q.foliageDensity); }
+    for (const [look, l] of Object.entries(this.lod)) { const [a, b, c] = LOD[look]; l.value.set(a * q.lodScale, b * q.lodScale, c, look === 'mass' || look === 'clump' || look === 'far' || look === 'canopy' ? Math.min(1, 0.2 + 0.8 * q.foliageDensity) : Math.max(0.5, q.foliageDensity)); }
   }
 
   update(ctx: Ctx): void {

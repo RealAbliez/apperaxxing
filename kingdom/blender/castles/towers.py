@@ -77,7 +77,7 @@ class Tower:
     def band(s, z, kind='plain', h=None):
         p = s.p; R = float(s.R(z)); sg = 36 if s.detail > 1 else 18; b = 0.05 if s.detail > 1 else 0.0; q = 0.5 if s.detail > 1 else 0.65
         if kind == 'carved':
-            H = 1.0; s.frieze(R + 0.10, z, H, sg)
+            H = 1.0; s.frieze(R + (0.17 if P.FAR else 0.10), z, H, sg)
             for zz, k in ((z - 0.22, 1), (z + H - 0.03, 1.25)): R2 = float(s.R(zz)); P.ring(p, [(R2 - .1, zz), (R2 + .22 * k, zz + .04), (R2 + .30 * k, zz + .15), (R2 + .16, zz + .26), (R2 - .1, zz + .30)], seg=sg, bevel=b * .7)
         elif kind == 'broad':      # pale dressed stone with a drip lip: hides a value step of the wall
             R1 = float(s.R(z + .8)); P.ring(p, [(R - .1, z), (R + .13, z), (R + .19, z + .07), (R1 + .17, z + .60), (R1 + .36, z + .70), (R1 + .36, z + .84), (R1 + .2, z + .95), (R1 - .1, z + 1.0)], seg=sg, bevel=b * .8)

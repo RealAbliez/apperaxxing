@@ -22,3 +22,10 @@ Bake the lights again after the last change of alley or landmarks. Then: city st
 - `centroid out/in` in the cloud shell. Mist in the opening is lilac and fades near the camera.
 - lights baked again (command above, 22 s). Again after the next change of alley, landmarks or city.
 - no rebuild needed for the rest: all in the shaders. Crops and mean colours: `node tools/atmosphere/crop.mjs out.jpg 2 a.png:x,y,w,h ...`
+
+## Sample round 2 (critic's fixes, no rebuild needed: all in the shaders)
+- s_hero: `kCloudOver` = soft cloud shadow over the east side (centre 58, 52; radii 39, 34; fades out 20 to 34 m above the yard). `kSunSeen`, `kCloudVeil`, `kAmbTone` carry it from `kKeyShadow` through `kVolume` to `kAmbient` (this order of calls). Far sunlit planes get extra gold (`gold` in `kVolume`, keep it small: the paint shader has its own zones for far stone), western rock planes get light from the cloud sea. Sky ripens to gold towards the sun (`glow` in dome.ts).
+- `brush` pass in post.ts: Kuwahara, 4 squares of 3 x 3 (36 colour reads, 1 depth), from 45 m, full at 90 m, a third beyond 280 m, never on sky; strong contrasts (windows, lamps, gold) stay. Off on Low. Compare with `--query brush=0`. Movement test (0.2 m, flow-aligned rest inside the castle): 1.72 with, 2.13 without; view down 1.74 / 1.92, so it does not crawl.
+- `edgeLight` in the composite: thin light on silhouettes on the light's side, 3 depth reads, warm above when looking against the sun, cool below (stone head, roof ridges). `rim` in post.ts, set in index.ts.
+- s_down: `kDeepAir` hides the ground outside the city completely (its rows of rubble were the ripples), tall things still stand out; slow turning mist, violet low corners, `uCorner` tints the corners of the picture when looking down.
+- s_up: haze before the islands 0.8 -> 0.58. s_court: warm-violet to blue-violet up the walls, light on copings.

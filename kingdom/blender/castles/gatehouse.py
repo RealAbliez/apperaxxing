@@ -47,7 +47,7 @@ P.string_course(p, P.pt(N, (-6.5, .12, TOP - .32)), P.pt(N, (6.5, .12, TOP - .32
 rn = P.rose(p, P.at(P.pt(N, (0, .10, TOP + 2.5)), 180), 1.05, 6, frame=.34, tint=P.LIT); P.gable(p, P.at(P.pt(N, (0, .10, TOP + .15)), 180), GW, GH, .8, crockets=4, hole=[P.shift(rn, (0, 2.35))], finial_s=1.0, tint=lambda u, v: np.repeat([[.90, .855, .945]], len(np.atleast_1d(u)), 0))
 C_ = P.arch_curve(W, H, min(W * .86, H * .6), 12, .05, grow=2 * .55 + .42, jambs=False); zf = 11.22; xf = float(np.interp(zf + .95, C_[len(C_) // 2:, 1][::-1], C_[len(C_) // 2:, 0][::-1]))      # carved band under the gallery, left and right of the arch
 xl = float(np.interp(zf, C_[len(C_) // 2:, 1][::-1], C_[len(C_) // 2:, 0][::-1])); print('frieze from', round(xf, 2), round(xl, 2))
-for a, b in ((-6.9, -xl), (xl, 6.9)): P.frieze(p, P.pt(N, (a, .12, zf)), P.pt(N, (b, .12, zf)), .95, .08)
+for a, b in ((-6.9, -xl), (xl, 6.9)): P.frieze(p, P.pt(N, (a, .12, zf)), P.pt(N, (b, .12, zf)), .95, .08); [p.E.__setitem__(i, -np.ones(len(p.E[i]))) for i in (-3,)]
 for a, b in ((-7.15, -5.35), (5.35, 7.15)): P.band_course(p, P.pt(N, (a, .12, 4.5)), P.pt(N, (b, .12, 4.5)))
 for i, (x, z) in enumerate(((-5.35, 5.6), (5.35, 5.6))): P.lantern_bracket(p, P.at(P.pt(N, (x, .1, z)), 180), .95, .95, name=f'SKT_light_amber_{3 + i:02d}', radius=6, intensity=1.0)
 for x in (-2.9, 1.75): P.lantern_bracket(p, P.at(P.pt(N, (x, .1, za + 3.0 if x < 0 else za + 1.9)), 180), .6, .6, name=f'SKT_light_amber_{7 if x < 0 else 8:02d}', radius=4, intensity=.7) if x > 0 else None
@@ -89,4 +89,4 @@ p.collider('GateFloor', (W + .4, D, 1), (0, D / 2, -1)); p.collider('GateTop', (
 for i, (x, y, z, rr) in enumerate(((0, 0, 6, 6.3), (0, -.5, 17.2, 4.6), (0, 0, 22, 1.9), (0, D, 6, 5.6), (4.5, D, 15.4, 1.8), (.3, D, 17, 2.0), (-3.75, D, 16.8, 2.2))): p.socket(f'SKT_ivy_stop_{i + 1:02d}', (x, y, z), radius=rr)
 p.socket('SKT_ivy_root_01', (6.0, -1.9, 0)); p.socket('SKT_ivy_root_02', (6.3, D + .3, 0)); sd = 77
 out = kit.Part('CAS_Gatehouse', 33); p.wobble(.045, 6.0, sd); out.merge(p, kit.mat4((X0, Y0, 0)), vary=False); print('tris', sum(len(f) - 2 for f in out.F), round(time.time() - t0, 1))
-out.build(); kit.finish(dist=5.0); kit.save('blender/castles/gatehouse.blend'); kit.export('castles/gatehouse.glb'); print('total', round(time.time() - t0, 1))
+P.sunside(out, **P.NEAR); out.build(); kit.finish(dist=5.0); kit.save('blender/castles/gatehouse.blend'); kit.export('castles/gatehouse.glb'); print('total', round(time.time() - t0, 1))

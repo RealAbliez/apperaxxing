@@ -1,6 +1,6 @@
 /** The Bearer, the old nave and the city that fills the basin. */
 import {
-  BufferGeometry, Color, Euler, Float32BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry, InstancedMesh, Matrix4, Mesh, Object3D,
+  BufferAttribute, BufferGeometry, Color, DynamicDrawUsage, Euler, Float32BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry, InstancedMesh, Matrix4, Mesh, Object3D,
   Quaternion, Vector3, type ShaderMaterial,
 } from 'three';
 import { LIGHT_COLORS } from '../../core/lights';
@@ -124,7 +124,11 @@ export class Landmarks {
   private pools!: [number, number, number, number, LightName][];
   private readonly above = new FromAbove();
   private readonly near: InstancedMesh[] = [];
-  private readonly far: InstancedMesh[] = [];
+  /** All houses in their simple form: one mesh, whose index list is written new whenever the camera has moved. */
+  private far!: Mesh;
+  private farIndex!: Uint32Array;
+  /** first index and length per house */
+  private farPart!: Uint32Array;
   private readonly mats: Matrix4[] = [];
   private readonly centre: Vector3[] = [];
   private readonly lastPos = new Vector3(1e9, 0, 0);
@@ -159,15 +163,33 @@ export class Landmarks {
       this.centre.push(new Vector3(x, y + 4, z));
     }
     floors.forEach((_, v) => {
-      const mine = houses.map((h, i) => (h[0] === v ? i : -1)).filter((i) => i >= 0), id = `H${String(v).padStart(2, '0')}`;
-      const make = (name: string): InstancedMesh => {
-        const src = findMesh(root, name), m = new InstancedMesh(src.geometry, ctx.materials.surface, Math.max(1, mine.length));
-        m.name = `UND_City_${name}`; m.frustumCulled = false; m.count = mine.length; m.userData.mine = mine; return m;
-      };
-      const far = make(`${id}_FAR`), near = make(id), cast = make(`${id}_FAR`);
-      mine.forEach((h, i) => cast.setMatrixAt(i, this.mats[h]));
-      near.count = 0; ctx.shadows.add(cast); this.near.push(near); this.far.push(far); ctx.scene.add(near, far);
+      const mine = houses.map((h, i) => (h[0] === v ? i : -1)).filter((i) => i >= 0), name = `H${String(v).padStart(2, '0')}`;
+      const m = new InstancedMesh(findMesh(root, name).geometry, ctx.materials.surface, Math.max(1, mine.length));
+      m.name = `UND_City_${name}`; m.frustumCulled = false; m.count = 0; m.userData.mine = mine; this.near.push(m); ctx.scene.add(m);
     });
+    const simple = floors.map((_, v) => findMesh(root, `H${String(v).padStart(2, '0')}_FAR`).geometry), all = this.join(simple);
+    this.far = new Mesh(all, ctx.materials.surface); this.far.name = 'UND_City_Far'; this.far.frustumCulled = false; ctx.scene.add(this.far);
+    const cast = new Mesh(all.clone(), ctx.materials.surface); cast.name = 'UND_City_Shadow'; ctx.shadows.add(cast);
+  }
+
+  /** Every house in its simple form, moved to its place. `aHouse` is a number between 0 and 1 per house that tells the view from above what is a house. */
+  private join(simple: BufferGeometry[]): BufferGeometry {
+    const { houses } = this.plan, verts = houses.reduce((n, h) => n + simple[h[0]].attributes.position.count, 0), tris = houses.reduce((n, h) => n + simple[h[0]].index!.count, 0);
+    const pos = new Float32Array(verts * 3), nor = new Float32Array(verts * 3), uv = new Float32Array(verts * 2), paint = new Uint8Array(verts * 4), tint = new Uint8Array(verts * 4), own = new Float32Array(verts), p = new Vector3(), q = new Quaternion();
+    this.farIndex = new Uint32Array(tris); this.farPart = new Uint32Array(houses.length * 2); let v = 0, t = 0; const byte = (x: number): number => Math.round(Math.min(Math.max(x, 0), 1) * 255);
+    houses.forEach((h, i) => {
+      const { position: P, normal: N, uv: U, aPaint: A, aTint: T } = simple[h[0]].attributes, ix = simple[h[0]].index!; q.setFromRotationMatrix(this.mats[i].clone().scale(p.set(1 / h[5], 1 / h[5], 1 / h[5])));
+      for (let k = 0; k < P.count; k++) {
+        p.fromBufferAttribute(P, k).applyMatrix4(this.mats[i]).toArray(pos, (v + k) * 3); p.fromBufferAttribute(N, k).applyQuaternion(q).toArray(nor, (v + k) * 3);
+        uv[(v + k) * 2] = U.getX(k); uv[(v + k) * 2 + 1] = U.getY(k); own[v + k] = 0.01 + 0.99 * ((i * 0.618034) % 1);
+        paint.set([byte(A.getX(k)), byte(A.getY(k)), byte(A.getZ(k)), byte(A.getW(k))], (v + k) * 4); tint.set([byte(T.getX(k)), byte(T.getY(k)), byte(T.getZ(k)), byte(T.getW(k))], (v + k) * 4);
+      }
+      this.farPart.set([t, ix.count], i * 2); for (let k = 0; k < ix.count; k++) this.farIndex[t + k] = v + ix.getX(k);
+      v += P.count; t += ix.count;
+    });
+    const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(pos, 3)); g.setAttribute('normal', new BufferAttribute(nor, 3)); g.setAttribute('uv', new BufferAttribute(uv, 2));
+    g.setAttribute('aPaint', new BufferAttribute(paint, 4, true)); g.setAttribute('aTint', new BufferAttribute(tint, 4, true)); g.setAttribute('aHouse', new BufferAttribute(own, 1));
+    const index = new BufferAttribute(this.farIndex.slice(), 1); index.setUsage(DynamicDrawUsage); g.setIndex(index); g.computeBoundingSphere(); return g;
   }
 
   /** Near houses in view get the detailed model, all others the simple one. Only redone when the camera has moved or turned. */
@@ -176,15 +198,17 @@ export class Landmarks {
     if (this.lastPos.distanceToSquared(cam.position) < 4 && this.lastDir.dot(this.dir) > 0.995) return;
     this.lastPos.copy(cam.position); this.lastDir.copy(this.dir);
     const reach = NEAR * this.lod, half = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * Math.hypot(1, cam.aspect)) + 0.2, edge = Math.cos(Math.min(half, 3)), { x: px, y: py, z: pz } = cam.position;
+    const index = this.far.geometry.index!, list = index.array as Uint32Array; let b = 0;
     for (let v = 0; v < this.near.length; v++) {
-      const n = this.near[v], f = this.far[v], mine = n.userData.mine as number[]; let a = 0, b = 0;
+      const n = this.near[v], mine = n.userData.mine as number[]; let a = 0;
       for (const h of mine) {
         const c = this.centre[h], dx = c.x - px, dy = c.y - py, dz = c.z - pz, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
         if (d > 14 && (dx * this.dir.x + dy * this.dir.y + dz * this.dir.z) / d < edge - 9 / d) continue;
-        if (d < reach) n.setMatrixAt(a++, this.mats[h]); else f.setMatrixAt(b++, this.mats[h]);
+        if (d < reach) n.setMatrixAt(a++, this.mats[h]); else { const from = this.farPart[h * 2], long = this.farPart[h * 2 + 1]; list.set(this.farIndex.subarray(from, from + long), b); b += long; }
       }
-      n.count = a; f.count = b; n.visible = a > 0; f.visible = b > 0; n.instanceMatrix.needsUpdate = f.instanceMatrix.needsUpdate = true;
+      n.count = a; n.visible = a > 0; if (a) n.instanceMatrix.needsUpdate = true;
     }
+    index.needsUpdate = true; this.far.geometry.setDrawRange(0, b);
   }
 
   private async lamps(ctx: Ctx): Promise<void> {

@@ -168,7 +168,7 @@ def _roof(p, H, lod):
         n = 4 if lod else 9; m = 1 if lod else 3; A = np.linspace(0, np.pi, n + 1); L = np.linspace(-1, 1, m + 1) * (y + 0.35); X = x + 0.3; V = [(a - X * math.cos(t), b + l, z - 0.1 + rise * 0.75 * math.sin(t)) for l in L for t in A]; F, UV = [], []
         for i in range(m):
             for j in range(n): k = i * (n + 1) + j; F.append((k, k + 1, k + n + 2, k + n + 1)); c = X * math.pi / n * 0.9; UV += [(L[i], j * c), (L[i], j * c + c), (L[i + 1], j * c + c), (L[i + 1], j * c)]
-        p.mesh(V, F, mat, UV, np.tile([1 if i in (0, m) else 0.12 for i in range(m + 1)], (n + 1, 1)).T.ravel(), tint, p.r.random())
+        p.mesh(V, F, mat, UV, np.tile([1 if i in (0, m) and not lod else 0.12 for i in range(m + 1)], (n + 1, 1)).T.ravel(), tint, p.r.random())
         for l, fl in ((L[0], 1), (L[-1], -1)): V = [(a - X * math.cos(t), b + l * 0.93, z - 0.1 + rise * 0.75 * math.sin(t)) for t in A]; q = tuple(range(n + 1)); q = q[::-1] if fl > 0 else q; p.mesh(V, [q], wall, [(V[i][0] - a + 3, V[i][2] - z + 1) if wall != 'wood_plank' else (V[i][2] - z + 1, V[i][0] - a + 3) for i in q], None, wt, p.r.random())
     elif H['roof'] == 'cone':
         n = 6 if lod else 9; R = math.hypot(x, y) * 0.92 + 0.35; tip = np.array((a + r.uniform(-0.5, 0.5), b + r.uniform(-0.5, 0.5), z + rise * 1.7)); lv = [(1.0, -0.25), (0.62, 0.36), (0.30, 0.72)] if not lod else [(1.0, -0.2)]; V, F, UV = [], [], []
@@ -265,13 +265,13 @@ def build_house(p, H, lod=0):
                 for s in (-0.8, 0.8): bar(p, (a + s * x, g['o'][1] - g['y'] - 0.02, z0 - 1.0), (a + s * x, b - y - 0.02, z0 - 0.12), 0.15, 0.15, up=(1, 0, 0), skip='rl')
     skins = _roof(p, H, lod); cx, cy, ch, cm = H['chim']; a, b = H['o'] + np.array([cx * H['W'], cy * H['D']]); z = H['z']; top = z + H['rise'] * 0.55 + ch
     if cm == 'brick_soot':
-        e = 0.5 if lod else 0.42; C = corners(e, e, z - 0.2, top, e - 0.1, e - 0.1, (a, b), (a + 0.12, b)); (quadbox if lod else lambda p, C, m, t, s: pt.hexa(p, C, m, 0.05, skip=s, tint=t))(p, C, cm, (0.8, 0.8, 0.85), 'b')
+        e = 0.5 if lod else 0.42; C = corners(e, e, z - 0.2, top, e - 0.1, e - 0.1, (a, b), (a + 0.12, b)); ((lambda p, C, m, t, s: quadbox(p, C, m, t, s, 1.0)) if lod else lambda p, C, m, t, s: pt.hexa(p, C, m, 0.05, skip=s, tint=t))(p, C, 'stone_ruin' if lod else cm, (0.8, 0.8, 0.85), 'b')
         if not lod: pt.hexa(p, corners(0.45, 0.45, top - 0.35, top - 0.12, o=(a + 0.12, b)), 'stone_ruin', 0.05); p.lathe([(0.17, top - 0.1), (0.15, top + 0.5), (0.26, top + 0.55), (0.05, top + 0.8)], (a + 0.12, b, 0), 'metal_dark', seg=7, bevel=0)
     else:
-        if lod: quadbox(p, corners(0.3, 0.3, z, top + 0.3, o=(a, b)), cm, (1, 1, 1), 'b')
+        if lod: quadbox(p, corners(0.3, 0.3, z, top, o=(a, b)), 'stone_ruin', (0.8, 0.8, 0.85), 'b', 1.0)
         else: p.tube([(a, b, z - 0.2), (a, b, top - 0.5), (a + 0.12, b, top), (a + 0.1, b, top + 0.6)], [0.17, 0.17, 0.17, 0.17], cm, seg=7); p.lathe([(0.34, top + 0.55), (0.05, top + 0.85)], (a + 0.1, b, 0), 'metal_rust', seg=7, bevel=0)
     if lod and roof_z(H, 0, 0) is not None:   # painted shadow of the chimney, only for the view from far above
-        u0, v0 = cx * H['W'], cy * H['D']; du = 1.5 if u0 < 0 else -1.5; sp = [(u0, v0 - 0.5), (u0 + du, v0 - 0.4), (u0 + du, v0 + 0.5), (u0, v0 + 0.5)]; sp = sp if du > 0 else sp[::-1]; ro = [roof_z(H, *q) for q in sp]
+        u0, v0 = cx * H['W'], cy * H['D']; du = 1.15 if u0 < 0 else -1.15; sp = [(u0, v0 - 0.5), (u0 + du, v0 - 0.4), (u0 + du, v0 + 0.5), (u0, v0 + 0.5)]; sp = sp if du > 0 else sp[::-1]; ro = [roof_z(H, *q) for q in sp]
         if H['roof'] == 'flat' or H['axis'] == 'x' or u0 * (u0 + du) > 0: p.mesh([(H['o'][0] + q[0], H['o'][1] + q[1], z + max(h, 0) + 0.10) for q, h in zip(sp, ro)], [(0, 1, 2, 3)], H['roofmat'][0] if H['roof'] != 'flat' else 'wood_plank', sp, None, (0.02, 0.02, 0.02), 0.5)
     if 'leanto' in H['extras']:
         f = H['F'][0]; s = 1 if H['flip'] else -1; x0 = f['o'][0] + s * f['x']; w, d, hh = 1.9, f['y'] * 1.3, 2.1; C = corners(w / 2, d / 2, -1, hh, w / 2 - 0.05, d / 2, (x0 + s * w / 2 * 0.9, 0.3))

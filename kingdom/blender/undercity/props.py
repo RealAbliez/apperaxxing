@@ -281,4 +281,4 @@ def mallet(p, head, foot, tint=OLD):
 
 def bottle(p, at, h=0.30, R=0.062, col='#C9A6FF', k=0.35):
     """Corked bottle with a faintly glowing liquid."""
-    turn(p, [(0.0, 0), (R * 0.95, 0.004), (R, h * 0.10), (R, h * 0.42), (R * 0.72, h * 0.60), (R * 0.32, h * 0.70), (R * 0.30, h * 0.90), (R * 0.42, h * 0.92, 1), (R * 0.40, h * 0.96, 1)], 'glass_window', 10, at=at, tint=K.pane(col, k + 0.35), calm=PANE, cap=False); turn(p, [(R * 0.27, h * 0.94), (R * 0.30, h * 1.05, 1), (0, h * 1.06)], 'wood_plank', 7, at=at, tint=(1, 0.9, 0.8), cap=False); return p
+    turn(p, [(0.0, 0), (R * 0.95, 0.004), (R, h * 0.10), (R, h * 0.36)], 'glow', 10, at=at, tint=K.light(col, k), cap=False); turn(p, [(R, h * 0.36), (R, h * 0.44), (R * 0.72, h * 0.61), (R * 0.32, h * 0.70), (R * 0.30, h * 0.90), (R * 0.42, h * 0.92, 1), (R * 0.40, h * 0.96, 1)], 'glass_window', 10, at=at, tint=K.pane('#4A3F78', 0.7), calm=PANE, cap=False); turn(p, [(R * 0.27, h * 0.94), (R * 0.30, h * 1.05, 1), (0, h * 1.06)], 'wood_plank', 7, at=at, tint=(1, 0.9, 0.8), cap=False); return p

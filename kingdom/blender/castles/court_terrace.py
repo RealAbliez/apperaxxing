@@ -71,7 +71,7 @@ def seat(p, x0, x1):
     while x < b - 0.05:
         L = g.uniform(0.95, 1.25); L = b - x if b - x - L < 0.7 else L; prism(p, rect(x + 0.006, y - 0.22, L - 0.012, 0.50), Z1 - 0.05, Z1 + 0.28, IVORY, 0.04, 0.03, tint=tint(g), seg=1); mid = x + L / 2; eye = -18.6 < mid < -12.4
         i += 1; S = carved(L - 0.018, 0.40, 0.225, int(g.integers(1e6)), corner=(g.choice([-1, 1]), g.choice([-1, 1])) if i % 3 == 0 else None, chips=int(i % 3 == 1), crack=i % 4 == 2, voxel=0.016)
-        S.carve(p, (TRIM, 'rock_cliff'), 560 if eye else 240, 0.024, kit.mat4((mid, y + 0.03, Z1 + 0.27), (g.normal(0, 0.9), g.normal(0, 0.5), g.normal(0, 0.8))), (tuple(np.array([(0.60, 0.555, 0.565), (0.52, 0.475, 0.47), (0.50, 0.48, 0.56)][i % 3]) * tint(g, 0.05)), (0.62, 0.57, 0.60)), wear=lambda V, N, mid=mid, L=L: np.clip(N[:, 2], 0, 1) * np.clip(0.75 * np.exp(-(L / 2 - np.abs(V[:, 0] - mid)) / 0.10) + 0.25 * kit.noise(V * 1.5, 12), 0, 0.7)); x += L
+        S.carve(p, (TRIM, 'rock_cliff'), 460 if eye else 150, 0.024, kit.mat4((mid, y + 0.03, Z1 + 0.27), (g.normal(0, 0.9), g.normal(0, 0.5), g.normal(0, 0.8))), (tuple(np.array([(0.78, 0.725, 0.71), (0.66, 0.60, 0.575), (0.64, 0.61, 0.70)][i % 3]) * tint(g, 0.05)), (0.62, 0.57, 0.60)), wear=lambda V, N, mid=mid, L=L: np.clip(N[:, 2], 0, 1) * np.clip(0.6 * np.exp(-(L / 2 - np.abs(V[:, 0] - mid)) / 0.07) + 0.05 * kit.noise(V * 1.5, 12), 0, 0.6)); x += L
     p.collider('COL_Seat', (x1 - x0, 0.7, 0.48), ((x0 + x1) / 2, y, Z1))
 
 
@@ -138,7 +138,8 @@ def upper(p):
 
 kit.reset(); W, E, G, F, S, U_ = (kit.Part('CRT_' + n, 30 + i) for i, n in enumerate(('ArcadeWest', 'ArcadeEast', 'GreatStair', 'TerraceFloor', 'TerraceSides', 'UpperFlight')))
 arcade(W, XW, S0, lamps=(3, 8)); P.FAR = True; arcade(E, S1, XE, lamps=(1, 6)); P.FAR = False; rail(W, XW + 0.2, VIEW[0], (-30, -19)); rail(W, VIEW[1], S0, (-9, -4)); seat(W, *VIEW); rail(E, S1 - 0.0, XE - 0.2, (0, 0)); great(G); floor(F); sides(S); upper(U_)
-for q in (W, E, G, F, S, U_): finish_paint(q, moss_up(0.16, 0.0, 8, (1.1, 0.5))) if q in (W, E, G) else finish_paint(q, moss_up(0.14, 0.0, 9))
+_m = moss_up(0.16, 0.0, 8, (1.1, 0.5)); _seat = lambda V: (V[:, 0] > VIEW[0]) & (V[:, 0] < VIEW[1]) & (V[:, 2] > Z1 + 0.22) & (np.abs(V[:, 1] - FACE) < 0.6)      # the seat is polished by those who sit on it: moss only in its joints
+for q in (W, E, G, F, S, U_): finish_paint(q, lambda V, N, X: np.where(_seat(V), X, _m(V, N, X))) if q in (W, E, G) else finish_paint(q, moss_up(0.14, 0.0, 9))
 gone = cull((W, E, G, F, S, U_), ('sky_hall', 'court_ground'), reach=0.45, share=0.12)
 for q in (W, E, G, F, S, U_): q.build()
 kit.finish(rays=36, dist=4.0, occluders=[gone]); kit.save('blender/castles/court_terrace.blend'); kit.export('castles/court_terrace.glb')

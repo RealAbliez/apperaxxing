@@ -90,7 +90,7 @@ class Wall:
         p.collider('WalkFloor', (L, 3.4, .5), (L / 2, 0, HW - .5)); p.collider('ParapetOut', (L, .7, 2.4), (L / 2, -T2 - .2, HW)); p.collider('ParapetIn', (x1 - x0, .5, 1.2), ((x0 + x1) / 2, T2 - .12, HW)); return s
     def done(s, file):
         p = s.p; sag = int(s.r.integers(1e5)); p.deform(lambda v: v + np.c_[np.zeros(len(v)), .10 * kit.noise(np.c_[v[:, 0] / 9, np.zeros(len(v)), np.zeros(len(v))], sag), np.clip(v[:, 2] / 14, 0, 1) * .16 * kit.noise(np.c_[v[:, 0] / 8, np.zeros(len(v)), np.ones(len(v))], sag + 1)]); p.wobble(.045, 6.0, sag)
-        q = kit.Part(p.name, 5); q.merge(p, kit.mat4(s.A, (0, 0, s.az)), vary=False); k = kit.Part(s.c.name, 6); k.merge(s.c, kit.mat4(s.A, (0, 0, s.az)), vary=False); k.build(); print(p.name, 'tris', sum(len(f) - 2 for f in q.F)); q.build(); kit.finish(); kit.save('blender/' + file.replace('.glb', '.blend')); kit.export(file)
+        q = kit.Part(p.name, 5); q.merge(p, kit.mat4(s.A, (0, 0, s.az)), vary=False); k = kit.Part(s.c.name, 6); k.merge(s.c, kit.mat4(s.A, (0, 0, s.az)), vary=False); k.build(); print(p.name, 'tris', sum(len(f) - 2 for f in q.F)); P.sunside(q, **P.NEAR); q.build(); kit.finish(); kit.save('blender/' + file.replace('.glb', '.blend')); kit.export(file)
 
 W = P.LAYOUT['heroCastle']['walls']
 def east():

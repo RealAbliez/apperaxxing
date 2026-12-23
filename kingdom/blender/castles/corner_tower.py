@@ -22,4 +22,4 @@ t.roof('witch', D['roof'], bend=3.4, toward=(-1, -.2), dormers=((-28, .09, 1.9),
 for i, (az, z, r) in enumerate(((-40, 15, 2.6), (B, 25.5, 4.2), (8, 28, 3.2), (8, 16, 1.8), (52, 27, 1.7), (140, 1.6, 2.0), (118, 10, 1.8), (150, 21, 2.3))): t.p.socket(f'SKT_ivy_stop_{i + 1:02d}', P.pt(t.m(az, z), (0, 0, 0)), radius=r)
 for i, az in enumerate((24, 78)): t.p.socket(f'SKT_ivy_root_{i + 1:02d}', P.pt(t.m(az, -.3, .1), (0, 0, 0)))
 t.collider('TowerIvy'); t.place(p, c, (X, -Z, 0), D['lean']); print('tris', p.tris if isinstance(p.tris, int) else p.tris(), time.time() - t0)
-p.build(); c.build(); kit.finish(dist=5.0, ground=None); kit.save('blender/castles/corner_tower.blend'); kit.export('castles/corner_tower.glb'); print('total', round(time.time() - t0, 1))
+P.sunside(p, **P.NEAR); p.build(); c.build(); kit.finish(dist=5.0, ground=None); kit.save('blender/castles/corner_tower.blend'); kit.export('castles/corner_tower.glb'); print('total', round(time.time() - t0, 1))

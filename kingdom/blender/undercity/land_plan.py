@@ -39,6 +39,9 @@ def ground(x, z, carve=True, wide=False):
     """groundHeight of the blockout, plus the canal, the pool and a dip under the alley (its own floor is modelled elsewhere)."""
     P = np.stack([np.ravel(x), np.ravel(z)], 1).astype(float); r = np.hypot(P[:, 0] - BX, P[:, 1] - BZ); t = np.clip((r - U['basin']['inner']) / (U['basin']['outer'] - U['basin']['inner']), 0, 1); da = dist(P, ALLEY)
     lane = np.minimum(np.minimum(dist(P, STREET) - 5, da - 3), np.hypot(P[:, 0] - HAND[0], P[:, 1] - HAND[1]) - U['bearer']['plazaRadius']); h = t * t * (3 - 2 * t) * U['basin']['rim'] + np.clip(lane / 14, 0, 1) * (np.sin(P[:, 0] * 0.11) * np.cos(P[:, 1] * 0.09) * 1.6 + 1.2)
+    far = np.where(r > 104)[0]      # beyond the town the slope rolls in soft heaps, except under the lanes
+    if len(far):
+        q = np.c_[P[far] / 34, np.zeros(len(far))]; off = np.min([dist(P[far], l) for l, _, _ in LANES], axis=0); h[far] += np.clip((r[far] - 104) / 40, 0, 1) * np.clip((off - 3) / 12, 0, 1) * (2.6 * kit.noise(q, 3) + 1.1 * kit.noise(q * 2, 9))
     if carve:
         c = np.minimum(np.minimum(dist(P, CANAL), dist(P, CANAL2)) - CW / 2, np.hypot(P[:, 0] - POOL[0], P[:, 1] - POOL[1]) - U['pool']['radius'] + 0.5); h = h - 3.0 * (np.clip((1.3 - c) / 0.4, 0, 1) if wide else np.clip(0.5 - c / 1.6, 0, 1));   # wide: the basin mesh, whose edge hides under the quays
         h -= 0.35 * np.clip((7.5 - da) / 2.5, 0, 1)

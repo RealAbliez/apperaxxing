@@ -49,7 +49,7 @@ def rib(p, base, out, rise, span, reach, w0, w1, seed, step=3.4):
     for i in range(m - 1):
         for (a0, a1), dp in (((-0.5, 0.5), 0.60), ((0.42, 0.72), 0.26)):
             f0, f1 = w0 + (w1 - w0) * i / m, w0 + (w1 - w0) * (i + 1) / m; q = []
-            for P_, k, f in ((C[i] + T[i] * 0.03, i, f0), (C[i + 1] - T[i + 1] * 0.03, i + 1, f1)): q += [P_ + N[k] * a0 * f - D * dp * f, P_ + N[k] * a1 * f - D * dp * f, P_ + N[k] * a1 * f + D * dp * f, P_ + N[k] * a0 * f + D * dp * f]
+            for P_, k, f in ((C[i] - T[i] * 0.12, i, f0), (C[i + 1] + T[i + 1] * 0.10, i + 1, f1)): q += [P_ + N[k] * a0 * f - D * dp * f, P_ + N[k] * a1 * f - D * dp * f, P_ + N[k] * a1 * f + D * dp * f, P_ + N[k] * a0 * f + D * dp * f]
             q = np.array(q) + r.normal(0, 0.10, (8, 3))
             if i == m - 2: q[4:] = q[:4] + (q[4:] - q[:4]) * r.uniform(0.2, 1.0, (4, 1))
             v = np.dot(np.cross(q[1] - q[0], q[3] - q[0]), q[4] - q[0]); pt.hexa(p, q if v > 0 else q[[0, 3, 2, 1, 4, 7, 6, 5]], 'stone_ruin', 0.2, tint=pt.shade(OLD, r, 0.12))
@@ -64,13 +64,13 @@ def lying(p, x, z, yaw, L, w, bow, seed):
         a, b = C[i], C[i + 1]; g = r.uniform(0.04, 0.5) if i % 3 == 2 else 0.05; d = (b - a) / np.linalg.norm(b - a); M = np.eye(4); M[:3, :3] = kit.look_along(d); M[:3, 3] = (a + b) / 2 + r.normal(0, 0.15, 3); l = np.linalg.norm(b - a) - g; k = w * (1 - 0.02 * i); pt.hexa(p, lk.corners(l / 2, k / 2, -k * 0.55, k * 0.55) + r.normal(0, 0.10, (8, 3)), 'stone_ruin', 0.2, m=M, tint=pt.shade(OLD, r, 0.12))
 
 def ribs():
-    d = np.array([0.93, -0.37]); q = np.array([0.37, 0.93]); tot = 0
-    for name, base, out, a in (('A', (44, 306), d, dict(rise=46, span=30, reach=0.97, w0=6.4, w1=4.6, seed=1)), ('B', (108, 281), -d, dict(rise=46, span=30, reach=0.62, w0=6.4, w1=5.0, seed=2)),
-                               ('C', (58, 341), d, dict(rise=44, span=30, reach=0.55, w0=6.4, w1=5.2, seed=3)), ('D', (122, 316), -d, dict(rise=44, span=30, reach=0.86, w0=6.4, w1=4.8, seed=4)), ('E', (148, 176), np.array([-0.2, 0.98]), dict(rise=38, span=26, reach=0.7, w0=5.6, w1=4.4, seed=5))):
-        p = part('UND_Ruin_Rib_' + name, 20); rib(p, base, out, **a); mist(p, lp.level(*base), 30); p.build(); tot += p.tris
-    p = part('UND_Ruin_Fallen', 30); lying(p, 86, 330, -38, 30, 5.0, 5, 6); lying(p, 150, 236, 62, 26, 4.6, 5, 7); lying(p, -40, 316, 14, 34, 5.0, 6, 8); r = kit.rng(12)
+    d = np.array([0.93, -0.37]); q = np.array([0.37, 0.93]); tot = 0; J = []
+    for name, base, out, a in (('A', (18, 298), d, dict(rise=46, span=30, reach=0.97, w0=6.4, w1=4.6, seed=1)), ('B', (80, 276), -d, dict(rise=46, span=30, reach=0.90, w0=6.4, w1=4.6, seed=2)),
+                               ('C', (32, 333), d, dict(rise=44, span=30, reach=0.55, w0=6.4, w1=5.2, seed=3)), ('D', (94, 310), -d, dict(rise=44, span=30, reach=0.86, w0=6.4, w1=4.8, seed=4)), ('E', (148, 176), np.array([-0.2, 0.98]), dict(rise=38, span=26, reach=0.7, w0=5.6, w1=4.4, seed=5))):
+        p = part('r', 20 + ord(name)); rib(p, base, out, **a); mist(p, lp.level(*base), 30); tot += p.tris; J.append(p)
+    p = part('UND_Ruin_Fallen', 30); lying(p, 64, 322, -38, 30, 5.0, 5, 6); lying(p, 150, 236, 62, 26, 4.6, 5, 7); lying(p, -46, 312, 14, 34, 5.0, 6, 8); r = kit.rng(12)
     for _ in range(46):
-        c = [(84, 312), (100, 334), (60, 318), (150, 214), (-46, 312)][int(r.integers(5))]; x, z = np.array(c) + r.normal(0, 9, 2); s = r.uniform(1.2, 3.6); p.block((s * 1.4, s, s * 0.8), (x, -z, lp.level(x, z) - s * 0.2), tuple(r.uniform(-25, 25, 2)) + (r.uniform(0, 360),), 'stone_ruin', bevel=0.18, jitter=0.2, single=True, tint=pt.shade(OLD, r))
-    mist(p, None, 12); p.build(); print('ribs', tot + p.tris)
+        c = [(58, 306), (76, 326), (36, 312), (150, 214), (-46, 312)][int(r.integers(5))]; x, z = np.array(c) + r.normal(0, 9, 2); s = r.uniform(1.2, 3.6); p.block((s * 1.4, s, s * 0.8), (x, -z, lp.level(x, z) - s * 0.2), tuple(r.uniform(-25, 25, 2)) + (r.uniform(0, 360),), 'stone_ruin', bevel=0.18, jitter=0.2, single=True, tint=pt.shade(OLD, r))
+    mist(p, None, 12); [p.merge(q_, vary=False) for q_ in J]; p.build(); tot = 0; print('ribs', tot + p.tris)
 
 T0 = time.time(); wall(); ribs(); kit.finish(dist=6.0, rays=32); kit.export('undercity/land_ruins.glb'); print(round(time.time() - T0, 1), 's')

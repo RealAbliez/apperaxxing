@@ -3,15 +3,8 @@ python skyline.py [hall|keep|east|west ...]      World = hero anchor: Blender x 
 import sys, time; sys.path[:0] = ['/home/user/apperaxxing/kingdom/blender/castles']
 import towers as T, parts as P, kit, ruin, numpy as np, math
 from parts import GOLD, TRIM, IVORY, at, mul, pt
-P.FAR = True; AIR = np.array([[.95, .945, .985], [.97, .94, .90]])      # everything here stands 50 to 120 m behind the gate: a little cooler in half-tone (first row), warm in full sun (second row)
-_solid = kit.Part.solid; SUN = np.array(P.LAYOUT['sun']['toSun'], float)[[0, 2, 1]] * [1, -1, 1]; SUN /= np.linalg.norm(SUN)
-def air(p):
-    """Colour of distance on all stone of a finished part, by the way each point faces the sun."""
-    V = np.vstack(p.V); N = np.zeros_like(V); st = np.zeros(len(V), bool)
-    for f, m in zip(p.F, p.fm):
-        q = V[list(f)]; N[list(f)] += np.cross(q[1] - q[0], q[2] - q[0]) if len(f) == 3 else np.cross(q[2] - q[0], q[3] - q[1])
-        if m.startswith('stone'): st[list(f)] = True
-    k = np.clip((N / np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]) @ SUN * 1.9, 0, 1)[:, None]; c = np.where(st[:, None], AIR[0] * (1 - k) + AIR[1] * k, 1.0); n = np.cumsum([len(t) for t in p.T])[:-1]; p.T = [np.asarray(t) * a for t, a in zip(p.T, np.split(c, n))]
+P.FAR = True; 
+_solid = kit.Part.solid; air = P.sunside      # large values: light, half-tone, shade
 def solid(s, *a, **k): k['seg'] = 1; return _solid(s, *a, **k)
 kit.Part.solid = solid
 HC = P.LAYOUT['heroCastle']; TW = {t['id']: t for t in HC['towers']}
@@ -115,7 +108,8 @@ def tower(p, c, id, seed, wins, bands=((.2, 'plain'), (.62, 'gold')), relief=0, 
     for az, f, w, hh in banners: t.banner(az, f * h, w, hh, nx=5, nz=10, out=.7)
     t.shaft(bands=bands); top = D['top']; q = top in ('crown', 'garden', 'broken')
     t.crown(n=ring[2] if ring else None, roofed=not q, merl=1.5, band=TRIM if ring else IVORY)
-    if top == 'crown': crown_top(t, D['roof'])
+    if top == 'crown':
+        z, Rc = t.zt + .55, t.Rc; P.ring(t.p, [(Rc - .1, z - .05), (Rc + .30, z), (Rc + .42, z + .28), (Rc + .30, z + .56), (Rc - .1, z + .62)], mat=GOLD, seg=36, bevel=0); crown_top(t, D['roof'])      # one gold moulding on the arches, thick enough for 200 m
     elif top == 'garden': garden_top(t, D['roof'])
     else: t.roof(top, D['roof'], bend=bend, toward=(math.cos(seed), math.sin(seed)), dormers=dormers, ribs=ribs, finial=1.3, scale=scale)
     t.collider(id); x, y, z = D['pos']; b = sum(len(f) - 2 for f in t.p.F); t.place(p, c, (x, -z, y), D['lean'], wobble=.07); print(' ', id, b); return t
@@ -125,22 +119,22 @@ def keep():
     tower(p, c, 'keepW', 3, ((-20, .80, 1.8, 5.2, 'double'), (-62, .62, 1.3, 4.4, 'lancet'), (18, .60, 1.3, 4.4, 'lancet'), (-40, .40, 1.8, 5.4, 'double'), (30, .82, 1.3, 4.0, 'lancet'), (-75, .82, 1.3, 4.0, 'lancet')), bands=((.17, 'plain'), (.54, 'carved'), (.76, 'gold')), dormers=((-25, .07, 2.1), (55, .08, 2.0), (-85, .12, 1.8)), banners=((-2, .76, 2.6, 11),))
     big = [(a, .74, 1.9, 9.0, 'double') for a in (-74, -37, 0, 37, 74)] + [(a, .50, 1.6, 6.0, 'double') for a in (-55, -15, 25)] + [(-35, .30, 1.6, 5.4, 'double'), (10, .30, 1.6, 5.4, 'double')]
     tower(p, c, 'crown', 5, big, bands=((.16, 'plain'), (.44, 'gold'), (.68, 'carved')), az0=20, ring=(8.6, 4.2, 20)); tower(p, c, 'crownS', 8, ((-20, .86, .9, 3.4, 'lancet'), (30, .86, .9, 3.4, 'lancet')), bands=((.3, 'gold'), (.6, 'plain'), (.82, 'gold')), dormers=((-15, .05, 1.2),), ribs=0, bend=4)
-    tower(p, c, 'north', 9, ((-20, .7, 1.4, 4.6, 'lancet'),), dormers=()); done(p, c, 'castles/sky_keep.glb')
+    tower(p, c, 'north', 9, ((-20, .7, 1.4, 4.6, 'lancet'),), dormers=(), detail=0); done(p, c, 'castles/sky_keep.glb')
 def east():
     kit.reset(); p = kit.Part('CAS_SkyEast', 91); c = kit.Part('CAS_SkyEast_Cloth', 92)
     tower(p, c, 'se', 13, ((-28, .60, 1.5, 4.6, 'double'), (12, .34, 1.2, 3.8, 'lancet'), (-65, .36, 1.2, 3.8, 'lancet'), (-150, .5, 1.3, 4, 'lancet')), ribs=8, dormers=((-30, .10, 1.8),), bands=((.2, 'plain'), (.52, 'carved')), banners=((8, .80, 2.0, 7.5),), relief=1)
     tower(p, c, 'keepE', 14, ((-25, .66, 1.6, 5, 'double'), (20, .5, 1.2, 4, 'lancet'), (-70, .5, 1.2, 4, 'lancet')), bands=((.24, 'plain'), (.62, 'gold'))); ruin.ruin(p, c, TW['east'], 15)
-    low_wall(p, (50, 53), (62, 0), 1); low_wall(p, (62, -12), (20, -62), 2); done(p, c, 'castles/sky_east.glb')
+    low_wall(p, (50, 53), (62, 0), 1, 1); low_wall(p, (62, -12), (20, -62), 2); done(p, c, 'castles/sky_east.glb')
 def west():
     kit.reset(); p = kit.Part('CAS_SkyWest', 95); c = kit.Part('CAS_SkyWest_Cloth', 96)
     tower(p, c, 'west', 17, ((-45, .52, 1.5, 4.6, 'double'), (-5, .34, 1.1, 3.6, 'lancet'), (-95, .4, 1.1, 3.6, 'lancet'), (140, .4, 1.2, 3.6, 'lancet')), ribs=8, dormers=((-40, .10, 1.7),), bands=((.24, 'plain'), (.76, 'gold')), banners=((-68, .80, 1.8, 6.2),))
     tower(p, c, 'chapel', 18, ((-30, .72, 1.2, 4.6, 'lancet'), (30, .72, 1.2, 4.6, 'lancet'), (-80, .72, 1.2, 4.6, 'lancet'), (0, .42, 1.2, 4.0, 'lancet')), bands=((.2, 'plain'), (.62, 'gold')), dormers=((-20, .05, 1.4), (70, .05, 1.4)), bend=3.5); low_wall(p, (-60, 3), (-32, -58), 3); done(p, c, 'castles/sky_west.glb')
 
-def low_wall(p, A, B, seed):
+def low_wall(p, A, B, seed, detail=0):
     """Curtain wall on the far side of the island: outer face, battlements, buttresses. A to B with the outside on the right hand of a walker (z points south)."""
     a, b = np.array([A[0], -A[1], 0.]), np.array([B[0], -B[1], 0.]); mid = (a + b) / 2; d = (b - a) / np.linalg.norm(b - a); a, b = (a, b) if np.cross(d, [0, 0, 1]) @ mid > 0 else (b, a); L = np.linalg.norm(b - a); m = at((a + b) / 2, math.degrees(math.atan2((b - a)[1], (b - a)[0]))); h = 14.2
     face(p, m, (-L / 2, L / 2), (-3.5, h), y=-1.7, step=(3, 3), wear=moss(0, 4)); face(p, mul(m, (0, 0, 0), (0, 0, 180)), (-L / 2, L / 2), (-3.5, h), y=-1.7, step=(3, 3), wear=moss(0, 4)); up = lambda z, y=-1.7: (pt(m, (-L / 2, y, z)), pt(m, (L / 2, y, z)))
-    SC(p, *up(12.2), .5, .6); P.merlons(p, *up(h, -1.5), w=1.6, gap=1.2, h=1.6, d=.7, wall=.9, detail=1, missing=(5,), broken=(6,), sill=False); p.block((L, 3.4, .3), at=(0, 0, h - .2), m=m, mat='paving_ivory', bevel=0); P.balustrade(p, *up(h, 1.5)[::-1], 1.0, .4, bay=3, detail=0, posts=False)
+    SC(p, *up(12.2), .5, .6); P.merlons(p, *up(h, -1.5), w=1.6, gap=1.2, h=1.6, d=.7, wall=.9, detail=detail, missing=(5,), broken=(6,), sill=False); p.block((L, 3.4, .3), at=(0, 0, h - .2), m=m, mat='paving_ivory', bevel=0); P.balustrade(p, *up(h, 1.5)[::-1], 1.0, .4, bay=3, detail=0, posts=False)
     n = int(L / 9.5)
     for i in range(1, n): P.stepped_buttress(p, mul(m, (-L / 2 + L * i / n, -1.7, 0)), 2.1, 2.9, 11.4, foot=3.4, wear=.3)
     p.collider(f'LowWall_{seed}', (L, 3.6, 15), (a + b) / 2 - [0, 0, .5], (0, 0, math.degrees(math.atan2(d[1], d[0]))))

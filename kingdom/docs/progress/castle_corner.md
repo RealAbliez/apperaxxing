@@ -38,3 +38,6 @@ Owner of `blender/castles/` (not bridge*/court*), `src/modules/castles/corner.ts
 * parts.skin(hide=.40): wall points under frames take the shade of the open wall next to them (they caused the dark smudges). Far models: AOLOW floor for occlusion, wash without rain runs, never below LEAST on faces that can see the sun.
 * ruin.py: the broken east tower as a torn shell. SKT_plant_tree_01 moved inside at (-2.7, 1.0): agent 3 must run tools/flora/trees.py + blender/flora/small_trees.py, the old tree stands too high now.
 * parts.tallglass (panels amber / teal), stepped_buttress, band_course, band kind 'broad', wash zones = value steps on courtyard walls.
+* parts.sunside: large light / half-tone / shade colour by the way a face looks at the sun, on every finished part (P.NEAR for the gate corner, stronger defaults for the skyline). Replaces skyline AIR.
+* parts.RELIEF = 0.76: fewer raised stones. Total of the nine models: 428,439. No triangles without area left (parts._build turns pinched quads into triangles).
+* Crown tower: tower(ring=(start, gallery, count)) = tall corbels with arches, thick gold moulding. Shield on the ivy tower: dark teal, gold rim, own light socket SKT_light_window_90.

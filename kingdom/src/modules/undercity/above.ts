@@ -27,10 +27,10 @@ vec3 townAir(vec3 c, vec3 wp) {
 `;
 
 const VERT = /* glsl */ `
-in vec4 aPaint; in vec4 aTint;
+in vec4 aPaint; in vec4 aTint; in float aHouse;
 out vec3 vWP; centroid out vec3 vN; out vec2 vUvM; centroid out vec4 vPaint; centroid out vec3 vTint; flat out int vLayer; flat out vec2 vHouse;
 void main() {
-  mat4 M = modelMatrix; vHouse = vec2(0.0);
+  mat4 M = modelMatrix; vHouse = vec2(step(0.001, aHouse), aHouse);
   #ifdef USE_INSTANCING
     M = modelMatrix * instanceMatrix; vHouse = vec2(1.0, fract(dot(M[3].xz, vec2(0.317, 0.173))));
   #endif
@@ -47,35 +47,37 @@ const vec3 ROOF_PALE = vec3(0.270, 0.323, 0.300), ROOF_DARK = vec3(0.034, 0.047,
 const vec3 WALL = vec3(0.034, 0.047, 0.060);    // #566268, #343D45
 void main() {
   vec4 paint = clamp(vPaint, 0.0, 1.0); vec3 tint = clamp(vTint, 0.0, 4.0), N = normalize(vN); if (!gl_FrontFacing) N = -N; float dist = distance(cameraPosition, vWP);
-  bool ground = vLayer == 11 || vLayer == 12, isHouse = vHouse.x > 0.5, stone = vLayer == 10 || vLayer == 23;
+  bool ground = vLayer == 11 || vLayer == 12 || vLayer == 6, isHouse = vHouse.x > 0.5, stone = vLayer == 10 || vLayer == 23;
   vec4 brush = kBrush(N.y > 0.55 && !isHouse ? vWP.xz : vUvM * vec2(0.6, 1.6), dist);
   vec4 f = uLayerFlat[vLayer]; vec3 alb = f.w > 0.5 ? f.rgb : textureLod(uPaintAlbedo, vec3(vUvM * uLayerInfo[vLayer].x, float(vLayer)), 8.0).rgb; alb *= tint;
   float la = max(kLuma(alb), 0.004), top = smoothstep(0.25, 0.55, N.y);
   float warm = 0.0, glint = 0.0;
   if (isHouse) {   // slate, rust and timber keep a breath of their hue; every gable has one pale and one dark side
-    float own = vHouse.y; vec3 hue = max(mix(vec3(1.0), alb / la, own > 0.80 ? 1.0 : 0.62), 0.25);
+    float own = vHouse.y; vec3 hue = max(mix(vec3(1.0), alb / la, own > 0.80 ? 0.9 : 0.55), 0.25); hue = mix(hue, vec3(1.0), 0.6 * smoothstep(0.93, 0.99, N.y));
     warm = smoothstep(0.10, 0.34, kLuma(townLamp(vWP.xz, 4.2)));                 // a light pool within about eight metres
-    float side = smoothstep(-0.04, 0.04, dot(N.xz, vec2(-0.64, 0.77)) + (brush.r - 0.5) * 0.03), lid = smoothstep(0.93, 0.99, N.y);
-    vec3 roof = mix(ROOF_DARK, ROOF_PALE, max(side, lid * 0.55)) * mix(0.75, 1.0, warm) * (0.62 + 0.38 * fract(own * 7.7));
-    roof *= mix(vec3(1.12, 0.98, 0.84), vec3(0.94, 1.0, 1.10), fract(own * 3.1));
+    float side = smoothstep(-0.03, 0.03, dot(N.xz, vec2(-0.64, 0.77)) + (brush.r - 0.5) * 0.03), lid = smoothstep(0.93, 0.99, N.y);
+    vec3 roof = mix(ROOF_DARK, ROOF_PALE, mix(side, 0.42, lid)) * 0.86 * mix(0.75, 1.0, warm) * (0.62 + 0.38 * fract(own * 7.7));
+    roof *= mix(vec3(1.07, 0.99, 0.89), vec3(0.94, 1.0, 1.08), fract(own * 3.1));
     vec2 cell = floor(vUvM / vec2(2.3, 1.15) + vec2(own * 17.0, 0.0)); float h = fract(sin(dot(cell, vec2(12.99, 78.23)) + own * 41.0) * 4375.5);   // mended places
     roof *= h > 0.88 ? 1.32 : h < 0.13 ? 0.72 : 1.0;
     bool chimney = (vLayer == 26 || vLayer == 16) && N.y > 0.6;
-    alb = mix(WALL, roof, top) * hue; if (chimney) alb = ROOF_PALE * 1.05;
-    if (top > 0.5 && kLuma(tint) < 0.05) alb = roof * 0.45;                       // the short shadow of a chimney
+    alb = mix(WALL, roof, top) * hue; alb *= min(1.0, 0.215 / max(kLuma(alb), 1e-3));   // no roof is ever white
+    if (chimney || (stone && paint.g > 0.95)) alb = ROOF_PALE * mix(0.52, 0.95, top);
+    if (top > 0.5 && kLuma(tint) < 0.05) alb = roof * 0.62;                       // the short shadow of a chimney
     if (stone && top > 0.5) alb = ROOF_PALE * 0.72;                               // ridge stones and lids
     glint = top * smoothstep(0.80, 0.90, paint.g + (brush.g - 0.5) * 0.10);
     alb = mix(alb, mix(ROOF_PALE * 0.9, EDGE, warm), glint * (vLayer == 16 ? 0.0 : 1.0));
   } else if (vLayer == 11) alb = mix(alb, vec3(0.115, 0.135, 0.140), 0.7);      // streets and squares
+  else if (vLayer == 6) alb = vec3(0.046, 0.062, 0.068);                        // steep earth beyond the town
   else if (vLayer == 12) alb = vec3(0.036, 0.050, 0.054) + alb * 0.3;          // mud between the houses
   else if (stone) alb *= 1.05;
-  else if (vLayer == 19) alb = mix(alb, vec3(la), 0.25) * mix(0.62, 1.3, smoothstep(0.10, 0.34, kLuma(townLamp(vWP.xz, 4.2)))) + 0.01;                                // awnings are the colour spots of the squares
-  else if (vLayer == 9) alb = mix(vec3(0.030, 0.062, 0.050), vec3(0.075, 0.120, 0.062), smoothstep(-0.2, 0.7, N.y - 0.45 * N.x));   // yard trees: dark clumps with a pale cap
+  else if (vLayer == 19) { alb = mix(alb, vec3(la), 0.25) * mix(0.62, 1.3, smoothstep(0.10, 0.34, kLuma(townLamp(vWP.xz, 4.2)))) + 0.01; alb *= min(1.0, 0.20 / max(kLuma(alb), 1e-3)); }                                // awnings are the colour spots of the squares
+  else if (vLayer == 21) alb = mix(vec3(0.030, 0.062, 0.050), vec3(0.075, 0.120, 0.062), smoothstep(-0.2, 0.7, N.y - 0.45 * N.x));   // yard trees: dark clumps with a pale cap
   alb *= 0.80 + 0.42 * brush.g;
 
   // cool light from the opening above, in three steps, so that both slopes of a roof differ
   float q = dot(N, normalize(vec3(-0.50, 0.62, 0.60))) + (brush.r - 0.5) * 0.14;
-  float shade = smoothstep(-0.8, 0.5, textureLod(uTownSun, townUv(vWP.xz), 0.0).b * 20.0 - vWP.y + (brush.r - 0.5));    // the houses to the south-west stand in the light
+  float high = textureLod(uTownSun, townUv(vWP.xz), 0.0).b * 20.0, shade = smoothstep(-0.8, 0.5, high - vWP.y + (brush.r - 0.5)) * smoothstep(0.2, 1.2, high);    // the houses to the south-west stand in the light
   float tone = isHouse && top > 0.5 ? 0.86 : 0.34 + 0.36 * smoothstep(0.20, 0.34, q) + 0.46 * smoothstep(0.72, 0.86, q);
   float built = textureLod(uTownSun, townUv(vWP.xz), 0.0).g;
   float ao = mix(0.45, 1.0, paint.r) * (ground ? 1.0 - 0.72 * built : 1.0) * (N.y < 0.3 && isHouse ? 0.75 + 0.05 * min(vWP.y, 9.0) : 1.0);
@@ -101,11 +103,11 @@ void main() {
 #ifdef RUIN
   {   // the old city stands in the mist: strongest at its broken crown, gone at its foot; the sides that look at the opening hold a little light
     vec3 mist = kFog(vec3(0.0), vWP), dark = vec3(0.013, 0.019, 0.030); float rise = 1.0 - paint.a, nearby = 1.0 - smoothstep(118.0, 150.0, away);
-    float k = mix(0.30, 0.55, nearby) * mix(0.10, 1.0, smoothstep(0.05, 0.62, rise)) * (0.78 + 0.44 * paint.b) * (0.86 + 0.28 * brush.g), lit = smoothstep(0.35, 0.72, q) * mix(0.4, 1.0, paint.r) * (0.7 + 0.6 * paint.b);
-    c = mix(mist, dark * (1.0 + 1.2 * paint.g), k) + mist * lit * mix(0.30, 0.85, nearby) * smoothstep(0.0, 0.5, rise) + c * nearby * 0.35;
+    float k = mix(0.44, 0.58, nearby) * mix(0.10, 1.0, smoothstep(0.05, 0.62, rise)) * (0.78 + 0.44 * paint.b) * (0.86 + 0.28 * brush.g), lit = smoothstep(0.35, 0.72, q) * mix(0.4, 1.0, paint.r) * (0.7 + 0.6 * paint.b);
+    c = mix(mist, dark * (1.0 + 1.2 * paint.g), k) + mist * lit * mix(0.62, 0.85, nearby) * smoothstep(0.0, 0.5, rise) + c * nearby * 0.35;
   }
 #else
-  if (ground || vLayer == 6) {   // the empty slopes: wide strokes, and violet where no light of the town arrives
+  if (ground) {   // the empty slopes: wide strokes, and violet where no light of the town arrives
     float far = smoothstep(116.0, 170.0, away); vec4 wide = kBrush(vWP.xz * 0.22, dist); float n = kNoise2(vWP.xz * 0.016 + 3.7);
     c *= mix(1.0, 0.80 + 0.26 * n + 0.22 * (wide.g - 0.5), far); c = mix(c, vec3(0.027, 0.019, 0.078) + c * 0.35, far * smoothstep(0.30, 0.80, n * 0.55 + (away - 116.0) / 190.0) * 0.55);
   }

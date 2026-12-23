@@ -8,7 +8,7 @@ def stone(p, at, lean, h, w, seed, top=12):
     """One standing stone: a tall splinter with a slanted head, taller than a man."""
     K = 4.0; h4, w4 = h * K, w * K; a = np.array(lean, float); face = math.degrees(math.atan2(a[1], a[0])); d = np.r_[a * 0.10 * h4, 0]; o = Rock((-6.4, -6.4, -4.4), (6.4, 6.4, h4 + 3), 0.3, seed=seed, beds=(4, 10))  # carved four times as large, then shrunk
     o.blade(np.r_[0, 0, -4.0], np.r_[d[:2], h4], face + 180, w4 * 1.15, w4 * 0.62, breaks=0.25, step=0.3, chips=2.4, point=0.72, thin=0.75, cut=[top], round=0.4, k=0.3, flat=0.8); o.commit()
-    V, T, G = mesh.reduce(o, 620, 0.36); mesh.add(p, V / K + at, T, 'bone_plaster', G, None, lambda P, N: 0.8 * smooth(at[2] + 0.8, at[2], P[:, 2]) + 0.5 * smooth(0.5, 0.9, N[:, 2]), facet=strata.tones(V / K, T, seed=seed, lift=0.24, small=0.2))
+    V, T, G = mesh.reduce(o, 620, 0.36); mesh.add(p, V / K + at, T, 'rock_cliff', np.maximum(G, 0.82 * smooth(0.10, 0.45, V[:, 2] / h4)), None, lambda P, N: 0.8 * smooth(at[2] + 0.8, at[2], P[:, 2]) + 0.5 * smooth(0.5, 0.9, N[:, 2]), facet=strata.tones(V / K, T, seed=seed, lift=0.24, small=0.2))
 
 def dress(rock, height, coast):
     g = kit.rng(12); c = np.array([1.2, -5.6]); z = lambda q: float(height(np.array([q[0]]), np.array([q[1]]))[0]); p = kit.Part('ISL_Halfway_Shrine', seed=9); top = []
@@ -42,7 +42,9 @@ def path(p, height):
     i = 2.0
     while i < n - 2:
         k = int(i); side = g.uniform(-0.42, 0.42); c = Q[k] + X[k] * side * (a[k] + b[k]) * 0.5; r = g.uniform(0.34, 0.62); an = np.arange(6) / 6 * 6.283 + g.uniform(0, 1) + g.uniform(-0.25, 0.25, 6); z = float(height(c[:1], c[1:2])[0])
-        p.prism([(math.cos(u) * r * g.uniform(0.85, 1.15), math.sin(u) * r * 0.78 * g.uniform(0.85, 1.15)) for u in an], 0.22, 'paving_ivory', (*c, z + 0.02), (g.uniform(-2.5, 2.5), g.uniform(-2.5, 2.5), math.degrees(math.atan2(X[k][1], X[k][0]))), bevel=0.05, tint=tuple(np.array([0.80, 0.76, 0.74]) * g.uniform(0.9, 1.1)), wear=0.25); i += g.uniform(2.6, 5.0)
+        ya = math.atan2(X[k][1], X[k][0]); poly = [(math.cos(u) * r * g.uniform(0.85, 1.15), math.sin(u) * r * 0.78 * g.uniform(0.85, 1.15)) for u in an]; poly = [(math.cos(ya) * u - math.sin(ya) * v, math.sin(ya) * u + math.cos(ya) * v) for u, v in poly]; hz = lambda x, y: float(height(np.array([x]), np.array([y]))[0]); sx, sy = (hz(c[0] + 0.4, c[1]) - hz(c[0] - 0.4, c[1])) / 0.8, (hz(c[0], c[1] + 0.4) - hz(c[0], c[1] - 0.4)) / 0.8
+        up = np.array([-sx + g.uniform(-0.03, 0.03), -sy + g.uniform(-0.03, 0.03), 1.0]); up /= np.linalg.norm(up); e1 = np.cross([0, 1.0, 0], up); e1 /= np.linalg.norm(e1); M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = e1, -up, np.cross(up, e1), np.r_[c, z + 0.075]
+        p.prism(poly, 0.22, 'paving_ivory', m=M, bevel=0.05, tint=tuple(np.array([0.80, 0.76, 0.74]) * g.uniform(0.9, 1.1)), wear=0.25); i += g.uniform(2.6, 5.0)
 
 def meadow(w, height, coast):
     """Tufts beside the path, around the stones and in loose drifts over the lawn, so that it is no green plate."""
@@ -51,3 +53,17 @@ def meadow(w, height, coast):
     P = np.c_[g.uniform(-11, 11, 900), g.uniform(-10, 10, 900)]; f = kit.noise(np.c_[P / 3.1, 0 * P[:, 0]], 21) + 0.35 * kit.noise(np.c_[P / 1.2, 0 * P[:, 0]], 22); far = np.min(np.linalg.norm(P[:, None] - Q[None], axis=2), 1); P = P[(f > 0.12) & (coast.inside(P[:, 0], P[:, 1]) < -0.8) & (far > 1.3)]; B.append(P)
     B = np.vstack(B); n = len(B); k = g.integers(4, 7, n); r = np.repeat(np.arange(n), k); an = g.uniform(0, 6.283, len(r)); d = np.c_[np.cos(an), np.sin(an), 0 * an]; big = np.clip(g.normal(1, 0.3, n), 0.5, 1.8)[r]; C = grass.GREEN[g.choice(4, n, p=[.4, .25, .25, .1])][r] * g.uniform(0.85, 1.05, (len(r), 1))
     grass.blades(w, np.c_[B, height(B[:, 0], B[:, 1]) - 0.04][r] + d * 0.10 * g.random((len(r), 1)), [0, 0, 1] + d * g.uniform(0.2, 0.75, (len(r), 1)), big * g.uniform(0.22, 0.44, len(r)), g.uniform(0.05, 0.095, len(r)), d, [0, 0, 1.3] + d * 0.3, C * 0.70, np.clip(C, 0, 1), 0.10, d * 0.05, g.uniform(0.2, 1.0, len(r)), 'spike')
+
+def vines(height, coast, V, T):
+    """Two curtains of leaves at the south and east rim. Returns the leaves; the stems are built here."""
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+    g = kit.rng(33); sc = EmbreeScene(); TriangleMesh(sc, V[T].astype(np.float32)); leaf, stem = kit.Part('ISL_Halfway_Vines_Grass', seed=11), kit.Part('ISL_Halfway_VineStems_Grass', seed=12)
+    for x, z, width, n, long in ((7.5, 8.5, 5.0, 9, 6.5), (-7.5, 8.0, 3.5, 6, 4.5), (11.5, -1.0, 3.0, 5, 5.0)):
+        s0 = coast.find(x, z)
+        for j in range(n):
+            f = g.uniform(-1, 1); q, o = coast.at(s0 + f * width / 2, 1.0); O = np.r_[dirv(o), 0]; L = max(1.6, long * (1 - 0.7 * abs(f)) * g.uniform(0.5, 1.05)); m = max(7, int(L * 1.8)); t = np.linspace(0, 1, m); y = np.r_[-0.35, -0.12, -0.02, -0.4 - (L - 0.4) * t]; r = np.r_[-0.5, -0.1, 0.40, 0.65 - 0.2 * t]; X = np.r_[dirv(o + 90), 0]; a = g.uniform(0, 6); P = np.r_[q, float(height(q[:1], q[1:2])[0])] + O * r[:, None] + [0, 0, 1] * y[:, None] + X * np.r_[0, 0, 0, 0.3 * np.sin(t * 4 + a) * t][:, None]
+            for k in range(3, len(P)):
+                hit = sc.run((P[k] + O * 5)[None].astype(np.float32), (-O)[None].astype(np.float32), query='DISTANCE')[0]; sh = max(5 - hit + 0.14 if hit < 7 else -9, r[k - 1] - 0.3 * (y[k - 1] - y[k]) - r[k], 0.0); r[k] += sh; P[k] = P[k] + O * sh
+            P[3:-1] = P[3:-1] * 0.6 + (P[2:-2] + P[4:]) * 0.2; grass.vine(leaf, stem, P, size=g.uniform(0.32, 0.45), per=13, wide=0.36, seed=900 + j + int(x * 7 + 90), out=O)
+    stem.build(); return leaf

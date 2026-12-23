@@ -87,7 +87,7 @@ def rock_cliff():
     A torn light upper edge, a calm middle with visible diagonal strokes, a darker foot. Value follows the facet and nothing else: soft patches read as camouflage.
     Facets are never outlined, or they turn into crazy paving."""
     c = Canvas(size('rock_cliff'), seed=22); r = c.r; s = c.size; n = c.n
-    ids, bed, f, turn = ledges(c, (.02, .43, .66), (1.3, 4.2), wob=.42); k = len(turn); t = turn[ids]
+    ids, bed, f, turn = ledges(c, (.02, .47, .69), (1.6, 4.6), wob=.62); k = len(turn); t = turn[ids]
     tone = jitter(r, pick(r, k, ['#A08C79', '#A5927C', '#9B897C'], [3, 2, 2]), .006, .002); D = tone[ids]; D = mix(D, '#C6B293', .34 * np.clip(t, 0, 1)); D = mix(D, '#76666C', .34 * np.clip(-t, 0, 1))
     hem = 1 + .5 * c.noise(.9, 11, 2); up, foot = sstep(.86, 1.0, f + .04 * hem), sstep(.42, .0, f * hem)
     D = mix(D, '#CDB899', .30 * up); D = mix(D, '#6A5A5F', .34 * foot)
@@ -101,8 +101,8 @@ def rock_cliff():
         if Q[-1, 0] < Q[0, 0]: Q = Q[::-1]
         d = Q[-1] - Q[0]; L = np.linalg.norm(d); m = len(Q); q = np.linspace(0, 1, m)
         if abs(d[1]) < .75 * L:                                                                                                                  # upper edge of a bed: a shadow line that thins out, broken light under it
-            if r.random() < .55: c.line(Q + [0, .03], np.interp(q, [0, .4, 1], [.2, 1, .2]) * r.uniform(.05, .10), jitter(r, hexc('#66565F')[None], .01)[0], op=r.uniform(.30, .55), h=.05, dry=.4, rag=.7, step=.34, bristles=6)
-            if r.random() < .62:
+            if r.random() < .42: c.line(Q + [0, .03], np.interp(q, [0, .4, 1], [.2, 1, .2]) * r.uniform(.05, .10), jitter(r, hexc('#66565F')[None], .01)[0], op=r.uniform(.30, .55), h=.05, dry=.4, rag=.7, step=.34, bristles=6)
+            if r.random() < .55:
                 a = r.uniform(0, .4); b = min(1, a + r.uniform(.35, .7)); w = (q >= a) & (q <= b)
                 if w.sum() > 2: c.line(Q[w] - [0, .055], np.interp(q[w], [a, (a + b) / 2, b], [.4, 1.1, .3]) * r.uniform(.05, .085), jitter(r, pick(r, 1, ['#DCC8A4', '#CDB899', '#D3BBA0'], [2, 2, 1]), .01)[0], op=r.uniform(.5, .8), h=.9, dry=.45, rag=.7, step=.36, bristles=7)
         elif r.random() < .28 and m > 6:                                                                                                         # leaning cut: mostly only a change of tone

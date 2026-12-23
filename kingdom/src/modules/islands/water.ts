@@ -119,10 +119,10 @@ void main() {
   float stroke = smoothstep(0.66, 0.74, row * 0.80 + group * 0.34 + (br.r - 0.5) * 0.22) * smoothstep(0.35, 0.62, group);
   float dark = smoothstep(0.60, 0.72, kNoise2(vec2(q.x * 0.42 + 50.0, (q.y + bow * 0.4) * 3.4 - drift)) + (br.g - 0.5) * 0.18);   // a few deeper strokes between them
   vec3 n = normalize(vN + vec3(along.x, 0.0, along.y) * (br.b - 0.5) * 0.06 + vec3(across.x, 0.0, across.y) * ((br.a - 0.5) * 0.16 + (row - 0.5) * 0.10));
-  float fres = pow(1.0 - kSat(dot(normalize(vN), V)), 2.2);
+  float fres = pow(1.0 - kSat(dot(normalize(vN), V)), 2.2) * (1.0 - 0.65 * min(speed, 1.0));
   float sun = kKeyShadow(vWP + vN * 0.05, vN, dist, 0.1); sun = smoothstep(0.15, 0.85, sun + (br.r - 0.5) * 0.4);
   // #24545C is the base; the sky lies on it as one soft gradient, lighter and warmer towards the far edge
-  vec3 deep = vec3(0.0176, 0.0887, 0.1070), base = mix(deep * 2.3, deep * 3.0, sun), sky = mix(vec3(0.30, 0.52, 0.52), vec3(0.92, 0.84, 0.62), smoothstep(0.22, 0.75, fres + (br.g - 0.5) * 0.08));
+  vec3 deep = vec3(0.0176, 0.0887, 0.1070), base = mix(deep * 2.9, deep * 3.6, sun), sky = mix(vec3(0.30, 0.52, 0.52), vec3(0.92, 0.84, 0.62), smoothstep(0.22, 0.75, fres + (br.g - 0.5) * 0.08));
   vec3 up = mix(base, sky, kSat(0.10 + 0.85 * fres)); up *= 1.0 - 0.24 * dark;
   up = mix(up, mix(vec3(0.46, 0.62, 0.66), vec3(1.0, 0.92, 0.72), sun), stroke * mix(0.55, 0.70, sun));
   up = mix(up, vec3(0.72, 0.78, 0.78) * mix(0.55, 1.1, sun), min(speed, 1.0) * 0.55 * smoothstep(0.52, 0.66, kNoise2(vec2(q.x * 0.8, q.y * 3.8)) + (br.r - 0.5) * 0.3));

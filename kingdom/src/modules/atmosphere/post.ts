@@ -11,6 +11,9 @@ import { K_TONE } from './look';
 import { AirMarch } from './march';
 import { DEPTH_FUNCS, Pass } from './pass';
 
+/** ?brush=0 shows the picture without the brush step, to compare. */
+const BRUSH_OFF = new URLSearchParams(location.search).get('brush') === '0';
+
 export class FramePipeline {
   private main!: WebGLRenderTarget; private ao!: WebGLRenderTarget; private aoB!: WebGLRenderTarget; private ldr!: WebGLRenderTarget; private brushed: WebGLRenderTarget | null = null;
   private readonly down: WebGLRenderTarget[] = []; private readonly up: WebGLRenderTarget[] = [];
@@ -139,7 +142,7 @@ export class FramePipeline {
           M += m; Q += q; m /= 9.0; vec3 v = abs(q / 9.0 - m * m); float w = 1.0 / (1e-5 + pow(v.r + v.g + v.b, 2.0)); sum += vec4(m, 1.0) * w;
         }
         M /= 36.0; vec3 V = abs(Q / 36.0 - M * M); float rich = sqrt((V.r + V.g + V.b) / 3.0);   // joints and leaves are faint contrasts and melt; windows, lamps and gold are strong ones and stay
-        outColor = vec4(mix(own, sum.rgb / sum.a, k * mix(1.0, 0.15, smoothstep(0.05, 0.13, rich))), 1.0);
+        outColor = vec4(mix(own, sum.rgb / sum.a, k * mix(0.70, 0.10, smoothstep(0.05, 0.13, rich))), 1.0);
       }`, { tSrc: { value: null }, tDepth: { value: null }, uInvProj: this.invProj, uTexel: { value: new Vector2() }, uStep: { value: 1 } });
     this.aa = new Pass('fxaa', /* glsl */ `
       uniform sampler2D tSrc; uniform vec2 uTexel;
@@ -173,7 +176,7 @@ export class FramePipeline {
     const small = () => new WebGLRenderTarget(hw, hh, { type: HalfFloatType, depthBuffer: false });
     this.ao = small(); this.aoB = small();
     this.ldr = new WebGLRenderTarget(w, h, { type: UnsignedByteType, depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter });
-    this.brushed = q.level === 'low' ? null : this.ldr.clone();
+    this.brushed = q.level === 'low' || BRUSH_OFF ? null : this.ldr.clone();
     for (let i = 0, x = hw, y = hh; i < 6 && x > 8 && y > 8; i++, x >>= 1, y >>= 1) {
       this.down.push(new WebGLRenderTarget(x, y, { type: HalfFloatType, depthBuffer: false }));
       this.up.push(new WebGLRenderTarget(x, y, { type: HalfFloatType, depthBuffer: false }));

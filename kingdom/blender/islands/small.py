@@ -91,7 +91,8 @@ def build(i):
     # simple walkable top
     a = np.linspace(0, real.n, 40, endpoint=False).astype(int); C = real.P[a]; cz = height(C[:, 0], C[:, 1]); V2 = np.vstack([np.c_[C, cz], np.c_[C * 0.6, height(C[:, 0] * 0.6, C[:, 1] * 0.6)], [[0, 0, float(height(np.zeros(1), np.zeros(1))[0])]]]); n = 40; F = [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)] + [(n + k, n + (k + 1) % n, 2 * n) for k in range(n)]
     if not far: t.collider_mesh('Top_' + i, V2, F)
-    t.build(); kit.finish(smooth=34, dist=12 * min(1, rx / 40), strength=1.0); far or (halfway.meadow(w2, height, real) if i == 'halfway' else None, grass.build(w2)); kit.export(f'islands/{i}.glb'); print(i, 'total', round(time.time() - t0, 1))
+    lv = halfway.vines(height, real, V, T) if i == 'halfway' else None
+    t.build(); kit.finish(smooth=34, dist=12 * min(1, rx / 40), strength=1.0); far or (halfway.meadow(w2, height, real) if i == 'halfway' else None, lv and grass.build(lv), grass.build(w2)); kit.export(f'islands/{i}.glb'); print(i, 'total', round(time.time() - t0, 1))
     if '--look' in sys.argv: x, y, z = d['pos']; e = max(rx * 2.6, d['depth'] * 1.5); return preview.render([(V, T, 'rock', strata.tones(V, T, seed=seed, lift=0.10))], ((e * 0.5, -d['depth'] * 0.25, e * 1.5), (0, -d['depth'] * 0.42, 0), 42), (640, 480), (0, 0, 0))
 
 ids = [a for a in sys.argv[1:] if a in SPEC] or [a for a in SPEC if a != 'halfway']; A = [build(i) for i in ids]

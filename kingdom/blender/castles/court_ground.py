@@ -19,7 +19,7 @@ def inlay(p, top=0.0):
     drawn out along the line of sight from the terrace, so that from there it has its true shape."""
     away = DISC - EYE_; away /= np.linalg.norm(away); lay = np.eye(4); lay[:3, 0], lay[:3, 1], lay[:3, 2] = (away[1], -away[0], 0), (0, 0, -1), (*away, 0)
     def piece(q, t=(1, 1, 1)):
-        q = P.ccw(np.array(q, float) - [0, 0.42]); lay[:3, 3] = (*DISC, top + 0.004); P.plate(p, P.offset(q, 0.055), thick=0.05, mat=PAVE, bevel=0.004, m=lay.copy(), tint=(0.30, 0.26, 0.36)); lay[:3, 3] = (*DISC, top + 0.012); P.plate(p, q, thick=0.06, mat=GOLD, bevel=0.016, m=lay.copy(), tint=t)
+        q = P.ccw(np.array(q, float) - [0, 0.42]); lay[:3, 3] = (*DISC, top + 0.004); P.plate(p, P.offset(q, 0.07), thick=0.05, mat=PAVE, bevel=0.004, m=lay.copy(), tint=(0.10, 0.08, 0.14)); lay[:3, 3] = (*DISC, top + 0.012); P.plate(p, q, thick=0.06, mat=GOLD, bevel=0.016, m=lay.copy(), tint=t)
     side = np.array([(1.42, 0.50), (1.56, 1.10), (1.98, 2.50), (1.45, 1.92), (0.86, 1.36), (0.45, 2.02), (0.0, 3.05)]); piece(np.vstack([side, (side[:-1] * [-1, 1])[::-1]]))
     piece([(-1.40, 0.0), (1.40, 0.0), (1.42, 0.34), (-1.42, 0.34)]); oval = lambda x, y, r, n=14: P.circle(1, n) * [r, r * 1.6] + [x, y]
     for x, y in ((-2.06, 2.92), (2.06, 2.92), (0, 3.50)): piece(oval(x, y, 0.17))
@@ -34,7 +34,7 @@ def paving(p):
     ground(p, apron, -0.060); ground(p, circle(DISC, DISC_R - 0.1), -0.034, wear=0.35); ground(p, circle(FOUNT, PLACE_R - 0.25, 40), -0.044)
     C = kit.resample(MAIN, 1.0); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; Q = np.stack([T[:, 1], -T[:, 0]], 1); W_ = lambda f: (6.6 + 0.8 * f + 5.4 * np.maximum(0, f - 0.72) ** 1.2 * 3) / 2 - 0.25; f_ = np.linspace(0, 1, len(C))[:, None]; earth(p, np.vstack([C + Q * W_(f_), (C - Q * W_(f_))[::-1]]))
     path(p, [GATE + [0, -0.02], GATE + [0.3, 6.0]], lambda f: 8.6 + 3.4 * f, avoid=av[:1])
-    path(p, MAIN, lambda f: 6.6 + 0.8 * f + 5.4 * max(0, f - 0.72) ** 1.2 * 3, avoid=av, across=(0.8, 1.5), course=(0.7, 1.15), sunk=True, gone=0.055, ragged=0.24)
+    path(p, MAIN, lambda f: 6.6 + 0.8 * f + 5.4 * max(0, f - 0.72) ** 1.2 * 3, avoid=av, across=(0.95, 1.7), course=(0.8, 1.3), sunk=True, gone=0.055, ragged=0.24)
     a, b = DISC + [-0.6, 3.6], FOUNT + [0.6, -7.2]; earth(p, [a + [-2, 0], a + [2, 0], b + [2, 0], b + [-2, 0]]); path(p, [a, b], 4.4, avoid=av, sunk=True, gone=0.04); path(p, [GATE + [-4.0, 4.0], GATE + [-6.6, 2.0], GATE + [-8.6, -1.4]], 1.7, across=(0.9, 1.7), ragged=0.1, sunk=True)
     # stepping stones towards the wall stair: each lies alone in the grass
     S = kit.resample(WESTPATH, 0.98)
@@ -46,7 +46,8 @@ def paving(p):
     ring(p, DISC, 4.42, DISC_R - 0.02, 26, 0.1, dark, 0.14); ring(p, DISC, 4.22, 4.42, 20, 0.3, honey, 0.10, gap=0.012, cutp=0.2, b=0.02)
     ring(p, DISC, 3.42, 4.22, 18, 0.0, pale, 0.06); ring(p, DISC, 3.27, 3.42, 16, 0.2, dark, 0.1, gap=0.010, cutp=0.2, b=0.02)
     #                                                                              the dark field is ground flat, so that the gold can lie in it
-    ring(p, DISC, 2.1, 3.27, 13, 0.12, (0.54, 0.51, 0.68), 0.10, tilt=(0, 0), cutp=0.3, flat=True); ring(p, DISC, 0.0, 2.1, 7, 0.4, (0.57, 0.53, 0.70), 0.08, tilt=(0, 0), cutp=0.3, flat=True); inlay(p)
+    ground(p, circle(DISC, 3.34), -0.022, col=(0.22, 0.18, 0.27), wear=0.0)
+    ring(p, DISC, 2.1, 3.27, 13, 0.12, (0.30, 0.265, 0.42), 0.16, tilt=(0, 0), cutp=0.3, flat=True); ring(p, DISC, 0.0, 2.1, 7, 0.4, (0.33, 0.29, 0.45), 0.16, tilt=(0, 0), cutp=0.3, flat=True)
     # round place: rings that get calmer outwards, the last one ragged
     r = 5.0; R_ = [5.0, 5.75, 6.55, 7.4, 8.05, PLACE_R + 0.05]
     for i, (a, b) in enumerate(zip(R_[:-1], R_[1:])): n = int(2 * math.pi * (a + b) / 2 / (1.0 + 0.1 * i)); ring(p, FOUNT, a, b, n, g.uniform(0, 1), dark if i == 3 else pale, 0.16 if i != 3 else 0.12, skip=(lambda c: g.random() < 0.05) if i == 4 else None)
@@ -86,6 +87,7 @@ def fountain(p, wat):
 
 kit.reset(); a, b, c = kit.Part('CRT_Paving', 21), kit.Part('CRT_Fountain', 22), kit.Part('CRT_Water', 23)
 paving(a); fountain(b, c); p0 = np.array([*DISC, 0])
-finish_paint(a, moss_up(0.16, 0, 3)); finish_paint(b, moss_up(0.16, 0.02, 8, (1.0, 0.45))); gone = cull((a, b), reach=0.4, share=0.12)
+_m = moss_up(0.16, 0, 3); finish_paint(a, lambda V, N, X: np.where(np.linalg.norm(V[:, :2] - DISC, axis=1) < 3.35, X * 0.0, _m(V, N, X)));      # the emblem is kept clean
+finish_paint(b, moss_up(0.16, 0.02, 8, (1.0, 0.45))); gone = cull((a, b), reach=0.4, share=0.12); gold = kit.Part('t', 24); inlay(gold); a.merge(gold, vary=False)      # after the cull: it would take the stones under the gold for hidden ones
 for q in (a, b, c): print(q.name, q.tris); q.build()
 kit.finish(rays=40, dist=4.0, occluders=[gone]); kit.save('blender/castles/court_ground.blend'); kit.export('castles/court_ground.glb')

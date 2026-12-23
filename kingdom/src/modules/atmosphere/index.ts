@@ -30,7 +30,7 @@ function ownUniforms(layout: Ctx['layout']) {
     uSceneDepth: { value: null as Texture | null },
     uBakeVol: { value: emptyVolume() }, uBakeDir: { value: emptyVolume() }, uBakeMin: { value: new Vector3() }, uBakeSize: { value: new Vector3(1, 1, 1) }, uBakeOn: { value: 0 },
     uCourtVol: { value: emptyVolume() }, uCourtMin: { value: new Vector4() }, uCourtSize: { value: new Vector3(1, 1, 1) }, uLaneLine: { value: new Vector4(0, 0, 1, 0) }, uLaneHalf: { value: LANE.half },
-    uCloudCol: { value: ['#F8DCB6', '#E6BBA2', '#A894B6', '#6C7DA0'].map(paint) },
+    uCloudCol: { value: ['#FBDBA8', '#E8B596', '#A894B6', '#6C7DA0'].map(paint) },
     uCloudSun: { value: new Vector3() },
     uPaintGain: { value: 1 },
   };
@@ -143,7 +143,7 @@ export class Atmosphere implements KingdomModule {
     {   // edge light: the low sun above, the pale gap in the clouds below. Strongest when we look against it
       const v = this.edge.copy(m < 0.5 ? U.uSunDir.value : this.gapDir).transformDirection(ctx.camera.matrixWorldInverse), l = Math.hypot(v.x, v.y) || 1, R = this.pipeline.rim, k = Math.min(1, Math.abs(m - 0.5) * 3);
       R.uRim.value.x = v.x / l; R.uRim.value.y = v.y / l;
-      if (m < 0.5) { const s = Math.min(1, Math.max(0, (0.12 - v.z) / 0.35)); R.uRim.value.w = k * (0.12 + 0.88 * s); R.uRimCol.value.set(0.62, 0.40, 0.19); } else { R.uRim.value.w = k; R.uRimCol.value.set(0.060, 0.135, 0.145); }
+      if (m < 0.5) { const s = Math.min(1, Math.max(0, (0.12 - v.z) / 0.35)); R.uRim.value.w = k * (0.12 + 0.88 * s); R.uRimCol.value.set(0.62, 0.40, 0.19); } else { R.uRim.value.w = k * 0.72; R.uRimCol.value.set(0.060, 0.135, 0.145); }
     }
     g.uAoTint.value.copy(hex('#5A4A78')).lerp(hex('#142A38'), m);
   }

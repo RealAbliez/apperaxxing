@@ -88,17 +88,17 @@ if 'roots' in what:
     kit.finish(smooth=40, dist=2.5); kit.export('islands/roots.glb')
     # thin ones: side roots that leave the big ones, and a fringe under the grass lip. Paint.A = sway weight
     kit.reset(); fr = {}
-    def thin(key, Q, r0, seg, stiff): p = fr.setdefault(key, kit.Part('ISL_Rootlets_' + key, seed=40 + len(fr))); n = len(Q); t = np.linspace(0, 1, n); L = np.linalg.norm(np.diff(Q, axis=0), axis=1).sum(); w = smooth(0.35, 1.0, t) * min(1, L / 14) * stiff; p.tube(Q, r0 * (1 - t) ** 0.7 + 0.045, 'bark', seg=seg, caps=False, vtint=np.repeat(np.ones((n, 3)) * g.uniform(0.7, 1.0) * [1.0, 0.92, 0.86], seg, 0), wear=np.repeat(w, seg), rnd=g.random())
+    def thin(key, Q, r0, seg, stiff): p = fr.setdefault(key, kit.Part('ISL_Rootlets_' + key, seed=40 + len(fr))); n = len(Q); t = np.linspace(0, 1, n); L = np.linalg.norm(np.diff(Q, axis=0), axis=1).sum(); w = smooth(0.35, 1.0, t) * min(1, L / 14) * stiff; p.tube(Q, r0 * (1 - t) ** 0.7 + 0.06, 'bark', seg=seg, caps=False, vtint=np.repeat(np.ones((n, 3)) * g.uniform(0.7, 1.0) * [1.0, 0.92, 0.86], seg, 0), wear=np.repeat(w, seg), rnd=g.random())
     for Q, rad, key in free:
         for _ in range(int(4 + len(Q) / 7)):
-            i = int(g.uniform(0.12, 0.9) * len(Q)); L = g.uniform(3, 14) * (0.5 + 0.8 * rad[i]); a = g.uniform(0, 6.283); t = np.linspace(0, 1, 8)[:, None]; d = np.array([math.cos(a), math.sin(a), 0]); thin(key, Q[i] + d * (rad[i] * 0.6 + 1.5 * L ** 0.4 * np.sin(np.minimum(t * 1.7, 1.57))) - [0, 0, 1] * t ** 1.5 * L + 0.3 * np.c_[np.sin(t * 7 + a), np.cos(t * 6 + a), 0 * t] * t, 0.09 + 0.10 * min(rad[i], 1), 5, 0.9)
+            i = int(g.uniform(0.12, 0.9) * len(Q)); L = g.uniform(3, 14) * (0.5 + 0.8 * rad[i]); a = g.uniform(0, 6.283); t = np.linspace(0, 1, 8)[:, None]; d = np.array([math.cos(a), math.sin(a), 0]); thin(key, Q[i] + d * (rad[i] * 0.6 + 1.5 * L ** 0.4 * np.sin(np.minimum(t * 1.7, 1.57))) - [0, 0, 1] * t ** 1.5 * L + 0.3 * np.c_[np.sin(t * 7 + a), np.cos(t * 6 + a), 0 * t] * t, 0.09 + 0.10 * min(rad[i], 1), 3, 0.9)
     s = 0.0
     while s < lawn_coast.n:
         q, o = lawn_coast.at(s, 1.0); az = math.degrees(math.atan2(*(q - AX)[::-1])); s += g.exponential(1.9) if -178 < az < -10 else g.exponential(6)
         if lip_amount(np.array([[*q, 0]]))[0] < 0.7: continue
         for _ in range(g.integers(1, 4)):
             L = g.uniform(0.6, 1.7) if (h := g.random()) < 0.5 else g.uniform(1.7, 3.2) if h < 0.85 else g.uniform(3.5, 6.0); d = np.r_[dirv(o + g.uniform(-40, 40)), 0]; q2 = q + dirv(o + 90) * g.uniform(-0.8, 0.8); z0 = float(top_height(q2[:1], q2[1:2])[0]) - 0.95; t = np.linspace(0, 1, 6)[:, None]; a = g.uniform(0, 6)
-            thin('West' if az < -115 or az > 135 else 'South' if az < -35 else 'East', np.r_[q2, z0] + d * (-0.9 + 1.25 * np.minimum(t * 3, 1) - 0.25 * t) - [0, 0, 1] * t ** 1.15 * L + 0.17 * np.c_[np.sin(t * 5 + a), np.cos(t * 7 + a), 0 * t] * t * L ** 0.6, g.uniform(0.06, 0.10) + 0.012 * L, 4, 0.8)
+            thin('West' if az < -115 or az > 135 else 'South' if az < -35 else 'East', np.r_[q2, z0] + d * (-0.9 + 1.25 * np.minimum(t * 3, 1) - 0.25 * t) - [0, 0, 1] * t ** 1.15 * L + 0.17 * np.c_[np.sin(t * 5 + a), np.cos(t * 7 + a), 0 * t] * t * L ** 0.6, g.uniform(0.06, 0.10) + 0.012 * L, 3, 0.8)
     for p in fr.values(): p.build()
     kit.finish(smooth=80, dist=1.5); kit.export('islands/rootlets.glb')
 
@@ -108,7 +108,10 @@ if 'vines' in what:   # five or six curtains of leaves: from the lip, longest in
         s0 = lawn_coast.find(gx, gz)
         for j in range(n):
             f = g.uniform(-1, 1); q, o = lawn_coast.at(s0 + f * width / 2, 1.0); O = np.r_[dirv(o), 0]; X = np.r_[dirv(o + 90), 0]; z0 = float(top_height(q[:1], q[1:2])[0]); L = max(2.6, long * (1 - 0.75 * abs(f)) * g.uniform(0.45, 1.05)); m = max(8, int(L * 1.1)); t = np.linspace(0, 1, m); a = g.uniform(0, 6)
-            y = np.r_[np.array([0.10, 0.16, 0.02]), -0.5 - (L - 0.5) * np.linspace(0, 1, m) ** 1.05]; r = np.r_[np.array([-1.5, -0.5, 0.35]), 0.95 + 0.10 * np.sin(t * 4 + a) - 0.35 * t]; x = np.r_[0, 0, 0, 0.22 * L ** 0.5 * np.sin(t * 3.3 + a) * t]; P = np.r_[q, z0] + O * r[:, None] + X * x[:, None] + [0, 0, 1] * y[:, None]
+            y = np.r_[np.array([-0.40, -0.12, -0.02]), -0.5 - (L - 0.5) * np.linspace(0, 1, m) ** 1.05]; r = np.r_[np.array([-0.5, 0.0, 0.45]), 0.95 + 0.10 * np.sin(t * 4 + a) - 0.35 * t]; x = np.r_[0, 0, 0, 0.22 * L ** 0.5 * np.sin(t * 3.3 + a) * t]; P = np.r_[q, z0] + O * r[:, None] + X * x[:, None] + [0, 0, 1] * y[:, None]
+            for k in range(3, len(P)):   # it lies on the rock where that sticks out and hangs free below an overhang
+                hit = cast(P[k] + O * 7, -O)[0]; front = 7 - hit + 0.22 if hit < 9 else -9; shift = max(front, (r[k - 1] - 0.22 * (y[k - 1] - y[k])) - r[k], 0.0); r[k] += shift; P[k] = P[k] + O * shift
+            P[3:-1] = P[3:-1] * 0.6 + (P[2:-2] + P[4:]) * 0.2
             grass.vine(leaf, stem, P, size=g.uniform(0.50, 0.72), per=11, wide=0.62, seed=700 + j * 13 + int(gx + 100), out=O)
     st = stem.build(); kit.finish([st], smooth=80, dist=1.0); grass.build(leaf); kit.export('islands/vines.glb')
 
@@ -152,10 +155,10 @@ if 'chains' in what:
 if 'rocks' in what:
     kit.reset(); caps, blades_of = {}, {}; SH = [(3.2, 2.4, 3.4, 850, 1), (4.2, 2.2, 2.2, 800, 1), (2.2, 2.0, 4.6, 700, 0), (2.6, 1.7, 1.8, 420, 0), (1.7, 1.5, 2.4, 320, 0), (1.9, 1.3, 1.0, 230, 0), (1.2, 1.0, 1.3, 170, 0)]
     for k, (x, y, z, n, cap) in enumerate(SH):  # size about 1..4 m, scaled when placed
-        x, y, z = 4 * x, 4 * y, 4 * z; o = Rock((-x, -y, -z * 1.1), (x, y, z * 0.7), 0.3, seed=90 + k, beds=(3, 9)); top = 0.32 * z; o.boulder((0, 0, -0.05 * z), (x * 1.0, y * 1.0, z * 0.75), (8, -6, 20 * k), sides=12, round=0.5, k=0.3); m = 3 if k < 3 else 2 if k < 5 else 1
+        x, y, z = 4 * x, 4 * y, 4 * z; o = Rock((-x * 1.05, -y * 1.05, -z * 1.1), (x * 1.05, y * 1.05, z * 1.15), 0.3, seed=90 + k, beds=(3, 9)); top = 0.32 * z; o.boulder((0, 0, -0.05 * z), (x * 1.0, y * 1.0, z * 0.75), (8, -6, 20 * k), sides=12, round=0.5, k=0.3); m = 3 if k < 3 else 2 if k < 5 else 1
         for j in range(m): a = j * 360 / m + 40 * k; o.blade(np.r_[dirv(a) * 0.20 * x, top * 0.9], np.r_[dirv(a) * 0.10 * x, -z * (0.95 - 0.22 * j)], a, 0.55 * x, 0.42 * x, breaks=0.6, chips=1.5, point=0.35, round=0.45, k=0.3)
         if cap:   # an uneven head: broken teeth of different height instead of a flat lid
-            for j, (h, wd) in enumerate(((0.62, 0.62), (0.40, 0.52), (0.22, 0.46), (0.50, 0.30))): a = j * 97 + 50 * k; o.blade(np.r_[dirv(a) * 0.36 * x, h * z], np.r_[dirv(a) * 0.24 * x, -0.5 * z], a + 20, wd * x * 1.1, 0.5 * x, breaks=0.3, chips=1.5, point=0.8, thin=0.8, cut=[g.choice([-1, 1]) * g.uniform(12, 30)], round=0.45, k=0.3)
+            for j, (h, wd) in enumerate(((0.72, 0.60), (0.40, 0.55), (0.18, 0.50), (0.52, 0.32))): a = j * 97 + 50 * k; o.blade(np.r_[dirv(a) * 0.36 * x, h * z], np.r_[dirv(a) * 0.24 * x, -0.5 * z], a + 20, wd * x * 1.1, 0.5 * x, breaks=0.3, chips=1.5, point=0.8, thin=0.8, cut=[g.choice([-1, 1]) * g.uniform(22, 42)], round=0.45, k=0.3)
         o.commit()
         if not cap: o.plane((0.25, 0.1, 1), top * 1.15)
         V, T, G = mesh.reduce(o, n, 0.40); V = V / 4; x, y, z = x / 4, y / 4, z / 4; p = kit.Part(f'ISL_Rock_{"ABCDEFG"[k]}', seed=50 + k); zt = V[:, 2].max()

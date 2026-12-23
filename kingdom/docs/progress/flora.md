@@ -24,3 +24,8 @@ Python bakes all cards into world-space chunks (`public/assets/flora/*.bin`), th
   - tower trees at `SKT_plant_tree_*` (trees.py `tower_trees`), bracket fungus `blender/flora/fungus.py` (places from scatter.py lower), `SKT_ivy_stop_*` honoured in the alley, centroid varyings.
 * 20:00 round 1 finished: SWAP = 48 m, calmer ivy from afar, bigger chunks (252-322 calls), moss needs a seat. `tools/flora/build_all.sh` ran from start to end in 2 minutes. Leaves on the wall are at full detail below 48 m only.
   Open: triangles in s_court (3.04 M in all, plants about 0.7 M); the two distances overlap between 48 and 80 m.
+* 20:40 critic round 2 (all in `tools/flora/build_all.sh`; ivy only: `grow_ivy.py` + `ivy_stems.py`, ground only: `scatter.py upper|lower`):
+  - atlas: broad ivy leaves, calmer IVY ramp, new teal flowers (they took the place of the unused shelf cells). `atlas.py --cells ivy,strand,flower --encode`
+  - ivy: leaves lie on level stone, dark cards only where all their corners lie on ivy, `drop` = how far strands may hang (bridge 0.85 m), highlights only on the top edge (`high`), far clumps light only on the top fifth (`part`), `espalier()` = old plants under the battlements of the south wall.
+  - ground: `hem` = turf border of all paving, `meadow()` = planned drifts, flowers, shrubs (east lawn, Halfway Rock), `hang()` = roots and cliff as s_down sees them, eave of s_up found through the picture, beard on the lip, flowers in groups with an edge. New look `drift` (no thinning up to 70 m).
+  - trees: style `twist` (skeleton.py), planned trees on other islands in `ISLE`. `tools/flora/count.py [low]` = plant triangles per camera, `tools/flora/eye.py` = what a camera sees at a picture position.

@@ -40,11 +40,9 @@ def ribbon(p, L, w, mat, y=0.07, ragged=0.35, across=4, crown=0.05, step=2.0, ti
 
 def ground():
     kit.reset(); R, n = 330, 190; s = np.linspace(-1, 1, n + 1); w = np.sign(s) * (0.55 * np.abs(s) + 0.45 * np.abs(s) ** 3.2) * R; X, Z = np.meshgrid(lp.BX + w, lp.BZ + w); Y = lp.ground(X, Z, True, True); rr = np.hypot(X - lp.BX, Z - lp.BZ)
-    # beyond the town the slope rolls in soft heaps, always wider than four cells of the grid
-    k = np.clip((rr - 104) / 40, 0, 1); q = np.stack([X.ravel(), Z.ravel(), 0 * X.ravel()], 1); Y = Y + k * (2.6 * kit.noise(q / 34, 3) + 1.1 * kit.noise(q / 17, 9)).reshape(X.shape)
     p = kit.Part('UND_Basin', seed=1); V = np.stack([X.ravel(), -Z.ravel(), Y.ravel()], 1); parts_ = {}
     F = []; mats = []
-    slope = np.hypot(*np.gradient(Y, axis=(0, 1))) / np.maximum(np.gradient(X, axis=1), 0.1)
+    slope = np.hypot(np.gradient(Y, axis=0) / np.maximum(np.gradient(Z, axis=0), 0.1), np.gradient(Y, axis=1) / np.maximum(np.gradient(X, axis=1), 0.1))
     for j in range(n):
         for i in range(n):
             if rr[j, i] > R * 1.02: continue
@@ -143,7 +141,7 @@ def tree(p, x, z, R, r):
     p.tube([o - (0, 0, 0.5), o + (0, 0, 0.3), mid, top], [0.42, 0.30, 0.22, 0.16], 'bark', seg=6); n = int(r.integers(3, 6)); w = min(R, 4.2) * 0.8
     for i in range(n):
         b = a + i * 6.283 / n + r.uniform(-0.4, 0.4); q = top + np.array([math.cos(b), math.sin(b), 0]) * w * r.uniform(0.35, 0.62) + (0, 0, r.uniform(-0.7, 0.9)); p.tube([top - (0, 0, 0.6), (top + q) / 2 - (0, 0, 0.1), q], [0.13, 0.10, 0.05], 'bark', seg=5); k = r.uniform(0.75, 1.2)
-        p.blob(w * r.uniform(0.36, 0.52), tuple(q + (0, 0, 0.2)), 'moss', scale=(1, 1, 0.66), noise_amp=0.3, freq=1.5, sub=2, tint=(0.62 * k, 0.80 * k, 0.66 * k))
+        p.blob(w * r.uniform(0.36, 0.52), tuple(q + (0, 0, 0.2)), 'moss', scale=(1, 1, 0.66), noise_amp=0.3, freq=1.5, sub=2 if abs(x) < 45 and i < 2 else 1, tint=(0.62 * k, 0.80 * k, 0.66 * k))
 
 def life(H, at_part):
     """What people do with the open places between the houses: washing, awnings from wall to wall, a tree, firewood."""
@@ -164,8 +162,8 @@ def life(H, at_part):
 
 def street(H):
     """Along the main street: lamp strings, washing, stalls, crates, steps, and boxes to bump into."""
-    kit.reset(); r = kit.rng(9 + 1000 * (sum(map(ord, 'UND_StreetLife')) % 997)); P_ = {n: kit.Part('UND_StreetLife_' + n, seed=9) for n in ('North', 'Middle', 'South', 'NW', 'NE', 'SW', 'SE')}
-    def at_part(x, z): return P_[('North' if z < 138 else 'Middle' if z < 176 else 'South') if abs(x) < 17 and 98 < z < 228 else ('N' if z < 142 else 'S') + ('W' if x < 0 else 'E')]
+    kit.reset(); r = kit.rng(9 + 1000 * (sum(map(ord, 'UND_StreetLife')) % 997)); P_ = {n: kit.Part('UND_StreetLife_' + n, seed=9) for n in ('North', 'South', 'West', 'East')}
+    def at_part(x, z): return P_[('North' if z < 158 else 'South') if abs(x) < 17 and 98 < z < 228 else 'West' if x < 0 else 'East']
     S = lp.STREET; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(S, axis=0), axis=1))]
     at = lambda q: (np.array([np.interp(q, d, S[:, 0]), np.interp(q, d, S[:, 1])]), unit([np.interp(q + 1, d, S[:, 0]) - np.interp(q - 1, d, S[:, 0]), np.interp(q + 1, d, S[:, 1]) - np.interp(q - 1, d, S[:, 1])]))
     B3 = lambda c, h: np.array([c[0], -c[1], h])

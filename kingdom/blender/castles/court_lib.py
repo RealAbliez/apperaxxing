@@ -57,11 +57,11 @@ def lawn(P_):
     q = np.atleast_2d(P_); z = _LAWN[0](q); return np.where(np.isnan(z), _LAWN[1](q), z)
 
 
-SLAB = np.array([(0.99, 0.97, 0.92), (0.88, 0.84, 0.76), (0.79, 0.75, 0.69), (0.73, 0.69, 0.78)])      # four tones of the garden slabs; neighbours belong together
+SLAB = np.array([(1.0, 0.97, 0.90), (0.82, 0.74, 0.62), (0.68, 0.61, 0.54), (0.60, 0.55, 0.68)])      # four tones of the garden slabs; neighbours belong together
 def slabtone(g, c): k = kit.noise(np.array([[c[0] * 0.42, c[1] * 0.42, 1.7]]), 77)[0] * 2.6 + 1.25 + g.normal(0, 0.55); return SLAB[int(np.clip(round(k), 0, 3))] * tint(g, 0.05)
 
 
-def earth(p, outline, dz=0.007, step=0.8, mat=PAVE, col=(0.50, 0.44, 0.40), wear=0.55):
+def earth(p, outline, dz=0.005, step=0.8, mat=PAVE, col=(0.50, 0.44, 0.40), wear=0.55):
     """Earth and moss under slabs that are let into the lawn: a skin that follows the turf."""
     surf = lambda U, V, D: np.c_[U, V, lawn(np.c_[U, V]) + dz + D * 0.2]; wall(p, surf, ccw(outline), (), mat, step, wander=0.012, tint=col, wear=(lambda V: np.clip(wear + 0.5 * kit.noise(V * 0.8, 9), 0, 1)) if mat == PAVE else 0.0)
 
@@ -87,7 +87,7 @@ def path(p, line, width, course=(0.65, 1.1), across=(0.8, 1.4), ragged=0.18, avo
             if o is None: continue
             if sunk:                                                       # let into the lawn: hardly higher than the turf; here and there one is missing and grass has moved in
                 if edge < 0.95 and area(o) > 0.6 and g.random() < gone: earth(p, inset(ccw(o), 0.02), 0.012, 0.6, 'turf', (0.90, 0.92, 0.86)); p.socket(f'SKT_plant_grass_slab{int(g.integers(1e5))}', (*o.mean(0), float(lawn(o.mean(0))[0]) + 0.01), scale=0.6); continue
-                flag(p, o, float(lawn(o.mean(0))[0]) + 0.017, slabtone(g, o.mean(0)), 0.0, var=0.004, tilt=tuple(g.normal(0, 0.003, 2)), gap=g.uniform(0.012, 0.022)); continue
+                flag(p, o, float(lawn(o.mean(0))[0]) + 0.021, slabtone(g, o.mean(0)), 0.0, var=0.003, tilt=tuple(g.normal(0, 0.002, 2)), gap=g.uniform(0.012, 0.022)); continue
             pale = 1.0 if edge < 0.45 else 0.90; flag(p, o, z, tint(g, 0.12, np.array(col) * pale), 0.0)
 
 

@@ -33,7 +33,7 @@ def solid_ground():
     for n in m.graph.nodes_geometry: A, k = m.graph[n]; W = m.geometry[k].vertices @ A[:3, :3].T + A[:3, 3]; parts.append(np.c_[W[:, 0], -W[:, 2], W[:, 1]][m.geometry[k].faces])
     TriangleMesh(sc, np.concatenate(parts).astype(np.float32)); return sc
 SOLID = solid_ground()
-p = kit.Part('ISL_Hero_Rock', seed=2); [mesh.add(p, V, T, 'rock_cliff', G, rock_tint, moss, facet=strata.tones(V, T, seed=7 + k, **(dict(lift=0.10) if k == 0 else dict(contrast=1.35, lift=0.04, far=True)))) for k, (V, T, G) in enumerate(ROCK)]; p.build()
+p = kit.Part('ISL_Hero_Rock', seed=2); [mesh.add(p, V, T, 'rock_cliff', G, rock_tint, moss, facet=strata.tones(V, T, seed=7 + k, **(dict(lift=0.05, vary=0.21, contrast=1.5) if k == 0 else dict(contrast=1.6, lift=0.08, far=True)))) for k, (V, T, G) in enumerate(ROCK)]; p.build()
 q = kit.Part('ISL_Hero_Turf', seed=3); w = kit.Part('ISL_Hero_Grass', seed=4)
 def tufts(P): x, z = P[:, 0], -P[:, 1]; return np.where((z > 5) & (x < 62), 2.5, np.where(z > -30, 1.2, 0.5))   # per metre: dense where people and cameras come close
 turf.lawn(q, lawn_coast, top_height, seed=5, step=lip_step, lip=lip_amount, grass=(w, tufts, dict(near=lambda P: (P[:, 1] < -45) & (P[:, 0] > -60) & (P[:, 0] < 40))))

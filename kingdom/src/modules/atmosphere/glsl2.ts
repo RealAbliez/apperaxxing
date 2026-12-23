@@ -41,10 +41,10 @@ vec3 kAmbTone = vec3(1.0);
 /** One soft cloud shadow over the east side of the hero castle: gate, hall front and crown stay the bright place of the picture. */
 float kCloudOver(vec3 wp) {
   if (uWorldMix > 0.5 || wp.y < 250.0) return 0.0;
-  vec2 d = wp.xz - vec2(58.0, 52.0); float up = wp.y - 300.0;
+  vec2 d = wp.xz - vec2(56.0, 53.0); float up = wp.y - 300.0;
   d.x += up * 0.35; d.y -= up * 0.12;                                              // it falls in along the sun
   float e = length(d / vec2(39.0, 34.0)) + (kNoise2(wp.xz * 0.075 + wp.y * 0.04) - 0.5) * 0.34;
-  return (1.0 - smoothstep(0.62, 1.06, e)) * (1.0 - smoothstep(20.0, 34.0, up + (kNoise2(wp.xz * 0.16 + 9.0) - 0.5) * 9.0));
+  return (1.0 - smoothstep(0.70, 1.10, e)) * (1.0 - smoothstep(20.0, 34.0, up + (kNoise2(wp.xz * 0.16 + 9.0) - 0.5) * 9.0));
 }
 
 /** Key-light shadow, 0 = in shadow. n = geometric normal, softness in metres. */
@@ -91,7 +91,7 @@ vec4 kVolume(vec3 wp, vec3 n, out vec3 dir) {
     float eye = distance(wp, cameraPosition), far = smoothstep(55.0, 130.0, eye) * (1.0 - uWorldMix), facing = kSat(dot(n, uSunDir));
     // shade is warm violet near the ground and blue violet up at the battlements; from far away it is deeper, so towers turn
     kAmbTone = mix(vec3(1.06, 0.99, 0.94), vec3(0.90, 0.95, 1.08), smoothstep(301.0, 322.0, wp.y)) * mix(vec3(1.0), vec3(0.64, 0.64, 0.79), far * smoothstep(290.0, 300.0, wp.y)) * mix(vec3(1.0), vec3(0.84, 0.86, 1.04), kCloudVeil);
-    vec3 gold = uSunColor * vec3(1.16, 0.93, 0.56) * (pow(facing, 0.75) * kSunSeen * far * 0.16);     // golden hour: seen from afar the sunlit planes gather more gold than a wall next to you
+    vec3 gold = uSunColor * vec3(1.16, 0.93, 0.56) * (pow(facing, 0.75) * kSunSeen * far * 0.40);     // golden hour: seen from afar the sunlit planes gather more gold than a wall next to you
     if (wp.y < 299.0) gold += vec3(0.46, 0.29, 0.17) * smoothstep(-0.10, 0.90, dot(n, vec3(-0.80, -0.36, 0.48))) * smoothstep(299.0, 286.0, wp.y) * (1.0 - uWorldMix);   // the lit cloud sea shines up at the western planes of the rock
     gold += uSunColor * vec3(1.20, 0.88, 0.52) * max(smoothstep(0.30, 0.75, n.y), smoothstep(0.40, 0.95, -n.x) * 0.7) * (1.0 - 0.6 * abs(dot(n, normalize(cameraPosition - wp)))) * mix(0.70, 1.0, kSunSeen) * smoothstep(309.0, 312.5, wp.y) * (1.0 - far) * 0.95;   // battlements and wall tops catch a warm edge
     if (max(gold.r, gold.g) > 0.0) { r.rgb = gold; dir = uSunDir; }
@@ -186,7 +186,7 @@ vec3 kDeepAir(vec3 color, vec3 wp, vec3 v, float fl) {
   hz = mix(hz, vec3(0.040, 0.036, 0.105), corner * 0.80);                                                 // violet in the far low corners
   hz *= mix(1.0, 0.76 + 0.52 * smoothstep(0.28, 0.74, drift), outer);
   m *= mix(1.1, 0.45, clear) * (1.0 - 0.7 * corner);
-  color *= mix(mix(11.0, 1.8, smoothstep(0.62, 0.98, r)), 1.0, up);
+  color *= mix(mix(8.6, 1.6, smoothstep(0.62, 0.98, r)), 1.0, up);
   { float l = kLuma(color); color *= mix(1.0, min(1.0, (0.55 + 0.95 * (1.0 - exp(-max(l - 0.55, 0.0) / 1.3))) / max(l, 1e-3)), step(0.55, l) * (1.0 - up)); }   // plazas and sunbeams glow, they do not burn out: eyes used to the sunset still see the lamps and roofs down there
   color = mix(color, hz, max(kSat(fl * mix(0.74, 0.30, clear)), mix(1.0, 0.80, smoothstep(2.0, 7.0, wp.y)) * outer));   // the empty ground outside the city sinks into mist, only tall things stand out of it
   return mix(color, hz * 1.55 + vec3(0.012, 0.012, 0.010), m);
