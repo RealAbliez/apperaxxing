@@ -35,3 +35,5 @@ Own: `src/modules/atmosphere/`, `tools/atmosphere/`, `public/assets/atmosphere/`
 
 ## Notes from the lead (added while you work)
 * First sky band (12:02): beautiful, exactly the right painter's hand. Keep the big warm cumulus and the swirl of strokes around the sun. Watch out for: small detached dashes along the horizon near the sun (they read as birds or dirt), and the straight lower edge of the cloud banks (hide it in the cloud sea).
+* The official cameras moved at 12:13. `hero` now looks from the south-east and from above (40, 360, 440): most of the cloud sea is visible from there, and `down` (13.4, 295.4, 140.4) looks across lit cloud rims into the opening. So the cloud sea is now the largest surface in two of six pictures: big calm rolling forms with soft shaded valleys, no facets, no torn-paper triangles, golden crests on the west sides.
+* `street` and `up` now show the stone hand through a complete old arch at z = 142. The hand must be the focal point: haze behind it lighter than the arch, sun on the upper third of the fingers (`shafts[0]` was moved with it), the pool in its palm a soft green, not a white-green lamp.
