@@ -16,19 +16,20 @@ void main() {
   float out_ = 1.0 - pow(1.0 - age, 1.7);
   vec3 c = aFrom.xyz + aWay.xyz * out_;
   float a1 = k * 6.2832 + age * 2.2, loose = age * length(aWay.xyz);
-  c += vec3(cos(a1), 0.25 * sin(a1 * 2.0), sin(a1)) * loose * 0.13;
+  float stray = fract(k * 23.7 + s * 3.1);                                                 // every clump goes its own way, or they stand on each other like balls
+  c += vec3(cos(a1), 0.25 * sin(a1 * 2.0), sin(a1)) * loose * (0.05 + 0.20 * stray);
   c.xz += uWind.xy * aRun.z * age * age * (0.8 + 0.3 * sin(uTime * 0.31 + s * 5.0));
   vec2 lead = normalize(aWay.xz + uWind.xy * aRun.z + 1e-4), bow = vec2(-lead.y, lead.x);   // a drawn-out plume bends to and fro, each in its own way
   float swing = aMore.w > 1.0 ? length(aWay.xz) * 0.30 : 0.0, ph = s * 40.0 - uTime * 0.16, bend = sin(age * (3.2 + 2.0 * s) + ph) - sin(ph), slope = cos(age * (3.2 + 2.0 * s) + ph) * (3.2 + 2.0 * s) * age;
   c.xz += bow * swing * age * bend;
-  float r = mix(aSize.x, aSize.y, sqrt(age)) * (0.7 + 0.6 * k);
+  float r = mix(aSize.x, aSize.y, sqrt(age)) * (0.5 + 1.0 * k * k + 0.35 * stray);
   float ang = (k - 0.5) * 1.5 + (age - 0.5) * (s < 0.5 ? 0.7 : -0.7), flip = fract(k * 7.0) < 0.5 ? -1.0 : 1.0;
   vec4 v = viewMatrix * vec4(c, 1.0); vec2 q = mat2(cos(ang), sin(ang), -sin(ang), cos(ang)) * position.xy;
   if (aMore.w > 1.0) {   // drawn out along its way, so it reads as torn strokes
     vec2 a = (mat3(viewMatrix) * (aWay.xyz + vec3(uWind.x, 0.0, uWind.y) * aRun.z * age * 1.6 + vec3(bow.x, 0.0, bow.y) * swing * (bend + slope))).xy; float l = length(a) / max(length(aWay.xyz), 1e-3); a = l > 1e-3 ? normalize(a) : vec2(1.0, 0.0); ang *= 0.35;
     float s_ = mix(1.0, aMore.w, kSat(l * 1.4)); q = mat2(cos(ang), sin(ang), -sin(ang), cos(ang)) * position.xy; q = vec2(q.x * s_, q.y / sqrt(s_)); q = mat2(a, vec2(-a.y, a.x)) * q;
   }
-  vG = aMore.rgb * (aSize.y > 9.0 ? 1.0 : pow(1.0 - age, 2.5));     // very large ones are veils of haze with a light of their own
+  vG = aMore.rgb * (aWay.w > 40.0 ? 1.0 : pow(1.0 - age, 3.5));      // the slow veils of haze have a light of their own
   v.xy += q * r; vWP = c + (vec3(viewMatrix[0][0], viewMatrix[1][0], viewMatrix[2][0]) * q.x + vec3(viewMatrix[0][1], viewMatrix[1][1], viewMatrix[2][1]) * q.y) * r;
   vQ = vec2(position.x * flip, position.y);
   float dist = -v.z;
@@ -43,13 +44,14 @@ in vec2 vQ; in vec3 vWP; flat in vec4 vP; flat in vec2 vL; flat in vec2 vZ; flat
 layout(location = 0) out vec4 outColor;
 void main() {
   vec3 t = atlas(vP.x, vQ);
-  float gone = mix(0.02, 0.86, pow(vP.y, 1.25)), a = t.g * smoothstep(gone, gone + 0.34, t.b) * vP.z;     // strokes at the rim go first
+  float gone = mix(0.02, 0.86, pow(vP.y, 1.25)), a = t.g * smoothstep(gone, gone + 0.34, t.b) * vP.z * mix(smoothstep(1.0, 0.82, max(abs(vQ.x), abs(vQ.y))), kSat(1.0 - dot(vQ, vQ)), smoothstep(3.0, 7.0, vP.w));   // big veils thin out from their middle, or their cards would show     // strokes at the rim go first
   if (a < 0.006) discard;
   a *= kSat((sceneDist(ivec2(gl_FragCoord.xy), vZ) - 1.0 / gl_FragCoord.w) / (vP.w * 0.8));
   float low = kLow(vWP.y), v = mix(smoothstep(0.18, 0.78, t.r), 0.5, 0.65 * smoothstep(0.1, 0.8, vP.y)); vec3 dir, c;
   vec3 paint = mix(vec3(0.62, 0.72, 0.76), vec3(0.95, 0.80, 0.66), vL.y) * vL.x;
   if (low > 0.5) {
-    vec3 lamp = kVolume(vWP, vec3(0.0), dir).rgb; float much = kLuma(lamp); lamp = mix(lamp, vec3(much), 0.18) * 1.15 / (1.0 + 0.9 * much); float lit = kSat(0.5 + dot(vec3(vQ, 0.0) * 0.5, dir));
+    // chimney smoke (no warmth of its own) stays grey over the lamps
+    vec3 lamp = kVolume(vWP, vec3(0.0), dir).rgb; float much = kLuma(lamp); lamp = mix(lamp, vec3(much), mix(0.60, 0.18, kSat(vL.y * 5.0))) * mix(0.55, 1.15, kSat(vL.y * 5.0)) / (1.0 + 0.9 * much); float lit = kSat(0.5 + dot(vec3(vQ, 0.0) * 0.5, dir));
     float beam = kShaft(vWP, vec3(-0.35, 0.80, 0.45), (t.r - 0.5) * 0.6);
     c = paint * (mix(uLoShade * 0.9, uLoSky * 1.15 + uLoSide * 0.35, v) + lamp * (0.35 + 0.95 * v * (0.6 + 0.8 * lit)) + uShaftColor * beam * (0.15 + 0.6 * v));
   } else {
@@ -71,7 +73,7 @@ export function makePuffs(ctx: Ctx, plumes: Plume[], atlas: Texture): Mesh {
   const rows = new Rows(['aFrom', 'aWay', 'aSize', 'aRun', 'aMore']), r = random(71);
   for (const p of plumes) {
     const s = r();
-    for (let i = 0; i < p.count; i++) rows.add([p.at.x, p.at.y, p.at.z, s], [p.way.x, p.way.y, p.way.z, p.life], [p.from, p.to, p.power, p.albedo], [(i + 0.35 * r()) / p.count + s, p.burst ?? 0, p.wind ?? 0, p.warm ?? 0], [...(p.glow ?? [0, 0, 0]) as [number, number, number], p.torn ?? 1]);
+    for (let i = 0; i < p.count; i++) rows.add([p.at.x, p.at.y, p.at.z, s], [p.way.x, p.way.y, p.way.z, p.life], [p.from, p.to, p.power, p.albedo], [(i + 0.85 * r()) / p.count + s, p.burst ?? 0, p.wind ?? 0, p.warm ?? 0], [...(p.glow ?? [0, 0, 0]) as [number, number, number], p.torn ?? 1]);
   }
   const m = premultiplied(ctx.materials.createShader({ name: 'puffs', vertex: VERT, fragment: FRAG, transparent: true, depthWrite: false, uniforms: { uAtlas: { value: atlas } } }));
   return rows.shuffle(r).mesh('Puffs', null, m, 30);

@@ -97,6 +97,10 @@ class Garden:
         self.leaves.add(P + D * .12 + UP * .04, g, f, sz, list(np.where(r.random(n) < .5, 'strand0', 'strand1')), unit(D + UP * .4), width, .16, 0, .85, 1, 0, .6, np.clip(self.green * (r.uniform(.88, 1.12, n) * tone)[:, None], 0, 2))
 
 
+def bare(c, x, z, rad):
+    """Takes away every card that stands inside a disc."""
+    a = c.all(); k = np.hypot(a['at'][:, 0] - x, a['at'][:, 2] - z) > rad; c.d = {n: [v[k]] for n, v in a.items()}; c.n = int(k.sum())
+
 def upper():
     t0 = time.time(); r = np.random.default_rng(11); W = World(['castles/*.glb', 'islands/hero*.glb', 'islands/ledge*.glb', 'flora/tree_gate.glb']); A = Garden(W, r); G = Ground(W, (-96, -92, 96, 90), .25, -2.6, 2.2)
     # inside the walls: a triangle fan is not needed, the lawn between the four corner towers is enough
@@ -158,6 +162,7 @@ def upper():
            [(62.5, 41, 2.6), (64.6, 39.4, 1.8), (60.8, 49, 1.9), (77.5, 21, 2.5), (75.2, 19.6, 1.7), (79.5, 31, 2.0), (70, 9.5, 2.3), (72.4, 8.4, 1.6), (86.5, 9, 1.9), (68.5, 36, 1.7), (79, -4, 2.6)], keep=lambda P: ~inside(P) & (P[:, 0] > 54)); hang(F, r); far = [Cards().extend(c, move=HERO) for c in (F.tufts, F.leaves, F.shrubs)]
     halfway(r, far)
     sockets(W, A, r)
+    for c in (A.tufts, A.leaves, A.shrubs): bare(c, -19.5, 56.5, 3.4)                # the gold crown before the gate stays free
     at = lambda c: Cards().extend(c, move=HERO); print(f'[scatter] {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); small, tall = split(A.tufts, .5); write('flora/ground.bin', [Group('ground', 'quad', at(small), 52), Group('ground', 'card', at(tall), 60), Group('ground', 'long', at(A.leaves), 60), Group('canopy', 'quad', at(A.shrubs), 110), Group('drift', 'quad', far[0], 0 or 60), Group('drift', 'long', far[1], 60), Group('canopy', 'quad', far[2], 60)])
 
 KINDS = [(('flower_coral0', 'flower_coral1'), .46), (('flower_butter0', 'flower_butter1'), .40), (('flower_white0',), .40), (('flower_lilac0',), .78), (('flower_teal0', 'flower_teal1'), .42)]; NAMES = dict(coral=0, gold=1, ivory=2, lilac=3, teal=4)
@@ -250,8 +255,8 @@ def lower():
         eye, q = rays('s_up', np.c_[np.full(len(ys), x), ys]); u, _ = W.cast(np.broadcast_to(eye, q.shape), q); i = min(int(np.argmax(u < 7)) + 2, len(ys) - 1); t.append(u[i]); d.append(q[i])
     t, d = np.array(t), np.array(d)
     if (t < 7).all():
-        P = eye + d * t[:, None]; o = unit((eye - P[0]) * [1, 0, 1]); P = P + UP * .05; A.fern(P[:1] - o * .05, UP[None], .36, o[None], .40, fronds=(9, 10)); A.cushion(P[[0, 1, 3]], np.broadcast_to(UP, (3, 3)), np.array([.20, .16, .18]), tone=.55)
-        b = np.array([2, 2, 2, 3, 3, 1]); A.trail(P[b] + r.normal(0, .05, (6, 3)), np.broadcast_to(o, (6, 3)), np.array([.66, .50, .40, .36, .44, .32]), .5, .8)
+        P = eye + d * t[:, None]; o = unit((eye - P[0]) * [1, 0, 1]); P = P + UP * .05; A.fern(P[:1] - o * .05, UP[None], .30, o[None], .19, fronds=(7, 8)); A.cushion(P[[0, 1, 3]], np.broadcast_to(UP, (3, 3)), np.array([.20, .16, .18]), tone=.34)
+        b = np.array([2, 2, 2, 3, 3, 1]); A.trail(P[b] + r.normal(0, .05, (6, 3)), np.broadcast_to(o, (6, 3)), np.array([.66, .50, .40, .36, .44, .32]), .24, .8)
     else: print('[scatter] s_up: no eave there', t)
     sockets(W, A, r); small, tall = split(A.tufts, .5); print(f'[scatter] lower: {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); write('flora/lees.bin', [Group('ground', 'quad', small, 90), Group('ground', 'card', tall, 90), Group('ground', 'long', A.leaves, 90)])
 

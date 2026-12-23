@@ -94,6 +94,11 @@ vec4 kVolume(vec3 wp, vec3 n, out vec3 dir) {
     vec3 gold = uSunColor * vec3(1.16, 0.93, 0.56) * (pow(facing, 0.75) * kSunSeen * far * 0.40);     // golden hour: seen from afar the sunlit planes gather more gold than a wall next to you
     if (wp.y < 299.0) gold += vec3(0.46, 0.29, 0.17) * smoothstep(-0.10, 0.90, dot(n, vec3(-0.80, -0.36, 0.48))) * smoothstep(299.0, 286.0, wp.y) * (1.0 - uWorldMix);   // the lit cloud sea shines up at the western planes of the rock
     gold += uSunColor * vec3(1.20, 0.88, 0.52) * max(smoothstep(0.30, 0.75, n.y), smoothstep(0.40, 0.95, -n.x) * 0.7) * (1.0 - 0.6 * abs(dot(n, normalize(cameraPosition - wp)))) * mix(0.70, 1.0, kSunSeen) * smoothstep(309.0, 312.5, wp.y) * (1.0 - far) * 0.95;   // battlements and wall tops catch a warm edge
+    if (uWorldMix > 0.01 && wp.y > 180.0) {   // from the streets: the western planes of the islands stand in the evening sun, all others in violet shade
+      float f = dot(n, uSunDir);
+      gold += uSunColor * vec3(1.12, 0.90, 0.60) * ((smoothstep(-0.02, 0.14, f) * 0.45 + smoothstep(0.30, 0.60, f) * 0.55) * 0.66 * uWorldMix);
+      kAmbTone *= mix(vec3(1.0), vec3(0.76, 0.72, 0.90), uWorldMix * smoothstep(0.10, -0.35, f));
+    }
     if (max(gold.r, gold.g) > 0.0) { r.rgb = gold; dir = uSunDir; }
     if (uCourtMin.w <= 0.0) return r;
     vec3 q = (wp + n * 0.45 - uCourtMin.xyz) / uCourtSize; if (any(lessThan(q, vec3(0.0))) || any(greaterThan(q, vec3(1.0)))) return r;

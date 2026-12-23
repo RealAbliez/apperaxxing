@@ -338,8 +338,10 @@ void main() {
   if (kind > 0.5 && kind < 4.5 && abs(kind - 2.0) > 0.5) {                 // round heads melt into each other: the brush frays their outline
     float soft = textureLod(tPuffs, uv, 5.0).a, fray = kNoise2(vWP.xz * (5.5 / w) + w) * 0.5 + kNoise2(vWP.xz * (15.0 / w)) * 0.22;
     fray += kNoise2(vWP.xz * (38.0 / w) + 7.0) * 0.12;
-    a *= smoothstep(0.26, 0.94, soft * 1.22 - fray * 0.52 + 0.08);
-    vec4 wide = texture(tPuffs, uv, 2.6); t.rgb = mix(t.rgb, wide.rgb, 0.72);   // from above: broad forms, no small lumps
+    float st = kBrush(vWP.xz * (13.0 / w) * mat2(0.8, 0.6, -0.6, 0.8), 5.0).r - 0.5;                   // the edge is laid down in strokes, not sprayed
+    a *= smoothstep(0.40, 0.72, soft * 1.22 - fray * 0.52 + 0.08 + st * 0.55);
+    a *= smoothstep(0.10, 0.36, min(soft, textureLod(tPuffs, vUv, 5.0).a));  // no loose islands beside the outline
+    vec4 wide = texture(tPuffs, uv, 1.5); t.rgb = mix(t.rgb, wide.rgb, 0.45);   // from above: broad forms, no small lumps
   }
   if (kind > 4.5 || (kind > 1.5 && kind < 2.5)) a *= smoothstep(0.0, 0.42, 1.0 - abs(vQ.x));                              // no loose dabs at the ends
   if (a < 0.004) discard;

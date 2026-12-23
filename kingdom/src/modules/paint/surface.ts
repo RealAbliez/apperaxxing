@@ -234,7 +234,7 @@ void main() {
     if (afar > 0.0) {   // a painter hints at the masonry in a few places only: loose groups of blocks, the rest of the wall stays calm
       vec2 q = uvM / vec2(1.45, 0.72); q.x += 0.5 * mod(floor(q.y), 2.0);
       float some = smoothstep(0.50, 0.66, kNoise2(uvM * vec2(0.10, 0.13) + 2.7)), tone = kHash22(floor(q) + 9.0).x - 0.5;
-      paint *= 1.0 + (tone * 0.26 * some + (smoothstep(0.60, 0.68, brush.g) - smoothstep(0.40, 0.32, brush.g)) * 0.045) * afar * vec3(0.92, 1.0, 1.12);
+      paint *= 1.0 + (tone * mix(0.10, 0.34, some) + (smoothstep(0.60, 0.68, brush.g) - smoothstep(0.40, 0.32, brush.g)) * 0.045) * afar * vec3(0.92, 1.0, 1.12);
     }
     paint *= mix(vec3(1.0), vec3(0.93, 0.915, 0.92), half1);
   }
@@ -245,7 +245,7 @@ void main() {
   float far = smoothstep(4.0, 60.0, dist);
   vec2 wall = kPlanar(vWP, Ng);
   float wash = kNoise2(wall * 0.11) * 0.65 + kNoise2(wall * 0.031 + 7.7) * 0.35 - 0.5;
-  albedo *= 1.0 + (paintIn.b - 0.5) * 0.14 + wash * (dressed || rock ? 0.09 : 0.22) + (brush.g - 0.5) * mix(0.05 - 0.035 * kCalm, dressed ? 0.05 : 0.17, far) * quiet;
+  albedo *= 1.0 + (paintIn.b - 0.5) * 0.14 + wash * (dressed || rock ? 0.09 : 0.22) * (1.0 - 0.8 * kZone) + (brush.g - 0.5) * mix(0.05 - 0.035 * kCalm, dressed ? 0.05 : 0.17, far) * quiet;
   albedo = mix(albedo, albedo * vec3(1.06, 0.99, 0.90), kSat(wash * 2.2));
   albedo = mix(albedo, albedo * vec3(0.94, 0.985, 1.09), kSat(-wash * 2.2));
 

@@ -8,3 +8,9 @@ Pictures: `.build/vfx/s.sh <name> <shots> "<at cameras>" [--t 24]` -> `shots/tmp
 - leaves have a smallest and largest size on screen; glows look at the depth copy themselves (no depth test).
 ## Next (after the critic)
 - steam and haze colours when the light bake changes, leaf hues, a few more birds if wanted.
+## Sample round 2 (cut off by a usage limit, finished by the lead)
+- `birds.ts`: pale pair in warm grey with dark wing tips, flock of 8 round the Bearer's fingertips in the sunbeam (s_up).
+- `bits.ts`: moths dark against the lamp and gold beside it, slow drips with two rings and thrown drops, fountain as short torn curtains (`curtain`).
+- `index.ts`: town smoke is a soft warm breath (power 0.15, up to 9.5 m wide), not a bright tube; landing mist of the great fall is round and faint (as torn strokes it looked like a snowflake); `VEILS` between island and town.
+- `puffs.ts`: clumps above 3 to 7 m thin out from their middle, or the straight borders of their cards show.
+- `leaves.ts`: leaves in the undercity 0.30 as bright as above, or they read as stray yellow lights.

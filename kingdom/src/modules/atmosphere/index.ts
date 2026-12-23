@@ -143,7 +143,7 @@ export class Atmosphere implements KingdomModule {
     {   // edge light: the low sun above, the pale gap in the clouds below. Strongest when we look against it
       const v = this.edge.copy(m < 0.5 ? U.uSunDir.value : this.gapDir).transformDirection(ctx.camera.matrixWorldInverse), l = Math.hypot(v.x, v.y) || 1, R = this.pipeline.rim, k = Math.min(1, Math.abs(m - 0.5) * 3);
       R.uRim.value.x = v.x / l; R.uRim.value.y = v.y / l;
-      if (m < 0.5) { const s = Math.min(1, Math.max(0, (0.12 - v.z) / 0.35)); R.uRim.value.w = k * (0.12 + 0.88 * s); R.uRimCol.value.set(0.62, 0.40, 0.19); } else { R.uRim.value.w = k * 0.72; R.uRimCol.value.set(0.060, 0.135, 0.145); }
+      if (m < 0.5) { const s = Math.min(1, Math.max(0, (0.12 - v.z) / 0.35)); R.uRim.value.w = k * (0.12 + 0.88 * s); R.uRimCol.value.set(0.62, 0.40, 0.19); } else { R.uRim.value.x *= 0.3; R.uRim.value.y = Math.sqrt(1 - R.uRim.value.x ** 2); R.uRim.value.w = k * 0.42; R.uRimCol.value.set(0.075, 0.125, 0.135); }   // below only top edges catch the pale sky: ridges, chimneys, the brow of the stone head
     }
     g.uAoTint.value.copy(hex('#5A4A78')).lerp(hex('#142A38'), m);
   }

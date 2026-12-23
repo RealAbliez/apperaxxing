@@ -45,7 +45,7 @@ const FRAG = /* glsl */ `
 in vec3 vWP; centroid in vec3 vN; in vec2 vUvM; centroid in vec4 vPaint; centroid in vec3 vTint; flat in int vLayer; flat in vec2 vHouse;
 layout(location = 0) out vec4 outColor;
 uniform vec4 uLayerFlat[32];
-const vec3 ROOF_PALE = vec3(0.270, 0.323, 0.300), ROOF_DARK = vec3(0.034, 0.047, 0.060), EDGE = vec3(0.352, 0.202, 0.098);     // #8E9A95, #343D45, #A07C58
+const vec3 ROOF_PALE = vec3(0.270, 0.323, 0.300), ROOF_DARK = vec3(0.046, 0.060, 0.076), EDGE = vec3(0.352, 0.202, 0.098);     // #8E9A95, #3D464E, #A07C58
 const vec3 WALL = vec3(0.034, 0.047, 0.060);    // #566268, #343D45
 void main() {
   vec4 paint = clamp(vPaint, 0.0, 1.0); vec3 tint = clamp(vTint, 0.0, 4.0), N = normalize(vN); if (!gl_FrontFacing) N = -N; float dist = distance(cameraPosition, vWP);
@@ -60,6 +60,9 @@ void main() {
     float side = smoothstep(-0.03, 0.03, dot(N.xz, vec2(-0.64, 0.77)) + (brush.r - 0.5) * 0.03), lid = smoothstep(0.93, 0.99, N.y);
     vec3 roof = mix(ROOF_DARK, ROOF_PALE, mix(side, 0.42, lid)) * 0.94 * mix(0.75, 1.0, warm) * (0.62 + 0.38 * fract(own * 7.7));
     roof *= mix(vec3(1.07, 0.99, 0.89), vec3(0.94, 1.0, 1.08), fract(own * 3.1));
+    float pick = fract(own * 5.77 + 0.13);                                        // every house has its own covering: slate, rusty tin, violet slate, clay, old shingle
+    vec3 cover = pick < 0.28 ? vec3(0.74, 1.02, 1.18) : pick < 0.54 ? vec3(1.72, 0.80, 0.50) : pick < 0.69 ? vec3(1.06, 0.84, 1.28) : pick < 0.84 ? vec3(1.42, 0.98, 0.56) : vec3(1.0);
+    roof *= mix(cover, vec3(1.0), 0.35 * lid);
     vec2 cell = floor(vUvM / vec2(2.3, 1.15) + vec2(own * 17.0, 0.0)); float h = fract(sin(dot(cell, vec2(12.99, 78.23)) + own * 41.0) * 4375.5);   // mended places
     roof *= h > 0.88 ? 1.32 : h < 0.13 ? 0.72 : 1.0;
     bool chimney = (vLayer == 26 || vLayer == 16) && N.y > 0.6;

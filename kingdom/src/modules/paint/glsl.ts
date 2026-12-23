@@ -159,10 +159,11 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
   // ---- castles from afar: a painter picks four tones for a round tower and lays them side by side
   if (kZone > 0.0) {
     float q = nd0 + (broad + j * 0.35) * turn;                     // strokes break a border only where the wall turns: a flat wall stays one tone
-    float clean = smoothstep(0.20, 0.62, hit + 0.26 * (1.0 - smoothstep(0.02, 0.20, nd0)));   // walls that the sun only grazes shade themselves in spots: leave the spots out
+    float clean = smoothstep(0.42, 0.56, hit + 0.24 * (1.0 - smoothstep(0.02, 0.20, nd0)));   // walls that the sun only grazes shade themselves in spots: leave the spots out
     float sunny = smoothstep(-0.02, 0.05, q) * clean, full = smoothstep(0.26, 0.36, q), away = smoothstep(-0.34, -0.44, q);
-    vec3 sunSide = mix(vec3(0.68, 0.585, 0.395), vec3(0.91, 0.85, 0.71), full);
-    vec3 offSide = mix(vec3(0.375, 0.345, 0.460), vec3(0.265, 0.240, 0.355), away) * mix(shadeTint * 0.75 + 0.12, vec3(1.0), pow(occ, 0.55));
+    vec3 sunSide = mix(vec3(0.74, 0.615, 0.385), vec3(0.93, 0.86, 0.70), full);
+    float rise = smoothstep(298.0, 352.0, wp.y);                    // big shaded planes run from a dusky foot to an airy top
+    vec3 offSide = mix(vec3(0.350, 0.312, 0.445), vec3(0.235, 0.210, 0.335), away) * mix(vec3(0.86, 0.87, 0.88), vec3(1.12, 1.09, 1.10), rise) * mix(shadeTint * 0.75 + 0.12, vec3(1.0), pow(occ, 0.55));
     vec3 z = pow(s.albedo / vec3(0.716, 0.597, 0.392), vec3(0.8)) * mix(offSide, sunSide * mix(0.75, 1.0, s.ao), sunny);
     z *= mix(vec3(1.0), vec3(1.07, 0.95, 0.90), 4.0 * sunny * (1.0 - sunny) * 0.6);
     c = mix(c, z + s.albedo * local, 0.9 * kZone);
