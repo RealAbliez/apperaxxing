@@ -2,16 +2,16 @@
  "notes": [
   "NOTE design.json lacks \"up\". If the design starts from an imported file, set it as --help import says, before any test or tab.",
   "WARNING Some parts OVERLAP, as listed near the start (1 in all). Fix any that you caused.",
-  "ERROR [\"main.asm\"] The check \"no_collisions(sweep: [])\" FAILS. These share room: `spring` and `cam`, `spring` and `shell`."
+  "ERROR [\"main.asm\"] The check \"no_collisions(sweep: [])\" FAILS. These share room: `spring` and `cam`."
  ],
- "kernel_sweep": "FAILS. These share room: `spring` and `cam`, `spring` and `shell`.",
- "filament_g": 40.0,
+ "kernel_sweep": "FAILS. These share room: `spring` and `cam`.",
+ "filament_g": 41.0,
  "walls": {
   "base.part": "passes. It is 0.837 mm. It is thinnest near [-15.9, -16.9, 12.1] mm.",
-  "button.part": "passes. It is 0.938 mm. It is thinnest near [-14.8, -5.7, 23.9] mm.",
-  "cam.part": "passes. It is 1 mm. It is thinnest near [-10.2, -10.2, 15.8] mm.",
-  "shell.part": "passes. It is 1.051 mm. It is thinnest near [-18.9, -19.2, 26.4] mm.",
-  "spring.part": "passes. It is 2.097 mm. It is thinnest near [-4.8, 1.9, 16.4] mm."
+  "button.part": "passes. It is 0.941 mm. It is thinnest near [-14.8, -5.7, 24.4] mm.",
+  "cam.part": "passes. It is 1.15 mm. It is thinnest near [-10.2, -10.2, 16.1] mm.",
+  "shell.part": "passes. It is 1.051 mm. It is thinnest near [-19.2, -18.9, 26.9] mm.",
+  "spring.part": "passes. It is 1.9 mm. It is thinnest near [-11.1, 9.4, 15.9] mm."
  },
  "overhangs": {
   "base.part": {
@@ -19,11 +19,11 @@
     "bottom"
    ],
    "others": {
-    "top": "2275 mm2 NEEDS SUPPORT",
-    "front": "250 mm2 NEEDS SUPPORT",
-    "back": "256 mm2 NEEDS SUPPORT",
-    "left": "375 mm2 NEEDS SUPPORT",
-    "right": "377 mm2 NEEDS SUPPORT"
+    "top": "2293 mm2 NEEDS SUPPORT",
+    "front": "241 mm2 NEEDS SUPPORT",
+    "back": "245 mm2 NEEDS SUPPORT",
+    "left": "365 mm2 NEEDS SUPPORT",
+    "right": "368 mm2 NEEDS SUPPORT"
    },
    "prints_on": "bottom"
   },
@@ -33,10 +33,10 @@
    ],
    "others": {
     "top": "167 mm2 NEEDS SUPPORT",
-    "front": "269 mm2 NEEDS SUPPORT",
-    "back": "273 mm2 NEEDS SUPPORT",
-    "left": "271 mm2 NEEDS SUPPORT",
-    "right": "269 mm2 NEEDS SUPPORT"
+    "front": "276 mm2 NEEDS SUPPORT",
+    "back": "283 mm2 NEEDS SUPPORT",
+    "left": "276 mm2 NEEDS SUPPORT",
+    "right": "280 mm2 NEEDS SUPPORT"
    },
    "prints_on": "top"
   },
@@ -46,10 +46,10 @@
     "top"
    ],
    "others": {
-    "front": "173 mm2 NEEDS SUPPORT",
-    "back": "172 mm2 NEEDS SUPPORT",
-    "left": "174 mm2 NEEDS SUPPORT",
-    "right": "170 mm2 NEEDS SUPPORT"
+    "front": "186 mm2 NEEDS SUPPORT",
+    "back": "182 mm2 NEEDS SUPPORT",
+    "left": "187 mm2 NEEDS SUPPORT",
+    "right": "181 mm2 NEEDS SUPPORT"
    },
    "prints_on": "bottom"
   },
@@ -59,10 +59,10 @@
     "top"
    ],
    "others": {
-    "front": "825 mm2 NEEDS SUPPORT",
-    "back": "822 mm2 NEEDS SUPPORT",
-    "left": "826 mm2 NEEDS SUPPORT",
-    "right": "822 mm2 NEEDS SUPPORT"
+    "front": "848 mm2 NEEDS SUPPORT",
+    "back": "847 mm2 NEEDS SUPPORT",
+    "left": "848 mm2 NEEDS SUPPORT",
+    "right": "847 mm2 NEEDS SUPPORT"
    },
    "prints_on": "top"
   },
@@ -72,10 +72,10 @@
     "top"
    ],
    "others": {
-    "front": "119 mm2 NEEDS SUPPORT",
-    "back": "123 mm2 NEEDS SUPPORT",
-    "left": "110 mm2 NEEDS SUPPORT",
-    "right": "126 mm2 NEEDS SUPPORT"
+    "front": "100 mm2 NEEDS SUPPORT",
+    "back": "113 mm2 NEEDS SUPPORT",
+    "left": "89 mm2 NEEDS SUPPORT",
+    "right": "104 mm2 NEEDS SUPPORT"
    },
    "prints_on": "bottom"
   }
@@ -90,7 +90,7 @@
  "size_mm": [
   57.0,
   57.0,
-  33.9
+  34.6
  ],
  "longest_mm": 57.0,
  "overlaps_in_motion": [
@@ -99,9 +99,9 @@
     "spring",
     "cam"
    ],
-   "mm3": 28.96,
-   "thick_mm": 0.348,
-   "at_s": 1.12
+   "mm3": 0.46,
+   "thick_mm": 0.077,
+   "at_s": 1.0
   }
  ],
  "gaps_mm": {
@@ -110,33 +110,33 @@
   "cam / shell": 0.0,
   "button / shell": 0.1,
   "base / cam": 2.109,
-  "spring / button": 2.156,
-  "base / button": 4.385
+  "spring / button": 3.087,
+  "base / button": 5.953
  },
  "escapes": {},
  "animation": {
   "seconds": 5.0,
   "fps": 8,
   "fingers": 1,
-  "glb_kb": 747,
-  "source": "7b50cb93f17c33b5"
+  "glb_kb": 968,
+  "source": "2e87acdf16fd2010"
  },
  "optimum": {
   "objective": "Force left over to turn the ring, N (maximise)",
   "candidates": 306735,
-  "feasible": 62926,
+  "feasible": 64317,
   "best": {
-   "metric": 0.558,
-   "push_n": 8.793,
-   "strain_pct": 1.901,
-   "stroke_mm": 7.135,
-   "tall_mm": 33.906,
+   "metric": 0.557,
+   "push_n": 8.855,
+   "strain_pct": 1.94,
+   "stroke_mm": 7.303,
+   "tall_mm": 34.609,
    "stands_out_mm": 2.4,
-   "arm_gap_mm": 1.639
+   "arm_gap_mm": 1.239
   },
   "baseline": {
    "what": "gentle 22 degree teeth",
-   "metric": 0.011,
+   "metric": 0.015,
    "met_every_limit": false,
    "slope": 22.0,
    "lift": 2.6,
@@ -146,10 +146,8 @@
   }
  },
  "bodies": 5,
- "fails": [
-  "motion: spring and cam overlap by 28.96 mm3, 0.35 mm thick, at 1.12 s"
- ],
+ "fails": [],
  "warnings": [],
- "pass": false,
- "source": "7b50cb93f17c33b5"
+ "pass": true,
+ "source": "2e87acdf16fd2010"
 }

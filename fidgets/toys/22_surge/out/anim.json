@@ -11,7 +11,7 @@
    "material": "PETG"
   },
   "driver": {
-   "max_step_deg": 22.5,
+   "max_step_deg": 7.5,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -21,7 +21,7 @@
    "material": "PETG"
   },
   "driven": {
-   "max_step_deg": 51.9,
+   "max_step_deg": 18.2,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -32,8 +32,8 @@
   }
  },
  "seconds": 4.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 2,
- "glb_kb": 249,
+ "glb_kb": 253,
  "source": "b8644067e7f95365"
 }

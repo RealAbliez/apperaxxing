@@ -62,7 +62,7 @@
   },
   "tile_5": {
    "max_step_deg": 0.0,
-   "max_step_mm": 9.67,
+   "max_step_mm": 3.44,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 854,
@@ -72,7 +72,7 @@
   },
   "tile_6": {
    "max_step_deg": 0.0,
-   "max_step_mm": 9.67,
+   "max_step_mm": 3.44,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1918,
@@ -92,7 +92,7 @@
   },
   "tile_8": {
    "max_step_deg": 0.0,
-   "max_step_mm": 9.67,
+   "max_step_mm": 3.44,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 718,
@@ -102,8 +102,8 @@
   }
  },
  "seconds": 6.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 283,
+ "glb_kb": 288,
  "source": "554752e2e4c62bf7"
 }

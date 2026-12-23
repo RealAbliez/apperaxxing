@@ -2,7 +2,7 @@
  "bodies": {
   "moss": {
    "morph": 3,
-   "morph_error_mm": 0.06,
+   "morph_error_mm": 0.063,
    "max_step_deg": 0.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
@@ -14,8 +14,8 @@
   }
  },
  "seconds": 5.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 3,
- "glb_kb": 3045,
- "source": "f8df93bf33f33d5f"
+ "glb_kb": 3049,
+ "source": "a6753dfabb44a52e"
 }

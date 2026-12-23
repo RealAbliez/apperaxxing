@@ -34,7 +34,7 @@ cap = revolve(side_plan, axis: y)''')),
      files={"column.stl": column, "nut.stl": nut}, copies=lambda V: dict(nut=[(0, 0, 5.2, 0)]),
      motion='''
 SECONDS = 5
-V = chosen(__file__); H, LEAD = V["tall"], V["lead"]; TOP = H - 11.4; MID = (H + 11) / 2; FALL = json.loads(Path(__file__).with_name("optimum.json").read_text())["best"]["fall_s"]
+V = chosen(__file__); H, LEAD = V["tall"], V["lead"]; TOP = H - 11.4; MID = (H + 11) / 2; FALL = json.loads(Path(__file__).with_name("optimum.json").read_text())["best"]["fall_s"] * 1.8      # shown at a little over half speed, so the spin can be seen
 def flip(t): return keys(t, [(0, 0), (.3, 0), (.95, 180), (2.8, 180), (3.45, 360), (5, 360)])
 def slide(t):                                          # it lets go once the column is well past level, then speeds up steadily to the end
     a, b = (t - .72) / FALL, (t - 3.22) / FALL; return TOP * (min(1, max(0, a)) ** 2 - min(1, max(0, b)) ** 2)
@@ -45,7 +45,7 @@ def fingers(t):
     for n, z in (("low", 2.6), ("high", H + 8)):
         p = M @ np.array([0, z, 0, 1]); p = M @ np.array([-24.2, 0, z, 1]); d = M[:3, :3] @ np.array([1, 0, 0]); out.append({"name": n, "tip": p[:3].tolist(), "dir": d.tolist(), "r": 7})
     return out''',
-     label=dict(tagline="Turn it over and the ring spins itself down", how="Hold the two discs and turn it over. The heavy ring slides down the twisted column, and the twist makes it spin all the way.", feel="A whirr and a soft landing, then you turn it over again.", noise="soft", best_for="watching while you think",
+     label=dict(tagline="Turn it over and the ring spins itself down", how="Hold the two discs and turn it over. The heavy ring slides down the twisted column, and the twist makes it spin all the way. The animation shows the fall at just over half speed.", feel="A whirr and a soft landing, then you turn it over again.", noise="soft", best_for="watching while you think",
       why_optimal="The ring takes about {best} s to spin down and still won't stick on a rough print; a common steep twist drops it in {base} s.", assembly="Slide the ring over the column, then press the cap on until the post clicks.",
       contacts=[["column","nut","the ring rides on the twist"],["column","cap","the post holds the cap"]], loop_note="", explode={"nut":[0,0,20],"cap":[0,0,40]}, camera=dict(az=20,el=20,zoom=1,hero=.05)),
      optimize='''

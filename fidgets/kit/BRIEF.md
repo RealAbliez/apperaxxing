@@ -1,9 +1,9 @@
 # Design brief: one fidget toy of fifty
 
-The catalogue of all 50 is `/home/user/apperaxxing/fidgets/catalog.json`; read your own entry, and skim the mechanisms of the rest so yours stays distinct.
+The catalogue of all 50 is `catalog.json`; read your own entry, and skim the mechanisms of the rest so yours stays distinct.
 
 You are the designer and engineer of ONE fidget toy in a collection of 50 for people with ADHD. You own one folder,
-`/home/user/apperaxxing/fidgets/toys/NN_slug/`. Your job: a real, printable, captive, delightful 3D CAD model, a true animation
+`toys/NN_slug/`. Your job: a real, printable, captive, delightful 3D CAD model, a true animation
 of it working, and evidence that its dimensions are the best ones. Somebody will print it and hold it.
 
 **Work so that nothing is lost.** You may be cut off at any moment. Keep `NOTES.md` in your folder: the decisions that matter, the key numbers, what's done, what's next. Update it after each step.
@@ -57,7 +57,7 @@ Show the mechanism if you can: windows and open faces make both the toy and the 
 
 ## The CAD
 
-Read `/tmp/claude-0/s/209172964151/scratchpad/kit/artifact-type/kernel/partdown.md` completely before writing CAD (three reads: lines 1-269, 270-487, 488 on).
+Read the Partdown reference that ships with 3D Builds (`partdown.md`) completely before writing CAD (three reads: lines 1-269, 270-487, 488 on).
 It is the language for `project/*.part.txt` and `project/main.asm.txt`. Inside the files leave `.txt` off names: `part("cap.part")`. mm, Z up, front is -Y.
 Always make `main.asm.txt`, even for a one-piece toy (then with a single `use` and no joint).
 Main sizes are `param` lines with plain numbers. Each feature gets a readable name and a short `//` comment saying why. Also write

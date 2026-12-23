@@ -1,8 +1,8 @@
 {
  "bodies": {
   "link[0]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.39,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.83,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -11,8 +11,8 @@
    "material": "PETG"
   },
   "link[1]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.39,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.83,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -21,8 +21,8 @@
    "material": "PETG"
   },
   "link[2]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.39,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.83,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -31,8 +31,8 @@
    "material": "PETG"
   },
   "link[3]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.39,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.83,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -41,8 +41,8 @@
    "material": "PETG"
   },
   "link[4]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.39,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.83,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -51,8 +51,8 @@
    "material": "PETG"
   },
   "link[5]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.62,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.9,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -61,8 +61,8 @@
    "material": "PETG"
   },
   "link[6]": {
-   "max_step_deg": 8.0,
-   "max_step_mm": 2.36,
+   "max_step_deg": 2.7,
+   "max_step_mm": 0.8,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -71,8 +71,8 @@
    "material": "PETG"
   },
   "link[7]": {
-   "max_step_deg": 7.7,
-   "max_step_mm": 1.66,
+   "max_step_deg": 2.6,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -81,8 +81,8 @@
    "material": "PETG"
   },
   "link[8]": {
-   "max_step_deg": 7.7,
-   "max_step_mm": 1.66,
+   "max_step_deg": 2.6,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -91,8 +91,8 @@
    "material": "PETG"
   },
   "link[9]": {
-   "max_step_deg": 7.7,
-   "max_step_mm": 1.66,
+   "max_step_deg": 2.6,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -101,8 +101,8 @@
    "material": "PETG"
   },
   "link[10]": {
-   "max_step_deg": 7.7,
-   "max_step_mm": 1.67,
+   "max_step_deg": 2.6,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -111,8 +111,8 @@
    "material": "PETG"
   },
   "link[11]": {
-   "max_step_deg": 8.0,
-   "max_step_mm": 2.62,
+   "max_step_deg": 2.7,
+   "max_step_mm": 0.9,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -121,8 +121,8 @@
    "material": "PETG"
   },
   "link[12]": {
-   "max_step_deg": 8.0,
-   "max_step_mm": 2.36,
+   "max_step_deg": 2.7,
+   "max_step_mm": 0.8,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -131,8 +131,8 @@
    "material": "PETG"
   },
   "link[13]": {
-   "max_step_deg": 7.0,
-   "max_step_mm": 1.66,
+   "max_step_deg": 2.4,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -141,8 +141,8 @@
    "material": "PETG"
   },
   "link[14]": {
-   "max_step_deg": 6.9,
-   "max_step_mm": 1.42,
+   "max_step_deg": 2.3,
+   "max_step_mm": 0.5,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -151,8 +151,8 @@
    "material": "PETG"
   },
   "link[15]": {
-   "max_step_deg": 6.7,
-   "max_step_mm": 1.42,
+   "max_step_deg": 2.3,
+   "max_step_mm": 0.5,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -161,8 +161,8 @@
    "material": "PETG"
   },
   "link[16]": {
-   "max_step_deg": 7.6,
-   "max_step_mm": 1.67,
+   "max_step_deg": 2.6,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -171,8 +171,8 @@
    "material": "PETG"
   },
   "link[17]": {
-   "max_step_deg": 8.0,
-   "max_step_mm": 2.62,
+   "max_step_deg": 2.7,
+   "max_step_mm": 0.9,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -181,8 +181,8 @@
    "material": "PETG"
   },
   "link[18]": {
-   "max_step_deg": 8.0,
-   "max_step_mm": 2.36,
+   "max_step_deg": 2.7,
+   "max_step_mm": 0.8,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -191,8 +191,8 @@
    "material": "PETG"
   },
   "link[19]": {
-   "max_step_deg": 7.0,
-   "max_step_mm": 1.66,
+   "max_step_deg": 2.5,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -201,8 +201,8 @@
    "material": "PETG"
   },
   "link[20]": {
-   "max_step_deg": 6.9,
-   "max_step_mm": 1.4,
+   "max_step_deg": 2.5,
+   "max_step_mm": 0.47,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -211,8 +211,8 @@
    "material": "PETG"
   },
   "link[21]": {
-   "max_step_deg": 6.9,
-   "max_step_mm": 1.4,
+   "max_step_deg": 2.5,
+   "max_step_mm": 0.47,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -221,8 +221,8 @@
    "material": "PETG"
   },
   "link[22]": {
-   "max_step_deg": 7.6,
-   "max_step_mm": 1.67,
+   "max_step_deg": 2.6,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -231,8 +231,8 @@
    "material": "PETG"
   },
   "link[23]": {
-   "max_step_deg": 8.0,
-   "max_step_mm": 2.62,
+   "max_step_deg": 2.7,
+   "max_step_mm": 0.9,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -241,8 +241,8 @@
    "material": "PETG"
   },
   "link[24]": {
-   "max_step_deg": 8.2,
-   "max_step_mm": 2.36,
+   "max_step_deg": 2.9,
+   "max_step_mm": 0.8,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -251,8 +251,8 @@
    "material": "PETG"
   },
   "link[25]": {
-   "max_step_deg": 8.2,
-   "max_step_mm": 1.67,
+   "max_step_deg": 2.9,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -261,8 +261,8 @@
    "material": "PETG"
   },
   "link[26]": {
-   "max_step_deg": 8.2,
-   "max_step_mm": 1.67,
+   "max_step_deg": 2.9,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -271,8 +271,8 @@
    "material": "PETG"
   },
   "link[27]": {
-   "max_step_deg": 8.2,
-   "max_step_mm": 1.67,
+   "max_step_deg": 2.9,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -281,8 +281,8 @@
    "material": "PETG"
   },
   "link[28]": {
-   "max_step_deg": 8.2,
-   "max_step_mm": 1.67,
+   "max_step_deg": 2.9,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -291,8 +291,8 @@
    "material": "PETG"
   },
   "link[29]": {
-   "max_step_deg": 8.2,
-   "max_step_mm": 2.62,
+   "max_step_deg": 2.9,
+   "max_step_mm": 0.9,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -301,8 +301,8 @@
    "material": "PETG"
   },
   "link[30]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.7,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.92,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -311,8 +311,8 @@
    "material": "PETG"
   },
   "link[31]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.7,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.92,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -321,8 +321,8 @@
    "material": "PETG"
   },
   "link[32]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.7,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.92,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -331,8 +331,8 @@
    "material": "PETG"
   },
   "link[33]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.7,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.92,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -341,8 +341,8 @@
    "material": "PETG"
   },
   "link[34]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.7,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.92,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -351,8 +351,8 @@
    "material": "PETG"
   },
   "link[35]": {
-   "max_step_deg": 9.4,
-   "max_step_mm": 2.7,
+   "max_step_deg": 3.2,
+   "max_step_mm": 0.92,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 498,
@@ -362,8 +362,8 @@
   }
  },
  "seconds": 7.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 110,
+ "glb_kb": 224,
  "source": "d0ba4ac62f2ac785"
 }

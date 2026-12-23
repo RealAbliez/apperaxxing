@@ -96,18 +96,18 @@
  "feel": "A firm push, a click at the bottom and a second one on the way back.",
  "noise": "click",
  "best_for": "a clear start and finish",
- "why_optimal": "The ring slides on with 0.558 N to spare even on a rough print; gentler 22 degree teeth would have only 0.011 N.",
+ "why_optimal": "The ring slides on with 0.557 N to spare even on a rough print; gentler 22 degree teeth would have only 0.015 N.",
  "assembly": "Clip the spring onto the middle post and lay the ring on it. Drop the button into the upturned housing, then press the base in until four pegs click.",
  "loop_note": "the ring has eight equal fins, so an eighth of a turn looks and works the same",
  "refine": {
   "spring": [
    [
     "x",
-    2.5
+    1.7
    ],
    [
     "y",
-    2.5
+    1.7
    ]
   ]
  },

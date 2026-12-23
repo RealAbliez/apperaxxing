@@ -5,7 +5,7 @@ N, STEP, HALF = 8, 22.5, 11.25
 
 def sizes(V):
     k = math.radians(1) * 17 * math.tan(math.radians(V["slope"])); rise = k * STEP; D = V["lift"]; g = dict(k=k, rise=rise, D=D); g["press"] = D + rise + .4; g["post"] = V["spring_t"] + .4 + 2 + g["press"] + V["preload"]              # top of the middle post
-    g["ring_top"] = g["post"] + V["spring_t"] - V["preload"] + 0.0; g["cam_top"] = g["ring_top"] + 2.4; g["fin"] = D + rise + .5; g["top"] = g["cam_top"] + g["fin"]; g["z0"] = g["top"] - D - rise; g["roof"] = g["top"] + .8 ; g["high"] = g["roof"] + 2; g["B"] = g["top"] - k * HALF; g["cap"] = g["high"] + g["press"] + .4
+    g["ring_top"] = g["post"] + V["spring_t"] - V["preload"] + 0.0; g["cam_top"] = g["ring_top"] + 3.2; g["fin"] = D + rise + .5; g["top"] = g["cam_top"] + g["fin"]; g["z0"] = g["top"] - D - rise; g["roof"] = g["top"] + .8 ; g["high"] = g["roof"] + 2; g["B"] = g["top"] - k * HALF; g["cap"] = g["high"] + g["press"] + .4
     return g
 
 

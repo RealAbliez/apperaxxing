@@ -68,10 +68,10 @@
  "escapes": {},
  "animation": {
   "seconds": 4.0,
-  "fps": 8,
+  "fps": 24,
   "fingers": 1,
-  "glb_kb": 115,
-  "source": "7175090cf66e5585"
+  "glb_kb": 118,
+  "source": "eeecab06c9c838d0"
  },
  "optimum": {
   "objective": "Twist of the top on the way down, degrees (maximise)",
@@ -100,5 +100,5 @@
  "fails": [],
  "warnings": [],
  "pass": true,
- "source": "7175090cf66e5585"
+ "source": "eeecab06c9c838d0"
 }

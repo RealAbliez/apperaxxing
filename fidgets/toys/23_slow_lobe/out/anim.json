@@ -11,8 +11,8 @@
    "material": "PETG"
   },
   "disc": {
-   "max_step_deg": 5.6,
-   "max_step_mm": 0.99,
+   "max_step_deg": 1.9,
+   "max_step_mm": 0.34,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 180.0,
    "tris": 4108,
@@ -21,7 +21,7 @@
    "material": "PETG"
   },
   "cover": {
-   "max_step_deg": 5.6,
+   "max_step_deg": 1.9,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 180.0,
@@ -31,7 +31,7 @@
    "material": "PETG"
   },
   "hub": {
-   "max_step_deg": 45.0,
+   "max_step_deg": 15.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -42,8 +42,8 @@
   }
  },
  "seconds": 4.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 305,
+ "glb_kb": 310,
  "source": "d36a82da7fc34ca4"
 }

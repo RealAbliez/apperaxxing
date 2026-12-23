@@ -9,7 +9,7 @@
     22,
     36
    ],
-   "chosen": 33.0,
+   "chosen": 34.0,
    "unit": "deg"
   },
   {
@@ -29,7 +29,7 @@
     1,
     3
    ],
-   "chosen": 3.0,
+   "chosen": 2.4,
    "unit": "mm"
   },
   {
@@ -39,7 +39,7 @@
     1.2,
     2.4
    ],
-   "chosen": 2.2,
+   "chosen": 1.9,
    "unit": "mm"
   },
   {
@@ -49,33 +49,33 @@
     1.4,
     2.6
    ],
-   "chosen": 2.1,
+   "chosen": 2.5,
    "unit": "mm"
   }
  ],
  "constraints": [
   "push of at most 9 N",
   "spring strain at most 2 %",
-  "at most 34 mm tall",
+  "at most 35 mm tall",
   "gaps in the spring at least 1.1 mm",
   "pops up at least 2.4 mm, so you can feel which way it is"
  ],
  "candidates": 306735,
- "feasible": 62926,
+ "feasible": 64317,
  "unit": "N",
  "better": "higher",
  "best": {
-  "metric": 0.558,
-  "push_n": 8.793,
-  "strain_pct": 1.901,
-  "stroke_mm": 7.135,
-  "tall_mm": 33.906,
+  "metric": 0.557,
+  "push_n": 8.855,
+  "strain_pct": 1.94,
+  "stroke_mm": 7.303,
+  "tall_mm": 34.609,
   "stands_out_mm": 2.4,
-  "arm_gap_mm": 1.639
+  "arm_gap_mm": 1.239
  },
  "baseline": {
   "what": "gentle 22 degree teeth",
-  "metric": 0.011,
+  "metric": 0.015,
   "met_every_limit": false,
   "slope": 22.0,
   "lift": 2.6,
@@ -83,8 +83,5 @@
   "spring_t": 1.6,
   "arm_w": 1.8
  },
- "limits": "Sand or smooth the saw-teeth if a print catches. A drop of silicone oil helps.",
- "at_range_edge": [
-  "preload"
- ]
+ "limits": "Sand or smooth the saw-teeth if a print catches. A drop of silicone oil helps."
 }

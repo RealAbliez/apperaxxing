@@ -62,6 +62,6 @@ def spiral_place(v, r0, r1, wrap, n):
     r = np.hypot(v[:, 0], v[:, 1]); a = np.arctan2(v[:, 1], v[:, 0]); W = math.radians(wrap); best = np.full(len(v), 9.0); u = np.clip((r - r0) / (r1 - r0), 0, 1)
     out = u.copy()
     for k in range(n):
-        for m in range(-1, int(wrap / 360) + 2):
+        for m in range(-2, int(wrap / 360) + 4):
             f = (a - 2 * math.pi * k / n + 2 * math.pi * m) / W; d = np.abs(r0 + (r1 - r0) * f - r); ok = (f > -.05) & (f < 1.05) & (d < best); best[ok] = d[ok]; out[ok] = f[ok]
     out = np.clip(out, 0, 1); out[r <= r0] = 0; out[r >= r1] = 1; g = (r1 - r0) / W; t = np.stack([g * np.cos(a) - r * np.sin(a), g * np.sin(a) + r * np.cos(a)], 1); return out, t / np.linalg.norm(t, axis=1)[:, None]

@@ -36,10 +36,10 @@
  "escapes": {},
  "animation": {
   "seconds": 5.0,
-  "fps": 8,
+  "fps": 24,
   "fingers": 1,
-  "glb_kb": 2719,
-  "source": "4a83f197c6a2e79a"
+  "glb_kb": 2724,
+  "source": "e9e53102fcb6ed28"
  },
  "optimum": {
   "objective": "Force to stroke the field, N (minimise)",
@@ -67,5 +67,5 @@
  "fails": [],
  "warnings": [],
  "pass": true,
- "source": "4a83f197c6a2e79a"
+ "source": "e9e53102fcb6ed28"
 }

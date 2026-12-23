@@ -137,13 +137,13 @@ if 15 in ONLY:
         g = sizes(V); k = g["k"]; M = so.Manifold; edge = lambda a: g["z0"] + k * saw(a) + .06; stops = [STEP * i for i in range(17)]
         m = so.cyl(28.5, 2.2, g["high"]) - so.cyl(19.4, 0, g["roof"]) - so.cyl(16.2, 0, 99); m = so.revolve([[19.4, 2.2], [27.3, 2.2], [28.5, 3.4], [28.5, g["high"] - 1], [27.5, g["high"]], [16.2, g["high"]], [16.2, g["roof"]], [19.4, g["roof"]]])
         m += crown(16.3, 19.6, edge, lambda a: g["roof"] + 1, breaks=stops)
-        for i in range(8): m -= crown(15, 19.4, lambda a: g["z0"] - 1, lambda a: g["top"] + .3, 45 * i - WF - 1.3, 45 * i + .4)                          # deep slots
+        for i in range(8): m -= crown(15, 19.55, lambda a: g["z0"] - 1, lambda a: g["top"] + .3, 45 * i - WF - 1.3, 45 * i + .4)                          # deep slots
         for i in range(4): m -= crown(15, 17.8, lambda a: g["z0"] - 1, lambda a: g["roof"], 90 * i + 11.2, 90 * i + 20.8)                              # grooves for the button's keys
         for r, a in HP: m -= so.cyl(2.35, 0, 9.6).translate([r * C(a), r * S(a), 0]); m -= so.cyl(2.85, 8, g["high"] + 1).translate([r * C(a), r * S(a), 0])
         print("shell", m.status(), m.num_tri(), len(m.decompose())); return so.stl(m)
     def cam(V):
-        g = sizes(V); m = so.revolve([[16.7, g["ring_top"] + .05], [18.4, g["ring_top"] + .05], [19, g["ring_top"] + .65], [19, g["cam_top"]], [14.4, g["cam_top"]], [14.4, g["ring_top"] + 1.25]])
-        for i in range(8): m += crown(13.6, 18.9, lambda a: g["ring_top"] + 1.4, lambda a, i=i: g["top"] + g["k"] * (a - 45 * i) - .02, 45 * i - WF, 45 * i)
+        g = sizes(V); m = so.revolve([[16.3, g["ring_top"] + .05], [18.4, g["ring_top"] + .05], [19, g["ring_top"] + .65], [19, g["cam_top"]], [14.4, g["cam_top"]], [14.4, g["ring_top"] + 1.95], [15.7, g["ring_top"] + 1.2]])
+        for i in range(8): m += crown(13.6, 18.9, lambda a: g["ring_top"] + 2.05, lambda a, i=i: g["top"] + g["k"] * (a - 45 * i) - .02, 45 * i - WF, 45 * i)
         print("cam", m.status(), m.num_tri()); return so.stl(m)
     def button(V):
         g = sizes(V); k = g["k"]; edge = lambda a: g["B"] + k * saw(a, HALF) + .04; stops = [HALF + STEP * i for i in range(17)]; m = crown(13, 15.9, edge, lambda a: g["cap"] - 2, breaks=stops)
@@ -159,7 +159,7 @@ param arm_w: length = 1.8 in 1.4..2.6 "Spring arm width"
 let zp = %.4f
 sketch side_plan on xz { half = polygon([[0, 0], [27.7, 0], [28.5, 0.8], [28.5, 2.1], [19.1, 2.1], [0, 2.1]]) }
 base = revolve(side_plan, axis: y)
-sketch hub_plan on xy(1) { h = circle(r: 4.2) }
+sketch hub_plan on xy(1) { h = circle(r: 3.7) }
 hub = extrude(hub_plan, zp - 1)
 ''' % sizes(V)["post"] + post("stem", 0, 0, "zp - 1", "zp + %g" % (V["spring_t"] + .2), 2.1, lip=.4, slot=.7, deep=5) + "".join(post("peg_%d" % i, r * C(a), r * S(a), "1", "9.8", 2.1, lip=.4, slot=.7, deep=6) for i, (r, a) in enumerate(HP))),
      spring=dict(color=2, code=lambda V: '''
@@ -198,17 +198,17 @@ def ring(t):                                           # the ring slips half a s
 def place(t): a, z = ring(t); return {"button": move(0, 0, edge(t) - OUT), "cam": move(0, 0, z - G["top"] - .03) @ rot([0, 0, 1], a)}
 def deform(body, v, t):
     if body != "spring": return v
-    d = ring(t)[1] - G["top"] - V["preload"] - .05; u, g = spiral_place(v, 5, 15.6, 330, 3); w = v.copy(); w[:, 2] += d * u * u * (3 - 2 * u); return w
+    d = ring(t)[1] - G["top"] - V["preload"] - .05; u, g = spiral_place(v, 5, 15.6, 330, 3); w = v.copy(); u = np.minimum(u / .9, 1); w[:, 2] += d * u * u * (3 - 2 * u); return w     # the last tenth of each arm merges into the stiff rim
 def fingers(t): return [{"name": "thumb", "tip": [0, 0, G["cap"] - 1.1 + edge(t) - OUT], "dir": [.1, .3, -1], "r": 9}]''',
      label=dict(tagline="Press to lock, press again to let go", how="Press the button all the way and it stays down. Press again and it pops back up. A hidden ring turns one notch with every press.", feel="A firm push, a click at the bottom and a second one on the way back.", noise="click", best_for="a clear start and finish",
       why_optimal="The ring slides on with {best} N to spare even on a rough print; gentler 22 degree teeth would have only {base} N.", assembly="Clip the spring onto the middle post and lay the ring on it. Drop the button into the upturned housing, then press the base in until four pegs click.",
-      contacts=[["base","spring","the spring clips onto the post"],["base","shell","four pegs hold the housing"],["spring","cam","the ring turns on the spring's rim"],["cam","button","saw-teeth push the ring round"],["cam","shell","fins run in the slots and on the saw-teeth"],["button","shell","keys slide in their grooves"]], flexures=[dict(part="spring.part",thick_mm=1.6,strain_pct=1.6,limit_pct=2.5,how="spiral arm held level at both ends: 3 t d / L^2")], loop_note="the ring has eight equal fins, so an eighth of a turn looks and works the same", xray=["shell"], refine={"spring":[["x",2.5],["y",2.5]]}, supports_ok={"button.part":"the key ends and saw-teeth are small steps under 2 mm"}, explode={"spring":[0,0,14],"cam":[0,0,30],"button":[0,0,48],"shell":[0,0,72]}, camera=dict(az=25,el=26,zoom=1,hero=.1)),
+      contacts=[["base","spring","the spring clips onto the post"],["base","shell","four pegs hold the housing"],["spring","cam","the ring turns on the spring's rim"],["cam","button","saw-teeth push the ring round"],["cam","shell","fins run in the slots and on the saw-teeth"],["button","shell","keys slide in their grooves"]], flexures=[dict(part="spring.part",thick_mm=1.6,strain_pct=1.6,limit_pct=2.5,how="spiral arm held level at both ends: 3 t d / L^2")], loop_note="the ring has eight equal fins, so an eighth of a turn looks and works the same", xray=["shell"], refine={"spring":[["x",1.7],["y",1.7]]}, supports_ok={"button.part":"the key ends and saw-teeth are small steps under 2 mm"}, explode={"spring":[0,0,14],"cam":[0,0,30],"button":[0,0,48],"shell":[0,0,72]}, camera=dict(az=25,el=26,zoom=1,hero=.1)),
      optimize='''
 from latch import sizes
 def score(v):
-    g = sizes(v); t, w = v["spring_t"], v["arm_w"]; L = math.radians(330) * 10.3; d = g["press"] + v["preload"]; strain = 300 * t * d / L ** 2; k = 3 * 12 * 2000 * w * t ** 3 / 12 / L ** 3; full, low = k * d, k * (v["preload"] + g["D"]); s = math.radians(v["slope"]); mu = .25
+    g = sizes(v); t, w = v["spring_t"], v["arm_w"]; L = math.radians(330 * .9) * 10.3; d = g["press"] + v["preload"]; strain = 300 * t * d / L ** 2; k = 3 * 12 * 2000 * w * t ** 3 / 12 / L ** 3; full, low = k * d, k * (v["preload"] + g["D"]); s = math.radians(v["slope"]); mu = .25
     turn = low * (math.sin(s) * math.cos(s) - mu * math.cos(s) ** 2) - low * .12 ; push = full * 1.35; pitch = 10.6 / (3 * 330 / 360); gap = pitch * .97 - w
-    return turn, strain <= 2 and push <= 9 and gap >= 1.1 and g["cap"] <= 34 and k * v["preload"] >= .5 and g["D"] >= 2.4 and v["slope"] <= 34, dict(push_n=push, strain_pct=strain, stroke_mm=g["press"], tall_mm=g["cap"], stands_out_mm=g["D"], arm_gap_mm=gap)
+    return turn, strain <= 2 and push <= 9 and gap >= 1.1 and g["cap"] <= 35 and k * v["preload"] >= .5 and g["D"] >= 2.4 and v["slope"] <= 34, dict(push_n=push, strain_pct=strain, stroke_mm=g["press"], tall_mm=g["cap"], stands_out_mm=g["D"], arm_gap_mm=gap)
 search(__file__, "Force left over to turn the ring, N (maximise)", "N", "higher", "Spring force on a slope, less friction of 0.25 on the teeth and on the spring's rim. The spring is three beams held level at both ends (PETG, 2 GPa).",
  dict(slope=("Tooth slope", "base.part", 22, 36, 1, "deg"), lift=("Height it pops up", "base.part", 2, 4, .2, "mm"), preload=("Spring preload", "base.part", 1, 3, .2, "mm"), spring_t=("Spring thickness", "base.part", 1.2, 2.4, .1, "mm"), arm_w=("Arm width", "base.part", 1.4, 2.6, .1, "mm")), score,
- ["push of at most 9 N", "spring strain at most 2 %", "at most 34 mm tall", "gaps in the spring at least 1.1 mm", "pops up at least 2.4 mm, so you can feel which way it is"], dict(what="gentle 22 degree teeth", slope=22, lift=2.6, preload=1.6, spring_t=1.6, arm_w=1.8), "Sand or smooth the saw-teeth if a print catches. A drop of silicone oil helps.")''')
+ ["push of at most 9 N", "spring strain at most 2 %", "at most 35 mm tall", "gaps in the spring at least 1.1 mm", "pops up at least 2.4 mm, so you can feel which way it is"], dict(what="gentle 22 degree teeth", slope=22, lift=2.6, preload=1.6, spring_t=1.6, arm_w=1.8), "Sand or smooth the saw-teeth if a print catches. A drop of silicone oil helps.")''')

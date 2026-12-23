@@ -35,10 +35,10 @@
  "escapes": {},
  "animation": {
   "seconds": 5.0,
-  "fps": 8,
+  "fps": 24,
   "fingers": 3,
-  "glb_kb": 3045,
-  "source": "f8df93bf33f33d5f"
+  "glb_kb": 3049,
+  "source": "a6753dfabb44a52e"
  },
  "optimum": {
   "objective": "Squash under a 40 N squeeze, percent (maximise)",
@@ -67,5 +67,5 @@
   "walls: moss.part FAILS. It is 0 mm. It is thinnest near [-19.2, -9.5, 10.5] mm. Accepted: only the feather edges where the lattice meets the round outside"
  ],
  "pass": true,
- "source": "f8df93bf33f33d5f"
+ "source": "a6753dfabb44a52e"
 }

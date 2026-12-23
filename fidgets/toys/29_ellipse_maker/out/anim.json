@@ -12,7 +12,7 @@
   },
   "slider[0]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 7.08,
+   "max_step_mm": 2.41,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 640,
@@ -22,7 +22,7 @@
   },
   "slider[1]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 7.08,
+   "max_step_mm": 2.41,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 640,
@@ -31,8 +31,8 @@
    "material": "PETG"
   },
   "arm": {
-   "max_step_deg": 22.5,
-   "max_step_mm": 7.08,
+   "max_step_deg": 7.5,
+   "max_step_mm": 2.41,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 3216,
@@ -42,8 +42,8 @@
   }
  },
  "seconds": 4.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 165,
+ "glb_kb": 170,
  "source": "0f983ad6de00b36d"
 }

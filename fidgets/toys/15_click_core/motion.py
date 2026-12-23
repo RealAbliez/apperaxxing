@@ -19,5 +19,5 @@ def ring(t):                                           # the ring slips half a s
 def place(t): a, z = ring(t); return {"button": move(0, 0, edge(t) - OUT), "cam": move(0, 0, z - G["top"] - .03) @ rot([0, 0, 1], a)}
 def deform(body, v, t):
     if body != "spring": return v
-    d = ring(t)[1] - G["top"] - V["preload"] - .05; u, g = spiral_place(v, 5, 15.6, 330, 3); w = v.copy(); w[:, 2] += d * u * u * (3 - 2 * u); return w
+    d = ring(t)[1] - G["top"] - V["preload"] - .05; u, g = spiral_place(v, 5, 15.6, 330, 3); w = v.copy(); u = np.minimum(u / .9, 1); w[:, 2] += d * u * u * (3 - 2 * u); return w     # the last tenth of each arm merges into the stiff rim
 def fingers(t): return [{"name": "thumb", "tip": [0, 0, G["cap"] - 1.1 + edge(t) - OUT], "dir": [.1, .3, -1], "r": 9}]

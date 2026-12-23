@@ -5,7 +5,7 @@
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 2912,
+   "tris": 2900,
    "file": "base.part",
    "color": "#ffc53d",
    "material": "PETG"
@@ -17,24 +17,24 @@
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 13530,
+   "tris": 24750,
    "file": "spring.part",
    "color": "#3d6df2",
    "material": "PETG"
   },
   "cam": {
    "max_step_deg": 11.2,
-   "max_step_mm": 4.31,
+   "max_step_mm": 4.38,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 45.0,
-   "tris": 2032,
+   "tris": 2288,
    "file": "cam.part",
    "color": "#ffc53d",
    "material": "PETG"
   },
   "button": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.94,
+   "max_step_mm": 1.99,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 4950,
@@ -47,7 +47,7 @@
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 7958,
+   "tris": 7596,
    "file": "shell.part",
    "color": "#eef1f7",
    "material": "PETG"
@@ -56,6 +56,6 @@
  "seconds": 5.0,
  "fps": 8,
  "fingers": 1,
- "glb_kb": 747,
- "source": "7b50cb93f17c33b5"
+ "glb_kb": 968,
+ "source": "2e87acdf16fd2010"
 }

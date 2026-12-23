@@ -23,8 +23,8 @@
    "material": "TPU 95A"
   },
   "cap": {
-   "max_step_deg": 8.4,
-   "max_step_mm": 2.68,
+   "max_step_deg": 2.9,
+   "max_step_mm": 0.9,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 962,
@@ -34,8 +34,8 @@
   }
  },
  "seconds": 4.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 115,
- "source": "7175090cf66e5585"
+ "glb_kb": 118,
+ "source": "eeecab06c9c838d0"
 }

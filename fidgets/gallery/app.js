@@ -1,7 +1,7 @@
 // The gallery: one WebGL renderer draws every visible tile in turn and copies it into that tile's own canvas.
 const $ = id => document.getElementById(id), esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pad = n => String(n).padStart(2, '0'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const NOISE = { silent: 'Silent', soft: 'Soft', clicky: 'Clicky' };
+const NOISE = { silent: 'Silent', soft: 'Soft', click: 'Clicky' };
 const toys = await (await fetch('toys.json')).json(), by = Object.fromEntries(toys.map(t => [t.slug.replaceAll('_', '-'), t]));
 const pick = { family: '', noise: '', hands: '' }; let still = calm;
 

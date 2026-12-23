@@ -11,7 +11,7 @@
    "material": "PETG"
   },
   "wheel": {
-   "max_step_deg": 22.5,
+   "max_step_deg": 7.5,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -21,8 +21,8 @@
    "material": "PETG"
   },
   "gear": {
-   "max_step_deg": 22.5,
-   "max_step_mm": 4.29,
+   "max_step_deg": 7.5,
+   "max_step_mm": 1.44,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 2676,
@@ -32,8 +32,8 @@
   }
  },
  "seconds": 4.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 2,
- "glb_kb": 278,
+ "glb_kb": 283,
  "source": "d619130387354f1e"
 }

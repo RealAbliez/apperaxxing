@@ -1,7 +1,7 @@
 {
  "bodies": {
   "stone": {
-   "max_step_deg": 10.5,
+   "max_step_deg": 3.5,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -12,8 +12,8 @@
   }
  },
  "seconds": 9.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 496,
- "source": "9300d0eed8410d56"
+ "glb_kb": 503,
+ "source": "35291438135fc847"
 }

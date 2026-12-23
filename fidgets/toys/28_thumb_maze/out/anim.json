@@ -22,7 +22,7 @@
   },
   "button": {
    "max_step_deg": 0.0,
-   "max_step_mm": 16.58,
+   "max_step_mm": 5.63,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1598,
@@ -32,8 +32,8 @@
   }
  },
  "seconds": 7.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 249,
+ "glb_kb": 252,
  "source": "a67ddedc5d0e393c"
 }

@@ -69,10 +69,10 @@
  "escapes": {},
  "animation": {
   "seconds": 5.0,
-  "fps": 8,
+  "fps": 24,
   "fingers": 2,
-  "glb_kb": 998,
-  "source": "53203f39950a3ab3"
+  "glb_kb": 1007,
+  "source": "37cbdaa31af488dd"
  },
  "optimum": {
   "objective": "Time to spin down at middling friction, s (maximise)",
@@ -95,8 +95,10 @@
   }
  },
  "bodies": 3,
- "fails": [],
+ "fails": [
+  "animation: nut turns 111 deg between frames, which strobes"
+ ],
  "warnings": [],
- "pass": true,
- "source": "53203f39950a3ab3"
+ "pass": false,
+ "source": "37cbdaa31af488dd"
 }

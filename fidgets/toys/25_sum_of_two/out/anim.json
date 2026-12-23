@@ -11,7 +11,7 @@
    "material": "PETG"
   },
   "low": {
-   "max_step_deg": 39.6,
+   "max_step_deg": 13.2,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -21,7 +21,7 @@
    "material": "PETG"
   },
   "high": {
-   "max_step_deg": 21.0,
+   "max_step_deg": 7.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -31,7 +31,7 @@
    "material": "PETG"
   },
   "cage": {
-   "max_step_deg": 20.9,
+   "max_step_deg": 7.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -41,7 +41,7 @@
    "material": "PETG"
   },
   "spider[0]": {
-   "max_step_deg": 27.9,
+   "max_step_deg": 9.4,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -51,7 +51,7 @@
    "material": "PETG"
   },
   "spider[1]": {
-   "max_step_deg": 27.9,
+   "max_step_deg": 9.4,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -61,7 +61,7 @@
    "material": "PETG"
   },
   "pin[0]": {
-   "max_step_deg": 20.9,
+   "max_step_deg": 7.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -71,7 +71,7 @@
    "material": "PETG"
   },
   "pin[1]": {
-   "max_step_deg": 20.9,
+   "max_step_deg": 7.0,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -82,8 +82,8 @@
   }
  },
  "seconds": 6.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 2,
- "glb_kb": 443,
+ "glb_kb": 459,
  "source": "8be029d6e25518b1"
 }
