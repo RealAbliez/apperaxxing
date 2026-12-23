@@ -51,6 +51,12 @@ node tools/shot.mjs --shots s_hero,s_bridge --out shots/tmp/castles --size 960x5
 node tools/shot.mjs --at "x,y,z,lookx,looky,lookz,fov;x2,y2,..." --name test --out shots/tmp/castles   # several cameras in one run are much faster than several runs
 # only some modules (faster), or with the grey-box backdrop
 node tools/shot.mjs --shots s_alley --only undercity --blockout lower
+# grey boxes for your NEIGHBOURS only: name a world and take out your own piece and everything that already exists as a real model
+#   upper = islands, castle, bridge, far, tree, falls, people    lower = ground, city, alley, nave, bearer, links, people2
+node tools/shot.mjs --shots s_hero,s_court --blockout upper,-castle          # 1a
+node tools/shot.mjs --shots s_bridge --blockout upper,-bridge                # 1b
+node tools/shot.mjs --shots s_alley,s_up --blockout all,-alley               # 4a
+node tools/shot.mjs --shots s_down,street --blockout all,-nave,-bearer,-city # 4b
 # debug views: 1 albedo, 2 normals, 3 baked occlusion, 4 edge mask, 5 brush
 node tools/shot.mjs --view castles/tower.glb --dbg 4
 # several pictures on one sheet
