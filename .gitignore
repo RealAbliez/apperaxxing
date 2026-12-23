@@ -18,3 +18,4 @@ fidgets/toys/*/out/*
 fidgets/toys/*/project/*.mesh.txt
 fidgets/gallery/site/
 fidgets/gallery/c/
+fidgets/gallery/web/

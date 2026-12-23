@@ -58,6 +58,7 @@ function words(t) {
 <section><h3>Putting it together</h3><p>${esc(t.assembly)}</p></section>
 <section id="files" hidden><h3>Print files</h3><p class="soft">Millimetres, already turned to the side that goes on the bed. Not printed or tested yet.</p><div class="dl">${(t.files || []).map((f, k) => `<button id="dl${k}" data-k="${k}">${esc(f.label)}</button>`).join('')}</div><p id="dlmsg" role="status" class="soft"></p></section>`;
   $('back').onclick = shut; const go = d => { const k = i.indexOf(t), n = i[(k + d + i.length) % i.length] || t; location.hash = n.slug.replaceAll('_', '-'); }; $('prev').onclick = () => go(-1); $('next').onclick = () => go(1);
+  if (!window.claude && t.files?.length) { $('files').hidden = false; $('files').querySelector('.dl').innerHTML = t.files.map(f => `<a href="${esc(f.path)}" download="${esc(f.name)}">${esc(f.label)}</a>`).join(''); }   // on its own site a plain link does the job
   if (saver && t.files?.length) { $('files').hidden = false; $('files').onclick = async e => { const f = t.files[e.target.dataset?.k]; if (!f) return; $('dlmsg').textContent = 'Fetching ' + f.label; try { await saver.save({ filename: f.name, data: await (await fetch(f.path)).blob() }); $('dlmsg').textContent = 'Saved ' + f.name; } catch (x) { $('dlmsg').textContent = 'Not saved.'; } }; }
 }
 async function open(t) {
