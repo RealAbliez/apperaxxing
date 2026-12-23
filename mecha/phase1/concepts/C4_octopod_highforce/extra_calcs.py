@@ -86,6 +86,7 @@ def box_t(M, h, b, sig=SIG):
 def box_kgm(h, b, t): return RHO*(b*h-(b-2*t)*(h-2*t))
 
 def leg_design(c, fv):
+    """sizes one leg; torques are the common tool's P1-0.2 values because the poses use its stance reach"""
     l = c['leg_geometry']; poses, rext = leg_poses(c, fv)
     Th = max(abs(p[2]) for p in poses); Tk = max(abs(p[3]) for p in poses); Ty = KH*fv*(rext+l['coxa_m'])
     hip = linkage(poses, 0, 2, np.arange(.45, 1.16, .05), np.arange(.45, 1.16, .05), +1, 2)
@@ -156,7 +157,8 @@ def brief(c):
     return (f"{w['mass_kg']/1e3:5.1f} t | 25deg margin {w['slope25']['min_margin_m']:.2f}, leg lost {w['slope25']['min_margin_after_losing_a_stance_leg_m']} | LC1 {H_(m,'LC1_working')}"
             f" | LC2 {H_(m,'LC2_stall')} | F {m['working_force_kN']} kN | t/h {u['UCS50']['net_t_h']}/{u['UCS75']['net_t_h']}/{u['UCS100']['net_t_h']} | slip {w['slip_fos_25deg']}")
 
-WAVE = [['L4'], ['L3'], ['L2'], ['L1'], ['R4'], ['R3'], ['R2'], ['R1']]
+PAIR = [['L1', 'R4'], ['L2', 'R3'], ['L4', 'R1'], ['L3', 'R2']]      # faster level gait
+def regait(c, g): d = copy.deepcopy(c); d['gait'].update(phases=g, body_shift_xy_per_phase=[c['gait']['body_shift_xy_per_phase'][0]]*len(g)); return d
 
 
 def P_(title): print('\n== '+title)
@@ -165,7 +167,7 @@ def main():
     P_('1. LEG: loads, linkage, cylinders, sections (worst dynamic leg load incl. 1.3)')
     L = leg_design(c, fv); listed = c['masses'][-1]['kg']
     print(f"leg load {fv:.0f} kN; hip {L['T_hip']:.0f}, knee {L['T_knee']:.0f}, yaw {L['T_yaw']:.0f} kNm at extended reach {L['reach_ext']:.2f} m "
-          f"(common tool: {R['joints']['hip_pitch_kNm']}/{R['joints']['knee_kNm']}/{R['joints']['hip_yaw_kNm']}; it omits the 0.6 m walking body shift)")
+          f"(common tool: {R['joints']['hip_pitch_kNm']}/{R['joints']['knee_kNm']}/{R['joints']['hip_yaw_kNm']})")
     for k in ('hip', 'knee', 'yaw'):
         d = L[k]; print(f"  {k:5} {d['n']} x bore {d['bore']} rod {d['rod']} stroke {d['stroke']} m, min arm {d['min_arm']:.2f} m, {d['bar']} bar worst, {d['kg']:.0f} kg (mobile type)" + (f"; {d['mill_kg']} kg as 250 bar mill type RE 17332" if d.get('mill_kg') else ''))
     print(f"  femur box {FEM_BOX} t {L['t_femur_mm']:.0f} mm; tibia box {TIB_BOX} t {L['t_tibia_mm']:.0f} mm")
@@ -190,7 +192,7 @@ def main():
 
     Pw = {}
     P_('3. WALKING FLOW AND POWER (body level, 0.25 m foot lift)')
-    for n, v, g in (('level 0.25 m/s, 2 legs swinging', .25, c['gait']['phases']), ('25 deg 0.10 m/s, wave gait', .10, WAVE)):
+    for n, v, g in (('level 0.25 m/s, pair gait', .25, PAIR), ('level 0.25 m/s, wave gait', .251, c['gait']['phases']), ('25 deg 0.10 m/s, wave gait', .10, c['gait']['phases'])):
         q = gait_flow(c, L, v, g, c['gait']['stride_m']); sp, sm, tm = q['swing_circuit_peak'], q['swing_circuit_mean'], q['stance_circuit_mean']
         print(f"  {n}: {q}\n     pump power about {tm*250/600:.0f} (stance, 250 bar) + {sm*100/600:.0f} (swing, 100 bar) = {tm*250/600+sm*100/600:.0f} kW mean; engine {(tm*250/600+sm*100/600+c['drive']['aux_kW'])/c['drive']['engine_to_drive_efficiency']:.0f} kW"); Pw[v] = tm*250/600+sm*100/600
     print(f"  pumps: 3 x A11VLO260 at 2 140 rpm (1.25 step-up from 1 710 rpm): {3*.260*2140*.95:.0f} l/min total; naive full-area circuit cannot make 0.25 m/s")
@@ -204,7 +206,7 @@ def main():
     for bar in (380, 320, 280, 250):
         F = t['max_cutting_force_kN']*bar/380; d = copy.deepcopy(c); d['tool']['max_cutting_force_kN'] = F
         lin = 140*bar/380; fit = 140*(bar/380)**b; d['tool']['ucs_limit_MPa'] = lin; r = f.production(d)['UCS100']['net_t_h']; d['tool']['ucs_limit_MPa'] = fit; r2 = f.production(d)['UCS100']['net_t_h']
-        print(f"  relief {bar} bar: stall {F:.0f} kN, LC2 tip/slide {f.mining(d)['LC2_stall']['tipping_fos']}/{f.mining(d)['LC2_stall']['sliding_fos']}; UCS capability {lin:.0f} MPa (force-proportional) to {fit:.0f} MPa (exponent {b:.2f} fitted to EKT range); net at 100 MPa {r} to {r2} t/h")
+        print(f"  relief {bar} bar: stall {F:.0f} kN, LC2 tip/slide {H_(f.mining(d),'LC2_stall')}; UCS capability {lin:.0f} MPa (force-proportional) to {fit:.0f} MPa (exponent {b:.2f} fitted to EKT range); net at 100 MPa {r} to {r2} t/h")
 
     P_('5. TOOL OPTIONS ON THE SAME MACHINE'); print('  as designed          ', brief(c))
     def opt(P, n, D, F, u, dk, model):
@@ -215,25 +217,23 @@ def main():
 
     d = copy.deepcopy(c); xs = (4.5, -.25, -5.0); d['legs'] = [{'id': f'{q}{i+1}', 'foot': [x, 3.4*sg]} for q, sg in (('L', 1), ('R', -1)) for i, x in enumerate(xs)]
     d['masses'] = [m for m in d['masses'] if not m['name'].startswith('leg ')]+[{'name': 'leg '+x['id'], 'kg': 3000, 'pos': [x['foot'][0], x['foot'][1]*.66, 1.25], 'basis': ''} for x in d['legs']]
-    six = [['L3'], ['L2'], ['L1'], ['R3'], ['R2'], ['R1']]; d['gait']['phases'] = six; d['gait']['body_shift_xy_per_phase'] = [[-.35, 0]]*6; f.loads, keep = min_norm, f.loads
+    six = [['L3'], ['L2'], ['L1'], ['R3'], ['R2'], ['R1']]; d['gait']['phases'] = six; d['gait']['body_shift_xy_per_phase'] = [[-.6, 0]]*6
     for _ in range(3):
         w6, f6 = f.walking(d); L6 = leg_design(d, f6)
         for m in d['masses']:
             if m['name'].startswith('leg '): m['kg'] = L6['total']
-    f.loads = keep; r6 = f.mining(d); print(f"  SIX legs, same footprint, body, tool, wave gait (least-norm loads): {w6['mass_kg']/1e3:.1f} t, leg load {f6:.0f} kN, leg {L6['total']:.0f} kg, 25 deg margin {w6['slope25']['min_margin_m']}, leg lost {w6['slope25']['min_margin_after_losing_a_stance_leg_m']} (level {w6['level']['min_margin_after_losing_a_stance_leg_m']}), LC1 {r6['LC1_working']['tipping_fos']}/{r6['LC1_working']['sliding_fos']}")
+    r6 = f.mining(d); print(f"  SIX legs, same footprint, body, tool, wave gait: {w6['mass_kg']/1e3:.1f} t, leg load {f6:.0f} kN, leg {L6['total']:.0f} kg, 25 deg margin {w6['slope25']['min_margin_m']}, leg lost {w6['slope25']['min_margin_after_losing_a_stance_leg_m']} (level {w6['level']['min_margin_after_losing_a_stance_leg_m']}), LC1 {H_(r6,'LC1_working')}")
 
-    P_('6. SLIDING WITH YAW MOMENT (common tool omits it)')
-    print('  LC1, any tangential direction          ', yaw_slide(c, Fw)); print('  LC1, drum axis kept horizontal         ', yaw_slide(c, Fw, 1, False)); print('  LC1 worn picks 1.5, drum axis horizontal', yaw_slide(c, Fw, 1.5, False))
-    print('  LC2 stall, any direction / drum horizontal, no spade or brace credit', yaw_slide(c, t['max_cutting_force_kN']), yaw_slide(c, t['max_cutting_force_kN'], 1, False))
-    print('  LC2 stall with rear spades, any direction / drum horizontal           ', yaw_slide(c, t['max_cutting_force_kN'], 1, True, True), yaw_slide(c, t['max_cutting_force_kN'], 1, False, True))
+    P_('6. FOOT LOADS IN MINING (yaw moment is now in the common tool)')
     for n, F in (('LC1', Fw), ('LC2', t['max_cutting_force_kN'])):
         v, lo, h = mining_feet(c, F); print(f"  {n}: worst foot vertical {v:.0f} kN (walking {fv:.0f}), least {lo:.0f} kN, mean shear per foot {h:.0f} kN")
 
     P_('7. LOSS OF ONE LEG, LOSS OF POWER')
-    for n, d in (('pair gait', c), ('wave gait', wave(c))):
-        x, _ = f.walking(d); print(f"  {n}: level {x['level']}, 25 deg {x['slope25']}")
-    ww = wave(c); f.loads, keep = min_norm, f.loads; a, _ = f.walking(ww); f.loads = keep; b, _ = f.walking(ww)
-    print(f"  wave gait worst leg load: common tool {b['worst_leg_vertical_kN']} kN, true least-norm sharing {a['worst_leg_vertical_kN']} kN (tool's NNLS fallback is not least-norm)")
+    orders = {'wave L4 L3 L2 L1 R4 R3 R2 R1 (chosen)': c['gait']['phases'], 'alternating L4 R4 L3 R3 ...': [[a+str(i)] for i in (4, 3, 2, 1) for a in 'LR'],
+              'diagonal L4 R2 L3 R1 L2 R4 L1 R3': [[x] for x in 'L4 R2 L3 R1 L2 R4 L1 R3'.split()], 'two at a time (pair)': PAIR}
+    for n, g in orders.items():
+        x, fx = f.walking(regait(c, g)); q = f.joints(c, fx); print(f"  {n:40} level {list(x['level'].values())}, 25 deg {list(x['slope25'].values())}, leg {fx:.0f} kN, torques {q['hip_pitch_kNm']}/{q['knee_kNm']}/{q['hip_yaw_kNm']}")
+    lv = S['slope_walk_deg']['value']; S['slope_walk_deg']['value'] = 0.01; _, fl = f.walking(regait(c, PAIR)); S['slope_walk_deg']['value'] = lv; print(f'  pair gait used on level ground only: leg load {fl:.0f} kN (below the design load)')
     print('  mining LC1 (tip, slide) with each leg lost:', losing_leg_in_mining(c))
     print(f"  arrest: swing foot 0.25 m up on a 6.8 m track touches down after {math.degrees(math.asin(.25/6.8)):.1f} deg tilt; 0.65 m step lift {math.degrees(math.asin(.65/6.8)):.1f} deg (limit 10)")
     print(f"  power loss: holding valves close at the cylinders; support margin is the gait margin above (never below {min(w['level']['min_margin_m'], w['slope25']['min_margin_m'])} m), feet in the air stay up; hip sink at 10 ml/min leak: {10e-6/area(L['hip']['bore'])/2/L['hip']['min_arm']*L['reach_ext']*1e3*60:.0f} mm/h at the foot [A leak]")

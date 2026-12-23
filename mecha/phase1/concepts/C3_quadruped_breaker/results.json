@@ -2,103 +2,103 @@
  "name": "C3_quadruped_breaker",
  "walking": {
   "level": {
-   "min_margin_m": 0.886,
+   "min_margin_m": 0.799,
    "min_margin_after_losing_a_stance_leg_m": null
   },
   "slope25": {
-   "min_margin_m": 0.334,
+   "min_margin_m": 0.351,
    "min_margin_after_losing_a_stance_leg_m": null
   },
-  "mass_kg": 55499,
-  "weight_kN": 544.4,
+  "mass_kg": 53371,
+  "weight_kN": 523.6,
   "cog_walk": [
    0.02,
    0.01,
-   2.38
+   2.3
   ],
-  "worst_leg_vertical_kN": 419.5,
-  "worst_foot_pressure_kPa": 482.0,
-  "static_all_feet_pressure_kPa": 156.0,
+  "worst_leg_vertical_kN": 388.8,
+  "worst_foot_pressure_kPa": 447.0,
+  "static_all_feet_pressure_kPa": 150.0,
   "slip_fos_25deg": 1.5
  },
  "joints": {
-  "hip_pitch_kNm": 1812,
-  "knee_kNm": 1000,
-  "hip_yaw_kNm": 691,
+  "hip_pitch_kNm": 1475,
+  "knee_kNm": 859,
+  "hip_yaw_kNm": 540,
   "infeasible_poses": [],
   "stance_reach_range_m": [
-   0.68,
-   3.05
+   0.3,
+   2.5
   ],
-  "levelling_foot_height_range_m": 1.79
+  "levelling_foot_height_range_m": 2.09
  },
  "mining": {
   "working_force_kN": 40,
-  "stall_force_kN": 85,
+  "stall_force_kN": 80,
   "LC1_working": {
    "axis_horizontal": {
-    "tipping_fos": 2.74,
+    "tipping_fos": 2.64,
     "tip_case": [
      "max_side",
      999
     ],
-    "sliding_fos": 1.8,
+    "sliding_fos": 1.77,
     "slide_case": [
      "max_fwd",
      90,
-     90
+     45
     ]
    },
    "any": {
-    "tipping_fos": 2.74,
+    "tipping_fos": 2.64,
     "tip_case": [
      "max_side",
      999
     ],
-    "sliding_fos": 1.8,
+    "sliding_fos": 1.77,
     "slide_case": [
      "max_fwd",
      90,
-     90
+     45
     ]
    }
   },
   "LC1w_worn_picks": {
    "axis_horizontal": {
-    "tipping_fos": 2.74,
+    "tipping_fos": 2.64,
     "tip_case": [
      "max_side",
      999
     ],
-    "sliding_fos": 1.8,
+    "sliding_fos": 1.77,
     "slide_case": [
      "max_fwd",
      90,
-     90
+     45
     ]
    },
    "any": {
-    "tipping_fos": 2.74,
+    "tipping_fos": 2.64,
     "tip_case": [
      "max_side",
      999
     ],
-    "sliding_fos": 1.8,
+    "sliding_fos": 1.77,
     "slide_case": [
      "max_fwd",
      90,
-     90
+     45
     ]
    }
   },
   "LC2_stall": {
    "axis_horizontal": {
-    "tipping_fos": 1.44,
+    "tipping_fos": 1.48,
     "tip_case": [
      "max_side",
      999
     ],
-    "sliding_fos": 1.01,
+    "sliding_fos": 1.02,
     "slide_case": [
      "max_side",
      75,
@@ -106,12 +106,12 @@
     ]
    },
    "any": {
-    "tipping_fos": 1.44,
+    "tipping_fos": 1.48,
     "tip_case": [
      "max_side",
      999
     ],
-    "sliding_fos": 1.01,
+    "sliding_fos": 1.02,
     "slide_case": [
      "max_side",
      75,
@@ -120,11 +120,11 @@
    }
   },
   "cog_mine": [
-   0.42,
+   0.44,
    0.02,
-   2.47
+   2.42
   ],
-  "mass_t": 55.5
+  "mass_t": 53.4
  },
  "production": {
   "UCS50": {
@@ -144,13 +144,13 @@
   }
  },
  "power": {
-  "walk_level_kW": 203,
-  "walk_25deg_kW": 146,
+  "walk_level_kW": 197,
+  "walk_25deg_kW": 141,
   "cutting_kW": 150,
-  "peak_drive_kW": 203,
-  "engine_shaft_kW_needed": 226,
-  "shift_energy_kWh": 859,
-  "shift_fuel_L": 238
+  "peak_drive_kW": 197,
+  "engine_shaft_kW_needed": 218,
+  "shift_energy_kWh": 850,
+  "shift_fuel_L": 236
  },
- "specific_mass_t_per_t_h_100MPa": 4.02
+ "specific_mass_t_per_t_h_100MPa": 3.87
 }

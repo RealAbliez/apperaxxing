@@ -199,66 +199,57 @@ def four_leg_margin(mode):
     return mm
 
 # ---------------------------------------------------------------- 8 loss of a stance leg
+def arrest(e,arms,clr,Fa,hc):
+    """added tilt at which pad absorbers (constant relief force Fa each, contact after closing clr) have taken all the energy
+    released by weight W rotating about the remaining support line; e = CoG distance past that line, arms = pad distances from it"""
+    for th in np.linspace(0,math.radians(30),601):
+        E=W*(e*math.sin(th)+hc*(1-math.cos(th))); D=sum(Fa*max(0,a*math.sin(th)-clr*math.cos(th)) for a in arms)
+        if th>0 and D>=E: return th,E,max(0,max(arms)*math.sin(th)-clr)
+    return math.radians(30),E,9.
+def pads_at(s,u,tan_b,clr):
+    k=x['skid']; out=[]
+    for sx in (-k['x'],k['x']):
+        for sy in (-1,1):
+            y=sy*2.9
+            for _ in range(60):
+                dep=min(max(k['hinge_z']+tan_b*(np.array([sx,y])@u)-clr,0.05),k['link']*.98); y=.5*y+.5*sy*(k['hinge_y']+math.sqrt(k['link']**2-dep**2))
+            out.append(np.array([sx,y])+s)
+    return out
 def leg_loss():
-    hd('8 R09 loss of one stance leg while another swings (3 -> 2 legs)')
-    k=x['skid']; cg=np.array(R['walking']['cog_walk']); lv=c['body_level_capability_deg']; I=M*1.6**2       # A radius of gyration 1.6 m
-    for mode,S,sh,az_list in (('level',x['stride_level_m'],x['body_shift_level'],[None]),('slope25',x['stride_slope_m'],x['body_shift_slope'],range(0,360,15))):
-        cc=copy.deepcopy(c); cc['gait']['stride_m']=S; worst=dict(tilt=0,m=9,E=0,F=0); n=0; nf=0
-        for clr in (k['clearance_m'],k['clearance_max_m']):
-          worst=dict(tilt=0,m=9,E=0,pads=None); n=nf=0; where=''
-          for ph,fr,az in itertools.product(range(4),(0,1),az_list):
-            ft=f.gait_feet(cc,ph,fr); s=np.array(sh[ph],float); u=np.zeros(2) if az is None else np.array([math.cos(math.radians(az)),math.sin(math.radians(az))])
-            lean=0 if az is None else math.radians(25-lv); tan_b=0 if az is None else math.tan(math.radians(lv))
-            q=cg[:2]+s+cg[2]*math.tan(lean)*u
-            # skid pads in the ground plane: hinge at frame side, link length, pad set 'clr' above local ground
-            pads=[]
-            for sx in (-k['x'],k['x']):
-                for sy in (-1,1):
-                    y=sy*2.6
-                    for _ in range(40):
-                        dep=k['hinge_z']+tan_b*(np.array([sx,y])@u)-clr; dep=min(max(dep,0.05),k['link']*.98); y=sy*(k['hinge_y']+math.sqrt(k['link']**2-dep**2))
-                    pads.append(np.array([sx,y])+s)
-            for lost in ft:
-                keep=[ft[i] for i in ft if i!=lost]; a,b=keep; t=(b-a)/np.linalg.norm(b-a); nn=np.array([-t[1],t[0]])
-                if (q-a)@nn<0: nn=-nn
-                e=(q-a)@nn; ds=sorted([(p-a)@nn for p in pads],reverse=True); dmax=ds[0]
-                near=[p for p in pads if (p-a)@nn>0.5]
-                n+=1
-                if not near: nf+=1; continue
-                tilt=math.atan2(clr+k['stroke_m'],dmax); qq=q+nn*cg[2]*math.sin(tilt)
-                mg=f.margin(keep+near,qq) if len(near)+2>=3 else -9
-                E=W*(e*math.sin(tilt)+cg[2]*(1-math.cos(tilt)))
-                if math.degrees(tilt)>worst['tilt']: worst['tilt']=math.degrees(tilt)
-                if mg<worst['m']: worst['m']=mg; where=(ph,lost,az)
-                if E>worst['E']: worst['E']=E
-          print(f"{mode}, skid clearance {clr:.2f} m + {k['stroke_m']:.2f} m absorber: {n} cases, unprotected {nf}; worst added tilt {worst['tilt']:.1f} deg; min support margin after arrest {worst['m']:.2f} m (phase, lost leg, slope dir {where}); max energy {worst['E']:.0f} kJ -> mean absorber force {worst['E']/k['stroke_m']:.0f} kN total")
-    belly=L['femur_joint_height_m']-.45
-    print(f'without skids: 2 feet remain, always falls. Bare belly at {belly:.2f} m clearance, half-width 1.25 m: tilt {math.degrees(math.atan(belly/2.2)):.0f} deg before contact -> fails 10 deg.')
-    print(f'belly at 0.30 m ride height (level only, no 0.5 m step, no slope levelling): about {math.degrees(math.atan(.30/2.2)):.0f} deg -> passes only on prepared floor.')
-    # four legs down, body moving, one leg lost while either the front or the rear pad pair is passing over a 0.5 m edge
-    for mode in ('level','slope25'):
-        S=x['stride_level_m'] if mode=='level' else x['stride_slope_m']; sh=np.array(x['body_shift_level' if mode=='level' else 'body_shift_slope'],float); cc=copy.deepcopy(c); cc['gait']['stride_m']=S
-        tl=0; mg=9; out3=n=0
-        for ph in (1,3):
-            a=f.gait_feet(cc,ph,1); sw=c['gait']['phases'][ph][0]; a[sw]=FEET[sw]+np.array([S/2,0]); d=np.array([S/3,0])
-            for t_ in np.linspace(0,1,11):
-                s=sh[ph]+(sh[(ph+1)%4]+d-sh[ph])*t_
+    hd('8 R09 loss of one stance leg'); k=x['skid']; cg=np.array(R['walking']['cog_walk']); lv=c['body_level_capability_deg']; Fa=k['force_kN']; hc=cg[2]
+    def cases(mode,moving):
+        S,sh=(x['stride_level_m'],x['body_shift_level']) if mode=='level' else (x['stride_slope_m'],x['body_shift_slope']); sh=np.array(sh,float); cc=copy.deepcopy(c); cc['gait']['stride_m']=S
+        for ph in ((1,3) if moving else range(4)):
+            if moving:
+                a=f.gait_feet(cc,ph,1); sw=c['gait']['phases'][ph][0]; a[sw]=FEET[sw]+np.array([S/2,0]); st=[(a,sh[ph]+(sh[(ph+1)%4]+np.array([S/3,0])-sh[ph])*t) for t in np.linspace(0,1,11)]
+            else: st=[(f.gait_feet(cc,ph,fr),sh[ph]) for fr in (0,1)]
+            for a,s in st:
                 for az in ([None] if mode=='level' else range(0,360,15)):
-                    u=np.zeros(2) if az is None else np.array([math.cos(math.radians(az)),math.sin(math.radians(az))]); q=cg[:2]+s+cg[2]*math.tan(0 if az is None else math.radians(25-lv))*u
-                    for lost,pair in itertools.product(a,(-1,1)):
-                        keep=[a[i] for i in a if i!=lost]; n+=1
+                    u=np.zeros(2) if az is None else np.array([math.cos(math.radians(az)),math.sin(math.radians(az))]); yield a,s,u,cg[:2]+s+hc*math.tan(0 if az is None else math.radians(25-lv))*u
+    def run(mode,moving,clr,sel,label):
+        n=need=unp=0; T=E_=st=0; mg=9; tb=0 if mode=='level' else math.tan(math.radians(lv))
+        for a,s,u,q in cases(mode,moving):
+            P=pads_at(s,u,tb,clr)
+            for lost in a:
+                keep=[a[i] for i in a if i!=lost]; 
+                for pr in ([P] if sel=='all' else [P[:2],P[2:]]):
+                    n+=1
+                    if len(keep)==3:
                         if f.margin(keep,q)>=0: continue
-                        out3+=1; pads=[np.array([pair*k['x'],sy*2.9])+s for sy in (-1,1)]
-                        hh=f.hull(keep); best=None
-                        for A,B in zip(hh,np.roll(hh,-1,0)):
-                            tt=(B-A)/np.linalg.norm(B-A); nn=np.array([tt[1],-tt[0]])
-                            if (q-A)@nn>0: best=(A,B,nn)
-                        A,B,nn=best; near=[p for p in pads if (p-A)@nn>.5]
-                        if not near: tl=99; continue
-                        th=math.atan2(k['clearance_max_m']+k['stroke_m'],max((p-A)@nn for p in near)); tl=max(tl,math.degrees(th)); mg=min(mg,f.margin([A,B]+near,q+nn*cg[2]*math.sin(th)))
-        print(f"{mode}, body move with 4 legs down, one pad pair raised over an edge: {n} cases, {out3} need arrest, worst added tilt {tl:.1f} deg, min margin after {mg:.2f} m")
-    print('Rule for both: no leg may lift until all four pads read <= clearance_max above local ground (hardware interlock).')
-    print(f"ignoring that rule at a 0.5 m edge: pad {0.5+k['clearance_m']:.2f} m high -> {math.degrees(math.atan((0.5+k['clearance_m'])/2.3)):.0f} deg -> would FAIL")
+                        H=f.hull(keep); A,B=max(((A,B) for A,B in zip(H,np.roll(H,-1,0))),key=lambda ab:np.array([(ab[1]-ab[0])[1],-(ab[1]-ab[0])[0]])@(q-ab[0])/np.linalg.norm(ab[1]-ab[0]))
+                    else: A,B=keep
+                    need+=1; tt=(B-A)/np.linalg.norm(B-A); nn=np.array([-tt[1],tt[0]]); nn=nn if (q-A)@nn>=0 else -nn; e=(q-A)@nn
+                    near=[p for p in pr if (p-A)@nn>.4]
+                    if not near: unp+=1; continue
+                    th,E,sk=arrest(e,[(p-A)@nn for p in near],clr,Fa,hc); T=max(T,math.degrees(th)); E_=max(E_,E); st=max(st,sk); mg=min(mg,f.margin([A,B]+near,q+nn*hc*math.sin(th)))
+        ok='PASS' if unp==0 and T<=10 and mg>=0 and st<=k['stroke_m'] else 'FAIL'
+        print(f"{mode}, {label}, clearance {clr:.2f} m: {n} cases, {need} need arrest, {unp} have no pad on the falling side; worst tilt {T:.1f} deg, stroke {st:.2f} m, energy {E_:.0f} kJ, static margin after {mg:.2f} m -> {ok}")
+    for mode in ('level','slope25'):
+        for clr in (k['clearance_m'],k['clearance_max_m']): run(mode,False,clr,'all','one leg swinging, 4 pads ready')
+        run(mode,True,k['clearance_max_m'],'all','body moving on 4 legs, 4 pads ready'); run(mode,True,k['clearance_edge_m'],'pair','body moving, only front or rear pads ready (0.5 m edge under the others)')
+    belly=L['femur_joint_height_m']-.35
+    print(f'without pads: 2 feet remain, always falls. Bare belly at {belly:.2f} m clearance, contact 2.2 m from the tip line: {math.degrees(math.atan(belly/2.2)):.0f} deg -> FAILS. Belly at 0.30 m ride height: {math.degrees(math.atan(.30/2.2)):.0f} deg plus crush, prepared floor only, and it cannot cross a 0.5 m step.')
+    print(f"swing with one pad left over a 0.5 m drop: {math.degrees(math.atan((0.5+k['clearance_m'])/2.3)):.0f} deg -> would FAIL, hence the interlock: no leg lifts until all four pads read <= {k['clearance_max_m']} m above local ground.")
 
 # ---------------------------------------------------------------- 9 arm
 def arm():

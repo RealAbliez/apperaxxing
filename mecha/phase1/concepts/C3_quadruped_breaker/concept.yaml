@@ -7,44 +7,44 @@ legs:
 - {id: R2, foot: [-3.3, -2.6]}
 stabilisers: [[0.95, 2.95], [-0.95, 2.95], [0.95, -2.95], [-0.95, -2.95]]   # four arrest pads, set down when mining; no spade shear claimed
 foot_area_m2: 0.87          # 1.05 m diameter round pad
-leg_geometry: {coxa_m: 0.45, femur_m: 2.30, tibia_m: 2.30, nominal_reach_m: 1.70, femur_joint_height_m: 1.80}
-body_level_capability_deg: 12
+leg_geometry: {coxa_m: 0.45, femur_m: 2.30, tibia_m: 2.00, nominal_reach_m: 1.20, femur_joint_height_m: 1.70}
+body_level_capability_deg: 14
 gait:
   stride_m: 2.2             # level stride; on 25 deg the stride is shorter (x_design), the longer one is used here as the harder case
   phases: [[L2], [L1], [R2], [R1]]
-  body_shift_xy_per_phase: [[0.35, -1.02], [-0.39, -1.02], [0.35, 1.01], [-0.39, 1.01]]
+  body_shift_xy_per_phase: [[0.35, -0.90], [-0.39, -0.90], [0.35, 0.89], [-0.39, 0.89]]
 masses:
-- {name: Hip frame box structure, kg: 4650, pos: [0, 0, 1.70], basis: "S690QL box 4.2x2.4x0.6 m: 23 m2 of 18 mm plate = 3250 kg, x1.43 for hip bosses, slew seat, ribs, welds"}
-- {name: Coxa housings x4, kg: 1800, pos: [0, 0, 1.80], basis: "450 kg each: twin 30 mm cheek plates 0.9x0.8 m = 340 kg plus bosses"}
-- {name: Femur boxes x4, kg: 2620, pos: [0, 0, 2.10], basis: "655 kg each: 420x320 box, 16 mm wall = 186 kg/m x 2.35 m x1.5 for lugs and bosses"}
-- {name: Tibia boxes x4, kg: 2000, pos: [0, 0, 1.10], basis: "500 kg each: tapered box, mean 380x310x14 mm = 148 kg/m x 2.3 m x1.47; 450x320x16 at knee"}
+- {name: Hip frame box structure, kg: 5000, pos: [0, 0, 1.60], basis: "S690QL box, 4.7x2.9 m X-plan 0.6 m deep: 25 m2 of 18 mm plate = 3530 kg, x1.42 for hip bosses, slew seat, ribs, welds"}
+- {name: Coxa housings x4, kg: 1800, pos: [0, 0, 1.70], basis: "450 kg each: twin 30 mm cheek plates 0.9x0.8 m = 340 kg plus bosses"}
+- {name: Femur boxes x4, kg: 2560, pos: [0, 0, 2.00], basis: "640 kg each: 420x320 box, 16 mm wall = 186 kg/m x 2.3 m x1.5 for lugs and bosses"}
+- {name: Tibia boxes x4, kg: 1740, pos: [0, 0, 1.00], basis: "435 kg each: tapered box, mean 380x310x14 mm = 148 kg/m x 2.0 m x1.47; 450x320x16 at knee"}
 - {name: Feet with ankle joints x4, kg: 1400, pos: [0, 0, 0.15], basis: "350 kg each: 1.05 m dia x 25 mm plate 170 kg, ribs, cleats, ball joint"}
-- {name: Hip pitch cylinders x8, kg: 3600, pos: [0, 0, 2.3], basis: "450 kg each: RE 17332 table, 200/140 bore = 309 kg + 21.5 kg/100 mm x 0.82 m = 485 kg; excavator-type welded gland x0.93"}
-- {name: Knee cylinders x4, kg: 2960, pos: [0, 0, 1.9], basis: "740 kg each: RE 17332, 250/180 = 582 kg + 36.9 kg/100 mm x 0.81 m = 881 kg, x0.84 without flange and heavy clevis"}
-- {name: Hip yaw cylinders x8, kg: 2480, pos: [0, 0, 1.8], basis: "310 kg each: RE 17332, 180/125 = 239 kg + 16.8 kg/100 mm x 0.80 m = 373 kg, x0.83"}
-- {name: Yaw pins and bearings x4, kg: 600, pos: [0, 0, 1.8], basis: "150 kg each: 180 mm dia pin 0.7 m long = 140 kg plus bushes"}
-- {name: Leg valves hoses sensors x4, kg: 800, pos: [0, 0, 1.75], basis: "200 kg each, allowance (A)"}
-- {name: Arrest pads x4 with links and absorber cylinders, kg: 1700, pos: [0, 0, 1.4], basis: "425 kg each: pad 0.5 m dia 60 kg, 2.3 m link box 200x150x12 = 150 kg x1.3, cylinder 125/90 at 130 kg, brackets 40"}
-- {name: Slew ring and two slew drives, kg: 1500, pos: [0, 0, 2.45], basis: "ring 1.6 m dia about 850 kg (A, excavator class) + 2 x Liebherr DAT 350 at 312 kg (B)"}
-- {name: Torso frame, kg: 2600, pos: [-0.4, 0, 3.05], basis: "excavator-type main frame scaled: 2.6x2.2 m, twin 25 mm webs, arm brackets (A)"}
-- {name: Cab with ROPS/FOPS cage front guard and isolators, kg: 1900, pos: [0.4, 0, 3.75], basis: "tractor/excavator cab about 700 kg + ROPS and level II roof 700 + front guard and laminated glazing 300 + low-frequency mount frame 200 (A)"}
-- {name: Engine TAD883VE with aftertreatment and mounts, kg: 1050, pos: [-2.0, 0, 3.15], basis: "engine 703 kg dry (B) + EATS, flywheel housing, fluids 350 (A)"}
-- {name: Pumps splitter box and pilot system, kg: 900, pos: [-1.9, 0.1, 3.05], basis: "4 x A11VLO190 about 125 kg each, 4-way splitter 220, 4 x 50 l accumulators 180 (masses TO VERIFY)"}
-- {name: Coolers and fans, kg: 450, pos: [-2.0, -0.8, 3.25], basis: "engine pack 230, oil cooler 125 kW 160, fan drives 60 (A)"}
-- {name: Hydraulic tank and oil, kg: 1250, pos: [-1.7, 0.5, 3.15], basis: "600 l tank fill + 450 l in lines and cylinders at 0.87 kg/l = 910 kg, tank and filters 340"}
-- {name: Main valves manifolds pipework, kg: 850, pos: [-1.0, 0, 2.95], basis: "mobile LS valve banks 300, steel pipe and hoses 550 (A)"}
-- {name: Fuel DEF tanks and fluid, kg: 500, pos: [-1.7, -0.9, 3.15], basis: "400 l diesel 336 kg + 40 l AdBlue 44 kg + tanks 120"}
-- {name: Batteries electrics control cabinet, kg: 450, pos: [-1.1, -0.7, 3.4], basis: "allowance (A)"}
-- {name: Walkways ladders guards bodywork fire system, kg: 1300, pos: [-0.9, -0.2, 3.2], basis: "bodywork 12 m2 x 3 mm = 280, guards 500, access 300, fire suppression and lube 220 (A)"}
-- {name: Dust-suppression tank and pump, kg: 550, pos: [-1.4, 0.2, 2.9], basis: "450 l water + tank and pump 100"}
-- {name: Main arm boom stick and cylinders, kg: 3700, pos: [1.1, -0.1, 3.6], pos_mine: [2.3, -0.1, 4.0], basis: "boom 3.2 m 1500, stick 2.0 m 800, 5 cylinders 1150, pins 250; compare Volvo EC480EHR digging gear with 3.35 m arm 6350 kg (B)"}
-- {name: Breaker HB 4100 with cradle and wear plates, kg: 4350, pos: [1.35, -0.1, 2.5], pos_mine: [3.9, -0.1, 3.9], basis: "4100 kg service weight (S6) + 250 kg cradle, load pin, shield"}
-- {name: Brace and rake arm, kg: 2300, pos: [1.0, 0.7, 3.0], pos_mine: [2.6, 1.0, 1.6], basis: "6 t-class boom and stick 1100, cylinders 550, 0.35 m3 rake-bucket with brace foot 450, pins and hoses 200 (A)"}
+- {name: Hip pitch cylinders x8, kg: 2840, pos: [0, 0, 2.20], basis: "355 kg each: RE 17332 table, 180/125 bore = 239 kg + 16.8 kg/100 mm x 0.90 m = 390 kg; excavator-type welded gland x0.91"}
+- {name: Knee cylinders x4, kg: 2520, pos: [0, 0, 1.80], basis: "630 kg each: RE 17332, 220/160 = 452 kg + 30.9 kg/100 mm x 0.93 m = 739 kg, x0.85 without flange and heavy clevis"}
+- {name: Hip yaw cylinders x8, kg: 1800, pos: [0, 0, 1.70], basis: "225 kg each: RE 17332, 160/110 = 169 kg + 13.9 kg/100 mm x 0.75 m = 273 kg, x0.83"}
+- {name: Yaw pins and bearings x4, kg: 600, pos: [0, 0, 1.70], basis: "150 kg each: 180 mm dia pin 0.7 m long = 140 kg plus bushes"}
+- {name: Leg valves hoses sensors x4, kg: 800, pos: [0, 0, 1.65], basis: "200 kg each, allowance (A)"}
+- {name: Arrest pads x4 with links and absorber cylinders, kg: 1700, pos: [0, 0, 1.30], basis: "425 kg each: pad 0.5 m dia 60 kg, 2.3 m link box 200x150x12 = 150 kg x1.3, cylinder 125/90 at 130 kg, brackets 40"}
+- {name: Slew ring and two slew drives, kg: 1500, pos: [0, 0, 2.35], basis: "ring 1.6 m dia about 850 kg (A, excavator class) + 2 x Liebherr DAT 350 at 312 kg (B)"}
+- {name: Torso frame, kg: 2600, pos: [-0.4, 0, 2.95], basis: "excavator-type main frame scaled: 2.6x2.2 m, twin 25 mm webs, arm brackets (A)"}
+- {name: Cab with ROPS/FOPS cage front guard and isolators, kg: 1900, pos: [0.4, 0, 3.65], basis: "tractor/excavator cab about 700 kg + ROPS and level II roof 700 + front guard and laminated glazing 300 + low-frequency mount frame 200 (A)"}
+- {name: Engine TAD883VE with aftertreatment and mounts, kg: 1050, pos: [-2, 0, 3.05], basis: "engine 703 kg dry (B) + EATS, flywheel housing, fluids 350 (A)"}
+- {name: Pumps splitter box and pilot system, kg: 900, pos: [-1.9, 0.1, 2.95], basis: "4 x A11VLO190 about 125 kg each, 4-way splitter 220, 4 x 50 l accumulators 180 (masses TO VERIFY)"}
+- {name: Coolers and fans, kg: 450, pos: [-2, -0.8, 3.15], basis: "engine pack 230, oil cooler 125 kW 160, fan drives 60 (A)"}
+- {name: Hydraulic tank and oil, kg: 1250, pos: [-1.7, 0.5, 3.05], basis: "600 l tank fill + 450 l in lines and cylinders at 0.87 kg/l = 910 kg, tank and filters 340"}
+- {name: Main valves manifolds pipework, kg: 850, pos: [-1, 0, 2.85], basis: "mobile LS valve banks 300, steel pipe and hoses 550 (A)"}
+- {name: Fuel DEF tanks and fluid, kg: 500, pos: [-1.7, -0.9, 3.05], basis: "400 l diesel 336 kg + 40 l AdBlue 44 kg + tanks 120"}
+- {name: Batteries electrics control cabinet, kg: 450, pos: [-1.1, -0.7, 3.30], basis: "allowance (A)"}
+- {name: Walkways ladders guards bodywork fire system, kg: 1300, pos: [-0.9, -0.2, 3.10], basis: "bodywork 12 m2 x 3 mm = 280, guards 500, access 300, fire suppression and lube 220 (A)"}
+- {name: Dust-suppression tank and pump, kg: 550, pos: [-1.4, 0.2, 2.80], basis: "450 l water + tank and pump 100"}
+- {name: Main arm boom stick and cylinders, kg: 3700, pos: [1.1, -0.1, 3.50], pos_mine: [2.3, -0.1, 4.0], basis: "boom 3.2 m 1500, stick 2.0 m 800, 5 cylinders 1150, pins 250; compare Volvo EC480EHR digging gear with 3.35 m arm 6350 kg (B)"}
+- {name: Breaker HB 4100 with cradle and wear plates, kg: 4350, pos: [1.35, -0.1, 2.40], pos_mine: [3.9, -0.1, 3.9], basis: "4100 kg service weight (S6) + 250 kg cradle, load pin, shield"}
+- {name: Brace and rake arm, kg: 2300, pos: [1, 0.7, 2.90], pos_mine: [2.6, 1.0, 1.6], basis: "6 t-class boom and stick 1100, cylinders 550, 0.35 m3 rake-bucket with brace foot 450, pins and hoses 200 (A)"}
 tool:
   type: breaker
   model: Epiroc HB 4100
   power_kW: 96                      # maximum hydraulic input, S6
-  max_cutting_force_kN: 85          # passive cap: slew relief sideways, cradle load limiter otherwise; see report section 3
+  max_cutting_force_kN: 80          # passive cap: slew relief sideways, cradle load limiter otherwise; see report section 3
   feed_force_kN: 40                 # about 2 x calculated recoil of 18-21 kN
   ucs_limit_MPa: 100                # makers publish no UCS limit for breakers
   breaker_rate_m3_h: {50: 7.5, 75: 7.0, 100: 5.5}   # MASSIVE rock, derivation in extra_calcs.py section 2
@@ -54,11 +54,11 @@ drive: {speed_level_m_s: 0.25, speed_slope_m_s: 0.10, actuation_efficiency: 0.45
 
 x_design:      # used only by extra_calcs.py; ignored by firstpass.py
   horizontal_factor: 0.85           # A: loss for horizontal working against a near-vertical face
-  hip_yaw_axes: {L1: [1.90, 1.15], L2: [-1.90, 1.15], R1: [1.90, -1.15], R2: [-1.90, -1.15]}
+  hip_yaw_axes: {L1: [2.15, 1.41], L2: [-2.15, 1.41], R1: [2.15, -1.41], R2: [-2.15, -1.41]}
   stride_level_m: 2.2
   stride_slope_m: 1.4
-  body_shift_level: [[0.35, -0.28], [-0.39, -0.28], [0.35, 0.27], [-0.39, 0.27]]
-  body_shift_slope: [[0.21, -1.12], [-0.25, -1.12], [0.21, 1.11], [-0.25, 1.11]]
+  body_shift_level: [[0.35, -0.30], [-0.39, -0.30], [0.35, 0.29], [-0.39, 0.29]]
+  body_shift_slope: [[0.21, -1.01], [-0.25, -1.01], [0.21, 1.00], [-0.25, 1.00]]
   accel_4leg_g: 0.12
   lift_level_m: 0.15            # params step_clearance_m
   lift_slope_m: 0.25
@@ -68,11 +68,11 @@ x_design:      # used only by extra_calcs.py; ignored by firstpass.py
   walk_pump_shaft_kW: 210
   cyl_dead_length_mm: 600
   cylinders:
-    hip:  {n: 2, bore: 200, rod: 140, p: 1.0, q: 1.75, offset: 95, sign: -1, push_sign: 1}
-    knee: {n: 1, bore: 250, rod: 180, p: 1.8, q: 0.75, offset: 15, sign: 1, push_sign: -1}
-    yaw:  {n: 2, bore: 180, rod: 125, arm: 0.52}
-  skid: {x: 0.95, hinge_y: 1.25, hinge_z: 1.50, link: 2.30, clearance_m: 0.12, clearance_max_m: 0.20, stroke_m: 0.30}
-  arm: {shoulder_xz: [1.1, 3.3], boom_m: 3.2, stick_m: 2.0, tool_m: 2.9, masses_kg: [2100, 1600, 4350], shoulder_cap_kNm: 700, elbow_cap_kNm: 330}
+    hip:  {n: 2, bore: 180, rod: 125, p: 0.9, q: 1.8, offset: 95, sign: -1, push_sign: 1}
+    knee: {n: 1, bore: 220, rod: 160, p: 1.9, q: 0.8, offset: 25, sign: 1, push_sign: -1}
+    yaw:  {n: 2, bore: 160, rod: 110, arm: 0.53}
+  skid: {x: 0.95, hinge_y: 1.45, hinge_z: 1.40, link: 2.05, clearance_m: 0.12, clearance_max_m: 0.20, clearance_edge_m: 0.10, stroke_m: 0.35, force_kN: 370}
+  arm: {shoulder_xz: [1.1, 3.2], boom_m: 3.2, stick_m: 2.0, tool_m: 2.9, masses_kg: [2100, 1600, 4350], shoulder_cap_kNm: 700, elbow_cap_kNm: 330}
   contingency: 0.25
   cost_MGBP:
     "Engineering team 42 FTE x 4.5 years x 120k (params rate)": 22.7
