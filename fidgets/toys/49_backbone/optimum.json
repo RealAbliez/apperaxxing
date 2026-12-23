@@ -1,0 +1,78 @@
+{
+ "objective": "Grip of each joint, N mm (maximise)",
+ "model": "Socket petals are short beams (PETG, 2 GPa): strain 3 t d / (2 L^2) as the ball goes in. Grip is petal force from a 0.06 mm squeeze times friction 0.3 on the ball.",
+ "variables": [
+  {
+   "name": "Ball radius",
+   "param": "bone.part:ball",
+   "range": [
+    3.75,
+    4.5
+   ],
+   "chosen": 4.25,
+   "unit": "mm"
+  },
+  {
+   "name": "Mouth radius",
+   "param": "bone.part:mouth",
+   "range": [
+    3.5,
+    4.4
+   ],
+   "chosen": 4.05,
+   "unit": "mm"
+  },
+  {
+   "name": "Petal thickness",
+   "param": "bone.part:petal",
+   "range": [
+    1.2,
+    2.2
+   ],
+   "chosen": 1.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Slit length",
+   "param": "bone.part:slit",
+   "range": [
+    5,
+    9
+   ],
+   "chosen": 5.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "strain at most 1.8 % as it snaps in",
+  "snaps in with 8 to 40 N",
+  "leans at least 25 degrees",
+  "slits end below the top of the ball",
+  "nine links in at most 110 mm"
+ ],
+ "candidates": 7524,
+ "feasible": 4,
+ "unit": "N mm",
+ "better": "higher",
+ "best": {
+  "metric": 28.901,
+  "strain_pct": 1.68,
+  "snap_in_n": 32.722,
+  "lean_deg": 39.626,
+  "weight_torque_nmm": 2.003,
+  "holds_itself": 1.0
+ },
+ "baseline": {
+  "what": "closed socket with short slits",
+  "metric": 13.357,
+  "met_every_limit": false,
+  "ball": 4.25,
+  "mouth": 3.8,
+  "petal": 1.2,
+  "slit": 5.5
+ },
+ "limits": "Grip depends strongly on print accuracy: 0.05 mm more or less can double or remove it. Print one pair first.",
+ "at_range_edge": [
+  "slit"
+ ]
+}

@@ -1,0 +1,12 @@
+partdown 2
+assembly "Click core" {
+  use base = part("base.part")
+  use spring = part("spring.part")
+  use cam = part("cam.part")
+  use button = part("button.part")
+  use shell = part("shell.part")
+  joint spring_seat = fixed(base.home, spring.home, same_way: true)
+  joint cam_seat = fixed(base.home, cam.home, same_way: true)
+  joint button_seat = fixed(base.home, button.home, same_way: true)
+  joint shell_seat = fixed(base.home, shell.home, same_way: true)
+}

@@ -1,0 +1,77 @@
+{
+ "objective": "Pull to take a joint apart, N (maximise)",
+ "model": "Each half of the split plug is a short beam (PETG, 2 GPa): strain 3 t d / (2 L^2), with friction 0.3 on a 45 degree lip.",
+ "variables": [
+  {
+   "name": "Plug radius",
+   "param": "yellow.part:plug_r",
+   "range": [
+    2.2,
+    3.2
+   ],
+   "chosen": 3.2,
+   "unit": "mm"
+  },
+  {
+   "name": "Lip",
+   "param": "yellow.part:lip",
+   "range": [
+    0.25,
+    0.7
+   ],
+   "chosen": 0.65,
+   "unit": "mm"
+  },
+  {
+   "name": "Split",
+   "param": "yellow.part:slot",
+   "range": [
+    0.6,
+    1.4
+   ],
+   "chosen": 1.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Split depth",
+   "param": "yellow.part:deep",
+   "range": [
+    5,
+    10
+   ],
+   "chosen": 9.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "strain at most 2 % on the way in",
+  "pushes in with at most 45 N",
+  "the split can close as far as the lip needs",
+  "at least 1.6 mm of wall round the joint",
+  "plug tips at least 0.8 mm thick"
+ ],
+ "candidates": 10890,
+ "feasible": 3888,
+ "unit": "N",
+ "better": "higher",
+ "best": {
+  "metric": 70.617,
+  "strain_pct": 1.944,
+  "push_in_n": 44.846,
+  "wall_round_joint_mm": 2.2
+ },
+ "baseline": {
+  "what": "small 0.25 mm lip",
+  "metric": 6.435,
+  "met_every_limit": true,
+  "plug_r": 2.4,
+  "lip": 0.3,
+  "slot": 0.8,
+  "deep": 8.0
+ },
+ "limits": "The turning feel depends on print finish. Work each joint round a few times.",
+ "at_range_edge": [
+  "plug_r",
+  "slot"
+ ]
+}

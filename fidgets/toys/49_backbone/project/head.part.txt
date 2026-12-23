@@ -1,0 +1,26 @@
+partdown 2
+part "Head" {
+  material "PETG"
+  color "#b5653a"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("bone.part")
+  let ball = base.ball
+  let rs = base.rs
+  let drop = base.drop
+  let ro = base.ro
+  let pitch = base.pitch
+  let slit = base.slit
+  sketch side_plan on xz { half = path([0, 0 - drop], line([ro - 0.6, 0 - drop]), line([ro, 0.6 - drop]), line([ro, 1.4]), line([ro + 0.2, 2.6]), arc([0, ro + 2.4], radius: ro + 1.2, way: ccw)) }
+  body = revolve(side_plan, axis: y)
+  // Swept wings, like a leaf or a backbone.
+  sketch wing_plan on xz { w = polygon([[0, 1.2 - drop], [ro - 0.8, 1.2 - drop], [ro + 7.6, 10 - drop], [ro + 7.6, 12 - drop], [ro + 5.4, 12.6 - drop], [ro - 2, 8.2 - drop], [0, 8.2 - drop], [2 - ro, 8.2 - drop], [0 - ro - 5.4, 12.6 - drop], [0 - ro - 7.6, 12 - drop], [0 - ro - 7.6, 10 - drop], [0.8 - ro, 1.2 - drop]]) }
+  wings = extrude(wing_plan, 6.4, both: true)
+  sketch hollow_plan on xz { half = path([0, 0 - drop - 1], line([base.mouth, 0 - drop - 1]), line([base.mouth, 0 - drop]), arc([0, rs], radius: rs, way: ccw)) }
+  hollow = cut(hollow_plan, axis: y)
+  frame up = place(origin: [0, 0, slit - drop], z: [0, 0, 1], x: [cos(45 deg), sin(45 deg), 0])
+  sketch slits_b_plan on up { s = rect(1, 2 * ro + 1) + rect(2 * ro + 1, 1) }
+  slits = cut(slits_b_plan, depth: slit + 1)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

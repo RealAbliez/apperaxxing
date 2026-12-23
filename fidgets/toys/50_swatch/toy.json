@@ -1,0 +1,42 @@
+{
+ "id": 50,
+ "slug": "swatch",
+ "name": "Swatch",
+ "family": "Fold & link",
+ "mechanism": "Chainmail cloth printed in place",
+ "gesture": "Pour it from hand to hand, scrunch it, drape it",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": true,
+ "print_side": {
+  "link.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "link",
+   "link",
+   "every bar runs through its neighbour's loop"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 35,
+  "el": 34,
+  "zoom": 1,
+  "hero": 2.2
+ },
+ "tagline": "A small cloth that drapes, folds and pours",
+ "how": "Drape it over your fingers, scrunch it in your fist, or pour it from hand to hand. One side is smooth and the other is full of little loops.",
+ "feel": "Cool and slinky on top, nubbly underneath.",
+ "noise": "soft",
+ "best_for": "something to handle in a pocket",
+ "why_optimal": "Each seam folds 23.2 degrees and the gaps are still wide enough to print without sticking; thicker 2 mm bars with less air fold only 12.7 degrees.",
+ "assembly": "Prints flat, already linked. Flex it gently in both directions to free the links.",
+ "walls_ok": {}
+}

@@ -1,0 +1,90 @@
+{
+ "objective": "Force left over to turn the ring, N (maximise)",
+ "model": "Spring force on a slope, less friction of 0.25 on the teeth and on the spring's rim. The spring is three beams held level at both ends (PETG, 2 GPa).",
+ "variables": [
+  {
+   "name": "Tooth slope",
+   "param": "base.part:slope",
+   "range": [
+    22,
+    36
+   ],
+   "chosen": 33.0,
+   "unit": "deg"
+  },
+  {
+   "name": "Height it pops up",
+   "param": "base.part:lift",
+   "range": [
+    2,
+    4
+   ],
+   "chosen": 2.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Spring preload",
+   "param": "base.part:preload",
+   "range": [
+    1,
+    3
+   ],
+   "chosen": 3.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Spring thickness",
+   "param": "base.part:spring_t",
+   "range": [
+    1.2,
+    2.4
+   ],
+   "chosen": 2.2,
+   "unit": "mm"
+  },
+  {
+   "name": "Arm width",
+   "param": "base.part:arm_w",
+   "range": [
+    1.4,
+    2.6
+   ],
+   "chosen": 2.1,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "push of at most 9 N",
+  "spring strain at most 2 %",
+  "at most 34 mm tall",
+  "gaps in the spring at least 1.1 mm",
+  "pops up at least 2.4 mm, so you can feel which way it is"
+ ],
+ "candidates": 306735,
+ "feasible": 62926,
+ "unit": "N",
+ "better": "higher",
+ "best": {
+  "metric": 0.558,
+  "push_n": 8.793,
+  "strain_pct": 1.901,
+  "stroke_mm": 7.135,
+  "tall_mm": 33.906,
+  "stands_out_mm": 2.4,
+  "arm_gap_mm": 1.639
+ },
+ "baseline": {
+  "what": "gentle 22 degree teeth",
+  "metric": 0.011,
+  "met_every_limit": false,
+  "slope": 22.0,
+  "lift": 2.6,
+  "preload": 1.6,
+  "spring_t": 1.6,
+  "arm_w": 1.8
+ },
+ "limits": "Sand or smooth the saw-teeth if a print catches. A drop of silicone oil helps.",
+ "at_range_edge": [
+  "preload"
+ ]
+}

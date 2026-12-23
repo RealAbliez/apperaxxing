@@ -1,0 +1,144 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 20.0,
+ "walls": {
+  "over.part": "passes. It is 1.297 mm. It is thinnest near [39.1, -22.9, 6] mm.",
+  "under.part": "passes. It is 0.837 mm. It is thinnest near [9.8, -4.1, 7.7] mm."
+ },
+ "overhangs": {
+  "over.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "left",
+    "right"
+   ],
+   "others": {
+    "front": "78 mm2 NEEDS SUPPORT",
+    "back": "98 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  },
+  "under.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "101 mm2 NEEDS SUPPORT",
+    "back": "82 mm2 NEEDS SUPPORT",
+    "left": "51 mm2 NEEDS SUPPORT",
+    "right": "52 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "under[0]": true,
+  "under[1]": true,
+  "under[2]": true,
+  "under[3]": true,
+  "under[4]": true,
+  "under[5]": true,
+  "under[6]": true,
+  "over[0]": true,
+  "over[1]": true,
+  "over[2]": true,
+  "over[3]": true,
+  "over[4]": true,
+  "over[5]": true,
+  "over[6]": true
+ },
+ "size_mm": [
+  90.5,
+  92.6,
+  7.7
+ ],
+ "longest_mm": 102.6,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "under[0] / over[0]": 0.2,
+  "under[0] / over[1]": 0.2,
+  "under[0] / over[6]": 0.2,
+  "under[1] / over[0]": 0.2,
+  "under[1] / over[1]": 0.2,
+  "under[1] / over[2]": 0.2,
+  "under[2] / over[1]": 0.2,
+  "under[2] / over[2]": 0.2,
+  "under[2] / over[3]": 0.2,
+  "under[3] / over[2]": 0.2,
+  "under[3] / over[3]": 0.2,
+  "under[3] / over[4]": 0.2,
+  "under[4] / over[3]": 0.2,
+  "under[4] / over[4]": 0.2,
+  "under[4] / over[5]": 0.2,
+  "under[5] / over[4]": 0.2,
+  "under[5] / over[5]": 0.2,
+  "under[5] / over[6]": 0.2,
+  "under[6] / over[0]": 0.2,
+  "under[6] / over[5]": 0.2,
+  "under[6] / over[6]": 0.2,
+  "under[5] / under[6]": 0.311,
+  "over[2] / over[3]": 0.311,
+  "over[0] / over[6]": 0.311,
+  "over[3] / over[4]": 0.311,
+  "over[5] / over[6]": 0.311,
+  "under[0] / under[1]": 0.311,
+  "under[1] / under[2]": 0.311,
+  "over[1] / over[2]": 0.311,
+  "over[0] / over[1]": 0.311,
+  "under[0] / under[6]": 0.311,
+  "under[3] / under[4]": 0.311,
+  "under[2] / under[3]": 0.311,
+  "over[4] / over[5]": 0.311,
+  "under[4] / under[5]": 0.311,
+  "under[0] / over[5]": 0.539,
+  "under[6] / over[4]": 0.539,
+  "under[2] / over[0]": 0.539,
+  "under[3] / over[1]": 0.539,
+  "under[4] / over[2]": 0.539,
+  "under[1] / over[6]": 0.539,
+  "under[5] / over[3]": 0.539,
+  "over[0] / over[5]": 7.488,
+  "under[0] / under[5]": 7.488,
+  "under[0] / under[2]": 7.488,
+  "over[0] / over[2]": 7.488,
+  "over[2] / over[4]": 7.488,
+  "under[3] / under[5]": 7.488,
+  "under[0] / over[2]": 9,
+  "under[5] / over[0]": 9
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 5.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 107,
+  "source": "8325ac1bbb96896e"
+ },
+ "optimum": {
+  "objective": "How many times wider the hole gets (maximise)",
+  "candidates": 549,
+  "feasible": 175,
+  "best": {
+   "metric": 5.773,
+   "closed_across_mm": 94.742,
+   "open_across_mm": 102.901,
+   "hole_closed_mm": 11.851,
+   "hole_open_mm": 68.422
+  },
+  "baseline": {
+   "what": "eight pairs",
+   "metric": 3.606,
+   "met_every_limit": true,
+   "pairs": 8.0,
+   "arm": 15.0
+  }
+ },
+ "bodies": 14,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "8325ac1bbb96896e"
+}

@@ -1,0 +1,52 @@
+{
+ "objective": "Growth in area, percent (maximise)",
+ "model": "Turning squares with hinges set in from the corners: spacing is 2 (h cos q + c sin q), widest when tan q = c / h.",
+ "variables": [
+  {
+   "name": "Tile size",
+   "param": "inner_a.part:tile",
+   "range": [
+    16,
+    24
+   ],
+   "chosen": 21.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Hinge ear radius",
+   "param": "inner_a.part:ear",
+   "range": [
+    3.9,
+    5
+   ],
+   "chosen": 3.9,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "at least 1.1 mm of plastic round each pin's head",
+  "at most 84 mm closed and 100 mm open"
+ ],
+ "candidates": 204,
+ "feasible": 132,
+ "unit": "%",
+ "better": "higher",
+ "best": {
+  "metric": 36.574,
+  "closed_mm": 84.0,
+  "open_mm": 98.166,
+  "turn_deg": 31.164,
+  "wall_round_pin_mm": 1.1
+ },
+ "baseline": {
+  "what": "16 mm tiles",
+  "metric": 23.16,
+  "met_every_limit": true,
+  "tile": 16.0,
+  "ear": 3.9
+ },
+ "limits": "Loose pins add a little sag. The sheet is stiff only when closed.",
+ "at_range_edge": [
+  "ear"
+ ]
+}

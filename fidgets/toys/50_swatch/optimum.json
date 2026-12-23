@@ -1,0 +1,65 @@
+{
+ "objective": "How far each seam folds, degrees (maximise)",
+ "model": "Where parts first touch when a seam folds smooth side out: the loop's end against the next tile, and the feet of two neighbours against each other.",
+ "variables": [
+  {
+   "name": "Link to link",
+   "param": "link.part:pitch",
+   "range": [
+    11,
+    16
+   ],
+   "chosen": 12.25,
+   "unit": "mm"
+  },
+  {
+   "name": "Bar",
+   "param": "link.part:bar",
+   "range": [
+    1.4,
+    2.4
+   ],
+   "chosen": 1.6,
+   "unit": "mm"
+  },
+  {
+   "name": "Air",
+   "param": "link.part:air",
+   "range": [
+    0.35,
+    0.7
+   ],
+   "chosen": 0.7,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "gaps at least 0.45 mm, so links print apart",
+  "bars at least 1.6 mm (four lines)",
+  "at most 14 mm from link to link",
+  "at most 9 mm thick"
+ ],
+ "candidates": 1848,
+ "feasible": 343,
+ "unit": "deg",
+ "better": "higher",
+ "best": {
+  "metric": 23.235,
+  "bend_deg": 23.235,
+  "thick_mm": 8.4,
+  "sheet_mm": 73.5,
+  "drape_radius_mm": 30.415
+ },
+ "baseline": {
+  "what": "2 mm bars with 0.35 mm of air",
+  "metric": 12.733,
+  "met_every_limit": false,
+  "pitch": 13.0,
+  "bar": 2.0,
+  "air": 0.35
+ },
+ "limits": "Bridges under the tiles are 3 to 4 mm long. Turn cooling up.",
+ "at_range_edge": [
+  "air"
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "id": 44,
+ "slug": "endless_cube",
+ "name": "Endless cube",
+ "family": "Fold & link",
+ "mechanism": "Loop of eight hinged cubes",
+ "gesture": "Fold it open, over and closed, again and again",
+ "hands": 2,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "sun_cube.part": "bottom",
+  "sea_cube.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "sun_cube",
+   "sea_cube",
+   "clip on rod, and faces that meet when it's closed"
+  ],
+  [
+   "sun_cube",
+   "sun_cube",
+   "faces that meet when it's closed"
+  ],
+  [
+   "sea_cube",
+   "sea_cube",
+   "faces that meet when it's closed"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "sun_cube.part",
+   "thick_mm": 1.2,
+   "strain_pct": 1.9,
+   "limit_pct": 2.5,
+   "how": "clip arm spread by the rod once: 3 t d / (2 L^2)"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 30,
+  "el": 30,
+  "zoom": 1,
+  "hero": 0.75
+ },
+ "tagline": "Fold it open, over and closed, for ever",
+ "how": "Open the block like a book, fold it the other way, and close it again. Six folds bring you back to the start, and you can keep going the same way without end.",
+ "feel": "Loose, quick flips with a solid clap at the end of each.",
+ "noise": "click",
+ "best_for": "two busy hands",
+ "why_optimal": "Its clips hold each hinge with about 46.7 N, so it won't come apart in use, and the block still fits a palm; thin 1 mm clips hold 14.8 N.",
+ "assembly": "Clip each cube's hook over the next cube's rod, yellow to blue, all the way round. The last clip closes the loop.",
+ "supports_ok": {
+  "sun_cube.part": "undersides of the clip and the upper ear: ledges 1 to 3 mm wide, and the ear is carried by the rod",
+  "sea_cube.part": "undersides of the clip and the upper ear: ledges 1 to 3 mm wide, and the ear is carried by the rod"
+ }
+}

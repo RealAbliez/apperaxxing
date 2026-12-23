@@ -1,0 +1,11 @@
+partdown 2
+part "Turning ring" {
+  material "PETG"
+  color "#ffc53d"
+  made by print(walls: 3, infill: 25)
+
+  // Ring with eight fins. Their sloped tops ride on the saw-teeth.
+  cam = import("cam.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

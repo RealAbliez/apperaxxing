@@ -1,0 +1,238 @@
+{
+ "id": 48,
+ "slug": "open_weave",
+ "name": "Open weave",
+ "family": "Fold & link",
+ "mechanism": "Auxetic rotating squares",
+ "gesture": "Pull two sides and it grows both ways at once",
+ "hands": 2,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "inner_a.part": "bottom",
+  "inner_b.part": "top",
+  "edge_a.part": "bottom",
+  "edge_b.part": "top",
+  "corner_a.part": "bottom",
+  "corner_b.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "inner_a",
+   "inner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_a",
+   "inner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_a",
+   "edge_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_a",
+   "edge_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_a",
+   "corner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_a",
+   "corner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_b",
+   "inner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_b",
+   "inner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_b",
+   "edge_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_b",
+   "edge_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_b",
+   "corner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "inner_b",
+   "corner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_a",
+   "inner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_a",
+   "inner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_a",
+   "edge_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_a",
+   "edge_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_a",
+   "corner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_a",
+   "corner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_b",
+   "inner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_b",
+   "inner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_b",
+   "edge_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_b",
+   "edge_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_b",
+   "corner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "edge_b",
+   "corner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_a",
+   "inner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_a",
+   "inner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_a",
+   "edge_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_a",
+   "edge_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_a",
+   "corner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_a",
+   "corner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_b",
+   "inner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_b",
+   "inner_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_b",
+   "edge_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_b",
+   "edge_b",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_b",
+   "corner_a",
+   "hinge pins, and flush edges when closed"
+  ],
+  [
+   "corner_b",
+   "corner_b",
+   "hinge pins, and flush edges when closed"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "inner_b": [
+   0,
+   0,
+   14
+  ],
+  "edge_b": [
+   0,
+   0,
+   14
+  ],
+  "corner_b": [
+   0,
+   0,
+   14
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 58,
+  "zoom": 1,
+  "hero": 2
+ },
+ "tagline": "Pull two sides and it grows both ways",
+ "how": "Hold two sides and pull. Every tile turns a little, gaps open between them, and the sheet gets wider and taller together. Push and it closes flush.",
+ "feel": "A springless, even stretch, with a tidy click of tiles closing.",
+ "noise": "soft",
+ "best_for": "slow, two-handed stretching",
+ "why_optimal": "It grows 36.6 percent in area with hinges thick enough to print; tiles of 16 mm would only grow 23.2 percent.",
+ "assembly": "Lay the tiles with pins face up, like the dark squares of a board, and press the others down onto them.",
+ "loop_note": ""
+}

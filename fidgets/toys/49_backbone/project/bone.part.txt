@@ -1,0 +1,32 @@
+partdown 2
+part "Bone" {
+  material "PETG"
+  color "#f7f0dc"
+  made by print(walls: 3, infill: 25)
+
+  param ball: length = 4.25 in 3.75..6 "Ball radius"
+  param mouth: length = 4.05 in 3.5..5.8 "Radius of the socket's mouth"
+  param petal: length = 1.4 in 1.2..2.2 "Thickness of the socket's petals"
+  param slit: length = 5 in 5..9 "Length of the slits"
+  let fit = 0.03
+  let rs = ball - fit
+  let drop = sqrt(rs * rs - mouth * mouth)
+  let ro = rs + petal
+  let pitch = 2 * ball + 3.2
+  sketch side_plan on xz { half = path([0, 0 - drop], line([ro - 0.6, 0 - drop]), line([ro, 0.6 - drop]), line([ro, 1.4]), line([ro + 0.2, 2.6]), line([3.4, 0.4 + ro + 1.4]), line([0, 0.4 + ro + 1.4])) }
+  body = revolve(side_plan, axis: y)
+  // Swept wings, like a leaf or a backbone.
+  sketch wing_plan on xz { w = polygon([[0, 1.2 - drop], [ro - 0.8, 1.2 - drop], [ro + 7.6, 10 - drop], [ro + 7.6, 12 - drop], [ro + 5.4, 12.6 - drop], [ro - 2, 8.2 - drop], [0, 8.2 - drop], [2 - ro, 8.2 - drop], [0 - ro - 5.4, 12.6 - drop], [0 - ro - 7.6, 12 - drop], [0 - ro - 7.6, 10 - drop], [0.8 - ro, 1.2 - drop]]) }
+  wings = extrude(wing_plan, 6.4, both: true)
+  sketch hollow_plan on xz { half = path([0, 0 - drop - 1], line([mouth, 0 - drop - 1]), line([mouth, 0 - drop]), arc([0, rs], radius: rs, way: ccw)) }
+  hollow = cut(hollow_plan, axis: y)
+  frame up = place(origin: [0, 0, slit - drop], z: [0, 0, 1], x: [cos(45 deg), sin(45 deg), 0])
+  sketch slits_b_plan on up { s = rect(1, 2 * ro + 1) + rect(2 * ro + 1, 1) }
+  slits = cut(slits_b_plan, depth: slit + 1)
+  sketch neck_plan on xz { half = polygon([[0, rs + 1], [ball * 0.56, rs + 1], [ball * 0.56, pitch - ball * 0.7], [0, pitch - ball * 0.7]]) }
+  neck = revolve(neck_plan, axis: y)
+  sketch ball_plan on xz { half = path([0, pitch - ball], arc([0, pitch + ball], radius: ball, way: ccw)) }
+  ball_end = revolve(ball_plan, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,51 @@
+{
+ "objective": "How many times wider the hole gets (maximise)",
+ "model": "Exact geometry of angled scissor links: every joint keeps to its own spoke. The ring is closed when the inner ends meet and open when the two ends on a spoke meet.",
+ "variables": [
+  {
+   "name": "Pairs of links",
+   "param": "under.part:pairs",
+   "range": [
+    6,
+    14
+   ],
+   "chosen": 7.0,
+   "unit": "int"
+  },
+  {
+   "name": "Joint to joint",
+   "param": "under.part:arm",
+   "range": [
+    9,
+    24
+   ],
+   "chosen": 21.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "at most 104 mm across when open",
+  "neighbouring ends never closer than 0.5 mm",
+  "at most 12 pairs to put together",
+  "a hole when closed, so nothing can nip"
+ ],
+ "candidates": 549,
+ "feasible": 175,
+ "unit": "x",
+ "better": "higher",
+ "best": {
+  "metric": 5.773,
+  "closed_across_mm": 94.742,
+  "open_across_mm": 102.901,
+  "hole_closed_mm": 11.851,
+  "hole_open_mm": 68.422
+ },
+ "baseline": {
+  "what": "eight pairs",
+  "metric": 3.606,
+  "met_every_limit": true,
+  "pairs": 8.0,
+  "arm": 15.0
+ },
+ "limits": "Loose joints let the ring sag a little out of round."
+}

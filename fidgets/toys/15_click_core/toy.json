@@ -1,0 +1,117 @@
+{
+ "id": 15,
+ "slug": "click_core",
+ "name": "Click core",
+ "family": "Click & snap",
+ "mechanism": "Push-push latch with a rotating cam",
+ "gesture": "Press to lock, press to release",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "spring.part": "bottom",
+  "cam.part": "bottom",
+  "button.part": "top",
+  "shell.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "spring",
+   "the spring clips onto the post"
+  ],
+  [
+   "base",
+   "shell",
+   "four pegs hold the housing"
+  ],
+  [
+   "spring",
+   "cam",
+   "the ring turns on the spring's rim"
+  ],
+  [
+   "cam",
+   "button",
+   "saw-teeth push the ring round"
+  ],
+  [
+   "cam",
+   "shell",
+   "fins run in the slots and on the saw-teeth"
+  ],
+  [
+   "button",
+   "shell",
+   "keys slide in their grooves"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "spring.part",
+   "thick_mm": 1.6,
+   "strain_pct": 1.6,
+   "limit_pct": 2.5,
+   "how": "spiral arm held level at both ends: 3 t d / L^2"
+  }
+ ],
+ "holds": {},
+ "xray": [
+  "shell"
+ ],
+ "explode": {
+  "spring": [
+   0,
+   0,
+   14
+  ],
+  "cam": [
+   0,
+   0,
+   30
+  ],
+  "button": [
+   0,
+   0,
+   48
+  ],
+  "shell": [
+   0,
+   0,
+   72
+  ]
+ },
+ "camera": {
+  "az": 25,
+  "el": 26,
+  "zoom": 1,
+  "hero": 0.1
+ },
+ "tagline": "Press to lock, press again to let go",
+ "how": "Press the button all the way and it stays down. Press again and it pops back up. A hidden ring turns one notch with every press.",
+ "feel": "A firm push, a click at the bottom and a second one on the way back.",
+ "noise": "click",
+ "best_for": "a clear start and finish",
+ "why_optimal": "The ring slides on with 0.558 N to spare even on a rough print; gentler 22 degree teeth would have only 0.011 N.",
+ "assembly": "Clip the spring onto the middle post and lay the ring on it. Drop the button into the upturned housing, then press the base in until four pegs click.",
+ "loop_note": "the ring has eight equal fins, so an eighth of a turn looks and works the same",
+ "refine": {
+  "spring": [
+   [
+    "x",
+    2.5
+   ],
+   [
+    "y",
+    2.5
+   ]
+  ]
+ },
+ "supports_ok": {
+  "button.part": "the key ends and saw-teeth are small steps under 2 mm"
+ }
+}

@@ -1,0 +1,23 @@
+partdown 2
+part "Corner tile with holes" {
+  material "PETG"
+  color "#f7f0dc"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("inner_a.part")
+  sketch plan on xy { square = polygon([[6.3500, -10.3500], [10.3500, -6.3500], [10.3500, 6.3500], [6.3500, 10.3500], [-6.3500, 10.3500], [-10.3500, 6.3500], [-10.3500, -6.3500], [-6.3500, -10.3500]]) }
+  body = extrude(plan, 7.6)
+  soft = chamfer(edges(body.end, body.sides) + edges(body.start, body.sides), 0.7)
+  sketch room_plan on xy(3.45) { r = repeat(circle(r: 4.2), at: [[10.5000, 6.3500], [-6.3500, 10.5000]]) }
+  room = cut(room_plan, depth: 3.55)
+  sketch ears_plan on xy(3.45) { r = repeat(circle(r: 3.9), at: [[10.5000, 6.3500], [-6.3500, 10.5000]]) }
+  ears = extrude(ears_plan, 4.15)
+  sketch holes_plan on xy { r = repeat(circle(r: 2.35), at: [[10.5000, 6.3500], [-6.3500, 10.5000]]) }
+  holes = cut(holes_plan)
+  sketch sinks_plan on xy(7.65) { r = repeat(circle(r: 2.8), at: [[10.5000, 6.3500], [-6.3500, 10.5000]]) }
+  sinks = cut(sinks_plan, depth: 2.75)
+  sketch mark_plan on xy(7.6) { m = circle(r: 4.4) - circle(r: 2.8) }
+  mark = cut(mark_plan, depth: 0.8)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

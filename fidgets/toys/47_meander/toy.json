@@ -1,0 +1,54 @@
+{
+ "id": 47,
+ "slug": "meander",
+ "name": "Meander",
+ "family": "Fold & link",
+ "mechanism": "Closed loop of swivelling quarter bends",
+ "gesture": "Twist the loop; it writhes into a new shape without end",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "yellow.part": "bottom",
+  "blue.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "yellow",
+   "blue",
+   "swivel joints, and end faces that turn on each other"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "yellow.part",
+   "thick_mm": 2.2,
+   "strain_pct": 2,
+   "limit_pct": 2.5,
+   "how": "half of the split plug pressed in: 3 t d / (2 L^2)"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 25,
+  "el": 48,
+  "zoom": 1,
+  "hero": 4
+ },
+ "tagline": "Twist it and the whole loop writhes",
+ "how": "Turn any bend and the others follow round the loop. It has no start, no end and no wrong way to twist it.",
+ "feel": "Smooth swivels and soft ribs, always on the move.",
+ "noise": "silent",
+ "best_for": "keeping your fingers going while you listen",
+ "why_optimal": "It takes about 70.6 N to pull a joint apart, well past an accidental tug, and still snaps in by hand; a plug with a small 0.25 mm lip lets go at 6.43 N.",
+ "assembly": "Snap the bends end to end, yellow then blue. Bend the chain round and snap the last plug into the first socket.",
+ "supports_ok": {
+  "yellow.part": "the plug sticks out 6 mm above the bed. Give it one small support, which snaps off inside the joint",
+  "blue.part": "the plug sticks out 6 mm above the bed. Give it one small support, which snaps off inside the joint"
+ }
+}

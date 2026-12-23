@@ -46,14 +46,14 @@ def toy(id, parts, motion, label, optimize, copies=None, joints=None, asm=None, 
     A = ['partdown 2', 'assembly "%s" {' % t["name"]]; J = []; extra = {n: [] for n in parts}; v = lambda q: "[" + ", ".join("%g" % x for x in q) + "]"
     for n in parts:
         c = copies.get(n); A.append('  use %s = part("%s.part"%s)' % (n, n, ", copies: %d" % len(c) if c and len(c) > 1 else ""))
-        if n == base: continue
+        if n == base and not (c and len(c) > 1): continue
         if c:
             for i, (x, y, z, q, *up) in enumerate(c):
                 J.append("  frame %s_at_%d = place(origin: %s, z: [0, 0, %d], x: [cos(%g deg), sin(%g deg), 0])" % (n, i, v((x, y, z)), up[0] if up else 1, q, q)); J.append("  joint %s_%d = fixed(%s_at_%d, %s%s.home, same_way: true)" % (n, i, n, i, n, "[%d]" % i if len(c) > 1 else ""))
         elif n in joints:
             k, p, z = joints[n]; f = "  frame %s_axis = place(origin: %s, z: %s)" % (n, v(p), v(z)); extra[base].append(f); extra[n].append(f); J.append("  joint %s_move = %s(%s.%s_axis, %s.%s_axis, same_way: true)" % (n, k, base, n, n, n))
         else: J.append("  joint %s_seat = fixed(%s.home, %s.home, same_way: true)" % (n, base, n))
-    (P / "main.asm.txt").write_text(asm_edit(asm or "\n".join(A + J + ["}", ""])))
+    (P / "main.asm.txt").write_text(asm_edit((asm(V) if callable(asm) else asm) or "\n".join(A + J + ["}", ""])))
     for n, p in parts.items():
         m = p.get("mat", "PETG"); mat = 'material "TPU 95A" (density: 1210 kg/m3)' if m == "TPU" else 'material "%s"' % m
         c0 = p["code"](V) if callable(p["code"]) else p["code"]; code = "\n".join("  " + l if l.strip() else "" for l in c0.strip("\n").splitlines())

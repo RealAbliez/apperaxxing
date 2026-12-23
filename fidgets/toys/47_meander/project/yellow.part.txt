@@ -1,0 +1,15 @@
+partdown 2
+part "Yellow bend" {
+  material "PETG"
+  color "#ffd66b"
+  made by print(walls: 3, infill: 25)
+
+  param plug_r: length = 3.2 in 2.2..3.2 "Radius of the swivel plug"
+  param lip: length = 0.65 in 0.25..0.7 "How far its lip sticks out"
+  param slot: length = 1.4 in 0.6..1.4 "Split in the plug"
+  param deep: length = 9 in 5..10 "Depth of the split"
+  // Quarter bend with a socket at one end, a split snap plug at the other, and soft ribs in the middle.
+  bend = import("bend.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

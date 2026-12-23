@@ -1,0 +1,127 @@
+{
+ "notes": [
+  "ERROR [\"main.asm\"] The check \"no_collisions(sweep: [])\" FAILS. These share room: `bone[0]` and `bone[1]`, `bone[1]` and `bone[2]`, `bone[2]` and `bone[3]`, `bone[3]` and `bone[4]`, `bone[4]` and `bone[5]`, `bone[5]` and `bone[6]`, `bone[6]` and `head`, `bone[0]` and `tail`."
+ ],
+ "kernel_sweep": "FAILS. These share room: `bone[0]` and `bone[1]`, `bone[1]` and `bone[2]`, `bone[2]` and `bone[3]`, `bone[3]` and `bone[4]`, `bone[4]` and `bone[5]`, `bone[5]` and `bone[6]`, `bone[6]` and `head`, `bone[0]` and `tail`.",
+ "filament_g": 12.0,
+ "walls": {
+  "bone.part": "passes. It is 0.937 mm. It is thinnest near [-1.8, -4.2, -1.1] mm.",
+  "head.part": "passes. It is 0.937 mm. It is thinnest near [-1.8, -4.2, -1.1] mm.",
+  "tail.part": "passes. It is 3.406 mm. It is thinnest near [-12.1, -3.2, 10.1] mm."
+ },
+ "overhangs": {
+  "bone.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "121 mm2 NEEDS SUPPORT",
+    "front": "154 mm2 NEEDS SUPPORT",
+    "back": "155 mm2 NEEDS SUPPORT",
+    "left": "68 mm2 NEEDS SUPPORT",
+    "right": "66 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "head.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "22 mm2 NEEDS SUPPORT",
+    "front": "96 mm2 NEEDS SUPPORT",
+    "back": "98 mm2 NEEDS SUPPORT",
+    "left": "12 mm2 NEEDS SUPPORT",
+    "right": "12 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "tail.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "121 mm2 NEEDS SUPPORT",
+    "front": "132 mm2 NEEDS SUPPORT",
+    "back": "132 mm2 NEEDS SUPPORT",
+    "left": "52 mm2 NEEDS SUPPORT",
+    "right": "52 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "bone[0]": true,
+  "bone[1]": true,
+  "bone[2]": true,
+  "bone[3]": true,
+  "bone[4]": true,
+  "bone[5]": true,
+  "bone[6]": true,
+  "head": true,
+  "tail": true
+ },
+ "size_mm": [
+  106.2,
+  26.4,
+  11.6
+ ],
+ "longest_mm": 109.4,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "bone[0] / bone[1]": 0.0,
+  "bone[0] / tail": 0.0,
+  "bone[1] / bone[2]": 0.0,
+  "bone[2] / bone[3]": 0.0,
+  "bone[3] / bone[4]": 0.0,
+  "bone[4] / bone[5]": 0.0,
+  "bone[5] / bone[6]": 0.0,
+  "bone[6] / head": 0.0,
+  "bone[1] / tail": 4.924,
+  "bone[3] / bone[5]": 5.692,
+  "bone[4] / bone[6]": 6.024,
+  "bone[5] / head": 6.521
+ },
+ "escapes": {
+  "head": [
+   "+x"
+  ],
+  "tail": [
+   "-x"
+  ]
+ },
+ "animation": {
+  "seconds": 7.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 287,
+  "source": "7b6b43ac2ea8a4a7"
+ },
+ "optimum": {
+  "objective": "Grip of each joint, N mm (maximise)",
+  "candidates": 7524,
+  "feasible": 4,
+  "best": {
+   "metric": 28.901,
+   "strain_pct": 1.68,
+   "snap_in_n": 32.722,
+   "lean_deg": 39.626,
+   "weight_torque_nmm": 2.003,
+   "holds_itself": 1.0
+  },
+  "baseline": {
+   "what": "closed socket with short slits",
+   "metric": 13.357,
+   "met_every_limit": false,
+   "ball": 4.25,
+   "mouth": 3.8,
+   "petal": 1.2,
+   "slit": 5.5
+  }
+ },
+ "bodies": 9,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "7b6b43ac2ea8a4a7"
+}

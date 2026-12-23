@@ -1,0 +1,17 @@
+partdown 2
+part "Upper link" {
+  material "PETG"
+  color "#e0a021"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("under.part")
+  sketch plan on xy(3.6) { l = slot(from: [38.9857, -18.7745], to: [29.5774, 0.0000], width: 8.2) + slot(from: [29.5774, 0.0000], to: [9.0329, 4.3500], width: 8.2) }
+  link = extrude(plan, 4.1)
+  soft = chamfer(edges(link.end, link.sides), 0.4)
+  sketch holes_plan on xy { h = repeat(circle(r: 2.35), at: [[38.9857, -18.7745], [29.5774, 0.0000], [9.0329, 4.3500]]) }
+  holes = cut(holes_plan)
+  sketch sinks_plan on xy(7.7) { h = repeat(circle(r: 2.8), at: [[38.9857, -18.7745], [29.5774, 0.0000], [9.0329, 4.3500]]) }
+  sinks = cut(sinks_plan, depth: 2.5)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

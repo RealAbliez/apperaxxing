@@ -1,0 +1,118 @@
+{
+ "notes": [
+  "NOTE design.json lacks \"up\". If the design starts from an imported file, set it as --help import says, before any test or tab."
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 28.0,
+ "walls": {
+  "blue.part": "passes. It is 1.303 mm. It is thinnest near [-9.9, 0, -5.6] mm.",
+  "yellow.part": "passes. It is 1.303 mm. It is thinnest near [-9.9, 0, -5.6] mm."
+ },
+ "overhangs": {
+  "blue.part": {
+   "clean_sides": [],
+   "others": {
+    "bottom": "16 mm2 NEEDS SUPPORT",
+    "top": "172 mm2 NEEDS SUPPORT",
+    "front": "45 mm2 NEEDS SUPPORT",
+    "back": "47 mm2 NEEDS SUPPORT",
+    "left": "43 mm2 NEEDS SUPPORT",
+    "right": "43 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "yellow.part": {
+   "clean_sides": [],
+   "others": {
+    "bottom": "16 mm2 NEEDS SUPPORT",
+    "top": "172 mm2 NEEDS SUPPORT",
+    "front": "45 mm2 NEEDS SUPPORT",
+    "back": "47 mm2 NEEDS SUPPORT",
+    "left": "43 mm2 NEEDS SUPPORT",
+    "right": "43 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "yellow[0]": true,
+  "yellow[1]": true,
+  "yellow[2]": true,
+  "yellow[3]": true,
+  "yellow[4]": true,
+  "yellow[5]": true,
+  "blue[0]": true,
+  "blue[1]": true,
+  "blue[2]": true,
+  "blue[3]": true,
+  "blue[4]": true,
+  "blue[5]": true
+ },
+ "size_mm": [
+  74.1,
+  72.2,
+  33.4
+ ],
+ "longest_mm": 86.6,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "yellow[5] / blue[4]": 0.154,
+  "yellow[1] / blue[0]": 0.154,
+  "yellow[3] / blue[2]": 0.154,
+  "yellow[3] / blue[3]": 0.162,
+  "yellow[1] / blue[1]": 0.162,
+  "yellow[5] / blue[5]": 0.162,
+  "yellow[4] / blue[3]": 0.181,
+  "yellow[2] / blue[1]": 0.181,
+  "yellow[0] / blue[5]": 0.181,
+  "yellow[0] / blue[0]": 0.197,
+  "yellow[2] / blue[2]": 0.197,
+  "yellow[4] / blue[4]": 0.197,
+  "yellow[2] / yellow[4]": 1.395,
+  "yellow[0] / yellow[2]": 1.395,
+  "yellow[2] / blue[3]": 5.417,
+  "yellow[4] / blue[5]": 5.417,
+  "yellow[0] / blue[1]": 5.417,
+  "yellow[4] / blue[1]": 6.902,
+  "yellow[4] / yellow[5]": 9,
+  "blue[0] / blue[1]": 9,
+  "blue[1] / blue[2]": 9,
+  "blue[2] / blue[3]": 9,
+  "blue[4] / blue[5]": 9,
+  "yellow[3] / yellow[4]": 9,
+  "blue[0] / blue[5]": 9
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 8.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 160,
+  "source": "04bc1fc324dca06e"
+ },
+ "optimum": {
+  "objective": "Pull to take a joint apart, N (maximise)",
+  "candidates": 10890,
+  "feasible": 3888,
+  "best": {
+   "metric": 70.617,
+   "strain_pct": 1.944,
+   "push_in_n": 44.846,
+   "wall_round_joint_mm": 2.2
+  },
+  "baseline": {
+   "what": "small 0.25 mm lip",
+   "metric": 6.435,
+   "met_every_limit": true,
+   "plug_r": 2.4,
+   "lip": 0.3,
+   "slot": 0.8,
+   "deep": 8.0
+  }
+ },
+ "bodies": 12,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "04bc1fc324dca06e"
+}

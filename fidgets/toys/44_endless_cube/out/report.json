@@ -1,0 +1,121 @@
+{
+ "notes": [
+  "NOTE sun_cube.part: separate solids have become one",
+  "NOTE sea_cube.part: separate solids have become one"
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 39.0,
+ "walls": {
+  "sea_cube.part": "passes. It is 1.197 mm. It is thinnest near [-2.3, -13, 9.1] mm.",
+  "sun_cube.part": "passes. It is 1.197 mm. It is thinnest near [-2.3, -13, 9.1] mm."
+ },
+ "overhangs": {
+  "sea_cube.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "382 mm2 NEEDS SUPPORT",
+    "front": "352 mm2 NEEDS SUPPORT",
+    "back": "309 mm2 NEEDS SUPPORT",
+    "left": "314 mm2 NEEDS SUPPORT",
+    "right": "8 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "sun_cube.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "380 mm2 NEEDS SUPPORT",
+    "front": "354 mm2 NEEDS SUPPORT",
+    "back": "312 mm2 NEEDS SUPPORT",
+    "left": "8 mm2 NEEDS SUPPORT",
+    "right": "314 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "sun_cube[0]": true,
+  "sun_cube[1]": true,
+  "sun_cube[2]": true,
+  "sun_cube[3]": true,
+  "sea_cube[0]": true,
+  "sea_cube[1]": true,
+  "sea_cube[2]": true,
+  "sea_cube[3]": true
+ },
+ "size_mm": [
+  45.6,
+  48.6,
+  48.6
+ ],
+ "longest_mm": 100.1,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "sun_cube[1] / sea_cube[1]": 0.191,
+  "sun_cube[0] / sea_cube[0]": 0.191,
+  "sun_cube[2] / sea_cube[2]": 0.191,
+  "sun_cube[3] / sea_cube[3]": 0.191,
+  "sun_cube[0] / sea_cube[1]": 0.191,
+  "sun_cube[1] / sea_cube[2]": 0.191,
+  "sun_cube[2] / sea_cube[3]": 0.191,
+  "sun_cube[3] / sea_cube[0]": 0.191,
+  "sun_cube[0] / sun_cube[2]": 0.3,
+  "sun_cube[3] / sea_cube[2]": 0.3,
+  "sun_cube[0] / sea_cube[3]": 0.3,
+  "sun_cube[2] / sea_cube[1]": 0.3,
+  "sun_cube[1] / sun_cube[3]": 0.3,
+  "sun_cube[1] / sea_cube[0]": 0.3,
+  "sea_cube[0] / sea_cube[1]": 2.999,
+  "sea_cube[2] / sea_cube[3]": 2.999,
+  "sea_cube[1] / sea_cube[2]": 2.999,
+  "sea_cube[0] / sea_cube[3]": 2.999,
+  "sun_cube[1] / sun_cube[2]": 5.96,
+  "sun_cube[0] / sun_cube[3]": 5.96,
+  "sun_cube[0] / sun_cube[1]": 5.96,
+  "sun_cube[2] / sun_cube[3]": 5.96,
+  "sea_cube[1] / sea_cube[3]": 6.473,
+  "sea_cube[0] / sea_cube[2]": 6.473,
+  "sun_cube[0] / sea_cube[2]": 9,
+  "sun_cube[1] / sea_cube[3]": 9,
+  "sun_cube[2] / sea_cube[0]": 9,
+  "sun_cube[3] / sea_cube[1]": 9
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 9.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 88,
+  "source": "1b8e0378fcbfd7f6"
+ },
+ "optimum": {
+  "objective": "Pull needed to unclip a hinge, N (maximise)",
+  "candidates": 31590,
+  "feasible": 23,
+  "best": {
+   "metric": 46.691,
+   "strain_pct": 1.965,
+   "spread_mm": 0.106,
+   "block_mm": 43.0,
+   "face_mm": 12.646
+  },
+  "baseline": {
+   "what": "thin 1 mm clips",
+   "metric": 14.772,
+   "met_every_limit": false,
+   "size": 19.5,
+   "rod": 1.4,
+   "grip": 1.0,
+   "mouth": 58.0
+  }
+ },
+ "bodies": 8,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "1b8e0378fcbfd7f6"
+}

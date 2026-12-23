@@ -161,7 +161,7 @@ class Toy:
 
     def source_hash(self):
         h = hashlib.sha1()
-        for f in sorted(self.project.glob("*.part.txt")) + sorted(self.project.glob("*.asm.txt")): h.update(f.name.encode() + f.read_bytes())
+        for f in sorted(self.project.glob("*.part.txt")) + sorted(self.project.glob("*.asm.txt")) + sorted(self.project.glob("*.stl.txt")): h.update(f.name.encode() + f.read_bytes())
         return h.hexdigest()[:16]
 
     def file_text(self, name): return (self.project / (name + ".txt")).read_text()

@@ -1,0 +1,14 @@
+partdown 2
+part "Link" {
+  material "PETG"
+  color "#4a78a8"
+  made by print(walls: 3, infill: 25)
+
+  param pitch: length = 12.25 in 11..16 "Link to link"
+  param bar: length = 1.6 in 1.4..2.4 "Thickness of the bars"
+  param air: length = 0.7 in 0.35..0.7 "Air round each bar"
+  // Smooth tile on top. Below it, a bar on two sides and a closed loop on the other two, so every link is caught by its neighbours.
+  link = import("link.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,65 @@
+{
+ "id": 49,
+ "slug": "backbone",
+ "name": "Backbone",
+ "family": "Fold & link",
+ "mechanism": "Chain of friction ball joints that holds a pose",
+ "gesture": "Bend it, coil it, walk it over your knuckles",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "bone.part": "bottom",
+  "head.part": "bottom",
+  "tail.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "bone",
+   "bone",
+   "ball in socket"
+  ],
+  [
+   "bone",
+   "head",
+   "ball in socket"
+  ],
+  [
+   "bone",
+   "tail",
+   "ball in socket"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "bone.part",
+   "thick_mm": 1.5,
+   "strain_pct": 1.6,
+   "limit_pct": 2.5,
+   "how": "socket petal spread by the ball: 3 t d / (2 L^2)"
+  }
+ ],
+ "holds": {
+  "head": "its socket closes 0.2 mm in round the ball, so it only comes off with the pull that spreads the petals, about 30 N",
+  "tail": "its ball is held 0.2 mm past its widest point by the next socket, about 30 N to pull out"
+ },
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 20,
+  "el": 34,
+  "zoom": 1,
+  "hero": 4.9
+ },
+ "tagline": "Bend it into any shape and it stays there",
+ "how": "Curl it, wave it, or walk it over your knuckles. Every joint turns any way and holds where you leave it.",
+ "feel": "Smooth, a little stiff, and pleasing to pose.",
+ "noise": "soft",
+ "best_for": "keeping both hands busy during a talk",
+ "why_optimal": "Each joint grips with 28.9 N mm, enough to hold the chain straight out, and still snaps in by hand; a closed socket with short slits would strain past what the plastic takes and grip 13.4 N mm.",
+ "assembly": "Press each ball into the next socket until it snaps. Warm the sockets in your hands first.",
+ "loop_note": ""
+}

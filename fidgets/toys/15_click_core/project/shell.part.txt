@@ -1,0 +1,11 @@
+partdown 2
+part "Housing" {
+  material "PETG"
+  color "#eef1f7"
+  made by print(walls: 3, infill: 25)
+
+  // Housing with a saw-tooth edge inside. Every other tooth opens into a deep slot.
+  shell = import("shell.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+partdown 2
+part "Tail" {
+  material "PETG"
+  color "#b5653a"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("bone.part")
+  let ball = base.ball
+  let rs = base.rs
+  let drop = base.drop
+  let ro = base.ro
+  let pitch = base.pitch
+  let slit = base.slit
+  sketch side_plan on xz { half = path([0, 0 - drop], line([ro - 1.6, 0 - drop]), arc([ro + 0.2, 0.8 - drop + 1], radius: 1.8, way: ccw), line([ro + 0.2, 2.6]), line([3.4, 0.4 + ro + 1.4]), line([0, 0.4 + ro + 1.4])) }
+  body = revolve(side_plan, axis: y)
+  // Swept wings, like a leaf or a backbone.
+  sketch wing_plan on xz { w = polygon([[0, 1.2 - drop], [ro - 0.8, 1.2 - drop], [ro + 7.6, 10 - drop], [ro + 7.6, 12 - drop], [ro + 5.4, 12.6 - drop], [ro - 2, 8.2 - drop], [0, 8.2 - drop], [2 - ro, 8.2 - drop], [0 - ro - 5.4, 12.6 - drop], [0 - ro - 7.6, 12 - drop], [0 - ro - 7.6, 10 - drop], [0.8 - ro, 1.2 - drop]]) }
+  wings = extrude(wing_plan, 6.4, both: true)
+  sketch neck_plan on xz { half = polygon([[0, rs + 1], [ball * 0.56, rs + 1], [ball * 0.56, pitch - ball * 0.7], [0, pitch - ball * 0.7]]) }
+  neck = revolve(neck_plan, axis: y)
+  sketch ball_plan on xz { half = path([0, pitch - ball], arc([0, pitch + ball], radius: ball, way: ccw)) }
+  ball_end = revolve(ball_plan, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

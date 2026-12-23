@@ -1,3 +1,3 @@
 #!/bin/bash
-# filmall.sh IDS...  full-rate films, print files and gates, one toy at a time and at low priority, skipping those already done from the same source
-for i in "$@"; do nice -n 19 $(dirname $0)/try.sh -f $i; done
+# filmall.sh IDS...  full-rate films, print files and gates, two toys at a time and at low priority
+cd "$(dirname "$0")"; printf '%s\n' "$@" | nice -n 19 xargs -P2 -I{} ./try.sh -f {}

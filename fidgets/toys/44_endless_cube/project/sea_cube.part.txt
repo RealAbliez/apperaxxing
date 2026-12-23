@@ -1,0 +1,37 @@
+partdown 2
+part "Blue cube" {
+  material "PETG"
+  color "#4a78a8"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("sun_cube.part")
+  let size = base.size
+  let rod = base.rod
+  let grip = base.grip
+  let mouth = base.mouth
+  let e = size / 2
+  let h = e - 0.15
+  let rk = rod + 0.2 + grip
+  let ch = 1.4143 * (rk + 0.33)
+  let w = 0.7071
+  sketch plan on xy(0 - h) { b = rect(2 * h, 2 * h) }
+  cube = extrude(plan, 2 * h)
+  trim = chamfer(edges(cube.end, cube.sides) + edges(cube.start, cube.sides) + edges(near: [h, h, 0]) + edges(near: [0 - h, h, 0]) + edges(near: [h, 0 - h, 0]) + edges(near: [0 - h, 0 - h, 0]), ch - 0.15)
+  let d = rk + 0.9
+  let far = (d + rk) * w
+  let near = 0.18
+  // Upright hinge rod between two ears. The lower ear reaches down to the bed.
+  sketch rod_plan on xy(0 - h) { r = circle(r: rod, center: [-1 * e, e]) }
+  rod_bar = extrude(rod_plan, h + 6.05)
+  sketch ear_plan on xy(0 - h) { a = circle(r: rk, center: [-1 * e, e]) + polygon([[-1 * (e - near), e - near], [-1 * (e - near), e - 1.4142 * rk - near], [-1 * (e - (d - rk) * w - 0.2), e - far], [-1 * (e - far), e - far], [-1 * (e - far), e - (d - rk) * w - 0.2], [-1 * (e - 1.4142 * rk - near), e - near]]) }
+  lower_ear = extrude(ear_plan, h - 3.85)
+  sketch ear_b_plan on xy(3.85) { a = circle(r: rk, center: [-1 * e, e]) + polygon([[-1 * (e - near), e - near], [-1 * (e - near), e - 1.4142 * rk - near], [-1 * (e - (d - rk) * w - 0.2), e - far], [-1 * (e - far), e - far], [-1 * (e - far), e - (d - rk) * w - 0.2], [-1 * (e - 1.4142 * rk - near), e - near]]) }
+  upper_ear = extrude(ear_b_plan, 2.2)
+  // Clip on the top edge. It snaps over the next cube's rod and can't slide off, because the ears are on both sides.
+  sketch clip_plan on yz { c = circle(r: rk, center: [0 - e, e]) + polygon([[near - e, e - near], [near - e, e - 1.4142 * rk - near], [(d - rk) * w + 0.2 - e, e - far], [far - e, e - far], [far - e, e - (d - rk) * w - 0.2], [1.4142 * rk + near - e, e - near]]) - circle(r: rod + 0.2, center: [0 - e, e]) - polygon([[0 - e, e], [0 - e - 9 * cos(45 deg - mouth), e + 9 * sin(45 deg - mouth)], [0 - e - 9, e + 9], [0 - e - 9 * cos(45 deg + mouth), e + 9 * sin(45 deg + mouth)]]) }
+  clip = extrude(clip_plan, 7, both: true)
+  sketch mark_plan on xy(h) { m = circle(r: 4.4) - circle(r: 2.6) }
+  mark = cut(mark_plan, depth: 0.8)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,36 @@
+partdown 2
+part "Inner tile with pins" {
+  material "PETG"
+  color "#e0a021"
+  made by print(walls: 3, infill: 25)
+
+  param tile: length = 21 in 16..24 "Tile size"
+  param ear: length = 3.9 in 3.9..5 "Radius of each hinge ear"
+  sketch plan on xy { square = polygon([[6.3500, -10.3500], [10.3500, -6.3500], [10.3500, 6.3500], [6.3500, 10.3500], [-6.3500, 10.3500], [-10.3500, 6.3500], [-10.3500, -6.3500], [-6.3500, -10.3500]]) }
+  body = extrude(plan, 7.6)
+  soft = chamfer(edges(body.end, body.sides) + edges(body.start, body.sides), 0.7)
+  sketch room_plan on xy(7.7) { r = repeat(circle(r: 4.2), at: [[10.5000, -6.3500], [6.3500, 10.5000], [-10.5000, 6.3500], [-6.3500, -10.5000]]) }
+  room = cut(room_plan, depth: 4.45)
+  sketch ears_plan on xy { r = repeat(circle(r: 3.9), at: [[10.5000, -6.3500], [6.3500, 10.5000], [-10.5000, 6.3500], [-6.3500, -10.5000]]) }
+  ears = extrude(ears_plan, 3.25)
+  sketch pin_0_plan on xz(6.35) { half = polygon([[10.5, 2.2 + 0], [12.6, 2.2 + 0], [12.6, 5.1 + 0], [13, 5.1 + 0.4], [13, 5.1 + 0.9], [11.7, 5.1 + 2.3], [10.5, 5.1 + 2.3]]) }
+  pin_0 = revolve(pin_0_plan, axis: y, at: 10.5)
+  sketch pin_0_slot_plan on xy(5.1 + 2.9) { a = rect(0.7, 5.6, center: [10.5, -6.35]) }
+  pin_0_slot = cut(pin_0_slot_plan, depth: 4.9)
+  sketch pin_1_plan on xz(-10.5) { half = polygon([[6.35, 2.2 + 0], [8.45, 2.2 + 0], [8.45, 5.1 + 0], [8.85, 5.1 + 0.4], [8.85, 5.1 + 0.9], [7.55, 5.1 + 2.3], [6.35, 5.1 + 2.3]]) }
+  pin_1 = revolve(pin_1_plan, axis: y, at: 6.35)
+  sketch pin_1_slot_plan on xy(5.1 + 2.9) { a = rect(0.7, 5.6, center: [6.35, 10.5]) }
+  pin_1_slot = cut(pin_1_slot_plan, depth: 4.9)
+  sketch pin_2_plan on xz(-6.35) { half = polygon([[-10.5, 2.2 + 0], [-8.4, 2.2 + 0], [-8.4, 5.1 + 0], [-8, 5.1 + 0.4], [-8, 5.1 + 0.9], [-9.3, 5.1 + 2.3], [-10.5, 5.1 + 2.3]]) }
+  pin_2 = revolve(pin_2_plan, axis: y, at: -10.5)
+  sketch pin_2_slot_plan on xy(5.1 + 2.9) { a = rect(0.7, 5.6, center: [-10.5, 6.35]) }
+  pin_2_slot = cut(pin_2_slot_plan, depth: 4.9)
+  sketch pin_3_plan on xz(10.5) { half = polygon([[-6.35, 2.2 + 0], [-4.25, 2.2 + 0], [-4.25, 5.1 + 0], [-3.85, 5.1 + 0.4], [-3.85, 5.1 + 0.9], [-5.15, 5.1 + 2.3], [-6.35, 5.1 + 2.3]]) }
+  pin_3 = revolve(pin_3_plan, axis: y, at: -6.35)
+  sketch pin_3_slot_plan on xy(5.1 + 2.9) { a = rect(0.7, 5.6, center: [-6.35, -10.5]) }
+  pin_3_slot = cut(pin_3_slot_plan, depth: 4.9)
+  sketch bowl_plan on xz(0) { half = path([0, 7.6 - 1], arc([6.05, 7.6 + 0.218816], radius: 15.625, way: ccw), line([0, 7.6 + 0.218816])) }
+  bowl = cut(bowl_plan, axis: y, at: 0)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

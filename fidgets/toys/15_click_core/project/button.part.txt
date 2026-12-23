@@ -1,0 +1,11 @@
+partdown 2
+part "Button" {
+  material "PETG"
+  color "#ffc53d"
+  made by print(walls: 3, infill: 25)
+
+  // Button with a saw-tooth skirt, and four keys that keep it from turning or coming out.
+  button = import("button.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

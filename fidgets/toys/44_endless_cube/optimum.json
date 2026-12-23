@@ -1,0 +1,74 @@
+{
+ "objective": "Pull needed to unclip a hinge, N (maximise)",
+ "model": "Clip arms are short curved beams (PETG, 2 GPa): strain 3 t d / (2 L^2) while the rod goes in, and the same spring holds it.",
+ "variables": [
+  {
+   "name": "Cube size",
+   "param": "sun_cube.part:size",
+   "range": [
+    16,
+    23
+   ],
+   "chosen": 21.5,
+   "unit": "mm"
+  },
+  {
+   "name": "Rod radius",
+   "param": "sun_cube.part:rod",
+   "range": [
+    1.2,
+    2
+   ],
+   "chosen": 1.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Clip thickness",
+   "param": "sun_cube.part:grip",
+   "range": [
+    1,
+    1.8
+   ],
+   "chosen": 1.2,
+   "unit": "mm"
+  },
+  {
+   "name": "Half mouth angle",
+   "param": "sun_cube.part:mouth",
+   "range": [
+    45,
+    70
+   ],
+   "chosen": 54.0,
+   "unit": "deg"
+  }
+ ],
+ "constraints": [
+  "strain at most 2 % when clipped on",
+  "flat faces at least 12 mm, wide enough for the hinge",
+  "block at most 43 mm",
+  "hinges on neighbouring edges never touch",
+  "rod at least 2.8 mm thick"
+ ],
+ "candidates": 31590,
+ "feasible": 23,
+ "unit": "N",
+ "better": "higher",
+ "best": {
+  "metric": 46.691,
+  "strain_pct": 1.965,
+  "spread_mm": 0.106,
+  "block_mm": 43.0,
+  "face_mm": 12.646
+ },
+ "baseline": {
+  "what": "thin 1 mm clips",
+  "metric": 14.772,
+  "met_every_limit": false,
+  "size": 19.5,
+  "rod": 1.4,
+  "grip": 1.0,
+  "mouth": 58.0
+ },
+ "limits": "A hinge will unclip if you twist hard across it, and clips back on."
+}
