@@ -1,0 +1,117 @@
+/** Owned by the atmosphere agent. Shadows, ambient, baked light volume, shafts, point lights and fog. */
+export const K_ATMOSPHERE = /* glsl */ `
+uniform highp sampler2DShadow uShadowMap[3];
+uniform highp sampler3D uLightVol;
+uniform highp sampler3D uLightVolDir;
+
+const vec2 K_TAPS[8] = vec2[8](
+  vec2(-0.326, -0.406), vec2(-0.840, -0.074), vec2(-0.696, 0.457), vec2(-0.203, 0.621),
+  vec2(0.962, -0.195), vec2(0.473, -0.480), vec2(0.519, 0.767), vec2(0.185, -0.893));
+
+float kCascade(highp sampler2DShadow map, int i, vec3 wp, vec3 n, float softness) {
+  vec4 info = uShadowInfo[i];
+  vec3 c = (uShadowMat[i] * vec4(wp + n * info.y * 1.8, 1.0)).xyz;
+  #ifdef USE_REVERSED_DEPTH_BUFFER
+    c.z += info.z;
+  #else
+    c.z -= info.z;
+  #endif
+  if (any(lessThan(c, vec3(0.0))) || any(greaterThan(c, vec3(1.0)))) return 1.0;
+  float r = clamp(softness / info.y, 1.0, 5.0) * uShadowTexel;
+  float s = 0.0;
+  for (int k = 0; k < 8; k++) s += texture(map, vec3(c.xy + K_TAPS[k] * r, c.z));
+  return s * 0.125;
+}
+
+/** Key-light shadow, 0 = in shadow. n = geometric normal, softness in metres. */
+float kKeyShadow(vec3 wp, vec3 n, float viewDist, float softness) {
+  float s = 1.0;
+  if (viewDist < uShadowInfo[0].x && uShadowInfo[0].w > 0.5) {
+    s = kCascade(uShadowMap[0], 0, wp, n, softness);
+    float f = smoothstep(uShadowInfo[0].x * 0.86, uShadowInfo[0].x, viewDist);
+    if (f > 0.0 && uShadowInfo[1].w > 0.5) s = mix(s, kCascade(uShadowMap[1], 1, wp, n, softness), f);
+  } else if (viewDist < uShadowInfo[1].x && uShadowInfo[1].w > 0.5) {
+    s = kCascade(uShadowMap[1], 1, wp, n, softness);
+    float f = smoothstep(uShadowInfo[1].x * 0.86, uShadowInfo[1].x, viewDist);
+    if (f > 0.0 && uShadowInfo[2].w > 0.5) s = mix(s, kCascade(uShadowMap[2], 2, wp, n, softness), f);
+  } else if (viewDist < uShadowInfo[2].x && uShadowInfo[2].w > 0.5) {
+    s = kCascade(uShadowMap[2], 2, wp, n, softness);
+    s = mix(s, 1.0, smoothstep(uShadowInfo[2].x * 0.8, uShadowInfo[2].x, viewDist));
+  }
+  return s;
+}
+
+/** Three-way ambient: sky from above, coloured sides, bounce from below. */
+vec3 kAmbient(vec3 n, float low) {
+  float up = max(n.y, 0.0), dn = max(-n.y, 0.0), side = 1.0 - abs(n.y);
+  float toSun = dot(normalize(n.xz + 1e-4), normalize(uSunDir.xz)) * 0.5 + 0.5;
+  vec3 upperSide = mix(uUpSide, uUpBounce * 1.15, toSun * 0.55);
+  vec3 a = uUpSky * up + upperSide * side + uUpBounce * dn;
+  vec3 b = uLoSky * up + uLoSide * side + uLoBounce * dn;
+  return mix(a, b, low);
+}
+
+/** Baked light from every lantern, window and vat. rgb = light, a = how much of the sky gap is visible. */
+vec4 kVolume(vec3 wp, vec3 n, out vec3 dir) {
+  dir = vec3(0.0);
+  if (uLightVolScale <= 0.0) return vec4(0.0, 0.0, 0.0, 1.0);
+  vec3 q = (wp + n * 0.3 - uLightVolMin) / uLightVolSize;
+  vec3 e = smoothstep(vec3(0.0), vec3(0.03), q) * smoothstep(vec3(0.0), vec3(0.03), 1.0 - q);
+  float inside = e.x * e.y * e.z;
+  if (inside <= 0.0) return vec4(0.0, 0.0, 0.0, 1.0);
+  vec4 v = texture(uLightVol, q);
+  dir = (texture(uLightVolDir, q).xyz * 2.0 - 1.0) * inside;
+  return vec4(v.rgb * v.rgb * uLightVolScale * inside, mix(1.0, v.a, inside));
+}
+
+/** Sun shafts in the undercity: returns light arriving at wp, already including the shaft's soft edge. */
+float kShaft(vec3 wp, vec3 n, float jitter) {
+  float s = 0.0;
+  for (int i = 0; i < 4; i++) {
+    vec4 a = uShaftTop[i], b = uShaftBottom[i];
+    if (a.w <= 0.0) continue;
+    vec3 ax = b.xyz - a.xyz; float len = length(ax); ax /= len;
+    float h = clamp(dot(wp - a.xyz, ax) / len, 0.0, 1.15);
+    float r = mix(a.w, b.w, h);
+    float d = length(wp - a.xyz - ax * h * len);
+    s += (1.0 - smoothstep(r * 0.62, r, d + jitter * r * 0.3)) * kSat(dot(n, -ax) * 1.2 + 0.1);
+  }
+  return s;
+}
+
+/** Fraction of light lost in the low haze layer along a straight ray (analytic). */
+float kLowHaze(vec3 a, vec3 b) {
+  float dist = distance(a, b);
+  float dy = b.y - a.y;
+  float w = uFogLoSoft;
+  float ya = (uFogLoTop - a.y) / w, yb = (uFogLoTop - b.y) / w;
+  float mean;
+  if (abs(dy) < 0.5) {
+    mean = 1.0 / (1.0 + exp(-clamp(0.5 * (ya + yb), -20.0, 20.0)));
+  } else {
+    // softplus is the integral of the logistic density profile
+    float sa = ya > 20.0 ? ya : log(1.0 + exp(max(ya, -20.0)));
+    float sb = yb > 20.0 ? yb : log(1.0 + exp(max(yb, -20.0)));
+    mean = kSat(w * (sa - sb) / dy);
+  }
+  return 1.0 - exp(-uFogLoDensity * mean * dist);
+}
+
+vec3 kFog(vec3 color, vec3 wp) {
+  vec3 ray = wp - cameraPosition;
+  float dist = length(ray);
+  vec3 v = ray / max(dist, 1e-3);
+  float sun = pow(kSat(dot(v, uSunDir) * 0.5 + 0.5), 5.0);
+  vec3 upCol = mix(uFogUpCool, uFogUpWarm, sun);
+  // air thickens towards the cloud sea
+  float mid = 0.5 * (wp.y + cameraPosition.y);
+  float fu = 1.0 - exp(-uFogUpDensity * dist * (0.2 + 0.8 * length(v.xz)) * (1.0 + 1.6 * exp(-abs(mid - 195.0) / 45.0) * length(v.xz)));
+  fu *= 1.0 - kLow(max(wp.y, cameraPosition.y));
+  float fl = kLowHaze(cameraPosition, wp) * mix(0.45, 1.0, kLow(cameraPosition.y)); // clearer when looking down from above
+  vec3 loCol = mix(uFogLoNear, uFogLoFar, kSat(dist / 180.0) * kSat(0.55 + wp.y / 140.0));
+  float below = kLow(cameraPosition.y);
+  vec3 fromAbove = mix(mix(color, loCol, fl), upCol, fu);
+  vec3 fromBelow = mix(mix(color, upCol, fu * 0.6), loCol, fl);
+  return mix(fromAbove, fromBelow, below);
+}
+`;

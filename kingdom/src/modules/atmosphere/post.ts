@@ -1,0 +1,191 @@
+/** Frame pipeline: HDR scene with depth, ambient occlusion, bloom, one grading and tone-mapping step, anti-aliasing. */
+import {
+  BufferAttribute, BufferGeometry, DepthFormat, DepthTexture, FloatType, GLSL3, HalfFloatType, LinearFilter, LinearSRGBColorSpace, Matrix4,
+  Mesh, NearestFilter, NoBlending, NoToneMapping, OrthographicCamera, PerspectiveCamera, RGBAFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3,
+  WebGLRenderTarget, type WebGLRenderer,
+} from 'three';
+import type { QualitySettings } from '../../core/quality';
+import type { SharedUniforms } from '../../core/uniforms';
+import { hex } from '../../core/uniforms';
+
+const QUAD_VERT = 'out vec2 vUv; void main() { vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }';
+
+class Pass {
+  readonly material: ShaderMaterial;
+  private readonly scene = new Scene();
+  private static readonly camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  constructor(name: string, fragment: string, uniforms: Record<string, { value: unknown }>, defines: Record<string, string | number> = {}) {
+    this.material = new ShaderMaterial({
+      name, glslVersion: GLSL3, uniforms: uniforms as ShaderMaterial['uniforms'], defines, vertexShader: QUAD_VERT,
+      fragmentShader: `in vec2 vUv; layout(location = 0) out vec4 outColor;\n${fragment}`, depthTest: false, depthWrite: false, blending: NoBlending,
+    });
+    const g = new BufferGeometry();
+    g.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
+    const m = new Mesh(g, this.material);
+    m.frustumCulled = false;
+    this.scene.add(m);
+  }
+  render(r: WebGLRenderer, target: WebGLRenderTarget | null): void { r.setRenderTarget(target); r.render(this.scene, Pass.camera); }
+}
+
+const DEPTH_FUNCS = /* glsl */ `
+uniform highp sampler2D tDepth; uniform mat4 uInvProj; uniform vec2 uTexel;
+vec3 viewPos(vec2 uv) {
+  float d = texture(tDepth, uv).r;
+  #ifdef USE_REVERSED_DEPTH_BUFFER
+    float z = d;
+  #else
+    float z = d * 2.0 - 1.0;
+  #endif
+  vec4 p = uInvProj * vec4(uv * 2.0 - 1.0, z, 1.0); return p.xyz / p.w;
+}`;
+
+export class FramePipeline {
+  private main!: WebGLRenderTarget; private ao!: WebGLRenderTarget; private aoB!: WebGLRenderTarget; private ldr!: WebGLRenderTarget;
+  private readonly down: WebGLRenderTarget[] = []; private readonly up: WebGLRenderTarget[] = [];
+  private readonly aoPass: Pass; private readonly aoBlur: Pass; private readonly downPass: Pass; private readonly upPass: Pass;
+  private readonly composite: Pass; private readonly aa: Pass;
+  private size = new Vector2(1, 1); private msaa = -1; private readonly invProj = { value: new Matrix4() };
+  private readonly black: WebGLRenderTarget;
+  readonly grade = {
+    uExposure: { value: 1 },
+    uLift: { value: new Vector3(0.012, 0.012, 0.022) }, uGamma: { value: new Vector3(1, 1, 1) }, uGain: { value: new Vector3(1, 1, 1) },
+    uSaturation: { value: 1.08 }, uContrast: { value: 1.04 }, uVignette: { value: 0.28 }, uBloom: { value: 0.16 }, uAoTint: { value: hex('#5A4A78') }, uAoAmount: { value: 0.85 },
+  };
+
+  constructor(private readonly renderer: WebGLRenderer, private readonly U: SharedUniforms) {
+    renderer.toneMapping = NoToneMapping;             // the single tone-mapping step lives in the composite pass
+    renderer.outputColorSpace = LinearSRGBColorSpace; // the composite pass encodes to sRGB itself, exactly once
+    this.black = new WebGLRenderTarget(1, 1);
+    const texel = { value: new Vector2() };
+    this.aoPass = new Pass('ao', /* glsl */ `${DEPTH_FUNCS}
+      uniform mat4 uProj;
+      float ign(vec2 p) { return fract(52.9829189 * fract(dot(p, vec2(0.06711056, 0.00583715)))); }
+      void main() {
+        vec3 p = viewPos(vUv); if (-p.z > 900.0) { outColor = vec4(1.0); return; }
+        vec3 r1 = viewPos(vUv + vec2(uTexel.x, 0.0)) - p, r2 = p - viewPos(vUv - vec2(uTexel.x, 0.0));
+        vec3 u1 = viewPos(vUv + vec2(0.0, uTexel.y)) - p, u2 = p - viewPos(vUv - vec2(0.0, uTexel.y));
+        vec3 dx = abs(r1.z) < abs(r2.z) ? r1 : r2, dy = abs(u1.z) < abs(u2.z) ? u1 : u2;
+        vec3 n = normalize(cross(dx, dy));
+        float R = clamp(-p.z * 0.045, 0.35, 3.2);               // world radius grows with distance: painterly, broad occlusion
+        float rs = R * uProj[1][1] / -p.z * 0.5;
+        float a0 = ign(gl_FragCoord.xy) * 6.2831853, occ = 0.0;
+        for (int i = 0; i < 12; i++) {
+          float f = (float(i) + 0.5) / 12.0, a = a0 + float(i) * 2.3999632;
+          vec2 o = vec2(cos(a) * uTexel.x / uTexel.y, sin(a)) * sqrt(f) * rs;
+          vec3 q = viewPos(vUv + o) - p;
+          float d = length(q);
+          occ += max(dot(n, q / max(d, 1e-4)) - 0.12, 0.0) * smoothstep(R * 1.4, R * 0.25, d);
+        }
+        outColor = vec4(clamp(1.0 - occ / 12.0 * 2.6, 0.0, 1.0), clamp(-p.z / 900.0, 0.0, 1.0), 0.0, 1.0);
+      }`, { tDepth: { value: null }, uInvProj: this.invProj, uProj: { value: new Matrix4() }, uTexel: texel });
+    this.aoBlur = new Pass('ao-blur', /* glsl */ `
+      uniform sampler2D tAO; uniform vec2 uDir;
+      void main() {
+        vec2 c = texture(tAO, vUv).rg; float s = c.r, w = 1.0;
+        for (int i = -3; i <= 3; i++) { if (i == 0) continue; vec2 q = texture(tAO, vUv + uDir * float(i)).rg; float k = exp(-float(i * i) * 0.12) * step(abs(q.g - c.g), 0.0015 + c.g * 0.05); s += q.r * k; w += k; }
+        outColor = vec4(s / w, c.g, 0.0, 1.0);
+      }`, { tAO: { value: null }, uDir: { value: new Vector2() } });
+    this.downPass = new Pass('bloom-down', /* glsl */ `
+      uniform sampler2D tSrc; uniform vec2 uTexel; uniform float uFirst;
+      vec3 s(vec2 o) { vec3 c = texture(tSrc, vUv + o * uTexel).rgb; return min(c, vec3(40.0)); }
+      void main() {
+        vec3 c = s(vec2(0.0)) * 0.125 + (s(vec2(-2, 2)) + s(vec2(2, 2)) + s(vec2(-2, -2)) + s(vec2(2, -2))) * 0.03125
+          + (s(vec2(0, 2)) + s(vec2(-2, 0)) + s(vec2(2, 0)) + s(vec2(0, -2))) * 0.0625 + (s(vec2(-1, 1)) + s(vec2(1, 1)) + s(vec2(-1, -1)) + s(vec2(1, -1))) * 0.125;
+        if (uFirst > 0.5) { float l = max(c.r, max(c.g, c.b)); c *= smoothstep(0.9, 2.4, l) ; }
+        outColor = vec4(c, 1.0);
+      }`, { tSrc: { value: null }, uTexel: { value: new Vector2() }, uFirst: { value: 0 } });
+    this.upPass = new Pass('bloom-up', /* glsl */ `
+      uniform sampler2D tSrc, tBase; uniform vec2 uTexel;
+      void main() {
+        vec3 c = vec3(0.0); const vec3 k = vec3(1.0, 2.0, 1.0);
+        for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) c += texture(tSrc, vUv + vec2(x, y) * uTexel).rgb * k[x + 1] * k[y + 1];
+        outColor = vec4(c / 16.0 + texture(tBase, vUv).rgb, 1.0);
+      }`, { tSrc: { value: null }, tBase: { value: null }, uTexel: { value: new Vector2() } });
+    this.composite = new Pass('composite', /* glsl */ `
+      uniform sampler2D tColor, tAO, tBloom; uniform float uExposure, uSaturation, uContrast, uVignette, uBloom, uAoAmount, uWorldMix; uniform vec3 uLift, uGamma, uGain, uAoTint;
+      vec3 tone(vec3 x) { // filmic curve with a soft shoulder, hue preserving
+        float p = max(x.r, max(x.g, x.b)); vec3 r = x / max(p, 1e-5);
+        float t = p * (2.2 * p + 0.34) / (p * (2.05 * p + 0.72) + 0.30);
+        r = mix(r, vec3(1.0), pow(clamp((p - 1.2) / 9.0, 0.0, 1.0), 0.7) * 0.75);
+        return r * clamp(t, 0.0, 1.0);
+      }
+      void main() {
+        vec3 c = texture(tColor, vUv).rgb; float ao = texture(tAO, vUv).r;
+        float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+        ao = mix(1.0, ao, uAoAmount * (1.0 - smoothstep(1.0, 3.5, l)));
+        c *= mix(uAoTint * 1.1, vec3(1.0), ao);
+        c += texture(tBloom, vUv).rgb * uBloom;
+        vec2 q = vUv - 0.5; c *= 1.0 - uVignette * smoothstep(0.12, 0.62, dot(q, q) * 1.35);
+        c = tone(c * uExposure);
+        c = pow(max(c, 0.0), 1.0 / uGamma) * uGain; c = c + uLift * (1.0 - c);
+        float g = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(g), c, uSaturation); c = (c - 0.42) * uContrast + 0.42;
+        c = clamp(c, 0.0, 1.0);
+        c = mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
+        c += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
+        outColor = vec4(c, 1.0);
+      }`, { tColor: { value: null }, tAO: { value: null }, tBloom: { value: null }, uWorldMix: U.uWorldMix, ...this.grade });
+    this.aa = new Pass('fxaa', /* glsl */ `
+      uniform sampler2D tSrc; uniform vec2 uTexel;
+      float L(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+      void main() {
+        vec3 m = texture(tSrc, vUv).rgb; float M = L(m);
+        float a = L(texture(tSrc, vUv + vec2(-1, -1) * uTexel).rgb), b = L(texture(tSrc, vUv + vec2(1, -1) * uTexel).rgb);
+        float c = L(texture(tSrc, vUv + vec2(-1, 1) * uTexel).rgb), d = L(texture(tSrc, vUv + vec2(1, 1) * uTexel).rgb);
+        float lo = min(M, min(min(a, b), min(c, d))), hi = max(M, max(max(a, b), max(c, d)));
+        if (hi - lo < max(0.05, hi * 0.125)) { outColor = vec4(m, 1.0); return; }
+        vec2 dir = vec2(-((a + b) - (c + d)), (a + c) - (b + d));
+        dir = clamp(dir / (min(abs(dir.x), abs(dir.y)) + max((a + b + c + d) * 0.03125, 0.0078)), -8.0, 8.0) * uTexel;
+        vec3 A = 0.5 * (texture(tSrc, vUv + dir * (1.0 / 3.0 - 0.5)).rgb + texture(tSrc, vUv + dir * (2.0 / 3.0 - 0.5)).rgb);
+        vec3 B = A * 0.5 + 0.25 * (texture(tSrc, vUv - dir * 0.5).rgb + texture(tSrc, vUv + dir * 0.5).rgb);
+        float lb = L(B); outColor = vec4(lb < lo || lb > hi ? A : B, 1.0);
+      }`, { tSrc: { value: null }, uTexel: { value: new Vector2() } });
+  }
+
+  resize(w: number, h: number, q: QualitySettings): void {
+    if (this.size.x === w && this.size.y === h && this.msaa === q.msaa) return;
+    this.size.set(w, h); this.msaa = q.msaa;
+    [this.main, this.ao, this.aoB, this.ldr, ...this.down, ...this.up].forEach((t) => { t?.depthTexture?.dispose(); t?.dispose(); });
+    this.down.length = this.up.length = 0;
+    const depth = new DepthTexture(w, h, FloatType); depth.format = DepthFormat; depth.minFilter = depth.magFilter = NearestFilter;
+    this.main = new WebGLRenderTarget(w, h, { type: HalfFloatType, format: RGBAFormat, samples: q.msaa, depthTexture: depth });
+    const hw = Math.max(1, w >> 1), hh = Math.max(1, h >> 1);
+    const small = () => new WebGLRenderTarget(hw, hh, { type: HalfFloatType, depthBuffer: false });
+    this.ao = small(); this.aoB = small();
+    this.ldr = new WebGLRenderTarget(w, h, { type: UnsignedByteType, depthBuffer: false, minFilter: LinearFilter, magFilter: LinearFilter });
+    for (let i = 0, x = hw, y = hh; i < 6 && x > 8 && y > 8; i++, x >>= 1, y >>= 1) {
+      this.down.push(new WebGLRenderTarget(x, y, { type: HalfFloatType, depthBuffer: false }));
+      this.up.push(new WebGLRenderTarget(x, y, { type: HalfFloatType, depthBuffer: false }));
+    }
+    this.U.uResolution.value.set(w, h);
+  }
+
+  render(scene: Scene, camera: PerspectiveCamera, q: QualitySettings): void {
+    const r = this.renderer, { x: w, y: h } = this.size;
+    r.setRenderTarget(this.main); r.setClearColor(0x000000, 1); r.clear(); r.render(scene, camera);
+    let aoTex = this.black.texture; let aoAmount = this.grade.uAoAmount.value;
+    if (q.ambientOcclusion) {
+      const u = this.aoPass.material.uniforms;
+      this.invProj.value.copy(camera.projectionMatrixInverse); u.uProj.value.copy(camera.projectionMatrix);
+      u.tDepth.value = this.main.depthTexture; u.uTexel.value.set(2 / w, 2 / h);
+      this.aoPass.render(r, this.ao);
+      const b = this.aoBlur.material.uniforms;
+      b.tAO.value = this.ao.texture; b.uDir.value.set(2 / w, 0); this.aoBlur.render(r, this.aoB);
+      b.tAO.value = this.aoB.texture; b.uDir.value.set(0, 2 / h); this.aoBlur.render(r, this.ao);
+      aoTex = this.ao.texture;
+    } else aoAmount = 0;
+    let bloom = this.black.texture;
+    if (q.bloom && this.down.length > 2) {
+      const d = this.downPass.material.uniforms; let src = this.main.texture, sx = w, sy = h;
+      this.down.forEach((t, i) => { d.tSrc.value = src; d.uTexel.value.set(1 / sx, 1 / sy); d.uFirst.value = i === 0 ? 1 : 0; this.downPass.render(r, t); src = t.texture; sx = t.width; sy = t.height; });
+      const u = this.upPass.material.uniforms; let acc = this.down[this.down.length - 1];
+      for (let i = this.down.length - 2; i >= 0; i--) { u.tSrc.value = acc.texture; u.tBase.value = this.down[i].texture; u.uTexel.value.set(1 / acc.width, 1 / acc.height); this.upPass.render(r, this.up[i]); acc = this.up[i]; }
+      bloom = acc.texture;
+    }
+    const c = this.composite.material.uniforms; const keep = c.uAoAmount.value;
+    c.tColor.value = this.main.texture; c.tAO.value = aoTex; c.tBloom.value = bloom; c.uAoAmount.value = aoAmount;
+    this.composite.render(r, this.ldr); c.uAoAmount.value = keep;
+    const a = this.aa.material.uniforms; a.tSrc.value = this.ldr.texture; a.uTexel.value.set(1 / w, 1 / h);
+    this.aa.render(r, null);
+  }
+}

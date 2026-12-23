@@ -1,0 +1,641 @@
+{
+ "_comment": "Single source of truth for positions. three.js space: +X east, +Y up, +Z south. Metres. Blender = (x, -z, y).",
+ "sun": {
+  "toSun": [-0.9, 0.31, 0.3]
+ },
+ "levels": {
+  "upper": 300,
+  "lower": 0,
+  "cloudTop": 192,
+  "cloudHole": {
+   "center": [0, 152],
+   "radius": 132
+  },
+  "blendHigh": 215,
+  "blendLow": 105
+ },
+ "anchors": {
+  "hero": [0, 300, 0],
+  "lees": [0, 0, 0]
+ },
+ "islands": [
+  {
+   "id": "hero",
+   "name": "Caelhold",
+   "pos": [0, 300, -10],
+   "radius": [92, 79],
+   "depth": 178,
+   "tips": 3,
+   "seed": 11
+  },
+  {
+   "id": "halfway",
+   "name": "Halfway Rock",
+   "pos": [-16, 299, 137],
+   "radius": [12, 11],
+   "depth": 34,
+   "tips": 1,
+   "seed": 5
+  },
+  {
+   "id": "abbey",
+   "name": "Vesper Abbey",
+   "pos": [-152, 288, 142],
+   "radius": [46, 40],
+   "depth": 88,
+   "tips": 2,
+   "seed": 23
+  },
+  {
+   "id": "sundered",
+   "name": "The Sundered Keep",
+   "pos": [128, 262, 176],
+   "radius": [40, 36],
+   "depth": 78,
+   "tips": 2,
+   "seed": 31
+  },
+  {
+   "id": "wick",
+   "name": "The Wick",
+   "pos": [-196, 322, -46],
+   "radius": [23, 21],
+   "depth": 84,
+   "tips": 1,
+   "seed": 47
+  },
+  {
+   "id": "orrery",
+   "name": "The Orrery",
+   "pos": [186, 344, -38],
+   "radius": [35, 32],
+   "depth": 76,
+   "tips": 2,
+   "seed": 53
+  },
+  {
+   "id": "twins",
+   "name": "The Twins",
+   "pos": [104, 306, -206],
+   "radius": [40, 34],
+   "depth": 80,
+   "tips": 2,
+   "seed": 61
+  },
+  {
+   "id": "farA",
+   "name": "High Crown",
+   "pos": [-300, 392, -470],
+   "radius": [70, 58],
+   "depth": 130,
+   "tips": 3,
+   "seed": 71,
+   "far": true
+  },
+  {
+   "id": "farB",
+   "name": "Last Light",
+   "pos": [470, 330, -420],
+   "radius": [48, 44],
+   "depth": 96,
+   "tips": 2,
+   "seed": 83,
+   "far": true
+  }
+ ],
+ "castles": [
+  {
+   "id": "hero",
+   "island": "hero"
+  },
+  {
+   "id": "abbey",
+   "island": "abbey"
+  },
+  {
+   "id": "sundered",
+   "island": "sundered"
+  },
+  {
+   "id": "wick",
+   "island": "wick"
+  },
+  {
+   "id": "orrery",
+   "island": "orrery"
+  },
+  {
+   "id": "twins",
+   "island": "twins"
+  },
+  {
+   "id": "farA",
+   "island": "farA"
+  },
+  {
+   "id": "farB",
+   "island": "farB"
+  }
+ ],
+ "bridges": [
+  {
+   "id": "gate",
+   "from": [-20, 300, 69.5],
+   "to": [-16, 299, 126.5],
+   "width": 6.0,
+   "arch": 1.6,
+   "spans": 4,
+   "gap": {
+    "at": 0.58,
+    "size": 2.6
+   }
+  },
+  {
+   "id": "abbey",
+   "from": [-27, 299, 137],
+   "to": [-108, 288, 142],
+   "width": 4.2,
+   "arch": 1.0,
+   "spans": 6
+  },
+  {
+   "id": "sundered",
+   "from": [-4, 299, 139],
+   "to": [90, 263, 170],
+   "width": 3.6,
+   "arch": 0.0,
+   "spans": 8,
+   "gap": {
+    "at": 0.5,
+    "size": 34,
+    "stones": 11
+   }
+  },
+  {
+   "id": "wick",
+   "from": [-86, 301, 4],
+   "to": [-175, 322, -40],
+   "width": 3.6,
+   "arch": 1.4,
+   "spans": 7,
+   "gap": {
+    "at": 0.7,
+    "size": 2.4
+   }
+  },
+  {
+   "id": "orrery",
+   "from": [88, 307, -4],
+   "to": [152, 344, -32],
+   "width": 3.6,
+   "arch": 0.0,
+   "spans": 5,
+   "gap": {
+    "at": 0.55,
+    "size": 15,
+    "stones": 6
+   }
+  },
+  {
+   "id": "twins",
+   "from": [42, 306, -76],
+   "to": [84, 306, -174],
+   "width": 4.2,
+   "arch": 1.6,
+   "spans": 7
+  }
+ ],
+ "heroCastle": {
+  "_comment": "Local to anchor 'hero'. Towers: base radius, shaft height, roof height. Local y is height above the courtyard (y=300).",
+  "terraces": [
+   {
+    "y": 0,
+    "poly": [
+     [-52, 72],
+     [48, 66],
+     [66, 26],
+     [60, -34],
+     [20, -66],
+     [-34, -62],
+     [-64, -22],
+     [-62, 34]
+    ]
+   },
+   {
+    "y": 7,
+    "poly": [
+     [-42, 30],
+     [44, 30],
+     [54, 4],
+     [48, -34],
+     [14, -56],
+     [-30, -52],
+     [-50, -18]
+    ]
+   },
+   {
+    "y": 16,
+    "poly": [
+     [-26, 8],
+     [30, 8],
+     [38, -12],
+     [34, -36],
+     [6, -48],
+     [-22, -42],
+     [-34, -16]
+    ]
+   }
+  ],
+  "towers": [
+   {
+    "id": "ivy",
+    "pos": [-33, 0, 62],
+    "r": 6.6,
+    "h": 40,
+    "roof": 23,
+    "lean": 1.2,
+    "note": "south-west corner tower, sample",
+    "top": "witch"
+   },
+   {
+    "id": "gateE",
+    "pos": [-10, 0, 66],
+    "r": 3.7,
+    "h": 24,
+    "roof": 14,
+    "lean": -1.5,
+    "note": "turret on the east side of the gate",
+    "top": "witch"
+   },
+   {
+    "id": "se",
+    "pos": [47, 0, 57],
+    "r": 5.6,
+    "h": 31,
+    "roof": 18,
+    "lean": 1.0,
+    "top": "helm"
+   },
+   {
+    "id": "west",
+    "pos": [-60, 0, 8],
+    "r": 5.2,
+    "h": 34,
+    "roof": 20,
+    "lean": -1.0,
+    "top": "witch"
+   },
+   {
+    "id": "east",
+    "pos": [62, 0, -6],
+    "r": 6.2,
+    "h": 44,
+    "roof": 24,
+    "lean": 1.4,
+    "top": "witch"
+   },
+   {
+    "id": "north",
+    "pos": [16, 7, -58],
+    "r": 5.6,
+    "h": 46,
+    "roof": 24,
+    "lean": 0.8,
+    "top": "helm"
+   },
+   {
+    "id": "keepW",
+    "pos": [-24, 16, -18],
+    "r": 6.0,
+    "h": 58,
+    "roof": 30,
+    "lean": -1.0,
+    "top": "witch"
+   },
+   {
+    "id": "keepE",
+    "pos": [28, 16, -12],
+    "r": 5.2,
+    "h": 46,
+    "roof": 26,
+    "lean": 1.6,
+    "top": "ogee"
+   },
+   {
+    "id": "chapel",
+    "pos": [-38, 7, 14],
+    "r": 3.6,
+    "h": 34,
+    "roof": 26,
+    "lean": 0.6,
+    "top": "needle"
+   },
+   {
+    "id": "crown",
+    "pos": [6, 16, -24],
+    "r": 9.6,
+    "h": 88,
+    "roof": 40,
+    "lean": 0.7,
+    "note": "the tallest spire, off-centre",
+    "top": "crown"
+   },
+   {
+    "id": "crownS",
+    "pos": [15, 16, -14],
+    "r": 3.0,
+    "h": 72,
+    "roof": 24,
+    "lean": 2.0,
+    "note": "slender stair turret fused to the crown tower",
+    "top": "needle"
+   }
+  ],
+  "hall": {
+   "pos": [2, 16, -8],
+   "size": [40, 34, 22],
+   "roof": 15,
+   "note": "great hall with the rose window facing south"
+  },
+  "walls": [
+   {
+    "from": [-28, 63],
+    "to": [-26, 66],
+    "h": 14
+   },
+   {
+    "from": [-6, 66],
+    "to": [43, 59],
+    "h": 14
+   },
+   {
+    "from": [50, 53],
+    "to": [62, 0],
+    "h": 14
+   },
+   {
+    "from": [-36, 57],
+    "to": [-60, 13],
+    "h": 14
+   },
+   {
+    "from": [-60, 3],
+    "to": [-32, -58],
+    "h": 14
+   },
+   {
+    "from": [62, -12],
+    "to": [20, -62],
+    "h": 14
+   }
+  ],
+  "gate": {
+   "pos": [-20, 0, 66],
+   "width": 7.6,
+   "height": 11.5,
+   "depth": 7,
+   "top": 19
+  },
+  "stairs": [
+   {
+    "_comment": "flights: centre x, z at the foot, z at the top, y at the foot, rise, width",
+    "x": 3,
+    "z0": 43,
+    "z1": 30,
+    "y": 0,
+    "rise": 7,
+    "width": 12
+   },
+   {
+    "x": 2,
+    "z0": 21,
+    "z1": 8,
+    "y": 7,
+    "rise": 9,
+    "width": 9
+   }
+  ],
+  "fountain": {
+   "pos": [-4, 0, 51],
+   "radius": 4.2
+  }
+ },
+ "tree": {
+  "id": "gateTree",
+  "pos": [-3.5, 300, 76],
+  "height": 21,
+  "canopy": 17,
+  "lean": [-0.25, 0.35]
+ },
+ "undercity": {
+  "street": {
+   "_comment": "centre line x,z from south to north",
+   "points": [
+    [4, 224],
+    [2.5, 208],
+    [0, 192],
+    [-1.6, 176],
+    [-1, 160],
+    [0, 144],
+    [-0.6, 128],
+    [-2.6, 114],
+    [-4, 102]
+   ],
+   "width": 7.6
+  },
+  "naveArches": [
+   {
+    "z": 214,
+    "x": 3,
+    "broken": "none"
+   },
+   {
+    "z": 196,
+    "x": 0.5,
+    "broken": "right"
+   },
+   {
+    "z": 178,
+    "x": -1.5,
+    "broken": "none"
+   },
+   {
+    "z": 160,
+    "x": -1,
+    "broken": "left"
+   },
+   {
+    "z": 142,
+    "x": 0,
+    "broken": "none"
+   },
+   {
+    "z": 124,
+    "x": -1.5,
+    "broken": "top"
+   }
+  ],
+  "arch": {
+   "halfSpan": 11.5,
+   "height": 24,
+   "pier": 3.2
+  },
+  "bearer": {
+   "pos": [-4, 0, 80],
+   "height": 42,
+   "plazaRadius": 20
+  },
+  "alley": {
+   "name": "Tallow Row",
+   "_comment": "sample alley, runs north, parallel to the main street, and opens on the Drizzle",
+   "points": [
+    [34, 180],
+    [31, 169],
+    [33, 158],
+    [37, 147],
+    [36, 136],
+    [31, 124]
+   ],
+   "width": 4.0
+  },
+  "pool": {
+   "name": "The Drizzle",
+   "pos": [27, 0, 97],
+   "radius": 9.5
+  },
+  "fallenSpire": {
+   "pos": [-46, 0, 140],
+   "height": 32,
+   "tilt": 38
+  },
+  "basin": {
+   "center": [0, 156],
+   "inner": 100,
+   "outer": 230,
+   "rim": 62
+  }
+ },
+ "chains": [
+  {
+   "from": [-34, 0, 84],
+   "to": [-42, 214, 18],
+   "sag": 5
+  },
+  {
+   "from": [30, 0, 74],
+   "to": [34, 206, 18],
+   "sag": 5
+  },
+  {
+   "from": [68, 0, 186],
+   "to": [112, 204, 180],
+   "sag": 8
+  },
+  {
+   "from": [-76, 0, 188],
+   "to": [-138, 222, 150],
+   "sag": 8
+  }
+ ],
+ "waterfalls": [
+  {
+   "id": "gateFall",
+   "top": [22, 298.5, 68],
+   "width": 5.5,
+   "drop": 175,
+   "note": "lands as drizzle on the pool at (27, 0, 97)"
+  },
+  {
+   "id": "westFall",
+   "top": [-89, 299, 14],
+   "width": 7,
+   "drop": 120
+  },
+  {
+   "id": "eastFall",
+   "top": [86, 300, 6],
+   "width": 4,
+   "drop": 95
+  },
+  {
+   "id": "abbeyFall",
+   "top": [-128, 287, 178],
+   "width": 4,
+   "drop": 80
+  }
+ ],
+ "shafts": [
+  {
+   "top": [-86, 230, 252],
+   "bottom": [-7, 0, 97],
+   "r0": 7,
+   "r1": 11
+  },
+  {
+   "top": [-58, 230, 292],
+   "bottom": [1, 0, 164],
+   "r0": 5,
+   "r1": 7
+  },
+  {
+   "top": [-30, 230, 262],
+   "bottom": [34, 0, 131],
+   "r0": 5,
+   "r1": 7
+  }
+ ],
+ "spawn": {
+  "upper": {
+   "pos": [-16, 300.2, 129],
+   "yaw": 0
+  },
+  "lower": {
+   "pos": [5, 0.2, 220],
+   "yaw": 0
+  }
+ },
+ "cameras": {
+  "hero": {
+   "label": "Hero castle wide",
+   "pos": [-62, 322, 232],
+   "look": [3, 343, -10],
+   "fov": 46
+  },
+  "bridge": {
+   "label": "Bridge at eye height",
+   "pos": [-15.4, 302.0, 119],
+   "look": [-19.0, 311.5, 70],
+   "fov": 62
+  },
+  "courtyard": {
+   "label": "Castle courtyard",
+   "pos": [-17, 301.7, 57],
+   "look": [6, 319, 4],
+   "fov": 66
+  },
+  "down": {
+   "label": "View down to the undercity",
+   "pos": [-12.4, 303.4, 101],
+   "look": [-4, 0, 190],
+   "fov": 60
+  },
+  "street": {
+   "label": "Undercity main street",
+   "pos": [0.4, 1.75, 166],
+   "look": [-3.5, 18.5, 82],
+   "fov": 60
+  },
+  "up": {
+   "label": "View up from the undercity",
+   "pos": [-1.2, 1.6, 124],
+   "look": [-6, 78, 66],
+   "fov": 78
+  }
+ },
+ "ledge": {
+  "_comment": "Rock promontory east of the gate that carries the great tree.",
+  "pos": [-3, 299.6, 75],
+  "radius": [8.5, 7.5],
+  "depth": 36
+ }
+}

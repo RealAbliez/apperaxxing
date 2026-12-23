@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caelhold</title>
+    <link rel="icon" href="data:," />
+    <style>
+      html, body { margin: 0; height: 100%; background: #12262c; overflow: hidden; }
+      #app, #app canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+      #loading { position: fixed; inset: 0; display: grid; place-items: center; background: #12262c; z-index: 2; }
+      #track { width: 280px; height: 3px; background: #ffffff22; } #bar { height: 100%; background: #d9ac52; transform-origin: left; transform: scaleX(0); }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="loading"><div id="track"><div id="bar"></div></div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

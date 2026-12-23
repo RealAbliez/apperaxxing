@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.vite/
+*.log
+__pycache__/
+*.blend1
+*.blend2
+# override the repository rule that ignores .blend files outside scene/
+!blender/**/*.blend
+# raw exports and texture working files are rebuilt by the pipeline
+.build/
+shots/tmp/

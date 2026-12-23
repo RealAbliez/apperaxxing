@@ -1,0 +1,71 @@
+#!/usr/bin/env node
+/**
+ * Deterministic screenshots of the running scene.
+ *   node tools/shot.mjs --shots hero,bridge --out shots/blockout --q high --size 1920x1080
+ *   node tools/shot.mjs --at "x,y,z,lookx,looky,lookz,fov" --name mycam --out shots/tmp
+ * Options: --t 20 (scene time)  --only a,b  --hide a,b  --dbg 1..5  --jpg 88 (write JPEG)  --page viewer.html  --query "asset=x.glb"  --port 5173
+ * At most two captures run at the same time on this machine; the rest wait their turn.
+ */
+import { createRequire } from 'node:module';
+import { existsSync, mkdirSync, openSync, closeSync, unlinkSync, writeFileSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+
+const args = {};
+for (let i = 2; i < process.argv.length; i++) if (process.argv[i].startsWith('--')) args[process.argv[i].slice(2)] = process.argv[i + 1]?.startsWith('--') || process.argv[i + 1] === undefined ? 'true' : process.argv[++i];
+const [w, h] = (args.size ?? '1280x720').split('x').map(Number);
+const out = resolve(args.out ?? 'shots/tmp');
+mkdirSync(out, { recursive: true });
+
+// two slots, released even when we crash
+const SLOTS = Number(process.env.SHOT_SLOTS ?? 2);
+let slot = null;
+const alive = (pid) => { try { process.kill(pid, 0); return true; } catch { return false; } };
+async function acquire() {
+  for (;;) {
+    for (let i = 0; i < SLOTS; i++) {
+      const f = `${tmpdir()}/kingdom-shot-${i}.lock`;
+      try { const fd = openSync(f, 'wx'); writeFileSync(fd, String(process.pid)); closeSync(fd); slot = f; return; } catch {
+        try { const pid = Number(readFileSync(f, 'utf8')); if (pid && !alive(pid)) unlinkSync(f); } catch { /* someone else cleaned it up */ }
+      }
+    }
+    await new Promise((r) => setTimeout(r, 400));
+  }
+}
+const release = () => { if (slot && existsSync(slot)) { try { unlinkSync(slot); } catch { /* gone */ } slot = null; } };
+process.on('exit', release);
+for (const s of ['SIGINT', 'SIGTERM']) process.on(s, () => { release(); process.exit(1); });
+
+const { chromium } = createRequire(import.meta.url)('playwright');
+await acquire();
+const browser = await chromium.launch({ args: ['--ignore-gpu-blocklist'] });
+const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+const problems = [];
+page.on('console', (m) => { if (['error', 'warning'].includes(m.type()) && !/GPU stall due to ReadPixels|GroupMarkerNotSet/.test(m.text())) problems.push(`${m.type()}: ${m.text().slice(0, 1500)}`); });
+page.on('pageerror', (e) => problems.push(`pageerror: ${e.message}`));
+const q = new URLSearchParams({ shot: '1', q: args.q ?? 'high' });
+for (const k of ['only', 'hide', 'dbg']) if (args[k]) q.set(k, args[k]);
+const url = `http://127.0.0.1:${args.port ?? 5173}/${args.page ?? ''}?${q}${args.query ? `&${args.query}` : ''}`;
+let code = 0;
+try {
+  const t0 = Date.now();
+  await page.goto(url, { waitUntil: 'commit', timeout: 60000 });
+  await page.waitForFunction('window.__kingdom', null, { timeout: Number(args.timeout ?? 120000), polling: 200 });
+  const load = Date.now() - t0;
+  const list = args.at ? [[args.name ?? 'custom', (([a, b, c, d, e, f, g]) => ({ pos: [a, b, c], look: [d, e, f], fov: g ?? 55 }))(args.at.split(',').map(Number))]]
+    : (args.shots ?? 'hero,bridge,courtyard,down,street,up').split(',').map((s) => [s, s]);
+  for (const [name, cam] of list) {
+    const r = await page.evaluate(([c, t]) => window.__kingdom.shot(c, t), [cam, Number(args.t ?? 20)]);
+    const file = `${out}/${name}.${args.jpg ? 'jpg' : 'png'}`;
+    let buf = Buffer.from(r.png.split(',')[1], 'base64');
+    if (args.jpg) { const sharp = (await import('sharp')).default; buf = await sharp(buf).jpeg({ quality: Number(args.jpg) || 88 }).toBuffer(); }
+    writeFileSync(file, buf);
+    console.log(`${file}  ${w}x${h}  calls=${r.info.calls} tris=${(r.info.triangles / 1e6).toFixed(2)}M  render=${(r.ms / 1000).toFixed(1)}s  load=${(load / 1000).toFixed(1)}s`);
+    if (r.info.errors.length) problems.push(...r.info.errors.map((e) => `app: ${e}`));
+  }
+} catch (e) { code = 1; console.log(`FAILED: ${String(e.message).slice(0, 600)}`); }
+const unique = [...new Set(problems)];
+if (unique.length) { console.log(`\n${unique.length} console problem(s):`); unique.slice(0, 12).forEach((p) => console.log(` - ${p}`)); code ||= 2; } else console.log('console clean');
+await browser.close();
+release();
+process.exit(code);
