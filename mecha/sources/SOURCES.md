@@ -3,8 +3,8 @@ Grades: **A** read in full at source; **B** maker/regulator figure seen only in 
 
 | ID | Source | Used for | Grade |
 |---|---|---|---|
-| S1 | ISO 3471:2008, law.resource.org copy, Table 1 | ROPS loads. Crawler, 4.63-59.5 t: lateral force 70 000(m/10 000)^1.2 N, lateral energy 13 000(m/10 000)^1.25 J, vertical 19.61m N, longitudinal 56 000(m/10 000)^1.2 N | A (superseded-edition check TO VERIFY) |
-| S2 | KEMROC Products EN catalogue 2024-08, kemroc.com; KR 165 product page | EK/EKT/KR/KRC/DMW cutter specs, max UCS ratings, carrier classes | A |
+| S1 | ISO 3471:2008, law.resource.org copy, Table 1 | ROPS loads. Crawler, 4.63-59.5 t: lateral force 70 000(m/10 000)^1.2 N, lateral energy 13 000(m/10 000)^1.25 J, vertical 19.61m N, longitudinal 56 000(m/10 000)^1.2 N. Above 59.5 t: lateral 10m N, energy 2.03m J, vertical 19.61m N, longitudinal 8m N | A (superseded-edition check TO VERIFY) |
+| S2 | KEMROC Products EN catalogue 2024-08, kemroc.com; KR 165 product page | EK/EKT/KR/KRC/DMW cutter specs, max UCS ratings, carrier classes. **Conflict:** EK table rates EK 160 to 120 MPa and EK 220 to 140 MPa, but the text describes EK mining use at 15-80 MPa | A |
 | S3 | Erkat drum cutter brochure, baeg.com.au | Field cutting rates; productivity-vs-UCS curve (axes unscaled) | A |
 | S3b | Erkat/Epiroc brochure via arag-bau.ch | ERC 50-1500XL specs (e.g. ERC 1500XL: 120 kW, 65 kN, 23 400 Nm at 350 bar) | A |
 | S4 | Antraquip Hydraulic Cutting Attachments brochure 2017 | AQ-1..AQ-6 specs; up to 100 US ton/h net at about 70 MPa | A |

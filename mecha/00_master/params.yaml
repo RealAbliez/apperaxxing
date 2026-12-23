@@ -1,6 +1,6 @@
 # MASTER PARAMETER FILE. Owner: lead engineer only. Sub-agents: read only; send change requests.
 # Every value: value, unit, basis (S = source id in sources/SOURCES.md, A = assumption, D = decision, C = calculated).
-meta: {project: Legged mining mecha, revision: P1-0.2, status: Phase 1 baseline, units: "SI (t, kN, kW, MPa, m, deg where named)"}
+meta: {project: Legged mining mecha, revision: P1-0.3, status: Phase 1 baseline, units: "SI (t, kN, kW, MPa, m, deg where named)"}
 
 client_decisions:   # answers given before Phase 1
   output_target: none fixed; lead maximises within budget and stability, proposes figure at Phase 1 gate
@@ -59,6 +59,10 @@ decisions:
   D-2: 15 % mass growth allowance on every concept
   D-3: cutting head axis locked horizontal, no rotator, so the cutter cannot push the machine sideways at full reach other than by drum side-sweep
 change_log:
+  P1-0.3:
+    - calculator runs from any folder (no numerical change)
+    - R09 governing margin and R10 evidence rule clarified; ISO 3471 row above 59.5 t added to S1
+    - approved for Phase 2, not needed to rank concepts - hydraulic flow check, foot loads while mining, separate slope and level gaits
   P1-0.2:
     - CR-01 (C4 agent, approved) sliding check now includes yaw moment (limit-load LP over feet)
     - CR-02 (C4 agent, approved) non-negative foot loads now true least-norm

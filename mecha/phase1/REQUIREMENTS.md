@@ -1,4 +1,4 @@
-# Requirements, revision P1-0.2 (lead-owned)
+# Requirements, revision P1-0.3 (lead-owned)
 M = must (fail means redesign), T = target (scored). "Test" is the eventual proof; "P1 check" is what Phase 1 can show.
 Requirements derived by the lead rather than given by the client are marked (D) and need client approval at the gate.
 
@@ -12,8 +12,8 @@ Requirements derived by the lead rather than given by the client are marked (D) 
 | R06 | Loose rubble (D) | Mean foot pressure <= 200 kPa standing; <= 500 kPa worst leg with dynamic factor | M |
 | R07 | Speed (D) | >= 0.25 m/s level, >= 0.10 m/s on 25 deg | M |
 | R08 | Loss of all power at any gait instant | Support margin >= 0 with no active control, joints hydraulically or mechanically locked; never falls | M |
-| R09 | Loss of one stance leg mid-step (D) | Stays upright: stable, or arrested by an adjacent foot/skid within 10 deg tilt | M |
-| R10 | Cut limestone 50-100 MPa | Tool maker's UCS rating >= 100 MPa, and net rate > 0 demonstrated at 100 MPa | M |
+| R09 | Loss of one stance leg mid-step (D) | Stays upright: statically stable, or arrested by an adjacent foot/skid within 10 deg final tilt including leg give. Governing margin: firstpass `min_margin_after_losing_a_stance_leg_m`; dynamic proof in Phase 4 | M |
+| R10 | Cut limestone 50-100 MPa | Measured net rate > 0 in a 100 MPa cutting trial. Phase 1 evidence is the maker's UCS rating only; a tool with no rating is 'not assessable' | M |
 | R11 | Net cutting output at 100 MPa | Figure to be proposed at gate. Scored | T |
 | R12 | Cut from 0.5 m to 6.0 m above foot level | Kinematic check | M |
 | R13 | Mining stability, working load (D): bench <= 10 deg any direction, rated-power force x 1.25, every force direction the tool can physically apply, including the yaw (twisting) moment. Cutter axis is locked horizontal, no rotator (D-3) | Tipping FoS >= 1.5 and sliding FoS >= 1.3, no stabiliser credit; P1: `LC1_working.axis_horizontal`; the `any` value (fully arbitrary direction) is reported for information | M |

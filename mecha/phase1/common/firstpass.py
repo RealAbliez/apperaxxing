@@ -5,7 +5,7 @@ import sys, json, math, itertools, pathlib, yaml
 import numpy as np
 from scipy.optimize import nnls, linprog
 from scipy.spatial import ConvexHull
-sys.path.insert(0, str(pathlib.Path(__file__).parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from cutting_model_check import icr, se_opt_kwh, P
 G=P['calc']['g']; C=P['calc']; S=P['site']
 

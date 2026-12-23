@@ -12,6 +12,7 @@ LG = C['leg_geometry']; a, b, cx, H, R0 = (LG[k] for k in ('femur_m', 'tibia_m',
 FEET = {l['id']: np.array(l['foot'], float) for l in C['legs']}
 YAW = {k: np.array(v, float) for k, v in D['yaw_axis_xy'].items()}
 SUMMARY = {}
+MASSP = [(np.array(i.get('pos_walk', i['pos']), float), i['kg']*(1+P['calc']['mass_growth_allowance'])/1000) for i in C['masses']]
 def head(t): print('\n'+'='*4, t)
 
 # ---------- leg geometry ----------
@@ -62,7 +63,7 @@ def legmass():
     rows = []
     for n, L, M_, k in (('femur', a, T['hip_pitch_kNm'], s['femur_lug_factor']), ('tibia', b-0.35, T['knee_kNm'], s['tibia_lug_factor'])):
         A, Z = box(*s[n]); rows.append((f'{n} box {s[n]} m, bending {M_/Z/1000:.0f} MPa at design torque', A*L*rho*k))
-    rows += [('coxa fork, kingpin, 2 bushings, yaw crank (weldment, geometry est.)', s['coxa_kg']), ('foot dia 0.84 m, 35 mm plate, ribs, cleats, ball ankle', math.pi/4*C['foot_area_m2']*4/math.pi*0.035*rho+s['foot_extra_kg']),
+    rows += [('coxa fork, kingpin, 2 bushings, yaw crank (weldment, geometry est.)', s['coxa_kg']), (f'foot dia {math.sqrt(4*C["foot_area_m2"]/math.pi):.2f} m, 35 mm plate, ribs, cleats, ball ankle', math.pi/4*C['foot_area_m2']*4/math.pi*0.035*rho+s['foot_extra_kg']),
              ('pins and bearings', s['pins_kg']), ('holding valves, hoses, sensors, guards', s['services_kg'])]
     for n, c, k in (('hip', hc, 2), ('knee', kc, 2), ('yaw', yc, 2)):
         od = c['bore']*c['tube_od_ratio']; m = rho*(math.pi/4*(od**2-c['bore']**2)*(c['stroke']+0.35)+math.pi/4*c['rod']**2*(c['stroke']+0.30))+c['ends_kg']; c['kg'] = m
@@ -71,7 +72,7 @@ def legmass():
     for n, m in rows: tot += m; print(f'  {m:6.0f}  {n}')
     y = [m['kg'] for m in C['masses'] if m['name'].startswith('leg ')]
     print(f'  {tot:6.0f}  TOTAL; concept.yaml carries {y[0]} kg per leg, {len(y)} legs = {sum(y)} kg')
-    A, Z = box(*s['femur']); SUMMARY.update(leg_kg=round(tot)); return tot
+    SUMMARY.update(leg_kg=round(tot)); return tot
 
 # ---------- 3 timed gait simulation: margins, pressures, flow, power ----------
 def lean_matrix(az, lean):
@@ -94,11 +95,12 @@ def timeline(g):
         if td: seg.append((td, [], np.array(sh[k-1], float), np.array(sh[k], float)))
         seg.append((g['swing_s'], g['phases'][k], np.array(sh[k], float), np.array(sh[k], float)))
     return seg
-def simulate(name, g, slope_deg, az_list, dt=0.05, lift=0.25, flows=True):
+def simulate(name, g, slope_deg, az_list, dt=0.05, lift=None, flows=True):
+    lift = lift or g['lift_m']
     seg = timeline(g); T = sum(s[0] for s in seg); v = g['stride_m']/T; th = math.radians(slope_deg); lean = max(0, th-math.radians(C['body_level_capability_deg']))
     t0 = np.cumsum([0]+[s[0] for s in seg]); sw = {i: next((t0[k], t0[k+1]) for k, s in enumerate(seg) if i in s[1]) for i in FEET}
     acc = P['calc']['walk_accel_g']; dyn = P['calc']['leg_dynamic_factor']; ts = np.arange(0, T, dt)
-    o = dict(speed=v, cycle=T, mar=9, lost=9, tilt=0, pmax_h=0, pmax_k=0, fmax=0, bad=0, Q=0, Pw=0, rL=9, rU=0, yawmax=0, worst=None, drop=0); Pav = []; ylen = {'h': [9, 0], 'k': [9, 0]}
+    o = dict(speed=v, cycle=T, mar=9, lost=9, tilt=0, pmax_h=0, pmax_k=0, fmax=0, bad=0, Q=0, Pw=0, rL=9, rU=0, yawmax=0); Pav = []; ylen = {'h': [9, 0], 'k': [9, 0]}
     for az in az_list:
         u = np.array([math.cos(az), math.sin(az)]); ck = math.cos(th); sq = np.eye(2)-(1-ck)*np.outer(u, u); Rb = lean_matrix(az, lean); prev = None
         for t in np.append(ts, ts[:2]+T):
@@ -117,21 +119,28 @@ def simulate(name, g, slope_deg, az_list, dt=0.05, lift=0.25, flows=True):
             mr = min(fp.margin(S, q+acc*CGW[2]*w_) for w_ in ([1, 0], [-1, 0], [0, 1], [0, -1]) for w_ in [np.array(w_)])
             if mr < o['mar']: o['mar'] = mr
             for x_ in stance:                                             # sudden loss of one stance leg
-                S2 = [i for i in stance if i != x_]; pts = np.array([wp[i][:2] for i in S2]); h2 = fp.hull(pts); m2 = fp.margin(pts, q)
+                o['n'] = o.get('n', 0)+1
+                S2 = [i for i in stance if i != x_]; pts = np.array([wp[i][:2] for i in S2]); h2 = fp.hull(pts); m2 = fp.margin(pts, q+acc*CGW[2]*u)
                 o['lost'] = min(o['lost'], m2)
                 if m2 < 0:
-                    best = min(((float(np.dot(q-A, np.array([-(B-A)[1], (B-A)[0]])/np.linalg.norm(B-A))), A, B) for A, B in zip(h2, np.roll(h2, -1, 0))), key=lambda e_: e_[0])
+                    qd = q+acc*CGW[2]*u; best = min(((float(np.dot(qd-A, np.array([-(B-A)[1], (B-A)[0]])/np.linalg.norm(B-A))), A, B) for A, B in zip(h2, np.roll(h2, -1, 0))), key=lambda e_: e_[0])
                     A, B = best[1:]; n_ = np.array([-(B-A)[1], (B-A)[0]])/np.linalg.norm(B-A)
                     cand = []
                     for i in FEET:
                         if i in S2 or i == x_: continue
                         dist = -float(np.dot(wp[i][:2]-A, n_))
-                        if dist > 0.3: cand.append(math.degrees(math.atan2(hgt[i], dist)))
+                        if dist > 0.3: cand.append((math.degrees(math.atan2(hgt[i], dist)), dist, 'foot '+i, [wp[i][:2]]))
                     for c_ in D['skid_corners']:
                         cw = Rb@np.array([*c_, D['skid_clearance_m']]); gz = cw[2]+math.tan(th)*float(u@cw[:2]); dist = -float(np.dot(cw[:2]-A, n_))
-                        if dist > 0.2: cand.append(math.degrees(math.atan2(gz, dist)))
-                    tl = min(cand) if cand else 90
-                    if tl > o['tilt']: o['tilt'] = tl; o['worst'] = (x_, round(tm, 2), round(math.degrees(az)), round(m2, 2)); o['drop'] = W*(abs(m2)*math.radians(tl)+CGW[2]*math.radians(tl)**2/2)
+                        if dist > 0.2: cand.append((math.degrees(math.atan2(gz, dist)), dist, 'skid', [cw[:2]]))
+                    if not cand: o['tilt'] = 90; continue
+                    tl, dc, who, cp = min(cand, key=lambda e_: e_[0]); ph = math.radians(tl); e0 = abs(m2)
+                    ax = (B-A)/np.linalg.norm(B-A); I = 0                              # inertia of the point masses about the tipping edge
+                    for mp, ms in MASSP: v3 = np.array([*(mp[:2]-A), mp[2]]); I += ms*(v3@v3-(v3[:2]@ax)**2)
+                    E = W*(e0*math.sin(ph)+CGW[2]*(1-math.cos(ph))); om = math.sqrt(2*E/I); Mo = W*(e0*math.cos(ph)+CGW[2]*math.sin(ph))/dc; Fr = relief_foot_kN(); sr = E/(Fr-Mo) if Fr > Mo*1.02 else 99.; F = {s_: E/s_+W*(e0*math.cos(ph)+CGW[2]*math.sin(ph))/dc for s_ in (.05, .10, .20)}
+                    after = fp.margin(np.vstack([pts, cp]), qd-n_*CGW[2]*math.tan(ph)) if who != 'skid' else 0
+                    o.setdefault('ev', []).append(dict(lost=x_, t=round(tm, 2), az=round(math.degrees(az)), margin=round(m2, 2), tilt=round(tl, 1), by=who, lever=round(dc, 2), stop=round(sr, 2), total=round(min(90, tl+math.degrees(sr/dc)), 1), E=round(E, 1), v=round(om*dc, 2), F=F, after=round(after, 2)))
+                    o['tilt'] = max(o['tilt'], tl)
             fv = fp.loads(S, q, W); lens = {}; pr = {}
             for i in FEET:
                 pf = Rb.T@wp[i]+np.array([0, 0, hgt[i]]); d2 = pf[:2]-YAW[i]; dirn = FEET[i]-YAW[i]; r = np.linalg.norm(d2)-cx; z = pf[2]-H
@@ -164,10 +173,19 @@ def simulate(name, g, slope_deg, az_list, dt=0.05, lift=0.25, flows=True):
             prev = lens
     o['Pavg'] = float(np.mean(Pav)) if Pav else 0; o['len'] = {k: [round(x, 3) for x in v_] for k, v_ in ylen.items()}
     print(f"\n{name}: slope {slope_deg} deg, speed {v:.3f} m/s, cycle {T:.1f} s, infeasible poses {o['bad']}")
-    print(f"  support margin {o['mar']:.2f} m; after sudden loss of any stance leg {o['lost']:.2f} m; tilt before a lifted foot or skid catches it {o['tilt']:.1f} deg {o['worst'] or ''}; energy to absorb {o['drop']:.0f} kJ")
+    print(f"  support margin {o['mar']:.2f} m; after sudden loss of any stance leg {o['lost']:.2f} m (both with 0.05 g); worst tilt before a lifted foot or the skid lands {o['tilt']:.1f} deg")
+    ev = o.get('ev', [])
+    if ev:
+        for lab, k_ in (('largest tilt', lambda e_: e_['tilt']), ('largest final tilt', lambda e_: e_['total']), ('hardest landing', lambda e_: e_['F'][.10])):
+            e_ = max(ev, key=k_); print(f"    {lab}: lose {e_['lost']}, slope heading {e_['az']} deg: margin {e_['margin']} m, tilt {e_['tilt']} deg, caught by {e_['by']} {e_['lever']} m beyond the tipping edge, landing {e_['v']} m/s, {e_['E']} kJ, foot force {e_['F'][.05]:.0f}/{e_['F'][.10]:.0f}/{e_['F'][.20]:.0f} kN for 0.05/0.10/0.20 m stopping travel; with port reliefs at {D['port_relief_bar']} bar the leg gives way at {relief_foot_kN():.0f} kN, {('stops in %s m, final tilt %s deg' % (e_['stop'], e_['total'])) if e_['stop'] < 5 else 'NOT ARRESTED: the machine goes over'}")
+        print(f"    margin once caught, worst case: {min(e_['after'] for e_ in ev):.2f} m; share of (instant, heading, leg) cases that tip at all: {len(ev)/o['n']:.0%}; caught by skid in {sum(e_['by']=='skid' for e_ in ev)} of {len(ev)}")
     print(f"  leg load {o['fmax']:.0f} kN (incl. x{dyn}); hip {o['pmax_h']:.0f} bar, knee {o['pmax_k']:.0f} bar; yaw torque {o['ty']:.0f} kNm; reach {o['rL']:.2f}-{o['rU']:.2f} m; yaw +/-{o['yawmax']:.0f} deg; cylinder lengths {o['len']}")
+    for k_, c_ in (('h', hc), ('k', kc)): u_ = o['len'][k_][1]-o['len'][k_][0]; print(f"  {'hip' if k_ == 'h' else 'knee'} cylinder travel used {u_:.2f} of {c_['stroke']:.2f} m{'' if u_ < c_['stroke'] else '  EXCEEDS STROKE'}")
     if flows: print(f"  peak flow stance rail {o['Qstance']:.0f}, swing rail {o['Qswing']:.0f}, together {o['Qtot']:.0f} l/min; pump shaft power mean {o['Pavg']:.0f} kW, peak {o['Pw']:.0f} kW (two rails, no energy recovery)")
     return o
+def relief_foot_kN():
+    """vertical foot force at which the port reliefs open, scaled from the design pose (conservative: that pose also carries 0.47 horizontal)"""
+    return R['walking']['worst_leg_vertical_kN']*D['port_relief_bar']/max(SUMMARY['hip_bar'], SUMMARY['knee_bar'])
 def yaw_cyl_len(psi): return yc['crank']*math.sin(psi)
 # ---------- 4 arm, waist ----------
 def arm():
@@ -185,8 +203,13 @@ def arm():
         mom = F*math.sqrt(2)*np.linalg.norm(tgt); worst = max(worst, mom); print(f"  {n:16} radius {np.linalg.norm(tgt):.2f} m, tool pitch range that reaches: {min(ok) if ok else None}..{max(ok) if ok else None} deg, stall moment at shoulder {mom:.0f} kNm")
     c = D['boom_cyl']; need = worst+A['weight_moment_kNm']; cap = c['n']*350*100*math.pi/4*c['bore']**2*c['arm_m']; print(f"  boom cylinders {c['n']} x {c['bore']*1e3:.0f}/{c['rod']*1e3:.0f}, arm {c['arm_m']} m: {cap:.0f} kNm push at 350 bar vs worst stall + weight {need:.0f} kNm, all in the worst direction")
     w = D['waist']; rmax = max(math.hypot(p[0]-D['waist_xy'][0], p[1]) for p in C['tool']['cut_points'].values()); i_ = w['ring_pitch_m']/w['pinion_pitch_m']
-    full = F*rmax+F*A['offset_y_m']; al = w['lateral_fraction']*F*rmax+F*A['offset_y_m']; print(f"  waist: all stall force sideways {full:.0f} kNm; at {w['lateral_fraction']} lateral share {al:.0f} kNm; {w['n']} drives x {w['T2_exc_kNm']} kNm x ratio {i_:.1f} = {w['n']*w['T2_exc_kNm']*i_:.0f} kNm (excavator rating), {w['n']*w['T2_crane_kNm']*i_:.0f} kNm (crane rating). A 50 t excavator swings with 148-166 kNm")
-    SUMMARY.update(waist_full=round(full))
+    full = F*rmax+F*A['offset_y_m']; al = 0
+    for n, p in C['tool']['cut_points'].items():
+        fn = np.array((C['tool'].get('face_normal') or {}).get(n, [-1, 0, 0]), float)
+        for _, f_ in fp.tool_forces(C['tool'], fn, F, 1.0, 'axis_horizontal'): al = max(al, abs((p[0]-D['waist_xy'][0])*f_[1]-(p[1]-D['waist_xy'][1])*f_[0]))
+    grav = 1.15*sum(m['kg'] for m in C['masses'] if not m['name'].startswith(('leg ', 'hip frame', 'belly')))*G/1000*math.sin(math.radians(10))*D['waist']['torso_cog_offset_m']
+    print(f"  waist: stall, horizontal cutter axis {al:.0f} kNm + 10 deg slope {grav:.0f} kNm = {al+grav:.0f} kNm (fully sideways force, not physical for a chain: {full:.0f}); {w['n']} drives x {w['T2_exc_kNm']} kNm x ratio {i_:.1f} = {w['n']*w['T2_exc_kNm']*i_:.0f} kNm (excavator rating), {w['n']*w['T2_crane_kNm']*i_:.0f} kNm (crane rating)")
+    SUMMARY.update(waist_kNm=round(al+grav))
 # ---------- 5 hydraulics, engine, cooling, fuel ----------
 def powertrain(lv, sl):
     head('5 HYDRAULICS, ENGINE, COOLING'); d = C['drive']; E = D['engine']; p = R['power']; t = C['tool']
@@ -206,14 +229,14 @@ def powertrain(lv, sl):
     dl = D['holding_valve']['leak_ml_min']*1e-6*10/(2*areas(hc)[0]); print(f"  locked-leg drift: {D['holding_valve']['leak_ml_min']} ml/min leakage per joint -> {dl*1000:.2f} mm cylinder travel in 10 min, body sinks about {dl*1000*R0/0.35:.1f} mm")
 # ---------- 6 sensitivity, alternatives, checks ----------
 def key(c):
-    r = fp.run(c); m = r['mining']; w = r['walking']; j = r['joints']
-    return [w['mass_kg']/1000, w['slope25']['min_margin_m'], w['slip_fos_25deg'], w['worst_leg_vertical_kN'], j['hip_pitch_kNm'], m['LC1_working']['tipping_fos'], m['LC1_working']['sliding_fos'], m['LC2_stall']['tipping_fos'], m['LC2_stall']['sliding_fos'], m['LC1w_worn_picks']['tipping_fos']]
+    r = fp.run(c); w = r['walking']; x = {k: r['mining'][k]['axis_horizontal'] for k in ('LC1_working', 'LC2_stall', 'LC1w_worn_picks')}
+    return [w['mass_kg']/1000, w['slope25']['min_margin_m'], w['slip_fos_25deg'], w['worst_leg_vertical_kN'], r['joints']['hip_pitch_kNm']]+[x[k][f] for k in x for f in ('tipping_fos', 'sliding_fos')]
 def show(n, k): print(f"  {n:46}"+''.join(f'{x:8.2f}' if x < 100 else f'{x:8.0f}' for x in k))
 def sensitivity():
-    head('6 SENSITIVITY +/-20 % AND ALTERNATIVES'); print(' '*48+'  mass_t margin25  slip25   leg_kN  hip_kNm LC1tip LC1slide LC2tip LC2slide LC1w'); show('baseline', key(C)); S = fp.S
+    head('6 SENSITIVITY +/-20 % AND ALTERNATIVES'); print(' '*48+'  mass_t margin25  slip25   leg_kN  hip_kNm LC1tip LC1slide LC2tip LC2slide LC1wtip LC1wslide   (axis_horizontal)'); show('baseline', key(C)); S = fp.S
     for s in (.8, 1.2):
         o = S['mu_walk']['value'], S['mu_mine']['value']; S['mu_walk']['value'] *= s; S['mu_mine']['value'] *= s; show(f'friction x{s}', key(C)); S['mu_walk']['value'], S['mu_mine']['value'] = o
-    for s in (.8, 1.2):
+    for s in (.8, .9, 1.2):
         c = copy.deepcopy(C); [m.__setitem__('kg', m['kg']*s) for m in c['masses']]; show(f'machine mass x{s}', key(c))
     for s in (.8, 1.2):
         c = copy.deepcopy(C)
@@ -221,6 +244,7 @@ def sensitivity():
             for k in ('pos', 'pos_walk', 'pos_mine'):
                 if k in m: m[k] = [m[k][0], m[k][1], m[k][2]*s]
         show(f'CoG height x{s}', key(c))
+    c = copy.deepcopy(C); c['stabilisers'] = [D['brace_pad_xy']]; show('brace pad on ground (credited in LC2 only)', key(c))
     t = C['tool']
     for s in (.8, 1.0, 1.2): print(f"  rock strength x{s}: "+', '.join(f"{u*s:.0f} MPa {fp.icr(t['power_kW'], u*s, t['ucs_limit_MPa'])*P['rock']['density_t_m3']['value']:.0f} t/h net" for u in (50, 75, 100)))
     print('  tool alternatives on the same machine (tool mass changed, positions kept):')
@@ -238,13 +262,14 @@ def sensitivity():
         c['tool']['cut_points'] = {k: v for k, v in c['tool']['cut_points'].items() if (k == 'side_wall') == (dx is None)}
         if dx is not None: c['tool']['cut_points'] = {k: v for k, v in c['tool']['cut_points'].items() if v[2] <= 3}
         show(n, key(c))
-    c = copy.deepcopy(C); c['tool']['cut_points'] = {'side_wall': [1.5, -4.6, 6.0]}; c['tool']['face_normal'] = {'side_wall': [0, 1, 0]}; show('side wall cut at 6 m instead of envelope limit', key(c))
+    c = copy.deepcopy(C); c['tool']['cut_points'] = {'side_wall': [1.5, -4.6, 6.0]}; c['tool']['face_normal'] = {'side_wall': [0, 1, 0]}; show('side wall cut alone, arm masses facing front', key(c))
 def rops():
     head('7 CAB, FEET, TRANSPORT'); m = M
     if m <= 59500: F, U, L = 70000*(m/1e4)**1.2, 13000*(m/1e4)**1.25, 56000*(m/1e4)**1.2
     else: F, U, L = 10*m, 2.03*m, 8*m                                       # ISO 3471:2008 Table 1, crawler, > 59 500 kg
     print(f"  ROPS stand-in, crawler row (S1) at {m/1000:.1f} t: lateral {F/1000:.0f} kN, energy {U/1000:.0f} kJ, vertical {19.61*m/1000:.0f} kN, longitudinal {L/1000:.0f} kN" )
     print(f"  foot pressure: standing {R['walking']['static_all_feet_pressure_kPa']:.0f} kPa, worst {R['walking']['worst_foot_pressure_kPa']:.0f} kPa")
+    q = D['rake']; print(f"  raking: {q['width_m']} x {q['pile_depth_m']} x {q['stroke_m']} m pile x fill {q['fill']} every {q['cycle_s']} s = {q['width_m']*q['pile_depth_m']*q['stroke_m']*q['fill']*60/q['cycle_s']:.2f} m3/min")
     for n, k in D['modules'].items(): print(f"  module {n:34} {sum(x['kg'] for x in C['masses'] if any(s in x['name'] for s in k['match']) and (x['name'].startswith('leg ') == (n[:4] == 'legs')))*1.15/1000:5.1f} t, width {k['width_m']} m")
 def cost():
     head('8 COST TO PROTOTYPE (GBP M; every rate an assumption unless noted)'); cb = P['cost_basis']; K = D['cost']; steel = K['fabricated_steel_kg']
@@ -260,9 +285,9 @@ if __name__ == '__main__':
     print(f"machine {M/1000:.1f} t, weight {W:.0f} kN, walking CoG {np.round(CGW, 2)}")
     sizing(); legmass(); head('3 TIMED GAITS (own simulation; quasi-static, exact leg kinematics)')
     azs = np.radians(np.arange(0, 360, 30)); g = D['gaits']
-    lv = simulate('level_wave (one leg swings)', g['level_wave'], 0, [0.])
-    simulate('level_two_legs_rejected (two legs swing)', g['level_two_legs_rejected'], 0, [0.]); leveltool()
+    lv = simulate('level_wave (one leg swings)', g['level_wave'], 0, azs)
+    simulate('level_two_legs_rejected (two legs swing)', g['level_two_legs_rejected'], 0, azs); leveltool()
     sl = simulate('slope_normal (one leg swings)', g['slope_normal'], 25, azs)
     se = simulate('slope_secure (one leg swings, large sway)', g['slope_secure'], 25, azs)
-    st = simulate('step_crossing (secure gait, lift 0.65 m, level)', g['slope_secure'], 0, [0.], lift=0.65)
+    st = simulate('step_crossing (secure gait, lift 0.65 m, level)', g['slope_secure'], 0, azs, lift=0.65)
     arm(); powertrain(lv, sl); sensitivity(); rops(); cost(); print('\nSUMMARY', json.dumps(SUMMARY))

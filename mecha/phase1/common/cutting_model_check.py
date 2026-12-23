@@ -3,7 +3,7 @@ Model: ICR = k*P/SE_opt (Rostami 1994, k 0.45-0.55 for roadheaders, S5).
 SE_opt = Fc/(s*d) with Goktan (1997) conical-pick force Fc = 4*pi*sig_t*d^2*sin^2(a)/cos(a), a = tip/2+friction,
 and s/d = 3 (assumption A-CUT-3)."""
 import math, yaml, pathlib
-P = yaml.safe_load(open(pathlib.Path(__file__).parents[2]/'00_master/params.yaml'))
+P = yaml.safe_load(open(pathlib.Path(__file__).resolve().parents[2]/'00_master/params.yaml'))
 c = P['cutting_model']
 def se_opt_kwh(ucs):
     a = math.radians(c['pick_tip_angle_deg']/2 + c['pick_friction_angle_deg'])
