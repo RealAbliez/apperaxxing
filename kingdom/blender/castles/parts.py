@@ -34,6 +34,19 @@ DARK = (0.20, 0.17, 0.26)      # tint for deep holes: violet, never black
 SLATE_W, SLATE_H = 3.0 / 11, 0.3
 
 
+_kit_sweep = kit.Part.sweep
+def _sweep(s, profile, path, mat, *a, caps=False, closed_profile=False, closed_path=False, m=None, tint=(1, 1, 1), wear=0.0, **k):
+    """kit.sweep turns its end caps inwards when the profile runs counter-clockwise (they vanish in the engine). Closed here instead, facing out."""
+    _kit_sweep(s, profile, path, mat, *a, closed_profile=closed_profile, closed_path=closed_path, m=m, tint=tint, wear=wear, **k)
+    if caps and closed_profile and not closed_path:
+        V = np.asarray(s.V[-1]); n = len(path); q = len(V) // n; T = V.reshape(n, q, 3).mean(1)
+        for i, d in ((0, T[0] - T[1]), (n - 1, T[-1] - T[-2])):
+            W = V[i * q:(i + 1) * q]; N = sum(np.cross(W[j] - W[0], W[(j + 1) % q] - W[0]) for j in range(q)); x = W[1] - W[0]; x = x / max(np.linalg.norm(x), 1e-9); y = np.cross(N / max(np.linalg.norm(N), 1e-12), x); o = list(range(q)) if N @ d > 0 else list(range(q))[::-1]
+            _raw_mesh(s, W, [o], mat, [((W[j] - W[0]) @ x, (W[j] - W[0]) @ y) for j in o], tint=tint, wear=0.0)
+    return s
+_raw_mesh = kit.Part.mesh; kit.Part.sweep = _sweep
+
+
 # ------------------------------------------------------------------ placing
 def at(pos=(0, 0, 0), az=0.0, tilt=0.0, s=1.0, roll=0.0):
     """Matrix for a part mounted at pos, facing the compass direction az, leaning back by tilt degrees."""
@@ -216,7 +229,7 @@ def panel(p, outline, y, m=None, holes=(), mat=IVORY, step=0.9, tint=(1, 1, 1), 
 
 HALF, COOL = np.array([0.80, 0.715, 0.625]), np.array([0.80, 0.785, 0.86])      # half-tone and cool stroke of the ivory, as factors on the painted colour
 
-def wash(surf, seed, ledges=(), amount=0.55, tone=(1, 1, 1), inner=None, foot=1.0, runs=None, size=9.0):
+def wash(surf, seed, ledges=(), amount=0.42, tone=(1, 1, 1), inner=None, foot=1.0, runs=None, size=9.0):
     """Vertex colour of a wall: two or three broad washes per bay, a warmer and darker foot, rain runs under every ledge (heights in v). Use for skin and stones alike.
     tone = factor for the whole wall. inner(points) = 0..1 where the wall looks into the shaded courtyard: warm light from the paving at the foot, violet higher up.
     runs = (u0, u1, spacing): single clear streaks under the ledges; hand f.cols to skin(cols=...) so that they stay narrow."""
@@ -227,8 +240,8 @@ def wash(surf, seed, ledges=(), amount=0.55, tone=(1, 1, 1), inner=None, foot=1.
     ss = lambda x, a, b: (lambda t: t * t * (3 - 2 * t))(np.clip((x - a) / (b - a), 0, 1))
     def f(u, v):
         u, v = np.atleast_1d(np.asarray(u, float)), np.atleast_1d(np.asarray(v, float)); q = np.asarray(surf(u, v, np.zeros(len(u)))); w = q * [1, 1, .62] + kit.noise(q / 2.2, seed + 7)[:, None] * .7; one = np.ones((len(u), 3))
-        t = one * [0.985, 0.955, 0.905]; k1 = ss(kit.noise(w / size, seed), -.02, .20)[:, None]; k2 = ss(kit.noise(w / (size * .8) + 9.1, seed + 1), .06, .28)[:, None]; t = t * (1 - .72 * amount * k1) + HALF * .72 * amount * k1; t = t * (1 - .55 * amount * k2) + COOL * .55 * amount * k2
-        n = kit.noise(q * [.55, .55, .10] + 3.3, seed + 2); b = foot * np.clip(1 - v / (6.5 + 4 * n), 0, 1) ** 1.1; fo = 1 - np.outer(b, [0.15, 0.20, 0.28]); s = np.clip(n + .15, 0, 1); run = np.zeros(len(v))
+        t = one * [1.0, 0.975, 0.93]; k1 = ss(kit.noise(w / size, seed), -.02, .20)[:, None]; k2 = ss(kit.noise(w / (size * .8) + 9.1, seed + 1), .06, .28)[:, None]; t = t * (1 - .72 * amount * k1) + HALF * .72 * amount * k1; t = t * (1 - .55 * amount * k2) + COOL * .55 * amount * k2
+        n = kit.noise(q * [.55, .55, .10] + 3.3, seed + 2); b = foot * np.clip(1 - v / (6.5 + 4 * n), 0, 1) ** 1.1; fo = 1 - np.outer(b, [0.12, 0.165, 0.24]); s = np.clip(n + .15, 0, 1); run = np.zeros(len(v))
         for l in ledges: run = np.maximum(run, np.where(v < l, np.clip(1 - (l - v) / 3.6, 0, 1) ** 1.2, 0) * s * .8)
         for x, l, h, d, k in R: run = np.maximum(run, np.where(v < l, np.clip(1 - (l - v) / h, 0, 1) ** .7, 0) * np.clip(1.25 - np.abs(u - x) / d, 0, 1) * k)
         if inner is not None:
@@ -247,6 +260,21 @@ def reveal(p, outline, y0, y1, m=None, mat=TRIM, splay=0.0, tint=(1, 1, 1), clos
 def glass(p, outline, y, m=None, tint=WARM, mat='glass_stained', box=None):
     """One pane; the painting covers it exactly once (or `box` = (x0, z0, x1, z1))."""
     q = ccw(outline); lo, hi = (q.min(0), q.max(0)) if box is None else (np.array(box[:2]), np.array(box[2:])); p.mesh(np.c_[q[:, 0], np.full(len(q), y), q[:, 1]], [tuple(range(len(q)))], mat, (q - lo) / (hi - lo), tint=tint, rnd=p.r.random(), m=m); return p
+
+PANES = [(0.40, 0.56, 0.60, 0.70), (0.70, 0.57, 0.90, 0.71), (0.70, 0.31, 0.90, 0.45), (0.10, 0.56, 0.28, 0.70), (0.40, 0.31, 0.58, 0.45)]    # clear glass inside the painting of glass_window: u0, v0, u1, v1
+AMBER = [(0.80, 0.62, 0.37), (0.84, 0.68, 0.45), (0.80, 0.55, 0.29), (0.86, 0.72, 0.52)]
+
+def lampglass(p, outline, y, m=None):
+    """Light of a lamp in a stained window: the yellow panes of the painted sun and its band shine (glass_window glows, glass_stained hardly does). The painted lead stays visible between them."""
+    q = ccw(outline); lo, hi = q.min(0), q.max(0); r = p.r; C = []; e = lambda a, k: (0.5 + k * 0.5 * math.cos(a), 0.24 + k * 0.196 * math.sin(a)); inn = offset(q, -0.015)
+    for k0, k1, n in ((0.625, 0.965, 11), (0.365, 0.585, 7)):
+        for i in range(n): a, b = math.pi * (i + 0.07) / n, math.pi * (i + 0.93) / n; C.append([e(a, k0), e(a, k1), e((a + b) / 2, k1), e(b, k1), e(b, k0), e((a + b) / 2, k0)])
+    C.append([e(a, 0.31) for a in np.linspace(0.05, math.pi - 0.05, 7)]); t = lambda x: 0.712 - 0.14 * (x - 0.5) ** 2; b = lambda x: 0.578 - 0.17 * (x - 0.5) ** 2
+    for x0, x1, x2, x3 in ((0.02, 0.17, 0.24, 0.05), (0.20, 0.485, 0.485, 0.275), (0.515, 0.80, 0.725, 0.515), (0.835, 0.98, 0.95, 0.76)): C.append([(x3, b(x3)), (x2, b(x2)), (x1, t(x1)), ((x0 + x1) / 2, t((x0 + x1) / 2)), (x0, t(x0))])
+    for c in C:
+        c = np.array(c); P_ = ccw(lo + c * (hi - lo))
+        if not inside(P_, inn).all(): continue
+        w = PANES[r.integers(len(PANES))]; a, z = P_.min(0), P_.max(0); uv = (P_ - a) / (z - a) * [w[2] - w[0], w[3] - w[1]] + [w[0], w[1]]; p.mesh(np.c_[P_[:, 0], np.full(len(P_), y), P_[:, 1]], [tuple(range(len(P_)))], 'glass_window', uv, tint=AMBER[r.integers(len(AMBER))], rnd=r.random(), m=m)
 
 def ring(p, profile, mat=TRIM, seg=36, bevel=0.03, m=None, arc=None, uref=None, **k):
     """Moulding around a tower: (radius, height) profile from bottom to top. arc = (az from, az to) leaves the rest open."""
@@ -356,7 +384,7 @@ def corbels(p, a, b, n, out=0.9, h=1.1, w=0.5, m=None, detail=2, arches=True, to
         poly = np.array([(L / 2, 0.02), (-L / 2, 0.02)] + low); plate(p, poly, thick=0.34, y=-out, bevel=0.04, m=B @ at((a + b) / 2, az))
     return p
 
-def merlon(p, m, w=1.3, d=0.7, h=1.7, broken=False, detail=2, cap=True, new=False):
+def merlon(p, m, w=1.3, d=0.7, h=1.7, broken=False, detail=2, cap=True, new=False, capseg=2):
     """Battlement tooth with its little gabled hat. Stands on local z = 0, centred on y = 0."""
     r = p.r; hc = w * 0.36 if cap else 0; hb = h - hc; w2 = w * r.uniform(0.96, 1.05); mat = IVORY
     if broken:
@@ -365,7 +393,7 @@ def merlon(p, m, w=1.3, d=0.7, h=1.7, broken=False, detail=2, cap=True, new=Fals
     tint = (1.04, 1.03, 1.0) if new else (1, 1, 1); p.block((w2, d, hb + 0.03), m=m, bevel=0.07 if detail > 1 else 0.0, jitter=0.03, tint=tint, seg=1)
     if cap:
         o = 0.13; x, y = w2 / 2 + o * 0.7, d / 2 + o; z = hb; lift = r.uniform(-0.02, 0.02); poly = [(-x, 0), (x, 0), (x, 0.13), (0, hc + lift), (-x, 0.13)]
-        p.prism(poly, 2 * y, TRIM, at=(0, -y, z), bevel=0.045 if detail > 1 else 0.0, m=m, seg=2 if detail > 1 else 1)
+        p.prism(poly, 2 * y, TRIM, at=(0, -y, z), bevel=0.045 if detail > 1 else 0.0, m=m, seg=capseg if detail > 1 else 1)
     return p
 
 def merlons(p, a, b, w=1.35, gap=1.15, h=1.7, d=0.7, missing=(), broken=(), m=None, detail=2, cap=True, wall=0.0, sill=True):
@@ -374,7 +402,7 @@ def merlons(p, a, b, w=1.35, gap=1.15, h=1.7, d=0.7, missing=(), broken=(), m=No
     if wall > 0: q = int(max(1, round(L / 2.6))); [p.block((L / q - 0.012, d, wall), at=a + x * L * (i + 0.5) / q, r=(0, 0, az), m=B, bevel=0.05 if detail > 1 else 0, seg=1) for i in range(q)]
     for i in range(n):
         c = a + x * (i * s + ww / 2) + [0, 0, wall]; q = B @ at(c, az, roll=p.r.uniform(-0.9, 0.9)); lk = ww * p.r.uniform(0.94, 1.03)
-        if i not in missing: merlon(p, q, lk, d, h * p.r.uniform(0.96, 1.03), i in broken, detail, cap)
+        if i not in missing: merlon(p, q, lk, d, h * p.r.uniform(0.96, 1.03), i in broken, detail, cap, capseg=1)
         if sill and i < n - 1 and detail > 0: p.block((gap + 0.06, d + 0.16, 0.16), at=a + x * (i * s + ww + gap / 2) + [0, 0, wall - 0.02], r=(0, 0, az), mat=TRIM, bevel=0.04 if detail > 1 else 0, seg=1, m=B)
     return p
 
@@ -430,9 +458,9 @@ def finial(p, m, s=1.0, crown=True, pennant=False):
     p.lathe([(0.34 * s, -0.25 * s), (0.40 * s, 0.0), (0.24 * s, 0.10 * s), (0.17 * s, 0.32 * s), (0.30 * s, 0.50 * s), (0.30 * s, 0.62 * s), (0.13 * s, 0.80 * s), (0.10 * s, 1.15 * s)] + ([(0.07 * s, 1.5 * s), (0.0, 2.1 * s)] if not crown else [(0.10 * s, 1.35 * s), (0.0, 1.4 * s)]), mat=GOLD, seg=8, bevel=0, m=m)
     if crown:
         n = 6; R, h = 0.42 * s, 0.62 * s; z = 1.12 * s; p.lathe([(R * 0.72, z), (R * 0.92, z + 0.02 * s), (R * 0.95, z + 0.16 * s), (R * 0.72, z + 0.18 * s)], mat=GOLD, seg=12, bevel=0, m=m); p.lathe([(0, z - 0.1 * s), (R * 0.85, z + 0.03 * s)], mat=GOLD, seg=12, bevel=0, m=m)
-        for i in range(n): a = i / n * 2 * math.pi; c, d = math.cos(a), math.sin(a); p.tube([(c * R * 0.82, d * R * 0.82, z + 0.08 * s), (c * R * 1.12, d * R * 1.12, z + 0.36 * s), (c * R * 1.34, d * R * 1.34, z + h)], [0.085 * s, 0.07 * s, 0.03 * s], GOLD, seg=5, caps=False, m=m); p.blob(0.075 * s, (c * R * 1.36, d * R * 1.36, z + h + 0.03 * s), GOLD, sub=1, noise_amp=0, m=m)
+        for i in range(n): a = i / n * 2 * math.pi; c, d = math.cos(a), math.sin(a); p.tube([(c * R * 0.82, d * R * 0.82, z + 0.08 * s), (c * R * 1.12, d * R * 1.12, z + 0.36 * s), (c * R * 1.34, d * R * 1.34, z + h)], [0.085 * s, 0.07 * s, 0.03 * s], GOLD, seg=5, caps=False, m=m); FAR or p.blob(0.075 * s, (c * R * 1.36, d * R * 1.36, z + h + 0.03 * s), GOLD, sub=1, noise_amp=0, m=m)
         q = mul(m, (0, -0.05 * s, z + 0.62 * s)); plate(p, circle(0.27 * s, 12), thick=0.10 * s, mat=GOLD, bevel=0.03 * s, m=q, back=True)
-        for i in range(8): a = i / 8 * 2 * math.pi; u, v = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)]); plate(p, [u * 0.25 * s - v * 0.06 * s, u * (0.50 if i % 2 == 0 else 0.40) * s, u * 0.25 * s + v * 0.06 * s], thick=0.07 * s, y=0.015 * s, mat=GOLD, bevel=0.015 * s, m=q, back=True)
+        for i in range(8): a = i / 8 * 2 * math.pi; u, v = np.array([math.cos(a), math.sin(a)]), np.array([-math.sin(a), math.cos(a)]); plate(p, [u * 0.25 * s - v * 0.06 * s, u * (0.50 if i % 2 == 0 else 0.40) * s, u * 0.25 * s + v * 0.06 * s], thick=0.07 * s, y=0.015 * s, mat=GOLD, bevel=0 if FAR else 0.015 * s, m=q, back=True)
         p.tube([(0, 0, z), (0, 0, z + 0.45 * s)], 0.06 * s, GOLD, seg=5, caps=False, m=m)
     return p
 
@@ -450,7 +478,7 @@ def window(p, m, w=1.2, h=3.0, kind='lancet', detail=2, depth=0.5, tint=WARM, si
     """Opening with frame, sill, hood mould, tracery and glass. kind: slot | lancet | double. Local origin = middle of the sill on the wall surface.
     Returns the outline (local x, z) that the wall must leave open."""
     r = p.r; O, lights = tracery(kind, w, h, rise, n=6 if detail > 1 else 4); f = frame; lamp = tint is LIT and detail > 1 and kind != 'slot'
-    if lamp: p.nlamp = getattr(p, 'nlamp', 0) + 1; p.socket(f'SKT_light_window_{p.nlamp:02d}', pt(m, (0, -0.10, h * 0.42)), (0, 0, heading(m)), radius=3.2 + w, intensity=0.55 + 0.12 * w)
+    if lamp: p.nlamp = getattr(p, 'nlamp', 0) + 1; p.socket(f'SKT_light_window_{p.nlamp:02d}', pt(m, (0, -0.55, h * 0.36)), (0, 0, heading(m)), radius=3.6 + w, intensity=0.24 + 0.06 * w)
     if kind == 'slot':
         if detail > 1:
             C = arch_curve(w, h, rise, 4); wedges(p, C, f, -0.05, 0.34, m, size=0.98, bevel=0.04); reveal(p, offset(O, 0.02), 0.10, depth + 0.25, m, splay=0.0, tint=(0.80, 0.77, 0.86)); p.block((w + 2 * f + 0.12, 0.42, 0.24), at=(0, 0.06, -0.22), m=m, mat=TRIM, bevel=0.05)
@@ -468,6 +496,7 @@ def window(p, m, w=1.2, h=3.0, kind='lancet', detail=2, depth=0.5, tint=WARM, si
                 z += hh
         plate(p, offset(O, 0.08), lights, thick=0.24, y=0.17, bevel=0.05, m=m); reveal(p, offset(O, 0.02), -0.0, 0.2, m, tint=(1.0, 0.86, 0.62) if lamp else (1, 1, 1))
         [glass(p, offset(q, 0.02), 0.36, m, tint) for q in lights]
+        if lamp: [lampglass(p, q, 0.348, m) for q in lights if np.ptp(q[:, 1]) > np.ptp(q[:, 0]) * 1.2]
         if gold: moulding(p, offset(head, 0) if False else _outer(head, -0.02), [(x * 0.055, y * 0.055) for x, y in ROLL], GOLD, m, y=0.12, bevel=0)
         if sill: p.block((w + 2 * f + 0.30, 0.62, 0.30), at=(0, 0.02, -0.28), m=m, mat=TRIM, bevel=0.07, taper=(0.97, 0.86), wear=wear); p.block((w + 2 * f - 0.05, 0.40, 0.24), at=(0, 0.06, -0.48), m=m, mat=TRIM, bevel=0.06)
         if hood:
@@ -482,7 +511,10 @@ def rose(p, m, r=1.6, petals=10, detail=2, tint=WARM, frame=0.42, depth=0.5, rim
     """Round window with a hub, long petals and small round lights between their heads. Centre at the local origin. Returns the outline to leave open."""
     n = 40 if detail > 1 and not FAR else 26; O = circle(r, n); da = 360.0 / petals; bar = max(0.12, 0.055 * r); hub = r * 0.17; H = [lobes(hub, 4 if r < 3 else 6, 4)] + [petal(i * da + 90, da, hub + bar * 1.1, r * 0.80, bar, 6 if detail > 1 and not FAR else 3) for i in range(petals)]; q = r * math.sin(math.radians(da / 2)) * 0.27; H += [circle(q, 6 if FAR else 8, *(np.array([math.cos(a), math.sin(a)]) * (r * 0.985 - q - bar * 0.35))) for a in np.radians(np.arange(petals) * da + 90 + da / 2)]
     th = 0.26 + 0.03 * r; plate(p, circle(r + 0.08, n), H, thick=th, y=0.15, bevel=min(0.06, bar * 0.33), m=m)
-    for i, h in enumerate(H): g = offset(h, 0.03); glass(p, g, 0.15 + th * 0.75, m, tint, box=None)
+    for i, h in enumerate(H):
+        g = offset(h, 0.03)
+        if tint is LIT and i <= petals: w = PANES[i % 5]; k = ccw(g); a, z = k.min(0), k.max(0); p.mesh(np.c_[k[:, 0], np.full(len(k), 0.15 + th * 0.75), k[:, 1]], [tuple(range(len(k)))], 'glass_window', (k - a) / (z - a) * [w[2] - w[0], w[3] - w[1]] + [w[0], w[1]], tint=AMBER[i % 4], rnd=0.5, m=m)
+        else: glass(p, g, 0.15 + th * 0.75, m, tint, box=None)
     if rim:
         c = circle(r, n)[::-1]; c = np.vstack([c, c[:1]]); s = 0.62 if r < 3 else 1.1; k = int(round(2 * math.pi * r / s)); a = np.linspace(0, 2 * np.pi, k + 1) + 0.1
         for i in range(k): t = np.linspace(a[i] + 0.004, a[i + 1] - 0.004, 3); o = p.r.uniform(0, 0.05); plate(p, np.vstack([np.stack([np.cos(t), np.sin(t)], 1) * r, (np.stack([np.cos(t), np.sin(t)], 1) * (r + frame * (1 + o)))[::-1]]), y=-0.08 - o * 0.5, thick=0.42, bevel=0.05, m=m)

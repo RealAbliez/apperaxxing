@@ -12,7 +12,7 @@ const MODELS = ['flora/tree_gate.glb', 'flora/trees_small.glb'];
 /** Wood whose shadow nobody would miss. */
 const QUIET = ['flora/ivy_stems.glb', 'flora/trees_far.glb'];
 /** Per look: distance where thinning starts and ends, share of cards that is left. */
-const LOD: Record<string, [number, number, number]> = { canopy: [90, 420, 0.3], far: [2000, 4000, 1], ivy: [14, 72, 0.22], mass: [900, 2000, 0.5], clump: [900, 2000, 0.5], hang: [40, 160, 0.4], ground: [16, 80, 0.15] };
+const LOD: Record<string, [number, number, number]> = { canopy: [90, 420, 0.3], far: [2000, 4000, 1], ivy: [10, 60, 0.2], mass: [900, 2000, 0.5], clump: [900, 2000, 0.5], hang: [40, 160, 0.4], ground: [14, 70, 0.14] };
 /** Farther away than this nothing of it can be seen any more. */
 const REACH: Record<string, number> = { ground: 230, hang: 240, ivy: 118, mass: 900 };
 /** Single ivy leaves vanish from here on, big clumps in three values take their place. Metres, not scaled by the quality level. */

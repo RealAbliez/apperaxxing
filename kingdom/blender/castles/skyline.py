@@ -3,7 +3,7 @@ python skyline.py [hall|keep|east|west ...]      World = hero anchor: Blender x 
 import sys, time; sys.path[:0] = ['/home/user/apperaxxing/kingdom/blender/castles']
 import towers as T, parts as P, kit, numpy as np, math
 from parts import GOLD, TRIM, IVORY, at, mul, pt
-P.FAR = True; AIR = np.array([.865, .885, .955])      # everything here stands 50 to 120 m behind the gate: a cooler, greyer ivory, so that gate and ivy tower come forward
+P.FAR = True; AIR = np.array([.87, .89, .955])      # everything here stands 50 to 120 m behind the gate: a cooler, greyer ivory, so that gate and ivy tower come forward
 _mesh, _solid = kit.Part.mesh, kit.Part.solid
 def mesh(s, verts, faces, mat, uv, *a, vtint=None, **k): return _mesh(s, verts, faces, mat, uv, *a, vtint=np.ones((len(verts), 3)) * AIR if vtint is None and mat.startswith('stone') else vtint if vtint is None or not mat.startswith('stone') else np.asarray(vtint) * AIR, **k)
 def solid(s, *a, **k): k['seg'] = 1; return _solid(s, *a, **k)
@@ -28,7 +28,7 @@ def hall():
         for i in range(4): a = .02 + 2.5 * i / 4; b = a + .61; q = sorted((s * a, s * b)); f = lambda x: 8 - 4.3 + P._arch_y(5.0, 4.3, x); P.plate(p, [(q[0], 0), (q[1], 0), (q[1], f(q[1]) - .02), (q[0], f(q[0]) - .02)], y=1.75, thick=.16, mat='door_royal', bevel=.03, m=F, uv=lambda t, q=q, i=i: np.stack([np.atleast_2d(t)[:, 1] * .8 + i * .37, .25 * (i % 4) + (np.atleast_2d(t)[:, 0] - q[0]) / .61 * .25], 1).squeeze())
         for z in (1.1, 3.6): p.block((2.1, .10, .24), at=(s * 1.25, 1.70, z), m=F, mat=GOLD, bevel=.03)
         p.tube(np.stack([s * .45 + .2 * np.sin(np.linspace(0, 6.283, 9)), np.full(9, 1.60), 2.6 + .2 * np.cos(np.linspace(0, 6.283, 9))], 1), .05, GOLD, seg=5, caps=False, m=F)
-        q = mul(F, (s * 5.0, -.7, 0)); p.block((1.3, 1.3, 9.0), m=q, mat=TRIM, taper=(.92, .92), bevel=.09); P.pinnacle(p, mul(q, (0, 0, 8.9)), 1.1, 6.2, crockets=3); P.lantern_bracket(p, mul(q, (0, -.62, 5.2)), 1.0, 1.1, name=f'SKT_light_amber_{1 if s < 0 else 2:02d}', radius=11, intensity=1.4)
+        q = mul(F, (s * 5.0, -.7, 0)); p.block((1.3, 1.3, 9.0), m=q, mat=TRIM, taper=(.92, .92), bevel=.09); P.pinnacle(p, mul(q, (0, 0, 8.9)), 1.1, 6.2, crockets=2); P.lantern_bracket(p, mul(q, (0, -.62, 5.2)), 1.0, 1.1, name=f'SKT_light_amber_{1 if s < 0 else 2:02d}', radius=11, intensity=1.4)
         P.banner(c, p, mul(F, (s * 6.95, -.05, 11.6)), 1.7, 7.6, nx=6, nz=14, out=.8, seed=5 + s)
     P.gable(p, mul(F, (0, -1.25, 8.3)), 8.6, 6.6, .9, crockets=5, finial_s=1.4, hole=[P.circle(1.0, 14, 0, 2.6)]); P.rose(p, mul(F, (0, -1.2, 10.9)), .95, 6, frame=.34, rim=True, detail=1); P.keystone(p, mul(F, (0, .0, 9.45)), 1.4, 1.9, .5) if False else None
     zg = 13.0; A, Hh = 12.4, 23.0; ho.append(P.shift(P.arch(A, Hh, 10.2, 9, .05), (0, zg))); C = P.arch_curve(A, Hh, 10.2, 11, .05, base=0); mR = mul(F, (0, 0, zg))
@@ -37,12 +37,12 @@ def hall():
     for i in range(5): x = -4.6 + 2.3 * i; hr.append(P.shift(P.window(p, mul(F, (x, 1.15, zg + .9)), 1.35, 3.9, 'lancet', detail=1, sill=False), (x, zg + .9)))
     for s in (-1, 1): hr.append(P.shift(P.window(p, mul(F, (s * 1.5, 1.15, zr + 6.6)), .9, 2.3, 'lancet', detail=1, sill=False), (s * 1.5, zr + 6.6)))
     face(p, F, (-A / 2 - .1, A / 2 + .1), (zg - .1, zg + Hh), hr, y=1.15, step=(1.4, 1.4))
-    a, b = pt(F, (-6.6, .0, zg)), pt(F, (6.6, .0, zg)); P.corbels(p, a, b, 9, out=1.15, h=1.1, w=.55, detail=1, top=.28); p.block((13.6, 1.5, .34), at=(0, -.45, zg - .08), m=F, mat=TRIM, bevel=.07); P.balustrade(p, pt(F, (-6.6, -.9, zg + .22)), pt(F, (6.6, -.9, zg + .22)), 1.15, .36, bay=2.2, detail=2)
+    a, b = pt(F, (-6.6, .0, zg)), pt(F, (6.6, .0, zg)); P.corbels(p, a, b, 9, out=1.15, h=1.1, w=.55, detail=1, top=.28); p.block((13.6, 1.5, .34), at=(0, -.45, zg - .08), m=F, mat=TRIM, bevel=.07); P.balustrade(p, pt(F, (-6.6, -.9, zg + .22)), pt(F, (6.6, -.9, zg + .22)), 1.15, .36, bay=2.2, detail=1)
     for i in range(6): x = -5.5 + 2.2 * i; ho.append(P.shift(P.window(p, mul(F, (x, 0, 37.4)), .85, 2.5, 'lancet', detail=1, sill=False), (x, 37.4)))
     face(p, F, (-w2, w2), (-1, BH), ho, step=(1.6, 1.6), relief=.28, wear=moss(0, 3, .4))
     SC(p, pt(F, (-w2, 0, 36.55)), pt(F, (w2, 0, 36.55)), .34, .5, gold=True); SC(p, pt(F, (-w2, 0, BH - .3)), pt(F, (w2, 0, BH - .3)), .5, .65, gold=True)
-    ro = P.rose(p, mul(F, (0, 0, BH + 3.7)), 1.7, 8, frame=.5, detail=1); P.gable(p, mul(F, (0, 0, BH + .2)), 15.6, 11.6, 1.1, crockets=6, coping=.8, hole=[P.shift(ro, (0, 3.5))], finial_s=2.3); P.emblem(p, mul(F, (0, -.18, BH + 7.6)), 1.6, thick=.2)
-    for s in (-1, 1): q = mul(F, (s * 8.35, .3, 0)); P.buttress(p, q, 2.3, 2.5, 36.5, stages=(.33, .62, .84), detail=2, shrink=.80, foot=1.0, wear=.3); P.pinnacle(p, mul(q, (0, -.8, 35.6)), 2.0, 14.5 if s < 0 else 13.0, crockets=4)
+    ro = P.rose(p, mul(F, (0, 0, BH + 3.7)), 1.7, 8, frame=.5, detail=1); P.gable(p, mul(F, (0, 0, BH + .2)), 15.6, 11.6, 1.1, crockets=4, coping=.8, hole=[P.shift(ro, (0, 3.5))], finial_s=2.3); P.emblem(p, mul(F, (0, -.18, BH + 7.6)), 1.6, thick=.2)
+    for s in (-1, 1): q = mul(F, (s * 8.35, .3, 0)); P.buttress(p, q, 2.3, 2.5, 36.5, stages=(.33, .62, .84), detail=2, shrink=.80, foot=1.0, wear=.3); P.pinnacle(p, mul(q, (0, -.8, 35.6)), 2.0, 14.5 if s < 0 else 13.0, crockets=3)
     for s in (-1, 1): a, b = ((w2, 0, 0), (w2, 7, 0)) if s > 0 else ((-w2, 7, 0), (-w2, 0, 0)); P.skin(p, P.flat(pt(F, a), pt(F, b)), (0, 7), (-1, BH + .2), step=(2.4, 2.4))
     P.gable_roof(p, mul(F, (0, .9, BH + .1)), 15.2, 17.5, 11.2, over=.6, scale=1.9)
     # ---- body
@@ -53,7 +53,7 @@ def hall():
     Wm = at((x0, -hz, z0), -90); hw = []
     for x, z, ww, hh in ((-5.6, 9, 2.5, 13.5), (0, 9, 2.9, 17.5), (5.6, 9, 2.5, 13.5)): hw.append(P.shift(P.window(p, mul(Wm, (x, 0, z)), ww, hh, 'double', detail=1, rise=3.4), (x, z))); P.moulding(p, P._outer(P.arch_curve(ww, hh, 3.4, 6, jambs=False), .5), m=mul(Wm, (x, 0, z)), s=1.5)
     face(p, Wm, (-DP / 2, DP / 2), (-1, HT), hw, relief=.2, wear=moss(0, 4)); SC(p, pt(Wm, (-DP / 2, 0, 7.3)), pt(Wm, (DP / 2, 0, 7.3)), .3, .45); SC(p, pt(Wm, (-DP / 2, 0, HT - .5)), pt(Wm, (DP / 2, 0, HT - .5)), .5, .7, gold=True)
-    rw = P.rose(p, mul(Wm, (0, 0, HT + 5.2)), 2.1, 8, frame=.55, detail=1); P.gable(p, mul(Wm, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=7, coping=.8, detail=1, hole=[P.shift(rw, (0, 5.1))], finial_s=1.9)
+    rw = P.rose(p, mul(Wm, (0, 0, HT + 5.2)), 2.1, 8, frame=.55, detail=1); P.gable(p, mul(Wm, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=4, coping=.8, detail=1, hole=[P.shift(rw, (0, 5.1))], finial_s=1.9)
     for x in (-8.3, -2.8, 2.8, 8.3, 10.8): P.buttress(p, mul(Wm, (x, .1, 0)), 1.3, 1.9, HT - 6 if abs(x) < 10 else HT - 2, stages=(.4, .75), detail=1, wear=.3)
     Em = at((x1, -hz, z0), 90); face(p, Em, (-DP / 2, DP / 2), (-1, HT), relief=.0); P.gable(p, mul(Em, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=0, coping=.8, detail=1, finial_s=1.6); SC(p, pt(Em, (-DP / 2, 0, HT - .5)), pt(Em, (DP / 2, 0, HT - .5)), .5, .7)
     Nm = at((hx, yb, z0), 180); face(p, Nm, (-W / 2, W / 2), (-1, HT), step=(3, 3)); SC(p, pt(Nm, (-W / 2, 0, HT - .5)), pt(Nm, (W / 2, 0, HT - .5)), .5, .7)

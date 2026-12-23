@@ -76,23 +76,27 @@ void main() {
 const MIST_VERT = /* glsl */ `
 in vec4 aPuff;   // corner x, y, size, own number
 in vec3 aMove;   // drift per life, life in seconds, strength
-out vec3 vWP; out vec4 vPuff; flat out float vA; flat out vec2 vZ;
+out vec3 vWP; out vec4 vPuff; flat out float vA; flat out float vVeil; flat out vec2 vZ;
 void main() {
   float life = fract(uTime / aMove.y + aPuff.w), s = aPuff.z * (0.62 + 0.75 * life);
   vec3 c = position + vec3(uWind.x, 0.0, uWind.y) * life * aMove.x + vec3(sin(aPuff.w * 40.0), 0.0, cos(aPuff.w * 40.0)) * life * aMove.x * 0.4; c.y += (0.35 - life) * aMove.x * 0.35;
   vec3 v = normalize(cameraPosition - c), r = normalize(cross(vec3(0.0, 1.0, 0.0), v) + vec3(1e-4, 0.0, 0.0)), u = cross(v, r);
-  float a = aPuff.w * 6.28 + life * 0.5; vec2 q = mat2(cos(a), sin(a), -sin(a), cos(a)) * aPuff.xy;
-  vWP = c + (r * q.x + u * q.y) * s; vPuff = vec4(aPuff.xy, aPuff.w, life); vA = aMove.z * smoothstep(0.0, 0.22, life) * (1.0 - smoothstep(0.5, 1.0, life)) * smoothstep(4.0, 22.0, distance(cameraPosition, c));
+  // small ones are spray and turn; big ones are veils: tall, thin, all leaning the way the wind goes
+  float veil = smoothstep(4.0, 6.0, aPuff.z), a = mix(aPuff.w * 6.28 + life * 0.5, sin(aPuff.w * 40.0) * 0.16, veil), lean = dot(vec3(uWind.x, 0.0, uWind.y), r) * 0.55 * veil;
+  vec2 q = mat2(cos(a), sin(a), -sin(a), cos(a)) * (aPuff.xy * mix(vec2(1.0), vec2(0.42, 1.5), veil)); q.x -= lean * q.y;
+  vWP = c + (r * q.x + u * q.y) * s; vPuff = vec4(aPuff.xy, aPuff.w, life); vVeil = veil; vA = aMove.z * smoothstep(0.0, 0.22, life) * (1.0 - smoothstep(0.5, 1.0, life)) * smoothstep(4.0, 22.0, distance(cameraPosition, c));
   vZ = vec2(projectionMatrix[2][2], projectionMatrix[3][2]);
   gl_Position = projectionMatrix * viewMatrix * vec4(vWP, 1.0);
 }`;
 const MIST_FRAG = /* glsl */ `
-in vec3 vWP; in vec4 vPuff; flat in float vA; flat in vec2 vZ; layout(location = 0) out vec4 outColor;
+in vec3 vWP; in vec4 vPuff; flat in float vA; flat in float vVeil; flat in vec2 vZ; layout(location = 0) out vec4 outColor;
 void main() {
   float r = length(vPuff.xy), id = vPuff.z * 19.0;
   vec4 br = texture(uBrush, vPuff.xy * 0.42 + id);
-  float puff = kNoise2(vPuff.xy * 2.1 + id + vPuff.w * 0.8) * 0.6 + kNoise2(vPuff.xy * 4.4 - id) * 0.25 + br.r * 0.30;
-  float a = smoothstep(0.18, 0.80, (1.0 - r) * (0.55 + 0.95 * puff)) * vA * softEdge(vZ, 5.0) * (1.0 - 0.6 * uWorldMix);
+  float bend = (kNoise2(vec2(vPuff.y * 1.4 + id, id)) - 0.5) * 0.7;
+  vec2 g = mix(vPuff.xy * 2.1, vec2((vPuff.x + bend) * 4.6, vPuff.y * 0.9 - vPuff.w * 0.9), vVeil);   // threads that run down the veil
+  float puff = kNoise2(g + id + vPuff.w * 0.8) * 0.6 + kNoise2(g * 2.1 - id) * 0.25 + br.r * 0.30;
+  float a = smoothstep(mix(0.18, 0.34, vVeil), mix(0.80, 0.86, vVeil), (1.0 - r) * mix(0.55 + 0.95 * puff, 2.0 * puff, vVeil)) * vA * softEdge(vZ, 5.0) * (1.0 - 0.6 * uWorldMix);
   if (a < 0.006) discard;
   float sun = smoothstep(0.2, 0.8, kKeyShadow(vWP, uSunDir, distance(cameraPosition, vWP), 0.6) + (br.r - 0.5) * 0.5) * (1.0 - uWorldMix * 0.4);
   outColor = vec4(kFog(paintWater(0.62 + 0.25 * puff, 0.0, sun * (0.6 + 0.4 * puff), vWP.y), vWP), a);
@@ -118,7 +122,10 @@ void main() {
   outColor = vec4(kFog(c * mix(0.55, 1.0, vAo) + vec3(1.6, 1.25, 0.75) * g, vWP), 1.0);
 }`;
 
-interface Strand { at: Vector3; out: Vector3; speed: number; width: number; spread: number; from: number; length: number; solid: number; seed: number; curl: number; whole?: boolean }
+/** Where the wind carries falling water. Must point the same way as uWind. */
+const LEE = new Vector3(0.86, 0, 0.5).normalize();
+
+interface Strand { at: Vector3; out: Vector3; speed: number; width: number; spread: number; from: number; length: number; solid: number; seed: number; curl: number; whole?: boolean; /** metres the wind has carried the end of this strand */ drift?: number }
 
 export class Water {
   private fall!: ShaderMaterial;
@@ -143,11 +150,16 @@ export class Water {
       S.push({ at: p(0, lip, -0.5), out, speed: 1.6, width: W * 0.98, spread: 0.10, from: 0, length: shelf ? shelf + 0.6 : D * 0.9, solid: 1, seed: 0.13 + k, curl: 0.5, whole: shelf > 0 }, { at: p(0.04, lip - 0.1, -0.7), out, speed: 1.25, width: W * 0.8, spread: 0.05, from: 0, length: shelf ? shelf + 0.4 : D * 0.6, solid: 0.9, seed: 0.57 + k, curl: 0.35, whole: shelf > 0 });
       const edge = shelf ? 4.9 : 0.4, y0 = shelf ? -shelf + 0.5 : -1;
       // unequal strands: one carries most of the water, the thin ones break up first
-      ([[-0.06, 0.62, 1.0, 1.0, 3.3], [0.40, 0.34, 0.72, 0.9, 3.9], [-0.55, 0.26, 0.60, 0.85, 2.7], [0.78, 0.16, 0.40, 0.75, 4.4], [0.16, 0.5, 0.86, 0.62, 2.2], [-0.30, 0.18, 0.48, 0.8, 4.6]] as const).forEach(([s, wd, len, solid, speed], i) => S.push({ at: p(s, y0 + (i % 3) * 0.25, edge - Math.abs(s) * 1.1), out: out.clone().addScaledVector(side, s * 0.22).normalize(), speed, width: W * wd * 1.25, spread: 0.030 + 0.012 * i, from: shelf, length: (D - shelf) * len, solid, seed: 0.21 * i + 0.9 + k, curl: 0.7 }));
+      ([[-0.06, 0.62, 1.0, 1.0, 3.3], [0.40, 0.34, 0.72, 0.9, 3.9], [-0.55, 0.26, 0.60, 0.85, 2.7], [0.78, 0.16, 0.40, 0.75, 4.4], [0.16, 0.5, 0.86, 0.62, 2.2], [-0.30, 0.18, 0.48, 0.8, 4.6]] as const).forEach(([s, wd, len, solid, speed], i) => S.push({ at: p(s, y0 + (i % 3) * 0.25, edge - Math.abs(s) * 1.1), out: out.clone().addScaledVector(side, s * 0.22).normalize(), speed, width: W * wd * 1.25, spread: 0.030 + 0.012 * i, from: shelf, length: (D - shelf) * len, solid, seed: 0.21 * i + 0.9 + k, curl: 0.7, drift: 2 + 2.6 * i }));
+      // veils that peel off lower down, each carried further than the one before, and lose themselves
+      ([[0.18, 0.28, 0.40, 0.50, 7], [-0.22, 0.40, 0.34, 0.42, 11], [0.45, 0.50, 0.32, 0.36, 16], [0.05, 0.60, 0.28, 0.30, 21]] as const).forEach(([s, start, len, solid, drift], i) => S.push({ at: p(s, -D * start * 0.8, edge + 1.2 + 6 * start), out: out.clone().addScaledVector(side, s * 0.3).normalize(), speed: 1.2, width: W * (0.7 + 0.25 * i), spread: 0.07, from: D * start * 0.8, length: D * len, solid, seed: 0.37 * i + 0.45 + k, curl: 0.5, drift }));
       group.add(this.ribbons(S, w.id));
       const puffs: [Vector3, number, number, number, number][] = [];
       if (shelf) for (let i = 0; i < 16; i++) puffs.push([p(((i * 0.37) % 1) * 1.5 - 0.75, -shelf + 0.3 + (i % 3) * 0.6, 3.0 + (i % 4) * 0.9), 2.0 + (i % 3) * 0.9, 3, 5 + (i % 4), 0.75]);
-      for (let i = 0; i < 16; i++) { const f = 0.34 + 0.62 * (i / 15); puffs.push([p(((i * 0.618) % 1 - 0.5) * (1.2 + 2 * f), -D * f, 6 + 9 * f), 6 + 11 * f, 9, 15 + (i % 5) * 2, 0.30 - 0.10 * Math.abs(f - 0.7)]); }
+      for (let i = 0; i < 11; i++) {   // along the path of the veils, torn and thin
+        const f = 0.30 + 0.62 * (i / 10), y = D * f, away = (5 + 13 * ((i * 0.618) % 1)) * Math.max(0, (y - 14) / 100) ** 1.5;
+        puffs.push([p(((i * 0.37) % 1 - 0.5) * 1.4, -y, 5 + 7 * f).addScaledVector(LEE, away), 6.5 + 7 * f, 7, 15 + (i % 5) * 2, 0.34 - 0.18 * f]);
+      }
       group.add(this.puffs(puffs, w.id));
       ctx.sockets.push({ name: `SKT_sound_waterfall_${k}`, kind: 'sound', detail: 'waterfall', position: p(0, -shelf, 2), up: new Vector3(0, 1, 0), forward: out.clone(), scale: 1, source: 'islands', extras: { radius: w.width * 12 } });
       [[shelf || 4, 1], [D * 0.75, 2]].forEach(([y, s], i) => ctx.sockets.push({ name: `SKT_mist_fall_${k * 2 + i}`, kind: 'mist', detail: 'fall', position: p(0, -y, 4 + i * 8), up: new Vector3(0, 1, 0), forward: out.clone(), scale: s, source: 'islands', extras: {} }));
@@ -174,10 +186,11 @@ export class Water {
       const rows = Math.max(12, Math.round(s.length / 3.2)), base = pos.length / 3, side = new Vector3(s.out.z, 0, -s.out.x), t0 = Math.sqrt((2 * s.from) / G);
       for (let i = s.from ? -3 : 0; i <= rows; i++) {   // rows below 0 run over the rock shelf before the water drops again
         const back = Math.max(0, -i) * 0.95, f = (Math.max(i, 0) / rows) ** 1.35, y = s.length * f, t = Math.sqrt((2 * y) / G + (s.from ? 0.04 : 0)), run = s.speed * Math.min(t, 1.3 + 0.35 * t), w = s.width * (1 + s.spread * y / Math.max(s.width, 1) * 1.6) * (i <= 0 ? 0.94 : 1);
-        const lean = 0.35 * Math.sin(s.seed * 9 + y * 0.06) * Math.min(y / 25, 1.6), fade = s.solid * (s.whole ? 1 - 0.35 * f * f : (1 - Math.max(0, (f - 0.10) / 0.90)) ** 0.85 * (i === -3 ? 0.1 : 1));
+        const lean = 0.35 * Math.sin(s.seed * 9 + y * 0.06) * Math.min(y / 25, 1.6), fade = s.solid * (s.whole ? 1 - 0.35 * f * f : (1 - Math.max(0, (f - 0.10) / 0.90)) ** 0.85 * (i === -3 ? 0.1 : 1)) * (s.from > 12 ? Math.min(1, Math.max(0, f) / 0.22) : 1);
         for (let j = 0; j < COL; j++) {
           const u = j / (COL - 1), q = u * 2 - 1, bulge = s.curl * (1 - q * q) * Math.min(w * 0.2, 1.6);
           const p = s.at.clone().addScaledVector(side, q * w / 2 + lean).addScaledVector(s.out, run + bulge * (back ? 0.3 : 1) - back); p.y -= y - back * 0.12;
+          if (s.drift) { const h = Math.max(0, (s.from + y - 14) / 100), sway = 1 + 0.18 * Math.sin(y * 0.05 + s.seed * 20); p.addScaledVector(LEE, (s.from > 12 ? 5 * h ** 1.5 + s.drift * (y / s.length) ** 1.5 : s.drift * h ** 1.5) * sway); }
           const nn = s.out.clone().addScaledVector(side, q * s.curl * 1.1); nn.y = i < 3 && !s.from ? 1 - i * 0.3 : back ? 1.6 : 0.12; nn.normalize();
           pos.push(p.x, p.y, p.z); nor.push(nn.x, nn.y, nn.z); flow.push(u, (s.whole || s.from ? 0 : 12) + s.from + y - back, s.seed % 1, fade); span.push(w, t0 + t - back * 0.14);
           if (i < rows && j < COL - 1) { const a = base + (i + (s.from ? 3 : 0)) * COL + j; idx.push(a, a + COL, a + 1, a + 1, a + COL, a + COL + 1); }

@@ -39,7 +39,7 @@ def ribbon(p, L, w, mat, y=0.07, ragged=0.35, across=4, crown=0.05, step=2.0, ti
     p.mesh(V, F, mat, [UV[i] for f in F for i in f], None, tint, 0.5, 0.0); return p
 
 def ground():
-    kit.reset(); R, n = 330, 190; s = np.linspace(-1, 1, n + 1); w = np.sign(s) * (0.55 * np.abs(s) + 0.45 * np.abs(s) ** 3.2) * R; X, Z = np.meshgrid(lp.BX + w, lp.BZ + w); Y = lp.ground(X, Z); rr = np.hypot(X - lp.BX, Z - lp.BZ)
+    kit.reset(); R, n = 330, 190; s = np.linspace(-1, 1, n + 1); w = np.sign(s) * (0.55 * np.abs(s) + 0.45 * np.abs(s) ** 3.2) * R; X, Z = np.meshgrid(lp.BX + w, lp.BZ + w); Y = lp.ground(X, Z, True, True); rr = np.hypot(X - lp.BX, Z - lp.BZ)
     # rubble ledges where the old walls end: the slope breaks into steps
     k = np.clip((rr - 112) / 30, 0, 1); st = 4.6; q = (Y + 1.3 * kit.noise(np.stack([X.ravel() / 13, Z.ravel() / 13, 0 * X.ravel()], 1), 3).reshape(X.shape)) / st; f = np.floor(q) + np.clip((q % 1 - 0.55) / 0.3, 0, 1); Y = Y * (1 - k) + (f * st) * k
     p = kit.Part('UND_Basin', seed=1); V = np.stack([X.ravel(), -Z.ravel(), Y.ravel()], 1); parts_ = {}
@@ -65,6 +65,23 @@ def ground():
         x, z = lp.DIAL[0] + 16.2 * 1.05 * math.cos(a), lp.DIAL[1] + 16.2 * math.sin(a); hh = (3.4 if i % 5 == 0 else 2.1) * q.r.uniform(0.9, 1.1); y0 = lp.level(x, z)
         if lp.dist([(x, z)], np.vstack([l for l, _, _ in lp.LANES]))[0] < 2.4 or lp.dist([(x, z)], lp.CANAL2)[0] < 3.8: continue
         pt.hexa(q, lk.corners(0.62, 0.40, -0.6, hh, 0.50, 0.30), 'stone_ruin', 0.09, None, '', kit.mat4((x, -z, y0), (q.r.uniform(-5, 5), q.r.uniform(-4, 4), -math.degrees(a) + 90)), tint=(1.1, 1.15, 1.15), wear=0.3)
+    # quays: a stone face down into the water, a cobbled towpath behind the kerb and a skirt of mud that meets the ground
+    def quay(P, N, closed, inside):
+        n = len(P); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; off = [-0.02, 0.9, 2.1, 4.0]; rag = [q.r.normal(0, a, n) for a in (0, 0, 0.12, 0.35)]
+        if closed: rag = [np.r_[a[:-1], a[:1]] for a in rag]
+        X = [P + N * (o + a)[:, None] for o, a in zip(off, rag)]; H_ = [lp.ground(x[:, 0], x[:, 1], False) + h for x, h in zip(X, (0.06, 0.05, 0.045, -0.22))]; hide = [inside((P[i] + P[i + 1]) / 2 + N[i] * 0.3) for i in range(n - 1)]
+        for k, mat in ((0, 'cobble_wet'), (1, 'cobble_wet'), (2, 'mud'), (-1, 'stone_ruin')):
+            a, b = (X[k], X[k + 1]) if k >= 0 else (X[0], X[0]); ha, hb = (H_[k], H_[k + 1]) if k >= 0 else (H_[0] - 3.1, H_[0]); V = np.concatenate([np.c_[a[:, 0], -a[:, 1], ha], np.c_[b[:, 0], -b[:, 1], hb]]); F, UV = [], []; v0, v1 = (off[k], off[k + 1]) if k >= 0 else (0, 3.1)
+            for i in range(n - 1):
+                if hide[i]: continue
+                f, u = (i, i + 1, n + i + 1, n + i), [(d[i], v0), (d[i + 1], v0), (d[i + 1], v1), (d[i], v1)]; nn = np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[1]])
+                if (nn[2] < 0) if k >= 0 else (nn @ np.array([N[i][0], -N[i][1], 0]) > 0): f, u = f[::-1], u[::-1]
+                F.append(f); UV += u
+            q.mesh(V, F, mat, UV, None, (0.85, 0.9, 1.0) if k < 0 else (0.95, 0.95, 1.0), 0.5, 0.55 if k < 0 else 0.25)
+    for L, other in ((lp.CANAL, lp.CANAL2), (lp.CANAL2, lp.CANAL)):
+        Q = kit.resample(L, 1.5); T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1)
+        for sd in (-1, 1): quay(Q + N * sd * lp.CW / 2, N * sd, False, lambda c: np.hypot(*(c - lp.POOL)) < U['pool']['radius'] + 0.1 or lp.dist([c], other)[0] < lp.CW / 2)
+    a = np.radians(np.linspace(0, 360, 61)); N = np.stack([np.cos(a), np.sin(a)], 1); quay(lp.POOL + N * (U['pool']['radius'] - 0.05), N, True, lambda c: min(lp.dist([c], lp.CANAL)[0], lp.dist([c], lp.CANAL2)[0]) < lp.CW / 2)
     BR = lp.bridges()
     for L in (lp.CANAL, lp.CANAL2):   # kerbs
         Q = kit.resample(L, 3.0); T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1)

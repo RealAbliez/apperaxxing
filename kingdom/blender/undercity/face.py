@@ -6,9 +6,9 @@ TILT = mat4((0, 0, 0), (-11, 0, 0))
 def T(q): q = np.asarray(q, float); return TILT[:3, :3] @ q + TILT[:3, 3]
 
 # ---- the head is built from big blocks: courses (height above the chin) and the upright joints of each course (degrees around the head, 0 = nose, minus = street side)
-COURSES = (1.70, 3.66, 5.74)
+COURSES = (1.70, 3.42, 5.74)
 UPRIGHT = ((-57, 60, 118, -118), (-36, 33, 84, -88), (-53, 55, 112, -112), (-15, 41, 88, -78))
-CRACKS = (((-58, 3.66), (-62, 3.36), (-60, 3.18), (-67, 2.80), (-65, 2.62), (-73, 2.16), (-71, 1.98), (-75, 1.72)), ((-34, 1.72), (-37.5, 1.46), (-36, 1.34), (-42, 1.00), (-41, 0.86), (-48, 0.40), (-49, 0.05)), ((-42, 1.00), (-36.5, 0.74), (-35.5, 0.52)), ((-67, 2.80), (-60, 2.52), (-57, 2.22)))      # two long cracks in the cheek, each with one branch
+CRACKS = (((-58, 3.42), (-62, 3.26), (-60, 3.12), (-67, 2.80), (-65, 2.62), (-73, 2.16), (-71, 1.98), (-75, 1.72)), ((-34, 1.72), (-37.5, 1.46), (-36, 1.34), (-42, 1.00), (-41, 0.86), (-48, 0.40), (-49, 0.05)), ((-42, 1.00), (-36.5, 0.74), (-35.5, 0.52)), ((-67, 2.80), (-60, 2.52), (-57, 2.22)))      # two long cracks in the cheek, each with one branch
 CRACK_W = ((0.070, 0.058, 0.066, 0.052, 0.058, 0.040, 0.034, 0.020), (0.075, 0.056, 0.064, 0.050, 0.048, 0.032, 0.012), (0.036, 0.024, 0.008), (0.036, 0.024, 0.008))
 R_HEAD = 2.95
 
@@ -35,18 +35,24 @@ def head(p, tris=34000, voxel=0.036):
     def front(x, z, push=0.0):
         """Point of the present surface straight behind (x, z), seen from the front."""
         y = np.linspace(-4.3, 0.5, 481); v = s.value(np.stack([np.full(481, x), y, np.full(481, z)], 1)); i = int(np.argmax(v <= 0)); return (x, y[i] - push, z)
+    def snap(P):
+        """Onto the present surface by the shortest way."""
+        P = np.array(P, float); e = 0.05
+        for _ in range(6): g = np.stack([s.value(P + d) - s.value(P - d) for d in np.eye(3) * e], 1) / (2 * e); P -= g * (s.value(P) / (np.sum(g * g, 1) + 0.05))[:, None]
+        return P
     s.ellipsoid((0, 0.55, 4.6), (2.72, 3.15, 3.55)); s.ellipsoid((0, -0.75, 1.5), (2.16, 1.95, 2.9), k=0.9); s.slab((0, -1.35, -0.2), (3.0, 2.6, 2.4), taper=1.15, round=0.8, k=0.7)
     s.ellipsoid((0, -1.45, 5.9), (2.0, 1.45, 1.3), k=0.8)                                                   # forehead
     for k in (-1, 1): s.ellipsoid((k * 1.42, -1.72, 3.18), (0.92, 0.86, 0.82), r=(0, k * 20, 0), k=0.55); s.ellipsoid((k * 1.25, -2.0, 1.55), (0.7, 0.8, 1.15), r=(0, -k * 12, 0), k=0.6)
     for k in (-1, 1): s.ellipsoid((k * 1.22, -3.08, 4.50), (0.96, 0.40, 0.44), r=(0, k * 6, 0), op='cut', k=0.42)   # shallow sockets, melted into brow and cheek
     for a in S((0.26, -2.96, 4.95), (0.62, -2.98, 5.30), (1.30, -2.76, 5.46), (2.05, -2.06, 5.18)): s.limb(a, [0.20, 0.23, 0.22, 0.12], k=0.30)   # brows, one line with the bridge of the nose
+    lines = []
     # closed lids: one large calm shell each, with a single unbroken lower rim that rests on the cheek
-    for k in (-1, 1): s.ellipsoid((k * 1.30, -1.90, 4.02), (1.02, 0.84, 0.50), r=(0, k * 5, 0), k=0.22); s.ellipsoid((k * 1.24, -1.98, 4.64), (1.00, 0.88, 0.64), r=(0, k * 5, 0), k=0.09)
-    t = np.linspace(0, 1, 27); X = 0.34 + 1.84 * t; Z = 4.42 - 0.31 * np.sin(np.pi * t) ** 0.85 - 0.05 * t; fat = 0.045 + 0.055 * np.sin(np.pi * t) ** 0.7
+    for k in (-1, 1): s.ellipsoid((k * 1.32, -1.86, 3.96), (0.98, 0.72, 0.50), r=(0, k * 5, 0), k=0.34); s.ellipsoid((k * 1.24, -2.14, 4.74), (1.02, 0.56, 0.76), r=(-30, k * 5, k * 10), k=0.10)
+    t = np.linspace(0, 1, 27); X = 0.36 + 1.86 * t; Z = 4.42 - 0.31 * np.sin(np.pi * t) ** 0.8 - 0.03 * t; fat = 0.045 + 0.055 * np.sin(np.pi * t) ** 0.7
     for k in (-1, 1):
-        y0 = np.array([front(k * x, z + 0.10)[1] for x, z in zip(X, Z)]); y0 = np.convolve(np.r_[[y0[0]] * 3, y0, [y0[-1]] * 3], np.ones(7) / 7, 'valid'); rim = np.stack([k * X, y0, Z], 1)
-        s.tube(rim + (0, 0.05, -0.02), fat * 1.15, k=0.07); s.tube(rim + np.stack([0 * t, 0.02 + 0 * t, -(fat * 1.15 + 0.075)], 1), 0.030 + 0.048 * np.sin(np.pi * t) ** 0.6, op='cut', k=0.025)       # the rim, and the shadow line under it
-        low = np.array([front(k * x, z - 0.27, -0.05) for x, z in zip(X[3:-3], Z[3:-3])]); s.tube(low, 0.09, k=0.14)              # lower lid, a soft roll
+        y0 = np.array([front(k * x, z + 0.06)[1] for x, z in zip(X, Z)]); y0 = np.convolve(np.r_[[y0[0]] * 3, y0, [y0[-1]] * 3], np.ones(7) / 7, 'valid'); rim = np.stack([k * X, y0, Z], 1)
+        s.tube(rim + (0, 0.05, -0.02), fat * 1.15, k=0.07); lines.append(rim - np.stack([0 * t, 0 * t, fat * 1.15 + 0.07], 1)); s.tube(snap(rim + np.stack([0 * t, 0 * t, -(fat * 1.15 + 0.070)], 1)), 0.042 + 0.034 * np.sin(np.pi * t) ** 0.6, op='cut', k=0.02)       # the rim, and the shadow line under it
+        if False: low = np.array([front(k * x, z - 0.46, -0.05) for x, z in zip(X[3:-3], Z[3:-3])]); s.tube(low, 0.09, k=0.14)              # lower lid, a soft roll
     for a in S((0.46, 0, 5.00), (0.85, 0, 5.16), (1.35, 0, 5.20), (1.92, 0, 4.98)):
         q = np.array([front(x, z) for x, _, z in kit.smooth_path(a, 5)]); s.tube(q, 0.045 * np.sin(np.pi * np.linspace(0.12, 0.95, len(q))) + 0.01, op='cut', k=0.06)                        # fold above the lid
     s.limb([(0, -2.80, 5.20), (0.02, -3.12, 4.45), (0.03, -3.46, 3.65), (0.0, -3.52, 3.26)], [0.29, 0.27, 0.33, 0.30], k=0.28, squash=((1, 0, 0), 0.86))   # nose
@@ -74,13 +80,16 @@ def head(p, tris=34000, voxel=0.036):
         return (0.045 * sculpt.swell(P, 1.5, 3) + 0.016 * sculpt.swell(P, 0.55, 5)) * calm + 0.020 * off[b % 64] * calm - dep * q * face
     s.displace(relief, 0.26)
     damp = lambda P, N, cav: np.clip(0.45 * cav + 0.75 * np.clip(1 - (P[:, 2] + 0.2) / 1.5, 0, 1) + 0.35 * np.clip(N[:, 2] - 0.55, 0, 1), 0, 0.85) * (1 - 0.8 * eye(P))
-    foc = lambda P: np.clip(1.3 - np.linalg.norm((P - (0, -3, 3.2)) / (2.6, 1.6, 3.4), axis=1), 0, 1)
+    from scipy.spatial import cKDTree
+    RL = cKDTree(np.concatenate([kit.resample(q, 0.03) for q in lines])); near = lambda P: RL.query(P)[0]
+    foc = lambda P: np.clip(1.6 - near(P) / 0.25, 0, 1) + np.clip(1.3 - np.linalg.norm((P - (0, -3, 3.2)) / (2.6, 1.6, 3.4), axis=1), 0, 1)
     s.add_to(p, 'bone_plaster', tris=tris, edge=0, ridge=0.30, wear=damp, focus=foc, m=TILT, tint=(0.66, 0.74, 0.80))
     # paint: every block its own stone, dark open joints, a lighter lid, rain streaks under the eyes and the band
     P = (p.V[-1] - TILT[:3, 3]) @ TILT[:3, :3]; d, hw, dep, b = joints(P); hue = np.stack([1 + 0.16 * jr.uniform(-1, 1, 64), 1 + 0.12 * jr.uniform(-1, 1, 64), 1 + 0.12 * jr.uniform(-1, 1, 64)], 1) * (1 + 0.13 * jr.uniform(-1, 1, 64))[:, None]
-    T = hue[b % 64]; inside = np.clip((1.02 - d / hw) / 0.25, 0, 1) * (P[:, 1] < 1.6); T = T * (1 - inside[:, None]) + np.array((0.30, 0.34, 0.44)) * inside[:, None]; T = T * (1 + 0.34 * eye(P) * (P[:, 2] > 4.0))[:, None]
+    T = hue[b % 64]; inside = np.clip((1.02 - d / hw) / 0.25, 0, 1) * (P[:, 1] < 1.6); T = T * (1 - inside[:, None]) + np.array((0.30, 0.34, 0.44)) * inside[:, None]; ax = np.abs(P[:, 0]); lid = np.clip(1.35 - np.hypot((ax - 1.26) / 1.0, (P[:, 2] - 4.70) / 0.62), 0, 0.3) / 0.3 * (P[:, 2] > np.interp(ax, X, Z) - 0.10) * (P[:, 1] < -1.2)
+    T = T * (1 - lid[:, None]) + np.array((1.50, 1.44, 1.36)) * lid[:, None]; line = np.clip(1.5 - near(P) / 0.075, 0, 1) * (P[:, 2] < np.interp(ax, X, Z) - 0.05); T = T * (1 - line[:, None]) + np.array((0.24, 0.28, 0.38)) * line[:, None]
     p.E[-1] = np.maximum(p.E[-1] * 0.8, np.clip(1 - np.abs(d / hw - 1.25) / 0.4, 0, 1) * (P[:, 1] < 1.6) * np.clip(0.75 + 0.8 * sculpt.swell(P, 0.5, 12), 0, 1))      # worn, light edges along the joints
-    p.T[-1] = np.clip(T, 0, 1.5); return p
+    p.T[-1] = np.clip(T, 0, 1.6); return p
 
 def W1():
     p = kit.Part('UND_Face_W1', 171); r = p.r; head(p)
@@ -97,7 +106,7 @@ def W1():
     quad(p, [T((-1.2, -1.7, 0.02)), T((1.2, -1.7, 0.02)), T((1.2, -0.5, 0.02)), T((-1.2, -0.5, 0.02))], [(0, 0), (2.4, 0), (2.4, 1.2), (0, 1.2)], 'wood_plank', tint=(1.0, 0.7, 0.45)); H.pr.coil(p, T((0.55, -0.8, 0.05)), 0.16, 3); box(p, (0.5, 0.35, 0.42), T((-0.62, -0.95, 0.03)), mat='wood_plank', tint=(0.6, 0.4, 0.3)); turn(p, [(0.10, 0), (0.12, 0.2), (0.06, 0.28), (0.07, 0.34, 1), (0, 0.34)], 'metal_dark', 8, at=T((-0.6, -0.95, 0.46)))
     # two steps and a landing on the lower lip
     for i, (y, z, w) in enumerate(((-3.0, -0.02, 1.35), (-3.45, -0.20, 1.6), (-3.92, -0.38, 1.9))): box(p, (w, 0.62, 0.30), (0.02 * i, y, z - 0.10), (0, r.uniform(-1.5, 1.5), r.uniform(-4, 4)), mat='stone_ruin', c=0.04, tint=(0.8, 0.84, 0.88), single=None) if False else p.block((w, 0.62, 0.30), at=(0.04 * i, y, z - 0.10), r=(0, r.uniform(-1.5, 1.5), r.uniform(-4, 4)), mat='stone_ruin', bevel=0.045, tint=(0.8, 0.84, 0.88))
-    pr.lantern(p, (1.18, -3.28, 2.02), 'amber', 'cage', light=(8.5, 1.5), hang=0.22, s=1.05); p.tube([T((1.05, -2.35, 2.75)), T((1.12, -2.9, 2.95)), (1.18, -3.28, 2.68)], 0.028, 'metal_dark', seg=6)
+    pr.lantern(p, (1.18, -3.28, 2.02), 'amber', 'cage', light=(8.5, 1.5), hang=0.22, s=1.05); p.tube([T((1.16, -2.20, 2.72)), (1.18, -3.32, 2.70)], 0.032, 'metal_dark', seg=6); p.tube([T((1.16, -2.25, 2.20)), (1.18, -3.02, 2.68)], 0.022, 'metal_dark', seg=6)
     pr.sock(p, 'light_window', (-0.1, -2.5, 1.1), radius=5.5, intensity=1.1)
     for x, k in ((-0.98, 0), (-0.72, 1), (0.86, 2)): pr.tin_plant(p, T((x, -2.92 + 0.35 * abs(x), 0.36)), k)
     # the hat: a shack on the brow, tilted a little the other way

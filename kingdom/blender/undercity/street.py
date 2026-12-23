@@ -54,7 +54,7 @@ def slabs():
     """Old-kingdom paving between the cobbles, planks over the gutter, straw, a drain."""
     p = kit.Part('UND_Slabs', 10); r = p.r; H_ = lambda x, z, t: height(np.array([x]), np.array([z]), np.array([t]))[0]
     for z, t, w, d, a in ((184.2, 1.35, 1.9, 1.7, 8), (183.0, -2.3, 1.7, 1.9, -12), (178.9, 0.55, 1.5, 1.6, 20), (172.6, 1.2, 1.8, 1.5, -6), (169.4, -1.15, 1.6, 1.8, 10), (163.0, 1.0, 1.7, 1.9, 4), (157.6, 0.9, 1.6, 1.5, -14), (152.8, -1.3, 1.9, 1.7, 6), (149.2, 1.5, 1.8, 1.8, 24), (145.2, -1.2, 1.7, 1.5, -18), (140.0, -0.9, 1.8, 1.7, 30), (134.0, 1.3, 1.6, 1.8, 12), (127.5, -1.2, 1.8, 1.6, -5)):
-        x, zz = _at(z, t); p.block((w, d, 0.34), at=(x, -zz, H_(x, zz, t) - 0.30 + r.uniform(-0.012, 0.012)), r=(r.uniform(-1.6, 1.6), r.uniform(-1.6, 1.6), a), mat='stone_ruin', bevel=0.06, jitter=0.05, tint=shade((0.50, 0.55, 0.60), r, 0.12), wear=0.45, single=True)
+        x, zz = _at(z, t); p.block((w, d, 0.34), at=(x, -zz, H_(x, zz, t) - 0.275 + r.uniform(-0.012, 0.012)), r=(r.uniform(-1.6, 1.6), r.uniform(-1.6, 1.6), a), mat='stone_ruin', bevel=0.06, jitter=0.05, tint=shade((0.50, 0.55, 0.60), r, 0.12), wear=0.45, single=True)
     for z, n, a in ((179.6, 3, 4), (167.6, 2, -8), (159.0, 3, 6), (146.2, 3, -20), (138.6, 2, 12)):
         for i in range(n): x, zz = _at(z + (i - n / 2) * 0.27, -0.15); box(p, (1.25 * r.uniform(0.9, 1.15), 0.24, 0.05), (x, -zz, H_(x, zz, 0.6) + 0.02), (0, r.uniform(-2, 2), a + r.uniform(-4, 4)), mat='wood_plank', c=0.012, tint=shade((0.70, 0.72, 0.76), r, 0.2))
     V, F, U = [], [], []   # straw: single fat stalks where goods are unloaded

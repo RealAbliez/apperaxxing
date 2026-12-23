@@ -326,15 +326,20 @@ in vec3 vWP; in vec2 vUv, vQ; flat in float vFringe; flat in vec3 vR, vU, vF; fl
 layout(location = 0) out vec4 outColor;
 uniform sampler2D tPuffs;
 void main() {
-  vec4 t = texture(tPuffs, vUv); float a = t.a * vD.w, kind = vD.x, w = vD.y;
+  float kind = vD.x, w = vD.y; vec2 rimUv = smoothstep(vec2(0.0), vec2(0.03), 0.5 - abs(vec2(vQ.x * 0.5, vQ.y - 0.5))), uv = vUv;
+  if (kind > 3.5 && kind < 4.5) {                                          // the banks around the opening: outlines wander, no two are round
+    vec2 p = vWP.xz / w + w; vec2 d = vec2(kNoise2(p * 3.1), kNoise2(p * 3.1 + 19.0)) - 0.5 + (vec2(kNoise2(p * 11.0 + 5.0), kNoise2(p * 11.0 + 31.0)) - 0.5) * 0.34;
+    uv += d * vec2(0.125, 0.25) * 0.42 * smoothstep(vec2(0.0), vec2(0.22), 0.5 - abs(vec2(vQ.x * 0.5, vQ.y - 0.5)));
+  }
+  vec4 t = texture(tPuffs, uv); float a = t.a * vD.w;
   if (kind < 0.5) a *= smoothstep(0.02, 0.34, vQ.y);                      // the foot dissolves into the sea
   else if (kind > 2.5 && kind < 3.5) a *= smoothstep(0.04, 0.42, vQ.y);
-  vec2 rimUv = smoothstep(vec2(0.0), vec2(0.03), 0.5 - abs(vec2(vQ.x * 0.5, vQ.y - 0.5))); a *= rimUv.x * rimUv.y;   // never touch the neighbour in the atlas
+  a *= rimUv.x * rimUv.y;   // never touch the neighbour in the atlas
   if (kind > 0.5 && kind < 4.5 && abs(kind - 2.0) > 0.5) {                 // round heads melt into each other: the brush frays their outline
-    float soft = textureLod(tPuffs, vUv, 5.0).a, fray = kNoise2(vWP.xz * (5.5 / w) + w) * 0.5 + kNoise2(vWP.xz * (15.0 / w)) * 0.22;
+    float soft = textureLod(tPuffs, uv, 5.0).a, fray = kNoise2(vWP.xz * (5.5 / w) + w) * 0.5 + kNoise2(vWP.xz * (15.0 / w)) * 0.22;
     fray += kNoise2(vWP.xz * (38.0 / w) + 7.0) * 0.12;
     a *= smoothstep(0.26, 0.94, soft * 1.22 - fray * 0.52 + 0.08);
-    vec4 wide = texture(tPuffs, vUv, 2.6); t.rgb = mix(t.rgb, wide.rgb, 0.72);   // from above: broad forms, no small lumps
+    vec4 wide = texture(tPuffs, uv, 2.6); t.rgb = mix(t.rgb, wide.rgb, 0.72);   // from above: broad forms, no small lumps
   }
   if (a < 0.004) discard;
   a *= kSoft(vZ, kind < 1.5 || kind > 3.5 ? min(w * 0.10, 9.0) : w * 0.06);

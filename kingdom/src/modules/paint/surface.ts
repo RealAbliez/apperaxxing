@@ -116,13 +116,13 @@ void main() {
     if (second > 0.01) project(next, rock, Ng, dpx, dpy, uv2, d2x, d2y);
   }
   float k = info.x, layer = float(vLayer);
-  vec4 brush = kBrushG(uvM, dist, dux, duy);
+  const mat2 SLANT = mat2(0.788, 0.616, -0.616, 0.788);                        // big strokes on rock run across its layers
+  vec4 brush = rock ? kBrushG(SLANT * uvM, dist, SLANT * dux, SLANT * duy) : kBrushG(uvM, dist, dux, duy);
   if (rock) {
     vec2 cell = region(uvM * k, (kWide.rg - 0.5) * 0.075);
-    if (axis == 1) {            // from above and below: every region has its own stroke direction, or the strokes would look like planks
-      float a = 6.2832 * kHash22(cell + 7.0).x; mat2 turn = mat2(cos(a), sin(a), -sin(a), cos(a));
-      uvM = turn * uvM; dux = turn * dux; duy = turn * duy; uvM += kHash22(cell) / k;
-    } else uvM += kHash22(cell) / k;             // the layers themselves are painted below, over all regions
+    // every region has its own stroke direction, or the strokes would look like planks: any direction from above and below, up to 60 degrees off level on faces
+    float a = (kHash22(cell + 7.0).x - 0.5) * (axis == 1 ? 6.2832 : 2.1); mat2 turn = mat2(cos(a), sin(a), -sin(a), cos(a));
+    uvM = turn * uvM + kHash22(cell) / k; dux = turn * dux; duy = turn * duy;
   } else if (vLayer == L_BONE || vLayer == L_TURF || vLayer == L_MUD || vLayer == L_MOSS || vLayer == L_GOLD || vLayer == L_IRON || vLayer == L_COPPER)
     uvM = shuffled(uvM * k, (brush.rg - 0.5) * 0.10 * k) / k;
   vec4 tex = textureGrad(uPaintAlbedo, vec3(uvM * k, layer), dux * k, duy * k);
@@ -185,6 +185,13 @@ void main() {
     paint *= 1.0 + (patch1 * 0.14 + patch2 * 0.42 + (brush.g - 0.5) * 0.10) * vec3(1.10, 0.95, 0.70);
   }
 
+  // ---- along a cliff the eye squeezes all strokes into parallel lines: there the plane is one broad tone
+  if (rock) {
+    float graze = smoothstep(0.62, 0.22, abs(dot(Ng, normalize(cameraPosition - vWP)))) * smoothstep(8.0, 25.0, dist);
+    quiet = 1.0 - 0.75 * graze;
+    if (graze > 0.0) { paint = mix(paint, textureLod(uPaintAlbedo, vec3(uvM * k, layer), 6.0).rgb, 0.80 * graze); slope *= 1.0 - graze; cavity = mix(cavity, 1.0, graze); }
+  }
+
   // ---- cliffs: layers of 3 to 9 m with their own tone, so a face still reads as two or three values from far away
   if (vLayer == L_ROCK) {
     float h = vWP.y + dot(vWP.xz, DIP) + (kNoise2(vWP.xz * 0.05) - 0.5) * 5.0 + (brush.r - 0.5) * 0.5;
@@ -204,7 +211,7 @@ void main() {
     g += own.w * 0.13 + (kWide.r - 0.5) * 0.10 + (brush.r - 0.5) * 0.07;            // stone by stone close by, dab by dab from afar
     float half1 = smoothstep(0.59, 0.63, g), half2 = smoothstep(0.685, 0.72, g);
     vec3 mean = uLayerFlat[vLayer].rgb;
-    kSunPaint = 1.06 * pow(clamp(paint / mean, 0.25, 1.5), vec3(0.65)) * mix(vec3(1.0), vec3(0.85, 0.80, 0.73), half1) * mix(vec3(1.0), vec3(0.82, 0.75, 0.66), half2);
+    kSunPaint = (vLayer == L_IVORY ? 1.10 : 0.94) * pow(clamp(paint / mean, 0.25, 1.5), vec3(0.65)) * mix(vec3(1.0), vec3(0.85, 0.80, 0.73), half1) * mix(vec3(1.0), vec3(0.82, 0.75, 0.66), half2);
     paint *= mix(vec3(1.0), vec3(0.93, 0.915, 0.92), half1);
   }
 

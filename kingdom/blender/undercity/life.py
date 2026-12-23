@@ -5,13 +5,19 @@ def at(plot_, q): return tuple((H.at_plot(plot_) @ np.array((*q, 1.0)))[:3])
 def sub(p, plot_, fn, seed=1): q = kit.Part('q', seed); fn(q); p.merge(q, H.at_plot(plot_), vary=False); return p
 C5 = ('#C98A5A', '#7E9C93', '#A5667A', '#C9B27C', '#5F6F95')
 
-def cable(p, a, b, sag=0.5, r=0.02): p.tube([np.array(a) + (np.array(b) - np.array(a)) * t - np.array((0, 0, 4 * sag * t * (1 - t))) for t in np.linspace(0, 1, 11)], r, 'metal_dark', seg=4, caps=False, tint=(0.5, 0.5, 0.55))
+def cable(p, a, b, sag=0.5, r=0.017): p.tube([np.array(a) + (np.array(b) - np.array(a)) * t - np.array((0, 0, 4 * sag * t * (1 - t))) for t in np.linspace(0, 1, 13)], r, 'metal_dark', seg=5, caps=False, tint=(0.5, 0.5, 0.55))
+def anchor(p, end, foot):
+    """Iron arm from the wall (foot = the nearest point on it) to the end of a cable, with a glazed insulator on top."""
+    e, f = np.array(end, float), np.array(foot, float); d = e - f; n = np.linalg.norm(d); d = d / n if n > 0.03 else np.array((0, 0, 1.0)); q = e - (0, 0, 0.10)
+    beam(p, [f - d * 0.10 - (0, 0, 0.10), q + d * 0.05], 0.05, 0.06, 'metal_dark', c=0.008, ends=(0, 1), step=9, tint=(0.8, 0.8, 0.85)); beam(p, [f - d * 0.06 - (0, 0, 0.34), q - (0, 0, 0.02)], 0.035, 0.04, 'metal_dark', c=0.006, ends=(0, 0), step=9, tint=(0.8, 0.8, 0.85)) if n > 0.22 else None
+    turn(p, [(0.030, -0.09), (0.055, -0.07), (0.030, -0.035, 1), (0.055, -0.012), (0.050, 0.03), (0.0, 0.045)], 'stone_trim', 8, at=tuple(e), tint=fine('#7E9C93'), calm=pr.SMOOTH)
+def strung(p, a, fa, b, fb, sag): cable(p, a, b, sag); anchor(p, a, fa); anchor(p, b, fb)
 
 def south():
     p = kit.Part('UND_LifeSouth', 401)
     # washing between the candle maker and the washerwoman, and between the rope walker and the den
     pr.line(p, at('W2', (2.6, -0.95, 7.75)), at('E2', (-2.7, -0.65, 7.95)), [(0.12, 0.95, 1.15, C5[3], 'sheet'), (0.36, 0.62, 0.72, C5[1], 'shirt'), (0.54, 0.45, 0.85, C5[4], 'trousers'), (0.70, 0.62, 0.70, C5[0], 'shirt')], 0.30, seed=3)
-    for a, b, s in ((('W2', (3.9, -0.9, 7.3)), ('E3', (3.6, -0.7, 8.2)), 0.6), (('W2', (-3.9, -0.2, 3.1)), ('E2', (3.6, -0.2, 4.2)), 0.5), (('E1', (-4.2, -0.5, 5.6)), ('W2', (-3.8, -0.9, 8.1)), 0.9), (('E1', (4.2, -0.5, 5.9)), ('E2', (3.9, 0.2, 5.9)), 0.5)): cable(p, at(*a), at(*b), s)
+    for a, fa, b, fb, sg in ((('W2', (3.9, -1.18, 7.3)), (3.9, -1.06, 7.3), ('E3', (3.6, -1.05, 8.2)), (3.65, -0.82, 8.1), 0.45), (('E1', (-4.2, -0.62, 5.6)), (-4.25, -0.50, 5.6), ('W2', (-3.8, -1.22, 8.1)), (-3.8, -1.08, 8.1), 0.7), (('E1', (4.2, -0.62, 5.9)), (4.2, -0.51, 5.9), ('E2', (3.9, 0.12, 5.9)), (3.99, 0.21, 5.8), 0.4)): strung(p, at(*a), at(a[0], fa), at(*b), at(b[0], fb), sg)
     def w0(q):
         for i in range(26): pr_log(q, (-3.3 + (i % 9) * 0.27 + 0.13 * (i // 9 % 2), -0.42, 0.10 + (i // 9) * 0.225), 0.13)
         q.collider('Logs', (2.8, 0.8, 0.8), (-2.2, -0.42, 0)); pr.barrel(q, (3.6, -0.5, 0), 1.0); pr.crate(q, (3.0, -0.4, -0.03), (0.6, 0.5, 0.4), open_=False)
@@ -47,8 +53,15 @@ def pr_log(q, a, R): turn(q, [(0, -0.42), (R * 0.93, -0.42), (R, -0.40, 1), (R, 
 def north():
     p = kit.Part('UND_LifeNorth', 402); V = '#5F6F95'
     pr.line(p, at('W6', (-1.5, -0.5, 3.75)), at('E6', (2.2, -0.45, 3.9)), [(0.10, 0.62, 0.72, C5[4], 'shirt'), (0.30, 0.95, 1.05, C5[0], 'sheet'), (0.62, 0.5, 0.86, C5[3], 'trousers'), (0.80, 0.55, 0.66, C5[2], 'shirt')], 0.28, seed=33)
-    for a, b, s in ((('W3', (-3.5, -1.5, 8.2)), ('E3', (3.6, -0.9, 9.0)), 0.5), (('W3', (3.7, -1.8, 10.3)), ('E4x', (-3.0, -0.4, 7.4)), 0.7), (('W4', (2.6, 2.3, 5.05)), ('E5', (3.4, -0.75, 6.1)), 0.12), (('W6', (0, -0.6, 3.6)), ('E6', (0.5, -0.6, 4.0)), 0.4)):
-        cable(p, at(*a) if a[0] != 'E4x' else shop(a[1]), at(*b) if b[0] != 'E4x' else shop(b[1]), s)
+    A = lambda n, q: shop(q) if n == 'E4x' else at(n, q)
+    for a, fa, b, fb, sg in ((('W3', (-3.5, -1.64, 8.2)), (-3.44, -1.50, 8.2), ('E3', (3.6, -1.32, 9.0)), (3.6, -1.18, 9.0), 0.4), (('W3', (3.7, -1.88, 10.35)), (3.7, -1.74, 10.35), ('E4x', (-2.96, -0.64, 7.4)), (-2.96, -0.50, 7.4), 0.6)): strung(p, A(*a), A(a[0], fa), A(*b), A(b[0], fb), sg)
+    # two lines from roof to roof, on real poles
+    def pole(n, foot, top, stays=()):
+        beam(p, [at(n, foot), at(n, top)], 0.085, 0.085, tint=OLD, up=(1, 0, 0), ends=(0, 2), step=9); x, y, z = top; ring(p, at(n, (x, y, z - 0.12)), (0, 0, 1), 0.05, 0.05, 0.012, 'metal_dark', 7)
+        for q, h in stays: beam(p, [at(n, q), at(n, (x, y, h))], 0.05, 0.06, 'metal_dark', c=0.008, ends=(0, 0), step=9)
+        turn(p, [(0.030, 0.0), (0.055, 0.02), (0.030, 0.055, 1), (0.055, 0.08), (0.050, 0.12), (0.0, 0.135)], 'stone_trim', 8, at=at(n, (x, y, z)), tint=fine('#7E9C93'), calm=pr.SMOOTH)
+    pole('W4', (2.6, 2.3, 3.6), (2.62, 2.28, 5.25), [((1.9, 2.3, 4.05), 4.75)]); pole('E5', (3.35, -1.05, 4.6), (3.30, -1.10, 6.25), [((3.35, -0.30, 4.95), 4.95), ((3.33, -0.40, 5.45), 5.6)]); cable(p, at('W4', (2.62, 2.28, 5.32)), at('E5', (3.30, -1.10, 6.32)), 0.10)
+    pole('W6', (0.1, -0.52, 2.2), (0.1, -0.72, 4.05), [((0.1, -0.02, 2.45), 2.45), ((0.1, -0.4, 3.55), 3.6)]); pole('E6', (0.5, -0.52, 2.0), (0.5, -0.66, 4.3), [((0.5, 0.02, 2.3), 2.3), ((0.5, -0.1, 2.75), 2.8)]); cable(p, at('W6', (0.1, -0.72, 4.12)), at('E6', (0.5, -0.66, 4.37)), 0.30)
     def w3(q):
         pr.sign(q, (-3.75, -0.15, 2.65), (1, 3), size=0.66); pr.crate(q, (3.2, -0.5, -0.03), (0.7, 0.5, 0.42), (0, 0, 7), open_=False); pr.coil(q, (3.2, -0.5, 0.40), 0.26, 3); pr.barrel(q, (-1.35, -0.42, -0.02), 0.95); pr.bucket(q, (0.2, -0.45, -0.03), 0.95)
         for i in range(4): pr.hang_coil(q, (0.2 + i * 0.62, -0.14, 2.62), 0.20)
@@ -63,7 +76,9 @@ def north():
         a, b = (3.35, -0.62, -0.02), (-2.75, -0.62, 4.35); stairs(q, a, b, 0.9, 21, tint=(0.72, 0.74, 0.78)); P = Patch((-4.35, -1.15, 4.36), (-2.7, -1.15, 4.36), (-2.7, 0.75, 4.36), (-4.35, 0.75, 4.36)); deck(q, P, tint=(0.7, 0.72, 0.76))
         for x, y in ((-4.2, -1.0), (-2.85, -1.0), (-4.2, 0.6)): beam(q, [(x, y, -0.2), (x, y, 4.3)], 0.17, 0.17, tint=OLD, side=0.03)
         for y in (-1.0, 0.6): beam(q, [(-4.45, y, 4.22), (-2.6, y, 4.22)], 0.15, 0.18, tint=OLD, ends=(1, 1))
-        rail(q, [(-2.7, -1.1, 4.4), (-4.3, -1.1, 4.4)], 0.9); r1 = [(3.3, -1.06, 0.1), (0.3, -1.06, 2.2), (-2.7, -1.06, 4.4)]; rail(q, r1, 0.88, every=1.15)
+        rail(q, [(-2.7, -1.1, 4.4), (-4.3, -1.1, 4.4)], 0.9); r1 = [(3.3, -1.06, 0.1), (-2.7, -1.06, 4.4)]; tops = []
+        for k in (0.03, 0.30, 0.68, 1.0): a_ = np.array(r1[0]) + (np.array(r1[1]) - np.array(r1[0])) * k; beam(q, [a_ - (0, 0, 0.10), a_ + (0.02, -0.02, 0.92)], 0.042, 0.042, 'metal_dark', up=(1, 0, 0), c=0.01, ends=(0, 1), step=9); tops.append(a_ + (0.02, -0.02, 0.86))      # thin iron posts and a rope: this rail stands right in front of the view up to the island
+        for a_, b_ in zip(tops[:-1], tops[1:]): pr.rope(q, a_, b_, 0.07, 0.014, 7, 'metal_dark', 5, (0.55, 0.55, 0.60))
         ladder(q, (-4.0, 0.45, 4.36), (-4.35, 0.35, 7.6), 0.44); v = np.array([(3.6, -1.1, 0), (3.6, -0.15, 0), (-2.7, -0.15, 0), (-2.7, -1.1, 0), (-2.7, -1.1, 4.36), (-2.7, -0.15, 4.36)]); q.collider_mesh('Stair', v, [(0, 3, 2, 1), (0, 1, 5, 4), (0, 4, 3), (1, 2, 5), (2, 3, 4, 5)]); q.collider('Landing', (1.7, 1.9, 0.12), (-3.52, -0.2, 4.26))
         pr.tin_plant(q, (-2.9, -0.95, 4.42), 0, 1.3); pr.lantern(q, (-2.95, -1.35, 3.55), 'amber', 'cage', light=(7.2, 0.96), hang=0.3); pr.barrel(q, (1.7, -0.45, -0.02), 0.9); pr.crate(q, (0.9, -0.5, -0.03), (0.6, 0.5, 0.4), open_=False); pr.sign(q, (3.05, 0.2, 2.5), (0, 1), size=0.6)
         pipe(q, [(2.95, -0.2, -0.1), (2.95, -0.2, 2.35), (2.4, -0.2, 2.62), (-1.0, -0.22, 2.66)], 0.06, 'metal_dark', tint=COOL); pr.vane(q, (2.6, 2.3, 4.35), 0, 60)

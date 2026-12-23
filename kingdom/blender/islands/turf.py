@@ -27,7 +27,7 @@ def lawn(part, coast, height, seed=1, step=lambda P: 1.0, lip=lambda P: np.ones(
     for j, (o, dr, th, fo) in enumerate(rows):
         off = ov * o if 0 <= o else np.full(n, o); off = off + fold * fo * (0.4 + 0.6 * w); q = C + N * off[:, None]; z = height(q[:, 0], q[:, 1]) - D * dr - (T * th if j < 9 else np.minimum(T, hang[0] * 1.3) * th) - (0.9 + 0.35 * noise1(s / 3, seed + 8) if j == 11 else 0); p = np.c_[q, z]
         uv = q.copy() if j == 0 else uv + N * np.linalg.norm(p - prev, axis=1)[:, None]; prev = p; V.append(p); U.append(uv.copy()); K.append(np.full(n, j / 11.0))
-    if grass is not None: import grass as gr; gr.along(grass[0], np.stack(V), smooth(0.55, 0.9, w), grass[1], seed=seed + 60, **grass[2])
+    if grass is not None: import grass as gr; gr.along(grass[0], np.stack(V), smooth(0.55, 0.9, w) * (1 if snap is None else ~snap(V[6])[0] & ~snap(V[3])[0]), grass[1], seed=seed + 60, **grass[2])
     m = len(rows); ring = np.vstack(V); RU = np.vstack(U); F, FU = [], []
     a = (np.arange(m - 1)[:, None] * n + np.arange(n)).ravel(); b = (np.arange(m - 1)[:, None] * n + (np.arange(n) + 1) % n).ravel(); R = np.vstack([np.c_[a, a + n, b], np.c_[b, a + n, b + n]]); earth = np.tile(np.repeat(np.arange(m - 1) >= 9, n), 2)
     # inner meadow

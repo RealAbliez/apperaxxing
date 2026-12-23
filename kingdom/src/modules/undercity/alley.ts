@@ -67,9 +67,9 @@ function puddle(ctx: Ctx, uLamp: { value: Vector4[] }, uLampColor: { value: Colo
         vec3 R = reflect(-V, N); float fr = pow(1.0 - kSat(V.y), 2.0);
         vec3 dir; vec4 vol = kVolume(vWP + vec3(0.0, 0.5, 0.0), vec3(0.0, 1.0, 0.0), dir);
         // what stands behind the mirror: dark house fronts low down, teal haze higher up, laid down in flat dabs
-        vec2 vf = normalize(V.xz + 1e-5), q = vec2(dot(vWP.xz, vf), dot(vWP.xz, vec2(-vf.y, vf.x)));
+        vec2 D = vWP.xz - cameraPosition.xz, q = vec2(length(D), atan(D.x, -D.y) * 6.0);      // seen from the viewer: metres away, and sideways
         float wash = kNoise2(vec2(q.x * 4.0, q.y * 0.9) + 3.0);
-        vec3 c = vec3(0.0100, 0.0205, 0.0265) * (0.80 + 0.55 * wash) + kAmbient(R, 1.0) * vec3(0.30, 0.46, 0.50) * smoothstep(0.15, 0.80, R.y) * (0.30 + 0.70 * vol.a) * fr;
+        vec3 c = vec3(0.0100, 0.0205, 0.0265) * (0.80 + 0.55 * wash) + kAmbient(R, 1.0) * vec3(0.15, 0.23, 0.25) * smoothstep(0.15, 0.80, R.y) * (0.30 + 0.70 * vol.a) * fr;
         // lamps: one soft upright stroke each
         vec2 Rh = normalize(R.xz + 1e-5); float sum = 0.0, core = 0.0; vec3 tone = vec3(0.0);
         for (int i = 0; i < ${MAX_LAMPS}; i++) {

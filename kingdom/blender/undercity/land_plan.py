@@ -35,12 +35,13 @@ def dist(P, L):
     for i in range(0, len(L), 200): d = np.minimum(d, np.min(np.linalg.norm(P[:, None] - L[None, i:i + 200], axis=2), axis=1))
     return d
 
-def ground(x, z, carve=True):
+def ground(x, z, carve=True, wide=False):
     """groundHeight of the blockout, plus the canal, the pool and a dip under the alley (its own floor is modelled elsewhere)."""
     P = np.stack([np.ravel(x), np.ravel(z)], 1).astype(float); r = np.hypot(P[:, 0] - BX, P[:, 1] - BZ); t = np.clip((r - U['basin']['inner']) / (U['basin']['outer'] - U['basin']['inner']), 0, 1); da = dist(P, ALLEY)
     lane = np.minimum(np.minimum(dist(P, STREET) - 5, da - 3), np.hypot(P[:, 0] - HAND[0], P[:, 1] - HAND[1]) - U['bearer']['plazaRadius']); h = t * t * (3 - 2 * t) * U['basin']['rim'] + np.clip(lane / 14, 0, 1) * (np.sin(P[:, 0] * 0.11) * np.cos(P[:, 1] * 0.09) * 1.6 + 1.2)
     if carve:
-        c = np.minimum(np.minimum(dist(P, CANAL), dist(P, CANAL2)) - CW / 2, np.hypot(P[:, 0] - POOL[0], P[:, 1] - POOL[1]) - U['pool']['radius'] + 0.5); h = h - 3.0 * np.clip(0.5 - c / 1.6, 0, 1); h -= 0.35 * np.clip((7.5 - da) / 2.5, 0, 1)
+        c = np.minimum(np.minimum(dist(P, CANAL), dist(P, CANAL2)) - CW / 2, np.hypot(P[:, 0] - POOL[0], P[:, 1] - POOL[1]) - U['pool']['radius'] + 0.5); h = h - 3.0 * (np.clip((1.3 - c) / 0.4, 0, 1) if wide else np.clip(0.5 - c / 1.6, 0, 1));   # wide: the basin mesh, whose edge hides under the quays
+        h -= 0.35 * np.clip((7.5 - da) / 2.5, 0, 1)
     return h.reshape(np.shape(x))
 # ---- second pass: what came later keeps its room. The lots are drawn first, on the old lines, so the town does not change everywhere; then lanes and canal bend around it.
 FEET = [np.array([c['from'][0], c['from'][2]], float) for c in LAY['chains']]      # the anchors of the giant chains, 11 x 11 m

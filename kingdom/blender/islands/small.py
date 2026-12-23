@@ -33,7 +33,7 @@ def roots(p, coast, height, n, k, seed):
     g = kit.rng(seed + 5); s = g.uniform(0, coast.n)
     while n > 0:
         for j in range(min(n, int(g.integers(1, 4)))):
-            q, o = coast.at(s + g.uniform(-2.2, 2.2), 1.0); L = k * (g.uniform(7, 15) if j == 0 else g.uniform(2.5, 6)); t = np.linspace(0, 1, 7)[:, None]; a = g.uniform(0, 6.283); d = np.r_[dirv(o), 0]; e = np.r_[dirv(o + 90), 0]; z = float(height(q[:1], q[1:2])[0]) - 0.9
+            q, o = coast.at(s + g.uniform(-2.2, 2.2), 1.0); L = k * (g.uniform(7, 15) if j == 0 else g.uniform(2.5, 6)); t = np.linspace(0, 1, 7)[:, None]; a = g.uniform(0, 6.283); d = np.r_[dirv(o), 0]; e = np.r_[dirv(o + 90), 0]; z = float(height(q[:1], q[1:2])[0]) - 0.5
             P = np.r_[q, z] - d * 1.4 + d * 1.9 * k * np.sin(np.minimum(t * 2.4, 1.57)) - [0, 0, 1] * t ** 1.25 * L + (e * np.sin(t * 5 + a) + d * np.cos(t * 4 + a)) * t * 0.09 * L; p.tube(P, k * (0.10 + 0.024 * L / k) * (1 - t[:, 0]) ** 0.75 + 0.03, 'bark', seg=5, caps=False, vtint=np.repeat(np.array([[0.86, 0.76, 0.70]]) * g.uniform(0.75, 1.0), 35, 0)); n -= 1
         s += coast.n * g.uniform(0.08, 0.22)
     p.build()

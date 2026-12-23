@@ -9,7 +9,7 @@ HUES = dict(violet=np.array([[.50, .42, .62], [.62, .50, .74], [.86, .72, .95]])
 RING = [(0, .20, 0, 0), (.30, .205, .15, .1), (.58, .165, .55, .05), (.80, .105, .35, .25), (.95, .03, .85, .8), (1.0, -.045, 1.0, 1), (.93, -.105, .9, .3), (.62, -.125, .25, 0), (.25, -.21, .05, 0), (0, -.30, 0, 0)]
 for i, b in enumerate(json.load(open(f'{ROOT}/.build/flora/fungus.json'))):
     P, N, w = np.array(b['at']), np.array(b['n']), b['size']; P = np.array([P[0], -P[2], P[1]]); N = np.array([N[0], -N[2], N[1]]); X = np.cross([0, 0, 1.0], N); X /= np.linalg.norm(X); Y = np.cross([0, 0, 1.0], X) * -1; n = 13; a = np.linspace(-.08, math.pi + .08, n)
-    ph = r.uniform(0, 6.28, 3); wave = 1 + .06 * np.sin(a * 3 + ph[0]) + .05 * np.sin(a * 5 + ph[1]); droop = .05 * np.sin(a * 4 + ph[2]); deep = r.uniform(.78, 1.0); skew = r.uniform(-.12, .12); H = HUES[b['hue']] * r.uniform(.88, 1.1); V, E, T, UV = [], [], [], []
+    ph = r.uniform(0, 6.28, 3); wave = 1 + .06 * np.sin(a * 3 + ph[0]) + .05 * np.sin(a * 5 + ph[1]); droop = .05 * np.sin(a * 4 + ph[2]); deep = r.uniform(.78, 1.0); skew = r.uniform(-.12, .12); H = HUES[b['hue']] * [.70, .64, .74] * r.uniform(.88, 1.1); V, E, T, UV = [], [], [], []
     for d, h, c, e in RING:
         R = w / 2 * d * (1 + (wave - 1) * d); x = np.cos(a) * R + skew * w * d * .5; y = np.sin(a) * R * deep * 1.25 - .02 * w; z = h * w * (.62 + .38 * np.sin(np.clip(a, 0, math.pi)) ** .5) + droop * w * d
         if d == 0: x = np.cos(a) * w * .10; y = np.full(n, -.03 * w)                         # the root sits in the wall

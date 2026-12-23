@@ -22,3 +22,11 @@ Owner of `blender/castles/` (not bridge*/court*), `src/modules/castles/corner.ts
 * STATE AT REPORT: all brief items exist, 483,666 tris, 12.1 MB packed, tsc clean, console clean. .blend sources saved next to the scripts.
   Rebuild (each a few seconds): `P=/opt/kingdom/venv/bin/python; cd blender/castles; $P corner_tower.py; $P gatehouse.py; $P turret.py; $P walls.py; $P skyline.py` (walls: east|west, skyline: hall|keep|east|west singly).
   Next if continued: skyline is 195k of a 120k budget (hall 94k, crown tower 24k); treetops on keepE / east are code-shaped lumps; not checked: walking the colliders, black silhouette render.
+
+## Round 1 of the critic loop
+* Rebuild everything: `P=/opt/kingdom/venv/bin/python; cd blender/castles; for f in corner_tower gatehouse turret walls skyline; do $P $f.py; done` (15 s), afterwards agent 3's `tools/flora/build_all.sh`.
+* parts.wash: broad calm washes, warmer darker foot, single rain runs (`runs`, hand `f.cols` to skin), `inner` = warm bounce at the foot of courtyard walls, violet above, `tone` per wall. Tints are cut at 1 by the packer: only darken.
+* parts.lampglass + LIT: yellow panes of the painted sun are `glass_window` cells (they glow), plus a SKT_light_window socket in front of every lit window.
+* walls.py: `gallery` (slate roof over the wall-walk), `bay` (balcony with canopy, door and banner). parts.relief: heraldic shield (ivy tower, courtyard side).
+* skyline.py: AIR = cooler, greyer ivory for everything behind the gate; P.FAR = fewer bevel rings; leaf blobs gone, SKT_plant_tree_01.. on keepE and east (extras height).
+* kit.sweep turns end caps inwards (lead informed); parts.py closes them itself.

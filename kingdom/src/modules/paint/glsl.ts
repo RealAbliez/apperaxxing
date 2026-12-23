@@ -149,7 +149,7 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
   if (low > 0.5) key += uShaftColor * kShaft(wp, normalize(s.N + s.Ng), (kWide.r - 0.5) * 0.65 + j * 0.15);
 
   float body = 1.0 - s.metal * 0.45;
-  vec3 c = (kPigment(mix(s.albedo, rich, band * 0.55) * mix(vec3(1.0), kSunPaint, 1.0 - low), key + local) + cool * amb) * body;
+  vec3 c = (kPigment(mix(s.albedo, rich, band * 0.55) * mix(vec3(1.0), kSunPaint, (1.0 - low) * mix(0.45, 1.0, smoothstep(0.50, 0.95, lit))), key + local) + cool * amb) * body;
 
   // ---- soft stepped highlight for metal, wet and polished surfaces
   if (s.gloss > 0.02) {

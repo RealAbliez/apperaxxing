@@ -1,7 +1,7 @@
 """Shared by the courtyard scripts: hand-laid paving of any shape, stone tints, outlines. Plan points are (x, y) with y = -Z (Blender)."""
 import math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from bridge_lib import *  # noqa: F403
+from broken import *  # noqa: F403
 import parts as P  # noqa: E402
 
 IVORY, TRIM, PAVE, GOLD = 'stone_ivory', 'stone_trim', 'paving_ivory', 'gold_aged'
@@ -39,7 +39,7 @@ def flag(p, o, z=0.0, col=(1, 1, 1), wear=0.0, tilt=None, h=0.0, base=-0.13, gap
     """One flagstone lying flat with its top at z."""
     g = p.r; o = ccw(o); 
     if area(o) < 0.10: return
-    o = cut_corners(inset(o, g.uniform(0.006, 0.020) if gap is None else gap), g, 0.03, 0.11, cutp); surf = lambda U, V, D: np.c_[U, V, D + z]
+    o = cut_corners(inset(o, g.uniform(0.006, 0.020) if gap is None else gap), g, 0.03, 0.11, cutp * 0.65); surf = lambda U, V, D: np.c_[U, V, D + z]
     stone(p, o, surf, h + g.uniform(-0.014, 0.014), base, mat, b, col, wear, tuple(g.normal(0, 0.007, 2)) if tilt is None else tilt, rings=2)
 
 

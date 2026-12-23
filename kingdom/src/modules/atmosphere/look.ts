@@ -31,8 +31,8 @@ export function untone(c: Color): Color {
 
 export const LOOK = {
   up: {
-    key: new Color(1.09, 0.885, 0.455),                 // low sun. Ivory in full light lands on about 235, 215, 180, in shade on 150, 135, 150
-    sky: new Color(0.50, 0.59, 0.76), side: new Color(0.410, 0.392, 0.545), bounce: new Color(0.36, 0.27, 0.235),
+    key: new Color(1.36, 1.08, 0.545),                 // low sun. Ivory in full light lands on about 235, 215, 180, in shade on 150, 135, 150
+    sky: new Color(0.50, 0.59, 0.76), side: new Color(0.385, 0.366, 0.530), bounce: new Color(0.36, 0.27, 0.235),
     shade: hex('#6D6C9A'),
     fogDensity: 0.0015,
   },

@@ -21,7 +21,7 @@ def tower_trees(W):
             if t.get('top') in ('garden', 'broken'): sk.append((np.array(t['pos'], float) + [0, t['h'] + (.2 if t['top'] == 'garden' else -1.5), 0], 1.0, {}))
         print('[trees] no SKT_plant_tree sockets, using the tower tops')
     for i, (p, s, e) in enumerate(sorted(sk, key=lambda q: (q[0][0], q[0][2]))):
-        h = float(e.get('height', (9.8, 7.6, 10.4, 6.5)[i % 4] * s)); out.append((('broad', 'broad', 'broad', 'slim')[i % 4], (14, 31, 23, 12)[i % 4], h, p - [0, .06, 0])); print('[trees] tower tree', p.round(1), round(h, 1))
+        h = float(e['height']) * 1.28 if 'height' in e else (9.8, 7.6, 10.4, 6.5)[i % 4] * s; out.append((('broad', 'broad', 'broad', 'slim')[i % 4], (14, 31, 23, 12)[i % 4], h, p - [0, .06, 0])); print('[trees] tower tree', p.round(1), round(h, 1))
     return out
 
 if __name__ == '__main__':

@@ -39,7 +39,7 @@ def ribs(p, i):
         for k in range(n):
             s = c + (C[k, 0] + C[k + 1, 0]) / 2; key = k == mid and seg == 2 and not broken
             if broken and G0 + cut[0] < s < G1 - cut[1]: continue
-            g = 0.012; a, b = C[k] + T[k] * g, C[k + 1] - T[k + 1] * g; t = RING * (1.22 if key else 1 + p.r.uniform(-0.03, 0.07)); e = (0.10 if key else 0) + p.r.uniform(0, 0.03); a0 = a - (M[k] * 0.14 if key else 0); b0 = b - (M[k + 1] * 0.14 if key else 0)
+            g = 0.004; a, b = C[k] + T[k] * g, C[k + 1] - T[k + 1] * g; t = RING * (1.22 if key else 1 + p.r.uniform(-0.03, 0.07)); e = (0.10 if key else 0) + p.r.uniform(0, 0.03); a0 = a - (M[k] * 0.14 if key else 0); b0 = b - (M[k + 1] * 0.14 if key else 0)
             y0, y1 = q0 - (e if q0 < -1 else 0), q1 + (e if q0 > 1 else 0); u, v = a + M[k] * t, b + M[k + 1] * t; z = lambda w, y: (c + w[0], y, w[1])
             p.hexa([z(a0, y0), z(b0, y0), z(b0, y1), z(a0, y1), z(u, y0), z(v, y0), z(v, y1), z(u, y1)], TRIM, bevel=0.05, seg=1, tint=stonetint(p.r, 0.08), skip_faces=(1,))
     V, F, U = [], [], []; C = offset_curve(kit.resample(ARCH, 0.9), 0.24); m = 5; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]
@@ -141,7 +141,7 @@ def pier(p, i, full=True):
                 if L > 2 and g.random() < 0.10 and nq > 1: continue
                 w, l = qs[b + 1] - qs[b], x1 - x0; loose = max(t - 0.12, 0); k = 1 - 0.10 * g.random() * (L > 1); m = kit.rot(z=yaw); pos = m @ np.array([(x0 + x1) / 2 * spread, (qs[b] + qs[b + 1]) / 2 * spread, 0]); drop = loose * g.uniform(-0.45, 0.55); tilt = g.normal(0, 1, 3) * 24 * loose ** 1.15
                 out = [(np.sign(pos[0]) * g.random(), np.sign(pos[1]) * g.random(), -0.6)] if g.random() < 0.15 + 0.35 * t and L > 1 else []
-                chunk(p, ((l - 0.02) * k, (w - 0.02) * k, (h - 0.015) * k), (s0 + c[0] + pos[0], c[1] + pos[1], z - h / 2 - drop), tilt + [0, 0, yaw], chips=int(g.integers(0, 3) if L < 3 else g.integers(1, 3)), broken=out, bevel=0.05, seg=1 if L > 0 else 1, tints=(stonetint(g), (0.95, 0.89, 0.88)), rng=g)
+                chunk(p, ((l - 0.02) * k, (w - 0.02) * k, (h - 0.015) * k), (s0 + c[0] + pos[0], c[1] + pos[1], z - h / 2 - drop), tilt + [0, 0, yaw], chips=int(g.integers(0, 2) if L < 3 else g.integers(1, 3)), broken=out, bevel=0.05, seg=1 if L > 0 else 1, tints=(stonetint(g), (0.95, 0.89, 0.88)), rng=g)
         z -= h
         if L in (1, 4) and full: p.socket(f'SKT_drip_pier_{i}{L}', (s0 + c[0], c[1], z - 0.2))
 
@@ -168,7 +168,7 @@ def flags(p, s0, s1, torn0=0.0, torn1=0.0):
             if b - a > 1.0: o += [(line(k + 1, mid), mid)]
             o += [(line(k + 1, b), b + sk[1]), (line(k, b), b)]
             if b - a > 1.0: o += [(line(k, mid), mid)]
-            o = ccw(np.array(o)); path = abs(mid) < 1.1; edge = ramp(abs(mid), 1.5, 3.0); j = g.uniform(0.010, 0.026); o = cut_corners(inset(o, j), g, 0.03, 0.10, 0.45); z = g.uniform(-0.014, 0.014); lift = g.random() < 0.035 and not path
+            o = ccw(np.array(o)); path = abs(mid) < 1.1; edge = ramp(abs(mid), 1.5, 3.0); j = g.uniform(0.010, 0.026); o = cut_corners(inset(o, j), g, 0.03, 0.10, 0.30); z = g.uniform(-0.014, 0.014); lift = g.random() < 0.035 and not path
             base = np.array(stonetint(g, 0.10)); t = base * (1.0 if path else 0.90) * (1 if path else [0.97, 0.95, 1.0]) * (1 - 0.05 * edge)
             tl = (g.uniform(0.03, 0.06) * g.choice([-1, 1]), g.uniform(-0.05, 0.05)) if lift else tuple(g.normal(0, 0.006, 2)); end = k in (0, len(cuts) - 2)
             stone(p, o, surf, z + (0.03 if lift else 0), -0.24 if end and (torn0 or torn1) else -0.12, PAVE, 0.028, tuple(np.clip(t, 0, 1)), 0.0, tl, rings=2)
@@ -192,11 +192,11 @@ def parapet(p, k, s0, s1, ends=(True, True), broken=(False, False), missing=0.08
     g = p.r; m = side(k); a, b = sorted((k * s0, k * s1)); f0, f1 = (sorted((k * ruin[0], k * ruin[1])) if ruin else (1e9, 1e9)); x = a; inn, out = CLEAR + 0.02, OUT
     foot = lambda V: 0.0
     while x < b - 0.05:
-        L = g.uniform(1.25, 2.1); L = b - x if b - x - L < 0.7 else L; r = [(x + 0.008, inn + g.uniform(-0.012, 0.012)), (x + L - 0.008, inn + g.uniform(-0.012, 0.012)), (x + L - 0.008, out + g.uniform(-0.012, 0.012)), (x + 0.008, out + g.uniform(-0.012, 0.012))]; mid = x + L / 2
+        L = g.uniform(1.25, 2.1); L = b - x if b - x - L < 0.7 else L; r = [(x + 0.003, inn + g.uniform(-0.012, 0.012)), (x + L - 0.003, inn + g.uniform(-0.012, 0.012)), (x + L - 0.003, out + g.uniform(-0.012, 0.012)), (x + 0.003, out + g.uniform(-0.012, 0.012))]; mid = x + L / 2
         if f0 < mid < f1: prism(p, r, -0.12, g.uniform(0.07, 0.20), IVORY, 0.05, 0.05, m=m, tint=stonetint(g), slope=(g.uniform(-0.05, 0.05), g.uniform(-0.08, 0.08)), seg=1)
         elif (f0 - 1.6 < mid < f1 + 1.6): prism(p, r, -0.12, g.uniform(0.42, 0.62), IVORY, 0.05, 0.05, m=m, tint=stonetint(g), slope=(g.uniform(-0.1, 0.1), g.uniform(-0.08, 0.08)), seg=1)
         elif L > 1.45 and g.random() < 0.62 and s1 - s0 > 4:                       # pierced stone: the sun draws a quatrefoil on the deck
-            P.plate(p, P.rect(L - 0.016, 0.98, 0, -0.12), [P.lobes(0.30, 4, 4, z=0.42)], thick=out - inn, y=0, mat=IVORY, bevel=0.035, m=m @ kit.mat4((mid, out, 0), (0, 0, 180)) if False else m @ kit.mat4((mid, inn, 0)), back=True, tint=stonetint(g, 0.06))
+            P.FAR = s1 < G0 - 3; P.plate(p, P.rect(L - 0.006, 0.98, 0, -0.12), [P.lobes(0.30, 4, 4, z=0.42)], thick=out - inn, y=0, mat=IVORY, bevel=0.035, m=m @ kit.mat4((mid, out, 0), (0, 0, 180)) if False else m @ kit.mat4((mid, inn, 0)), back=True, tint=stonetint(g, 0.06)); P.FAR = False
         else:
             prism(p, r, -0.12, 0.86, IVORY, 0.045, 0.03, m=m, tint=stonetint(g), seg=1, top=True)
             if L > 1.2 and NEAR(k, k * mid): P.plate(p, P.rect(L - 0.30, 0.56, 0, 0.12), [P.lobes(0.19, 4, 4, z=0.40)], thick=0.09, y=-0.055, mat=TRIM, bevel=0.028, m=m @ kit.mat4((mid, inn, 0)), tint=stonetint(g, 0.10))     # carved panel, blind quatrefoil
@@ -238,7 +238,7 @@ def baycoping(p, poly, m, seed, chip=False, crack=False, tris=220):
     ax = int(np.ptp(Q[:, 1]) > np.ptp(Q[:, 0])); S.carve(p, (TRIM, 'rock_cliff'), tris, 0.034, m @ kit.mat4((*c, 0)), (stonetint(g, 0.16), (1.0, 0.95, 0.92)), wear=lambda V, N_: np.clip(N_[:, 2], 0, 1) ** 2 * np.clip(0.12 + 0.75 * kit.noise(V * 1.4, 17), 0, 0.65), grain=ax)
 
 
-def postcap(p, m, w, z, h=0.24, seed=0, chip=False, tris=230):
+def postcap(p, m, w, z, h=0.24, seed=0, chip=False, tris=190):
     cap(w, h, seed, chip).carve(p, (TRIM, 'rock_cliff'), tris, 0.034, np.asarray(m) @ kit.mat4((0, 0, z)), (stonetint(kit.rng(seed), 0.12), (1.0, 0.95, 0.92)), wear=lambda V, N_: np.clip(N_[:, 2], 0, 1) ** 2 * np.clip(0.10 + 0.8 * kit.noise(V * 1.6, 5 + seed), 0, 0.7))
 
 
@@ -266,7 +266,7 @@ def bay(p, i, k, lamp):
         quad = [O[a], O[a + 1], inner[a + 1], inner[a]]; prism(p, ccw(np.array(quad)), -0.10, 0.86, IVORY, 0.04, 0.03, m=m, tint=stonetint(g), seg=1)
         n = (O[a + 1] - O[a]); n = np.array([n[1], -n[0]]) / np.linalg.norm(n); quad = [O[a] + n * 0.10, O[a + 1] + n * 0.10, inner[a + 1] - n * 0.10, inner[a] - n * 0.10]; quad = np.array(quad); parts_ = 2
         for b in range(parts_):                                                    # two or three copings per side, one of them chipped
-            u0, u1 = b / parts_ + (0.004 if b else 0), (b + 1) / parts_ - (0.004 if b < parts_ - 1 else 0); piece = ccw(np.array([quad[0] + (quad[1] - quad[0]) * u0, quad[0] + (quad[1] - quad[0]) * u1, quad[3] + (quad[2] - quad[3]) * u1, quad[3] + (quad[2] - quad[3]) * u0])); prism(p, piece, 0.855, 1.10 + g.uniform(-0.025, 0.02), TRIM, 0.05, 0.06, m=m, tint=stonetint(g, 0.12), seg=1, slope=tuple(g.normal(0, 0.012, 2)), wear=0.12) if i == 1 else baycoping(p, piece, m @ kit.mat4((0, 0, 0.853), (0, 0, g.normal(0, 0.4))), int(g.integers(1e6)), chip=(a + b + i) % 3 == 0, crack=(a * 2 + b + i) % 5 == 1, tris=200 if i > 2 else 160)
+            u0, u1 = b / parts_ + (0.004 if b else 0), (b + 1) / parts_ - (0.004 if b < parts_ - 1 else 0); piece = ccw(np.array([quad[0] + (quad[1] - quad[0]) * u0, quad[0] + (quad[1] - quad[0]) * u1, quad[3] + (quad[2] - quad[3]) * u1, quad[3] + (quad[2] - quad[3]) * u0])); prism(p, piece, 0.855, 1.10 + g.uniform(-0.025, 0.02), TRIM, 0.05, 0.06, m=m, tint=stonetint(g, 0.12), seg=1, slope=tuple(g.normal(0, 0.012, 2)), wear=0.12) if i == 1 else baycoping(p, piece, m @ kit.mat4((0, 0, 0.853), (0, 0, g.normal(0, 0.4))), int(g.integers(1e6)), chip=(a + b + i) % 3 == 0, crack=(a * 2 + b + i) % 5 == 1, tris=200 if i > 2 else 135)
     q = m @ kit.mat4((0, 4.20, 0)); W = 0.46
     if i == 3 and k > 0: S = Broken((-0.56, -0.56, -0.2), (0.56, 0.56, 1.7), 0.03); S.slab((0, 0, 0.7), (0.92, 0.92, 1.7), round=0.06); S.tear((0.5, -0.25, 1.0), 1.02, 0.20, 5, 0.42); S.crack([(-0.5, -0.47, 0.9), (-0.2, -0.47, 0.72), (0.02, -0.47, 0.35), (0.12, -0.47, 0.0)], 0.024); S.carve(p, (IVORY, 'rock_cliff'), 260, 0.05, q, (stonetint(g, 0.14), (1.0, 0.95, 0.92)), grain=2); return
     sq = lambda w: [(w, -w), (w, w), (-w, w), (-w, -w)]
@@ -351,7 +351,7 @@ def moss(V, N_, W):
 if __name__ == '__main__':
     parts = build()
     for p in parts[:2]: finish_paint(p, moss)
-    gone = cull(parts[:2], reach=0.5, share=0.2)
+    gone = cull(parts[:2], reach=0.5, share=0.25)
     for p in parts: p.deform(place); print(p.name, p.tris); p.build()
     V = np.array([v.co for v in gone.data.vertices]); gone.data.vertices.foreach_set('co', place(V).astype(np.float32).ravel())
     kit.finish(rays=40, occluders=[gone]); kit.save('blender/castles/bridge.blend'); kit.export('castles/bridge.glb')

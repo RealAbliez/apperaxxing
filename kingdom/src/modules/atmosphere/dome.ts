@@ -39,6 +39,9 @@ export function createDome(ctx: Ctx, tex: { band: Texture; cap: Texture }): Mesh
         vec3 c = texture(tBand, vec2(u, clamp((${E_TOP.toFixed(1)} - el) / ${(E_TOP - E_BOT).toFixed(1)}, 0.001, 0.999))).rgb;
         float hi = smoothstep(46.0, 54.0, el);
         if (hi > 0.0) c = mix(c, texture(tCap, 0.5 + 0.5 * vec2(d.x, d.z) / max(length(d.xz), 1e-4) * (90.0 - el) / ${CAP.toFixed(1)}).rgb, hi);
+        // away from the sun the evening sky is already deep: it sets off the lit towers
+        float away = smoothstep(0.35, -0.55, dot(normalize(d.xz + 1e-4), normalize(uSunDir.xz))) * (1.0 - uWorldMix);
+        c *= mix(vec3(1.0), mix(vec3(0.86, 0.86, 0.95), vec3(0.62, 0.78, 0.86), smoothstep(3.0, 36.0, el)), away);   // the lower value must match kCloudPaint
         c = kUntone(c) * uPaintGain;
         // real light on top of the painting, so the sun can bloom
         float sun = max(dot(d, uSunDir), 0.0);

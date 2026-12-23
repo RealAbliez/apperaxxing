@@ -18,3 +18,7 @@ Python bakes all cards into world-space chunks (`public/assets/flora/*.bin`), th
 * 20:30 complete version in the engine, all six cameras checked, console clean. After ANY change of castle, court, island or alley models: `tools/flora/build_all.sh` (plants stand where the old model was until then).
   Knobs: ivy = `guides()` in grow_ivy.py; lawn/bridge/court = `upper()` in scatter.py, alley = `lower()`; tree places = `PLACES`, `FAR` in skeleton.py; light = `LOOKS` in shader.ts; thinning = `LOD`, `REACH` in index.ts.
   Next: findings of the critic; Low quality still has more triangles than wanted.
+* 19:40 critic round 1: (all in `tools/flora/build_all.sh`)
+  - far ivy = new look `clump` (grow_ivy.py "from afar": dark mass, middle green, light tops); single leaves vanish at `SWAP` metres (index.ts) and the clumps appear. Curtain walls: `plant()` in `guides()`.
+  - terrace frame: small shade leaves (`small`), ivy tongues know `leaf`, `sun`. Court greens no longer brightened, because the court has sun now.
+  - tower trees at `SKT_plant_tree_*` (trees.py `tower_trees`), bracket fungus `blender/flora/fungus.py` (places from scatter.py lower), `SKT_ivy_stop_*` honoured in the alley, centroid varyings.

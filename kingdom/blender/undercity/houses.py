@@ -48,7 +48,7 @@ def house(W, D, floors, name='UND_House', seed=1, roof=None, plinth=0.32, wob=0.
             soffit(p, S); reach = f.get('over', 0.4) + 0.25
             joists(p, S.lo[0], S.lo[1], (0, -1, 0), reach, n_joists or max(4, int(W / 0.95)), tint=timber) if f.get('joists', True) else None
         for k in 'frlk':
-            q = f.get(k, ('flat', {})); a = {'width': (0.29, 0.40), **q[1]} if k in 'rl' and q[0] in 'uv' else q[1]; wall(p, S.walls[k], q[0], **a)      # side walls: calmer, broader boards
+            q = f.get(k, ('v', dict(tint=(0.60, 0.67, 0.74), width=(0.34, 0.48)))); a = {'width': (0.29, 0.40), **q[1]} if k in 'rl' and q[0] in 'uv' else q[1]; wall(p, S.walls[k], q[0], **a)      # side walls: calmer, broader boards
         frame(p, S, walls=f.get('fw', 'frl'), tint=timber, mids=f.get('mids', {}), rails=f.get('rails', {}), braces=f.get('braces', {}), post=f.get('post', 0.22))
     if plinth:
         S0 = stack[0]; doors = [o for o in floors[0].get('f', ('', {}))[1].get('opens', ()) if o['t'] == 'door']
@@ -152,7 +152,7 @@ def E1():
 def E2():
     """The washerwoman: plaster and patches, shutters, a pulley with a basket."""
     p = house(7.8, 5, [dict(h=3.0, f=('plaster', dict(opens=[door(2.2, tint=TEAL), win(-1.3, 1.0, 1.0, 1.05, None, [(-1, 15), (1, 6)], paint=WINE)], wounds=[rag(rng(31), 4.4, 0.8, 0.6, 0.5, 11)], tint=PLAS_D)), r=('v', dict(tint=(0.42, 0.5, 0.58))), mids={'l': [2.9]}),
-        dict(h=2.8, over=0.3, f=('v', dict(opens=[win(-1.8, 0.8, 0.95, 1.15, None, [(-1, 170), (1, 165)], paint=SAND), win(1.6, 0.8, 0.95, 1.15, AMBER, [(1, 158)], paint=SAND)], tint=(0.48, 0.54, 0.6), odd=[(OLD, 0.15)])), r=('v', dict(tint=(0.42, 0.5, 0.58))), mids={'f': [3.9], 'l': [2.6]}),
+        dict(h=2.8, over=0.3, f=('v', dict(opens=[win(-1.8, 0.8, 0.95, 1.15, None, [(-1, 170), (1, 165)], paint=SAND), win(1.6, 0.8, 0.95, 1.15, AMBER, [(1, 158)], paint=SAND)], tint=(0.48, 0.54, 0.6), odd=[(OLD, 0.15)])), r=('v', dict(tint=(0.56, 0.62, 0.68), opens=[win(-1.35, 0.40, 0.72, 0.92, AMBER, [(1, 150)], grid=(2, 3), paint=TEAL)])), mids={'f': [3.9], 'l': [2.6]}),
         dict(h=2.6, over=0.32, f=('plaster', dict(opens=[win(0.5, 0.8, 1.05, 1.1, AMBER, [(-1, 165), (1, 150)], paint=TEAL)], wounds=[rag(rng(41), 1.5, 1.6, 0.6, 0.4)], tint=PLAS)), r=('u', dict(tint=(0.44, 0.52, 0.6))), braces={'f': [((0.3, 0.3), (1.0, 2.2)), ((7.6, 0.3), (6.8, 2.2))]})], 'UND_House_E2', 92, lambda p, S: gable(p, S, 2.6, 'y', (0.5, 0.6), skin='sheets', skin2='shingles', tint=RUST, wall='planks', wall_tint=(0.46, 0.52, 0.58), tip=-0.3))
     for x in (-3.6, 0.6, 3.6): knee(p, (x, -0.10, 1.9), (x, -0.45, 2.95))
     pr.pulley(p, (2.5, -0.62, 8.9), drop=2.3); return p

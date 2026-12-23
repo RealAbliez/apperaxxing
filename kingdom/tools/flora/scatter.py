@@ -143,7 +143,7 @@ def upper():
     P, N, D = B.points(.85, lambda D, P: step(.22, .06, edge(D)) * step(.5, .68, fbm(P, 5, 95)), r, q); A.fern(P, N, r.uniform(.30, .62, len(P)), B.off[D['i'][:, 0], D['i'][:, 1]])
     P, N, D = B.points(.7, lambda D, P: step(.3, .06, edge(D)) * step(.62, .72, fbm(P, 4, 97)), r, q); A.flower(P, N, .30, ('flower_butter1', 'flower_white0'))
     sockets(W, A, r)
-    at = lambda c: Cards().extend(c, move=HERO); print(f'[scatter] {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); small, tall = split(A.tufts, .5); write('flora/ground.bin', [Group('ground', 'quad', at(small), 48), Group('ground', 'card', at(tall), 48), Group('ground', 'long', at(A.leaves), 64), Group('canopy', 'quad', at(A.shrubs), 110)])
+    at = lambda c: Cards().extend(c, move=HERO); print(f'[scatter] {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); small, tall = split(A.tufts, .5); write('flora/ground.bin', [Group('ground', 'quad', at(small), 70), Group('ground', 'card', at(tall), 90), Group('ground', 'long', at(A.leaves), 90), Group('canopy', 'quad', at(A.shrubs), 110)])
 
 def split(c, size):
     """Small plants get two triangles, big ones enough to bend."""
@@ -191,12 +191,12 @@ def lower():
         q, n, f = W.samples(near=np.array(at) * [1, .6, 1] + [0, .6, 0], radius=1.7, gap=.35, seed=6, faces=wood); ok = (q[:, 1] > .35) & (q[:, 1] < 3.2); q, n = q[ok], n[ok]; k = thin(q, 1.9, r); stacks += [(q[i] + n[i] * .6, -n[i], r.uniform(.6, .95)) for i in k[:16]]
     for g, (o, d, s) in enumerate(stacks):
         side = np.array([-d[2], 0, d[0]]); side = side / np.linalg.norm(side); hue = 'cyan' if g % 4 == 2 else 'violet'; y = 0
-        for j, w in enumerate(np.array([.34, .40, .28, .33, .20, .15][:6 if s > .7 else 4]) * s * r.uniform(.9, 1.1, 6)[:6 if s > .7 else 4]):
-            O = o + side * ((-1) ** j * r.uniform(.03, .11) * s) + UP * y; y += w * r.uniform(.42, .58) + .02; t, i = W.cast(O[None], d[None])
+        for j, w in enumerate(np.array([.36, .46, .30, .38, .22][:5 if s > .7 else 4]) * s * r.uniform(.9, 1.1, 5)[:5 if s > .7 else 4]):
+            O = o + side * ((-1) ** j * r.uniform(.03, .11) * s) + UP * y; y += w * r.uniform(.50, .72) + .03; t, i = W.cast(O[None], d[None])
             if not np.isfinite(t[0]) or t[0] > 1.6 or W.mat[i[0]] in ('glass_window', 'moss') or abs(W.N[i[0], 1]) > .5: continue
             nn = W.N[i[0]] * [1, 0, 1]; out.append(dict(group=g, at=(O + d * t[0]).tolist(), n=(nn / np.linalg.norm(nn)).tolist(), size=float(w), hue=hue))
     json.dump(out, open(f'{ROOT}/.build/flora/fungus.json', 'w')); print(f'[scatter] {len(out)} fungus brackets')
-    sockets(W, A, r); small, tall = split(A.tufts, .5); print(f'[scatter] lower: {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); write('flora/lees.bin', [Group('ground', 'quad', small, 60), Group('ground', 'card', tall, 60), Group('ground', 'long', A.leaves, 60)])
+    sockets(W, A, r); small, tall = split(A.tufts, .5); print(f'[scatter] lower: {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); write('flora/lees.bin', [Group('ground', 'quad', small, 90), Group('ground', 'card', tall, 90), Group('ground', 'long', A.leaves, 90)])
 
 if __name__ == '__main__':
     a = sys.argv[1] if len(sys.argv) > 1 else 'all'

@@ -92,7 +92,13 @@ void main() {
   // the dark sky mirrors at a flat angle, thin ripples catch it
   float rim = pow(1.0 - max(normalize(cameraPosition - vWP).y, 0.0), 4.0);
   s.emissive = uLoSky * (line * 0.16 + rim * 0.22);
-  outColor = vec4(kFog(kPaintLight(s, vWP, brush, dist), vWP), 1.0);
+  vec3 c = kPaintLight(s, vWP, brush, dist) * mix(0.42, 0.75, rim);
+  // lamps on the quays stand in the water as long broken strokes
+  vec3 away = normalize(vec3(vWP.x - cameraPosition.x, 0.0, vWP.z - cameraPosition.z)), dir; float glint = 0.0; vec3 lamp = vec3(0.0);
+  for (int i = 0; i < 4; i++) { vec4 v = kVolume(vWP + away * (float(i) * 1.6 + 0.4) + vec3(0.0, 1.8 + 0.4 * float(i), 0.0), s.Ng, dir); lamp += v.rgb * 0.25; }
+  glint = smoothstep(0.50, 0.62, kNoise2(vec2(dot(vWP.xz, vec2(-away.z, away.x)) * 0.7, dot(vWP.xz, away.xz) * 2.4) + uTime * 0.15) * 0.7 + brush.r * 0.3);
+  c += lamp * (0.05 + 0.34 * glint);
+  outColor = vec4(kFog(c, vWP), 1.0);
 }`;
 
 /** The green water in the palm: slow light in the pool, streaks that run down the trickles. */

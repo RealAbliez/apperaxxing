@@ -37,9 +37,9 @@ def splat(occ, X, Y, R, seed):
 
 def pools():
     """[(x, z, radius m, strength, colour)]: about thirty places where people meet. They are what the eye finds from three hundred metres."""
-    r = kit.rng(33); P = [(x, z, 15 if c == 'amber' else 13, 3.4 if c == 'amber' else 1.5, c) for x, z, R, c in lp.SQUARES]
+    r = kit.rng(33); P = [(x, z, 15 if c == 'amber' else 13, 2.3 if c == 'amber' else 1.3, c) for x, z, R, c in lp.SQUARES]
     d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(lp.STREET, axis=0), axis=1))]
-    for i, q in enumerate(np.arange(4, d[-1], 11.5)): P.append((np.interp(q, d, lp.STREET[:, 0]) + r.uniform(-1, 1), np.interp(q, d, lp.STREET[:, 1]), r.uniform(10, 14), r.uniform(2.4, 3.6), 'amber'))
+    for i, q in enumerate(np.arange(4, d[-1], 11.5)): P.append((np.interp(q, d, lp.STREET[:, 0]) + r.uniform(-1, 1), np.interp(q, d, lp.STREET[:, 1]), r.uniform(9, 13), (2.6 if i % 2 else 1.3) * r.uniform(0.85, 1.2), 'amber'))
     for l, w, b in lp.LANES:
         if b < 0.6: continue
         for x, z in kit.resample(l, 5.0):
@@ -58,7 +58,7 @@ def main():
     L = np.zeros((N, N, 3), np.float32); PO = pools()
     def add(x, z, R, k, c, i, soft):
         X, Y = px((x, z)); x0, y0, v = splat(occ, X, Y, R * S, i * 1.7); n = v.shape[0]; yy, xx = np.mgrid[0:n, 0:n]; d = np.hypot(xx + x0 - X, yy + y0 - Y) / S; f = v * k / (1 + (d / soft) ** 2) * np.clip(1 - d / R, 0, 1) ** 1.3
-        m = np.clip(f / 1.6, 0, 1)[..., None]; col = f[..., None] * (FALL[c] * (1 - m) + CORE[c] * m); a, b = max(0, -y0), max(0, -x0); e, h = min(n, N - y0), min(n, N - x0)
+        m = np.clip(f / 3.2, 0, 1)[..., None]; col = f[..., None] * (FALL[c] * (1 - m) + CORE[c] * m); a, b = max(0, -y0), max(0, -x0); e, h = min(n, N - y0), min(n, N - x0)
         if e > a and h > b: L[y0 + a:y0 + e, x0 + b:x0 + h] += col[a:e, b:h]
     for i, (x, y, z, c, k, R, yaw) in enumerate(plan['lamps']): add(x + 0.55 * math.sin(yaw), z + 0.55 * math.cos(yaw), 7.5, 0.55 * k, c, i, 1.5)
     for i, (x, z, R, k, c) in enumerate(PO): add(x, z, R, k, c, i, 0.36 * R)

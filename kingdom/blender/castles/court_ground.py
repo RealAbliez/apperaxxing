@@ -29,17 +29,18 @@ def paving(p):
     C = kit.resample(MAIN, 1.0); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; Q = np.stack([T[:, 1], -T[:, 0]], 1); ground(p, np.vstack([C + Q * 3.3, (C - Q * 3.3)[::-1]]), -0.052)
     path(p, [GATE + [0, -0.02], GATE + [0.3, 6.0]], lambda f: 8.6 + 3.4 * f, avoid=av[:1])
     path(p, MAIN, lambda f: 6.6 + 0.8 * f + 5.4 * max(0, f - 0.72) ** 1.2 * 3, avoid=av, across=(0.85, 1.6), course=(0.7, 1.2))
-    path(p, [DISC + [-0.6, 3.6], FOUNT + [0.6, -7.2]], 4.4, avoid=av); path(p, [GATE + [-4.0, 4.0], GATE + [-6.6, 2.0], GATE + [-8.6, -1.4]], 1.7, across=(0.9, 1.7), ragged=0.1)
+    path(p, [DISC + [-0.6, 3.6], FOUNT + [0.6, -7.2]], 4.4, avoid=av); path(p, [GATE + [-4.0, 4.0], GATE + [-6.6, 2.0], GATE + [-8.6, -1.4]], 1.7, z=-0.022, across=(0.9, 1.7), ragged=0.1)
     # stepping stones towards the wall stair: each lies alone in the grass
     S = kit.resample(WESTPATH, 0.98)
     for i, c in enumerate(S[:-1]):
+        if np.linalg.norm(c - FOUNT) < PLACE_R + 0.75: continue
         d = S[i + 1] - c; d /= np.linalg.norm(d); n = np.array([-d[1], d[0]]); r = g.uniform(0.46, 0.58); w = g.uniform(0.75, 1.1); a = np.sort(g.uniform(0, 1, 7) * 0.5 + np.arange(7)) * 2 * np.pi / 7.2; o = c + np.outer(np.cos(a) * r, d) + np.outer(np.sin(a) * w, n) + n * g.uniform(-0.15, 0.15); flag(p, o, g.uniform(-0.03, 0.01), tint(g, 0.14, (0.93, 0.91, 0.95)), 0.0, h=0.0)
     # the disc in front of the gate: dark rim, gold line, pale rays, crown and sun
     dark, pale, honey = (0.52, 0.49, 0.62), (1, 1, 1), (0.98, 0.80, 0.50)
     ring(p, DISC, 4.42, DISC_R - 0.02, 26, 0.1, dark, 0.14); ring(p, DISC, 4.22, 4.42, 20, 0.3, honey, 0.10, gap=0.012, cutp=0.2, b=0.02)
     ring(p, DISC, 3.42, 4.22, 18, 0.0, pale, 0.06); ring(p, DISC, 3.27, 3.42, 16, 0.2, dark, 0.1, gap=0.010, cutp=0.2, b=0.02)
-    ring(p, DISC, 2.2, 3.27, 16, 0.12, (0.86, 0.85, 0.92), 0.08); ring(p, DISC, 0.95, 2.2, 10, 0.4, (0.90, 0.88, 0.94), 0.08); ring(p, DISC, 0, 0.95, 5, 0.0, (0.88, 0.86, 0.94), 0.05)
-    lay = np.eye(4); lay[:3, 0], lay[:3, 1], lay[:3, 2] = (-1, 0, 0), (0, 0, -1), (0, -1, 0); lay[:3, 3] = (*(DISC + [0, -0.35]), 0.045); inlay(p, lay @ np.diag([1, 1, 1.22, 1.0]), 4.7)
+    ring(p, DISC, 2.2, 3.27, 16, 0.12, (0.56, 0.54, 0.68), 0.12); ring(p, DISC, 0.95, 2.2, 10, 0.4, (0.60, 0.57, 0.70), 0.12); ring(p, DISC, 0, 0.95, 5, 0.0, (0.58, 0.55, 0.70), 0.10)      # dark field, so that the gold reads
+    lay = np.eye(4); lay[:3, 0], lay[:3, 1], lay[:3, 2] = (-1, 0, 0), (0, 0, -1), (0, -1, 0); lay[:3, 3] = (*(DISC + [0, -0.35]), 0.045); inlay(p, lay @ np.diag([0.86, 1, 1.24, 1.0]), 4.7)      # drawn out lengthways: it is always seen at a low angle
     # round place: rings that get calmer outwards, the last one ragged
     r = 5.0; R_ = [5.0, 5.75, 6.55, 7.4, 8.05, PLACE_R + 0.05]
     for i, (a, b) in enumerate(zip(R_[:-1], R_[1:])): n = int(2 * math.pi * (a + b) / 2 / (1.0 + 0.1 * i)); ring(p, FOUNT, a, b, n, g.uniform(0, 1), dark if i == 3 else pale, 0.16 if i != 3 else 0.12, skip=(lambda c: g.random() < 0.05) if i == 4 else None)
@@ -60,7 +61,7 @@ def fountain(p, wat):
         prism(p, sq(0.27, c - 0.10), 0.05, 1.36, TRIM, 0.06, 0.05, m=cm, tint=tint(g, 0.05), seg=1); prism(p, sq(0.35, c - 0.10), 1.30, 1.50, TRIM, 0.06, 0.06, bottom=True, m=cm, seg=1); p.lathe([(0.15, 1.48), (0.15, 1.52)] + [(max(0.235 * math.cos(q), 0), 1.72 + 0.235 * math.sin(q)) for q in np.linspace(-1.0, math.pi / 2, 7)], at=(0, -c + 0.10, 0), mat=GOLD if i % 2 else TRIM, seg=14, bevel=0, m=cm)
     loft(p, [oc(r - 0.55, 1.05), oc(r - 0.55, 0.30), oc(r - 0.60, 0.24), oc(0.4, 0.22)], IVORY, None, m=m, tint=(0.72, 0.80, 0.80), wear=0.45, flip=False)
     def bowl(R, z, depth, lobes=12, foot=0.35):                                   # scalloped shell: outside, lip, inside
-        n = lobes * 4; a = np.linspace(0, 2 * np.pi, n, endpoint=False); sc = np.abs(np.sin(a * lobes / 2)) ** 0.7; q = lambda rr, h, k: np.stack([np.cos(a) * rr * (1 + k * (sc - 0.6)), np.sin(a) * rr * (1 + k * (sc - 0.6)), np.full(n, h) + 0.05 * R * k * 3 * (sc - 0.6)], 1)
+        n = lobes * (4 if R > 1 else 3); a = np.linspace(0, 2 * np.pi, n, endpoint=False); sc = np.abs(np.sin(a * lobes / 2)) ** 0.7; q = lambda rr, h, k: np.stack([np.cos(a) * rr * (1 + k * (sc - 0.6)), np.sin(a) * rr * (1 + k * (sc - 0.6)), np.full(n, h) + 0.05 * R * k * 3 * (sc - 0.6)], 1)
         rings = [q(foot, z - depth, 0), q(foot * 1.25, z - depth * 0.92, 0.02), q(R * 0.55, z - depth * 0.72, 0.09), q(R * 0.84, z - depth * 0.42, 0.12), q(R * 0.97, z - depth * 0.12, 0.10), q(R * 1.03, z - 0.02, 0.09), q(R * 1.02, z + 0.05, 0.09), q(R * 0.95, z + 0.04, 0.09), q(R * 0.88, z - depth * 0.12, 0.08), q(R * 0.6, z - depth * 0.42, 0.03), q(0.1, z - depth * 0.5, 0)]
         loft(p, rings, TRIM, [0, 0.4, 0, 0, 0.1, 0.8, 1.0, 0.7, 0, 0, 0], m=m, wear=lambda V: np.clip(0.35 + 0.5 * kit.noise(V * 1.4, 31), 0, 0.6) * (V[:, 2] < z - depth * 0.05))
         disc = q(R * 0.92, z - 0.035, 0.08); c = [(0, 0, z - 0.03)]; wat.mesh(np.vstack([disc, c]), [(i, (i + 1) % n, n) for i in range(n)], 'water', [(v[0], v[1]) for i in range(n) for v in (disc[i], disc[(i + 1) % n], c[0])], None, m=m)
@@ -79,6 +80,6 @@ def fountain(p, wat):
 
 kit.reset(); a, b, c = kit.Part('CRT_Paving', 21), kit.Part('CRT_Fountain', 22), kit.Part('CRT_Water', 23)
 paving(a); fountain(b, c); p0 = np.array([*DISC, 0])
-finish_paint(a, moss_up(0.16, 0, 3)); finish_paint(b, moss_up(0.16, 0.02, 8, (1.0, 0.45)))
+finish_paint(a, moss_up(0.16, 0, 3)); finish_paint(b, moss_up(0.16, 0.02, 8, (1.0, 0.45))); gone = cull((a, b), reach=0.4, share=0.12)
 for q in (a, b, c): print(q.name, q.tris); q.build()
-kit.finish(rays=40, dist=4.0); kit.export('castles/court_ground.glb')
+kit.finish(rays=40, dist=4.0, occluders=[gone]); kit.save('blender/castles/court_ground.blend'); kit.export('castles/court_ground.glb')

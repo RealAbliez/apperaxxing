@@ -48,7 +48,7 @@ void main() {
   vec4 paint = clamp(vPaint, 0.0, 1.0); vec3 tint = clamp(vTint, 0.0, 4.0), N = normalize(vN); float dist = distance(cameraPosition, vWP);
   bool ground = vLayer == 11 || vLayer == 12, isHouse = vHouse.x > 0.5, stone = vLayer == 10 || vLayer == 23;
   vec4 brush = kBrush(N.y > 0.55 && !isHouse ? vWP.xz : vUvM * vec2(0.6, 1.6), dist);
-  vec4 f = uLayerFlat[vLayer]; vec3 alb = f.w > 0.5 ? f.rgb : textureLod(uPaintAlbedo, vec3(vUvM * uLayerInfo[vLayer].x, float(vLayer)), 5.5).rgb; alb *= tint;
+  vec4 f = uLayerFlat[vLayer]; vec3 alb = f.w > 0.5 ? f.rgb : textureLod(uPaintAlbedo, vec3(vUvM * uLayerInfo[vLayer].x, float(vLayer)), 8.0).rgb; alb *= tint;
   float la = max(kLuma(alb), 0.004), top = smoothstep(0.25, 0.55, N.y);
   if (isHouse) {   // slate, rust and timber keep their hue, but every roof is lighter than every wall
     float own = vHouse.y; vec3 hue = max(mix(vec3(1.0), alb / la, 0.95), 0.25);
@@ -70,14 +70,14 @@ void main() {
   if (top < 0.5 && !ground) lamp = townLamp(vWP.xz + normalize(N.xz + 1e-4) * 1.7, 1.0) * exp(-max(vWP.y - 2.5, 0.0) * 0.16) * 1.5;
   else if (isHouse) { vec3 r = max(townLamp(vWP.xz + N.xz * 1.4 + torn * 0.5, 2.4) - 0.02, 0.0); lamp = r * (0.45 + 0.6 * brush.r); }
   else lamp = townLamp(vWP.xz + torn * 0.6, 0.5) * exp(-max(vWP.y - 3.0, 0.0) * 0.12) * (0.62 + 0.76 * brush.g);
-  c += (alb * 0.95 + 0.028) * lamp * 1.9 * mix(0.6, 1.0, ao);
+  c += (alb * 0.95 + 0.028) * lamp * 2.5 * mix(0.6, 1.0, ao);
 
   // evening sun: the open hand stands in it and throws its shadow over the square behind
   bool hand = distance(vWP.xz, vec2(-2.0, 80.0)) < 15.0 && vWP.y > 1.2;
   float sun = hand ? smoothstep(6.0, 14.0, vWP.y) * 0.55 : townSun(vWP + vec3(torn.x, 0.0, torn.y) * 0.5, 0.0);
   float ndl = dot(N, normalize(vec3(-0.08, 1.0, 1.25))) + (brush.r - 0.5) * 0.16;
   sun *= smoothstep(0.04, 0.30, ndl) * 0.62 + smoothstep(0.55, 0.78, ndl) * 0.38;
-  c += (alb * 0.8 + 0.035) * vec3(1.0, 0.76, 0.43) * sun * 1.35;
+  c += (alb * 0.8 + 0.035) * vec3(1.0, 0.72, 0.36) * sun * 2.2;
 
   if (vLayer == 28) c = mix(c, tint * tint * vec3(1.5, 1.2, 0.9), smoothstep(0.10, 0.45, max(tint.r, max(tint.g, tint.b))));
   outColor = vec4(townAir(clamp(c, 0.0, 24.0), vWP), 1.0);

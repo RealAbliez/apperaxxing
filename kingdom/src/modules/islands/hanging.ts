@@ -72,6 +72,7 @@ export class Hanging {
       const list = mine.map((r) => new Matrix4().compose(new Vector3(r[1], r[2], r[3]), new Quaternion().setFromEuler(new Euler(r[6] * Math.PI / 180, r[5] * Math.PI / 180, r[7] * 0.2)), ONE.clone().multiplyScalar(r[4])));
       for (const m of meshes(root, `ISL_Rock_${'ABCDEFG'[kind]}`)) {
         const mesh = this.instanced(m, list, `ISL_Rock_${kind}`);
+        if (m.name.includes('_Grass') || m.parent?.name.includes('_Grass')) mesh.material = ctx.materials.cloth;
         mesh.frustumCulled = false;
         mine.forEach((r, i) => {
           const base = new Vector3(), q = new Quaternion(), s = new Vector3(), a = r[7] * 43.1;

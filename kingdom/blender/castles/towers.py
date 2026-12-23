@@ -91,7 +91,7 @@ class Tower:
     # ---- the crown
     def crown(s, n=None, broken=None, missing=None, merl=1.7, roofed=True, frieze=True):
         """Corbels, small arches, gallery, battlements. Merlons stand between z = h - 1.9 and h - 0.2; the roof sits above on a drum."""
-        p, r, h, d = s.p, s.r, s.h, s.detail; rs = float(s.R(s.zc)); Rc = r * s.over; n = n or (int(np.clip(round(2 * math.pi * Rc / 2.6), 12, 18)) if d else 10); zt = s.zt; hc = zt - s.zc; out = Rc - rs; w = min(0.9, 2 * math.pi * rs / n * 0.42); sg = max(n * 2, 36) if d > 1 else 20
+        p, r, h, d = s.p, s.r, s.h, s.detail; rs = float(s.R(s.zc)); Rc = r * s.over; n = n or (int(np.clip(round(2 * math.pi * Rc / 2.6), 12 if not P.FAR else 10, 18 if not P.FAR else 14)) if d else 10); zt = s.zt; hc = zt - s.zc; out = Rc - rs; w = min(0.9, 2 * math.pi * rs / n * 0.42); sg = max(n * 2, 36) if d > 1 else 20
         for i in range(n): a = 360 / n * (i + .5); P.corbel(p, P.at((math.sin(math.radians(a)) * (rs - .05), -math.cos(math.radians(a)) * (rs - .05), zt), a), w * s.rng.uniform(.95, 1.05), out - .02, hc * s.rng.uniform(.94, 1.03), d)
         ch = 2 * Rc * math.sin(math.pi / n); wb = min(w * Rc / rs * .8, ch * .5); rise = min((ch - wb) * .62, hc * .62); top = 0.45
         for i in range(n if d else 0):      # little arches, bent to the round

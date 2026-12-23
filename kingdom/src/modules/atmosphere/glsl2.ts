@@ -35,7 +35,8 @@ float kCascade(highp sampler2DShadow map, int i, vec3 wp, vec3 n, float softness
 
 /** Key-light shadow, 0 = in shadow. n = geometric normal, softness in metres. */
 float kKeyShadow(vec3 wp, vec3 n, float viewDist, float softness) {
-  float s = 1.0;
+  float s = 1.0, deep = 1.0;
+  if (wp.y < 298.0 && uWorldMix < 0.5) deep = mix(mix(0.22, 1.0, smoothstep(264.0, 299.0, wp.y)), 1.0, smoothstep(105.0, 150.0, distance(wp.xz, vec2(-4.0, 40.0))));   // the evening drains out of the hero rock towards its foot, so the castle keeps the light
   if (viewDist < uShadowInfo[0].x && uShadowInfo[0].w > 0.5) {
     s = kCascade(uShadowMap[0], 0, wp, n, softness);
     float f = smoothstep(uShadowInfo[0].x * 0.86, uShadowInfo[0].x, viewDist);
@@ -48,7 +49,7 @@ float kKeyShadow(vec3 wp, vec3 n, float viewDist, float softness) {
     s = kCascade(uShadowMap[2], 2, wp, n, softness);
     s = mix(s, 1.0, smoothstep(uShadowInfo[2].x * 0.8, uShadowInfo[2].x, viewDist));
   }
-  return s;
+  return s * deep;
 }
 
 /** Three-way ambient: sky from above, coloured sides, bounce from below. */
@@ -110,7 +111,7 @@ float kShaft(vec3 wp, vec3 n, float jitter) {
     float d = length(wp - a.xyz - ax * h * len);
     s += (1.0 - smoothstep(r * 0.62, r, d + jitter * r * 0.3)) * kSat(dot(n, -ax) * 1.2 + 0.1);
   }
-  return s;
+  return s * mix(0.09, 1.0, uWorldMix);   // from the bridges the landing light is a hint, not a white disc
 }
 
 /** Colour of the air in direction v (scene-linear). Must match air.ts. */
@@ -157,9 +158,9 @@ vec3 kDeepAir(vec3 color, vec3 wp, vec3 v, float fl) {
   float torn = v.y < -0.05 ? kNoise2(wp.xz * 0.021 + 5.0) - 0.5 : 0.0, outer = smoothstep(0.74, 1.22, r + torn * 0.42) * (1.0 - up);
   hz *= 1.0 + torn * 0.55 * outer;
   m *= mix(1.75, 0.45, clear);
-  color *= mix(mix(6.2, 1.6, smoothstep(0.62, 0.98, r)), 1.0, up);
-  color /= 1.0 + 0.55 * max(kLuma(color) - 0.25, 0.0) * (1.0 - up);                                      // plazas and sunbeams glow, they do not burn out                                        // eyes used to the sunset still see the lamps and roofs down there
-  color = mix(color, hz, max(kSat(fl * mix(0.74, 0.42, clear)), 0.86 * outer));   // the empty ground outside the city sinks into mist
+  color *= mix(mix(7.4, 1.6, smoothstep(0.62, 0.98, r)), 1.0, up);
+  { float l = kLuma(color); color *= mix(1.0, min(1.0, (0.55 + 0.95 * (1.0 - exp(-max(l - 0.55, 0.0) / 1.3))) / max(l, 1e-3)), step(0.55, l) * (1.0 - up)); }                                      // plazas and sunbeams glow, they do not burn out                                        // eyes used to the sunset still see the lamps and roofs down there
+  color = mix(color, hz, max(kSat(fl * mix(0.74, 0.38, clear)), 0.92 * outer));   // the empty ground outside the city sinks into mist
   return mix(color, hz * 1.55 + vec3(0.012, 0.012, 0.010), m);
 }
 
