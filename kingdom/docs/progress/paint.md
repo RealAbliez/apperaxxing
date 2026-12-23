@@ -15,3 +15,9 @@ bone_plaster and shaft edge on the hand, shadow edges close up, moss overgrowth,
 * 18:26 cliffs and statues: neighbouring projections fade into each other, cliff layers run on without patchwork. Everything of the brief exists.
 ## Left for a next round
 A split and a shelf in `rock_cliff` meet as a T close up; GPU cost only counted, not measured; other shaders need the centroid fix.
+
+## Round 2 (after the first review)
+Backup of the scripts before this round: `.build/paint/bak/`.
+* Pepper dots: the shader compared computed floats for equality to pick the second projection, so the choice was random per pixel. Order is decided once now (`project`, `axis`, `next` in surface.ts). Both sides of a ridge read other paint (no mirror image). `kBrushG` takes explicit derivatives: no dashed lines at projection seams.
+* `rock_cliff`: strokes of different length and direction, chiselled planes, no rows of small cracks; seen from below every region has its own stroke direction. `bone_plaster`: chiselled planes. `stone_ivory`: half-tone dabs in the stones. Rebuild: `/opt/kingdom/venv/bin/python tools/paint/build.py --layers rock_cliff,bone_plaster,stone_ivory --encode`.
+* Shader (no rebuild): `kSunPaint` = pigment for the sun only (half-tone groups, contrast back in full sun), lit ivory capped, wood gain above, darks above never below about 12 %.

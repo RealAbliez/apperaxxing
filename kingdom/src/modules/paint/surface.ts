@@ -44,6 +44,7 @@ uniform int uDebug;
 uniform vec4 uLayerFlat[32];
 uniform vec4 uLayerVariety[32];
 
+const int L_IVORY = 0, L_TRIM = 1, L_FRIEZE = 2, L_PLANK = 13, L_BEAM = 14, L_BARK = 8, L_DOOR = 22;
 const int L_GOLD = 5, L_ROCK = 6, L_TURF = 7, L_MUD = 12, L_IRON = 16, L_MOSS = 21, L_BONE = 23, L_STAINED = 25, L_COPPER = 27, L_PANE = 28;
 
 /** How the layers of the island rock slope: metres up per metre along x and z. */
@@ -70,13 +71,23 @@ vec4 cellRandom(vec2 t, float layer) {
 
 /**
  * Paint without joints is taken from another place of the tile in every region, so the repeat never shows. Regions are about
- * one tile wide, with a wandering outline and a border that brush marks tear over a hand's breadth. t and the result in tiles.
+ * one tile wide, with a wandering outline and a border that brush marks tear. t in tiles; returns the number of the region.
  */
-vec2 shuffled(vec2 t, vec2 torn) {
+vec2 region(vec2 t, vec2 torn) {
   vec2 q = t * vec2(0.80, 0.4619) + (vec2(kNoise2(t * 1.6 + 3.1), kNoise2(t * 1.6 + 19.4)) - 0.5) * vec2(0.62, 0.36) + torn;   // hexagons, bent
   vec2 a = floor(q + 0.5), b = floor(q) + 0.5;
   vec2 da = (q - a) * vec2(1.0, 1.7321), db = (q - b) * vec2(1.0, 1.7321);
-  return t + kHash22((dot(da, da) < dot(db, db) ? a : b) * 2.0 + 41.0);
+  return (dot(da, da) < dot(db, db) ? a : b) * 2.0 + 41.0;
+}
+vec2 shuffled(vec2 t, vec2 torn) { return t + kHash22(region(t, torn)); }
+
+/** Metres on one of the three planes. Both sides of a ridge read another part of the paint, or it would look mirrored. */
+void project(int axis, bool rock, vec3 N, vec3 dpx, vec3 dpy, out vec2 uv, out vec2 dx, out vec2 dy) {
+  if (axis == 1) { uv = vWP.xz; dx = dpx.xz; dy = dpy.xz; return; }
+  bool x = axis == 0;
+  uv = x ? vWP.zy : vWP.xy; dx = x ? dpx.zy : dpx.xy; dy = x ? dpy.zy : dpy.xy;
+  uv.x += (x ? N.x : N.z) > 0.0 ? 3.7 : (x ? 1.9 : 0.0);
+  if (rock) { uv.y += dot(vWP.xz, DIP); dx.y += dot(dpx.xz, DIP); dy.y += dot(dpy.xz, DIP); }   // all layers of the island dip the same way, also around corners
 }
 
 void main() {
@@ -94,29 +105,26 @@ void main() {
   // ---- where on the painting are we: metres in U and V. Rock and statues are projected along their dominant axis.
   vec2 uvM = vUvM, dux = dFdx(vUvM), duy = dFdy(vUvM);
   vec2 uv2 = vec2(0.0), d2x = vec2(0.0), d2y = vec2(0.0); float second = 0.0;
-  if (vLayer == L_ROCK || vLayer == L_BONE) {
-    vec3 n = abs(Ng) + (kNoise3(vWP * 0.9) - 0.5) * 0.22;         // the seam between projections wanders
-    // near the seam the neighbouring projection fades in, half and half on the seam itself
-    float hi = max(n.x, max(n.y / 1.15, n.z)), lo = min(n.x, min(n.y / 1.15, n.z)), mid = n.x + n.y / 1.15 + n.z - hi - lo;
-    second = 0.5 * (1.0 - smoothstep(0.0, 0.30, hi - mid));
-    if (n.y / 1.15 == mid) { uv2 = vWP.xz; d2x = dpx.xz; d2y = dpy.xz; }
-    else {
-      bool alongX = n.x == mid;
-      uv2 = alongX ? vWP.zy : vWP.xy; d2x = alongX ? dpx.zy : dpx.xy; d2y = alongX ? dpy.zy : dpy.xy;
-      if (vLayer == L_ROCK) { uv2.y += dot(vWP.xz, DIP); d2x.y += dot(dpx.xz, DIP); d2y.y += dot(dpy.xz, DIP); }
-    }
-    if (n.y > max(n.x, n.z) * 1.15) { uvM = vWP.xz; dux = dpx.xz; duy = dpy.xz; }
-    else if (n.x > n.z) { uvM = vWP.zy; dux = dpx.zy; duy = dpy.zy; }
-    else { uvM = vWP.xy; dux = dpx.xy; duy = dpy.xy; }
-    if (vLayer == L_ROCK && uvM.y == vWP.y) {   // all layers of the island dip the same way, also around corners
-      uvM.y += dot(vWP.xz, DIP); dux.y += dot(dpx.xz, DIP); duy.y += dot(dpy.xz, DIP);
-    }
+  bool rock = vLayer == L_ROCK, raw3 = rock || vLayer == L_BONE; int axis = 0;
+  if (raw3) {
+    vec3 n = abs(Ng) + (kNoise3(vWP * 0.9) - 0.5) * 0.22; n.y /= 1.15;         // the seam between projections wanders
+    // the order is decided once: comparing computed values for equality picks a random plane per pixel (pepper dots)
+    axis = n.y > max(n.x, n.z) ? 1 : (n.x > n.z ? 0 : 2);
+    int next = axis == 1 ? (n.x > n.z ? 0 : 2) : axis == 0 ? (n.y > n.z ? 1 : 2) : (n.y > n.x ? 1 : 0);
+    second = 0.5 * (1.0 - smoothstep(0.0, 0.30, n[axis] - n[next]));           // near the seam the neighbour fades in, half and half on the seam itself
+    project(axis, rock, Ng, dpx, dpy, uvM, dux, duy);
+    if (second > 0.01) project(next, rock, Ng, dpx, dpy, uv2, d2x, d2y);
   }
   float k = info.x, layer = float(vLayer);
-  vec4 brush = kBrush(uvM, dist);
-  if (vLayer == L_ROCK || vLayer == L_BONE || vLayer == L_TURF || vLayer == L_MUD || vLayer == L_MOSS || vLayer == L_GOLD || vLayer == L_IRON || vLayer == L_COPPER)
-    uvM = (vLayer == L_ROCK ? vec2(shuffled(uvM * k, (brush.rg - 0.5) * 0.10 * k).x, uvM.y * k)      // cliffs: only sideways, so the layers run on
-                            : shuffled(uvM * k, (brush.rg - 0.5) * 0.10 * k)) / k;
+  vec4 brush = kBrushG(uvM, dist, dux, duy);
+  if (rock) {
+    vec2 cell = region(uvM * k, (kWide.rg - 0.5) * 0.075);
+    if (axis == 1) {            // from above and below: every region has its own stroke direction, or the strokes would look like planks
+      float a = 6.2832 * kHash22(cell + 7.0).x; mat2 turn = mat2(cos(a), sin(a), -sin(a), cos(a));
+      uvM = turn * uvM; dux = turn * dux; duy = turn * duy; uvM += kHash22(cell) / k;
+    } else uvM += kHash22(cell) / k;             // the layers themselves are painted below, over all regions
+  } else if (vLayer == L_BONE || vLayer == L_TURF || vLayer == L_MUD || vLayer == L_MOSS || vLayer == L_GOLD || vLayer == L_IRON || vLayer == L_COPPER)
+    uvM = shuffled(uvM * k, (brush.rg - 0.5) * 0.10 * k) / k;
   vec4 tex = textureGrad(uPaintAlbedo, vec3(uvM * k, layer), dux * k, duy * k);
   vec4 data = textureGrad(uPaintData, vec3(uvM * k, layer), dux * k, duy * k);
   if (second > 0.01) {
@@ -185,6 +193,21 @@ void main() {
     paint *= 1.0 + bed * vec3(0.26, 0.27, 0.22) * (1.0 - grown);
   }
 
+  // ---- wood above gets light through the pigment: tints can only darken, and timber in violet shade would sink to black
+  float woody = vLayer == L_PLANK || vLayer == L_BEAM ? 1.0 : vLayer == L_BARK || vLayer == L_DOOR ? 0.6 : 0.0;
+  paint *= mix(vec3(1.0), vec3(1.72, 1.58, 1.42), woody * (1.0 - low) * (1.0 - grown));
+
+  // ---- pale stone in the sun: about a third of the blocks, in loose groups, are half-tones; the rest shows its strokes again
+  if (vLayer <= L_FRIEZE && low < 0.99) {
+    vec2 w2 = kPlanar(vWP, Ng);
+    float g = kNoise2(w2 * vec2(0.24, 0.42) + 11.3) * 0.62 + kNoise2(w2 * vec2(0.62, 1.05) + 4.4) * 0.38;
+    g += own.w * 0.13 + (kWide.r - 0.5) * 0.10 + (brush.r - 0.5) * 0.07;            // stone by stone close by, dab by dab from afar
+    float half1 = smoothstep(0.59, 0.63, g), half2 = smoothstep(0.685, 0.72, g);
+    vec3 mean = uLayerFlat[vLayer].rgb;
+    kSunPaint = 1.06 * pow(clamp(paint / mean, 0.25, 1.5), vec3(0.65)) * mix(vec3(1.0), vec3(0.85, 0.80, 0.73), half1) * mix(vec3(1.0), vec3(0.82, 0.75, 0.66), half2);
+    paint *= mix(vec3(1.0), vec3(0.93, 0.915, 0.92), half1);
+  }
+
   vec3 albedo = paint * tint;
 
   // ---- strokes at every distance: close by the texture's own strokes do the work, far away the big ones take over
@@ -235,6 +258,7 @@ void main() {
   }
 
   vec3 c = kPaintLight(s, vWP, brush, dist);
+  if (vLayer <= L_FRIEZE) { float top = max(c.r, max(c.g, c.b)); c *= (min(top, 0.80) + 0.42 * (1.0 - exp(-max(top - 0.80, 0.0) / 0.42))) / max(top, 1e-4); }   // lit ivory ends at #F3E4C6
   c = kFog(clamp(c, 0.0, 24.0), vWP);
   if (uDebug == 1) c = albedo;
   if (uDebug == 2) c = s.N * 0.5 + 0.5;

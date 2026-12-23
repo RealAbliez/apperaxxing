@@ -13,22 +13,7 @@ import land_kit as lk, land_plan as lp, parts as pt
 from land_kit import bar, lantern, lamp_line, ribbons, socket, U
 from parts import light, unit
 OUT = '/home/user/apperaxxing/kingdom/public/assets/undercity/'; T0 = time.time(); what = set(a for a in sys.argv[1:]) or {'houses', 'ground', 'street', 'data'}
-W, P_, R_, B_ = 'wood_plank', 'plaster_grime', 'metal_rust', 'brick_soot'; SH, MR = 'shingle_scrap', 'metal_rust'
-VAR = [dict(seed=11, w=4.8, d=4.6, floors=1, roof='gable', axis='x', roofmat=(SH, '#6A5650'), wall=(W, '#6A5142'), extras=('leanto',)),
-       dict(seed=12, w=6.4, d=5.0, floors=1, roof='shed', roofmat=(MR, '#9A5A36'), wall=(P_, '#A08F78'), extras=('pipe',)),
-       dict(seed=13, w=4.6, d=4.8, floors=2, roof='gable', axis='y', roofmat=(SH, '#4F5A60'), wall=(P_, '#8A7A72')),
-       dict(seed=14, w=5.8, d=5.0, floors=2, roof='gable', axis='x', roofmat=(MR, '#7A6458'), wall=(W, '#7A5C44'), extras=('stairs',)),
-       dict(seed=15, w=5.0, d=5.0, floors=2, roof='barrel', roofmat=(MR, '#5F7A72'), wall=(R_, '#8C5434'), extras=('pipe',)),
-       dict(seed=16, w=5.2, d=4.8, floors=3, roof='gable', axis='y', roofmat=(SH, '#7C6048'), wall=(W, '#5B4B48'), extras=('stairs',)),
-       dict(seed=17, w=4.4, d=4.6, floors=3, roof='shed', roofmat=(SH, '#5C4A5C'), wall=(P_, '#7F8478'), stone=True, extras=('pipe',)),
-       dict(seed=18, w=6.2, d=5.2, floors=3, roof='gable', axis='x', roofmat=(SH, '#4F5A60'), wall=(B_, '#7A5A50'), rise=3.4),
-       dict(seed=19, w=4.6, d=4.6, floors=3, roof='cone', roofmat=(SH, '#6A5650'), wall=(P_, '#A08F78'), stone=True, rise=2.6),
-       dict(seed=20, w=4.8, d=4.8, floors=4, roof='gable', axis='y', roofmat=(MR, '#9A5A36'), wall=(W, '#6A5142'), out=0.5, extras=('pipe',)),
-       dict(seed=21, w=5.2, d=5.0, floors=4, roof='flat', wall=(R_, '#6E5048'), extras=('stairs',)),
-       dict(seed=22, w=5.0, d=5.0, floors=5, roof='gable', axis='x', roofmat=(SH, '#5C4A5C'), wall=(P_, '#8A7A72'), stone=True, rise=3.2, out=0.45),
-       dict(seed=23, w=5.6, d=4.6, floors=1, roof='barrel', roofmat=(MR, '#7A6458'), wall=(W, '#5B4B48')),
-       dict(seed=24, w=5.0, d=5.0, floors=2, roof='flat', wall=(P_, '#A08F78'), extras=('leanto',))]
-PLAN = [lk.plan_house(**v) for v in VAR]
+from land_city_plan import VAR, PLAN
 COL = {'amber': '#FFC070', 'green': '#7CF08A', 'magenta': '#F060B0', 'violet': '#A880F0'}
 
 
@@ -70,28 +55,35 @@ def ground():
     p.build(); print('basin', p.tris); q = kit.Part('UND_Lanes', seed=2)
     ribbon(q, lp.STREET, 8.6, 'cobble_wet', 0.14, across=6, crown=0.06)
     for i, (l, w_, b) in enumerate(lp.LANES): ribbon(q, l, w_ + 0.5, 'cobble_wet', 0.05 + 0.0055 * i, across=4, step=2.4)
-    for i, (x, z, r_, c) in enumerate(lp.SQUARES + [(lp.HAND[0], lp.HAND[1], 21.5, '')]):
+    for i, (x, z, r_, c) in enumerate(lp.SQUARES + [(lp.HAND[0], lp.HAND[1], 21.5, ''), (*lp.DIAL, '')]):
         A = np.arange(28) / 28 * 2 * math.pi; C = [(x, -z, lp.level(x, z) + 0.175)]; UV = [(0, 0)]
         for f in (0.5, 0.9, 1.0):
             for a in A: rr_ = r_ * f * (1 + 0.05 * q.r.uniform(-1, 1) * (f == 1)); X_, Z_ = x + math.cos(a) * rr_, z + math.sin(a) * rr_; C.append((X_, -Z_, lp.level(X_, Z_) + (0.165 if f < 1 else -0.12))); UV.append((math.cos(a) * rr_, math.sin(a) * rr_))
         F = [(0, 1 + (i + 1) % 28, 1 + i) for i in range(28)] + [(1 + 28 * k + i, 1 + 28 * k + (i + 1) % 28, 29 + 28 * k + (i + 1) % 28, 29 + 28 * k + i) for k in (0, 1) for i in range(28)]; q.mesh(C, F, 'cobble_wet', [UV[i] for f in F for i in f], None, (1.0, 1, 1), 0.5, 0.0)
+    # the square behind the hand is a sundial: old-kingdom hour stones stand in a half ring where its shadow passes
+    for i, a in enumerate(np.radians(np.linspace(-205, 25, 11))):
+        x, z = lp.DIAL[0] + 16.2 * 1.05 * math.cos(a), lp.DIAL[1] + 16.2 * math.sin(a); hh = (3.4 if i % 5 == 0 else 2.1) * q.r.uniform(0.9, 1.1); y0 = lp.level(x, z)
+        if lp.dist([(x, z)], np.vstack([l for l, _, _ in lp.LANES]))[0] < 2.4 or lp.dist([(x, z)], lp.CANAL2)[0] < 3.8: continue
+        pt.hexa(q, lk.corners(0.62, 0.40, -0.6, hh, 0.50, 0.30), 'stone_ruin', 0.09, None, '', kit.mat4((x, -z, y0), (q.r.uniform(-5, 5), q.r.uniform(-4, 4), -math.degrees(a) + 90)), tint=(1.1, 1.15, 1.15), wear=0.3)
+    BR = lp.bridges()
     for L in (lp.CANAL, lp.CANAL2):   # kerbs
         Q = kit.resample(L, 3.0); T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1)
         for sd in (-1, 1):
             K = Q + N * sd * (lp.CW / 2 + 0.25)
             for a, b in zip(K[:-1], K[1:]):
-                if q.r.random() < 0.12 or np.hypot(*(a - lp.POOL)) < 10.5: continue
+                other = lp.CANAL2 if L is lp.CANAL else lp.CANAL; mid = (a + b) / 2
+                if q.r.random() < 0.12 or np.hypot(*(a - lp.POOL)) < 10.5 or np.hypot(*(b - lp.POOL)) < 10.5 or lp.dist([a, mid, b], other).min() < lp.CW / 2 + 0.2: continue
+                if any(abs((mid - o) @ np.array([-t[1], t[0]])) < w_ / 2 + 0.9 and abs((mid - o) @ t) < 6 for o, t, w_ in BR): continue   # the bridge has its own footing
                 ha, hb = lp.level(*a), lp.level(*b); bar(q, (a[0], -a[1], ha - 0.12), (b[0], -b[1], hb - 0.12), 0.62, 0.75, 'stone_ruin', (0.9, 0.95, 1), c=0.05)
     A = np.radians(np.arange(0, 360, 12))
     for a, b in zip(A, A + math.radians(11.4)):
         if q.r.random() < 0.1: continue
-        r_ = U['pool']['radius'] + 0.3; bar(q, (lp.POOL[0] + r_ * math.cos(a), -lp.POOL[1] + r_ * math.sin(a), 0.15 + q.r.uniform(-0.1, 0.1)), (lp.POOL[0] + r_ * math.cos(b), -lp.POOL[1] + r_ * math.sin(b), 0.15), 1.0, 0.9, 'stone_ruin', (0.9, 0.95, 1), c=0.06)
+        r_ = U['pool']['radius'] + 0.3; e_ = [lp.POOL + r_ * np.array([math.cos(x), -math.sin(x)]) for x in (a, (a + b) / 2, b)]
+        if min(lp.dist(e_, lp.CANAL).min(), lp.dist(e_, lp.CANAL2).min()) < lp.CW / 2 + 0.15: continue   # the canals leave here
+        bar(q, (lp.POOL[0] + r_ * math.cos(a), -lp.POOL[1] + r_ * math.sin(a), 0.15 + q.r.uniform(-0.1, 0.1)), (lp.POOL[0] + r_ * math.cos(b), -lp.POOL[1] + r_ * math.sin(b), 0.15), 1.0, 0.9, 'stone_ruin', (0.9, 0.95, 1), c=0.06)
     nb = 0
-    for l, w_, _ in lp.LANES:   # plank bridges where a lane meets the canal
-        for C in (lp.CANAL, lp.CANAL2):
-            d = lp.dist(l, C); i = int(np.argmin(d))
-            if d[i] > 1.2: continue
-            t = l[min(i + 1, len(l) - 1)] - l[max(i - 1, 0)]; t = t / np.linalg.norm(t); o = l[i]; h = max(lp.level(*(o + t * 4.5)), lp.level(*(o - t * 4.5))) + 0.25; m = np.array([-t[1], t[0]]); nb += 1
+    for o, t, w_ in lp.bridges():   # plank bridges where a lane meets the canal
+            h = max(lp.level(*(o + t * 4.5)), lp.level(*(o - t * 4.5))) + 0.25; m = np.array([-t[1], t[0]]); nb += 1
             for e in np.arange(-5.0, 5.01, 0.42): a, b = o + t * e - m * (w_ / 2 + 0.2), o + t * e + m * (w_ / 2 + 0.2); up = 0.7 * (1 - (e / 5) ** 2); bar(q, (a[0], -a[1], h + up), (b[0], -b[1], h + up), 0.38, 0.12, 'wood_plank', c=0.02)
             for e in (-5.0, 5.0):   # masonry under both ends, down to the bank, with a step in front
                 c = o + t * e; bar(q, (*((c - m * (w_ / 2 + 0.3)) * (1, -1)), h - 1.75), (*((c + m * (w_ / 2 + 0.3)) * (1, -1)), h - 1.75), 1.0, 3.4, 'stone_ruin', (0.8, 0.85, 0.95), c=0.08)
@@ -169,10 +161,10 @@ def data(H):
     json.dump(dict(houses=[f2(h, 3) for h in H], floors=[v['floors'] for v in VAR], lamps=[f2(l) for l in L], windows=pick, sprites=[f2(s) for s in spr]), open(OUT + 'land_city.json', 'w'), separators=(',', ':')); print('lamps', len(L), 'window lights', len(pick), 'sprites', len(spr), 'json', os.path.getsize(OUT + 'land_city.json') // 1024, 'KB')
 
 if __name__ == '__main__':
+    H, _ = lp.plots(VAR); lp.refine(); H = lp.tidy(H, VAR)
     if 'houses' in what: houses()
     if 'ground' in what: ground()
     if what & {'street', 'data'}:
-        H, _ = lp.plots(VAR)
         if 'data' in what: data(H)
         if 'street' in what: street(H)
     print('total', round(time.time() - T0, 1), 's')

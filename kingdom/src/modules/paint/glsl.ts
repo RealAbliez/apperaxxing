@@ -22,22 +22,25 @@ float kStrokeScale(float viewDist) { return exp2(log2(max(viewDist, 5.0) / 5.0) 
 vec3 kTilt = vec3(0.0);
 /** The next larger strokes, set by kBrush: they shape the border between light and shade. */
 vec4 kWide = vec4(0.5);
+/** Pigment as it answers to the sun only. Bright stone sits on the shoulder of the tone curve, where paint loses its contrast: here it gets it back. */
+vec3 kSunPaint = vec3(1.0);
 
 /**
  * World-anchored brush marks. uvMetres = surface coordinates in metres. R threshold, G value variation, BA dab tilt.
  * One tile is 2 m close by, then 4, 8, 16 m ..., so walls that are a multiple of 8 m around close without a seam.
  */
-vec4 kBrush(vec2 uvMetres, float viewDist) {
+vec4 kBrushG(vec2 uvMetres, float viewDist, vec2 dx, vec2 dy) {
   float l = log2(max(viewDist, 5.0) / 5.0) * 0.8;
   float i = floor(l), f = smoothstep(0.25, 0.75, l - i);
   float s = 0.5 * exp2(-i);
-  vec2 gx = dFdx(uvMetres) * s, gy = dFdy(uvMetres) * s;   // explicit, because the scale jumps from one octave to the next
+  vec2 gx = dx * s, gy = dy * s;   // explicit, because the scale jumps from one octave to the next
   vec2 p = uvMetres * s;
   vec4 b = textureGrad(uBrush, p * 0.5 + (i + 1.0) * 0.37, gx * 0.5, gy * 0.5);
   vec4 a = f < 1.0 ? textureGrad(uBrush, p + i * 0.37, gx, gy) : b;
   kWide = f > 0.0 ? mix(b, textureGrad(uBrush, p * 0.25 + (i + 2.0) * 0.37, gx * 0.25, gy * 0.25), f) : b;
   return mix(a, b, f);
 }
+vec4 kBrush(vec2 uvMetres, float viewDist) { return kBrushG(uvMetres, viewDist, dFdx(uvMetres), dFdy(uvMetres)); }
 
 /** Surface coordinates for things without useful UVs: picks the dominant axis. */
 vec2 kPlanar(vec3 wp, vec3 n) {
@@ -146,7 +149,7 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
   if (low > 0.5) key += uShaftColor * kShaft(wp, normalize(s.N + s.Ng), (kWide.r - 0.5) * 0.65 + j * 0.15);
 
   float body = 1.0 - s.metal * 0.45;
-  vec3 c = (kPigment(mix(s.albedo, rich, band * 0.55), key + local) + cool * amb) * body;
+  vec3 c = (kPigment(mix(s.albedo, rich, band * 0.55) * mix(vec3(1.0), kSunPaint, 1.0 - low), key + local) + cool * amb) * body;
 
   // ---- soft stepped highlight for metal, wet and polished surfaces
   if (s.gloss > 0.02) {
@@ -165,6 +168,10 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
   rim *= smoothstep(0.35, 0.7, brush.g) * s.ao;
   vec3 rimCol = mix(uUpSky * 0.9 + uSunColor * 0.16 * kSat(dot(-V, uSunDir) + 0.5), uLoSky * 1.2 + local * 0.5, low);
   c += rimCol * rim * 0.30 * (0.3 + la);
+
+  // ---- darks above stay violet and readable: never below about 12 % brightness on screen
+  float lc = kLuma(c), least = 0.032 * (1.0 - smoothstep(0.35, 0.95, low)) * (1.0 - uWorldMix);
+  c += shadeHue * least * exp(-1.3 * lc / max(least, 1e-4));
 
   return c + s.emissive;
 }

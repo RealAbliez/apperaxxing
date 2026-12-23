@@ -4,6 +4,7 @@ import type { Ctx, KingdomModule } from '../../core/types';
 import { hex, type SharedUniforms } from '../../core/uniforms';
 import { loadAir, plainAir } from './air';
 import { CloudSea, loadClouds, type CloudAssets } from './clouds';
+import { COURT_RANGE, LANE, courtLight } from './courtlight';
 import { createDome, loadSky } from './dome';
 import { ATMO2 } from './glsl';
 import { buildLightVolume, emptyVolume, loadBake, missingLights, type LightBake } from './lightvolume';
@@ -28,6 +29,7 @@ function ownUniforms(layout: Ctx['layout']) {
     /** Depth of everything opaque, copied before the first transparent object is drawn. */
     uSceneDepth: { value: null as Texture | null },
     uBakeVol: { value: emptyVolume() }, uBakeDir: { value: emptyVolume() }, uBakeMin: { value: new Vector3() }, uBakeSize: { value: new Vector3(1, 1, 1) }, uBakeOn: { value: 0 },
+    uCourtVol: { value: emptyVolume() }, uCourtMin: { value: new Vector4() }, uCourtSize: { value: new Vector3(1, 1, 1) }, uLaneLine: { value: new Vector4(0, 0, 1, 0) }, uLaneHalf: { value: LANE.half },
     uCloudCol: { value: ['#F8DCB6', '#E6BBA2', '#A894B6', '#6C7DA0'].map(paint) },
     uCloudSun: { value: new Vector3() },
     uPaintGain: { value: 1 },
@@ -62,7 +64,7 @@ export class Atmosphere implements KingdomModule {
     this.shadows.setSize(ctx.quality.shadowMapSize, ctx.quality.shadowCascades);
     const s = ctx.U.uSunDir.value, flat = Math.hypot(s.x, s.z), el = 26 * Math.PI / 180;
     this.own.uCloudSun.value.set(s.x / flat * Math.cos(el), Math.sin(el), s.z / flat * Math.cos(el));
-    if (ATMO2) this.applyLook(ctx.U);
+    if (ATMO2) { this.applyLook(ctx.U); this.shadows.setLane(LANE.middle, LANE.half, LANE.east, LANE.lowest); }
   }
 
   private applyLook(U: SharedUniforms): void {
@@ -92,6 +94,11 @@ export class Atmosphere implements KingdomModule {
   }
 
   ready(ctx: Ctx): void {
+    if (ATMO2) {
+      const u = this.own, s = ctx.U.uSunDir.value, f = Math.hypot(s.x, s.z), c = courtLight(ctx, ctx.lights.baked);
+      u.uCourtVol.value = c.map; u.uCourtMin.value.set(c.min.x, c.min.y, c.min.z, COURT_RANGE); u.uCourtSize.value.copy(c.size);
+      u.uLaneLine.value.set(LANE.middle * Math.abs(s.z) / f, LANE.middle * Math.abs(s.x) / f, s.x / f, s.z / f);
+    }
     const [cx, cz] = ctx.layout.undercity.basin.center, rest = this.bake && missingLights(this.bake, ctx.lights.baked), o = this.own;
     if (this.bake && rest) { o.uBakeVol.value = this.bake.colour; o.uBakeDir.value = this.bake.dir; o.uBakeMin.value.fromArray(this.bake.min); o.uBakeSize.value.fromArray(this.bake.size); o.uBakeOn.value = 1; }
     buildLightVolume(ctx.U, rest ?? ctx.lights.baked, new Box3(new Vector3(cx - 128, -4, cz - 128), new Vector3(cx + 128, 52, cz + 112)), 1.25);

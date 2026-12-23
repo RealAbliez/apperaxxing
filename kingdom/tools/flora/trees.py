@@ -13,6 +13,17 @@ HERO = np.array(LAYOUT['anchors']['hero'], float); GREENS = [(1, 1, 1), (1.08, 1
 def ground(W, x, z, top=90.0):
     t, f = W.cast(np.array([[x, top, z]]), np.array([[0, -1.0, 0]])); return (top - t[0], W.mat[f[0]]) if f[0] >= 0 else (np.nan, '')
 
+def tower_trees(W):
+    """Trees on the roof garden and on the broken tower: at the sockets SKT_plant_tree_* (scale = size), or on the tower tops as long as there are none."""
+    sk = [(np.asarray(m)[:3, 3].copy(), float(np.linalg.norm(np.asarray(m)[:3, 0])), e) for n, m, e in W.sockets if n.startswith('SKT_plant_tree')]; out = []
+    if not sk:
+        for t in LAYOUT['heroCastle']['towers']:
+            if t.get('top') in ('garden', 'broken'): sk.append((np.array(t['pos'], float) + [0, t['h'] + (.2 if t['top'] == 'garden' else -1.5), 0], 1.0, {}))
+        print('[trees] no SKT_plant_tree sockets, using the tower tops')
+    for i, (p, s, e) in enumerate(sorted(sk, key=lambda q: (q[0][0], q[0][2]))):
+        h = float(e.get('height', (9.8, 7.6, 10.4, 6.5)[i % 4] * s)); out.append((('broad', 'broad', 'broad', 'slim')[i % 4], (14, 31, 23, 12)[i % 4], h, p - [0, .06, 0])); print('[trees] tower tree', p.round(1), round(h, 1))
+    return out
+
 if __name__ == '__main__':
     t = time.time(); g = skeleton.gate(); C = crown(g['masses'], g['leaf'], g['density'], seed=4, warm_at=(skeleton.sdy(-5.6, .8, 8.4), 1.7, .5), tints=[(1.05, 1.02, .92), (1.03, 1, .95), (.95, 1.0, 1.02), (1.0, 1.0, .98), (1.04, .98, .92)]); hero = Cards().extend(C, move=LAYOUT['tree']['pos'])
     # old man's beard: thin shoots that hang from the undersides
@@ -26,6 +37,8 @@ if __name__ == '__main__':
         y, mat = ground(W, x, z)
         if not np.isfinite(y) or abs(y) > 1.6: print('[trees] no ground for', style, x, z, y, mat); continue
         k = skeleton.tree(seed, h, style); tint = np.array(GREENS[i % 4]); near.extend(crown(k['masses'], k['leaf'], k['density'] * .8, seed=seed, tints=[tint, tint * .97, tint * [1.04, 1, .92]]), move=HERO + [x, y - .05, z]); places.append(dict(style=style, seed=seed, h=h, at=[x, y - .05, z], far=0))
+    for i, (style, seed, h, at_) in enumerate(tower_trees(W)):
+        k = skeleton.tree(seed, h, style); tint = np.array(GREENS[(i + 1) % 4]) * 1.04; near.extend(crown(k['masses'], k['leaf'] * 1.05, k['density'] * .9, seed=seed, tints=[tint, tint * .96, tint * [1.05, 1, .90]]), move=HERO + at_); places.append(dict(style=style, seed=seed, h=h, at=[float(v) for v in at_], far=0))
     for isl in LAYOUT['islands']:
         n = skeleton.FAR.get(isl['id'], 0)
         if not n: continue

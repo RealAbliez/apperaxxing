@@ -170,18 +170,22 @@ function dress(field: CloudField, layout: Layout, density: number): Puff[] {
       taken.push([x, z, w]); both(x, z, w);
     }
   }
-  // the lip of the opening: smaller, crowded, some of them torn off and hanging in the gap
-  const rim = Math.round(84 * Math.sqrt(density));
+  // the lip of the opening: a few broad banks that melt into each other, with thinner ones torn off and hanging in the gap
+  const rim = Math.round(84 * Math.sqrt(density)), banks = Math.round(30 * Math.sqrt(density));
   for (let i = 0; i < rim; i++) {
-    const t = (i + between(0, 0.8)) / rim * TAU, off = between(-9, 24), r = field.edge(t) + off, x = cx + Math.sin(t) * r, z = cz + Math.cos(t) * r, w = between(30, 88), y = field.top - between(-3, 15);
-    add(Kind.Mound, x, y - w * 0.12, z, w); add(Kind.Rim, x, y - between(0, 9), z, w * 0.72);
+    const t = (i + between(0, 0.8)) / rim * TAU, off = between(-9, 24), r = field.edge(t) + off, x = cx + Math.sin(t) * r, z = cz + Math.cos(t) * r, w = between(30, 88);
+    add(Kind.Mound, x, field.top - between(-3, 15) - w * 0.12, z, w);
   }
-  for (let i = 0; i < rim * 0.6; i++) {
-    const t = rnd() * TAU, r = field.edge(t) - between(2, 20), w = between(16, 40), x = cx + Math.sin(t) * r, z = cz + Math.cos(t) * r, y = field.top - between(4, 24);
-    add(Kind.Rim, x, y, z, w, 0.95);
+  for (let i = 0; i < banks; i++) {
+    const t = (i + between(0, 0.7)) / banks * TAU, w = between(78, 150), r = field.edge(t) + w * between(0.12, 0.34);
+    add(Kind.Rim, cx + Math.sin(t) * r, field.top - between(0, 12), cz + Math.cos(t) * r, w);
+  }
+  for (let i = 0; i < banks * 0.7; i++) {
+    const t = rnd() * TAU, w = between(34, 70), r = field.edge(t) - between(0, 14);
+    add(Kind.Rim, cx + Math.sin(t) * r, field.top - between(8, 26), cz + Math.cos(t) * r, w, 0.72);
   }
   // torn vapour along the lip, so the opening frays into mist
-  for (let i = 0; i < rim * 0.8; i++) { const t = (i + rnd()) / (rim * 0.8) * TAU, r = field.edge(t) - between(-10, 16); add(Kind.Wisp, cx + Math.sin(t) * r, field.top - between(-6, 20), cz + Math.cos(t) * r, between(46, 104), between(0.35, 0.75), between(0.05, 0.2)); puffs[puffs.length - 1].cell += 4; }
+  for (let i = 0; i < rim * 0.8; i++) { const t = (i + rnd()) / (rim * 0.8) * TAU, r = field.edge(t) - between(-10, 16); add(Kind.Wisp, cx + Math.sin(t) * r, field.top - between(-6, 20), cz + Math.cos(t) * r, between(60, 140), between(0.35, 0.75), between(0.05, 0.2)); puffs[puffs.length - 1].cell += 4; }
   // clouds lap around every rock that reaches down to them
   for (const s of layout.islands) {
     const f = (s.pos[1] - field.top) / s.depth; if (f > 1.04) continue;
@@ -217,10 +221,10 @@ export class CloudSea {
   constructor(ctx: Ctx, tex: CloudAssets, copyDepth: () => void) {
     this.field = new CloudField(ctx.layout, tex.height); this.group.name = 'cloud-sea';
     const mat = (name: string, vertex: string, fragment: string, uniforms: Record<string, { value: unknown }>): ShaderMaterial => ctx.materials.createShader({ name, vertex, fragment: `${K_CLOUD}\n${fragment}`, uniforms, transparent: name !== 'cloud-top', depthWrite: name !== 'cloud-heads' });
-    const vert = /* glsl */ `in vec2 aEx; out vec3 vWP, vN; out vec2 vEx;
+    const vert = /* glsl */ `in vec2 aEx; centroid out vec3 vWP, vN; centroid out vec2 vEx;
       void main() { vWP = position; vN = normal; vEx = aEx; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }`;
     const topMat = mat('cloud-top', vert, /* glsl */ `
-      in vec3 vWP, vN; in vec2 vEx; layout(location = 0) out vec4 outColor;
+      centroid in vec3 vWP, vN; centroid in vec2 vEx; layout(location = 0) out vec4 outColor;
       void main() {
         float open; vec3 n = kSeaForm(vWP.xz, open), N = normalize(normalize(vN) + (n - vec3(0.0, 1.0, 0.0)) * 1.15);
         float dist = distance(vWP, cameraPosition); vec4 br = kBrush(vWP.xz * 0.30, dist);
@@ -231,7 +235,7 @@ export class CloudSea {
         outColor = vec4(kFog(kCloudPaint(L, vWP), vWP), 0.0);
       }`, { tSea: { value: tex.sea } });
     const underMat = mat('cloud-under', vert, /* glsl */ `
-      in vec3 vWP, vN; in vec2 vEx; layout(location = 0) out vec4 outColor;
+      centroid in vec3 vWP, vN; centroid in vec2 vEx; layout(location = 0) out vec4 outColor;
       void main() {
         // the rim is mist: it frays in big lobes and lets the evening through
         float frame = distance(vWP.xz, uGap.xy), lobes = kNoise2(vWP.xz * 0.030 + 3.0) * 0.6 + kNoise2(vWP.xz * 0.085) * 0.28 + kNoise2(vWP.xz * 0.24 + 11.0) * 0.12;
@@ -328,7 +332,9 @@ void main() {
   vec2 rimUv = smoothstep(vec2(0.0), vec2(0.03), 0.5 - abs(vec2(vQ.x * 0.5, vQ.y - 0.5))); a *= rimUv.x * rimUv.y;   // never touch the neighbour in the atlas
   if (kind > 0.5 && kind < 4.5 && abs(kind - 2.0) > 0.5) {                 // round heads melt into each other: the brush frays their outline
     float soft = textureLod(tPuffs, vUv, 5.0).a, fray = kNoise2(vWP.xz * (5.5 / w) + w) * 0.5 + kNoise2(vWP.xz * (15.0 / w)) * 0.22;
-    a *= smoothstep(0.30, 0.72, soft * 1.15 - fray * 0.42 + 0.06);
+    fray += kNoise2(vWP.xz * (38.0 / w) + 7.0) * 0.12;
+    a *= smoothstep(0.26, 0.94, soft * 1.22 - fray * 0.52 + 0.08);
+    vec4 wide = texture(tPuffs, vUv, 2.6); t.rgb = mix(t.rgb, wide.rgb, 0.72);   // from above: broad forms, no small lumps
   }
   if (a < 0.004) discard;
   a *= kSoft(vZ, kind < 1.5 || kind > 3.5 ? min(w * 0.10, 9.0) : w * 0.06);
@@ -339,7 +345,7 @@ void main() {
   if (kind > 1.5 && kind < 2.5) L = mix(0.30 + 0.62 * L, 0.15 + 0.13 * L, vFringe);                       // vapour is never dark
   else if (kind > 0.5 && kind < 4.5) {                                     // neighbours share one large light, so they read as one bank, not as a heap of balls
     float open; vec3 S = kSeaForm(vWP.xz * 0.8 + 31.0, open);
-    L = mix(L, kCloudLight(normalize(S + vec3(vR.x, 0.0, vR.z) * n.x * 0.5), 0.55 + 0.45 * open, vD.z), 0.42);
+    L = mix(L, kCloudLight(normalize(S + vec3(vR.x, 0.0, vR.z) * n.x * 0.5), 0.55 + 0.45 * open, vD.z), 0.52);
   }
   L += kCloudRim(nz, t.a, normalize(vWP - cameraPosition)) * vD.z;
   float thin = (1.0 - smoothstep(0.22, 0.72, nz)) * smoothstep(0.30, 0.75, t.a) + (1.0 - smoothstep(0.35, 0.9, t.a)) * 0.6;

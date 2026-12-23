@@ -34,16 +34,29 @@ def hug(P, R, off=0.75):
         d = P[:, :2] - AX; r = np.linalg.norm(d, axis=1); d /= r[:, None]; h = cast(np.c_[AX + d * 200, P[:, 2]], np.c_[-d, 0 * r]); s = np.where(h < 200, 200 - h, 0) + R * off; push = np.maximum(s - r, 0); push *= smooth(1.5, 13, P[0, 2] - P[:, 2]); push = np.convolve(np.pad(np.maximum.reduce([push, np.r_[push[1:], 0] * 0.8, np.r_[0, push[:-1]] * 0.8]), 1, mode='edge'), [0.25, 0.5, 0.25], 'valid'); P[:, :2] += d * push[:, None]
     return P
 
+def claws(root, Q, rad, r0):
+    """The crown of a big root: arms that leave it just below the crack, creep over the rock like fingers and sink into it again."""
+    az0 = math.degrees(math.atan2(*(Q[2, :2] - AX)[::-1])); L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]
+    for j, (up, length) in enumerate(((78, 5.5), (118, 7.5), (38, 8.5), (150, 6.0), (8, 6.5))):
+        length *= (0.55 + 0.55 * r0) * g.uniform(0.8, 1.25); k = int(np.searchsorted(L, (2.2 + 1.1 * (j % 3)) * r0 ** 0.5)); start = Q[min(k, len(Q) - 3)]; r1 = r0 * g.uniform(0.34, 0.60); e = math.radians(up + g.uniform(-14, 14)); n = 11; pts = [start]; az, z = math.degrees(math.atan2(*(start[:2] - AX)[::-1])), start[2]; R = np.linalg.norm(start[:2] - AX); ok = True
+        for i in range(1, n):
+            f = i / (n - 1); e += g.normal(0, 0.13) - 0.05 * math.cos(e) * f; st = length / (n - 1); az2 = az + math.degrees(st * math.cos(e) / max(R, 8)); z2 = z + st * math.sin(e); s1 = max(surface(az2, z2), 0)
+            if s1 == 0 or z2 > -1.2: break
+            step = np.clip(s1 - R, -0.8 * st, 1.1 * st); R, az, z = R + step, az2, z2; rr = r1 * (1 - f) ** 0.7 + 0.05; pts.append(np.r_[AX + dirv(az) * (R + rr * (0.55 if i < 3 else 0.25) - (1.8 * rr + 0.5) * smooth(0.72, 1.0, f)), z])
+        if len(pts) < 5: continue
+        P = np.array(pts); f = np.linspace(0, 1, len(P)); root(P, r1 * (1 + 0.5 * np.exp(-(f / 0.12) ** 2)) * (1 - f) ** 0.6 + 0.05, 5, (0.94, 0.86, 0.80))
+
 if 'roots' in what:
     # (azimuth: -90 = south, -180 = west), start depth, length, thickness, partner
     LIST = [(-101, 5, 46, .85, 1), (-84.5, 13, 168, 1.35, 1), (-93, 8, 58, .7, 0), (-61.5, 9, 74, 1.0, 1), (-53, 7, 42, .7, 0), (-39, 12, 80, 1.0, 1), (-124, 14, 78, 1.05, 1), (-140, 8, 50, .8, 0), (-158, 10, 66, .95, 1), (178, 9, 44, .75, 0), (152, 12, 72, .9, 1), (-12, 9, 60, .9, 0), (28, 10, 70, .9, 1), (70, 9, 52, .8, 0), (112, 11, 62, .9, 0)]
     kit.reset(); parts = {}; free = []
     for i, (az, d0, ln, r0, pair) in enumerate(LIST):
         n = max(int(ln / 2.6), 14); s = np.linspace(0, 1, n); a = az + 5 * noise(np.c_[s * 1.7, s * 0 + i, s * 0], 3) + 3 * noise(np.c_[s * 5, s * 0 + i, s * 0], 4); r = min(surface(a[0], -d0 + q) for q in (0, 1.0, -1.5)); z = -d0 + 1.0 - ln * np.maximum(s - 0.03, 0) ** 1.04; out = r - (3.2 * r0 + 1.5) + (3.2 * r0 + 2.4) * smooth(0, 14 / ln, s); D = np.stack([np.cos(np.radians(a)), np.sin(np.radians(a))], 1); P = np.c_[AX + D * out[:, None] * (1 - 0.10 * s)[:, None], z]
-        rad = r0 * (1.15 - 0.25 * smooth(0, 0.12, s)) * (1 - s) ** 0.62 * (0.12 + 0.88 * smooth(0, 6.5 / ln, s)) + 0.07; Q = hug(P, rad); Q[2:] += np.c_[noise(np.c_[z[2:] / 9, 0 * z[2:] + i, 0 * z[2:]], 8), noise(np.c_[z[2:] / 9, 0 * z[2:] + i, 0 * z[2:]], 9), 0 * z[2:]] * 0.8; Q = hug(kit.smooth_path(Q[:: 2] if n > 20 else Q, 3), np.interp(np.linspace(0, 1, len(kit.smooth_path(Q[:: 2] if n > 20 else Q, 3))), s, rad)); m = len(Q); t = np.linspace(0, 1, m); rad = np.interp(t, s, rad)
+        rad0 = r0 * (1 - s) ** 0.62 + 0.07; rad = rad0 * (1 + 0.75 * np.exp(-(s * ln / 4.2) ** 2)); rad[0] *= 0.7; Q = hug(P, rad); Q[2:] += np.c_[noise(np.c_[z[2:] / 9, 0 * z[2:] + i, 0 * z[2:]], 8), noise(np.c_[z[2:] / 9, 0 * z[2:] + i, 0 * z[2:]], 9), 0 * z[2:]] * 0.8; Q = hug(kit.smooth_path(Q[:: 2] if n > 20 else Q, 3), np.interp(np.linspace(0, 1, len(kit.smooth_path(Q[:: 2] if n > 20 else Q, 3))), s, rad)); m = len(Q); t = np.linspace(0, 1, m); rad = np.interp(t, s, rad)
         key = 'South' if -125 < az < -30 else 'North' if az > 20 and az < 160 else 'West' if az < -100 or az > 100 else 'East'; p = parts.setdefault(key, kit.Part('ISL_Roots_' + key, seed=30 + len(parts)))
         def root(Q, rad, seg, col): c = np.repeat((np.array(col)[None] * (1 - 0.28 * np.linspace(0, 1, len(Q))[:, None]) * (0.90 + 0.18 * g.random((len(Q), 1)))), seg, 0); p.tube(Q, rad, 'bark', seg=seg, vtint=np.clip(c, 0, 1), wear=np.repeat(0.30 * smooth(0.30, 0.0, np.linspace(0, 1, len(Q))) + 0.05, seg))
         root(Q, rad, 9, (1.0, 0.94, 0.90)); free.append((Q, rad, key))
+        claws(root, Q, rad, r0)
         T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; A = np.cross(T, [1.0, 0.2, 0]); A /= np.linalg.norm(A, axis=1)[:, None]; B = np.cross(T, A)
         for j in range(1 + pair):  # partners wind around the first one and leave it near the end
             k = int(m * (0.93 if j == 0 else 0.7)); q = t[:k]; r2 = rad[:k] * (0.55 if j == 0 else 0.40); ph = j * 2.6 + 6.283 * q * ln / (17 + 6 * j); gap = (rad[:k] * 0.8 + r2 * 0.75) + 2.6 * smooth(0.62, 1.0, q / q[-1]) ** 2 * (1 + 0.5 * j); W = Q[:k] + A[:k] * (np.cos(ph) * gap)[:, None] + B[:k] * (np.sin(ph) * gap)[:, None]; root(W, r2 * (1 - 0.75 * smooth(0.5, 1, q / q[-1])), 7, (0.92, 0.90, 0.92) if j else (0.98, 0.86, 0.78)); free.append((W, r2, key))
@@ -57,11 +70,11 @@ if 'roots' in what:
             i = int(g.uniform(0.12, 0.9) * len(Q)); L = g.uniform(3, 15) * (0.5 + rad[i]); a = g.uniform(0, 6.283); t = np.linspace(0, 1, 8)[:, None]; d = np.array([math.cos(a), math.sin(a), 0]); thin(key, Q[i] + d * (rad[i] * 0.6 + 1.5 * L ** 0.4 * np.sin(np.minimum(t * 1.7, 1.57))) - [0, 0, 1] * t ** 1.5 * L + 0.3 * np.c_[np.sin(t * 7 + a), np.cos(t * 6 + a), 0 * t] * t, 0.09 + 0.10 * min(rad[i], 1), 5, 0.9)
     s = 0.0
     while s < lawn_coast.n:
-        q, o = lawn_coast.at(s, 1.0); az = math.degrees(math.atan2(*(q - AX)[::-1])); s += g.exponential(3.4) if -170 < az < -10 else g.exponential(8)
+        q, o = lawn_coast.at(s, 1.0); az = math.degrees(math.atan2(*(q - AX)[::-1])); s += g.exponential(1.9) if -178 < az < -10 else g.exponential(6)
         if lip_amount(np.array([[*q, 0]]))[0] < 0.7: continue
         for _ in range(g.integers(1, 4)):
-            L = g.uniform(1.6, 3.4) if g.random() < 0.72 else g.uniform(3.5, 6.5); d = np.r_[dirv(o + g.uniform(-40, 40)), 0]; q2 = q + dirv(o + 90) * g.uniform(-0.8, 0.8); z0 = float(top_height(q2[:1], q2[1:2])[0]) - 0.7; t = np.linspace(0, 1, 7)[:, None]; a = g.uniform(0, 6)
-            thin('West' if az < -115 or az > 135 else 'South' if az < -35 else 'East', np.r_[q2, z0] + d * (-0.9 + 1.25 * np.minimum(t * 3, 1) - 0.25 * t) - [0, 0, 1] * t ** 1.15 * L + 0.17 * np.c_[np.sin(t * 5 + a), np.cos(t * 7 + a), 0 * t] * t * L ** 0.6, g.uniform(0.07, 0.13), 4, 0.8)
+            L = g.uniform(0.6, 1.7) if (h := g.random()) < 0.5 else g.uniform(1.7, 3.2) if h < 0.85 else g.uniform(3.5, 6.0); d = np.r_[dirv(o + g.uniform(-40, 40)), 0]; q2 = q + dirv(o + 90) * g.uniform(-0.8, 0.8); z0 = float(top_height(q2[:1], q2[1:2])[0]) - 0.95; t = np.linspace(0, 1, 6)[:, None]; a = g.uniform(0, 6)
+            thin('West' if az < -115 or az > 135 else 'South' if az < -35 else 'East', np.r_[q2, z0] + d * (-0.9 + 1.25 * np.minimum(t * 3, 1) - 0.25 * t) - [0, 0, 1] * t ** 1.15 * L + 0.17 * np.c_[np.sin(t * 5 + a), np.cos(t * 7 + a), 0 * t] * t * L ** 0.6, g.uniform(0.06, 0.10) + 0.012 * L, 4, 0.8)
     for p in fr.values(): p.build()
     kit.finish(smooth=80, dist=1.5); kit.export('islands/rootlets.glb')
 
@@ -103,7 +116,7 @@ if 'chains' in what:
         place['chains'].append(dict(links=np.round(W, 2).tolist(), foot=ch['from'], head=np.round(B, 2).tolist(), pull=np.round(unit(-tip), 4).tolist()))
 
 if 'rocks' in what:
-    kit.reset(); SH = [(3.2, 2.4, 3.4, 850, 1), (4.2, 2.2, 2.2, 800, 1), (2.2, 2.0, 4.6, 700, 0), (2.6, 1.7, 1.8, 420, 0), (1.7, 1.5, 2.4, 320, 0), (1.9, 1.3, 1.0, 230, 0), (1.2, 1.0, 1.3, 170, 0)]
+    kit.reset(); caps = {}; SH = [(3.2, 2.4, 3.4, 850, 1), (4.2, 2.2, 2.2, 800, 1), (2.2, 2.0, 4.6, 700, 0), (2.6, 1.7, 1.8, 420, 0), (1.7, 1.5, 2.4, 320, 0), (1.9, 1.3, 1.0, 230, 0), (1.2, 1.0, 1.3, 170, 0)]
     for k, (x, y, z, n, cap) in enumerate(SH):  # size about 1..4 m, scaled when placed
         x, y, z = 4 * x, 4 * y, 4 * z; o = Rock((-x, -y, -z * 1.1), (x, y, z * 0.7), 0.3, seed=90 + k, beds=(3, 9)); top = 0.32 * z; o.boulder((0, 0, -0.05 * z), (x * 1.0, y * 1.0, z * 0.75), (8, -6, 20 * k), sides=12, round=0.5, k=0.3); m = 3 if k < 3 else 2 if k < 5 else 1
         for j in range(m): a = j * 360 / m + 40 * k; o.blade(np.r_[dirv(a) * 0.20 * x, top * 0.9], np.r_[dirv(a) * 0.10 * x, -z * (0.95 - 0.22 * j)], a, 0.55 * x, 0.42 * x, breaks=0.6, chips=1.5, point=0.35, round=0.45, k=0.3)
@@ -112,7 +125,7 @@ if 'rocks' in what:
         else: o.plane((0.25, 0.1, 1), top * 1.15)
         V, T, G = mesh.reduce(o, n, 0.40); V = V / 4; x, y, z, top = x / 4, y / 4, z / 4, top / 4; p = kit.Part(f'ISL_Rock_{"ABCDEFG"[k]}', seed=50 + k); mesh.add(p, V, T, 'rock_cliff', G, look.tint(z * 3, soil=False, scale=0.2), lambda P, N: 0.8 * smooth(0.5, 0.9, N[:, 2]))
         if cap:  # a skullcap of grass that hangs over the edge
-            W = V[T].reshape(-1, 3); an = np.arange(22) / 22 * 6.2832; q = W[(W[:, 2] > top - 0.5)]; rr = np.array([max((q[:, :2] @ [math.cos(u), math.sin(u)]).max(), 0.3) for u in an]); rows = [(0.0, 0.16), (0.55, 0.15), (0.88, 0.08), (1.05, -0.08), (1.06, -0.34), (0.9, -0.30)]; dr = np.array([g.uniform(0.5, 1.6) for _ in an]); P = np.vstack([np.c_[np.cos(an) * rr * f, np.sin(an) * rr * f, top + 0.04 * noise(np.c_[np.cos(an) * f * 3, np.sin(an) * f * 3, an * 0], 5) + (c if c > -0.2 else c * dr) - 0.06 * np.cos(an) * rr * f + 0.04 * np.sin(an) * rr * f] for f, c in rows]); F = [(i * 22 + j, (i + 1) * 22 + j, (i + 1) * 22 + (j + 1) % 22, i * 22 + (j + 1) % 22) for i in range(5) for j in range(22)]; n0 = np.cross(P[F[22][1]] - P[F[22][0]], P[F[22][3]] - P[F[22][0]]); F = F if n0[2] > 0 else [f[::-1] for f in F]; ti = np.repeat([[1, 1, 1], [1, 1, 1], [0.95, 0.97, 0.95], [0.85, 0.92, 0.88], [0.62, 0.75, 0.72], [0.42, 0.36, 0.30]], 22, 0).astype(float); p.mesh(P, F, 'turf', [tuple(P[v][:2]) for f in F for v in f], None, (1, 1, 1), 0.5, 0.0, None, ti)
+            W = V[T].reshape(-1, 3); an = np.arange(22) / 22 * 6.2832; q = W[(W[:, 2] > top - 0.5)]; rr = np.array([max((q[:, :2] @ [math.cos(u), math.sin(u)]).max(), 0.3) for u in an]); rows = [(0.0, 0.16), (0.55, 0.15), (0.88, 0.08), (1.05, -0.08), (1.06, -0.34), (0.9, -0.30)]; dr = np.array([g.uniform(0.5, 1.6) for _ in an]); P = np.vstack([np.c_[np.cos(an) * rr * f, np.sin(an) * rr * f, top + 0.04 * noise(np.c_[np.cos(an) * f * 3, np.sin(an) * f * 3, an * 0], 5) + (c if c > -0.2 else c * dr) - 0.06 * np.cos(an) * rr * f + 0.04 * np.sin(an) * rr * f] for f, c in rows]); F = [(i * 22 + j, (i + 1) * 22 + j, (i + 1) * 22 + (j + 1) % 22, i * 22 + (j + 1) % 22) for i in range(5) for j in range(22)]; n0 = np.cross(P[F[22][1]] - P[F[22][0]], P[F[22][3]] - P[F[22][0]]); F = F if n0[2] > 0 else [f[::-1] for f in F]; ti = np.repeat([[1, 1, 1], [1, 1, 1], [0.95, 0.97, 0.95], [0.85, 0.92, 0.88], [0.62, 0.75, 0.72], [0.42, 0.36, 0.30]], 22, 0).astype(float); p.mesh(P, F, 'turf', [tuple(P[v][:2]) for f in F for v in f], None, (1, 1, 1), 0.5, 0.0, None, ti); caps[k] = P.reshape(6, 22, 3)
         p.build(); bpy.context.view_layer.update()
     kit.finish(smooth=34, dist=2.0); kit.export('islands/rocks.glb')
     # drifts: arcs of tilted rings around an island, the big ones near the cliff, crumbs further out

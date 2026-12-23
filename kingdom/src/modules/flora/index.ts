@@ -12,9 +12,11 @@ const MODELS = ['flora/tree_gate.glb', 'flora/trees_small.glb'];
 /** Wood whose shadow nobody would miss. */
 const QUIET = ['flora/ivy_stems.glb', 'flora/trees_far.glb'];
 /** Per look: distance where thinning starts and ends, share of cards that is left. */
-const LOD: Record<string, [number, number, number]> = { canopy: [90, 420, 0.3], far: [2000, 4000, 1], ivy: [18, 105, 0.22], mass: [900, 2000, 0.5], hang: [40, 160, 0.4], ground: [18, 95, 0.15] };
+const LOD: Record<string, [number, number, number]> = { canopy: [90, 420, 0.3], far: [2000, 4000, 1], ivy: [14, 72, 0.22], mass: [900, 2000, 0.5], clump: [900, 2000, 0.5], hang: [40, 160, 0.4], ground: [16, 80, 0.15] };
 /** Farther away than this nothing of it can be seen any more. */
-const REACH: Record<string, number> = { ground: 230, hang: 240, ivy: 420, mass: 900 };
+const REACH: Record<string, number> = { ground: 230, hang: 240, ivy: 118, mass: 900 };
+/** Single ivy leaves vanish from here on, big clumps in three values take their place. Metres, not scaled by the quality level. */
+const SWAP = 62;
 const CASTS = new Set(['canopy']);
 
 export class Flora implements KingdomModule {
@@ -40,7 +42,9 @@ export class Flora implements KingdomModule {
     for (const [look, o] of Object.entries(LOOKS)) {
       this.lod[look] = { value: new Vector4(...LOD[look], 1) };
       const f = (v: number) => v.toFixed(4);
-      const defines: Record<string, string | number> = { TURN: f(o.turn), FACE: f(o.face), PUFF: f(o.puff), TRANSLUCENCY: f(o.translucency), SWAY: f(o.sway), SWAY_ROOT: look === 'canopy' ? '1.0' : '0.0', FLUTTER: f(o.flutter), LIFT: f(o.lift), LEAFY: f(o.leafy), CALM: look === 'canopy' || look === 'far' ? '0.55' : '0.25' };
+      const defines: Record<string, string | number> = { TURN: f(o.turn), FACE: f(o.face), PUFF: f(o.puff), TRANSLUCENCY: f(o.translucency), SWAY: f(o.sway), SWAY_ROOT: look === 'canopy' ? '1.0' : '0.0', FLUTTER: f(o.flutter), LIFT: f(o.lift), LEAFY: f(o.leafy), CALM: look === 'clump' ? '0.8' : look === 'canopy' || look === 'far' ? '0.55' : '0.25' };
+      if (look === 'clump') defines.APPEAR = f(SWAP);
+      if (look === 'ivy') defines.VANISH = f(SWAP * 1.2);
       if (look === 'ground' || look === 'hang') defines.GROUND = 1;
       const uniforms = { ...shared, uLod: this.lod[look] };
       const m = ctx.materials.createShader({ name: `leaf_${look}`, vertex: LEAF_VERT, fragment: LEAF_FRAG, uniforms, defines, doubleSided: true, alphaToCoverage: true });
@@ -52,21 +56,21 @@ export class Flora implements KingdomModule {
     }
     for (const f of this.files) this.chunks.push(...buildChunks(f, this.materials));
     for (const c of this.chunks) { this.root.add(c.mesh); if (CASTS.has(c.look)) ctx.shadows.add(c.mesh, { wind: true }); }
-    await Promise.all([...MODELS.map((m) => ctx.place(m, 'hero')), ...QUIET.map((m) => ctx.place(m, 'hero', { shadow: false }))]);
+    await Promise.all([...MODELS.map((m) => ctx.place(m, 'hero')), ...QUIET.map((m) => ctx.place(m, 'hero', { shadow: false })), ctx.place('flora/fungus.glb', 'lees', { shadow: false })]);
     this.root.name = 'FLO'; ctx.scene.add(this.root);
   }
 
   setQuality(_ctx: Ctx, q: QualitySettings): void {
     for (const m of Object.values(this.materials)) { if (m.alphaToCoverage !== q.msaa > 0) { m.alphaToCoverage = q.msaa > 0; m.needsUpdate = true; } }
     this.uCut.value = q.msaa > 0 ? 0.02 : 0.5;
-    for (const [look, l] of Object.entries(this.lod)) { const [a, b, c] = LOD[look]; l.value.set(a * q.lodScale, b * q.lodScale, c, look === 'mass' || look === 'far' ? 1 : look === 'canopy' ? Math.min(1, 0.4 + 0.6 * q.foliageDensity) : q.foliageDensity); }
+    for (const [look, l] of Object.entries(this.lod)) { const [a, b, c] = LOD[look]; l.value.set(a * q.lodScale, b * q.lodScale, c, look === 'mass' || look === 'clump' || look === 'far' ? 1 : look === 'canopy' ? Math.min(1, 0.4 + 0.6 * q.foliageDensity) : q.foliageDensity); }
   }
 
   update(ctx: Ctx): void {
     const p = ctx.camera.position;
     for (const c of this.chunks) {
       const l = this.lod[c.look].value, d = Math.max(0, c.center.distanceTo(p) - c.radius), s = Math.min(1, Math.max(0, (d - l.x) / (l.y - l.x)));
-      c.mesh.visible = d < (REACH[c.look] ?? 1e9);
+      c.mesh.visible = d < (REACH[c.look] ?? 1e9) && (c.look !== 'clump' || d + 2 * c.radius > SWAP - 8);
       c.geometry.instanceCount = Math.max(1, Math.ceil(c.count * Math.min(1, (1 + (l.z - 1) * s * s * (3 - 2 * s)) * l.w)));
     }
   }

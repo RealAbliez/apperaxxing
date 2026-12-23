@@ -31,7 +31,7 @@ export class AirMarch {
       void main() {
         vec3 v = viewPos(vUv); float D = length(v), low = kLow(uEye.y), j = bayer(gl_FragCoord.xy), w = -v.z / D; vec3 dir = normalize(mat3(uCamWorld) * v), sum = vec3(0.0);
         if (low < 0.98 && uStrength.x > 0.0) {
-          float end = min(D, 330.0), g = 0.58, c = dot(dir, uSunDir), full = 0.0, lit = 0.0, prev = 0.0;
+          float end = min(D, 330.0), g = 0.58, c = dot(dir, uSunDir), lit = 0.0, prev = 0.0;
           for (int i = 0; i < STEPS; i++) {
             float s = (float(i) + 1.0) / float(STEPS), t1 = end * s * sqrt(s), t = mix(prev, t1, j), dt = t1 - prev; prev = t1;
             vec3 p = uEye + dir * t; float dens = (0.25 + exp(-max(p.y - uGap.w, 0.0) / 80.0)) * smoothstep(uGap.w - 25.0, uGap.w + 15.0, p.y) * dt;   // nothing glows below the clouds

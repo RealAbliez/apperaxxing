@@ -1,5 +1,6 @@
 /** Tallow Row, the sample alley, with everything in it. */
 import { Color, Vector4, type ShaderMaterial } from 'three';
+import { SURFACE_LAYERS } from '../../core/materials';
 import type { Ctx } from '../../core/types';
 
 /** GLBs authored in place, relative to the undercity anchor (0, 0, 0). */
@@ -33,44 +34,66 @@ export class Alley {
 
 const LAMP: Record<string, string> = { amber: '#FF9A40', window: '#FFA048', green: '#5CEB86', magenta: '#F0509F', violet: '#8A5CF0', fire: '#FF8A38' };
 
-/** Standing water: a dark mirror. Sky haze by reflection angle, every lamp as a vertical stroke, a ragged painted edge. */
+/**
+ * Standing water, painted: a dark mirror, and under every lamp one long soft stroke that breaks into dabs towards the edge.
+ * The mesh carries the metres of the cobbles below it, so the shader knows every painted stone: near the edge more and more of
+ * them stand out of the water, and around it the stones are dark and wet. Paint.A runs from 0 in the middle to 1 at the outer border.
+ */
 function puddle(ctx: Ctx, uLamp: { value: Vector4[] }, uLampColor: { value: Color[] }): ShaderMaterial {
   return ctx.materials.createShader({
-    name: 'puddle', uniforms: { uLamp, uLampColor },
+    name: 'puddle', uniforms: { uLamp, uLampColor }, transparent: true,
     vertex: /* glsl */ `
-      in vec4 aPaint; out vec3 vWP; out vec4 vPaint;
-      void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vWP = wp.xyz; vPaint = aPaint; gl_Position = projectionMatrix * viewMatrix * wp; }`,
+      in vec4 aPaint; out vec3 vWP; out vec4 vPaint; out vec2 vUvM;
+      void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vWP = wp.xyz; vPaint = aPaint; vUvM = vec2(uv.x, 1.0 - uv.y); gl_Position = projectionMatrix * viewMatrix * wp; }`,
     fragment: /* glsl */ `
-      in vec3 vWP; in vec4 vPaint; layout(location = 0) out vec4 outColor;
+      in vec3 vWP; in vec4 vPaint; in vec2 vUvM; layout(location = 0) out vec4 outColor;
       uniform vec4 uLamp[${MAX_LAMPS}]; uniform vec3 uLampColor[${MAX_LAMPS}];
+      const float COBBLE = ${SURFACE_LAYERS.cobble_wet}.0;
       void main() {
-        float dist = distance(cameraPosition, vWP); vec4 brush = kBrush(vWP.xz, dist);
-        float edge = vPaint.a + (kNoise2(vWP.xz * 2.6) - 0.5) * 0.55 + (brush.r - 0.5) * 0.16;
-        if (edge > 0.80) discard;
-        vec3 V = normalize(cameraPosition - vWP); float flow = step(0.5, vPaint.b);
-        vec2 rp = vWP.xz * 1.7 + vec2(0.0, uTime * mix(0.05, 0.9, flow));
-        vec2 rip = vec2(kNoise2(rp * 2.0), kNoise2(rp * 2.0 + 7.3)) - 0.5;
-        vec3 N = normalize(vec3(rip.x * mix(0.022, 0.10, flow), 1.0, rip.y * mix(0.022, 0.10, flow)) + vec3(brush.b - 0.5, 0.0, brush.a - 0.5) * 0.030);
-        vec3 R = reflect(-V, N); float fr = 0.16 + 0.84 * pow(1.0 - kSat(V.y), 3.0);
+        float dist = distance(cameraPosition, vWP), flow = step(0.5, vPaint.b); vec4 brush = kBrush(vWP.xz, dist);
+        float edge = vPaint.a + (kNoise2(vWP.xz * 1.9) - 0.5) * 0.26 + (kNoise2(vWP.xz * 5.5 + 7.0) - 0.5) * 0.10;
+        // the stones under the water: how deep inside its outline is this point, and which stone is it
+        vec2 t = vUvM * 0.25; float inside = texture(uPaintData, vec3(t, COBBLE), 1.0).r;
+        float code = floor(texelFetch(uPaintData, ivec3(ivec2(fract(t) * vec2(textureSize(uPaintData, 0).xy)), int(COBBLE)), 0).g * 255.0 + 0.5);
+        float high = fract(sin(code * 12.9898 + floor(t.x) * 4.1 + floor(t.y) * 7.7) * 437.585);
+        float stands = smoothstep(-0.06, 0.06, edge - mix(0.52, 0.98, high)) * smoothstep(0.18, 0.62, inside);
+        float water = (1.0 - smoothstep(0.76, 0.86, edge)) * (1.0 - stands);
+        float rim = (1.0 - smoothstep(0.86, 1.0, edge)) * (1.0 - water);
+        if (water + rim < 0.01) discard;
+
+        vec3 V = normalize(cameraPosition - vWP);
+        vec2 rp = vWP.xz * 1.3 + vec2(0.0, uTime * mix(0.05, 0.9, flow)), rip = vec2(kNoise2(rp * 2.0), kNoise2(rp * 2.0 + 7.3)) - 0.5;
+        vec3 N = normalize(vec3(rip.x * mix(0.030, 0.10, flow), 1.0, rip.y * mix(0.030, 0.10, flow)));
+        vec3 R = reflect(-V, N); float fr = pow(1.0 - kSat(V.y), 2.0);
         vec3 dir; vec4 vol = kVolume(vWP + vec3(0.0, 0.5, 0.0), vec3(0.0, 1.0, 0.0), dir);
-        // what stands behind the mirror: dark house fronts low down, the teal haze higher up
-        vec3 c = mix(vec3(0.010, 0.020, 0.026), kAmbient(R, 1.0) * vec3(0.42, 0.62, 0.66), smoothstep(0.10, 0.75, R.y) * (0.35 + 0.65 * vol.a));
-        vec2 Rh = normalize(R.xz + 1e-5), vf = normalize(V.xz + 1e-5);
-        // ripples cut every reflection into short horizontal dabs, as a brush would
-        vec2 q = vec2(dot(vWP.xz, vf) * 9.0 + uTime * mix(0.12, 1.4, flow), dot(vWP.xz, vec2(-vf.y, vf.x)) * 2.2);
-        float dabs = smoothstep(0.34, 0.62, kNoise2(q) * 0.75 + brush.r * 0.35);
+        // what stands behind the mirror: dark house fronts low down, teal haze higher up, laid down in flat dabs
+        vec2 vf = normalize(V.xz + 1e-5), q = vec2(dot(vWP.xz, vf), dot(vWP.xz, vec2(-vf.y, vf.x)));
+        float wash = kNoise2(vec2(q.x * 4.0, q.y * 0.9) + 3.0);
+        vec3 c = vec3(0.0100, 0.0205, 0.0265) * (0.80 + 0.55 * wash) + kAmbient(R, 1.0) * vec3(0.30, 0.46, 0.50) * smoothstep(0.15, 0.80, R.y) * (0.30 + 0.70 * vol.a) * fr;
+        // lamps: one soft upright stroke each
+        vec2 Rh = normalize(R.xz + 1e-5); float sum = 0.0, core = 0.0; vec3 tone = vec3(0.0);
         for (int i = 0; i < ${MAX_LAMPS}; i++) {
-          vec3 L = uLamp[i].xyz - vWP; float d = length(L); if (uLamp[i].w <= 0.0 || d > 30.0) continue; L /= d;
-          float side = abs(Rh.x * L.z - Rh.y * L.x) / max(length(L.xz), 1e-3), front = dot(Rh, L.xz);
-          if (front <= 0.0) continue;
-          float w = uLamp[i].w * 0.26 / d + 0.010, e = (R.y - L.y) / (0.16 + uLamp[i].w * 0.35 / d);
-          c += uLampColor[i] * exp(-side * side / (w * w)) * exp(-e * e) * (1.0 - d / 30.0) * (0.10 + 0.90 * dabs) * (0.7 + 0.5 * brush.g);
+          vec3 L = uLamp[i].xyz - vWP; float d = length(L); if (uLamp[i].w <= 0.0 || d > 26.0) continue; L /= d;
+          float side = (Rh.x * L.z - Rh.y * L.x) / max(length(L.xz), 1e-3), front = dot(Rh, L.xz); if (front <= 0.0) continue;
+          float w = (0.10 + 0.13 * uLamp[i].w) / d + 0.012, e = (R.y - L.y) / (R.y > L.y ? 0.34 : 0.22);
+          float a = exp(-side * side / (w * w)) * exp(-e * e) * smoothstep(26.0, 5.0, d);
+          sum += a; tone += uLampColor[i] * a; core = max(core, a * smoothstep(9.0, 3.0, d));
         }
-        c = c * fr * mix(1.5, 0.8, flow) + vol.rgb * vec3(0.030, 0.028, 0.026);
-        // wet rim: a dark line, then a thin light one where the water climbs the stones
-        float rim = smoothstep(0.62, 0.80, edge); c = mix(c, vec3(0.012, 0.017, 0.022) + vol.rgb * 0.05, rim * 0.75);
-        c += (kAmbient(vec3(0.0, 1.0, 0.0), 1.0) * 0.12 + vol.rgb * 0.10) * smoothstep(0.52, 0.60, edge) * (1.0 - smoothstep(0.60, 0.67, edge)) * step(0.45, brush.g);
-        outColor = vec4(kFog(c, vWP), 1.0);
+        // the stroke is whole in the middle and falls apart into dabs outwards: at its flanks, and where the water ends
+        float loose = max(smoothstep(0.25, 0.70, edge), 1.0 - smoothstep(0.10, 0.75, sum));
+        vec2 dq = vec2(q.x * mix(5.5, 9.0, flow) + uTime * mix(0.05, 1.2, flow), q.y * 1.25);
+        float dabs = smoothstep(0.36, 0.60, kNoise2(dq) * 0.86 + brush.r * 0.16);
+        float lit = (1.0 - exp(-1.5 * sum)) * mix(1.0, dabs, loose) * mix(1.0, 0.45, flow);
+        tone /= max(sum, 1e-3);
+        c = mix(c, tone * 0.62, kSat(lit * 0.92) * mix(0.55, 1.0, fr));
+        c += vec3(1.0, 0.63, 0.25) * kLuma(tone) * smoothstep(0.62, 0.95, core) * mix(1.0, dabs, 0.35) * 0.55 * (1.0 - flow);
+        // the water climbs the stones: a thin broken light line
+        float lip = smoothstep(0.30, 0.55, stands) * (1.0 - smoothstep(0.55, 0.80, stands)) + smoothstep(0.70, 0.78, edge) * (1.0 - smoothstep(0.80, 0.86, edge));
+        c += (kAmbient(vec3(0.0, 1.0, 0.0), 1.0) * 0.16 + vol.rgb * 0.10) * lip * step(0.42, brush.g);
+        // wet rim: the cobbles themselves, darker and a little richer
+        vec3 wet = vec3(0.006, 0.011, 0.015) + vol.rgb * 0.012;
+        float alpha = max(water * 0.97, rim * 0.62);
+        outColor = vec4(kFog(mix(wet, c, water / max(water + rim, 1e-3)), vWP), alpha);
       }`,
   });
 }

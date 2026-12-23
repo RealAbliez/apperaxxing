@@ -42,6 +42,44 @@ def ground(x, z, carve=True):
     if carve:
         c = np.minimum(np.minimum(dist(P, CANAL), dist(P, CANAL2)) - CW / 2, np.hypot(P[:, 0] - POOL[0], P[:, 1] - POOL[1]) - U['pool']['radius'] + 0.5); h = h - 3.0 * np.clip(0.5 - c / 1.6, 0, 1); h -= 0.35 * np.clip((7.5 - da) / 2.5, 0, 1)
     return h.reshape(np.shape(x))
+# ---- second pass: what came later keeps its room. The lots are drawn first, on the old lines, so the town does not change everywhere; then lanes and canal bend around it.
+FEET = [np.array([c['from'][0], c['from'][2]], float) for c in LAY['chains']]      # the anchors of the giant chains, 11 x 11 m
+DIAL = (0.5, 37.5, 17.0)       # the square behind the hand: open ground for its shadow
+def bend(L, keep, reach=22.0):
+    """Push a path out of the circles around the chain feet."""
+    P = kit.resample(L, 0.15)
+    for f in FEET:
+        d = P - f; q = np.linalg.norm(d, axis=1); m = q < reach
+        if q.min() < keep: P[m] = f + d[m] / np.maximum(q[m], 1e-6)[:, None] * (keep + q[m] * (reach - keep) / reach)[:, None]
+    for _ in range(12): P[8:-8] = (P[:-16] + P[8:-8] * 2 + P[16:]) / 4
+    return kit.resample(P, 1.0)
+OLD = [(l, w, b) for l, w, b in LANES]
+def refine():
+    """Bend lanes and canal. Call it after plots()."""
+    global CANAL, CANAL2
+    LANES[:] = [(bend(l, 7.6 + w / 2), w, b) for l, w, b in OLD]; CANAL, CANAL2 = bend(CANAL, 7.0 + CW / 2), bend(CANAL2, 7.0 + CW / 2)
+def bridges():
+    """[(centre, direction, width)] where a lane meets the canal."""
+    out = []
+    for l, w_, _ in LANES:
+        for C in (CANAL, CANAL2):
+            d = dist(l, C); near = np.where(d < 1.2)[0]
+            for g in np.split(near, np.where(np.diff(near) > 6)[0] + 1) if len(near) else []:
+                i = int(g[np.argmin(d[g])]); t = l[min(i + 3, len(l) - 1)] - l[max(i - 3, 0)]
+                if any(np.linalg.norm(l[i] - o[0]) < 7 for o in out) or np.hypot(*(l[i] - POOL)) < U['pool']['radius'] + 4: continue
+                out.append((l[i], t / np.linalg.norm(t), w_))
+    return out
+def tidy(out, VAR):
+    """Take away the houses that stand in the way of a chain, a bridge end, a bent lane or the shadow of the hand."""
+    BR = bridges(); keep = []; C = np.vstack([CANAL, CANAL2])
+    for h in out:
+        v, x, y, z, yaw, s = h; V = VAR[v]; b = (x, z, yaw, (V['w'] / 2 + 0.35) * s, (V['d'] / 2 + 0.55) * s)
+        P = np.array([(x + a * b[3] * math.cos(yaw) + c * b[4] * math.sin(yaw), z - a * b[3] * math.sin(yaw) + c * b[4] * math.cos(yaw)) for a in (-1, -0.5, 0, 0.5, 1) for c in (-1, -0.5, 0, 0.5, 1)])
+        bad = any(_sat(b, (f[0], f[1], 0.0, 6.3, 6.3)) for f in FEET) or any(_sat(b, (o[0], o[1], math.atan2(-t[1], t[0]), 8.6, w / 2 + 0.5)) for o, t, w in BR)
+        bad |= dist(P, C).min() < CW / 2 + 0.1 or (min(math.hypot(x - f[0], z - f[1]) for f in FEET) < 28 and any(dist(P, l).min() < w / 2 - 0.25 for l, w, _ in LANES)) or np.hypot((P[:, 0] - DIAL[0]) / 1.1, P[:, 1] - DIAL[1]).min() < DIAL[2] - 1.0
+        if not bad: keep.append(h)
+    print('tidy: removed', len(out) - len(keep), 'houses, bridges', len(BR)); return keep
+
 def level(x, z): return float(ground(np.array([x]), np.array([z]), False)[0])
 
 def _sat(a, b, gap=0.0):
@@ -143,16 +181,23 @@ def lamps():
                     if s[3] != 'amber' and math.hypot(X - s[0], Z - s[1]) < 19: c = s[3]
                 out.append((X, level(X, Z), Z, c, k * r.uniform(0.75, 1.25), rad, math.atan2(-t[1] * side, t[0] * side)))
             q += step * r.uniform(0.75, 1.3); side = -side
+    keepL = LANES[:]; LANES[:] = OLD
     along(STREET, 7.6, 6.6, 0.85, 'amber', 8)
     for l, w, b in LANES: along(l, w, 8.5 + 7 * (1 - b), 0.55 + 0.65 * b, 'amber', 7.5)
     for x, z, R, c in SQUARES:
         for a in np.arange(3) * 2.094 + r.uniform(0, 2): X, Z = x + math.cos(a) * R * 0.7, z + math.sin(a) * R * 0.7; out.append((X, level(X, Z), Z, c, 1.0 if c == 'amber' else 1.5, 9, a))
     for a in np.radians(np.arange(20, 360, 40)): X, Z = HAND + 19.0 * np.array([math.cos(a), math.sin(a)]); out.append((X, level(X, Z), Z, 'amber', 0.8, 7, a)) if abs(X + 3.5) > 6 or Z < 80 else None
-    return out
+    LANES[:] = keepL; res = []
+    for x, y, z, c, k, rad, a in out:   # lamps follow the bent lanes
+        for f in FEET:
+            d = np.array([x, z]) - f; q = np.linalg.norm(d)
+            if q < 9.4: x, z = f + d / max(q, 1e-6) * (9.4 + 0.2 * q)
+        if dist([(x, z)], np.vstack([CANAL, CANAL2]))[0] > CW / 2 + 0.3: res.append((x, level(x, z), z, c, k, rad, a))
+    return res
 
 if __name__ == '__main__':
     import cv2, json
-    VAR = [dict(w=w, d=d, floors=f) for w, d, f in ((4.6, 4.6, 1), (6, 5, 1), (4.2, 4.6, 2), (5.4, 5, 2), (5, 5, 3), (4.4, 5, 3), (6, 5.4, 3), (4.6, 4.8, 4), (5, 5, 5))]; H, B = plots(VAR); im = np.full((1000, 1000, 3), 40, np.uint8); q = lambda x, z: (int(500 + (x - BX) * 2.8), int(500 + (z - BZ) * 2.8))
+    VAR = [dict(w=w, d=d, floors=f) for w, d, f in ((4.6, 4.6, 1), (6, 5, 1), (4.2, 4.6, 2), (5.4, 5, 2), (5, 5, 3), (4.4, 5, 3), (6, 5.4, 3), (4.6, 4.8, 4), (5, 5, 5))]; H, B = plots(VAR); refine(); H = tidy(H, VAR); B = [(h[1], h[3], h[4], VAR[h[0]]['w'] / 2, VAR[h[0]]['d'] / 2) for h in H]; im = np.full((1000, 1000, 3), 40, np.uint8); q = lambda x, z: (int(500 + (x - BX) * 2.8), int(500 + (z - BZ) * 2.8))
     for L, w in [(CANAL, CW), (CANAL2, CW)]: cv2.polylines(im, [np.array([q(*p) for p in L])], 0, (120, 90, 20), 15)
     for l, w in [(STREET, 7.6), (ALLEY, 4)] + [(l, w) for l, w, _ in LANES]: cv2.polylines(im, [np.array([q(*p) for p in l])], 0, (90, 110, 120), int(w * 2.8))
     for (v, x, y, z, yaw, s), b in zip(H, B): c, sn = math.cos(yaw), math.sin(yaw); cv2.fillPoly(im, [np.array([q(x + a * b[3] * c + d * b[4] * sn, z - a * b[3] * sn + d * b[4] * c) for a, d in ((-1, -1), (1, -1), (1, 1), (-1, 1))])], (60 + 35 * VAR[v]['floors'],) * 3)

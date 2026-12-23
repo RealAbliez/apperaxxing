@@ -5,10 +5,11 @@ import {
 } from 'three';
 import { LIGHT_COLORS } from '../../core/lights';
 import type { Ctx } from '../../core/types';
+import { FromAbove, TOWN_GLSL } from './above';
 
 /** GLBs authored in place, relative to the undercity anchor (0, 0, 0). */
 const MODELS: string[] = ['undercity/land_bearer.glb', 'undercity/land_ground.glb', 'undercity/land_street.glb', 'undercity/land_nave.glb', 'undercity/land_spire.glb'];
-const HOUSES = 'undercity/land_houses.glb', PLAN = 'undercity/land_city.json';
+const HOUSES = 'undercity/land_houses.glb', PLAN = 'undercity/land_city.json', POOLS = 'undercity/land_pools.json';
 /** Houses closer than this are drawn with beams, frames and stairs (metres, times lodScale). */
 const NEAR = 68;
 
@@ -30,15 +31,19 @@ in vec4 aLook;
 out vec2 vQ;
 out vec3 vC;
 out vec3 vWP;
+flat out float vWide;
 void main() {
-  vec3 p = aSpot.xyz;
+  vec3 p = aSpot.xyz; vWide = step(1.5, aLook.z);
   float d = distance(cameraPosition, p);
   float px = aSpot.w * projectionMatrix[1][1] * 0.5 * uResolution.y / max(d, 1.0);
-  float want = max(px, 2.4);                                    // never smaller than a few pixels, so the town glitters instead of flickering
+  float high = smoothstep(120.0, 175.0, cameraPosition.y);
+  float want = max(px, mix(2.4, 5.0, high) * max(uResolution.y / 1080.0, 0.7));   // never smaller than a few pixels, so the town glitters instead of flickering
   float keep = pow(min(px / want, 1.0), 0.75);
   float close = mix(smoothstep(10.0, 90.0, d) * 0.7 + 0.1, smoothstep(50.0, 130.0, d), min(aLook.z, 1.0));
-  if (aLook.z > 1.5) close = smoothstep(130.0, 230.0, d);   // near by, the real windows do the work
-  close *= mix(1.0, 4.5, smoothstep(110.0, 260.0, d));           // three hundred metres of haze lie in between
+  // from the island light lies in pools (see above.ts): few single lamps stay, and a soft breath of warm air stands over each pool
+  if (aLook.z > 1.5) close = high;
+  else close *= mix(1.0, aLook.w < mix(0.42, 0.20, min(aLook.z, 1.0)) ? 3.4 : 0.0, high);
+  if (close < 0.002) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vQ = vec2(0.0); vC = vec3(0.0); vWP = p; return; }
   float beat = 0.88 + 0.12 * sin(uTime * (1.3 + 2.4 * aLook.w) + aLook.w * 60.0) * sin(uTime * 0.7 + aLook.w * 23.0);
   vec3 cols[3] = vec3[3](vec3(1.0, 0.42, 0.10), vec3(0.16, 0.95, 0.32), vec3(1.0, 0.16, 0.55));
   vec3 col = cols[int(aLook.x + 0.5)]; if (aLook.x < 0.5) col = mix(col, vec3(1.0, 0.62, 0.27), fract(aLook.w * 7.3) * 0.8);   // from ember to candle
@@ -50,14 +55,14 @@ void main() {
   gl_Position = projectionMatrix * v;
 }`;
 const GLOW_FRAG = /* glsl */ `
-in vec2 vQ; in vec3 vC; in vec3 vWP;
+in vec2 vQ; in vec3 vC; in vec3 vWP; flat in float vWide;
 layout(location = 0) out vec4 outColor;
 uniform float uGlowGain;
 void main() {
   float r = length(vQ) * 2.0;
   if (r > 1.0) discard;
   float core = exp(-r * r * 22.0), halo = (1.0 - r) * (1.0 - r);
-  vec3 c = vC * (halo * 0.34 + core * 1.25) + vec3(0.9, 0.75, 0.45) * core * 0.5 * kLuma(vC);
+  vec3 c = vWide > 0.5 ? vC * pow(1.0 - r, 1.6) * (0.75 + 0.5 * kNoise2(vWP.xz * 0.2 + vQ * 3.0)) : vC * (halo * 0.34 + core * 1.25) + vec3(0.9, 0.75, 0.45) * core * 0.5 * kLuma(vC);
   vec3 through = kFog(vec3(1.0), vWP) - kFog(vec3(0.0), vWP);   // only what the haze lets pass: the haze itself is painted by the surfaces behind
   outColor = vec4(c * uGlowGain * pow(kSat(through.g), 0.7), 1.0);
 }`;
@@ -70,6 +75,11 @@ in vec3 vWP;
 layout(location = 0) out vec4 outColor;
 void main() {
   float dist = distance(cameraPosition, vWP);
+  if (cameraPosition.y > 128.0) {   // from the island: dark ribbons that hold the lamps beside them as long soft strokes
+    vec4 b = kBrush(vWP.xz, dist); vec2 w = (b.ba - 0.5) * 3.0; float n = kNoise2(vWP.xz * 0.35 + uTime * 0.05);
+    vec3 c = vec3(0.012, 0.034, 0.042) + vec3(0.05, 0.12, 0.13) * smoothstep(0.60, 0.70, n * 0.6 + b.r * 0.4) + townLamp(vWP.xz + w, 2.2) * (0.25 + 0.5 * smoothstep(0.4, 0.7, n)) + vec3(1.0, 0.76, 0.43) * townSun(vWP, 0.0) * 0.16;
+    outColor = vec4(townAir(c, vWP), 1.0); return;
+  }
   vec2 q = vWP.xz * 0.5;
   float a = kNoise2(q + vec2(uTime * 0.10, uTime * 0.05)), b = kNoise2(q * 2.3 - vec2(uTime * 0.13, -uTime * 0.09)), flat_ = 1.0 / (1.0 + dist * 0.03);
   vec4 brush = kBrush(vWP.xz + vec2(a, b) * 0.4, dist);
@@ -104,6 +114,9 @@ void main() {
 
 export class Landmarks {
   private plan!: CityPlan;
+  /** x, z, width, strength, colour */
+  private pools!: [number, number, number, number, LightName][];
+  private readonly above = new FromAbove();
   private readonly near: InstancedMesh[] = [];
   private readonly far: InstancedMesh[] = [];
   private readonly mats: Matrix4[] = [];
@@ -112,14 +125,16 @@ export class Landmarks {
   private readonly lastDir = new Vector3();
   private readonly dir = new Vector3();
   private lod = 1;
+  private started = false;
 
   async load(ctx: Ctx): Promise<void> {
-    const [bytes] = await Promise.all([ctx.assets.bytes(PLAN), ctx.assets.model(HOUSES), ...MODELS.map((m) => ctx.assets.model(m))]);
+    const [bytes, pools] = await Promise.all([ctx.assets.bytes(PLAN), ctx.assets.bytes(POOLS), ctx.assets.model(HOUSES), this.above.load(ctx, [0, 130]), ...MODELS.map((m) => ctx.assets.model(m))]);
     this.plan = JSON.parse(new TextDecoder().decode(bytes)) as CityPlan;
+    this.pools = JSON.parse(new TextDecoder().decode(pools)) as typeof this.pools;
   }
 
   async init(ctx: Ctx): Promise<void> {
-    const water = ctx.materials.createShader({ name: 'canal', vertex: WATER_VERT, fragment: WATER_FRAG });
+    const water = ctx.materials.createShader({ name: 'canal', vertex: WATER_VERT, fragment: `${TOWN_GLSL}\n${WATER_FRAG}`, uniforms: this.above.uniforms });
     const palm = ctx.materials.createShader({ name: 'palm-water', vertex: PALM_VERT, fragment: PALM_FRAG });
     for (const m of MODELS) {
       const { root } = await ctx.place(m, 'lees', { shadow: m !== MODELS[1] });
@@ -181,7 +196,7 @@ export class Landmarks {
 
   /** One soft additive spot per lamp and lit window: from the island this is what the city is made of. */
   private sprites(ctx: Ctx): void {
-    const s = this.plan.sprites, g = new InstancedBufferGeometry(), spot = new Float32Array(s.length * 4), look = new Float32Array(s.length * 4);
+    const s = [...this.plan.sprites.filter((q) => q[6] < 1.5), ...this.pools.map(([x, z, w, k, c]) => [x, 5, z, w * 0.62, c === 'green' ? 1 : c === 'magenta' ? 2 : 0, k * (c === 'amber' ? 0.017 : 0.011), 2])], g = new InstancedBufferGeometry(), spot = new Float32Array(s.length * 4), look = new Float32Array(s.length * 4);
     s.forEach(([x, y, z, size, c, k, kind], i) => { spot.set([x, y, z, size * 2.6], i * 4); look.set([c, k, kind, (i * 0.618034) % 1], i * 4); });
     g.setAttribute('position', new Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
     g.setAttribute('aSpot', new InstancedBufferAttribute(spot, 4)); g.setAttribute('aLook', new InstancedBufferAttribute(look, 4)); g.instanceCount = s.length;
@@ -189,7 +204,11 @@ export class Landmarks {
     const mesh = new Mesh(g as BufferGeometry, mat); mesh.name = 'UND_CityGlitter'; mesh.frustumCulled = false; mesh.renderOrder = 5; ctx.scene.add(mesh);
   }
 
-  update(ctx: Ctx, _dt: number, _t: number): void { this.lod = ctx.quality.lodScale; if (this.near.length) this.sort(ctx); }
+  update(ctx: Ctx, _dt: number, _t: number): void {
+    this.lod = ctx.quality.lodScale; if (!this.near.length) return;
+    if (!this.started) { this.started = true; this.above.ready(ctx); }
+    this.sort(ctx); this.above.update(ctx);
+  }
 }
 
 function findMesh(root: Object3D, name: string): Mesh {

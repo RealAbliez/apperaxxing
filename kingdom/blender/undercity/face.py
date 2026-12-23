@@ -5,17 +5,50 @@ import sculpt, props as pr, houses as H
 TILT = mat4((0, 0, 0), (-11, 0, 0))
 def T(q): q = np.asarray(q, float); return TILT[:3, :3] @ q + TILT[:3, 3]
 
-def head(p, tris=17000, voxel=0.055):
+# ---- the head is built from big blocks: courses (height above the chin) and the upright joints of each course (degrees around the head, 0 = nose, minus = street side)
+COURSES = (1.70, 3.66, 5.74)
+UPRIGHT = ((-57, 60, 118, -118), (-36, 33, 84, -88), (-53, 55, 112, -112), (-15, 41, 88, -78))
+CRACKS = (((-58, 3.66), (-62, 3.36), (-60, 3.18), (-67, 2.80), (-65, 2.62), (-73, 2.16), (-71, 1.98), (-75, 1.72)), ((-34, 1.72), (-37.5, 1.46), (-36, 1.34), (-42, 1.00), (-41, 0.86), (-48, 0.40), (-49, 0.05)), ((-42, 1.00), (-36.5, 0.74), (-35.5, 0.52)), ((-67, 2.80), (-60, 2.52), (-57, 2.22)))      # two long cracks in the cheek, each with one branch
+CRACK_W = ((0.070, 0.058, 0.066, 0.052, 0.058, 0.040, 0.034, 0.020), (0.075, 0.056, 0.064, 0.050, 0.048, 0.032, 0.012), (0.036, 0.024, 0.008), (0.036, 0.024, 0.008))
+R_HEAD = 2.95
+
+def _around(P): return np.degrees(np.arctan2(P[:, 0], 0.55 - P[:, 1]))
+
+def joints(P):
+    """Signed-free distance to the next joint or crack (m), its half width, depth, and the number of the block."""
+    a = _around(P); z = P[:, 2] + 0.05 * sculpt.swell(P, 1.6, 21) + 0.035 * P[:, 0] * np.array([0.5]); s = np.radians(a) * R_HEAD; e = sculpt.swell(P, 0.33, 8); d = np.full(len(P), 9.0); hw = 0.043 + 0.012 * e; dep = np.full(len(P), 0.13)
+    chip = np.clip((sculpt.swell(P, 0.62, 31) - 0.42) / 0.3, 0, 1); hw = hw + 0.045 * chip                              # corners broken off here and there
+    for c in COURSES: d = np.minimum(d, np.abs(z - c))
+    k = np.searchsorted(COURSES, z); block = k * 10
+    for i, up in enumerate(UPRIGHT):
+        m = k == i
+        for u in up: q = np.abs(s - np.radians(u) * R_HEAD + 0.03 * e); d = np.where(m, np.minimum(d, q), d)
+        block = np.where(m, block + np.searchsorted(np.sort(up), a), block)
+    for line, w in zip(CRACKS, CRACK_W):
+        L = np.array([(math.radians(q) * R_HEAD, h) for q, h in line]); W = np.interp(np.linspace(0, 1, len(L)), np.linspace(0, 1, len(w)), w); X = np.stack([s + 0.012 * e, P[:, 2]], 1)
+        for i in range(len(L) - 1):
+            v = L[i + 1] - L[i]; t = np.clip(((X - L[i]) @ v) / (v @ v), 0, 1); q = np.linalg.norm(X - L[i] - t[:, None] * v, axis=1); g = W[i] + (W[i + 1] - W[i]) * t; near = (q / g < d / hw) & (P[:, 1] < 1.0); d = np.where(near, q, d); hw = np.where(near, g, hw); dep = np.where(near, 0.19, dep)
+    return d, hw, dep, block
+
+def head(p, tris=34000, voxel=0.036):
     s = sculpt.Sculpt((-3.9, -4.4, -1.6), (3.9, 4.2, 8.4), voxel); S = lambda *pts: [[(x * k, y, z) for x, y, z in pts] for k in (-1, 1)]
+    def front(x, z, push=0.0):
+        """Point of the present surface straight behind (x, z), seen from the front."""
+        y = np.linspace(-4.3, 0.5, 481); v = s.value(np.stack([np.full(481, x), y, np.full(481, z)], 1)); i = int(np.argmax(v <= 0)); return (x, y[i] - push, z)
     s.ellipsoid((0, 0.55, 4.6), (2.72, 3.15, 3.55)); s.ellipsoid((0, -0.75, 1.5), (2.16, 1.95, 2.9), k=0.9); s.slab((0, -1.35, -0.2), (3.0, 2.6, 2.4), taper=1.15, round=0.8, k=0.7)
     s.ellipsoid((0, -1.45, 5.9), (2.0, 1.45, 1.3), k=0.8)                                                   # forehead
     for k in (-1, 1): s.ellipsoid((k * 1.42, -1.72, 3.18), (0.92, 0.86, 0.82), r=(0, k * 20, 0), k=0.55); s.ellipsoid((k * 1.25, -2.0, 1.55), (0.7, 0.8, 1.15), r=(0, -k * 12, 0), k=0.6)
-    for k in (-1, 1): s.ellipsoid((k * 1.18, -3.02, 4.52), (0.92, 0.56, 0.46), r=(0, k * 6, 0), op='cut', k=0.45)   # shallow sockets, melted into brow and cheek
-    for a in S((0.26, -2.98, 4.86), (0.62, -3.00, 5.20), (1.30, -2.78, 5.34), (2.02, -2.10, 5.02)): s.limb(a, [0.22, 0.24, 0.22, 0.12], k=0.30)   # brows, one line with the bridge of the nose
-    for k in (-1, 1): s.ellipsoid((k * 1.20, -1.98, 4.52), (0.80, 0.68, 0.40), r=(0, k * 6, 0), k=0.10)          # closed lids: wide and calm
-    for a in S((0.46, -2.60, 4.38), (0.80, -2.74, 4.21), (1.22, -2.74, 4.15), (1.64, -2.52, 4.22), (1.98, -2.16, 4.44)): s.limb(a, [0.04, 0.07, 0.085, 0.07, 0.03], op='cut', k=0.02)
-    for a in S((0.50, -2.66, 4.30), (0.82, -2.79, 4.11), (1.22, -2.78, 4.05), (1.62, -2.56, 4.12)): s.limb(a, [0.04, 0.085, 0.09, 0.04], k=0.08)        # lashes, one fat stroke
-    for a in S((0.48, -2.74, 4.76), (0.85, -2.80, 4.91), (1.35, -2.66, 4.94), (1.90, -2.18, 4.74)): s.limb(a, [0.03, 0.055, 0.055, 0.02], op='cut', k=0.06)  # fold above the lid
+    for k in (-1, 1): s.ellipsoid((k * 1.22, -3.08, 4.50), (0.96, 0.40, 0.44), r=(0, k * 6, 0), op='cut', k=0.42)   # shallow sockets, melted into brow and cheek
+    for a in S((0.26, -2.96, 4.95), (0.62, -2.98, 5.30), (1.30, -2.76, 5.46), (2.05, -2.06, 5.18)): s.limb(a, [0.20, 0.23, 0.22, 0.12], k=0.30)   # brows, one line with the bridge of the nose
+    # closed lids: one large calm shell each, with a single unbroken lower rim that rests on the cheek
+    for k in (-1, 1): s.ellipsoid((k * 1.30, -1.90, 4.02), (1.02, 0.84, 0.50), r=(0, k * 5, 0), k=0.22); s.ellipsoid((k * 1.24, -1.98, 4.64), (1.00, 0.88, 0.64), r=(0, k * 5, 0), k=0.09)
+    t = np.linspace(0, 1, 27); X = 0.34 + 1.84 * t; Z = 4.42 - 0.31 * np.sin(np.pi * t) ** 0.85 - 0.05 * t; fat = 0.045 + 0.055 * np.sin(np.pi * t) ** 0.7
+    for k in (-1, 1):
+        y0 = np.array([front(k * x, z + 0.10)[1] for x, z in zip(X, Z)]); y0 = np.convolve(np.r_[[y0[0]] * 3, y0, [y0[-1]] * 3], np.ones(7) / 7, 'valid'); rim = np.stack([k * X, y0, Z], 1)
+        s.tube(rim + (0, 0.05, -0.02), fat * 1.15, k=0.07); s.tube(rim + np.stack([0 * t, 0.02 + 0 * t, -(fat * 1.15 + 0.075)], 1), 0.030 + 0.048 * np.sin(np.pi * t) ** 0.6, op='cut', k=0.025)       # the rim, and the shadow line under it
+        low = np.array([front(k * x, z - 0.27, -0.05) for x, z in zip(X[3:-3], Z[3:-3])]); s.tube(low, 0.09, k=0.14)              # lower lid, a soft roll
+    for a in S((0.46, 0, 5.00), (0.85, 0, 5.16), (1.35, 0, 5.20), (1.92, 0, 4.98)):
+        q = np.array([front(x, z) for x, _, z in kit.smooth_path(a, 5)]); s.tube(q, 0.045 * np.sin(np.pi * np.linspace(0.12, 0.95, len(q))) + 0.01, op='cut', k=0.06)                        # fold above the lid
     s.limb([(0, -2.80, 5.20), (0.02, -3.12, 4.45), (0.03, -3.46, 3.65), (0.0, -3.52, 3.26)], [0.29, 0.27, 0.33, 0.30], k=0.28, squash=((1, 0, 0), 0.86))   # nose
     for k in (-1, 1): s.ellipsoid((k * 0.31, -3.06, 3.17), (0.22, 0.38, 0.20), k=0.24); s.ellipsoid((k * 0.21, -3.34, 2.90), (0.10, 0.20, 0.13), op='cut', k=0.05); s.limb([(k * 0.50, -2.86, 3.22), (k * 0.86, -2.72, 2.74), (k * 1.08, -2.50, 2.30)], [0.03, 0.08, 0.04], op='cut', k=0.22)
     s.slab((0.26, -4.06, 3.42), (1.6, 0.9, 1.5), r=(24, 10, 18), op='cut', k=0.03)                            # tip knocked off
@@ -29,20 +62,25 @@ def head(p, tris=17000, voxel=0.055):
     hx = lambda a, z, f=1.0: (math.sin(a) * 2.72 * f, 0.45 - math.cos(a) * 3.12 * f, z)
     s.tube([hx(a, 6.42 - 0.35 * abs(math.sin(a)), 0.94) for a in np.radians(np.linspace(-125, 125, 25))], 0.30, k=0.05, squash=((0, 0, 1), 0.95)); s.tube([hx(a, 6.78 - 0.35 * abs(math.sin(a)), 0.92) for a in np.radians(np.linspace(-125, 125, 25))], 0.12, op='cut', k=0.05); s.tube([hx(a, 6.12 - 0.35 * abs(math.sin(a)), 0.99) for a in np.radians(np.linspace(-125, 125, 25))], 0.10, op='cut', k=0.05)
     for k in (-1, 1):
-        for i in range(5): y = -0.9 + i * 0.75; s.limb([(k * (2.05 + 0.10 * i), y - 0.25, 6.2), (k * (2.70 + 0.02 * i), y + 0.15, 5.3), (k * (2.62), y + 0.75, 4.2 - 0.25 * i), (k * 2.3, y + 1.1, 2.6)], [0.26, 0.36, 0.38, 0.3], k=0.06) if i > 1 or True and i > 0 else None
+        for i in range(1, 5): y = -0.9 + i * 0.75; s.limb([(k * (2.05 + 0.10 * i), y - 0.25, 6.2), (k * (2.70 + 0.02 * i), y + 0.15, 5.3), (k * (2.62), y + 0.75, 4.2 - 0.25 * i), (k * 2.3, y + 1.1, 2.6)], [0.26, 0.36, 0.38, 0.3], k=0.06)
         s.limb([(k * 2.55, 1.10, 3.9), (k * 2.78, 0.98, 2.4), (k * 2.92, 0.72, 0.8), (k * 3.0, 0.42, -1.0)], [0.26, 0.34, 0.36, 0.33], k=0.1)
         for i in range(13): z = 3.7 - i * 0.375; g = i / 12; s.limb([(k * (2.62 + 0.36 * g) + 0.33 * (-1) ** i, 0.86 - 0.62 * g ** 1.4, z + 0.17), (k * (2.66 + 0.36 * g) + 0.10 * (-1) ** i, 0.72 - 0.62 * g ** 1.4, z), (k * (2.66 + 0.36 * g) - 0.22 * (-1) ** i, 0.80 - 0.62 * g ** 1.4, z - 0.26)], [0.20, 0.29, 0.16], k=0.025)         # braid behind the ear, down to the ground
-    # damage: broken cheek on the street side, chipped jaw, one long crack
-    s.plane((-0.86, -0.36, -0.36), 0, at=(-2.02, -1.72, 2.55), k=0.02) if False else None
-    n = unit((-0.86, -0.50, -0.02)); base = np.degrees(math.atan2(n[1], n[0]))                                  # cheek: plates of plaster fell off, deep, angular, down to the rough core
-    for (y, z, w, h, d, t) in ((-1.15, 2.25, 1.55, 1.25, 0.24, 12), (-0.90, 1.35, 1.15, 1.45, 0.20, -24), (-1.35, 1.85, 0.75, 0.85, 0.34, 38), (-0.45, 2.75, 0.8, 0.7, 0.16, 44), (-1.20, 0.55, 0.7, 0.9, 0.18, 6)):
-        q = np.array([-2.30, y, z]); q = q + n * (1.0 - d); s.slab(q, (2.0, w, h), r=(t, 0, base), op='cut', k=0.015)
-    s.slab((2.25, -2.3, 0.35), (1.1, 1.2, 1.3), r=(20, -30, -35), op='cut', k=0.02)
-    s.tube([(-0.62, -2.95, 6.30), (-0.78, -3.02, 5.72), (-1.05, -2.96, 5.35), (-0.98, -2.95, 4.85), (-1.42, -2.86, 4.35), (-1.36, -2.76, 3.80), (-1.72, -2.52, 3.20), (-1.82, -2.40, 2.85)], [0.03, 0.05, 0.075, 0.05, 0.05, 0.075, 0.08, 0.09], op='cut', k=0.02); s.tube([(-1.36, -2.76, 3.80), (-1.05, -2.92, 3.45), (-1.0, -2.82, 3.05)], [0.05, 0.04, 0.02], op='cut', k=0.02); s.tube([(1.2, -2.7, 5.4), (1.5, -2.5, 5.9), (1.42, -2.4, 6.3)], [0.03, 0.05, 0.04], op='cut', k=0.02)
-    s.displace(lambda P: 0.045 * sculpt.swell(P, 1.5, 3) + 0.02 * sculpt.swell(P, 0.5, 5), 0.07)
-    damp = lambda P, N, cav: np.clip(0.75 * cav + 0.75 * np.clip(1 - (P[:, 2] + 0.2) / 1.6, 0, 1) + 0.35 * np.clip(N[:, 2] - 0.55, 0, 1), 0, 0.85)
-    foc = lambda P: np.clip(1.3 - np.linalg.norm((P - (0, -3, 3.2)) / (2.3, 1.6, 3.4), axis=1), 0, 1)
-    s.add_to(p, 'bone_plaster', tris=tris, edge=0.055, angle=30, ridge=0.30, wear=damp, focus=foc, m=TILT, tint=(0.66, 0.74, 0.80)); return p
+    s.slab((2.25, -2.3, 0.35), (1.1, 1.2, 1.3), r=(20, -30, -35), op='cut', k=0.02)                          # chipped jaw
+    # stone, not clay: chisel facets, blocks that have settled a little, open joints between them
+    eye = lambda P: np.clip(1.6 - np.linalg.norm((np.abs(P[:, [0]]) - 1.22, P[:, [1]] + 2.4, P[:, [2]] - 4.62), axis=0)[:, 0] / 0.85, 0, 1)
+    jr = rng(77); off = jr.uniform(-1, 1, 64)
+    def relief(P):
+        d, hw, dep, b = joints(P); face = np.clip((1.6 - P[:, 1]) / 0.8, 0, 1); calm = 1 - 0.85 * eye(P); q = np.clip(1.25 * (1 - d / hw), 0, 1)
+        return (0.045 * sculpt.swell(P, 1.5, 3) + 0.016 * sculpt.swell(P, 0.55, 5)) * calm + 0.020 * off[b % 64] * calm - dep * q * face
+    s.displace(relief, 0.26)
+    damp = lambda P, N, cav: np.clip(0.45 * cav + 0.75 * np.clip(1 - (P[:, 2] + 0.2) / 1.5, 0, 1) + 0.35 * np.clip(N[:, 2] - 0.55, 0, 1), 0, 0.85) * (1 - 0.8 * eye(P))
+    foc = lambda P: np.clip(1.3 - np.linalg.norm((P - (0, -3, 3.2)) / (2.6, 1.6, 3.4), axis=1), 0, 1)
+    s.add_to(p, 'bone_plaster', tris=tris, edge=0, ridge=0.30, wear=damp, focus=foc, m=TILT, tint=(0.66, 0.74, 0.80))
+    # paint: every block its own stone, dark open joints, a lighter lid, rain streaks under the eyes and the band
+    P = (p.V[-1] - TILT[:3, 3]) @ TILT[:3, :3]; d, hw, dep, b = joints(P); hue = np.stack([1 + 0.16 * jr.uniform(-1, 1, 64), 1 + 0.12 * jr.uniform(-1, 1, 64), 1 + 0.12 * jr.uniform(-1, 1, 64)], 1) * (1 + 0.13 * jr.uniform(-1, 1, 64))[:, None]
+    T = hue[b % 64]; inside = np.clip((1.02 - d / hw) / 0.25, 0, 1) * (P[:, 1] < 1.6); T = T * (1 - inside[:, None]) + np.array((0.30, 0.34, 0.44)) * inside[:, None]; T = T * (1 + 0.34 * eye(P) * (P[:, 2] > 4.0))[:, None]
+    p.E[-1] = np.maximum(p.E[-1] * 0.8, np.clip(1 - np.abs(d / hw - 1.25) / 0.4, 0, 1) * (P[:, 1] < 1.6) * np.clip(0.75 + 0.8 * sculpt.swell(P, 0.5, 12), 0, 1))      # worn, light edges along the joints
+    p.T[-1] = np.clip(T, 0, 1.5); return p
 
 def W1():
     p = kit.Part('UND_Face_W1', 171); r = p.r; head(p)

@@ -29,7 +29,7 @@ class Tower:
         s.zc = h - (0.42 + 0.68 * r) if zc is None else zc                                  # where the crown starts to swell
         s.zt = max(h - 2.75 if detail > 1 else h * .925, s.zc + 1.2)                        # top of the corbels
         k = min(foot, -1.0); z = [k, 0, h * .05, h * .1, h * .2, h * .3, h * .62, s.zc]; f = [1.36 + (0.05 if k < -5 else 0), 1.32, 1.22, 1.13, 1.04, 1.0, 0.92, 0.95]; s._R = PchipInterpolator(z, np.array(f) * r)
-        s.open, s.bands = [], []
+        s.open, s.bands = [], []; s.tone, s.court = (1, 1, 1), detail > 1                   # factor on the wall colour; does its north side look into the courtyard?
 
     # ---- where things are
     def R(s, z): return s._R(np.clip(z, min(s.foot, -1.0), s.zc))
@@ -62,7 +62,8 @@ class Tower:
             def wr(u, v):
                 az = SEAM + np.asarray(u) / N * 360; north = np.clip(np.cos(np.radians(az - 165)) * 1.1 - 0.25, 0, 1); v = np.asarray(v, float); w = 0.55 * np.clip(1 - v / 4.5, 0, 1) ** 1.3 + north * (0.30 + 0.35 * np.clip(1 - v / 12, 0, 1)); w += 0.20 * np.clip((v - s.zc + 1.5) / 1.5, 0, 1)
                 return np.clip(w * (0.65 + 0.6 * kit.noise(np.c_[np.cos(np.radians(az)) * r * .3, np.sin(np.radians(az)) * r * .3, v * .18], 5)), 0, .9)
-            wf = wear or wr; tn = P.wash(surf, 17 + int(s.r * 10), [zs[i + 1]] + [z + o[:, 1].min() for az, z, o in s.open if z0 < z < z1][:3]); P.skin(p, surf, (0, N), (z0, z1), holes, step=step, closed=True, wear=wf, tint=tn, wander=0.035, uv0=(0, i * 1.7))
+            wf = wear or wr; inner = (lambda q: np.clip(q[:, 1] / np.maximum(np.hypot(q[:, 0], q[:, 1]), .1) * 1.8 + .35, 0, 1)) if s.court else None
+            tn = P.wash(surf, 17 + int(s.r * 10), [zs[i + 1]] + [z + o[:, 1].min() for az, z, o in s.open if z0 < z < z1][:3], tone=s.tone, inner=inner, runs=(0, N, 5.5) if s.detail > 1 else None, **({} if s.detail > 1 else dict(amount=.30, size=17, foot=.7))); P.skin(p, surf, (0, N), (z0, z1), holes, step=step, cols=tn.cols, closed=True, wear=wf, tint=tn, wander=0.035, uv0=(0, i * 1.7))
             if s.detail > 1:
                 c = P.clump(int(s.rng.integers(999)), 3.2, 0.12, 0.5)
                 def rel(u, v):
@@ -70,7 +71,7 @@ class Tower:
                     for h in holes: x, z = (h.min(0) + h.max(0)) / 2; hw = (h.max(0) - h.min(0)) / 2; dx = np.maximum(np.abs(np.asarray(u) - x) - hw[0], 0); dz = np.maximum(np.abs(v - z) - hw[1], 0); q = np.maximum(q, 0.5 * np.clip(1.5 - np.hypot(dx, dz), 0, 1))
                     for a, w, c0, c1 in calm: q = np.where((np.abs((az - a + 180) % 360 - 180) < w) & (v > c0) & (v < c1), q * 0.25, q)
                     return q * relief
-                P.stones(p, surf, (0, N), (z0, z1), rel, depth=(0.03, 0.09), holes=holes, margin=0.30, bevel=0.05, uv0=(0, i * 1.7), closed=True, wear=wf, tint=tn)
+                P.stones(p, surf, (0, N), (max(z0, -4), z1), rel, depth=(0.03, 0.09), holes=holes, margin=0.30, bevel=0.05, uv0=(0, i * 1.7), closed=True, wear=wf, tint=tn)
         for z, kind in bands: s.band(z * s.h if z < 1.5 else z, kind)
 
     def band(s, z, kind='plain', h=None):

@@ -46,7 +46,7 @@ class Garden:
     def sky(self, P, N): return .30 + .70 * self.W.sky(P + UP * .12, unit(N + UP), self.dist, 20)
 
     bright = None
-    def lift(self, P): return 1.0 if self.bright is None else (1 + .32 * self.bright(P))[:, None]
+    def lift(self, P): return 1.0 if self.bright is None else (1 + .12 * self.bright(P))[:, None]
 
     def grass(self, P, N, size, cells, tone=1.0, lean=None, each=1, stiff=.7, wild=.22):
         r = self.r; n = len(P)
@@ -86,7 +86,7 @@ class Garden:
     def shrub(self, P, size, tone=1.0, tall=1.0, seed=1):
         """Clipped evergreen: a round or pointed body of small leaves."""
         R = size / 2; M = [Mass(np.asarray(P) + UP * R * tall * .92, (R, R * tall, R), seed, 5, .42)] if tall < 1.3 else [Mass(np.asarray(P) + UP * R * (.7 + 1.05 * k), (R * (1 - .27 * k), R * .85, R * (1 - .27 * k)), seed + k, 4, .4) for k in range(3)]
-        c = crown(M, size * .30, 1.0, seed, twigs=0, clip=True, tints=[self.green * tone * (1.35 if self.bright is not None and self.bright(np.asarray(P)[None])[0] else 1.05)]); q = c.all(); q['cell'] = np.where(self.r.random(c.n) < .5, INDEX['box0'], INDEX['box1']); q['sway'] = np.full(c.n, .06); c.d = {k: [v] for k, v in q.items()}; self.shrubs.extend(c)
+        c = crown(M, size * .30, 1.0, seed, twigs=0, clip=True, tints=[self.green * tone * (1.12 if self.bright is not None and self.bright(np.asarray(P)[None])[0] else 1.05)]); q = c.all(); q['cell'] = np.where(self.r.random(c.n) < .5, INDEX['box0'], INDEX['box1']); q['sway'] = np.full(c.n, .06); c.d = {k: [v] for k, v in q.items()}; self.shrubs.extend(c)
 
     def trail(self, P, D, length, tone=1.0):
         """Shoots that spill over an edge along D and then hang."""
@@ -181,12 +181,21 @@ def lower():
     P, N, D = G.points(.22, lambda D, P: on(P) * (step(.30, .06, foot(D)) * step(.48, .68, fbm(P, 3, 7)) * .5 + wet(P) * .15), r); A.cushion(P, N, r.uniform(.13, .30, len(P)), tone=.86, sink=.2)
     P, N, D = G.points(.8, lambda D, P: on(P) * step(.35, .08, foot(D)) * np.clip(wet(P) * .8 + step(.7, .8, fbm(P, 4, 9)) * .6, 0, 1), r); A.flower(P, N, .28, ('mushroom1', 'mushroom1', 'mushroom0'), (.86, .90, .95))
     # old stone: moss on its ledges, ferns in its joints, shoots that hang into the lane
-    stone = np.isin(W.mat, ('stone_ruin', 'bone_plaster', 'stone_trim')) & (W.N[:, 1] > .45); q, n, f = W.samples(near=np.c_[C[:, 0], np.full(len(C), 5.0), C[:, 1]], radius=9.0, gap=.30, seed=4, faces=stone); hi = q[:, 1] > .5; q, n = q[hi], n[hi]; k = r.random(len(q)) < step(.42, .62, fbm(q, 2.2, 13)) * .7; A.cushion(q[k], n[k], r.uniform(.18, .40, k.sum()), tone=.88, sink=.2)
+    stone = np.isin(W.mat, ('stone_ruin', 'bone_plaster', 'stone_trim')) & (W.N[:, 1] > .45); q, n, f = W.samples(near=np.c_[C[:, 0], np.full(len(C), 5.0), C[:, 1]], radius=9.0, gap=.30, seed=4, faces=stone); stops = [(np.asarray(m)[:3, 3], float(e.get('radius', 1.5))) for n_, m, e in W.sockets if n_.startswith('SKT_ivy_stop')]; hi = q[:, 1] > .5
+    for c_, R_ in stops: hi &= np.linalg.norm(q - c_, axis=1) > R_ * .95                                    # the stone face keeps its features free
+    q, n = q[hi], n[hi]; k = r.random(len(q)) < step(.42, .62, fbm(q, 2.2, 13)) * .7; A.cushion(q[k], n[k], r.uniform(.18, .40, k.sum()), tone=.88, sink=.2)
     d, h = spill(W, q); k = (h > 1.6) & (r.random(len(q)) < .55 * step(.40, .6, fbm(q, 2.0, 15))); A.trail(q[k], d[k], np.minimum(h[k] * .5, r.uniform(.5, 1.7, k.sum())), .92); k = (r.random(len(q)) < .035) & (n[:, 1] > .8) & (W.mat[f[hi]] == 'stone_ruin'); A.fern(q[k], n[k], r.uniform(.3, .6, k.sum()), None, .9)
-    # brackets of fungus on damp walls and posts: beside pipes and drips
-    wood = np.isin(W.mat, ('wood_beam', 'wood_plank', 'brick_soot', 'plaster_grime', 'stone_ruin')) & (np.abs(W.N[:, 1]) < .3) & (np.minimum(W.X[:, :, :].max(1) - W.X.min(1), 9)[:, 1] > .25); at = [p for p in damp if p[1] < 7] + [np.asarray(m)[:3, 3] for n_, m, e in W.sockets if 'mushroom' in n_]
+    # brackets of fungus on damp walls and posts: few, big, in stacks beside pipes and drips. Blender models them (blender/flora/fungus.py)
+    wood = np.isin(W.mat, ('wood_beam', 'wood_plank', 'brick_soot', 'plaster_grime', 'stone_ruin')) & (np.abs(W.N[:, 1]) < .3) & ((W.X.max(1) - W.X.min(1))[:, 1] > .25); at = [p for p in damp if p[1] < 7] + [np.asarray(m)[:3, 3] for n_, m, e in W.sockets if 'mushroom' in n_]; stacks = [(np.array([37.9, 1.62, 180.42]), np.array([1., 0, 0]), 1.0), (np.array([37.9, .75, 181.35]), np.array([1., 0, 0]), .8)]; out = []         # the first two frame the right side of s_alley
     if at:
-        q, n, f = W.samples(near=np.array(at) * [1, .6, 1] + [0, .5, 0], radius=1.5, gap=.42, seed=6, faces=wood); k = (r.random(len(q)) < .42) & (q[:, 1] < 3.6); q, n = q[k], n[k]; a = A.r.normal(0, .15, (len(q), 3)); sz = r.uniform(.30, .60, len(q)); g = unit(UP + a - n * n[:, 1:2]); A.tufts.add(q + n * .05 - g * (sz * .5)[:, None], g, n, sz, list(np.where(r.random(len(q)) < .5, 'shelf0', 'shelf1')), unit(n + UP * .5), 1, 0, .0, A.sky(q, n), 1, 0, 0, np.array([.82, .84, .90]))
+        q, n, f = W.samples(near=np.array(at) * [1, .6, 1] + [0, .6, 0], radius=1.7, gap=.35, seed=6, faces=wood); ok = (q[:, 1] > .35) & (q[:, 1] < 3.2); q, n = q[ok], n[ok]; k = thin(q, 1.9, r); stacks += [(q[i] + n[i] * .6, -n[i], r.uniform(.6, .95)) for i in k[:16]]
+    for g, (o, d, s) in enumerate(stacks):
+        side = np.array([-d[2], 0, d[0]]); side = side / np.linalg.norm(side); hue = 'cyan' if g % 4 == 2 else 'violet'; y = 0
+        for j, w in enumerate(np.array([.34, .40, .28, .33, .20, .15][:6 if s > .7 else 4]) * s * r.uniform(.9, 1.1, 6)[:6 if s > .7 else 4]):
+            O = o + side * ((-1) ** j * r.uniform(.03, .11) * s) + UP * y; y += w * r.uniform(.42, .58) + .02; t, i = W.cast(O[None], d[None])
+            if not np.isfinite(t[0]) or t[0] > 1.6 or W.mat[i[0]] in ('glass_window', 'moss') or abs(W.N[i[0], 1]) > .5: continue
+            nn = W.N[i[0]] * [1, 0, 1]; out.append(dict(group=g, at=(O + d * t[0]).tolist(), n=(nn / np.linalg.norm(nn)).tolist(), size=float(w), hue=hue))
+    json.dump(out, open(f'{ROOT}/.build/flora/fungus.json', 'w')); print(f'[scatter] {len(out)} fungus brackets')
     sockets(W, A, r); small, tall = split(A.tufts, .5); print(f'[scatter] lower: {A.tufts.n:,} tufts, {A.leaves.n:,} fronds, {time.time() - t0:.1f}s'); write('flora/lees.bin', [Group('ground', 'quad', small, 60), Group('ground', 'card', tall, 60), Group('ground', 'long', A.leaves, 60)])
 
 if __name__ == '__main__':

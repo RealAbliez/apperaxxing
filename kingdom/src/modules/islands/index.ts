@@ -1,4 +1,5 @@
 /** Islands, rocks, roots, chains and falling water. Owned by the islands agent. */
+import type { Mesh, Object3D } from 'three';
 import type { Ctx, KingdomModule } from '../../core/types';
 import { HANGING, Hanging } from './hanging';
 import { Water } from './water';
@@ -19,10 +20,15 @@ export class Islands implements KingdomModule {
   }
 
   async init(ctx: Ctx): Promise<void> {
-    for (const m of HERO) await ctx.place(m, 'hero');
-    for (const d of ctx.layout.islands) if (d.id !== 'hero') await ctx.place(`islands/${d.id}.glb`, d.pos);
+    for (const m of HERO) this.grass(ctx, (await ctx.place(m, 'hero')).root);
+    for (const d of ctx.layout.islands) if (d.id !== 'hero') this.grass(ctx, (await ctx.place(`islands/${d.id}.glb`, d.pos)).root);
     await this.hanging.init(ctx);
     this.water.init(ctx);
+  }
+
+  /** Blades along the edges sway: same painting, drawn with the cloth program (weight in Paint.A). */
+  private grass(ctx: Ctx, root: Object3D): void {
+    root.traverse((o) => { if (o.name.includes('_Grass')) o.traverse((c) => { if ((c as Mesh).isMesh) (c as Mesh).material = ctx.materials.cloth; }); });
   }
 
   update(_ctx: Ctx, _dt: number, t: number): void { this.hanging.update(t); }

@@ -6,6 +6,8 @@ uniform highp sampler3D uLightVolDir;
 uniform highp sampler3D uBakeVol, uBakeDir;   // the offline bake with occlusion
 uniform vec3 uBakeMin, uBakeSize;
 uniform float uBakeOn;
+uniform highp sampler3D uCourtVol;   // lanterns and bounce light of the castle yard
+uniform vec4 uCourtMin; uniform vec3 uCourtSize; uniform vec4 uLaneLine; uniform float uLaneHalf;   // w: range, 0 = off; line: a point and the direction of the sunlit lane
 uniform sampler2D uAirMap;        // colour of the air per direction, from the painted sky
 uniform vec4 uGap;                // opening in the clouds: centre x, z, radius, height of the cloud tops
 uniform float uCloudFog;          // extra density while the camera is inside the cloud layer
@@ -56,6 +58,10 @@ vec3 kAmbient(vec3 n, float low) {
   vec3 upperSide = mix(uUpSide * 0.88, uUpBounce * 1.35, toSun * 0.62);   // walls that look west catch the evening, walls that look east stay cool
   vec3 a = uUpSky * up + upperSide * side + uUpBounce * dn;
   vec3 b = uLoSky * up + uLoSide * side + uLoBounce * dn;
+  if (uWorldMix < 0.99 && low > 0.0) {   // looking down on the Lees: the gap lights the roofs, one slope more than the other, and leaves the lanes dark
+    float slope = 0.5 + 0.5 * dot(n, vec3(-0.80, 0.0, 0.60));
+    b *= mix(mix(0.42, 1.0, smoothstep(0.25, 0.85, up)) * mix(0.55, 1.75, slope), 1.0, uWorldMix);
+  }
   return mix(a, b, low);
 }
 
@@ -65,7 +71,15 @@ float kInBox(vec3 q) { vec3 e = smoothstep(vec3(0.0), vec3(0.03), q) * smoothste
 /** Baked light from every lantern, window and vat. rgb = light, a = how much of the sky gap is visible. */
 vec4 kVolume(vec3 wp, vec3 n, out vec3 dir) {
   dir = vec3(0.0); vec4 r = vec4(0.0, 0.0, 0.0, 1.0);
-  if (wp.y > 90.0) return r;
+  if (wp.y > 90.0) {
+    if (uCourtMin.w <= 0.0) return r;
+    vec3 q = (wp + n * 0.45 - uCourtMin.xyz) / uCourtSize; if (any(lessThan(q, vec3(0.0))) || any(greaterThan(q, vec3(1.0)))) return r;
+    vec3 v = texture(uCourtVol, q).rgb; r.rgb = v * v * uCourtMin.w;
+    vec2 d = uLaneLine.xy + uLaneLine.zw * dot(wp.xz - uLaneLine.xy, uLaneLine.zw) - wp.xz; dir = normalize(vec3(d.x, 300.5 - wp.y, d.y) + 1e-3) * 0.5;   // bounce comes from the lane
+    float lane = (1.0 - smoothstep(uLaneHalf, uLaneHalf + 1.5, length(d))) * smoothstep(0.35, 0.80, n.y) * step(-46.0, wp.x);
+    if (lane > 0.0) r.rgb += uSunColor * vec3(1.18, 1.0, 0.72) * lane * kKeyShadow(wp + n * 0.06, n, distance(wp, cameraPosition), 0.14);   // low sun only grazes the ground; a painter lets the lane glow
+    return r;
+  }
   if (uBakeOn > 0.5) {
     vec3 q = (wp + n * 0.34 - uBakeMin) / uBakeSize; float k = kInBox(q);
     if (k > 0.0) { vec4 v = texture(uBakeVol, q); r = vec4(v.rgb * v.rgb * 6.0 * k, mix(1.0, v.a, k)); dir = (texture(uBakeDir, q).xyz * 2.0 - 1.0) * k; }
@@ -132,15 +146,20 @@ float kLowHaze(vec3 a, vec3 b) {
 /** The air over the Lees as you look down into it: teal, lighter where the evening falls in at the rim, deep in the middle, with sheets of mist drifting at two heights. */
 vec3 kDeepAir(vec3 color, vec3 wp, vec3 v, float fl) {
   float r = distance(wp.xz, uGap.xy) / uGap.z;
-  vec3 hz = mix(vec3(0.026, 0.092, 0.108), vec3(0.110, 0.248, 0.285), smoothstep(0.15, 1.35, r));
+  vec3 hz = mix(vec3(0.024, 0.090, 0.106), vec3(0.088, 0.222, 0.258), smoothstep(0.15, 1.35, r));
   float up = kSat(wp.y / 120.0), m = 0.0;
   if (v.y < -0.05) {
     vec2 a = (cameraPosition + v * max((cameraPosition.y - 34.0) / -v.y, 0.0)).xz, b = (cameraPosition + v * max((cameraPosition.y - 92.0) / -v.y, 0.0)).xz;
     float s1 = kNoise2(a * 0.017 + uTime * 0.004) * 0.65 + kNoise2(a * 0.052 - uTime * 0.007) * 0.35, s2 = kNoise2(b * 0.012 - uTime * 0.005) * 0.7 + kNoise2(b * 0.040) * 0.3;
     m = smoothstep(0.48, 0.80, s1) * 0.20 * (1.0 - smoothstep(20.0, 40.0, wp.y)) + smoothstep(0.50, 0.82, s2) * 0.22 * (1.0 - smoothstep(75.0, 100.0, wp.y));
   }
-  color *= mix(mix(4.0, 1.4, smoothstep(0.50, 0.85, r)), 1.0, up);                                        // eyes used to the sunset still see the lamps and roofs down there
-  color = mix(color, hz, kSat(fl * 0.74));
+  float clear = 1.0 - smoothstep(0.62, 1.0, r);                                                            // the air over the city itself is thin
+  float torn = v.y < -0.05 ? kNoise2(wp.xz * 0.021 + 5.0) - 0.5 : 0.0, outer = smoothstep(0.74, 1.22, r + torn * 0.42) * (1.0 - up);
+  hz *= 1.0 + torn * 0.55 * outer;
+  m *= mix(1.75, 0.45, clear);
+  color *= mix(mix(6.2, 1.6, smoothstep(0.62, 0.98, r)), 1.0, up);
+  color /= 1.0 + 0.55 * max(kLuma(color) - 0.25, 0.0) * (1.0 - up);                                      // plazas and sunbeams glow, they do not burn out                                        // eyes used to the sunset still see the lamps and roofs down there
+  color = mix(color, hz, max(kSat(fl * mix(0.74, 0.42, clear)), 0.86 * outer));   // the empty ground outside the city sinks into mist
   return mix(color, hz * 1.55 + vec3(0.012, 0.012, 0.010), m);
 }
 

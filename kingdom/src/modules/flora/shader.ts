@@ -22,6 +22,7 @@ export const LOOKS: Record<string, Look> = {
   far: { turn: 0.8, face: 0.12, puff: 0.42, translucency: 0.45, sway: 0.0, flutter: 0.0, leafy: 0.12, lift: 0.45 },
   ivy: { turn: 0.55, face: 0.55, puff: 0.1, translucency: 0.3, sway: 0.03, flutter: 0.05, leafy: 0.3, lift: 0.12 },
   mass: { turn: 0.0, face: 0.2, puff: 0.3, translucency: 0.2, sway: 0.0, flutter: 0.0, leafy: 0.2, lift: 0.14 },
+  clump: { turn: 0.3, face: 0.1, puff: 0.35, translucency: 0.2, sway: 0.0, flutter: 0.0, leafy: 0.12, lift: 0.3 },
   hang: { turn: 0.55, face: 0.35, puff: 0.35, translucency: 0.45, sway: 0.22, flutter: 0.03, leafy: 0.3, lift: 0.2 },
   ground: { turn: 0.35, face: 0.12, puff: 0.15, translucency: 0.5, sway: 0.28, flutter: 0.02, leafy: 0.3, lift: 0.3 },
 };
@@ -56,6 +57,12 @@ Card placeCard(vec3 toEye, vec3 eye, float ortho) {
 
   // fewer but larger cards in the distance; the last ones shrink away, so nothing pops
   float keep = mix(1.0, uLod.z, smoothstep(uLod.x, uLod.y, c.dist)) * uLod.w;
+  #ifdef APPEAR
+    size *= smoothstep(APPEAR, APPEAR * 1.6, c.dist + iShape.w * 8.0);       // big clumps take over from the single leaves
+  #endif
+  #ifdef VANISH
+    size *= 1.0 - smoothstep(VANISH, VANISH * 1.4, c.dist + iExtra.w * 10.0);
+  #endif
   size *= clamp((keep - iShape.w) / (keep * 0.18) , 0.0, 1.0) * inversesqrt(max(keep, 0.02));
 
   if (TURN > 0.0) {
@@ -86,10 +93,10 @@ Card placeCard(vec3 toEye, vec3 eye, float ortho) {
 
 export const LEAF_VERT = /* glsl */ `
 ${CARD_VERT}
-out vec3 vWP; out vec3 vN; out vec3 vFace; out vec2 vUv; out vec3 vTint; out vec4 vLight; out vec4 vMisc;
+out vec3 vWP; centroid out vec3 vN; centroid out vec2 vUv; centroid out vec3 vTint; centroid out vec4 vLight; out vec4 vMisc;
 void main() {
   Card c = placeCard(vec3(0.0), cameraPosition, 0.0);
-  vWP = c.wp; vN = c.normal; vFace = c.face; vUv = c.uv; vTint = iTint.rgb * 2.0;
+  vWP = c.wp; vN = c.normal; vUv = c.uv; vTint = iTint.rgb * 2.0;
   vLight = vec4(iMass.zw, iExtra.y * uCard.y, iExtra.z);
   vMisc = vec4(iExtra.w, c.along, c.dist, iPos.w * uCard.x);
   gl_Position = projectionMatrix * viewMatrix * vec4(c.wp, 1.0);
@@ -97,7 +104,7 @@ void main() {
 `;
 
 export const LEAF_FRAG = /* glsl */ `
-in vec3 vWP; in vec3 vN; in vec3 vFace; in vec2 vUv; in vec3 vTint; in vec4 vLight; in vec4 vMisc;
+in vec3 vWP; centroid in vec3 vN; centroid in vec2 vUv; centroid in vec3 vTint; centroid in vec4 vLight; in vec4 vMisc;
 layout(location = 0) out vec4 outColor;
 uniform sampler2D uLeaves;
 uniform float uCut;      // 0.5 without multisampling: hard edge. Small with it: the samples smooth the edge.

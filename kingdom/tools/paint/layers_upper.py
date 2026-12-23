@@ -24,9 +24,12 @@ def masonry(name, seed, bases, w, light, dark, crev, drift=(), grad=(.42, .40), 
 
 
 def stone_ivory():
-    c, t = masonry('stone_ivory', 3, ['#DCCBA8', '#E6D8B8', '#D5C2A0', '#E0C8A9', '#D2C6B2', '#E3D2A2'], [4, 2.5, 2, 1.5, 1.4, 1.2], '#F3E4C6', '#B89F86', ['#6A5C6E', '#75606a', '#5f546c'],
-                   drift=[('#EAD7A6', .26, 1.5), ('#B9AFB6', .42, 1.6), ('#E0BD9E', .28, 1.1)], basej=(.012, .0018, .06), laid=.60)
-    r = c.r; cracks(c, [(*r.uniform(0, 4, 2), r.choice([20, 70, 110, 160]) + r.normal(0, 12)) for _ in range(6)], '#6A5C6E', '#F3E4C6')
+    c, t = masonry('stone_ivory', 3, ['#DCCBA8', '#E2D2AE', '#D3BF9B', '#DEC4A4', '#CDBFAC', '#DDCBA0'], [4, 2.5, 2, 1.5, 1.4, 1.2], '#EFDDBB', '#AE9379', ['#6A5C6E', '#75606a', '#5f546c'],
+                   drift=[('#EAD7A6', .26, 1.5), ('#B9AFB6', .42, 1.6), ('#E0BD9E', .28, 1.1)], basej=(.014, .0022, .07), laid=.60,
+                   st=((.17, .085, .42, .13, 12, .9, 1.0, .5), (.21, .10, .40, .12, 18, .8, .85, .7)), under='#7b6a74')
+    r = c.r; x, y = c.spots(.34, .22); m = (r.random(len(x)) < .55) & (c.at(t.sd, x, y) > .05); n = m.sum()                   # a few confident dabs of half-tone and butter inside the stones
+    c.paint(x[m], y[m], r.normal(0, 16, n), r.uniform(.22, .46, n), r.uniform(.07, .13, n), jitter(r, mix(c.base[c.at(t.id, x, y)[m].astype(int)], pick(r, n, ['#BFA582', '#C7AFA0', '#F0DDB4', '#B9AFB6'], [3, 1.5, 2, 1]), .42), .010, .003), op=r.uniform(.4, .75, n), dry=.45, rag=.8, clip=c.at(c.ids, x, y)[m], bristles=9, h=.8)
+    cracks(c, [(*r.uniform(0, 4, 2), r.choice([20, 70, 110, 160]) + r.normal(0, 12)) for _ in range(6)], '#6A5C6E', '#F3E4C6')
     return c, {}
 
 def stone_trim():

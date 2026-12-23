@@ -3,10 +3,10 @@ python blender/islands/small.py <id> [--look] -> public/assets/islands/<id>.glb,
 They are grown at the hero's scale and then shrunk, so every island shows the same confident planes."""
 import sys, time; sys.path[:0] = ['/home/user/apperaxxing/kingdom/blender/islands', '/home/user/apperaxxing/kingdom/blender/lib']
 import bpy, math, numpy as np
-import kit, look, mesh, preview, turf
+import grass, kit, look, mesh, preview, turf
 from kit import noise
 from mesh import smooth
-from rock import Outline, Rock, core, dirv, peak, ring
+from rock import GIANT, Outline, Rock, core, dirv, peak, ring
 I = {i['id']: i for i in preview.LAYOUT['islands']}; BR = preview.LAYOUT['bridges']
 
 # grow = size factor while sculpting, tips = [(x, z, depth), ...] in real metres (three.js), tris = rock budget. k = coast radius multiplier per angle (lobes)
@@ -28,6 +28,16 @@ def lands(i):
             p = np.array(b[e], float) - I[i]['pos']
             if np.hypot(p[0] / I[i]['radius'][0], p[2] / I[i]['radius'][1]) < 1.35 and abs(p[1]) < 12 and (i != 'hero'): yield np.array([p[0], -p[2], p[1]]), b['width']
 
+def roots(p, coast, height, n, k, seed):
+    """A few roots that hang from under the grass, in twos and threes, each group with one long one."""
+    g = kit.rng(seed + 5); s = g.uniform(0, coast.n)
+    while n > 0:
+        for j in range(min(n, int(g.integers(1, 4)))):
+            q, o = coast.at(s + g.uniform(-2.2, 2.2), 1.0); L = k * (g.uniform(7, 15) if j == 0 else g.uniform(2.5, 6)); t = np.linspace(0, 1, 7)[:, None]; a = g.uniform(0, 6.283); d = np.r_[dirv(o), 0]; e = np.r_[dirv(o + 90), 0]; z = float(height(q[:1], q[1:2])[0]) - 0.9
+            P = np.r_[q, z] - d * 1.4 + d * 1.9 * k * np.sin(np.minimum(t * 2.4, 1.57)) - [0, 0, 1] * t ** 1.25 * L + (e * np.sin(t * 5 + a) + d * np.cos(t * 4 + a)) * t * 0.09 * L; p.tube(P, k * (0.10 + 0.024 * L / k) * (1 - t[:, 0]) ** 0.75 + 0.03, 'bark', seg=5, caps=False, vtint=np.repeat(np.array([[0.86, 0.76, 0.70]]) * g.uniform(0.75, 1.0), 35, 0)); n -= 1
+        s += coast.n * g.uniform(0.08, 0.22)
+    p.build()
+
 def build(i):
     t0 = time.time(); d, q = I[i], SPEC[i]; S = q['grow']; rx, rz = d['radius']; seed = d['seed']; LD = list(lands(i)); g = kit.rng(seed)
     pts = []
@@ -47,9 +57,13 @@ def build(i):
     tri = lambda v: 2 * np.abs(2 * (v - np.floor(v + 0.5))) - 1; split = lambda y: -2.5 + 2.6 * tri(y / 31 + 0.1) + 1.3 * tri(y / 11 + 0.3)  # a crack with straight stretches and kinks
     s = Rock((-1.25 * rx * S, -1.3 * rz * S, -D * 1.14), (1.25 * rx * S, 1.3 * rz * S, 5 * S ** 0.5), q.get('vox', 0.85), seed=seed); s.lo, L = s.lo, coast.length; tips = [((x * S, -z * S), t * S) for x, z, t in q['tips']]; w = R / 92
     shelf = min(0.24 * D, 34 * w ** 0.5); body = lambda T, blur: (lambda u, dd: coast.at(u * L, float(np.interp(dd, *np.array(T, float).T)), blur, coast.c))
-    top = 5.0; core(s, [(-top, (0, 0), (0.82 * rx * S, 0.82 * rz * S)), (shelf * 0.6, (0, 0), (0.66 * rx * S, 0.66 * rz * S)), (shelf * 1.35, (0, 0), (0.35 * rx * S, 0.35 * rz * S))])
-    sz = np.array([11, 22, 36]) * max(w, 0.42) ** 0.75; ring(s, body([(-top, 1.0), (shelf, 0.92)], 0), L, -top, shelf, sz, [0.25, 0.4, 0.35], 17 * w ** 0.6, seed + 1)
-    ring(s, body([(shelf * 0.45, 0.84), (shelf * 2.0, 0.6)], 12), L * 0.8, shelf * 0.5, shelf * 1.9, sz * 0.95, [0.2, 0.4, 0.4], 17 * w ** 0.6, seed + 2)
+    top = 5.0; near = i == 'halfway'; core(s, [(-top, (0, 0), (0.82 * rx * S, 0.82 * rz * S) if near else (0.74 * rx * S, 0.74 * rz * S)), (shelf * 0.6, (0, 0), (0.66 * rx * S, 0.66 * rz * S)), (shelf * 1.35, (0, 0), (0.35 * rx * S, 0.35 * rz * S))])
+    sz = np.array([11, 22, 36]) * max(w, 0.42) ** 0.75; TOOTH = dict(GIANT, point=0.26, thin=0.42)
+    if near: ring(s, body([(-top, 1.0), (shelf, 0.92)], 0), L, -top, shelf, sz, [0.25, 0.4, 0.35], 17 * w ** 0.6, seed + 1)
+    else:  # two courses: a broken rim right under the grass, and the big blades one step further in, with a ledge between them
+        ring(s, body([(-top, 0.99), (shelf * 0.5, 0.95)], 0), L, -top, shelf * 0.42, sz * 0.62, [0.35, 0.4, 0.25], 11 * w ** 0.6, seed + 1, jitter=0.45, big=TOOTH, seams=0.4)
+        ring(s, body([(shelf * 0.10, 0.90), (shelf * 1.1, 0.82)], 6), L * 0.9, shelf * 0.16, shelf * 1.02, sz, [0.25, 0.4, 0.35], 17 * w ** 0.6, seed + 3, jitter=0.35, big=TOOTH)
+    ring(s, body([(shelf * 0.45, 0.84), (shelf * 2.0, 0.6)] if near else [(shelf * 0.6, 0.74), (shelf * 2.1, 0.52)], 12), L * (0.8 if near else 0.7), shelf * (0.5 if near else 0.65), shelf * 1.9, sz * 0.95, [0.2, 0.4, 0.4], 17 * w ** 0.6, seed + 2, **({} if near else dict(big=TOOTH)))
     n = len(tips)
     for j, (tip, dep) in enumerate(tips):
         c0 = np.array(tip) * (0.75 if n > 1 else 0.05); r0 = np.array([rx, rz]) * S * (0.62 if n == 1 else [0.46, 0.38, 0.36][j]); d0 = shelf * (0.85 if n > 1 else 0.7); core(s, [(d0 * 0.6, c0, r0 * 0.8), ((d0 + dep) / 2, (c0 + tip) / 2, r0 * 0.3), (dep * 0.93, np.array(tip), (1.2, 1.2))]); peak(s, c0, r0, d0, tip, dep, seed + 10 + j)
@@ -61,18 +75,20 @@ def build(i):
         c = np.array([0.0, 0.0, -shelf * 1.12]); 
         N = [np.array([math.cos(a), 0.12 * math.sin(3 * a), math.sin(a)]) for a in np.radians([8, 62, 118, 171, 236, 301])]; s.convex(np.array([n / np.linalg.norm(n) for n in N]), np.array([n / np.linalg.norm(n) @ c + o * S for n, o in zip(N, (9.5, 8.2, 7.4, 10.4, 11.5, 11))]), ([-20 * S, -60 * S, -30 * S], [20 * S, 60 * S, 10 * S]), 0.4, op='cut', k=0.6)
     s.D = np.maximum(s.D, (Z[None, None] - H[:, :, None])).astype(s.D.dtype)
-    V, T, G = mesh.reduce(s, q['tris'], 0.45 if S < 2.5 else 0.6, long=9.0 if not d.get('far') else 26.0); V = V / S; kit.reset(); name = 'ISL_' + i[0].upper() + i[1:]
-    p = kit.Part(name + '_Rock', seed=2); mesh.add(p, V, T, 'rock_cliff', G, look.tint(d['depth'], seed=seed), look.moss(-0.3 * d['depth'], -0.04 * d['depth'], 0.75)); far = d.get('far')
+    V, T, G = mesh.reduce(s, q['tris'] if i == 'halfway' else int(q['tris'] * 0.70), 0.45 if S < 2.5 else 0.6, long=9.0 if near else 15.0 if not d.get('far') else 26.0); V = V / S; kit.reset(); name = 'ISL_' + i[0].upper() + i[1:]
+    p = kit.Part(name + '_Rock', seed=2); mesh.add(p, V, T, 'rock_cliff', G, look.tint(d['depth'], seed=seed), look.moss(-0.3 * d['depth'], -0.04 * d['depth'], 0.75 if i == 'halfway' else 1.15)); far = d.get('far')
     if i == 'halfway': import halfway; halfway.dress(p, height, coast)
-    p.build(); t = kit.Part(name + '_Turf', seed=3); sc = min(1, (rx / 40) ** 0.7); gorge = None
+    p.build(); t = kit.Part(name + '_Turf', seed=3); sc = min(1, (rx / 40) ** 0.7); gorge = None; w2 = kit.Part(name + '_Grass', seed=4)
     def snap(V):
         o = V[:, 0] - split(V[:, 1]); inside = np.abs(o) < 3.5; W = V.copy(); W[inside, 0] = split(V[inside, 1]) + np.where(o[inside] < 0, -3.5, 3.5); W[inside, 2] = height(W[inside, 0], W[inside, 1]) - 0.35; return inside, W
     fine = (lambda P: (np.abs(P[:, 0] + 2.5) < 11).astype(float)) if q.get('split') else None
-    turf.lawn(t, real, height, seed=seed, step=lambda P: np.full(len(P), q.get('turf', 1.6 if not far else 3.0)), spacing=(6.0 if not q.get('split') else 2.4) if rx > 20 else 1.6, inner=7.0 if rx > 20 else 2.6 + 1.2, hang=(0.7 * sc, 2.6 * sc) if not far else (1.2, 4), over=(0.4 * sc, 1.5 * sc), lip=lambda P: np.prod([1 - 0.9 * np.exp(-((P[:, 0] - l[0]) ** 2 + (P[:, 1] - l[1]) ** 2) / (w * 0.62) ** 2) for l, w in LD] or [np.ones(len(P))], 0), keep=gorge, fine=fine, snap=snap if q.get('split') else None)
+    turf.lawn(t, real, height, seed=seed, step=lambda P: np.full(len(P), q.get('turf', 1.9 if not far else 3.4)), spacing=(14.0 if far else 8.5 if not q.get('split') else 3.4) if rx > 20 else 1.6, inner=7.0 if rx > 20 else 2.6 + 1.2, hang=(0.7 * sc, 2.6 * sc) if not far else (1.2, 4), over=(0.4 * sc, 1.5 * sc), lip=lambda P: np.prod([1 - 0.9 * np.exp(-((P[:, 0] - l[0]) ** 2 + (P[:, 1] - l[1]) ** 2) / (w * 0.62) ** 2) for l, w in LD] or [np.ones(len(P))], 0), keep=gorge, fine=fine, snap=snap if q.get('split') else None,
+              grass=None if far else (w2, lambda P: np.full(len(P), 1.7 if i == 'halfway' else 0.32 if not far else 0.16), dict(size=1.0, near=lambda P: P[:, 1] > -2) if i == 'halfway' else dict(size=2.2 if not far else 4.0, hang=0.6)))
+    if i != 'halfway': roots(kit.Part(name + '_Roots', seed=5), real, height, 18 if not far else 9, 1.0 if not far else 1.9, seed)
     # simple walkable top
     a = np.linspace(0, real.n, 40, endpoint=False).astype(int); C = real.P[a]; cz = height(C[:, 0], C[:, 1]); V2 = np.vstack([np.c_[C, cz], np.c_[C * 0.6, height(C[:, 0] * 0.6, C[:, 1] * 0.6)], [[0, 0, float(height(np.zeros(1), np.zeros(1))[0])]]]); n = 40; F = [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)] + [(n + k, n + (k + 1) % n, 2 * n) for k in range(n)]
     if not far: t.collider_mesh('Top_' + i, V2, F)
-    t.build(); kit.finish(smooth=34, dist=12 * min(1, rx / 40), strength=1.0); kit.export(f'islands/{i}.glb'); print(i, 'total', round(time.time() - t0, 1))
+    t.build(); kit.finish(smooth=34, dist=12 * min(1, rx / 40), strength=1.0); far or grass.build(w2); kit.export(f'islands/{i}.glb'); print(i, 'total', round(time.time() - t0, 1))
     if '--look' in sys.argv: x, y, z = d['pos']; e = max(rx * 2.6, d['depth'] * 1.5); return preview.render([(V, T, 'rock')], ((e * 0.5, -d['depth'] * 0.25, e * 1.5), (0, -d['depth'] * 0.42, 0), 42), (640, 480), (0, 0, 0))
 
 ids = [a for a in sys.argv[1:] if a in SPEC] or [a for a in SPEC if a != 'halfway']; A = [build(i) for i in ids]

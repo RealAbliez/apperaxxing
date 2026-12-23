@@ -14,6 +14,7 @@ ring(s, body([(12, 0.87), (62, 0.69)], 12), L * 0.86, 14, 57, [12, 24, 40], [0.2
 ring(s, body([(40, 0.62), (80, 0.52)], 30), L * 0.6, 46, 78, [10, 18], [0.5, 0.5], 14, seed + 3, seams=0.3)
 for c0, r0, d0, (tip, d1), sd in zip([(4, 2), (-46, 2), (48, 8)], [(30, 28), (22, 22), (20, 21)], (44, 38, 34), TIPS, (10, 11, 12)): peak(s, c0, r0, d0, tip, d1, seed + sd)
 
+core(s, [(62, (-19, -21), (7, 6)), (84, (-17, -17), (5, 5))])  # closes a slit that let the sky through (s_down)
 print('blades', s.count, round(time.time() - t0, 1)); s.commit(); clip_top(s); recess(s); print('field', s.D.shape, round(time.time() - t0, 1))
 V, T, G = mesh.reduce(s, tris, 0.45, long=8.0); np.savez('/home/user/apperaxxing/kingdom/.build/islands/hero_body.npz', V=V, T=T, G=G); print(round(time.time() - t0, 1))
 if '--look' in sys.argv: preview.sheet('shots/tmp/islands/body.jpg', [(V, T, 'rock')], [((40, 330, 330), (0, 225, 0), 42), ((-160, 260, 190), (0, 225, 0), 50), 's_up', 's_down'])

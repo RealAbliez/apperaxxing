@@ -97,6 +97,31 @@ def densify(poly, step):
     return np.array(out)
 
 
+# ------------------------------------------------------------------ one painted stone per modelled stone
+SINGLE = ('stone_ivory', 'stone_trim', 'paving_ivory')
+CRACKS = {'paving_ivory': [(2.94, 0.62), (1.02, 0.96), (3.62, 2.0), (1.2, 2.96), (3.0, 2.96), (3.74, 3.04), (3.7, 3.4), (3.88, 3.74), (0.24, 3.76), (0.08, 3.8)]}      # where the painting has a crack (u, v)
+_CELLS = {}
+
+def pick_cell(mat, w, h, r, cracked=1 / 6):
+    """UV rectangle (x, y, w, h) inside one painted stone, enlarged if it must be. Stones with a painted crack are used for one stone in six, and no
+    stone of the painting is used twice within the last few."""
+    if mat not in _CELLS:
+        C = np.array(kit.PATTERNS[mat]['cells']); s = kit.PATTERNS[mat]['size']; bad = np.zeros(len(C), bool)
+        for u, v in CRACKS.get(mat, ()): bad |= ((u - C[:, 0]) % s < C[:, 2]) & ((v - C[:, 1]) % s < C[:, 3])
+        _CELLS[mat] = (C, bad, [])
+    C, bad, last = _CELLS[mat]; use = bad if r.random() < cracked and bad.any() else ~bad; sx, sy = w / C[:, 2], h / C[:, 3]; cost = 0.7 * np.abs(np.log(sx / sy)) + 0.5 * np.maximum(np.log(np.sqrt(sx * sy)), 0) + r.uniform(0, 0.30, len(C)) + 9 * ~use; cost[last[-3:]] += 0.6
+    i = int(np.argmin(cost)); last.append(i); x, y, cw, ch = C[i]; e = 0.012; ww, hh = min(cw - 2 * e, w * 1.1), min(ch - 2 * e, h * 1.1); return (x + e + (cw - 2 * e - ww) * r.uniform(0.2, 0.8), y + e + (ch - 2 * e - hh) * r.uniform(0.2, 0.8), ww, hh)
+
+
+def turned(P):
+    """Angle (radians) of the smallest rectangle round a polygon: which way a stone lies."""
+    e = np.roll(P, -1, 0) - P; best = (1e9, 0.0)
+    for a in np.arctan2(e[:, 1], e[:, 0])[np.linalg.norm(e, axis=1) > 0.15]:
+        c, s = math.cos(a), math.sin(a); q = P @ np.array([[c, -s], [s, c]]); k = np.prod(np.ptp(q, axis=0))
+        if k < best[0] - 1e-4: best = (k, (a + math.pi / 4) % (math.pi / 2) - math.pi / 4)
+    return best[1]
+
+
 # ------------------------------------------------------------------ one stone lying in a surface
 def stone(p, poly, surf, h=0.05, base=-0.03, mat='paving_ivory', b=0.03, tint=(1, 1, 1), wear=0.0, tilt=(0, 0), rnd=None, uv=None, swap=None, rings=2, dish=0.0, cell=None):
     """A stone whose face is the polygon `poly` (u, v; counter-clockwise from outside) on surf(U, V, D), standing out by h, its sides going down to `base`.
@@ -108,11 +133,12 @@ def stone(p, poly, surf, h=0.05, base=-0.03, mat='paving_ivory', b=0.03, tint=(1
     if rings == 3: R.append((P, h - b, 0.0))
     R.append((P, base, 0.0))
     if uv is None:
-        turn = (size[1] > size[0] * 1.2) if swap is None else swap
-        c = kit.cell_rect(mat, *(size[::-1] if turn else size), r) if cell is None else cell
+        A = turned(P) if swap is None else 0.0; A = np.array([[math.cos(A), -math.sin(A)], [math.sin(A), math.cos(A)]]); lq = (P @ A).min(0); sq = np.maximum((P @ A).max(0) - lq, 1e-3)      # the paint follows the stone, not the map
+        turn = (sq[1] > sq[0] * 1.2) if swap is None else swap
+        c = (pick_cell if mat in SINGLE else kit.cell_rect)(mat, *(sq[::-1] if turn else sq), r) if cell is None else cell
         fu = r.random() < 0.5 and not kit.PATTERNS.get(mat, {}).get('fit') == 'row'
         def tc(q, out):
-            t = (q - lo) / size; t = t[:, ::-1] if turn else t
+            t = (q @ A - lq) / sq; t = t[:, ::-1] if turn else t
             if fu and turn: t = np.c_[1 - t[:, 0], t[:, 1]]
             g = (t - 0.5) * 2 * out / np.array([c[2], c[3]]); t = t + g
             return np.c_[c[0] + t[:, 0] * c[2], c[1] + t[:, 1] * c[3]]
@@ -179,10 +205,12 @@ def bar(p, prof, length, mat='stone_trim', b=0.03, r=0.04, m=None, tint=(1, 1, 1
     q, crest = kit.round_profile(np.asarray(prof, float), r, seg, skip=skip) if r else (np.asarray(prof, float), np.zeros(len(prof))); n = len(q); L = length / 2
     j = lambda: p.r.uniform(-jitter, jitter, 2) if jitter else np.zeros(2)
     S = [(-L, _inset_open(q, b), np.zeros(n)), (-L + b * 0.35, _inset_open(q, b * 0.35), np.ones(n)), (-L + b, q, crest)] if ends[0] else [(-L, q, crest)]
+    quick = seg == 1 and b < 0.045
+    if quick and ends[0]: S = [(-L, _inset_open(q, b * 0.7), np.ones(n)), S[-1]]                 # small stones: one worn edge face instead of two
     a, z = (-L + b if ends[0] else -L), (L - b if ends[1] else L)
     for k in range(mid): t = (k + 1) / (mid + 1); S.append((a + (z - a) * t, q + j() + [0, bow * (1 - (2 * t - 1) ** 2)], crest))
-    S += [(L - b, q, crest), (L - b * 0.35, _inset_open(q, b * 0.35), np.ones(n)), (L, _inset_open(q, b), np.zeros(n))] if ends[1] else [(L, q, crest)]
-    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; c = kit.cell_rect(mat, length, d[-1], p.r) if cell is None else cell; su, sv = c[2] / length, c[3] / d[-1]
+    S += [(L - b, q, crest), (L - b * 0.35, _inset_open(q, b * 0.35), np.ones(n)), (L, _inset_open(q, b), np.zeros(n))]if ends[1] and not quick else [(L - b, q, crest), (L, _inset_open(q, b * 0.7), np.ones(n))] if ends[1] else [(L, q, crest)]
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]; c = (pick_cell if mat in SINGLE and length < 2.4 else kit.cell_rect)(mat, length, d[-1], p.r) if cell is None else cell; su, sv = c[2] / length, c[3] / d[-1]
     V, G, F, U = [], [], [], []; k = len(S)
     for x, Q, g in S: V.append(np.c_[np.full(n, x), Q]); G.append(g)
     if caps:
@@ -367,3 +395,47 @@ def ramp(x, a, b): return np.clip((np.asarray(x, float) - a) / (b - a), 0, 1)
 
 
 def sub(name, seed): return kit.Part(name, seed=seed)
+
+
+# ------------------------------------------------------------------ faces nobody can ever see
+def _glb_tris(path):
+    """Triangles of a raw model of this anchor, in Blender axes (used as an occluder only)."""
+    import trimesh
+    if not os.path.exists(path): return np.zeros((0, 3, 3))
+    s = trimesh.load(path, process=False, force='scene'); out = []
+    for node in s.graph.nodes_geometry:
+        M, g = s.graph[node]; q = s.geometry[g]
+        if node.startswith('COL_') or not hasattr(q, 'faces') or getattr(getattr(q.visual, 'material', None), 'name', '') == 'water': continue
+        v = trimesh.transform_points(q.vertices, M); out.append(np.c_[v[:, 0], -v[:, 2], v[:, 1]][q.faces])
+    return np.concatenate(out)
+
+
+def _hidden(V, F, tris, reach, rays):
+    """Share of rays that get further than `reach` metres, at the most open spot of every face: 0 = buried or pressed against a neighbour."""
+    from embreex.mesh_construction import TriangleMesh
+    from embreex.rtcore_scene import EmbreeScene
+    sc = EmbreeScene(); TriangleMesh(sc, np.asarray(tris, np.float32)); k = np.arange(rays) + 0.5; ph = k * 2.399963; ct = 1 - k / rays * 0.97; s = np.sqrt(1 - ct * ct); D0 = np.stack([s * np.cos(ph), s * np.sin(ph), ct], 1); seen = np.zeros(len(F))
+    n = np.array([len(f) for f in F]); st = np.r_[0, np.cumsum(n)[:-1]]; L = np.concatenate([np.asarray(f) for f in F]); nx = np.where(np.arange(len(L)) + 1 < np.repeat(st + n, n), np.arange(len(L)) + 1, np.repeat(st, n)); N = np.add.reduceat(np.cross(V[L], V[L[nx]]), st, axis=0); N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12; C = np.add.reduceat(V[L], st, axis=0) / n[:, None]
+    T = np.cross(N, np.where(np.abs(N[:, 2:]) < 0.9, [[0, 0, 1.0]], [[1.0, 0, 0]])); T /= np.linalg.norm(T, axis=1)[:, None] + 1e-12; B = np.cross(N, T)
+    P = np.vstack([C, C[np.repeat(np.arange(len(F)), n)] * 0.12 + V[L] * 0.88]); own = np.r_[np.arange(len(F)), np.repeat(np.arange(len(F)), n)]      # the middle and a point near every corner
+    for a in range(0, len(P), 40000):
+        o = own[a:a + 40000]; d = D0[:, 0][None, :, None] * T[o][:, None] + D0[:, 1][None, :, None] * B[o][:, None] + D0[:, 2][None, :, None] * N[o][:, None]; q = np.repeat(P[a:a + 40000] + N[o] * 0.003, rays, 0)
+        h = sc.run(q.astype(np.float32), d.reshape(-1, 3).astype(np.float32), query='DISTANCE').reshape(len(o), rays); np.maximum.at(seen, o, ((h > reach) | (h < 0)).mean(1))
+    return seen
+
+
+def cull(parts, neighbours=(), reach=0.30, rays=24, extra=None, share=0.05):
+    """Takes the hidden faces out of finished parts. Returns a Blender object with exactly those faces: hand it to kit.finish(occluders=...), so that
+    joints stay as dark as before. extra(V, N) -> True where a face can go anyway (backs and undersides out of every visitor's sight)."""
+    fan = lambda V, F: V[np.array([(f[0], f[i], f[i + 1]) for f in F for i in range(1, len(f) - 1)])]
+    tris = [fan(np.vstack(p.V), p.F) for p in parts] + [_glb_tris(os.path.join(ROOT, '.build', 'castles', n + '.glb')) for n in neighbours]; world_ = np.concatenate(tris); gone = []; a = b = 0
+    for p in parts:
+        V = np.vstack(p.V); h = _hidden(V, p.F, world_, reach, rays) <= share * np.array([0.0 if m == 'paving_ivory' else 1.0 for m in p.fm]); n0 = p.tris
+        if extra is not None: c = np.array([V[list(f)].mean(0) for f in p.F]); m = np.array([np.cross(V[f[1]] - V[f[0]], V[f[2]] - V[f[0]]) for f in p.F]); h |= extra(c, m / (np.linalg.norm(m, axis=1)[:, None] + 1e-12))
+        gone.append(fan(V, [f for f, x in zip(p.F, h) if x])) if h.any() else None; k = np.nonzero(~h)[0]
+        for name in ('F', 'UV', 'fm', 'fr', 'ft', 'fs'): q = getattr(p, name); setattr(p, name, [q[i] for i in k])
+        used = np.zeros(len(V), bool); used[[i for f in p.F for i in f]] = True; new = np.cumsum(used) - 1; p.F = [tuple(int(new[i]) for i in f) for f in p.F]; cut = np.cumsum([len(v) for v in p.V])[:-1]
+        for name in ('V', 'E', 'W', 'T'): q = getattr(p, name); setattr(p, name, [x[u] for x, u in zip(q, np.split(used, cut))])
+        p.nv = int(used.sum()); a += n0; b += p.tris; print(f'  cull {p.name}: {n0:,} -> {p.tris:,}')
+    print(f'[cull] {a:,} -> {b:,} triangles'); import bpy
+    t = np.concatenate(gone) if gone else np.zeros((1, 3, 3)); me = bpy.data.meshes.new('_gone'); me.from_pydata(t.reshape(-1, 3).tolist(), [], np.arange(len(t) * 3).reshape(-1, 3).tolist()); return bpy.data.objects.new('_gone', me)

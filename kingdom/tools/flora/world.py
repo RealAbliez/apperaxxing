@@ -58,7 +58,7 @@ class World:
         for d in D: g = np.clip(N @ d + .25, 0, 1.25); t, _ = self.cast(P + N * side, np.broadcast_to(d, P.shape)); s += g * np.clip(t / dist, 0, 1) ** .6; w += g
         return s / w
 
-    def samples(self, near=None, radius=2.0, gap=.12, seed=1, faces=None, clear=.22, limit=6e6):
+    def samples(self, near=None, radius=2.0, gap=.12, seed=1, faces=None, clear=.22, limit=3e7):
         """Even points on visible surfaces. radius may differ per place."""
         r = np.random.default_rng(seed); ok = np.ones(len(self.F), bool) if faces is None else faces.copy()
         if near is not None: d, i = cKDTree(near).query(self.C, distance_upper_bound=float(np.max(radius)) + 12); R = np.append(np.broadcast_to(radius, (len(near),)), 0)[i]; ok &= d < R + self.size

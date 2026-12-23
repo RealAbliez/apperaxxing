@@ -8,7 +8,7 @@ wear = lambda u, v: np.clip(.6 * np.clip(1 - np.asarray(v) / 3.5, 0, 1) ** 1.4 *
 wearN = lambda u, v: np.clip(wear(u, v) * 1.2 + .22 * np.clip(kit.noise(np.c_[np.asarray(u) * .35, np.asarray(v) * .2, np.zeros(len(v))], 8) + .3, 0, 1), 0, .85)
 def wall(m, holes, z0, z1, relief, wr, y=0.12, x=B, seed=0):
     sf = lambda u, v, d: (np.c_[np.asarray(u, float), y - np.asarray(d, float) - .05 * np.clip(1 - np.asarray(v) / 6, 0, 1) * 6, np.asarray(v, float), np.ones(len(np.atleast_1d(u)))] @ np.asarray(m).T)[:, :3]
-    tn = P.wash(sf, 40 + int(seed * 9), (13.6, z1, 15.7)); P.skin(p, sf, (-x, x), (z0, z1), holes, wear=wr, wander=.03, uv0=(0, seed), tint=tn); P.stones(p, sf, (-x, x), (z0, z1), relief, depth=(.03, .085), holes=holes, margin=.34, bevel=.05, uv0=(0, seed), wear=wr, tint=tn)
+    tn = P.wash(sf, 40 + int(seed * 9), (13.6, z1, 15.7), inner=(lambda q: np.ones(len(q))) if seed else None, runs=(-x, x, 3.0), size=7); P.skin(p, sf, (-x, x), (z0, z1), holes, cols=tn.cols, wear=wr, wander=.03, uv0=(0, seed), tint=tn); P.stones(p, sf, (-x, x), (z0, z1), relief, depth=(.03, .085), holes=holes, margin=.34, bevel=.05, uv0=(0, seed), wear=wr, tint=tn)
 near = lambda c0, hs: lambda u, v: np.maximum(.28 * c0(u, v), max((.45 * np.clip(1.4 - np.hypot(np.maximum(np.abs(u - (h.min(0)[0] + h.max(0)[0]) / 2) - np.ptp(h[:, 0]) / 2, 0), np.maximum(np.abs(v - (h.min(0)[1] + h.max(0)[1]) / 2) - np.ptp(h[:, 1]) / 2, 0)), 0, 1) for h in hs), key=lambda a: a.sum()))
 
 # ---------------------------------------------------------------- south front
@@ -28,7 +28,7 @@ GH, GW = 7.6, 12.6; zr = 2.55; ro = P.rose(p, P.at((0, .10, TOP + zr), 0), 1.42,
 P.emblem(p, P.at((0, -.07, TOP + 5.2), 0), 1.35, thick=.2)
 for s in (-1, 1):       # slim piers that lean towards each other, with pinnacles
     q = P.at((s * 6.45, .10, 0), 0, roll=-s * .9); P.buttress(p, q, 1.25, 1.75, 17.4, stages=(.34, .72), top='slope', shrink=.80, foot=3.2, wear=.45); P.pinnacle(p, P.mul(q, (0, -.42, 16.6)), 1.05, 7.2 if s < 0 else 6.4, crockets=4)
-    P.lantern_bracket(p, P.mul(q, (0, -1.62, 5.1)), 1.0, 1.0, name=f'SKT_light_amber_{1 if s < 0 else 2:02d}', radius=9, intensity=1.2)
+    P.lantern_bracket(p, P.mul(q, (0, -1.62, 5.1)), 1.0, 1.0, name=f'SKT_light_amber_{1 if s < 0 else 2:02d}', radius=6, intensity=1.0)
 P.banner(c, p, P.at((-6.30, -1.22, 12.3), 0), 1.05, 4.6, seed=3, out=.35, nx=6, nz=14) if False else None
 
 # ---------------------------------------------------------------- courtyard front
@@ -44,8 +44,8 @@ P.sun_disc(p, P.at(P.pt(N, (-.35, .10, za + 3.0)), 180), 1.42); hn.append(P.shif
 wall(N, hn, -3, TOP, near(P.clump(9, 3, .1, .5), hn), wearN, seed=1.3)
 P.string_course(p, P.pt(N, (-6.5, .12, TOP - .32)), P.pt(N, (6.5, .12, TOP - .32)), .42, .55)
 rn = P.rose(p, P.at(P.pt(N, (0, .10, TOP + 2.5)), 180), 1.05, 6, frame=.34, tint=P.LIT); P.gable(p, P.at(P.pt(N, (0, .10, TOP + .15)), 180), GW, GH, .8, crockets=4, hole=[P.shift(rn, (0, 2.35))], finial_s=1.0)
-for i, (x, z) in enumerate(((-5.35, 5.6), (5.35, 5.6))): P.lantern_bracket(p, P.at(P.pt(N, (x, .1, z)), 180), .95, .95, name=f'SKT_light_amber_{3 + i:02d}', radius=9, intensity=1.2)
-for x in (-2.9, 1.75): P.lantern_bracket(p, P.at(P.pt(N, (x, .1, za + 3.0 if x < 0 else za + 1.9)), 180), .6, .6, name=f'SKT_light_amber_{7 if x < 0 else 8:02d}', radius=5, intensity=.7) if x > 0 else None
+for i, (x, z) in enumerate(((-5.35, 5.6), (5.35, 5.6))): P.lantern_bracket(p, P.at(P.pt(N, (x, .1, z)), 180), .95, .95, name=f'SKT_light_amber_{3 + i:02d}', radius=6, intensity=1.0)
+for x in (-2.9, 1.75): P.lantern_bracket(p, P.at(P.pt(N, (x, .1, za + 3.0 if x < 0 else za + 1.9)), 180), .6, .6, name=f'SKT_light_amber_{7 if x < 0 else 8:02d}', radius=4, intensity=.7) if x > 0 else None
 P.gable_roof(p, P.at((0, .85, TOP + .15), 0), GW - .5, D - 1.7, GH - .35, over=.55, scale=1.3)
 for s in (-1, 1):       # flanks, mostly hidden in the towers
     a, b = ((B, .15, 0), (B, D - .15, 0)) if s > 0 else ((-B, D - .15, 0), (-B, .15, 0)); P.skin(p, P.flat(a, b), (0, D - .3), (-3, TOP), step=(2, 2))

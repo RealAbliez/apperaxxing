@@ -11,9 +11,20 @@ def height(x, z, t):
     q = np.stack([np.asarray(x, float), np.asarray(z, float), 0 * np.asarray(x, float)], 1); a = np.abs(t)
     return -0.05 * (1 - np.clip(a / 2.2, 0, 1) ** 2) - 0.075 * np.exp(-(t + 0.15) ** 2 / 0.05) + 0.045 * noise(q * 0.45, 7) + 0.02 * noise(q * 1.3, 9)
 
+def curve():
+    """Centre line of the ground sheet: metres along it, points (three.js x, z), direction, normal to the west."""
+    P, T = frame_at(); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; P0 = P[0] - T[0] * 6; P1 = P[-1] + T[-1] * 6
+    s = np.linspace(-6, d[-1] + 6, 190); X = np.stack([np.interp(s, np.r_[-6, d, d[-1] + 6], np.r_[P0[i], P[:, i], P1[i]]) for i in (0, 2)], 1); Tn = np.gradient(X, axis=0); Tn /= np.linalg.norm(Tn, axis=1)[:, None]; return s, X, np.stack([Tn[:, 1], -Tn[:, 0]], 1)
+CURVE = curve()
+
+def on_street(s, t):
+    """(metres along, metres west) on the ground sheet -> Blender x, y, z of the cobbles. The same two numbers are the UV of the cobbles."""
+    S, X, Nn = CURVE; s, t = np.asarray(s, float), np.asarray(t, float); x, z = [np.interp(s, S, X[:, i]) + np.interp(s, S, Nn[:, i]) * t for i in (0, 1)]; return np.stack([x, -z, height(x, z, t)], 1)
+
+def along(z): S, X, _ = CURVE; o = np.argsort(X[:, 1]); return float(np.interp(z, X[o, 1], S[o]))
+
 def ground():
-    p = kit.Part('UND_Ground', 7); P, T = frame_at(); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; P0 = P[0] - T[0] * 6; P1 = P[-1] + T[-1] * 6
-    s = np.linspace(-6, d[-1] + 6, 190); X = np.stack([np.interp(s, np.r_[-6, d, d[-1] + 6], np.r_[P0[i], P[:, i], P1[i]]) for i in (0, 2)], 1); Tn = np.gradient(X, axis=0); Tn /= np.linalg.norm(Tn, axis=1)[:, None]; Nn = np.stack([Tn[:, 1], -Tn[:, 0]], 1)
+    p = kit.Part('UND_Ground', 7); s, X, Nn = CURVE
     t = np.r_[-9, -7, -5.5, np.linspace(-4.4, -0.8, 11), np.linspace(-0.6, 0.35, 9), np.linspace(0.6, 4.4, 12), 5.5, 7, 9]; V = X[:, None] + Nn[:, None] * t[None, :, None]; tt = np.broadcast_to(t, V.shape[:2]).ravel(); V = V.reshape(-1, 2); h = height(V[:, 0], V[:, 1], tt); W = np.stack([V[:, 0], -V[:, 1], h], 1); n = len(t)
     F = [(i * n + j, i * n + j + 1, (i + 1) * n + j + 1, (i + 1) * n + j) for i in range(len(s) - 1) for j in range(n - 1)]; A = W[list(F[0])]; F = F if np.cross(A[1] - A[0], A[2] - A[0])[2] > 0 else [f[::-1] for f in F]
     UV = np.stack([np.repeat(s, n), tt], 1); p.mesh(W, F, 'cobble_wet', [tuple(UV[i]) for f in F for i in f], tint=(0.9, 0.94, 1.0), rnd=0.5, wear=np.clip(0.45 * np.exp(-((np.abs(tt) - 2.6) / 0.9) ** 2) + 0.35 * np.exp(-(tt + 0.15) ** 2 / 0.08), 0, 1))
@@ -27,20 +38,17 @@ def _at(z, t):
 PUDDLES = [(182.6, -0.9, 1.05, 1.15), (180.2, 1.15, 0.75, 1.0), (176.6, 0.75, 0.8, 1.9), (171.0, -0.55, 0.85, 1.3), (166.3, 0.5, 0.6, 1.5), (160.2, -0.4, 0.75, 1.7), (155.0, 0.35, 0.9, 1.4), (150.6, -0.35, 1.3, 1.3), (147.4, 0.9, 1.0, 1.1), (142.6, -1.1, 0.9, 1.2), (137.4, 0.7, 1.0, 1.6), (130.5, -0.5, 1.1, 1.7)]
 
 def puddles():
-    p = kit.Part('UND_Puddles', 9)
+    """Sheets that lie 14 mm above the cobbles and share their UV. Paint.A: 0 in the middle, 1 at the outer border; the shader decides where the water ends."""
+    p = kit.Part('UND_Puddles', 9); lift = np.array((0, 0, 0.014))
+    def sheet(st, F, W, rnd):
+        V = on_street(st[:, 0], st[:, 1]) + lift; A = V[list(F[0])]; F = F if np.cross(A[1] - A[0], A[2] - A[0])[2] > 0 else [f[::-1] for f in F]; p.mesh(V, F, 'puddle', [tuple(st[q]) for f in F for q in f], wear=np.clip(W, 0, 1), rnd=rnd)
     for i, (z, t, a, b) in enumerate(PUDDLES):
-        n, m = 5, 20; x0, z0 = _at(z, t); V = [(x0, -z0, 0)]; W = [0.0]; yaw = 0.0
-        for k in range(1, n + 1):
-            for j in range(m): f = j / m * 2 * math.pi; r = k / n * (1 + 0.16 * math.sin(3 * f + i) + 0.10 * math.sin(5 * f + 2.1 * i)); x, zz = _at(z + math.sin(f) * r * b, t + math.cos(f) * r * a); V.append((x, -zz, 0)); W.append(k / n)
-        V = np.array(V, float); h = height(np.array([x0]), np.array([z0]), np.array([t]))[0]; V[:, 2] = h + 0.028
-        F = [(0, 1 + j, 1 + (j + 1) % m) for j in range(m)] + [(1 + (k - 1) * m + j, 1 + k * m + j, 1 + k * m + (j + 1) % m, 1 + (k - 1) * m + (j + 1) % m) for k in range(1, n) for j in range(m)]; A = V[list(F[0])]; F = F if np.cross(A[1] - A[0], A[2] - A[0])[2] > 0 else [f[::-1] for f in F]
-        p.mesh(V, F, 'puddle', [tuple(V[q][:2]) for f in F for q in f], wear=np.array(W), rnd=0.2)
-    Z = np.linspace(191, 121, 120); V, W = [], []   # the trickle in the gutter
-    for z in Z:
-        c = -0.15 + 0.05 * math.sin(z * 0.9)
-        for t, w in ((c - 0.13, 1.05), (c, 0.15), (c + 0.13, 1.05)): x, zz = _at(z, t); V.append((x, -zz, height(np.array([x]), np.array([zz]), np.array([-0.15]))[0] + 0.022)); W.append(w * 0.9)
-    V = np.array(V); F = [(i * 3 + j, i * 3 + j + 1, i * 3 + j + 4, i * 3 + j + 3) for i in range(len(Z) - 1) for j in range(2)]; A = V[list(F[0])]; F = F if np.cross(A[1] - A[0], A[2] - A[0])[2] > 0 else [f[::-1] for f in F]
-    p.mesh(V, F, 'puddle', [tuple(V[q][:2]) for f in F for q in f], wear=np.array(W), rnd=0.8); return p
+        n, m = 7, 28; S = [(along(z), t)]; W = [0.0]; f = np.arange(m) / m * 2 * math.pi; k = 1.32 * (1 + 0.17 * np.sin(2 * f + i * 1.7) + 0.12 * np.sin(3 * f + i) + 0.07 * np.sin(5 * f + 2.1 * i))
+        for j in range(1, n + 1): r = j / n; S += list(np.stack([along(z) + np.sin(f) * r * k * b, t + np.cos(f) * r * k * a], 1)); W += [r] * m
+        F = [(0, 1 + j, 1 + (j + 1) % m) for j in range(m)] + [(1 + (q - 1) * m + j, 1 + q * m + j, 1 + q * m + (j + 1) % m, 1 + (q - 1) * m + (j + 1) % m) for q in range(1, n) for j in range(m)]; sheet(np.array(S), F, np.array(W), 0.2)
+    sv = np.arange(along(191), along(121), 0.33 if along(121) > along(191) else -0.33); c = -0.15 + 0.05 * np.sin(sv * 0.9); w = 0.24 + 0.07 * np.sin(sv * 0.53 + 1.0) + 0.05 * np.sin(sv * 1.7); S, W = [], []   # the trickle in the gutter
+    for x, y, g in zip(sv, c, w): S += [(x, y + q * g) for q in (-1, -0.55, 0, 0.55, 1)]; W += [1.0, 0.66, 0.25, 0.66, 1.0]
+    sheet(np.array(S), [(i * 5 + j, i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5) for i in range(len(sv) - 1) for j in range(4)], np.array(W), 0.8); return p
 
 def slabs():
     """Old-kingdom paving between the cobbles, planks over the gutter, straw, a drain."""
