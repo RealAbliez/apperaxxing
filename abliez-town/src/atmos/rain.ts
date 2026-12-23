@@ -19,7 +19,7 @@ export interface RainOpts { layers: RainLayer[]; seed: string; /** mean slant m/
 /** shared by rain, splashes and drips */
 const HEAD = /* glsl */`
 precision highp float;precision highp sampler3D;
-uniform sampler3D uLGrid;uniform vec3 uLMin,uLMax,uAmb;uniform vec2 uLens;uniform float uHaze;
+uniform sampler3D uLGrid;uniform vec3 uLMin,uLMax,uAmb;uniform vec2 uLens;uniform float uHaze;uniform vec3 uFwd,uAnchor;
 ${BANK_GLSL}${PHASE_GLSL}
 /* light a clear drop at p sends to the eye, per unit of its cross-section */
 vec3 dropLight(vec3 p,vec3 toEye){
@@ -28,8 +28,12 @@ vec3 dropLight(vec3 p,vec3 toEye){
   for(int i=0;i<2;i++){if(uMovers[i]<0.)break;vec3 u;float d;vec3 e=lampAt(int(uMovers[i]),p,u,d);float c=dot(u,toEye);s+=e/(1.+max(e.r,max(e.g,e.b))/5.)*(.55*hg(c,.86)+.33*hg(c,.45)+.0096);}
   return s;
 }
-/* half-width that hides the gaps between lens samples of an out-of-focus drop */
-float lensGap(float d){return uLens.x*abs(d-uLens.y)/uLens.y*sqrt(uPassDt/${SHUTTER.toFixed(8)})*.55;}
+/* DEFOCUS WITHOUT DOTS. Each pass looks through another point of the lens, so a tiny bright thing out of focus lands as one dot per pass. Here a drop is moved to cancel that offset exactly:
+   every pass then draws it on the same straight line, and its blur is drawn as real width: half the circle of confusion, in metres at the drop */
+vec3 unlens(vec3 p){return (uCam-uAnchor)*(1.-dot(p-uAnchor,uFwd)/uLens.y);}
+float blur(float d){return uLens.x*abs(d-uLens.y)/uLens.y*.5;}
+/* the nearest drops would be wide faint smears over the whole picture: they are left out */
+float nearFade(float d){return smoothstep(.0044,.0016,blur(d)/d*step(d,uLens.y));}
 `;
 const FRAG = /* glsl */`
 in vec2 vQ;flat in vec3 vC;
@@ -51,19 +55,19 @@ export function makeRain(o: RainOpts, U: Record<string, THREE.IUniform>): THREE.
   const m = new THREE.Mesh(g, makeForwardMaterial({
     uniforms: { ...U, ...(o.roof?.uniforms ?? {}), uSlant: { value: new THREE.Vector3(...o.slant) } }, defines: { ...(o.roof ? { ROOF: 1 } : {}) },
     vertexShader: HEAD + (o.roof ? ROOF_GLSL : '') + /* glsl */`
-in vec4 iA,iB;in vec2 iC;uniform vec3 uFwd,uCamV,uAnchor,uSlant;uniform vec4 uUmb;out vec2 vQ;flat out vec3 vC;
+in vec4 iA,iB;in vec2 iC;uniform vec3 uCamV,uSlant;uniform vec4 uUmb;out vec2 vQ;flat out vec3 vC;
 void main(){
   gl_Position=vec4(2.,2.,2.,1.);float rad=iA.w,h=fract(iA.x*57.3+iA.z*31.7);vec3 F=normalize(vec3(uFwd.x,uFwd.y*.6,uFwd.z)),R=normalize(cross(F,vec3(0.,1.,0.))),Y=vec3(0.,1.,0.);
   /* wrap in a world-aligned box that rides ahead of the lens */
   vec3 B=iB.xyz,ctr=uAnchor+F*(iC.x+B.z*.5),vel=vec3(uSlant.x*(.7+.6*h),-iB.w,uSlant.z*(.7+.6*h));B.xz=abs(vec2(R.x,R.z))*iB.x+abs(vec2(F.x,F.z))*iB.z;
-  vec3 k=fract(iA.xyz+(vel*uTime-ctr)/B),p=ctr+(k-.5)*B;p.xz+=.018*vec2(sin(uTime*(3.+4.*h)+h*40.),cos(uTime*(2.6+4.*h)+h*70.));
-  vec3 e=p-uCam;float d=length(e);if(dot(e,uFwd)<.25)return;vec3 f3=min(k,1.-k)*2.,edge=smoothstep(vec3(0.),vec3(.12),f3);float fade=edge.x*edge.z*edge.y*smoothstep(.7,2.2,d);
+  vec3 k=fract(iA.xyz+(vel*uTime-ctr)/B),p=ctr+(k-.5)*B;
+  vec3 e=p-uCam;float d=length(e);if(dot(e,uFwd)<.25)return;vec3 f3=min(k,1.-k)*2.,edge=smoothstep(vec3(0.),vec3(.12),f3);float fade=edge.x*edge.z*edge.y*nearFade(d);if(fade<.004)return;
   #ifdef ROOF
   if(p.y<roofY(p.xz))return;
   #endif
   vec2 um=p.xz-uUmb.xz;if(p.y<uUmb.y+.05&&dot(um,um)<uUmb.w*uUmb.w)return;
-  vec3 rel=vel-uCamV;float len=length(rel),hl=len*uPassDt*.62+rad;vec3 ax=rel/len,sd=cross(ax,e/d);float sl=length(sd);if(sl<.05)return;sd/=sl;
-  float w0=rad*.8,w=max(max(w0,.62*d/uPxPerRad),lensGap(d));float bright=.12+3.52*h*h*h;/* most drops are nearly nothing, a few flash: mean 1 */float hh=hl+(w-w0)*.6;vQ=position.xy;p+=sd*position.x*w+ax*position.y*hh;
+  vec3 rel=vel-uCamV;float len=length(rel),hl=len*uPassDt*1.15+rad;/* each pass overlaps its neighbours: the streak is one even line */vec3 ax=rel/len,sd=cross(ax,e/d);float sl=length(sd);if(sl<.05)return;sd/=sl;
+  float w0=rad*.8,w=length(vec2(max(w0,1.0*d/uPxPerRad),blur(d)));p+=unlens(p);float bright=.25+2.25*h*h;/* uneven, mean 1 */float hh=hl+(w-w0);vQ=position.xy;p+=sd*position.x*w+ax*position.y*hh;
   vC=dropLight(p,-e/d)*(iC.y*3.14159*rad*rad/(4.*w*hh)*1.85*bright*fade*exp(-d*uHaze));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`, fragmentShader: FRAG })); m.frustumCulled = false; m.name = 'rain'; return m;
 }
@@ -76,20 +80,20 @@ export function makeSplashes(o: SplashOpts, U: Record<string, THREE.IUniform>): 
   const m = new THREE.Mesh(g, makeForwardMaterial({
     uniforms: { ...U, ...o.roof.uniforms, uArea: { value: new THREE.Vector4(o.x[0], o.z[0], o.x[1] - o.x[0], o.z[1] - o.z[0]) }, uGain: { value: o.gain } },
     vertexShader: HEAD + ROOF_GLSL + /* glsl */`
-in vec4 iA,iB;uniform vec4 uArea;uniform float uGain;out vec2 vQ;flat out vec3 vC;flat out vec2 vS;
+in vec4 iA,iB;uniform vec4 uArea;uniform float uGain;out vec2 vQ;flat out vec3 vC;flat out vec3 vS;
 float h1(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 void main(){
   gl_Position=vec4(2.,2.,2.,1.);float c=uTime/iB.x+iA.w,n=floor(c),age=(c-n)*iB.x,life=iB.w>.5?.17:.10;if(age>life)return;vec3 p=iA.xyz;float s=h1(vec3(iB.y,mod(n,997.),3.1));
   if(p.y<-500.){p.x=uArea.x+uArea.z*h1(vec3(iB.y,mod(n,997.),1.7));p.z=uArea.y+uArea.w*h1(vec3(iB.y+7.,mod(n,997.),5.3));p.y=roofY(p.xz);}
   vec3 e=p-uCam;float d=length(e),a=age/life;if(e.y>.0||d>32.||d<.8)return;float R=iB.z*(.6+.8*s)*(.45+1.5*sqrt(a));vec3 sd=normalize(cross(vec3(0.,1.,0.),e));
-  float mn=1.1*d/uPxPerRad+lensGap(d),W=max(R,mn);vQ=vec2(position.x,position.y*.5+.5);vS=vec2(a,s);p+=sd*position.x*W+vec3(0.,(position.y*.5+.5)*max(R*1.15,mn*1.4)+.002,0.);
-  vC=dropLight(p,-e/d)*(uGain*(1.-a)*(1.-a)*exp(-d*uHaze)*min(1.,R*R/(W*W))*.16);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+  float mn=1.1*d/uPxPerRad+blur(d),W=max(R,mn);p+=unlens(p);vQ=vec2(position.x,position.y*.5+.5);vS=vec3(a,s,smoothstep(.5,1.3,mn/R));p+=sd*position.x*W+vec3(0.,(position.y*.5+.5)*max(R*1.15,mn*1.4)+.002,0.);
+  vC=dropLight(p,-e/d)*(uGain*(1.-a)*(1.-a)*exp(-d*uHaze)*min(1.,R*R/(W*W))*nearFade(d)*.16);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`, fragmentShader: /* glsl */`
-in vec2 vQ;flat in vec3 vC;flat in vec2 vS;
+in vec2 vQ;flat in vec3 vC;flat in vec3 vS;
 void main(){float x=abs(vQ.x),y=vQ.y,a=vS.x;/* a crown seen from the side: a rim of jets leaning out, and beads thrown from their tips */
   float rim=exp(-pow((x-(.30+.42*y))*7.,2.))*smoothstep(.95,.1,y)*(.55+.45*sin(vQ.x*19.+vS.y*40.)),foot=exp(-y*7.)*(1.-x*x)*.7,b=0.;
   for(int i=0;i<4;i++){float k=float(i)+.5,h=fract(sin(k*12.9+vS.y*78.)*43758.5);vec2 o=vec2((h*2.-1.)*(.35+.6*a),(.45+.5*fract(h*7.))*4.*a*(1.02-a*.95)),q=vQ-o;b+=exp(-dot(q,q)*150.)*1.5;}
-  oColor=vec4(vC*(rim*(1.-.6*a)+foot+b)*smoothstep(1.,.8,x),0.);}` })); m.frustumCulled = false; m.name = 'splashes'; return m;
+  vec2 o=vec2(vQ.x,y*2.-1.);/* too small or too soft to have a shape: a plain spot of the same light */oColor=vec4(vC*mix((rim*(1.-.6*a)+foot+b)*smoothstep(1.,.8,x),.75*exp(-3.*dot(o,o))*smoothstep(1.,.7,max(x,abs(o.y))),vS.z),0.);}` })); m.frustumCulled = false; m.name = 'splashes'; return m;
 }
 /** slow fat drips from rims, cables and pipes, and thin ropes of runoff from the lowest corners */
 export function makeDrips(edges: Edge[], seed: string, U: Record<string, THREE.IUniform>, gain: number): { mesh: THREE.Mesh; hits: { p: V3; period: number; phase: number }[] } {
@@ -100,7 +104,7 @@ export function makeDrips(edges: Edge[], seed: string, U: Record<string, THREE.I
 in vec4 iA,iB;uniform float uGain;out vec2 vQ;flat out vec3 vC;
 void main(){
   gl_Position=vec4(2.,2.,2.,1.);float a=fract(uTime/iB.x+iB.y)*iB.x;if(a>iB.w)return;float v=9.4*a;vec3 p=vec3(iA.x,iA.y-.5*9.4*a*a,iA.z);p.x+=.03*a;p.z+=.05*a;
-  vec3 e=p-uCam;float d=length(e),hl=v*uPassDt*.62+iB.z*1.3,w=max(max(iB.z,.62*d/uPxPerRad),lensGap(d));vec3 sd=normalize(cross(vec3(0.,1.,0.),e));vQ=position.xy;float hh=hl+(w-iB.z)*.6;p+=sd*position.x*w+vec3(0.,position.y*hh,0.);
-  vC=dropLight(p,-e/d)*(uGain*3.14159*iB.z*iB.z/(4.*w*hh)*1.85*exp(-d*uHaze));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+  vec3 e=p-uCam;float d=length(e),hl=v*uPassDt*1.15+iB.z*1.3,w=length(vec2(max(iB.z,1.0*d/uPxPerRad),blur(d)));p+=unlens(p);vec3 sd=normalize(cross(vec3(0.,1.,0.),e));vQ=position.xy;float hh=hl+(w-iB.z);p+=sd*position.x*w+vec3(0.,position.y*hh,0.);
+  vC=dropLight(p,-e/d)*(uGain*3.14159*iB.z*iB.z/(4.*w*hh)*1.85*nearFade(d)*exp(-d*uHaze));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`, fragmentShader: FRAG })); m.frustumCulled = false; m.name = 'drips'; return { mesh: m, hits };
 }

@@ -6,11 +6,12 @@
  */
 import * as THREE from 'three';
 import type { V3 } from '../core/types';
-import { WALL } from '../core/canon';
+import { SHUTTER, WALL } from '../core/canon';
 import { createLook } from '../lighting/index';
 import { makeForwardMaterial } from '../renderer/forward';
 import { BANK_GLSL, PHASE_GLSL, type LightBank } from './lights';
 import { noiseTextures } from './noise3d';
+import { AMBER_GLSL } from './amber';
 
 export interface Plume {
   /** mouth of the source */ p: V3;
@@ -34,10 +35,10 @@ in vec4 iA,iB,iC,iD,iE,iF,iG;in vec4 iH;
 flat out vec4 vA,vB,vC,vD,vE,vF,vG,vH;out vec3 vW;
 void main(){vA=iA;vB=iB;vC=iC;vD=iD;vE=iE;vF=iF;vG=iG;vH=iH;vW=iD.xyz+position*2.*iE.xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`;
 /* A: base xyz, H | B: r0,k,v,dens | C: lean xz, wisp, seed | D: box centre, tile | E: box half, fade | F: lamps 0-3 | G: lamps 4-5, glow, amb | H: bank half axes (y > 0 = bank), or x = how much a column snakes; w: light from the sky ; bank drift packed in C.xy */
-export const PLUME_FRAG = (steps: number) => /* glsl */`
+export const PLUME_FRAG = (steps: number, city = false) => /* glsl */`
 precision highp float;precision highp int;precision highp sampler3D;
 flat in vec4 vA,vB,vC,vD,vE,vF,vG,vH;in vec3 vW;uniform sampler3D uN3,uCurl;uniform vec3 uMoonL,uMoonI;
-${BANK_GLSL}${PHASE_GLSL}
+${BANK_GLSL}${PHASE_GLSL}${city ? AMBER_GLSL : ''}
 float body(vec3 p){
   vec3 q=p-vA.xyz;float puff=.6,t=uTime,sd=vC.w,ti=1./vD.w,h,v,r,e;vec3 c;
   if(vH.y>0.){ /* a bank: a flattened heap, moving sideways */
@@ -62,12 +63,12 @@ float body(vec3 p){
 void main(){
   vec3 ro=uCam,rd=normalize(vW-uCam),inv=1./rd,a=(vD.xyz-vE.xyz-ro)*inv,b=(vD.xyz+vE.xyz-ro)*inv,lo=min(a,b),hi=max(a,b);
   float t0=max(max(lo.x,lo.y),max(lo.z,.05)),t1=min(min(hi.x,hi.y),min(hi.z,sceneDistance(gl_FragCoord.xy)));if(t1<=t0+1e-3)discard;
-  float ig=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),j=fract(ig+uRand.x),j2=fract(ig*13.7+uRand.y),dt=(t1-t0)/${steps}.,T=1.,W=0.,pick=t0;
+  float ig=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(.06711056,.00583715)))),np=${SHUTTER.toFixed(8)}/uPassDt,am=np<12.?1.:1.5/np,A=(ig-.5)*am,A2=(fract(ig*13.7)-.5)*am/* the passes stratify the march; a full-step dither per pixel never averages out and shows as dots. Few passes (preview) still need it */,j=fract(uRand.x+A),j2=fract(uRand.y+A2),dt=(t1-t0)/${steps}.,T=1.,W=0.,pick=t0;
   for(int i=0;i<${steps};i++){float s=t0+dt*(float(i)+j),d=body(ro+rd*s);if(d<=0.)continue;float e=exp(-d*dt),w=T*(1.-e);T*=e;W+=w;float u=j2*W;if(u<w){pick=s;j2=u/w;}else j2=(u-w)/max(W-w,1e-6);}
   if(W<.0008)discard;
-  vec3 P=ro+rd*pick,S=fogAmbient(P,rd)*vG.w*1.6;float best=0.;vec3 bu=vec3(0.),bl=vec3(0.);
+  vec3 P=ro+rd*pick,S=${city ? 'toAmber(fogAmbient(P,rd))' : 'fogAmbient(P,rd)'}*vG.w*1.6;float best=0.;vec3 bu=vec3(0.),bl=vec3(0.);
   for(int i=0;i<6;i++){float id=i<4?vF[i]:vG[i-4];if(id<0.)break;vec3 u;float d;vec3 l=lampAt(int(id),P,u,d);float E=max(l.r,max(l.g,l.b));l/=1.+E*.07;/* far from its lamp, steam is lit by everything around it: weak light goes grey and a little cold */l=mix(vec3(.82,1.,1.16)*dot(l,vec3(.2126,.7152,.0722)),l,.25+.75*smoothstep(.3,2.6,E));l*=mistPhase(-dot(u,rd))*vG.z;float m=max(l.r,max(l.g,l.b));if(m>best){S+=bl;best=m;bu=u;bl=l;}else S+=l;}
-  if(best>0.){float L=vH.y>0.?vH.y:1.6*(vB.x+vB.y*(P.y-vA.y));float d=body(P-bu*L*(.1+.9*fract(j2*7.+uRand.z)));bl*=.25+.75*exp(-d*L*.9);S+=bl;}
+  if(best>0.){float L=vH.y>0.?vH.y:1.6*(vB.x+vB.y*(P.y-vA.y));float d=body(P-bu*L*(.1+.9*fract(uRand.z+A2)));bl*=.25+.75*exp(-d*L*.9);S+=bl;}
   if(vH.w>0.){float ry=vH.y>0.?vH.y:vA.w*.4,d=body(P+vec3(-.35,.9,.25)*ry*.45),k=vH.y>0.?clamp((P.y-vA.y)/ry*.5+.5,0.,1.):1.;S+=vH.w*vec3(.60,.76,.92)*(.10+.90*k*k)*exp(-d*ry*1.1);}
   /* the moon, where the Wall does not stand in its way */
   if(uMoonI.g>0.){float back=${WALL.radius.toFixed(1)}-length(P.xz-vec2(${WALL.cx.toFixed(1)},${WALL.cz.toFixed(1)})),lim=${WALL.height.toFixed(1)}-back*uMoonL.y/length(uMoonL.xz);S+=uMoonI*mistPhase(dot(uMoonL,rd))*smoothstep(-30.,50.,P.y-lim)*2.;}
@@ -84,7 +85,7 @@ export function makeSteam(list: Plume[], bank: LightBank, eye: V3, steps = 6, mo
     A[0].set([...o.p, o.H], i * 4); A[1].set([o.r0, o.k, o.v, o.dens], i * 4); A[2].set([s[0], s[1], o.wisp ?? 0.6, o.seed * 1.37 % 19], i * 4); A[3].set([...c, o.tile ?? 3.4 * (o.r0 + o.k * o.H * 0.45)], i * 4); A[4].set([...h, o.fade ?? 0.5], i * 4); A[5].set(lamps.slice(0, 4), i * 4); A[6].set([lamps[4], lamps[5], o.glow ?? 1, o.amb ?? 1], i * 4); A[7].set(b ? [...b, o.sky ?? 0] : [o.snake ?? 1, 0, 0, o.sky ?? 0], i * 4);
   });
   const g = new THREE.InstancedBufferGeometry(), box = new THREE.BoxGeometry(1, 1, 1); g.setAttribute('position', box.getAttribute('position')); g.setIndex(box.getIndex()); 'ABCDEFGH'.split('').forEach((k, i) => g.setAttribute('i' + k, new THREE.InstancedBufferAttribute(A[i], 4))); g.instanceCount = n;
-  const N = noiseTextures(), moon = createLook().moon(bank.shot), open = moonlit ? moon.irradiance : [0, 0, 0] as V3, mat = makeForwardMaterial({ vertexShader: VERT, fragmentShader: PLUME_FRAG(steps), uniforms: { ...bank.uniforms, uN3: N.noise, uCurl: N.curl, uMoonL: { value: new THREE.Vector3(...moon.dir) }, uMoonI: { value: new THREE.Vector3(...open) } }, side: THREE.BackSide });
+  const N = noiseTextures(), moon = createLook().moon(bank.shot), open = moonlit ? moon.irradiance : [0, 0, 0] as V3, mat = makeForwardMaterial({ vertexShader: VERT, fragmentShader: PLUME_FRAG(steps, moonlit), uniforms: { ...bank.uniforms, uN3: N.noise, uCurl: N.curl, uMoonL: { value: new THREE.Vector3(...moon.dir) }, uMoonI: { value: new THREE.Vector3(...open) } }, side: THREE.BackSide });
   mat.depthTest = false; // the far side of the box may be inside a wall: the march ends at sceneDistance() instead
   const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.name = 'steam'; return mesh;
 }
