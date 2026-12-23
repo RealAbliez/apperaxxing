@@ -154,7 +154,7 @@ def mining(c):
     LC2 stall: catalogue maximum force x factor, stabilisers credited. Slope directions: 45 deg sweep, then 10 deg refinement of the worst cases."""
     M,cg0=masses(c,'mine'); W=M*G; t=c['tool']; D=P['cutting_model']; sl=c.get('slew')
     feet=[l['foot'] for l in c['legs']]; stab=c.get('stabilisers') or []
-    th=math.radians(S['slope_mine_deg']['value']); mu=S['mu_mine']['value']; Fw=working_force_kN(t); Fs=t['max_cutting_force_kN']
+    th=math.radians(S['slope_mine_deg']['value']); mu=S['mu_mine']['value']; Fw=max(working_force_kN(t),t.get('force_cap_kN',0)); Fs=t['max_cutting_force_kN']
     pos={}
     for cn,p in t['cut_points'].items():
         if sl and t['type']!='breaker': psi=heading(c,p); face=-np.array([math.cos(psi),math.sin(psi),0]); cg=cog_slewed(c,psi)
@@ -189,14 +189,18 @@ def mining(c):
                     v=slide(cn,F,math.radians(k+d)); best=min(best,(v,cn,a,(k+d)%360,F),key=lambda x:x[0])
             o[mode]={'tipping_fos':round(float(tip[0]),3),'tip_case':tip[1],'sliding_fos':round(float(best[0]),3),'slide_case':list(best[1:4])}
     out['cog_mine']=[round(float(v),2) for v in cg0]; out['mass_t']=round(M/1000,1); return out
+def capped_rating(t):
+    """(low, high) UCS capability when a relief caps chain force below the maker's maximum (CR-04). Low: proportional to force.
+    High: force ratio ** 0.51, fitted to KEMROC's older EKT range. ASSUMPTION until a cutting trial."""
+    U=t['ucs_limit_MPa']; k=min(1.,t.get('force_cap_kN',t['max_cutting_force_kN'])/t['max_cutting_force_kN']); return U*k,U*k**.51
 def low(t,u):
     """low estimate: chain field factor and the 0.4 penalty floor"""
-    D=P['cutting_model']; x=(u/t['ucs_limit_MPa']-D['ucs_ratio_full'])/(1-D['ucs_ratio_full']); return 0 if x>1 else icr(t['power_kW'],u)*D['chain_field_factor_low']*(1-0.6*max(0,x))
+    D=P['cutting_model']; x=(u/capped_rating(t)[0]-D['ucs_ratio_full'])/(1-D['ucs_ratio_full']); return 0 if x>1 else icr(t['power_kW'],u)*D['chain_field_factor_low']*(1-0.6*max(0,x))
 def production(c):
     t=c['tool']; rho=P['rock']['density_t_m3']['value']; out={}
     for u in (50,75,100):
         if t['type']=='breaker': q=c['tool']['breaker_rate_m3_h'][u]        # agent supplies, with source
-        else: q=icr(t['power_kW'],u,t['ucs_limit_MPa'])
+        else: q=icr(t['power_kW'],u,capped_rating(t)[1])
         out[f'UCS{u}']={'net_m3_h':round(q,1),'net_t_h':round(q*rho,1),'shift_avg_t_h':round(q*rho*P['duty']['time_split']['cutting'],1),'low_net_t_h':None if t['type']=='breaker' else round(low(t,u)*rho,1)}
     return out
 def power(c,mass):

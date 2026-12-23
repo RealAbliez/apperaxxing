@@ -26,3 +26,4 @@ Revision P1-0.2: `mining` results are given for `axis_horizontal` (pass/fail bas
 - `slews: true` on every mass item that turns with the torso.
 - `worst_leg_static_kN_after_loss`: smallest achievable worst-foot load after losing a leg. The leg cylinders must hold it at or below 350 bar.
 - `low_net_t_h`: low output estimate; quote output as a range from this to `net_t_h`.
+- `tool.force_cap_kN` (optional, CR-04): motor relief setting as chain force. LC1 is then checked at this force, and the UCS rating falls to between `rating x k` (low estimate) and `rating x k^0.51` (high), k = cap / maker's maximum force.

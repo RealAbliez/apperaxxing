@@ -45,6 +45,9 @@ def test_heading():
     c={'slew':{'axis':[1.0,0.0],'arm_offset_y':-0.3}}
     assert abs(f.heading(c,[5.7,-0.3,6]))<1e-9
     assert abs(math.degrees(f.heading(c,[5.4,1.7,6]))-24.8)<.1 and abs(math.degrees(f.heading(c,[5.5,2.8,3]))-35.1)<.1
+def test_capped_rating():
+    t={'ucs_limit_MPa':140,'max_cutting_force_kN':147.5}; assert f.capped_rating(t)==(140,140)
+    lo,hi=f.capped_rating({**t,'force_cap_kN':99}); assert abs(lo-93.97)<.05 and abs(hi-114.3)<.2
 def test_minmax_load():
     assert abs(f.minmax_load([[1,1],[-1,1],[-1,-1],[1,-1]],np.array([0,0]),400)-100)<1e-6
 def test_ik_closure():
