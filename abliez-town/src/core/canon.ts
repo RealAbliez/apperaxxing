@@ -21,7 +21,7 @@ export const WALL = {
 };
 /** inner face of the Wall at arc angle a (0 = due north, + = east) and height y */
 export function wallPoint(a: number, y: number, inset = 0): V3 {
-  const r = WALL.radius - WALL.batter * (1 - y / WALL.height) ** 1.35 - inset;
+  const r = WALL.radius - WALL.batter * Math.max(0, 1 - y / WALL.height) ** 1.35 - inset;
   return [WALL.cx + r * Math.sin(a), y, WALL.cz - r * Math.cos(a)];
 }
 export const SPINDLE = { x: -520, z: -1700, height: 1480, rBase: 150, rTop: 62 };

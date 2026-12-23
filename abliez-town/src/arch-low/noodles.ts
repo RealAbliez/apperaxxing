@@ -1,0 +1,126 @@
+/**
+ * LOWTIDE NOODLES: a ship's lifeboat, stood on chocks in the street the year the water went, cut open along one side to make a counter.
+ * The davits that once lowered it now hold the awning up. Local frame: boat along X (bow +X), customers at +Z, deck at y = 0.
+ */
+import { STREET, type Stall } from '../layout/drop';
+import { sign } from './shops';
+import type { Deck, StallAnchor } from './stalls';
+import { K, MAT, PALETTE, V3, bar, bolt, brass, ceramic, clamp, conc, glow, j, lerp, light, noise2, paint, paper, plastic, rot, ring, rubber, rust, sheet, steel, v3, wood, THREE } from './util';
+import { crate, crateStack, drum, gasBottle, lampHead, bucketPail, stool, tarp, pipePatch } from './parts';
+
+export interface Boat { L: number; B: number; hMid: number; sheer: number; keel: number; rake: number }
+export const LIFEBOAT: Boat = { L: 5.5, B: 1.1, hMid: 1.05, sheer: 0.52, keel: 0.17, rake: 0.32 };
+/** the boat sits a little west of the stall's centre with its bow swung toward the camera, so the raised stem stands beside the path */
+const OFF: V3 = [-0.45, 0, 0.62], SWING = -0.13;
+/** outer hull point: s 0 stern .. 1 bow, a 0 keel .. 1 gunwale, side +1 = +Z */
+export function hullPt(B: Boat, s: number, a: number, side: number): V3 {
+  const e = Math.abs(2 * s - 1), yg = B.hMid + B.sheer * Math.pow(e, 2.3) * (s > 0.5 ? 1.1 : 0.8), yk = B.keel + 0.34 * Math.pow(e, 6), hb = B.B * Math.pow(Math.max(0, 1 - Math.pow(e, 2.7)), 0.8);
+  const full = lerp(0.62, 1.15, Math.pow(e, 1.5)), w = Math.pow(Math.sin(clamp(a) * Math.PI / 2), full), y = yk + (yg - yk) * Math.pow(a, 1.25), x = (s - 0.5) * B.L + Math.sign(s - 0.5) * B.rake * Math.pow(e, 7) * a; return [x, y, side * (hb * w + 0.035)];
+}
+/** clinker planking, both sides. cut: gunwale cut away on the +Z side between s0 and s1 down to a0 */
+export function clinker(k: K, B: Boat, tint: string, o: { strakes?: number; nu?: number; band?: string; inside?: boolean } = {}) {
+  const { b, r } = k, n = o.strakes ?? 9, nu = o.nu ?? 36, lap = 0.016;
+  for (const side of [1, -1]) for (let i = 0; i < n; i++) { const a0 = i / n, a1 = (i + 1.12) / n, t = i === n - 1 ? (o.band ?? tint) : i < 2 ? '#3a2a22' : tint; const sd = r.int(1, 999);
+    b.with(wood(t, i < 3 ? 0.9 : 0.65, { mat: MAT.paintedMetal }), () => {
+      const f = (u: number, v: number): V3 => { const s = side > 0 ? u : 1 - u, p = hullPt(B, s, lerp(a0, Math.min(1, a1), v), side); return [p[0], p[1], p[2] + side * lap * (1 - v) + side * (noise2(s * 9, i, sd) - 0.5) * 0.008]; };
+      sheet(b, f, nu, 1, { wear: (_u, v) => (v === 0 ? 0.6 : 0) });
+      sheet(b, (u, v) => { const p = f(u, 0); return [p[0], p[1], p[2] - side * lap * 1.3 * (1 - v)]; }, nu, 1, { ao: () => 0.35 });
+    }); }
+  if (o.inside ?? true) for (const side of [1, -1]) b.with(wood('#4d3b2c', 0.85, { ao: 0.6 }), () => sheet(b, (u, v) => { const s = side > 0 ? 1 - u : u, p = hullPt(B, s, v, side); return [p[0] * 0.995, p[1] + 0.02, p[2] - side * 0.045]; }, nu, 4));
+  // stem, stern and keel timbers
+  b.with(wood('#4a3527', 0.8), () => { const P: V3[] = []; for (let i = 0; i <= 8; i++) { const q = hullPt(B, 0, 1 - i / 8, 1); P.push([q[0] - 0.02, q[1] + (i ? 0 : 0.12), 0]); } for (let i = 1; i < 12; i++) { const q = hullPt(B, i / 12, 0, 1); P.push([q[0], q[1] - 0.03, 0]); } for (let i = 0; i <= 8; i++) { const q = hullPt(B, 1, i / 8, 1); P.push([q[0] + 0.02, q[1] + (i < 8 ? 0 : 0.14), 0]); } for (let i = 0; i + 1 < P.length; i++) bar(b, P[i], P[i + 1], 0.075, 0.11, 0.01); });
+}
+
+/** pure: where the cook stands, the stools, the steaming pots, the free counter. World space */
+const POTS: [number, number, number, number][] = [[-0.8, -0.3, 0.27, 0.46], [-0.17, -0.33, 0.24, 0.52], [1.5, -0.3, 0.27, 0.4]];
+const STOOLS: [number, number][] = [[-1.55, 1.52], [-0.85, 1.66], [0.12, 1.68], [0.98, 1.95], [1.62, 1.46]];
+export function noodleAnchors(s: Stall) {
+  const a = s.yaw, W = (p: V3): V3 => { const c = Math.cos(SWING), n = Math.sin(SWING), q: V3 = [OFF[0] + p[0] * c + p[2] * n, p[1], OFF[2] - p[0] * n + p[2] * c]; return [s.x + q[0] * Math.cos(a) + q[2] * Math.sin(a), STREET + p[1], s.z - q[0] * Math.sin(a) + q[2] * Math.cos(a)]; };
+  const d = (v: V3): V3 => { const o = W([0, 0, 0]), q = W(v); return [q[0] - o[0], v[1], q[2] - o[2]]; }, u = d([1, 0, 0]), n = d([0, 0, 1]);
+  return { cook: W([0.35, 0.36, 0.4]), stools: STOOLS.map(([x, z]) => W([x, 0.69, z])), steam: POTS.map(([x, z, , h]) => W([x, 0.965 + h, z])), seller: W([0.35, 0.36, 0.4]), lamp: W([0.1, 2.05, 1.15]), counters: [{ p: W([0, 1.1, 1.2]), u, n, w: 2.4, d: 0.36, tilt: 0, clear: 0.9 }] as Deck[], shelves: [] as Deck[], rails: [] as StallAnchor['rails'], floor: [] as Deck[] };
+}
+export function noodleStall(k: K, _s?: Stall): void { k.b.at(OFF, () => boatStall(k), SWING); }
+function boatStall(k: K) {
+  const { b, r } = k, B = LIFEBOAT;
+  const cream = '#b3a88c', green = '#2E6B62', red = '#8E2F22';
+  clinker(k, B, cream, { band: red });
+  // gunwale rails (left bare where the counter sits)
+  b.with(wood('#5a3f2b', 0.6), () => { for (const side of [1, -1]) b.tube(Array.from({ length: 41 }, (_, i) => { const p = hullPt(B, i / 40, 1, side); return [p[0], p[1] + 0.012, p[2]] as V3; }), 0.038, 8, { caps: true }); });
+  // grab line: rope looped through eyebolts along the topsides
+  for (const side of [1, -1]) { const N = 9; for (let i = 0; i < N; i++) { const a = hullPt(B, 0.09 + 0.82 * i / N, 0.86, side), c = hullPt(B, 0.09 + 0.82 * (i + 1) / N, 0.86, side); a[2] += side * 0.045; c[2] += side * 0.045; if (side < 0 || i !== 5) b.with({ cls: 'surface', mat: MAT.fabric, tint: '#8a7a5c', grime: 0.6 }, () => b.cable(a, c, r.range(0.1, 0.17), 0.012, 8, 5)); b.with(steel(0.8), () => ring(b, a, [0, 0, 1], 0.026, 0.006, 10, 4)); } }
+  // chocks
+  b.with(wood('#54402e', 0.85), () => { for (const x of [-1.55, 0.05, 1.6]) { b.at([x, 0, 0], () => { b.box([0, 0.07, 0], [0.24, 0.14, 1.9], { bevel: 0.012 }); for (const s of [-1, 1]) { b.at([0, 0.32, s * 0.72], () => b.box([0, 0, 0], [0.2, 0.42, 0.13], { bevel: 0.012 }), 0, s * 0.42); b.box([0, 0.19, s * 0.62], [0.22, 0.1, 0.36], { bevel: 0.01 }); } }, j(r, 0.05)); } });
+  b.with(rust(0.8), () => { for (const x of [-1.55, 1.6]) for (const s of [-1, 1]) { b.box([x, 0.15, s * 0.92], [0.09, 0.02, 0.16], { bevel: 0.003 }); bolt(b, [x, 0.16, s * 0.94], [0, 1, 0], 0.016); } });
+
+  // ---- counter on the +Z side: one thick worn plank bent round the gunwale, brass nosing polished by sleeves
+  const cs = (u: number) => lerp(0.16, 0.86, u), C = (u: number): [V3, V3] => { const p = hullPt(B, cs(u), 1, 1), q = hullPt(B, cs(u) + 0.01, 1, 1), t = v3.norm(v3.sub(q, p)), n = v3.norm([-t[2], 0, t[0]] as V3), o2 = n[2] < 0 ? v3.mul(n, -1) : n; const y = 1.1 + 0.012 * Math.sin(u * 5); return [[p[0] - o2[0] * 0.2, y, p[2] - o2[2] * 0.2], [p[0] + o2[0] * 0.26, y - 0.008, p[2] + o2[2] * 0.26]]; };
+  const sec = (u: number): V3[] => { const [i, e] = C(u), w = 0.012 * (noise2(u * 14, 2, 8) - 0.3), dir = v3.norm(v3.sub(e, i)), P = (d: number, y: number): V3 => [lerp(i[0], e[0], d) + dir[0] * w * (d > 0.5 ? 1 : 0), i[1] + (e[1] - i[1]) * d + y, lerp(i[2], e[2], d) + dir[2] * w * (d > 0.5 ? 1 : 0)]; return [P(0, -0.055), P(0, 0), P(0.94, 0), P(0.985, -0.008), P(1, -0.026), P(1, -0.055)]; };
+  const NU = 40; b.with(wood('#7a5638', 0.35), () => { for (let e = 0; e < 5; e++) sheet(b, (u, v) => v3.lerp(sec(u)[e], sec(u)[e + 1], 1 - v), NU, 1, { wear: () => (e >= 2 ? 0.8 : 0.1), size: [4.6, 0.46] }); b.quad(sec(0)[0], sec(0)[5], sec(0)[2], sec(0)[1]); b.quad(sec(1)[5], sec(1)[0], sec(1)[1], sec(1)[2]); });
+  b.with(brass(0.35), () => { for (let i = 0; i < NU; i++) { const a = sec(i / NU)[4], c = sec((i + 1) / NU)[4]; bar(b, [a[0], a[1] - 0.012, a[2] + 0.004], [c[0], c[1] - 0.012, c[2] + 0.004], 0.008, 0.034); } });
+  b.with(steel(0.6), () => { for (const u of [0.08, 0.3, 0.52, 0.74, 0.94]) { const [i, e] = C(u); bar(b, [lerp(i[0], e[0], 0.88), 1.045, lerp(i[2], e[2], 0.88)], [lerp(i[0], e[0], 0.5), 0.7, lerp(i[2], e[2], 0.5)], 0.03, 0.012); } });
+    const onC = (u: number, d: number, f: (p: V3) => void) => { const [a, c] = C(u); f(v3.lerp(a, c, d)); };
+  // bowls, chopstick jars, bottles: clumps, with bare wood between
+  const bowl = (p: V3, s = 1, t = '#d6cfbd', full = false) => { b.with(ceramic(t, 0.2), () => b.lathe(p, [0, 1, 0], [[0.036 * s, 0], [0.038 * s, 0.012 * s], [0.062 * s, 0.03 * s], [0.088 * s, 0.072 * s], [0.092 * s, 0.078 * s], [0.085 * s, 0.076 * s], [0.055 * s, 0.03 * s], [0.001, 0.02 * s]], 18)); if (full) b.with({ cls: 'surface', mat: MAT.ceramic, tint: '#a5703a', grime: 0 }, () => b.lathe([p[0], p[1] + 0.055 * s, p[2]], [0, 1, 0], [[0.076 * s, 0], [0.001, 0.004]], 14)); };
+  const stackB = (p: V3, n: number, t = '#d6cfbd', s = 1) => { for (let i = 0; i < n; i++) bowl([p[0] + j(r, 0.004), p[1] + i * 0.026 * s, p[2] + j(r, 0.004)], s, r.chance(0.2) ? '#8fa39a' : t); };
+  const jar = (p: V3, kind = r.int(0, 3)) => { if (kind === 0) { b.with(ceramic('#5a3a2a', 0.3), () => b.lathe(p, [0, 1, 0], [[0.032, 0], [0.036, 0.01], [0.034, 0.1], [0.03, 0.105]], 12)); b.with(wood('#b08a5a', 0.3), () => { for (let q = 0; q < 9; q++) { const a = r.next() * 6.28, d = r.range(0, 0.02); b.tube([[p[0] + Math.cos(a) * d, p[1] + 0.02, p[2] + Math.sin(a) * d], [p[0] + Math.cos(a) * d * 2.1, p[1] + 0.21 + j(r, 0.012), p[2] + Math.sin(a) * d * 2.1]], 0.0028, 4); } }); } else if (kind === 1) { b.with({ cls: 'surface', mat: MAT.blackGlass, tint: '#2a1408', grime: 0.1 }, () => b.lathe(p, [0, 1, 0], [[0.028, 0], [0.03, 0.008], [0.03, 0.12], [0.012, 0.16], [0.011, 0.19]], 12)); b.with(paint('#8E2F22', 0.3), () => b.cyl([p[0], p[1] + 0.19, p[2]], [p[0], p[1] + 0.21, p[2]], 0.014, 0.011, 8)); } else if (kind === 2) { b.with(steel(0.3, '#b5b5ae'), () => b.lathe(p, [0, 1, 0], [[0.03, 0], [0.032, 0.005], [0.03, 0.075], [0.034, 0.078], [0.03, 0.095], [0.001, 0.1]], 12)); } else b.with(ceramic('#8E2F22', 0.3), () => b.lathe(p, [0, 1, 0], [[0.03, 0], [0.036, 0.02], [0.036, 0.06], [0.03, 0.075], [0.032, 0.082], [0.001, 0.092]], 12)); };
+  onC(0.13, 0.35, p => stackB(p, 7)); onC(0.165, 0.3, p => stackB(p, 5)); for (const [u, d, q] of [[0.29, 0.4, 0], [0.305, 0.34, 1], [0.318, 0.45, 3], [0.55, 0.38, 0], [0.562, 0.45, 2], [0.574, 0.35, 1], [0.86, 0.4, 0], [0.875, 0.5, 1]] as number[][]) onC(u, d, p => jar(p, q)); onC(0.41, 0.66, p => bowl(p, 1.05, '#d6cfbd', true)); onC(0.66, 0.68, p => bowl(p, 1.05, '#8fa39a', true)); onC(0.76, 0.5, p => { b.with(wood('#8a6a48', 0.4), () => b.box([p[0], p[1] + 0.012, p[2]], [0.42, 0.024, 0.24], { bevel: 0.006 })); });
+  b.with(wood('#a5804f', 0.2), () => onC(0.41, 0.66, p => { for (const s of [0, 0.012]) b.tube([[p[0] - 0.12, p[1] + 0.085, p[2] + s], [p[0] + 0.11, p[1] + 0.084, p[2] + 0.03 + s]], 0.003, 4); }));
+  for (const [x, z] of STOOLS) stool(k, [x, 0, z], { tint: r.pick(['#8E2F22', '#8E2F22', '#2f4744']) });
+
+  // ---- galley: steel range down the middle, three stock pots, wok, burners
+  b.with(steel(0.55, '#8f908a'), () => { b.box([0.35, 0.9, -0.3], [2.9, 0.05, 0.62], { bevel: 0.01 }); b.box([0.35, 1.0, -0.62], [2.9, 0.22, 0.02], { bevel: 0.004 }); for (const x of [-1.0, 0.35, 1.7]) b.box([x, 0.6, -0.3], [0.05, 0.6, 0.5]); });
+  const pot = (x: number, z: number, R: number, h: number, lid: number) => { b.at([x, 0.965, z], () => { b.with(steel(0.45, '#a9a9a2'), () => { b.lathe([0, 0, 0], [0, 1, 0], [[R * 0.96, 0], [R, 0.015], [R * 1.005, h * 0.5], [R, h - 0.015], [R * 1.045, h - 0.006], [R * 1.045, h + 0.004], [R * 0.985, h], [R * 0.97, 0.05]], 26); for (const s of [-1, 1]) b.tube([[s * R, h * 0.72, -0.06], [s * (R + 0.05), h * 0.74, -0.05], [s * (R + 0.05), h * 0.74, 0.05], [s * R, h * 0.72, 0.06]], 0.009, 6); }); b.with({ cls: 'surface', mat: MAT.ceramic, tint: '#7d5a34', grime: 0 }, () => b.lathe([0, h * 0.86, 0], [0, 1, 0], [[R * 0.97, 0], [0.001, 0.004]], 18)); if (lid) b.with(steel(0.4, '#b5b5ae'), () => b.at([lid * R * 0.45, h + 0.02, 0], () => { b.lathe([0, 0, 0], [0, 1, 0], [[R * 1.05, 0], [R * 1.05, 0.012], [R * 0.7, 0.05], [0.03, 0.07], [0.02, 0.1], [0.035, 0.115], [0.001, 0.12]], 22); }, 0, 0, lid * -0.22)); }); b.with({ cls: 'tube', tint: '#6f86c8', aux: [1.6, 0, 0, 0] }, () => ring(b, [x, 0.945, z], [0, 1, 0], R * 0.6, 0.007, 14, 4)); b.with(rust(0.6, '#3a2f2a'), () => { for (let i = 0; i < 4; i++) { const a = i * 1.57 + 0.4; bar(b, [x + Math.cos(a) * R * 0.3, 0.955, z + Math.sin(a) * R * 0.3], [x + Math.cos(a) * R * 1.05, 0.955, z + Math.sin(a) * R * 1.05], 0.012, 0.016); } }); };
+  POTS.forEach((q, i) => pot(q[0], q[1], q[2], q[3], i === 1 ? 1 : 0));
+  b.with(rust(0.4, '#2c2a29'), () => b.at([0.75, 1.02, -0.22], () => { b.lathe([0, 0, 0], [0, 1, 0], [[0.06, 0], [0.16, 0.03], [0.25, 0.1], [0.262, 0.105], [0.25, 0.115], [0.15, 0.045], [0.001, 0.02]], 22); bar(b, [0.24, 0.1, 0.06], [0.56, 0.18, 0.16], 0.026, 0.016); }));
+  // noodle baskets hooked on the first pot, long handles out over the rim
+  for (const [x, a] of [[-0.98, 0.2], [-0.82, -0.1], [-0.68, 0.3]]) b.at([x, 1.42, -0.22], () => { b.with(steel(0.4, '#b0a890'), () => { b.lathe([0, -0.16, 0], [0, 1, 0], [[0.03, 0], [0.052, 0.04], [0.06, 0.15], [0.064, 0.155]], 12); b.tube([[0, -0.01, 0.06], [0, 0.03, 0.1], [0, 0.14, 0.32]], 0.007, 5); }); b.with(wood('#6b4d35', 0.4), () => b.tube([[0, 0.14, 0.32], [0, 0.19, 0.44]], 0.013, 6, { caps: true })); }, a);
+  // cutting board, dough, noodle nests
+  b.with(wood('#9a7a52', 0.3), () => b.box([-1.35, 1.12, 0.2], [0.6, 0.04, 0.34], { bevel: 0.008 })); for (let i = 0; i < 8; i++) { const p: V3 = [-1.55 + (i % 4) * 0.13 + j(r, 0.012), 1.155, 0.13 + Math.floor(i / 4) * 0.14 + j(r, 0.012)]; b.with({ cls: 'surface', mat: MAT.fabric, tint: '#d8c08a', grime: 0.05 }, () => { for (let q = 0; q < 4; q++) ring(b, [p[0] + j(r, 0.008), p[1] + q * 0.009, p[2] + j(r, 0.008)], v3.norm([j(r, 0.2), 1, j(r, 0.2)]), 0.045 - q * 0.007, 0.007, 11, 4); }); }
+
+  // ---- back rack against the far gunwale
+  const zb = -0.98; b.with(steel(0.7, '#7d7c74'), () => { for (const x of [-1.6, -0.45, 0.75, 1.8]) b.tube([[x, 0.7, zb], [x + j(r, 0.015), 2.72, zb]], 0.02, 6, { caps: true }); for (const y of [1.36, 1.7, 2.04]) for (const z of [zb + 0.02, zb + 0.3]) b.tube([[-1.68, y - 0.02, z], [1.88, y - 0.02 + j(r, 0.01), z]], 0.011, 5, { caps: true }); });
+  b.with(paint('#a89d82', 0.5, { mat: MAT.corrugated, ao: 0.9 }), () => b.quad([-1.65, 1.0, zb - 0.03], [1.85, 1.0, zb - 0.03], [1.85, 2.7, zb - 0.03], [-1.65, 2.7, zb - 0.03])); b.with(paint('#4c5650', 0.85, { mat: MAT.corrugated }), () => b.quad([1.85, 1.0, zb - 0.04], [-1.65, 1.0, zb - 0.04], [-1.65, 2.7, zb - 0.04], [1.85, 2.7, zb - 0.04]));
+  b.with(wood('#6b513a', 0.6), () => { for (const y of [1.36, 1.7, 2.04]) b.box([0.1 + j(r, 0.02), y, zb + 0.16], [3.5, 0.022, 0.3], { bevel: 0.004 }); });
+  for (const y of [1.372, 1.712, 2.052]) for (let x = -1.55; x < 1.75;) { const q = r.next(), z = zb + r.range(0.1, 0.2); if (q < 0.34) { const n = r.int(3, y > 2 ? 5 : 8); stackB([x + 0.09, y, z], n, r.pick(['#d6cfbd', '#d6cfbd', '#8fa39a', '#a5543c']), 0.95); x += 0.2; } else if (q < 0.62) { const m = r.int(2, 5); for (let i = 0; i < m; i++) { jar([x + 0.04, y, z + j(r, 0.03)], r.int(1, 3)); x += 0.078; } x += 0.03; } else if (q < 0.8) { b.with(steel(0.4, '#b0b0a8'), () => b.lathe([x + 0.11, y, z], [0, 1, 0], [[0.1, 0], [0.105, 0.01], [0.105, 0.2], [0.11, 0.205], [0.08, 0.225], [0.02, 0.235], [0.001, 0.25]], 16)); x += 0.25; } else x += r.range(0.12, 0.4); }
+  // hanging rail over the range: ladles, skimmers, cups, a bunch of garlic
+  b.with(steel(0.5, '#9a9a92'), () => { b.tube([[-1.45, 2.02, 0.02], [1.8, 2.0, 0.02]], 0.013, 6, { caps: true }); for (const x of [-1.4, 0.2, 1.75]) b.tube([[x, 2.01, 0.02], [x, 2.62, -0.02]], 0.006, 4); });
+  for (let x = -1.35; x < 1.7; x += r.range(0.085, 0.2)) { if (noise2(x * 1.4, 1, 77) < 0.4) continue; const sw = j(r, 0.06), kd = r.int(0, 4); b.at([x, 1.99, 0.02], () => { b.with(steel(0.35, '#b0afa6'), () => { b.tube([[0, 0.02, 0.01], [0, 0.03, -0.01], [0, 0, -0.012]], 0.003, 4); if (kd < 2) { b.tube([[0, 0, 0], [0, -0.27, 0]], 0.0045, 4); b.at([0, -0.3, 0.03], () => b.lathe([0, 0, 0], [0, 1, 0], [[0.001, -0.02], [0.03, -0.012], [0.045, 0.014], [0.042, 0.015], [0.026, -0.006], [0.001, -0.012]], 12), 0, 0.5); } else if (kd === 2) { b.tube([[0, 0, 0], [0, -0.24, 0]], 0.004, 4); b.at([0, -0.31, 0], () => b.lathe([0, 0, 0], [0, 0, 1], [[0.07, 0], [0.068, 0.012], [0.001, 0.006]], 14)); } }); if (kd === 3) { b.at([0, -0.09, 0], () => bowl([0, 0, 0], 0.6, r.pick(['#8fa39a', '#d6cfbd', '#a5543c'])), 0, 1.4); } else if (kd === 4) b.with({ cls: 'surface', mat: MAT.fabric, tint: '#b8a888', grime: 0.3 }, () => { for (let q = 0; q < 7; q++) b.ellipsoid([j(r, 0.025), -0.04 - q * 0.028, j(r, 0.025)], [0.022, 0.024, 0.022], 7, 5); }); }, j(r, 0.4), 0, sw); }
+  // drying noodles: thin strands over dowels at the stern end, backlit
+  b.with(wood('#7a6046', 0.5), () => { for (const z of [-0.6, -0.35]) b.tube([[-2.2, 1.98, z], [-1.65, 1.98, z]], 0.01, 6, { caps: true }); }); b.with({ cls: 'surface', mat: MAT.fabric, tint: '#dcc48c', grime: 0.05 }, () => { for (const z of [-0.6, -0.35]) for (let i = 0; i < 28; i++) { const x = -2.17 + i * 0.018, l = r.range(0.3, 0.4); for (const s of [-1, 1]) b.tube([[x, 1.992, z], [x + j(r, 0.004), 1.95, z + s * 0.016], [x + j(r, 0.008), 1.98 - l, z + s * (0.014 + j(r, 0.006))]], 0.0032, 3); } });
+
+  // ---- extractor hood and stack
+  b.with(steel(0.75, '#85857c'), () => { const h0 = 2.2, h1 = 2.56, R0: V3[] = [[-1.05, h0, 0.12], [1.75, h0, 0.12], [1.75, h0, -0.78], [-1.05, h0, -0.78]], R1: V3[] = [[-0.1, h1, -0.12], [0.8, h1, -0.12], [0.8, h1, -0.56], [-0.1, h1, -0.56]]; for (let i = 0; i < 4; i++) { const q = (i + 1) % 4; b.quad(R0[i], R0[q], R1[q], R1[i]); b.quad([R0[i][0], h0 - 0.09, R0[i][2]], [R0[q][0], h0 - 0.09, R0[q][2]], R0[q], R0[i]); b.quad([R1[i][0], h1, R1[i][2]], [R1[q][0], h1, R1[q][2]], R1[q], R1[i]); } b.with({ ao: 0.4, tint: '#4a4640', grime: 1 }, () => { for (let i = 0; i < 4; i++) { const q = (i + 1) % 4; b.quad(R0[q], R0[i], R1[i], R1[q]); } }); b.box([0.35, h0 - 0.09, 0.125], [2.84, 0.025, 0.03], { bevel: 0.005 }); });
+  b.with(rust(0.7, '#6b6258'), () => { b.tube([[0.35, 2.5, -0.34], [0.35, 3.0, -0.34], [0.38, 3.35, -0.4], [0.62, 3.75, -0.75], [0.66, 4.2, -0.8], [0.67, 5.3, -0.82]], 0.155, 14); for (const [y, x, z] of [[2.75, 0.35, -0.34], [4.15, 0.66, -0.8], [4.75, 0.665, -0.81]]) b.cyl([x, y, z], [x, y + 0.05, z], 0.172, 0.172, 14, { bevel: 0.008 }); b.lathe([0.67, 5.38, -0.82], [0, 1, 0], [[0.27, 0], [0.26, 0.015], [0.03, 0.15], [0.001, 0.16]], 14, { caps: true }); for (let i = 0; i < 3; i++) { const a = i * 2.1; bar(b, [0.67 + Math.cos(a) * 0.15, 5.2, -0.82 + Math.sin(a) * 0.15], [0.67 + Math.cos(a) * 0.17, 5.42, -0.82 + Math.sin(a) * 0.17], 0.02, 0.005); } }); pipePatch(k, [0.665, 4.45, -0.805], [0, 1, 0], 0.158);
+  b.with(steel(0.4), () => { for (const q of [[2.4, 3.3, -1.3], [-1.6, 3.4, -1.3], [0.7, 3.5, 1.1]] as V3[]) b.tube([[0.665, 4.8, -0.81], q], 0.004, 3); });
+
+  // ---- davits: they lowered the boat; now they hold the roof
+  const dv = (x: number): V3[] => { const P: V3[] = [[x, 0, -1.42], [x, 1.2, -1.42], [x, 2.5, -1.42]]; for (let i = 1; i <= 9; i++) { const a = i / 9 * 1.75; P.push([x, 2.5 + Math.sin(a) * 1.02, -1.42 + (1 - Math.cos(a)) * 1.25]); } P.push([x, 3.44, 0.35]); return P; };
+  for (const x of [-2.35, 2.35]) { b.with(paint(green, 0.7), () => { b.tube(dv(x), t => lerp(0.088, 0.048, t), 12, { caps: true }); b.lathe([x, 0, -1.42], [0, 1, 0], [[0.22, 0], [0.22, 0.03], [0.13, 0.05], [0.12, 0.3], [0.135, 0.31], [0.135, 0.35], [0.1, 0.36]], 14); b.cyl([x, 1.15, -1.42], [x, 1.23, -1.42], 0.11, 0.11, 12, { bevel: 0.012 }); }); b.with(rust(0.7), () => { for (let i = 0; i < 6; i++) { const a = i * 1.047; bolt(b, [x + Math.cos(a) * 0.175, 0.03, -1.42 + Math.sin(a) * 0.175], [0, 1, 0], 0.017); } ring(b, [x, 3.41, 0.37], [1, 0, 0], 0.05, 0.012, 12, 5); });
+    // blocks and falls down to the awning spar
+    const e: V3 = [x, 3.36, 0.38], s: V3 = [x * 0.985, 2.66, 1.62]; for (const [p, up] of [[e, -1], [s, 1]] as [V3, number][]) b.with(wood('#5a3f2b', 0.6), () => { b.ellipsoid([p[0], p[1] + up * 0.07, p[2]], [0.035, 0.085, 0.06], 10, 7); }); b.with({ cls: 'surface', mat: MAT.fabric, tint: '#8a7a5c', grime: 0.6 }, () => { for (const d of [-0.014, 0.0, 0.014]) b.tube([[e[0] + d, e[1] - 0.09, e[2]], [s[0] + d, s[1] + 0.09, s[2]]], 0.007, 4); b.tube([[e[0], e[1] - 0.08, e[2]], [x + 0.02, 2.3, -0.7], [x + 0.03, 1.3, -1.33]], 0.007, 4); for (let i = 0; i < 6; i++) ring(b, [x + 0.05, 1.18 + i * 0.012, -1.31], v3.norm([1, 0.3, j(r, 0.2)]), 0.09 - i * 0.004, 0.007, 12, 4); });
+  }
+  // spars and the sagging roof
+  b.with(wood('#5f4630', 0.7), () => { b.tube([[-2.62, 2.6, 1.64], [0, 2.575, 1.66], [2.66, 2.6, 1.62]], 0.042, 9, { caps: true }); b.tube([[-2.55, 3.06, -1.34], [2.55, 3.06, -1.34]], 0.04, 8, { caps: true }); b.tube([[-2.45, 3.26, 0.05], [2.45, 3.26, 0.05]], 0.034, 8, { caps: true }); });
+  const roof = '#8a5236'; tarp(k, [-2.52, 3.3, 0.05], [2.52, 3.3, 0.05], [2.52, 3.1, -1.36], [-2.52, 3.1, -1.36], { sag: 0.1, tint: '#50614f', edge: 0.04, amp: 0.01 });
+  tarp(k, [-2.52, 2.63, 1.68], [2.52, 2.62, 1.66], [2.52, 3.31, 0.03], [-2.52, 3.31, 0.03], { sag: 0.2, tint: roof, edge: 0.05, amp: 0.018, nu: 26 });
+  // valance, laced to the spar, with its hem stained
+  b.with({ cls: 'cloth', mat: MAT.tarp, tint: roof, grime: 0.75 }, () => sheet(b, (u, v) => { const x = -2.52 + u * 5.04, d = 0.24 * (0.75 + 0.25 * Math.abs(Math.sin(u * 27))); return [x, 2.6 - 0.02 * Math.sin(u * 3.14) - d * (1 - v), 1.7 + (noise2(x * 2.3, 1 - v, 5) - 0.5) * 0.09 * (1 - v)]; }, 60, 3, { uv: 'n', aux: (u, v) => [u * 9, 0.03 * (1 - v), 17, 1] }));
+  b.with({ cls: 'surface', mat: MAT.fabric, tint: '#9a8a68', grime: 0.5 }, () => { for (let i = 0; i <= 18; i++) { const x = -2.48 + i * 4.96 / 18; ring(b, [x, 2.585 - 0.02 * Math.sin(i / 18 * 3.14), 1.66], [1, 0, 0.15], 0.05, 0.005, 10, 4); } });
+  // noren: short split curtains at the stern, and paper menu strips on a string
+  for (let i = 0; i < 3; i++) b.with({ cls: 'cloth', mat: MAT.fabric, tint: '#1F4A45', grime: 0.4 }, () => { const x0 = -2.42 + i * 0.3, sd = r.int(1, 999); sheet(b, (u, v) => [x0 + u * 0.285, 2.36 - 0.36 * (1 - v), 1.5 + (noise2(u * 3 + i, (1 - v) * 1.3, sd) - 0.5) * 0.09 * (1 - v)], 5, 6, { uv: 'n', aux: (_u, v) => [i * 1.3, 0.04 * (1 - v), sd, 1] }); }); b.with(wood('#5f4630'), () => b.tube([[-2.5, 2.37, 1.5], [-1.45, 2.37, 1.5]], 0.014, 6, { caps: true })); b.with(rubber(0.3), () => { for (const x of [-2.45, -1.5]) b.tube([[x, 2.37, 1.5], [x, 2.6, 1.62]], 0.005, 3); });
+
+  // ---- light: three shades on the roof beam, a tube in the hood
+  for (const [x, z, d, key] of [[-1.42, 1.0, 0.72, 0], [0.12, 1.16, 0.62, 1], [1.5, 0.98, 0.74, 0]]) { const yr = 3.2 - (z - 0.05) * 0.42; b.at([x, yr, z], () => { lampHead(k, [0, 0, 0], 'pendant', { drop: d - 0.16, color: PALETTE.tungsten, rad: 26, tint: '#26443f', noLight: true }); }); const p: V3 = [x, yr - d - 0.08, z]; if (key) light(k, p, { color: PALETTE.tungsten, power: 24, radius: 0.1, key: true, shadow: true, name: 'noodles-key', dir: [0, -1, 0.12], cos: [0.35, -0.25] }); else light(k, p, { color: PALETTE.tungsten, power: 13, radius: 0.09, dir: [0, -1, 0.1], cos: [0.5, -0.1], range: 11 }); }
+  light(k, [0, 0.35, 2.4], { color: '#ffa860', power: 3.2, radius: 0.9, range: 6, fill: true, name: 'noodles-bounce' });
+  light(k, [0.1, 1.32, 0.78], { color: '#ffb878', power: 4.5, radius: 0.8, range: 5, fill: true, name: 'noodles-counter' }); // what the bright counter throws back up: hood, awning belly, faces of the pots
+  b.at([0.35, 2.12, -0.35], () => { b.with(glow('#ffc890', 14), () => b.tube([[-1.0, 0, 0], [1.0, 0, 0]], 0.014, 6)); light(k, [-0.7, -0.05, 0.1], { color: PALETTE.tungsten, power: 6.5, radius: 0.35, range: 6 }); light(k, [0.7, -0.05, 0.1], { color: PALETTE.tungsten, power: 6.5, radius: 0.35, range: 6 }); });
+
+  // ---- working mess round the ends
+  b.at([-2.45, 0, 1.1], () => { crateStack(k, [0, 0, 0], 3, 0.2); crate(k, [0.55, 0, 0.12], { tint: '#8E2F22', yaw: -0.3 }); }); b.at([2.35, 0, 0.95], () => { drum(k, [0.1, 0, -0.1], { open: true, tint: '#2f5e56' }); bucketPail(k, [-0.3, 0, 0.25]); });
+  gasBottle(k, [2.75, 0, -0.9], '#8E2F22'); gasBottle(k, [2.62, 0, -1.25]); b.with(rubber(0.4, '#3a2a18'), () => b.tube([[2.75, 1.05, -0.9], [2.6, 1.2, -0.8], [2.2, 1.3, -0.6], [1.7, 0.9, -0.55]], 0.011, 5));
+  // ---- signs: the lit board hangs from the davit heads; the boat keeps its old number
+  const S = sign(k, [0.1, 3.02, 1.12], { text: 'LOWTIDE NOODLES', style: 'lightbox', height: 0.27, face: '#e6bd84', color: '#5a1f16', tidemark: true, bracket: 'hang', power: 0.3, light: true }, 0, 0.012); void S;
+  sign(k, [1.62, 0.93, B.B * 0.74], { text: 'LIFEBOAT 4', style: 'stencil', height: 0.11, color: '#3a2a22', panel: false, bracket: 'none', age: 0.7 }, 0.42, 0.06);
+  for (const [x, t, q] of [[-1.05, 'HOT BROTH', 1], [-0.72, 'EELS', 2], [0.62, 'NO CREDIT', 3], [0.92, 'EGG', 4], [1.2, 'KELP', 5]] as [number, string, number][]) { sign(k, [x, 2.28 + j(r, 0.02), 1.56], { text: t, style: 'poster', height: 0.05, vertical: true, bracket: 'none', seed: q }, j(r, 0.12), j(r, 0.03)); }
+  void rot; void conc; void paper; void THREE;
+}

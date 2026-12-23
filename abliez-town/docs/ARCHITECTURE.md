@@ -57,3 +57,52 @@ node tools/render.mjs --shot 2 --t 8.5 --w 960 --passes 16 --out out/me/x.png
 Options are listed at the top of `tools/render.mjs`. Use `--modules a,b` for only your work, `--cam` for a free camera, `--crop x,y,w,h` for full-resolution detail, `--jobs file.json` for several images from one page load, `--renderer baseline` for the quick viewer.
 **4 CPU cores are shared by everyone.** Renders queue. While iterating stay at 960 px or smaller and 4-8 passes, batch images with `--jobs`, one render command at a time. Then open the PNG and look at it critically. Never report something as done that you have not looked at.
 `npx tsc --noEmit` must be clean for your folder.
+
+## Forward objects (rain, steam sprites, whale points, glows): `src/renderer/forward.ts`
+`makeForwardMaterial({ vertexShader, fragmentShader, uniforms?, defines?, side? }): THREE.ShaderMaterial` (GLSL3). Added with `ctx.addForward`. Drawn after lighting into the HDR pass buffer, depth-tested against the G-buffer, never writing depth. The fragment shader writes `layout(location=0) out vec4 oColor;` as PREMULTIPLIED radiance + opacity (a = 0 is purely additive). Declarations injected into both stages:
+```
+uniform float uTime;      // film time of this pass (already jittered inside the shutter)
+uniform float uPassDt;    // shutter / passes: stretch fast things by speed * uPassDt so blur is continuous
+uniform vec3  uCam;       // eye position of this pass
+uniform vec4  uRand;      // per-pass low-discrepancy numbers 0..1, same every frame
+uniform vec2  uViewport;  // full-frame size in pixels (not the crop)
+uniform float uPxPerRad;  // pixels per radian at the centre, for point sizes
+float fogTransmittance(vec3 world);          // fragment stage only
+float sceneDistance(vec2 fragCoord);         // fragment stage only: metres from eye to the solid surface behind, for soft particles
+```
+
+## Signs: `src/materials/signs.ts`
+```
+addSign(b: GeoBuilder, ctx: CityContext, o: {
+  text: string; style: 'neon'|'channel'|'lightbox'|'blade'|'led'|'painted'|'enamel'|'stencil'|'poster'|'sticker';
+  height: number;                     // letter-area height in metres; width follows from the text
+  color?: string; face?: string;      // light / face colour, sRGB hex from PALETTE
+  vertical?: boolean;                 // stacked letters (blade signs)
+  tidemark?: boolean | string;        // add the second script: true = same text transliterated
+  sub?: string;                       // small second line
+  bracket?: 'wall'|'arm'|'hang'|'roof'|'none'; double?: boolean;   // two-sided
+  power?: number; flicker?: number;   // radiance multiplier (1 = normal), flicker seed
+  light?: boolean; key?: boolean; shots: ShotId[];
+}): { width: number; height: number }
+```
+Placed in the builder's current local frame: centred on the origin, facing +Z, wall behind it at z = 0. Builds housing, brackets, transformer box and feed cable, and registers its light.
+
+## Lab scenes
+Export `SCENES: Record<string, CityModule>` from `src/<your folder>/scenes.ts` and use `--scene name` to test things alone.
+
+## Export and sound contracts used by the page
+```
+// src/renderer/video.ts (agent 1)
+export interface ExportOpts { height: 804 | 1608; passes: 64 | 128 | 256; shots: ShotId[] }
+export interface ExportProgress { stage: 'render'|'sound'|'join'; shot: ShotId; frame: number; frames: number; pass: number; passes: number; secPerFrame: number; etaSec: number }
+export class FilmExporter {
+  constructor(gl: THREE.WebGLRenderer, canvas: HTMLCanvasElement, city: City, film: FilmRendererAPI)
+  codecs(): Promise<{ video: string|null; audio: string|null }>        // what this browser can encode (H.264 first, then HEVC/VP9/AV1 in MP4)
+  saved(o: ExportOpts): Promise<ShotId[]>                              // shots already finished for these options, from IndexedDB
+  run(o: ExportOpts, onProgress: (p: ExportProgress) => void, signal: AbortSignal): Promise<void>   // renders missing shots, saves each as it completes
+  join(o: ExportOpts, onProgress): Promise<Blob>                       // copies the saved packets into one MP4 and adds the soundtrack; no re-encode
+  clear(o?: ExportOpts): Promise<void>
+}
+// src/atmos/sound.ts (agent 8)
+export async function renderSoundtrack(sampleRate?: number): Promise<AudioBuffer>   // 30 s stereo, OfflineAudioContext, fixed seeds
+```

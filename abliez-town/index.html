@@ -1,1 +1,27 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Abliez Town</title></head><body><p>Page under construction</p></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Abliez Town</title>
+<meta name="claude:search" content="Abliez Town: a 30 second cyberpunk film of a city on a drained seabed, rendered live in the browser with Three.js. Play the preview, pause on any frame and refine it to full quality, or render the whole film to an MP4. Dark cinematic player with a five-shot timeline.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="./src/app/page.css">
+</head>
+<body>
+<header><h1>Abliez Town</h1>
+<div class="modes" role="tablist" aria-label="Mode"><button role="tab" id="m-preview" data-mode="preview" aria-selected="true">Preview</button><button role="tab" id="m-still" data-mode="still" aria-selected="false">Still</button><button role="tab" id="m-render" data-mode="render" aria-selected="false">Render video</button></div></header>
+<main>
+<div id="stage"><canvas id="view" width="960" height="402" aria-label="The film"></canvas>
+<div id="load"><p id="load-msg">Building the city</p><progress id="load-bar" max="1" value="0"></progress><button id="start" hidden>Play the film</button></div>
+<p id="hud" aria-live="off"></p></div>
+<div id="timeline" role="slider" tabindex="0" aria-label="Timeline" aria-valuemin="0" aria-valuemax="719" aria-valuenow="0"><div id="shots"></div><div id="head"></div></div>
+<section id="p-preview" class="panel"><button id="play" class="main">Play</button><button id="sound" aria-pressed="true">Sound on</button><label>Quality <select id="pq"><option value="auto">Automatic</option><option value="640">Low</option><option value="960">Medium</option><option value="1440">High</option></select></label><p class="note">Live preview at reduced quality. Expect grain and simpler light: the film itself averages 64 or more passes for every frame.</p></section>
+<section id="p-still" class="panel" hidden><button id="refine" class="main">Refine this frame</button><button id="prev" aria-label="Previous frame">−1</button><button id="next" aria-label="Next frame">+1</button><label>Size <select id="sh"><option value="804">1920 × 804</option><option value="1608">3840 × 1608</option></select></label><label>Passes <select id="sp"><option>64</option><option>128</option><option>256</option></select></label><button id="save-png" disabled>Save PNG</button><progress id="sbar" max="1" value="0"></progress><p class="note" id="snote">Pick a frame on the timeline, then watch it refine to final quality.</p></section>
+<section id="p-render" class="panel" hidden><button id="go" class="main">Render the film</button><label>Size <select id="rh"><option value="804">1920 × 804</option><option value="1608">3840 × 1608</option></select></label><label>Passes <select id="rp"><option>64</option><option>128</option><option>256</option></select></label><button id="save-mp4" disabled>Save MP4</button><button id="clear">Delete saved shots</button><ol id="rlist"></ol><progress id="rbar" max="1" value="0"></progress><p class="note" id="rnote">Every frame is rendered in full, however long it takes. Each finished shot is stored in this browser, so you can close the page and resume. Keep the tab visible while it renders.</p></section>
+<section id="stills"></section>
+</main>
+<script type="module" src="/src/app/main.ts"></script>
+</body>
+</html>
