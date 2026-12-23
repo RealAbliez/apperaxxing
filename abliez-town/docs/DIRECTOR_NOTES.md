@@ -20,3 +20,15 @@ The two approval stills are **shot 2 at t = 9.0** and **shot 5 at t = 29.5**. On
 7. **Whale light (6, 7).** Its turquoise should pool on the roofs and mist beneath it.
 
 Rules: 960 px, 8-12 passes while working; use `--crop` for detail; one render at a time, under about a minute each. Report in under 150 words. Usage is limited, so be economical: no more than about 6 render-and-look rounds, then report.
+
+# Animatic, round 1
+
+Judged at 640 px, 4 passes, every 4th frame: composition and pacing only, not colour (few passes show false colour).
+
+## Shot 1: works
+Boat enters left, leads the eye along the water to the glowing canal mouth, camera cranes up to the towers. Keep. Later: the far glow is a flat brown block; it needs separate depth layers and one cold note.
+
+## Shot 3: must change
+1. **Blank wall.** From t = 15.5 the left tower turns a huge, bare, unlit end wall to the camera and fills a third of the frame by 17.0. It is a plain box. Give every end wall and roof edge that this camera sees pipes, party-wall scars, a painted ghost sign, vents, water stains, a few bathroom windows, tanks and rails on the skyline.
+2. **Tether underside.** Smooth swelling brown shapes read as pottery. It must read as braided cable: parallel strands, bands, broken wires, homes hung from it.
+3. **First two seconds** are too dark to tell what is close and what is far. One lit thing per depth plane, haze between them, and the canyon floor's glow below.

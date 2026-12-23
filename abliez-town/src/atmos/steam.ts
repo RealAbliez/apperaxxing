@@ -66,7 +66,7 @@ void main(){
   for(int i=0;i<${steps};i++){float s=t0+dt*(float(i)+j),d=body(ro+rd*s);if(d<=0.)continue;float e=exp(-d*dt),w=T*(1.-e);T*=e;W+=w;float u=j2*W;if(u<w){pick=s;j2=u/w;}else j2=(u-w)/max(W-w,1e-6);}
   if(W<.0008)discard;
   vec3 P=ro+rd*pick,S=fogAmbient(P,rd)*vG.w*1.6;float best=0.;vec3 bu=vec3(0.),bl=vec3(0.);
-  for(int i=0;i<6;i++){float id=i<4?vF[i]:vG[i-4];if(id<0.)break;vec3 u;float d;vec3 l=lampAt(int(id),P,u,d);l/=1.+max(l.r,max(l.g,l.b))*.07;l*=mistPhase(-dot(u,rd))*vG.z;float m=max(l.r,max(l.g,l.b));if(m>best){S+=bl;best=m;bu=u;bl=l;}else S+=l;}
+  for(int i=0;i<6;i++){float id=i<4?vF[i]:vG[i-4];if(id<0.)break;vec3 u;float d;vec3 l=lampAt(int(id),P,u,d);float E=max(l.r,max(l.g,l.b));l/=1.+E*.07;/* far from its lamp, steam is lit by everything around it: weak light goes grey and a little cold */l=mix(vec3(.82,1.,1.16)*dot(l,vec3(.2126,.7152,.0722)),l,.25+.75*smoothstep(.3,2.6,E));l*=mistPhase(-dot(u,rd))*vG.z;float m=max(l.r,max(l.g,l.b));if(m>best){S+=bl;best=m;bu=u;bl=l;}else S+=l;}
   if(best>0.){float L=vH.y>0.?vH.y:1.6*(vB.x+vB.y*(P.y-vA.y));float d=body(P-bu*L*(.1+.9*fract(j2*7.+uRand.z)));bl*=.25+.75*exp(-d*L*.9);S+=bl;}
   if(vH.w>0.){float ry=vH.y>0.?vH.y:vA.w*.4,d=body(P+vec3(-.35,.9,.25)*ry*.45),k=vH.y>0.?clamp((P.y-vA.y)/ry*.5+.5,0.,1.):1.;S+=vH.w*vec3(.60,.76,.92)*(.10+.90*k*k)*exp(-d*ry*1.1);}
   /* the moon, where the Wall does not stand in its way */

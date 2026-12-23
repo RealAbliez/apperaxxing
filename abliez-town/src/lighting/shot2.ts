@@ -12,19 +12,19 @@ const L: ShotLook = {
   adjust: [
     { match: '', gain: 0.35, at: [-0.44, 16.3, -27.2, 0.7] }, // the paper lantern inside the steam: it burned a white hole
     { match: '^street-end', gain: 0.4 }, { match: '^noodles-key', gain: 1.5 }, { match: '', gain: 1.5, at: [-2.1, 16.6, -29.6, 2.6] }, // the stall is the key of the shot
-    { match: '', gain: 0.9, at: [5.6, 16, -31, 6.5] }, // the stalls on the right: a second, lower pool
+    { match: '', gain: 2.2, at: [5.6, 16, -31, 6.5] }, // the stalls on the right: a second, lower pool
   ],
   lights: [
     { name: 'k-rim', pos: [1.05, 18.0, -31.8], aim: [-1.05, 15.3, -24.6], cone: [16, 34], color: tone(TUNGSTEN, 1), power: 26, radius: 0.22, key: true, shadow: true, fog: 0.6 },
-    // a thin cold edge on her right shoulder, sleeve and umbrella. Nearly level, narrow, and its range ends just past her, so it can never reach the deck; `fill` keeps it out of the steam
-    { name: 'c-rim', pos: [2.9, 16.35, -29.2], aim: [-1.15, 15.8, -24.6], cone: [4, 8.5], color: hex('#b9c6d0', 1), power: 160, radius: 0.12, range: 7.7, key: true, fill: true, fog: 0 },
+    // a thin cold edge on her right shoulder, sleeve and umbrella: level, from her right and a little behind, clear of the steam. Its range ends just past her and it stays above the deck. (Never `fill`: fills ignore the cone and it would flood the fish stall)
+    { name: 'c-rim', pos: [2.6, 16.4, -25.3], aim: [-1.15, 15.85, -24.6], cone: [4, 9], color: hex('#b9c6d0', 1), power: 36, radius: 0.12, range: 5.4, key: true, fog: 0 },
     { name: 'a-coral', pos: [4.7, 18.2, -40.5], aim: [2.4, 14, -31], color: tone(CORAL, 1), power: 9, radius: 0.9, range: 26, fog: 1.2 },
     // the cold half of the picture: sea-green and ink-blue air behind the stall, and a cold slot of sky on the left-hand walls. spec: 0 = no highlight: they tint the air and must never be seen mirrored in the wet deck. key = in every pass and without shadow: otherwise the renderer makes them shadowed guests from 16 passes up and their glow in the fog, the cold depth, is lost
-    { name: 'c-mid', pos: [0.6, 23, -52], color: hex('#2f7480', 1), power: 95, radius: 1.2, range: 40, fog: 3, key: true, spec: 0 },
-    { name: 'c-far', pos: [0.2, 30, -80], color: hex('#2b6788', 1), power: 400, radius: 2, range: 75, fog: 3, key: true, spec: 0 },
-    { name: 'c-left', pos: [-6.2, 24, -30], aim: [-7.5, 15, -24], cone: [40, 80], color: hex('#3a6f92', 1), power: 48, radius: 1.5, range: 30, fog: 1, key: true, spec: 0 },
+    { name: 'c-mid', pos: [5.5, 23, -52], color: hex('#2f6f80', 1), power: 110, radius: 1.2, range: 40, fog: 3, key: true, spec: 0 },
+    { name: 'c-far', pos: [10.5, 30, -80], color: hex('#2a5a84', 1), power: 420, radius: 2, range: 75, fog: 3, key: true, spec: 0 },
+    { name: 'c-left', pos: [-6.2, 24, -30], aim: [-7.5, 15, -24], cone: [40, 80], color: hex('#356a94', 1), power: 120, radius: 1.5, range: 30, fog: 1, key: true, spec: 0 },
     { name: 'c-fore', pos: [2.5, 25, -15], aim: [0, 14, -20], cone: [35, 75], color: hex('#33688c', 1), power: 22, radius: 2, range: 30, fog: 0.5, key: true, spec: 0 },
-    { name: 'd-far', pos: [-3.4, 21, -70], color: tone(SODIUM, 1), power: 40, radius: 0.6, range: 26, fog: 2 },
+    { name: 'd-far', pos: [8.6, 21, -70], color: tone(SODIUM, 1), power: 40, radius: 0.6, range: 26, fog: 2 },
   ],
 };
 export default L;

@@ -12,7 +12,8 @@ const TAU = Math.PI * 2;
 export const HOLD: ArmFK = { flex: 0.75, abd: 0.30, twist: 0.45, elbow: 1.35 };
 export interface Cast { p: V3; /** radians clockwise from north */ heading: number; shots: ShotId[]; act: (f: Figure, t: number) => Pose; cast?: boolean; with?: (f: Figure) => void }
 export function person(ctx: CityContext, spec: FigureSpec, o: Cast): Figure {
-  const f = new Figure(spec, ctx); if ((globalThis as { LIFE_LOG?: boolean }).LIFE_LOG) console.log('[build] person', spec.seed, spec.coat, spec.head, spec.cell, f.tris); f.group.position.set(...o.p); f.group.rotation.y = Math.PI - o.heading; o.with?.(f); ctx.add(f.group, { shots: o.shots, cast: o.cast ?? true }); ctx.onUpdate(t => f.update(o.act(f, t), t), o.shots); return f;
+  // the damp gets into everybody's lungs: scarves and masks are worn over the nose. (No face is ever visible in this film.)
+  const f = new Figure({ snood: ['#2a2622', '#3a2a24', '#23303a', '#33352c', '#1f2628'][spec.seed % 5], ...spec }, ctx); f.group.position.set(...o.p); f.group.rotation.y = Math.PI - o.heading; o.with?.(f); ctx.add(f.group, { shots: o.shots, cast: o.cast ?? true }); ctx.onUpdate(t => f.update(o.act(f, t), t), o.shots); return f;
 }
 /** a plain umbrella over the right (or left) shoulder. lean > 0 tips it forward, which also hides whoever comes toward the lens */
 export function brolly(ctx: CityContext, f: Figure, o: { color?: string; seed?: number; lean?: number; side?: 'L' | 'R'; toward?: number; radius?: number; seg?: [number, number] } = {}) {
