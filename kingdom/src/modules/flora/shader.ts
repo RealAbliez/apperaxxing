@@ -110,12 +110,12 @@ vec3 leafLight(vec3 albedo, vec3 soft, float value, vec3 N, vec3 wp, vec4 brush,
 
   float nd = dot(N, L), x = nd + j * 0.22 + value * 0.34 + (vMisc.x - 0.5) * 0.16;
   vec3 out_ = wp + uKeyDir * (vLight.z + 0.25);                         // the own crown is in vLight.y, the map only adds what stands outside it
-  float cast = kKeyShadow(out_, N, dist, mix(0.08, 0.2, kSat(dist / 40.0)));
-  cast = smoothstep(0.12, 0.88, cast + j * 0.3);
+  float cover = kKeyShadow(out_, N, dist, mix(0.08, 0.2, kSat(dist / 40.0)));
+  cover = smoothstep(0.12, 0.88, cover + j * 0.3);
   float own = smoothstep(0.06, 0.62, vLight.y + j * 0.16 + value * 0.12);
-  float hit = mix(0.35, cast * own, mine);
+  float hit = mix(0.35, cover * own, mine);
   float lit = kRamp(x) * hit;
-  float through = TRANSLUCENCY * smoothstep(-0.35, 0.75, dot(-V, uKeyDir)) * cast * smoothstep(0.15, 0.8, vLight.y + value * 0.2);
+  float through = TRANSLUCENCY * smoothstep(-0.35, 0.75, dot(-V, uKeyDir)) * cover * smoothstep(0.15, 0.8, vLight.y + value * 0.2);
   float back = TRANSLUCENCY * 0.35 * kRamp(-nd) * hit;
   vec3 key = mix(uSunColor, uKeyColor, uWorldMix);
   key *= mix(1.0, step(0.5, uWorldMix), step(0.5, low));
