@@ -40,3 +40,7 @@ Leaf atlas and tree rough in engine (compare with the pictures) â†’ tree final â
 
 ## Check
 Squint: do you see 4-5 light-topped masses, or noise? Is there bare stone for the eye to rest? Could you explain every plant? Would a painter have painted it this way?
+
+## Notes from the lead (added while you work)
+* 12:42, first leaf atlas: excellent, exactly the right hand (folded leaves, light half and shade half, few strokes). One flaw: several drawings are cut off in a straight line at the border of their cell (all grass tufts left and right, the broad leaf, the moss cushions, one coral flower). That shows as vertical cuts in the scene. Scale them so everything ends inside the cell with a little air.
+* The two ferns look like fish bones: give the fronds more leaflets that overlap, alternate left and right, and let the tip curl.
