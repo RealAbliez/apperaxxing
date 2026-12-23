@@ -210,13 +210,16 @@ class Sculpt:
         ridge   scale in metres: also light up soft convex ridges of that size (faces, knuckles, roots)
         wear    number or function(P, N, cavity) -> Paint.A (moss above, grime below)
         focus   function(P) -> 0..1: keep more triangles there"""
-        t0 = time.time(); V0, T0 = self.surface(keep_islands); full = len(T0); aim = tris if edge <= 0 else tris * 0.45
-        for _ in range(3 if edge > 0 else 1):  # the number of sharp edges is only known afterwards, so correct the aim
-            V, T = low = decimate(V0, T0, int(aim), focus); G = np.zeros(len(V))
+        t0 = time.time(); V0, T0 = self.surface(keep_islands); full = len(T0); base = tris if edge <= 0 else tris * 0.6
+        for _ in range(4 if edge > 0 else 1):  # about 60 % of the budget is form, the rest goes to the longest, sharpest edges
+            V, T = low = decimate(V0, T0, int(base), focus); G = np.zeros(len(V)); keep = (tris - len(T)) / 5
             if edge <= 0: break
-            V, T, G = bands(V, T, edge, angle, push)
-            if 0.85 < len(T) / tris < 1.1 or len(low[1]) == full: break
-            aim *= tris / len(T)
+            for _ in range(3):
+                V, T, G, cut = bands(*low, edge, angle, push, int(keep)); extra = len(T) - len(low[1])
+                if not cut or abs(len(T) / tris - 1) < 0.06: break
+                keep *= (tris - len(low[1])) / max(extra, 1)
+            if cut or len(T) > 0.9 * tris or len(low[1]) == full: break
+            base *= tris / len(T)
         A, B, C = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]; FN = np.cross(B - A, C - A); ar = np.linalg.norm(FN, axis=1); FN /= ar[:, None] + 1e-12; N = np.zeros_like(V); np.add.at(N, T.ravel(), np.repeat(FN * ar[:, None], 3, 0)); N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12
         cav = self.cavity(V, max(ridge, 4 * self.h))
         if ridge > 0: G = np.maximum(G, np.clip((-cav - 0.12) / 0.35, 0, 1) * 0.9)
@@ -249,11 +252,13 @@ def _planes(V, T, FN, r):
     """One random value per flat plane, so every facet reads as one brush area."""
     _, _, F = _edges(T); ok = F[:, 1] >= 0; a, b = F[ok, 0], F[ok, 1]; s = np.sum(FN[a] * FN[b], 1) > math.cos(math.radians(9)); n, lab = connected_components(coo_matrix((np.ones(s.sum()), (a[s], b[s])), (len(T), len(T)))); return r.random(n)[lab]
 
-def bands(V, T, width, angle=30.0, push=0.3):
-    """Splits the faces beside every convex edge, so that a band of constant width carries the edge light. Returns V, T, edge value per vertex."""
+def bands(V, T, width, angle=30.0, push=0.3, keep=None):
+    """Splits the faces beside every convex edge, so that a band of constant width carries the edge light.
+    keep = at most this many edges, the most important first. Returns V, T, edge value per vertex, whether edges were left out."""
     A, B, C = V[T[:, 0]], V[T[:, 1]], V[T[:, 2]]; FN = np.cross(B - A, C - A); ar = np.linalg.norm(FN, axis=1) + 1e-15; FN = FN / ar[:, None]; E, side, F = _edges(T); two = F[:, 1] >= 0
-    dot = np.ones(len(E)); dot[two] = np.sum(FN[F[two, 0]] * FN[F[two, 1]], 1); cen = V[T].mean(1); conv = np.zeros(len(E), bool); conv[two] = np.sum((cen[F[two, 1]] - V[E[two, 0]]) * FN[F[two, 0]], 1) < 0; bend = np.degrees(np.arccos(np.clip(dot, -1, 1))); sharp = conv & (bend > angle)
-    G = np.zeros(len(V)); np.maximum.at(G, E[sharp].ravel(), np.repeat(np.clip(0.55 + 0.45 * (bend[sharp] - angle) / 35, 0, 1), 2)); sv = G > 0; L = np.linalg.norm(V[E[:, 1]] - V[E[:, 0]], axis=1); w0 = width * (1 + 0.4 * kit.noise(V * 0.15 / max(width, 1e-3), 5))
+    dot = np.ones(len(E)); dot[two] = np.sum(FN[F[two, 0]] * FN[F[two, 1]], 1); cen = V[T].mean(1); conv = np.zeros(len(E), bool); conv[two] = np.sum((cen[F[two, 1]] - V[E[two, 0]]) * FN[F[two, 0]], 1) < 0; bend = np.degrees(np.arccos(np.clip(dot, -1, 1))); sharp = conv & (bend > angle); L = np.linalg.norm(V[E[:, 1]] - V[E[:, 0]], axis=1); cut = keep is not None and sharp.sum() > keep
+    if cut: score = np.where(sharp, L * np.clip((bend - angle) / 40, 0.2, 1), 0); sharp &= score >= np.sort(score)[-max(keep, 1)]
+    G = np.zeros(len(V)); np.maximum.at(G, E[sharp].ravel(), np.repeat(np.clip(0.55 + 0.45 * (bend[sharp] - angle) / 35, 0, 1), 2)); sv = G > 0; w0 = width * (1 + 0.4 * kit.noise(V * 0.15 / max(width, 1e-3), 5))
     P = V[T]; u = np.roll(P, -1, 1) - P; l = np.linalg.norm(u, axis=2); u = u / (l[..., None] + 1e-15); back = -np.roll(u, 1, 1); sin = np.linalg.norm(np.cross(u, back), axis=2) + 1e-3; rin = ar / l.sum(1)  # inradius
     S = sharp[side]; Sp = np.roll(S, 1, 1)  # is the next / previous side of each corner sharp
     want = np.full((len(E), 2), np.inf); end = (E[side, 0] != T).astype(int)  # which end of its next side a corner is
@@ -278,7 +283,7 @@ def bands(V, T, width, angle=30.0, push=0.3):
             if S[t, c]: n = (c + 1) % 3; out.append((T[t, c], T[t, n], first[n])); out.append((T[t, c], first[n], last[c]))
         for i in range(1, len(poly) - 1): out.append((poly[0], poly[i], poly[i + 1]))
     N = np.zeros_like(V); np.add.at(N, T.ravel(), np.repeat(FN * ar[:, None], 3, 0)); N /= np.linalg.norm(N, axis=1)[:, None] + 1e-12
-    W = V.copy(); W[sv] -= N[sv] * (push * np.minimum(w0[sv], width))[:, None]; W = np.vstack([W, pts, ins]); T2 = np.array(out, np.int64); a = np.linalg.norm(np.cross(W[T2[:, 1]] - W[T2[:, 0]], W[T2[:, 2]] - W[T2[:, 0]]), axis=1); T2 = T2[a > 1e-12]; _, one = np.unique(np.sort(T2, 1), axis=0, return_index=True); return W, T2[np.sort(one)], np.r_[G, np.zeros(len(pts) + len(ins))]
+    W = V.copy(); W[sv] -= N[sv] * (push * np.minimum(w0[sv], width))[:, None]; W = np.vstack([W, pts, ins]); T2 = np.array(out, np.int64); a = np.linalg.norm(np.cross(W[T2[:, 1]] - W[T2[:, 0]], W[T2[:, 2]] - W[T2[:, 0]]), axis=1); T2 = T2[a > 1e-12]; _, one = np.unique(np.sort(T2, 1), axis=0, return_index=True); return W, T2[np.sort(one)], np.r_[G, np.zeros(len(pts) + len(ins))], cut
 
 
 # ------------------------------------------------------------------ patterns for displace()
