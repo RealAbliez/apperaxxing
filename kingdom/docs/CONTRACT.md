@@ -84,6 +84,8 @@ Three things that are easy to get wrong:
 * **Openings:** `field(skip=...)` only keeps the raised stones away; the wall surface itself continues. Leave real holes by building the wall from panels around the opening, then add reveals.
 * Raised stones look best in groups (corners, foot, around openings, under the crown) with calm wall between, not sprinkled evenly.
 
+**Carved and grown shapes: `blender/lib/sculpt.py`** (read its docstring). Cliffs, statues, trunks, broken stone: shapes are added to, cut from and melted into a distance field, then turned into clean triangles where flat planes get few and edges many, with a band of edge light along every chiselled edge. Working examples you can start from: `blender/lib/examples/rock.py` and `hand.py` (each about 10 seconds). Look at them with `--view test/example_rock.glb`.
+
 You may write your own helpers in your folder. If you make a mesh without the kit, it must carry the same data:
 
 ### 4.3 Vertex data
@@ -102,7 +104,7 @@ Organic meshes (rock, statues, trunks) have no bevels: compute G from convex cur
 Name Blender materials exactly like this; the packer turns the name into a texture layer.
 
 `stone_ivory` castle walls · `stone_trim` carved ivory · `stone_frieze` ornament band · `paving_ivory` flagstones · `slate_teal` roofs · `gold_aged` · `rock_cliff` (tri-planar, UVs ignored) · `turf` · `bark` (V along the branch) · `cloth_royal` banner (UV 0..1, V = 0 at the bottom hem) · `door_royal` · `glass_stained` (UV 0..1) · `moss`
-`stone_ruin` old-kingdom blocks · `bone_plaster` statues · `cobble_wet` · `mud` · `wood_plank`, `wood_beam` (U along the grain) · `metal_rust` · `metal_dark` · `copper_green` · `brick_soot` · `plaster_grime` · `shingle_scrap` · `cloth_patch` (colour from Tint) · `rope` · `sign_atlas` (4 x 4 picture signs, cell = 0.5 x 0.5 m) · `glass_window` (UV 0..1, Tint = light colour, dark Tint = unlit)
+`stone_ruin` old-kingdom blocks · `bone_plaster` statues (projected in the shader like rock, UVs ignored) · `cobble_wet` · `mud` · `wood_plank`, `wood_beam` (U along the grain) · `metal_rust` · `metal_dark` · `copper_green` · `brick_soot` · `plaster_grime` · `shingle_scrap` · `cloth_patch` (colour from Tint) · `rope` · `sign_atlas` (4 x 4 picture signs, cell = 0.5 x 0.5 m) · `glass_window` (UV 0..1, Tint = light colour, dark Tint = unlit)
 `glow` bulbs, tubes, vats, embers (Tint = colour, no texture)
 
 All of them except `glow` are drawn by **one** shared material, so a whole building is one draw call. Do not add materials.

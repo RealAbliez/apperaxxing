@@ -119,23 +119,24 @@ class Part:
     """Collects solids and becomes one Blender object. Build kits from Parts, then merge() them into assemblies."""
 
     def __init__(self, name, seed=0):
-        self.name, self.r = name, rng(seed + 1000 * (sum(map(ord, name)) % 997)); self.V, self.F, self.UV, self.E, self.W = [], [], [], [], []
+        self.name, self.r = name, rng(seed + 1000 * (sum(map(ord, name)) % 997)); self.V, self.F, self.UV, self.E, self.W, self.T = [], [], [], [], [], []
         self.fm, self.fr, self.ft, self.fs = [], [], [], []; self.nv = 0; self.ns = 0; self.sockets, self.colliders = [], []
 
     # ---- low level: everything ends up here
-    def mesh(self, verts, faces, mat, uv, edge=None, tint=(1, 1, 1), rnd=None, wear=0.0, m=None):
-        """verts (N,3); faces: list of index tuples (counter-clockwise seen from outside); uv: one (u,v) per face corner, in metres."""
+    def mesh(self, verts, faces, mat, uv, edge=None, tint=(1, 1, 1), rnd=None, wear=0.0, m=None, vtint=None):
+        """verts (N,3); faces: list of index tuples (counter-clockwise seen from outside); uv: one (u,v) per face corner, in metres.
+        rnd and tint may also be one value per face; vtint is an extra colour factor per vertex (rust runs, moss, soot)."""
         assert mat in MATERIALS, f'unknown material {mat}'
         v = np.asarray(verts, float)
         if m is not None: v = v @ np.asarray(m)[:3, :3].T + np.asarray(m)[:3, 3]
         flip = m is not None and np.linalg.det(np.asarray(m)[:3, :3]) < 0
-        k = 0; uv = np.asarray(uv, float); rnd = self.r.random() if rnd is None else rnd
-        for f in faces:
+        k = 0; uv = np.asarray(uv, float); rnd = np.broadcast_to(self.r.random() if rnd is None else rnd, (len(faces),)); tint = [tuple(t) for t in tint] if np.ndim(tint) == 2 else [tint] * len(faces)
+        for f, rn, ti in zip(faces, rnd, tint):
             c = uv[k:k + len(f)]; k += len(f); f = tuple(int(i) + self.nv for i in f)
-            self.F.append(f[::-1] if flip else f); self.UV.append(c[::-1] if flip else c); self.fm.append(mat); self.fr.append(rnd); self.ft.append(tint); self.fs.append(self.ns)
+            self.F.append(f[::-1] if flip else f); self.UV.append(c[::-1] if flip else c); self.fm.append(mat); self.fr.append(rn); self.ft.append(ti); self.fs.append(self.ns)
         assert k == len(uv), 'need one uv per face corner'
         self.V.append(v); self.E.append(np.zeros(len(v)) if edge is None else np.asarray(edge, float)); self.W.append(np.full(len(v), wear) if np.ndim(wear) == 0 else np.asarray(wear, float))
-        self.nv += len(v); self.ns += 1; return self
+        self.T.append(np.ones((len(v), 3)) if vtint is None else np.asarray(vtint, float)); self.nv += len(v); self.ns += 1; return self
 
     def solid(self, corners, faces, mat, bevel=0.05, seg=2, grain=None, m=None, tint=(1, 1, 1), rnd=None, wear=0.0, sharp=25.0, uv=None, skip_faces=()):
         """Any convex or concave solid with bevelled edges. `corners` are local coordinates; UVs come from that local space, `m` places it."""
@@ -302,7 +303,7 @@ class Part:
     def merge(self, other, m=None, tint=None, vary=True):
         """Copy another Part into this one. `vary` gives each copy new per-stone values so repeats are not obvious. Sockets and colliders come along."""
         M = np.eye(4) if m is None else np.asarray(m, float); flip = np.linalg.det(M[:3, :3]) < 0; shift = self.r.random() if vary else 0.0
-        self.V += [v @ M[:3, :3].T + M[:3, 3] for v in other.V]; self.E += other.E; self.W += other.W
+        self.V += [v @ M[:3, :3].T + M[:3, 3] for v in other.V]; self.E += other.E; self.W += other.W; self.T += other.T
         self.F += [tuple(i + self.nv for i in (f[::-1] if flip else f)) for f in other.F]; self.UV += [c[::-1] if flip else c for c in other.UV]; self.fm += other.fm
         self.fr += [(x + shift) % 1.0 for x in other.fr]; self.ft += other.ft if tint is None else [tuple(np.array(t) * tint) for t in other.ft]; self.fs += [s + self.ns for s in other.fs]
         self.nv += other.nv; self.ns += other.ns; self.sockets += [(n, M @ s, e) for n, s, e in other.sockets]; self.colliders += [(n, v @ M[:3, :3].T + M[:3, 3], f) for n, v, f in other.colliders]; return self
@@ -347,7 +348,7 @@ class Part:
             me.polygons.foreach_set('material_index', np.array([look[x] for x in self.fm], np.int32)); me.update(calc_edges=True)
             uv = me.uv_layers.new(name='UVMap'); uv.data.foreach_set('uv', np.vstack(self.UV).astype(np.float32).ravel())
             fi = np.repeat(np.arange(len(n)), n); E, W = np.concatenate(self.E), np.concatenate(self.W); fr = np.array(self.fr); ft = np.array(self.ft, float)
-            paint = np.c_[np.ones(len(L)), E[L], fr[fi], W[L]]; tint = np.c_[ft[fi], np.ones(len(L))]
+            paint = np.c_[np.ones(len(L)), E[L], fr[fi], W[L]]; tint = np.c_[ft[fi] * np.vstack(self.T)[L], np.ones(len(L))]
             for nm, a in (('Paint', paint), ('Tint', tint)): me.color_attributes.new(nm, 'FLOAT_COLOR', 'CORNER').data.foreach_set('color', a.astype(np.float32).ravel())
             me.color_attributes.active_color_index = 0; at = me.attributes.new('solid', 'INT', 'FACE'); at.data.foreach_set('value', np.array(self.fs, np.int32))
             obj = bpy.data.objects.new(self.name, me); col.objects.link(obj)
