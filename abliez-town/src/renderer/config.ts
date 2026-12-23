@@ -24,14 +24,14 @@ export interface RendererConfig {
   /** print ms per stage per pass */ profile: boolean;
 }
 export const DEFAULTS: RendererConfig = {
-  domeMap: 2048, moonMap: 2048, atlas: 4096, spotTile: 1024, faceTile: 512, maxShadowKeys: 4, guests: 2, keyShadowRange: 90, guestShadowRange: 28, lightsPerPass: 20,
+  domeMap: 2048, moonMap: 2048, atlas: 4096, spotTile: 1024, faceTile: 512, maxShadowKeys: 4, guests: 2, keyShadowRange: 90, guestShadowRange: 28, lightsPerPass: 56,
   mirrorScale: 0.75, mirrorMargin: 0.35, shadowTaps: 4, contactSteps: 8, keyContactSteps: 6, ssrSteps: 12, fogSteps: 8, fogKeySamples: 2, dofTaps: 10, prepass: true, reuse: false, envSize: 192, clampRefl: 24, tileBudgetMs: 60, profile: false,
 };
-export const GPU: Partial<RendererConfig> = { domeMap: 4096, moonMap: 4096, guests: 4, lightsPerPass: 48, mirrorScale: 1, shadowTaps: 6, contactSteps: 12, keyContactSteps: 8, ssrSteps: 24, fogSteps: 14, fogKeySamples: 3, dofTaps: 16, envSize: 256 };
+export const GPU: Partial<RendererConfig> = { domeMap: 4096, moonMap: 4096, guests: 4, lightsPerPass: 96, mirrorScale: 1, shadowTaps: 6, contactSteps: 12, keyContactSteps: 8, ssrSteps: 24, fogSteps: 14, fogKeySamples: 3, dofTaps: 16, envSize: 256 };
 /** live playback: a handful of passes, stable rather than exact */
 export const PREVIEW: Partial<RendererConfig> = { domeMap: 1024, moonMap: 1024, atlas: 2048, spotTile: 512, faceTile: 256, maxShadowKeys: 2, guests: 0, lightsPerPass: 24, mirrorScale: 0.5, shadowTaps: 2, contactSteps: 5, keyContactSteps: 0, ssrSteps: 8, fogSteps: 5, fogKeySamples: 1, dofTaps: 8, reuse: true };
 /** per shot */
 export const SHOT_CONFIG: Partial<Record<ShotId, Partial<RendererConfig>>> = {
   4: { keyShadowRange: 400, guestShadowRange: 80 },
-  5: { keyShadowRange: 600, guestShadowRange: 120, dofTaps: 0, guests: 1 },
+  5: { keyShadowRange: 600, guestShadowRange: 120, dofTaps: 0, guests: 0 /* from kilometres away nobody sees a street lamp's shadow; spend the passes on smooth light instead */ },
 };
