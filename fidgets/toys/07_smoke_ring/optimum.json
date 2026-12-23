@@ -1,0 +1,63 @@
+{
+ "objective": "Gap between beads round the outside, mm (minimise)",
+ "model": "Largest bead of revolution that clears the mid-plane to its neighbour at the inside of the ring, with 0.44 mm of air, worked out exactly.",
+ "variables": [
+  {
+   "name": "Beads",
+   "param": "core.part:beads",
+   "range": [
+    10,
+    20
+   ],
+   "chosen": 18.0,
+   "unit": ""
+  },
+  {
+   "name": "Bead radius",
+   "param": "core.part:bead_r",
+   "range": [
+    9,
+    16
+   ],
+   "chosen": 11.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Ring radius",
+   "param": "core.part:ring_r",
+   "range": [
+    20,
+    28
+   ],
+   "chosen": 26.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "bead rims at least 3.4 mm thick",
+  "at most 74 mm across",
+  "hole at least 16 mm, so no fingertip is nipped",
+  "beads at least 7 mm long on the core so they don't tilt and bind",
+  "beads at least 22 mm across, for a real grip"
+ ],
+ "candidates": 2805,
+ "feasible": 198,
+ "unit": "mm",
+ "better": "lower",
+ "best": {
+  "metric": 7.493,
+  "rim_mm": 5.202,
+  "across_mm": 74.0,
+  "hole_mm": 30.0,
+  "bead_length_mm": 7.17
+ },
+ "baseline": {
+  "what": "ten fat beads",
+  "metric": 16.036,
+  "met_every_limit": true,
+  "beads": 10.0,
+  "bead_r": 13.0,
+  "ring_r": 24.0
+ },
+ "limits": "Only geometry: how freely beads turn depends on how clean the printed core is."
+}

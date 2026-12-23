@@ -1,0 +1,45 @@
+partdown 2
+part "Core" {
+  material "PETG"
+  color "#5c6f9e"
+  made by print(walls: 4, infill: 60)
+
+  // Four curved springs, one for each ring. They stand full height through windows in the floor, and each has its bump at one ring's level.
+  param arm_t: length = 0.8 in 0.8..1.4 "Spring thickness"
+  param arm_len: length = 12.5 in 8..14 "Spring length"
+  param notch: length = 0.6 in 0.4..1.2 "Notch depth"
+  let floor_z = 2.6
+  let ring_h = 7
+  let step = ring_h + 0.3
+  let top_z = floor_z + 4 * step + 0.3
+  let bore = 11.4
+  let mid = bore - notch - 0.9 - arm_t / 2
+  let sweep = arm_len / mid * 180 deg / pi
+  let polar = formula(q, a, is: [q * cos(a), q * sin(a)])
+  sketch flange_plan on xy {
+    window = polygon(plot(i, from: 0, to: 23, count: 24, at: polar(6.4 + (bore - 6.4) * floor(i / 12), -9 deg + (sweep + 2 deg) * min(i, 23 - i) / 11)))
+    flange = circle(r: 17) - spin(window, count: 4)
+  }
+  flange = extrude(flange_plan, floor_z)
+  soft = chamfer(edges(near: [17 * cos(80 deg), 17 * sin(80 deg), 0]), 1.2)
+  sketch arm_plan on xy {
+    arm = stroke(polar(mid, sweep + 3 deg), arc(polar(mid, -4 deg), center: [0, 0], way: cw), width: arm_t)
+    root = polygon([polar(3, sweep - 2 deg), polar(mid + arm_t / 2 - 0.05, sweep), polar(bore - 0.25, sweep + 1 deg), polar(bore - 0.2, sweep + 7 deg), polar(bore - 0.25, sweep + 12 deg), polar(3, sweep + 14 deg)])
+    four = spin(arm + root, count: 4) + circle(r: 5.4)
+  }
+  arms = extrude(arm_plan, top_z)
+  sketch bump_0_plan on place(origin: [mid * cos(0 deg), mid * sin(0 deg), floor_z + 0.3 + 0 * step + ring_h / 2], z: [cos(0 deg), sin(0 deg), 0], x: [-sin(0 deg), cos(0 deg), 0]) { b = rect(1.6, 4.6) }
+  bump_0 = extrude(bump_0_plan, arm_t / 2 + 0.7 + notch)
+  sketch bump_1_plan on place(origin: [mid * cos(90 deg), mid * sin(90 deg), floor_z + 0.3 + 1 * step + ring_h / 2], z: [cos(90 deg), sin(90 deg), 0], x: [-sin(90 deg), cos(90 deg), 0]) { b = rect(1.6, 4.6) }
+  bump_1 = extrude(bump_1_plan, arm_t / 2 + 0.7 + notch)
+  sketch bump_2_plan on place(origin: [mid * cos(180 deg), mid * sin(180 deg), floor_z + 0.3 + 2 * step + ring_h / 2], z: [cos(180 deg), sin(180 deg), 0], x: [-sin(180 deg), cos(180 deg), 0]) { b = rect(1.6, 4.6) }
+  bump_2 = extrude(bump_2_plan, arm_t / 2 + 0.7 + notch)
+  sketch bump_3_plan on place(origin: [mid * cos(270 deg), mid * sin(270 deg), floor_z + 0.3 + 3 * step + ring_h / 2], z: [cos(270 deg), sin(270 deg), 0], x: [-sin(270 deg), cos(270 deg), 0]) { b = rect(1.6, 4.6) }
+  bump_3 = extrude(bump_3_plan, arm_t / 2 + 0.7 + notch)
+  sketch post_plan on xz(0) { half = polygon([[0, top_z + 0], [3.4, top_z + 0], [3.4, top_z + 1.4 + 0], [3.9, top_z + 1.4 + 0.5], [3.9, top_z + 1.4 + 1], [2.5, top_z + 1.4 + 2.4], [0, top_z + 1.4 + 2.4]]) }
+  post = revolve(post_plan, axis: y, at: 0)
+  sketch post_slot_plan on xy(top_z + 1.4 + 3) { a = rect(1.4, 10.8, center: [0, 0]) }
+  post_slot = cut(post_slot_plan, depth: 11)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

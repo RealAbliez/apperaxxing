@@ -1,0 +1,102 @@
+{
+ "id": 12,
+ "slug": "code_barrel",
+ "name": "Code barrel",
+ "family": "Click & snap",
+ "mechanism": "Stack of indexed rings on one barrel",
+ "gesture": "Turn any ring with your thumb; each stops in soft notches",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "core.part": "bottom",
+  "cap.part": "top",
+  "ring_1.part": "bottom",
+  "ring_2.part": "bottom",
+  "ring_3.part": "bottom",
+  "ring_4.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "core",
+   "ring_1",
+   "a sprung bump rides in the ring's notches"
+  ],
+  [
+   "core",
+   "ring_2",
+   "a sprung bump rides in the ring's notches"
+  ],
+  [
+   "core",
+   "ring_3",
+   "a sprung bump rides in the ring's notches"
+  ],
+  [
+   "core",
+   "ring_4",
+   "a sprung bump rides in the ring's notches"
+  ],
+  [
+   "core",
+   "cap",
+   "the post holds the cap"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "core.part",
+   "thick_mm": 0.8,
+   "strain_pct": 0.5,
+   "limit_pct": 2.5,
+   "how": "spring as a tip-loaded cantilever: 3 t d / (2 L^2)"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "ring_1": [
+   0,
+   0,
+   8
+  ],
+  "ring_2": [
+   0,
+   0,
+   16
+  ],
+  "ring_3": [
+   0,
+   0,
+   24
+  ],
+  "ring_4": [
+   0,
+   0,
+   32
+  ],
+  "cap": [
+   0,
+   0,
+   44
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 30,
+  "zoom": 1,
+  "hero": 3
+ },
+ "tagline": "Four rings, four different counts",
+ "how": "Hold the ends and turn any ring with your thumb. One stops six times in a turn, the next eight, then ten, then twelve, and each has its own edge to feel for.",
+ "feel": "Soft clicks, broad on one ring and close together on the next.",
+ "noise": "soft",
+ "best_for": "listening while your hands are busy",
+ "why_optimal": "Its springs bend 0.33 % at each click, against 0.576 % for springs of the usual 10 mm length, for the same firm feel.",
+ "assembly": "Slide the rings over the core in any order, then press the cap on until the post clicks.",
+ "loop_note": "each ring moves on by two of its own stops",
+ "walls_ok": {}
+}

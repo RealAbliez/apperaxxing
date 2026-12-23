@@ -1,0 +1,19 @@
+partdown 2
+part "Ring a" {
+  material "PETG"
+  color "#8a5a83"
+  made by print(walls: 3, infill: 25)
+
+  param tall: length = 9 in 8..13 "Height"
+  param gap: length = 0.45 in 0.4..1.2 "Air between rings"
+  param bite: length = 1.95 in 0.8..2.4 "Depth of each pivot in its cup"
+  sketch plan on xy { outline = rect(60, 60, corner: 21.6) - rect(51.6, 51.6, corner: 17.4) }
+  body = extrude(plan, tall)
+  soft = fillet(edges(body.top, body.sides) + edges(body.bottom, body.sides), 2.2)
+  sketch pin_0_plan on place(origin: [0, 0, tall / 2], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[27, 0], [27, bite + gap + 1.8], [25.8 - gap - bite, 0.6], [25.8 - gap - bite, 0]]) }
+  pin_0 = revolve(pin_0_plan, axis: x)
+  sketch pin_1_plan on place(origin: [0, 0, tall / 2], z: [0, -1, 0], x: [-1, 0, 0]) { half = polygon([[27, 0], [27, bite + gap + 1.8], [25.8 - gap - bite, 0.6], [25.8 - gap - bite, 0]]) }
+  pin_1 = revolve(pin_1_plan, axis: x)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

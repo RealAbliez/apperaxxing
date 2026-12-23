@@ -3,7 +3,7 @@ part "Ball half, ridged" {
   use dots = part("dots.part")
   material "PETG"
   color "#2a9d8f"
-  made by print(walls: 4, infill: 40)
+  made by print(walls: 4, infill: 40, layer: 0.12)
 
   param groove_w: length = 2.3 in 1.4..3 "Groove width"
   param groove_deep: length = 0.5 in 0.2..0.7 "Groove depth"

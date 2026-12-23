@@ -1,0 +1,119 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 24.0,
+ "walls": {
+  "planet.part": "FAILS. It is 0.052989 mm. It is thinnest near [-5.9, -5.7, 4.2] mm.",
+  "ring.part": "FAILS. It is 0.441 mm. It is thinnest near [-18, -9.4, 1.9] mm.",
+  "sun.part": "FAILS. It is 0.052989 mm. It is thinnest near [-6.2, -5.3, 11.2] mm."
+ },
+ "overhangs": {
+  "planet.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "116 mm2 NEEDS SUPPORT",
+    "back": "116 mm2 NEEDS SUPPORT",
+    "left": "117 mm2 NEEDS SUPPORT",
+    "right": "115 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "ring.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "893 mm2 NEEDS SUPPORT",
+    "back": "893 mm2 NEEDS SUPPORT",
+    "left": "706 mm2 NEEDS SUPPORT",
+    "right": "703 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "sun.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "17 mm2 NEEDS SUPPORT",
+    "front": "166 mm2 NEEDS SUPPORT",
+    "back": "167 mm2 NEEDS SUPPORT",
+    "left": "166 mm2 NEEDS SUPPORT",
+    "right": "167 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "ring": true,
+  "sun": true,
+  "planet[0]": true,
+  "planet[1]": true,
+  "planet[2]": true,
+  "planet[3]": true
+ },
+ "size_mm": [
+  62.0,
+  55.0,
+  18.6
+ ],
+ "longest_mm": 62.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "ring / planet[2]": 0.296,
+  "ring / planet[3]": 0.296,
+  "ring / planet[0]": 0.296,
+  "ring / planet[1]": 0.296,
+  "sun / planet[1]": 0.337,
+  "sun / planet[2]": 0.337,
+  "sun / planet[3]": 0.337,
+  "sun / planet[0]": 0.337,
+  "planet[1] / planet[2]": 3.565,
+  "planet[2] / planet[3]": 3.565,
+  "planet[0] / planet[1]": 3.565,
+  "planet[0] / planet[3]": 3.565,
+  "ring / sun": 9
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 6.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 740,
+  "source": "eff19cb5f0be4511"
+ },
+ "optimum": {
+  "objective": "Average number of teeth carrying the load (maximise)",
+  "candidates": 16170,
+  "feasible": 1688,
+  "best": {
+   "metric": 2.181,
+   "gap_mm": 0.329,
+   "pebble_mm": 51.4,
+   "transverse": 1.315,
+   "overlap": 0.866
+  },
+  "baseline": {
+   "what": "straight teeth, same size",
+   "metric": 1.315,
+   "met_every_limit": false,
+   "m": 1.3,
+   "lash": 0.4,
+   "lean": 0.0,
+   "tall": 14.0
+  }
+ },
+ "bodies": 6,
+ "fails": [],
+ "warnings": [
+  "walls: planet.part FAILS. It is 0.052989 mm. It is thinnest near [-5.9, -5.7, 4.2] mm. Accepted: only at the tips of the slanted teeth, about 0.5 mm wide as on any small gear",
+  "walls: ring.part FAILS. It is 0.441 mm. It is thinnest near [-18, -9.4, 1.9] mm. Accepted: only at the tips of the slanted teeth, about 0.5 mm wide as on any small gear",
+  "walls: sun.part FAILS. It is 0.052989 mm. It is thinnest near [-6.2, -5.3, 11.2] mm. Accepted: only at the tips of the slanted teeth, about 0.5 mm wide as on any small gear"
+ ],
+ "pass": true,
+ "source": "eff19cb5f0be4511"
+}

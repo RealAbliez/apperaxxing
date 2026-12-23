@@ -1,0 +1,12 @@
+partdown 2
+part "Drum" {
+  material "PETG"
+  color "#f3e3cf"
+  made by print(walls: 3, infill: 25)
+
+  use f = part("chassis.part")
+  sketch plan on xz(f.inner - 0.4) { outline = circle(r: f.drum_r) - circle(d: 7.5) - spin(circle(d: 2.6, center: [6.6, 0]), count: 6) }
+  drum = extrude(plan, 2 * f.inner - 0.8, down: true)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

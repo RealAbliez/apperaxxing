@@ -1,0 +1,18 @@
+partdown 2
+part "Rim" {
+  material "PETG"
+  color "#2a9d8f"
+  made by print(walls: 3, infill: 25)
+
+  use hub = part("hub.part")
+  let race = hub.pitch_r + hub.roller_r + hub.gap
+  let s = hub.step
+  let mid = hub.mid
+  let tall = hub.tall
+  let r = hub.rim_r
+  // A plain round rim: it looks the same however fast it turns.
+  sketch section on xz { half = path([race - s + 0.6, 0], line([r - 4, 0]), arc([r, 4], center: [r - 4, 4], way: ccw), line([r, tall - 4]), arc([r - 4, tall], center: [r - 4, tall - 4], way: ccw), line([race - s + 0.6, tall]), line([race - s, tall - 0.6]), line([race - s, mid + 1 + s]), line([race, mid + 1]), line([race, mid - 1]), line([race - s, mid - 1 - s]), line([race - s, 0.6])) }
+  rim = revolve(section, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

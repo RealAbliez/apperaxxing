@@ -1,0 +1,20 @@
+partdown 2
+part "Slat" {
+  material "PETG"
+  color "#2a9d8f"
+  made by print(walls: 4, infill: 60)
+
+  use f = part("chassis.part")
+  let p = f.pitch
+  // Hinge bar on y at [0, 0]; hook round the next slat's bar at [p, 0]. Printed on its side, so every ring is one unbroken loop.
+  sketch bar_plan on xz(7.4) { bar = circle(d: 2.6) }
+  bar = extrude(bar_plan, 9, down: true)
+  sketch ear_plan on xz(0) { ear = circle(r: 2.6) + polygon([[-2.6, 0], [2.6, 0], [3.4, 3.6], [-3.4, 3.6]]) }
+  ear = extrude(ear_plan, 7.4, down: true)
+  sketch hook_plan on xz(7.4) { hook = circle(r: 2.6, center: [p, 0]) + polygon([[3.2, 0.2], [p, -2.2], [p, 2.2], [3.4, 3.6], [3.2, 3.6]]) - circle(d: 3.1, center: [p, 0]) - polygon([[p, 0], [p - 2.6, -5], [p + 2.6, -5]]) - polygon([[p - 1.12, 0], [p + 1.12, 0], [p + 1.12, -4], [p - 1.12, -4]]) }
+  hook = extrude(hook_plan, 7, down: true)
+  sketch top_plan on xz(7.4) { top = path([-p / 2 + 0.25, 3.1], line([p / 2 - 0.25, 3.1]), line([p / 2 - 0.25, 4.2]), arc([-p / 2 + 0.25, 4.2], through: [0, 5.4])) }
+  top = extrude(top_plan, 14.8, down: true)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

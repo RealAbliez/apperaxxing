@@ -1,0 +1,41 @@
+{
+ "id": 42,
+ "slug": "rocker_flex",
+ "name": "Stillwave",
+ "family": "Squeeze & flex",
+ "tagline": "A thumb pad that rocks on bending strips",
+ "print_side": {
+  "rocker.part": "back"
+ },
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 24,
+  "el": 20,
+  "zoom": 1.0,
+  "hero": 1.75
+ },
+ "mechanism": "Crossed-leaf flexural pivot",
+ "gesture": "Rock the pad with your thumb",
+ "how": "Rest your thumb in the dished pad and rock it. Two thin crossed strips bend and carry the pad round their crossing point. Let go and it swings back to level; at 18 degrees it lands on built-in stops.",
+ "feel": "A smooth, silent rock with a light push back towards the middle.",
+ "noise": "silent",
+ "hands": 1,
+ "eyes_free": true,
+ "best_for": "lessons and quiet rooms",
+ "why_optimal": "By calculation the strips strain 0.66 % at full rock, against 0.97 % for plain strips crossed square, and the thumb needs about 3 N in place of 9.",
+ "assembly": "Prints in one piece, lying on its back. Nothing to assemble.",
+ "in_place": false,
+ "materials": [
+  "PETG"
+ ],
+ "flexures": [
+  {
+   "part": "rocker.part",
+   "thick_mm": 0.8,
+   "strain_pct": 0.66,
+   "limit_pct": 2.5,
+   "how": "large-rotation beam solve of both leaves; the thinnest reading, 0.16 mm, is where a rounded rim feathers out, not a leaf"
+  }
+ ]
+}

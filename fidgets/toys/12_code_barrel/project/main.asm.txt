@@ -1,0 +1,14 @@
+partdown 2
+assembly "Code barrel" {
+  use core = part("core.part")
+  use cap = part("cap.part")
+  use ring_1 = part("ring_1.part")
+  use ring_2 = part("ring_2.part")
+  use ring_3 = part("ring_3.part")
+  use ring_4 = part("ring_4.part")
+  joint cap_seat = fixed(core.home, cap.home, same_way: true)
+  joint ring_1_seat = fixed(core.home, ring_1.home, same_way: true)
+  joint ring_2_seat = fixed(core.home, ring_2.home, same_way: true)
+  joint ring_3_seat = fixed(core.home, ring_3.home, same_way: true)
+  joint ring_4_seat = fixed(core.home, ring_4.home, same_way: true)
+}

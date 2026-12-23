@@ -1,0 +1,209 @@
+{
+ "bodies": {
+  "core[0]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 5744,
+   "file": "core.part",
+   "color": "#f3e3cf",
+   "material": "PETG"
+  },
+  "core[1]": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 5744,
+   "file": "core.part",
+   "color": "#f3e3cf",
+   "material": "PETG"
+  },
+  "bead[0]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "bead[1]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "bead[2]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "bead[3]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "bead[4]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "bead[5]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "bead[6]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "bead[7]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "bead[8]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "bead_b[0]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead_b.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  },
+  "bead_b[1]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead_b.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  },
+  "bead_b[2]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead_b.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  },
+  "bead_b[3]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead_b.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  },
+  "bead_b[4]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead_b.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  },
+  "bead_b[5]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead_b.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  },
+  "bead_b[6]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead_b.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  },
+  "bead_b[7]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead_b.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  },
+  "bead_b[8]": {
+   "max_step_deg": 22.1,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 51.43,
+   "tris": 4220,
+   "file": "bead_b.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  }
+ },
+ "seconds": 4.0,
+ "fps": 8,
+ "fingers": 2,
+ "glb_kb": 209,
+ "source": "4a6a038ffbb03a32"
+}

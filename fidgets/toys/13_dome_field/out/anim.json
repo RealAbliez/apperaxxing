@@ -1,0 +1,21 @@
+{
+ "bodies": {
+  "pad": {
+   "morph": 7,
+   "morph_error_mm": 0.0,
+   "max_step_deg": 41.8,
+   "max_step_mm": 8.39,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 40282,
+   "file": "pad.part",
+   "color": "#8fb4ff",
+   "material": "TPU 95A"
+  }
+ },
+ "seconds": 8.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 4921,
+ "source": "7f221246651c533c"
+}

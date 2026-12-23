@@ -7,9 +7,10 @@ part "Palm pod" {
   made by print(walls: 3, infill: 25)
 
   // The origin is the ball's centre. The desk is one ball radius and a millimetre below it.
-  // why: six pads at 60 degrees come from optimize.py. Three pads let a sideways push throw the ball off its seat.
+  // why: six pads at 56 degrees come from optimize.py. Three pads let a sideways push throw the ball off its seat, and pads set
+  // wider than this wedge the ball on a rough print.
   param pads: count = 6 in 3..8 "Number of pads"
-  param pad_angle: angle = 60 in 30..70 "Pads, round from the ball's lowest point"
+  param pad_angle: angle = 56 in 30..70 "Pads, round from the ball's lowest point"
   param pad_r: length = 3 in 2..4 "Pad radius"
   param tail: length = 37.5 in 30..45 "Reach of the tail"
   param side: length = 24.2 in 23.5..28 "Half width at the ball"
@@ -31,9 +32,13 @@ part "Palm pod" {
   let ring_at = formula(s, is: plot(t, from: 0, to: 360, count: 41, at: [(back(s) - front(s)) / 2 + (back(s) + front(s)) / 2 * cos(t * 1 deg), front(s) * sin(t * 1 deg) * (1 - 0.14 * bow(s) * cos(t * 1 deg)), level(s)]))
   shape = sew([plot(s, from: -1, to: 1, count: 17, at: ring_at(s))])
 
+  // A soft edge where the skin meets the desk, for the fingers that wrap under.
+  foot_edge = fillet(edges(shape.bottom), 1)
+
   // Bowl: 1 mm clear of the ball, so only the pads touch it. Open below, so lint falls out and the pod can be 2 mm lower.
+  // The hole's rim is bevelled, since a fingertip finds it.
   sketch bowl_plan on xz {
-    half = path([0, -r - 6], line([7.2, -r - 6]), line([7.2, -sqrt((r + 1) * (r + 1) - 7.2 * 7.2)]), arc([r + 1, 0], center: [0, 0], way: ccw), line([r + 1, 8]), line([0, 8]))
+    half = path([0, base - 1], line([10, base - 1]), line([8.2, base + 0.8]), line([8.2, -sqrt((r + 1) * (r + 1) - 8.2 * 8.2)]), arc([r + 1, 0], center: [0, 0], way: ccw), line([r + 1, 8]), line([0, 8]))
   }
   bowl = cut(bowl_plan, axis: y)
 
@@ -45,24 +50,28 @@ part "Palm pod" {
   }
   bore = cut(bore_plan, axis: y)
 
-  // Twist lock: three pockets under a 45 degree roof. A lug drops in through the open part and turns 34 degrees to go under the roof.
-  let start = 60 deg + 48.2 deg
+  // Twist lock: three pockets under a 45 degree roof. Lug and leaf drop in through the open part, then a 28 degree turn
+  // clockwise takes the lug under the roof until it meets the pocket's end.
+  let start = 100 deg
+  let roof = crown.foot + crown.lug_edge + 0.18
   sketch groove_plan on place(origin: [0, 0, 0], z: [sin(start), -cos(start), 0], x: [cos(start), sin(start), 0]) {
-    half = polygon([[15, floor], [neck + crown.lug_reach, floor], [neck + crown.lug_reach, crown.foot + 1.48], [neck, crown.foot + 1.48 + crown.lug_reach], [15, crown.foot + 1.48 + crown.lug_reach]])
+    half = polygon([[15, floor], [neck + crown.lug_reach, floor], [neck + crown.lug_reach, roof], [neck, roof + crown.lug_reach], [15, roof + crown.lug_reach]])
   }
-  groove = cut(groove_plan, axis: y, angle: 62.4 deg)
+  groove = cut(groove_plan, axis: y, angle: 54.2 deg)
   grooves = spin(groove, count: 3, about: z)
+  let door_r = crown.leaf_r + 0.25
   sketch door_plan on xy(8) {
-    band = circle(r: neck + crown.lug_reach) - circle(r: 15)
-    door = path([0, 0], line([30 * cos(79.8 deg), 30 * sin(79.8 deg)]), line([30 * cos(108.2 deg), 30 * sin(108.2 deg)]))
+    band = circle(r: door_r) - circle(r: 15)
+    door = path([0, 0], line([30 * cos(72.2 deg), 30 * sin(72.2 deg)]), line([32 * cos(107 deg), 32 * sin(107 deg)]), line([30 * cos(140.5 deg), 30 * sin(140.5 deg)]))
     doors = band & spin(door, count: 3)
   }
   doors = cut(door_plan, depth: 8 - floor)
 
-  // Notches for the catch: one where the crown drops in, one where it locks.
+  // Notches for the bump on each leaf: a wide one where the crown drops in, so it leaves by an easy ramp, and a close one where it locks.
   sketch notch_plan on xy(8) {
-    pin = circle(r: 1.75, center: [crown.neck_r + crown.click - 1.5, 0])
-    notches = spin(turn(pin, 118 deg) + turn(pin, 152 deg), count: 3)
+    let_in = circle(r: 3, center: [door_r + 0.6 - 3, 0])
+    lock = circle(r: 1.75, center: [crown.leaf_r + crown.bump - 1.5, 0])
+    notches = spin(turn(lock, 108 deg) + turn(let_in, 136 deg), count: 3)
   }
   notches = cut(notch_plan, depth: 8 - floor)
 

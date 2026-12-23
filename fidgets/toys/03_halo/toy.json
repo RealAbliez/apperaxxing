@@ -1,0 +1,38 @@
+{
+ "id": 3,
+ "slug": "halo",
+ "name": "Halo",
+ "family": "Spin & roll",
+ "mechanism": "Three-axis gimbal",
+ "gesture": "Tilt and spin the nested rings with thumb and finger",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": true,
+ "print_side": {
+  "ring_a.part": "bottom",
+  "ring_b.part": "bottom",
+  "ring_c.part": "bottom",
+  "core.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 28,
+  "el": 40,
+  "zoom": 1.02,
+  "hero": 2.2
+ },
+ "tagline": "Four soft squares tumbling inside each other",
+ "how": "Hold the outer ring and flick any ring inside it. Each one turns on a pair of small cones set crossways to the next, so the core can tumble any way it likes.",
+ "feel": "Loose, airy tumbling, with a different part under your thumb each time.",
+ "noise": "soft",
+ "best_for": "pacing about",
+ "why_optimal": "The pivots reach 1.7 mm into their cups with full free turning, against 0.75 mm for looser, taller rings.",
+ "assembly": "Prints assembled and flat. Push each ring gently until its pivots snap free."
+}

@@ -1,0 +1,32 @@
+partdown 2
+part "Pin" {
+  // Lies flat to print, along x. A solid head at +x, two barbed prongs at -x. Both ends sit sunk in a frame's noses.
+  material "PETG"
+  color "#b5653a"
+  made by print(walls: 3, infill: 100)
+  use t = part("tetra.part")
+
+  param slit_w: length = 0.9 in 0.8..1.2 "Slit between the prongs"
+  param slit_len: length = 20 in 14..24 "Depth of the slit"
+  let r = t.pin_d / 2
+  let out = r + t.hook
+  // both ends stop 0.15 short of the nose's tip
+  let end = t.reach - 0.15
+  // why: the shoulders sit 0.05 clear of the recess floors, so the pin can't bind the noses together
+  let shoulder = t.reach - t.sink + 0.05
+  let flat = t.pin_flat
+
+  sketch shank_plan on yz(-end) { shank = circle(r: r) & rect(10, 2 * flat) }
+  shank = extrude(shank_plan, 2 * end)
+  sketch head_plan on yz(shoulder) { head = circle(r: out) & rect(10, 2 * flat) }
+  head = extrude(head_plan, end - shoulder)
+  sketch barb_plan on yz(-end) { barb = circle(r: out) & rect(10, 2 * flat) }
+  barbs = extrude(barb_plan, end - shoulder)
+  // the barbs taper to the tip, so they squeeze themselves together on the way in
+  sketch lead_plan on xy { lead = polygon([[-end - 1, r - 0.35 - 0.4], [-end + 0.02, r - 0.35], [-shoulder - 0.25, out], [-shoulder - 0.25, 9], [-end - 1, 9]]) + polygon([[-end - 1, 0.35 + 0.4 - r], [-end + 0.02, 0.35 - r], [-shoulder - 0.25, -out], [-shoulder - 0.25, -9], [-end - 1, -9]]) }
+  lead = cut(lead_plan)
+  sketch slit_plan on xy { slit = slot(from: [-end - 3, 0], to: [-end + slit_len, 0], width: slit_w) }
+  slit = cut(slit_plan)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

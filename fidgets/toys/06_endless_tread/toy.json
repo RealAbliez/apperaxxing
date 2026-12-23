@@ -1,0 +1,83 @@
+{
+ "id": 6,
+ "slug": "endless_tread",
+ "name": "Endless tread",
+ "family": "Spin & roll",
+ "mechanism": "Closed link belt round two drums",
+ "gesture": "Run your thumb along the belt for ever",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "chassis.part": "front",
+  "lid.part": "back",
+  "drum.part": "back",
+  "slat.part": "front"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "slat",
+   "slat",
+   "each hook rides on the next slat's bar"
+  ],
+  [
+   "slat",
+   "drum",
+   "the belt rests on the drums"
+  ],
+  [
+   "lid",
+   "chassis",
+   "the posts' barbs hold the lid"
+  ],
+  [
+   "chassis",
+   "drum",
+   "each drum turns on its post"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "slat.part",
+   "thick_mm": 1.05,
+   "strain_pct": 2.1,
+   "limit_pct": 2.5,
+   "how": "hook opens 0.18 mm a side once as it clips on: 3 t d / (2 L^2), L 3.7"
+  },
+  {
+   "part": "chassis.part",
+   "thick_mm": 2.8,
+   "strain_pct": 1.1,
+   "limit_pct": 2.5,
+   "how": "split post closes 0.25 mm a side once, L 12"
+  }
+ ],
+ "holds": {},
+ "xray": [
+  "lid"
+ ],
+ "explode": {
+  "lid": [
+   0,
+   22,
+   0
+  ]
+ },
+ "camera": {
+  "az": -28,
+  "el": 24,
+  "zoom": 1,
+  "hero": 0.8
+ },
+ "tagline": "A pocket conveyor your thumb can run for ever",
+ "how": "Hold the frame and stroke the belt with your thumb. Hinged slats run round two drums, so the belt never comes to an end.",
+ "feel": "A soft, even patter as each rounded slat passes.",
+ "noise": "soft",
+ "best_for": "reading on a screen",
+ "why_optimal": "The belt rises and falls 0.791 mm as slats go round the drums, against 1.65 mm for a coarser belt, so it patters without bumping.",
+ "assembly": "Clip the slats into a chain by pressing each hook over the next bar, wrap it round the drums, clip it shut, slide both drums onto the posts, and snap on the second cheek.",
+ "loop_note": "the slats and drums are alike, and nine pitches along looks the same as none"
+}

@@ -1,0 +1,98 @@
+{
+ "notes": [
+  "NOTE design.json lacks \"up\". If the design starts from an imported file, set it as --help import says, before any test or tab."
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 21.0,
+ "walls": {
+  "half_a.part": "passes. It is 1.857 mm. It is thinnest near [-31.1, 0, 13.3] mm.",
+  "half_b.part": "passes. It is 1.857 mm. It is thinnest near [-31.1, 0, 13.3] mm.",
+  "pin.part": "passes. It is 1.179 mm. It is thinnest near [-1.2, -7, -0.4] mm."
+ },
+ "overhangs": {
+  "half_a.part": {
+   "clean_sides": [
+    "front"
+   ],
+   "others": {
+    "bottom": "624 mm2 NEEDS SUPPORT",
+    "top": "624 mm2 NEEDS SUPPORT",
+    "back": "1234 mm2 NEEDS SUPPORT",
+    "left": "36 mm2 NEEDS SUPPORT",
+    "right": "36 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "front"
+  },
+  "half_b.part": {
+   "clean_sides": [
+    "back"
+   ],
+   "others": {
+    "bottom": "624 mm2 NEEDS SUPPORT",
+    "top": "624 mm2 NEEDS SUPPORT",
+    "front": "1234 mm2 NEEDS SUPPORT",
+    "left": "36 mm2 NEEDS SUPPORT",
+    "right": "34 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "back"
+  },
+  "pin.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back"
+   ],
+   "others": {
+    "left": "22 mm2 NEEDS SUPPORT",
+    "right": "22 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "half_a": true,
+  "half_b": true,
+  "pin[0]": true,
+  "pin[1]": true
+ },
+ "size_mm": [
+  69.6,
+  45.0,
+  45.0
+ ],
+ "longest_mm": 72.7,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 6.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 160,
+  "source": "9d46fa7d0da8eda9"
+ },
+ "optimum": {
+  "objective": "Rise and fall of the centre while it rolls, mm (minimise)",
+  "candidates": 1881,
+  "feasible": 567,
+  "best": {
+   "metric": 0.001,
+   "length_mm": 74.0,
+   "across_mm": 45.0,
+   "spacing_over_radius": 1.415
+  },
+  "baseline": {
+   "what": "oloid spacing, one radius apart",
+   "metric": 0.856,
+   "met_every_limit": false,
+   "disc_r": 20.0,
+   "spacing": 20.0
+  }
+ },
+ "bodies": 4,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "9d46fa7d0da8eda9"
+}

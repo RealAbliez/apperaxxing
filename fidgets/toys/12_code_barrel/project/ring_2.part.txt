@@ -1,0 +1,17 @@
+partdown 2
+part "Ring with 10 stops" {
+  material "PETG"
+  color "#ffc53d"
+  made by print(walls: 3, infill: 25)
+
+  use core = part("core.part")
+  let z0 = core.floor_z + 0.3 + 1 * core.step
+  // 10 stops inside. Outside, wide scallops, so a thumb can tell which ring it's on.
+  sketch plan on xy(z0) { ring = circle(r: 17) - circle(r: core.bore) - spin(circle(r: 1.6, center: [core.bore + core.notch - 1.6, 0]), count: 10) }
+  ring = extrude(plan, core.ring_h)
+  soft = chamfer(edges(near: [17, 0, z0]) + edges(near: [17, 0, z0 + core.ring_h]), 0.8)
+  sketch grip_plan on xy { g = spin(circle(r: 5, center: [21, 0]), count: 10) }
+  grips = cut(grip_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

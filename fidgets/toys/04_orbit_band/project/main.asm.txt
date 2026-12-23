@@ -1,0 +1,6 @@
+partdown 2
+assembly "Orbit band" {
+  use ring = part("ring.part")
+  use band = part("band.part")
+  joint band_seat = fixed(ring.home, band.home, same_way: true)
+}

@@ -1,0 +1,87 @@
+{
+ "objective": "Hole left in the middle at the tightest moment of the turn, % of the ring's width (minimise)",
+ "model": "Exact closed-ring kinematics of n hinged tetrahedra (every hinge square to the next). Blunted bodies and the real hinge hardware are placed at 31 steps of a quarter turn; each must stay on its own side of the mirror planes it shares with its neighbours. Pin bending, neck bending and lean in the barrel are worked out for a 60 N tug, PETG.",
+ "variables": [
+  {
+   "name": "Tetrahedra in the ring",
+   "param": "tetra.part:bodies",
+   "range": [
+    6,
+    10
+   ],
+   "chosen": 6,
+   "unit": ""
+  },
+  {
+   "name": "Hinge to hinge",
+   "param": "tetra.part:link",
+   "range": [
+    20,
+    36
+   ],
+   "chosen": 31.3,
+   "unit": "mm"
+  },
+  {
+   "name": "Middle of hinge to nose tip",
+   "param": "tetra.part:reach",
+   "range": [
+    6.75,
+    36
+   ],
+   "chosen": 15.9,
+   "unit": "mm"
+  },
+  {
+   "name": "Pin diameter",
+   "param": "tetra.part:pin_d",
+   "range": [
+    3.4,
+    4.0
+   ],
+   "chosen": 3.7,
+   "unit": "mm"
+  },
+  {
+   "name": "Seam between shut faces",
+   "param": "tetra.part:seam",
+   "range": [
+    0.7,
+    1.3
+   ],
+   "chosen": 0.9,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "bodies and noses stay 0.5 mm or more apart on a tight printer (each surface 0.1 proud), through the whole turn",
+  "shut faces still 0.2 mm apart on a tight printer with the hinge play taken up",
+  "widest circle round the ring <= 88 mm",
+  "walls round the pin's ends >= 1.2 mm; each prong of the pin >= 1.2 mm",
+  "60 N tug: pin <= 22.5 MPa, nose neck <= 14 MPa across layers",
+  "pin leans <= 1.25 deg in its barrel",
+  "7 mm or more of depth for the filler's snap stem",
+  "mass <= 55 g"
+ ],
+ "candidates": 35300,
+ "feasible": 332,
+ "unit": "% of width",
+ "better": "lower",
+ "best": {
+  "metric": 4.87,
+  "hole_mm": 4.24,
+  "widest_mm": 87.12,
+  "face_gap_mm": 0.9,
+  "pin_stress_MPa": 20.07,
+  "neck_stress_MPa": 11.57,
+  "pin_lean_deg": 1.19,
+  "least_hole_with_eight_mm": 6.97
+ },
+ "baseline": {
+  "what": "Eight regular tetrahedra, same hinges",
+  "metric": 15.7,
+  "hole_mm": 12.67,
+  "widest_mm": 80.7
+ },
+ "limits": "Rigid bodies: hinge play lets the real ring sag by a few tenths, friction is not modelled, and six is also favoured because six square hinges have exactly one way to move while eight are floppy, which the score does not count."
+}

@@ -1,0 +1,75 @@
+{
+ "objective": "Average number of teeth carrying the load (maximise)",
+ "model": "Transverse contact ratio from the involute geometry of the two 12-tooth pair at 25 degrees, plus the overlap that the slanted teeth add.",
+ "variables": [
+  {
+   "name": "Module",
+   "param": "ring.part:m",
+   "range": [
+    1,
+    1.5
+   ],
+   "chosen": 1.2,
+   "unit": "mm"
+  },
+  {
+   "name": "Backlash",
+   "param": "ring.part:lash",
+   "range": [
+    0.3,
+    0.6
+   ],
+   "chosen": 0.4,
+   "unit": "mm"
+  },
+  {
+   "name": "Lean of the teeth",
+   "param": "ring.part:lean",
+   "range": [
+    0,
+    34
+   ],
+   "chosen": 25.0,
+   "unit": "deg"
+  },
+  {
+   "name": "Height",
+   "param": "ring.part:tall",
+   "range": [
+    10,
+    15
+   ],
+   "chosen": 14.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "gap across the teeth at least 0.32 mm so they print free",
+  "pebble at most 54 mm across its narrow side",
+  "tooth at least 1.2 mm thick",
+  "overhang on the teeth under 32 degrees",
+  "15 mm tall at most",
+  "the V no deeper than 3.3 mm"
+ ],
+ "candidates": 16170,
+ "feasible": 1688,
+ "unit": "teeth",
+ "better": "higher",
+ "best": {
+  "metric": 2.181,
+  "gap_mm": 0.329,
+  "pebble_mm": 51.4,
+  "transverse": 1.315,
+  "overlap": 0.866
+ },
+ "baseline": {
+  "what": "straight teeth, same size",
+  "metric": 1.315,
+  "met_every_limit": false,
+  "m": 1.3,
+  "lash": 0.4,
+  "lean": 0.0,
+  "tall": 14.0
+ },
+ "limits": "Assumes true tooth shapes. A real print's seams and blobs decide how smooth the first hundred turns are."
+}

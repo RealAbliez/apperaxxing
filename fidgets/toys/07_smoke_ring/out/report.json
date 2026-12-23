@@ -1,0 +1,162 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 35.0,
+ "walls": {
+  "bead.part": "passes. It is 5.463 mm. It is thinnest near [-10, 2.6, -0.2] mm.",
+  "bead_b.part": "passes. It is 5.463 mm. It is thinnest near [-10, 2.6, -0.2] mm.",
+  "core.part": "FAILS. It is 0.201 mm. It is thinnest near [-26, 5.3, -2.6] mm."
+ },
+ "overhangs": {
+  "bead.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "left",
+    "right"
+   ],
+   "others": {
+    "front": "152 mm2 NEEDS SUPPORT",
+    "back": "152 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "bead_b.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "left",
+    "right"
+   ],
+   "others": {
+    "front": "152 mm2 NEEDS SUPPORT",
+    "back": "152 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "core.part": {
+   "clean_sides": [],
+   "others": {
+    "bottom": "14 mm2 NEEDS SUPPORT",
+    "top": "14 mm2 NEEDS SUPPORT",
+    "front": "28 mm2 NEEDS SUPPORT",
+    "back": "192 mm2 NEEDS SUPPORT",
+    "left": "155 mm2 NEEDS SUPPORT",
+    "right": "148 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "core[0]": true,
+  "core[1]": true,
+  "bead[0]": true,
+  "bead[1]": true,
+  "bead[2]": true,
+  "bead[3]": true,
+  "bead[4]": true,
+  "bead[5]": true,
+  "bead[6]": true,
+  "bead[7]": true,
+  "bead[8]": true,
+  "bead_b[0]": true,
+  "bead_b[1]": true,
+  "bead_b[2]": true,
+  "bead_b[3]": true,
+  "bead_b[4]": true,
+  "bead_b[5]": true,
+  "bead_b[6]": true,
+  "bead_b[7]": true,
+  "bead_b[8]": true
+ },
+ "size_mm": [
+  73.0,
+  74.0,
+  22.0
+ ],
+ "longest_mm": 74.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "core[0] / bead_b[3]": 0.402,
+  "core[1] / bead[5]": 0.402,
+  "core[0] / bead_b[0]": 0.402,
+  "core[1] / bead[8]": 0.402,
+  "core[1] / bead_b[5]": 0.402,
+  "core[0] / bead[1]": 0.402,
+  "core[1] / bead_b[7]": 0.402,
+  "core[0] / bead[3]": 0.402,
+  "core[1] / bead_b[4]": 0.403,
+  "core[0] / bead[4]": 0.403,
+  "core[1] / bead_b[8]": 0.403,
+  "core[0] / bead[0]": 0.403,
+  "core[0] / bead_b[2]": 0.404,
+  "core[0] / bead_b[1]": 0.404,
+  "core[1] / bead[6]": 0.404,
+  "core[1] / bead[7]": 0.404,
+  "core[0] / bead[2]": 0.406,
+  "core[1] / bead_b[6]": 0.406,
+  "bead[6] / bead_b[6]": 0.433,
+  "bead[8] / bead_b[7]": 0.433,
+  "bead[5] / bead_b[5]": 0.433,
+  "bead[7] / bead_b[7]": 0.433,
+  "bead[0] / bead_b[0]": 0.433,
+  "bead[3] / bead_b[2]": 0.433,
+  "bead[4] / bead_b[3]": 0.433,
+  "bead[4] / bead_b[4]": 0.433,
+  "bead[1] / bead_b[0]": 0.433,
+  "bead[1] / bead_b[1]": 0.433,
+  "bead[2] / bead_b[2]": 0.433,
+  "bead[0] / bead_b[8]": 0.433,
+  "bead[2] / bead_b[1]": 0.433,
+  "bead[3] / bead_b[3]": 0.433,
+  "bead[5] / bead_b[4]": 0.433,
+  "bead[7] / bead_b[6]": 0.433,
+  "bead[8] / bead_b[8]": 0.433,
+  "bead[6] / bead_b[5]": 0.433,
+  "core[1] / bead[4]": 0.517,
+  "core[0] / bead_b[4]": 0.517,
+  "core[1] / bead[0]": 0.517,
+  "core[0] / bead_b[8]": 0.517,
+  "core[1] / bead_b[3]": 3.918,
+  "core[0] / bead[8]": 3.918,
+  "bead[7] / bead[8]": 6.056,
+  "bead_b[0] / bead_b[1]": 6.056,
+  "bead[5] / bead[6]": 6.056,
+  "bead_b[2] / bead_b[3]": 6.056,
+  "core[1] / bead_b[0]": 7.742,
+  "core[0] / bead[5]": 7.742
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 209,
+  "source": "4a6a038ffbb03a32"
+ },
+ "optimum": {
+  "objective": "Gap between beads round the outside, mm (minimise)",
+  "candidates": 2805,
+  "feasible": 198,
+  "best": {
+   "metric": 7.493,
+   "rim_mm": 5.202,
+   "across_mm": 74.0,
+   "hole_mm": 30.0,
+   "bead_length_mm": 7.17
+  },
+  "baseline": {
+   "what": "ten fat beads",
+   "metric": 16.036,
+   "met_every_limit": true,
+   "beads": 10.0,
+   "bead_r": 13.0,
+   "ring_r": 24.0
+  }
+ },
+ "bodies": 20,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "4a6a038ffbb03a32"
+}

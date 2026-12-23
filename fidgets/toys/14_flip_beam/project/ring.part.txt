@@ -1,0 +1,34 @@
+partdown 2
+part "Switch" {
+  material "PETG"
+  color "#3d6df2"
+  made by print(walls: 4, infill: 100)
+
+  // One piece. A shuttle hangs on two pairs of curved leaves inside a closed ring, and has two places where it stays.
+  param span: length = 75 in 40..80 "Leaf span"
+  param leaf: length = 0.8 in 0.8..1.4 "Leaf thickness"
+  param rise: length = 2.3 in 1.4..4 "Rise of each leaf"
+  param deep: length = 5 in 4..10 "Leaf width"
+  let lead = 6
+  let half = span / 2
+  let n = 48
+  let mid = formula(x, is: rise / 2 * cos(180 deg * x / half) + 0)
+  let edge = formula(i, is: [-half - 0.5 + (span + 1) * i / n, mid(-half + span * i / n)])
+  sketch frame_plan on xy {
+    ring = rect(span + 11, 44, corner: 20) - rect(span, 33, corner: 14.5)
+    up_a = polygon(plot(i, from: 0, to: 2 * n + 1, count: 2 * n + 2, at: [edge(min(i, 2 * n + 1 - i))[0], edge(min(i, 2 * n + 1 - i))[1] + 5 + leaf / 2 * (1 - 2 * floor(i / (n + 1)))]))
+    up_b = polygon(plot(i, from: 0, to: 2 * n + 1, count: 2 * n + 2, at: [edge(min(i, 2 * n + 1 - i))[0], edge(min(i, 2 * n + 1 - i))[1] - 5 + leaf / 2 * (1 - 2 * floor(i / (n + 1)))]))
+  }
+  body = extrude(frame_plan, deep)
+  sketch shuttle_plan on xy { shuttle = rect(13, 17, corner: 5, center: [0, rise / 2]) }
+  shuttle = extrude(shuttle_plan, deep + 5)
+  soft = fillet(edges(shuttle.end, shuttle.sides), 1.2)
+  sketch bowl_plan on xz(0 - rise / 2) { half = path([0, deep + 5 - 1.2], arc([5.94, deep + 5 + 0.268205], radius: 12.75, way: ccw), line([0, deep + 5 + 0.268205])) }
+  bowl = cut(bowl_plan, axis: y, at: 0)
+
+  sketch rim_plan on xy(deep) { rim = rect(span + 11, 44, corner: 20) - rect(span, 33, corner: 14.5) }
+  rim = extrude(rim_plan, 2.2)
+  rim_soft = fillet(edges(rim.end, rim.sides), 1.5)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

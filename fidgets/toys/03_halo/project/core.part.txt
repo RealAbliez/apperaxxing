@@ -1,0 +1,22 @@
+partdown 2
+part "Core" {
+  material "PETG"
+  color "#e8604c"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("ring_a.part")
+  let tall = base.tall
+  let gap = base.gap
+  let bite = base.bite
+  sketch plan on xy { outline = rect(30.6, 30.6, corner: 11.016) }
+  body = extrude(plan, tall)
+  soft = fillet(edges(body.top, body.sides) + edges(body.bottom, body.sides), 3)
+  sketch top_bowl_plan on xz(0) { half = path([0, tall - 1.3], arc([9.9, tall + 0.280103], radius: 31.8038, way: ccw), line([0, tall + 0.280103])) }
+  top_bowl = cut(top_bowl_plan, axis: y, at: 0)
+  sketch cup_0_plan on place(origin: [0, 0, tall / 2], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[16.3, 0], [16.3, bite + 1 + 1.0], [15.3 - bite - 0.45, 0.55], [15.3 - bite - 0.45, 0]]) }
+  cup_0 = cut(cup_0_plan, axis: x)
+  sketch cup_1_plan on place(origin: [0, 0, tall / 2], z: [0, -1, 0], x: [-1, 0, 0]) { half = polygon([[16.3, 0], [16.3, bite + 1 + 1.0], [15.3 - bite - 0.45, 0.55], [15.3 - bite - 0.45, 0]]) }
+  cup_1 = cut(cup_1_plan, axis: x)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

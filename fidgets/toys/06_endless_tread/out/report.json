@@ -1,0 +1,350 @@
+{
+ "notes": [
+  "NOTE slat.part: separate solids have become one",
+  "WARNING Some parts OVERLAP, as listed near the start (14 in all). Fix any that you caused.",
+  "ERROR [\"main.asm\"] The check \"no_collisions(sweep: [])\" FAILS. These share room: `slat[0]` and `slat[1]`, `slat[1]` and `slat[2]`, `slat[2]` and `slat[3]`, `slat[3]` and `slat[4]`, `slat[4]` and `slat[5]`, `slat[5]` and `slat[6]`, `slat[6]` and `slat[7]`, `slat[7]` and `slat[8]`, `slat[8]` and `slat[9]`, `slat[9]` and `slat[10]`, `slat[10]` and `slat[11]`, `slat[11]` and `slat[12]`, and 2 more."
+ ],
+ "kernel_sweep": "FAILS. These share room: `slat[0]` and `slat[1]`, `slat[1]` and `slat[2]`, `slat[2]` and `slat[3]`, `slat[3]` and `slat[4]`, `slat[4]` and `slat[5]`, `slat[5]` and `slat[6]`, `slat[6]` and `slat[7]`, `slat[7]` and `slat[8]`, `slat[8]` and `slat[9]`, `slat[9]` and `slat[10]`, `slat[10]` and `slat[11]`, `slat[11]` and `slat[12]`, and 2 more.",
+ "filament_g": 31.0,
+ "walls": {
+  "chassis.part": "FAILS. It is 0.5 mm. It is thinnest near [-2.5, -8.1, -8.2] mm.",
+  "drum.part": "passes. It is 1.554 mm. It is thinnest near [1.9, -6, 3.2] mm.",
+  "lid.part": "passes. It is 3.247 mm. It is thinnest near [-19.9, 10.1, 2.4] mm.",
+  "slat.part": "FAILS. It is 0.3 mm. It is thinnest near [4.2, -0.4, 3.2] mm."
+ },
+ "overhangs": {
+  "chassis.part": {
+   "clean_sides": [
+    "front"
+   ],
+   "others": {
+    "bottom": "310 mm2 NEEDS SUPPORT",
+    "top": "310 mm2 NEEDS SUPPORT",
+    "back": "1020 mm2 NEEDS SUPPORT",
+    "left": "506 mm2 NEEDS SUPPORT",
+    "right": "505 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "front"
+  },
+  "drum.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "back"
+  },
+  "lid.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "back"
+  },
+  "slat.part": {
+   "clean_sides": [
+    "front"
+   ],
+   "others": {
+    "bottom": "68 mm2 NEEDS SUPPORT",
+    "top": "37 mm2 NEEDS SUPPORT",
+    "back": "18 mm2 NEEDS SUPPORT",
+    "left": "24 mm2 NEEDS SUPPORT",
+    "right": "69 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "front"
+  }
+ },
+ "watertight": {
+  "chassis": true,
+  "lid": true,
+  "drum[0]": true,
+  "drum[1]": true,
+  "slat[0]": true,
+  "slat[1]": true,
+  "slat[2]": true,
+  "slat[3]": true,
+  "slat[4]": true,
+  "slat[5]": true,
+  "slat[6]": true,
+  "slat[7]": true,
+  "slat[8]": true,
+  "slat[9]": true,
+  "slat[10]": true,
+  "slat[11]": true,
+  "slat[12]": true,
+  "slat[13]": true,
+  "slat[14]": true
+ },
+ "size_mm": [
+  62.3,
+  23.4,
+  35.9
+ ],
+ "longest_mm": 62.4,
+ "overlaps_in_motion": [
+  {
+   "pair": [
+    "slat[0]",
+    "slat[1]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.085,
+   "at_s": 4.0
+  },
+  {
+   "pair": [
+    "slat[1]",
+    "slat[2]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.086,
+   "at_s": 3.62
+  },
+  {
+   "pair": [
+    "slat[8]",
+    "slat[9]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.085,
+   "at_s": 3.88
+  },
+  {
+   "pair": [
+    "slat[7]",
+    "slat[8]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.085,
+   "at_s": 5.0
+  },
+  {
+   "pair": [
+    "slat[0]",
+    "slat[14]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.085,
+   "at_s": 5.0
+  },
+  {
+   "pair": [
+    "slat[6]",
+    "slat[7]"
+   ],
+   "mm3": 0.52,
+   "thick_mm": 0.085,
+   "at_s": 5.0
+  },
+  {
+   "pair": [
+    "slat[13]",
+    "slat[14]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.086,
+   "at_s": 1.25
+  },
+  {
+   "pair": [
+    "slat[5]",
+    "slat[6]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.086,
+   "at_s": 1.25
+  },
+  {
+   "pair": [
+    "slat[12]",
+    "slat[13]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.086,
+   "at_s": 2.0
+  },
+  {
+   "pair": [
+    "slat[4]",
+    "slat[5]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.086,
+   "at_s": 2.12
+  },
+  {
+   "pair": [
+    "slat[11]",
+    "slat[12]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.086,
+   "at_s": 2.38
+  },
+  {
+   "pair": [
+    "slat[3]",
+    "slat[4]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.086,
+   "at_s": 2.38
+  },
+  {
+   "pair": [
+    "slat[10]",
+    "slat[11]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.086,
+   "at_s": 2.62
+  },
+  {
+   "pair": [
+    "slat[2]",
+    "slat[3]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.086,
+   "at_s": 2.62
+  },
+  {
+   "pair": [
+    "slat[9]",
+    "slat[10]"
+   ],
+   "mm3": 0.53,
+   "thick_mm": 0.086,
+   "at_s": 3.62
+  }
+ ],
+ "gaps_mm": {
+  "slat[0] / slat[1]": 0.0,
+  "slat[0] / slat[14]": 0.0,
+  "slat[1] / slat[2]": 0.0,
+  "slat[2] / slat[3]": 0.0,
+  "slat[3] / slat[4]": 0.0,
+  "slat[4] / slat[5]": 0.0,
+  "slat[5] / slat[6]": 0.0,
+  "slat[6] / slat[7]": 0.0,
+  "slat[7] / slat[8]": 0.0,
+  "slat[8] / slat[9]": 0.0,
+  "slat[9] / slat[10]": 0.0,
+  "slat[10] / slat[11]": 0.0,
+  "slat[11] / slat[12]": 0.0,
+  "slat[12] / slat[13]": 0.0,
+  "slat[13] / slat[14]": 0.0,
+  "drum[1] / slat[13]": 0.151,
+  "drum[1] / slat[0]": 0.151,
+  "drum[0] / slat[10]": 0.152,
+  "drum[0] / slat[11]": 0.152,
+  "drum[0] / slat[5]": 0.152,
+  "drum[1] / slat[2]": 0.152,
+  "drum[1] / slat[3]": 0.152,
+  "drum[0] / slat[6]": 0.152,
+  "drum[0] / slat[8]": 0.152,
+  "drum[1] / slat[4]": 0.153,
+  "drum[0] / slat[9]": 0.153,
+  "drum[1] / slat[12]": 0.154,
+  "drum[1] / slat[1]": 0.154,
+  "drum[1] / slat[14]": 0.154,
+  "drum[0] / slat[12]": 0.155,
+  "drum[0] / slat[4]": 0.155,
+  "drum[1] / slat[6]": 0.156,
+  "drum[1] / slat[5]": 0.156,
+  "drum[1] / slat[10]": 0.156,
+  "drum[0] / slat[2]": 0.156,
+  "drum[0] / slat[7]": 0.156,
+  "drum[1] / slat[11]": 0.156,
+  "drum[0] / slat[13]": 0.158,
+  "drum[0] / slat[3]": 0.158,
+  "drum[1] / slat[7]": 0.159,
+  "drum[0] / slat[14]": 0.159,
+  "drum[0] / slat[0]": 0.167,
+  "drum[1] / slat[9]": 0.173,
+  "chassis / drum[0]": 0.24,
+  "chassis / drum[1]": 0.24,
+  "drum[0] / slat[1]": 0.266,
+  "chassis / slat[0]": 0.4,
+  "chassis / slat[1]": 0.4,
+  "chassis / slat[2]": 0.4,
+  "chassis / slat[3]": 0.4,
+  "chassis / slat[4]": 0.4,
+  "chassis / slat[5]": 0.4,
+  "chassis / slat[6]": 0.4,
+  "chassis / slat[7]": 0.4,
+  "chassis / slat[8]": 0.4,
+  "chassis / slat[9]": 0.4,
+  "chassis / slat[10]": 0.4,
+  "chassis / slat[11]": 0.4,
+  "chassis / slat[12]": 0.4,
+  "chassis / slat[13]": 0.4,
+  "chassis / slat[14]": 0.4,
+  "lid / drum[0]": 0.4,
+  "lid / drum[1]": 0.4,
+  "lid / slat[0]": 0.4,
+  "lid / slat[1]": 0.4,
+  "lid / slat[2]": 0.4,
+  "lid / slat[3]": 0.4,
+  "lid / slat[4]": 0.4,
+  "lid / slat[5]": 0.4,
+  "lid / slat[6]": 0.4,
+  "lid / slat[7]": 0.4,
+  "lid / slat[8]": 0.4,
+  "lid / slat[9]": 0.4,
+  "lid / slat[10]": 0.4,
+  "lid / slat[11]": 0.4,
+  "lid / slat[12]": 0.4,
+  "lid / slat[13]": 0.4,
+  "lid / slat[14]": 0.4,
+  "drum[1] / slat[8]": 0.463,
+  "slat[1] / slat[14]": 3.455,
+  "slat[2] / slat[4]": 3.455,
+  "slat[5] / slat[7]": 3.456,
+  "slat[11] / slat[13]": 3.459,
+  "slat[4] / slat[6]": 3.459,
+  "slat[10] / slat[12]": 3.463
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 5.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 236,
+  "source": "00c16d4c2c226b58"
+ },
+ "optimum": {
+  "objective": "Rise and fall felt by the thumb, mm (minimise)",
+  "candidates": 6699,
+  "feasible": 721,
+  "best": {
+   "metric": 0.791,
+   "length_mm": 62.155,
+   "height_mm": 35.8,
+   "drum_centres_mm": 26.355
+  },
+  "baseline": {
+   "what": "twelve coarse slats",
+   "metric": 1.647,
+   "met_every_limit": true,
+   "n": 12.0,
+   "pitch": 12.0,
+   "drum_r": 9.0
+  }
+ },
+ "bodies": 19,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "00c16d4c2c226b58"
+}

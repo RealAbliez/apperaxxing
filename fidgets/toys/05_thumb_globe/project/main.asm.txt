@@ -6,10 +6,10 @@ assembly "Thumb globe" {
   use ridges = part("ridges.part")
   use key = part("key.part")
 
-  // Everything is drawn round the ball's centre. The crown is shown locked; it opens by turning 34 degrees anticlockwise.
+  // Everything is drawn round the ball's centre. The crown is shown locked; it opens by turning 28 degrees anticlockwise.
   joint lock = fixed(pod.centre, crown.centre, same_way: true)
   // The ball turns any way. A joint holds nothing in: the crown and the pads do that by shape.
-  joint roll = ball(pod.centre, ridges.centre, limit: 180 deg, same_way: true)
+  joint roll = ball(pod.centre, ridges.centre, limit: 80 deg, same_way: true)
   joint halves = fixed(ridges.seam_face, dots.seam_face)
   joint middle = fixed(ridges.centre, key.middle, same_way: true)
 }

@@ -23,17 +23,28 @@ def hinge(i, a, n, h):
     return R @ p, R @ u
 
 
-def frame(o, z, x):
-    M = np.eye(4); M[:3, 2] = z; M[:3, 0] = x; M[:3, 1] = np.cross(z, x); M[:3, 3] = o; return M
+def tetra(i, a, n, h):
+    """4x4 of tetrahedron i at turn a, in its own axes: x along hinge i, y along hinge i + 1, z from one to the other.
+    The signs are chosen so that at a = 0 every face with an even hinge and +y (or, seen from its other end, +x) looks up."""
+    (p, u), (q, _) = hinge(i, a, n, h), hinge((i + 1) % n, a, n, h); z = (q - p) / h; x = -u
+    M = np.eye(4); M[:3, 0] = x; M[:3, 1] = np.cross(z, x); M[:3, 2] = z; M[:3, 3] = p; return M
 
 
-def places(a, n, h, name=("sun", "sea", "key", "pin")):
-    """World transforms of every body at turn `a`. Halves: origin mid-tetrahedron, z to their own hinge, x along it."""
-    H = [hinge(i, a, n, h) for i in range(n)]; out = {}; cnt = {}
-    def put(kind, M): k = cnt.get(kind, 0); cnt[kind] = k + 1; out["%s[%d]" % (kind, k)] = M
+def places(a, n, h):
+    """Every body at turn a. Frame, filler and pin of one tetrahedron share its axes; the pin lies along its hinge i + 1."""
+    pin = np.eye(4); pin[:3, :3] = np.array([[0, -1, 0], [1, 0, 0], [0, 0, 1.0]]); pin[2, 3] = h; out = {}
     for i in range(n):
-        e, o = (i, (i + 1) % n) if i % 2 == 0 else ((i + 1) % n, i); w = (H[o][0] - H[e][0]) / h; mid = (H[o][0] + H[e][0]) / 2; s = 1 if i % 2 == 0 else -1; t = "a" if s > 0 else "b"
-        put("%s_%s" % (name[0], t), frame(mid, -w, s * H[e][1])); put("%s_%s" % (name[1], t), frame(mid, w, s * H[o][1])); put("%s_%s" % (name[2], t), frame(mid, -w, s * H[e][1]))
-        q = e if s > 0 else o                                         # the pin rides with this tetrahedron: even hinges with a, odd with b
-        put("%s_%s" % (name[3], t), frame(H[q][0], -w if s > 0 else w, s * H[q][1]))
+        M = tetra(i, a, n, h); k = i // 2; one, other = ("sun", "sea") if i % 2 == 0 else ("sea", "sun")
+        out["%s_frame[%d]" % (one, k)] = M; out["%s_filler[%d]" % (other, k)] = M; out["%s_pin[%d]" % (other, k)] = M @ pin
     return out
+
+
+if __name__ == "__main__":                                       # the resting places that main.asm needs, and a self-test of the loop
+    n, h = 6, 31.3
+    for i in (0, 1): M = tetra(i, 0, n, h); print("tetra %d" % i, "origin", (M[:3, 3] + 0.0).round(5).tolist(), "z", (M[:3, 2] + 0.0).round(7).tolist(), "x", (M[:3, 0] + 0.0).round(7).tolist())
+    worst = 0
+    for a in np.arange(0, 360, 1.0):
+        for i in range(n):
+            A, B = tetra(i, a, n, h), tetra((i + 1) % n, a, n, h)
+            worst = max(worst, abs(np.linalg.det(A[:3, :3]) - 1), np.linalg.norm(A[:3, 3] + h * A[:3, 2] - B[:3, 3]), np.linalg.norm(np.cross(A[:3, 1], B[:3, 0])), abs(A[:3, 0] @ A[:3, 2]))
+    print("worst hinge mismatch over the full turn: %.1e" % worst)

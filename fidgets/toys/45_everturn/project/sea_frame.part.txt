@@ -1,0 +1,36 @@
+partdown 2
+part "Frame, sea round" {
+  // Carries both hinges. Its two faces belong to the two blue rounds: ripples on one, grooves on the other.
+  material "PETG"
+  color "#4a78a8"
+  made by print(walls: 3, infill: 25)
+  use t = part("tetra.part")
+  body = import("frame.part")
+
+  let mid = 12.6
+  // ripple_side: the face on the +y side, with y running down it to the hinge; [0, 0] is the middle of its flat
+  frame ripple_side = place(origin: [0, 1 * mid * sin(t.lean), t.apex + mid * cos(t.lean)], z: [0, 1 * cos(t.lean), -sin(t.lean)], x: [1, 0, 0])
+  // row_side: the face on the -y side, with y running down it to the hinge; [0, 0] is the middle of its flat
+  frame row_side = place(origin: [0, -1 * mid * sin(t.lean), t.apex + mid * cos(t.lean)], z: [0, -1 * cos(t.lean), -sin(t.lean)], x: [-1, 0, 0])
+
+  // Texture: ripples. Three round grooves, 0.6 deep
+  frame ripple_axis = place(origin: [0, 1 * mid * sin(t.lean), t.apex + mid * cos(t.lean)], z: [0, 1 * sin(t.lean), cos(t.lean)], x: [1, 0, 0])
+  sketch ripple_plan on ripple_axis {
+    dot = circle(r: 0.9, center: [0, 0.3]) & rect(2, 4, center: [1, 0])
+    ring_a = circle(r: 0.9, center: [3.2, 0.3])
+    ring_b = circle(r: 0.9, center: [6.4, 0.3])
+  }
+  ripples = cut(ripple_plan, axis: y)
+
+  // Texture: five grooves that run from the hinge to the tip, 0.6 deep
+  sketch row_plan on row_side {
+    row_mid = slot(from: [0, -11.5], to: [0, 5.5], width: 1.7)
+    row_near = repeat(slot(from: [0, -6], to: [0, 5.5], width: 1.7), at: [[-3.3, 0], [3.3, 0]])
+    row_far = repeat(slot(from: [0, 0.2], to: [0, 5.5], width: 1.7), at: [[-6.6, 0], [6.6, 0]])
+  }
+  rows = cut(row_plan, depth: 0.6, draft: 30 deg)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // the next hinge, where the pin lies
+  frame far_hinge = place(origin: [0, 0, t.link], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,29 @@
+{
+ "bodies": {
+  "ring": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2794,
+   "file": "ring.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "band": {
+   "max_step_deg": 14.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 90.0,
+   "tris": 6440,
+   "file": "band.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  }
+ },
+ "seconds": 5.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 182,
+ "source": "05b76781e9abbd8a"
+}

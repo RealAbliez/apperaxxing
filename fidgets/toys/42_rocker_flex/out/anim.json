@@ -1,0 +1,21 @@
+{
+ "bodies": {
+  "rocker": {
+   "morph": 2,
+   "morph_error_mm": 0.018,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 21538,
+   "file": "rocker.part",
+   "color": "#a2607f",
+   "material": "PETG"
+  }
+ },
+ "seconds": 6.5,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 888,
+ "source": "cef6a361f557271a"
+}

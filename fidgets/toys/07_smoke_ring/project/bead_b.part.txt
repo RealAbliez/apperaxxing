@@ -1,0 +1,10 @@
+partdown 2
+part "Bead, second colour" {
+  material "PETG"
+  color "#e8604c"
+  made by print(walls: 3, infill: 25)
+
+  bead = import("bead.part")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

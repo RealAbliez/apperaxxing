@@ -1,0 +1,16 @@
+partdown 2
+part "Half b" {
+  material "PETG"
+  color "#f59b7a"
+  made by print(walls: 3, infill: 15)
+
+  // One half of the hull of two crossed discs. It prints flat side down. Two snap pins join the halves.
+  hull = import("hull.stl")
+  cut_half = cut(below: xz)
+  sketch socket_0_plan on place(origin: [0, 0, 8], z: [0, 0, 1], x: [1, 0, 0]) { half = polygon([[0, 1], [2.8, 1], [2.8, -4.9], [3.3, -5.4], [3.3, -6.2], [2, -7.8], [0, -7.8]]) }
+  socket_0 = cut(socket_0_plan, axis: y)
+  sketch socket_1_plan on place(origin: [0, 0, -8], z: [0, 0, 1], x: [1, 0, 0]) { half = polygon([[0, 1], [2.8, 1], [2.8, -4.9], [3.3, -5.4], [3.3, -6.2], [2, -7.8], [0, -7.8]]) }
+  socket_1 = cut(socket_1_plan, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

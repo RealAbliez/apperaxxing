@@ -1,12 +1,90 @@
-{"id": 5, "slug": "thumb_globe", "name": "Thumb globe", "family": "Spin & roll",
+{
+ "id": 5,
+ "slug": "thumb_globe",
+ "name": "Thumb globe",
+ "family": "Spin & roll",
  "tagline": "A trackball for no computer",
- "mechanism": "Captive ball in a socket", "gesture": "Roll the ball any way with your thumb",
- "how": "x", "feel": "x", "noise": "soft", "hands": 1, "eyes_free": true,
- "best_for": "x", "why_optimal": "x", "assembly": "x",
+ "mechanism": "Captive ball in a socket",
+ "gesture": "Roll the ball any way with your thumb",
+ "how": "Hold the pod in your palm and roll the ball any way with your thumb. It rides on six small raised pads, so it turns freely in every direction. The wavy collar closes over the ball past its middle and keeps it in.",
+ "feel": "A smooth roll that changes under the skin as dimples give way to combed grooves.",
+ "noise": "soft",
+ "hands": 1,
+ "eyes_free": true,
+ "best_for": "Long calls and reading, with the hand resting on the desk or in a lap",
+ "why_optimal": "One sweep of the thumb rolls 23.4 mm of ball before it lifts, slips or meets the collar, against 8.6 mm for three pads at 45 degrees and a plain round collar. Six pads at 56 degrees was the best of 11,075 workable designs; the best with three pads managed 14.6 mm.",
+ "assembly": "Print the two ball halves at 0.12 mm layers for the smoothest roll. Push the key into one half until it clicks, then push the other half on. Drop the ball in the pod, set the collar on so it falls home, and turn it clockwise until its three catches click. To clean it, turn the collar back firmly.",
  "in_place": false,
- "print_side": {"pod.part": "bottom", "crown.part": "bottom", "dots.part": "bottom", "ridges.part": "bottom", "key.part": "bottom"},
- "materials": ["PETG"],
- "contacts": [["dots", "pod", "the ball rests on six pads"], ["ridges", "pod", "the ball rests on six pads"]],
- "flexures": [], "holds": {},
- "xray": ["pod"], "explode": {"crown": [0, 0, 22], "ridges": [0, 0, 48], "key": [0, 0, 30], "dots": [0, 0, 26]},
- "camera": {"az": 35, "el": 34, "zoom": 1.0, "hero": 0.35}}
+ "print_side": {
+  "pod.part": "bottom",
+  "crown.part": "bottom",
+  "dots.part": "bottom",
+  "ridges.part": "bottom",
+  "key.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "dots",
+   "pod",
+   "the ball rests on the pod's six pads and slides on them as it rolls"
+  ],
+  [
+   "ridges",
+   "pod",
+   "the ball rests on the pod's six pads and slides on them as it rolls"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "crown.part",
+   "thick_mm": 1.25,
+   "strain_pct": 0.94,
+   "limit_pct": 2.5,
+   "how": "catch leaf: 3 t d / (2 L^2), t 1.25, d 0.45, L 9.5; 1.35 % if both parts print 0.1 proud"
+  },
+  {
+   "part": "key.part",
+   "thick_mm": 1.2,
+   "strain_pct": 1.63,
+   "limit_pct": 2.5,
+   "how": "snap leg: 3 t d / (2 L^2), t 1.2, d 0.55, L 7.8; only bent once, on assembly"
+  }
+ ],
+ "holds": {
+  "crown": "Three lugs sit under a roof in the pod, so it can't lift. Three sprung bumps stop it turning back: about 200 N mm to undo, against under 10 N mm that the ball can drag on it."
+ },
+ "xray": [
+  "pod"
+ ],
+ "explode": {
+  "dots": [
+   0,
+   0,
+   20
+  ],
+  "key": [
+   0,
+   0,
+   26
+  ],
+  "ridges": [
+   0,
+   0,
+   36
+  ],
+  "crown": [
+   0,
+   0,
+   62
+  ]
+ },
+ "camera": {
+  "az": 35,
+  "el": 34,
+  "zoom": 1.0,
+  "hero": 2.45
+ }
+}

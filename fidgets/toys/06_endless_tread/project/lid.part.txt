@@ -1,0 +1,19 @@
+partdown 2
+part "Lid" {
+  material "PETG"
+  color "#8a5a83"
+  made by print(walls: 3, infill: 25)
+
+  use f = part("chassis.part")
+  let half = f.half
+  sketch cheek_plan on xz(-f.inner - 3.4) { outline = slot(from: [-half, 0], to: [half, 0], width: 2 * f.edge) - repeat(circle(d: 7.5), at: [[-half, 0], [half, 0]]) }
+  cheek = extrude(cheek_plan, 3.4)
+  soft = fillet(edges(near: [0, f.inner + 3.4, f.edge]), 2)
+  sketch window_plan on xz(-f.inner) { w = slot(from: [-half, 0], to: [half, 0], width: 2 * f.run - 5) - repeat(circle(d: 14), at: [[-half, 0], [half, 0]]) - rect(2 * half, 5) - rect(5, 60) - repeat(rect(4, 60), at: [[-half, 0], [half, 0]]) - repeat(rect(12, 4), at: [[-half - 9, 0], [half + 9, 0]]) }
+  windows = cut(window_plan, depth: 3.4)
+  sketch sink_plan on place(origin: [half, 0, 0], z: [0, 0, 1], x: [1, 0, 0]) { s = polygon([[0, f.inner + 2.6], [3.75, f.inner + 2.6], [5.2, f.inner + 4.05], [5.2, f.inner + 9], [0, f.inner + 9]]) }
+  sink = cut(sink_plan, axis: y)
+  sink_b = mirror(sink, across: yz)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

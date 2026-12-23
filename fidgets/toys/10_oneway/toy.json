@@ -1,0 +1,68 @@
+{
+ "id": 10,
+ "slug": "oneway",
+ "name": "One way",
+ "family": "Click & snap",
+ "mechanism": "Ratchet with phased pawls",
+ "gesture": "Thumb the wheel one way; it ticks and won't go back",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "core.part": "bottom",
+  "wheel.part": "bottom",
+  "lid.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "core",
+   "wheel",
+   "the pawls ride on the teeth, and the wheel rests on the floor"
+  ],
+  [
+   "core",
+   "lid",
+   "the post holds the lid"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "core.part",
+   "thick_mm": 1.0,
+   "strain_pct": 0.9,
+   "limit_pct": 2.5,
+   "how": "pawl as a tip-loaded cantilever: 3 t d / (2 L^2)"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "wheel": [
+   0,
+   0,
+   16
+  ],
+  "lid": [
+   0,
+   0,
+   32
+  ]
+ },
+ "camera": {
+  "az": 15,
+  "el": 52,
+  "zoom": 1,
+  "hero": 0.5
+ },
+ "tagline": "A wheel that ticks forward and never back",
+ "how": "Pinch the middle and push the wheel round with your thumb. Three springy pawls take turns to climb a tooth and drop off, and any one of them stops the wheel from going back.",
+ "feel": "Fine, quick ticks one way and a solid stop the other.",
+ "noise": "click",
+ "best_for": "working through a long page",
+ "why_optimal": "Three staggered pawls give 99 ticks a turn; one pawl on a wheel you can print the same way gives 24.",
+ "assembly": "Lower the wheel over the pawls while turning it, then press the lid on until the post clicks.",
+ "loop_note": "the wheel moves on by whole teeth, a third of a turn, and its grips are alike"
+}

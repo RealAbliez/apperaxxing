@@ -1,0 +1,18 @@
+partdown 2
+part "Base" {
+  material "PETG"
+  color "#2a9d8f"
+  made by print(walls: 4, infill: 100)
+
+  // Solid, heavy belly with a round underside. It prints upside down on its flat top.
+  param belly: length = 38 in 22..42 "Radius of the round underside"
+  param split: length = 11 in 8..24 "Height where the shell starts"
+  param tall: length = 55 in 38..56 "Overall height"
+  let rim = sqrt(belly * belly - (belly - split) * (belly - split))
+  let g = rim - 3.35
+  let lip = split + 4.1
+  sketch section on xz { half = path([0, 0], arc([rim, split], center: [0, belly], way: ccw), line([rim - 4.1, lip]), line([g - 1.95, lip]), line([g - 1.95, lip - 1.4]), line([g - 1.55, lip - 1.8]), line([g - 1.55, lip - 2.6]), line([g - 1.95, lip - 3]), line([g - 1.95, split - 0.9]), line([g - 3.8, split - 0.9]), line([g - 3.8, lip]), line([0, lip])) }
+  base = revolve(section, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

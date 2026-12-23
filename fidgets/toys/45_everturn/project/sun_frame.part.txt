@@ -1,0 +1,31 @@
+partdown 2
+part "Frame, sun round" {
+  // Carries both hinges. Its two faces belong to the two yellow rounds: a hollow on one, dimples on the other.
+  material "PETG"
+  color "#ffd66b"
+  made by print(walls: 3, infill: 25)
+  use t = part("tetra.part")
+  body = import("frame.part")
+
+  let mid = 12.6
+  // day: the face on the +y side, with y running down it to the hinge; [0, 0] is the middle of its flat
+  frame day = place(origin: [0, 1 * mid * sin(t.lean), t.apex + mid * cos(t.lean)], z: [0, 1 * cos(t.lean), -sin(t.lean)], x: [1, 0, 0])
+  // dusk: the face on the -y side, with y running down it to the hinge; [0, 0] is the middle of its flat
+  frame dusk = place(origin: [0, -1 * mid * sin(t.lean), t.apex + mid * cos(t.lean)], z: [0, -1 * cos(t.lean), -sin(t.lean)], x: [-1, 0, 0])
+
+  // Texture: one hollow for the thumb, 13 across and 0.9 deep
+  let ball_r = (6.5 * 6.5 + 0.9 * 0.9) / (2 * 0.9)
+  frame hollow_axis = place(origin: [0, 1 * mid * sin(t.lean), t.apex + mid * cos(t.lean)], z: [0, 1 * sin(t.lean), cos(t.lean)], x: [1, 0, 0])
+  sketch hollow_plan on hollow_axis { half = path([0, -0.9], arc([ball_r, ball_r - 0.9], center: [0, ball_r - 0.9], way: ccw), line([0, ball_r - 0.9])) }
+  hollow = cut(hollow_plan, axis: y)
+
+  // Texture: ten dimples in a triangle, 0.8 deep
+  let d_row = 3.7
+  let dots = [[0, -2 * d_row * 0.866], [-d_row / 2, -d_row * 0.866], [d_row / 2, -d_row * 0.866], [-d_row, 0], [0, 0], [d_row, 0], [-1.5 * d_row, d_row * 0.866], [-d_row / 2, d_row * 0.866], [d_row / 2, d_row * 0.866], [1.5 * d_row, d_row * 0.866]]
+  sketch dot_plan on dusk { dimples = repeat(circle(d: 2.6), at: dots) }
+  dimples = cut(dot_plan, depth: 0.8, draft: 30 deg)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // the next hinge, where the pin lies
+  frame far_hinge = place(origin: [0, 0, t.link], z: [0, 0, 1], x: [0, 1, 0])
+}

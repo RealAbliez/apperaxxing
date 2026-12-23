@@ -1,0 +1,16 @@
+partdown 2
+part "Cap" {
+  material "PETG"
+  color "#5c6f9e"
+  made by print(walls: 3, infill: 25)
+
+  use core = part("core.part")
+  let z0 = core.top_z
+  sketch plan on xy(z0) { cap = circle(r: 17) - circle(r: 3.65) }
+  cap = extrude(plan, 3.6)
+  soft = chamfer(edges(near: [17, 0, z0 + 3.6]), 1.2)
+  sketch sink_plan on xz { half = polygon([[0, z0 + 1.2], [5.2, z0 + 1.2], [5.2, z0 + 5], [0, z0 + 5]]) }
+  sink = cut(sink_plan, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

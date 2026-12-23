@@ -1,0 +1,55 @@
+partdown 2
+part "Filler (plain, before colour and texture)" {
+  // The other half of the tetrahedron. It drops into a frame along z and is then trapped under the next frame's barrel.
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  use t = part("tetra.part")
+  use f = part("frame.part")
+  body = import("tetra.part")
+
+  // Between the frame's noses, with a hair of room
+  param room: length = 0.1 in 0.05..0.2 "Gap between filler and frame"
+  let y_max = t.nose_in - 0.15
+  let x_min = t.barrel_half + 0.15
+  let far = 60
+  sketch between on xy { strip = rect(far, 2 * y_max) }
+  between_noses = cut(between, outside: true)
+
+  // The split, seen from the other side: everything under it goes, but only as far out as the frame reaches
+  let k = t.link / (2 * t.half_edge)
+  let side = k / sqrt(1 + k * k)
+  let up = room * sqrt(1 + 2 * k * k)
+  let roof = formula(is: polygon([[0, 0], [x_min, -side * x_min], [x_min, -40], [-x_min, -40], [-x_min, -side * x_min]]))
+  // here the sketch's x is the part's x, and its y leans off z
+  frame crease_a = place(origin: [0, 0, t.link / 2 + up], z: [0, -1, -k], x: [1, 0, 0])
+  frame crease_b = place(origin: [0, 0, t.link / 2 + up], z: [0, -1, k], x: [1, 0, 0])
+  sketch roof_a on crease_a { cut_a = roof() }
+  sketch roof_b on crease_b { cut_b = roof() }
+  split_a = cut(roof_a)
+  split_b = cut(roof_b)
+
+  // Hinge 0: the tips stay clear of the noses that turn there
+  nose_room = cut(below: xy(t.clear_r))
+
+  // Hinge 1: a flat ridge just under the barrel. It is the bed side, and the barrel over it keeps the filler in.
+  param under: length = 0.35 in 0.25..0.6 "Gap between this ridge and the barrel over it"
+  let barrel_reach = sqrt((t.bore_r + 1.2) * (t.bore_r + 1.2) + (t.barrel_r * 1.41421 - t.bore_r - 1.2) * (t.barrel_r * 1.41421 - t.bore_r - 1.2))
+  ridge = cut(above: xy(t.link - barrel_reach - under))
+
+  // Snap stem: two prongs down into the frame's pocket. The slots beside them run up into the filler, which makes the prongs long and easy on the plastic.
+  param root: length = 18 in 16..20 "Height where the prongs begin"
+  param prong_t: length = 1.7 in 1.2..2 "Thickness of each prong"
+  sketch slot_plan on xy(root) { slot_box = rect(2 * f.stem_x + 1.6, f.stem_w + 1.6, corner: 0.8) }
+  prong_room = cut(slot_plan, depth: root)
+  let sx = f.stem_x
+  let sz = f.stem_end
+  let hold = f.gz + 1.4 - 0.15 - 0.03
+  let prong = formula(m, is: polygon([[m * (sx - prong_t), root + 1], [m * sx, root + 1], [m * sx, hold + f.bead], [m * (sx + f.bead), hold], [m * (sx + f.bead), hold - 0.5], [m * (sx - 0.4), sz], [m * (sx - prong_t), sz]]))
+  sketch prong_plan on xz(-f.stem_w / 2) {
+    right_prong = prong(1)
+    left_prong = prong(-1)
+  }
+  prongs = extrude(prong_plan, f.stem_w)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

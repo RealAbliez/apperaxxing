@@ -1,0 +1,51 @@
+{
+ "id": 45,
+ "slug": "everturn",
+ "name": "Everturn",
+ "family": "Fold & link",
+ "tagline": "A ring that keeps turning through its own middle",
+ "mechanism": "Kaleidocycle ring of tetrahedra",
+ "gesture": "Roll the ring inwards with both hands",
+ "how": "Hold the ring on both sides and roll the blocks in towards the middle. Six hinged blocks turn together and keep turning, so four different rounds of faces come up one after another.",
+ "feel": "A steady rolling fold that never reaches an end, with a different texture each quarter turn.",
+ "noise": "soft",
+ "hands": 2,
+ "eyes_free": true,
+ "best_for": "listening to something long",
+ "why_optimal": "The hole in the middle closes to 4.9 % of the ring's width at its tightest, against 15.7 % for eight regular tetrahedra.",
+ "assembly": "Drop each filler into its frame, join the frames nose to barrel, and push a split pin through each hinge until its barbs spring out. Close the ring with the last pin.",
+ "in_place": false,
+ "print_side": {
+  "pin.part": "bottom",
+  "sea_filler.part": "top",
+  "sea_frame.part": "top",
+  "sun_filler.part": "top",
+  "sun_frame.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [],
+ "flexures": [
+  {
+   "part": "pin.part",
+   "thick_mm": 1.2,
+   "strain_pct": 0.24,
+   "limit_pct": 2.5,
+   "how": "split barbed end closes once as it is pushed through the hinge; the thinnest reading is the barb's own edge"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 20,
+  "el": 42,
+  "zoom": 1.0,
+  "hero": 1.2
+ },
+ "walls_ok": {
+  "sea_frame.part": "only where the slanted split between frame and filler runs out to an edge; the bodies behind it are solid",
+  "sun_frame.part": "only where the slanted split between frame and filler runs out to an edge; the bodies behind it are solid"
+ }
+}

@@ -1,0 +1,4 @@
+partdown 2
+assembly "Dome field" {
+  use pad = part("pad.part")
+}

@@ -1,0 +1,32 @@
+partdown 2
+part "Chassis" {
+  material "PETG"
+  color "#8a5a83"
+  made by print(walls: 3, infill: 25)
+
+  // Side cheek with the spine and two axle posts. The other cheek snaps onto the posts.
+  param n: count = 15 in 12..22 "Slats"
+  param pitch: length = 8.75 in 7..12 "Hinge to hinge"
+  param drum_r: length = 9.75 in 6..13 "Drum radius"
+  let run = drum_r + 2.75
+  let apart = (n * pitch - 2 * pi * run) / 2 + 0.25
+  let half = apart / 2
+  let edge = run + 3
+  let inner = 7.8
+  sketch cheek_plan on xz(inner) { outline = slot(from: [-half, 0], to: [half, 0], width: 2 * edge) }
+  cheek = extrude(cheek_plan, 3.4)
+  soft = fillet(edges(cheek.end, cheek.sides), 2)
+  sketch window_plan on xz(inner + 3.4) { w = slot(from: [-half, 0], to: [half, 0], width: 2 * run - 5) - repeat(circle(d: 14), at: [[-half, 0], [half, 0]]) - rect(2 * half, 5) - rect(5, 60) - repeat(rect(4, 60), at: [[-half, 0], [half, 0]]) - repeat(rect(12, 4), at: [[-half - 9, 0], [half + 9, 0]]) }
+  windows = cut(window_plan, depth: 3.4)
+  sketch spine_plan on xz(inner + 0.5) { outline = rect(apart - 2 * drum_r - 1.6, 2 * drum_r - 1, corner: 2) }
+  spine = extrude(spine_plan, 2 * inner + 0.3, down: true)
+  sketch post_plan on xz(inner + 0.5) { p = repeat(circle(d: 7), at: [[-half, 0], [half, 0]]) }
+  posts = extrude(post_plan, 2 * inner + 3.05, down: true)
+  sketch barb_plan on place(origin: [half, 0, 0], z: [0, 0, 1], x: [1, 0, 0]) { half_barb = polygon([[0, inner + 2.45], [3.5, inner + 2.45], [4, inner + 2.95], [4, inner + 3.2], [2.8, inner + 4.4], [0, inner + 4.4]]) }
+  barb = revolve(barb_plan, axis: y)
+  barb_b = mirror(barb, across: yz)
+  sketch slit_plan on xz(-inner - 5) { s = repeat(rect(1.4, 10), at: [[-half, 0], [half, 0]]) }
+  slits = cut(slit_plan, depth: 12)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,47 @@
+partdown 2
+part "Rounded tetrahedron (stock for frame and filler)" {
+  // Not printed itself. frame.part and filler.part each cut their share out of it.
+  // x runs along hinge 0 (at z = 0), y along hinge 1 (at z = link).
+  material "PETG"
+
+  // why: these five numbers are the winner of optimize.py; change them there first
+  param bodies: count = 6 in 6..10 "Tetrahedra in the ring"
+  param link: length = 31.3 in 24..36 "From hinge to hinge, through one tetrahedron"
+  param reach: length = 15.9 in 12..18 "Middle of a hinge to the tip of its nose"
+  param pin_d: length = 3.7 in 3.4..4.4 "Hinge pin"
+  param seam: length = 0.9 in 0.7..1.4 "Even gap between two neighbours when they shut"
+
+  param play: length = 0.25 in 0.2..0.35 "Clearance round the pin, each side"
+  param end_play: length = 0.3 in 0.2..0.4 "Clearance between barrel and nose, each side"
+  param soft: length = 2.5 in 2..4 "Radius of the long edges"
+
+  // why: with this half length the faces of two neighbours are parallel when they shut, so the seam is even
+  let half_edge = link / tan(360 deg / bodies)
+  let lean = atan(half_edge / link)
+  let inset = seam / 2 / cos(lean)
+  let apex = inset / tan(lean)
+
+  // hinge hardware, used by all the other files
+  let hook = 0.5
+  let pin_flat = pin_d / 2 - 0.3
+  let sink = 1.2
+  let floor_t = 2.4
+  let nose_r = pin_d / 2 + hook + 0.1 + 1.5
+  let barrel_half = reach - sink - floor_t - end_play
+  let nose_in = barrel_half + end_play
+  let bore_r = pin_d / 2 + play
+  let barrel_r = bore_r + 1.65
+  let neck_w = 4.6
+  // why: a frame's nose neck is as wide as this circle allows; the neighbour's tips are cut back to it
+  let clear_r = 5.7
+
+  let far = link + 4
+  sketch wedge_plan on yz { wedge = polygon([[0, apex], [far * tan(lean) - inset, far], [inset - far * tan(lean), far]]) }
+  wedge = extrude(wedge_plan, 60, both: true)
+  sketch roof_plan on xz { roof = polygon([[0, link - apex], [inset - far * tan(lean), link - far], [far * tan(lean) - inset, link - far]]) }
+  roof = cut(roof_plan, outside: true)
+  // why: the four sharp corners go before the rounding, so each long edge rounds cleanly from end to end
+  sketch tips_plan on xy { square = rect(2 * reach + 0.6, 2 * reach + 0.6) }
+  tips = cut(tips_plan, outside: true)
+  long_edges = fillet(edges(wedge.sides, roof.walls), soft)
+}

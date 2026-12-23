@@ -1,0 +1,21 @@
+{
+ "bodies": {
+  "ring": {
+   "morph": 2,
+   "morph_error_mm": 0.0,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 8018,
+   "file": "ring.part",
+   "color": "#3d6df2",
+   "material": "PETG"
+  }
+ },
+ "seconds": 4.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 359,
+ "source": "1034ff102220920c"
+}

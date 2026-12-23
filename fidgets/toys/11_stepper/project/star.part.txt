@@ -10,10 +10,10 @@ part "Star" {
   let slot_half = base.pin_r + base.slot_air
   let slot_floor = c - base.crank_r - slot_half
   // Width of lobe left beside each slot. It is rounded right over, so the star has petals and no points.
-  param lobe_t: length = 1.9 in 1.5..3 "Lobe thickness at the rim"
+  param lobe_t: length = 3.8 in 1.5..4.5 "Lobe thickness at the rim"
   let lock_r = base.crank_r - slot_half - lobe_t
-  param bore_r: length = 5.3 in 5..6 "Bore"
-  param arm_t: length = 1.3 in 1..1.6 "Clip arm thickness"
+  param bore_r: length = 5.6 in 5..6 "Bore"
+  param arm_t: length = 1.6 in 1..1.8 "Clip arm thickness"
   let slit = 1.3
   let polar = formula(r, a, is: [r * cos(a), r * sin(a)])
 
@@ -22,11 +22,16 @@ part "Star" {
     disc = circle(r: base.star_r)
     slots = spin(turn(slot(from: [slot_floor + slot_half, 0], to: [40, 0], width: 2 * slot_half), 180 deg / n - 90 deg), count: n)
     arcs = spin(circle(r: lock_r, center: [0, 0 - c]), count: n)
-    petals = round(disc - slots - arcs, 0.9)
+    petals = round(disc - slots - arcs, 1.8)
     outline = petals - circle(r: bore_r)
   }
   star = extrude(star_plan, base.star_t)
-  top_edge = chamfer(edges(star.top, star.sides), 0.7)
+  top_edge = chamfer(edges(star.top, star.sides), 0.6)
+  // Each locking arc opens into a 45 degree cone, so the crank's thumb disc can nest into the star and sit lower.
+  param cone_z: length = 2 in 0.8..2.4 "Depth of the coned scallops"
+  sketch cone_plan on yz { cone = polygon([[0 - c, base.star_t - cone_z], [lock_r - c, base.star_t - cone_z], [lock_r - c + cone_z + 1, base.star_t + 1], [0 - c, base.star_t + 1]]) }
+  cone = cut(cone_plan, axis: y, at: 0 - c)
+  cones = spin(cone, count: n, about: z)
   bottom_edge = chamfer(edges(star.bottom, star.sides), 0.4)
 
   // Two clip arms, 140 deg long, curl round the bore and flex outward to pass the post's head.
@@ -56,6 +61,11 @@ part "Star" {
   sketch nose_top on xz { ramp = polygon([[3, base.star_t + 0.1], [nose_r + 0.5, base.star_t + 0.1], [3, base.star_t - nose_r + 2.6]]) }
   nose_tops = cut(nose_top, axis: y)
 
-  frame print_bed = place(star.top, at: [0, 0])
+  // One petal carries a dimple, so eye and fingertip can tell where the star has got to.
+  let mark_at = -12.2
+  sketch mark_plan on yz { mark = path([mark_at, base.star_t - 0.9], arc([mark_at + 2.1, base.star_t + 0.1], radius: 2.7, way: ccw), line([mark_at, base.star_t + 3])) }
+  mark = cut(mark_plan, axis: y, at: mark_at)
+
+  frame print_bed = place(star.bottom, at: [0, 0])
   frame axis_low = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

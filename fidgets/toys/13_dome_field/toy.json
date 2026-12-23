@@ -1,0 +1,47 @@
+{
+ "id": 13,
+ "slug": "dome_field",
+ "name": "Dome field",
+ "family": "Click & snap",
+ "mechanism": "Bistable snap-through domes",
+ "gesture": "Pop the domes through, turn it over, pop them back",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "pad.part": "front"
+ },
+ "materials": [
+  "TPU 95A"
+ ],
+ "contacts": [],
+ "flexures": [
+  {
+   "part": "pad.part",
+   "thick_mm": 0.8,
+   "strain_pct": 14,
+   "limit_pct": 25,
+   "how": "dome turned inside out: about twice t / R of the sphere"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 12,
+  "el": 50,
+  "zoom": 1,
+  "hero": 0.33
+ },
+ "tagline": "Pop seven domes, turn it over, pop them back",
+ "how": "Press each dome with your thumb until it pops through. When all seven are down, turn the pad over and they're ready again.",
+ "feel": "Soft rubber that gives way all at once. The domes at the back are firmer.",
+ "noise": "soft",
+ "best_for": "long journeys",
+ "why_optimal": "Each dome stands 6.5 times as high as it is thick, against 4 for a usual shallow button; it needs about 5.5 to stay popped.",
+ "assembly": "Prints in one piece from soft TPU, standing on its flat edge with a brim.",
+ "loop_note": "",
+ "walls_ok": {
+  "pad.part": "only where the coned rims meet the domes"
+ }
+}

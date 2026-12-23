@@ -1,0 +1,63 @@
+{
+ "objective": "Strain in a spring at each click (minimise)",
+ "model": "Each spring as a cantilever the full height of the stack; click torque from the slope of a round notch with friction 0.25.",
+ "variables": [
+  {
+   "name": "Spring thickness",
+   "param": "core.part:arm_t",
+   "range": [
+    0.8,
+    1.4
+   ],
+   "chosen": 0.8,
+   "unit": "mm"
+  },
+  {
+   "name": "Spring length",
+   "param": "core.part:arm_len",
+   "range": [
+    8,
+    14
+   ],
+   "chosen": 12.5,
+   "unit": "mm"
+  },
+  {
+   "name": "Notch depth",
+   "param": "core.part:notch",
+   "range": [
+    0.4,
+    1.2
+   ],
+   "chosen": 0.6,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "click torque 14 to 32 N·mm",
+  "notches at least 0.6 mm deep, to be felt through a print",
+  "each spring fits its quarter of the core"
+ ],
+ "candidates": 1547,
+ "feasible": 1,
+ "unit": "%",
+ "better": "lower",
+ "best": {
+  "metric": 0.33,
+  "torque_nmm": 29.78,
+  "spring_force_n": 1.804,
+  "sweep_deg": 75.389
+ },
+ "baseline": {
+  "what": "10 mm springs of the same thickness",
+  "metric": 0.576,
+  "met_every_limit": false,
+  "arm_t": 0.8,
+  "arm_len": 10.0,
+  "notch": 0.65
+ },
+ "limits": "A bump near one end of a tall spring twists it a little, so the top and bottom rings will feel slightly softer.",
+ "at_range_edge": [
+  "arm_t"
+ ]
+}

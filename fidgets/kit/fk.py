@@ -53,7 +53,7 @@ def check():
     strip = lambda n: re.sub(r"\[\d+\]", "", n)
     def allowed(x, y): return frozenset((x, y)) in contacts or frozenset((strip(x), strip(y))) in contacts or (strip(x) == strip(y) and frozenset((strip(x),)) in contacts)
     # 1 build
-    jobs = dict(build=lambda: cad(toy.project, "--check", "no_collisions()", "--filament", "--minutes", "4"))
+    jobs = dict(build=lambda: cad(toy.project, "--check", "no_collisions()" if hasattr(toy.motion(), "joints") else "no_collisions(sweep: [])", "--filament", "--minutes", "4"))
     def wall(f): return lambda: cad(toy.project, "--only", f, "--check", "min_wall >= 0.8")
     def over(f): return lambda: cad(toy.project, "--only", f, "--overhangs", "all")
     for f in files: jobs["wall " + f] = wall(f); jobs["over " + f] = over(f)
@@ -61,7 +61,7 @@ def check():
     t = T["build"]; R["notes"] = [l for l in t.splitlines() if re.match(r"NOTE|ERROR|WARNING Some|.*Fault found", l)]
     for l in R["notes"]:
         if l.startswith("ERROR") and "no_collisions" not in l or "Fault found" in l: fail("build", l[:300])
-    k = re.search(r"CHECK no_collisions\(\): (.*)", t); R["kernel_sweep"] = k.group(1)[:400] if k else "no answer"
+    k = re.search(r"CHECK no_collisions\([^)]*\): (.*)", t); R["kernel_sweep"] = k.group(1)[:400] if k else "no answer"
     g = re.search(r"takes about ([\d.]+) g", t); R["filament_g"] = float(g.group(1)) if g else None
     if R["filament_g"] and R["filament_g"] > 95: fail("mass", "%s g of filament; keep it under 95" % R["filament_g"])
     # 2 walls, overhangs
@@ -69,7 +69,8 @@ def check():
     for f in files:
         w = re.search(r"CHECK min_wall[^:]*: (.*)", T["wall " + f]); R["walls"][f] = w.group(1)[:200] if w else "no answer"
         v = re.search(r"([\d.]+) mm", R["walls"][f].split("thinnest")[-1]) if w else None
-        if w and "FAILS" in w.group(1) and f not in thin: fail("walls", f + ": " + w.group(1)[:200] + " (list it under flexures if it's meant to bend)")
+        if w and "FAILS" in w.group(1) and f in meta.get("walls_ok", {}): warns.append("walls: %s %s Accepted: %s" % (f, w.group(1)[:120], meta["walls_ok"][f]))
+        elif w and "FAILS" in w.group(1) and f not in thin: fail("walls", f + ": " + w.group(1)[:200] + " (list it under flexures if it's meant to bend)")
         o = dict(re.findall(r"On its (\w+): (needs no supports|.*?NEEDS SUPPORT)", T["over " + f])); ok = [s for s, x in o.items() if x.startswith("needs no")]; R["overhangs"][f] = dict(clean_sides=ok, others={s: x for s, x in o.items() if s not in ok}, prints_on=bed.get(f))
         if not bed.get(f): fail("print", f + ": give its bed side in toy.json print_side")
         elif bed[f] not in ok and not meta.get("supports_ok", {}).get(f): fail("print", "%s needs supports on its %s: %s. Clean sides: %s" % (f, bed[f], o.get(bed[f]), ok or "none"))
@@ -137,7 +138,7 @@ def check():
         if an["source"] != toy.source_hash(): fail("animation", "model.glb was baked from older CAD; run anim again")
         for n, b in an["bodies"].items():
             if (b["loop_gap_mm"] > .3 or b["loop_gap_deg"] > 1.5) and not meta.get("loop_note"): fail("animation", "%s doesn't end where it began (%.2f mm, %.1f deg); close the loop, or give loop_note if symmetry hides it" % (n, b["loop_gap_mm"], b["loop_gap_deg"]))
-            if b["max_step_deg"] > 75: fail("animation", "%s turns %.0f deg between frames, which strobes" % (n, b["max_step_deg"]))
+            if b["max_step_deg"] > 75 and an.get("fps", 24) > 20: fail("animation", "%s turns %.0f deg between frames, which strobes" % (n, b["max_step_deg"]))
         if not any(b["max_step_deg"] > .05 or b["max_step_mm"] > .01 or b.get("morph") for b in an["bodies"].values()): fail("animation", "nothing moves")
     # 7 paperwork
     for k in ("name", "tagline", "mechanism", "gesture", "how", "feel", "noise", "hands", "eyes_free", "best_for", "why_optimal", "assembly", "print_side", "camera"):

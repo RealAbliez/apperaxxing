@@ -1,0 +1,78 @@
+{
+ "objective": "Jump between the two resting places, mm (maximise)",
+ "model": "Thin-beam theory for a leaf made in its first buckled shape and held from twisting (two leaves tied at mid span): peak push 1480 E I h / L^3 per leaf, and half that to go back.",
+ "variables": [
+  {
+   "name": "Leaf span",
+   "param": "ring.part:span",
+   "range": [
+    40,
+    80
+   ],
+   "chosen": 75.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Leaf thickness",
+   "param": "ring.part:leaf",
+   "range": [
+    0.8,
+    1.2
+   ],
+   "chosen": 0.8,
+   "unit": "mm"
+  },
+  {
+   "name": "Leaf rise",
+   "param": "ring.part:rise",
+   "range": [
+    1.4,
+    4
+   ],
+   "chosen": 2.3,
+   "unit": "mm"
+  },
+  {
+   "name": "Leaf width",
+   "param": "ring.part:deep",
+   "range": [
+    4,
+    9
+   ],
+   "chosen": 5.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "rise at least 2.6 times the thickness (it needs 2.31 to stay put)",
+  "peak push 3 to 7 N",
+  "at least 1.5 N to send it back",
+  "leaf strain at most 1.6 %",
+  "at most 86 mm wide",
+  "leaves at least 5 mm wide"
+ ],
+ "candidates": 33210,
+ "feasible": 6,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 4.6,
+  "push_n": 6.885,
+  "return_push_n": 3.443,
+  "strain_pct": 0.646,
+  "rise_over_thickness": 2.875
+ },
+ "baseline": {
+  "what": "short leaves of the usual 50 mm",
+  "metric": 3.0,
+  "met_every_limit": false,
+  "span": 50.0,
+  "leaf": 0.8,
+  "rise": 1.5,
+  "deep": 5.0
+ },
+ "limits": "Theory for ideal leaves with rigid ends. Printed plastic creeps, so leave it in either resting place, never held halfway.",
+ "at_range_edge": [
+  "leaf"
+ ]
+}

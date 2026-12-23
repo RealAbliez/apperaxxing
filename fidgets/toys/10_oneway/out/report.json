@@ -1,0 +1,105 @@
+{
+ "notes": [
+  "NOTE core.part: faces that nearly touch were made to touch",
+  "WARNING Some parts OVERLAP, as listed near the start (1 in all). Fix any that you caused.",
+  "ERROR [\"main.asm\"] The check \"no_collisions(sweep: [])\" FAILS. These share room: `core` and `wheel`."
+ ],
+ "kernel_sweep": "FAILS. These share room: `core` and `wheel`.",
+ "filament_g": 17.0,
+ "walls": {
+  "core.part": "FAILS. It is 0.656 mm. It is thinnest near [-6.5, -16.7, 0] mm.",
+  "lid.part": "passes. It is 1.003 mm. It is thinnest near [4.2, 0, 10.4] mm.",
+  "wheel.part": "passes. It is 6.001 mm. It is thinnest near [-10.7, -18.5, 3.1] mm."
+ },
+ "overhangs": {
+  "core.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "939 mm2 NEEDS SUPPORT",
+    "front": "393 mm2 NEEDS SUPPORT",
+    "back": "293 mm2 NEEDS SUPPORT",
+    "left": "251 mm2 NEEDS SUPPORT",
+    "right": "442 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "lid.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "101 mm2 NEEDS SUPPORT",
+    "back": "66 mm2 NEEDS SUPPORT",
+    "left": "66 mm2 NEEDS SUPPORT",
+    "right": "90 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  },
+  "wheel.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "284 mm2 NEEDS SUPPORT",
+    "back": "302 mm2 NEEDS SUPPORT",
+    "left": "164 mm2 NEEDS SUPPORT",
+    "right": "162 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "core": true,
+  "wheel": true,
+  "lid": true
+ },
+ "size_mm": [
+  50.9,
+  51.2,
+  14.2
+ ],
+ "longest_mm": 51.2,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "core / wheel": 0.0,
+  "wheel / lid": 0.3
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 366,
+  "source": "60b16cb5fbdb662e"
+ },
+ "optimum": {
+  "objective": "Ticks in one turn (maximise)",
+  "candidates": 9360,
+  "feasible": 244,
+  "best": {
+   "metric": 99.0,
+   "torque_nmm": 19.081,
+   "pawl_force_n": 0.552,
+   "strain_pct": 0.64,
+   "smallest_step_mm": 0.4
+  },
+  "baseline": {
+   "what": "one pawl on 24 teeth",
+   "metric": 24.0,
+   "met_every_limit": false,
+   "teeth": 8.0,
+   "tooth_h": 1.4,
+   "pawl_len": 15.0,
+   "pawl_t": 1.0
+  }
+ },
+ "bodies": 3,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "60b16cb5fbdb662e"
+}

@@ -1,0 +1,176 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 24.0,
+ "walls": {
+  "hub.part": "passes. It is 4.698 mm. It is thinnest near [-6.2, -7.2, 6.7] mm.",
+  "pad.part": "passes. It is 2.35 mm. It is thinnest near [0, 0, 0] mm.",
+  "rim.part": "passes. It is 10.999 mm. It is thinnest near [-29, -5.5, 6.3] mm.",
+  "roller.part": "passes. It is 4.395 mm. It is thinnest near [-0.4, -2.2, 2.8] mm."
+ },
+ "overhangs": {
+  "hub.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "pad.part": {
+   "clean_sides": [
+    "top"
+   ],
+   "others": {
+    "bottom": "317 mm2 NEEDS SUPPORT",
+    "front": "16 mm2 NEEDS SUPPORT",
+    "back": "16 mm2 NEEDS SUPPORT",
+    "left": "47 mm2 NEEDS SUPPORT",
+    "right": "47 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  },
+  "rim.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "368 mm2 NEEDS SUPPORT",
+    "back": "368 mm2 NEEDS SUPPORT",
+    "left": "360 mm2 NEEDS SUPPORT",
+    "right": "372 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "roller.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "hub": true,
+  "rim": true,
+  "roller[0]": true,
+  "roller[1]": true,
+  "roller[2]": true,
+  "roller[3]": true,
+  "roller[4]": true,
+  "roller[5]": true,
+  "roller[6]": true,
+  "roller[7]": true,
+  "roller[8]": true,
+  "roller[9]": true,
+  "pad[0]": true,
+  "pad[1]": true
+ },
+ "size_mm": [
+  59.0,
+  59.0,
+  20.1
+ ],
+ "longest_mm": 59.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "hub / pad[0]": 0.05,
+  "hub / pad[1]": 0.05,
+  "rim / roller[5]": 0.347,
+  "rim / roller[6]": 0.347,
+  "rim / roller[7]": 0.347,
+  "rim / roller[8]": 0.347,
+  "rim / roller[4]": 0.347,
+  "rim / roller[9]": 0.347,
+  "rim / roller[0]": 0.347,
+  "rim / roller[1]": 0.347,
+  "rim / roller[3]": 0.347,
+  "rim / roller[2]": 0.348,
+  "hub / roller[8]": 0.354,
+  "hub / roller[3]": 0.354,
+  "hub / roller[5]": 0.354,
+  "hub / roller[1]": 0.354,
+  "hub / roller[7]": 0.354,
+  "hub / roller[9]": 0.354,
+  "hub / roller[0]": 0.354,
+  "hub / roller[4]": 0.354,
+  "hub / roller[6]": 0.354,
+  "hub / roller[2]": 0.354,
+  "roller[0] / pad[1]": 0.46,
+  "roller[5] / pad[1]": 0.46,
+  "roller[0] / pad[0]": 0.46,
+  "roller[5] / pad[0]": 0.46,
+  "roller[4] / pad[1]": 0.46,
+  "roller[9] / pad[1]": 0.46,
+  "roller[4] / pad[0]": 0.46,
+  "roller[9] / pad[0]": 0.46,
+  "roller[3] / pad[1]": 0.462,
+  "roller[8] / pad[1]": 0.462,
+  "roller[3] / pad[0]": 0.462,
+  "roller[8] / pad[0]": 0.462,
+  "roller[6] / pad[1]": 0.462,
+  "roller[1] / pad[1]": 0.462,
+  "roller[6] / pad[0]": 0.462,
+  "roller[1] / pad[0]": 0.462,
+  "roller[2] / pad[1]": 0.462,
+  "roller[7] / pad[1]": 0.462,
+  "roller[2] / pad[0]": 0.462,
+  "roller[7] / pad[0]": 0.462,
+  "roller[5] / roller[6]": 0.655,
+  "roller[7] / roller[8]": 0.655,
+  "roller[2] / roller[3]": 0.655,
+  "roller[3] / roller[4]": 0.655,
+  "roller[0] / roller[1]": 0.655,
+  "roller[4] / roller[5]": 0.655,
+  "roller[8] / roller[9]": 0.655,
+  "roller[1] / roller[2]": 0.655,
+  "roller[6] / roller[7]": 0.655,
+  "roller[0] / roller[9]": 0.655,
+  "rim / pad[1]": 5.131,
+  "rim / pad[0]": 5.131,
+  "hub / rim": 5.39
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 6.0,
+  "fps": 8,
+  "fingers": 2,
+  "glb_kb": 318,
+  "source": "fd5e681b1f85c9c3"
+ },
+ "optimum": {
+  "objective": "Glide after one flick, s (maximise)",
+  "candidates": 10296,
+  "feasible": 1251,
+  "best": {
+   "metric": 3.411,
+   "rim_g": 24.33,
+   "start_rev_s": 5.395,
+   "rollers_that_fit": 10.0
+  },
+  "baseline": {
+   "what": "slim rim, usual proportions",
+   "metric": 2.829,
+   "met_every_limit": false,
+   "roller_r": 4.2,
+   "pitch_r": 16.0,
+   "rim_r": 26.0,
+   "tall": 10.0
+  }
+ },
+ "bodies": 14,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "fd5e681b1f85c9c3"
+}

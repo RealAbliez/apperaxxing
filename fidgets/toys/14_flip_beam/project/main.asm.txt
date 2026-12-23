@@ -1,0 +1,4 @@
+partdown 2
+assembly "Flip beam" {
+  use ring = part("ring.part")
+}

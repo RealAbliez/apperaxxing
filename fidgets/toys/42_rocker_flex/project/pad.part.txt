@@ -4,7 +4,7 @@ part "Stillwave pad" {
   color "#a2607f"
   made by print(walls: 3, infill: 25)
 
-  // Only the rocking pad, for rocker.part, which sets every size and joins it to the leaves.
+  // Only the rocking pad, for rocker.part, which sets every size and joins it to the leaves. It isn't printed alone.
   param leaf_len: length = 31 in 22..32 "Leaf length"
   param lean: angle = 42.5 in 30..60 "Lean of each leaf from upright"
   param depth: length = 20 in 16..24 "Front to back"
@@ -17,35 +17,49 @@ part "Stillwave pad" {
   let r0 = leaf_len / 2
   let root_z = r0 * cos(lean)
   let half = depth / 2
-  let r_cradle = r0 + cradle_w
-  let r_leg_in = r_cradle + slit_in
+  let r_leg_in = r0 + cradle_w + slit_in
   let r_leg_out = r_leg_in + leg_w
   let dish_z = root_z + seat
   let top_z = dish_z + rim
-  let leg_end = -48 deg
+  // why: the legs end level, so when one lands it stands flat and carries a hard push straight down, not the leaves
+  let leg_low = (r_leg_in + leg_w / 2) * sin(48 deg)
 
-  // One disc, cut flat above for the thumb
-  sketch disc_plan on xz(-half) { disc = round(circle(r: r_leg_out) & rect(80, 60, center: [0, top_z - 30]), 4) }
+  // One disc about the crossing. Its top sags from side to side, so no flat is left beside the dish
+  let dish_long = 14.5
+  let sag = 1.4
+  let sag_r = (dish_long * dish_long + sag * sag) / (2 * sag)
+  let sag_far = top_z - sag + sag_r - sqrt(sag_r * sag_r - 900)
+  sketch disc_plan on xz(-half) {
+    under_top = path([-30, -40], line([30, -40]), line([30, sag_far]), arc([-30, sag_far], through: [0, top_z - sag]))
+    disc = round(circle(r: r_leg_out) & under_top, 4.5)
+  }
   disc = extrude(disc_plan, depth)
 
-  // Thumb dish, hollow both ways, so the thumb finds the middle by itself
-  let dish_r = 26
-  let dish_long = 14.5
+  soft_front = fillet(edges(disc.front, disc.sides), 2)
+  // The back lies on the bed, so it starts at 45 degrees and is rounded above that
+  bevel_back = chamfer(edges(disc.back, disc.sides), 1)
+  soft_back = fillet(edges(bevel_back, disc.sides), 2.8)
+
+  // Thumb dish, hollow both ways: the thumb finds the middle by itself, and its lens-shaped edge can be felt
+  let dish_wide = 7.2
+  let dish_deep = rim - sag
+  let dish_r = (dish_wide * dish_wide + dish_deep * dish_deep) / (2 * dish_deep)
   let dish_rx = (dish_long * dish_long + rim * rim) / (2 * rim)
   let far_z = dish_z + dish_rx - sqrt(dish_rx * dish_rx - 400)
   sketch dish_plan on xz { scoop = path([-20, dish_z + dish_r], line([-20, far_z]), arc([20, far_z], through: [0, dish_z]), line([20, dish_z + dish_r])) }
   dish = cut(dish_plan, axis: x, at: dish_z + dish_r)
-  soft_front = fillet(edges(disc.front, disc + dish), 1.7)
-  soft_back = chamfer(edges(disc.back, disc + dish), 1)
+  soft_dish = fillet(edges(dish, disc.sides), 4)
 
-  // Open the middle. What is left below the cap is two legs that curl down inside the bowl:
-  // they're the stops, they take a hard push off the leaves, and they keep the pad in if a leaf ever breaks
-  sketch window_plan on disc.front {
-    inside = round(circle(r: r_leg_in) & rect(80, 60, center: [0, root_z - 30]), 2)
-    below_legs = polygon([[0, 0], [40 * cos(leg_end), 40 * sin(leg_end)], [40, -40], [-40, -40], [-40 * cos(leg_end), 40 * sin(leg_end)]])
-    outline = inside + below_legs
-  }
+  // Open the middle
+  sketch window_plan on disc.front { inside = round(circle(r: r_leg_in) & rect(80, 60, center: [0, root_z - 30]), 2) }
   window = cut(window_plan)
-  soft_window = fillet(edges(window.walls, disc.front + soft_front), 0.7)
-  bed_relief = chamfer(edges(window.walls, disc.back + soft_back), 0.4)
+  soft_window = fillet(edges(window.walls, disc.front), 0.8)
+  bed_relief = chamfer(edges(window.walls, disc.back), 0.4)
+
+  // Open the ring below. What is left under the cap is two legs that curl down inside the bowl: they're the stops, and they hold the pad if a leaf ever breaks.
+  // Their inner tips are cut blunt
+  let tip_x = sqrt(r_leg_in * r_leg_in - leg_low * leg_low)
+  sketch legs_plan on disc.front { below = polygon([[-40, -leg_low], [-tip_x - 0.9, -leg_low], [0.4 - tip_x, 1.3 - leg_low], [tip_x - 0.4, 1.3 - leg_low], [tip_x + 0.9, -leg_low], [40, -leg_low], [40, -60], [-40, -60]]) }
+  legs = cut(legs_plan)
+  soft_legs = fillet(edges(legs.walls, disc.sides + window.walls, straight), 0.4, run_on: false)
 }

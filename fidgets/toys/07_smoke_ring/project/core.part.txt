@@ -1,0 +1,24 @@
+partdown 2
+part "Core" {
+  material "PETG"
+  color "#f3e3cf"
+  made by print(walls: 4, infill: 60)
+
+  // Half of the ring that the beads roll on. Two alike: each has a peg at one end and a socket at the other.
+  param ring_r: length = 26 in 20..28 "Ring radius"
+  param beads: count = 18 in 10..20 "Beads"
+  param bead_r: length = 11 in 9..16 "Bead radius"
+  let core_r = 4
+  sketch end_plan on xz { disc = circle(r: core_r, center: [ring_r, 0]) }
+  bow = revolve(end_plan, axis: y, angle: -180 deg)
+  flat_foot = cut(below: xy(-2.85))
+  flat_top = cut(above: xy(2.85))
+  sketch peg_plan on place(origin: [ring_r, 0, 0], z: [0, 0, 1], x: [1, 0, 0]) { half = polygon([[0, 1], [2, 1], [2, -5], [2.35, -5.4], [2.35, -5.8], [1.4, -7], [0, -7]]) }
+  peg = revolve(peg_plan, axis: y)
+  sketch slit_plan on xy { slit = rect(0.9, 7, center: [ring_r, -4.5]) }
+  slit = cut(slit_plan)
+  sketch socket_plan on place(origin: [-ring_r, 0, 0], z: [0, 0, 1], x: [1, 0, 0]) { half = polygon([[0, -1], [2.6, -1], [2.2, 0.4], [2.2, 4.8], [2.65, 5.25], [2.65, 6.2], [1.6, 7.6], [0, 7.6]]) }
+  socket = cut(socket_plan, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

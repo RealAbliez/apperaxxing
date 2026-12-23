@@ -1,0 +1,62 @@
+{
+ "objective": "Righting torque per radian of tilt (maximise)",
+ "model": "Mass, balance point and swing inertia of the belly and shell by thin slices, then small rocking on a round underside: T = 2 pi sqrt(I / m g (R - h)).",
+ "variables": [
+  {
+   "name": "Underside radius",
+   "param": "base.part:belly",
+   "range": [
+    22,
+    42
+   ],
+   "chosen": 38.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Belly height",
+   "param": "base.part:split",
+   "range": [
+    8,
+    24
+   ],
+   "chosen": 11.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Overall height",
+   "param": "base.part:tall",
+   "range": [
+    38,
+    56
+   ],
+   "chosen": 55.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "swings back in 0.55 to 0.65 s",
+  "at most 62 g",
+  "at least 42 mm tall, to be easy to push",
+  "at most 56 mm across"
+ ],
+ "candidates": 25707,
+ "feasible": 1001,
+ "unit": "N·mm",
+ "better": "higher",
+ "best": {
+  "metric": 8.137,
+  "period_s": 0.55,
+  "mass_g": 61.809,
+  "balance_height_mm": 24.58,
+  "across_mm": 53.479
+ },
+ "baseline": {
+  "what": "ball-shaped belly of the same height",
+  "metric": 0.495,
+  "met_every_limit": false,
+  "belly": 23.0,
+  "split": 12.0,
+  "tall": 46.0
+ },
+ "limits": "Rolling losses are a guess, so how long it sways is only a picture. A belly printed with less than full infill rights itself more weakly."
+}

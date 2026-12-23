@@ -1,0 +1,26 @@
+partdown 2
+part "Ring" {
+  material "PETG"
+  color "#e8604c"
+  made by print(walls: 3, infill: 25)
+
+  // A herringbone ring gear inside a soft pebble. The V-shaped teeth hold every gear in, so there is no lid.
+  param m: length = 1.2 in 1..1.6 "Module"
+  param lash: length = 0.4 in 0.3..0.6 "Backlash"
+  param lean: angle = 25 in 10..35 "Lean of the teeth"
+  param tall: length = 14 in 10..16 "Height"
+  let mid = tall / 2
+  let shift = mid * tan(lean)
+  let ring_twist = shift / (18 * m) * 180 deg / pi
+  let half_tooth = 180 deg / 36
+  sketch pebble on xy { outline = round(ellipse(62, 55) + rect(40, 50, corner: 20), 8) }
+  body = extrude(pebble, tall)
+  soft = fillet(edges(body.top, body.sides) + edges(body.bottom, body.sides), 4)
+  sketch bore_a on xy(-0.01) { g = turn(gear(36, module: m, inside: true, pressure_angle: 25 deg, backlash: lash), half_tooth) }
+  sketch bore_b on xy(mid) { g = turn(gear(36, module: m, inside: true, pressure_angle: 25 deg, backlash: lash), half_tooth - ring_twist) }
+  sketch bore_c on xy(tall + 0.01) { g = turn(gear(36, module: m, inside: true, pressure_angle: 25 deg, backlash: lash), half_tooth) }
+  low = cut(loft: [bore_a, bore_b])
+  high = cut(loft: [bore_b, bore_c])
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

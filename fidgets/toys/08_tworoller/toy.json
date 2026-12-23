@@ -1,0 +1,68 @@
+{
+ "id": 8,
+ "slug": "tworoller",
+ "name": "Two-circle roller",
+ "family": "Spin & roll",
+ "mechanism": "Developable roller (two-circle roller)",
+ "gesture": "Roll it in your palm or rock it across the desk",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "half_a.part": "front",
+  "half_b.part": "back",
+  "pin.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "half_a",
+   "half_b",
+   "the halves meet on their flat faces"
+  ],
+  [
+   "half_a",
+   "pin",
+   "snap pins"
+  ],
+  [
+   "half_b",
+   "pin",
+   "snap pins"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "pin.part",
+   "thick_mm": 2,
+   "strain_pct": 1.5,
+   "limit_pct": 2.5,
+   "how": "each prong closes 0.2 mm once: 3 t d / (2 L^2), L 5; its tip is thin where it is tapered"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "half_b": [
+   0,
+   -18,
+   0
+  ]
+ },
+ "camera": {
+  "az": 35,
+  "el": 42,
+  "zoom": 1.0,
+  "hero": 1.2
+ },
+ "tagline": "A pebble that snakes along and never tips over",
+ "how": "Roll it in your palm, or give it a nudge on the desk. It sways from side to side, and every part of its surface touches down in turn.",
+ "feel": "A slow, wandering roll that keeps changing direction under your hand.",
+ "noise": "soft",
+ "best_for": "listening in long calls",
+ "why_optimal": "At this spacing its weight rises and falls by 0.001 mm as it rolls, so it has no favourite resting place. At the oloid's spacing it would be 0.856 mm.",
+ "assembly": "Print both halves flat side down and press them together over the two snap pins.",
+ "loop_note": ""
+}

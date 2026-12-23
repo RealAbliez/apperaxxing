@@ -1,0 +1,74 @@
+{
+ "id": 11,
+ "slug": "stepper",
+ "name": "Stepper",
+ "family": "Click & snap",
+ "tagline": "Circle your thumb; the star waits, then steps",
+ "mechanism": "Geneva drive",
+ "gesture": "Thumb circles the crank",
+ "how": "Rest your thumb in the dish and circle it. For most of the turn the star is locked; then the crank's pin slides into a slot and carries the star round to the next of its five stations. Two springy leaves inside the rim give a click as each lobe goes by.",
+ "feel": "A long smooth glide, a short push that builds, then it lets go and drops into place.",
+ "noise": "soft",
+ "hands": 1,
+ "eyes_free": true,
+ "best_for": "long calls and slow meetings",
+ "why_optimal": "On the worst of three modelled printers the click drops 0.61 N at the thumb, against 0.17 N for proportions drawn by eye.",
+ "assembly": "Slide the star's slot onto the crank's pin, then press the pair down onto the two posts together. The star's clip arms snap under the post's head, and the star then holds the crank down.",
+ "in_place": false,
+ "print_side": {
+  "base.part": "bottom",
+  "crank.part": "bottom",
+  "star.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "star",
+   "base",
+   "two click leaves on the body ride over the star's lobes"
+  ],
+  [
+   "crank",
+   "base",
+   "the crank turns on a flat running face on the floor, 0.02 mm of air drawn"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "base.part",
+   "thick_mm": 1.2,
+   "strain_pct": 0.32,
+   "limit_pct": 2.5,
+   "how": "click leaf: 3 t d / (2 L^2), L 33.3 mm"
+  },
+  {
+   "part": "star.part",
+   "thick_mm": 1.3,
+   "strain_pct": 0.83,
+   "limit_pct": 2.5,
+   "how": "clip arm: 3 t d / (2 L^2), once, as it snaps on"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "star": [
+   0,
+   0,
+   26
+  ],
+  "crank": [
+   0,
+   0,
+   14
+  ]
+ },
+ "camera": {
+  "az": 28,
+  "el": 48,
+  "zoom": 1.0,
+  "hero": 1.15
+ }
+}

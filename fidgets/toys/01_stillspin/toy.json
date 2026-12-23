@@ -1,0 +1,64 @@
+{
+ "id": 1,
+ "slug": "stillspin",
+ "name": "Stillspin",
+ "family": "Spin & roll",
+ "mechanism": "Roller-bearing spinner with a rotor that doesn't flicker",
+ "gesture": "Pinch the hubs, flick the rim",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": true,
+ "print_side": {
+  "hub.part": "bottom",
+  "rim.part": "bottom",
+  "roller.part": "bottom",
+  "pad.part": "top"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "hub",
+   "pad",
+   "each pad snaps into the hub and turns with it; 0.05 mm of air drawn"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "pad.part",
+   "thick_mm": 3,
+   "strain_pct": 2.2,
+   "limit_pct": 2.5,
+   "how": "split stem closes 0.3 mm a side once: 3 t d / (2 L^2), L 6.5"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "pad[0]": [
+   0,
+   0,
+   16
+  ],
+  "pad[1]": [
+   0,
+   0,
+   -16
+  ]
+ },
+ "camera": {
+  "az": 30,
+  "el": 36,
+  "zoom": 1,
+  "hero": 1.6
+ },
+ "tagline": "A spinner that looks still while it spins",
+ "how": "Pinch the two pads and flick the rim. Ten barrel rollers carry it round, and because the rim is a plain smooth ring there is nothing to flash past your eye.",
+ "feel": "A light flick, then a long smooth hum in the fingertips.",
+ "noise": "soft",
+ "best_for": "thinking away from the desk",
+ "why_optimal": "One flick keeps it turning 3.41 s in the model, against 2.83 s for a slimmer rim on common proportions.",
+ "assembly": "The hub, ten rollers and rim print together, already in place. Free them with a slow twist, then snap a pad into each side of the hub.",
+ "loop_note": "the rim is round and the ten rollers are alike, so the last frame matches the first"
+}

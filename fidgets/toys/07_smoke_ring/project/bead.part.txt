@@ -1,0 +1,22 @@
+partdown 2
+part "Bead" {
+  material "PETG"
+  color "#f59b7a"
+  made by print(walls: 3, infill: 25)
+
+  use core = part("core.part")
+  // A disc that thins toward its rim by exactly the wedge that the ring's inside leaves free, so neighbours never touch as they roll.
+  let tilt = 180 deg / core.beads
+  let lean = tan(tilt)
+  let a = 0.22
+  let bore = 4.42
+  let half = formula(r, is: (core.ring_r - r) * lean - a)
+  let mouth = bore + half(bore) * half(bore) / (2 * core.ring_r) + 0.1
+  sketch section on xy { profile = path([mouth, -half(mouth)], line([core.bead_r - 1, -half(core.bead_r - 1)]), arc([core.bead_r - 1, half(core.bead_r - 1)], through: [core.bead_r, 0]), line([mouth, half(mouth)]), arc([mouth, -half(mouth)], through: [bore, 0])) }
+  bead = revolve(section, axis: y)
+  // Seven shallow flutes in the rim, so you can feel and see the roll.
+  sketch flute_plan on xz(-20) { f = spin(circle(r: 3.2, center: [core.bead_r + 2.1, 0]), count: 7) }
+  flutes = cut(flute_plan, depth: 40)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

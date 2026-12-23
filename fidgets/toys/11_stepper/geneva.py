@@ -1,11 +1,12 @@
-"""Exact Geneva geometry shared by optimize.py and motion.py. mm, radians. The star turns about [0, 0];
+"""Exact Geneva geometry shared by optimize.py, motion.py and verify.py. mm, radians. The star turns about [0, 0];
 the crank's axis is c away toward -Y. Angles run round the star from the crank's direction."""
 import math
 import numpy as np
 from shapely.geometry import Polygon, Point, LineString
 from shapely.affinity import rotate, translate
 
-PIN_R, SLOT_AIR, TIP, TIP_ROUND, LOCK_AIR = 1.8, 0.25, 1.9, 0.9, 0.25      # crank.part, star.part
+PIN_R, SLOT_AIR, TIP, TIP_ROUND, LOCK_AIR = 1.8, 0.25, 3.8, 1.8, 0.25      # crank.part, star.part
+BITE_AT, BITE_REACH, LOCK_ROUND = 0.56, 4.6, 1.6                          # crank.part: the bite the lobes swing through
 
 
 def sizes(n, c):
@@ -32,6 +33,12 @@ def star_outline(n, c, grow=0.0, res=24):
         ang = math.radians(-90 + 360 / n * k); p = p.difference(Point(c * math.cos(ang), c * math.sin(ang)).buffer(s["arc"], res * 4))
     p = p.buffer(-TIP_ROUND, res).buffer(TIP_ROUND, res)
     return p.buffer(grow, res) if grow else p
+
+
+def lock_outline(n, c, grow=0.0, res=48):
+    """The crank's locking disc with its bite, about the crank's axis, pin toward +Y."""
+    s = sizes(n, c); at = BITE_AT * c; p = Point(0, 0).buffer(s["lock"], res).difference(Point(0, at).buffer(at - BITE_REACH, res * 2))
+    return p.buffer(-LOCK_ROUND, res).buffer(LOCK_ROUND + grow, res)
 
 
 def radial(poly, phi, r0=60.0):

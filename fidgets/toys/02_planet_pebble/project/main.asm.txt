@@ -1,0 +1,15 @@
+partdown 2
+assembly "Planet pebble" {
+  use ring = part("ring.part")
+  use sun = part("sun.part")
+  use planet = part("planet.part", copies: 4)
+  joint sun_seat = fixed(ring.home, sun.home, same_way: true)
+  frame planet_at_0 = place(origin: [14.4, 0, 0], z: [0, 0, 1], x: [cos(165 deg), sin(165 deg), 0])
+  joint planet_0 = fixed(planet_at_0, planet[0].home, same_way: true)
+  frame planet_at_1 = place(origin: [8.81746e-16, 14.4, 0], z: [0, 0, 1], x: [cos(345 deg), sin(345 deg), 0])
+  joint planet_1 = fixed(planet_at_1, planet[1].home, same_way: true)
+  frame planet_at_2 = place(origin: [-14.4, 1.76349e-15, 0], z: [0, 0, 1], x: [cos(525 deg), sin(525 deg), 0])
+  joint planet_2 = fixed(planet_at_2, planet[2].home, same_way: true)
+  frame planet_at_3 = place(origin: [-2.64524e-15, -14.4, 0], z: [0, 0, 1], x: [cos(705 deg), sin(705 deg), 0])
+  joint planet_3 = fixed(planet_at_3, planet[3].home, same_way: true)
+}

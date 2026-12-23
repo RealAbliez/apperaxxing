@@ -31,35 +31,47 @@ part "Stillwave, one piece" {
 
   let r_bowl = r_leg_out + slit_out
   let floor_z = -(r_bowl + 3.4)
-  let leg_end = -48 deg
-  let ear_end = -22 deg
+  let ear_end = -28 deg
+  // The legs end level, this far below the crossing. Turned by the stop angle, that's where the landing for them is.
+  // why: 0.25 higher than that, because the pad drifts up as it rocks and would land late
+  let leg_low = (r_leg_in + leg_w / 2) * sin(48 deg)
+  let landing_z = -(leg_low - 0.25) / cos(stop)
   let half_wide = r_bowl + 6
   let foot_r = 15
   let side_r = 80
   let tip_z = r_bowl * sin(20 deg)
   let tip_x = half_wide - side_r + sqrt(side_r * side_r - (tip_z - floor_z - foot_r) * (tip_z - floor_z - foot_r))
 
-  // Base: a soft cup
+  // Base: a soft cup to hold. Its underside is flat, so it also stands on a desk
   sketch cup_plan on xz(-half) { cup = round(path([foot_r - half_wide, floor_z], line([half_wide - foot_r, floor_z]), arc([half_wide, floor_z + foot_r], radius: foot_r, way: ccw), arc([tip_x, tip_z], radius: side_r, way: ccw), line([-tip_x, tip_z]), arc([-half_wide, floor_z + foot_r], radius: side_r, way: ccw), arc([foot_r - half_wide, floor_z], radius: foot_r, way: ccw)), 3.2) }
   cup = extrude(cup_plan, depth)
   soft_front = fillet(edges(cup.front, cup.sides), 3.2)
-  soft_back = chamfer(edges(cup.back, cup.sides), 1.2)
+  // The back lies on the bed, so it starts at 45 degrees and is rounded above that
+  bevel_back = chamfer(edges(cup.back, cup.sides), 1.4)
+  soft_back = fillet(edges(bevel_back, cup.sides), 3.2)
 
-  // Hollowed by one circle about the crossing. A cradle that holds the lower leaf roots stays, on a neck whose flanks stop the legs
+  // Hollowed by one circle about the crossing. What stays inside it: a cradle that holds the lower leaf roots, the neck under it,
+  // and a landing that slopes down both ways, so a leg stands flat on it at the end of each rock.
+  // The cradle's two ears hook inside the legs, so the pad can't lift out even with both leaves broken
   sketch bowl_plan on cup.front {
     below_ears = polygon([[0, 0], [40 * cos(ear_end), 40 * sin(ear_end)], [40, -40], [-40, -40], [-40 * cos(ear_end), 40 * sin(ear_end)]])
     under = rect(80, 40, center: [0, -root_z - 20])
     cradle = round((circle(r: r_cradle) - circle(r: r0) + (circle(r: r_cradle) & under)) & below_ears, 1.3)
-    neck = polygon([[0, 0], [40 * cos(leg_end - stop), 40 * sin(leg_end - stop)], [-40 * cos(leg_end - stop), 40 * sin(leg_end - stop)]]) - circle(r: r_cradle - 1)
-    hollow = circle(r: r_bowl) - round(cradle + neck, 0.7)
+    neck = rect(10.4, 20, center: [0, -root_z - 13])
+    landing = polygon([[0, landing_z], [30, landing_z - 30 * tan(stop)], [30, -60], [-30, -60], [-30, landing_z - 30 * tan(stop)]])
+    hollow = round(circle(r: r_bowl) - (cradle + neck + landing), 0.7)
   }
   bowl = cut(bowl_plan)
   soft_bowl = fillet(edges(bowl.walls, cup.front + cup.top + soft_front), 0.8)
-  bed_relief = chamfer(edges(bowl.walls, cup.back + soft_back), 0.4)
+  bed_relief = chamfer(edges(bowl.walls, cup.back), 0.4)
 
   // The pad floats in the bowl, held by the leaves alone
   use pad_file = part("pad.part", leaf_len: leaf_len, lean: lean, depth: depth, cradle_w: cradle_w, slit_in: slit_in, leg_w: leg_w, seat: seat, rim: rim)
   pad = import(pad_file)
-  use leaf_file = part("leaves.part", leaf_len: leaf_len, leaf_t: leaf_t, lean: lean, waist: waist, depth: depth)
-  leaves = import(leaf_file)
+  use back_file = part("leaf.part", front: 0, leaf_len: leaf_len, leaf_t: leaf_t, lean: lean, waist: waist, depth: depth)
+  back_leaf = import(back_file)
+  use front_file = part("leaf.part", front: 1, leaf_len: leaf_len, leaf_t: leaf_t, lean: lean, waist: waist, depth: depth)
+  front_leaf = import(front_file)
+
+  frame print_bed = place(cup.back, at: [0, 0])
 }

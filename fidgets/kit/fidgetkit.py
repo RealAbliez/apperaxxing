@@ -58,6 +58,11 @@ def rot(axis, deg, at=(0, 0, 0)):
     return M
 
 
+def chosen(here):
+    """The optimiser's chosen numbers, by CAD param name, for the toy that `here` (its __file__) belongs to."""
+    o = json.loads((Path(here).resolve().parent / "optimum.json").read_text()); return {v["param"].split(":")[1]: v["chosen"] for v in o["variables"]}
+
+
 def move(x=0, y=0, z=0):
     M = np.eye(4); M[:3, 3] = [x, y, z]; return M
 
@@ -154,19 +159,29 @@ class Toy:
         text = cad(self.project, "--places")
         names = re.findall(r"^main\.asm#(\S+) \(", text, re.M)
         if not names: sys.exit("The CAD didn't build:\n" + quiet(text))
+        first = {}
+        for n in names: first.setdefault(re.sub(r"\[\d+\]", "", n), n)          # copies share one mesh
         def one(n):
             f = cache / (re.sub(r"\W", "_", n) + ".stl")
             if not f.exists(): 
                 t = cad(self.project, "--stl", f, "--body", n)
                 if not f.exists(): sys.exit("No mesh for %s:\n%s" % (n, quiet(t)))
             return read_stl(f)
-        with ThreadPoolExecutor(4) as ex: meshes = list(ex.map(one, names))
+        with ThreadPoolExecutor(4) as ex: got = dict(zip(first.values(), ex.map(one, first.values()))); meshes = [got[first[re.sub(r"\[\d+\]", "", n)]] for n in names]
         mark.write_text(tag); self._bodies = {}
         for n, tr in zip(names, meshes):
             pf = self.body_file(n); src = self.file_text(pf) if pf else ""
             c = re.search(r'^\s*color\s+"(#[0-9a-fA-F]{6})"', src, re.M); m = re.search(r'^\s*material\s+"([^"]+)"', src, re.M)
             self._bodies[n] = dict(file=pf, color=c.group(1) if c else "#b8bcc2", material=m.group(1) if m else "", tris=tr, n=len(tr))
         return self._bodies
+
+    def rest(self):
+        """Resting transforms as the kernel lists them, for toys whose whole motion comes from place()."""
+        out = {}; V = lambda t: np.array([float(x) for x in t.split(",")])
+        for n, o, x, y, z in re.findall(r"^main\.asm#(\S+) \(.*?\): origin \[([^\]]+)\] mm, x \[([^\]]+)\], y \[([^\]]+)\], z \[([^\]]+)\]", cad(self.project, "--places"), re.M):
+            M = np.eye(4); M[:3, 0], M[:3, 1], M[:3, 2], M[:3, 3] = V(x), V(y), V(z), V(o); out[n] = M
+        if set(out) != set(self.bodies()): raise RuntimeError("resting places missing for %s" % (set(self.bodies()) - set(out)))
+        return out
 
     def solve(self, joints):
         """World transforms of all bodies with the joints at these values, from the kernel's own solution."""
@@ -255,7 +270,7 @@ class Toy:
         """[(t, {body: 4x4}, module)] for the whole loop. Kernel first, then place() and root() overrides."""
         m = self.motion(); T = float(m.SECONDS); n = max(2, int(round(T * fps))); ts = [T * i / n for i in range(n + 1)]
         J = [dict(m.joints(t)) if hasattr(m, "joints") else {} for t in ts]
-        P = self.solve_all(J)
+        P = self.solve_all(J) if hasattr(m, "joints") else [self.rest()] * len(ts)
         out = []
         for t, p in zip(ts, P):
             p = dict(p)

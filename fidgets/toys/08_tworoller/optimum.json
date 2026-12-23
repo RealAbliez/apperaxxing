@@ -1,0 +1,48 @@
+{
+ "objective": "Rise and fall of the centre while it rolls, mm (minimise)",
+ "model": "Exact distance from the centre to the plane that touches both discs, for 40 places round the roll. The round rims add the same amount everywhere.",
+ "variables": [
+  {
+   "name": "Disc radius",
+   "param": "half_a.part:disc_r",
+   "range": [
+    17,
+    22
+   ],
+   "chosen": 20.5,
+   "unit": "mm"
+  },
+  {
+   "name": "Centre to centre",
+   "param": "half_a.part:spacing",
+   "range": [
+    17,
+    34
+   ],
+   "chosen": 29.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "66 to 74 mm long, to fill a palm",
+  "at least 42 mm across"
+ ],
+ "candidates": 1881,
+ "feasible": 567,
+ "unit": "mm",
+ "better": "lower",
+ "best": {
+  "metric": 0.001,
+  "length_mm": 74.0,
+  "across_mm": 45.0,
+  "spacing_over_radius": 1.415
+ },
+ "baseline": {
+  "what": "oloid spacing, one radius apart",
+  "metric": 0.856,
+  "met_every_limit": false,
+  "disc_r": 20.0,
+  "spacing": 20.0
+ },
+ "limits": "The two halves' pegs and the printed infill shift the real balance point slightly."
+}

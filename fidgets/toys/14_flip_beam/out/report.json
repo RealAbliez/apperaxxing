@@ -1,0 +1,68 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 14.0,
+ "walls": {
+  "ring.part": "passes. It is 0.796 mm. It is thinnest near [-18.5, 5.5, 1.7] mm."
+ },
+ "overhangs": {
+  "ring.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "1241 mm2 NEEDS SUPPORT",
+    "front": "1099 mm2 NEEDS SUPPORT",
+    "back": "1095 mm2 NEEDS SUPPORT",
+    "left": "212 mm2 NEEDS SUPPORT",
+    "right": "206 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "ring": true
+ },
+ "size_mm": [
+  86.0,
+  44.0,
+  10.0
+ ],
+ "longest_mm": 86.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 4.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 359,
+  "source": "1034ff102220920c"
+ },
+ "optimum": {
+  "objective": "Jump between the two resting places, mm (maximise)",
+  "candidates": 33210,
+  "feasible": 6,
+  "best": {
+   "metric": 4.6,
+   "push_n": 6.885,
+   "return_push_n": 3.443,
+   "strain_pct": 0.646,
+   "rise_over_thickness": 2.875
+  },
+  "baseline": {
+   "what": "short leaves of the usual 50 mm",
+   "metric": 3.0,
+   "met_every_limit": false,
+   "span": 50.0,
+   "leaf": 0.8,
+   "rise": 1.5,
+   "deep": 5.0
+  }
+ },
+ "bodies": 1,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "1034ff102220920c"
+}

@@ -1,0 +1,43 @@
+partdown 2
+part "Core" {
+  material "PETG"
+  color "#3d6df2"
+  made by print(walls: 4, infill: 60)
+
+  // The part you pinch. Three flexing pawls grow out of it, each set a third of a tooth on from the last. They stand on the print bed through windows in the floor.
+  param teeth: count = 33 in 16..36 "Teeth on the wheel"
+  param tooth_h: length = 1.2 in 0.8..2 "Tooth height"
+  param pawl_len: length = 15 in 10..22 "Pawl length"
+  param pawl_t: length = 0.8 in 0.8..1.6 "Pawl thickness"
+  let r = 18.4
+  let floor_z = 2.6
+  let top_z = floor_z + 7.8
+  let mid = r - tooth_h - 1.6
+  let sweep = pawl_len / mid * 180 deg / pi
+  let polar = formula(q, a, is: [q * cos(a), q * sin(a)])
+  let nudge = 120 deg / teeth
+  sketch flange_plan on xy {
+    window = polygon(plot(i, from: 0, to: 23, count: 24, at: polar(11 + (r - 10.4) * floor(i / 12), -4 deg + sweep * min(i, 23 - i) / 11)))
+    flange = circle(r: 22) - window - turn(window, 120 deg + nudge) - turn(window, 240 deg + 2 * nudge)
+  }
+  flange = extrude(flange_plan, floor_z)
+  soft = chamfer(edges(near: [-22, 0, 0]), 1)
+  sketch pawl_plan on xy {
+    band = stroke(polar(mid, sweep + 6 deg), arc(polar(mid, 1.5 deg), center: [0, 0], way: cw), width: pawl_t)
+    nose = polygon([polar(mid - pawl_t / 2, 0.3 deg), polar(r - 0.15, 0.3 deg), polar(r - 0.5, 2.4 deg), polar(mid, 11 deg), polar(mid - pawl_t / 2, 8 deg)])
+    arm = polygon([polar(5, sweep - 24 deg), polar(mid - 1.5, sweep), polar(mid + 0.5, sweep), polar(mid + 0.5, sweep + 13 deg), polar(5, sweep + 40 deg)])
+    pawl = band + nose + arm
+    three = pawl + turn(pawl, 120 deg + nudge) + turn(pawl, 240 deg + 2 * nudge)
+  }
+  pawls = extrude(pawl_plan, top_z - 0.3)
+  sketch hub_plan on xy { hub = circle(r: 9) }
+  hub = extrude(hub_plan, top_z)
+  sketch key_plan on xy(top_z - 0.5) { key = circle(r: 1.5, center: [6.4, 0]) }
+  key = extrude(key_plan, 1.8)
+  sketch post_plan on xz(0) { half = polygon([[0, top_z + 0], [3.4, top_z + 0], [3.4, top_z + 1.4 + 0], [3.9, top_z + 1.4 + 0.5], [3.9, top_z + 1.4 + 1], [2.5, top_z + 1.4 + 2.4], [0, top_z + 1.4 + 2.4]]) }
+  post = revolve(post_plan, axis: y, at: 0)
+  sketch post_slot_plan on xy(top_z + 1.4 + 3) { a = rect(1.4, 10.8, center: [0, 0]) }
+  post_slot = cut(post_slot_plan, depth: 10)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,199 @@
+{
+ "bodies": {
+  "chassis": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 4754,
+   "file": "chassis.part",
+   "color": "#8a5a83",
+   "material": "PETG"
+  },
+  "lid": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 4264,
+   "file": "lid.part",
+   "color": "#8a5a83",
+   "material": "PETG"
+  },
+  "drum[0]": {
+   "max_step_deg": 26.2,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 102.77,
+   "tris": 1152,
+   "file": "drum.part",
+   "color": "#f3e3cf",
+   "material": "PETG"
+  },
+  "drum[1]": {
+   "max_step_deg": 26.2,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 102.77,
+   "tris": 1152,
+   "file": "drum.part",
+   "color": "#f3e3cf",
+   "material": "PETG"
+  },
+  "slat[0]": {
+   "max_step_deg": 20.4,
+   "max_step_mm": 4.45,
+   "loop_gap_mm": 28.522,
+   "loop_gap_deg": 180.0,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[1]": {
+   "max_step_deg": 20.4,
+   "max_step_mm": 4.45,
+   "loop_gap_mm": 25.261,
+   "loop_gap_deg": 176.48,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[2]": {
+   "max_step_deg": 21.0,
+   "max_step_mm": 4.56,
+   "loop_gap_mm": 32.221,
+   "loop_gap_deg": 142.88,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[3]": {
+   "max_step_deg": 21.0,
+   "max_step_mm": 4.56,
+   "loop_gap_mm": 41.312,
+   "loop_gap_deg": 120.0,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[4]": {
+   "max_step_deg": 21.0,
+   "max_step_mm": 4.56,
+   "loop_gap_mm": 47.372,
+   "loop_gap_deg": 119.91,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[5]": {
+   "max_step_deg": 20.7,
+   "max_step_mm": 4.56,
+   "loop_gap_mm": 47.613,
+   "loop_gap_deg": 119.9,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[6]": {
+   "max_step_deg": 20.7,
+   "max_step_mm": 4.49,
+   "loop_gap_mm": 41.997,
+   "loop_gap_deg": 139.59,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[7]": {
+   "max_step_deg": 20.2,
+   "max_step_mm": 4.49,
+   "loop_gap_mm": 32.978,
+   "loop_gap_deg": 174.96,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[8]": {
+   "max_step_deg": 20.2,
+   "max_step_mm": 4.49,
+   "loop_gap_mm": 25.506,
+   "loop_gap_deg": 180.0,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[9]": {
+   "max_step_deg": 20.2,
+   "max_step_mm": 4.5,
+   "loop_gap_mm": 27.861,
+   "loop_gap_deg": 162.81,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[10]": {
+   "max_step_deg": 20.8,
+   "max_step_mm": 4.51,
+   "loop_gap_mm": 36.882,
+   "loop_gap_deg": 126.12,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[11]": {
+   "max_step_deg": 20.9,
+   "max_step_mm": 4.53,
+   "loop_gap_mm": 45.001,
+   "loop_gap_deg": 119.49,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[12]": {
+   "max_step_deg": 20.9,
+   "max_step_mm": 4.53,
+   "loop_gap_mm": 48.195,
+   "loop_gap_deg": 119.49,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[13]": {
+   "max_step_deg": 20.9,
+   "max_step_mm": 4.53,
+   "loop_gap_mm": 45.458,
+   "loop_gap_deg": 124.46,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "slat[14]": {
+   "max_step_deg": 20.4,
+   "max_step_mm": 4.53,
+   "loop_gap_mm": 37.634,
+   "loop_gap_deg": 159.72,
+   "tris": 512,
+   "file": "slat.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  }
+ },
+ "seconds": 5.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 236,
+ "source": "00c16d4c2c226b58"
+}

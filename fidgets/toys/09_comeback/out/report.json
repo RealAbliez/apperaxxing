@@ -1,0 +1,82 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 43.0,
+ "walls": {
+  "base.part": "passes. It is 1.195 mm. It is thinnest near [-13.6, -17.3, 15.1] mm.",
+  "shell.part": "passes. It is 0.967 mm. It is thinnest near [-9.5, -18.4, 17.2] mm."
+ },
+ "overhangs": {
+  "base.part": {
+   "clean_sides": [
+    "top"
+   ],
+   "others": {
+    "bottom": "2149 mm2 NEEDS SUPPORT",
+    "front": "109 mm2 NEEDS SUPPORT",
+    "back": "173 mm2 NEEDS SUPPORT",
+    "left": "109 mm2 NEEDS SUPPORT",
+    "right": "172 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "top"
+  },
+  "shell.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "1455 mm2 NEEDS SUPPORT",
+    "back": "1454 mm2 NEEDS SUPPORT",
+    "left": "1447 mm2 NEEDS SUPPORT",
+    "right": "1455 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "base": true,
+  "shell": true
+ },
+ "size_mm": [
+  55.9,
+  55.9,
+  55.0
+ ],
+ "longest_mm": 58.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 6.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 344,
+  "source": "c431635c896874c7"
+ },
+ "optimum": {
+  "objective": "Righting torque per radian of tilt (maximise)",
+  "candidates": 25707,
+  "feasible": 1001,
+  "best": {
+   "metric": 8.137,
+   "period_s": 0.55,
+   "mass_g": 61.809,
+   "balance_height_mm": 24.58,
+   "across_mm": 53.479
+  },
+  "baseline": {
+   "what": "ball-shaped belly of the same height",
+   "metric": 0.495,
+   "met_every_limit": false,
+   "belly": 23.0,
+   "split": 12.0,
+   "tall": 46.0
+  }
+ },
+ "bodies": 2,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "c431635c896874c7"
+}

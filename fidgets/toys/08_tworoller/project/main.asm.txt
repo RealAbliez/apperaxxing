@@ -1,0 +1,11 @@
+partdown 2
+assembly "Two-circle roller" {
+  use half_a = part("half_a.part")
+  use half_b = part("half_b.part")
+  use pin = part("pin.part", copies: 2)
+  joint half_b_seat = fixed(half_a.home, half_b.home, same_way: true)
+  frame pin_at_0 = place(origin: [0, 0, 8], z: [0, 0, 1], x: [cos(0 deg), sin(0 deg), 0])
+  joint pin_0 = fixed(pin_at_0, pin[0].home, same_way: true)
+  frame pin_at_1 = place(origin: [0, 0, -8], z: [0, 0, 1], x: [cos(0 deg), sin(0 deg), 0])
+  joint pin_1 = fixed(pin_at_1, pin[1].home, same_way: true)
+}

@@ -1,0 +1,56 @@
+{
+ "id": 9,
+ "slug": "comeback",
+ "name": "Comeback",
+ "family": "Spin & roll",
+ "mechanism": "Self-righting rocker",
+ "gesture": "Tip it, feel it swing back",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "base.part": "top",
+  "shell.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "base",
+   "shell",
+   "the shell sits on the belly and its tongue snaps in"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "shell.part",
+   "thick_mm": 1.5,
+   "strain_pct": 0.9,
+   "limit_pct": 2.5,
+   "how": "tongue squeezes in 0.2 mm all round: 0.2 / 23"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {
+  "shell": [
+   0,
+   0,
+   22
+  ]
+ },
+ "camera": {
+  "az": 20,
+  "el": 22,
+  "zoom": 1,
+  "hero": 0.8
+ },
+ "tagline": "Tip it over and it swings back up",
+ "how": "Push the top over with one finger and let go. The solid belly pulls the hollow shell back upright, and it circles as it settles.",
+ "feel": "A soft push back against your finger, then a slow sway to watch.",
+ "noise": "silent",
+ "best_for": "a break between tasks",
+ "why_optimal": "It pushes back with 8.14 N·mm for every radian of tilt, against 0.495 for a ball of the same height, and swings about every 0.6 s.",
+ "assembly": "Print the belly solid and the shell hollow. Press the shell down until its tongue snaps into the groove."
+}

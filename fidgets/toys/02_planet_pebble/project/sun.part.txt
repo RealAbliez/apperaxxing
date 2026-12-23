@@ -1,0 +1,22 @@
+partdown 2
+part "Sun" {
+  material "PETG"
+  color "#f3e3cf"
+  made by print(walls: 3, infill: 25)
+
+  use ring = part("ring.part")
+  let w = ring.shift / (6 * ring.m) * 180 deg / pi
+  sketch a on xy { g = gear(12, module: ring.m, pressure_angle: 25 deg, backlash: ring.lash) }
+  sketch b on xy(ring.mid) { g = turn(gear(12, module: ring.m, pressure_angle: 25 deg, backlash: ring.lash), w) }
+  sketch c on xy(ring.tall) { g = gear(12, module: ring.m, pressure_angle: 25 deg, backlash: ring.lash) }
+  low = loft([a, b])
+  high = loft([b, c])
+  // The button stands proud, so the thumb never meets the moving teeth.
+  sketch button_plan on xz { half = polygon([[0, ring.tall - 1], [5.2, ring.tall - 1], [5.2, ring.tall + 0.3], [8, ring.tall + 3.1], [8, ring.tall + 4.6], [0, ring.tall + 4.6]]) }
+  button = revolve(button_plan, axis: y)
+  soft = fillet(edges(button.near([0, 0, ring.tall + 4.6]), button.near([8, 0, ring.tall + 4])), 1)
+  sketch bowl_plan on xz(0) { half = path([0, ring.tall + 4.6 - 1.2], arc([7.04, ring.tall + 4.6 + 0.263287], radius: 17.6667, way: ccw), line([0, ring.tall + 4.6 + 0.263287])) }
+  bowl = cut(bowl_plan, axis: y, at: 0)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

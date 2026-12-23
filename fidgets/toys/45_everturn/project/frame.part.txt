@@ -1,0 +1,80 @@
+partdown 2
+part "Frame (plain, before colour and texture)" {
+  // The half that carries both hinges: a barrel on its own ridge (along x at z = 0) and two noses at its far tips,
+  // which hold the pin of the next hinge (along y at z = link). All the pull in the ring runs through this one part.
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+  use t = part("tetra.part")
+  body = import("tetra.part")
+
+  // Ends of the ridge, cut square where the barrel ends. The next frame's noses turn just outside.
+  end_low = cut(below: yz(-t.barrel_half))
+  end_high = cut(above: yz(t.barrel_half))
+
+  // The split: z = link / 2 + k (|y| - |x|). Two V cuts, each along its own sloping crease, make the four planes.
+  // why: these planes pass through the four long edges, so each face of the tetrahedron stays one colour,
+  // and the filler finds its own place and can only leave the way it came in
+  let k = t.link / (2 * t.half_edge)
+  let side = k / sqrt(1 + k * k)
+  let w = t.nose_in
+  let vee = formula(is: polygon([[0, 0], [w, side * w], [w, 40], [-w, 40], [-w, side * w]]))
+  frame crease_a = place(origin: [0, 0, t.link / 2], z: [1, 0, k], x: [0, 1, 0])
+  frame crease_b = place(origin: [0, 0, t.link / 2], z: [1, 0, -k], x: [0, 1, 0])
+  sketch vee_a on crease_a { cut_a = vee() }
+  sketch vee_b on crease_b { cut_b = vee() }
+  split_a = cut(vee_a)
+  split_b = cut(vee_b)
+
+  // Noses: a round boss on the next hinge's axis at the tip of each leg, on a neck that is as wide as the neighbour's tips leave room for
+  let nr = t.nose_r
+  let q = nr * cos(45 deg)
+  sketch nose_plan on xz(-t.nose_in) {
+    boss = circle(r: nr, center: [0, t.link])
+    neck = polygon([[-q, t.link - q], [-t.neck_w / 2, t.link - 2 * q + t.neck_w / 2], [-t.neck_w / 2, t.link - 9], [t.neck_w / 2, t.link - 9], [t.neck_w / 2, t.link - 2 * q + t.neck_w / 2], [q, t.link - q]])
+  }
+  nose = extrude(nose_plan, t.reach - t.nose_in, down: true)
+  nose_rim = fillet(edges(nose.end, nose.sides), 1)
+  nose_two = mirror(nose + nose_rim, across: xz)
+  // why: whatever sticks out past the planes of the tetrahedron's own two faces would meet its mirror image when they shut
+  let far = t.far
+  sketch wedge_plan on yz { wedge = polygon([[0, t.apex], [far * tan(t.lean) - t.inset, far], [t.inset - far * tan(t.lean), far]]) }
+  trim = cut(wedge_plan, outside: true)
+
+  // Barrel for this hinge's pin. The flat is its bed side; 45 degree flanks lead from the flat into the round.
+  let br = t.barrel_r
+  let b = br * cos(45 deg)
+  let flat = t.bore_r + 1.2
+  sketch barrel_plan on yz(-t.barrel_half) {
+    round_part = circle(r: br)
+    keel = polygon([[-b, -b], [flat - 2 * b, -flat], [2 * b - flat, -flat], [b, -b]])
+  }
+  barrel = extrude(barrel_plan, 2 * t.barrel_half)
+  barrel_ends = chamfer(edges(barrel.start + barrel.end, barrel.sides), 0.5)
+  sketch bore_plan on yz { bore = circle(r: t.bore_r) }
+  bore = cut(bore_plan)
+
+  // Pin holes through the noses, each with a recess that hides the pin's end and keeps it from turning
+  sketch hole_plan on xz { pin_way = circle(r: t.pin_d / 2 + 0.1, center: [0, t.link]) }
+  pin_ways = cut(hole_plan)
+  let pill = formula(is: circle(r: t.pin_d / 2 + t.hook + 0.1, center: [0, t.link]) & rect(12, 2 * (t.pin_flat + 0.1), center: [0, t.link]))
+  sketch recess_plan on xz(t.reach) { seat = pill() }
+  recess = cut(recess_plan, depth: t.sink)
+  recess_two = mirror(recess, across: xz)
+
+  // Pocket for the filler's snap stem, with a groove for its two beads. The groove's upper face leans 45 degrees, so the beads pull the filler down snug.
+  param stem_w: length = 3.2 in 2.5..4 "Width of the snap stem"
+  param stem_x: length = 2.9 in 2.5..4 "Half length of the snap stem"
+  param stem_end: length = 6.6 in 5..8 "Tip of the stem, over the axis of the barrel"
+  param bead: length = 0.5 in 0.3..0.6 "How far each bead stands out"
+  let gx = stem_x + 0.15
+  let gz = stem_end + 0.4
+  sketch pocket_plan on xy(t.link / 2 + 2) { pocket = rect(2 * gx, stem_w + 0.3, corner: 0.4) }
+  pocket = cut(pocket_plan, depth: t.link / 2 + 2 - gz + 0.8)
+  sketch groove_plan on xz {
+    right_side = polygon([[0, gz], [gx, gz], [gx + bead, gz + bead], [gx + bead, gz + 1.4], [gx, gz + 1.4 + bead], [0, gz + 1.4 + bead]])
+    left_side = polygon([[0, gz], [-gx, gz], [-gx - bead, gz + bead], [-gx - bead, gz + 1.4], [-gx, gz + 1.4 + bead], [0, gz + 1.4 + bead]])
+  }
+  groove = cut(groove_plan, depth: stem_w + 0.3, both: true)
+
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

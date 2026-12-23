@@ -1,0 +1,41 @@
+{
+ "id": 4,
+ "slug": "orbit_band",
+ "name": "Orbit band",
+ "family": "Spin & roll",
+ "mechanism": "Captive band on a finger ring",
+ "gesture": "Roll the outer band with your thumb while you wear it",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": true,
+ "print_side": {
+  "ring.part": "bottom",
+  "band.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [],
+ "flexures": [],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 30,
+  "el": 36,
+  "zoom": 1.0,
+  "hero": 1.2
+ },
+ "tagline": "A finger ring whose outer band turns",
+ "how": "Wear it and push the outer band round with your thumb. A V-shaped ridge under the band holds it on while it turns freely.",
+ "feel": "Soft scallops rolling under the thumb.",
+ "noise": "silent",
+ "best_for": "meetings and queues",
+ "why_optimal": "It is 4.55 mm thick on the finger and still holds its band on a loose print; common proportions need 5.9 mm.",
+ "assembly": "Prints assembled. Twist the band to free it. The finger size is one number, 19 mm as drawn.",
+ "loop_note": "twelve equal scallops, so three quarters of a turn looks the same as none",
+ "walls_ok": {
+  "ring.part": "only at the ring's rounded top and bottom edges",
+  "band.part": "only at the band's rounded edges"
+ }
+}

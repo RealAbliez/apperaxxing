@@ -1,4 +1,35 @@
 partdown 2
 assembly "Everturn" {
-  use half = part("half.part")
+  // Six tetrahedra, each a frame with a filler dropped in. Yellow frames hold blue fillers and blue frames hold yellow ones,
+  // so all the faces that open together share a colour. Shown shut, at turn 0.
+  use sun_frame = part("sun_frame.part", copies: 3)
+  use sea_filler = part("sea_filler.part", copies: 3)
+  use sea_pin = part("pin.part", copies: 3)
+  use sea_frame = part("sea_frame.part", copies: 3)
+  use sun_filler = part("sun_filler.part", copies: 3)
+  use sun_pin = part("pin.part", copies: 3)
+
+  // why: six hinges in a closed ring turn together by one law, which no single joint can follow. motion.py places every body by
+  // the exact solution in everturn_kin.py; run that file to get these resting places again after a change of link.
+  let link = 31.3
+  let rad = link / tan(60 deg)
+  let c = 0.5
+  let s = sin(60 deg)
+  frame even_0 = place(origin: [rad, 0, 0], z: [0, 1, 0], x: [-1, 0, 0])
+  frame even_1 = place(origin: [-c * rad, s * rad, 0], z: [-s, -c, 0], x: [c, -s, 0])
+  frame even_2 = place(origin: [-c * rad, -s * rad, 0], z: [s, -c, 0], x: [c, s, 0])
+  frame odd_0 = place(origin: [rad, link, 0], z: [-s, -c, 0], x: [0, 0, 1])
+  frame odd_1 = place(origin: [-2 * rad, 0, 0], z: [s, -c, 0], x: [0, 0, 1])
+  frame odd_2 = place(origin: [rad, -link, 0], z: [0, 1, 0], x: [0, 0, 1])
+  joint at_0 = fixed(even_0, sun_frame[0].seat, same_way: true)
+  joint at_1 = fixed(odd_0, sea_frame[0].seat, same_way: true)
+  joint at_2 = fixed(even_1, sun_frame[1].seat, same_way: true)
+  joint at_3 = fixed(odd_1, sea_frame[1].seat, same_way: true)
+  joint at_4 = fixed(even_2, sun_frame[2].seat, same_way: true)
+  joint at_5 = fixed(odd_2, sea_frame[2].seat, same_way: true)
+  // each filler sits in its frame, and each pin lies along the frame's far hinge
+  joint drop_a = fixed(sun_frame.seat, sea_filler.seat, same_way: true)
+  joint drop_b = fixed(sea_frame.seat, sun_filler.seat, same_way: true)
+  joint pin_a = fixed(sun_frame.far_hinge, sea_pin.seat, same_way: true)
+  joint pin_b = fixed(sea_frame.far_hinge, sun_pin.seat, same_way: true)
 }

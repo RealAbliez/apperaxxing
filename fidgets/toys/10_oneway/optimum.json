@@ -1,0 +1,78 @@
+{
+ "objective": "Ticks in one turn (maximise)",
+ "model": "Pawls as cantilevers riding a printed ramp with friction of 0.25; three pawls set a third of a tooth apart so that one drops at every third.",
+ "variables": [
+  {
+   "name": "Teeth",
+   "param": "core.part:teeth",
+   "range": [
+    15,
+    36
+   ],
+   "chosen": 33.0,
+   "unit": ""
+  },
+  {
+   "name": "Tooth height",
+   "param": "core.part:tooth_h",
+   "range": [
+    0.8,
+    2
+   ],
+   "chosen": 1.2,
+   "unit": "mm"
+  },
+  {
+   "name": "Pawl length",
+   "param": "core.part:pawl_len",
+   "range": [
+    10,
+    19
+   ],
+   "chosen": 15.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Pawl thickness",
+   "param": "core.part:pawl_t",
+   "range": [
+    0.8,
+    1.6
+   ],
+   "chosen": 0.8,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "thumb torque 8 to 22 N·mm",
+  "pawl strain at most 1.2 %",
+  "pawls' heights differ by at least 0.38 mm, more than print error",
+  "ramp under 22 degrees",
+  "at least 1.9 mm of flat tooth to catch on",
+  "each pawl pushes at least 0.5 N"
+ ],
+ "candidates": 9360,
+ "feasible": 244,
+ "unit": "ticks",
+ "better": "higher",
+ "best": {
+  "metric": 99.0,
+  "torque_nmm": 19.081,
+  "pawl_force_n": 0.552,
+  "strain_pct": 0.64,
+  "smallest_step_mm": 0.4
+ },
+ "baseline": {
+  "what": "one pawl on 24 teeth",
+  "metric": 24.0,
+  "met_every_limit": false,
+  "teeth": 8.0,
+  "tooth_h": 1.4,
+  "pawl_len": 15.0,
+  "pawl_t": 1.0
+ },
+ "limits": "The baseline counts one pawl on 24 teeth as 24 ticks. Friction on a new print is higher until the ramps polish.",
+ "at_range_edge": [
+  "pawl_t"
+ ]
+}

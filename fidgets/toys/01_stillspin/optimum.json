@@ -1,0 +1,77 @@
+{
+ "objective": "Glide after one flick, s (maximise)",
+ "model": "Rim inertia from its section, a flick at 1 m/s or 20 mJ, whichever comes first, and Coulomb drag from the rim's weight sliding on the V flanks (friction 0.16) plus a small rolling loss.",
+ "variables": [
+  {
+   "name": "Roller radius",
+   "param": "hub.part:roller_r",
+   "range": [
+    3.6,
+    5
+   ],
+   "chosen": 4.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Roller circle",
+   "param": "hub.part:pitch_r",
+   "range": [
+    12,
+    17
+   ],
+   "chosen": 14.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Rim radius",
+   "param": "hub.part:rim_r",
+   "range": [
+    24,
+    30
+   ],
+   "chosen": 29.5,
+   "unit": "mm"
+  },
+  {
+   "name": "Height",
+   "param": "hub.part:tall",
+   "range": [
+    9.6,
+    13
+   ],
+   "chosen": 12.8,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "ten rollers with 0.5 mm between them",
+  "hub wide enough for a snap-in finger pad",
+  "rim at least 6 mm thick",
+  "rim at most 32 g",
+  "roller necks at least 2.2 mm",
+  "under 59 mm across"
+ ],
+ "candidates": 10296,
+ "feasible": 1251,
+ "unit": "s",
+ "better": "higher",
+ "best": {
+  "metric": 3.411,
+  "rim_g": 24.33,
+  "start_rev_s": 5.395,
+  "rollers_that_fit": 10.0
+ },
+ "baseline": {
+  "what": "slim rim, usual proportions",
+  "metric": 2.829,
+  "met_every_limit": false,
+  "roller_r": 4.2,
+  "pitch_r": 16.0,
+  "rim_r": 26.0,
+  "tall": 10.0
+ },
+ "limits": "Air drag and wobble are left out, and real printed friction varies a lot from printer to printer.",
+ "at_range_edge": [
+  "tall"
+ ]
+}

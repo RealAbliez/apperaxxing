@@ -1,0 +1,62 @@
+{
+ "objective": "Pivot still held in its cup on a loose print, mm (maximise)",
+ "model": "Swing of each ring's rounded edge as it turns, the cone and cup geometry, and the bending strain needed to spring a ring out.",
+ "variables": [
+  {
+   "name": "Height",
+   "param": "ring_a.part:tall",
+   "range": [
+    8,
+    13
+   ],
+   "chosen": 9.0,
+   "unit": "mm"
+  },
+  {
+   "name": "Air between rings",
+   "param": "ring_a.part:gap",
+   "range": [
+    0.4,
+    1.2
+   ],
+   "chosen": 0.45,
+   "unit": "mm"
+  },
+  {
+   "name": "Pivot depth",
+   "param": "ring_a.part:bite",
+   "range": [
+    0.8,
+    2.4
+   ],
+   "chosen": 1.95,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "0.3 mm of air left as a ring turns past its neighbour",
+  "1.8 mm of wall behind each cup",
+  "at least 9 mm tall, to grip",
+  "cone gap prints free",
+  "pop-out strain under 2.5 %"
+ ],
+ "candidates": 6171,
+ "feasible": 2664,
+ "unit": "mm",
+ "better": "higher",
+ "best": {
+  "metric": 1.7,
+  "turning_air_mm": 0.304,
+  "wall_behind_cup_mm": 1.8,
+  "pop_out_strain_pct": 1.19
+ },
+ "baseline": {
+  "what": "taller rings, shallow pivots",
+  "metric": 0.75,
+  "met_every_limit": true,
+  "tall": 12.0,
+  "gap": 0.8,
+  "bite": 1.0
+ },
+ "limits": "Treats the rings as stiff except where they spring apart, and leaves out how rough the printed cones are."
+}

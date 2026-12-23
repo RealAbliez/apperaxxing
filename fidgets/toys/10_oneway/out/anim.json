@@ -1,0 +1,41 @@
+{
+ "bodies": {
+  "core": {
+   "morph": 2,
+   "morph_error_mm": 0.079,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2360,
+   "file": "core.part",
+   "color": "#3d6df2",
+   "material": "PETG"
+  },
+  "wheel": {
+   "max_step_deg": 7.5,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 87.27,
+   "tris": 8588,
+   "file": "wheel.part",
+   "color": "#ffc53d",
+   "material": "PETG"
+  },
+  "lid": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 1504,
+   "file": "lid.part",
+   "color": "#eef1f7",
+   "material": "PETG"
+  }
+ },
+ "seconds": 4.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 366,
+ "source": "60b16cb5fbdb662e"
+}

@@ -1,0 +1,8 @@
+partdown 2
+assembly "One way" {
+  use core = part("core.part")
+  use wheel = part("wheel.part")
+  use lid = part("lid.part")
+  joint wheel_seat = fixed(core.home, wheel.home, same_way: true)
+  joint lid_seat = fixed(core.home, lid.home, same_way: true)
+}

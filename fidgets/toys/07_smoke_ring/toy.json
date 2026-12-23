@@ -1,0 +1,60 @@
+{
+ "id": 7,
+ "slug": "smoke_ring",
+ "name": "Smoke ring",
+ "family": "Spin & roll",
+ "mechanism": "Torus that rolls inside out",
+ "gesture": "Push the ring along your finger and it turns inside out",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "core.part": "bottom",
+  "bead.part": "bottom",
+  "bead_b.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "core",
+   "core",
+   "the two halves meet and lock"
+  ]
+ ],
+ "flexures": [
+  {
+   "part": "core.part",
+   "thick_mm": 1.55,
+   "strain_pct": 1.2,
+   "limit_pct": 2.5,
+   "how": "split peg closes 0.2 mm a side once: 3 t d / (2 L^2), L 6.2"
+  }
+ ],
+ "holds": {},
+ "xray": [
+  "bead[0]",
+  "bead_b[0]",
+  "bead[7]",
+  "bead_b[7]"
+ ],
+ "explode": {},
+ "camera": {
+  "az": 25,
+  "el": 48,
+  "zoom": 1,
+  "hero": 0.8
+ },
+ "tagline": "A ring that rolls through its own hole",
+ "how": "Hold the ring at both sides and push the outside down. Every bead rolls on the core together, so the outside goes under and comes up through the middle, over and over.",
+ "feel": "Like rolling a stack of smooth pebbles that never runs out.",
+ "noise": "soft",
+ "best_for": "waiting rooms",
+ "why_optimal": "Gaps round the outside are 7.49 mm, against 16 mm for ten fatter beads, and no bead touches its neighbour.",
+ "assembly": "Print the beads standing on their rims with a brim. Thread nine beads onto each half of the core, alternating the colours, then press the two halves together until both pegs click.",
+ "supports_ok": {
+  "core.part": "a 14 mm2 strip under the peg, under 1 mm above the bed; any sag there is inside the joint"
+ },
+ "loop_note": "the beads' seven flutes are alike"
+}

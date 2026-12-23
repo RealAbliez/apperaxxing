@@ -1,0 +1,24 @@
+partdown 2
+part "Ring c" {
+  material "PETG"
+  color "#f3e3cf"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("ring_a.part")
+  let tall = base.tall
+  let gap = base.gap
+  let bite = base.bite
+  sketch plan on xy { outline = rect(40.4, 40.4, corner: 14.544) - rect(32, 32, corner: 10.344) }
+  body = extrude(plan, tall)
+  soft = fillet(edges(body.top, body.sides) + edges(body.bottom, body.sides), 2.2)
+  sketch pin_0_plan on place(origin: [0, 0, tall / 2], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[17.2, 0], [17.2, bite + gap + 1.8], [16 - gap - bite, 0.6], [16 - gap - bite, 0]]) }
+  pin_0 = revolve(pin_0_plan, axis: x)
+  sketch cup_0_plan on place(origin: [0, 0, tall / 2], z: [1, 0, 0], x: [0, 1, 0]) { half = polygon([[21.2, 0], [21.2, bite + 1 + 1.0], [20.2 - bite - 0.45, 0.55], [20.2 - bite - 0.45, 0]]) }
+  cup_0 = cut(cup_0_plan, axis: x)
+  sketch pin_1_plan on place(origin: [0, 0, tall / 2], z: [0, -1, 0], x: [-1, 0, 0]) { half = polygon([[17.2, 0], [17.2, bite + gap + 1.8], [16 - gap - bite, 0.6], [16 - gap - bite, 0]]) }
+  pin_1 = revolve(pin_1_plan, axis: x)
+  sketch cup_1_plan on place(origin: [0, 0, tall / 2], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[21.2, 0], [21.2, bite + 1 + 1.0], [20.2 - bite - 0.45, 0.55], [20.2 - bite - 0.45, 0]]) }
+  cup_1 = cut(cup_1_plan, axis: x)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

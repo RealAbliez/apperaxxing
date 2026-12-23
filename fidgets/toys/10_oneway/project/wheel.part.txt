@@ -1,0 +1,22 @@
+partdown 2
+part "Wheel" {
+  material "PETG"
+  color "#ffc53d"
+  made by print(walls: 3, infill: 25)
+
+  use core = part("core.part")
+  let n = core.teeth
+  let r = core.r
+  let h = core.tooth_h
+  let z0 = core.floor_z + 0.3
+  let polar = formula(q, a, is: [q * cos(a), q * sin(a)])
+  sketch plan on xy(z0) {
+    rim = circle(r: 25.6) - polygon(plot(i, from: 0, to: 2 * n - 1, count: 2 * n, at: polar(r - h * (i - 2 * floor(i / 2)), 360 deg * (floor((i + 1) / 2) + 0.05 * (i - 2 * floor(i / 2))) / n)))
+  }
+  wheel = extrude(plan, 7.2)
+  soft = fillet(edges(near: [25.6, 0, z0]) + edges(near: [25.6, 0, z0 + 7.2]), 2)
+  sketch grip_plan on xy { g = spin(circle(r: 4, center: [28.4, 0]), count: 18) }
+  grips = cut(grip_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

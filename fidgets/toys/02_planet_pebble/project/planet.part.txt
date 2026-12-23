@@ -1,0 +1,17 @@
+partdown 2
+part "Planet" {
+  material "PETG"
+  color "#2a9d8f"
+  made by print(walls: 3, infill: 25)
+
+  use ring = part("ring.part")
+  let w = 0 deg - ring.shift / (6 * ring.m) * 180 deg / pi
+  sketch a on xy { g = gear(12, module: ring.m, pressure_angle: 25 deg, backlash: ring.lash) }
+  sketch b on xy(ring.mid) { g = turn(gear(12, module: ring.m, pressure_angle: 25 deg, backlash: ring.lash), w) }
+  sketch c on xy(ring.tall) { g = gear(12, module: ring.m, pressure_angle: 25 deg, backlash: ring.lash) }
+  low = loft([a, b])
+  high = loft([b, c])
+  eye = hole(high.end, at: [0, 0], d: 4)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

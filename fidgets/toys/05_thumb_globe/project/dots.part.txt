@@ -2,7 +2,7 @@ partdown 2
 part "Ball half, dimpled" {
   material "PETG"
   color "#e8604c"
-  made by print(walls: 4, infill: 40)
+  made by print(walls: 4, infill: 40, layer: 0.12)
 
   // why: chosen by optimize.py, with the crown and the pads. The other parts read it from here.
   param ball_d: length = 33 in 26..40 "Ball diameter"

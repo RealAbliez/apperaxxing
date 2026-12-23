@@ -1,0 +1,20 @@
+partdown 2
+part "Ring" {
+  material "PETG"
+  color "#2a9d8f"
+  made by print(walls: 4, infill: 100)
+
+  // Inside is a comfort fit: slightly domed, so it slides over a knuckle. Change finger_d to your own ring size.
+  param finger_d: length = 19 in 15..23 "Finger"
+  param vee: length = 1.25 in 0.8..2 "Height of the V that holds the band"
+  param base_wall: length = 1.2 in 1.2..2 "Ring wall under the V"
+  param wide: length = 9 in 7..11 "Width"
+  let gap = 0.5
+  let a = finger_d / 2
+  let mid = wide / 2
+  let rim = a + base_wall
+  sketch section on xz { half = path([a + 0.4, 0], line([rim - 0.2, 0]), line([rim, 0.2]), line([rim, mid - 0.4 - vee]), line([rim + vee, mid - 0.4]), line([rim + vee, mid + 0.4]), line([rim, mid + 0.4 + vee]), line([rim, wide - 0.2]), line([rim - 0.2, wide]), line([a + 0.4, wide]), arc([a, mid], through: [a + 0.12, wide * 0.78]), arc([a + 0.4, 0], through: [a + 0.12, wide * 0.22])) }
+  ring = revolve(section, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,56 @@
+{
+ "id": 2,
+ "slug": "planet_pebble",
+ "name": "Planet pebble",
+ "family": "Spin & roll",
+ "mechanism": "Planetary gear train",
+ "gesture": "Hold the pebble, thumb the centre round",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": true,
+ "print_side": {
+  "ring.part": "bottom",
+  "sun.part": "bottom",
+  "planet.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [
+  [
+   "sun",
+   "planet",
+   "gear teeth share load; drawn with 0.4 mm of backlash"
+  ],
+  [
+   "ring",
+   "planet",
+   "gear teeth share load; drawn with 0.4 mm of backlash"
+  ]
+ ],
+ "flexures": [],
+ "holds": {},
+ "xray": [
+  "ring"
+ ],
+ "explode": {},
+ "camera": {
+  "az": 20,
+  "el": 46,
+  "zoom": 1.05,
+  "hero": 1
+ },
+ "tagline": "Turn the button and four gears roll round it",
+ "how": "Hold the pebble and turn the raised button with your thumb. Four planet gears roll round it, meshing with the ring hidden in the pebble.",
+ "feel": "A slow, even purr that passes from tooth to tooth.",
+ "noise": "soft",
+ "best_for": "phone calls",
+ "why_optimal": "With 2.18 teeth in contact on average, against 1.31 for straight teeth of the same size, the load passes along without a bump.",
+ "assembly": "Prints assembled. Twist the button gently both ways until the gears break free.",
+ "loop_note": "the four planets are alike and swap places, so the last frame matches the first",
+ "walls_ok": {
+  "ring.part": "only at the tips of the slanted teeth, about 0.5 mm wide as on any small gear",
+  "sun.part": "only at the tips of the slanted teeth, about 0.5 mm wide as on any small gear",
+  "planet.part": "only at the tips of the slanted teeth, about 0.5 mm wide as on any small gear"
+ }
+}

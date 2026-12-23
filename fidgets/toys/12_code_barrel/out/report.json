@@ -1,0 +1,146 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 23.0,
+ "walls": {
+  "cap.part": "passes. It is 1.2 mm. It is thinnest near [4.1, -1.6, 33.3] mm.",
+  "core.part": "FAILS. It is 0.293 mm. It is thinnest near [11.1, -0.7, 4.1] mm.",
+  "ring_1.part": "passes. It is 1.837 mm. It is thinnest near [-9.6, -13.3, 6.4] mm.",
+  "ring_2.part": "passes. It is 4.003 mm. It is thinnest near [-11.3, -8.2, 10.2] mm.",
+  "ring_3.part": "passes. It is 4.005 mm. It is thinnest near [-9.9, -9.9, 17.5] mm.",
+  "ring_4.part": "passes. It is 4.404 mm. It is thinnest near [-8.1, 14.2, 27.9] mm."
+ },
+ "overhangs": {
+  "cap.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "top"
+  },
+  "core.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "553 mm2 NEEDS SUPPORT",
+    "front": "532 mm2 NEEDS SUPPORT",
+    "back": "531 mm2 NEEDS SUPPORT",
+    "left": "582 mm2 NEEDS SUPPORT",
+    "right": "521 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "ring_1.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "122 mm2 NEEDS SUPPORT",
+    "back": "122 mm2 NEEDS SUPPORT",
+    "left": "50 mm2 NEEDS SUPPORT",
+    "right": "50 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "ring_2.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "ring_3.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "ring_4.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "core": true,
+  "cap": true,
+  "ring_1": true,
+  "ring_2": true,
+  "ring_3": true,
+  "ring_4": true
+ },
+ "size_mm": [
+  34.0,
+  34.0,
+  35.9
+ ],
+ "longest_mm": 35.9,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "core / ring_4": 0.162,
+  "core / ring_2": 0.163,
+  "core / ring_3": 0.19,
+  "core / ring_1": 0.194,
+  "cap / ring_4": 0.3,
+  "ring_2 / ring_3": 0.3,
+  "ring_3 / ring_4": 0.3,
+  "ring_1 / ring_2": 0.3
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 6.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 531,
+  "source": "511ef7d0cf7aa453"
+ },
+ "optimum": {
+  "objective": "Strain in a spring at each click (minimise)",
+  "candidates": 1547,
+  "feasible": 1,
+  "best": {
+   "metric": 0.33,
+   "torque_nmm": 29.78,
+   "spring_force_n": 1.804,
+   "sweep_deg": 75.389
+  },
+  "baseline": {
+   "what": "10 mm springs of the same thickness",
+   "metric": 0.576,
+   "met_every_limit": false,
+   "arm_t": 0.8,
+   "arm_len": 10.0,
+   "notch": 0.65
+  }
+ },
+ "bodies": 6,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "511ef7d0cf7aa453"
+}

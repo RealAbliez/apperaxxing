@@ -1,0 +1,81 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 4.0,
+ "walls": {
+  "band.part": "passes. It is 1.151 mm. It is thinnest near [-6.2, 10.8, 4.5] mm.",
+  "ring.part": "passes. It is 0.818 mm. It is thinnest near [-4.2, -9.4, 0.1] mm."
+ },
+ "overhangs": {
+  "band.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "ring.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "ring": true,
+  "band": true
+ },
+ "size_mm": [
+  27.8,
+  27.8,
+  9.0
+ ],
+ "longest_mm": 28.1,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "ring / band": 0.347
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 5.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 182,
+  "source": "05b76781e9abbd8a"
+ },
+ "optimum": {
+  "objective": "Thickness on the finger, mm (minimise)",
+  "candidates": 5775,
+  "feasible": 1482,
+  "best": {
+   "metric": 4.55,
+   "hold_mm": 0.65,
+   "land_mm": 2.85,
+   "section_mm2": 10.8
+  },
+  "baseline": {
+   "what": "usual 2 mm walls, 1.8 mm V",
+   "metric": 5.9,
+   "met_every_limit": true,
+   "vee": 1.8,
+   "base_wall": 2.0,
+   "wide": 9.0
+  }
+ },
+ "bodies": 2,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "05b76781e9abbd8a"
+}

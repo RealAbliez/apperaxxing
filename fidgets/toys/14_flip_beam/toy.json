@@ -1,0 +1,43 @@
+{
+ "id": 14,
+ "slug": "flip_beam",
+ "name": "Flip beam",
+ "family": "Click & snap",
+ "mechanism": "One-piece bistable curved-beam switch",
+ "gesture": "Push the shuttle; it jumps across and stays",
+ "hands": 1,
+ "eyes_free": true,
+ "in_place": false,
+ "print_side": {
+  "ring.part": "bottom"
+ },
+ "materials": [
+  "PETG"
+ ],
+ "contacts": [],
+ "flexures": [
+  {
+   "part": "ring.part",
+   "thick_mm": 0.8,
+   "strain_pct": 1.0,
+   "limit_pct": 2.5,
+   "how": "fixed double leaf passing through flat: 2 pi^2 t h / L^2"
+  }
+ ],
+ "holds": {},
+ "xray": [],
+ "explode": {},
+ "camera": {
+  "az": 15,
+  "el": 48,
+  "zoom": 1,
+  "hero": 0.9
+ },
+ "tagline": "Push it halfway and it jumps the rest",
+ "how": "Push the button with your thumb. The curved leaves resist, then flip over by themselves and hold it on the far side until you push it back.",
+ "feel": "A build, a crisp jump, then a firm stop.",
+ "noise": "click",
+ "best_for": "a quick reset between tasks",
+ "why_optimal": "The button jumps 4.6 mm between its two resting places for a push of 3 to 7 N; a 50 mm switch only manages 3 mm.",
+ "assembly": "Prints flat in one piece, with nothing to put together."
+}

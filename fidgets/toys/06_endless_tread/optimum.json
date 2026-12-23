@@ -1,0 +1,61 @@
+{
+ "objective": "Rise and fall felt by the thumb, mm (minimise)",
+ "model": "Chordal rise of a rigid slat of the given pitch going round a drum, on a belt whose length must close exactly.",
+ "variables": [
+  {
+   "name": "Slats",
+   "param": "chassis.part:n",
+   "range": [
+    12,
+    22
+   ],
+   "chosen": 15.0,
+   "unit": ""
+  },
+  {
+   "name": "Hinge to hinge",
+   "param": "chassis.part:pitch",
+   "range": [
+    7,
+    12
+   ],
+   "chosen": 8.75,
+   "unit": "mm"
+  },
+  {
+   "name": "Drum radius",
+   "param": "chassis.part:drum_r",
+   "range": [
+    6,
+    13
+   ],
+   "chosen": 9.75,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "ripple no less than 0.3 mm, so the thumb can still feel each slat",
+  "at most 76 mm long and 36 mm tall",
+  "pitch at least 8.6 mm, so a 2.6 mm hinge bar and its hook fit",
+  "room for a spine between the drums"
+ ],
+ "candidates": 6699,
+ "feasible": 721,
+ "unit": "mm",
+ "better": "lower",
+ "best": {
+  "metric": 0.791,
+  "length_mm": 62.155,
+  "height_mm": 35.8,
+  "drum_centres_mm": 26.355
+ },
+ "baseline": {
+  "what": "twelve coarse slats",
+  "metric": 1.647,
+  "met_every_limit": true,
+  "n": 12.0,
+  "pitch": 12.0,
+  "drum_r": 9.0
+ },
+ "limits": "The slats' own rounded tops add a finer patter that isn't counted."
+}

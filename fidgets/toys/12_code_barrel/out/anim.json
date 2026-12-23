@@ -1,0 +1,71 @@
+{
+ "bodies": {
+  "core": {
+   "morph": 4,
+   "morph_error_mm": 0.0,
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2478,
+   "file": "core.part",
+   "color": "#5c6f9e",
+   "material": "PETG"
+  },
+  "cap": {
+   "max_step_deg": 0.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 946,
+   "file": "cap.part",
+   "color": "#5c6f9e",
+   "material": "PETG"
+  },
+  "ring_1": {
+   "max_step_deg": 16.4,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 60.0,
+   "tris": 2360,
+   "file": "ring_1.part",
+   "color": "#8fb4ff",
+   "material": "PETG"
+  },
+  "ring_2": {
+   "max_step_deg": 21.7,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 72.0,
+   "tris": 1824,
+   "file": "ring_2.part",
+   "color": "#ffc53d",
+   "material": "PETG"
+  },
+  "ring_3": {
+   "max_step_deg": 27.5,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 90.0,
+   "tris": 2300,
+   "file": "ring_3.part",
+   "color": "#eef1f7",
+   "material": "PETG"
+  },
+  "ring_4": {
+   "max_step_deg": 32.0,
+   "max_step_mm": 0.0,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 120.0,
+   "tris": 1492,
+   "file": "ring_4.part",
+   "color": "#8fb4ff",
+   "material": "PETG"
+  }
+ },
+ "seconds": 6.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 531,
+ "source": "511ef7d0cf7aa453"
+}

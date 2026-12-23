@@ -1,0 +1,6 @@
+partdown 2
+assembly "Comeback" {
+  use base = part("base.part")
+  use shell = part("shell.part")
+  joint shell_seat = fixed(base.home, shell.home, same_way: true)
+}

@@ -1,6 +1,6 @@
 {
  "objective": "Peak strain in the leaves at a full 18 degree rock, % (minimise: less strain, more rocks before the plastic tires)",
- "model": "Both leaves are solved together as large-rotation beams (bending and stretch, width and thickness varying along the leaf) between a fixed base and a rigid pad pushed by the thumb; PETG at 2.0 GPa. Bowing loads come from the clamped-clamped buckling eigenvalue of the real leaf outline.",
+ "model": "Both leaves are solved together as large-rotation beams (bending and stretch, width and thickness varying along the leaf) between a fixed base and a rigid pad pushed by the thumb; PETG at 2.0 GPa. The same solver finds the thumb weight that tips it over and the strain of a 40 N push once a leg has landed.",
  "variables": [
   {
    "name": "Leaf length",
@@ -44,33 +44,34 @@
   }
  ],
  "constraints": [
-  "thumb needs at most 3.2 N at full rock, even if the leaves print 0.1 mm thick",
-  "and at least 0.8 N if they print 0.05 mm thin, so it never feels floppy",
+  "thumb needs at most 4.5 N at full rock, even if the leaves print 0.1 mm thick",
+  "and at least 1 N if they print 0.05 mm thin, so it never feels floppy",
   "peak strain at most 0.8 % on a thick print: about 16 MPa, a third of PETG's yield, for long life",
   "comes home to level with up to 4 N of resting thumb on it, on a thin print",
-  "carries 40 N pressed straight down without a leaf bowing, on a thin print",
-  "and 40 N pushed sideways",
+  "peak strain at most 1.5 % when 40 N comes down on a pad that rests on its stop, on a thin print",
+  "and that push moves it under 0.4 mm, less than the outer slit",
   "turning point drifts under half the 0.9 mm inner slit, so the legs never rub",
   "the second leaf bridges at most 10 mm over the first when printed",
   "leaves pass each other with 1 mm to spare at full rock",
   "at most 43 mm tall",
-  "and 58 mm wide"
+  "and 57 mm wide"
  ],
  "candidates": 11504,
- "feasible": 88,
+ "feasible": 104,
  "best": {
-  "metric": 0.629,
-  "thumb_force_at_18_deg_N": 2.04,
-  "spring_Nmm_per_deg": 1.21,
-  "resting_thumb_it_still_returns_from_N": 6.5,
-  "straight_down_load_before_bowing_N": 52.0,
-  "sideways_load_before_bowing_N": 48.0,
+  "metric": 0.657,
+  "thumb_force_at_18_deg_N": 2.92,
+  "spring_Nmm_per_deg": 1.23,
+  "resting_thumb_it_still_returns_from_N": 6.6,
+  "strain_at_40_N_on_the_stop_pct": 0.94,
   "pivot_rise_mm": 0.27
  },
  "baseline": {
-  "what": "a textbook pivot: two plain 24 mm strips, 1.2 mm thick, crossed square",
-  "metric": 0.95,
-  "thumb_force_at_18_deg_N": 8.19
+  "what": "plain 24 x 1.2 mm strips crossed square",
+  "metric": 0.97,
+  "thumb_force_at_18_deg_N": 9.49
  },
- "limits": "Leaves out print flaws, creep if it is stored rocked over, the small extra strain at the root fillets, twist from the leaves lying side by side, and any real count of cycles: strain ranks the designs, it does not predict a life."
+ "limits": "Leaves out print flaws, creep if it is stored rocked over, the small extra strain at the root fillets, twist from the leaves lying side by side, and any real count of cycles: strain ranks the designs, it does not predict a life.",
+ "unit": "%",
+ "better": "lower"
 }

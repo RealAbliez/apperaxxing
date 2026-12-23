@@ -1,0 +1,23 @@
+partdown 2
+part "Lid" {
+  material "PETG"
+  color "#eef1f7"
+  made by print(walls: 3, infill: 25)
+
+  use core = part("core.part")
+  let z0 = core.top_z
+  let sweep = core.sweep
+  let r = core.r
+  let polar = formula(q, a, is: [q * cos(a), q * sin(a)])
+  // Three windows show the pawls riding up and dropping.
+  sketch plan on xy(z0) {
+    window = polygon(plot(i, from: 0, to: 23, count: 24, at: polar(12 + (r - 11.6) * floor(i / 12), -3 deg + (sweep - 4 deg) * min(i, 23 - i) / 11)))
+    lid = circle(r: 22) - circle(r: 3.65) - circle(r: 1.75, center: [6.4, 0]) - window - turn(window, 120 deg + core.nudge) - turn(window, 240 deg + 2 * core.nudge)
+  }
+  lid = extrude(plan, 3.4)
+  soft = chamfer(edges(near: [-22, 0, z0 + 3.4]), 1)
+  sketch sink_plan on xz { half = polygon([[0, z0 + 1.2], [5.2, z0 + 1.2], [5.2, z0 + 5], [0, z0 + 5]]) }
+  sink = cut(sink_plan, axis: y)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

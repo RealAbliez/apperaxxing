@@ -1,0 +1,121 @@
+{
+ "notes": [
+  "NOTE ring_a.part: the round or bevel uses up a whole face",
+  "NOTE ring_b.part: the round or bevel uses up a whole face",
+  "NOTE ring_c.part: the round or bevel uses up a whole face"
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 20.0,
+ "walls": {
+  "core.part": "passes. It is 5.554 mm. It is thinnest near [-11, 0, 7] mm.",
+  "ring_a.part": "passes. It is 4.193 mm. It is thinnest near [-26.8, -14.8, 2.1] mm.",
+  "ring_b.part": "passes. It is 1.8 mm. It is thinnest near [22.7, -0.5, 4.4] mm.",
+  "ring_c.part": "passes. It is 1.8 mm. It is thinnest near [-0.5, 17.8, 4.6] mm."
+ },
+ "overhangs": {
+  "core.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  },
+  "ring_a.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "164 mm2 NEEDS SUPPORT",
+    "back": "164 mm2 NEEDS SUPPORT",
+    "left": "202 mm2 NEEDS SUPPORT",
+    "right": "202 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "ring_b.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "left",
+    "right"
+   ],
+   "others": {
+    "front": "31 mm2 NEEDS SUPPORT",
+    "back": "36 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "ring_c.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back"
+   ],
+   "others": {
+    "left": "29 mm2 NEEDS SUPPORT",
+    "right": "29 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "ring_a": true,
+  "ring_b": true,
+  "ring_c": true,
+  "core": true
+ },
+ "size_mm": [
+  60.0,
+  60.0,
+  9.0
+ ],
+ "longest_mm": 60.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "ring_c / core": 0.452,
+  "ring_b / ring_c": 0.453,
+  "ring_a / ring_b": 0.453,
+  "ring_a / ring_c": 3.055,
+  "ring_b / core": 3.121,
+  "ring_a / core": 7.507
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 6.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 619,
+  "source": "a20fbbde6ba16819"
+ },
+ "optimum": {
+  "objective": "Pivot still held in its cup on a loose print, mm (maximise)",
+  "candidates": 6171,
+  "feasible": 2664,
+  "best": {
+   "metric": 1.7,
+   "turning_air_mm": 0.304,
+   "wall_behind_cup_mm": 1.8,
+   "pop_out_strain_pct": 1.19
+  },
+  "baseline": {
+   "what": "taller rings, shallow pivots",
+   "metric": 0.75,
+   "met_every_limit": true,
+   "tall": 12.0,
+   "gap": 0.8,
+   "bite": 1.0
+  }
+ },
+ "bodies": 4,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "a20fbbde6ba16819"
+}

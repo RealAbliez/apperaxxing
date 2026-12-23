@@ -1,0 +1,68 @@
+{
+ "notes": [
+  "NOTE rocker.part: faces that nearly touch were made to touch",
+  "NOTE rocker.part: separate solids have become one"
+ ],
+ "kernel_sweep": "passes.",
+ "filament_g": 21.0,
+ "walls": {
+  "rocker.part": "FAILS. It is 0.161 mm. It is thinnest near [-12.7, 10, -15.3] mm."
+ },
+ "overhangs": {
+  "rocker.part": {
+   "clean_sides": [
+    "front",
+    "back"
+   ],
+   "others": {
+    "bottom": "374 mm2 NEEDS SUPPORT",
+    "top": "522 mm2 NEEDS SUPPORT",
+    "left": "1701 mm2 NEEDS SUPPORT",
+    "right": "1692 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "back"
+  }
+ },
+ "watertight": {
+  "rocker": true
+ },
+ "size_mm": [
+  57.0,
+  20.0,
+  42.5
+ ],
+ "longest_mm": 57.0,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 6.5,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 888,
+  "source": "cef6a361f557271a"
+ },
+ "optimum": {
+  "objective": "Peak strain in the leaves at a full 18 degree rock, % (minimise: less strain, more rocks before the plastic tires)",
+  "candidates": 11504,
+  "feasible": 104,
+  "best": {
+   "metric": 0.657,
+   "thumb_force_at_18_deg_N": 2.92,
+   "spring_Nmm_per_deg": 1.23,
+   "resting_thumb_it_still_returns_from_N": 6.6,
+   "strain_at_40_N_on_the_stop_pct": 0.94,
+   "pivot_rise_mm": 0.27
+  },
+  "baseline": {
+   "what": "plain 24 x 1.2 mm strips crossed square",
+   "metric": 0.97,
+   "thumb_force_at_18_deg_N": 9.49
+  }
+ },
+ "bodies": 1,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "cef6a361f557271a"
+}

@@ -1,0 +1,49 @@
+{
+ "bodies": {
+  "half_a": {
+   "max_step_deg": 74.1,
+   "max_step_mm": 21.34,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2866,
+   "file": "half_a.part",
+   "color": "#e8604c",
+   "material": "PETG"
+  },
+  "half_b": {
+   "max_step_deg": 74.1,
+   "max_step_mm": 21.34,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 2866,
+   "file": "half_b.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "pin[0]": {
+   "max_step_deg": 74.1,
+   "max_step_mm": 30.4,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 780,
+   "file": "pin.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  },
+  "pin[1]": {
+   "max_step_deg": 74.1,
+   "max_step_mm": 30.37,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 780,
+   "file": "pin.part",
+   "color": "#f59b7a",
+   "material": "PETG"
+  }
+ },
+ "seconds": 6.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 160,
+ "source": "9d46fa7d0da8eda9"
+}

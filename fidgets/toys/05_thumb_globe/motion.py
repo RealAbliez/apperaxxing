@@ -1,13 +1,13 @@
-"""Six rolls of the thumb. Each turns the ball 80 degrees with no slip; the thumb then lifts and goes back for the next.
-Rolls alternate between two headings 78 degrees apart. Two such turns make one of 120 degrees, so six bring the ball home exactly."""
+"""Six rolls of the thumb. Each turns the ball 74 degrees with no slip; the thumb then lifts and goes back for the next.
+Each roll lies within the clean stroke that optimize.py finds for its heading. Rolls alternate between two headings 68 degrees apart. Two such turns make one of 120 degrees, so six bring the ball home exactly."""
 from fidgetkit import *
 
 SECONDS = 7.2
 R = 33 / 2
 BEAT, ROLL = SECONDS / 6, 0.66                                  # one roll and return; the part of it with the thumb down, in seconds
-TURN, START = 80.0, -22.0                                       # degrees of ball, and where the thumb lands before the top
+TURN, START = 74.0, -18.0                                       # degrees of ball, and where the thumb lands before the top
 APART = math.degrees(math.acos((math.cos(math.radians(TURN / 2)) ** 2 - 0.5) / math.sin(math.radians(TURN / 2)) ** 2))
-HEADINGS = (-10.0, -10.0 - APART)                               # towards the tail, then towards the front
+HEADINGS = (-25.0, -25.0 - APART)                               # towards the tail, then towards the front
 THUMB = 8.5
 FIRST = rot([1, 0, 0], 38) @ rot([0, 0, 1], 25)                 # how the ball lies at the start: seam in view
 DOTS, KEY = rot([1, 0, 0], 180), rot([1, 0, 0], 90)             # the other half and the key, as they sit in the ball

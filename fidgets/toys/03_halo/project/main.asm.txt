@@ -1,0 +1,10 @@
+partdown 2
+assembly "Halo" {
+  use ring_a = part("ring_a.part")
+  use ring_b = part("ring_b.part")
+  use ring_c = part("ring_c.part")
+  use core = part("core.part")
+  joint ring_b_seat = fixed(ring_a.home, ring_b.home, same_way: true)
+  joint ring_c_seat = fixed(ring_a.home, ring_c.home, same_way: true)
+  joint core_seat = fixed(ring_a.home, core.home, same_way: true)
+}

@@ -1,0 +1,62 @@
+{
+ "objective": "Thickness on the finger, mm (minimise)",
+ "model": "Radial stack of ring wall, printed gap, V ridge and band wall, with the overlap of the V worked out for a printer that lands 0.05 mm short on both faces.",
+ "variables": [
+  {
+   "name": "Height of the V",
+   "param": "ring.part:vee",
+   "range": [
+    0.8,
+    2
+   ],
+   "chosen": 1.25,
+   "unit": "mm"
+  },
+  {
+   "name": "Ring wall",
+   "param": "ring.part:base_wall",
+   "range": [
+    1,
+    2
+   ],
+   "chosen": 1.2,
+   "unit": "mm"
+  },
+  {
+   "name": "Width",
+   "param": "ring.part:wide",
+   "range": [
+    6,
+    11
+   ],
+   "chosen": 9.0,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "V still overlaps by 0.65 mm on a loose print",
+  "1.2 mm of level land each side of the V",
+  "ring wall at least 1.2 mm, three printed lines",
+  "ring section at least 10.5 mm2 so it doesn't snap",
+  "at most 9.5 mm wide"
+ ],
+ "candidates": 5775,
+ "feasible": 1482,
+ "unit": "mm",
+ "better": "lower",
+ "best": {
+  "metric": 4.55,
+  "hold_mm": 0.65,
+  "land_mm": 2.85,
+  "section_mm2": 10.8
+ },
+ "baseline": {
+  "what": "usual 2 mm walls, 1.8 mm V",
+  "metric": 5.9,
+  "met_every_limit": true,
+  "vee": 1.8,
+  "base_wall": 2.0,
+  "wide": 9.0
+ },
+ "limits": "Counts size only. Skin feel, sweat and swelling fingers aren't in it."
+}

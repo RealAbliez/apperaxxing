@@ -1,0 +1,29 @@
+{
+ "bodies": {
+  "base": {
+   "max_step_deg": 49.0,
+   "max_step_mm": 5.88,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 6284,
+   "file": "base.part",
+   "color": "#2a9d8f",
+   "material": "PETG"
+  },
+  "shell": {
+   "max_step_deg": 49.0,
+   "max_step_mm": 5.88,
+   "loop_gap_mm": 0.0,
+   "loop_gap_deg": 0.0,
+   "tris": 14218,
+   "file": "shell.part",
+   "color": "#f3e3cf",
+   "material": "PETG"
+  }
+ },
+ "seconds": 6.0,
+ "fps": 8,
+ "fingers": 1,
+ "glb_kb": 344,
+ "source": "c431635c896874c7"
+}

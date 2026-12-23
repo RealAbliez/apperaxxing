@@ -1,0 +1,19 @@
+partdown 2
+part "Band" {
+  material "PETG"
+  color "#e8604c"
+  made by print(walls: 4, infill: 100)
+
+  use ring = part("ring.part")
+  let i = ring.rim + ring.gap
+  let o = i + ring.vee + 1.6
+  let mid = ring.mid
+  let w = ring.wide
+  sketch section on xz { half = path([i + 0.4, 0], line([o - 1.6, 0]), arc([o, 1.6], center: [o - 1.6, 1.6], way: ccw), line([o, w - 1.6]), arc([o - 1.6, w], center: [o - 1.6, w - 1.6], way: ccw), line([i + 0.4, w]), line([i, w - 0.4]), line([i, mid + 0.4 + ring.vee]), line([i + ring.vee, mid + 0.4]), line([i + ring.vee, mid - 0.4]), line([i, mid - 0.4 - ring.vee]), line([i, 0.4])) }
+  band = revolve(section, axis: y)
+  // Twelve shallow scallops for the thumb to catch, and one longer flat that says where you are.
+  sketch scallop_plan on xy { s = spin(circle(r: 7, center: [o + 6.55, 0]), count: 12) }
+  scallops = cut(scallop_plan)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 2
+part "Shell" {
+  material "PETG"
+  color "#f3e3cf"
+  made by print(walls: 3, infill: 0)
+
+  use b = part("base.part")
+  let r = b.rim
+  let s = b.split
+  let h = b.tall
+  // Thin and hollow, so nearly all the weight stays low. The tongue under it snaps into the belly's groove.
+  let g = b.g
+  let lip = b.lip
+  let waist = s + (h - s) * 0.56
+  sketch section on xz { half = path([r, s + 0.1], arc([10, h], through: [r - 1.5, waist]), line([0, h]), line([0, h - 4.5]), line([2, h - 4.5]), line([r - 4.4, h - 4.5 - 1.15 * (r - 6.4)]), line([g - 3.5, lip + 0.5]), line([g - 3.5, s + 0.1]), line([g - 2.2, s + 0.1]), line([g - 2.2, lip - 3]), line([g - 1.8, lip - 2.6]), line([g - 1.8, lip - 1.9]), line([g - 2.2, lip - 1.5]), line([g - 2.2, lip + 1.95])) }
+  shell = revolve(section, axis: y)
+  sketch bowl_plan on xz(0) { half = path([0, h - 1.6], arc([9.46, h + 0.350805], radius: 23.9125, way: ccw), line([0, h + 0.350805])) }
+  bowl = cut(bowl_plan, axis: y, at: 0)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

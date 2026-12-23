@@ -17,7 +17,7 @@
    "param": "base.part:spacing",
    "range": [
     26,
-    34
+    32
    ],
    "chosen": 29,
    "unit": "mm"
@@ -29,7 +29,7 @@
     0.8,
     1.6
    ],
-   "chosen": 1.0,
+   "chosen": 1.2,
    "unit": "mm"
   },
   {
@@ -37,9 +37,9 @@
    "param": "base.part:pad_depth",
    "range": [
     0.4,
-    1.5
+    1.8
    ],
-   "chosen": 0.9,
+   "chosen": 1.0,
    "unit": "mm"
   },
   {
@@ -47,73 +47,78 @@
    "param": "base.part:pad_half",
    "range": [
     3,
-    9
+    8.5
    ],
-   "chosen": 8,
+   "chosen": 7,
    "unit": "mm"
   }
  ],
  "constraints": [
-  "longest side <= 82 mm, width <= 59 mm",
-  "thumb pad's circle >= 12 mm across",
+  "longest side <= 82 mm, width <= 60 mm",
+  "thumb pad's circle >= 16 mm across",
   "thumb force <= 3 N even on a tight printer",
   "star's peak acceleration <= 2.5 w^2 (4 slots: 5.4, 5: 2.3, 6: 1.3)",
-  "room for a captive hub inside the slots: slot ends >= 9.2 mm from the axle",
+  "room for a captive hub inside the slots: slot ends >= 9.7 mm from the axle",
   "one click a step, not two: the pad may dip at most 10% as it crosses a slot",
   "leaf strain <= 2.0% PETG",
-  "leaf never reaches the wall behind it"
+  "leaf never reaches the wall behind it",
+  "leaf is 2, 3 or 4 whole 0.40-0.45 mm lines, so it prints solid"
  ],
- "candidates": 34020,
- "feasible": 466,
+ "candidates": 63945,
+ "feasible": 542,
  "best": {
-  "metric": 0.51,
-  "usual_printer_N": 1.41,
-  "tight_printer_N": 2.19,
-  "peak_thumb_N_tight": 2.9,
-  "peak_thumb_N_usual": 2.17,
+  "metric": 0.61,
+  "usual_printer_N": 1.4,
+  "tight_printer_N": 2.0,
+  "peak_thumb_N_tight": 2.99,
+  "peak_thumb_N_usual": 2.4,
   "dwell_pct_of_turn": 70.0,
   "peak_accel_w2": 2.3,
-  "leaf_strain_pct": 0.27,
-  "leaf_N_per_mm": 0.201,
-  "leaf_length_mm": 33.2,
-  "thumb_circle_mm": 13.3,
-  "length_mm": 81.0,
-  "width_mm": 58.9
+  "leaf_strain_pct": 0.32,
+  "leaf_N_per_mm": 0.327,
+  "leaf_length_mm": 33.3,
+  "thumb_circle_mm": 16.1,
+  "length_mm": 81.3,
+  "width_mm": 59.6
  },
  "baseline": {
-  "what": "first guess by eye: 5 slots, 30 mm spacing, 1.2 mm leaf, 0.5 mm click",
-  "metric": 0.22,
-  "usual_printer_N": 0.83,
-  "peak_thumb_N_tight": 2.16
+  "what": "typical proportions, drawn by eye",
+  "metric": 0.17,
+  "usual_printer_N": 0.62,
+  "peak_thumb_N_tight": 2.15,
+  "sizes": "5 slots, 30 mm spacing, 1.2 mm leaf, 0.5 mm click, 4 mm half pad"
  },
  "limits": "Leaves out the tick of the pin crossing its 0.25 mm slot clearance, the star's own inertia (under 0.1 N at the thumb), creep and wear. Friction and stiffness of a real print can differ by a third.",
  "ruled_out": {
   "4": {
-   "no room for a captive hub": 4266,
-   "longer than 82 mm": 2538
+   "no room for a captive hub": 6468,
+   "longer than 82 mm": 6321
   },
   "5": {
-   "thumb circle under 12 mm": 2241,
-   "wider than 59 mm": 792,
-   "a double click: the pad dips into the slot": 154,
-   "leaf would hit the wall behind it": 108,
-   "over 3 N at the thumb on a tight printer": 694,
-   "longer than 82 mm": 2349
+   "thumb circle under 16 mm": 5124,
+   "wider than 60 mm": 840,
+   "a double click: the pad dips into the slot": 245,
+   "pad longer than the locking arc": 111,
+   "longer than 82 mm": 5712,
+   "over 3 N at the thumb on a tight printer": 168,
+   "leaf would hit the wall behind it": 47
   },
   "6": {
-   "thumb circle under 12 mm": 1251,
-   "wider than 59 mm": 3411,
-   "longer than 82 mm": 2142
+   "thumb circle under 16 mm": 2534,
+   "wider than 60 mm": 5614,
+   "longer than 82 mm": 4641
   },
   "7": {
-   "thumb circle under 12 mm": 369,
-   "wider than 59 mm": 4653,
-   "longer than 82 mm": 1782
+   "thumb circle under 16 mm": 1064,
+   "wider than 60 mm": 8127,
+   "longer than 82 mm": 3598
   },
   "8": {
-   "thumb circle under 12 mm": 108,
-   "wider than 59 mm": 5157,
-   "longer than 82 mm": 1539
+   "thumb circle under 16 mm": 462,
+   "wider than 60 mm": 9317,
+   "longer than 82 mm": 3010
   }
- }
+ },
+ "unit": "N",
+ "better": "higher"
 }

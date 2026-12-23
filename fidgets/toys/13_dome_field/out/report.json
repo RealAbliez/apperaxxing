@@ -1,0 +1,71 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 8.0,
+ "walls": {
+  "pad.part": "FAILS. It is 0 mm. It is thinnest near [-12.8, -0.1, -2.2] mm."
+ },
+ "overhangs": {
+  "pad.part": {
+   "clean_sides": [],
+   "others": {
+    "bottom": "2559 mm2 NEEDS SUPPORT",
+    "top": "2059 mm2 NEEDS SUPPORT",
+    "front": "26 mm2 NEEDS SUPPORT",
+    "back": "17 mm2 NEEDS SUPPORT",
+    "left": "109 mm2 NEEDS SUPPORT",
+    "right": "105 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "front"
+  }
+ },
+ "watertight": {
+  "pad": true
+ },
+ "size_mm": [
+  68.2,
+  61.0,
+  7.9
+ ],
+ "longest_mm": 68.3,
+ "overlaps_in_motion": [],
+ "gaps_mm": {},
+ "escapes": {},
+ "animation": {
+  "seconds": 8.0,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 4921,
+  "source": "7f221246651c533c"
+ },
+ "optimum": {
+  "objective": "Dome height over thickness (maximise)",
+  "candidates": 4879,
+  "feasible": 21,
+  "best": {
+   "metric": 6.5,
+   "soft_push_n": 8.22,
+   "firm_push_n": 14.36,
+   "strain_pct": 16.759,
+   "shell_number": 6.285,
+   "pad_mm": 68.2
+  },
+  "baseline": {
+   "what": "shallow button dome",
+   "metric": 4.0,
+   "met_every_limit": false,
+   "dome_r": 8.5,
+   "dome_h": 3.2,
+   "dome_t": 0.8
+  }
+ },
+ "bodies": 1,
+ "fails": [
+  "print: pad.part needs supports on its front: 26 mm2 NEEDS SUPPORT. Clean sides: none"
+ ],
+ "warnings": [
+  "walls: pad.part FAILS. It is 0 mm. It is thinnest near [-12.8, -0.1, -2.2] mm. Accepted: only where the coned rims meet the domes"
+ ],
+ "pass": false,
+ "source": "7f221246651c533c"
+}

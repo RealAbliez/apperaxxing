@@ -5,7 +5,7 @@
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 26470,
+   "tris": 28310,
    "file": "pod.part",
    "color": "#2a9d8f",
    "material": "PETG"
@@ -15,13 +15,13 @@
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 15782,
+   "tris": 17408,
    "file": "crown.part",
    "color": "#f3e3cf",
    "material": "PETG"
   },
   "dots": {
-   "max_step_deg": 22.2,
+   "max_step_deg": 20.6,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -31,7 +31,7 @@
    "material": "PETG"
   },
   "ridges": {
-   "max_step_deg": 22.2,
+   "max_step_deg": 20.6,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -41,7 +41,7 @@
    "material": "PETG"
   },
   "key": {
-   "max_step_deg": 22.2,
+   "max_step_deg": 20.6,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -54,6 +54,6 @@
  "seconds": 7.2,
  "fps": 8,
  "fingers": 1,
- "glb_kb": 1166,
- "source": "6460dda97a9d71c9"
+ "glb_kb": 1154,
+ "source": "3218a24eff40d16a"
 }

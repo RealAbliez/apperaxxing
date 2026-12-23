@@ -1,0 +1,67 @@
+{
+ "objective": "Dome height over thickness (maximise)",
+ "model": "Thin spherical caps held at the rim: the shell number 2 (3(1 - v^2))^0.25 sqrt(h / t) decides whether a dome stays inside out, and Pogorelov's ridge gives the push. TPU 95A at 26 MPa.",
+ "variables": [
+  {
+   "name": "Dome radius",
+   "param": "pad.part:dome_r",
+   "range": [
+    7,
+    11
+   ],
+   "chosen": 8.5,
+   "unit": "mm"
+  },
+  {
+   "name": "Dome height",
+   "param": "pad.part:dome_h",
+   "range": [
+    3,
+    7
+   ],
+   "chosen": 5.2,
+   "unit": "mm"
+  },
+  {
+   "name": "Thinnest dome",
+   "param": "pad.part:dome_t",
+   "range": [
+    0.8,
+    1.4
+   ],
+   "chosen": 0.8,
+   "unit": "mm"
+  }
+ ],
+ "constraints": [
+  "shell number at least 5.8, so it stays popped",
+  "strain at most 18 %, for 25 % TPU",
+  "pushes between 4 and 16.5 N",
+  "pad at most 69 mm across",
+  "domes no steeper than the print allows"
+ ],
+ "candidates": 4879,
+ "feasible": 21,
+ "unit": "x",
+ "better": "higher",
+ "best": {
+  "metric": 6.5,
+  "soft_push_n": 8.22,
+  "firm_push_n": 14.36,
+  "strain_pct": 16.759,
+  "shell_number": 6.285,
+  "pad_mm": 68.2
+ },
+ "baseline": {
+  "what": "shallow button dome",
+  "metric": 4.0,
+  "met_every_limit": false,
+  "dome_r": 8.5,
+  "dome_h": 3.2,
+  "dome_t": 0.8
+ },
+ "limits": "The force is a thin-shell estimate; a printed dome's seams and true thickness could move it by a third either way.",
+ "at_range_edge": [
+  "dome_t"
+ ]
+}

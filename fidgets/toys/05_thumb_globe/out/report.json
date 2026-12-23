@@ -1,0 +1,165 @@
+{
+ "notes": [],
+ "kernel_sweep": "passes.",
+ "filament_g": 36.0,
+ "walls": {
+  "crown.part": "passes. It is 1.2 mm. It is thinnest near [-19.5, -4.5, -5.5] mm.",
+  "dots.part": "passes. It is 2.674 mm. It is thinnest near [4.4, -2.8, 13.8] mm.",
+  "key.part": "passes. It is 0.9 mm. It is thinnest near [-3.7, -12, 2.5] mm.",
+  "pod.part": "passes. It is 1.22 mm. It is thinnest near [-18.5, -3.9, -2.8] mm.",
+  "ridges.part": "passes. It is 2.808 mm. It is thinnest near [-5, -2.9, 13.6] mm."
+ },
+ "overhangs": {
+  "crown.part": {
+   "clean_sides": [
+    "bottom"
+   ],
+   "others": {
+    "top": "391 mm2 NEEDS SUPPORT",
+    "front": "197 mm2 NEEDS SUPPORT",
+    "back": "193 mm2 NEEDS SUPPORT",
+    "left": "185 mm2 NEEDS SUPPORT",
+    "right": "205 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "dots.part": {
+   "clean_sides": [
+    "bottom",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {
+    "top": "277 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "key.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back"
+   ],
+   "others": {
+    "left": "84 mm2 NEEDS SUPPORT",
+    "right": "84 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "pod.part": {
+   "clean_sides": [
+    "bottom",
+    "top"
+   ],
+   "others": {
+    "front": "778 mm2 NEEDS SUPPORT",
+    "back": "791 mm2 NEEDS SUPPORT",
+    "left": "501 mm2 NEEDS SUPPORT",
+    "right": "31 mm2 NEEDS SUPPORT"
+   },
+   "prints_on": "bottom"
+  },
+  "ridges.part": {
+   "clean_sides": [
+    "bottom",
+    "top",
+    "front",
+    "back",
+    "left",
+    "right"
+   ],
+   "others": {},
+   "prints_on": "bottom"
+  }
+ },
+ "watertight": {
+  "pod": true,
+  "crown": true,
+  "dots": true,
+  "ridges": true,
+  "key": true
+ },
+ "size_mm": [
+  61.7,
+  48.9,
+  34.0
+ ],
+ "longest_mm": 61.7,
+ "overlaps_in_motion": [],
+ "gaps_mm": {
+  "pod / ridges": 0.011,
+  "pod / dots": 0.011,
+  "crown / dots": 0.39,
+  "crown / ridges": 0.39,
+  "pod / key": 3.557,
+  "crown / key": 3.934
+ },
+ "escapes": {},
+ "animation": {
+  "seconds": 7.2,
+  "fps": 8,
+  "fingers": 1,
+  "glb_kb": 1154,
+  "source": "3218a24eff40d16a"
+ },
+ "optimum": {
+  "objective": "Clean stroke: ball rolled in one thumb sweep before it lifts, slips or hits the crown, mm (maximise)",
+  "candidates": 297465,
+  "feasible": 11075,
+  "best": {
+   "metric": 23.4,
+   "stroke_slick_mm": 26.5,
+   "stroke_usual_mm": 23.3,
+   "stroke_rough_mm": 20.3,
+   "shortest_usual_mm": 21.3,
+   "drag_share_of_press": 0.336,
+   "thumb_stops_deg": [
+    54,
+    71
+   ],
+   "bare_cap_mm": 9.0,
+   "hold": 0.92,
+   "hold_loose": 0.82,
+   "free_tight": 0.06,
+   "grip_height": 25.0,
+   "pad_room": 0.49,
+   "height": 34.0,
+   "best_for_each_number_of_pads": {
+    "3": 14.6,
+    "4": 20.9,
+    "5": 22.8,
+    "6": 23.4,
+    "7": 22.0,
+    "8": null
+   }
+  },
+  "baseline": {
+   "what": "3 pads at 45 deg, plain round collar",
+   "metric": 8.6,
+   "stroke_slick_mm": 17.6,
+   "stroke_usual_mm": 6.4,
+   "stroke_rough_mm": 2.0,
+   "shortest_usual_mm": 0.0,
+   "drag_share_of_press": 0.325,
+   "thumb_stops_deg": [
+    0,
+    55
+   ],
+   "bare_cap_mm": 9.0,
+   "hold": 0.92,
+   "hold_loose": 0.82,
+   "free_tight": 0.09,
+   "grip_height": 25.0,
+   "pad_room": 9.25,
+   "height": 34.0
+  }
+ },
+ "bodies": 5,
+ "fails": [],
+ "warnings": [],
+ "pass": true,
+ "source": "3218a24eff40d16a"
+}
