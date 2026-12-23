@@ -32,3 +32,6 @@ Boat enters left, leads the eye along the water to the glowing canal mouth, came
 1. **Blank wall.** From t = 15.5 the left tower turns a huge, bare, unlit end wall to the camera and fills a third of the frame by 17.0. It is a plain box. Give every end wall and roof edge that this camera sees pipes, party-wall scars, a painted ghost sign, vents, water stains, a few bathroom windows, tanks and rails on the skyline.
 2. **Tether underside.** Smooth swelling brown shapes read as pottery. It must read as braided cable: parallel strands, bands, broken wires, homes hung from it.
 3. **First two seconds** are too dark to tell what is close and what is far. One lit thing per depth plane, haze between them, and the canyon floor's glow below.
+
+## Shot 4: works
+The whale slides out from behind the dark tower and crosses the towers; its light reaches the roofs. Pacing is right: head at 17.7 s, whole body by 21 s. Later: (1) the dark tower on the left is a flat black slab with two windows: ledges, pipes, a fire stair, wet edges that catch turquoise as the whale passes; (2) glass towers should mirror the whale; (3) keep the coral trail to one accent.
