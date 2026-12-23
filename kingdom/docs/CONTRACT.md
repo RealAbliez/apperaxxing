@@ -59,6 +59,8 @@ node tools/shot.mjs --shots s_alley,s_up --blockout all,-alley               # 4
 node tools/shot.mjs --shots s_down,street --blockout all,-nave,-bearer,-city # 4b
 # debug views: 1 albedo, 2 normals, 3 baked occlusion, 4 edge mask, 5 brush
 node tools/shot.mjs --view castles/tower.glb --dbg 4
+# craft check on raw models: stretched paint, loose pieces, double faces that flicker, inside-out parts (under a second; give neighbours together)
+/opt/kingdom/venv/bin/python tools/qa.py .build/castles/corner_tower.glb .build/castles/gatehouse.glb
 # several pictures on one sheet
 node tools/sheet.mjs shots/tmp/castles/sheet.jpg a.png b.png c.png --cols 2 --width 900
 ```
@@ -83,7 +85,7 @@ Split big assemblies into objects of at most about 40 m, so they can be culled.
 Read its docstring and signatures first (400 lines). It makes bevelled, slightly crooked solids and does all the bookkeeping:
 `Part.block / hexa / plank / prism / lathe / sweep / tube / blob / field / voussoirs / solid / mesh`, `merge` (copy a part with a matrix and fresh variation), `deform / wobble / lean`, `socket`, `collider`, then `build()`, `kit.finish()`, `kit.save()`, `kit.export()`.
 
-**Its one big idea:** every texture has a table of painted cells (`blender/lib/patterns.json`: stones, planks, tiles, in metres). The kit maps each modelled stone onto one painted stone, and `field()` raises real blocks exactly where the painting shows one. So painted edges and modelled edges always agree. Keep it that way: **UVs are metres**, never stretched more than about 25 %.
+**Its one big idea:** every texture has a table of painted cells (`blender/lib/patterns.json`: stones, planks, tiles, in metres). The kit maps each modelled stone onto one painted stone, and `field()` raises real blocks exactly where the painting shows one. So painted edges and modelled edges always agree. Keep it that way: **UVs are metres**, never stretched more than about 25 %. Solids do this by themselves: a big masonry block gets several level courses of whole painted stones, a small one the inside of a single stone; pass `grain='x'|'y'|'z'` when a block lies on its side. Run `tools/qa.py` on every model before you call it finished.
 
 Three things that are easy to get wrong:
 * **Closed round walls:** give the wall a length in UV metres that is a multiple of 8 (scale u inside `surf`), so painting and brush marks meet without a seam, and put the start of u on the side nobody looks at (north-east above).

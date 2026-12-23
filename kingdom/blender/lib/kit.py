@@ -104,14 +104,35 @@ def round_profile(pts, r=0.03, seg=2, closed=False, skip=()):
 
 
 # ------------------------------------------------------------------ texture cells
+_ROWS = {}
+
+def _rows(mat, C):
+    """Courses of a painted pattern: [(y, height, [(x, width), ...])] from bottom to top."""
+    if mat not in _ROWS:
+        ys = sorted({round(c[1], 4) for c in C.tolist()}); _ROWS[mat] = [(y, max(c[3] for c in C.tolist() if round(c[1], 4) == y), sorted((c[0], c[2]) for c in C.tolist() if round(c[1], 4) == y)) for y in ys]
+    return _ROWS[mat]
+
+def _fit(sizes, want, r, near=1.3):
+    """Start index and scale-friendly total of consecutive cells that cover `want` metres. A face smaller than a cell gets a piece from its inside."""
+    n = len(sizes); best = (9e9, 0, 0.0, 0.0)
+    for i in range(n):
+        total = 0.0
+        for k in range(1, 40):
+            total += sizes[(i + k - 1) % n]; e = abs(math.log(total / want)) + 0.05 * (k - 1) + r.uniform(0, 0.14)
+            if e < best[0]: best = (e, i, 0.0, total)
+            if total > want * 1.5: break
+    _, i, off, total = best
+    if total > want * near: cut = min(total, want * 1.15); off = (total - cut) * r.uniform(0.25, 0.75); total = cut
+    return i, off, total
+
 def cell_rect(mat, w, h, r):
-    """UV rectangle in metres (x, y, w, h) of one painted cell that suits a w x h face."""
-    pat = PATTERNS.get(mat)
+    """UV rectangle in metres (x, y, w, h) for a w x h face: one painted cell where one fits, several whole cells on a big face, the inside of a cell on a
+    small one. So paint is never stretched much, and painted joints still meet the edges."""
+    pat = PATTERNS.get(mat); w, h = max(w, 1e-3), max(h, 1e-3)
     if not pat or not pat['cells'] or pat['fit'] == 'free': s = pat['size'] if pat else 1.0; return (r.uniform(0, s), r.uniform(0, s), w, h)
-    C = np.array(pat['cells'])
-    if pat['fit'] == 'row': c = C[r.integers(len(C))]; return (c[0] + r.uniform(0, c[2]), c[1], w, c[3])
-    err = np.abs(np.log(C[:, 2] / max(w, 1e-3))) * 0.8 + np.abs(np.log(C[:, 3] / max(h, 1e-3))) + r.uniform(0, 0.55, len(C)); c = C[np.argmin(err)]
-    return tuple(c)
+    R = _rows(mat, np.array(pat['cells'])); i, oy, hh = _fit([q[1] for q in R], h, r); y, _, cells = R[i]
+    if pat['fit'] == 'row': c = cells[r.integers(len(cells))]; return (c[0] + r.uniform(0, c[1]), y + oy, w, hh)
+    j, ox, ww = _fit([c[1] for c in cells], w, r); return (cells[j][0] + ox, y + oy, ww, hh)
 
 
 # ------------------------------------------------------------------ Part
@@ -154,11 +175,11 @@ class Part:
         bm.normal_update(); bm.verts.index_update()
         co = np.array([v.co for v in bm.verts]); crest = np.array([1.0 if v.link_faces and all(f in new for f in v.link_faces) else 0.0 for v in bm.verts])
         F, U = [], []; lo, hi = np.asarray(corners).min(0), np.asarray(corners).max(0); size = np.maximum(hi - lo, 1e-4)
-        g = int(np.argmax(size)) if grain is None else 'xyz'.index(grain); rects = {}
+        g = int(np.argmax(size)) if grain is None else 'xyz'.index(grain); rects = {}; courses = grain is None and PATTERNS.get(mat, {}).get('fit') == 'block'  # masonry courses stay level
         for f in bm.faces:
             idx = [v.index for v in f.verts]; F.append(idx); n = np.abs(np.array(f.normal) / np.array([1, 1, 1])); ax = int(np.argmax(n))
             if uv is not None: U += [uv(co[i], f.normal) for i in idx]; continue
-            ua = g if ax != g else (g + 1) % 3; va = 3 - ax - ua; s = 1 if f.normal[ax] >= 0 else 0
+            ua = (g if ax != g else (g + 1) % 3) if not courses else 1 - ax if ax < 2 else int(size[1] > size[0]); va = 3 - ax - ua; s = 1 if f.normal[ax] >= 0 else 0
             if (ax, s) not in rects: rects[(ax, s)] = cell_rect(mat, size[ua], size[va], self.r)
             x, y, w, h = rects[(ax, s)]; U += [(x + (co[i][ua] - lo[ua]) / size[ua] * w, y + (co[i][va] - lo[va]) / size[va] * h) for i in idx]
         bm.free(); return self.mesh(co, F, mat, U, crest, tint, rnd, wear, m)
