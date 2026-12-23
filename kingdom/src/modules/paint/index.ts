@@ -148,7 +148,7 @@ export function createMaterialLibrary(U: SharedUniforms): MaterialLibrary {
   const cloth = createShader({ name: 'cloth', vertex: SURFACE_VERT, fragment: SURFACE_FRAG, doubleSided: true, defines: { KINGDOM_CLOTH: 1 } });
 
   const EMISSIVE_VERT = /* glsl */ `
-    in vec4 aPaint; in vec4 aTint; out vec3 vWP; out vec3 vN; out vec3 vTint; out vec4 vPaint; out vec2 vUvM;
+    in vec4 aPaint; in vec4 aTint; out vec3 vWP; out vec3 vN; centroid out vec3 vTint; centroid out vec4 vPaint; out vec2 vUvM;
     void main() {
       mat4 M = modelMatrix;
       #ifdef USE_INSTANCING
@@ -160,11 +160,11 @@ export function createMaterialLibrary(U: SharedUniforms): MaterialLibrary {
   const glow = createShader({
     name: 'glow', vertex: EMISSIVE_VERT, uniforms: { uGlow: { value: 2.4 } },
     fragment: /* glsl */ `
-      in vec3 vWP; in vec3 vN; in vec3 vTint; in vec4 vPaint; layout(location = 0) out vec4 outColor; uniform float uGlow;
+      in vec3 vWP; in vec3 vN; centroid in vec3 vTint; centroid in vec4 vPaint; layout(location = 0) out vec4 outColor; uniform float uGlow;
       void main() {
         float core = pow(kSat(dot(normalize(vN), normalize(cameraPosition - vWP))), 1.5);
         float ph = vPaint.b * 40.0; float fl = 0.86 + 0.14 * sin(uTime * 7.3 + ph) * sin(uTime * 3.1 + ph * 1.7);
-        vec3 c = mix(vTint, mix(vTint, vec3(1.0, 0.95, 0.85), 0.35), core) * uGlow * fl * (0.55 + 0.6 * core);
+        vec3 c = mix(vTint, mix(vTint, vec3(1.0, 0.95, 0.85) * max(vTint.r, max(vTint.g, vTint.b)), 0.35), core) * uGlow * fl * (0.55 + 0.6 * core);
         outColor = vec4(kFog(c, vWP), 1.0);
       }`,
   });

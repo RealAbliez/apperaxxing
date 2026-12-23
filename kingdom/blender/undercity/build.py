@@ -10,7 +10,7 @@ def group(name, items, ground=0.0, dist=5.0, occ=()):
     """items: (part, matrix). Parts are placed, occlusion is traced between all of them, then the file is written."""
     t = time.time(); kit.reset(); pr.N[0] = 0; tris = 0
     for f in items: part, m = f(); q = kit.Part(part.name, 1); q.merge(part, m, vary=False); tris += q.tris; q.build(); print(f'   {part.name} {part.tris:,}')
-    kit.finish(ground=ground, dist=dist, rays=40); kit.export(f'undercity/alley_{name}.glb'); print(f'== {name}: {tris:,} tris, {time.time() - t:.0f}s')
+    kit.finish(ground=ground, dist=dist, rays=40); kit.save(f'blender/undercity/alley_{name}.blend'); kit.export(f'undercity/alley_{name}.glb'); print(f'== {name}: {tris:,} tris, {time.time() - t:.0f}s')
 
 def h(name): return lambda: (H.close(getattr(H, name)()), H.at_plot(name))
 def g(mod, fn): return lambda: getattr(importlib.import_module(mod), fn)()

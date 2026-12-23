@@ -25,7 +25,7 @@ def still(p, at, R=0.95):
 
 def drip(p, x, y, s, a, l):
     """Green that ran over the rim and down the staves: a tapering tongue with a fat drop at its end."""
-    q = [(0.27, 0.86), (0.325, 0.89), (0.355, 0.78), (0.385, 0.5 + l * 0.2), (0.375, 0.24 + l * 0.6), (0.36, 0.17 + l * 0.6)]; p.tube([(x + math.cos(a + 0.05 * math.sin(i * 2.0)) * R * s, y + math.sin(a + 0.05 * math.sin(i * 2.0)) * R * s, h * s) for i, (R, h) in enumerate(q)], [0.05, 0.05, 0.036, 0.022, 0.034, 0.012], 'glass_window', seg=6, tint=pane(GREEN_DEEP, 0.95)); F = p.fm; n = len(F) - 1; uv = p.UV[-1]; p.UV[-1] = np.array(uv) * 0 + (0.5, 0.4)
+    q = [(0.27, 0.86), (0.325, 0.89), (0.355, 0.78), (0.385, 0.5 + l * 0.2), (0.375, 0.24 + l * 0.6), (0.36, 0.17 + l * 0.6)]; p.tube([(x + math.cos(a + 0.05 * math.sin(i * 2.0)) * R * s, y + math.sin(a + 0.05 * math.sin(i * 2.0)) * R * s, h * s) for i, (R, h) in enumerate(q)], [0.032, 0.034, 0.026, 0.017, 0.028, 0.010], 'glass_window', seg=6, tint=pane(GREEN_DEEP, 0.62)); F = p.fm; n = len(F) - 1; uv = p.UV[-1]; p.UV[-1] = np.array(uv) * 0 + (0.5, 0.4)
 
 def E4():
     p = H.house(8.0, 6.0, [dict(h=4.35, f=('plaster', dict(opens=[H.hole(-0.9, 1.10, 2.85, 2.85), H.door(2.45, 1.05, 2.15, tint=H.TEAL, hatch=GREEN)], wounds=[rag(rng(3), 5.35, 3.35, 0.7, 0.4, 12), rag(rng(6), 0.75, 0.95, 0.5, 0.42, 11)], tint=H.PLAS_D)), l=('brick', dict(tint=(0.62, 0.70, 0.80), wear=0.2)), r=('brick', dict(tint=(0.62, 0.70, 0.80))), k=('v', dict(tint=(0.4, 0.48, 0.56), width=(0.3, 0.42))), mids={'f': [5.05]}, braces={'f': [((0.25, 0.3), (1.3, 1.5)), ((7.8, 2.6), (6.9, 4.1))]}),

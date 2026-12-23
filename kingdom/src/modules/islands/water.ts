@@ -100,10 +100,10 @@ void main() {
 
 /** Still or gently moving water: fountain bowls, the stream, pools in other builders' models (Blender material "water"). */
 const POOL_VERT = /* glsl */ `
-in vec4 aPaint; out vec3 vWP; out vec3 vN; out float vAo;
+in vec4 aPaint; out vec3 vWP; centroid out vec3 vN; centroid out float vAo;
 void main() { vec4 wp = modelMatrix * vec4(position, 1.0); vWP = wp.xyz; vN = normalize(mat3(modelMatrix) * normal); vAo = aPaint.r; gl_Position = projectionMatrix * viewMatrix * wp; }`;
 const POOL_FRAG = /* glsl */ `
-in vec3 vWP; in vec3 vN; in float vAo; uniform vec2 uFlow; layout(location = 0) out vec4 outColor;
+in vec3 vWP; centroid in vec3 vN; centroid in float vAo; uniform vec2 uFlow; layout(location = 0) out vec4 outColor;
 void main() {
   float dist = distance(cameraPosition, vWP); vec3 V = normalize(cameraPosition - vWP); vec2 p = vWP.xz - uFlow * uTime;
   vec4 br = texture(uBrush, p * 0.31), b2 = texture(uBrush, p.yx * 0.17 + vec2(uTime * 0.02, -uTime * 0.013));

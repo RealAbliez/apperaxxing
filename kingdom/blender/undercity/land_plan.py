@@ -105,7 +105,18 @@ def plots(VAR):
                 o = w / 2 + V['d'] * s / 2 + set_ + r.uniform(0.0, 0.7); X, Z = x + t[1] * o * side, z - t[0] * o * side; yaw = math.atan2(-t[1] * side, t[0] * side) + r.normal(0, 0.05)
                 if cap(X, Z) < V['floors'] or not free((X, Z, yaw, (V['w'] / 2 + 0.1) * s, V['d'] / 2 * s), own): q += 1.1; continue
                 put(v, X, Z, yaw, s); last = [v, last[0]]; q += V['w'] * s + r.uniform(0.2, 0.7)
-    walk(STREET, 7.6, 0, 2, 4, 0.03, 0.55, True); n0 = len(out)
+    walk(STREET, 7.6, 0, 2, 4, 0.03, 0.55, True)
+    # the main street is a closed row: whatever still fits into a gap goes there, narrow houses last
+    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(STREET, axis=0), axis=1))]; at_ = lambda q: np.array([np.interp(q, d, STREET[:, 0]), np.interp(q, d, STREET[:, 1])])
+    for v in sorted(range(len(VAR)), key=lambda i: -VAR[i]['w']):
+        V = VAR[v]
+        for side in (-1, 1):
+            for q in np.arange(1, d[-1] - 1, 0.7):
+                for back in (0.55, 1.6, 3.0):
+                    c = at_(q); t = at_(min(q + 1.5, d[-1])) - at_(q - 1.0); t /= np.linalg.norm(t); o = 3.8 + V['d'] / 2 + back; X, Z = c[0] + t[1] * o * side, c[1] - t[0] * o * side; yaw = math.atan2(-t[1] * side, t[0] * side)
+                    top = 9 if Z > 158.5 else 2 if Z > 152 or Z < 134 else 1
+                    if V['floors'] <= min(top, cap(X, Z)) and free((X, Z, yaw, V['w'] / 2, V['d'] / 2), 0): put(v, X, Z, yaw, 0.97); break
+    n0 = len(out)
     for i, (l, w, busy) in enumerate(LANES): walk(l, w, i + 1, 1 if busy < 0.6 else 2, 4 if busy < 0.6 else 5, 0.05 + 0.12 * (1 - busy))
     n1 = len(out)
     # courtyards and back rows, thinning out up the slopes

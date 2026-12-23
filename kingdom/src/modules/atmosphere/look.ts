@@ -32,13 +32,13 @@ export function untone(c: Color): Color {
 export const LOOK = {
   up: {
     key: new Color(1.26, 1.05, 0.53),                 // low sun. Ivory in full light lands on about 235, 215, 180, in shade on 150, 135, 150
-    sky: new Color(0.50, 0.56, 0.68), side: new Color(0.405, 0.365, 0.475), bounce: new Color(0.36, 0.27, 0.235),
+    sky: new Color(0.50, 0.59, 0.76), side: new Color(0.410, 0.392, 0.545), bounce: new Color(0.36, 0.27, 0.235),
     shade: hex('#6D6C9A'),
     fogDensity: 0.0015,
   },
   low: {
-    key: hex('#7FBFC4', 0.27), keyDir: new Vector3(-0.32, 0.86, 0.40).normalize(),
-    sky: hex('#5E9EA0', 0.42), side: hex('#2F5E74', 0.40), bounce: hex('#4A3A66', 0.34),
+    key: hex('#7FBFC4', 0.32), keyDir: new Vector3(-0.32, 0.86, 0.40).normalize(),
+    sky: hex('#5E9EA0', 0.56), side: hex('#376A7E', 0.52), bounce: hex('#54427A', 0.46),
     shade: hex('#1D3A48'), shaft: hex('#FFD894', 2.4),
   },
 } as const;

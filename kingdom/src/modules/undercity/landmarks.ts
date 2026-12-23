@@ -10,7 +10,7 @@ import type { Ctx } from '../../core/types';
 const MODELS: string[] = ['undercity/land_bearer.glb', 'undercity/land_ground.glb', 'undercity/land_street.glb', 'undercity/land_nave.glb', 'undercity/land_spire.glb'];
 const HOUSES = 'undercity/land_houses.glb', PLAN = 'undercity/land_city.json';
 /** Houses closer than this are drawn with beams, frames and stairs (metres, times lodScale). */
-const NEAR = 88;
+const NEAR = 68;
 
 type LightName = 'amber' | 'green' | 'magenta';
 interface CityPlan {
@@ -36,7 +36,7 @@ void main() {
   float px = aSpot.w * projectionMatrix[1][1] * 0.5 * uResolution.y / max(d, 1.0);
   float want = max(px, 2.4);                                    // never smaller than a few pixels, so the town glitters instead of flickering
   float keep = pow(min(px / want, 1.0), 0.75);
-  float close = mix(smoothstep(8.0, 60.0, d) * 0.8 + 0.2, smoothstep(50.0, 130.0, d), min(aLook.z, 1.0));
+  float close = mix(smoothstep(10.0, 90.0, d) * 0.7 + 0.1, smoothstep(50.0, 130.0, d), min(aLook.z, 1.0));
   if (aLook.z > 1.5) close = smoothstep(130.0, 230.0, d);   // near by, the real windows do the work
   close *= mix(1.0, 4.5, smoothstep(110.0, 260.0, d));           // three hundred metres of haze lie in between
   float beat = 0.88 + 0.12 * sin(uTime * (1.3 + 2.4 * aLook.w) + aLook.w * 60.0) * sin(uTime * 0.7 + aLook.w * 23.0);

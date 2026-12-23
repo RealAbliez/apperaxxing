@@ -24,8 +24,8 @@ P.balustrade(p, (-6.0, -.84, zg + .26), (6.0, -.84, zg + .26), .80, .30, bay=2.0
 for x, h, k in ((-2.8, 2.65, 'lancet'), (0, 2.85, 'lancet'), (2.8, 2.65, 'lancet')): hs.append(P.shift(P.window(p, P.at((x, .10, zg + .62), 0), 1.45, h, k, gold=True, frame=.30, tint=(2.6, 1.9, 1.05)), (x, zg + .62)))
 wall(S, hs, -3, TOP, near(P.clump(5, 3, .1, .5), hs), wear)
 P.string_course(p, (-6.5, .12, TOP - .32), (6.5, .12, TOP - .32), .42, .55, gold=True)
-GH, GW = 7.6, 12.6; zr = 2.55; ro = P.rose(p, P.at((0, .10, TOP + zr), 0), 1.32, 8, frame=.38); P.gable(p, P.at((0, .10, TOP + .15), 0), GW, GH, .8, crockets=5, hole=[P.shift(ro, (0, zr - .15))], finial_s=1.25)
-P.emblem(p, P.at((0, -.05, TOP + 5.35), 0), .95, thick=.14)
+GH, GW = 7.6, 12.6; zr = 2.55; ro = P.rose(p, P.at((0, .10, TOP + zr), 0), 1.42, 8, frame=.42, tint=(2.8, 2.0, 1.0)); P.gable(p, P.at((0, .10, TOP + .15), 0), GW, GH, .8, crockets=5, hole=[P.shift(ro, (0, zr - .15))], finial_s=1.25)
+P.emblem(p, P.at((0, -.07, TOP + 5.2), 0), 1.35, thick=.2)
 for s in (-1, 1):       # slim piers that lean towards each other, with pinnacles
     q = P.at((s * 6.45, .10, 0), 0, roll=-s * .9); P.buttress(p, q, 1.25, 1.75, 17.4, stages=(.34, .72), top='slope', shrink=.80, foot=3.2, wear=.45); P.pinnacle(p, P.mul(q, (0, -.42, 16.6)), 1.05, 7.2 if s < 0 else 6.4, crockets=4)
     P.lantern_bracket(p, P.mul(q, (0, -1.62, 5.1)), 1.0, 1.0, name=f'SKT_light_amber_{1 if s < 0 else 2:02d}', radius=9, intensity=1.2)
@@ -84,4 +84,4 @@ p.collider('GateFloor', (W + .4, D, 1), (0, D / 2, -1)); p.collider('GateTop', (
 for i, (x, y, z, rr) in enumerate(((0, 0, 6, 6.3), (0, -.5, 17.2, 4.6), (0, 0, 22, 1.9), (0, D, 6, 5.6), (4.5, D, 15.4, 1.8), (.3, D, 17, 2.0), (-3.75, D, 16.8, 2.2))): p.socket(f'SKT_ivy_stop_{i + 1:02d}', (x, y, z), radius=rr)
 p.socket('SKT_ivy_root_01', (6.0, -1.9, 0)); p.socket('SKT_ivy_root_02', (6.3, D + .3, 0)); sd = 77
 out = kit.Part('CAS_Gatehouse', 33); p.wobble(.045, 6.0, sd); out.merge(p, kit.mat4((X0, Y0, 0)), vary=False); print('tris', sum(len(f) - 2 for f in out.F), round(time.time() - t0, 1))
-out.build(); kit.finish(dist=5.0); kit.export('castles/gatehouse.glb'); print('total', round(time.time() - t0, 1))
+out.build(); kit.finish(dist=5.0); kit.save('blender/castles/gatehouse.blend'); kit.export('castles/gatehouse.glb'); print('total', round(time.time() - t0, 1))

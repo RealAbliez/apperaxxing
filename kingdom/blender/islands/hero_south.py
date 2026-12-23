@@ -19,6 +19,7 @@ core(s, [(12, (-33, -61), (8.5, 8.5)), (30, (-33, -59), (6, 6)), (50, (-33, -57)
 
 # ---- shelf of the gate waterfall, 9 m below the lip, with a few teeth that split the water
 for x, w, t, top, out in ((22.6, 9.5, 8, -9.2, -92), (16.9, 5, 5, -7.6, -112), (28.4, 5.4, 5, -8.1, -70), (25.4, 1.9, 1.9, -8.3, -80), (20.1, 1.7, 1.7, -8.5, -100)): s.blade((x, -70.5 if w > 3.2 else -72.6, top), (x + 0.6, -66.5, top - w * 2.6), out, w, t, breaks=0.6, chips=1.6, seed=int(g.integers(1e9)))
+s.blade((22.5, -64.4, -0.8), (22.5, -63, -18), -90, 19, 8, ridge=0.1, opening=(9, 6), breaks=1.0, chips=2, step=0.3, flat=0, cut=[10], seed=5)  # covers the foundation of the wall beside the fall
 for x, z, q in ((19.0, 66.4, 1.3), (25.2, 66.7, 1.5), (18.6, 64.4, 0.9), (25.4, 64.6, 1.0), (21.2, 66.9, 0.75), (23.3, 65.4, 0.6)): s.boulder((x, -z, -0.25 - 0.1 * q), (1.5 * q, 1.2 * q, 1.0 * q), sides=9)
 s.commit(); clip = s.D.copy(); clip_top(s, 0.55); X = np.hypot(s.lo[0] + np.arange(s.D.shape[0]) * H - 22, 0) < 5  # boulders in the stream stay above the bed
 s.D[X] = clip[X]

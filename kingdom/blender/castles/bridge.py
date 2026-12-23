@@ -176,7 +176,7 @@ def parapet(p, k, s0, s1, ends=(True, True), broken=(False, False), missing=0.08
         if f0 < mid < f1: prism(p, r, -0.12, g.uniform(0.07, 0.20), IVORY, 0.05, 0.05, m=m, tint=stonetint(g), slope=(g.uniform(-0.05, 0.05), g.uniform(-0.08, 0.08)), seg=1)
         elif (f0 - 1.6 < mid < f1 + 1.6): prism(p, r, -0.12, g.uniform(0.42, 0.62), IVORY, 0.05, 0.05, m=m, tint=stonetint(g), slope=(g.uniform(-0.1, 0.1), g.uniform(-0.08, 0.08)), seg=1)
         elif L > 1.45 and g.random() < 0.62 and s1 - s0 > 4:                       # pierced stone: the sun draws a quatrefoil on the deck
-            P.plate(p, P.rect(L - 0.016, 0.98, 0, -0.12), [P.lobes(0.235, 4, 4, z=0.44)], thick=out - inn, y=0, mat=IVORY, bevel=0.035, m=m @ kit.mat4((mid, out, 0), (0, 0, 180)) if False else m @ kit.mat4((mid, inn, 0)), back=True, tint=stonetint(g, 0.06))
+            P.plate(p, P.rect(L - 0.016, 0.98, 0, -0.12), [P.lobes(0.30, 4, 5, z=0.42)], thick=out - inn, y=0, mat=IVORY, bevel=0.035, m=m @ kit.mat4((mid, out, 0), (0, 0, 180)) if False else m @ kit.mat4((mid, inn, 0)), back=True, tint=stonetint(g, 0.06))
         else: prism(p, r, -0.12, 0.86, IVORY, 0.045, 0.03, m=m, tint=stonetint(g), seg=1, top=True)
         x += L
     x = a - 0.02
@@ -277,6 +277,9 @@ def build():
     colliders(north, -0.1, G0); colliders(south, G1, LEN + 0.1)
     for p, a, b in ((north, 1.0, G0 - 0.4), (south, G1 + 0.4, LEN)):
         for k in (1, -1): x0, x1 = (a, b) if (k > 0 or p is north) else (G1 + 2.8, b); p.collider(f'COL_Parapet{k}', (x1 - x0, 0.6, 1.8), ((x0 + x1) / 2, k * 3.3, -0.3))
+    g = kit.rng(77); part = lambda s: north if s < (G0 + G1) / 2 else south
+    for i, (s, q) in enumerate(((2.9, 3.45), (2.9, -3.45), (PIER[1] + 1.9, 3.45), (PIER[3] + 1.9, -3.45), (LEN - 0.6, 3.45), (LEN - 0.6, -3.45))): part(s).socket(f'SKT_ivy_root_br{i}', (s, q, -0.6))
+    for i, s in enumerate((5.5, 10.4, 17.3, 23.0, 26.4, 31.2, 35.4, 39.0, 45.5, 50.2, 54.0)): k = 1 if i % 2 else -1; part(s).socket(f'SKT_plant_{["fern", "grass", "flower", "moss"][i % 4]}_br{i}', (s + g.uniform(-0.5, 0.5), k * 2.88, -0.04), scale=0.8)   # at the feet of the parapets, never on the pale path
     return north, south, cloth
 
 

@@ -54,6 +54,15 @@ def lantern(p, at, col='#FFB860', size=0.5, k=1.0, cap=True):
     """Fat little lamp: glowing body, iron hood. 34 triangles."""
     x, y, z = at; s = size / 2; pt.quad; C = corners(s * 0.55, s * 0.55, z - size, z - 0.12 * size, s * 0.8, s * 0.8, (x, y)); quadbox(p, C, 'glow', light(col, k), 't')
     if cap: quadbox(p, corners(s * 1.05, s * 1.05, z - 0.14 * size, z + 0.22 * size, s * 0.2, s * 0.2, (x, y)), 'metal_dark', (0.8, 0.8, 0.8), '', 0.4)
+    if size >= 0.5: cage(p, at, size)
+    return p
+
+def cage(p, at, size):
+    """Iron corner bars, a belt and a foot for lamps that are seen from close by."""
+    x, y, z = at; s = size / 2; b, t = s * 0.55 + 0.012, s * 0.8 + 0.012; z0, z1 = z - size, z - 0.12 * size; w = 0.022 + size * 0.02; e = lambda h: b + (t - b) * h
+    for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1)): quadbox(p, corners(w, w, z0 - 0.02, z1 + 0.02, w, w, (x + i * b, y + j * b), (x + i * t, y + j * t)), 'metal_dark', (0.9, 0.9, 0.9), 'bt', 0.5)
+    quadbox(p, corners(b + 0.03, b + 0.03, z0 - 0.07, z0 + 0.015, o=(x, y)), 'metal_dark', (0.8, 0.8, 0.8), '', 0.5); h = 0.56; r = e(h); zz = z0 + (z1 - z0) * h
+    for i, j in ((0, -1), (1, 0), (0, 1), (-1, 0)): quadbox(p, corners(r + w if i == 0 else w * 0.8, r + w if j == 0 else w * 0.8, zz - w * 0.8, zz + w * 0.8, o=(x + i * r, y + j * r)), 'metal_dark', (0.9, 0.9, 0.9), '', 0.5)
     return p
 
 def lamp_line(p, a, b, sag=1.2, every=2.4, r=0.035, cols=('#FFB860',), size=0.42, light_every=3, name='string', intensity=0.8, radius=6.0, n=12):
@@ -221,7 +230,7 @@ def build_house(p, H, lod=0):
         if lod: quadbox(p, np.array([(x0 - 0.5, f['y'], -0.2), (x0 + 0.5, f['y'], -0.2), (x0 + 0.5, f['y'] + 0.2, -0.2), (x0 - 0.5, f['y'] + 0.2, -0.2), (x0 - 0.5, -f['y'] + 0.6, z1), (x0 + 0.5, -f['y'] + 0.6, z1), (x0 + 0.5, -f['y'] + 1.0, z1), (x0 - 0.5, -f['y'] + 1.0, z1)]), 'wood_plank', WOOD, '')
         else:
             pt.stairs(p, (x0, f['y'] + 0.4, 0), (x0, -f['y'] + 1.3, z1), 0.95, n=9, tint=WOOD); pt.box(p, (1.2, 1.5, 0.12), (x0, -f['y'] + 0.6, z1 - 0.12), mat='wood_plank', tint=WOOD, c=0.02)
-            for sy in (0.0, 1.2): bar(p, (x0 + s * 0.5, -f['y'] + sy, -0.5), (x0 + s * 0.5, -f['y'] + sy, z1 + 0.9), 0.13, up=(1, 0, 0))
+            for sy in (0.0, 1.2): bar(p, (x0 + s * 0.5, -f['y'] + sy, -2.0), (x0 + s * 0.5, -f['y'] + sy, z1 + 0.9), 0.13, up=(1, 0, 0))
             bar(p, (x0 + s * 0.5, -f['y'], z1 + 0.85), (x0 + s * 0.5, f['y'] + 0.2, 0.95), 0.09)
     if 'pipe' in H['extras'] and not lod:
         f = H['F'][-1]; s = 1 if H['flip'] else -1; x0 = f['o'][0] + s * (f['x'] + 0.32); y0 = f['o'][1] - f['y'] * 0.2; p.tube([(x0, y0, -0.5), (x0, y0, H['z'] - 0.7), (x0 - s * 0.3, y0, H['z'] - 0.2), (x0 - s * 0.5, y0, H['z'] + 1.2)], 0.13, 'copper_green' if r.random() < 0.5 else 'metal_dark', seg=6)
@@ -229,5 +238,5 @@ def build_house(p, H, lod=0):
     if 'tarp' in H['extras']:
         f = H['F'][0]; y0 = f['o'][1] - f['y'] - 0.02; w = f['x'] * 0.95; c = ('#C98A5A', '#7E9C93', '#A5667A', '#C9B27C')[H['seed'] % 4]; q = [np.array(v, float) for v in ((-w, y0 - 1.7, 2.15), (w, y0 - 1.7, 2.25), (w, y0, 2.85), (-w, y0, 2.8))]; P = Patch(*q); P.warp = lambda V: V - np.array([0, 0, 0.18]) * np.sin((V[:, :1] + w) / (2 * w) * np.pi * 3) ** 2
         n = 1 if lod else 6; u, v = np.meshgrid(np.linspace(0, P.W, n + 1), np.linspace(0, P.H, 2)); V = P(u.ravel(), v.ravel()); F = [(i, i + 1, i + n + 2, i + n + 1) for i in range(n)]; uv = np.stack([u.ravel(), v.ravel()], 1); p.mesh(V, F, 'cloth_patch', [uv[j] for f_ in F for j in f_], None, pt.cloth(c), 0.5, 0.0)
-        if not lod: [bar(p, (s * (w - 0.1), y0 - 1.6, -0.3), (s * (w - 0.1), y0 - 1.6, 2.25), 0.1, up=(1, 0, 0)) for s in (-1, 1)]
+        if not lod: [bar(p, (s * (w - 0.1), y0 - 1.6, -1.4), (s * (w - 0.1), y0 - 1.6, 2.25), 0.1, up=(1, 0, 0)) for s in (-1, 1)]
     deg, to = H['lean']; p.lean(deg, (math.cos(to), math.sin(to)), base=0.4, curve=1.15); return p

@@ -96,7 +96,7 @@ def box(p, size, at=(0, 0, 0), r=(0, 0, 0), mat='wood_beam', c=0.015, jitter=0.0
     C = np.array([(-x, -y, z0), (x, -y, z0), (x, y, z0), (-x, y, z0), (-x * tx, -y * ty, z1), (x * tx, -y * ty, z1), (x * tx, y * ty, z1), (-x * tx, y * ty, z1)]); C += p.r.uniform(-1, 1, C.shape) * np.minimum(jitter, np.array([x, y, z]) * 0.3)
     q = mat4(at, r); return hexa(p, C, mat, min(c, 0.5 * min(x, y, z)), m=q if m is None else np.asarray(m) @ q, **k)
 
-def beam(p, path, w, h=None, mat='wood_beam', up=(0, 0, 1), sag=0.0, side=0.0, c=0.02, rough=0.010, taper=1.0, twist=0.0, ends=(2, 2), step=1.3, m=None, **k):
+def beam(p, path, w, h=None, mat='wood_beam', up=(0, 0, 1), sag=0.0, side=0.0, c=0.02, rough=0.010, taper=1.0, twist=0.0, ends=(2, 2), step=2.3, m=None, **k):
     """Hewn timber along a path. w = width, h = height along `up`. sag bends it down, side bends it sideways, twist in degrees over its length.
     ends: 0 open (hidden), 1 bevelled, 2 plain cut."""
     P = np.asarray(path, float); h = w if h is None else h
@@ -336,7 +336,7 @@ def turn(p, prof, mat='metal_dark', seg=10, at=(0, 0, 0), r=(0, 0, 0), m=None, a
 def ring(p, at, axis, radius, length=0.08, fat=0.05, mat='metal_dark', seg=10, **k):
     """Collar around a pipe or pole, along `axis`."""
     M = np.eye(4); M[:3, :3] = kit.look_along(axis) @ rot(0, 90, 0); M[:3, 3] = at; h = length / 2; e = min(0.35 * length, 0.02)
-    return turn(p, [(radius * 0.95, -h), (radius + fat - e, -h), (radius + fat, -h + e, 1), (radius + fat, 0), (radius + fat, h - e, 1), (radius + fat - e, h), (radius * 0.95, h)], mat, seg, m=M, cap=False, **k)
+    return turn(p, [(radius * 0.95, -h), (radius + fat - e, -h), (radius + fat, -h + e, 1), (radius + fat, h - e, 1), (radius + fat - e, h), (radius * 0.95, h)], mat, seg, m=M, cap=False, **k)
 
 def pipe(p, pts, r=0.09, mat='metal_dark', seg=9, collars=2.4, bend=0.3, tint=(1, 1, 1), collar_tint=None, caps=True, straps=None):
     """Pipe through corner points with round elbows and a flange at every joint. straps = Patch or None (brackets are set by hand)."""

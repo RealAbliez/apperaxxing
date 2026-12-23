@@ -20,7 +20,7 @@ export interface Look {
 export const LOOKS: Record<string, Look> = {
   canopy: { turn: 0.75, face: 0.16, puff: 0.42, translucency: 0.55, sway: 0.5, flutter: 0.05, leafy: 0.17, lift: 0.60 },
   far: { turn: 0.8, face: 0.12, puff: 0.42, translucency: 0.45, sway: 0.0, flutter: 0.0, leafy: 0.12, lift: 0.45 },
-  ivy: { turn: 0.22, face: 0.55, puff: 0.1, translucency: 0.3, sway: 0.03, flutter: 0.05, leafy: 0.3, lift: 0.12 },
+  ivy: { turn: 0.55, face: 0.55, puff: 0.1, translucency: 0.3, sway: 0.03, flutter: 0.05, leafy: 0.3, lift: 0.12 },
   mass: { turn: 0.0, face: 0.2, puff: 0.3, translucency: 0.2, sway: 0.0, flutter: 0.0, leafy: 0.2, lift: 0.14 },
   hang: { turn: 0.55, face: 0.35, puff: 0.35, translucency: 0.45, sway: 0.22, flutter: 0.03, leafy: 0.3, lift: 0.2 },
   ground: { turn: 0.35, face: 0.12, puff: 0.15, translucency: 0.5, sway: 0.28, flutter: 0.02, leafy: 0.3, lift: 0.3 },

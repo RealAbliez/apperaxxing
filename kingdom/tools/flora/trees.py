@@ -18,8 +18,8 @@ if __name__ == '__main__':
     # old man's beard: thin shoots that hang from the undersides
     r = np.random.default_rng(6); vines = Cards()
     for m in g['masses'][:5]:
-        n = int(5 * m.r[0]); a = r.uniform(0, 6.28, n); q = np.sqrt(r.uniform(.1, .85, n)); P = m.at + np.stack([np.cos(a) * q * m.r[0], -m.r[1] * .55 * np.sqrt(1 - q * q * .8), np.sin(a) * q * m.r[2]], 1); f = np.stack([np.cos(a), np.zeros(n), np.sin(a)], 1)
-        vines.add(P + np.array([0, .3, 0]), np.array([0, -1.0, 0]) + r.normal(0, .05, (n, 3)), f, r.uniform(.8, 2.3, n), list(np.where(r.random(n) < .5, 'strand0', 'strand1')), f + [0, .2, 0], .8, 0, 0, .6, .7, 0, 1, (.95, 1, .85))
+        n = int(2.6 * m.r[0]); a = r.uniform(0, 6.28, n); q = np.sqrt(r.uniform(.1, .85, n)); P = m.at + np.stack([np.cos(a) * q * m.r[0], -m.r[1] * .55 * np.sqrt(1 - q * q * .8), np.sin(a) * q * m.r[2]], 1); f = np.stack([np.cos(a), np.zeros(n), np.sin(a)], 1)
+        vines.add(P + np.array([0, .3, 0]), np.array([0, -1.0, 0]) + r.normal(0, .05, (n, 3)), f, r.uniform(.8, 2.3, n), list(np.where(r.random(n) < .5, 'strand0', 'strand1')), f + [0, .2, 0], .62, 0, 0, .42, .35, 0, 1, (.72, .80, .74))
     vines = Cards().extend(vines, move=LAYOUT['tree']['pos'])
     near, far, places = Cards(), Cards(), []; W = World(['islands/hero*.glb', 'castles/*.glb'])
     for i, (style, seed, h, x, z, turn, _) in enumerate(skeleton.PLACES):

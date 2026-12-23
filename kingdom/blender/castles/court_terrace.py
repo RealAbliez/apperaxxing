@@ -99,7 +99,7 @@ def floor(p):
     turf = POLY.copy(); turf[0] += [0.5, 0.4]; turf[1] += [-0.5, 0.4]; surf = lambda U, V, D: np.c_[U, V, Z1 - 0.115 + D * 3]; wall(p, surf, ccw(turf), (), 'turf', 3.2, wander=0.010)
     k = -STAIR['z1'] + 0.03; trim = lambda o: o
     for y, w, xa, xb in ((-28.85, 2.05, XW + 0.6, S0 + 0.05), (-28.85, 2.05, S1 - 0.05, XE - 0.6)): path(p, [(xa, y - 0.55), (xb, y - 0.55)], w, across=(0.9, 1.1), course=(1.0, 1.9), ragged=0.0, z=Z1, drop=0)
-    path(p, [(XW + 0.8, -27.45), (XE - 0.8, -27.45)], 1.72, across=(0.8, 1.0), course=(0.9, 1.7), ragged=0.14, z=Z1, drop=0.03); path(p, [(S0 + 0.1, -28.62), (S1 - 0.1, -28.62)], 0.70, across=(0.7, 0.8), course=(1.0, 1.8), ragged=0.0, z=Z1, drop=0)
+    path(p, [(XW + 0.8, -27.45), (XE - 0.8, -27.43)], 1.88, across=(0.8, 1.0), course=(0.9, 1.7), ragged=0.03, z=Z1, drop=0.0); path(p, [(S0 + 0.1, -28.62), (S1 - 0.1, -28.62)], 0.70, across=(0.7, 0.8), course=(1.0, 1.8), ragged=0.0, z=Z1, drop=0)
     path(p, [(SX - 6.5, -25.8), (SX + 8, -25.8)], 1.55, across=(0.75, 0.9), course=(0.9, 1.7), ragged=0.10, z=Z1, drop=0.02)
     N_ = [POLY[0], (SX - SW / 2, EDGE), (SX - SW / 2, -STAIR['z1']), (SX + SW / 2, -STAIR['z1']), (SX + SW / 2, EDGE)] + list(POLY[1:]); n = len(N_); p.collider_mesh('COL_Terrace', [(x, y, z) for z in (Z1, Z1 - 1) for x, y in N_], [tuple(range(n)), tuple(range(n, 2 * n))[::-1]] + [(i + n, (i + 1) % n + n, (i + 1) % n, i) for i in range(n)])
 

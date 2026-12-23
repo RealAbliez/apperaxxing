@@ -5,7 +5,7 @@ Bakes all small lights of the undercity, with soft occlusion and one coloured bo
   /opt/kingdom/venv/bin/python tools/atmosphere/bake_lights.py                      all of .build/undercity/*.glb
   /opt/kingdom/venv/bin/python tools/atmosphere/bake_lights.py a.glb b.glb          only these files
   The houses, lamps and windows of public/assets/undercity/land_city.json are added when it exists (--plan "" leaves them out).
-  options: --box x0,z0,x1,z1 (only lamps in here; the streets one can walk through)  --out public/assets/atmosphere/lights.bin  --cell 0.5  --rays 6  --max 3.0 (million voxels; the cell grows to fit)
+  options: --box x0,z0,x1,z1 (only lamps in here; the streets one can walk through)  --out public/assets/atmosphere/lights.bin  --cell 0.5  --rays 6  --max 3.4 (million voxels; the cell grows to fit)
 
 Reads raw GLBs in place (anchor 0,0,0). Lights are nodes called SKT_light_<colour>_<nn> with extras radius and intensity; the
 colours come from src/core/lights.ts. COL_ meshes are ignored. Run it again whenever the geometry or a lamp has changed.
@@ -140,7 +140,7 @@ def falloff(d, R, k):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('files', nargs='*'); ap.add_argument('--out', default=f'{ROOT}/public/assets/atmosphere/lights.bin'); ap.add_argument('--cell', type=float, default=0.5)
-    ap.add_argument('--rays', type=int, default=6); ap.add_argument('--max', type=float, default=3.0); ap.add_argument('--box', default='-17,86,50,228'); ap.add_argument('--plan', default=f'{ROOT}/public/assets/undercity/land_city.json'); ap.add_argument('--bounce', type=float, default=1.0); a = ap.parse_args(); t0 = time.time()
+    ap.add_argument('--rays', type=int, default=6); ap.add_argument('--max', type=float, default=3.4); ap.add_argument('--box', default='-17,86,50,228'); ap.add_argument('--plan', default=f'{ROOT}/public/assets/undercity/land_city.json'); ap.add_argument('--bounce', type=float, default=1.0); a = ap.parse_args(); t0 = time.time()
     log = lambda m: print(f'{time.time() - t0:5.1f}s  {m}', flush=True)
     files = a.files or sorted(f for f in glob.glob(f'{ROOT}/.build/undercity/*.glb') if not f.endswith('land_houses.glb')); colours = light_colours(); tris, alb, lights = [], [], []
     for f in files:

@@ -44,6 +44,7 @@ def build(i):
         if q.get('split'): h = h + np.where(x > -1, -2.6, 0.8)
         for L, w in LD: r = np.hypot(x - L[0] * 0.86, y - L[1] * 0.86); f = 1 - smooth(w * 0.62, w * 1.5, r); h = h * (1 - f) + (L[2] - 0.12) * f
         return h
+    tri = lambda v: 2 * np.abs(2 * (v - np.floor(v + 0.5))) - 1; split = lambda y: -2.5 + 2.6 * tri(y / 31 + 0.1) + 1.3 * tri(y / 11 + 0.3)  # a crack with straight stretches and kinks
     s = Rock((-1.25 * rx * S, -1.3 * rz * S, -D * 1.14), (1.25 * rx * S, 1.3 * rz * S, 5 * S ** 0.5), q.get('vox', 0.85), seed=seed); s.lo, L = s.lo, coast.length; tips = [((x * S, -z * S), t * S) for x, z, t in q['tips']]; w = R / 92
     shelf = min(0.24 * D, 34 * w ** 0.5); body = lambda T, blur: (lambda u, dd: coast.at(u * L, float(np.interp(dd, *np.array(T, float).T)), blur, coast.c))
     top = 5.0; core(s, [(-top, (0, 0), (0.82 * rx * S, 0.82 * rz * S)), (shelf * 0.6, (0, 0), (0.66 * rx * S, 0.66 * rz * S)), (shelf * 1.35, (0, 0), (0.35 * rx * S, 0.35 * rz * S))])
@@ -55,7 +56,7 @@ def build(i):
     s.commit(); X, Y = [s.lo[a] + np.arange(s.D.shape[a]) * s.h for a in (0, 1)]; gx, gy = np.meshgrid(X, Y, indexing='ij'); Z = s.lo[2] + np.arange(s.D.shape[2]) * s.h
     H = height(gx.ravel() / S, gy.ravel() / S).reshape(gx.shape) * S - 0.55 * S ** 0.6
     if q.get('split'):  # a gorge with leaning walls that stops at a last neck of rock
-        for zz in range(len(Z)): c = -2.5 * S + 0.16 * Z[zz] + 3.0 * np.sign(np.sin(gy * 0.11 + 0.5)) + 2.2 * np.sign(np.sin(gy * 0.31)); wd = (3.4 * S) * (1 + 0.25 * np.sin(Z[zz] * 0.21)); s.D[:, :, zz] = np.maximum(s.D[:, :, zz], np.where(Z[zz] > -shelf * 0.95, wd - np.abs(gx - c), -1e3))
+        for zz in range(len(Z)): c = split(gy / S) * S + 0.16 * Z[zz]; wd = (3.4 * S) * (1 + 0.25 * np.sin(Z[zz] * 0.21)); s.D[:, :, zz] = np.maximum(s.D[:, :, zz], np.where(Z[zz] > -shelf * 0.95, wd - np.abs(gx - c), -1e3))
     if q.get('hole'):  # a window through the thin table, chiselled with straight cuts
         c = np.array([0.0, 0.0, -shelf * 1.12]); 
         N = [np.array([math.cos(a), 0.12 * math.sin(3 * a), math.sin(a)]) for a in np.radians([8, 62, 118, 171, 236, 301])]; s.convex(np.array([n / np.linalg.norm(n) for n in N]), np.array([n / np.linalg.norm(n) @ c + o * S for n, o in zip(N, (9.5, 8.2, 7.4, 10.4, 11.5, 11))]), ([-20 * S, -60 * S, -30 * S], [20 * S, 60 * S, 10 * S]), 0.4, op='cut', k=0.6)
@@ -63,8 +64,11 @@ def build(i):
     V, T, G = mesh.reduce(s, q['tris'], 0.45 if S < 2.5 else 0.6, long=9.0 if not d.get('far') else 26.0); V = V / S; kit.reset(); name = 'ISL_' + i[0].upper() + i[1:]
     p = kit.Part(name + '_Rock', seed=2); mesh.add(p, V, T, 'rock_cliff', G, look.tint(d['depth'], seed=seed), look.moss(-0.3 * d['depth'], -0.04 * d['depth'], 0.75)); far = d.get('far')
     if i == 'halfway': import halfway; halfway.dress(p, height, coast)
-    p.build(); t = kit.Part(name + '_Turf', seed=3); sc = min(1, (rx / 40) ** 0.7); split = lambda y: -2.5 + (3.0 * np.sign(np.sin(y * S * 0.11 + 0.5)) + 2.2 * np.sign(np.sin(y * S * 0.31))) / S; gorge = (lambda c: np.abs(c[:, 0] - split(c[:, 1])) > 3.1) if q.get('split') else None; fine = (lambda P: (np.abs(P[:, 0] + 2.5) < 11).astype(float)) if q.get('split') else None
-    turf.lawn(t, real, height, seed=seed, step=lambda P: np.full(len(P), q.get('turf', 1.6 if not far else 3.0)), spacing=(6.0 if not q.get('split') else 2.4) if rx > 20 else 1.6, inner=7.0 if rx > 20 else 2.6 + 1.2, hang=(0.7 * sc, 2.6 * sc) if not far else (1.2, 4), over=(0.4 * sc, 1.5 * sc), lip=lambda P: np.prod([1 - 0.9 * np.exp(-((P[:, 0] - l[0]) ** 2 + (P[:, 1] - l[1]) ** 2) / (w * 0.62) ** 2) for l, w in LD] or [np.ones(len(P))], 0), keep=gorge, fine=fine)
+    p.build(); t = kit.Part(name + '_Turf', seed=3); sc = min(1, (rx / 40) ** 0.7); gorge = None
+    def snap(V):
+        o = V[:, 0] - split(V[:, 1]); inside = np.abs(o) < 3.5; W = V.copy(); W[inside, 0] = split(V[inside, 1]) + np.where(o[inside] < 0, -3.5, 3.5); W[inside, 2] = height(W[inside, 0], W[inside, 1]) - 0.35; return inside, W
+    fine = (lambda P: (np.abs(P[:, 0] + 2.5) < 11).astype(float)) if q.get('split') else None
+    turf.lawn(t, real, height, seed=seed, step=lambda P: np.full(len(P), q.get('turf', 1.6 if not far else 3.0)), spacing=(6.0 if not q.get('split') else 2.4) if rx > 20 else 1.6, inner=7.0 if rx > 20 else 2.6 + 1.2, hang=(0.7 * sc, 2.6 * sc) if not far else (1.2, 4), over=(0.4 * sc, 1.5 * sc), lip=lambda P: np.prod([1 - 0.9 * np.exp(-((P[:, 0] - l[0]) ** 2 + (P[:, 1] - l[1]) ** 2) / (w * 0.62) ** 2) for l, w in LD] or [np.ones(len(P))], 0), keep=gorge, fine=fine, snap=snap if q.get('split') else None)
     # simple walkable top
     a = np.linspace(0, real.n, 40, endpoint=False).astype(int); C = real.P[a]; cz = height(C[:, 0], C[:, 1]); V2 = np.vstack([np.c_[C, cz], np.c_[C * 0.6, height(C[:, 0] * 0.6, C[:, 1] * 0.6)], [[0, 0, float(height(np.zeros(1), np.zeros(1))[0])]]]); n = 40; F = [(k, (k + 1) % n, n + (k + 1) % n, n + k) for k in range(n)] + [(n + k, n + (k + 1) % n, 2 * n) for k in range(n)]
     if not far: t.collider_mesh('Top_' + i, V2, F)

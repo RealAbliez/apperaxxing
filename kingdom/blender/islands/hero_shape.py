@@ -37,7 +37,7 @@ def clip_top(s, gap=0.75):
     """Keeps the rock under the lawn, and opens the recess in which the ivy tower stands."""
     X, Y = s.lo[0] + np.arange(s.D.shape[0]) * s.h, s.lo[1] + np.arange(s.D.shape[1]) * s.h; gx, gy = np.meshgrid(X, Y, indexing='ij'); top = top_height(gx.ravel(), gy.ravel()).reshape(gx.shape) - gap; k0 = int((-9 - s.lo[2]) / s.h); z = s.lo[2] + np.arange(k0, s.D.shape[2]) * s.h
     s.D[:, :, k0:] = np.maximum(s.D[:, :, k0:], z[None, None] - top[:, :, None])
-    out = lawn_coast.inside(gx.ravel(), gy.ravel()).reshape(gx.shape); out[np.hypot(gx - TOWER[0], gy - TOWER[1]) < 16] = -99; out[(np.abs(gx - 22) < 4) & (gy < -55)] = -99; near = np.abs(out) < 8  # under the grass lip the rock steps back, so that the lip can hang over it
+    out = lawn_coast.inside(gx.ravel(), gy.ravel()).reshape(gx.shape); out[np.hypot(gx - TOWER[0], gy - TOWER[1]) < 16] = -99; out[(np.abs(gx - 23) < 9) & (gy < -55)] = -99; near = np.abs(out) < 8  # under the grass lip the rock steps back, so that the lip can hang over it
     s.D[:, :, k0:][near] = np.maximum(s.D[:, :, k0:][near], (out[near][:, None] + 0.35 - 0.85 * np.maximum(top[near][:, None] - z[None] - 1.0, 0)) * 0.76)
 
 def recess(s, depth=9.5, r=14.0):

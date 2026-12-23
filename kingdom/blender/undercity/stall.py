@@ -37,10 +37,10 @@ def stall():
     for x, y, z in ((-0.55, -1.6, 0.87), (-0.32, -1.56, 0.87), (-0.44, -1.58, 1.07)): pr.tin(p, (x, y, z), 0.10, 0.19, tint=[(0.6, 0.8, 0.85), (0.9, 0.6, 0.45), (0.85, 0.8, 0.6)][int(r.integers(3))], open_=False)
     pr.basket(p, (1.15, -1.62, 0.87), 0.19, 0.17); [pr.veg(p, (1.15 + 0.09 * math.cos(a), -1.62 + 0.09 * math.sin(a), 1.0), 'egg') for a in range(0, 6)]
     # hanging row: fish, bundles, a lamp, a birdcage
-    for i, x in enumerate((-2.2, -2.02, -1.85, -1.66, -1.48)): pr.fish(p, (x, -2.72, 2.02 - 0.02 * (i % 2)), r.uniform(0.34, 0.46), ('#8FA5A0', '#A89878', '#7E9C93')[i % 3], 90 + r.uniform(-30, 30))
+    for i, x in enumerate((-2.2, -2.02, -1.85, -1.66, -1.48)): pr.fish(p, (x, -2.86, 2.05 - 0.02 * (i % 2)), r.uniform(0.34, 0.46), ('#8FA5A0', '#A89878', '#7E9C93')[i % 3], 90 + r.uniform(-30, 30))
     for x, c in ((-1.12, '#E8D8B6'), (-0.93, '#A5667A'), (1.0, '#C98A5A')):
-        p.tube([(x, -2.72, 2.12), (x, -2.72, 1.62)], 0.008, 'rope', seg=3)
-        for j in range(8): a = j * 2.4; turn(p, [(0, 0), (0.030, 0.015), (0.034, 0.04), (0.0, 0.085)], 'stone_trim', 6, at=(x + 0.03 * math.cos(a), -2.72 + 0.03 * math.sin(a), 1.62 + j * 0.045), tint=fine(c), calm=pr.SMOOTH, cap=False)
+        p.tube([(x, -2.86, 2.16), (x, -2.86, 1.62)], 0.008, 'rope', seg=3)
+        for j in range(8): a = j * 2.4; turn(p, [(0, 0), (0.030, 0.015), (0.034, 0.04), (0.0, 0.085)], 'stone_trim', 6, at=(x + 0.03 * math.cos(a), -2.86 + 0.03 * math.sin(a), 1.62 + j * 0.045), tint=fine(c), calm=pr.SMOOTH, cap=False)
     pr.lantern(p, (0.0, -1.95, 2.02), 'amber', 'cage', light=(6.5, 0.85), hang=0.28, s=1.0); pr.lantern(p, (2.05, -2.55, 1.88), 'amber', 'jar', hang=0.16); pr.birdcage(p, (1.55, -2.55, 1.62), 0.9)
     # at the foot: baskets, sacks, crates, a bucket with eels, a stool
     for x, y, s, g in ((2.62, -1.95, 1.05, '#C9A25A'), (2.70, -1.42, 0.95, None), (2.55, -2.52, 0.8, '#A9533E')): pr.sack(p, (x, y, -0.03), s, goods=g, tint=('#B59A6E', '#9C8A6C', '#A8906A')[int(r.integers(3))])

@@ -68,6 +68,6 @@ def bridge(p, r, wx, ex):
         o = np.array((0, sy * W * 0.46, 0)); p.tube(C + o - (0, 0, 0.03), 0.028, 'rope', seg=5, caps=False, tint=(0.75, 0.74, 0.72)); H = C + o * 1.06 + np.array((0, 0, 1.0)) * (0.95 - 0.12 * np.sin(np.pi * t))[:, None]; p.tube(H, 0.030, 'rope', seg=5, caps=False, tint=(0.75, 0.74, 0.72))
         for i in range(1, n - 1, 2): p.tube([C[i] + o, H[i]], 0.013, 'rope', seg=4, caps=False, tint=(0.75, 0.74, 0.72))
     for i in range(6): A, B = C[i * n // 6], C[min((i + 1) * n // 6, n - 1)]; p.collider('Bridge', (abs(B[0] - A[0]) + 0.05, W, 0.12), tuple((A + B) / 2 - (0, 0, 0.06)), (0, -math.degrees(math.atan2(B[2] - A[2], B[0] - A[0])), 0))
-    pr.lantern(p, (-1.0, y, 5.45), 'amber', 'drum', light=(6.0, 0.45), hang=0.5); pr.sock(p, 'sound_creak', (0, y, 6))
+    pr.lantern(p, (-1.0, y, 5.22), 'amber', 'drum', light=(6.0, 0.45), hang=0.45); pr.sock(p, 'sound_creak', (0, y, 6))
 
 def at_arch(): return mat4((CX, -CZ, 0))

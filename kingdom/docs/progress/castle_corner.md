@@ -18,3 +18,7 @@ Owner of `blender/castles/` (not bridge*/court*), `src/modules/castles/corner.ts
 * COMPLETE FIRST VERSION of everything in the engine: `skyline.py [hall|keep|east|west]` adds hall with portal and rose, terrace 2, all skyline towers, far curtain walls.
   Rebuild all: `P=/opt/kingdom/venv/bin/python; for f in corner_tower gatehouse turret walls "skyline.py hall" ...; do $P blender/castles/$f; done`. Next: qa.py, second passes on s_bridge, s_court, s_hero.
 * Second pass done: vertex colour wash on walls (parts.wash), lit windows (parts.LIT), readable friezes and recess panels (parts.panel). Next: cut triangles (524k -> about 440k), inner banners, close-up checks.
+* parts.finish replaces kit.finish (wall points under raised stones no longer smear dark shade). Next: trim triangles, last close-up checks, report.
+* STATE AT REPORT: all brief items exist, 483,666 tris, 12.1 MB packed, tsc clean, console clean. .blend sources saved next to the scripts.
+  Rebuild (each a few seconds): `P=/opt/kingdom/venv/bin/python; cd blender/castles; $P corner_tower.py; $P gatehouse.py; $P turret.py; $P walls.py; $P skyline.py` (walls: east|west, skyline: hall|keep|east|west singly).
+  Next if continued: skyline is 195k of a 120k budget (hall 94k, crown tower 24k); treetops on keepE / east are code-shaped lumps; not checked: walking the colliders, black silhouette render.

@@ -1,10 +1,12 @@
 /** Gate bridge, its floating stones, and the ground side of the courtyard. */
-import { DynamicDrawUsage, InstancedMesh, Matrix4, Quaternion, Vector3, type Mesh } from 'three';
+import { DynamicDrawUsage, InstancedMesh, Matrix4, Quaternion, Vector3, type Mesh, type Object3D } from 'three';
 import type { LoadedModel } from '../../core/assets';
 import type { Ctx } from '../../core/types';
 
 /** GLBs authored in place, relative to the hero anchor (0, 300, 0). */
 const MODELS = ['bridge', 'court_ground', 'court_terrace', 'court_life'].map((n) => `castles/${n}.glb`);
+/** Garden things behind the walls: not drawn from further away than this (metres, times the quality's lodScale). */
+const LIFE = 'castles/court_life.glb', LIFE_RANGE = 130, LIFE_CENTRE = new Vector3(-20, 303, 50);
 const STONES = 'castles/bridge_stones.glb';
 
 /** One drifting stone: where it rests and how it moves. */
@@ -14,11 +16,12 @@ const UP = new Vector3(0, 1, 0), M = new Matrix4(), P = new Vector3(), S = new V
 
 export class Bridge {
   private readonly drifts: Drift[] = [];
+  private life?: Object3D;
 
   async load(ctx: Ctx): Promise<void> { await Promise.all([...MODELS, STONES].map((m) => ctx.assets.model(m))); }
 
   async init(ctx: Ctx): Promise<void> {
-    for (const m of MODELS) await ctx.place(m, 'hero');
+    for (const m of MODELS) { const placed = await ctx.place(m, 'hero'); if (m === LIFE) this.life = placed.root; }
     this.addStones(ctx, await ctx.assets.model(STONES));
   }
 
@@ -52,5 +55,8 @@ export class Bridge {
     d.mesh.instanceMatrix.needsUpdate = true;
   }
 
-  update(_ctx: Ctx, _dt: number, t: number): void { for (const d of this.drifts) this.pose(d, t); }
+  update(ctx: Ctx, _dt: number, t: number): void {
+    for (const d of this.drifts) this.pose(d, t);
+    if (this.life) this.life.visible = ctx.camera.position.distanceTo(LIFE_CENTRE) < LIFE_RANGE * ctx.quality.lodScale;
+  }
 }

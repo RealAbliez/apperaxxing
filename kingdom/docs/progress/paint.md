@@ -12,3 +12,6 @@ bone_plaster and shaft edge on the hand, shadow edges close up, moss overgrowth,
 * 18:05 bone_plaster calmer (broad vertical strokes, no twig cracks), light shaft edge uses the broad dabs, cast shadow edges use larger shapes, edge light fades beyond 45 m, turf is calm from 5 m on.
 * 18:10 moss is now rounded cushions with a dark rim; white sparks and black dots on far bevels fixed (centroid + clamp in surface.ts; other shaders with vertex data need the same); stones differ more in shade, warm and cool strokes in shade.
 * 18:20 coloured light is tamed in `kPigment` so neon does not turn walls into one hue. Next: check neon, final looks, report.
+* 18:26 cliffs and statues: neighbouring projections fade into each other, cliff layers run on without patchwork. Everything of the brief exists.
+## Left for a next round
+A split and a shelf in `rock_cliff` meet as a T close up; GPU cost only counted, not measured; other shaders need the centroid fix.

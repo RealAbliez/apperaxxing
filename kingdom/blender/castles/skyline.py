@@ -48,9 +48,9 @@ def hall():
     Wm = at((x0, -hz, z0), -90); hw = []
     for x, z, ww, hh in ((-5.6, 9, 2.5, 13.5), (0, 9, 2.9, 17.5), (5.6, 9, 2.5, 13.5)): hw.append(P.shift(P.window(p, mul(Wm, (x, 0, z)), ww, hh, 'double', detail=1, rise=3.4), (x, z))); P.moulding(p, P._outer(P.arch_curve(ww, hh, 3.4, 6, jambs=False), .5), m=mul(Wm, (x, 0, z)), s=1.5)
     face(p, Wm, (-DP / 2, DP / 2), (-1, HT), hw, relief=.2, wear=moss(0, 4)); SC(p, pt(Wm, (-DP / 2, 0, 7.3)), pt(Wm, (DP / 2, 0, 7.3)), .3, .45); SC(p, pt(Wm, (-DP / 2, 0, HT - .5)), pt(Wm, (DP / 2, 0, HT - .5)), .5, .7, gold=True)
-    rw = P.rose(p, mul(Wm, (0, 0, HT + 5.2)), 2.1, 8, frame=.55, detail=1); P.gable(p, mul(Wm, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=7, coping=.8, hole=[P.shift(rw, (0, 5.1))], finial_s=1.9)
+    rw = P.rose(p, mul(Wm, (0, 0, HT + 5.2)), 2.1, 8, frame=.55, detail=1); P.gable(p, mul(Wm, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=7, coping=.8, detail=1, hole=[P.shift(rw, (0, 5.1))], finial_s=1.9)
     for x in (-8.3, -2.8, 2.8, 8.3, 10.8): P.buttress(p, mul(Wm, (x, .1, 0)), 1.3, 1.9, HT - 6 if abs(x) < 10 else HT - 2, stages=(.4, .75), detail=1, wear=.3)
-    Em = at((x1, -hz, z0), 90); face(p, Em, (-DP / 2, DP / 2), (-1, HT), relief=.0); P.gable(p, mul(Em, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=6, coping=.8, finial_s=1.6); SC(p, pt(Em, (-DP / 2, 0, HT - .5)), pt(Em, (DP / 2, 0, HT - .5)), .5, .7)
+    Em = at((x1, -hz, z0), 90); face(p, Em, (-DP / 2, DP / 2), (-1, HT), relief=.0); P.gable(p, mul(Em, (0, 0, HT + .1)), DP, h['roof'] + .4, 1.0, crockets=0, coping=.8, detail=1, finial_s=1.6); SC(p, pt(Em, (-DP / 2, 0, HT - .5)), pt(Em, (DP / 2, 0, HT - .5)), .5, .7)
     Nm = at((hx, yb, z0), 180); face(p, Nm, (-W / 2, W / 2), (-1, HT), step=(3, 3)); SC(p, pt(Nm, (-W / 2, 0, HT - .5)), pt(Nm, (W / 2, 0, HT - .5)), .5, .7)
     P.gable_roof(p, mul(Wm, (0, 1.0, HT + .1)), DP - .4, W - 2, h['roof'], over=.9, scale=2.1, sag=.25)
     for x in (-14.2, 12.4, 17.6): P.dormer(p, at((x, yf + 2.6, ze + 3.4), 0), 2.0, 3.0, back=3.2, detail=1)
@@ -71,7 +71,7 @@ def hall():
     sd = 7; p.wobble(.06, 8, sd); c.wobble(.06, 8, sd); done(p, c, 'castles/sky_hall.glb')
 
 def done(p, c, file, **k):
-    print(p.name, 'tris', sum(len(f) - 2 for f in p.F)); p.build(); c.build(); kit.finish(dist=7.0); kit.export(file)
+    print(p.name, 'tris', sum(len(f) - 2 for f in p.F)); p.build(); c.build(); kit.finish(dist=7.0); kit.save('blender/' + file.replace('.glb', '.blend')); kit.export(file)
 
 def crown_top(t, roof):
     """Eight flying ribs under a pinnacle; a gold sun hangs in the middle."""
@@ -91,7 +91,7 @@ def crown_top(t, roof):
 def crown_leaves(p, c, R, seed):
     """Treetop seen from afar: overlapping leaf masses, lighter on top and to the west."""
     r = kit.rng(seed); c = np.asarray(c, float); p.blob(R * .72, c, 'turf', scale=(1.1, 1.0, .8), noise_amp=.22, freq=2.0, sub=2, tint=(.50, .66, .62))
-    for i in range(9): a, e = i * 2.4 + r.uniform(-.3, .3), r.uniform(-.35, 1.0); d = np.array([math.cos(a) * math.sqrt(1 - .8 * e * e), math.sin(a) * math.sqrt(1 - .8 * e * e), e * .72]); q = .46 + .16 * r.random(); k = .95 + .25 * e - .10 * d[0]; p.blob(R * q, c + d * R * .72, 'turf', scale=(1.1, 1.05, .78), noise_amp=.30, freq=2.8, sub=3, tint=(k * 1.02, k * 1.04, k * .80))
+    for i in range(9): a, e = i * 2.4 + r.uniform(-.3, .3), r.uniform(-.35, 1.0); d = np.array([math.cos(a) * math.sqrt(1 - .8 * e * e), math.sin(a) * math.sqrt(1 - .8 * e * e), e * .72]); q = .46 + .16 * r.random(); k = .95 + .25 * e - .10 * d[0]; p.blob(R * q, c + d * R * .72, 'turf', scale=(1.1, 1.05, .78), noise_amp=.30, freq=2.8, sub=2, tint=(k * 1.02, k * 1.04, k * .80))
 
 def garden_top(t, roof):
     p, r, h = t.p, t.r, t.h; R = r * 1.15; ze = t.zp + 3.4

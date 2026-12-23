@@ -82,8 +82,8 @@ for name, fr, hh in (('little', 0.42, 0.5), ('little', 0.50, 0.34), ('ring', 0.3
 def platform(c, w, d, yaw, z, legs=(), rail=(1, 1, 1, 1)):
     """Timber deck on struts with a crooked rail. c = centre in x, y."""
     m = kit.mat4((c[0], c[1], z), (r.uniform(-1.2, 1.2), r.uniform(-1.2, 1.2), yaw)); at = lambda x, y, q=0.0: m[:3, :3] @ np.array([x, y, q]) + m[:3, 3]; k = int(round(w / 0.36))
-    for i in range(k): x = (i + 0.5) / k * w - w / 2; bar(add, at(x, -d / 2 - r.uniform(0, 0.2)), at(x, d / 2 + r.uniform(0, 0.2)), w / k * 0.93, 0.10, 'wood_plank', c=0.018)
-    for y in (-d / 2 + 0.25, d / 2 - 0.25): bar(add, at(-w / 2 - 0.3, y, -0.2), at(w / 2 + 0.3, y, -0.2), 0.24, 0.28)
+    for i in range(k): x = (i + 0.5) / k * w - w / 2; e = r.uniform(-0.012, 0.012); bar(add, at(x, -d / 2 - r.uniform(0, 0.2), e), at(x, d / 2 + r.uniform(0, 0.2), e), w / k * 0.93, 0.10, 'wood_plank', c=0.018)
+    for y in (-d / 2 + 0.25, d / 2 - 0.25): bar(add, at(-w / 2 - 0.3, y, -0.225), at(w / 2 + 0.3, y, -0.225), 0.24, 0.28)
     for a, b in legs: bar(add, at(*a), b, 0.26, 0.26, up=(0.3, 1, 0))
     C = [(-w / 2, -d / 2), (w / 2, -d / 2), (w / 2, d / 2), (-w / 2, d / 2)]
     for i in range(4):

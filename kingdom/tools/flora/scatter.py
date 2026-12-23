@@ -101,7 +101,7 @@ def upper():
     # inside the walls: a triangle fan is not needed, the lawn between the four corner towers is enough
     inside = lambda P: (P[:, 2] < np.interp(P[:, 0], [-60, -36, -28, -6, 47, 62], [8, 57, 62, 65, 56, 0])) & (P[:, 0] > np.interp(P[:, 2], [-60, 8, 57], [-32, -60, -36])) & (P[:, 0] < 60) & (P[:, 2] > -60)
     A.bright = lambda P: inside(P).astype(float)
-    show = lambda P: step(-30, 5, P[:, 2]) * .85 + .15                         # what the sample cameras see gets the detail
+    show = lambda P: step(-30, 5, P[:, 2]) * .91 + .09                         # what the sample cameras see gets the detail
     print(f'[scatter] ground {G.g.mean():.0%}, {time.time() - t0:.1f}s'); rim = lambda D: np.minimum(D['rim'], 90)
     foot = lambda D: np.minimum(np.minimum(D['wall'], D['rock'] * 1.1), D['bark'] * 1.3)
     soft = G.soft
@@ -112,7 +112,7 @@ def upper():
     # middle grass: the hem of the long grass, scattered patches
     P, N, D = G.points(.21, lambda D, P: show(P) * (step(1.9, .6, foot(D) + (fbm(P, 2.3, 4) - .5) * 2.4) * .85 + (~inside(P)) * step(.50, .60, fbm(P, 9, 5)) * .72 + inside(P) * step(.56, .64, fbm(P, 6, 15)) * .7), r, soft); A.grass(P, N, .38, ('grass_mid0', 'grass_mid1'), 1.04)
     # short grass: keeps the lawn from being a flat colour, thin in the calm middle
-    P, N, D = G.points(.23, lambda D, P: show(P) * ((~inside(P)) * (.02 + .75 * step(.47, .56, fbm(P, 9, 5))) + inside(P) * (.02 + .70 * step(.53, .61, fbm(P, 6, 15)))), r, soft); A.grass(P, N, .21, ('grass_low0', 'grass_low1', 'grass_low1', 'lawn0'), 1.08)
+    P, N, D = G.points(.23, lambda D, P: show(P) * ((~inside(P)) * (.02 + .75 * step(.47, .56, fbm(P, 9, 5))) + inside(P) * (.02 + .70 * step(.53, .61, fbm(P, 6, 15)))), r, soft); A.grass(P, N, .21, ('grass_low0', 'grass_low1', 'grass_low1', 'grass_low0', 'grass_low1', 'grass_low0', 'grass_low1', 'grass_low0', 'grass_low1', 'lawn0'), 1.08)
     # ferns: the big one in the corner, smaller ones beside it, always in the shade of a wall or rock
     shade = lambda P: step(.25, .7, 1 - W.sky(P + UP * .3, np.broadcast_to(UP, P.shape), 7, 20)) if len(P) else np.zeros(0)
     P, N, D = G.points(.95, lambda D, P: show(P) * step(1.3, .4, foot(D)) * step(.16, .42, D['corner'] + (fbm(P, 4, 41) - .5) * .5), r, soft); off = G.off[D['i'][:, 0], D['i'][:, 1]]; A.fern(P, N, np.interp(D['corner'], [.2, .6], [.55, 1.15]) * r.uniform(.8, 1.2, len(P)), off)
@@ -120,10 +120,10 @@ def upper():
     P, N, D = G.points(.9, lambda D, P: show(P) * step(1.2, .4, foot(D)) * step(.58, .8, fbm(P, 6, 47)) * .7, r, soft); A.fern(P, N, r.uniform(.45, .75, len(P)), None, .92, ('broad',), (3, 5))
     P, N, D = G.points(2.0, lambda D, P: inside(P) * step(1.7, .9, D['wall']) * step(.35, .8, D['wall']) * step(2.0, 3.4, D['hard']) * step(.50, .62, fbm(P, 9, 111)) * (P[:, 2] > 25), r, soft)
     for i, q in enumerate(P[:44]): A.shrub(q - UP * .12, r.uniform(1.0, 1.9), r.uniform(.92, 1.12), .86, seed=i)
-    P, N, D = G.points(2.6, lambda D, P: (~inside(P)) * show(P) * (step(2.2, .8, np.minimum(D['rock'], D['wall'])) * .30 + .02) * step(1.2, 2.5, rim(D)), r, soft)
+    P, N, D = G.points(2.6, lambda D, P: (~inside(P)) * show(P) * (step(2.2, .8, np.minimum(D['rock'], D['wall'])) * .34) * step(1.2, 2.5, rim(D)), r, soft)
     for i, q in enumerate(P[:60]): A.shrub(q - UP * .15, r.uniform(.9, 2.0), r.uniform(.95, 1.15), .80, seed=i + 60)
     # flowers in small drifts: one colour each, on the sunny side of things
-    kinds = [(('flower_coral0', 'flower_coral1'), .46), (('flower_butter0', 'flower_butter1'), .40), (('flower_white0',), .38), (('flower_lilac0',), .78)]; fo = np.array(LAYOUT['heroCastle']['fountain']['pos'], float); seeds = [(fo + [math.cos(a) * 5.4, 0, math.sin(a) * 5.4], k) for a, k in ((.6, 2), (2.0, 1), (3.7, 3), (5.2, 0))]
+    kinds = [(('flower_coral0', 'flower_coral1'), .46), (('flower_butter0', 'flower_butter1'), .40), (('flower_white0',), .38), (('flower_lilac0',), .78)]; fo = np.array(LAYOUT['heroCastle']['fountain']['pos'], float); seeds = [(fo + [math.cos(a) * q, 0, math.sin(a) * q], k) for a, q, k in ((.35, 9.0, 0), (.95, 9.6, 2), (1.75, 9.2, 1), (2.5, 9.6, 0), (3.1, 9.2, 3), (3.8, 10, 2), (5.6, 9.4, 1), (6.1, 10, 3))]
     P, N, D = G.points(4.4, lambda D, P: show(P) * (step(3.5, 1.0, foot(D)) * .75 + (~inside(P)) * .16), r, soft); seeds += [(p, int(r.choice(4, p=[.22, .30, .28, .20]))) for p in P]; S = np.array([s for s, _ in seeds]); K = np.array([k for _, k in seeds]); T = cKDTree(S[:, [0, 2]]); rad = r.uniform(.9, 2.0, len(S))
     def drift(D, P): d, i = T.query(P[:, [0, 2]]); D['k'] = K[i]; return step(1, .2, d / rad[i] + (fbm(P, 1.2, 51) - .5) * .8) * step(.18, .4, foot(D))
     P, N, D = G.points(.33, drift, r, soft)
@@ -131,7 +131,7 @@ def upper():
     P, N, D = G.points(.55, lambda D, P: show(P) * (step(1.5, .3, rim(D)) * step(.5, .7, fbm(P, 5, 61)) * .9 + step(.8, .2, D['rock']) * .35), r, soft); A.cushion(P, N, .42, ('heather',), 1.05, .03)
     # moss and small leaves right at the foot of walls and between roots, mushrooms where it stays damp
     P, N, D = G.points(.36, lambda D, P: show(P) * step(.55, .15, foot(D)) * .55, r); A.cushion(P, N, r.uniform(.22, .42, len(P)), tone=.98)
-    P, N, D = G.points(.5, lambda D, P: show(P) * step(1.4, .3, foot(D)) * .35 * step(.45, .6, fbm(P, 3, 77)), r); A.mat(P, N, .55)
+    P, N, D = G.points(.5, lambda D, P: show(P) * step(1.4, .3, foot(D)) * .35 * step(.45, .6, fbm(P, 3, 77)), r, soft); A.mat(P, N, .55)
     P, N, D = G.points(1.0, lambda D, P: show(P) * (step(1.6, .4, D['bark']) * .5 + step(.8, .3, D['wall']) * step(.7, .8, fbm(P, 4, 71))), r, soft); A.flower(P, N, .30, ('mushroom0', 'mushroom0', 'mushroom1'))
     # over the rim: shoots that hang down in front of the rock
     P, N, D = G.points(.5, lambda D, P: show(P) * step(.45, .1, rim(D)) * step(.42, .62, fbm(P, 6, 81)), r, soft); o = unit(G.out[D['i'][:, 0], D['i'][:, 1]] * [1, 0, 1] + 1e-6); A.trail(P, o, r.uniform(.8, 2.3, len(P)))
@@ -172,7 +172,7 @@ def spill(W, P, reach=.45, drop=1.0):
 
 def lower():
     """Tallow Row: few, tough plants. Dark teal green, only where water runs or light falls."""
-    t0 = time.time(); r = np.random.default_rng(21); W = World(['undercity/alley*.glb']); A = Garden(W, r, green=(.62, .76, .82), dist=3.0); L = np.array(LAYOUT['undercity']['alley']['points'], float); t = np.linspace(0, len(L) - 1, 200); C = np.stack([np.interp(t, np.arange(len(L)), L[:, k]) for k in (0, 1)], 1); lane = cKDTree(C)
+    t0 = time.time(); r = np.random.default_rng(21); W = World(['undercity/alley*.glb']); A = Garden(W, r, green=(.70, .84, .88), dist=3.0); L = np.array(LAYOUT['undercity']['alley']['points'], float); t = np.linspace(0, len(L) - 1, 200); C = np.stack([np.interp(t, np.arange(len(L)), L[:, k]) for k in (0, 1)], 1); lane = cKDTree(C)
     G = Ground(W, (16, 114, 46, 194), .08, -.8, .45, top=1.7, wall=.25, soft=('cobble_wet', 'mud', 'moss')); on = lambda P: lane.query(P[:, [0, 2]])[0] < 3.6; foot = lambda D: D['wall']; off = lambda D: G.off[D['i'][:, 0], D['i'][:, 1]]
     damp = [np.asarray(m)[:3, 3] for n, m, e in W.sockets if n.startswith('SKT_drip')]; dt = cKDTree(np.array(damp)[:, [0, 2]]) if damp else None; wet = lambda P: step(2.6, .5, dt.query(P[:, [0, 2]])[0]) if dt else np.zeros(len(P))
     P, N, D = G.points(1.1, lambda D, P: on(P) * step(.45, .1, foot(D)) * np.clip(step(.58, .74, fbm(P, 5, 3)) * .8 + wet(P) * .7, 0, 1), r); A.fern(P, N, r.uniform(.32, .75, len(P)), off(D), .95)

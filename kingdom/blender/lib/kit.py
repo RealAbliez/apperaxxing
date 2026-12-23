@@ -25,7 +25,7 @@ from mathutils import Matrix, Vector
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 PATTERNS = json.load(open(os.path.join(ROOT, 'blender', 'lib', 'patterns.json')))
-MATERIALS = list(PATTERNS) + ['glow', 'leaf_canopy', 'leaf_ivy', 'leaf_fern', 'leaf_flower', 'grass', 'water']
+MATERIALS = list(PATTERNS) + ['glow', 'leaf_canopy', 'leaf_ivy', 'leaf_fern', 'leaf_flower', 'grass', 'water', 'puddle']
 
 
 # ------------------------------------------------------------------ small maths

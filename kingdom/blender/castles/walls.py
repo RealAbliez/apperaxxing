@@ -53,22 +53,22 @@ class Wall:
         # head of the wall: corbel table and battlements outside, moulding and plain parapet inside
         P.string_course(p, a + [0, 0, 11.55], b + [0, 0, 11.55], .20, .36, gold=True); n = int(L / 1.62); P.corbels(p, a + [0, 0, zt], b + [0, 0, zt], n, out=.62, h=.95, w=.44, detail=1, top=.26)
         q = [(-.05, 0), (.70, .0), (.80, .10), (.80, .22), (.66, .32), (-.05, .32)]; p.sweep(q, np.linspace(a, b, int(L / 3)) + [0, 0, zt - .02], TRIM, bevel=.04)
-        P.merlons(p, a + [.2, -.22, zt + .28], b + [-.2, -.22, zt + .28], w=1.45, gap=1.05, h=1.55, d=.72, wall=.82, missing=missing, broken=broken)
+        P.merlons(p, a + [.2, -.22, zt - .30], b + [-.2, -.22, zt - .30], w=1.45, gap=1.05, h=1.55, d=.72, wall=1.40, missing=missing, broken=broken)
         P.string_course(p, ai + [0, 0, 11.9], bi + [0, 0, 11.9], .22, .40); P.string_course(p, ai + [0, 0, zt - .32], bi + [0, 0, zt - .32], .34, .44)
         x0, x1 = open_[0], L - open_[1]; k = int(round((x1 - x0) / 2.3))
         for i in range(k): w = (x1 - x0) / k; p.block((w - .014, .46, .92), at=(x0 + w * (i + .5), T2 - .12, zt - .02), bevel=.05, seg=1, wear=.15); 
         p.sweep([(.33, 0), (.36, .13), (.22, .24), (-.22, .24), (-.36, .13), (-.33, 0)], np.linspace([x0, T2 - .12, zt + .86], [x1, T2 - .12, zt + .86], k + 1), TRIM, bevel=.03, caps=True)
         for x in (x0, x1):
             if 1 < x < L - 1: p.block((.62, .62, 1.35), at=(x, T2 - .12, zt - .02), mat=TRIM, bevel=.06); p.block((.8, .8, .2), at=(x, T2 - .12, zt + 1.3), mat=TRIM, bevel=.06); p.blob(.26, (x, T2 - .12, zt + 1.68), TRIM, sub=2, noise_amp=0)
-        fl = lambda u, v, d: np.stack([np.asarray(u, float), np.asarray(v, float), HW + np.asarray(d, float)], -1); P.skin(p, fl, (0, L), (-T2, T2), mat='paving_ivory', step=(2, 1.7), wear=lambda u, v: .6 * np.clip(np.abs(v) - .7, 0, 1)); P.stones(p, fl, (0, L), (-T2 + .3, T2 - .3), .45, depth=(.02, .05), bevel=.03, mat='paving_ivory')
-        for x in spouts: P.gargoyle(p, P.mul(s.o(x, 13.35), (0, -.45, 0)), .72); P.gargoyle(p, P.mul(s.i(x + 3.1, 13.2), (0, -.35, 0)), .55)
+        fl = lambda u, v, d: np.stack([np.asarray(u, float), np.asarray(v, float), HW + np.asarray(d, float)], -1); P.skin(p, fl, (0, L), (-T2, T2), mat='paving_ivory', step=(2, .85), wear=lambda u, v: .5 * np.clip(np.abs(v) - .8, 0, 1) * (1 + kit.noise(np.c_[np.asarray(u) * .6, np.asarray(v), np.zeros(len(v))], 2)))
+        for x in spouts: P.gargoyle(p, P.mul(s.o(x, 13.35), (0, -.18, 0)), .72); P.gargoyle(p, P.mul(s.i(x + 3.1, 13.2), (0, -.10, 0)), .55)
         # collision
         if culvert: p.collider('WallA', (culvert - 1.8, 4.6, HW), ((culvert - 1.8) / 2, -.2, -.6)); p.collider('WallB', (L - culvert - 1.8, 4.6, HW), ((L + culvert + 1.8) / 2, -.2, -.6)); p.collider('WallC', (3.8, 4.6, HW - 1.6), (culvert, -.2, 1.5)); p.collider('WallGrate', (3.6, .3, 3), (culvert, -2, -.95))
         else: p.collider('Wall', (L, 4.6, HW + .6), (L / 2, -.2, -.6))
         p.collider('WalkFloor', (L, 3.4, .5), (L / 2, 0, HW - .5)); p.collider('ParapetOut', (L, .7, 2.4), (L / 2, -T2 - .2, HW)); p.collider('ParapetIn', (x1 - x0, .5, 1.2), ((x0 + x1) / 2, T2 - .12, HW)); return s
     def done(s, file):
         p = s.p; sag = int(s.r.integers(1e5)); p.deform(lambda v: v + np.c_[np.zeros(len(v)), .10 * kit.noise(np.c_[v[:, 0] / 9, np.zeros(len(v)), np.zeros(len(v))], sag), np.clip(v[:, 2] / 14, 0, 1) * .16 * kit.noise(np.c_[v[:, 0] / 8, np.zeros(len(v)), np.ones(len(v))], sag + 1)]); p.wobble(.045, 6.0, sag)
-        q = kit.Part(p.name, 5); q.merge(p, kit.mat4(s.A, (0, 0, s.az)), vary=False); k = kit.Part(s.c.name, 6); k.merge(s.c, kit.mat4(s.A, (0, 0, s.az)), vary=False); k.build(); print(p.name, 'tris', sum(len(f) - 2 for f in q.F)); q.build(); kit.finish(); kit.export(file)
+        q = kit.Part(p.name, 5); q.merge(p, kit.mat4(s.A, (0, 0, s.az)), vary=False); k = kit.Part(s.c.name, 6); k.merge(s.c, kit.mat4(s.A, (0, 0, s.az)), vary=False); k.build(); print(p.name, 'tris', sum(len(f) - 2 for f in q.F)); q.build(); kit.finish(); kit.save('blender/' + file.replace('.glb', '.blend')); kit.export(file)
 
 W = P.LAYOUT['heroCastle']['walls']
 def east():

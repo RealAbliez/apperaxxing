@@ -9,7 +9,7 @@ from mesh import smooth
 def noise1(x, seed): x = np.asarray(x, float).ravel(); return kit.noise(np.c_[x, np.zeros_like(x), np.full_like(x, 0.5)], seed)
 def noise2(x, y, seed): return kit.noise(np.c_[np.ravel(x), np.ravel(y), np.full(np.size(x), 0.5)], seed).reshape(np.shape(x))
 
-def lawn(part, coast, height, seed=1, step=lambda P: 1.0, lip=lambda P: np.ones(len(P)), spacing=6.0, hang=(0.7, 2.6), over=(0.5, 1.7), fine=None, shade=None, inner=7.0, keep=None):
+def lawn(part, coast, height, seed=1, step=lambda P: 1.0, lip=lambda P: np.ones(len(P)), spacing=6.0, hang=(0.7, 2.6), over=(0.5, 1.7), fine=None, shade=None, inner=7.0, keep=None, snap=None):
     """coast = rock.Outline, height(x, y) -> z of the top. step(points) = distance between the columns of the lip (m).
     lip(points) = 0..1 how much of a grass lip there is (0 at waterfalls, walls). hang = shortest and longest tongue, over = overhang in metres."""
     g = kit.rng(seed); P = coast.P; st = np.clip(step(P), 0.25, 4); s = [0.0]
@@ -36,6 +36,8 @@ def lawn(part, coast, height, seed=1, step=lambda P: 1.0, lip=lambda P: np.ones(
     base = len(ring); allV = np.vstack([ring, np.c_[I, height(I[:, 0], I[:, 1])]]); allU = np.vstack([RU, I]); depth = np.r_[np.concatenate(K), np.zeros(len(I))]; idx = np.where(T2 < n, T2, T2 - n + base); F = np.vstack([R, idx])
     # orientation of the lip follows the outline, which runs counter-clockwise
     if keep is not None: F = F[keep(allV[F].mean(1))]
+    if snap is not None:  # a gorge: triangles inside go, corners that still reach into it move to its edge
+        gone, allV = snap(allV); F = F[~gone[F].all(1)]; allU = np.where(np.arange(len(allV))[:, None] < base, allU, allV[:, :2])
     x, y = allV[:, 0], allV[:, 1]; big = noise2(x / 21, y / 21, seed + 6); mid = noise2(x / 7, y / 7, seed + 7); t = np.ones((len(allV), 3)); t *= 1 - 0.10 * smooth(0.0, 0.8, big)[:, None] * [1.0, 0.45, 0.7]; t *= 1 - 0.10 * smooth(0.0, 0.8, -big)[:, None] * [0.2, 0.35, 1.6]; t *= 1 + 0.05 * mid[:, None] - 0.03
     hangs = smooth(0.42, 0.80, depth)[:, None]; t = t * (1 - hangs) + t * hangs * [0.66, 0.80, 0.78]; under = smooth(0.82, 0.95, depth)[:, None]; t = t * (1 - under) + under * np.array([0.42, 0.36, 0.30])
     if shade is not None: t *= shade(allV)

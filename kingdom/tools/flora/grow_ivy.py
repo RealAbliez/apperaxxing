@@ -16,8 +16,8 @@ UP = np.array([0, 1.0, 0]); HERO = np.array(LAYOUT['anchors']['hero'], float)
 TOWER = next(t for t in LAYOUT['heroCastle']['towers'] if t['id'] == 'ivy'); TC = np.array(TOWER['pos'], float)
 
 class Tongue:
-    """pts: places near the surface (hero space), width at every place (m). bare = 0 thick carpet .. 1 thin veil. wood = radius of the stem at the foot."""
-    def __init__(self, pts, width, bare=.35, wood=.05, tint=(1, 1, 1), snap=2.2, leaf=1.0): self.leaf = leaf; self.P, self.w, self.bare, self.wood, self.tint, self.snap = np.asarray(pts, float), np.asarray(width, float), bare, wood, np.asarray(tint, float), snap
+    """pts: places near the surface (hero space), width at every place (m). out = 1: leaves stand away from the wall, for places seen from above. bare = 0 thick carpet .. 1 thin veil. wood = radius of the stem at the foot."""
+    def __init__(self, pts, width, bare=.35, wood=.05, tint=(1, 1, 1), snap=2.2, leaf=1.0, out=0.0): self.leaf, self.out = leaf, out; self.P, self.w, self.bare, self.wood, self.tint, self.snap = np.asarray(pts, float), np.asarray(width, float), bare, wood, np.asarray(tint, float), snap
 
 W_NAMES = []
 
@@ -58,7 +58,7 @@ def guides():
         T += [Tongue(wall(3, 1, (9, 15.4), (9.5, 12), (8.8, 8), (9.2, 5)), (2.8, 2.6, 1.6, .4), .3, .035), Tongue(wall(3, 1, (31, 15.4), (31.4, 11.5), (30.6, 8)), (3.0, 2.4, .5), .3, .035)]
     if 'castles/court_terrace.glb' in W_NAMES:                                 # terrace front: roots between the arches, over the balustrade in front of the camera
         for x, h, w in ((-37.9, 6.5, 1.8), (-27.2, 8.6, 2.2), (-6.1, 5.0, 1.4), (12.4, 8.8, 2.3), (33.8, 7, 1.9)): T.append(climb(np.array([x, 0, 30.6]), h, w, np.array([1, 0, 0]), int(abs(x)) % 40))
-        T += [Tongue([(-17.0, 0, 30.8), (-17.6, 3.5, 30.6), (-17.0, 6.6, 30.6), (-17.7, 8.4, 30.5), (-17.4, 8.9, 30.0), (-17.9, 8.0, 29.7)], (1.7, 1.8, 1.4, 1.3, 1.1, .4), .28, .05, leaf=.68), Tongue([(-16.0, 5.6, 30.7), (-16.5, 7.4, 30.5), (-16.1, 8.6, 30.45), (-16.4, 8.95, 30.0), (-16.2, 8.3, 29.7)], (.9, 1.1, .9, .7, .3), .22, .03, leaf=.58), Tongue([(-9.6, 5.8, 30.7), (-9.9, 7.4, 30.5), (-9.5, 8.7, 30.4), (-9.9, 8.9, 30.0), (-9.8, 8.2, 29.7)], (.8, 1.2, 1.1, .8, .3), .32, .035, leaf=.62)]
+        T += [Tongue([(-17.0, 0, 30.8), (-17.6, 3.5, 30.6), (-17.0, 6.6, 30.6), (-17.7, 8.4, 30.5), (-17.4, 8.9, 30.0), (-17.9, 8.0, 29.7)], (1.7, 1.8, 1.4, 1.3, 1.1, .4), .28, .05, leaf=.68, out=1), Tongue([(-16.0, 5.6, 30.7), (-16.5, 7.4, 30.5), (-16.1, 8.6, 30.45), (-16.4, 8.95, 30.0), (-16.2, 8.3, 29.7)], (.9, 1.1, .9, .7, .3), .22, .03, leaf=.62, out=1), Tongue([(-9.6, 5.8, 30.7), (-9.9, 7.4, 30.5), (-9.5, 8.7, 30.4), (-9.9, 8.9, 30.0), (-9.8, 8.2, 29.7)], (.8, 1.2, 1.1, .8, .3), .32, .035, leaf=.62, out=1)]
     # bridge: garlands over the parapets, thick where the stone is broken (the gap), a few pale ones near the ends
     for side, runs in ((-1, ((.94, .76, 1.7), (.56, .43, 1.5), (.25, .13, .9))), (1, ((.885, .70, 1.75), (.66, .60, 1.2), (.40, .24, 1.35), (.08, .015, 1.1)))):
         for a, c, w in runs: n = 5; t = np.linspace(a, c, n); T.append(Tongue(bridge(*[(t[i], side * (3.25 + .25 * math.sin(i * 2.4 + a * 9)), .85 + .35 * math.sin(i * 1.7 + c * 11)) for i in range(n)]), w * np.array([.75, 1, .8, .9, .35]), .32, .035, leaf=.74))
@@ -98,7 +98,7 @@ def grow(T, W, seed=1):
     # --- how thick is the green at every place: strongest node decides, noise frays the rim
     kt = cKDTree(NP); d, i = kt.query(SP, k=8, distance_upper_bound=.9); i_ = np.minimum(i, len(NP) - 1); c = np.where(np.isfinite(d), 1 - d / NR[i_], -1); b = c.argmax(1); row = np.arange(len(SP)); cov = c[row, b]; own = i_[row, b]; age = NA[own]; thick = np.clip((c > 0).sum(1) / 8, 0, 1); keep = cov + r.normal(0, .07, len(SP)) > .06
     P, N, cov, own, age, thick = SP[keep], SN[keep], cov[keep], own[keep], age[keep], thick[keep]; tint = np.stack([t.tint for t in T])[NG[own]]; rootdir = unit(P - NP[own] + r.normal(0, .02, P.shape))
-    leafy = np.array([t.leaf for t in T])[NG[own]]; mids = thin(P, .62, r); ct = cKDTree(P[mids]); dc, ic = ct.query(P); k = min(14, len(P)); Nm = unit(N[cKDTree(P).query(P, k=k)[1]].mean(1) + 1e-3); puff = np.clip(1 - (dc / .46) ** 2, 0, 1); bulge = unit(Nm + (P - P[mids][ic]) * 1.15 + UP * .22)
+    stand = np.array([t.out for t in T], float)[NG[own]]; leafy = np.array([t.leaf for t in T])[NG[own]]; mids = thin(P, .62, r); ct = cKDTree(P[mids]); dc, ic = ct.query(P); k = min(14, len(P)); Nm = unit(N[cKDTree(P).query(P, k=k)[1]].mean(1) + 1e-3); puff = np.clip(1 - (dc / .46) ** 2, 0, 1); bulge = unit(Nm + (P - P[mids][ic]) * 1.15 + UP * .22)
     C, under, hang = Cards(), Cards(), Cards(); body = .06 + (.05 + .30 * puff) * np.clip(thick * .6 + age * .7, 0, 1); far = W.sky(P + Nm * .25, Nm, 4.0, 24)
     court = (P[:, 2] > 25) & (P[:, 2] < np.interp(P[:, 0], [-60, -36, -28, -6, 47], [8.5, 55.6, 63, 64.6, 57.6])) & (P[:, 1] < 16); tint = tint * np.where(court, 1.34, 1)[:, None]          # the court lies in shade: a lighter green keeps the ivy alive there
     # --- the dark layer right on the wall
@@ -107,11 +107,11 @@ def grow(T, W, seed=1):
     # --- leaves like roof tiles, two loose layers
     for layer, (gap, lift, dark) in enumerate(((.135, .25, .70), (.135, 1.0, 1.0))):
         q = thin(P, np.interp(age, [0, 1], [.85, 1.25]) * gap * leafy ** 1.3, np.random.default_rng(seed + 7 + layer)); q = q[(cov[q] > .02) & (r.random(len(q)) < np.interp(thick[q], [0, .6], [.75, 1]))]; q = q[cKDTree(P[q]).query(P[q], k=5)[0][:, 4] < .34 * leafy[q] + .06]; n = len(q); a = age[q]; young = np.clip(1 - a * 1.2 - cov[q] * .3, 0, 1)
-        size = np.interp(a, [0, .3, 1], [.125, .195, .27]) * r.uniform(.74, 1.26, n) * (1.05 if layer else .95) * np.array([t.leaf for t in T])[NG[own[q]]]; g = -UP * .75 + rootdir[q] * np.interp(cov[q], [0, 1], [.95, .2])[:, None] + r.normal(0, .36, (n, 3)); g = unit(g - Nm[q] * (g * Nm[q]).sum(1)[:, None] + 1e-4); tip = unit(g + Nm[q] * (r.uniform(.12, .55, n) + .85 * np.clip(Nm[q, 1], 0, 1))[:, None]); face = unit(Nm[q] + UP * .22 + r.normal(0, .16, (n, 3)))
+        size = np.interp(a, [0, .3, 1], [.125, .195, .27]) * r.uniform(.74, 1.26, n) * (1.05 if layer else .95) * np.array([t.leaf for t in T])[NG[own[q]]]; g = -UP * .75 + rootdir[q] * np.interp(cov[q], [0, 1], [.95, .2])[:, None] + r.normal(0, .36, (n, 3)); g = unit(g - Nm[q] * (g * Nm[q]).sum(1)[:, None] + 1e-4); tip = unit(g + Nm[q] * (r.uniform(.12, .55, n) + .85 * np.clip(Nm[q, 1], 0, 1) + 1.0 * stand[q])[:, None]); face = unit(Nm[q] * (1 - .4 * stand[q])[:, None] + UP * (.22 + 1.1 * stand[q])[:, None] + r.normal(0, .16, (n, 3)))
         cell = np.where(r.random(n) < young, np.where(r.random(n) < .6, 'ivy3', 'ivy1'), np.where(r.random(n) < .5, 'ivy0', np.where(r.random(n) < .6, 'ivy2', 'ivy1'))); v = (.92 + .42 * puff[q] * np.clip(bulge[q, 1] * 1.2 + .35, 0, 1) + .30 * young + r.normal(0, .06, n)) * (.88 if not layer else 1); tone = tint[q] * v[:, None] * np.stack([1.02 + .14 * young + .10 * puff[q], np.ones(n), 1.02 - .22 * young - .10 * puff[q]], 1)
         C.add(P[q] + Nm[q] * (body[q] * lift + r.uniform(0, .035, n))[:, None] - tip * (size * .22)[:, None], tip, face, size, list(cell), unit(bulge[q] + r.normal(0, .10, (n, 3))), r.uniform(.88, 1.1, n), r.uniform(-.05, .35, n), r.uniform(.15, .5, n), far[q] * dark * (.62 + .38 * puff[q]), 1, 0, 1, np.clip(tone, 0, 2))
     # --- strands where the wall ends below
-    q = thin(P, .24, r); q = q[(cov[q] > .15)]; O = P[q] + Nm[q] * .20; dn, _ = W.cast(O, np.broadcast_to(-UP, O.shape)); H = unit(Nm[q] * [1, 0, 1] + 1e-4); lack = np.zeros(len(q))
+    q = thin(P, .24, r); q = q[(cov[q] > .15) & (stand[q] < .5)]; O = P[q] + Nm[q] * .20; dn, _ = W.cast(O, np.broadcast_to(-UP, O.shape)); H = unit(Nm[q] * [1, 0, 1] + 1e-4); lack = np.zeros(len(q))
     for y in (.45, .8, 1.2): tt, _ = W.cast(O - UP * y, -H); lack += tt > .75
     free = (dn > .9) & (lack >= 2) & (np.abs(Nm[q, 1]) < .96); full, _ = cKDTree(P).query(P[q] - UP * .55); rim = ~free & (full > .30) & (dn > .8) & (np.abs(Nm[q, 1]) < .5); s = (free & (r.random(len(q)) < .85)) | (rim & (r.random(len(q)) < .75)); q, dn, H, free = q[s], dn[s], H[s], free[s]; n = len(q)
     ln = np.minimum(dn * .85, np.where(free, r.gamma(2.8, .42, n).clip(.5, 2.6), r.uniform(.45, 1.15, n))) * np.interp(age[q], [0, 1], [.7, 1.1]); ang = r.normal(0, 1, n) * np.where(free, .8, .3); X = np.cross(UP, H); fc = H * np.cos(ang)[:, None] + X * np.sin(ang)[:, None]

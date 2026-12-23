@@ -294,7 +294,7 @@ def moulding(p, path, profile=HOOD, mat=TRIM, m=None, s=1.0, bevel=0.03, out=(0,
 def crocket(p, pos, s=0.4, m=None, lean=0.0, mat=TRIM):
     """Curled bud on the edge of a gable or pinnacle: one thick hook. pos in local x, z; lean = direction it grows in degrees from straight up (x side)."""
     a = math.radians(lean); d = np.array([math.sin(a), 0, math.cos(a)]); f = np.array([math.cos(a), 0, -math.sin(a)]) * (1 if lean >= 0 else -1); o = np.array([pos[0], pos[2] if len(pos) > 2 else 0.0, pos[1]], float)
-    pts = [o - d * 0.2 * s, o + d * 0.35 * s, o + d * 0.85 * s + f * 0.12 * s, o + d * 1.0 * s + f * 0.5 * s, o + d * 0.72 * s + f * 0.72 * s]; p.tube(np.array(pts), np.array([0.26, 0.22, 0.24, 0.30, 0.16]) * s, mat, seg=6, m=m); return p
+    pts = [o - d * 0.2 * s, o + d * 0.35 * s, o + d * 0.85 * s + f * 0.12 * s, o + d * 1.0 * s + f * 0.5 * s, o + d * 0.72 * s + f * 0.72 * s]; p.tube(np.array(pts), np.array([0.26, 0.22, 0.24, 0.30, 0.16]) * s, mat, seg=5, m=m); return p
 
 def string_course(p, a, b, out=0.24, h=0.42, mat=TRIM, gold=False, m=None, step=2.5, sag=0.02):
     """Level moulding on a straight wall from a to b (3D points on its surface, left to right seen from outside)."""
@@ -511,7 +511,7 @@ def keystone(p, m, w=1.7, h=2.4, out=0.6, wreath=True):
     """Giant keystone with the emblem in gold. Local origin = middle of its foot, on the wall surface."""
     c = np.array([(-w * 0.36, -out * 0.75, 0), (w * 0.36, -out * 0.75, 0), (w * 0.36, 0.3, 0), (-w * 0.36, 0.3, 0), (-w * 0.5, -out, h), (w * 0.5, -out, h), (w * 0.5, 0.3, h), (-w * 0.5, 0.3, h)]); p.hexa(c, TRIM, bevel=0.11, seg=3, m=m)
     p.block((w * 1.22, out + 0.62, 0.30), at=(0, -out / 2 + 0.13, h - 0.03), m=m, mat=TRIM, bevel=0.08); p.block((w * 0.8, out + 0.34, 0.26), at=(0, -out / 2 * 0.8 + 0.15, -0.16), m=m, mat=TRIM, bevel=0.08)
-    a = math.degrees(math.atan2(out * 0.25, h)); emblem(p, mul(m, (0, -out * 0.90 - 0.10, h * 0.50), (a, 0, 0)), w * 0.66, thick=0.14); return p
+    a = math.degrees(math.atan2(out * 0.25, h)); emblem(p, mul(m, (0, -out * 0.90 - 0.10, h * 0.50), (a, 0, 0)), w * 0.80, thick=0.18); return p
 
 
 # ------------------------------------------------------------------ roofs
@@ -639,7 +639,7 @@ def gable(p, m, w=10.0, h=8.0, thick=0.8, crockets=5, detail=2, hole=None, copin
         cut = [np.array([(-e, 0), (0, h), (0, h + g), (-e - g, h + g), (-e - g, 0)]), np.array([(e, 0), (e + g, 0), (e + g, h + g), (0, h + g), (0, h)])]; H = [ccw(q) for q in (hole or [])]
         skin(p, surf, (-e, e), (min(base, 0.0), h - 0.05), H + cut, step=(1.1, 1.1), mat=mat); stones(p, surf, (-e, e), (0, h), 0.12, holes=H + cut, margin=0.3, bevel=0.045, mat=mat)
     else: plate(p, P, hole or [], thick=thick, bevel=0.0, m=m, mat=mat)
-    L = math.hypot(w / 2, h); n = np.array([h, w / 2]) / L; steps = max(3, int(L / 1.5)); r = p.r; o = coping
+    L = math.hypot(w / 2, h); n = np.array([h, w / 2]) / L; steps = max(3, int(L / (1.5 if detail > 1 else 2.6))); r = p.r; o = coping
     for s in (-1, 1):
         t = np.linspace(0, 1, steps + 1)
         for i in range(steps):

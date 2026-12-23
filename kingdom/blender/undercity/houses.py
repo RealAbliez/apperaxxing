@@ -48,7 +48,7 @@ def house(W, D, floors, name='UND_House', seed=1, roof=None, plinth=0.32, wob=0.
             soffit(p, S); reach = f.get('over', 0.4) + 0.25
             joists(p, S.lo[0], S.lo[1], (0, -1, 0), reach, n_joists or max(4, int(W / 0.95)), tint=timber) if f.get('joists', True) else None
         for k in 'frlk':
-            q = f.get(k, ('flat', {})); wall(p, S.walls[k], q[0], **q[1])
+            q = f.get(k, ('flat', {})); a = {'width': (0.29, 0.40), **q[1]} if k in 'rl' and q[0] in 'uv' else q[1]; wall(p, S.walls[k], q[0], **a)      # side walls: calmer, broader boards
         frame(p, S, walls=f.get('fw', 'frl'), tint=timber, mids=f.get('mids', {}), rails=f.get('rails', {}), braces=f.get('braces', {}), post=f.get('post', 0.22))
     if plinth:
         S0 = stack[0]; doors = [o for o in floors[0].get('f', ('', {}))[1].get('opens', ()) if o['t'] == 'door']
@@ -94,6 +94,7 @@ def W2():
     for x in (-3.8, 3.8): knee(p, (x, -0.55, 4.75), (x, -1.05, 5.7), w=0.15)
     a = leanto(p, (-3.3, -0.12, 2.75), (1.5, -0.12, 2.75), 1.35, 0.55, 'planks', tint=(0.56, 0.6, 0.62)); [prop_strut(p, (x, -0.08, 1.75), (x, -1.18, 2.22)) for x in (-3.0, 1.2)]
     pr.candle_rack(p, (-2.9, -1.05, 2.05), (1.1, -1.05, 2.05), n=15); pr.candle_rack(p, (-2.7, -0.62, 2.12), (0.9, -0.62, 2.12), n=12)
+    for x, y, z, t in ((-2.8, -1.05, 2.05, 2.36), (1.0, -1.05, 2.05, 2.36), (-2.6, -0.62, 2.12, 2.52), (0.8, -0.62, 2.12, 2.52)): p.tube([(x, y, z), (x, y, t)], 0.013, 'rope', seg=4)
     pr.lantern(p, (3.7, -0.62, 2.35), 'amber', 'cage', light=(6.0, 0.6)); return p
 
 def prop_strut(p, a, b, w=0.10, tint=OLD): return beam(p, [a, b], w, w, tint=shade(tint, p.r), ends=(2, 2), c=0.012, step=9)

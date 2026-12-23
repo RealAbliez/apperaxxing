@@ -80,7 +80,7 @@ lantern(v, tuple(B - (0, 0, 2.9)), '#FFC070', 0.9); pt.rope(v, B - (0, 0, 2.2), 
 # ---- fallen things beside the complete arch: drums, blocks, a broken capital. Low, so every finger stays visible
 d = part('UND_NaveFallen', 41); r = d.r
 def drum(x, z, R, L, yaw, lying=True, sink=0.25):
-    q = kit.Part('d', seed=int(r.integers(1e6))); n = 14; pr = [(R * 0.93, 0), (R, 0.08), (R, L - 0.10), (R * 0.92, L), (0.02, L + 0.02)]; q.lathe(pr, (0, 0, 0), 'stone_ruin', seg=n, bevel=0.05, tint=pt.shade(OLD, r)); q.mesh([(R * 0.93 * math.cos(a), R * 0.93 * math.sin(a), 0) for a in np.arange(n) / n * 6.2832], [tuple(range(n))[::-1]], 'stone_ruin', [(math.cos(a) + 1, math.sin(a) + 1) for a in np.arange(n) / n * 6.2832][::-1], None, OLD)
+    q = kit.Part('d', seed=int(r.integers(1e6))); n = 22; pr = [(R * 0.93, 0), (R, 0.08), (R, L - 0.10), (R * 0.92, L), (0.02, L + 0.02)]; q.lathe(pr, (0, 0, 0), 'stone_ruin', seg=n, bevel=0.05, tint=pt.shade(OLD, r)); q.mesh([(R * 0.93 * math.cos(a), R * 0.93 * math.sin(a), 0) for a in np.arange(n) / n * 6.2832], [tuple(range(n))[::-1]], 'stone_ruin', [(math.cos(a) + 1, math.sin(a) + 1) for a in np.arange(n) / n * 6.2832][::-1], None, OLD)
     q.V[0] *= 1 + 0.02 * kit.noise(q.V[0] * 1.3, 4)[:, None]; m = kit.mat4((x, -z, R - sink if lying else -sink), (90, 0, yaw) if lying else (r.uniform(-5, 5), r.uniform(-5, 5), yaw)); d.merge(q, m); d.collider('Drum', (2 * R, L if lying else 2 * R, 2 * R if lying else L), (x, -z, -sink), (0, 0, yaw))
 for a in ((7.6, 137.5, 1.35, 2.1, 25), (9.9, 139.6, 1.3, 1.9, 70), (8.4, 151.5, 1.45, 2.2, -20), (-8.2, 136.5, 1.3, 2.0, 60), (-10.6, 146.6, 1.5, 2.3, 10), (-7.4, 148.9, 1.2, 1.4, 0, False), (11.4, 147.2, 1.4, 1.5, 0, False), (17, 100, 1.4, 2.2, 40), (-19.5, 98, 1.4, 2, 15), (-22, 101.5, 1.3, 1.5, 0, False)): drum(*a)
 for x, z in ((6.8, 154.6), (10.6, 153.2), (12, 143), (-9.0, 140.0), (-12, 142), (-6.9, 151.6), (9.0, 145.4), (-11.8, 150.2), (13.0, 136.5), (18.5, 104), (15, 97.5), (-17, 103.5), (-24, 97)):
@@ -124,7 +124,7 @@ for sd in (-1, 1):
 c = crowns[(124, 1)]; o = c[int(len(c) * 0.45)]; h = kit.Part('perch', seed=78); lk.build_house(h, lk.plan_house(78, 3.2, 2.9, 1, 'gable', h0=2.3, lit=1, rise=1.7, axis='x', lean=3, wall=('metal_rust', '#8C5434'), roofmat=('shingle_scrap', '#4F5A60')))
 zt = 24 * 0.52 + 0.9; Xp = -1.5 + 11.5; q.merge(h, kit.mat4((Xp + 0.9, -124, zt + 6.3)));  [bar(q, (Xp + 0.9 + a_, -124 + b_, zt + 6.35), (Xp + 0.3 + a_ * 0.3, -124 + b_ * 0.8, zt + 2.6), 0.24) for a_ in (-1.4, 1.4) for b_ in (-1.3, 1.3)]; [bar(q, (Xp - 1.2, -124 + e, zt + 6.3), (Xp + 3.0, -124 + e, zt + 6.3), 0.38, 0.14, 'wood_plank') for e in np.arange(-1.9, 1.91, 0.42)]
 socket(q, (Xp - 0.5, -126, zt + 7.6), 'amber', 7, 1.0); pt.ladder(q, (Xp + 2.0, -126.4, 0), (Xp + 1.9, -125.9, zt + 6.2), 0.6, every=0.6, tint=lk.WOOD)
-lamp_line(q, (Xp - 1.0, -124.5, zt + 5.6), (-1.5 - 9.6, -124.5, zt + 3.4), 3.4, 2.1, light_every=0)
+# no rope across this arch: the air between the piers and the hand stays empty
 
 for p in objs: p.build(); print(p.name, p.tris, end='  ')
 print('\nall', sum(p.tris for p in objs)); kit.finish(dist=6.0, rays=40, ground=-0.05); kit.export('undercity/land_nave.glb'); print('total', round(time.time() - T0, 1), 's')

@@ -30,7 +30,7 @@ def candle_rack(p, a, b, n=12, length=(0.28, 0.48)):
         q = a + (b - a) * (i + 0.5 + r.uniform(-0.15, 0.15)) / n; q[2] -= 0.03
         for k in range(3):
             o = q + (r.uniform(-0.035, 0.035), (k - 1) * 0.085, 0); L = r.uniform(*length); c = [fine('#F2E2B8'), fine('#E8C98C'), fine('#D98A5A'), fine('#EAD9BE')][int(r.integers(4))]
-            p.tube([o + (0, 0, 0.02), o - (0, 0, 0.12)], 0.006, 'rope', seg=3, caps=False); turn(p, [(0.0, -0.12 - L), (0.030, -0.10 - L), (0.034, -0.2 - L * 0.4), (0.018, -0.125), (0.0, -0.12)], 'stone_trim', 6, at=tuple(o), tint=c, calm=(0.4, 0.2, 0.3, 0.3))
+            p.tube([o + (0, 0, 0.02), o - (0, 0, 0.12)], 0.006, 'rope', seg=3, caps=False); turn(p, [(0.0, -0.12 - L), (0.030, -0.10 - L), (0.034, -0.2 - L * 0.4), (0.018, -0.125), (0.0, -0.12)], 'stone_trim', 8, at=tuple(o), tint=c, calm=(0.4, 0.2, 0.3, 0.3))
     return p
 
 def coil(p, at, R=0.24, n=4, r=0.035):
@@ -130,7 +130,7 @@ SMOOTH = (0.4, 0.2, 0.3, 0.3); PANE = (0.39, 0.31, 0.22, 0.16)
 def veg(p, at, kind, s=1.0):
     r = p.r; x = (r.uniform(-20, 20), r.uniform(-20, 20), r.uniform(0, 360)); q = Part_('v', p)
     if kind == 'squash':
-        turn(q, [(0.0, 0.0), (0.07, 0.01), (0.10, 0.05), (0.085, 0.10), (0.03, 0.115), (0.0, 0.10)], 'stone_trim', 15, tint=fine(('#D08A45', '#C9973F', '#B8683A')[int(r.integers(3))]), calm=SMOOTH, cap=False); V = q.V[-1]; a = np.arctan2(V[:, 1], V[:, 0]); V[:, :2] *= (1 + 0.10 * np.cos(a * 5))[:, None]; q.tube([(0, 0, 0.10), (0.012, 0, 0.15)], 0.012, 'wood_plank', seg=4)
+        turn(q, [(0.0, 0.0), (0.06, 0.004), (0.098, 0.03), (0.107, 0.058), (0.092, 0.088), (0.052, 0.104), (0.018, 0.096), (0.0, 0.09)], 'stone_trim', 20, tint=fine(('#D08A45', '#C9973F', '#B8683A')[int(r.integers(3))]), calm=SMOOTH, cap=False); V = q.V[-1]; a = np.arctan2(V[:, 1], V[:, 0]); V[:, :2] *= (1 + 0.07 * np.cos(a * 5))[:, None]; q.tube([(0, 0, 0.09), (0.012, 0, 0.14)], 0.012, 'wood_plank', seg=4)
     elif kind == 'turnip': turn(q, [(0.0, -0.09), (0.012, -0.05), (0.05, 0.0), (0.062, 0.045), (0.03, 0.085), (0.0, 0.09)], 'stone_trim', 11, tint=fine('#A5667A'), calm=SMOOTH, cap=False); sprig(q, (0, 0, 0.08), 4, 0.16, 0.2, int(r.integers(99)), LEAF[1], 0.022)
     elif kind == 'root': P = [(0, 0, 0), (0.015, 0.005, 0.10), (-0.01, 0.01, 0.20), (0.01, 0, 0.29)]; q.tube(P, [0.030, 0.036, 0.024, 0.006], 'stone_trim', seg=6, tint=fine(('#C98A5A', '#D9C49A', '#8E6A9A')[int(r.integers(3))])); x = (90 + r.uniform(-8, 8), r.uniform(-10, 10), r.uniform(-25, 25))
     elif kind == 'shroom': turn(q, [(0.022, 0.0), (0.018, 0.07), (0.075, 0.062, 1), (0.066, 0.095), (0.03, 0.125), (0, 0.13)], 'stone_trim', 8, tint=fine(('#C9705A', '#7E9C93', '#D9C49A')[int(r.integers(3))]), calm=SMOOTH, cap=False)
@@ -174,7 +174,7 @@ def tank(p, at, R=0.85, h=1.5, tint=(0.62, 0.62, 0.68), legs=1.0, lid=True, mat=
     b = z + legs + (0.16 if legs else 0); turn(p, [(R * 0.97, 0.0), (R, 0.03, 1), (R * 1.01, h * 0.33), (R, h * 0.66), (R, h - 0.02, 1), (R * 0.98, h)], mat, 18, at=(x, y, b), tint=tint, cap=not lid)
     for f in (0.06, 0.36, 0.68, 0.95): ring(p, (x, y, b + h * f), (0, 0, 1), R * 1.0, 0.09, 0.025, 'metal_dark', 18)
     if lid: turn(p, [(R * 1.07, 0.0), (R * 1.10, 0.03, 1), (R * 0.6, 0.26), (0.12, 0.42), (0.10, 0.5, 1), (0, 0.52)], 'metal_rust', 16, at=(x, y, b + h), tint=tuple(np.array(tint) * 0.85), cap=False)
-    if gauge: p.tube([(x + 0.1, y - R - 0.05, b + 0.2), (x + 0.1, y - R - 0.05, b + h * 0.85)], 0.022, 'glow', seg=5, tint=K.light('#7DF0C0', 0.25)); [ring(p, (x + 0.1, y - R - 0.05, b + q), (0, 0, 1), 0.022, 0.06, 0.02, 'gold_aged', 7) for q in (0.2, h * 0.85)]
+    if gauge: p.tube([(x + 0.1, y - R - 0.05, b + 0.2), (x + 0.1, y - R - 0.05, b + h * 0.85)], 0.022, 'glass_window', seg=5, tint=K.pane('#4FC09A', 0.7), uv_scale=0.0001); p.UV[-1] = np.array(p.UV[-1]) * 0 + (0.5, 0.4); [ring(p, (x + 0.1, y - R - 0.05, b + q), (0, 0, 1), 0.022, 0.06, 0.02, 'gold_aged', 7) for q in (0.2, h * 0.85)]
     return p
 
 def valve(p, at, r=(90, 0, 0), R=0.11):
@@ -231,4 +231,10 @@ def board(p, at, cell, size=0.62, tint=(0.8, 0.8, 0.8)):
     x, y, z = at; w = size / 2; u, v = cell[0] * 0.5, cell[1] * 0.5; quad(p, [(x - w, y - 0.05, z), (x + w, y - 0.05, z), (x + w, y - 0.05, z + size), (x - w, y - 0.05, z + size)], [(u + .01, v + .01), (u + .49, v + .01), (u + .49, v + .49), (u + .01, v + .49)], 'sign_atlas', tint=tint)
     for d in (-0.03, size - 0.03): box(p, (size + 0.12, 0.10, 0.06), (x, y - 0.03, z + d), (0, p.r.uniform(-1.5, 1.5), 0), mat='wood_beam', c=0.01, tint=OLD)
     for d in (-w - 0.02, w + 0.02): box(p, (0.055, 0.09, size), (x + d, y - 0.03, z), mat='wood_beam', c=0.01, tint=OLD)
+    return p
+
+def cowl(p, at, R=0.26, gap=0.12, mat='metal_rust', tint=(0.6, 0.6, 0.65)):
+    """Rain hat on a stove pipe, on three pins. at = top of the pipe."""
+    x, y, z = at; turn(p, [(0.0, gap + 0.05), (R * 0.96, gap), (R, gap + 0.025, 1), (R * 0.5, gap + 0.13), (0.0, gap + 0.20)], mat, 10, at=at, tint=tint, cap=False)
+    for a in (0.3, 2.4, 4.5): p.tube([(x + R * 0.45 * math.cos(a), y + R * 0.45 * math.sin(a), z - 0.12), (x + R * 0.6 * math.cos(a), y + R * 0.6 * math.sin(a), z + gap + 0.03)], 0.012, 'metal_dark', seg=4)
     return p

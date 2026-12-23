@@ -39,7 +39,7 @@ def houses():
     import bpy; bpy.context.view_layer.update()
     for i, c in enumerate(('amber', 'green', 'magenta')):
         p = kit.Part(f'LAMP_{c}', seed=3 + i); lantern(p, (0, -0.55, 3.05), COL[c], 0.62, 1.0, cap=False); near.append(p.build())
-    p = kit.Part('LAMP_POST', seed=8); bar(p, (0, 0, -0.6), (0.06, 0.03, 3.5), 0.17, 0.17, 'wood_beam', up=(1, 0, 0)); bar(p, (0.05, 0.25, 3.25), (0.04, -0.75, 3.38), 0.11, 0.12); bar(p, (0.05, 0, 2.6), (0.04, -0.45, 3.28), 0.08, 0.08); lk.quadbox(p, lk.corners(0.36, 0.36, 2.98, 3.2, 0.06, 0.06, (0, -0.55)), 'metal_dark', (0.8, 0.8, 0.8), '', 0.5); pt.hexa(p, lk.corners(0.3, 0.3, -0.4, 0.35, 0.22, 0.22), 'stone_ruin', 0.05, skip='b'); near.append(p.build())
+    p = kit.Part('LAMP_POST', seed=8); bar(p, (0, 0, -0.6), (0.06, 0.03, 3.5), 0.17, 0.17, 'wood_beam', up=(1, 0, 0)); bar(p, (0.05, 0.25, 3.25), (0.04, -0.75, 3.38), 0.11, 0.12); bar(p, (0.05, 0, 2.6), (0.04, -0.45, 3.28), 0.08, 0.08); lk.quadbox(p, lk.corners(0.36, 0.36, 2.98, 3.2, 0.06, 0.06, (0, -0.55)), 'metal_dark', (0.8, 0.8, 0.8), '', 0.5); lk.cage(p, (0, -0.55, 3.05), 0.62); pt.hexa(p, lk.corners(0.3, 0.3, -0.4, 0.35, 0.22, 0.22), 'stone_ruin', 0.05, skip='b'); near.append(p.build())
     print(); kit.finish(dist=4.0, rays=40, ground=0.0); [setattr(o, 'location', (0, 0, 0)) for o in near + far]; bpy.context.view_layer.update(); kit.export('undercity/land_houses.glb')
 
 
@@ -68,12 +68,12 @@ def ground():
         g = [f for f, q_ in zip(F, mats) if q_ == m]; ids = np.unique(np.array(g)); inv = {v: i for i, v in enumerate(ids)}; 
         uv = [(V[i][0], V[i][1]) for f in g for i in f] if m == 'mud' else [(math.atan2(V[i][1] + lp.BZ, V[i][0]) * 150, V[i][2] * 1.3) for f in g for i in f]; p.mesh(V[ids], [tuple(inv[i] for i in f) for f in g], m, uv, None, (0.95, 0.95, 1.0) if m == 'mud' else (0.30, 0.36, 0.42), 0.5, 0.25 if m == 'rock_cliff' else 0.0)
     p.build(); print('basin', p.tris); q = kit.Part('UND_Lanes', seed=2)
-    ribbon(q, lp.STREET, 8.6, 'cobble_wet', 0.06, across=6, crown=0.10)
-    for l, w_, b in lp.LANES: ribbon(q, l, w_ + 0.5, 'cobble_wet', 0.10, across=4, step=2.4)
+    ribbon(q, lp.STREET, 8.6, 'cobble_wet', 0.14, across=6, crown=0.06)
+    for i, (l, w_, b) in enumerate(lp.LANES): ribbon(q, l, w_ + 0.5, 'cobble_wet', 0.05 + 0.0055 * i, across=4, step=2.4)
     for i, (x, z, r_, c) in enumerate(lp.SQUARES + [(lp.HAND[0], lp.HAND[1], 21.5, '')]):
-        A = np.arange(28) / 28 * 2 * math.pi; C = [(x, -z, lp.level(x, z) + 0.16)]; UV = [(0, 0)]
+        A = np.arange(28) / 28 * 2 * math.pi; C = [(x, -z, lp.level(x, z) + 0.175)]; UV = [(0, 0)]
         for f in (0.5, 0.9, 1.0):
-            for a in A: rr_ = r_ * f * (1 + 0.05 * q.r.uniform(-1, 1) * (f == 1)); X_, Z_ = x + math.cos(a) * rr_, z + math.sin(a) * rr_; C.append((X_, -Z_, lp.level(X_, Z_) + (0.15 if f < 1 else -0.12))); UV.append((math.cos(a) * rr_, math.sin(a) * rr_))
+            for a in A: rr_ = r_ * f * (1 + 0.05 * q.r.uniform(-1, 1) * (f == 1)); X_, Z_ = x + math.cos(a) * rr_, z + math.sin(a) * rr_; C.append((X_, -Z_, lp.level(X_, Z_) + (0.165 if f < 1 else -0.12))); UV.append((math.cos(a) * rr_, math.sin(a) * rr_))
         F = [(0, 1 + (i + 1) % 28, 1 + i) for i in range(28)] + [(1 + 28 * k + i, 1 + 28 * k + (i + 1) % 28, 29 + 28 * k + (i + 1) % 28, 29 + 28 * k + i) for k in (0, 1) for i in range(28)]; q.mesh(C, F, 'cobble_wet', [UV[i] for f in F for i in f], None, (1.0, 1, 1), 0.5, 0.0)
     for L in (lp.CANAL, lp.CANAL2):   # kerbs
         Q = kit.resample(L, 3.0); T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1)
@@ -120,7 +120,7 @@ def street(H):
             for x in (-w / 2, w / 2): bar(s, (x, -0.55, -0.2), (x, -0.6, 2.25), 0.10, up=(1, 0, 0)); bar(s, (x, 0.55, -0.2), (x, 0.55, 2.75), 0.10, up=(1, 0, 0))
             u = np.linspace(0, 1, 7); V = [((x - 0.5) * (w + 0.6), -0.95 + 1.75 * y, 2.22 + 0.6 * y - 0.14 * math.sin(x * math.pi * 3) ** 2 * (1 - y * 0.5)) for y in (0, 0.5, 1) for x in u]; V += [(v[0], v[1] - 0.02, v[2] - 0.24 - 0.06 * (j % 2)) for j, v in enumerate(V[:7])]; F = [(j * 7 + e, j * 7 + e + 1, j * 7 + e + 8, j * 7 + e + 7) for j in (0, 1) for e in range(6)] + [(21 + e, 22 + e, e + 1, e) for e in range(6)]; s.mesh(V, F, 'cloth_patch', [(V[e][0] + 4, V[e][1] + V[e][2] + 2) for f in F for e in f], None, pt.cloth(col), 0.5, 0.0)
             for e in range(9): x, z = r.uniform(-w / 2 + 0.2, w / 2 - 0.2), r.uniform(-0.35, 0.3); s.blob(r.uniform(0.10, 0.17), (x, z, 1.02), 'cloth_patch' if False else 'plaster_grime', sub=1, tint=pt.tone(('#C98A5A', '#7FA05A', '#D08748', '#B5484B', '#C9B27C')[int(r.integers(5))], 'plaster_grime'))
-            lantern(s, (w * 0.25, -0.5, 2.15), '#FFC070', 0.42); socket(s, (w * 0.25, -0.9, 1.6), 'amber', 5, 0.6); p.merge(s, M); p.collider('Stall', (w, 1.0, 1.6), base, (0, 0, yaw))
+            lantern(s, (w * 0.25, -0.5, 2.15), '#FFC070', 0.5); socket(s, (w * 0.25, -0.9, 1.6), 'amber', 5, 0.6); p.merge(s, M); p.collider('Stall', (w, 1.0, 1.6), base, (0, 0, yaw))
         else:   # crates, barrels, sacks against the wall
             for e in range(int(r.integers(2, 5))):
                 a = r.uniform(-1.6, 1.6); b = r.uniform(-0.2, 0.7); g = (M @ np.array([a, b, 0, 1]))[:3]; z = r.uniform(0.5, 0.85)

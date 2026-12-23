@@ -42,7 +42,7 @@ export function createDome(ctx: Ctx, tex: { band: Texture; cap: Texture }): Mesh
         c = kUntone(c) * uPaintGain;
         // real light on top of the painting, so the sun can bloom
         float sun = max(dot(d, uSunDir), 0.0);
-        c += vec3(1.0, 0.80, 0.48) * (pow(sun, 60.0) * 0.35 + pow(sun, 700.0) * 1.6) + vec3(1.0, 0.92, 0.72) * smoothstep(0.99960, 0.99985, sun) * 9.0;
+        c += vec3(1.0, 0.80, 0.48) * (pow(sun, 60.0) * 0.35 + pow(sun, 700.0) * 1.6) + vec3(1.0, 0.86, 0.60) * (pow(sun, 5000.0) * 2.2 + smoothstep(0.99972, 0.99990, sun) * 5.0);
         // seen from the undercity the gap is one glow of evening air: gold low in the west, paler overhead; the strokes stay visible in it
         float below = kLow(cameraPosition.y);
         vec3 dark = mix(uFogLoNear, uFogLoFar, 0.35) * 0.55;
