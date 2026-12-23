@@ -1,0 +1,33 @@
+{
+ "4": {
+  "min margin level m": 0.962,
+  "min margin 25deg m": 0.752,
+  "after losing a further stance leg, 25deg": null,
+  "worst leg kN": 274.7,
+  "LC1 tip FoS": 1.2,
+  "actuated leg joints": 12
+ },
+ "6": {
+  "min margin level m": 1.556,
+  "min margin 25deg m": 1.192,
+  "after losing a further stance leg, 25deg": -0.33,
+  "worst leg kN": 198.1,
+  "LC1 tip FoS": 1.2,
+  "actuated leg joints": 18
+ },
+ "8": {
+  "min margin level m": 2.38,
+  "min margin 25deg m": 1.936,
+  "after losing a further stance leg, 25deg": 0.552,
+  "worst leg kN": 135.3,
+  "LC1 tip FoS": 1.2,
+  "actuated leg joints": 24
+ },
+ "2": {
+  "single-support sideways margin level m": 0.48,
+  "lean that tips it deg": 14.0,
+  "horizontal push at 6 m that tips it kN (one foot, sideways)": 44.1,
+  "both feet, foot length 2.0 m, push back at 6 m that tips it kN": 73.6,
+  "actuated leg joints": 12
+ }
+}

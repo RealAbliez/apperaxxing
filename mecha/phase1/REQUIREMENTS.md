@@ -1,4 +1,4 @@
-# Requirements, revision P1-0.1 (lead-owned)
+# Requirements, revision P1-0.2 (lead-owned)
 M = must (fail means redesign), T = target (scored). "Test" is the eventual proof; "P1 check" is what Phase 1 can show.
 Requirements derived by the lead rather than given by the client are marked (D) and need client approval at the gate.
 
@@ -16,8 +16,8 @@ Requirements derived by the lead rather than given by the client are marked (D) 
 | R10 | Cut limestone 50-100 MPa | Tool maker's UCS rating >= 100 MPa, and net rate > 0 demonstrated at 100 MPa | M |
 | R11 | Net cutting output at 100 MPa | Figure to be proposed at gate. Scored | T |
 | R12 | Cut from 0.5 m to 6.0 m above foot level | Kinematic check | M |
-| R13 | Mining stability, working load (D): bench <= 10 deg any direction, rated-power force x 1.25, any force direction | Tipping FoS >= 1.5 and sliding FoS >= 1.3, no stabiliser credit; P1: `LC1_working` | M |
-| R14 | Mining stability, tool stall (D): maker's max force x 1.25 | Tipping FoS >= 1.1, sliding >= 1.0; deployed brace/stabilisers may be credited; no credit for active control; P1: `LC2_stall` | M |
+| R13 | Mining stability, working load (D): bench <= 10 deg any direction, rated-power force x 1.25, every force direction the tool can physically apply, including the yaw (twisting) moment. Cutter axis is locked horizontal, no rotator (D-3) | Tipping FoS >= 1.5 and sliding FoS >= 1.3, no stabiliser credit; P1: `LC1_working.axis_horizontal`; the `any` value (fully arbitrary direction) is reported for information | M |
+| R14 | Mining stability, tool stall (D): maker's max force x 1.25 | Tipping FoS >= 1.1, sliding >= 1.0; deployed brace/stabilisers may be credited; no credit for active control; P1: `LC2_stall.axis_horizontal` | M |
 | R15 | Shift | 8 h duty split of params.yaml on <= 1 refuel | M |
 | R16 | -10 to 35 deg C, 400 m altitude | Rated power held at 35 deg C; cold start at -10 deg C | M |
 | R17 | Cab protection | ROPS to ISO 3471 crawler equations at machine mass (S1), checked also against ISO 12117-2 (excavators, TO VERIFY); FOPS Level II ISO 3449 (11.6 kJ, TO VERIFY). Neither standard covers legged machines: chartered-engineer agreement needed | M |
@@ -31,4 +31,5 @@ Requirements derived by the lead rather than given by the client are marked (D) 
 ## Interpretations the client should challenge
 1. **Mining stance.** The 25 deg slope applies to walking. Mining is done standing on a bench floor of 10 deg or less.
 2. **Two mining load cases.** Rated-power cutting must be stable on the feet alone. Tool stall may use the brace arm and stabilisers, because the relief valve caps stall force passively.
-3. **ISO 3471 does not list legged machines or excavators.** The cab is designed to its heaviest applicable row as a stand-in.
+3. **Force directions (changed in P1-0.2).** R13/R14 first read "any force direction" but ignored twisting about the feet. They now include twisting, which is stricter, and use only the directions a horizontal-axis cutter can produce: feed forward, up, down and (drums only) sideways, both rotation senses. Values for an arbitrary direction are still published.
+4. **ISO 3471 does not list legged machines or excavators.** The cab is designed to its heaviest applicable row as a stand-in.

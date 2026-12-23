@@ -1,0 +1,324 @@
+name: C1_hexapod_hydraulic
+legs:
+- id: L1
+  foot: [3.3, 2.5]
+- id: L2
+  foot: [0, 3.1]
+- id: L3
+  foot: [-3.3, 2.5]
+- id: R1
+  foot: [3.3, -2.5]
+- id: R2
+  foot: [0, -3.1]
+- id: R3
+  foot: [-3.3, -2.5]
+foot_area_m2: 0.6
+leg_geometry: {coxa_m: 0.5, femur_m: 1.8, tibia_m: 2.5, nominal_reach_m: 1.3, femur_joint_height_m: 1.55}
+body_level_capability_deg: 15
+gait:
+  stride_m: 1.2
+  phases:
+  - [L3]
+  - [L2]
+  - [L1]
+  - [R3]
+  - [R2]
+  - [R1]
+  body_shift_xy_per_phase: &id006
+  - &id001 [-0.18, -0.15]
+  - *id001
+  - *id001
+  - &id002 [-0.18, 0.25]
+  - *id002
+  - *id002
+masses:
+- name: leg L1 complete (structure, 6 cylinders, foot, valves, oil)
+  kg: 3650
+  pos: [2.55, 1.7, 1.36]
+  basis: leg build-up in extra_calcs.py section 2 (geometry x density, sized to joint torque)
+- name: leg L2 complete (structure, 6 cylinders, foot, valves, oil)
+  kg: 3650
+  pos: [0.0, 2.11, 1.36]
+  basis: leg build-up in extra_calcs.py section 2 (geometry x density, sized to joint torque)
+- name: leg L3 complete (structure, 6 cylinders, foot, valves, oil)
+  kg: 3650
+  pos: [-2.55, 1.7, 1.36]
+  basis: leg build-up in extra_calcs.py section 2 (geometry x density, sized to joint torque)
+- name: leg R1 complete (structure, 6 cylinders, foot, valves, oil)
+  kg: 3650
+  pos: [2.55, -1.7, 1.36]
+  basis: leg build-up in extra_calcs.py section 2 (geometry x density, sized to joint torque)
+- name: leg R2 complete (structure, 6 cylinders, foot, valves, oil)
+  kg: 3650
+  pos: [0.0, -2.11, 1.36]
+  basis: leg build-up in extra_calcs.py section 2 (geometry x density, sized to joint torque)
+- name: leg R3 complete (structure, 6 cylinders, foot, valves, oil)
+  kg: 3650
+  pos: [-2.55, -1.7, 1.36]
+  basis: leg build-up in extra_calcs.py section 2 (geometry x density, sized to joint torque)
+- name: hip frame, S690QL box
+  kg: 4900
+  pos: [0, 0, 1.5]
+  basis: 'geometry x 7850: plates 2x(4.6x2.3x0.015), sides, 8 bulkheads, 6 yaw yokes at 190 kg, slew tower 550 kg'
+- name: belly skid with crush tubes
+  kg: 650
+  pos: [0, 0, 0.9]
+  basis: 'geometry x density: 3.6 x 1.5 x 0.010 m plate 424 kg + tubes 226 kg'
+- name: slew bearing, seal, bolts
+  kg: 450
+  pos: [-0.3, 0, 2.1]
+  basis: Liebherr KUD01600 323 kg (S-C1-7) + bolts, seal, grease ring (assumption)
+- name: 4 slew drives with motors and brakes
+  kg: 1080
+  pos: [-0.3, 0, 2.3]
+  basis: ZF/Rexroth GFB 36 T3 225 kg each (S-C1-6) + 45 kg motor/brake (assumption)
+- name: torso frame (revolving)
+  kg: 4300
+  pos: [-0.65, 0, 2.65]
+  basis: 'geometry x density: 3.9 x 2.5 m twin-girder S690 deck 2700 kg, shoulder towers 1000 kg, rear cradle 600 kg'
+- name: diesel engine with exhaust aftertreatment
+  kg: 1250
+  pos: [-2.15, 0.45, 3.05]
+  basis: Volvo Penta TAD1182VE dry 1036 kg (S-C1-1) + 214 kg EATS, oil, mounts (assumption)
+- name: cooling pack and fans
+  kg: 480
+  pos: [-2.6, -0.45, 3.1]
+  basis: 'scaling: 50 t excavator pack for about 230 kW heat rejection, 2.1 kg/kW (assumption)'
+- name: pump splitter gearbox and pumps
+  kg: 620
+  pos: [-1.3, 0.45, 2.85]
+  basis: A11VO190 100 kg + 2 x A11VO130 (about 75 kg) + gear pumps 70 kg + 3-pad gearbox 300 kg (S-C1-4, assumption)
+- name: hydraulic tank with 520 L oil
+  kg: 650
+  pos: [-1.5, -0.85, 2.95]
+  basis: 520 L x 0.87 = 452 kg + tank and filters 200 kg
+- name: fuel 450 L, tank, DEF
+  kg: 490
+  pos: [-1.5, 1.05, 2.95]
+  basis: 450 L x 0.84 = 378 kg + tank 80 kg + 30 L DEF
+- name: valve blocks, manifolds, hoses, swivel-free loop, oil in lines
+  kg: 1900
+  pos: [-0.4, 0.1, 2.35]
+  basis: 12 M7-22 sections at 19.5 kg (S-C1-5) + 24 M7-20-class at 12 kg + 1380 kg hoses, tubes, clamps, line oil (assumption 180 m at 7.7 kg/m)
+- name: cab with ROPS, FOPS II guard, HVAC, filtration, seat
+  kg: 2000
+  pos: [0.7, 0.25, 3.4]
+  basis: 'scaling: 50 t excavator cab about 1000 kg incl. ROPS + 600 kg roof/front guards + 400 kg suspended mount, filter, HVAC (assumption)'
+- name: operator, kit, fire suppression, tools
+  kg: 300
+  pos: [0.4, 0.25, 3.15]
+  basis: 100 kg operator + 200 kg equipment (assumption)
+- name: electrics, controls, batteries, cameras, lights
+  kg: 450
+  pos: [-0.9, 0.5, 2.75]
+  basis: component estimate (assumption)
+- name: water tank 500 L and spray pump
+  kg: 620
+  pos: [-2.3, 0.6, 2.55]
+  basis: 500 kg water + 120 kg tank and pump
+- name: bodywork, decks, ladders, rails, sound panels
+  kg: 1000
+  pos: [-1.1, 0.1, 3.05]
+  basis: 'scaling: 50 t excavator bodywork (assumption)'
+- name: cutting boom, 3.4 m, with stick cylinder
+  kg: 2500
+  pos: [1.2, -0.95, 3.35]
+  pos_walk: [1.0, -0.9, 3.65]
+  pos_mine: [1.9, -0.95, 4.2]
+  basis: 'scaling: Volvo EC500 6.5 m boom 4368 kg (S-C1-8) x 3.4/6.5 = 2285 kg, + 9 % for larger lateral load'
+- name: boom cylinders, 2 off 160/110
+  kg: 650
+  pos: [1.0, -0.95, 2.75]
+  pos_walk: [0.8, -0.9, 2.65]
+  pos_mine: [1.3, -0.95, 3.3]
+  basis: '325 kg each: geometry (tube 194/160, rod 110, stroke 1.4 m), Komatsu PC490 boom-cylinder size (S-C1-9)'
+- name: cutting stick, 2.2 m, with tilt cylinder and linkage
+  kg: 2100
+  pos: [2.4, -0.95, 3.15]
+  pos_walk: [2.2, -0.9, 3.25]
+  pos_mine: [3.6, -0.95, 5.3]
+  basis: 'scaling: Volvo EC500 2.55 m arm 2416 kg (S-C1-8) x 2.2/2.55'
+- name: KEMROC EK 160 chain cutter, 1000 mm
+  kg: 3800
+  pos: [2.6, -0.95, 2.15]
+  pos_walk: [2.1, -0.85, 1.95]
+  pos_mine: [4.2, -0.95, 5.95]
+  basis: catalogue (S2)
+- name: cutter bracket, hoses, spray bar
+  kg: 300
+  pos: [2.6, -0.95, 2.65]
+  pos_walk: [2.1, -0.85, 2.45]
+  pos_mine: [3.9, -0.95, 5.6]
+  basis: assumption
+- name: brace/rake arm, cylinders
+  kg: 2600
+  pos: [1.8, 1.05, 2.75]
+  pos_walk: [1.5, 1.1, 2.65]
+  pos_mine: [2.6, 1.2, 2.4]
+  basis: 'scaling: 16-18 t excavator boom + arm + cylinders about 2.4 t, + shoulder yaw (assumption)'
+- name: rake-and-brace tool
+  kg: 500
+  pos: [3.0, 1.05, 1.35]
+  pos_walk: [2.4, 1.1, 1.55]
+  pos_mine: [4.0, 1.3, 0.7]
+  basis: 'geometry x density: 1.4 m wide toothed rake with 0.6 m brace pad (assumption)'
+tool:
+  type: chain
+  model: KEMROC EK 160 (2150 mm drums, 1000 mm chain)
+  power_kW: 150
+  max_cutting_force_kN: 80.0
+  ucs_limit_MPa: 120
+  drum_diameter_m: 0.85
+  rpm: 60
+  cut_points:
+    high: [4.5, -0.95, 6.0]
+    low: [4.5, -0.95, 0.5]
+    reach: [5.6, -0.95, 3.0]
+    side_front: [4.5, -3.0, 6.0]
+    side_front_left: [4.5, 1.5, 6.0]
+    side_wall: [1.5, -4.6, 6.0]
+  face_normal:
+    side_wall: [0, 1, 0]
+drive: {speed_level_m_s: 0.25, speed_slope_m_s: 0.1, actuation_efficiency: 0.6, tool_drive_efficiency: 0.8, engine_to_drive_efficiency: 0.95, aux_kW: 28, hold_kW: 10}
+design:
+  yaw_axis_xy:
+    L1: [1.93, 1.05]
+    L2: [0.0, 1.3]
+    L3: [-1.93, 1.05]
+    R1: [1.93, -1.05]
+    R2: [0.0, -1.3]
+    R3: [-1.93, -1.05]
+  yaw_range_deg: 76
+  hip_cyl:
+    bore: 0.2
+    rod: 0.125
+    stroke: 0.7
+    tube_od_ratio: 1.2
+    ends_kg: 90
+    pin_coxa: [-0.22, 0.365]
+    pin_femur: [1.65, 0.45]
+  knee_cyl:
+    bore: 0.18
+    rod: 0.12
+    stroke: 0.89
+    tube_od_ratio: 1.2
+    ends_kg: 75
+    pin_femur: [0.0, 0.42]
+    pin_tibia: [-0.56, -0.09]
+  yaw_cyl: {bore: 0.14, rod: 0.09, stroke: 0.5, tube_od_ratio: 1.2, ends_kg: 45, crank: 0.42}
+  leg_sections:
+    femur: [0.55, 0.36, 0.014]
+    tibia: [0.48, 0.34, 0.012]
+    femur_lug_factor: 1.6
+    tibia_lug_factor: 1.45
+    coxa_kg: 560
+    foot_extra_kg: 130
+    pins_kg: 130
+    services_kg: 130
+  leg_swing_moment_kNm: 30
+  gaits:
+    level_wave:
+      stride_m: 1.4
+      swing_s: 0.93
+      sway_acc_m_s2: 0.49
+      sway_v_m_s: 0.25
+      phases: &id005
+      - [L3]
+      - [L2]
+      - [L1]
+      - [R3]
+      - [R2]
+      - [R1]
+      sway:
+      - &id003 [-0.18, 0.05]
+      - *id003
+      - *id003
+      - *id003
+      - *id003
+      - *id003
+    level_two_legs_rejected:
+      stride_m: 1.2
+      swing_s: 1.6
+      sway_acc_m_s2: 0.49
+      sway_v_m_s: 0.25
+      phases:
+      - [L3, R1]
+      - [L2, R3]
+      - [L1, R2]
+      sway:
+      - &id004 [-0.18, 0.05]
+      - *id004
+      - *id004
+    slope_normal:
+      stride_m: 1.2
+      swing_s: 1.18
+      sway_acc_m_s2: 0.49
+      sway_v_m_s: 0.2
+      phases: *id005
+      sway: *id006
+    slope_secure:
+      stride_m: 1.0
+      swing_s: 1.2
+      sway_acc_m_s2: 0.49
+      sway_v_m_s: 0.2
+      phases: *id005
+      sway:
+      - [0.27, -0.2]
+      - [-0.18, -0.45]
+      - [-0.63, -0.2]
+      - [0.27, 0.3]
+      - [-0.18, 0.55]
+      - [-0.63, 0.3]
+  skid_corners:
+  - [1.9, 0.75]
+  - [1.9, -0.75]
+  - [-1.9, 0.75]
+  - [-1.9, -0.75]
+  skid_clearance_m: 0.85
+  swing_cylinders_driven: 1
+  overrun_flow_factor: 0.3
+  swing_regeneration: true
+  yaw_swing_bar: 80
+  walk_drag_g: 0.05
+  ls_margin_bar: 25
+  pump_efficiency: 0.88
+  pumps: {cc_each: 190, count: 3, splitter_ratio: 1.1}
+  waist_xy: [-0.3, 0]
+  arm:
+    shoulder_xz: [0.35, 3.15]
+    offset_y_m: 0.95
+    boom_m: 3.4
+    stick_m: 2.2
+    tool_m: 1.2
+    weight_moment_kNm: 330
+  boom_cyl: {n: 2, bore: 0.16, rod: 0.11, arm_m: 0.85}
+  waist: {n: 4, T2_exc_kNm: 17.5, T2_crane_kNm: 28.5, ring_pitch_m: 1.45, pinion_pitch_m: 0.2, lateral_fraction: 0.3}
+  engine: {model: Volvo Penta TAD1182VE (Stage V), kW: 285, cut_rpm: 1800, heat_ratio: 0.55}
+  oil_cooler_kW: 175
+  fuel_tank_l: 450
+  holding_valve: {leak_ml_min: 1.0}
+  tool_alternatives:
+    KEMROC EK 160 at worst listed stall (baseline): {kg: 3800}
+    KEMROC EKT 160 drum, 720 mm: {kg: 2000, drum_diameter_m: 0.72, rpm: 60, power_kW: 150, max_cutting_force_kN: 94.4, ucs_limit_MPa: 120}
+    KEMROC KR 165 drum: {kg: 2800, drum_diameter_m: 0.72, rpm: 65, power_kW: 160, max_cutting_force_kN: 101.1, ucs_limit_MPa: 110}
+    KEMROC EK 220 chain: {kg: 5900, drum_diameter_m: 0.99, rpm: 40, power_kW: 220, max_cutting_force_kN: 147.5, ucs_limit_MPa: 140}
+  modules:
+    hip frame + skid + slew ring:
+      match: [hip frame, belly, slew bearing]
+      width_m: 2.7
+    torso, engine, cab:
+      match: [torso, engine, cooling, pump split, hydraulic tank, fuel, valve, cab, electrics, water, bodywork, slew drives]
+      width_m: 3.0
+    legs (6 loose on one low-loader):
+      match: ['leg ']
+      width_m: 2.5
+    arms and tools:
+      match: [boom, stick, EK 160, cutter bracket, brace]
+      width_m: 2.5
+  cost:
+    person_years: 150
+    fabricated_steel_kg: 30000
+    contingency: 0.3
+    items_gbp_m: {'bought-in hydraulics, cylinders (40), valves, pumps': 1.3, 'engine, cooling, electrics, sensors, safety PLCs': 0.9, 'cutter EK 160, spares and picks': 0.45,
+      'cab, ROPS/FOPS tests on two cabs': 0.7, 'single-leg rig and foot-soil rig, with 1 spare leg': 2.0, hydraulic and control hardware-in-loop rig: 1.2, 'assembly hall, cranes, tooling, 3 years': 2.2,
+      'site trials, bench preparation, plant hire, fuel': 1.8, 'third-party assessment, insurance, legal': 1.2, 'transport, spares, rework allowance': 1.3}

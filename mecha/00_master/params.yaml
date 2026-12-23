@@ -1,6 +1,6 @@
 # MASTER PARAMETER FILE. Owner: lead engineer only. Sub-agents: read only; send change requests.
 # Every value: value, unit, basis (S = source id in sources/SOURCES.md, A = assumption, D = decision, C = calculated).
-meta: {project: Legged mining mecha, revision: P1-0.1, status: Phase 1 baseline, units: SI (t, kN, kW, MPa, m, deg where named)}
+meta: {project: Legged mining mecha, revision: P1-0.2, status: Phase 1 baseline, units: "SI (t, kN, kW, MPa, m, deg where named)"}
 
 client_decisions:   # answers given before Phase 1
   output_target: none fixed; lead maximises within budget and stability, proposes figure at Phase 1 gate
@@ -10,9 +10,9 @@ client_decisions:   # answers given before Phase 1
   budget_gbp: 50000000
 
 rock:
-  ucs_min_mpa: {value: 50, basis: client}
-  ucs_max_mpa: {value: 100, basis: client}
-  density_t_m3: {value: 2.5, basis: A-ROCK-1 intact limestone; sensitivity +/-20 %}
+  ucs_min_mpa: {value: 50, basis: "client"}
+  ucs_max_mpa: {value: 100, basis: "client"}
+  density_t_m3: {value: 2.5, basis: "A-ROCK-1 intact limestone; sensitivity +/-20 %"}
 
 cutting_model:      # used identically by all concepts
   k_transfer: 0.5              # S5 (0.45-0.55 roadheaders)
@@ -26,13 +26,13 @@ cutting_model:      # used identically by all concepts
   ucs_ratio_floor_factor: 0.4  # A-CUT-7 ...falling linearly to 0.4 at the limit; shape from maker curve (S3 p5, unscaled), floor from 100 MPa dolomite case (0.39)
 
 site:
-  slope_walk_deg: {value: 25, basis: client}
-  slope_mine_deg: {value: 10, basis: D-1 mining stands are prepared bench floors; needs client confirmation}
-  step_m: {value: 0.5, basis: client}
-  temp_c: {min: -10, max: 35, basis: client}
-  altitude_m: {value: 400, basis: A-SITE-1}
-  mu_walk: {value: 0.70, basis: A-SITE-2 cleated foot on rubble, friction angle 35 deg; TO VERIFY by foot rig}
-  mu_mine: {value: 0.60, basis: A-SITE-3 cleated foot on bench floor; TO VERIFY by foot rig}
+  slope_walk_deg: {value: 25, basis: "client"}
+  slope_mine_deg: {value: 10, basis: "D-1 mining stands are prepared bench floors; needs client confirmation"}
+  step_m: {value: 0.5, basis: "client"}
+  temp_c: {min: -10, max: 35, basis: "client"}
+  altitude_m: {value: 400, basis: "A-SITE-1"}
+  mu_walk: {value: 0.70, basis: "A-SITE-2 cleated foot on rubble, friction angle 35 deg; TO VERIFY by foot rig"}
+  mu_mine: {value: 0.60, basis: "A-SITE-3 cleated foot on bench floor; TO VERIFY by foot rig"}
 
 duty:
   shift_h: 8
@@ -53,3 +53,13 @@ cost_basis:                    # A-COST: common rates so concepts compare fairly
   loaded_staff_gbp_per_person_year: 120000
   fabricated_structural_steel_gbp_per_kg: 20     # one-off, S690QL, machined, NDT
   contingency_fraction_min: 0.20
+
+decisions:
+  D-1: mining stands are bench floors of 10 deg or less (client to confirm)
+  D-2: 15 % mass growth allowance on every concept
+  D-3: cutting head axis locked horizontal, no rotator, so the cutter cannot push the machine sideways at full reach other than by drum side-sweep
+change_log:
+  P1-0.2:
+    - CR-01 (C4 agent, approved) sliding check now includes yaw moment (limit-load LP over feet)
+    - CR-02 (C4 agent, approved) non-negative foot loads now true least-norm
+    - CR-03 (C4 agent, approved) joint torques include body shift via true per-leg reach

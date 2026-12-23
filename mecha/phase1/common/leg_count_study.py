@@ -16,7 +16,7 @@ for n in (4,6,8):
     c=mk(n); w,_=f.walking(c); m=f.mining(c)
     out[n]={'min margin level m':w['level']['min_margin_m'],'min margin 25deg m':w['slope25']['min_margin_m'],
      'after losing a further stance leg, 25deg':w['slope25']['min_margin_after_losing_a_stance_leg_m'],'worst leg kN':w['worst_leg_vertical_kN'],
-     'LC1 tip FoS':m['LC1_working']['tipping_fos'],'actuated leg joints':3*n}
+     'LC1 tip FoS':m['LC1_working']['axis_horizontal']['tipping_fos'],'actuated leg joints':3*n}
 # biped: single support on one 2.0 x 1.2 m foot; allowable lean and side push before tipping
 b,a=1.2,2.0; lean=math.degrees(math.atan((b/2)/h)); F=M*9.81/1000*(b/2)/6.0
 out[2]={'single-support sideways margin level m':b/2-h*0.05,'lean that tips it deg':round(lean,1),'horizontal push at 6 m that tips it kN (one foot, sideways)':round(F,1),'both feet, foot length 2.0 m, push back at 6 m that tips it kN':round(M*9.81/1000*1.0/6,1),'actuated leg joints':12}

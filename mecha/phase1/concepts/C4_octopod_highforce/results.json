@@ -1,0 +1,107 @@
+{
+ "name": "C4_octopod_highforce",
+ "walking": {
+  "level": {
+   "min_margin_m": 2.417,
+   "min_margin_after_losing_a_stance_leg_m": 0.815
+  },
+  "slope25": {
+   "min_margin_m": 1.471,
+   "min_margin_after_losing_a_stance_leg_m": 0.016
+  },
+  "mass_kg": 72024,
+  "weight_kN": 706.6,
+  "cog_walk": [
+   0.41,
+   0.04,
+   1.99
+  ],
+  "worst_leg_vertical_kN": 266.0,
+  "worst_foot_pressure_kPa": 443.0,
+  "static_all_feet_pressure_kPa": 147.0,
+  "slip_fos_25deg": 1.5
+ },
+ "joints": {
+  "hip_pitch_kNm": 769,
+  "knee_kNm": 362,
+  "hip_yaw_kNm": 287,
+  "infeasible_poses": [],
+  "levelling_foot_height_range_m": 1.06
+ },
+ "mining": {
+  "working_force_kN": 98.9,
+  "stall_force_kN": 147.5,
+  "LC1_working": {
+   "tipping_fos": 1.72,
+   "tip_case_[point,force_dir]": [
+    "high",
+    270
+   ],
+   "sliding_fos": 1.33,
+   "slide_case_[point,force_dir,slope_dir]": [
+    "high_side_L",
+    210,
+    240
+   ]
+  },
+  "LC1w_worn_picks": {
+   "tipping_fos": 1.46,
+   "tip_case_[point,force_dir]": [
+    "high",
+    270
+   ],
+   "sliding_fos": 1.11,
+   "slide_case_[point,force_dir,slope_dir]": [
+    "high_side_L",
+    300,
+    180
+   ]
+  },
+  "LC2_stall": {
+   "tipping_fos": 1.17,
+   "tip_case_[point,force_dir]": [
+    "high_side_R",
+    315
+   ],
+   "sliding_fos": 1.32,
+   "slide_case_[point,force_dir,slope_dir]": [
+    "high_side_L",
+    210,
+    240
+   ]
+  },
+  "cog_mine": [
+   0.54,
+   0.04,
+   2.44
+  ],
+  "mass_t": 72.0
+ },
+ "production": {
+  "UCS50": {
+   "net_m3_h": 26.3,
+   "net_t_h": 65.7,
+   "shift_avg_t_h": 39.4
+  },
+  "UCS75": {
+   "net_m3_h": 17.5,
+   "net_t_h": 43.8,
+   "shift_avg_t_h": 26.3
+  },
+  "UCS100": {
+   "net_m3_h": 10.9,
+   "net_t_h": 27.2,
+   "shift_avg_t_h": 16.3
+  }
+ },
+ "power": {
+  "walk_level_kW": 271,
+  "walk_25deg_kW": 196,
+  "cutting_kW": 303,
+  "peak_drive_kW": 303,
+  "engine_shaft_kW_needed": 326,
+  "shift_energy_kWh": 1554,
+  "shift_fuel_L": 418
+ },
+ "specific_mass_t_per_t_h_100MPa": 2.65
+}

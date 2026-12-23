@@ -1,0 +1,64 @@
+# C2_hexapod_hybrid: six-leg series-hybrid walker, slewing torso, KR 165 drum. Frame per SCHEMA.md. 15 % growth is added by firstpass.py.
+# Source grades (A/B/C/TO VERIFY) as sources/SOURCES.md. "x6" items are lumped at the mean hip-frame position.
+name: C2_hexapod_hybrid
+legs:                      # rear feet set further back than front: rear tipping under face push at 6 m governs
+  - {id: L1, foot: [3.2, 2.8]}
+  - {id: L2, foot: [-0.4, 3.1]}
+  - {id: L3, foot: [-4.1, 2.8]}
+  - {id: R1, foot: [3.2, -2.8]}
+  - {id: R2, foot: [-0.4, -3.1]}
+  - {id: R3, foot: [-4.1, -2.8]}
+stabilisers:
+  - [4.2, -1.8]            # brace-arm claw set on the bench floor ahead of the front feet (LC2 only)
+spade_shear_kN: 40         # assumption A-C2-1: claw pressed down with ~65 kN x mu 0.6; TO VERIFY on site
+foot_area_m2: 0.80         # round pad 1.01 m diameter; set by mining stall load, not walking
+leg_geometry: {coxa_m: 0.5, femur_m: 1.7, tibia_m: 2.4, nominal_reach_m: 1.6, femur_joint_height_m: 1.9}
+body_level_capability_deg: 8    # on 25 deg the body still leans 17 deg; more levelling widens the hip range until one cylinder cannot do it
+gait:                      # slope and rough ground: one leg swings at a time; body moves round a 0.5 m radius orbit, away from the lifted leg
+  stride_m: 1.0            # level roads use a two-leg (4 feet down) gait to reach 0.25 m/s: extra_calcs.py
+  phases: [[L3], [L2], [L1], [R1], [R2], [R3]]
+  body_shift_xy_per_phase: [[0.25, -0.35], [-0.23, -0.48], [-0.58, -0.13], [-0.45, 0.35], [0.03, 0.48], [0.38, 0.13]]   # orbit position at mid-swing
+masses:
+  - {name: hip frame weldment, kg: 4230, pos: [-0.45, 0, 1.75], basis: "box 1.6 x 0.8 m, 16 mm S690QL, 603 kg/m x 5.4 m, +30 % hip lugs and slew seat"}
+  - {name: leg coxa x6, kg: 2880, pos: [-0.43, 0, 1.9], basis: "480 kg each: cast/welded knuckle with 0.9 m yaw bearing seat, assumption"}
+  - {name: leg femur x6, kg: 3240, pos: [-0.43, 0, 2.2], basis: "540 kg each: box 500x350x14 mm 187 kg/m x 1.7 m, x1.7 for bosses, pins, guards"}
+  - {name: leg tibia x6, kg: 2760, pos: [-0.43, 0, 1.35], basis: "460 kg each: tapered box 400x300x12 mm 130 kg/m x 2.4 m, x1.5 for bosses, pins"}
+  - {name: foot and ankle x6, kg: 2040, pos: [-0.43, 0, 0.2], basis: "340 kg each: 0.80 m2 pad 25 mm 157 kg + ribs 90 + ball joint and mud seal 93, geometry"}
+  - {name: hip cylinder x6, kg: 3240, pos: [-0.43, 0, 2.0], basis: "540 kg each: 250/160 bore/rod, geometry x density in extra_calcs.py section 5"}
+  - {name: knee cylinder x6, kg: 2760, pos: [-0.43, 0, 2.3], basis: "460 kg each: 220/140, same method"}
+  - {name: yaw king-post bearings and push-pull cylinders x6, kg: 2040, pos: [-0.43, 0, 1.9], basis: "340 kg each: bearing pair and pins 160, two 160/90 cylinders 90 each"}
+  - {name: hip electro-hydrostatic unit x6, kg: 2070, pos: [-0.43, 0, 1.8], basis: "345 kg each: motor 85 (Danfoss EM-PMI240-T180, B), pump 80 (A4VG125, TO VERIFY), manifold 45, LP accumulator 40, inverter 20, frame 35, oil 40"}
+  - {name: knee electro-hydrostatic unit x6, kg: 2220, pos: [-0.43, 0, 1.8], basis: "370 kg each: as hip, pump 101 (A4VG180, TO VERIFY)"}
+  - {name: yaw electro-hydrostatic unit x6, kg: 1440, pos: [-0.43, 0, 1.8], basis: "240 kg each: motor 85, pump 50 (A4VG71, TO VERIFY), manifold 30, accumulator 15, inverter 20, frame and oil 40"}
+  - {name: torso slew ring and 4 drives, kg: 1330, pos: [-0.25, 0, 2.4], basis: "1.6 m ring 650 kg + 4 x 170 kg geared motors, scaled from 50 t excavator"}
+  - {name: torso frame, kg: 2900, pos: [-0.55, 0, 3.0], basis: "box frame 370 kg/m2 x 7.8 m2 plan, assumption scaled from 40 t excavator upper frame"}
+  - {name: cab with ROPS/FOPS/filtration, kg: 1900, pos: [0.25, 0.9, 3.7], basis: "excavator cab 450 + ROPS frame 900 + FOPS II roof/front guard 400 + HVAC/filter 150, assumption"}
+  - {name: diesel engine and aftertreatment, kg: 950, pos: [-2.25, 0, 3.1], basis: "Volvo Penta TAD884VE class, 667 dry (A, 2020 table) + EATS 150 + fluids/mounts 133"}
+  - {name: generator and coupling, kg: 395, pos: [-1.55, 0, 3.1], basis: "Danfoss EM-PMI375-T1100 295 kg (B) + coupling/housing 100"}
+  - {name: battery packs, kg: 650, pos: [-2.45, 0.9, 2.8], basis: "2 x Webasto CV Standard 35 kWh, 295 kg each (B) + interface box 60"}
+  - {name: DC bus inverters and HV cable, kg: 600, pos: [-1.45, -0.7, 2.8], basis: "assumption: 5 central inverters, DC/DC, brake resistor, 60 m of cable"}
+  - {name: cooling pack, kg: 450, pos: [-2.65, -0.8, 3.1], basis: "engine + oil + LT inverter circuit, assumption"}
+  - {name: fuel and AdBlue, kg: 520, pos: [-1.85, 0, 2.6], basis: "500 L x 0.84 + 40 AdBlue + tank 60"}
+  - {name: drum motor-pump set and oil, kg: 640, pos: [-1.25, 0.6, 2.8], basis: "Danfoss EM-PMI375-T800 210 kg (B) + A11VLO190-class pump 110 + tank/filters 60 + oil 260"}
+  - {name: arm hydraulics set, kg: 250, pos: [-1.05, -0.4, 2.8], basis: "45 kW motor-pump, valves, assumption"}
+  - {name: cutting arm boom, kg: 2000, pos: [1.4, 0, 4.6], pos_walk: [0.55, 0, 4.2], pos_mine: [1.4, 0, 4.6], basis: "28 t excavator boom 2000 kg (B, search excerpt, model unnamed)"}
+  - {name: cutting arm stick, kg: 1100, pos: [3.2, 0, 5.7], pos_walk: [1.55, 0, 4.0], pos_mine: [3.2, 0, 5.7], basis: "28 t excavator arm 1100 kg (B, same source)"}
+  - {name: cutting arm cylinders and linkage, kg: 1200, pos: [1.5, 0, 4.7], pos_walk: [0.65, 0, 4.2], pos_mine: [1.5, 0, 4.7], basis: "2 x 260 + 340 + 220 kg (B, same source) + pins/hoses 120"}
+  - {name: KR 165 drum cutter and bracket, kg: 3050, pos: [4.0, 0, 5.8], pos_walk: [1.75, 0, 2.8], pos_mine: [4.0, 0, 5.8], basis: "2800 kg (S2, A) + bracket 250"}
+  - {name: brace and rake arm, kg: 2600, pos: [2.2, -1.4, 2.4], pos_walk: [0.85, -1.2, 2.9], pos_mine: [2.2, -1.4, 2.4], basis: "scaled from 14 t excavator boom/arm/cylinders/clamshell rake, assumption"}
+  - {name: guards belly plate and arrest skids, kg: 900, pos: [-0.45, 0, 1.5], basis: "18 m2 x 6 mm + stiffeners, geometry"}
+  - {name: control sensors and LV wiring, kg: 250, pos: [-0.75, 0, 2.6], basis: assumption}
+  - {name: fire suppression and lubrication, kg: 170, pos: [-1.65, 0, 3.0], basis: assumption}
+  - {name: access ladders handrails lights, kg: 350, pos: [-0.65, 0, 3.0], basis: assumption}
+  - {name: dust-water tank and pump, kg: 600, pos: [-2.05, 0, 2.5], basis: "500 L + tank and pump 100"}
+tool:
+  type: drum
+  model: KEMROC KR 165
+  power_kW: 160
+  max_cutting_force_kN: 101.1   # at 380 bar, S2
+  drum_diameter_m: 0.72
+  rpm: 65
+  ucs_limit_MPa: 110            # KR 165 product page, S2
+  cut_points: {high: [4.1, 0, 6.0], high_left: [4.1, 2.5, 6.0], high_right: [4.1, -2.5, 6.0], low: [4.1, 0, 0.5], reach: [5.0, 0, 3.0], side: [0.0, 4.8, 1.8]}
+  face_normal: {side: [0, -1, 0]}   # side faces limited to 1.8 m drum-centre height by interlock; higher work is done facing the wall
+drive: {speed_level_m_s: 0.25, speed_slope_m_s: 0.10, actuation_efficiency: 0.60, tool_drive_efficiency: 0.77, engine_to_drive_efficiency: 0.90, aux_kW: 25, hold_kW: 4}

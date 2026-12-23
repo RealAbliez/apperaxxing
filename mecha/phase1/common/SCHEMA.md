@@ -18,3 +18,5 @@ See `test_firstpass.py` for a minimal valid example.
 
 `cut_points` must include at least: `high` (z = 6.0 m), `low` (z = 0.5 m), and one at maximum forward reach, plus one at maximum side reach (with its `face_normal`).
 `null` for "after losing a stance leg" means only 3 or fewer feet were down, so losing one always falls.
+
+Revision P1-0.2: `mining` results are given for `axis_horizontal` (pass/fail basis for R13/R14) and `any` (information). Chains do not generate sideways feed; drums and wheels do.

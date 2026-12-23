@@ -19,12 +19,30 @@ def test_tipping_hand():
     Hand: worst case includes tangential; so check against brute hand value for rear edge x=-3, force = 125 kN back + 125 kN up at (5,0,6).
     overturn about rear edge = 125*6 + 125*(5+3) = 1750 kNm; restore = 40*9.81*3 = 1177.2 -> FoS 0.673"""
     c=copy.deepcopy(W0); s=f.S['slope_mine_deg']['value']; f.S['slope_mine_deg']['value']=0
-    r=f.mining(c)['LC2_stall']; f.S['slope_mine_deg']['value']=s
+    r=f.mining(c)['LC2_stall']['any']; f.S['slope_mine_deg']['value']=s
     assert abs(r['tipping_fos']-0.67)<0.011, r
 def test_working_force(): assert abs(f.working_force_kN(W0['tool'])-160/(math.pi*.72*65/60))<1e-9
+def test_loads_nonneg_leastnorm():
+    p=[[3,2],[0,2],[-3,2],[3,-2],[0,-2],[-3,-2]]; q=np.array([2.2,.5]); v=f.loads(p,q,400.)
+    assert (v>=-1e-9).all() and abs(v.sum()-400)<.1 and np.allclose(np.array(p).T@v/400,q,atol=1e-3)
+    # brute-force check: no random feasible perturbation has smaller norm
+    from scipy.linalg import null_space
+    Z=null_space(np.vstack([np.ones(6),np.array(p).T])); r=np.random.default_rng(0)
+    for _ in range(4000):
+        w=v+Z@r.normal(0,5,Z.shape[1])
+        if (w>=0).all(): assert w@w>=v@v-1.0
+def test_slide_translation_and_yaw():
+    sq=np.array([[1,1],[-1,1],[-1,-1],[1,-1]],float); cap=np.full(4,10.)
+    assert abs(f.slide_fos(sq,cap,np.array([20.,0]),0)-2)<.05          # 40 kN capacity / 20 kN
+    assert abs(f.slide_fos(sq,cap,np.array([0.,0]),28.284)-2)<.05      # pure yaw: 4*10*sqrt2 / 28.28
+    assert f.slide_fos(sq,cap,np.array([20.,0]),28.284)<1.6            # together worse than either
+def test_cop_sign():
+    # push of 10 kN in -X at height 6 on 100 kN machine at origin moves the centre of pressure to x=-0.6
+    cg=np.array([0,0,2.]);g=np.array([0,0,-100.]);F=np.array([-10.,0,0]);p=np.array([5,0,6.]);Mo=np.cross(cg,g)+np.cross(p,F);N=100.
+    assert np.allclose(np.array([Mo[1],-Mo[0]])/N,[-.6,0])
 def test_ik_closure():
     l=W0['leg_geometry']; k=f.ik(l,1.5,-1.8); assert abs(math.hypot(*k)-1.6)<1e-9 and abs(math.hypot(1.5-k[0],-1.8-k[1])-2.2)<1e-9
 if __name__=='__main__':
     for n,t in list(globals().items()):
         if n.startswith('test_'): t(); print('pass',n)
-    import json; print(json.dumps(f.run(W0),indent=0,default=str)[900:2400])
+    import json; print(json.dumps(f.run(W0),indent=0,default=str)[900:3200])
