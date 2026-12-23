@@ -22,3 +22,5 @@ Python bakes all cards into world-space chunks (`public/assets/flora/*.bin`), th
   - far ivy = new look `clump` (grow_ivy.py "from afar": dark mass, middle green, light tops); single leaves vanish at `SWAP` metres (index.ts) and the clumps appear. Curtain walls: `plant()` in `guides()`.
   - terrace frame: small shade leaves (`small`), ivy tongues know `leaf`, `sun`. Court greens no longer brightened, because the court has sun now.
   - tower trees at `SKT_plant_tree_*` (trees.py `tower_trees`), bracket fungus `blender/flora/fungus.py` (places from scatter.py lower), `SKT_ivy_stop_*` honoured in the alley, centroid varyings.
+* 20:00 round 1 finished: SWAP = 48 m, calmer ivy from afar, bigger chunks (252-322 calls), moss needs a seat. `tools/flora/build_all.sh` ran from start to end in 2 minutes. Leaves on the wall are at full detail below 48 m only.
+  Open: triangles in s_court (3.04 M in all, plants about 0.7 M); the two distances overlap between 48 and 80 m.

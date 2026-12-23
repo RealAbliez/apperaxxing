@@ -20,3 +20,6 @@ Files: `blender/undercity/land_*.py` -> `public/assets/undercity/land_*`, code `
 - `landmarks.ts`: from above 60 to 80 % of the single sparks are gone, one soft breath of light per pool (31).
 - `land_plan.py`: chain feet are free (11 x 11 m), lanes and canal bend around them (`refine`), houses at bridge ends and on the sundial square are gone (`tidy`), kerbs stop where canals meet and leave the pool. House variants moved to `land_city_plan.py`.
 - Rebuild order: land_city.py houses / ground data / street (three calls), then land_above.py, then tools/atmosphere/bake_lights.py.
+- Canals: stone quay walls, cobbled towpath and mud skirt cover the coarse banks (`quay` in land_city.py ground); the water mirrors lamps. Squares: 40 to 50 stalls and nine lantern stumps (`stall`, `squares` in land_city.py street, places in `land_plan.market`), also as blockers in land_above.py.
+- `above.ts` swaps cloth too. qa run on ground and street: no real faults; the "loose" groups stand on the ground mesh.
+- Next: triangle counts of H03 H05 H09 H10 H11 H13; hour stones are hard to see from above; land_street.glb is one mesh over the whole town (46 k), split it for culling. Pictures: `shots/tmp/landmarks/r1/` (before = s_down.png, after = g/s_down.png).

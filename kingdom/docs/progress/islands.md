@@ -9,3 +9,9 @@ Code: `index.ts` places GLBs (`*_Grass` meshes get the swaying cloth program), `
 * grass lip: `turf.lawn` = torn sod with wedges of 0.5-2 m, soil sheet closes every island from below (no tube, no sky through the lawn); `grass.py` = tufts and locks of real blades along the edge
 * slit in s_down closed with a core in hero_body.py; the slit in s_up is closed by the soil sheet
 * small islands: rim course + main course + ledge, pointed teeth, hanging roots, grass edge
+* big roots: `claws` + `crack_stones` in hanging.py: a knee into the cliff, 4 arms that creep over the rock, split stones around it; 0.6-1.7 m rootlets under the whole west and south lip
+* water: strands and extra veils drift with `LEE` (same direction as uWind) and fade; tall torn mist veils instead of round puffs
+* drifting rocks: caps with blades (`ISL_Rock_*_Grass`)
+* checks: `.build/islands/ray.py <cam> x,y` (1280x720) says which mesh a pixel sees and through what
+## Still open
+* caps of drifting rocks seen from close above look like mushrooms; thin rootlets break into dots at medium quality; LODs for the distant islands

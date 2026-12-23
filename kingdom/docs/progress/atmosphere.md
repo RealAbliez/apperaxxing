@@ -13,3 +13,12 @@ Low and Medium, close look at clouds and horizon, city readable from above, ligh
 - 19:10 all items of the brief are in the engine; final sheets `shots/tmp/atmosphere/fin/sheet.jpg` (High) and `q2.jpg` (Low left, Medium right). Ambient below a little stronger, shade above a little bluer, sun disc softer.
 ## Next
 Bake the lights again after the last change of alley or landmarks. Then: city streets at Low from above, alley values if lamps change.
+
+## Sample round 1 (critic's fixes)
+- s_court: `courtlight.ts` (new). `LANE` = place and width of the sunlit lane; `shadows.setLane` drops casters west of `LANE.east` out of the shadow maps inside it (torn edge, two bars; the foliage shadow shaders get the same test). `courtLight()` makes one 3D texture at start-up: amber pool per wall lantern, warm bounce from the lane on the lowest metres. `kVolume` reads it above y = 90 and adds glow on the lit ground. One more sampler (`uCourtVol`).
+- s_down: `kDeepAir` has thin air over the city (`clear`), torn mist outside it (`outer`), soft cap for plazas; `kAmbient` lights roofs, not lanes, while the camera is above. Cloud banks at the opening: 30 large heads with warped outlines instead of 84 + 50 small ones.
+- s_hero, s_bridge: sun 1.31 / 1.04 / 0.525, contrast above 1.42 (paint got half-tones at the same time), sun drains out of the hero rock below y = 299 (`deep` in `kKeyShadow`), sky and far banks away from the sun are darker (`away` in `dome.ts`, end of `kCloudPaint`).
+- Stripes on the ground from above: not light and not mist (tested with `--only`). They are in the mesh `UND_Basin` (`blender/undercity/land_city.py`, `ground()`): the 4.6 m rubble steps beyond 112 m are sampled on a square grid with 3 to 12 m cells, so they alias into rows of knots. Hidden under 92 % mist here; the cure is there. The pale disc behind the hand is the modelled square `DIAL` with the hand's shadow, on purpose.
+- `centroid out/in` in the cloud shell. Mist in the opening is lilac and fades near the camera.
+- lights baked again (command above, 22 s). Again after the next change of alley, landmarks or city.
+- no rebuild needed for the rest: all in the shaders. Crops and mean colours: `node tools/atmosphere/crop.mjs out.jpg 2 a.png:x,y,w,h ...`

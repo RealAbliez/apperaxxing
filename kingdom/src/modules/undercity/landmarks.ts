@@ -42,7 +42,7 @@ void main() {
   float close = mix(smoothstep(10.0, 90.0, d) * 0.7 + 0.1, smoothstep(50.0, 130.0, d), min(aLook.z, 1.0));
   // from the island light lies in pools (see above.ts): few single lamps stay, and a soft breath of warm air stands over each pool
   if (aLook.z > 1.5) close = high;
-  else close *= mix(1.0, aLook.w < mix(0.42, 0.20, min(aLook.z, 1.0)) ? 3.4 : 0.0, high);
+  else close *= mix(1.0, aLook.w < mix(0.42, 0.13, min(aLook.z, 1.0)) ? 3.4 : 0.0, high);
   if (close < 0.002) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); vQ = vec2(0.0); vC = vec3(0.0); vWP = p; return; }
   float beat = 0.88 + 0.12 * sin(uTime * (1.3 + 2.4 * aLook.w) + aLook.w * 60.0) * sin(uTime * 0.7 + aLook.w * 23.0);
   vec3 cols[3] = vec3[3](vec3(1.0, 0.42, 0.10), vec3(0.16, 0.95, 0.32), vec3(1.0, 0.16, 0.55));
@@ -77,7 +77,7 @@ void main() {
   float dist = distance(cameraPosition, vWP);
   if (cameraPosition.y > 128.0) {   // from the island: dark ribbons that hold the lamps beside them as long soft strokes
     vec4 b = kBrush(vWP.xz, dist); vec2 w = (b.ba - 0.5) * 3.0; float n = kNoise2(vWP.xz * 0.35 + uTime * 0.05);
-    vec3 c = vec3(0.012, 0.034, 0.042) + vec3(0.05, 0.12, 0.13) * smoothstep(0.60, 0.70, n * 0.6 + b.r * 0.4) + townLamp(vWP.xz + w, 2.2) * (0.25 + 0.5 * smoothstep(0.4, 0.7, n)) + vec3(1.0, 0.76, 0.43) * townSun(vWP, 0.0) * 0.16;
+    vec3 c = vec3(0.012, 0.034, 0.042) + vec3(0.022, 0.056, 0.062) * smoothstep(0.52, 0.72, n * 0.6 + b.r * 0.4) + townLamp(vWP.xz + w, 2.2) * (0.25 + 0.5 * smoothstep(0.4, 0.7, n)) + vec3(1.0, 0.76, 0.43) * townSun(vWP, 0.0) * 0.16;
     outColor = vec4(townAir(c, vWP), 1.0); return;
   }
   vec2 q = vWP.xz * 0.5;
@@ -96,7 +96,7 @@ void main() {
   // lamps on the quays stand in the water as long broken strokes
   vec3 away = normalize(vec3(vWP.x - cameraPosition.x, 0.0, vWP.z - cameraPosition.z)), dir; float glint = 0.0; vec3 lamp = vec3(0.0);
   for (int i = 0; i < 4; i++) { vec4 v = kVolume(vWP + away * (float(i) * 1.6 + 0.4) + vec3(0.0, 1.8 + 0.4 * float(i), 0.0), s.Ng, dir); lamp += v.rgb * 0.25; }
-  glint = smoothstep(0.50, 0.62, kNoise2(vec2(dot(vWP.xz, vec2(-away.z, away.x)) * 0.7, dot(vWP.xz, away.xz) * 2.4) + uTime * 0.15) * 0.7 + brush.r * 0.3);
+  glint = smoothstep(0.50, 0.62, kNoise2(vec2(dot(vWP.xz, vec2(-away.z, away.x)) * 0.32, dot(vWP.xz, away.xz) * 2.4) + uTime * 0.15) * 0.7 + brush.r * 0.3);
   c += lamp * (0.05 + 0.34 * glint);
   outColor = vec4(kFog(c, vWP), 1.0);
 }`;

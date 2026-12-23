@@ -30,3 +30,5 @@ Owner of `blender/castles/` (not bridge*/court*), `src/modules/castles/corner.ts
 * walls.py: `gallery` (slate roof over the wall-walk), `bay` (balcony with canopy, door and banner). parts.relief: heraldic shield (ivy tower, courtyard side).
 * skyline.py: AIR = cooler, greyer ivory for everything behind the gate; P.FAR = fewer bevel rings; leaf blobs gone, SKT_plant_tree_01.. on keepE and east (extras height).
 * kit.sweep turns end caps inwards (lead informed); parts.py closes them itself.
+* STATE AT REPORT (round 1): nine models 429,324 tris, about 11.1 MB. skyline.py `air()` = distance colour by the way a point faces the sun (stronger in full sun). Sheet: shots/tmp/castles/before_after.jpg. tsc and console clean.
+  Next if continued: qa still lists "flicker" (0.1 to 0.2 %, buttress weatherings at z about 5.1) and 296 slivers in the skyline; the south windows of the gate could use lampglass too. Old script versions: .build/castles/bak/ (may be deleted).

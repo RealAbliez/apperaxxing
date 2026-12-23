@@ -255,8 +255,7 @@ class Part:
         E = np.tile(crest, n)
         if caps and closed_profile and not closed_path:
             for base, rev in ((0, False), ((n - 1) * k2, True)):
-                idx = list(range(base, base + k2)); idx = idx if rev else idx[::-1]; F.append(tuple(idx)); U += [(u0 + pr[i - base, 0], v0 + pr[i - base, 1]) for i in idx]
-            F = F
+                idx = list(range(base, base + k2)); idx = idx[::-1] if rev else idx; F.append(tuple(idx)); U += [(u0 + pr[i - base, 0], v0 + pr[i - base, 1]) for i in idx]
         return self.mesh(V, F, mat, U, E, **k)
 
     def tube(self, path, radius, mat, seg=10, caps=True, uv_scale=1.0, **k):

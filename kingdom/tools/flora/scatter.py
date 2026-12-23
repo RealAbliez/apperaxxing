@@ -183,6 +183,7 @@ def lower():
     # old stone: moss on its ledges, ferns in its joints, shoots that hang into the lane
     stone = np.isin(W.mat, ('stone_ruin', 'bone_plaster', 'stone_trim')) & (W.N[:, 1] > .45); q, n, f = W.samples(near=np.c_[C[:, 0], np.full(len(C), 5.0), C[:, 1]], radius=9.0, gap=.30, seed=4, faces=stone); stops = [(np.asarray(m)[:3, 3], float(e.get('radius', 1.5))) for n_, m, e in W.sockets if n_.startswith('SKT_ivy_stop')]; hi = q[:, 1] > .5
     for c_, R_ in stops: hi &= np.linalg.norm(q - c_, axis=1) > R_ * .95                                    # the stone face keeps its features free
+    seat = sum((lambda t: (t > .02) & (t < .75))(W.cast(q + UP * .4 + np.array([a, 0, b]), np.broadcast_to(-UP, q.shape))[0]).astype(int) for a, b in ((.22, 0), (-.22, 0), (0, .22), (0, -.22))); hi &= seat >= 3          # not on the tip of a post
     q, n = q[hi], n[hi]; k = r.random(len(q)) < step(.42, .62, fbm(q, 2.2, 13)) * .7; A.cushion(q[k], n[k], r.uniform(.18, .40, k.sum()), tone=.88, sink=.2)
     d, h = spill(W, q); k = (h > 1.6) & (r.random(len(q)) < .55 * step(.40, .6, fbm(q, 2.0, 15))); A.trail(q[k], d[k], np.minimum(h[k] * .5, r.uniform(.5, 1.7, k.sum())), .92); k = (r.random(len(q)) < .035) & (n[:, 1] > .8) & (W.mat[f[hi]] == 'stone_ruin'); A.fern(q[k], n[k], r.uniform(.3, .6, k.sum()), None, .9)
     # brackets of fungus on damp walls and posts: few, big, in stacks beside pipes and drips. Blender models them (blender/flora/fungus.py)

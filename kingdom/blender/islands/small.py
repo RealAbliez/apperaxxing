@@ -75,7 +75,8 @@ def build(i):
         c = np.array([0.0, 0.0, -shelf * 1.12]); 
         N = [np.array([math.cos(a), 0.12 * math.sin(3 * a), math.sin(a)]) for a in np.radians([8, 62, 118, 171, 236, 301])]; s.convex(np.array([n / np.linalg.norm(n) for n in N]), np.array([n / np.linalg.norm(n) @ c + o * S for n, o in zip(N, (9.5, 8.2, 7.4, 10.4, 11.5, 11))]), ([-20 * S, -60 * S, -30 * S], [20 * S, 60 * S, 10 * S]), 0.4, op='cut', k=0.6)
     s.D = np.maximum(s.D, (Z[None, None] - H[:, :, None])).astype(s.D.dtype)
-    V, T, G = mesh.reduce(s, q['tris'] if i == 'halfway' else int(q['tris'] * 0.70), 0.45 if S < 2.5 else 0.6, long=9.0 if near else 15.0 if not d.get('far') else 26.0); V = V / S; kit.reset(); name = 'ISL_' + i[0].upper() + i[1:]
+    far = d.get('far'); buried = lambda P, N: ~((N[:, 2] > 0.6) & (coast.inside(P[:, 0], P[:, 1]) < -4 * S) & (P[:, 2] > height(P[:, 0] / S, P[:, 1] / S) * S - 1.1 * S))   # the flat top between lawn and soil: nobody ever sees it
+    V, T, G = mesh.reduce(s, q['tris'] if near else int(q['tris'] * (0.95 if i == 'abbey' else 0.70 if far else 0.80)), 0.45 if S < 2.5 else 0.6, long=9.0 if near else 13.0 if not d.get('far') else 26.0, keep=buried); V = V / S; kit.reset(); name = 'ISL_' + i[0].upper() + i[1:]
     p = kit.Part(name + '_Rock', seed=2); mesh.add(p, V, T, 'rock_cliff', G, look.tint(d['depth'], seed=seed), look.moss(-0.3 * d['depth'], -0.04 * d['depth'], 0.75 if i == 'halfway' else 1.15)); far = d.get('far')
     if i == 'halfway': import halfway; halfway.dress(p, height, coast)
     p.build(); t = kit.Part(name + '_Turf', seed=3); sc = min(1, (rx / 40) ** 0.7); gorge = None; w2 = kit.Part(name + '_Grass', seed=4)

@@ -36,7 +36,7 @@ class Wall:
         p.sweep([(.16, -.14), (.10, .06), (0, .12), (-.10, .06), (-.16, -.14)], np.stack([np.linspace(x0, x1, 6), np.full(6, yr), zr + .05 - .10 * np.sin(np.linspace(0, math.pi, 6))], 1), GOLD, bevel=.02)
         p.plank((x0, ye - .22, ze - .16), (x1, ye - .22, ze - .16), .24, .26, W, bevel=.03, tint=tn); p.plank((x0, ye + .03, ze - .02), (x1, ye + .03, ze - .02), .07, .20, GOLD, bevel=.015)
         for i, x in enumerate(X):
-            x += r.uniform(-.06, .06); p.block((.28, .28, ze - 15.2), at=(x, T2 - .12, 15.22), mat=W, bevel=.03, tint=tn); p.block((.24, .24, 4.3), at=(x, -.95, HW - .02), mat=W, bevel=.03, tint=tn)
+            x += r.uniform(-.06, .06); p.block((.28, .28, ze - 15.2), at=(x, T2 - .12, 15.22), mat=W, bevel=.03, tint=tn); p.block((.24, .24, 4.3), at=(x, -.95, HW - .02), mat=W, bevel=.03, tint=tn); p.collider(f'GalleryPost{i}', (.3, .3, 3), (x, -.95, HW))
             for a, b in (((x, ye - .02, ze - .10), (x, yr, zr - .32)), ((x, yb + .05, zb - .22), (x, yr, zr - .32))): p.plank(a, b, .20, .20, W, up=(1, 0, 0), bevel=.03, tint=tn)
             P.corbel(p, s.i(x, 13.35, -.02), .42, .55, .85, detail=1); k = kit.smooth_path([(x, T2 + .42, 13.32), (x, T2 + .56, 14.6), (x, ye - .16, ze - .22)], 3); p.sweep([(-.11, -.12), (.11, -.12), (.11, .12), (-.11, .12)], k, W, bevel=.03, up=(1, 0, 0), closed_profile=True, caps=True, tint=tn)
             for q in (-1, 1): x0 < x + q * 1.0 < x1 and p.plank((x, T2 - .12, ze - 1.0), (x + q * .85, T2 - .12, ze - .10), .17, .17, W, up=(0, 1, 0), bevel=.025, tint=tn)
@@ -62,7 +62,7 @@ class Wall:
         tint = None
         if patch: u0, u1, v0, v1 = patch; tint = lambda u, v: 1 + np.outer((np.asarray(u) > u0) & (np.asarray(u) < u1) & (np.asarray(v) > v0) & (np.asarray(v) < v1), [.10, .09, .06])
         for sf, holes, wr, sd, tp in ((P.flat(a, b, batter=bat), s.ho, moss(spouts, .7), 0., tint), (P.flat(ai, bi, batter=batI), s.hi, moss([L - q for q in spouts], .85), 1.7, None)):
-            court = sd > 0; ws = P.wash(sf, 5 + int(L) + court, (11.6, zt), tone=(1, 1, 1) if court else (.96, .95, .955), inner=(lambda q: np.ones(len(q))) if court else None, runs=(1, L - 1, 3.6)); tn = ws if tp is None else (lambda u, v, a=ws, b=tp: a(u, v) * b(u, v))
+            court = sd > 0; ws = P.wash(sf, 5 + int(L) + court, (11.6, zt), tone=(1, 1, 1) if court else (.90, .875, .865) if L > 50.5 and s.A[0] < -50 else (.97, .955, .95), inner=(lambda q: np.ones(len(q))) if court else None, runs=(1, L - 1, 3.6)); tn = ws if tp is None else (lambda u, v, a=ws, b=tp: a(u, v) * b(u, v))
             P.skin(p, sf, (0, L), (-3.2, zt), holes, cols=ws.cols, step=(1.5, 1.4), wear=wr, wander=.05, uv0=(sd, sd), tint=tn); c = P.clump(int(s.r.integers(999)), 3.4, .1, .5); xs = [(h[:, 0].min(), h[:, 0].max(), h[:, 1].min(), h[:, 1].max()) for h in holes]
             def rel(u, v):
                 q = .24 * c(u, v) + .22 * np.clip(1 - v / 3.5, 0, 1)

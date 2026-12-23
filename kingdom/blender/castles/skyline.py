@@ -3,11 +3,17 @@ python skyline.py [hall|keep|east|west ...]      World = hero anchor: Blender x 
 import sys, time; sys.path[:0] = ['/home/user/apperaxxing/kingdom/blender/castles']
 import towers as T, parts as P, kit, numpy as np, math
 from parts import GOLD, TRIM, IVORY, at, mul, pt
-P.FAR = True; AIR = np.array([.87, .89, .955])      # everything here stands 50 to 120 m behind the gate: a cooler, greyer ivory, so that gate and ivy tower come forward
-_mesh, _solid = kit.Part.mesh, kit.Part.solid
-def mesh(s, verts, faces, mat, uv, *a, vtint=None, **k): return _mesh(s, verts, faces, mat, uv, *a, vtint=np.ones((len(verts), 3)) * AIR if vtint is None and mat.startswith('stone') else vtint if vtint is None or not mat.startswith('stone') else np.asarray(vtint) * AIR, **k)
+P.FAR = True; AIR = np.array([[.90, .91, .97], [.70, .745, .865]])      # everything here stands 50 to 120 m behind the gate: a cooler, greyer ivory. First row in half-tone, second in full sun, where the bright end of the grade would swallow a small step
+_solid = kit.Part.solid; SUN = np.array(P.LAYOUT['sun']['toSun'], float)[[0, 2, 1]] * [1, -1, 1]; SUN /= np.linalg.norm(SUN)
+def air(p):
+    """Colour of distance on all stone of a finished part, by the way each point faces the sun."""
+    V = np.vstack(p.V); N = np.zeros_like(V); st = np.zeros(len(V), bool)
+    for f, m in zip(p.F, p.fm):
+        q = V[list(f)]; N[list(f)] += np.cross(q[1] - q[0], q[2] - q[0]) if len(f) == 3 else np.cross(q[2] - q[0], q[3] - q[1])
+        if m.startswith('stone'): st[list(f)] = True
+    k = np.clip((N / np.maximum(np.linalg.norm(N, axis=1), 1e-9)[:, None]) @ SUN * 1.9, 0, 1)[:, None]; c = np.where(st[:, None], AIR[0] * (1 - k) + AIR[1] * k, 1.0); n = np.cumsum([len(t) for t in p.T])[:-1]; p.T = [np.asarray(t) * a for t, a in zip(p.T, np.split(c, n))]
 def solid(s, *a, **k): k['seg'] = 1; return _solid(s, *a, **k)
-kit.Part.mesh, kit.Part.solid = mesh, solid
+kit.Part.solid = solid
 HC = P.LAYOUT['heroCastle']; TW = {t['id']: t for t in HC['towers']}
 moss = lambda z0, h=4., k=.5: lambda u, v: np.clip(k * np.clip(1 - (np.asarray(v) - z0) / h, 0, 1) * (.7 + .7 * kit.noise(np.c_[np.asarray(u) * .3, np.asarray(v) * .2, np.zeros(len(v))], 4)), 0, .8)
 
@@ -76,7 +82,7 @@ def hall():
     sd = 7; p.wobble(.06, 8, sd); c.wobble(.06, 8, sd); done(p, c, 'castles/sky_hall.glb')
 
 def done(p, c, file, **k):
-    print(p.name, 'tris', sum(len(f) - 2 for f in p.F)); p.build(); c.build(); kit.finish(dist=7.0); kit.save('blender/' + file.replace('.glb', '.blend')); kit.export(file)
+    print(p.name, 'tris', sum(len(f) - 2 for f in p.F)); air(p); p.build(); c.build(); kit.finish(dist=7.0); kit.save('blender/' + file.replace('.glb', '.blend')); kit.export(file)
 
 def crown_top(t, roof):
     """Eight flying ribs under a pinnacle; a gold sun hangs in the middle."""

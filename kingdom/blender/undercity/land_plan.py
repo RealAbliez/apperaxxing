@@ -81,6 +81,17 @@ def tidy(out, VAR):
         if not bad: keep.append(h)
     print('tidy: removed', len(out) - len(keep), 'houses, bridges', len(BR)); return keep
 
+def market():
+    """[(x, z, yaw, number)]: stalls in a loose ring on every square, backs to the houses. Call it after refine()."""
+    out = []
+    for k, (x, z, R, c) in enumerate(SQUARES):
+        r = kit.rng(300 + k); n = 8
+        for i in range(n):
+            a = (i + r.uniform(-0.18, 0.18)) / n * 2 * math.pi + k; q = R * r.uniform(0.60, 0.70); X, Z = x + math.cos(a) * q, z + math.sin(a) * q
+            if min(dist([(X, Z)], l)[0] - w / 2 for l, w, _ in LANES + [(STREET, 7.6, 1)]) < 0.75 or r.random() < 0.12: continue
+            out.append((X, Z, math.pi / 2 - a + math.pi + r.uniform(-0.3, 0.3), 200 + k * 10 + i))      # the counter looks to the middle
+    return out
+
 def level(x, z): return float(ground(np.array([x]), np.array([z]), False)[0])
 
 def _sat(a, b, gap=0.0):

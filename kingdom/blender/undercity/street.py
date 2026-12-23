@@ -47,7 +47,7 @@ def puddles():
         for j in range(1, n + 1): r = j / n; S += list(np.stack([along(z) + np.sin(f) * r * k * b, t + np.cos(f) * r * k * a], 1)); W += [r] * m
         F = [(0, 1 + j, 1 + (j + 1) % m) for j in range(m)] + [(1 + (q - 1) * m + j, 1 + q * m + j, 1 + q * m + (j + 1) % m, 1 + (q - 1) * m + (j + 1) % m) for q in range(1, n) for j in range(m)]; sheet(np.array(S), F, np.array(W), 0.2)
     sv = np.arange(along(191), along(121), 0.33 if along(121) > along(191) else -0.33); c = -0.15 + 0.05 * np.sin(sv * 0.9); w = 0.24 + 0.07 * np.sin(sv * 0.53 + 1.0) + 0.05 * np.sin(sv * 1.7); S, W = [], []   # the trickle in the gutter
-    for x, y, g in zip(sv, c, w): S += [(x, y + q * g) for q in (-1, -0.55, 0, 0.55, 1)]; W += [1.0, 0.66, 0.25, 0.66, 1.0]
+    for x, y, g in zip(sv, c, w): S += [(x, y + q * g) for q in (-1, -0.55, 0, 0.55, 1)]; W += [1.0] * 5 if any(((x - along(z)) / b) ** 2 + ((y + 0.0 - t) / a) ** 2 < 0.85 for z, t, a, b in PUDDLES) else [1.0, 0.66, 0.25, 0.66, 1.0]      # where it runs into a puddle, the puddle takes over
     sheet(np.array(S), [(i * 5 + j, i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5) for i in range(len(sv) - 1) for j in range(4)], np.array(W), 0.8); return p
 
 def slabs():

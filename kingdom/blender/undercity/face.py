@@ -52,7 +52,6 @@ def head(p, tris=34000, voxel=0.036):
     for k in (-1, 1):
         y0 = np.array([front(k * x, z + 0.06)[1] for x, z in zip(X, Z)]); y0 = np.convolve(np.r_[[y0[0]] * 3, y0, [y0[-1]] * 3], np.ones(7) / 7, 'valid'); rim = np.stack([k * X, y0, Z], 1)
         s.tube(rim + (0, 0.05, -0.02), fat * 1.15, k=0.07); lines.append(rim - np.stack([0 * t, 0 * t, fat * 1.15 + 0.07], 1)); s.tube(snap(rim + np.stack([0 * t, 0 * t, -(fat * 1.15 + 0.070)], 1)), 0.042 + 0.034 * np.sin(np.pi * t) ** 0.6, op='cut', k=0.02)       # the rim, and the shadow line under it
-        if False: low = np.array([front(k * x, z - 0.46, -0.05) for x, z in zip(X[3:-3], Z[3:-3])]); s.tube(low, 0.09, k=0.14)              # lower lid, a soft roll
     for a in S((0.46, 0, 5.00), (0.85, 0, 5.16), (1.35, 0, 5.20), (1.92, 0, 4.98)):
         q = np.array([front(x, z) for x, _, z in kit.smooth_path(a, 5)]); s.tube(q, 0.045 * np.sin(np.pi * np.linspace(0.12, 0.95, len(q))) + 0.01, op='cut', k=0.06)                        # fold above the lid
     s.limb([(0, -2.80, 5.20), (0.02, -3.12, 4.45), (0.03, -3.46, 3.65), (0.0, -3.52, 3.26)], [0.29, 0.27, 0.33, 0.30], k=0.28, squash=((1, 0, 0), 0.86))   # nose
@@ -106,7 +105,7 @@ def W1():
     quad(p, [T((-1.2, -1.7, 0.02)), T((1.2, -1.7, 0.02)), T((1.2, -0.5, 0.02)), T((-1.2, -0.5, 0.02))], [(0, 0), (2.4, 0), (2.4, 1.2), (0, 1.2)], 'wood_plank', tint=(1.0, 0.7, 0.45)); H.pr.coil(p, T((0.55, -0.8, 0.05)), 0.16, 3); box(p, (0.5, 0.35, 0.42), T((-0.62, -0.95, 0.03)), mat='wood_plank', tint=(0.6, 0.4, 0.3)); turn(p, [(0.10, 0), (0.12, 0.2), (0.06, 0.28), (0.07, 0.34, 1), (0, 0.34)], 'metal_dark', 8, at=T((-0.6, -0.95, 0.46)))
     # two steps and a landing on the lower lip
     for i, (y, z, w) in enumerate(((-3.0, -0.02, 1.35), (-3.45, -0.20, 1.6), (-3.92, -0.38, 1.9))): box(p, (w, 0.62, 0.30), (0.02 * i, y, z - 0.10), (0, r.uniform(-1.5, 1.5), r.uniform(-4, 4)), mat='stone_ruin', c=0.04, tint=(0.8, 0.84, 0.88), single=None) if False else p.block((w, 0.62, 0.30), at=(0.04 * i, y, z - 0.10), r=(0, r.uniform(-1.5, 1.5), r.uniform(-4, 4)), mat='stone_ruin', bevel=0.045, tint=(0.8, 0.84, 0.88))
-    pr.lantern(p, (1.18, -3.28, 2.02), 'amber', 'cage', light=(8.5, 1.5), hang=0.22, s=1.05); p.tube([T((1.16, -2.20, 2.72)), (1.18, -3.32, 2.70)], 0.032, 'metal_dark', seg=6); p.tube([T((1.16, -2.25, 2.20)), (1.18, -3.02, 2.68)], 0.022, 'metal_dark', seg=6)
+    pr.lantern(p, (1.18, -3.28, 2.02), 'amber', 'cage', light=(8.5, 1.5), hang=0.22, s=1.05); p.tube([T((1.16, -2.20, 2.72)), (1.18, -3.32, 2.70)], 0.032, 'metal_dark', seg=6); a_, b_ = np.array(T((1.16, -2.20, 2.72))), np.array((1.18, -3.32, 2.70)); p.tube([T((1.16, -2.25, 2.20)), a_ + (b_ - a_) * 0.72], 0.022, 'metal_dark', seg=6)
     pr.sock(p, 'light_window', (-0.1, -2.5, 1.1), radius=5.5, intensity=1.1)
     for x, k in ((-0.98, 0), (-0.72, 1), (0.86, 2)): pr.tin_plant(p, T((x, -2.92 + 0.35 * abs(x), 0.36)), k)
     # the hat: a shack on the brow, tilted a little the other way

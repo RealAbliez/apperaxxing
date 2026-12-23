@@ -21,3 +21,8 @@ Backup of the scripts before this round: `.build/paint/bak/`.
 * Pepper dots: the shader compared computed floats for equality to pick the second projection, so the choice was random per pixel. Order is decided once now (`project`, `axis`, `next` in surface.ts). Both sides of a ridge read other paint (no mirror image). `kBrushG` takes explicit derivatives: no dashed lines at projection seams.
 * `rock_cliff`: strokes of different length and direction, chiselled planes, no rows of small cracks; seen from below every region has its own stroke direction. `bone_plaster`: chiselled planes. `stone_ivory`: half-tone dabs in the stones. Rebuild: `/opt/kingdom/venv/bin/python tools/paint/build.py --layers rock_cliff,bone_plaster,stone_ivory --encode`.
 * Shader (no rebuild): `kSunPaint` = pigment for the sun only (half-tone groups, contrast back in full sun), lit ivory capped, wood gain above, darks above never below about 12 %.
+* Rock faces seen at a grazing angle fade to one broad tone (`graze` in surface.ts), otherwise the eye squeezes strokes into planks. Big brush marks on rock run across its layers (`SLANT`).
+* `kSunPaint` works fully only in full sun, 45 % in raking light, so the bridge view keeps its warm stone. Trim has less sun gain than wall stone.
+* Checked in the complete scene: all six cameras, console clean, tsc clean. Pictures: `shots/tmp/paint/r5/`, before: `shots/tmp/paint/r1a/` and `shots/sample_r1b/`.
+## Left
+Region borders in rock paint are visible as soft patches within about 10 m. GPU cost still only counted, not measured.

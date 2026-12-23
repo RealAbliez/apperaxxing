@@ -298,8 +298,8 @@ void main() {
   vec3 c = aPos.xyz, F = normalize(cameraPosition - c); float steep = abs(F.y);
   // mounds for flat views, round heads for steep ones
   float k = kind < 0.5 ? 1.0 - smoothstep(0.36, 0.66, steep) : kind < 1.5 ? smoothstep(0.24, 0.52, steep) : 1.0;
-  float far = distance(cameraPosition, c); if (kind > 4.5) k = (1.0 - smoothstep(45.0, 120.0, far)) * smoothstep(3.0, 16.0, far);
-  k *= aData.w * (kind > 4.5 ? 1.0 : smoothstep(0.15, 0.9, far / w));
+  float far = distance(cameraPosition, c); if (kind > 4.5) k = (1.0 - smoothstep(45.0, 120.0, far)) * smoothstep(10.0, 48.0, far) * 0.75;
+  k *= aData.w * (kind > 4.5 ? 1.0 : kind > 1.5 && kind < 2.5 ? smoothstep(0.5, 2.6, far / w) : smoothstep(0.15, 0.9, far / w));   // vapour thins out as we fall towards it
   bool round_ = (kind > 0.5 && kind < 1.5) || (kind > 3.5 && kind < 4.5);
   if ((abs(kind - 2.0) > 0.5 || fringe > 0.5) && kind < 4.5) k *= smoothstep(uGap.w - 34.0, uGap.w - 8.0, cameraPosition.y);   // from below the shell alone is the ceiling
   if (k < 0.01) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
@@ -341,12 +341,14 @@ void main() {
     a *= smoothstep(0.26, 0.94, soft * 1.22 - fray * 0.52 + 0.08);
     vec4 wide = texture(tPuffs, uv, 2.6); t.rgb = mix(t.rgb, wide.rgb, 0.72);   // from above: broad forms, no small lumps
   }
+  if (kind > 4.5 || (kind > 1.5 && kind < 2.5)) a *= smoothstep(0.0, 0.42, 1.0 - abs(vQ.x));                              // no loose dabs at the ends
   if (a < 0.004) discard;
   a *= kSoft(vZ, kind < 1.5 || kind > 3.5 ? min(w * 0.10, 9.0) : w * 0.06);
   vec2 n = t.rg * 2.0 - 1.0; float nz = sqrt(max(1.0 - dot(n, n), 0.03));
   vec3 N = normalize(vR * n.x + vU * n.y + vF * nz);
   if (kind > 0.5 && kind < 4.5) N = normalize(N - vec3(0.0, 0.30 * smoothstep(0.3, 0.8, vF.y), 0.0));                 // from above, let one side fall into shade
   float L = kCloudLight(N, t.b * (kind < 0.5 ? 0.72 + 0.28 * smoothstep(0.1, 0.6, vQ.y) : 1.0), vD.z);
+  if (kind > 4.5) L = 0.20 + 0.34 * L;                                     // mist in the opening: lilac, never a cream slab
   if (kind > 1.5 && kind < 2.5) L = mix(0.30 + 0.62 * L, 0.15 + 0.13 * L, vFringe);                       // vapour is never dark
   else if (kind > 0.5 && kind < 4.5) {                                     // neighbours share one large light, so they read as one bank, not as a heap of balls
     float open; vec3 S = kSeaForm(vWP.xz * 0.8 + 31.0, open);

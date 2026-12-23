@@ -56,7 +56,7 @@ function puddle(ctx: Ctx, uLamp: { value: Vector4[] }, uLampColor: { value: Colo
         vec2 t = vUvM * 0.25; float inside = texture(uPaintData, vec3(t, COBBLE), 1.0).r;
         float code = floor(texelFetch(uPaintData, ivec3(ivec2(fract(t) * vec2(textureSize(uPaintData, 0).xy)), int(COBBLE)), 0).g * 255.0 + 0.5);
         float high = fract(sin(code * 12.9898 + floor(t.x) * 4.1 + floor(t.y) * 7.7) * 437.585);
-        float stands = smoothstep(-0.06, 0.06, edge - mix(0.52, 0.98, high)) * smoothstep(0.18, 0.62, inside);
+        float stands = smoothstep(-0.06, 0.06, edge - mix(0.42, 0.94, high)) * smoothstep(0.18, 0.62, inside);
         float water = (1.0 - smoothstep(0.76, 0.86, edge)) * (1.0 - stands);
         float rim = (1.0 - smoothstep(0.86, 1.0, edge)) * (1.0 - water);
         if (water + rim < 0.01) discard;
@@ -77,7 +77,7 @@ function puddle(ctx: Ctx, uLamp: { value: Vector4[] }, uLampColor: { value: Colo
           float side = (Rh.x * L.z - Rh.y * L.x) / max(length(L.xz), 1e-3), front = dot(Rh, L.xz); if (front <= 0.0) continue;
           float w = (0.10 + 0.13 * uLamp[i].w) / d + 0.012, e = (R.y - L.y) / (R.y > L.y ? 0.34 : 0.22);
           float a = exp(-side * side / (w * w)) * exp(-e * e) * smoothstep(26.0, 5.0, d);
-          sum += a; tone += uLampColor[i] * a; core = max(core, a * smoothstep(9.0, 3.0, d));
+          sum += a; tone += uLampColor[i] * a; core = max(core, exp(-side * side / (w * w * 0.30)) * exp(-e * e * 1.8) * smoothstep(9.0, 3.5, d));
         }
         // the stroke is whole in the middle and falls apart into dabs outwards: at its flanks, and where the water ends
         float loose = max(smoothstep(0.25, 0.70, edge), 1.0 - smoothstep(0.10, 0.75, sum));
@@ -86,7 +86,7 @@ function puddle(ctx: Ctx, uLamp: { value: Vector4[] }, uLampColor: { value: Colo
         float lit = (1.0 - exp(-1.5 * sum)) * mix(1.0, dabs, loose) * mix(1.0, 0.45, flow);
         tone /= max(sum, 1e-3);
         c = mix(c, tone * 0.62, kSat(lit * 0.92) * mix(0.55, 1.0, fr));
-        c += vec3(1.0, 0.63, 0.25) * kLuma(tone) * smoothstep(0.62, 0.95, core) * mix(1.0, dabs, 0.35) * 0.55 * (1.0 - flow);
+        c += vec3(1.0, 0.63, 0.25) * kLuma(tone) * smoothstep(0.45, 0.90, core) * mix(1.0, dabs, 0.35) * 0.95 * (1.0 - flow);
         // the water climbs the stones: a thin broken light line
         float lip = smoothstep(0.30, 0.55, stands) * (1.0 - smoothstep(0.55, 0.80, stands)) + smoothstep(0.70, 0.78, edge) * (1.0 - smoothstep(0.80, 0.86, edge));
         c += (kAmbient(vec3(0.0, 1.0, 0.0), 1.0) * 0.16 + vol.rgb * 0.10) * lip * step(0.42, brush.g);

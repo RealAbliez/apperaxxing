@@ -46,6 +46,16 @@ def _sweep(s, profile, path, mat, *a, caps=False, closed_profile=False, closed_p
     return s
 _raw_mesh = kit.Part.mesh; kit.Part.sweep = _sweep
 
+_kit_build = kit.Part.build
+def _build(s, *a, **k):
+    """Drops faces without area (left over where a bevel met itself), then builds."""
+    if s.F:
+        V = np.vstack(s.V); ok = []
+        for f in s.F: q = V[list(f)]; ok.append(np.linalg.norm(sum(np.cross(q[i] - q[0], q[i + 1] - q[0]) for i in range(1, len(f) - 1))) > 2e-6)
+        for n in ('F', 'UV', 'fm', 'fr', 'ft', 'fs'): setattr(s, n, [x for x, y in zip(getattr(s, n), ok) if y])
+    return _kit_build(s, *a, **k)
+kit.Part.build = _build
+
 
 # ------------------------------------------------------------------ placing
 def at(pos=(0, 0, 0), az=0.0, tilt=0.0, s=1.0, roll=0.0):

@@ -15,7 +15,7 @@ t.door(-149, 14.0, 1.35, 2.8); P.lantern_bracket(t.p, t.m(-128, 17.0, .02, tilt=
 t.window(150, 19.0, 1.9, 4.6, 'double', gold=True); t.window(118, 8.6, 1.1, 3.4, 'lancet'); t.window(172, 9.0, 1.1, 3.4, 'lancet'); t.window(196, 25.5, 1.1, 3.2, 'lancet')
 t.door(140, 0.0, 1.4, 2.9); P.lantern_bracket(t.p, t.m(122, 3.7, .02, tilt=False), out=.8, s=.75, name='SKT_light_amber_04', radius=6)
 for az, z in ((-75, 6.5), (-88, 19.5), (-62, 30.5), (28, 20.5), (40, 9.5), (80, 31), (95, 16.5), (-115, 27), (-105, 9.5), (225, 20.5), (165, 30.5)): t.window(az, z, .46, 2.1, 'slot')
-P.relief(t.p, t.m(160, 13.6, .02, tilt=False), s=1.0); t.p.socket('SKT_ivy_stop_09', P.pt(t.m(160, 15.6), (0, 0, 0)), radius=2.6)
+P.relief(t.p, t.m(149, 13.3, .02, tilt=False), s=.92); t.p.socket('SKT_ivy_stop_09', P.pt(t.m(149, 15.2), (0, 0, 0)), radius=2.6)
 t.shaft(bands=((6.3, 'plain'), (22.4, 'carved'), (29.4, 'gold')), calm=((30, 50, -14, 13), (90, 40, -14, 18)))
 t.crown(broken=(4,), missing=(11,)); P.gargoyle(t.p, t.m(-12, t.h - 2.2, .0, tilt=False) @ kit.mat4((0, -(t.Rc - float(t.R(36))) - .2, 0)), .9); P.gargoyle(t.p, t.m(-95, t.h - 2.2, 0, tilt=False) @ kit.mat4((0, -(t.Rc - float(t.R(36))) - .2, 0)), .9)
 t.roof('witch', D['roof'], bend=3.4, toward=(-1, -.2), dormers=((-28, .09, 1.9), (62, .10, 1.7), (160, .09, 1.8), (-112, .22, 1.4)), finial=1.15)

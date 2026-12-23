@@ -43,11 +43,13 @@ def comes_out(Q, rad):
 
 def claws(root, Q, rad, r0, k0):
     """The crown of a big root: arms that leave it at the crack, creep over the rock like fingers and sink into it again."""
+    skip = int(g.integers(1, 5))
     for j, (up, length) in enumerate(((84, 5.0), (128, 7.0), (40, 8.0), (166, 6.0), (6, 5.5))):
-        length *= (0.55 + 0.55 * r0) * g.uniform(0.8, 1.25); start = Q[k0]; r1 = r0 * g.uniform(0.44, 0.68); e = math.radians(up + g.uniform(-14, 14)); n = 11; az, z = math.degrees(math.atan2(*(start[:2] - AX)[::-1])), start[2]; R = np.linalg.norm(start[:2] - AX); az += math.degrees(0.65 * r0 * math.cos(e) / max(R, 8)); z += 0.5 * r0 * math.sin(e); R = surface(az, z) or R; low = Q[min(k0 + 3 + j % 2, len(Q) - 3)]; mid = np.r_[AX + dirv(az) * (R + 0.35 * r1), z]
+        if j == skip: continue
+        length *= (0.55 + 0.55 * r0) * g.uniform(0.55, 1.4); start = Q[k0]; turn = g.uniform(-0.17, 0.17); r1 = r0 * g.uniform(0.44, 0.68); e = math.radians(up + g.uniform(-24, 24)); n = 11; az, z = math.degrees(math.atan2(*(start[:2] - AX)[::-1])), start[2]; R = np.linalg.norm(start[:2] - AX); az += math.degrees(0.65 * r0 * math.cos(e) / max(R, 8)); z += 0.5 * r0 * math.sin(e); R = surface(az, z) or R; low = Q[min(k0 + 3 + j % 2, len(Q) - 3)]; mid = np.r_[AX + dirv(az) * (R + 0.35 * r1), z]
         pts = [low, 0.45 * low + 0.55 * mid, mid]   # the trunk itself splits into the arms
         for i in range(1, n):
-            f = i / (n - 1); e += g.normal(0, 0.15) - 0.06 * math.cos(e) * f; st = length / (n - 1); az2 = az + math.degrees(st * math.cos(e) / max(R, 8)); z2 = z + st * math.sin(e); s1 = surface(az2, z2)
+            f = i / (n - 1); e += turn + g.normal(0, 0.22) - 0.10 * math.cos(e) * f; st = length / (n - 1); az2 = az + math.degrees(st * math.cos(e) / max(R, 8)); z2 = z + st * math.sin(e); s1 = surface(az2, z2)
             if z2 > -1.2 or s1 < R - 1.3 * st or s1 > R + 1.9 * st: break   # an edge or a step: the arm goes into the rock there
             R, az, z = s1, az2, z2; pts.append(np.r_[AX + dirv(az) * (R + (r1 * (1 - f) ** 0.7 + 0.05) * (0.5 if i < 3 else 0.2)), z])
         if len(pts) < 6: continue

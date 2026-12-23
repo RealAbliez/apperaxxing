@@ -69,7 +69,7 @@ def ground():
     def quay(P, N, closed, inside):
         n = len(P); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; off = [-0.02, 0.9, 2.1, 4.0]; rag = [q.r.normal(0, a, n) for a in (0, 0, 0.12, 0.35)]
         if closed: rag = [np.r_[a[:-1], a[:1]] for a in rag]
-        X = [P + N * (o + a)[:, None] for o, a in zip(off, rag)]; H_ = [lp.ground(x[:, 0], x[:, 1], False) + h for x, h in zip(X, (0.06, 0.05, 0.045, -0.22))]; hide = [inside((P[i] + P[i + 1]) / 2 + N[i] * 0.3) for i in range(n - 1)]
+        X = [P + N * (o + a)[:, None] for o, a in zip(off, rag)]; H_ = [lp.ground(x[:, 0], x[:, 1], False) + h for x, h in zip(X, (0.036, 0.034, 0.03, -0.22))]; hide = [inside((P[i] + P[i + 1]) / 2 + N[i] * 0.3) for i in range(n - 1)]
         for k, mat in ((0, 'cobble_wet'), (1, 'cobble_wet'), (2, 'mud'), (-1, 'stone_ruin')):
             a, b = (X[k], X[k + 1]) if k >= 0 else (X[0], X[0]); ha, hb = (H_[k], H_[k + 1]) if k >= 0 else (H_[0] - 3.1, H_[0]); V = np.concatenate([np.c_[a[:, 0], -a[:, 1], ha], np.c_[b[:, 0], -b[:, 1], hb]]); F, UV = [], []; v0, v1 = (off[k], off[k + 1]) if k >= 0 else (0, 3.1)
             for i in range(n - 1):
@@ -116,6 +116,27 @@ def ground():
     kit.finish(ao=False); kit.export('undercity/land_ground.glb')
 
 
+def stall(p, M, base, yaw, number, r, lit=True):
+    """Counter, awning, goods, lamp."""
+    w = r.uniform(2.4, 3.2); col = ('#C98A5A', '#7E9C93', '#A5667A', '#C9B27C')[int(r.integers(4))]; s = kit.Part('s', seed=number); pt.box(s, (w, 0.9, 0.85), (0, 0, 0), mat='wood_plank', c=0.03, tint=(0.8, 0.8, 0.85)); pt.box(s, (w + 0.25, 1.1, 0.09), (0, 0, 0.85), mat='wood_plank', c=0.025)
+    for x in (-w / 2, w / 2): bar(s, (x, -0.55, -0.2), (x, -0.6, 2.25), 0.10, up=(1, 0, 0)); bar(s, (x, 0.55, -0.2), (x, 0.55, 2.75), 0.10, up=(1, 0, 0))
+    u = np.linspace(0, 1, 7); V = [((x - 0.5) * (w + 0.6), -0.95 + 1.75 * y, 2.22 + 0.6 * y - 0.14 * math.sin(x * math.pi * 3) ** 2 * (1 - y * 0.5)) for y in (0, 0.5, 1) for x in u]; V += [(v[0], v[1] - 0.02, v[2] - 0.24 - 0.06 * (j % 2)) for j, v in enumerate(V[:7])]; F = [(j * 7 + e, j * 7 + e + 1, j * 7 + e + 8, j * 7 + e + 7) for j in (0, 1) for e in range(6)] + [(21 + e, 22 + e, e + 1, e) for e in range(6)]; s.mesh(V, F, 'cloth_patch', [(V[e][0] + 4, V[e][1] + V[e][2] + 2) for f in F for e in f], None, pt.cloth(col), 0.5, 0.0)
+    for e in range(9): x, z = r.uniform(-w / 2 + 0.2, w / 2 - 0.2), r.uniform(-0.35, 0.3); s.blob(r.uniform(0.10, 0.17), (x, z, 1.02), 'cloth_patch' if False else 'plaster_grime', sub=1, tint=pt.tone(('#C98A5A', '#7FA05A', '#D08748', '#B5484B', '#C9B27C')[int(r.integers(5))], 'plaster_grime'))
+    lantern(s, (w * 0.25, -0.5, 2.15), '#FFC070', 0.5)
+    if lit: socket(s, (w * 0.25, -0.9, 1.6), 'amber', 5, 0.6)
+    p.merge(s, M); p.collider('Stall', (w, 1.0, 1.6), base, (0, 0, yaw))
+
+
+def squares(p):
+    """Stalls and a lantern tree on a stump of the old kingdom: from the island they give every pool of light a middle and a rim."""
+    r = kit.rng(77)
+    for x, z, yaw, n in lp.market(): base = np.array([x, -z, lp.level(x, z) + 0.17]); stall(p, kit.mat4(base, (0, 0, math.degrees(yaw))), base, math.degrees(yaw), n, r, False)
+    for k, (x, z, R, c) in enumerate(lp.SQUARES):
+        y = lp.level(x, z) + 0.1; col = COL[c]; at = (x, -z); lk.ring_course(p, 2.1, 0.0, y - 0.3, y + 0.32, 9, at, k * 13); lk.ring_course(p, 1.45, 0.0, y + 0.30, y + 0.74, 7, at, k * 29); h = r.uniform(3.4, 4.6)
+        p.lathe([(0.86, y + 0.7), (0.80, y + 1.0), (0.66, y + 1.15), (0.60, y + h * 0.75), (0.63, y + h), (0.35, y + h + 0.12), (0.0, y + h + 0.10)], (*at, 0), 'stone_ruin', seg=10, bevel=0.0, tint=(1, 1.05, 1.05)); p.collider('Stump', (3.2, 3.2, h), (*at, y))
+        for a in np.radians(np.arange(4) * 90 + k * 23): d = np.array([math.cos(a), math.sin(a), 0]); o = np.array([*at, y + h * 0.86]); bar(p, o, o + d * 1.75 + (0, 0, 0.25), 0.15); bar(p, o - (0, 0, 0.9), o + d * 1.1 + (0, 0, 0.12), 0.11); lantern(p, o + d * 1.6 - (0, 0, 0.02), col, 0.5)
+
+
 def street(H):
     """Along the main street: lamp strings, washing, stalls, crates, steps, and boxes to bump into."""
     kit.reset(); p = kit.Part('UND_StreetLife', seed=9); r = p.r; S = lp.STREET; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(S, axis=0), axis=1))]
@@ -128,16 +149,13 @@ def street(H):
     for i, q in enumerate(np.arange(4, d[-1] - 4, 4.6)):
         c, t = at(q); sd = 1 if i % 2 else -1; m = np.array([t[1], -t[0]]) * sd; yaw = math.degrees(math.atan2(t[1] * sd, 0) if False else math.atan2(-(-m[1]), -m[0])) + 90; o = c + m * 3.2; k = i % 4; base = B3(o, 0.08); M = kit.mat4(base, (0, 0, yaw))
         if k in (0, 1):   # stall: counter, awning, goods, lamp
-            w = r.uniform(2.4, 3.2); col = ('#C98A5A', '#7E9C93', '#A5667A', '#C9B27C')[int(r.integers(4))]; s = kit.Part('s', seed=100 + i); pt.box(s, (w, 0.9, 0.85), (0, 0, 0), mat='wood_plank', c=0.03, tint=(0.8, 0.8, 0.85)); pt.box(s, (w + 0.25, 1.1, 0.09), (0, 0, 0.85), mat='wood_plank', c=0.025)
-            for x in (-w / 2, w / 2): bar(s, (x, -0.55, -0.2), (x, -0.6, 2.25), 0.10, up=(1, 0, 0)); bar(s, (x, 0.55, -0.2), (x, 0.55, 2.75), 0.10, up=(1, 0, 0))
-            u = np.linspace(0, 1, 7); V = [((x - 0.5) * (w + 0.6), -0.95 + 1.75 * y, 2.22 + 0.6 * y - 0.14 * math.sin(x * math.pi * 3) ** 2 * (1 - y * 0.5)) for y in (0, 0.5, 1) for x in u]; V += [(v[0], v[1] - 0.02, v[2] - 0.24 - 0.06 * (j % 2)) for j, v in enumerate(V[:7])]; F = [(j * 7 + e, j * 7 + e + 1, j * 7 + e + 8, j * 7 + e + 7) for j in (0, 1) for e in range(6)] + [(21 + e, 22 + e, e + 1, e) for e in range(6)]; s.mesh(V, F, 'cloth_patch', [(V[e][0] + 4, V[e][1] + V[e][2] + 2) for f in F for e in f], None, pt.cloth(col), 0.5, 0.0)
-            for e in range(9): x, z = r.uniform(-w / 2 + 0.2, w / 2 - 0.2), r.uniform(-0.35, 0.3); s.blob(r.uniform(0.10, 0.17), (x, z, 1.02), 'cloth_patch' if False else 'plaster_grime', sub=1, tint=pt.tone(('#C98A5A', '#7FA05A', '#D08748', '#B5484B', '#C9B27C')[int(r.integers(5))], 'plaster_grime'))
-            lantern(s, (w * 0.25, -0.5, 2.15), '#FFC070', 0.5); socket(s, (w * 0.25, -0.9, 1.6), 'amber', 5, 0.6); p.merge(s, M); p.collider('Stall', (w, 1.0, 1.6), base, (0, 0, yaw))
+            stall(p, M, base, yaw, 100 + i, r)
         else:   # crates, barrels, sacks against the wall
             for e in range(int(r.integers(2, 5))):
                 a = r.uniform(-1.6, 1.6); b = r.uniform(-0.2, 0.7); g = (M @ np.array([a, b, 0, 1]))[:3]; z = r.uniform(0.5, 0.85)
                 if r.random() < 0.55: pt.box(p, (z, z, z * 0.9), g, (0, 0, yaw + r.uniform(-25, 25)), 'wood_plank', c=0.03, tint=pt.shade((0.9, 0.85, 0.85), r)); (pt.box(p, (z * 0.7, z * 0.7, z * 0.6), g + (0.05, 0.05, z * 0.9), (0, 0, yaw + r.uniform(-25, 25)), 'wood_plank', c=0.03) if r.random() < 0.4 else None)
                 else: p.lathe([(z * 0.36, 0), (z * 0.46, z * 0.5), (z * 0.36, z)], g, 'wood_plank', seg=9, bevel=0.0, tint=(0.85, 0.8, 0.8)); p.lathe([(z * 0.36, z * 0.98), (0.01, z * 0.98)], g, 'wood_plank', seg=9, bevel=0)
+    squares(p)
     smoke = []; V_near = lambda x, z, L: any((x - a) ** 2 + (z - b) ** 2 < 900 for a, b in L)
     for v, x, y, z, yaw, s in H:
         if abs(x) < 14 and 98 < z < 226: V = VAR[v]; p.collider('House', (V['w'] * s, V['d'] * s, 3 + 2.7 * V['floors'] - 2.7), (x, -z, y), (0, 0, math.degrees(yaw)))

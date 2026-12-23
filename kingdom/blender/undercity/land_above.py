@@ -53,6 +53,8 @@ def main():
     for v, x, y, z, yaw, s in plan['houses']:
         P = lc.PLAN[v]; c, sn = math.cos(yaw), math.sin(yaw); w, d = P['F'][0]['x'] * s, P['F'][0]['y'] * s
         cv2.fillPoly(occ, [np.round(px([(x + a * w * c + b * d * sn, z - a * w * sn + b * d * c) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])).astype(np.int32)], 1)
+    lp.refine()
+    for x, z, yaw, _ in lp.market(): c, sn = math.cos(yaw), math.sin(yaw); cv2.fillPoly(occ, [np.round(px([(x + a * 1.5 * c + b * 0.8 * sn, z - a * 1.5 * sn + b * 0.8 * c) for a, b in ((-1, -1), (1, -1), (1, 1), (-1, 1))])).astype(np.int32)], 1)
     g = np.stack(np.meshgrid((np.arange(N) + 0.5) / S + X0, (np.arange(N) + 0.5) / S + Z0), -1); da = lp.dist(g[280:780, 500:720].reshape(-1, 2), lp.ALLEY).reshape(500, 220); zz = g[280:780, 500:720, 1]
     occ[280:780, 500:720] |= ((da > 2.4) & (da < 8) & (zz > 122) & (zz < 188)).astype(np.uint8)          # Tallow Row
     L = np.zeros((N, N, 3), np.float32); PO = pools()

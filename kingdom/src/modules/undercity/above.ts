@@ -45,7 +45,7 @@ layout(location = 0) out vec4 outColor;
 uniform vec4 uLayerFlat[32];
 const vec3 ROOF = vec3(0.093, 0.122, 0.138), WALL = vec3(0.034, 0.047, 0.060);    // #566268, #343D45
 void main() {
-  vec4 paint = clamp(vPaint, 0.0, 1.0); vec3 tint = clamp(vTint, 0.0, 4.0), N = normalize(vN); float dist = distance(cameraPosition, vWP);
+  vec4 paint = clamp(vPaint, 0.0, 1.0); vec3 tint = clamp(vTint, 0.0, 4.0), N = normalize(vN); if (!gl_FrontFacing) N = -N; float dist = distance(cameraPosition, vWP);
   bool ground = vLayer == 11 || vLayer == 12, isHouse = vHouse.x > 0.5, stone = vLayer == 10 || vLayer == 23;
   vec4 brush = kBrush(N.y > 0.55 && !isHouse ? vWP.xz : vUvM * vec2(0.6, 1.6), dist);
   vec4 f = uLayerFlat[vLayer]; vec3 alb = f.w > 0.5 ? f.rgb : textureLod(uPaintAlbedo, vec3(vUvM * uLayerInfo[vLayer].x, float(vLayer)), 8.0).rgb; alb *= tint;
@@ -55,7 +55,8 @@ void main() {
     alb = mix(WALL, ROOF * (0.62 + 0.85 * own * own), top) * hue;
   } else if (vLayer == 11) alb = mix(alb, vec3(0.115, 0.135, 0.140), 0.7);      // streets and squares
   else if (vLayer == 12) alb = vec3(0.036, 0.050, 0.054) + alb * 0.3;          // mud between the houses
-  else if (stone) alb *= 1.25;
+  else if (stone) alb *= 1.05;
+  else if (vLayer == 19) alb = alb * 1.3 + 0.01;                                // awnings are the colour spots of the squares
   alb *= 0.80 + 0.42 * brush.g;
 
   // cool light from the opening above, in three steps, so that both slopes of a roof differ
@@ -68,7 +69,7 @@ void main() {
   // lamps: they lie on streets, climb the walls and catch the eaves
   vec2 torn = (brush.ba - 0.5) * 1.6; vec3 lamp;
   if (top < 0.5 && !ground) lamp = townLamp(vWP.xz + normalize(N.xz + 1e-4) * 1.7, 1.0) * exp(-max(vWP.y - 2.5, 0.0) * 0.16) * 1.5;
-  else if (isHouse) { vec3 r = max(townLamp(vWP.xz + N.xz * 1.4 + torn * 0.5, 2.4) - 0.02, 0.0); lamp = r * (0.45 + 0.6 * brush.r); }
+  else if (isHouse) { vec3 r = max(townLamp(vWP.xz + N.xz * 1.4 + torn * 0.5, 2.4) - 0.02, 0.0); lamp = r * (0.75 + 0.9 * brush.r); }
   else lamp = townLamp(vWP.xz + torn * 0.6, 0.5) * exp(-max(vWP.y - 3.0, 0.0) * 0.12) * (0.62 + 0.76 * brush.g);
   c += (alb * 0.95 + 0.028) * lamp * 2.5 * mix(0.6, 1.0, ao);
 
@@ -86,6 +87,7 @@ void main() {
 export class FromAbove {
   readonly uniforms = { uTownLight: { value: new Texture() }, uTownSun: { value: new Texture() }, uTownBox: { value: new Vector4(0, 0, 1, 1) } };
   private material: ShaderMaterial | null = null;
+  private cloth: ShaderMaterial | null = null;
   private readonly meshes: Mesh[] = [];
   private readonly low: Material[] = [];
   high = false;
@@ -102,10 +104,11 @@ export class FromAbove {
   /** Every painted thing that stands in the basin takes part, whoever made it. */
   ready(ctx: Ctx): void {
     this.material = ctx.materials.createShader({ name: 'town-from-above', vertex: VERT, fragment: `${TOWN_GLSL}\n${FRAG}`, uniforms: this.uniforms });
+    this.cloth = ctx.materials.createShader({ name: 'town-cloth-from-above', vertex: VERT, fragment: `${TOWN_GLSL}\n${FRAG}`, uniforms: this.uniforms, doubleSided: true });
     const box = new Box3(), size = new Vector3(), surface = ctx.materials.surface;
     ctx.scene.updateMatrixWorld();
     ctx.scene.traverse((o: Object3D) => {
-      const m = o as Mesh; if (!m.isMesh || m.material !== surface) return;
+      const m = o as Mesh; if (!m.isMesh || (m.material !== surface && m.material !== ctx.materials.cloth)) return;
       if (!m.name.startsWith('UND_City') && !m.name.startsWith('UND_Lamp')) { box.setFromObject(m); box.getSize(size); if (box.isEmpty() || box.max.y > 75 || box.min.y > 40) return; }
       this.meshes.push(m); this.low.push(m.material as Material);
     });
@@ -113,6 +116,6 @@ export class FromAbove {
 
   update(ctx: Ctx): void {
     const want = ctx.camera.position.y > HIGH; if (want === this.high || !this.material) return;
-    this.high = want; for (let i = 0; i < this.meshes.length; i++) this.meshes[i].material = want ? this.material : this.low[i];
+    this.high = want; for (let i = 0; i < this.meshes.length; i++) this.meshes[i].material = !want ? this.low[i] : this.low[i] === ctx.materials.cloth ? this.cloth! : this.material;
   }
 }

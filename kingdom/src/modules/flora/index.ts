@@ -14,9 +14,9 @@ const QUIET = ['flora/ivy_stems.glb', 'flora/trees_far.glb'];
 /** Per look: distance where thinning starts and ends, share of cards that is left. */
 const LOD: Record<string, [number, number, number]> = { canopy: [90, 420, 0.3], far: [2000, 4000, 1], ivy: [10, 60, 0.2], mass: [900, 2000, 0.5], clump: [900, 2000, 0.5], hang: [40, 160, 0.4], ground: [14, 70, 0.14] };
 /** Farther away than this nothing of it can be seen any more. */
-const REACH: Record<string, number> = { ground: 230, hang: 240, ivy: 118, mass: 900 };
+const REACH: Record<string, number> = { ground: 230, hang: 240, ivy: 98, mass: 900 };
 /** Single ivy leaves vanish from here on, big clumps in three values take their place. Metres, not scaled by the quality level. */
-const SWAP = 62;
+const SWAP = 48;
 const CASTS = new Set(['canopy']);
 
 export class Flora implements KingdomModule {
@@ -42,7 +42,7 @@ export class Flora implements KingdomModule {
     for (const [look, o] of Object.entries(LOOKS)) {
       this.lod[look] = { value: new Vector4(...LOD[look], 1) };
       const f = (v: number) => v.toFixed(4);
-      const defines: Record<string, string | number> = { TURN: f(o.turn), FACE: f(o.face), PUFF: f(o.puff), TRANSLUCENCY: f(o.translucency), SWAY: f(o.sway), SWAY_ROOT: look === 'canopy' ? '1.0' : '0.0', FLUTTER: f(o.flutter), LIFT: f(o.lift), LEAFY: f(o.leafy), CALM: look === 'clump' ? '0.8' : look === 'canopy' || look === 'far' ? '0.55' : '0.25' };
+      const defines: Record<string, string | number> = { TURN: f(o.turn), FACE: f(o.face), PUFF: f(o.puff), TRANSLUCENCY: f(o.translucency), SWAY: f(o.sway), SWAY_ROOT: look === 'canopy' ? '1.0' : '0.0', FLUTTER: f(o.flutter), LIFT: f(o.lift), LEAFY: f(o.leafy), CALM: look === 'clump' ? '0.8' : look === 'canopy' || look === 'far' || look === 'ivy' ? '0.55' : '0.25' };
       if (look === 'clump') defines.APPEAR = f(SWAP);
       if (look === 'ivy') defines.VANISH = f(SWAP * 1.2);
       if (look === 'ground' || look === 'hang') defines.GROUND = 1;
