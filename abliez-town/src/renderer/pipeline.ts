@@ -11,7 +11,7 @@ import { LightPlan, LightTable, MAX_LIGHTS, planLights, Probe, Visit } from './l
 import { Post } from './post';
 import { blueNoise, DIM, discPoint, lensPoint, lobeTable, pixelJitter, sample2 } from './sampling';
 import { ACCUM_FRAG, COPY_FRAG, FOG_FRAG, LIT_FRAG, LIT_VERT, REFL_FRAG } from './shaders';
-import { MAX_SLOTS, Shadows } from './shadows';
+import { MAX_SLOTS, PRE, Shadows } from './shadows';
 import { basis, lens, vec, View } from './view';
 
 /** everything one eye needs: G-buffer, lit picture + eye distance, HDR picture that forward objects blend into */
@@ -51,7 +51,7 @@ export class FilmRenderer implements FilmRendererAPI {
     const u = this.u, r = v.rays(b.w, b.h), P = v.P; u.uR0.value.set(...r.r0); u.uRX.value.set(...r.rx); u.uRY.value.set(...r.ry); u.uEye.value.set(...v.eye); u.uF.value.set(...v.F); u.uNF.value.set(v.near, v.far); u.uM3.value.set(P[2], P[6], P[10], P[14]); u.uRXY0.value.set((P[8] - 1) / P[0], (P[9] - 1) / P[5]); u.uRXYs.value.set(2 / b.w / P[0], 2 / b.h / P[5]); u.uVP.value.copy(v.vp);
     u.gA.value = b.g.textures[0]; u.gN.value = b.g.textures[1]; u.gE.value = b.g.textures[2]; u.gZ.value = b.z; u.uLit.value = b.lit.textures[0]; u.uDist.value = b.lit.textures[1];
   }
-  private drawScene(city: City, v: View, rt: THREE.WebGLRenderTarget, layer: number) { const gl = this.gl; gl.setRenderTarget(rt); gl.setClearColor(0, 0); gl.clear(true, true, false); v.cam.layers.set(layer); gl.render(city.scene, v.cam); }
+  private drawScene(city: City, v: View, rt: THREE.WebGLRenderTarget, layer: number) { const gl = this.gl; gl.setRenderTarget(rt); gl.setClearColor(0, 0); gl.clear(true, true, false); if (this.job?.cfg.prepass) { this.shadows.beginPre(); v.cam.layers.set(layer === LAYER.reflect ? PRE.reflect : PRE.main); gl.render(city.scene, v.cam); this.shadows.end(); } v.cam.layers.set(layer); gl.render(city.scene, v.cam); }
   private drawForward(city: City, v: View, b: Buffers, layer: number, t: number, pass: number, N: number) {
     const f = forwardUniforms; if (!city.forward.children.some(c => c.visible)) return; const a = sample2(pass, DIM.fwd), c = sample2(pass, DIM.fwd + 4); f.uTime.value = t; f.uPassDt.value = SHUTTER / N; f.uCam.value.set(...v.eye); f.uRand.value.set(a[0], a[1], c[0], c[1]); f.uViewport.value.set(...this.job!.full); f.uPxPerRad.value = v.P[5] * b.h / 2; f.uFwdDist.value = b.lit.textures[1]; f.uFwdPlane.value.set(this.job!.def.reflectY ?? 0, layer === LAYER.reflect ? 1 : 0);
     this.gpu.depth(b.hdr, true); v.cam.layers.set(layer); this.gl.render(city.forward, v.cam); this.gpu.depth(b.hdr, false);
@@ -70,7 +70,7 @@ export class FilmRenderer implements FilmRendererAPI {
     this.shadows.collect(city); const key = o.shot + (o.cam ? JSON.stringify(o.cam) + o.t : '') + (over.camera ? 'x' : ''), pk = `${key}|${N}|${cfg.guests}|${cfg.lightsPerPass}`;
     try {
       let probes = this.cache.probes.get(key); if (!probes) this.cache.probes.set(key, probes = this.probe(job)); let plan = this.cache.plans.get(pk); if (!plan) this.cache.plans.set(pk, plan = planLights(city.shotLights(o.shot), probes, N, cfg)); job.plan = plan;
-      if (this.gpu.profile) console.log(`[prof] lights: ${plan.total} total, ${plan.keys} key, ${plan.guests} guests, ${plan.plain} plain, ${plan.dropped} dropped; ${this.gpu.name}`);
+      if (this.gpu.profile) console.log(`[prof] lights: ${plan.total} total, ${plan.keys} key, ${plan.guests} guests, ${plan.plain} plain, ${plan.dropped} dropped (${(plan.lost * 100).toFixed(2)}% of the light); ${this.gpu.name}`);
       const ek = key + cfg.envSize; if (this.cache.env !== ek) { this.captureEnv(job); this.cache.env = ek; }
     } finally { city.scene.matrixWorldAutoUpdate = city.forward.matrixWorldAutoUpdate = true; }
     // the part of the frame where the mirror plane can be seen, with room for rough reflections of lamps outside the picture

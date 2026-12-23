@@ -4,7 +4,7 @@ import { GeoBuilder, v3 } from '../core/kit';
 import { MAT, SPINDLE, TETHER } from '../core/canon';
 import { clamp, fbm2, hash2, lerp, noise1, noise2, smoothstep } from '../core/rng';
 import type { CityContext, ShotId, V3 } from '../core/types';
-import { CORAL, LS, PAINTS, Rng, SODIUM, TUNG, beam, bx, fquad, hexT, lamp, lattice, mixT, mulT, need, type T3 } from './util';
+import { CORAL, LS, PAINTS, Rng, SODIUM, TUNG, beam, bx, fquad, hexT, lamp, lattice, mixT, mulT, need, soft, type T3 } from './util';
 import { hut } from './wall';
 
 const N = 16, TAU = Math.PI * 2, HT = SPINDLE.height, SOUTH = Math.PI / 2;
@@ -97,7 +97,7 @@ export async function buildSpindle(ctx: CityContext, all: ShotId[] = [1, 3, 4, 5
   for (const [y, p] of [[96, 5200], [210, 3600], [330, 2600], [450, 1800]] as const) for (let i = 0; i < 5; i++) { const a = 1.9 + (i - 2) * 0.62 + r.range(-.2, .2); L.push({ p: P(a, spindleR(y) + 46, y), w: p * r.range(0.4, 1.1), r: 10, c: r.chance(0.7) ? LS.sodium : LS.ember }); }
   for (const [y, k] of [[143, 26], [404, 14]] as const) for (let i = 0; i < k; i++) if (r.chance(0.7)) { const a = i / k * TAU; lamp(G, P(a, at(y) + (y < 200 ? 32 : 22), y + 4), 1.3, SODIUM, 18); }
   b.pop(); G.pop(); ctx.add(b.build(ctx.materials, 'spindle:shaft'), { shots }); ctx.add(G.build(ctx.materials, 'spindle:lived'), { shots });
-  for (const l of L) ctx.lights.add({ pos: [l.p[0] + SPINDLE.x, l.p[1], l.p[2] + SPINDLE.z], color: l.c, power: l.w, radius: l.r, shots, name: 'spindle' });
+  for (const l of L) ctx.lights.add({ pos: [l.p[0] + SPINDLE.x, l.p[1], l.p[2] + SPINDLE.z], color: l.c, power: l.w, radius: soft(l.w, l.r), shots, name: 'spindle' });
   // ---- slow coral beacons
   const tip = strandEnd.reduce((a, p) => p[1] > a[1] ? p : a), B: [V3, number, number, number][] = [[[tip[0], tip[1] + 3, tip[2]], 5, 1600, 0], [[-2, 1482, 5], 6, 2600, 0.12], [P(SOUTH - 0.5, at(1012) + 40, 1033), 4.4, 1500, 0.4], [P(SOUTH + 1.4, at(1012) + 40, 1033), 4.4, 1500, 0.4], [P(0.1, at(556) + 59, 584), 3.6, 1100, 0.7], [P(3.0, at(556) + 59, 584), 3.6, 1100, 0.7]];
   for (const [p, s, w, ph] of B) beacon(ctx, [p[0] + SPINDLE.x, p[1], p[2] + SPINDLE.z], s, w, 3.6, ph, shots);
@@ -106,5 +106,5 @@ export async function buildSpindle(ctx: CityContext, all: ShotId[] = [1, 3, 4, 5
 /** a warning light that swells and fades: about a second on, two and a half off. Same curve for lamp and light */
 export function beacon(ctx: CityContext, pos: V3, size: number, power: number, period: number, phase: number, shots: ShotId[]) {
   const f = (t: number) => { const k = ((t / period + phase) % 1 + 1) % 1; return 0.06 + 0.94 * smoothstep(0, 0.14, k) * (1 - smoothstep(0.2, 0.5, k)); }, b = new GeoBuilder(1); b.with({ cls: 'tube', tint: CORAL, aux: [26, 0, 0, 0] }, () => b.ellipsoid([0, 0, 0], [size / 2, size / 2, size / 2], 8, 6)); const g = b.build(ctx.materials, 'beacon'); g.position.set(...pos); g.children.forEach(c => { c.matrixAutoUpdate = true; }); ctx.add(g, { shots, cast: false });
-  ctx.onUpdate(t => { g.scale.setScalar(0.35 + 0.65 * f(t)); }, shots); ctx.lights.add({ pos, color: LS.coral, power, radius: size, shots, name: 'beacon', update: (l, t) => { l.power = power * f(t); } });
+  ctx.onUpdate(t => { g.scale.setScalar(0.35 + 0.65 * f(t)); }, shots); ctx.lights.add({ pos, color: LS.coral, power, radius: soft(power, size), shots, name: 'beacon', update: (l, t) => { l.power = power * f(t); } });
 }

@@ -24,6 +24,9 @@ Win winStyle(int st,vec2 c,vec2 cs,float seed,vec3 h,vec3 k){
   else if(st==14){w.r=vec4(-.01,.30,m+.01,H-.10);w.d=.05;w.pn=vec2(max(1.,floor(m/.95+.5)),2);w.fr=.028;w.room=9;w.band=.22;w.sill=0.;w.cur=0.;w.grp=4.;}
   else{float hw=.35+.55*h.x;float cx=m*.5+(h.y-.5)*max(0.,m-2.*hw-.3);w.r=vec4(cx-hw,.45+.6*h.z,cx+hw,1.75+.85*k.y);w.d=.14;w.pn=vec2(1.+floor(k.z*2.9),1);w.pres=step(k.x,.86);w.room=h.x<.35?0:h.x<.55?1:h.x<.75?4:3;w.band=.0;w.cur=1.2;w.sill=step(.5,k.z);}
   return w;}
+/* measured: mean light of each style averaged over the near view, so the cheap views further off match it */
+const float KMID[16]=float[16](.60,.80,.80,.86,1.,.55,.76,1.,.92,1.,.50,.98,.95,1.,.96,.90);
+const float KFAR[16]=float[16](.50,.78,.78,.95,.82,.52,.33,1.,.86,1.,.47,1.25,1.2,1.,.97,.96);
 void main(){
   vec3 N=normalize(vNrm);int st=int(vMat.y+.5),id=int(vMat.x+.5);vec2 uv=vUv,dx=dFdx(uv),dy=dFdy(uv);float px=max(length(dFdx(vWorld)),length(dFdy(vWorld)));mat3 F=tbn(N,vWorld,uv);vec2 w2=max(abs(dx)+abs(dy),vec2(.0015));
   float seed=floor(vAux.z*8.)+vInst*91.,share=vAux.w;vec2 cs=vAux.xy;if(st==3)cs.x/=max(1.,floor(cs.x/1.5+.5));if(st==13||st==1||st==2)cs.x=max(cs.x,.5);
@@ -39,7 +42,7 @@ void main(){
   float far=smoothstep(.16,.30,px);
   float glassFrac=W.kind==1?.785:1.;float mf=1.-min(.6,W.fr*(W.pn.x+1.)/max(.1,2.*wh.x)+W.fr*(W.pn.y+1.)/max(.1,2.*wh.y));float dd=W.kind==3?.62:W.d*.5;vec2 hid=clamp(abs(k)*dd/(2.*wh),0.,.85);float vis=(1.-hid.x)*(1.-hid.y)*mf*glassFrac*W.glass*(W.kind==6?.30:1.)*(W.cur>0.?.88:1.);if(W.kind==4)vis*=.8;
   vec3 eFar=vec3(0.);float covF=0.;
-  if(far>.001){covF=blank?0.:iv(q.x,q.z,g.x,w2.x)*iv(q.y,q.w,g.y,w2.y);vec3 cell=R.col*R.lev*.62*vis;float a=4.*wh.x*wh.y/(cs.x*cs.y);vec3 mean=vec3(1.,.60,.29)*.46*share*.62*vis*a*(st==2||st==3?1.25:1.);eFar=mix(cell*covF,mean,smoothstep(.9,2.2,max(w2.x/cs.x,w2.y/cs.y)));covF=mix(covF,a,smoothstep(.9,2.2,max(w2.x/cs.x,w2.y/cs.y)));}
+  if(far>.001){covF=blank?0.:iv(q.x,q.z,g.x,w2.x)*iv(q.y,q.w,g.y,w2.y);vec3 cell=R.col*R.lev*vec3(1.,.90,.76)*.54*KFAR[st]*vis;float a=4.*wh.x*wh.y/(cs.x*cs.y);vec3 mean=vec3(1.,.55,.23)*.46*share*.54*KFAR[st]*vis*a*(st==2||st==3?1.25:1.);eFar=mix(cell*covF,mean,smoothstep(.9,2.2,max(w2.x/cs.x,w2.y/cs.y)));covF=mix(covF,a,smoothstep(.9,2.2,max(w2.x/cs.x,w2.y/cs.y)));}
   float gr=vMat.z/255.,vao=vMat.w/255.;
   if(far>.999){Smp m=matSample(id,uv,dx,dy);vec4 M=texture(uNoise,vec2(abs(N.x)>abs(N.z)?vWorld.z:vWorld.x,vWorld.y)*.021);vec3 a=applyTint(id,m.alb,vTint.rgb);a*=(.75+.5*M.r)*mix(1.,.62,gr*(.4+M.g))*mix(.8,.62,MPR[id].z)*vao;float led=W.band>0.?iv(0.,W.band,g.y,w2.y):0.;a*=1.+.25*led;writeG(mix(a,vec3(.012,.013,.014),covF),mix(clamp(m.ro*.7,.2,.9),.10,covF),N,0.,eFar,0.);return;}
   /* ---------- near ---------- */
@@ -83,7 +86,7 @@ void main(){
       vec3 gn2=vec3((hash22(c+pc*3.+seed)-.5)*(st==2?.020:.035),1.);gn2.xy+=(texture(uNoise,uv*.17+seed).rg-.5)*(st==2?.020:.05);
       /* the room */
       float gw=cs.x*W.grp;Room Q=R;Q.s=vec3(gw,cs.y-.22,st==6?4.2:mix(3.,5.5,hg2.x));if(st==1||st==2||st==13)Q.s.z=8.;if(st==11)Q.s=vec3(max(2.4,sz.x+.9),cs.y,2.2);if(st==10)Q.s.z=5.;if(st==8||st==7)Q.s=vec3(max(2.6,cs.x),2.6,2.8);vec3 ro3=vec3(gp.x+(c.x-gx*W.grp)*cs.x,clamp(gp.y-.12,.02,Q.s.y-.02),0.);if(st==11)ro3.x=clamp(gp.x-q.x+.45,.02,Q.s.x-.02);if(st==8||st==7||st==15)ro3.y=clamp(gp.y-.2,.02,Q.s.y-.02);ro3.x=clamp(ro3.x,.02,Q.s.x-.02);
-      vec3 room;float nq=smoothstep(.10,.035,px);if(R.lev<.0005)room=vec3(0.);else if(nq<.01)room=R.col*R.lev*(.42+.50*a.y/sz.y);else{room=roomTrace(ro3,normalize(r),Q,nq);}
+      vec3 room;float nq=smoothstep(.10,.035,px);if(R.lev<.0005)room=vec3(0.);else if(nq<.01)room=R.col*R.lev*vec3(1.,.90,.76)*(.36+.42*a.y/sz.y)*KMID[st];else{room=roomTrace(ro3,normalize(r),Q,nq);}
       /* curtains, blinds, paper, plastic: hung just inside */
       float ct=h.z*1.03;vec3 cc=mix(vec3(.74,.60,.42),h2.y<.35?vec3(.62,.26,.15):h2.y<.6?vec3(.50,.47,.34):vec3(.70,.62,.50),.8);float cm=0.,cl=.34;vec2 ac=a+k*.07;
       if(W.cur>0.){float cz=ct/W.cur;if((st==2||st==3)&&cz>.5)cz=cz<.60?.55:1.;if(cz<.34){float op=mix(.12,.42,h2.z);float lx=ac.x/sz.x+.02*sin(ac.y*3.+h.x*9.);cm=max(step(lx,op*mix(1.,.3,h.x)),step(1.-op*mix(.3,1.,h.x),lx));}else if(cz<.50)cm=1.;else if(cz<.64){float dn=mix(.35,1.,h2.z);cm=step(sz.y*(1.-dn),ac.y)*(.55+.45*mix(step(.42,fract(ac.y/.05+k.y*.3)),.6,smoothstep(.008,.02,px)));cl=.42;cc=vec3(.80,.72,.58);}else if(cz<.70){cm=1.;cl=.24;cc=vec3(.72,.55,.32)*(.6+.6*step(.5,fract(ac.x*1.9+h.x))*step(.3,fract(ac.y*1.4+h.y)));}

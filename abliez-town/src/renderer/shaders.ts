@@ -153,7 +153,9 @@ void main(){
   float rip=min(.25*(dot(n1,n1)+dot(n2,n2)),.05);pdf=min(pdf,1./(PI_*max(a2,2.*rip)*(1.+lv)*4.*nv));float sp=(1.5+6.*rip/(rip+.5*a2+1e-7))/(uN*max(pdf,1e-6)),spr=sqrt(sp/PI_);vec3 W=(F0+(1.-F0)*pow(1.-vh,5.))*comp*((1.+lv)/(1.+lv+ll)),rad=vec3(0.);
   if(mir){
     vec3 p0=vec3(P.x,uPlane,P.z);vec4 c=mirUv(p0),s=mirSurf(c.xy);float t=s.w>0.?distance(s.xyz,p0):4e4;for(int i=0;i<3;i++){c=mirUv(p0+R*t);if(c.z<=0.)break;s=mirSurf(c.xy);t=s.w>0.?max(.02,distance(s.xyz,p0)):4e4;}c=mirUv(p0+R*t);
-    float D=distance(P,uEye),lod=log2(max(1.,1.4*t*spr/((D+t)*uMirPx)));vec2 e=smoothstep(vec2(0.),vec2(.02),min(c.xy,1.-c.xy));float in_=c.z>0.?e.x*e.y:0.;rad=vec3(0.);if(in_>0.)rad=textureLod(uMir,c.xy,lod).rgb*in_;if(in_<1.)rad+=textureLod(uEnv,R,max(.5,.5*log2(sp*6.*uEnvSize*uEnvSize/(4.*PI_))+.5)).rgb*(1.-in_);rad=clampL(rad,uClamp);
+    /* where an object stands on the plane, the texel across the contact line shows what is behind it. Within a texel of such a line, use the object itself */
+    float D=distance(P,uEye),tc=2.5*D*uMirPx/max(V.y,.05);vec2 mt=1./vec2(textureSize(uMirZ,0)),cc=(floor(c.xy/mt)+.5)*mt;bool snap=false;for(int i=0;i<5;i++){vec2 q=cc+mt*(i==0?vec2(0.):i==1?vec2(0.,1.):i==2?vec2(0.,-1.):i==3?vec2(1.,0.):vec2(-1.,0.));vec4 e=mirSurf(q);float te=distance(e.xyz,p0);if(!snap&&e.w>0.&&te<tc){snap=true;c.xy=q;t=te;}}
+    float lod=log2(max(1.,1.4*t*spr/((D+t)*uMirPx)));vec2 e=smoothstep(vec2(0.),vec2(.02),min(c.xy,1.-c.xy));float in_=c.z>0.?e.x*e.y:0.;rad=vec3(0.);if(in_>0.)rad=textureLod(uMir,c.xy,lod).rgb*in_;if(in_<1.)rad+=textureLod(uEnv,R,max(.5,.5*log2(sp*6.*uEnvSize*uEnvSize/(4.*PI_))+.5)).rgb*(1.-in_);rad=clampL(rad,uClamp);
   }if(!mir){
     float cap=mix(uClamp,3.,smoothstep(.1,.25,rough));vec4 s=vec4(0.);if(uSsr>0&&rough<.62&&max(W.r,max(W.g,W.b))>.012)s=ssr(P,N,R,vz,fract(b2.x+uS2.w),uSsr,spr);rad=clampL(s.rgb,cap)*s.a;
     if(s.a<1.)rad+=(1.-s.a)*(.35+.65*lit.a)*clampL(textureLod(uEnv,R,max(.5,.5*log2(sp*6.*uEnvSize*uEnvSize/(4.*PI_))+.5)).rgb,cap);
@@ -170,10 +172,10 @@ uniform float uPlane;
 float tau[STEPS+1];
 /* optical depth at t, linear inside the march's own cells (cell edges at len * (i/STEPS)^2) */
 float tauAt(float x){x=clamp(x,0.,1.)*float(STEPS*STEPS);int i=min(int(sqrt(x)),STEPS-1);float a=float(i*i);return mix(tau[i],tau[i+1],min(1.,(x-a)/float(2*i+1)));}
-vec3 glow(int i,vec3 rd,float t0,float t1,float il,int n,float jj,bool shadowed){
+vec3 glow(int i,vec3 rd,float t0,float t1,float il,int n,float jj,bool shadowed,vec3 so){
   vec4 l3=texelFetch(uLights,ivec2(3,i),0),l0=texelFetch(uLights,ivec2(0,i),0);vec3 C=l0.xyz,v=C-uEye;float tp=dot(v,rd),D2=max(dot(v,v)-tp*tp,0.),R2=l0.w*l0.w,half_=sqrt(max(0.,R2-D2)),ka=max(t0,tp-half_),kb=min(t1,tp+half_);if(D2>=R2||kb<=ka||l3.y<=0.)return vec3(0.);
   vec4 l1=texelFetch(uLights,ivec2(1,i),0),l2=texelFetch(uLights,ivec2(2,i),0);float D=sqrt(D2+.3*l1.w*l1.w+1e-3),h0=atan((ka-tp)/D),dh=atan((kb-tp)/D)-h0,g=0.;
-  for(int k=0;k<n;k++){float t=tp+D*tan(h0+dh*(float(k)+jj)/float(n));vec3 p=uEye+rd*t,q=p-C;float d2=dot(q,q),f=d2/R2;vec3 u=q*inversesqrt(max(d2,1e-6));float w=lobeOf(l2,l3.x,u);if(shadowed&&w>0.)w*=localVis1(int(l3.w),q);f=1.-f*f;g+=w*f*f*fogSigma(p)*fogPhase(-dot(u,rd))*exp(-tauAt((t-t0)*il));}
+  for(int k=0;k<n;k++){float t=tp+D*tan(h0+dh*(float(k)+jj)/float(n));vec3 p=uEye+rd*t,q=p-C;float d2=dot(q,q),f=d2/R2;vec3 u=q*inversesqrt(max(d2,1e-6));float w=lobeOf(l2,l3.x,u);if(shadowed&&w>0.)w*=localVis1(int(l3.w),q+so);f=1.-f*f;g+=w*f*f*fogSigma(p)*fogPhase(-dot(u,rd))*exp(-tauAt((t-t0)*il));}
   return l1.rgb*(l3.y*g*dh/(D*float(n)));
 }
 void main(){
@@ -184,9 +186,9 @@ void main(){
   float len=max(t1-t0,1e-3);vec4 b=bn4(ivec2(5,53)),b2=bn4(ivec2(47,19));float j=fract(b.x+uS1.w),T=1.,ph=fogPhase(dot(-uMoonDir,-rd));vec3 S=vec3(0.);tau[0]=0.;float ta=t0;
   for(int i=0;i<STEPS;i++){float x1=float((i+1)*(i+1))/float(STEPS*STEPS)*len+t0,dt=x1-ta,t=ta+dt*fract(j+float(i)*.618034);vec3 p=uEye+rd*t;float sg=fogSigma(p),e=exp(-sg*dt);vec3 in_=fogAmbient(p,rd);if(luma(uMoonE)>0.)in_+=uMoonE*(ph*dirVis1(uMoonMap,uMoonM,uMoonI,p,1.));S+=in_*(T*(1.-e));T*=e;tau[i+1]=tau[i]+sg*dt;ta=x1;}
   /* Glow of every light of this pass. In the angle seen from the light, 1/d^2 cancels and the integrand is smooth: a few points suffice, and shadowed lights show their shafts.
-     Every light steps evenly through its integral from visit to visit. Shadowed ones are dithered by one step, so a shaft's edge is soft and not a row of copies. */
-  float il=1./len;for(int i=0;i<uNS;i++){vec4 l5=texelFetch(uLights,ivec2(5,i),0);S+=glow(i,rd,t0,t1,il,i<uNK?uKeyS:1,l5.w+(fract(b2.x+float(i)*.7548777)-.5)*l5.y/uN,true);}
-  for(int i=uNS;i<uNG;i++)S+=glow(i,rd,t0,t1,il,1,texelFetch(uLights,ivec2(5,i),0).w,false);
+     Every light steps evenly through its integral from visit to visit. Shadowed ones are dithered by one step, and their light sample is spread over its own share of the lamp, so a shaft's edge is soft and not a row of copies. */
+  float il=1./len;for(int i=0;i<uNS;i++){vec4 l5=texelFetch(uLights,ivec2(5,i),0);S+=glow(i,rd,t0,t1,il,i<uNK?uKeyS:int(texelFetch(uLights,ivec2(3,i),0).z),l5.w+(fract(b2.x+float(i)*.7548777)-.5)*l5.y/uN,true,(fract(b2.yzw+uS0.xyz)-.5)*2.*texelFetch(uLights,ivec2(4,i),0).w);}
+  for(int i=uNS;i<uNG;i++)S+=glow(i,rd,t0,t1,il,1,texelFetch(uLights,ivec2(5,i),0).w,false,vec3(0.));
   o=vec4(S,T);
 }`);
 

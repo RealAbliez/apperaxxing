@@ -4,7 +4,7 @@ import { MAT } from '../core/canon';
 import { hash2, lerp, noise1, smoothstep } from '../core/rng';
 import type { CityContext, ShotId, V3 } from '../core/types';
 import { CROWN_BASE, CROWN_TOWERS, type CrownTower } from '../layout/plan';
-import { CORAL, GOLD, LS, Rng, glowQuad, SODIUM, TUNG, bandS, beam, bx, chamfer, flat, fquad, hexT, lamp, lattice, mulT, need, offset, rect, scaleP, walls, type Fac, type P2, type T3 } from './util';
+import { CORAL, GOLD, LS, Rng, glowQuad, SODIUM, TUNG, bandS, beam, bx, chamfer, flat, fquad, hexT, lamp, lattice, mulT, need, soft, offset, rect, scaleP, walls, type Fac, type P2, type T3 } from './util';
 import { beacon } from './spindle';
 
 type Poly = (y: number) => P2[];
@@ -78,7 +78,7 @@ function tower(b: GeoBuilder, t: CrownTower, L: Glow[], tips: V3[]) {
 export async function buildCrown(ctx: CityContext, all: ShotId[] = [3, 4, 5]) {
   const shots = need(ctx, all); if (!shots.length) return; let tris = 0; let b = new GeoBuilder('crown0'), n = 0; const C = new Map<number, V3>();
   for (const t of CROWN_TOWERS) {
-    const L: Glow[] = [], tips: V3[] = []; b.at([t.x, CROWN_BASE, t.z], () => { tower(b, t, L, tips); for (const g of L) { const p = b.toWorld(g.p); ctx.lights.add({ pos: p, color: LS.gold, power: g.w, radius: g.r ?? 4, shots, name: 'crown' }); } for (const q of tips) C.set(t.id, b.toWorld(q)); }, -t.yaw);
+    const L: Glow[] = [], tips: V3[] = []; b.at([t.x, CROWN_BASE, t.z], () => { tower(b, t, L, tips); for (const g of L) { const p = b.toWorld(g.p); ctx.lights.add({ pos: p, color: LS.gold, power: g.w, radius: soft(g.w, g.r ?? 4), shots, name: 'crown' }); } for (const q of tips) C.set(t.id, b.toWorld(q)); }, -t.yaw);
     if (b.triangles > 34000) { tris += b.triangles; ctx.add(b.build(ctx.materials, 'crown:' + n++), { shots }); b = new GeoBuilder('crown' + n); } await ctx.yield('the Crown');
   }
   // long skybridges tie the front rank together

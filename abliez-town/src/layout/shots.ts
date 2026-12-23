@@ -46,11 +46,11 @@ export const SHOTS: ShotDef[] = [
       return { ...c, focal: 35, fstop: 1.4, focus: along(c, whaleAt(t).pos), near: 3, far: 15000 };
     },
   },
-  { // 30 mm on an aircraft (the move is about 80 m/s at its fastest but only 0.7 degrees a second): rises through the level of the Wall's crest while backing away, and settles for the title
-    id: 5, name: 'THE REVEAL', start: 23, end: 30, reflectY: null, shadowCenter: [-100, 250, -900], shadowRadius: 2600,
+  { // 40 mm on an aircraft, 5 km south-west of the Spindle: the longer lens stacks the city against the Wall. Backs away and rises from just above the crest to 400 m over it, so the sea comes up behind the Wall, and settles for the title
+    id: 5, name: 'THE REVEAL', start: 23, end: 30, reflectY: null, shadowCenter: [-300, 250, -500], shadowRadius: 3000,
     camera(t): CameraState {
-      const k = (smootherstep(20, 30, t) - smootherstep(20, 30, 23)) / (1 - smootherstep(20, 30, 23)), c = rig({ pos: mix3([-1915, 1008, 1840], [-2000, 1305, 2000], k), yaw: lerp(30.8, 32.6, k), pitch: lerp(-12.2, -9.9, k) }, t, 53, 25, 0.16, 0.035);
-      return { ...c, focal: 30, fstop: 2.8, focus: along(c, whaleAt(t).pos), near: 60, far: 60000 };
+      const k = (smootherstep(20, 30, t) - smootherstep(20, 30, 23)) / (1 - smootherstep(20, 30, 23)), c = rig({ pos: mix3([-1945, 1140, 2650], [-2049, 1390, 2883], k), yaw: lerp(20.6, 25, k), pitch: lerp(-3.6, -8.56, k) }, t, 53, 25, 0.16, 0.035);
+      return { ...c, focal: 40, fstop: 2.8, focus: along(c, whaleAt(t).pos), near: 60, far: 60000 };
     },
   },
 ];

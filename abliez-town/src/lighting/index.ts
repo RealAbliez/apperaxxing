@@ -1,13 +1,29 @@
-import type { CityModule, Look } from '../core/types';
-import { MOON_DIR } from '../core/canon';
-const mod: CityModule = { name: 'lighting', async build(ctx) { /* agent 6: key + fill lights */ } };
+/**
+ * LIGHTING, FOG, SKY AND GRADING.
+ *   shot1.ts .. shot5.ts   all numbers, one table per shot: START HERE        table.ts   what the numbers mean
+ *   glsl.ts   sky, fog, mist light, grade        look.ts   tables -> uniforms        maps.ts   ground maps of glow and mist
+ *   tools/    bench.mjs: renders with live overrides, luminance statistics, false colour
+ */
+import type { CityLight, CityModule, ShotId } from '../core/types';
+import { v3 } from '../core/kit';
+import { bake, createLook, table } from './look';
+export { createLook };
+
+const mod: CityModule = {
+  name: 'lighting', async build(ctx) {
+    // our own keys, rims and bounces
+    for (const s of ctx.shots) for (const { at, aim, cone, dim, ...n } of table(s).lights) {
+      const l: CityLight = { ...n, pos: at ? at(0) : n.pos, shots: [s] }; if (aim) l.dir = v3.norm(v3.sub(aim, l.pos)); if (cone) { l.cosInner = Math.cos(cone[0] * Math.PI / 180); l.cosOuter = Math.cos(cone[1] * Math.PI / 180); }
+      l.update = (q, t) => { const T = table(s).lights.find(x => x.name === n.name) ?? n; q.power = T.power * (dim ? dim(t) : 1); if (at) { q.pos = at(t); if (aim) q.dir = v3.norm(v3.sub(aim, q.pos)); } }; ctx.lights.add(l);
+    }
+    // rebalance the lamps other modules registered. The city is built once for several shots, so this follows the shot being drawn
+    const mine = new Set(ctx.shots.flatMap(s => table(s).lights.map(l => l.name))), others = ctx.lights.all.filter(l => !mine.has(l.name ?? '')), orig = new Map(others.map(l => [l, { p: l.power, f: l.fog, r: l.radius }])), gain = new Map<CityLight, number>(); let now = '';
+    const pick = (s: ShotId) => { gain.clear(); const rules = table(s).adjust.map(a => ({ ...a, re: a.match === '' ? null : new RegExp(a.match) })); for (const l of others) { const o = orig.get(l)!; let g = 1, f = 1; l.radius = o.r; if (l.shots.includes(s)) for (const a of rules) if (a.at && Math.hypot(l.pos[0] - a.at[0], l.pos[1] - a.at[1], l.pos[2] - a.at[2]) > a.at[3]) continue; else if (a.re ? a.re.test(l.name ?? '') : !l.name) { g *= a.gain ?? 1; f *= a.fog ?? 1; if (a.radius) l.radius = a.radius; } gain.set(l, g); if (!l.update) l.power = o.p * g; l.fog = f !== 1 ? (o.f ?? 1) * f : o.f; } };
+    for (const l of others) if (l.update) { const u = l.update, p = l.power; l.update = (q, t) => { q.power = p; u(q, t); q.power *= gain.get(q) ?? 1; }; }
+    ctx.onUpdate((_t, s) => { const k = s + ':' + ((globalThis as { ABLIEZ_LOOK_ID?: number }).ABLIEZ_LOOK_ID ?? 0); if (k !== now) { now = k; pick(s); } }); pick(ctx.shots[0]); now = '';
+    let leaks: { pos: readonly number[]; strength: number; fall: number }[] = []; try { leaks = (await import('../arch-high/wallplan')).LEAKS; } catch (e) { console.warn('no leaks', e); }
+    bake(ctx, ctx.lights.all, leaks);
+    if ((globalThis as { ABLIEZ_LIGHTS?: boolean }).ABLIEZ_LIGHTS) for (const s of ctx.shots) { const by = new Map<string, [number, number, number]>(); for (const l of ctx.lights.all) if (l.shots.includes(s)) { const k = `${l.name ?? '-'}${l.key ? '*' : ''}${l.shadow ? '!' : ''}${l.fill ? '~' : ''}`, e = by.get(k) ?? by.set(k, [0, 0, 0]).get(k)!; e[0]++; e[1] += l.power; e[2] = Math.max(e[2], l.power); } console.log(`[build] lights of shot ${s} (* key ! shadow ~ fill): ` + [...by].map(([k, v]) => `${k} x${v[0]} sum ${v[1].toFixed(0)} max ${v[2].toFixed(1)}`).join(' | ')); }
+  },
+};
 export default mod;
-/** placeholder look: agent 6 replaces it */
-export function createLook(): Look {
-  return {
-    glsl: `vec3 skyRadiance(vec3 d){return mix(vec3(.020,.032,.036),vec3(.010,.018,.030),smoothstep(-.05,.5,d.y));}float fogSigma(vec3 p){return .0012*exp(-max(p.y,0.)/140.)+.00005;}vec3 fogAmbient(vec3 p,vec3 v){return mix(vec3(.030,.034,.030),vec3(.012,.022,.034),smoothstep(0.,300.,p.y));}float fogPhase(float c){float g=.55;return (1.-g*g)/(12.566*pow(1.+g*g-2.*g*c,1.5));}`,
-    uniforms: {}, apply() {}, moon: () => ({ dir: MOON_DIR, irradiance: [0.17, 0.21, 0.26], angularRadius: 0.012 }), dome: () => 1,
-    post: () => ({ exposure: 1, bloom: 0.06, halation: 0.02, distortion: 0.01, aberration: 0.0006, vignette: 0.25, grain: 0.012 }),
-    gradeGlsl: `vec3 grade(vec3 c,vec2 uv){return clamp(c*(2.51*c+.03)/(c*(2.43*c+.59)+.14),0.,1.);}`,
-  };
-}

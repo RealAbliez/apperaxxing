@@ -24,7 +24,7 @@ export const WHALE_BEAT = 9;
  * Shot 4: starts behind the Blind Tower and crosses toward us, left to right, over the Drop and the Tether. Shot 5: glides out from in front of the Spindle into the gap before the Crown.
  */
 export function whaleAt(t: number): Pose {
-  const p = t < 23 ? arc(t, 23, [135, 332, -240], 122, 45, 2.6, -4) : arc(t, 30, [-1032, 914, 287], 126, 36, 1.6, 3.5);
+  const p = t < 23 ? arc(t, 23, [128, 334, -246], 118, 48, 2.4, -4) : arc(t, 30, [-1822, 1172, 1430], 120, 10, 1.0, 1.5);
   const b = 2 * Math.PI * t / WHALE_BEAT;
   p.pos[1] += 1.6 * Math.sin(b); p.pitch += 1.1 * DEG * Math.cos(b); p.roll = p.roll * 0.8 + 0.8 * DEG * Math.sin(b * 0.5 + 1); return p;
 }

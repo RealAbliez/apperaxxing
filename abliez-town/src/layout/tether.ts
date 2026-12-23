@@ -8,7 +8,8 @@ import type { ShotId, V3 } from '../core/types';
 import { TETHER } from '../core/canon';
 import { Rng, clamp, lerp } from '../core/rng';
 
-const P = TETHER.path, sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = (a: V3) => Math.hypot(a[0], a[1], a[2]);
+/** canon up to the Drop. South of it the cable is hung over two more dead towers and rises toward the shot 5 camera before it drops into the drowned flats (canon.ts still has the older, lower tail) */
+const P: V3[] = [...TETHER.path.slice(0, 9), [304, 306, 240], [384, 408, 470], [398, 470, 740], [330, 14, 1060]], sub = (a: V3, b: V3): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], len = (a: V3) => Math.hypot(a[0], a[1], a[2]);
 const norm = (a: V3): V3 => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 /** centripetal Catmull-Rom through the canon points: no loops, no overshoot */
 function rawAt(i: number, u: number): V3 {
@@ -43,7 +44,7 @@ export const S_DROP = (() => { let r = 0; for (const q of TAB) if (q.p[0] < 0) r
 
 /** crushed and rebuilt towers that carry the cable. topY is the bottom of the saddle: the tube sinks about 6 m into it */
 export interface Pier { id: number; s: number; x: number; z: number; w: number; d: number; yaw: number; topY: number; seed: number }
-export const TETHER_PIERS: Pier[] = ([[-1160, 58, 50, -5], [-890, 52, 46, 4], [-652, 50, 54, -4], [-398, 46, 48, 6], [-214, 36, 44, -2], [-86, 40, 38, 5], [66, 52, 46, -3], [232, 60, 50, 4], [430, 66, 54, -5]] as const).map(([z, w, d, off], i) => {
+export const TETHER_PIERS: Pier[] = ([[-1160, 58, 50, -5], [-890, 52, 46, 4], [-652, 50, 54, -4], [-398, 46, 48, 6], [-214, 36, 44, -2], [-86, 40, 38, 5], [66, 52, 46, -3], [300, 66, 54, 4], [668, 92, 78, -5]] as const).map(([z, w, d, off], i) => {
   let s = 0; for (const q of TAB) if (q.p[2] < z) s = q.s; const f = tetherFrame(s);
   return { id: i, s, x: f.p[0] + f.side[0] * off, z: f.p[2] + f.side[2] * off, w, d, yaw: Math.atan2(f.t[0], -f.t[2]) + (i % 2 ? 0.12 : -0.09), topY: f.p[1] - TETHER_RADIUS + 6, seed: 900 + i };
 });
@@ -62,8 +63,10 @@ export const TETHER_TEARS: Tear[] = (() => {
     { s0: S - 296, s1: S - 206, a0: -48, a1: 52, kind: 'rooms', glow: 0.8, seed: 7, hero: true, shots: [1, 3, 5] },
   ]; const r = new Rng('tears');
   // the rest of its length: long tears with quiet black skin between, thinning toward the steep part under the Spindle
-  for (let s = 330; s < TETHER_LENGTH - 90;) { const L = r.range(34, 96), c = r.range(-38, 34), h = r.range(26, 52); if (s + L < S - 306 || s > S + 140) T.push({ s0: s, s1: s + L, a0: c - h, a1: c + h, kind: r.weighted([['rooms', 5], ['ribs', 2], ['bar', 1], ['rail', 2], ['dark', 1]] as const), glow: r.range(0.35, 1), seed: 10 + T.length, shots: s < S ? [1, 3, 5] : [5] }); s += L + r.range(26, 120); }
+  const wild = (s: number, end: number) => { while (s < end) { const L = r.range(34, 96), c = r.range(-38, 34), h = r.range(26, 52); if (s + L < S - 306 || s > S + 140) T.push({ s0: s, s1: s + L, a0: c - h, a1: c + h, kind: r.weighted([['rooms', 5], ['ribs', 2], ['bar', 1], ['rail', 2], ['dark', 1]] as const), glow: r.range(0.35, 1), seed: 10 + T.length, shots: s < S ? [1, 3, 5] : [5] }); s += L + r.range(26, 120); } return s; };
+  const tail = wild(330, 2998);
   for (let s = 60; s < 330; s += r.range(60, 110)) T.push({ s0: s, s1: s + r.range(16, 40), a0: r.range(-60, -20), a1: r.range(0, 50), kind: 'ribs', glow: r.range(0.1, 0.4), seed: 60 + T.length, shots: [1, 5] });
+  wild(tail, TETHER_LENGTH - 90); // the raised tail, added last so that everything above it keeps its place
   return T;
 })();
 

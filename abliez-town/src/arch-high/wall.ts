@@ -3,7 +3,7 @@ import { GeoBuilder } from '../core/kit';
 import { MAT, WALL } from '../core/canon';
 import { clamp, fbm2, hash2, lerp, noise1, noise2, smoothstep } from '../core/rng';
 import type { CityContext, ShotId, V3 } from '../core/types';
-import { BLACK, CORAL, EMBER, LS, PAINTS, Rng, SODIUM, TUNG, beam, bx, fquad, hexT, lamp, lattice, mixT, mulT, need, type T3 } from './util';
+import { BLACK, CORAL, EMBER, LS, PAINTS, Rng, SODIUM, TUNG, beam, bx, fquad, hexT, lamp, lattice, mixT, mulT, need, soft, type T3 } from './util';
 import { GATES, LETTERS, PLAN, PLUG, R, batter, tone, type Bay, type Buttress, type Section } from './wallplan';
 import { stencil, textWidth } from './letters';
 
@@ -93,7 +93,7 @@ function buttress(b: GeoBuilder, B: Buttress, r: Rng, lights: Lit[]) {
     }
   }
   const zTop = Z(st[st.length - 1], B.top);
-  if (B.kind === 'major') head(b, r, s, B.w * 0.9, zTop, lights, B.seed);
+  if (B.kind === 'major') head(b, r, s, B.w * 0.9, zTop, lights, B.seed, gateSide(B.s));
   else if (B.top < 900) { b.set({ mat: MAT.concrete, tint: tone(s, B.top - 5, 0.1) }); bx(b, 0, B.top, zTop * 0.55, B.w * 0.8, r.range(8, 16), zTop * 0.6); lamp(b, [0, B.top + 3, zTop], 1.1, SODIUM, 14); }
 }
 const crossN = (a: V3, c: V3, d: V3): V3 => { const u = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], v = [d[0] - a[0], d[1] - a[1], d[2] - a[2]], n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]], l = Math.hypot(n[0], n[1], n[2]) || 1; return [n[0] / l, n[1] / l, n[2] / l]; };
@@ -102,18 +102,20 @@ function hutBlock(b: GeoBuilder, r: Rng, x: number, y: number, z: number, w: num
   const h = r.range(7, 15), d = r.range(8, 13); b.s.tint = mulT(b.s.tint as T3, 1.05); bx(b, x, y, z, w, h, d); bx(b, x + w * r.range(-.2, .2), y + h, z, w * 0.55, h * 0.45, d * 0.7); fquad(b, [x - w / 2 + 0.6, y + h * .3, z + d / 2 + .08], [x + w / 2 - .6, y + h * .3, z + d / 2 + .08], [x + w / 2 - .6, y + h * .8, z + d / 2 + .08], [x - w / 2 + .6, y + h * .8, z + d / 2 + .08], { style: 5, bay: 3, floor: h * 0.5, lit: 0.5 });
 }
 /** what stands on a major buttress above the crest: silhouettes against the ocean */
-function head(b: GeoBuilder, r: Rng, s: number, w: number, z: number, lights: Lit[], seed: number) {
+/** 1 = the hoist house stands on this buttress, 2 = the counterweight tower on the far side of the same gate */
+const gateSide = (s: number) => { for (const g of GATES) { const d = s - g.a * R, h = g.w / 2 + 56; if (Math.abs(d + h) < 3) return 1; if (Math.abs(d - h) < 3) return 2; } return 0; };
+function head(b: GeoBuilder, r: Rng, s: number, w: number, z: number, lights: Lit[], seed: number, gate = 0) {
   const k = seed % 4, t = tone(s, 940, 0.12), dark = mulT(t, 0.8), zc = z - 30; b.set({ mat: MAT.stainedConcrete, tint: t, grime: 0.5 });
   bx(b, 0, 985, z / 2 - 14, w + 12, 24, z + 40); bx(b, 0, 1009, zc, w * 0.92, 14, 52); let top = 1023;
-  if (w > 66) { // a hoist house over a gate or an old lift shaft: two slab towers of different height, a machine hall hung between them, bracing where the second tower has moved
-    const e = seed % 2 ? 1 : -1, h1 = r.range(92, 124), h2 = h1 * r.range(0.58, 0.8), W = w * 0.2; bx(b, e * w * 0.33, 1023, zc, W, h1, 34); bx(b, -e * w * 0.35, 1023, zc, W * 1.15, h2, 30); b.s.tint = dark; bx(b, e * w * 0.33, 1023 + h1, zc, W * 1.35, 7, 40); bx(b, -e * w * 0.35, 1023 + h2, zc + 2, W * 1.5, 5, 38); bx(b, -e * w * 0.02, 1023 + h2 * 0.52, zc, w * 0.74, h2 * 0.34, 24); bx(b, -e * w * 0.1, 1023 + h2 * 0.86, zc - 3, w * 0.3, 7, 14); for (let i = 1; i < 6; i++) bx(b, e * w * 0.33, 1023 + h1 * i / 6, zc, W + 1.6, 1.6, 35.6);
+  if (gate > 0) { // a hoist house over a gate or an old lift shaft: two slab towers of different height, a machine hall hung between them, bracing where the second tower has moved
+    const e = seed % 2 ? 1 : -1, h1 = r.range(74, 128) * (gate === 2 ? 0.55 : 1), h2 = h1 * (gate === 2 ? r.range(0.9, 1.25) : r.range(0.45, 0.7)), W = w * 0.2; bx(b, e * w * 0.33, 1023, zc, W, h1, 34); bx(b, -e * w * 0.35, 1023, zc, W * 1.15, h2, 30); b.s.tint = dark; bx(b, e * w * 0.33, 1023 + h1, zc, W * 1.35, 7, 40); bx(b, -e * w * 0.35, 1023 + h2, zc + 2, W * 1.5, 5, 38); bx(b, -e * w * 0.02, 1023 + h2 * 0.52, zc, w * 0.74, h2 * 0.34, 24); bx(b, -e * w * 0.1, 1023 + h2 * 0.86, zc - 3, w * 0.3, 7, 14); for (let i = 1; i < 6; i++) bx(b, e * w * 0.33, 1023 + h1 * i / 6, zc, W + 1.6, 1.6, 35.6);
     fquad(b, [-w * 0.32, 1023 + h2 * 0.58, zc + 12.3], [w * 0.28, 1023 + h2 * 0.58, zc + 12.3], [w * 0.28, 1023 + h2 * 0.78, zc + 12.3], [-w * 0.32, 1023 + h2 * 0.78, zc + 12.3], { style: 5, bay: 5, floor: 6, lit: 0.6 }); b.set({ mat: MAT.rustMetal, tint: '#6a5a4c' }); for (let i = 0; i < 3; i++) beam(b, [(i - 1) * w * 0.13, 1023, zc + 6], [(i - 1) * w * 0.13, 1023 + h2 * 0.52, zc + 6], 2.4); beam(b, [-w * 0.24, 1023, zc + 8], [w * 0.22, 1023 + h2 * 0.5, zc + 8], 1.6); beam(b, [w * 0.24, 1023, zc + 8], [-w * 0.22, 1023 + h2 * 0.5, zc + 8], 1.6); b.set({ mat: MAT.stainedConcrete, tint: t }); top = 1030 + h1; }
   else if (k === 0) { bx(b, -w * 0.12, 1023, zc, w * 0.56, 34, 34); b.s.tint = dark; bx(b, -w * 0.12, 1057, zc, w * 0.7, 9, 42); bx(b, w * 0.3, 1023, zc, w * 0.2, 22, 22); top = 1066; }
   else if (k === 1) { b.cyl([0, 1023, zc], [0, 1062, zc], w * 0.3, w * 0.26, 12); b.s.tint = dark; b.cyl([0, 1062, zc], [0, 1071, zc], w * 0.4, w * 0.4, 12); bx(b, -w * 0.32, 1023, zc + 6, w * 0.18, 30, 14); top = 1071; }
   else if (k === 2) { for (const e of [-1, 1]) bx(b, e * w * 0.3, 1023, zc, w * 0.22, 46, 26); b.s.tint = dark; bx(b, 0, 1056, zc, w * 0.9, 10, 20); top = 1069; }
   else { bx(b, 0, 1023, zc - 4, w * 0.74, 20, 36); bx(b, w * 0.1, 1043, zc - 6, w * 0.45, 16, 26); top = 1059; }
   fquad(b, [-w * 0.34, 1011, zc + 26.2], [w * 0.34, 1011, zc + 26.2], [w * 0.34, 1021, zc + 26.2], [-w * 0.34, 1021, zc + 26.2], { style: 5, bay: 4, floor: 5, lit: 0.45 });
-  b.set({ mat: MAT.bareSteel, tint: '#6a6f72' }); const mx = w > 66 ? (seed % 2 ? 1 : -1) * w * 0.33 : r.range(-.2, .2) * w; lattice(b, [mx, top, zc], [mx, top + r.range(22, 46), zc], 3.4, 5, 0.6, 0.25); if (hash2(seed, 9) < 0.42) { lamp(b, [mx, top + 47, zc], 2.4, CORAL, 26, 0.31); lights.push({ x: mx, y: top + 47, z: zc, p: 500, r: 2, c: LS.coral }); }
+  b.set({ mat: MAT.bareSteel, tint: '#6a6f72' }); const mx = gate > 0 ? (seed % 2 ? 1 : -1) * w * 0.33 : r.range(-.2, .2) * w; lattice(b, [mx, top, zc], [mx, top + r.range(22, 46), zc], 3.4, 5, 0.6, 0.25); if (hash2(seed, 9) < 0.42) { lamp(b, [mx, top + 47, zc], 2.4, CORAL, 26, 0.31); lights.push({ x: mx, y: top + 47, z: zc, p: 500, r: 2, c: LS.coral }); }
   if (r.chance(0.6)) lights.push({ x: 0, y: 1012, z: z + 22, p: 900, r: 4, c: LS.sodium }), lamp(b, [0, 1007, z + 8], 1.8, SODIUM, 22);
 }
 /** cantilever crane, standing on the crest road */
@@ -163,7 +165,7 @@ function gateBay(b: GeoBuilder, bay: Bay, sec: Section, r: Rng, lights: Lit[]) {
   return f;
 }
 function label(b: GeoBuilder, text: string, x: number, y: number, h: number, s: number, zf: (y: number) => number, seed: number, keep: number) {
-  b.set({ mat: MAT.stainedConcrete, grime: 0.1 }); const P: T3 = [1, 0.96, 0.84]; stencil(b, text, x, y, h, (_, yy) => zf(yy) + 0.45, (xx, yy) => { const t = tone(s + xx, yy, 0), w = smoothstep(0.26, 0.5, fbm2((xx + seed) / 17, yy / 34, 3, 9)) * (0.55 + 0.45 * noise2(xx / 3.5, yy / 60, seed)); return mixT(t, P, clamp(w * keep * (0.6 + 0.5 * (t[0] + t[1])))); }, h / 9);
+  b.set({ mat: MAT.stainedConcrete, grime: 0.1 }); const P: T3 = [1, 0.96, 0.84]; stencil(b, text, x, y, h, (_, yy) => zf(yy) + 0.45, (xx, yy) => { const t = tone(s + xx, yy, 0), w = smoothstep(0.22, 0.42, fbm2((xx + seed) / 17, yy / 34, 3, 9)) * (0.72 + 0.28 * noise2(xx / 3.5, yy / 60, seed)); return mixT(t, P, clamp(w * keep * (0.8 + 0.4 * (t[0] + t[1])))); }, h / 9);
 }
 
 function bayBody(b: GeoBuilder, bay: Bay, r: Rng, lights: Lit[]) {
@@ -181,7 +183,7 @@ function bayBody(b: GeoBuilder, bay: Bay, r: Rng, lights: Lit[]) {
   } else {
     f = face(b, bay, sec, []);
     if (bay.type === 'pipes') { const n = r.int(3, 4), rr = free / n * r.range(0.3, 0.42), yT = r.range(520, 730); for (let i = 0; i < n; i++) penstock(b, r, lerp(-free, free, (i + 0.5) / n), 0, yT - r.range(0, 60), rr, y => f.zf(y) + rr + 1.5); b.set({ mat: MAT.concrete, tint: tone(f.s, yT, 0.1) }); bx(b, 0, yT - 4, f.zf(yT) + 11, free * 2.05, 26, 26); bx(b, 0, yT + 22, f.zf(yT) + 7, free * 1.5, 11, 18); fquad(b, [-free, yT + 6, f.zf(yT) + 24.3], [free, yT + 6, f.zf(yT) + 24.3], [free, yT + 15, f.zf(yT) + 24.3], [-free, yT + 15, f.zf(yT) + 24.3], { style: 5, bay: 5, floor: 4.5, lit: 0.55 }); lights.push({ x: 0, y: yT - 24, z: f.zf(yT) + 40, p: 1800, r: 8, c: LS.sodium }); if (r.chance(0.6)) flood(b, lights, r.range(-.6, .6) * free, 130, f.zf(130) + rr * 2 + 16, 30000, 22, LS.sodium, 0.14); }
-    if (bay.type === 'letters') { const h = 88, a = 'HOLD', c = 'THE SEA', x = -textWidth(c, h) / 2; label(b, a, x, 690, h, f.s, f.zf, 3, 0.9); label(b, c, x, 572, h, f.s, f.zf, 8, 0.86); for (const [k, p] of [[-0.02, 7600], [0.26, 7000], [0.52, 1900], [0.76, 6800], [1.02, 5600]] as const) { const X = x + k * textWidth(c, h), y = 540, z = f.zf(y); b.set({ mat: MAT.bareSteel, tint: '#555' }); b.box([X, y, z + 14], [26, 1.4, 1.4]); beam(b, [X, y, z], [X, y, z + 14], 1); for (const e of [-9, 0, 9]) if (r.chance(0.7)) lamp(b, [X + e, y + 1.4, z + 14], 1.7, EMBER, 30); flood(b, lights, X, y + 4, z + 20, p * 6, 34, LS.sodium, 0.12, 0, 44); } }
+    if (bay.type === 'letters') { const h = 88, a = 'HOLD', c = 'THE SEA', x = -textWidth(c, h) / 2; label(b, a, x, 690, h, f.s, f.zf, 3, 0.9); label(b, c, x, 572, h, f.s, f.zf, 8, 0.86); for (const [k, p] of [[-0.02, 17000], [0.26, 16000], [0.52, 5200], [0.76, 16000], [1.02, 13000]] as const) { const X = x + k * textWidth(c, h), y = 540, z = f.zf(y); b.set({ mat: MAT.bareSteel, tint: '#555' }); b.box([X, y, z + 14], [26, 1.4, 1.4]); beam(b, [X, y, z], [X, y, z + 14], 1); for (const e of [-9, 0, 9]) if (r.chance(0.7)) lamp(b, [X + e, y + 1.4, z + 14], 1.7, EMBER, 30); flood(b, lights, X, y + 4, z + 20, p * 6, 34, LS.sodium, 0.12, 0, 44); } }
     if (bay.type === 'plug') plug(b, r, f, lights);
     if (bay.type === 'flat' && r.chance(0.5)) { const t = r.pick(sec.terraces)?.y ?? 0, y = Math.max(60, t); flood(b, lights, r.range(-.5, .5) * free, y + 5, f.zf(y + 1) + 11, 22000, 24, r.chance(0.7) ? LS.sodium : LS.tungsten, 0.15); }
     if (bay.type === 'flat') { const n = r.int(2, 5); for (let i = 0; i < n; i++) { const w = r.range(8, 30), h = r.range(8, 40), x = r.range(-free + w / 2, free - w / 2), y = r.range(120, 900), z = f.zf(y); b.set({ mat: r.chance(0.6) ? MAT.concrete : MAT.rustMetal, tint: mulT(tone(f.s + x, y, 0), r.range(0.72, 1.35)), grime: 0.5 }); b.box([x, y, z], [w, h, 1.8]); } }
@@ -208,14 +210,14 @@ function incline(b: GeoBuilder, r: Rng, s0: number, s1: number, y0: number, y1: 
 
 export async function buildWall(ctx: CityContext, range?: [number, number]) {
   const W: [number, number, ShotId[]][] = [[-0.2, 0.12, [1, 3, 4, 5]], [-0.36, 0.38, [4, 5]], [-0.37, 0.84, [5]]]; // which shots can see an arc angle
-  const shotsFor = (a: number): ShotId[] => need(ctx, [...new Set(W.filter(w => a > w[0] && a < w[1]).flatMap(w => w[2]))]); let b: GeoBuilder | null = null, n = 0, tag: ShotId[] = [], huts = 0, tris = 0; const emit = (sh: ShotId[], s: number, L: Lit[]) => { const a = s / R; for (const l of L) { const z = l.z, c = Math.cos(a), si = Math.sin(a); const n = l.aim ? Math.hypot(...l.aim) : 1, d = l.aim, h = (l.half ?? 30) * Math.PI / 180; ctx.lights.add({ pos: [R * si + l.x * c - z * si, l.y, WALL.cz - R * c + l.x * si + z * c], color: l.c, power: l.p, radius: l.r, shots: sh, name: l.name ?? 'wall', ...(l.fill && { fill: true, fog: 0 }), ...(d && { dir: [(d[0] * c - d[2] * si) / n, d[1] / n, (d[0] * si + d[2] * c) / n] as V3, cosOuter: Math.cos(h), cosInner: Math.cos(h * 0.35), fog: 0.6 }) }); } };
+  const shotsFor = (a: number): ShotId[] => need(ctx, [...new Set(W.filter(w => a > w[0] && a < w[1]).flatMap(w => w[2]))]); let b: GeoBuilder | null = null, n = 0, tag: ShotId[] = [], huts = 0, tris = 0; const emit = (sh: ShotId[], s: number, L: Lit[]) => { const a = s / R; for (const l of L) { const z = l.z, c = Math.cos(a), si = Math.sin(a); const n = l.aim ? Math.hypot(...l.aim) : 1, d = l.aim, h = (l.half ?? 30) * Math.PI / 180; ctx.lights.add({ pos: [R * si + l.x * c - z * si, l.y, WALL.cz - R * c + l.x * si + z * c], color: l.c, power: l.p, radius: soft(l.p, l.r), shots: sh, name: l.name ?? 'wall', ...(l.fill && { fill: true, fog: 0 }), ...(d && { dir: [(d[0] * c - d[2] * si) / n, d[1] / n, (d[0] * si + d[2] * c) / n] as V3, cosOuter: Math.cos(h), cosInner: Math.cos(h * 0.35), fog: 0.6 }) }); } };
   const flush = () => { if (b && b.triangles) { tris += b.triangles; ctx.add(b.build(ctx.materials, `wall:${n++}`), { shots: tag }); } b = null; };
   for (let i = 0; i < PLAN.bays.length; i++) {
     const bay = PLAN.bays[i], s = (bay.s0 + bay.s1) / 2, a = s / R; if (range && (a < range[0] || a > range[1])) continue; const sh = shotsFor(a); if (!sh.length) { flush(); continue; } if (b && (sh.join() !== tag.join() || b.triangles > 26000)) flush(); tag = sh; b ??= new GeoBuilder('wall' + i); const B = b, r = new Rng(bay.seed), L: Lit[] = [];
     frame(B, s, () => { huts += bayBody(B, bay, r, L); crest(B, bay, r); if (r.chance(0.3) && bay.type !== 'gate') crane(B, r, r.range(-20, 20), -40, r.range(46, 78), r.range(52, 96), r.range(-0.6, 0.6) + (r.chance(0.5) ? Math.PI : 0)); });
     emit(sh, s, L); const L2: Lit[] = []; frame(B, bay.s0, () => buttress(B, PLAN.butts[i], new Rng(PLAN.butts[i].seed), L2)); emit(sh, bay.s0, L2); await ctx.yield('the Wall');
   }
-  flush(); for (let a = -0.4; a < 0.86; a += 0.1) { const sh = shotsFor(a); if (sh.length && !range) emit(sh, a * R, [{ x: 0, y: 95, z: 430, p: 26000 * (0.7 + 0.6 * noise1(a * 9, 5)), r: 60, c: [1, 0.55, 0.26], fill: true, name: 'wall-bounce' }]); }
+  flush(); for (let a = -0.4; a < 0.86; a += 0.1) { const sh = shotsFor(a); if (sh.length && !range) emit(sh, a * R, [{ x: 0, y: 170, z: 560, p: 78000 * (0.6 + 0.8 * noise1(a * 9, 5)), r: 60, c: [1, 0.55, 0.26], fill: true, name: 'wall-bounce' }]); }
   for (const [s0, s1, y0, y1] of [[-760, -440, 40, 400], [1720, 2080, 40, 420]] as const) { const a = (s0 + s1) / 2 / R, sh = shotsFor(a); if (!sh.length || (range && (a < range[0] || a > range[1]))) continue; const c = new GeoBuilder('incline' + s0), L: Lit[] = []; incline(c, new Rng(s1), s0, s1, y0, y1, L); ctx.add(c.build(ctx.materials, 'wall:incline'), { shots: sh }); emit(sh, (s0 + s1) / 2, L); tris += c.triangles; }
   console.log(`[build] wall ${tris} tris, ${huts} huts, ${PLAN.leaks.length} leaks`);
 }

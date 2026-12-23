@@ -33,7 +33,7 @@ export function laneVehicles(l: Lane, t: number): Vehicle[] {
 /** cargo drones with slung loads: slower, alone, each on its own loop between two roofs */
 export const DRONES: { path: Path; speed: number; phase: number; seed: number; shots: ShotId[] }[] = [
   { path: mk([[-60, 150, -150], [-10, 138, -118], [30, 134, -96], [90, 156, -60]]), speed: 7, phase: 20, seed: 1, shots: [3] }, { path: mk([[70, 292, 120], [120, 300, 150], [190, 306, 120], [260, 318, 40]]), speed: 9, phase: 40, seed: 2, shots: [4] },
-  { path: mk([[250, 300, -60], [214, 286, -160], [140, 280, -300], [60, 300, -480]]), speed: 11, phase: 90, seed: 3, shots: [4] }, { path: mk([[-1690, 1130, 1560], [-1600, 1118, 1500], [-1490, 1100, 1450], [-1350, 1080, 1420]]), speed: 16, phase: 60, seed: 4, shots: [5] },
+  { path: mk([[250, 300, -60], [214, 286, -160], [140, 280, -300], [60, 300, -480]]), speed: 11, phase: 90, seed: 3, shots: [4] }, { path: mk([[-1960, 1290, 2700], [-1880, 1306, 2655], [-1800, 1316, 2620], [-1690, 1322, 2590]]), speed: 11, phase: 0, seed: 4, shots: [5] },
 ];
 /** s along the path; the loop is long enough that no drone turns round inside its shot */
 export const droneAt = (i: number, t: number) => { const d = DRONES[i]; return pathAt(d.path, (d.speed * (t - 12) + d.phase) % d.path.len); };
@@ -48,7 +48,7 @@ export function shipAt(s: Ship, t: number): { p: V3; heading: number } { const r
 
 /** gull flocks: centre path + per-bird offsets. They give the big things their size */
 export const FLOCKS: { from: V3; to: V3; t0: number; t1: number; count: number; spread: number; seed: number; shots: ShotId[] }[] = [
-  { from: [96, 296, 60], to: [232, 312, -30], t0: 17, t1: 23, count: 11, spread: 16, seed: 1, shots: [4] }, { from: [-1790, 1085, 1650], to: [-1660, 1150, 1540], t0: 23, t1: 30, count: 9, spread: 22, seed: 2, shots: [5] }, { from: [30, 168, -150], to: [-50, 176, -120], t0: 12, t1: 17, count: 8, spread: 14, seed: 3, shots: [3] },
+  { from: [96, 296, 60], to: [232, 312, -30], t0: 17, t1: 23, count: 11, spread: 16, seed: 1, shots: [4] }, { from: [-1880, 1240, 2230], to: [-1790, 1322, 2180], t0: 23, t1: 30, count: 9, spread: 22, seed: 2, shots: [5] }, { from: [30, 168, -150], to: [-50, 176, -120], t0: 12, t1: 17, count: 8, spread: 14, seed: 3, shots: [3] },
 ];
 export function birdAt(f: number, i: number, t: number): { p: V3; flap: number } { const F = FLOCKS[f], k = (t - F.t0) / (F.t1 - F.t0), h = (j: number) => hash2(i * 13 + j, F.seed * 71) - 0.5; return { p: [0, 1, 2].map(j => lerp(F.from[j], F.to[j], k) + h(j) * F.spread * (j === 1 ? 0.5 : 1.6) + Math.sin(t * (0.5 + 0.3 * h(5)) + h(6) * 9) * 1.6) as V3, flap: Math.sin(t * (17 + 5 * h(7)) + h(8) * 6) }; }
 

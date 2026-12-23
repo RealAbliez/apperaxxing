@@ -3,8 +3,10 @@ import { GeoBuilder } from '../core/kit';
 import { MAT, SPINDLE, WALL } from '../core/canon';
 import { clamp, fbm2, hash2, lerp, noise1, noise2, smoothstep } from '../core/rng';
 import type { CityContext, ShotId, V3 } from '../core/types';
-import { AVENUES, HULLS, fabric, groundY, type Lot, type StyleKey } from '../layout/plan';
-import { Chunks, EMBER, LS, Rng, SODIUM, TUNG, beam, glowQuad, lamp, mulT, need, type T3 } from './util';
+import { watchRoof } from './watchroof';
+import { AVENUES, HULLS, WATCH_ROOF, fabric, groundY, type Lot, type StyleKey } from '../layout/plan';
+import { Chunks, EMBER, LS, Rng, SODIUM, TUNG, beam, glowQuad, lamp, mulT, need, soft, type T3 } from './util';
+import { ropes, ropewalk, type Rope } from './ropewalk';
 import { House, type Kind, type Spec } from './grammar';
 
 const KINDS: Record<StyleKey, [Kind, number][]> = {
@@ -31,11 +33,11 @@ export async function buildFabric(ctx: CityContext) {
   const lots = fabric(), C = new Chunks('fabric', 520); let n = 0, skipped = 0; const occ = new Map<number, Lot[]>(), G = 90, key = (x: number, z: number) => (Math.floor(x / G) + 400) * 1000 + Math.floor(z / G) + 400; for (const l of lots) { const k = key(l.x, l.z); if (!occ.has(k)) occ.set(k, []); occ.get(k)!.push(l); }
   const inside = (x: number, z: number, m: number) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const l of occ.get(key(x + i * G, z + j * G)) ?? []) { const c = Math.cos(l.yaw), s = Math.sin(l.yaw), a = x - l.x, b = z - l.z; if (Math.abs(a * c + b * s) < l.w / 2 + m && Math.abs(a * s - b * c) < l.d / 2 + m) return l; } return null; };
   const sets = new Map<string, ShotId[]>(), glints: { p: V3; w: number; r: number; c: 'sodium' | 'tungsten' | 'ember'; s: ShotId[] }[] = [];
-  const put = (l: Lot, shots: ShotId[], lod: 0 | 1 | 2) => {
-    const r = new Rng(l.seed * 17 + 3), kind = l.pier !== undefined ? 'cradle' : l.name === 'Blind Tower' ? 'blind' : kindOf(l, r), tag = shots.join('') + (lod ? 'n' : ''); sets.set(tag, shots); const b = C.at(l.x, l.z, '#' + tag);
+  const rope: Rope[] = [], put = (l: Lot, shots: ShotId[], lod: 0 | 1 | 2) => {
+    const r = new Rng(l.seed * 17 + 3), kind = l.pier !== undefined ? 'cradle' : l.name === 'Blind Tower' ? 'blind' : l.name === 'Watch House' ? 'watch' : kindOf(l, r), tag = shots.join('') + (lod ? 'n' : ''); sets.set(tag, shots); const b = C.at(l.x, l.z, '#' + tag);
     // clumps of light: whole neighbourhoods asleep, others awake
-    const k = noise2(l.x / 130 + 3, l.z / 130, 61), lit = l.name ? l.lit : clamp(l.lit * (0.2 + 2.6 * smoothstep(0.34, 0.7, k)) * (0.6 + 0.8 * r.next()), 0.006, 0.8), s: Spec = { w: l.w, d: l.d, h: l.h, lit, seed: l.seed, lod, kind, ppm: l.ppm, dens: lod ? 1 : clamp((l.ppm - 0.2) / 0.36, 0.3, 1) }; const H = new House(b, s);
-    b.at([l.x, l.y0, l.z], () => { H.build(); for (const g of H.glints) { const p = b.toWorld(g.p); glints.push({ ...g, p, s: shots }); } }, -l.yaw + r.gauss(0, 0.006), r.gauss(0, 0.0028), r.gauss(0, 0.0028)); n++;
+    const k = noise2(l.x / 130 + 3, l.z / 130, 61), lit = l.name ? l.lit : clamp(l.lit * (0.2 + 2.6 * smoothstep(0.34, 0.7, k)) * (0.6 + 0.8 * r.next()), 0.006, 0.8), watch = kind === 'watch', s: Spec = { w: l.w, d: l.d, h: watch ? WATCH_ROOF.y - l.y0 : l.h, lit, seed: l.seed, lod: watch ? 1 : lod, kind, ppm: l.ppm, dens: lod ? 1 : clamp((l.ppm - 0.2) / 0.36, 0.3, 1) }; const H = new House(b, s), rw = l.name?.startsWith('Ropewalk') ? l.name.charCodeAt(9) - 65 : -1, wob = l.name ? 0 : 1;
+    b.at([l.x, l.y0, l.z], () => { if (rw >= 0) { const g: typeof H.glints = []; rope.push(...ropewalk(b, l.w, l.d, l.h, rw, g)); for (const q of g) glints.push({ ...q, s: shots }); return; } H.build(); if (watch && shots.includes(4)) b.at([0, WATCH_ROOF.y - l.y0, 0], () => watchRoof(ctx, b, l.w, l.d, [4])); for (const g of H.glints) { const p = b.toWorld(g.p); glints.push({ ...g, p, s: shots }); } }, -l.yaw + wob * r.gauss(0, 0.006), wob * r.gauss(0, 0.0028), wob * r.gauss(0, 0.0028)); n++;
   };
   for (const l of lots) {
     const near = need(ctx, l.shots.filter(s => s !== 5)), far = need(ctx, l.shots.filter(s => s === 5)); if (!near.length && !far.length) { skipped++; continue; }
@@ -43,9 +45,10 @@ export async function buildFabric(ctx: CityContext) {
   }
   // the pump flats: beyond the planned lots, out to the foot of the Wall in the east. Low sheds, tank farms, lamps
   if (ctx.shots.includes(5)) { const r = new Rng('pumpflats'); for (let rad = WALL.radius - 230; rad > WALL.radius - 2300; rad -= r.range(95, 130)) for (let u = 0; u < 5200; u += r.range(70, 150)) { const a = u / rad, x = WALL.cx + rad * Math.sin(a) + r.range(-9, 9), z = WALL.cz - rad * Math.cos(a) + r.range(-9, 9); if (Math.hypot(x, z) < 3340 || z > -300 || x > 4500 || r.chance(0.2)) continue; const w = r.range(34, 84), d = r.range(26, 62), h = r.chance(0.12) ? r.range(30, 62) : r.range(7, 20); put({ id: -1, x, z, w, d, yaw: a + r.gauss(0, 0.03), y0: groundY(x, z) - 2, h, storeys: 3, district: 'flats', style: r.pick(['shed', 'shed', 'plant', 'tenement'] as const), tier: 'far', ppm: 0.22, lit: r.range(0.05, 0.25), seed: 90000 + n, shots: [5] }, [5], 0); } }
+  if (rope.length) { sets.set('5', [5]); ropes((x, z) => C.at(x, z, '#5'), rope); }
   if (ctx.shots.includes(5)) streets(ctx, C, sets, inside, glints);
   let tris = 0; const by = new Map<string, number>(); for (const [k, b] of C.map) { const s = sets.get(k.split('#')[1])!; tris += b.triangles; by.set(s.join(''), (by.get(s.join('')) ?? 0) + b.triangles); ctx.add(b.build(ctx.materials, 'fabric:' + k), { shots: s }); await ctx.yield('streets and roofs'); }
-  for (const g of glints) ctx.lights.add({ pos: g.p, color: LS[g.c], power: g.w, radius: g.r, shots: g.s, name: 'street' });
+  for (const g of glints) ctx.lights.add({ pos: g.p, color: LS[g.c], power: g.w, radius: soft(g.w, g.r), shots: g.s, name: 'street' });
   console.log(`[build] fabric ${n} houses, ${Math.round(tris / 1000)}k tris (${[...by].map(([k, v]) => k + ':' + Math.round(v / 1000) + 'k').join(' ')}), ${C.map.size} chunks, ${glints.length} street lights`);
 }
 

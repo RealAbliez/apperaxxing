@@ -12,7 +12,7 @@ import { ballPoint, DIM, discPoint, pixelJitter, sample2 } from './sampling';
 import { basis } from './view';
 
 export interface Visit { l: CityLight; id: number; w: number; /** visits in the frame, and which one this is */ c: number; k: number; shadow: boolean; key: boolean }
-export interface LightPlan { N: number; passes: Visit[][]; keys: number; total: number; dropped: number; guests: number; plain: number }
+export interface LightPlan { N: number; passes: Visit[][]; keys: number; total: number; dropped: number; guests: number; plain: number; /** share of the ranked importance that was left out */ lost: number }
 /** surface points the shot sees: x, y, z, weight */
 export type Probe = Float32Array;
 
@@ -36,7 +36,7 @@ export function planLights(lights: CityLight[], views: Probe[], N: number, cfg: 
   const passes: Visit[][] = Array.from({ length: N }, () => []); let sh = 0; keys.forEach((l, id) => { const shadow = !!l.shadow && !l.fill && sh < cfg.maxShadowKeys; if (shadow) sh++; for (let i = 0; i < N; i++) passes[i].push({ l, id, w: 1, c: N, k: i, shadow, key: true }); });
   if (N < 16) { // preview: the same strongest lights every pass, scaled up a little for the ones left out
     const take = ranked.slice(0, cfg.lightsPerPass), got = take.reduce((s, r) => s + r.v, 0), w = Math.min(1.4, got > 0 ? all / got : 1); for (let i = 0; i < N; i++) take.forEach((r, j) => passes[i].push({ l: r.l, id: keys.length + j, w: r.l.fill ? 1 : w, c: N, k: i, shadow: false, key: false }));
-    return { N, passes, keys: keys.length, total: lights.length, dropped: ranked.length - take.length, guests: 0, plain: take.length };
+    return { N, passes, keys: keys.length, total: lights.length, dropped: ranked.length - take.length, guests: 0, plain: take.length, lost: 1 - got / (all || 1) };
   }
   // positions of the passes on the pixel filter: a light's few visits should be spread over it, or its light would be aliased
   const px = Array.from({ length: N }, (_, i) => pixelJitter(sample2(i, DIM.pixel)));
@@ -48,7 +48,7 @@ export function planLights(lights: CityLight[], views: Probe[], N: number, cfg: 
   const lo = Math.max(2, N >> 4), lg = Math.max(2, N >> 5), slots = N * cfg.guests, cand = ranked.filter(r => !r.l.fill).slice(0, Math.floor(slots / lg)), isG = new Set(cand.map(r => r.l)), plain = ranked.filter(r => !isG.has(r.l));
   place(cand, allot(cand.map(r => r.v), slots, lg, N), cfg.guests, true, keys.length);
   const cap = cfg.lightsPerPass, room = N * cap, low = Math.max(1, Math.min(lo, Math.floor(room / Math.max(1, plain.length)))), fit = plain.slice(0, room); place(fit, allot(fit.map(r => r.v), room, low, N), cap, false, keys.length + cand.length);
-  return { N, passes, keys: keys.length, total: lights.length, dropped: plain.length - fit.length, guests: cand.length, plain: fit.length };
+  return { N, passes, keys: keys.length, total: lights.length, dropped: plain.length - fit.length, guests: cand.length, plain: fit.length, lost: 1 - [...cand, ...fit].reduce((s, r) => s + r.v, 0) / (all || 1) };
 }
 
 export const LIGHT_W = 6, MAX_LIGHTS = 256;
@@ -63,7 +63,7 @@ export class LightTable {
       if (n >= MAX_LIGHTS) break; const l = v.l, u = sample2(v.k, DIM.light + 2 * v.id), w = sample2(v.k, DIM.light + 2 * v.id + 1); const r = l.radius; let p: V3;
       if (l.dir) { const [a, b] = basis(l.dir), q = discPoint(u); p = [0, 1, 2].map(i => l.pos[i] + r * (a[i] * q[0] + b[i] * q[1])) as V3; } else { const q = ballPoint(u, w[0]); p = [l.pos[0] + r * q[0], l.pos[1] + r * q[1], l.pos[2] + r * q[2]]; }
       const f = l.power * flicker(l.flicker ?? 0, t) * v.w, range = rangeOf(l), subR = Math.max(0.01, r * 1.1 / Math.sqrt(v.c)); if (!(f > 0)) continue;
-      const slot = slotOf(v); if (slot >= 0) { this.shadowed++; if (v.key) this.shadowedKeys++; } const g = glows(v), half = g && v.c >= 4, gn = half ? (v.c + 1) >> 1 : v.c, gk = half ? v.k >> 1 : v.k; if (g) this.glowing++; if (l.fill) this.fills++; this.data.set([p[0], p[1], p[2], range, l.color[0] * f, l.color[1] * f, l.color[2] * f, r, ...(l.dir ?? [0, 0, 0]), l.dir ? l.cosOuter ?? 9 : -9, l.cosInner ?? 0, (l.fog ?? 1) * (g ? v.c / gn : 1), l.fill ? 1 : 0, slot, ...l.pos, subR, captured(l.pos), v.w, v.key ? 1 : 0, (gk + 0.5) / gn], n * LIGHT_W * 4);
+      const slot = slotOf(v); if (slot >= 0) { this.shadowed++; if (v.key) this.shadowedKeys++; } const g = glows(v), half = g && v.c >= 4, gn = half ? (v.c + 1) >> 1 : v.c, gk = half ? v.k >> 1 : v.k; if (g) this.glowing++; if (l.fill) this.fills++; this.data.set([p[0], p[1], p[2], range, l.color[0] * f, l.color[1] * f, l.color[2] * f, r, ...(l.dir ?? [0, 0, 0]), l.dir ? l.cosOuter ?? 9 : -9, l.cosInner ?? 0, (l.fog ?? 1) * (g ? v.c / gn : 1), v.shadow && !v.key ? Math.min(6, Math.ceil(12 / v.c)) : 0 /* glow points of a guest: at least 12 over the frame */, slot, ...l.pos, subR, captured(l.pos), v.w, v.key ? 1 : 0, (gk + 0.5) / gn], n * LIGHT_W * 4);
       this.list.push({ v, pos: p, range, subR }); n++;
     }
     this.tex.needsUpdate = true; return n;

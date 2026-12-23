@@ -10,9 +10,8 @@ float person(vec2 p,float s,float t){float k=.94+.12*hash11(s);p/=k;float sw=.01
   float d=length((p-vec2(.015,1.57))*vec2(1.12,.92))-.105;d=min(d,seg2(p,vec2(0.,1.36),vec2(.01,1.50))-.055);d=min(d,bx(p,vec2(0.,1.12),vec2(.135-.05*(1.4-p.y)*.6,.24))-.055);
   d=min(d,seg2(p,vec2(-.19,1.33),vec2(-.235,1.06))-.048);d=min(d,seg2(p,vec2(-.235,1.06),vec2(hash11(s+1.)<.5?-.10:-.25,.84))-.04);d=min(d,seg2(p,vec2(.19,1.33),vec2(.25,1.04))-.048);d=min(d,seg2(p,vec2(.25,1.04),vec2(.22,.82))-.04);
   d=min(d,seg2(p,vec2(-.085,.86),vec2(-.10,.05))-.075);d=min(d,seg2(p,vec2(.085,.86),vec2(.11,.05))-.075);return d*k;}
-/* pot plant: two rosettes of long leaves and a few stems. p from the rim of the pot, up. <0 inside */
-float plant(vec2 p,float s,float R){float d=9.;for(int i=0;i<2;i++){float f=float(i);vec2 q=p-vec2((hash11(s+f)-.5)*R*.5,R*(.55+.5*f));float a=atan(q.x,q.y),l=length(q)/R;float n=5.+floor(4.*hash11(s+f+3.));float k=a*n/6.2832+hash11(s+f*7.),c=floor(k),t=abs(fract(k)-.5)*2.;float ln=(.65+.5*hash11(c+s*3.+f))*(1.-.12*f);float w=.62*sin(3.1416*clamp(l/ln,0.,1.))*pow(max(0.,1.-l/ln),.25);d=min(d,(t*l*3.1416/n*1.9-w*.26)*R+step(ln,l)*.2);}
-  d=min(d,seg2(p,vec2(0.),vec2((hash11(s)-.5)*R*.5,R*.7))-.004);return d;}
+/* pot plant: strap leaves that rise from the pot and bend out. p from the rim of the pot, up. <0 inside */
+float plant(vec2 p,float s,float R){if(p.y<-.02||p.y>R*1.9||abs(p.x)>R*1.3)return 9.;float d=9.,y=p.y/R,x=p.x/R;for(int i=0;i<6;i++){vec3 h=hash32(vec2(float(i),s*7.3));float si=mod(float(i),2.)*2.-1.;float H=.75+1.05*h.x*(1.-.45*h.y);float t=clamp(y/H,0.,1.);float ax=si*h.y*(.18*t+.85*t*t)+(h.z-.5)*.12;float w=(.045+.075*h.z)*pow(sin(3.1416*min(.98,t*.86+.13)),.7);d=min(d,(abs(x-ax)-w)*R+step(H,y));}return d;}
 /* rows of things on shelves. returns albedo, a = 1 where something stands, <0 the board itself */
 vec4 shelves(vec2 p,float seed,float pitch,float fill,float vivid){
   float r=floor(p.y/pitch),y=p.y-r*pitch;if(y<.028)return vec4(.11,.075,.045,-1.);y-=.028;
@@ -25,11 +24,11 @@ vec4 shelves(vec2 p,float seed,float pitch,float fill,float vivid){
   else{float th=.045;ht=th*(2.+floor(h.x*5.));if(y>min(ht,H))return vec4(0.);wd=cw*(.46-.03*hash11(floor(y/th)+c));if(abs(x)>wd)return vec4(0.);sh=mix(.45,1.,smoothstep(0.,.35,fract(y/th)));a*=.6+.7*hash12(vec2(floor(y/th),c+seed));}
   return vec4(a*sh*mix(.55,1.,smoothstep(pitch,pitch*.55,y)),1.);}
 vec3 wallCol(float s){float h=fract(s*7.31);return h<.24?vec3(.50,.42,.29):h<.42?vec3(.38,.245,.12):h<.56?vec3(.19,.235,.165):h<.62?vec3(.235,.125,.085):h<.84?vec3(.34,.325,.29):vec3(.15,.095,.055);}
-vec3 lampPos(Room R,vec3 o,vec3 p){vec3 s=R.s,h=hash32(vec2(R.seed,3.7)),h2=hash32(vec2(R.seed,9.1));int ty=R.type;vec3 L=vec3(s.x*mix(.32,.68,h.y),s.y-mix(.35,.85,h2.x),min(s.z*.5,1.2+1.6*h2.y));if(ty==3)L.y=s.y-1.05;if(ty==4)L=vec3(o.x*.3+s.x*.35,s.y-.9,s.z*.55);if(ty==5||ty==7||ty==12)L.y=s.y-.06;if(ty==8||ty==6)L=vec3(s.x*.5,s.y-.18,ty==6?floor(clamp(p.z,0.,s.z-.1)/2.4)*2.4+1.2:s.z*.6);if(ty==14)L=vec3(s.x*.5,1.1,s.z-.5);if(ty==9)L=vec3(p.x*.7+s.x*.15,s.y-.25,p.z*.6+.4);return L;}
+vec3 lampPos(Room R,vec3 o,vec3 p){vec3 s=R.s,h=hash32(vec2(R.seed,3.7)),h2=hash32(vec2(R.seed,9.1));int ty=R.type;vec3 L=vec3(s.x*mix(.32,.68,h.y),s.y-mix(.35,.85,h2.x),min(s.z*.5,1.2+1.6*h2.y));if(ty==3)L.y=s.y-1.05;if(ty==4)L=vec3(o.x*.3+s.x*.35,s.y-.9,s.z*.55);if(ty==5||ty==7||ty==12)L=vec3(p.x*.8+s.x*.1,s.y-.06,clamp(p.z,.8,max(.9,s.z-.9)));if(ty==8||ty==6)L=vec3(s.x*.5,s.y-.18,ty==6?floor(clamp(p.z,0.,s.z-.1)/2.4)*2.4+1.2:s.z*.6);if(ty==14)L=vec3(s.x*.5,1.1,s.z-.5);if(ty==9)L=vec3(p.x*.7+s.x*.15,s.y-.25,p.z*.6+.4);return L;}
 /** q = 0 cheap (no furniture detail) .. 1 full. returns radiance seen along the ray */
 vec3 roomTrace(vec3 o,vec3 d,Room R,float q){
   vec3 s=R.s;float sd=R.seed;int ty=R.type;vec3 inv=1./max(abs(d),vec3(1e-4));vec3 t3=vec3((d.x>0.?s.x-o.x:o.x)*inv.x,(d.y>0.?s.y-o.y:o.y)*inv.y,(s.z-o.z)*inv.z);float t=min(t3.x,min(t3.y,t3.z));vec3 p=o+d*t;int ax=t3.x<=t?0:(t3.y<=t?1:2);
-  vec3 h=hash32(vec2(sd,3.7)),h2=hash32(vec2(sd,9.1));vec3 wc=wallCol(h.x);bool tiled=ty==1||ty==10||ty==12;if(tiled)wc=mix(vec3(.46,.44,.36),vec3(.22,.29,.22),step(.55,h.y));if(ty==14)wc=vec3(.24,.07,.045);if(ty==7||ty==11)wc=mix(wc,vec3(.33,.31,.26),.6);if(ty==6||ty==8)wc=mix(wc,vec3(.30,.29,.25),.7);
+  vec3 h=hash32(vec2(sd,3.7)),h2=hash32(vec2(sd,9.1));vec3 wc=wallCol(h.x);bool tiled=ty==1||ty==10||ty==12;if(tiled)wc=mix(vec3(.46,.44,.36),vec3(.275,.300,.210),step(.55,h.y));if(ty==14)wc=vec3(.24,.07,.045);if(ty==7||ty==11)wc=mix(wc,vec3(.33,.31,.26),.6);if(ty==6||ty==8)wc=mix(wc,vec3(.30,.29,.25),.7);
   /* lamp */
   bool strip=ty==5||ty==7||ty==12;vec3 L=lampPos(R,o,p);
   vec3 n=ax==0?vec3(-sign(d.x),0,0):ax==1?vec3(0,-sign(d.y),0):vec3(0,0,-1);vec3 alb=wc;float gloss=0.;vec2 wp=ax==0?p.zy:ax==1?p.xz:p.xy;
@@ -69,14 +68,14 @@ vec3 roomTrace(vec3 o,vec3 d,Room R,float q){
         else if(ty==14){m=1.;}
       }else{ /* near the glass: plants, a figure, things on the sill */
         if(hh.x<.16||ty==4&&hh.x<.35||ty==12&&hh.x<.5){m=person(vec2(k.x-s.x*mix(.3,.7,hh.y),k.y),sd+hh.z,uTime);a=vec3(.05,.04,.035);}
-        else if(hh.x<.42&&ty!=5&&ty!=8&&ty!=6){float cx=s.x*mix(.2,.8,hh.y);vec2 g=k-vec2(cx,.88);m=max(abs(g.x)-.075+.03*(.12-g.y),abs(g.y-.05)-.07);a=vec3(.20,.095,.055);float pl=plant(g-vec2(0.,.11),sd+hh.z,.17+.10*hh.z);if(pl<0.){m=pl;a=vec3(.040,.062,.020)*(.7+.6*hash12(floor(k*31.)));}}
+        else if(hh.x<.42&&ty!=5&&ty!=8&&ty!=6&&ty!=7&&ty!=3&&ty!=11&&ty!=12){float cx=s.x*mix(.2,.8,hh.y);vec2 g=k-vec2(cx,.88);m=max(abs(g.x)-.075+.03*(.12-g.y),abs(g.y-.05)-.07);a=vec3(.20,.095,.055);float pl=plant(g-vec2(0.,.11),sd+hh.z,.17+.10*hh.z);if(pl<0.){m=pl;a=vec3(.040,.062,.020)*(.7+.6*hash12(floor(k*31.)));}}
       }
       if(m<0.){vec3 pp=vec3(k,z),ll=L-pp;float rr=dot(ll,ll);float fr=ll.z<0.?1.:.30;float e=fr*abs(ll.z)/sqrt(rr)/(rr+.35)*5.6+amb*.8+.12;vec3 cc=a*e+vec3(.9,.85,.7)*front*.9;cc+=R.col*0.;c=cc;tEnd=tk;}
     }}
   /* the lamp itself */
   if(ty!=5&&ty!=7&&ty!=12&&ty!=9){vec3 ol=L-o;float b=dot(ol,d);if(b>0.&&b<tEnd){float r=ty==14?.05:.085;vec3 cp=o+d*b-L;float dd=length(cp);float shade=ty==4||ty==3||h.y>.4?1.:0.;if(shade>.5){float w=.05+.17*clamp((.16-cp.y)/.20,0.,1.);if(cp.y>-.04&&cp.y<.16&&abs(cp.x)<w)c=wallCol(h2.x+.3)*(.6+1.2*smoothstep(.16,-.04,cp.y))*1.2;}float lit=smoothstep(r,r*.55,length(cp*vec3(1.,shade>.5?1.8:1.,1.)+vec3(0.,shade*.07,0.)));c=mix(c,vec3(9.),lit);if(abs(cp.x)<.006&&cp.y>.1)c*=.25;c+=.055/(dd*dd*6.+.10)*q*.6;}}
   if(ty==14){vec2 g=vec2(fract((o+d*((s.z-.62-o.z)*inv.z)).x/.13)-.5,(o+d*((s.z-.62-o.z)*inv.z)).y-.98);float f=length(g*vec2(.13,1.)-vec2(0.,.0));c+=vec3(1.6,.9,.35)*smoothstep(.03,.0,f)*4.*(.8+.2*sin(uTime*9.+sd));}
-  return c*R.col*R.lev;
+  return c*R.col*R.lev*(strip?1.6:1.3);
 }
 /* light sources of the city, warm to very warm; h picks one */
 vec3 lampColour(float h){return h<.40?vec3(1.,.585,.270):h<.68?vec3(1.,.455,.150):h<.84?vec3(1.,.745,.480):h<.94?vec3(.95,.330,.095):vec3(.96,.90,.72);}

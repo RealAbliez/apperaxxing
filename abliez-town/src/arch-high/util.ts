@@ -95,5 +95,7 @@ export class Chunks {
   at(x: number, z: number, tag = ''): GeoBuilder { const k = `${Math.floor(x / this.cell)}_${Math.floor(z / this.cell)}${tag}`; let b = this.map.get(k); if (!b) this.map.set(k, b = new GeoBuilder(this.name + k)); return b; }
   flush(ctx: CityContext, shots: ShotId[], o: { cast?: boolean } = {}) { let n = 0; for (const [k, b] of this.map) { n += b.triangles; ctx.add(b.build(ctx.materials, `${this.name}:${k}`), { shots, ...o }); } this.map.clear(); return n; }
 }
+/** emitter radius that keeps a light's own brightness at or below about 25: wet surfaces mirror the emitter, and a point source would leave a firefly */
+export const soft = (power: number, r: number) => Math.max(r, Math.sqrt(power / 78));
 export const need = (ctx: CityContext, s: ShotId[]): ShotId[] => s.filter(x => ctx.shots.includes(x));
 export { Rng, clamp, lerp };

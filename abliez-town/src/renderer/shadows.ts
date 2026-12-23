@@ -17,9 +17,11 @@ const setup = (m: THREE.Material) => { m.side = THREE.DoubleSide; m.colorWrite =
 const FACES: { F: V3; U: V3; cx: number; cy: number }[] = [{ F: [1, 0, 0], U: [0, 1, 0], cx: 0, cy: 0 }, { F: [-1, 0, 0], U: [0, 1, 0], cx: 1, cy: 0 }, { F: [0, 1, 0], U: [0, 0, 1], cx: 2, cy: 0 }, { F: [0, -1, 0], U: [0, 0, 1], cx: 0, cy: 1 }, { F: [0, 0, 1], U: [0, 1, 0], cx: 1, cy: 1 }, { F: [0, 0, -1], U: [0, 1, 0], cx: 2, cy: 1 }];
 const FACE_TAN = Math.tan(45.8 * Math.PI / 180);
 export const MAX_SLOTS = 16;
+/** layers for the depth pass before each G-buffer */
+export const PRE = { main: 29, reflect: 30 } as const;
 export class Shadows {
   dome!: THREE.WebGLRenderTarget; moon!: THREE.WebGLRenderTarget; atlas!: THREE.WebGLRenderTarget; slots = new Float32Array(4 * 4 * MAX_SLOTS); slotTex: THREE.DataTexture; faces = 0;
-  private view = new View(); private size = ''; private d0 = setup(plain()); private d1 = setup(plain()); private list: { o: THREE.Mesh; main: THREE.Material | THREE.Material[]; depth: THREE.Material | THREE.Material[] }[] = [];
+  private view = new View(); private size = ''; private d0 = setup(plain()); private d1 = setup(plain()); private list: { o: THREE.Mesh; main: THREE.Material | THREE.Material[]; depth: THREE.Material | THREE.Material[]; pre: THREE.Material | THREE.Material[] }[] = []; private pres = new Map<THREE.Material, THREE.Material>();
   constructor(private gl: THREE.WebGLRenderer, public u: Uni) { this.slotTex = new THREE.DataTexture(this.slots, 4, MAX_SLOTS, THREE.RGBAFormat, THREE.FloatType); this.slotTex.needsUpdate = true; }
   configure(c: RendererConfig) {
     const k = [c.domeMap, c.moonMap, c.atlas].join(); if (k === this.size) return; this.free(); this.size = k; const map = (n: number) => target(Math.max(1, n), Math.max(1, n), [{ type: THREE.UnsignedByteType, format: THREE.RedFormat }], true); this.dome = map(c.domeMap); this.moon = map(c.moonMap); this.atlas = map(c.atlas);
@@ -28,9 +30,19 @@ export class Shadows {
   /** find the casters once per frame; materials are swapped for their depth twins around the shadow stage */
   collect(city: City) {
     this.list = []; const pick = (o: THREE.Mesh, m: THREE.Material) => { const t = m.userData?.depth as THREE.Material | undefined; return t ? setup(t) : (o as unknown as THREE.InstancedMesh).isInstancedMesh ? this.d1 : this.d0; };
-    const walk = (o: THREE.Object3D) => { if (!o.visible) return; const m = o as THREE.Mesh; if (m.material && m.geometry && o.layers.isEnabled(LAYER.cast)) this.list.push({ o: m, main: m.material, depth: Array.isArray(m.material) ? m.material.map(x => pick(m, x)) : pick(m, m.material) }); for (const c of o.children) walk(c); }; walk(city.scene);
+    const walk = (o: THREE.Object3D) => { if (!o.visible) return; const m = o as THREE.Mesh; if (m.material && m.geometry) {
+        const cast = o.layers.isEnabled(LAYER.cast), mm = m.material, all = Array.isArray(mm) ? mm : [mm]; if (cast) { const depth = all.map(x => pick(m, x)), pre = all.map((x, i) => this.preOf(x, depth[i])); this.list.push(Array.isArray(mm) ? { o: m, main: mm, depth, pre } : { o: m, main: mm, depth: depth[0], pre: pre[0] }); }
+        const solid = cast && all.every(x => !x.transparent && (x.userData?.depth || !/\bdiscard\b/.test((x as THREE.ShaderMaterial).fragmentShader ?? ''))); for (const [from, to] of [[LAYER.main, PRE.main], [LAYER.reflect, PRE.reflect]]) if (solid && o.layers.isEnabled(from)) o.layers.enable(to); else o.layers.disable(to);
+      } for (const c of o.children) walk(c); }; walk(city.scene);
   }
   begin() { for (const e of this.list) { e.main = e.o.material; e.o.material = e.depth; } } end() { for (const e of this.list) e.o.material = e.main; }
+  /** the same swap for the depth pass that runs before a G-buffer: afterwards only visible pixels run the costly surface shaders */
+  beginPre() { for (const e of this.list) { e.main = e.o.material; e.o.material = e.pre; } }
+  /** depth-only version of a surface material: its own vertex shader, so that both passes land on exactly the same depth (or its twin, when it has one). Pushed back a hair for safety */
+  private preOf(m: THREE.Material, d: THREE.Material): THREE.Material {
+    let c = this.pres.get(m); if (c) return c; const own = !m.userData?.depth && (m as THREE.ShaderMaterial).isShaderMaterial, from = (own ? m : d) as THREE.ShaderMaterial, a = from.clone(); c = a; if (from.uniforms) a.uniforms = from.uniforms;
+    if (own) { a.fragmentShader = 'void main(){}'; a.userData = {}; } a.onBeforeCompile = from.onBeforeCompile; a.customProgramCacheKey = from.customProgramCacheKey; a.side = m.side; a.colorWrite = false; a.polygonOffset = true; a.polygonOffsetFactor = 1; a.polygonOffsetUnits = 16; this.pres.set(m, c); return c;
+  }
   private draw(city: City, rt: THREE.WebGLRenderTarget, x = 0, y = 0, w = rt.width, h = rt.height, clear = true) { rt.viewport.set(x, y, w, h); rt.scissor.set(x, y, w, h); rt.scissorTest = true; this.gl.setRenderTarget(rt); if (clear) this.gl.clear(false, true, false); this.view.cam.layers.set(LAYER.cast); this.gl.render(city.scene, this.view.cam); }
   /** orthographic map over a sphere of the world, looking from `dir` (toward the light). spin and off (0..1) move the texel grid between passes, so its steps average out */
   ortho(city: City, which: 'dome' | 'moon', dir: V3, c: V3, R: number, spin: number, off: [number, number], slope: number) {
@@ -52,5 +64,5 @@ export class Shadows {
     }); this.slotTex.needsUpdate = true;
   }
   private free() { for (const t of [this.dome, this.moon, this.atlas]) if (t) { t.depthTexture?.dispose(); t.dispose(); } this.size = ''; }
-  dispose() { this.free(); this.slotTex.dispose(); this.d0.dispose(); this.d1.dispose(); this.list = []; }
+  dispose() { this.free(); this.slotTex.dispose(); this.d0.dispose(); this.d1.dispose(); for (const m of this.pres.values()) m.dispose(); this.pres.clear(); this.list = []; }
 }

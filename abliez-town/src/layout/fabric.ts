@@ -21,12 +21,12 @@ export interface Lot { id: number; x: number; z: number; w: number; d: number; y
 export interface CrownTower { id: number; x: number; z: number; w: number; d: number; yaw: number; h: number; /** 1 blade, 2 twin slab with a slot, 3 three pieces that nearly touch */ pieces: 1 | 2 | 3; hero?: boolean; name?: string; seed: number }
 const CA = 39 * Math.PI / 180, CR = [Math.cos(CA), Math.sin(CA)], CF = [Math.sin(CA), -Math.cos(CA)];
 export const CROWN_TOWERS: CrownTower[] = ([
-  // skyline, left to right: three low, a gap, two rising, the peak, a shoulder, a gap, the answer, a long fall
-  [-415, 40, 56, 48, 470, 1], [-352, -80, 58, 50, 592, 2], [-262, 100, 50, 46, 518, 1], [-128, -20, 66, 54, 762, 3, 'Vesper Hydraulic'], [-42, 110, 52, 48, 640, 1], [60, 30, 74, 62, 930, 3, 'Orlo-March'], [150, -60, 54, 46, 698, 2, 'Quill & Tarn'],
-  [268, 60, 58, 50, 838, 2, 'Ascendant Freight'], [350, -40, 52, 48, 608, 1], [436, 110, 56, 50, 662, 1], [524, 20, 52, 50, 482, 3], [604, 150, 48, 46, 424, 1],
-  // depth: lower towers behind and in front
-  [-205, 330, 54, 48, 556, 2], [120, 340, 54, 50, 650, 1], [-90, -270, 56, 48, 440, 1], [215, -290, 52, 50, 502, 2], [400, -260, 50, 46, 432, 1],
-] as [number, number, number, number, number, 1 | 2 | 3, string?][]).map(([u, v, w, d, h, pieces, name], id) => ({ id, x: CROWN.x + CR[0] * (u * 0.84 + 130) + CF[0] * v, z: CROWN.z + CR[1] * (u * 0.84 + 130) + CF[1] * v, w, d, yaw: CA + (id % 4 - 1.5) * 0.05, h, pieces, hero: h > 700, name, seed: 1500 + id }));
+  // skyline, left to right: three low, a gap, two rising, THE peak, one shoulder, a wide gap, the second peak, then steps down
+  [-560, 40, 54, 48, 446, 1], [-468, -60, 60, 50, 548, 2], [-398, 90, 48, 46, 430, 1], [-232, -20, 66, 54, 702, 3, 'Vesper Hydraulic'], [-150, 80, 50, 46, 540, 1], [-8, 30, 78, 64, 930, 3, 'Orlo-March'], [92, -50, 52, 46, 626, 2, 'Quill & Tarn'],
+  [286, 50, 62, 52, 800, 2, 'Ascendant Freight'], [372, -40, 50, 46, 566, 1], [478, 90, 54, 48, 486, 1], [556, 10, 48, 48, 442, 3], [664, 120, 46, 44, 420, 1],
+  // depth: lower towers tucked behind and in front of the groups, so the gaps between them stay open
+  [-300, 330, 50, 46, 520, 2], [-62, 340, 52, 48, 604, 1], [-172, -270, 54, 48, 420, 1], [368, -290, 50, 48, 448, 2], [560, -250, 48, 44, 424, 1],
+] as [number, number, number, number, number, 1 | 2 | 3, string?][]).map(([u, v, w, d, h, pieces, name], id) => ({ id, x: CROWN.x + CR[0] * (u + 80) + CF[0] * v, z: CROWN.z + CR[1] * (u + 80) + CF[1] * v, w, d, yaw: CA + (id % 4 - 1.5) * 0.05, h, pieces, hero: h > 700, name, seed: 1500 + id }));
 export const CROWN_BASE = 22;
 
 /** general ground level: flooded in the south, a shelf at the Drop, falling again to the foot of the Wall */
@@ -35,13 +35,17 @@ export const groundY = (x: number, z: number) => lerp(0, 13, smoothstep(60, -140
 // ---------- landmarks, placed by hand ----------
 type L = [name: string, x: number, z: number, w: number, d: number, yaw: number, top: number, style: StyleKey, lit: number];
 export const LANDMARKS: L[] = [
-  ['Blind Tower', 94, 70, 54, 44, 0.04, 372, 'dark', 0.012], // hides the whale at the start of shot 4; almost no lights
+  ['Blind Tower', 84, 70, 36, 34, 0.04, 334, 'dark', 0.012], // hides the whale at the start of shot 4; almost no lights
   ['Watch House', 154, 182, 46, 44, -0.06, 277.5, 'tenement', 0.3], // the roof under the shot 4 camera
   // the Shoulder: the valley of towers the whale swims through; their south and west faces take its light
   ['Shoulder A', 296, -122, 42, 40, -0.35, 356, 'tower', 0.16], ['Shoulder B', 330, -262, 46, 38, -0.2, 300, 'slab', 0.26], ['Shoulder C', 428, -300, 50, 46, -0.3, 384, 'tower', 0.2], ['Shoulder D', 330, -448, 44, 44, -0.1, 288, 'stack', 0.3], ['Shoulder E', 246, -520, 40, 42, 0.15, 272, 'tower', 0.3],
   ['Shoulder F', 128, -442, 42, 38, 0.05, 240, 'slab', 0.34], ['Shoulder G', 92, -640, 48, 44, 0.2, 262, 'tower', 0.26], ['Shoulder H', 500, -600, 52, 46, -0.2, 344, 'tower', 0.24], ['Shoulder I', 214, -330, 38, 40, 0.1, 226, 'stack', 0.36], ['Shoulder J', -84, -520, 44, 40, -0.1, 214, 'tenement', 0.36], ['Shoulder K', 388, -760, 46, 46, 0.3, 306, 'office', 0.34],
+  // the Ropewalks: dead concrete towers in the southern flats where the elevator's cable was once spun. Only shot 5 sees them: their heads are its foreground
+  ['Ropewalk A', -2052, 1075, 88, 60, 0.34, 948, 'dark', 0.006], ['Ropewalk B', -1846, 944, 84, 56, 0.52, 804, 'dark', 0.006], ['Ropewalk C', -1715, 1165, 104, 62, 0.38, 880, 'dark', 0.006], ['Ropewalk D', -1504, 803, 88, 58, 0.5, 712, 'dark', 0.006], ['Ropewalk E', -1459, 1289, 98, 60, 0.42, 896, 'dark', 0.006],
   ['Drop End', 0, DROP_END.z - DROP_END.d / 2, DROP_END.w, DROP_END.d, 0, DROP_END.top, 'plant', 0.2],
 ];
+/** set for shots 1 and 4, struck for shot 5: from the south-west they cut the line of the Tether */
+export const NOT_IN_5 = ['Blind Tower', 'Watch House'];
 /** roof under the shot 4 camera: parapet, tank, aerials and one person watching. local to Watch House */
 export const WATCH_ROOF = { x: 154, z: 182, w: 46, d: 44, yaw: -0.06, y: 277.5, watcher: [138.7, 277.5, 177.8] as V3, tank: [160, 277.5, 172] as V3 };
 
@@ -164,6 +168,7 @@ function visibility(lots: Lot[]) {
       if (seen) { if (!l.shots.includes(sh.id)) l.shots.push(sh.id); l.ppm = Math.max(l.ppm, ppm); }
     }
   }
+  for (const l of lots) if (NOT_IN_5.includes(l.name ?? '')) l.shots = l.shots.filter(q => q !== 5); // they would stand across the Tether
   for (const l of lots) { l.tier = l.ppm > 6 ? 'near' : l.ppm > 1.6 ? 'mid' : 'far'; l.shots.sort(); }
 }
 

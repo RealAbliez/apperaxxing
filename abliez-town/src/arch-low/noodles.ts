@@ -19,13 +19,14 @@ export function hullPt(B: Boat, s: number, a: number, side: number): V3 {
 }
 /** clinker planking, both sides. cut: gunwale cut away on the +Z side between s0 and s1 down to a0 */
 export function clinker(k: K, B: Boat, tint: string, o: { strakes?: number; nu?: number; band?: string; inside?: boolean } = {}) {
-  const { b, r } = k, n = o.strakes ?? 9, nu = o.nu ?? 36, lap = 0.016;
-  for (const side of [1, -1]) for (let i = 0; i < n; i++) { const a0 = i / n, a1 = (i + 1.12) / n, t = i === n - 1 ? (o.band ?? tint) : i < 2 ? '#3a2a22' : tint; const sd = r.int(1, 999);
-    b.with(wood(t, i < 3 ? 0.9 : 0.65, { mat: MAT.paintedMetal }), () => {
-      const f = (u: number, v: number): V3 => { const s = side > 0 ? u : 1 - u, p = hullPt(B, s, lerp(a0, Math.min(1, a1), v), side); return [p[0], p[1], p[2] + side * lap * (1 - v) + side * (noise2(s * 9, i, sd) - 0.5) * 0.008]; };
-      sheet(b, f, nu, 1, { wear: (_u, v) => (v === 0 ? 0.6 : 0) });
-      sheet(b, (u, v) => { const p = f(u, 0); return [p[0], p[1], p[2] - side * lap * 1.3 * (1 - v)]; }, nu, 1, { ao: () => 0.35 });
-    }); }
+  const { b, r } = k, n = o.strakes ?? 9, nu = o.nu ?? 36, lap = 0.03, shade = (hex: string, q: number) => '#' + [1, 3, 5].map(i => clamp(parseInt(hex.slice(i, i + 2), 16) / 255 * q, 0, 1)).map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('');
+  for (const side of [1, -1]) for (let i = 0; i < n; i++) { const a0 = i / n, a1 = (i + 1.12) / n, t = shade(i === n - 1 ? (o.band ?? tint) : i < 4 ? '#5a2a20' : tint, r.range(0.84, 1.06)); const sd = r.int(1, 999), g = r.range(0.38, 0.6);
+    const f = (u: number, v: number): V3 => { const s = side > 0 ? u : 1 - u, p = hullPt(B, s, lerp(a0, Math.min(1, a1), v), side); return [p[0], p[1], p[2] + side * lap * (1 - v) + side * (noise2(s * 9, i, sd) - 0.5) * 0.012]; };
+    b.with(wood(t, i < 4 ? 0.7 : g, { mat: MAT.paintedMetal }), () => sheet(b, f, nu, 2, { wear: (_u, v) => (v === 0 ? 0.9 : 0), ao: (_u, v) => (v === 1 ? 0.35 : 1) })); // the plank above throws its shadow on the top of this one
+    b.with(wood('#4a3527', 0.8, { ao: 0.12 }), () => sheet(b, (u, v) => { const p = f(u, 0); return [p[0], p[1] + 0.001, p[2] - side * lap * 1.3 * (1 - v)]; }, nu, 1, { ao: () => 0.15 }));
+    // copper rivets along every lap, and a scarf joint or two per plank
+    if (side > 0 && !k.lod) b.with(brass(0.7, '#7a5a3a'), () => { for (let s = 0.05; s < 0.96; s += 0.031) { const p = f(s, 0.1); b.lathe([p[0], p[1], p[2] - 0.001], [0, 0, 1], [[0.0085, 0], [0.006, 0.004], [0.0005, 0.0055]], 6); } });
+    if (side > 0) b.with(wood('#2e2018', 0.9, { ao: 0.2 }), () => { for (let q = 0; q < 2; q++) { const s = r.range(0.12, 0.9), p = f(s, 0.02), e = f(s + 0.008, 0.88); b.tube([[p[0], p[1], p[2] + 0.0005], [e[0], e[1], e[2] + 0.0005]], 0.0028, 4); } }); }
   if (o.inside ?? true) for (const side of [1, -1]) b.with(wood('#4d3b2c', 0.85, { ao: 0.6 }), () => sheet(b, (u, v) => { const s = side > 0 ? 1 - u : u, p = hullPt(B, s, v, side); return [p[0] * 0.995, p[1] + 0.02, p[2] - side * 0.045]; }, nu, 4));
   // stem, stern and keel timbers
   b.with(wood('#4a3527', 0.8), () => { const P: V3[] = []; for (let i = 0; i <= 8; i++) { const q = hullPt(B, 0, 1 - i / 8, 1); P.push([q[0] - 0.02, q[1] + (i ? 0 : 0.12), 0]); } for (let i = 1; i < 12; i++) { const q = hullPt(B, i / 12, 0, 1); P.push([q[0], q[1] - 0.03, 0]); } for (let i = 0; i <= 8; i++) { const q = hullPt(B, 1, i / 8, 1); P.push([q[0] + 0.02, q[1] + (i < 8 ? 0 : 0.14), 0]); } for (let i = 0; i + 1 < P.length; i++) bar(b, P[i], P[i + 1], 0.075, 0.11, 0.01); });
