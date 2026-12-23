@@ -156,7 +156,8 @@ def sockets(W, A, r):
     """Cracks and ledges the builders marked."""
     for n, m, e in W.sockets:
         if not n.startswith('SKT_plant'): continue
-        k = n.split('_')[2]; P = np.asarray(m)[:3, 3][None]; N = UP[None]; s = float(np.linalg.norm(np.asarray(m)[:3, 0]))
+        k = n.split('_')[2]; P = np.asarray(m)[:3, 3][None]; N = UP[None]; s = float(np.linalg.norm(np.asarray(m)[:3, 0])); t, _ = W.cast(P + UP * .3, -UP[None])
+        if t[0] > .75: print('[scatter] no ground under', n, P[0].round(2)); continue
         if k == 'fern': A.fern(P, N, .55 * s)
         elif k == 'grass': A.grass(P, N, .40 * s, ('grass_mid0', 'grass_long0'), each=4)
         elif k == 'flower': A.flower(P, N, .40 * s, ('flower_butter1', 'flower_coral1', 'flower_white0'), each=3)
@@ -181,7 +182,7 @@ def lower():
     P, N, D = G.points(.8, lambda D, P: on(P) * step(.35, .08, foot(D)) * np.clip(wet(P) * .8 + step(.7, .8, fbm(P, 4, 9)) * .6, 0, 1), r); A.flower(P, N, .28, ('mushroom1', 'mushroom1', 'mushroom0'), (.86, .90, .95))
     # old stone: moss on its ledges, ferns in its joints, shoots that hang into the lane
     stone = np.isin(W.mat, ('stone_ruin', 'bone_plaster', 'stone_trim')) & (W.N[:, 1] > .45); q, n, f = W.samples(near=np.c_[C[:, 0], np.full(len(C), 5.0), C[:, 1]], radius=9.0, gap=.30, seed=4, faces=stone); hi = q[:, 1] > .5; q, n = q[hi], n[hi]; k = r.random(len(q)) < step(.42, .62, fbm(q, 2.2, 13)) * .7; A.cushion(q[k], n[k], r.uniform(.18, .40, k.sum()), tone=.88, sink=.2)
-    d, h = spill(W, q); k = (h > 1.6) & (r.random(len(q)) < .55 * step(.40, .6, fbm(q, 2.0, 15))); A.trail(q[k], d[k], np.minimum(h[k] * .5, r.uniform(.5, 1.7, k.sum())), .92); k = (r.random(len(q)) < .035) & (n[:, 1] > .7); A.fern(q[k], n[k], r.uniform(.3, .6, k.sum()), None, .9)
+    d, h = spill(W, q); k = (h > 1.6) & (r.random(len(q)) < .55 * step(.40, .6, fbm(q, 2.0, 15))); A.trail(q[k], d[k], np.minimum(h[k] * .5, r.uniform(.5, 1.7, k.sum())), .92); k = (r.random(len(q)) < .035) & (n[:, 1] > .8) & (W.mat[f[hi]] == 'stone_ruin'); A.fern(q[k], n[k], r.uniform(.3, .6, k.sum()), None, .9)
     # brackets of fungus on damp walls and posts: beside pipes and drips
     wood = np.isin(W.mat, ('wood_beam', 'wood_plank', 'brick_soot', 'plaster_grime', 'stone_ruin')) & (np.abs(W.N[:, 1]) < .3) & (np.minimum(W.X[:, :, :].max(1) - W.X.min(1), 9)[:, 1] > .25); at = [p for p in damp if p[1] < 7] + [np.asarray(m)[:3, 3] for n_, m, e in W.sockets if 'mushroom' in n_]
     if at:

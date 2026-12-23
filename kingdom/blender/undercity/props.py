@@ -61,7 +61,7 @@ def moth_sign(p, at):
         neon(p, f([(0, 0.2), (0.0, -0.34)]), 'magenta', 0.03)
         for m in (-1, 1): neon(p, f([(0.02 * m, 0.2), (0.07 * m, 0.34), (0.17 * m, 0.42)]), 'magenta', 0.014)
     turn(p, [(0.0, -0.02), (0.78, -0.02, 1), (0.78, 0.02, 1), (0.0, 0.02)], 'metal_dark', 18, at=(x, y - 0.2, z), r=(0, 90, 0), tint=(0.5, 0.5, 0.6), scale=(1, 1, 1)); beam(p, [(x, y + 1.0, z + 0.86), (x, y - 1.05, z + 0.90)], 0.07, 0.07, 'metal_dark', c=0.01, ends=(1, 1)); [chain(p, (x, y - 0.2 + d, z + 0.86), (x, y - 0.2 + d, z + 0.55), 0, 0.07, 0.01) for d in (-0.5, 0.5)]
-    sock(p, 'light_magenta', (x, y - 0.4, z - 0.1), radius=5.5, intensity=0.55); return p
+    sock(p, 'light_magenta', (x, y - 0.4, z - 0.1), radius=6.5, intensity=0.9); return p
 
 def _sm(q, n=4): a = np.array([(u, v, 0) for u, v in q], float); return [tuple(v[:2]) for v in smooth_path(a, n)]
 

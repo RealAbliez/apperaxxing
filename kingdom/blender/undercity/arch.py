@@ -47,7 +47,7 @@ def arch():
     # shrine: somebody keeps candles in a niche of the west pier
     x0 = wx + 1.35 + 0.02; box(p, (0.85, 0.5, 0.10), (wx - 0.2, -1.55, 1.15), mat='stone_ruin', c=0.03, tint=RUIN); leanto(p, (wx - 0.75, -1.38, 2.35), (wx + 0.35, -1.38, 2.35), 0.55, 0.28, 'sheets', tint=(0.5, 0.5, 0.55), beams=False)
     for i in range(6): q = (wx - 0.5 + i * 0.12, -1.62 + 0.07 * (i % 3), 1.25); h = r.uniform(0.08, 0.24); turn(p, [(0.035, 0), (0.032, h), (0.0, h + 0.005)], 'stone_trim', 7, at=q, tint=fine('#EAD6A8'), calm=(0.4, 0.2, 0.3, 0.3)); turn(p, [(0.0, 0), (0.016, 0.02), (0.0, 0.07)], 'glow', 5, at=(q[0], q[1], q[2] + h), tint=light(AMBER, 0.9))
-    pr.sock(p, 'light_amber', (wx - 0.15, -1.85, 1.6), radius=4.5, intensity=0.45)
+    pr.sock(p, 'light_amber', (wx - 0.15, -1.85, 1.6), radius=5.5, intensity=0.8)
     for x, y in ((wx + 0.9, -1.0), (ex - 0.8, 1.0)): pr.sock(p, 'plant_fern', (x, y, 0.1)); 
     pr.sock(p, 'plant_moss', (wx + 1.6, 0, 11.4)); pr.sock(p, 'plant_grass', (ex, 0.2, 5.9)); pr.sock(p, 'drip_arch', (-0.4, 0.2, 11.6)); pr.sock(p, 'sound_drip', (0, 0, 3))
     for x, t in ((wx, 7.6), (ex, 6.0)): p.collider('Pier', (3.1, 3.0, t), (x, 0, -0.3))
@@ -68,6 +68,6 @@ def bridge(p, r, wx, ex):
         o = np.array((0, sy * W * 0.46, 0)); p.tube(C + o - (0, 0, 0.03), 0.028, 'rope', seg=5, caps=False, tint=(0.75, 0.74, 0.72)); H = C + o * 1.06 + np.array((0, 0, 1.0)) * (0.95 - 0.12 * np.sin(np.pi * t))[:, None]; p.tube(H, 0.030, 'rope', seg=5, caps=False, tint=(0.75, 0.74, 0.72))
         for i in range(1, n - 1, 2): p.tube([C[i] + o, H[i]], 0.013, 'rope', seg=4, caps=False, tint=(0.75, 0.74, 0.72))
     for i in range(6): A, B = C[i * n // 6], C[min((i + 1) * n // 6, n - 1)]; p.collider('Bridge', (abs(B[0] - A[0]) + 0.05, W, 0.12), tuple((A + B) / 2 - (0, 0, 0.06)), (0, -math.degrees(math.atan2(B[2] - A[2], B[0] - A[0])), 0))
-    pr.lantern(p, (-1.0, y, 5.22), 'amber', 'drum', light=(6.0, 0.45), hang=0.45); pr.sock(p, 'sound_creak', (0, y, 6))
+    pr.lantern(p, (-1.0, y, 5.22), 'amber', 'drum', light=(8.0, 1.0), hang=0.45); pr.sock(p, 'sound_creak', (0, y, 6))
 
 def at_arch(): return mat4((CX, -CZ, 0))

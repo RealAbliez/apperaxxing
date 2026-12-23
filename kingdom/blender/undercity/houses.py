@@ -95,7 +95,7 @@ def W2():
     a = leanto(p, (-3.3, -0.12, 2.75), (1.5, -0.12, 2.75), 1.35, 0.55, 'planks', tint=(0.56, 0.6, 0.62)); [prop_strut(p, (x, -0.08, 1.75), (x, -1.18, 2.22)) for x in (-3.0, 1.2)]
     pr.candle_rack(p, (-2.9, -1.05, 2.05), (1.1, -1.05, 2.05), n=15); pr.candle_rack(p, (-2.7, -0.62, 2.12), (0.9, -0.62, 2.12), n=12)
     for x, y, z, t in ((-2.8, -1.05, 2.05, 2.36), (1.0, -1.05, 2.05, 2.36), (-2.6, -0.62, 2.12, 2.52), (0.8, -0.62, 2.12, 2.52)): p.tube([(x, y, z), (x, y, t)], 0.013, 'rope', seg=4)
-    pr.lantern(p, (3.7, -0.62, 2.35), 'amber', 'cage', light=(6.0, 0.6)); return p
+    pr.lantern(p, (3.7, -0.62, 2.35), 'amber', 'cage', light=(8.0, 1.2)); return p
 
 def prop_strut(p, a, b, w=0.10, tint=OLD): return beam(p, [a, b], w, w, tint=shade(tint, p.r), ends=(2, 2), c=0.012, step=9)
 
@@ -110,7 +110,7 @@ def W3():
     for x in (0.05, 2.35): quad(p, [(x, -0.02, 0.6), (x, 0.7, 0.6), (x, 0.7, 2.3), (x, -0.02, 2.3)][::1 if x < 1 else -1], [(0, 0), (1, 0), (1, 1), (0, 1)], 'wood_plank', tint=(0.3, 0.3, 0.32))
     quad(p, [(0, 0.0, 2.24), (0, 0.72, 2.24), (2.4, 0.72, 2.24), (2.4, 0, 2.24)], [(0, 0), (1, 0), (1, 1), (0, 1)], 'wood_plank', tint=(0.3, 0.3, 0.32)); beam(p, [(-0.1, -0.03, 2.27), (2.6, -0.03, 2.27)], 0.2, 0.2, ends=(1, 1), tint=OLD)
     for i in range(3): pr.coil(p, (0.55 + i * 0.7, 0.30, 0.74), 0.24 - 0.02 * i, 3 + i % 2)
-    pr.lantern(p, (1.2, 0.1, 2.16), 'amber', 'jar', light=(5.5, 0.55))
+    pr.lantern(p, (1.2, 0.1, 2.16), 'amber', 'jar', light=(7.0, 1.0))
     for x, y, z in ((-3.7, -1.35, 5.45), (3.7, -1.0, 5.45)): prop_beam(p, (x, -0.62 if x > 0 else -0.55, 0.0), (x * 1.0, y + 0.32, z), 0.21)
     for x in (-3.4, 0.4, 3.6): knee(p, (x, -1.12, 7.2), (x, -1.7, 8.15), w=0.16)
     bx = Storey(0.9, 2.7, -1.75, -0.9, 6.15, 1.75, (0.05, 0.05, 0.10, 0), 0.03, seed=9); soffit(p, bx); wall(p, bx.front, 'v', [win(0, 0.35, 1.1, 1.05, AMBER, grid=(4, 3), frame=0.09)], tint=TEAL); wall(p, bx.left, 'v', [], tint=TEAL); wall(p, bx.right, 'v', [], tint=TEAL); frame(p, bx, post=0.13, plate=0.12, sill=0.12, walls='frl', proud=0.04); leanto(p, (0.75, -1.05, 8.25), (2.85, -1.05, 8.25), 1.05, 0.38, 'sheets', tint=RUST, beams=False)

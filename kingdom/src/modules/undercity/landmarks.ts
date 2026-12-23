@@ -74,12 +74,14 @@ void main() {
   float a = kNoise2(q + vec2(uTime * 0.10, uTime * 0.05)), b = kNoise2(q * 2.3 - vec2(uTime * 0.13, -uTime * 0.09)), flat_ = 1.0 / (1.0 + dist * 0.03);
   vec4 brush = kBrush(vWP.xz + vec2(a, b) * 0.4, dist);
   KSurface s;
-  s.albedo = mix(vec3(0.010, 0.026, 0.032), vec3(0.030, 0.075, 0.075), smoothstep(0.35, 0.75, a * 0.6 + brush.g * 0.5));
+  s.albedo = mix(vec3(0.004, 0.010, 0.013), vec3(0.008, 0.024, 0.026), smoothstep(0.35, 0.75, a));
   s.Ng = vec3(0.0, 1.0, 0.0);
-  s.N = normalize(vec3((a - 0.5) * 0.5 * flat_ + (brush.b - 0.5) * 0.12, 1.0, (b - 0.5) * 0.5 * flat_ + (brush.a - 0.5) * 0.12));
+  s.N = normalize(vec3((a - 0.5) * 0.5 * flat_ + (brush.b - 0.5) * 0.04, 1.0, (b - 0.5) * 0.5 * flat_ + (brush.a - 0.5) * 0.04));
   s.ao = 1.0; s.gloss = 0.92; s.metal = 0.0; s.translucency = 0.0;
   float line = smoothstep(0.66, 0.72, a * 0.55 + b * 0.45 + (brush.r - 0.5) * 0.12);
-  s.emissive = uLoSky * line * 0.10;
+  // the dark sky mirrors at a flat angle, thin ripples catch it
+  float rim = pow(1.0 - max(normalize(cameraPosition - vWP).y, 0.0), 4.0);
+  s.emissive = uLoSky * (line * 0.16 + rim * 0.22);
   outColor = vec4(kFog(kPaintLight(s, vWP, brush, dist), vWP), 1.0);
 }`;
 

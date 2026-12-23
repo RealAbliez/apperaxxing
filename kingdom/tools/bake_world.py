@@ -12,6 +12,8 @@ from embreex.mesh_construction import TriangleMesh
 from embreex.rtcore_scene import EmbreeScene
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+# drawn many times or in other places than they were modelled, so the model file does not know its neighbours
+LOOSE = ('castles/bridge_stones.glb', 'islands/chain.glb', 'islands/rocks.glb', 'undercity/land_houses.glb')
 WORLDS = {'upper': ('castles/corner.ts', 'castles/bridge.ts', 'islands/index.ts'), 'lower': ('undercity/alley.ts', 'undercity/landmarks.ts')}
 TYPES = {5121: (np.uint8, 255.0), 5123: (np.uint16, 65535.0), 5125: (np.uint32, 1.0), 5126: (np.float32, 1.0)}
 WIDTH = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
@@ -65,7 +67,10 @@ def main():
     a = sys.argv[1:]; opt = lambda k, d: type(d)(a[a.index(k) + 1]) if k in a else d; dist, rays, t0 = opt('--dist', 4.0), opt('--rays', 48), time.time()
     if a and a[0] in WORLDS:
         names = []
-        for f in WORLDS[a[0]]: names += [n for n in re.findall(r"'([\w-]+/[\w./-]+\.glb)'", open(f'{ROOT}/src/modules/{f}').read()) if n not in names]
+        for f in WORLDS[a[0]]:
+            t = open(f'{ROOT}/src/modules/{f}').read(); found = re.findall(r"'([\w-]+/[\w./-]+\.glb)'", t)
+            for block, folder, tail in re.findall(r"\[([^\[\]]*)\]\.map\(\(\w+\) => `([\w./-]*)\$\{\w+\}([\w-]*\.glb)`\)", t): found += [folder + n + tail for n in re.findall(r"'([\w-]+)'", block)]
+            names += [n for n in dict.fromkeys(found) if n not in names and n not in LOOSE]
         paths = [f'{ROOT}/.build/{n}' for n in names]; missing = [p for p in paths if not os.path.exists(p)]; paths = [p for p in paths if p not in missing]
         if missing: print('[world] no raw file for', ', '.join(os.path.relpath(p, ROOT) for p in missing))
     else: paths = [os.path.abspath(p) for p in a if p.endswith('.glb')]

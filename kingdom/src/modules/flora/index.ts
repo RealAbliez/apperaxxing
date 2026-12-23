@@ -8,9 +8,11 @@ import { LEAF_FRAG, LEAF_SHADOW_FRAG, LEAF_SHADOW_VERT, LEAF_VERT, LOOKS } from 
 
 const FILES = ['trees', 'ivy', 'ground', 'lees'];
 /** Trunks, limbs and roots, modelled in Blender. */
-const MODELS = ['flora/tree_gate.glb', 'flora/ivy_stems.glb', 'flora/trees_small.glb'];
+const MODELS = ['flora/tree_gate.glb', 'flora/trees_small.glb'];
+/** Wood whose shadow nobody would miss. */
+const QUIET = ['flora/ivy_stems.glb', 'flora/trees_far.glb'];
 /** Per look: distance where thinning starts and ends, share of cards that is left. */
-const LOD: Record<string, [number, number, number]> = { canopy: [90, 420, 0.3], far: [2000, 4000, 1], ivy: [26, 130, 0.26], mass: [900, 2000, 0.5], hang: [40, 160, 0.4], ground: [22, 110, 0.18] };
+const LOD: Record<string, [number, number, number]> = { canopy: [90, 420, 0.3], far: [2000, 4000, 1], ivy: [18, 105, 0.22], mass: [900, 2000, 0.5], hang: [40, 160, 0.4], ground: [18, 95, 0.15] };
 /** Farther away than this nothing of it can be seen any more. */
 const REACH: Record<string, number> = { ground: 230, hang: 240, ivy: 420, mass: 900 };
 const CASTS = new Set(['canopy']);
@@ -50,7 +52,7 @@ export class Flora implements KingdomModule {
     }
     for (const f of this.files) this.chunks.push(...buildChunks(f, this.materials));
     for (const c of this.chunks) { this.root.add(c.mesh); if (CASTS.has(c.look)) ctx.shadows.add(c.mesh, { wind: true }); }
-    await Promise.all(MODELS.map((m) => ctx.place(m, 'hero')));
+    await Promise.all([...MODELS.map((m) => ctx.place(m, 'hero')), ...QUIET.map((m) => ctx.place(m, 'hero', { shadow: false }))]);
     this.root.name = 'FLO'; ctx.scene.add(this.root);
   }
 

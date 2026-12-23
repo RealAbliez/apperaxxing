@@ -41,7 +41,7 @@ def stall():
     for x, c in ((-1.12, '#E8D8B6'), (-0.93, '#A5667A'), (1.0, '#C98A5A')):
         p.tube([(x, -2.86, 2.16), (x, -2.86, 1.62)], 0.008, 'rope', seg=3)
         for j in range(8): a = j * 2.4; turn(p, [(0, 0), (0.030, 0.015), (0.034, 0.04), (0.0, 0.085)], 'stone_trim', 6, at=(x + 0.03 * math.cos(a), -2.86 + 0.03 * math.sin(a), 1.62 + j * 0.045), tint=fine(c), calm=pr.SMOOTH, cap=False)
-    pr.lantern(p, (0.0, -1.95, 2.02), 'amber', 'cage', light=(6.5, 0.85), hang=0.28, s=1.0); pr.lantern(p, (2.05, -2.55, 1.88), 'amber', 'jar', hang=0.16); pr.birdcage(p, (1.55, -2.55, 1.62), 0.9)
+    pr.lantern(p, (0.0, -1.95, 2.02), 'amber', 'cage', light=(7.5, 1.4), hang=0.28, s=1.0); pr.lantern(p, (2.05, -2.55, 1.88), 'amber', 'jar', hang=0.16); pr.birdcage(p, (1.55, -2.55, 1.62), 0.9)
     # at the foot: baskets, sacks, crates, a bucket with eels, a stool
     for x, y, s, g in ((2.62, -1.95, 1.05, '#C9A25A'), (2.70, -1.42, 0.95, None), (2.55, -2.52, 0.8, '#A9533E')): pr.sack(p, (x, y, -0.03), s, goods=g, tint=('#B59A6E', '#9C8A6C', '#A8906A')[int(r.integers(3))])
     pr.basket(p, (-2.62, -2.32, -0.03), 0.30, 0.36, handle=True); [pr.veg(p, (-2.62 + 0.13 * math.cos(a * 1.05), -2.32 + 0.13 * math.sin(a * 1.05), 0.30), 'cabbage', 1.2) for a in range(5)]

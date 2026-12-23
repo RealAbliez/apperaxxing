@@ -93,6 +93,9 @@ def ground():
             if d[i] > 1.2: continue
             t = l[min(i + 1, len(l) - 1)] - l[max(i - 1, 0)]; t = t / np.linalg.norm(t); o = l[i]; h = max(lp.level(*(o + t * 4.5)), lp.level(*(o - t * 4.5))) + 0.25; m = np.array([-t[1], t[0]]); nb += 1
             for e in np.arange(-5.0, 5.01, 0.42): a, b = o + t * e - m * (w_ / 2 + 0.2), o + t * e + m * (w_ / 2 + 0.2); up = 0.7 * (1 - (e / 5) ** 2); bar(q, (a[0], -a[1], h + up), (b[0], -b[1], h + up), 0.38, 0.12, 'wood_plank', c=0.02)
+            for e in (-5.0, 5.0):   # masonry under both ends, down to the bank, with a step in front
+                c = o + t * e; bar(q, (*((c - m * (w_ / 2 + 0.3)) * (1, -1)), h - 1.75), (*((c + m * (w_ / 2 + 0.3)) * (1, -1)), h - 1.75), 1.0, 3.4, 'stone_ruin', (0.8, 0.85, 0.95), c=0.08)
+                c = o + t * e * 1.16; bar(q, (*((c - m * w_ * 0.4) * (1, -1)), h - 1.95), (*((c + m * w_ * 0.4) * (1, -1)), h - 1.95), 0.7, 3.4, 'stone_ruin', (0.8, 0.85, 0.95), c=0.08)
             for sd in (-1, 1):
                 for e in (-4.8, -1.6, 1.6): a, b = o + t * e + m * sd * w_ / 2, o + t * (e + 3.2) + m * sd * w_ / 2; ua, ub = [0.7 * (1 - (x / 5) ** 2) for x in (e, e + 3.2)]; bar(q, (a[0], -a[1], h + ua + 1), (b[0], -b[1], h + ub + 1), 0.12); bar(q, (a[0], -a[1], h + ua - 0.6), (a[0], -a[1], h + ua + 1.1), 0.14, up=(1, 0, 0)); bar(q, (a[0], -a[1], h + ua - 0.2), (b[0], -b[1], h + ub - 0.2), 0.2, 0.26)
     q.build(); print('lanes', q.tris, 'bridges', nb); wtr = kit.Part('UND_Canal', seed=4)
