@@ -284,7 +284,12 @@ class ProximityGraph:
                 indices=sources,
             )
 
-        missing = [int(i) for i in dict.fromkeys(sources.tolist()) if i not in self._cache]
+        # Hold every row this call needs in a local mapping: FIFO eviction may
+        # drop a row from the shared cache while the call is still running
+        # (notably when a single request is larger than the cache).
+        unique = [int(i) for i in dict.fromkeys(sources.tolist())]
+        local = {i: self._cache[i] for i in unique if i in self._cache}
+        missing = [i for i in unique if i not in local]
         for start in range(0, len(missing), self._batch_size):
             chunk = missing[start : start + self._batch_size]
             block = shortest_path(
@@ -295,11 +300,13 @@ class ProximityGraph:
                 indices=chunk,
             )
             for i, row in zip(chunk, np.atleast_2d(block)):
-                self._store(i, row.astype(np.float32))
+                row = row.astype(np.float32)
+                local[i] = row
+                self._store(i, row)
 
         out = np.empty((sources.size, self.n_nodes), dtype=np.float64)
         for k, i in enumerate(sources.tolist()):
-            out[k] = self._cache[i]
+            out[k] = local[i]
         return out
 
     def _store(self, source: int, row: np.ndarray) -> None:
@@ -376,6 +383,11 @@ def _prepare(
     pg = _as_graph(graph)
 
     if unreachable == "lcc":
+        # Validate the labels against the full graph first, so that a typo is
+        # reported as an unknown node rather than silently filtered out as
+        # "outside the largest component".
+        pg.index_of(S)
+        pg.index_of(T)
         pg = pg.largest_component()
         keep = set(pg.nodes)
         s_nodes = [n for n in dict.fromkeys(S) if n in keep]
@@ -1096,15 +1108,17 @@ def _benchmark(n: int = 20_000, m: int = 15, n_samples: int = 1000, seed: int = 
         t_one = time.perf_counter() - t0
         print(f"{metric:>9}: d={d:.4f}   single call {t_one:8.3f}s", flush=True)
 
-    fresh = ProximityGraph.from_networkx(g)
-    t0 = time.perf_counter()
-    res = proximity(fresh, S, T, metric="closest", n_samples=n_samples, seed=seed)
-    t_null = time.perf_counter() - t0
-    print(
-        f"  closest: null n={n_samples} in {t_null:.2f}s "
-        f"({1000 * t_null / n_samples:.1f} ms/sample)  "
-        f"d={res.d:.4f} z={res.z:.3f} p={res.p_value:.4f}"
-    )
+    for metric in ("closest", "shortest", "kernel", "centre"):
+        fresh = ProximityGraph.from_networkx(g)
+        t0 = time.perf_counter()
+        res = proximity(fresh, S, T, metric=metric, n_samples=n_samples, seed=seed)
+        t_null = time.perf_counter() - t0
+        print(
+            f"{metric:>9}: null n={n_samples} in {t_null:8.2f}s "
+            f"({1000 * t_null / n_samples:6.1f} ms/sample)  "
+            f"d={res.d:.4f} z={res.z:+.3f} p={res.p_value:.4f}",
+            flush=True,
+        )
 
 
 if __name__ == "__main__":  # pragma: no cover
