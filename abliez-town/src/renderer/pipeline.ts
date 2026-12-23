@@ -116,7 +116,7 @@ export class FilmRenderer implements FilmRendererAPI {
   private async pass(j: Job, i: number, learn: boolean) {
     const { city, cfg, def, N, o } = j, G = this.gpu, u = this.u, main = this.main!, [W, H] = j.full, view = j.view; let tl = 0;
     const heavy = async (name: string, m: THREE.Material, rt: THREE.WebGLRenderTarget) => { if (learn) { await G.sync(); tl = performance.now(); } await G.draw(name, m, rt); if (learn) { await G.sync(); G.learn(name, performance.now() - tl); } G.mark(name); };
-    G.start(); const time = Math.max(0, o.t + (sample2(i, DIM.time)[0] - 0.5) * SHUTTER); city.update(time); city.scene.updateMatrixWorld(); city.forward.updateMatrixWorld(); this.look.apply(def.id, time);
+    G.start(); let time = o.t + (sample2(i, DIM.time)[0] - 0.5) * SHUTTER; if (time < def.start) time = 2 * def.start - time; /* the shutter never opens before the cut: things jump there (the whale) */ if (time >= def.end) time = Math.max(def.start, 2 * def.end - time - 1e-6); city.update(time); city.scene.updateMatrixWorld(); city.forward.updateMatrixWorld(); this.look.apply(def.id, time);
     // camera of this pass
     const s: CameraState = def.camera(time), [sx, sy] = lens(s.focal, W, H), px = pixelJitter(sample2(i, DIM.pixel)), lu = lensPoint(sample2(i, DIM.lens)), rad = N > 1 ? s.focal / s.fstop / 2000 : 0, lx = lu[0] * rad, ly = lu[1] * rad, e = this.eye.lookAt(s); e.eye = vec.mad(vec.mad(e.eye, e.R, lx), e.U, ly);
     e.persp(sx, sy, sx * lx / s.focus + 2 * px[0] / W, sy * ly / s.focus + 2 * px[1] / H, s.near, s.far); const uncropped = Float64Array.from(e.P); let mv: View | null = null;

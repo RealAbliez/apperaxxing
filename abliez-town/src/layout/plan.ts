@@ -6,4 +6,4 @@
  */
 export * from './hero'; export * from './tether'; export * from './drop'; export * from './lowtide'; export * from './routes'; export * from './fabric';
 /** Title card of shot 5. Screen rectangle in fractions of the frame (x right, y down): the calm, dark lower-left triangle under the Spindle and the Tether. Fades up t0..t1, holds to 30 */
-export const TITLE = { text: 'NEVERTIDE', t0: 26.6, t1: 27.6, rect: { x: 0.062, y: 0.748, w: 0.285, h: 0.067 } };
+export const TITLE = { text: 'NEVERTIDE', t0: 26.6, t1: 27.6, /* spans the whale above it and ends clear of the Spindle's foot */ rect: { x: 0.05, y: 0.752, w: 0.25, h: 0.059 } };

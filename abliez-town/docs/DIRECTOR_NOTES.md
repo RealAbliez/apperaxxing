@@ -35,3 +35,12 @@ Boat enters left, leads the eye along the water to the glowing canal mouth, came
 
 ## Shot 4: works
 The whale slides out from behind the dark tower and crosses the towers; its light reaches the roofs. Pacing is right: head at 17.7 s, whole body by 21 s. Later: (1) the dark tower on the left is a flat black slab with two windows: ledges, pipes, a fire stair, wet edges that catch turquoise as the whale passes; (2) glass towers should mirror the whale; (3) keep the coral trail to one accent.
+
+## Shot 2: works
+The passer-by wipes the frame open, then a slow push past the canopy towards the umbrella; stall warm, canyon cold. Pacing right.
+
+## Shot 5: works
+Backs away and rises, the sea comes up behind the Wall, title in by 27.6 with 2.4 s to hold. A ghost whale showed at the bottom right in the first frame only: the shutter reached back over the cut. Fixed in the renderer (shutter time stays inside its shot).
+
+# Critic, shot 5, round 1: 6/10
+Stipple in lit haze, pasted ships, clean even ribs, stiff falls with a yellow block, near-identical Crown towers, title's last letter on the Spindle's foot, whale's fluke a white bar. Keep: sea higher than the city, splintered Spindle crown, whale as the only cool light.
