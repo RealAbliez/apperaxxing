@@ -38,14 +38,15 @@ export function premultiplied(m: ShaderMaterial): ShaderMaterial {
 /** Rows of vec4 values, one row per instance, that become instanced attributes. */
 export class Rows {
   private readonly data: number[][];
-  count = 0;
+  count = 0; private keep = 0;
   constructor(private readonly names: string[]) { this.data = names.map(() => []); }
   add(...values: [number, number, number, number][]): void { values.forEach((v, i) => this.data[i].push(...v)); this.count++; }
 
-  /** Mixes the order, so that a lower quality level can simply draw fewer of them. */
-  shuffle(r: () => number): this {
-    for (let i = this.count - 1; i > 0; i--) {
-      const j = Math.floor(r() * (i + 1));
+  /** Mixes the order from row `keep` on, so that a lower quality level can simply draw fewer of those. */
+  shuffle(r: () => number, keep = 0): this {
+    this.keep = keep;
+    for (let i = this.count - 1; i > keep; i--) {
+      const j = keep + Math.floor(r() * (i + 1 - keep));
       for (const d of this.data) for (let k = 0; k < 4; k++) { const t = d[i * 4 + k]; d[i * 4 + k] = d[j * 4 + k]; d[j * 4 + k] = t; }
     }
     return this;
@@ -57,7 +58,7 @@ export class Rows {
     else { g.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0]), 3)); g.setIndex([0, 1, 2, 0, 2, 3]); }
     this.names.forEach((n, i) => g.setAttribute(n, new InstancedBufferAttribute(new Float32Array(this.data[i]), 4)));
     g.instanceCount = this.count;
-    const m = new Mesh(g, material); m.name = `VFX_${name}`; m.renderOrder = order; m.frustumCulled = false; m.matrixAutoUpdate = false; m.userData.count = this.count;
+    const m = new Mesh(g, material); m.name = `VFX_${name}`; m.renderOrder = order; m.frustumCulled = false; m.matrixAutoUpdate = false; m.userData.count = this.count; m.userData.keep = this.keep;
     return m;
   }
 }

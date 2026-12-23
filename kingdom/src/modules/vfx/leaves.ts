@@ -25,7 +25,7 @@ void main() {
   p.xz += uWind.xy * aTo.w * slide;
   vec3 a = vec3(1.1 * sin(w * 1.25 + 0.6) + sin(w * 0.7), w * 1.1 + s * 20.0, 0.9 * cos(w * 1.7)) * vec3(air, 1.0, air);
   if (rest > 0.0 || air < 1.0) a.y = mix(s * 20.0 + aTo.w * slide * 2.0, a.y, air);
-  mat3 M = turn(a); float size = min(aRun.w, 0.026 * distance(p, cameraPosition)) * smoothstep(0.0, 0.03, f) * (1.0 - (aRun.y < 0.5 ? smoothstep(0.88, 1.0, f) : smoothstep(aRun.y - 1.2, aRun.y - 0.1, rest)));
+  mat3 M = turn(a); float size = clamp(aRun.w, 0.0095 * min(distance(p, cameraPosition), 50.0), 0.034 * distance(p, cameraPosition) + 0.10 * (1.0 - air)) * smoothstep(0.0, 0.03, f) * (1.0 - (aRun.y < 0.5 ? smoothstep(0.88, 1.0, f) : smoothstep(aRun.y - 1.2, aRun.y - 0.1, rest)));
   vec3 q = position; q.y += (0.16 * position.x * position.x + 0.22 * position.z * position.z) * (1.5 + (0.5 * sin(w * 2.0) - 0.5) * air);
   p += M * q * size; p.y += 0.055 * (1.0 - air);
   vWP = p; vN = M * normalize(vec3(-position.x * 0.5, 1.0, -position.z * 0.7)); vUv2 = position.xz; vHue = vec4(aHue.rgb, s);
@@ -55,7 +55,7 @@ function leaf(): BufferGeometry {
 
 export function makeLeaves(ctx: Ctx, ground: Ground): Mesh {
   const rows = new Rows(['aFrom', 'aTo', 'aRun', 'aHue']), r = random(2024), wind = ctx.U.uWind.value, tree = ctx.layout.tree, bridge = ctx.layout.bridges.find((b) => b.id === 'gate')!;
-  const hues = ['#B4BC62', '#9DAE5C', '#86A056', '#D2AE62', '#DBBE74', '#BFC07A', '#CF9C5A', '#D9A070'].map((h) => new Color(h)), a = new Vector3(), b = new Vector3(), c = new Color();
+  const hues = ['#B4BC62', '#9DAE5C', '#86A056', '#D2AE62', '#DBBE74', '#BFC07A', '#CFA85E', '#C8A45C'].map((h) => new Color(h)), a = new Vector3(), b = new Vector3(), c = new Color();
   const add = (from: Vector3, drop: number, speed: number, drift: number, scale: number, rest = 5 + 6 * r()): void => {
     a.copy(from); const time = drop / speed; b.set(a.x + wind.x * drift * time * 0.55, a.y - drop, a.z + wind.y * drift * time * 0.55);
     // follow the slanted path in steps until something is under it

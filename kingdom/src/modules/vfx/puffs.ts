@@ -63,5 +63,5 @@ export function makePuffs(ctx: Ctx, plumes: Plume[], atlas: Texture): Mesh {
     for (let i = 0; i < p.count; i++) rows.add([p.at.x, p.at.y, p.at.z, s], [p.way.x, p.way.y, p.way.z, p.life], [p.from, p.to, p.power, p.albedo], [(i + 0.35 * r()) / p.count + s, p.burst ?? 0, p.wind ?? 0, p.warm ?? 0]);
   }
   const m = premultiplied(ctx.materials.createShader({ name: 'puffs', vertex: VERT, fragment: FRAG, transparent: true, depthWrite: false, uniforms: { uAtlas: { value: atlas } } }));
-  return rows.mesh('Puffs', null, m, 30);
+  return rows.shuffle(r).mesh('Puffs', null, m, 30);
 }

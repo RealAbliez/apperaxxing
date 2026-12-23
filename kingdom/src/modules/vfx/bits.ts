@@ -79,7 +79,7 @@ type RGB = [number, number, number];
 
 export class Bits {
   readonly rows = new Rows(['aAt', 'aRun', 'aHue', 'aMore']);
-  private readonly r = random(137);
+  private readonly r = random(137); private fixed = 0;
 
   /** A drop every few seconds, its ring and two thrown drops. `h` = metres down to the ground, `ring` false when it falls into nothing. */
   drip(at: Vector3, h: number, period: number, ring = true, size = 0.028): void {
@@ -113,8 +113,11 @@ export class Bits {
     for (let i = 0; i < n; i++) this.rows.add([at.x, at.y, at.z, this.r()], [0, 1, 0, 6], [1.05, 1.2, 0.45, 0.11], [0.4 + 0.3 * this.r(), 0.35, 0.4 + 0.3 * this.r(), 0]);
   }
 
+  /** Everything added from here on may be thinned out on lower quality. */
+  loose(): void { this.fixed = this.rows.count; }
+
   mesh(ctx: Ctx, atlas: Texture): Mesh {
     const m = premultiplied(ctx.materials.createShader({ name: 'bits', vertex: VERT, fragment: FRAG, transparent: true, depthWrite: false, doubleSided: true, uniforms: { uAtlas: { value: atlas } } }));
-    return this.rows.mesh('Bits', null, m, 35);
+    return this.rows.shuffle(this.r, this.fixed).mesh('Bits', null, m, 35);
   }
 }

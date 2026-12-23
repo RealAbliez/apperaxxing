@@ -23,9 +23,9 @@ export class Vfx implements KingdomModule {
   ready(ctx: Ctx): void {
     const of = (kind: string): Socket[] => ctx.sockets.filter((s) => s.kind === kind), ground = new Ground(ctx.scene, ctx.materials.surface);
     this.group.name = 'vfx';
-    const puffs = makePuffs(ctx, this.plumes(ctx, of), this.atlas), leaves = makeLeaves(ctx, ground);
-    this.loose.push(leaves);
-    this.group.add(makeGlow(ctx, of('light'), [...of('bubble'), ...of('steam').filter((s) => s.detail === 'column')], this.atlas), puffs, this.bits(ctx, of, ground).mesh(ctx, this.atlas), leaves, makeBirds(ctx));
+    const puffs = makePuffs(ctx, this.plumes(ctx, of), this.atlas), bits = this.bits(ctx, of, ground).mesh(ctx, this.atlas), leaves = makeLeaves(ctx, ground);
+    this.loose.push(puffs, bits, leaves);
+    this.group.add(makeGlow(ctx, of('light'), [...of('bubble'), ...of('steam').filter((s) => s.detail === 'column')], this.atlas), puffs, bits, leaves, makeBirds(ctx));
     ctx.scene.add(this.group);
   }
 
@@ -66,17 +66,21 @@ export class Vfx implements KingdomModule {
     for (const s of of('steam')) if (s.detail === 'column') { const x = V(-s.forward.z, 0, s.forward.x); b.bubbles(V(s.position.x, 5.0, s.position.z), 4.4, 0.41, 20); b.bubbles(s.position.clone().addScaledVector(x, -0.88).setY(5.0), 2.4, 0.25, 9); }
     for (const s of of('spark')) b.sparks(s.position, s.forward, s.detail === 'box' ? 6.3 : 4.1, s.detail === 'box' ? 16 : 22, s.detail === 'box' ? 19.72 : 21.1);
 
+    b.loose();
     const gold: [number, number, number] = [1.0, 0.86, 0.55], g = L.heroCastle.gate.pos, tree = L.tree.pos;
     b.motes(V(28.5, 5, 139), V(5, 5, 6), 90, [1.1, 0.9, 0.6]);
     b.motes(V(33.6, 2.6, 168), V(2.2, 2.6, 20), 70, [0.9, 0.9, 0.8]);
     b.motes(V(g[0], 304, g[2] + 2), V(4, 4, 9), 60, gold); b.motes(V(g[0], 304, 45), V(12, 4, 13), 60, gold);
     b.motes(V(-18, 303, 100), V(5, 3.5, 24), 90, gold); b.motes(V(tree[0], tree[1] + 6, tree[2]), V(9, 6, 7), 60, gold);
-    const ferns = of('plant').filter((s) => s.detail === 'fern' && s.source.includes('alley'));
+    const ferns = of('plant').filter((s) => s.detail === 'fern' && s.source.includes('alley') && Math.abs(s.position.z - 178) > 7);   // beside the stall a firefly looks like a stray lamp
     ferns.forEach((s, i) => b.fireflies(V(s.position.x, s.position.y + 0.35, s.position.z).addScaledVector(s.forward, 0.3), 1 + (i % 2)));
     return b;
   }
 
   setQuality(_ctx: Ctx, q: QualitySettings): void {
-    for (const m of this.loose) (m.geometry as InstancedBufferGeometry).instanceCount = Math.ceil((m.userData.count as number) * q.foliageDensity);
+    for (const m of this.loose) {
+      const { count, keep } = m.userData as { count: number; keep: number };
+      (m.geometry as InstancedBufferGeometry).instanceCount = keep + Math.ceil((count - keep) * Math.max(q.foliageDensity, 0.5));
+    }
   }
 }

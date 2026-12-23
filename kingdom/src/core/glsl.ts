@@ -58,7 +58,7 @@ export const K_WIND = /* glsl */ `
 vec3 kWind(vec3 wp, float weight, float flutter, float phase) {
   float t = uTime;
   vec2 dir = uWind.xy;
-  float calm = mix(1.0, 0.35, kLow(wp.y));            // sheltered air below
+  float calm = mix(1.0, 0.5, kLow(wp.y));             // sheltered air below
   float travel = dot(wp.xz, dir) * 0.055;
   float gust = 0.55 + 0.45 * sin(t * 0.43 * uWind.w - travel + phase * 1.7) * sin(t * 0.19 * uWind.w + travel * 0.37 + phase);
   float sway = sin(t * (0.9 + 0.35 * fract(phase * 3.7)) * uWind.w - travel * 1.8 + phase * 6.2831);

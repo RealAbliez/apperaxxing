@@ -652,9 +652,9 @@
   },
   "s_hero": {
    "label": "Sample: castle corner from the air",
-   "pos": [-94, 316, 150],
-   "look": [-17, 326, 66],
-   "fov": 44
+   "pos": [-117, 313, 175],
+   "look": [-12, 337.5, 58],
+   "fov": 46
   },
   "s_bridge": {
    "label": "Sample: bridge at eye height",
@@ -670,9 +670,9 @@
   },
   "s_down": {
    "label": "Sample: view down from the bridge gap",
-   "pos": [-12.9, 303.4, 98],
-   "look": [14, 200, 92],
-   "fov": 62
+   "pos": [-11.5, 303.7, 98.5],
+   "look": [22, 200, 93],
+   "fov": 60
   },
   "s_alley": {
    "label": "Sample: undercity alley",
@@ -683,8 +683,8 @@
   "s_up": {
    "label": "Sample: view up from the alley",
    "pos": [30.6, 1.55, 145.6],
-   "look": [10, 46, 96],
-   "fov": 72
+   "look": [4.9, 44, 98.45],
+   "fov": 66
   }
  },
  "ledge": {
