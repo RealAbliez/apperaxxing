@@ -3,9 +3,10 @@ import type { CityContext, ShotId } from '../core/types';
 import { HULLS, MOUTH, PILES, STILTS, type Hull, type Walkway } from '../layout/lowtide';
 import { K, MAT, PALETTE, PAINTS, PLASTERS, V3, bar, clamp, conc, glow, hull as hullStyle, j, lerp, mk, noise2, paint, rubber, rust, sheet, steel, v3, wood } from './util';
 import * as P from './parts';
+import { later } from './cull';
 import { tarp } from './parts';
 
-const put = (ctx: CityContext, k: K, name: string) => { if (k.b.triangles) ctx.add(k.b.build(ctx.materials, name), { shots: k.shots }); };
+const put = (ctx: CityContext, k: K, name: string) => { later(k, name, k.shots.filter(s => ctx.shots.includes(s))); };
 /** hull form. local +Z = bow, y = 0 the waterline (before list and trim). u 0 stern..1 bow, v 0 keel..1 gunwale */
 export function form(h: Hull) {
   const full = h.kind === 'barge' ? 1 : h.kind === 'ferry' ? 0.6 : 0.3, sheer = (u: number) => (h.kind === 'barge' ? 0.5 : 1.9) * Math.pow(clamp((u - 0.45) / 0.55), 2) + 0.6 * Math.pow(clamp((0.35 - u) / 0.35), 2);
@@ -62,7 +63,7 @@ function mouth(k: K) {
   for (const s of [-1, 1]) for (let z = 480; z > 36; z -= 7.3) { const x = s * (33 + 2.4 * noise2(z / 30, s, 4)), h = r.range(1.6, 3.4); b.at([x, 0, z], () => { b.with(r.chance(0.5) ? rust(0.95, undefined, { flags: 2 }) : conc(0.9, undefined, { flags: 2 }), () => b.box([0, h / 2 - 1, 0], [2.2, h + 2, 7.2], { bevel: 0.08 })); if (r.chance(0.3)) b.at([-s * 1.6, 0.2, j(r, 3)], () => b.with(conc(0.9), () => b.box([0, 0, 0], [1.8, 1.2, 1.4], { bevel: 0.1 })), r.next() * 3, j(r, 0.4), j(r, 0.4)); }, j(r, 0.05)); }
 }
 export async function buildLowtide(ctx: CityContext) {
-  if (!ctx.shots.includes(1)) return; const S: ShotId[] = [1]; for (const h of HULLS) { const d = Math.abs(h.z - 318), k = mk(ctx, 'hull' + h.id, S, h.z > 322 + h.length ? 2 : d < 60 ? 0 : d < 150 ? 1 : 2); hull(k, h); put(ctx, k, 'low/hull' + h.id); await ctx.yield('lowtide'); }
-  { const k = mk(ctx, 'stilts', S, 1); for (const w of STILTS) walk(k, w); put(ctx, k, 'low/stilts'); await ctx.yield('lowtide'); }
-  { const k = mk(ctx, 'piles', S, 1), { b, r } = k; for (const p of PILES) { b.with(wood('#4a3f32', 0.95, { flags: 2 }), () => b.tube([[p.x - p.lean * 3, -2.5, p.z], [p.x + p.lean * p.top, p.top, p.z + j(r, 0.1)]], q => 0.17 - 0.03 * q, 8, { caps: true })); b.with(rust(0.8), () => b.lathe([p.x + p.lean * (p.top - 0.3), p.top - 0.35, p.z], [0, 1, 0], [[0.175, 0], [0.18, 0.12]], 8)); } mouth(k); put(ctx, k, 'low/mouth'); }
+  if (!ctx.shots.includes(1)) return; const S: ShotId[] = [1]; for (const h of HULLS) { const d = Math.abs(h.z - 318), k = mk(ctx, 'hull' + h.id, S, h.z > 322 + h.length ? 2 : d < 60 ? 0 : d < 150 ? 1 : 2, d < 45 ? 0 : d < 80 ? 1 : 2); hull(k, h); put(ctx, k, 'low/hull' + h.id); await ctx.yield('lowtide'); }
+  { const k = mk(ctx, 'stilts', S, 1, 1); for (const w of STILTS) walk(k, w); put(ctx, k, 'low/stilts'); await ctx.yield('lowtide'); }
+  { const k = mk(ctx, 'piles', S, 1, 1), { b, r } = k; for (const p of PILES) { b.with(wood('#4a3f32', 0.95, { flags: 2 }), () => b.tube([[p.x - p.lean * 3, -2.5, p.z], [p.x + p.lean * p.top, p.top, p.z + j(r, 0.1)]], q => 0.17 - 0.03 * q, 8, { caps: true })); b.with(rust(0.8), () => b.lathe([p.x + p.lean * (p.top - 0.3), p.top - 0.35, p.z], [0, 1, 0], [[0.175, 0], [0.18, 0.12]], 8)); } mouth(k); put(ctx, k, 'low/mouth'); }
 }

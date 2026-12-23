@@ -17,4 +17,5 @@ import { TRADES, type Trade } from './shops';
 const row = (list: Trade[]) => (k: K, ctx: CityContext) => { const { b } = k; b.with({ cls: 'street', mat: MAT.asphalt, aux: [0.5, 0, 0, 0] }, () => b.quad([-14, 0, 12], [14, 0, 12], [14, 0, 0], [-14, 0, 0])); let x = -list.length * 2.2; for (const t of list) { b.at([x + 2.2, 0, 0], () => TRADES[t](k, { w: 4.2, h: 3.6 })); x += 4.4; } };
 SCENES.shopsA = S('shopsA', row(['saintVoltage', 'secondSkin', 'kelpHatch', 'halfShutter', 'motelStair'])); SCENES.shopsB = S('shopsB', row(['lift', 'bar', 'pawn', 'barber', 'closed'])); SCENES.shopsC = S('shopsC', row(['bathhouse', 'pharmacy', 'tea', 'records', 'umbrella']));
 import { buildTether } from './tether';
-SCENES.tether = { name: 'tether', async build(ctx) { await buildTether(ctx); } };
+import { flush } from './cull';
+SCENES.tether = { name: 'tether', async build(ctx) { await buildTether(ctx); await flush(ctx); } };

@@ -6,8 +6,9 @@ import { MAT, PALETTE, lin } from '../core/canon';
 import { Rng, clamp, fbm2, lerp, noise2 } from '../core/rng';
 
 /** everything a part needs: where geometry goes, where lights go, which shots, how detailed */
-export interface K { b: GeoBuilder; ctx: CityContext; r: Rng; shots: ShotId[]; /** 0 hero, 1 mid, 2 far */ lod: number }
-export const mk = (ctx: CityContext, seed: number | string, shots: ShotId[], lod = 0): K => ({ b: new GeoBuilder(seed), ctx, r: new Rng(seed + ':k'), shots, lod });
+export interface K { b: GeoBuilder; ctx: CityContext; r: Rng; shots: ShotId[]; /** 0 hero, 1 mid, 2 far */ lod: number; /** the flying shots only. 1: leave out ends and backs nobody sees; 2: beyond about 35 m, where a crate is a box and a wave of tin is in the material */ lite?: 0 | 1 | 2 }
+export const mk = (ctx: CityContext, seed: number | string, shots: ShotId[], lod = 0, lite: 0 | 1 | 2 = 0): K => { const b = new GeoBuilder(seed); if (lite) LITE.add(b); return { b, ctx, r: new Rng(seed + ':k'), shots, lod, lite }; };
+const LITE = new WeakSet<GeoBuilder>();
 
 const S = (mat: number, tint: string, grime: number, o: StyleOpt = {}): StyleOpt => ({ cls: 'surface', mat, tint, grime, wear: 0, flags: 0, ...o });
 /** natural materials carry their own colour and only want a gentle multiplier: keep the hue of the note I wrote down, lift it close to white */
@@ -54,7 +55,7 @@ export function sweepX(b: GeoBuilder, pr: [number, number][], x0: number, x1: nu
 /** flat bar between two points: a real rectangular section, for frames and struts */
 export function bar(b: GeoBuilder, p: V3, q: V3, w: number, d: number, bevel = 0) {
   const D = v3.sub(q, p), L = v3.len(D); if (L < 1e-4) return; const c = v3.lerp(p, q, 0.5), z = v3.norm(D), up: V3 = Math.abs(z[1]) > 0.95 ? [0, 0, 1] : [0, 1, 0], x = v3.norm(v3.cross(up, z)), y = v3.cross(z, x);
-  b.push(new THREE.Matrix4().makeBasis(new THREE.Vector3(...x), new THREE.Vector3(...y), new THREE.Vector3(...z)).setPosition(...c)); b.box([0, 0, 0], [w, d, L], { bevel }); b.pop();
+  b.push(new THREE.Matrix4().makeBasis(new THREE.Vector3(...x), new THREE.Vector3(...y), new THREE.Vector3(...z)).setPosition(...c)); b.box([0, 0, 0], [w, d, L], LITE.has(b) && L > 5 * Math.max(w, d) ? { omit: 'zZ' } : { bevel }); b.pop();
 }
 /** hex-ish bolt head */
 export const bolt = (b: GeoBuilder, p: V3, n: V3, r = 0.012) => b.cyl(p, v3.add(p, v3.mul(n, r * 0.9)), r, r * 0.8, 6, { caps: true });

@@ -1,7 +1,7 @@
 /** THE DROP: assembly from src/layout/drop.ts. Shot 2 gets a hero build of everything the lens can see; shots 1 and 3 get their own lighter build. */
 import type { CityContext, ShotId } from '../core/types';
 import { DROP } from '../core/canon';
-import { DROP_BRIDGES, DROP_FRONTAGES, DROP_LIFTS, DROP_LINES, DROP_STAIRS, HALF, KNUCKLE, PUDDLES, SIGNS, STALLS, STREET, dropFace, gutterX, liftY, type Bridge, type Frontage, type KeySign } from '../layout/drop';
+import { DROP_BRIDGES, DROP_FRONTAGES, DROP_LAMPS, DROP_LIFTS, DROP_LINES, DROP_STAIRS, HALF, KNUCKLE, PUDDLES, SIGNS, STALLS, STREET, dropFace, gutterX, liftY, type Bridge, type Frontage, type KeySign } from '../layout/drop';
 import { K, MAT, PALETTE, PAINTS, PLASTERS, TARPS, V3, bar, bolt, brick, clamp, conc, corr, fbm2, glow, hull, j, lerp, light, lin, louvre, mk, noise2, paint, plaster, plastic, ring, rubber, rust, sheet, steel, tile, v3, wood, GeoBuilder, Rng } from './util';
 import * as P from './parts';
 import { TRADES, posters, sign, type Trade } from './shops';
@@ -9,8 +9,10 @@ import { MARKET, MARKET_PLAN, stall } from './stalls';
 import { BEND_Z, EYE, FAR, PHI, farFace, fromBent, topAt } from './bend';
 import { balcony, band, boxRoom, endWall, services, soffit, wallStyle } from './walls';
 import { addSign, type SignOpts } from '../materials/signs';
+import { later } from './cull';
+import { endWallFull, skyline, type Ghost } from './ends';
 
-const put = (ctx: CityContext, k: K, name: string, shots: ShotId[], cast = true) => { if (k.b.triangles) ctx.add(k.b.build(ctx.materials, name), { shots, cast }); };
+const put = (ctx: CityContext, k: K, name: string, shots: ShotId[], cast = true) => { if (!shots.includes(2)) later(k, name, shots.filter(s => ctx.shots.includes(s)), cast); else if (k.b.triangles) ctx.add(k.b.build(ctx.materials, name), { shots, cast }); };
 let face: typeof dropFace = dropFace; // where the walls stand: the plan's, or the bent street's while bent() is drawing
 /** draw in plan coordinates, land on the bent street of shot 2 */
 function bent(k: K, fn: () => void) { face = farFace; k.b.at([EYE[0], 0, EYE[1]], () => k.b.at([0, 0, -EYE[1]], fn), -PHI); face = dropFace; }
@@ -57,11 +59,17 @@ async function frontHero(ctx: CityContext, f: Frontage, far = false) {
   run(ku, () => { const { b } = ku; b.with(conc(0.9, '#4c4a44'), () => { for (const q of f.bands) { if (q.y0 <= 36) continue; const x = sd * (HALF - q.out), a: V3 = [x, q.y0, sd < 0 ? f.z0 : f.z1], c: V3 = [x, q.y0, sd < 0 ? f.z1 : f.z0]; b.quad(a, c, [c[0], q.y1, c[2]], [a[0], q.y1, a[2]]); b.quad([x, q.y0, f.z0], [x + sd * 9, q.y0, f.z0], [x + sd * 9, q.y1, f.z0], [x, q.y1, f.z0]); } b.box([sd * (HALF + 7), (STREET + f.top) / 2, zc], [7, f.top - STREET, w]); }); });
   put(ctx, kg, 'drop/g' + f.id, S); await ctx.yield('drop'); put(ctx, ku, 'drop/u' + f.id, S); await ctx.yield('drop');
 }
+/** what the bare sides say, by house. Names from the bible, painted when the wall was new */
+const GHOSTS: Record<number, Ghost> = { 7: { text: 'LAST|DRY|STEP', sub: 'ROOMS', ink: '#d2c4a4', field: '#5a2a22' }, 17: { text: 'TIN MOON|PAWN', ink: '#cdbf9c', field: '#26413f' }, 15: { text: 'ROPE &|LANTERN', sub: 'NO CREDIT', ink: '#c9a266', field: '#3a3128' }, 5: { text: 'GULLWING|HIRE', ink: '#c8bda2', field: '#3d4f52' }, 9: { text: 'OLD|PRESSURE', ink: '#cbbd9d' }, 18: { text: 'SALT', ink: '#d0c6b0' }, 23: { text: 'NINTH|FATHOM', ink: '#c9bc9e' },
+  0: { text: 'BRINE &|DAUGHTERS', sub: 'SALT', ink: '#d2c4a4', field: '#4a2a24' }, 1: { text: 'EELS', ink: '#cfc09c', field: '#24403c' }, 2: { text: 'DRY SOCKET|DENTAL', ink: '#c9bda0' }, 10: { text: 'UMBRELLA|HOSPITAL', ink: '#d0c4a8', field: '#2c4446' }, 11: { text: 'BARNACLE|LOANS', ink: '#cdbb92', field: '#4b2f26' }, 12: { text: 'HOT BROTH', ink: '#d0c2a0' } };
 /** lighter build for shots 1 and 3 */
 async function frontMass(ctx: CityContext, f: Frontage, shots: ShotId[]) {
-  const w = f.z0 - f.z1, zc = (f.z0 + f.z1) / 2, sd = f.side, near = shots.includes(3) && f.z0 < -28 && f.z1 > -125, k = mk(ctx, 'm' + f.id, shots, 2), nb = south(f), so = sd < 0 ? -1 : 1 as 1 | -1;
-  for (const q of f.bands) { k.lod = near && q.y0 > 34 && q.y0 < 150 ? 1 : 2; const { b } = k; b.at([sd * (HALF - q.out), q.y0, zc], () => { band(k, { w, h: q.y1 - q.y0, style: q.style, seed: f.seed + q.y0, ch: f.character, south: so, depth: f.depth, endS: q.out - outAt(nb, q.y0 + 1), lit: 0.4, roof: q === f.bands[f.bands.length - 1] }); const prev = f.bands[f.bands.indexOf(q) - 1]; if (prev && Math.abs(prev.out - q.out) > 0.1) { if (q.out > prev.out) b.at([0, 0, prev.out - q.out], () => soffit(k, w, q.out - prev.out)); else b.with(conc(0.9, '#55534c'), () => b.quad([-w / 2, 0, prev.out - q.out], [w / 2, 0, prev.out - q.out], [w / 2, 0, 0], [-w / 2, 0, 0])); } }, RYW(sd)); }
-  put(ctx, k, 'dropM/' + f.id, shots); await ctx.yield('drop');
+  const w = f.z0 - f.z1, zc = (f.z0 + f.z1) / 2, sd = f.side, near = f.z0 < -28 && f.z1 > -125, lite = shots.includes(3) && f.z0 > -64 ? 1 : 2, k = mk(ctx, 'm' + f.id, shots, 2, lite), nb = south(f), so = sd < 0 ? -1 : 1 as 1 | -1, base = nb?.top ?? (f.z0 > 35 ? 2 : f.top), bare = f.top - base > 2.5, rec = Math.min(...f.bands.filter(q => q.y1 > base + 1).map(q => q.out)); // bare: it stands higher than the house to the south, and its side shows
+  for (const q of f.bands) { k.lod = near && q.y0 > 34 && q.y0 < 150 ? 1 : 2; const { b } = k; b.at([sd * (HALF - q.out), q.y0, zc], () => { band(k, { w, h: q.y1 - q.y0, style: q.style, seed: f.seed + q.y0, ch: f.character, south: so, depth: f.depth, endS: q.out - (bare && q.y0 >= base - 1 ? rec : Math.min(outAt(nb, q.y0 + 1), ...(nb?.bands ?? []).filter(e => e.y1 > q.y0 + 0.5 && e.y0 < q.y1 - 0.5).map(e => e.out))), lit: 0.4, roof: q === f.bands[f.bands.length - 1] }); const prev = f.bands[f.bands.indexOf(q) - 1]; if (prev && Math.abs(prev.out - q.out) > 0.1) { if (q.out > prev.out) b.at([0, 0, prev.out - q.out], () => soffit(k, w, q.out - prev.out)); else b.with(conc(0.9, '#55534c'), () => b.quad([-w / 2, 0, prev.out - q.out], [w / 2, 0, prev.out - q.out], [w / 2, 0, 0], [-w / 2, 0, 0])); } }, RYW(sd)); }
+  const fine = shots.includes(3) && f.z0 < -30 && f.z0 > -110, e = mk(ctx, 'end' + f.id, shots, fine ? 1 : 2, lite), hi = f.top - base;
+  if (bare) e.b.at([sd * (HALF - rec), base, f.z0], () => endWallFull(e, { side: sd, w: f.depth - 0.1, h: hi, ghost: GHOSTS[f.id], fine, scar: hi > 24 ? 0.42 : hi > 12 ? 0.36 : 0, stair: fine && hi > 20 }));
+  const top = f.bands[f.bands.length - 1]; e.b.at([sd * (HALF - top.out), f.top + 0.8, f.z0], () => skyline(e, sd, f.depth, w, fine, f.id % 3 === 1 || f.id === 5));
+  put(ctx, k, 'dropM/' + f.id + '-' + shots[0], shots); put(ctx, e, 'ends/' + f.id + '-' + shots[0], shots); await ctx.yield('drop');
 }
 
 export function bridge(k: K, q: Bridge) {
@@ -140,10 +148,12 @@ export async function buildDrop(ctx: CityContext) {
     for (const s of DROP_STAIRS) if (s.shots.includes(2) && s.a[2] > BEND_Z) stair(kb, s.a, s.b, s.width); put(ctx, kb, 'drop/over', [2]); put(ctx, kc, 'drop/far-lines', [2]); await ctx.yield('drop'); await farStreet(ctx);
   }
   const far = ([1, 3] as ShotId[]).filter(has); if (far.length) {
-    for (const f of DROP_FRONTAGES) { const S = f.shots.filter(s => s !== 2 && has(s)); if (S.length) await frontMass(ctx, f, S); }
-    const kb = mk(ctx, 'bridges3', [1, 3], 1); for (const q of DROP_BRIDGES) if (q.shots.some(s => far.includes(s))) { kb.lod = q.z > -100 && q.z < -20 && q.ya > 34 ? 1 : 2; kb.shots = q.shots.filter(s => s !== 2); bridge(kb, q); } put(ctx, kb, 'dropM/bridges', [1, 3]);
-    const kn = mk(ctx, 'knuckle3', [1, 3], 1); knuckle(kn); put(ctx, kn, 'dropM/knuckle', [1, 3]);
-    const kl = mk(ctx, 'lines3', [1, 3], 1); for (const l of DROP_LINES) if (l.shots.some(s => far.includes(s))) line(kl, l); put(ctx, kl, 'dropM/lines', [1, 3]);
+    for (const f of DROP_FRONTAGES) { const S = f.shots.filter(s => s !== 2 && has(s)); for (const s of S) await frontMass(ctx, f, [s]); } // one build per lens: 30 m away and 400 m away want different things
+    const kb = mk(ctx, 'bridges3', [1, 3], 1, 1); for (const q of DROP_BRIDGES) if (q.shots.some(s => far.includes(s))) { kb.lod = q.z > -100 && q.z < -20 && q.ya > 34 ? 1 : 2; kb.lite = kb.lod === 1 && q.z > -62 ? 1 : 2; kb.shots = q.shots.filter(s => s !== 2); bridge(kb, q); } put(ctx, kb, 'dropM/bridges', [1, 3]);
+    // the plan's bracket lamps, over doors and landings all the way up: in the climb they are what tells near from far
+    { const kw = mk(ctx, 'lamps3', far, 1, 1), { b } = kw; for (const l of DROP_LAMPS) { const S = l.shots.filter(s => far.includes(s) && (s !== 1 || l.p[2] > -70)); if (!S.length) continue; const [x, y, z] = l.p, w = x + l.side * 0.75, col = PALETTE[l.kind]; b.with(rust(0.7, '#5a4a40'), () => { bar(b, [w, y + 0.55, z], [x, y + 0.42, z], 0.05, 0.05); bar(b, [w, y - 0.1, z], [x + l.side * 0.3, y + 0.45, z], 0.035, 0.035); b.box([w - l.side * 0.03, y + 0.3, z], [0.06, 1.0, 0.2]); }); b.with(paint('#2f3a38', 0.7), () => b.lathe([x, y + 0.06, z], [0, 1, 0], [[0.34, 0], [0.3, 0.05], [0.12, 0.22], [0.04, 0.36]], 10)); b.with(glow(col, 26), () => b.ellipsoid([x, y, z], [0.15, 0.19, 0.15], 7, 5)); light(kw, [x - l.side * 0.1, y - 0.25, z], { color: col, power: l.power * 0.55, range: 20, radius: 0.18, shots: S }); } put(ctx, kw, 'dropM/lamps', far); }
+    const kn = mk(ctx, 'knuckle3', [1, 3], 1, 2); knuckle(kn); put(ctx, kn, 'dropM/knuckle', [1, 3]);
+    const kl = mk(ctx, 'lines3', [1, 3], 1, 1); for (const l of DROP_LINES) if (l.shots.some(s => far.includes(s))) line(kl, l); put(ctx, kl, 'dropM/lines', [1, 3]);
     for (const s of SIGNS) { const S = s.shots.filter(q => q !== 2 && has(q)); if (!S.length) continue; const ks = mk(ctx, 'sg' + s.id, S, 1); keySign(ks, s); put(ctx, ks, 'dropM/sign-' + s.id, S); }
   }
   // lift cages: small, lit, moving
