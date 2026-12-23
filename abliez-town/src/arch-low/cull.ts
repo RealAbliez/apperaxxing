@@ -68,10 +68,15 @@ function keep(b: Buck, cls: string, vs: View[], hint: { v: number }, blocker: nu
 function subset(b: Buck, idx: Uint32Array): Buck {
   const map = new Int32Array(b.n).fill(-1), old: number[] = [], I = new Uint32Array(idx.length); for (let i = 0; i < idx.length; i++) { let q = map[idx[i]]; if (q < 0) { q = map[idx[i]] = old.length; old.push(idx[i]); } I[i] = q; } const n = old.length;
   const pick = <T extends Float32Array | Int16Array | Uint8Array>(a: T, s: number): T => { const o = new (a.constructor as any)(n * s) as T; for (let i = 0; i < n; i++) for (let e = 0; e < s; e++) o[i * s + e] = a[old[i] * s + e]; return o; };
-  const pos = pick(b.pos, 3), nor = pick(b.nor, 4); // a vertex without a normal shades to infinity: give it that of its face
-  for (let i = 0; i < I.length; i++) { const q = I[i] * 4; if (Math.abs(nor[q]) + Math.abs(nor[q + 1]) + Math.abs(nor[q + 2]) > 9000) continue; const t = i - i % 3, [A, B, C] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3], e = [0, 1, 2].map(k => pos[B + k] - pos[A + k]), f = [0, 1, 2].map(k => pos[C + k] - pos[A + k]), n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(n[0], n[1], n[2]); for (let k = 0; k < 3; k++) nor[q + k] = l > 1e-9 ? n[k] / l * 32767 : k === 1 ? 32767 : 0; }
+  const pos = pick(b.pos, 3), nor = pick(b.nor, 4); heal(pos, nor, I, I.length);
   return { pos, nor, uv: pick(b.uv, 2), tint: pick(b.tint, 4), mat: pick(b.mat, 4), aux: b.aux && pick(b.aux, 4), idx: I, n, ni: I.length };
 }
+/** a vertex without a normal shades to infinity: give it that of its face */
+function heal(pos: Float32Array, nor: Int16Array, I: Uint32Array, ni: number) {
+  for (let i = 0; i < ni; i++) { const q = I[i] * 4; if (Math.abs(nor[q]) + Math.abs(nor[q + 1]) + Math.abs(nor[q + 2]) > 9000) continue; const t = i - i % 3, [A, B, C] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3], e = [0, 1, 2].map(k => pos[B + k] - pos[A + k]), f = [0, 1, 2].map(k => pos[C + k] - pos[A + k]), n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(n[0], n[1], n[2]); for (let k = 0; k < 3; k++) nor[q + k] = l > 1e-9 ? n[k] / l * 32767 : k === 1 ? 32767 : 0; }
+}
+/** shot 2 is never culled, so its builders come through here: heal, then the same test as everyone else */
+export function mend(k: K, name: string) { for (const [c, b] of buckets(k.b)) { heal(b.pos, b.nor, b.idx, b.ni); assertSound(b, name + ':' + c); } }
 
 /** One vertex without a normal, or one number that is not finite, blooms into a white disc over a third of the frame, and only from 16 passes up. So the build stops here and says where */
 function assertSound(b: Buck, where: string) {

@@ -11,26 +11,28 @@ type Poly = (y: number) => P2[];
 interface Fin { edge: number; at: number[]; d: number; w: number; mat: number; tint: string | T3; over?: number; y0?: number; y1?: number }
 interface Piece { P: Poly; y0: number; y1: number; step?: number; fac: (e: number) => Fac | null; stone?: string; cut?: (x: number, z: number) => number; fins?: Fin[]; belts?: number[]; roof?: boolean }
 /** how a tower burns tonight, so that no two do it alike. lit: share of lit rooms at height v (0 foot .. 1 top) on glass or stone; gain: their brightness; gardens: light in each hanging garden from the foot up; seam: light in the slot; dirt: how streaked the stone is */
-interface Night { lit: (v: number, glass: boolean) => number; gain: number; gardens: number[]; seam: number; dirt: number }
+interface Night { lit: (v: number, glass: boolean) => number; gain: number; gardens: number[]; seam: number; dirt: number; /** heights 0..1 of floors lit from end to end: lobbies, halls, the club nobody admits to */ lobby: number[] }
 const bump = (v: number, c: number, w: number) => Math.exp(-(((v - c) / w) ** 2));
 const NIGHT: Record<number, Night> = {
-  5: { lit: (v, g) => (g ? 0.5 : 0.11) * (0.3 + bump(v, 0.5, 0.2)) + 0.42 * bump(v, 0.86, 0.035), gain: 1.35, gardens: [0.3, 1.25, 0.1, 1.4, 0.55], seam: 1, dirt: 0.2 }, // the tallest: a lantern on top, a broad lit middle
-  7: { lit: (v, g) => v < 0.47 ? (g ? 0.52 : 0.16) : 0.012, gain: 1, gardens: [1, 0.5, 0.9, 0, 0, 0.12, 0], seam: 0.5, dirt: 0.5 }, // half dark: the upper floors are let to nobody
-  9: { lit: (v, g) => 0.03 + (g ? 0.95 : 0.6) * bump(v, 0.57, 0.075) + (g ? 0.16 : 0.03) * bump(v, 0.16, 0.1), gain: 1.3, gardens: [0.1, 1.7, 0.15, 0], seam: 0, dirt: 0.45 }, // a bright waist
-  11: { lit: (v, g) => v < 0.6 ? (g ? 0.2 : 0.07) : 0, gain: 0.9, gardens: [0, 0.6, 0], seam: 0, dirt: 0.9 }, // under repair
-  3: { lit: (v, g) => (g ? 0.5 : 0.16) * (0.35 + 0.9 * bump(v, 0.35, 0.22)), gain: 1, gardens: [0.8, 0, 0.3, 1.1, 0, 0.4], seam: 0.45, dirt: 0.65 }, // one slab awake, one asleep
-  1: { lit: (v, g) => 0.02 + (g ? 0.8 : 0.5) * bump(v, 0.9, 0.06) + 0.1 * bump(v, 0.2, 0.12), gain: 1.4, gardens: [0.2, 1.2], seam: 0, dirt: 0.5 }, // a lit crown
-  2: { lit: (_v, g) => g ? 0.22 : 0.05, gain: 0.8, gardens: [0, 0.4, 0], seam: 0, dirt: 0.8 }, 14: { lit: (v, g) => (g ? 0.3 : 0.12) * (1 - 0.8 * v), gain: 0.9, gardens: [0.4], seam: 0, dirt: 0.8 }, 16: { lit: (v, g) => (g ? 0.42 : 0.1) * bump(v, 0.7, 0.35), gain: 1, gardens: [0.3, 0.9, 0], seam: 0.3, dirt: 0.7 } };
+  5: { lit: (v, g) => (g ? 0.5 : 0.11) * (0.3 + bump(v, 0.5, 0.2)) + 0.42 * bump(v, 0.86, 0.035), gain: 1.35, gardens: [0.3, 1.25, 0.1, 1.4, 0.55], seam: 1, dirt: 0.2, lobby: [0.345, 0.615, 0.8] }, // the tallest: a lantern on top, a broad lit middle
+  7: { lit: (v, g) => v < 0.47 ? (g ? 0.52 : 0.16) : 0.012, gain: 1, gardens: [1, 0.5, 0.9, 0, 0, 0.12, 0], seam: 0.5, dirt: 0.5, lobby: [0.385, 0.12] }, // half dark: the upper floors are let to nobody
+  9: { lit: (v, g) => 0.03 + (g ? 0.95 : 0.6) * bump(v, 0.57, 0.075) + (g ? 0.16 : 0.03) * bump(v, 0.16, 0.1), gain: 1.3, gardens: [0.1, 1.7, 0.15, 0], seam: 0, dirt: 0.45, lobby: [0.55, 0.585] }, // a bright waist
+  11: { lit: (v, g) => v < 0.6 ? (g ? 0.2 : 0.07) : 0, gain: 0.9, gardens: [0, 0.6, 0], seam: 0, dirt: 0.9, lobby: [0.32] }, // under repair
+  3: { lit: (v, g) => (g ? 0.5 : 0.16) * (0.35 + 0.9 * bump(v, 0.35, 0.22)), gain: 1, gardens: [0.8, 0, 0.3, 1.1, 0, 0.4], seam: 0.45, dirt: 0.65, lobby: [0.3, 0.47] }, // one slab awake, one asleep
+  1: { lit: (v, g) => 0.02 + (g ? 0.8 : 0.5) * bump(v, 0.9, 0.06) + 0.1 * bump(v, 0.2, 0.12), gain: 1.4, gardens: [0.2, 1.2], seam: 0, dirt: 0.5, lobby: [0.7, 0.88] }, // a lit crown
+  2: { lit: (_v, g) => g ? 0.22 : 0.05, gain: 0.8, gardens: [0, 0.4, 0], seam: 0, dirt: 0.8, lobby: [0.52] }, 14: { lit: (v, g) => (g ? 0.3 : 0.12) * (1 - 0.8 * v), gain: 0.9, gardens: [0.4], seam: 0, dirt: 0.8, lobby: [0.2] }, 16: { lit: (v, g) => (g ? 0.42 : 0.1) * bump(v, 0.7, 0.35), gain: 1, gardens: [0.3, 0.9, 0], seam: 0.3, dirt: 0.7, lobby: [0.6] } };
 /** the tower being built: set once at the top of tower() */
 let NOW: Night & { H: number; /** scales the share of lit rooms of one part */ k: number; garden: number } = { ...NIGHT[5], H: 900, k: 1, garden: 0 };
 const PANE: T3[] = [GOLD, WARMWHITE, TUNG, hexT('#E9C48A'), hexT('#D9D6CC')];
-/** rooms with the light on: single panes on a wide grid. A real storey is under two pixels from the Reveal, so the facade shader can only smear it. Some floors are dead from end to end, a few are up late */
+/** rooms with the light on, floor by floor. A tenant takes a run of windows and burns one colour of lamp; whole blocks of floors are dark; a lobby is lit from end to end; piers stay solid all the way up, and on stone faces most bays are solid */
 function panes(b: GeoBuilder, a: V3, c: V3, d: V3, e: V3, glass: boolean, seed: number) {
-  const r = b.rng, w = Math.hypot(c[0] - a[0], c[2] - a[2]), n = Math.round(w / 6.8); if (n < 1) return; const ux = (c[0] - a[0]) / w, uz = (c[2] - a[2]) / w, nx = -uz * 0.35, nz = ux * 0.35;
-  for (let y = Math.ceil((a[1] + 1) / 8) * 8; y < Math.max(d[1], e[1]) - 4; y += 8) { const v = y / NOW.H, fl = hash2(y | 0, seed | 0), q = NOW.lit(v, glass) * NOW.k; if (fl < 0.24) continue; const late = fl > 0.95 && q > 0.05;
-    for (let i = 0; i < n; i++) { const u = (i + 0.5) / n, p = late ? 0.75 : q * clamp(2.3 * noise2(u * w / 17 + seed, y / 30, 7) - 0.3, 0, 1.6); if (r.next() > p) continue; const t = (y - a[1]) / (lerp(e[1], d[1], u) - a[1]), t1 = (y + 2.6 - a[1]) / (lerp(e[1], d[1], u) - a[1]); if (t1 > 0.985) continue;
-      const x = lerp(lerp(a[0], c[0], u), lerp(e[0], d[0], u), t) + nx, z = lerp(lerp(a[2], c[2], u), lerp(e[2], d[2], u), t) + nz, h = r.range(0.9, 1.7), X = lerp(lerp(a[0], c[0], u), lerp(e[0], d[0], u), t1) + nx, Z = lerp(lerp(a[2], c[2], u), lerp(e[2], d[2], u), t1) + nz, C = r.pick(PANE), o = r.range(-1.2, 1.2), yy = y + r.range(2, 2.9);
-      glowQuad(b, [x + ux * (o - h), y, z + uz * (o - h)], [x + ux * (o + h), y, z + uz * (o + h)], [X + ux * (o + h), yy, Z + uz * (o + h)], [X + ux * (o - h), yy, Z + uz * (o - h)], NOW.gain * Math.exp(r.range(-0.4, 2)), [C, C, C, C]); } }
+  const r = b.rng, w = Math.hypot(c[0] - a[0], c[2] - a[2]), PITCH = 4.6, J = Math.floor((w / 2 - 3) / PITCH); if (J < 1) return; const ux = (c[0] - a[0]) / w, uz = (c[2] - a[2]) / w, nx = -uz * 0.35, nz = ux * 0.35, sd = seed | 0;
+  const at = (u: number, y: number): V3 => { const t = (y - a[1]) / (lerp(e[1], d[1], u) - a[1]); return [lerp(lerp(a[0], c[0], u), lerp(e[0], d[0], u), t) + nx, y, lerp(lerp(a[2], c[2], u), lerp(e[2], d[2], u), t) + nz]; };
+  for (let y = Math.ceil((a[1] + 1) / 8) * 8; y < Math.max(d[1], e[1]) - 5; y += 8) {
+    const v = y / NOW.H, awake = NOW.k > 0.5, lobby = awake && NOW.lobby.some(q => Math.abs(y - q * NOW.H) < 4), block = hash2(Math.floor(y / 48 + hash2(sd, 5)), sd + 17); let p = NOW.lit(v, glass) * NOW.k; if (!lobby) { if (block < 0.42 && p < 0.6) continue; if (block > 0.8) p *= 1.8; }
+    let left = 0, on = false, rad = 0, C = PANE[0]; for (let j = -J; j <= J; j++) { const m = ((j % 6) + 6) % 6, bay = Math.floor(j / 6); if (m === 5 || (!glass && !lobby && hash2(bay + 40, sd + 3) > 0.52)) { continue; } if (left-- <= 0) { on = r.next() < p; left = r.int(3, 9); rad = NOW.gain * Math.exp(r.range(-0.3, 1.5)); C = r.pick(PANE); } if (lobby ? r.chance(0.05) : !on || r.chance(0.1)) continue;
+      const u = 0.5 + j * PITCH / w, hw = (lobby ? 1.95 : 1.45) / w, h = lobby ? 4.4 : 2.4; if (y + h > lerp(e[1], d[1], u) - 1) continue; const K = lobby ? GOLD : C; glowQuad(b, at(u - hw, y), at(u + hw, y), at(u + hw, y + h), at(u - hw, y + h), lobby ? NOW.gain * 2.6 * r.range(0.75, 1.2) : rad * r.range(0.75, 1.25), [K, K, K, K]); }
+  }
 }
 /** one face of one lift: stone in upright panels, each with its own weather, then the lit rooms */
 function skin(b: GeoBuilder, a: V3, c: V3, d: V3, e: V3, f: Fac, stone: T3, seed: number) {
