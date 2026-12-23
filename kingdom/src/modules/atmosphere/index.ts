@@ -123,7 +123,7 @@ export class Atmosphere implements KingdomModule {
     if (ATMO2) {
       this.own.uPaintGain.value = 1 / (EXPOSURE.up + (EXPOSURE.low - EXPOSURE.up) * m);
       g.uExposure.value = EXPOSURE.up + (EXPOSURE.low - EXPOSURE.up) * m;
-      g.uSaturation.value = 1.04 + 0.04 * m; g.uContrast.value = 1.0; g.uLift.value.set(0.004, 0.005, 0.009);
+      g.uSaturation.value = 1.04 + 0.04 * m; g.uContrast.value = 1.30 - 0.24 * m; g.uLift.value.set(0.004, 0.005, 0.009);
       g.uBloom.value = 0.05 + 0.10 * m; g.uVignette.value = 0.10 + 0.16 * m;
     } else {
       g.uExposure.value = 0.92 + (1.7 - 0.92) * m;

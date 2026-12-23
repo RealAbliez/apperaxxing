@@ -7,3 +7,7 @@ Files: `blender/undercity/land_*.py` -> `public/assets/undercity/land_*`, code `
 
 ## Next
 1. rough hand in the engine  2. rough city plan, ground, houses  3. rough nave  4. lights and sprites  5. refine each, hand first
+
+- hand + plinth + life in engine (land_bearer.glb). Rebuild: `/opt/kingdom/venv/bin/python blender/undercity/land_bearer.py 0.12 40000`. Next: city (land_city.py), nave.
+
+- city v1 in engine: land_plan.py (plan), land_city.py [houses|ground|street|data] -> land_houses/ground/street.glb + land_city.json; landmarks.ts draws it. Next: tune lights, nave (land_nave.py), fallen spire, refine.

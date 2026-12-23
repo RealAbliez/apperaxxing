@@ -7,7 +7,7 @@ Triangles: beam 24 per span, board 18, shingle 10, box 10 per visible face. Smal
 """
 import json, math, os, sys
 sys.path.insert(0, '/home/user/apperaxxing/kingdom/blender/lib')
-import cv2
+import bpy, cv2  # bpy first: it brings mathutils
 import numpy as np
 from mathutils import geometry
 import kit

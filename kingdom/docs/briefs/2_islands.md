@@ -48,3 +48,4 @@ One link model (5.5 x 3.4 m, bar 0.9 m, worn flat at the contact, rust and verdi
 ## Notes from the lead (added while you work)
 * 17:55, first hero island: the layered blades, the unequal tips and the grass hanging over the rim are exactly right. Wrong: flat brown slabs lying on the lawn (left, centre and right in `s_bridge`) look like wooden boards. Make them real outcrops: tilted, half buried, grass and soil running up against them, or leave them out. The rock painting itself is being calmed by agent 5.
 * Loose masonry blocks among the rocks: use `single=True` (contract, "Loose stones").
+* 18:12: `s_down` is wonderful (root, chains, waterfall into mist). The far islands in `s_hero` are a bit bare and boxy: one more step of layering, grass lips and hanging roots.

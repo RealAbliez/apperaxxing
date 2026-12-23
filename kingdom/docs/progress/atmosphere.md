@@ -1,0 +1,10 @@
+# atmosphere (6): light, sky, clouds, air, post
+Code `src/modules/atmosphere/`, painters and light bake `tools/atmosphere/`, files `public/assets/atmosphere/`, pictures `shots/tmp/atmosphere/`.
+## Rebuild
+* sky: `/opt/kingdom/venv/bin/python tools/atmosphere/paint_sky.py`, sea: `.../paint_sea.py`, cloud heads: `.../paint_puffs.py` (23 s, writes `.build/atmosphere/puffs.png`)
+* encode heads: `node tools/atmosphere/encode.mjs .build/atmosphere/puffs.png public/assets/atmosphere/puffs.ktx2 --mode uastc --linear --rdo 1.0` (100 s)
+* lights of the undercity (again after every change of alley or landmarks): see the end of this file
+## State
+- 18:15 view down is teal with sheets of mist (`kDeepAir`), beams fade when seen from above, ceiling from below is one soft mass with a torn, transparent rim (no puffs), sky in the gap shows its strokes, calmer cloud heads, contrast curve in the grade (s_hero spread 0.49), fall strip smooth.
+## Next
+Low and Medium, close look at clouds and horizon, city readable from above, light bake.

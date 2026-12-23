@@ -14,7 +14,7 @@ export function parseCards(data: ArrayBuffer): CardFile {
 }
 
 /** Columns and rows of the card meshes: more rows bend smoothly, three columns fold along the middle. */
-const GRIDS: Record<string, [number, number]> = { quad: [1, 1], card: [1, 2], leaf: [2, 2], long: [1, 5] };
+const GRIDS: Record<string, [number, number]> = { quad: [1, 1], card: [1, 2], leaf: [2, 2], fold: [2, 1], long: [1, 5] };
 const grids = new Map<string, BufferGeometry>();
 
 function grid(kind: string): BufferGeometry {

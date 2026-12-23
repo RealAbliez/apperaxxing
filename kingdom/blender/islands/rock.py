@@ -38,11 +38,11 @@ def _union(D, lo, h, first, N, off, rd, k, A0, A1):
                         g = kk - abs(d - v); D[i, j, q] = min(d, v) - (g * g * 0.25 / kk if g > 0 else 0.0)
 
 
-def solid(planes):
+def solid(planes, least=0.35):
     """Corner points and inner centre of a set of half-spaces (n, d), or None when nothing is left."""
     N = np.array([p[0] for p in planes]); d = np.array([p[1] for p in planes]); l = np.linalg.norm(N, axis=1); N /= l[:, None]; d = d / l
     q = linprog([0, 0, 0, -1], A_ub=np.c_[N, np.ones(len(N))], b_ub=d, bounds=[(None, None)] * 3 + [(0, 60)], method='highs')
-    if q.status != 0 or q.x[3] < 0.35: return None
+    if q.status != 0 or q.x[3] < least: return None
     return N, d, HalfspaceIntersection(np.c_[N, -d], q.x[:3]).intersections, q.x[:3]
 
 
@@ -89,13 +89,13 @@ class Rock(sculpt.Sculpt):
         return self
 
     def block(self, planes, round=0.4, k=0.4):
-        S = solid(planes)
+        S = solid(planes, 0.05)
         if S is not None: self.todo.append((S[0], S[1], S[2].min(0), S[2].max(0), round, k)); self.count += 1
         return self
 
     def boulder(self, at, size, r=None, sides=11, round=0.25, k=0.2, up=None):
         """A chunky loose stone: random planes around an ellipsoid. up = flatten the top in this direction."""
-        g = self.r; M = np.asarray(kit.rot(*(g.uniform(-25, 25), g.uniform(-25, 25), g.uniform(0, 360)) if r is None else kit.rot(*r)), float); q = np.asarray(size, float) / 2; at = np.asarray(at, float); ph = (np.arange(sides) + g.uniform(-0.3, 0.3, sides)) * 2.399963; ct = 1 - 2 * (np.arange(sides) + 0.5) / sides; st = np.sqrt(1 - ct * ct); D = np.stack([st * np.cos(ph), st * np.sin(ph), ct], 1); D += g.normal(0, 0.16, D.shape); D /= np.linalg.norm(D, axis=1)[:, None]; P = []
+        g = self.r; M = np.asarray(kit.rot(*((g.uniform(-25, 25), g.uniform(-25, 25), g.uniform(0, 360)) if r is None else r)), float); q = np.asarray(size, float) / 2; at = np.asarray(at, float); ph = (np.arange(sides) + g.uniform(-0.3, 0.3, sides)) * 2.399963; ct = 1 - 2 * (np.arange(sides) + 0.5) / sides; st = np.sqrt(1 - ct * ct); D = np.stack([st * np.cos(ph), st * np.sin(ph), ct], 1); D += g.normal(0, 0.16, D.shape); D /= np.linalg.norm(D, axis=1)[:, None]; P = []
         for d in D: n = M @ (d / q); n = unit(n); P.append((n, n @ at + np.linalg.norm(q * (M.T @ n)) * g.uniform(0.74, 0.95)))
         return self.block(P, round, k)
 

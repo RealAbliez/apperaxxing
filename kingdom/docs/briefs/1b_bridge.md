@@ -36,3 +36,4 @@ From the threshold at y = 300 inwards, about 26 x 26 m around (-20, 50), softly 
 
 ## Notes from the lead (added while you work)
 * 12:43, first test arch: arch, wall and corbels look very good. The loose blocks showed painted joints as if they were made of several stones. The kit now has `single=True` (contract, "Loose stones"); check that your own `chunk()` and `solid()` do the same.
+* 18:12: bridge deck, parapets and lanterns are excellent. `s_court` is blocked: a ball on a pillar stands exactly in the middle of the picture and hides the gate, and the ball is a coarse polyhedron. Open the rail there (a break, or steps going down), keep the lower half of the picture free, put something beautiful to the left or right edge only (urn with flowers, part of an arch). Balls need at least 20 segments.

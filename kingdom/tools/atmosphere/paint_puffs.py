@@ -36,22 +36,23 @@ def mound(rng, kind):
 
 
 def head(rng):
-    """Cauliflower head from above: a ring of balls around a few big ones."""
-    big = [(5 + rng.normal(0, 0.8), 5 + rng.normal(0, 0.8), rng.uniform(1.7, 2.4), rng.uniform(0, 0.8), 1) for _ in range(3)]
-    for a in np.arange(0, 6.28, 0.8) + rng.random():
-        r = rng.uniform(1.9, 2.7); big.append((5 + np.cos(a) * r, 5 + np.sin(a) * r, rng.uniform(1.0, 1.7), rng.uniform(-0.9, 0), 1))
+    """A cloud from above: one or two big masses, three or four shoulders, a few buds. Few lobes, or it turns into cauliflower."""
+    a0 = rng.random() * 6.28; big = [(5 + 0.7 * np.cos(a0), 5 + 0.7 * np.sin(a0), rng.uniform(2.3, 2.7), 0.7, 1)]
+    for k in range(int(rng.integers(3, 5))):
+        a = a0 + 2.2 + k * rng.uniform(1.0, 1.5); r = rng.uniform(1.5, 2.3); big.append((5 + np.cos(a) * r, 5 + np.sin(a) * r, rng.uniform(1.3, 2.0), rng.uniform(-0.7, 0.1), 1))
     mid = []
     for x, y, r, z, _ in big:
-        for _i in range(4):
-            a = rng.random() * 6.28; d = r * rng.uniform(0.3, 0.95); mid.append((x + np.cos(a) * d, y + np.sin(a) * d, r * rng.uniform(0.3, 0.55), z + rng.uniform(0.2, 0.75) * r, 2))
+        for _i in range(1 + int(rng.random() < 0.4)):
+            a = rng.random() * 6.28; d = r * rng.uniform(0.55, 0.95); mid.append((x + np.cos(a) * d, y + np.sin(a) * d, r * rng.uniform(0.38, 0.55), z + rng.uniform(0.2, 0.5) * r, 2))
     return big + mid
 
 
 def paint_cell(rng, st, balls, w, h, px, round_=False):
     """One cloud on its own canvas: big strokes for the masses, small ones only where the form turns."""
     ppd = 26.0
-    R = C.Relief(balls, ppd, h, 0.0, 0.0, w, k=3.5, warp=0.42, seed=int(rng.integers(1e6)), bumps=((2.0, 0.55), (0.9, 0.30)))
-    N = R.big * 0.40 + R.n * 0.60; N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-4)
+    R = C.Relief(balls, ppd, h, 0.0, 0.0, w, k=3.5, warp=0.42, seed=int(rng.integers(1e6)), bumps=((2.2, 0.45), (0.9, 0.10)) if round_ else ((2.0, 0.50), (0.9, 0.20)))
+    big = 0.66 if round_ else 0.50   # how much the large form rules over the small one
+    N = R.big * big + R.n * (1 - big); N /= np.maximum(np.linalg.norm(N, axis=-1, keepdims=True), 1e-4)
     open_ = np.clip(0.80 - R.dip * 0.55 + 0.10 * R.n[..., 1], 0.0, 1.0)
     col = np.stack([N[..., 0] * 0.5 + 0.5, N[..., 1] * 0.5 + 0.5, open_], -1).astype(np.float32)
     ang = P.direction(R.n[..., 0], R.n[..., 1], np.hypot(R.n[..., 0], R.n[..., 1]) ** 1.5 * R.cov, 12, 0.26 * ppd)
@@ -63,7 +64,7 @@ def paint_cell(rng, st, balls, w, h, px, round_=False):
     crisp = np.clip((cv2.GaussianBlur(R.cov, (0, 0), 0.05 * ppd) - 0.30) * 2.5, 0, 1); wide = cv2.GaussianBlur(R.cov, (0, 0), 0.45 * ppd)
     lose = np.clip(C.field(rng, *R.cov.shape, 4 * ppd, 2) * 1.4 + 0.10 - probe * 0.9, 0, 1)
     mask = cv2.resize(crisp * (1 - lose) + np.clip((wide - 0.2) * 1.4, 0, 1) * lose, (W, H), interpolation=cv2.INTER_LINEAR).astype(np.float32)
-    for L, Wd, gap, op, kind, where in [(3.4, 1.45, 0.5, 1.0, 'flat', None), (2.1, 0.80, 0.6, 0.95, 'flat', None), (1.25, 0.46, 0.7, 0.93, 'dab', (0.03, 0.15)), (0.75, 0.25, 0.8, 0.9, 'dab', (0.09, 0.30))]:
+    for L, Wd, gap, op, kind, where in [(3.4, 1.45, 0.5, 1.0, 'flat', None), (2.1, 0.80, 0.6, 0.95, 'flat', None), (1.25, 0.46, 0.7, 0.93, 'dab', (0.03, 0.15)), (0.75, 0.25, 0.8, 0.9, 'dab', (0.16, 0.45))]:
         p = P.grid(rng, Wd * gap, 0, w, 0, h); x, y = p[:, 0], p[:, 1]; i, j = d.idx(x, y); keep = d.a[i, j] > 0.5
         if where: keep &= rng.random(len(x)) < B.smooth(where[0], where[1], busy[i, j])
         x, y, i, j = x[keep], y[keep], i[keep], j[keep]; n = len(x)

@@ -89,6 +89,9 @@ export class CloudField {
     const n = this.tile(x / 2600 + 0.21, z / 2600 + 0.64), r = Math.hypot(x - this.cx, z - this.cz);
     let calm = smooth(0.60, 0.40, n) * smooth(60, 260, r - this.radius);
     calm = Math.max(calm, 0.9 * (1 - smooth(0.55, 1.15, Math.hypot((x - 110) / 620, (z + 620) / 420))));
+    // and the bank in the east, seen past the gate tower: single lit crests between dark ones would read as white dashes
+    const east = Math.abs(Math.atan2(x - this.cx, this.cz - z) * 180 / Math.PI - 80) / 26;
+    calm = Math.max(calm, 0.86 * (1 - smooth(0.6, 1.1, east)) * smooth(150, 420, r - this.radius));
     return (0.10 + 0.90 * s) * (1 - 0.84 * calm);
   }
 
@@ -168,15 +171,17 @@ function dress(field: CloudField, layout: Layout, density: number): Puff[] {
     }
   }
   // the lip of the opening: smaller, crowded, some of them torn off and hanging in the gap
-  const rim = Math.round(120 * Math.sqrt(density));
+  const rim = Math.round(84 * Math.sqrt(density));
   for (let i = 0; i < rim; i++) {
-    const t = (i + between(0, 0.8)) / rim * TAU, off = between(-9, 24), r = field.edge(t) + off, x = cx + Math.sin(t) * r, z = cz + Math.cos(t) * r, w = between(22, 60), y = field.top - between(-3, 15);
+    const t = (i + between(0, 0.8)) / rim * TAU, off = between(-9, 24), r = field.edge(t) + off, x = cx + Math.sin(t) * r, z = cz + Math.cos(t) * r, w = between(30, 88), y = field.top - between(-3, 15);
     add(Kind.Mound, x, y - w * 0.12, z, w); add(Kind.Rim, x, y - between(0, 9), z, w * 0.72);
   }
   for (let i = 0; i < rim * 0.6; i++) {
-    const t = rnd() * TAU, r = field.edge(t) - between(2, 20), w = between(10, 30), x = cx + Math.sin(t) * r, z = cz + Math.cos(t) * r, y = field.top - between(4, 24);
+    const t = rnd() * TAU, r = field.edge(t) - between(2, 20), w = between(16, 40), x = cx + Math.sin(t) * r, z = cz + Math.cos(t) * r, y = field.top - between(4, 24);
     add(Kind.Rim, x, y, z, w, 0.95);
   }
+  // torn vapour along the lip, so the opening frays into mist
+  for (let i = 0; i < rim * 0.8; i++) { const t = (i + rnd()) / (rim * 0.8) * TAU, r = field.edge(t) - between(-10, 16); add(Kind.Wisp, cx + Math.sin(t) * r, field.top - between(-6, 20), cz + Math.cos(t) * r, between(46, 104), between(0.35, 0.75), between(0.05, 0.2)); puffs[puffs.length - 1].cell += 4; }
   // clouds lap around every rock that reaches down to them
   for (const s of layout.islands) {
     const f = (s.pos[1] - field.top) / s.depth; if (f > 1.04) continue;
@@ -196,6 +201,9 @@ function dress(field: CloudField, layout: Layout, density: number): Puff[] {
 
 // ------------------------------------------------------------------ the whole thing
 
+/** Premultiplied painting over the picture; alpha keeps what is left of the solid things behind. */
+function over(m: ShaderMaterial): void { m.blending = CustomBlending; m.blendSrc = OneFactor; m.blendDst = OneMinusSrcAlphaFactor; m.blendSrcAlpha = ZeroFactor; m.blendDstAlpha = OneMinusSrcAlphaFactor; }
+
 export class CloudSea {
   readonly group = new Group();
   readonly field: CloudField;
@@ -208,7 +216,7 @@ export class CloudSea {
 
   constructor(ctx: Ctx, tex: CloudAssets, copyDepth: () => void) {
     this.field = new CloudField(ctx.layout, tex.height); this.group.name = 'cloud-sea';
-    const mat = (name: string, vertex: string, fragment: string, uniforms: Record<string, { value: unknown }>): ShaderMaterial => ctx.materials.createShader({ name, vertex, fragment: `${K_CLOUD}\n${fragment}`, uniforms, transparent: name === 'cloud-heads', depthWrite: name !== 'cloud-heads' });
+    const mat = (name: string, vertex: string, fragment: string, uniforms: Record<string, { value: unknown }>): ShaderMaterial => ctx.materials.createShader({ name, vertex, fragment: `${K_CLOUD}\n${fragment}`, uniforms, transparent: name !== 'cloud-top', depthWrite: name !== 'cloud-heads' });
     const vert = /* glsl */ `in vec2 aEx; out vec3 vWP, vN; out vec2 vEx;
       void main() { vWP = position; vN = normal; vEx = aEx; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }`;
     const topMat = mat('cloud-top', vert, /* glsl */ `
@@ -216,22 +224,30 @@ export class CloudSea {
       void main() {
         float open; vec3 n = kSeaForm(vWP.xz, open), N = normalize(normalize(vN) + (n - vec3(0.0, 1.0, 0.0)) * 1.15);
         float dist = distance(vWP, cameraPosition); vec4 br = kBrush(vWP.xz * 0.30, dist);
-        if (vEx.y < 0.0 && -vEx.y > 0.5 + 2.2 * kNoise3(vWP * 0.13) * (0.5 + br.r)) discard;       // the lip is torn, not cut
+        if (vEx.y < 0.0 && -vEx.y > 0.55 + 2.0 * kNoise3(vWP * 0.055)) discard;       // the lip is torn, not cut
         float L = kCloudLight(N, open, vEx.x) + (1.0 - smoothstep(-2.0, 9.0, vEx.y)) * 0.13;              // thin edge, light comes through
+        L = mix(L, 0.16 + 0.30 * L, smoothstep(700.0, 1700.0, dist) * (1.0 - smoothstep(0.10, 0.22, abs(vWP.y - cameraPosition.y) / dist)));   // far crests stay quiet, or they turn into white dashes
         L += (br.r - 0.5) * 0.20 * (1.0 - smoothstep(500.0, 1800.0, dist));                              // strokes break the borders of the light
         outColor = vec4(kFog(kCloudPaint(L, vWP), vWP), 0.0);
       }`, { tSea: { value: tex.sea } });
     const underMat = mat('cloud-under', vert, /* glsl */ `
       in vec3 vWP, vN; in vec2 vEx; layout(location = 0) out vec4 outColor;
-      void main() { outColor = vec4(kFog(kCeiling(vWP, normalize(vN), vEx.y), vWP), 0.0); }`, { tSea: { value: tex.sea } });
+      void main() {
+        // the rim is mist: it frays in big lobes and lets the evening through
+        float frame = distance(vWP.xz, uGap.xy), lobes = kNoise2(vWP.xz * 0.030 + 3.0) * 0.6 + kNoise2(vWP.xz * 0.085) * 0.28 + kNoise2(vWP.xz * 0.24 + 11.0) * 0.12;
+        float a = mix(1.0, smoothstep(-1.0, 1.0, (vEx.y - 3.0 - 34.0 * lobes * lobes) / 6.0), smoothstep(6.0, 40.0, vWP.y - cameraPosition.y));
+        if (a < 0.01) discard;
+        outColor = vec4(kFog(kCeiling(vWP, normalize(vN), vEx.y - 30.0 * lobes * lobes), vWP) * a, a);
+      }`, { tSea: { value: tex.sea } });
+    over(underMat);
     const seg = ctx.quality.level === 'high' ? 320 : ctx.quality.level === 'medium' ? 256 : 192, s = shell(this.field, seg);
     for (const g of s.top) { const m = new Mesh(g, topMat); m.renderOrder = 90; m.matrixAutoUpdate = false; this.tops.push(m); this.group.add(m); }
-    this.under = new Mesh(s.under, underMat); this.under.renderOrder = 91; this.under.matrixAutoUpdate = false; this.group.add(this.under);
+    this.under = new Mesh(s.under, underMat); this.under.renderOrder = -60; this.under.matrixAutoUpdate = false; this.group.add(this.under);
     underMat.side = topMat.side = DoubleSide;
 
     const heads = mat('cloud-heads', HEAD_VERT, HEAD_FRAG, { tPuffs: { value: tex.puffs } });
     // premultiplied; alpha keeps what is left of the solid picture behind, so contact shadows never print through a cloud
-    heads.blending = CustomBlending; heads.blendSrc = OneFactor; heads.blendDst = OneMinusSrcAlphaFactor; heads.blendSrcAlpha = ZeroFactor; heads.blendDstAlpha = OneMinusSrcAlphaFactor;
+    over(heads);
     const quad = new InstancedBufferGeometry();
     quad.setAttribute('position', new BufferAttribute(new Float32Array([-0.5, 0, 0, 0.5, 0, 0, 0.5, 1, 0, -0.5, 1, 0]), 3)); quad.setIndex([0, 1, 2, 0, 2, 3]);
     this.heads = new Mesh(quad, heads); this.heads.frustumCulled = false; this.heads.renderOrder = -50; this.heads.matrixAutoUpdate = false;
@@ -272,16 +288,16 @@ const HEAD_VERT = /* glsl */ `
 in vec4 aPos;    // foot or centre, width
 in vec4 aData;   // kind * 8 + picture, turn, sunlight, opacity
 uniform vec4 uGap;
-out vec3 vWP; out vec2 vUv, vQ; flat out vec3 vR, vU, vF; flat out vec4 vD; flat out vec2 vZ;
+out vec3 vWP; out vec2 vUv, vQ; flat out float vFringe; flat out vec3 vR, vU, vF; flat out vec4 vD; flat out vec2 vZ;
 void main() {
-  float kind = floor(aData.x / 8.0 + 0.001), cell = aData.x - kind * 8.0, w = aPos.w;
+  float kind = floor(aData.x / 8.0 + 0.001), cell = aData.x - kind * 8.0, w = aPos.w, fringe = kind > 1.5 && kind < 2.5 && cell > 3.5 ? 1.0 : 0.0;
   vec3 c = aPos.xyz, F = normalize(cameraPosition - c); float steep = abs(F.y);
   // mounds for flat views, round heads for steep ones
   float k = kind < 0.5 ? 1.0 - smoothstep(0.36, 0.66, steep) : kind < 1.5 ? smoothstep(0.24, 0.52, steep) : 1.0;
   float far = distance(cameraPosition, c); if (kind > 4.5) k = (1.0 - smoothstep(45.0, 120.0, far)) * smoothstep(3.0, 16.0, far);
   k *= aData.w * (kind > 4.5 ? 1.0 : smoothstep(0.15, 0.9, far / w));
   bool round_ = (kind > 0.5 && kind < 1.5) || (kind > 3.5 && kind < 4.5);
-  k *= mix(1.0, 1.0 - smoothstep(uGap.z * 1.75, uGap.z * 2.1, distance(c.xz, uGap.xy)), kLow(cameraPosition.y));   // from below only the opening's own clouds show
+  if ((abs(kind - 2.0) > 0.5 || fringe > 0.5) && kind < 4.5) k *= smoothstep(uGap.w - 34.0, uGap.w - 8.0, cameraPosition.y);   // from below the shell alone is the ceiling
   if (k < 0.01) { gl_Position = vec4(2.0, 2.0, 2.0, 1.0); return; }
   vec3 up = kind < 0.5 ? vec3(0.0, 1.0, 0.0) : normalize(vec3(0.0, 1.0, -0.4));
   vec3 G = kind < 0.5 ? normalize(vec3(F.x, F.y * 0.55, F.z)) : F;
@@ -297,12 +313,12 @@ void main() {
   vWP = c + R * q.x * size.x + U * q.y * size.y;
   vQ = vec2(position.x * 2.0, position.y);
   vec2 e = vec2(position.x * flip + 0.5, 1.0 - position.y); vUv = org + ext * (e * 0.99 + 0.005);
-  vR = R * flip; vU = U; vF = G; vD = vec4(kind, w, aData.z, k); vZ = vec2(projectionMatrix[2][2], projectionMatrix[3][2]);
+  vFringe = fringe; vR = R * flip; vU = U; vF = G; vD = vec4(kind, w, aData.z, k); vZ = vec2(projectionMatrix[2][2], projectionMatrix[3][2]);
   gl_Position = projectionMatrix * viewMatrix * vec4(vWP, 1.0);
 }`;
 
 const HEAD_FRAG = /* glsl */ `
-in vec3 vWP; in vec2 vUv, vQ; flat in vec3 vR, vU, vF; flat in vec4 vD; flat in vec2 vZ;
+in vec3 vWP; in vec2 vUv, vQ; flat in float vFringe; flat in vec3 vR, vU, vF; flat in vec4 vD; flat in vec2 vZ;
 layout(location = 0) out vec4 outColor;
 uniform sampler2D tPuffs;
 void main() {
@@ -310,11 +326,21 @@ void main() {
   if (kind < 0.5) a *= smoothstep(0.02, 0.34, vQ.y);                      // the foot dissolves into the sea
   else if (kind > 2.5 && kind < 3.5) a *= smoothstep(0.04, 0.42, vQ.y);
   vec2 rimUv = smoothstep(vec2(0.0), vec2(0.03), 0.5 - abs(vec2(vQ.x * 0.5, vQ.y - 0.5))); a *= rimUv.x * rimUv.y;   // never touch the neighbour in the atlas
+  if (kind > 0.5 && kind < 4.5 && abs(kind - 2.0) > 0.5) {                 // round heads melt into each other: the brush frays their outline
+    float soft = textureLod(tPuffs, vUv, 5.0).a, fray = kNoise2(vWP.xz * (5.5 / w) + w) * 0.5 + kNoise2(vWP.xz * (15.0 / w)) * 0.22;
+    a *= smoothstep(0.30, 0.72, soft * 1.15 - fray * 0.42 + 0.06);
+  }
   if (a < 0.004) discard;
   a *= kSoft(vZ, kind < 1.5 || kind > 3.5 ? min(w * 0.10, 9.0) : w * 0.06);
   vec2 n = t.rg * 2.0 - 1.0; float nz = sqrt(max(1.0 - dot(n, n), 0.03));
   vec3 N = normalize(vR * n.x + vU * n.y + vF * nz);
+  if (kind > 0.5 && kind < 4.5) N = normalize(N - vec3(0.0, 0.30 * smoothstep(0.3, 0.8, vF.y), 0.0));                 // from above, let one side fall into shade
   float L = kCloudLight(N, t.b * (kind < 0.5 ? 0.72 + 0.28 * smoothstep(0.1, 0.6, vQ.y) : 1.0), vD.z);
+  if (kind > 1.5 && kind < 2.5) L = mix(0.30 + 0.62 * L, 0.20 + 0.36 * L, vFringe);                       // vapour is never dark
+  else if (kind > 0.5 && kind < 4.5) {                                     // neighbours share one large light, so they read as one bank, not as a heap of balls
+    float open; vec3 S = kSeaForm(vWP.xz * 0.8 + 31.0, open);
+    L = mix(L, kCloudLight(normalize(S + vec3(vR.x, 0.0, vR.z) * n.x * 0.5), 0.55 + 0.45 * open, vD.z), 0.42);
+  }
   L += kCloudRim(nz, t.a, normalize(vWP - cameraPosition)) * vD.z;
   float thin = (1.0 - smoothstep(0.22, 0.72, nz)) * smoothstep(0.30, 0.75, t.a) + (1.0 - smoothstep(0.35, 0.9, t.a)) * 0.6;
   vec3 c = kCloudHead(L, N, vWP, thin);

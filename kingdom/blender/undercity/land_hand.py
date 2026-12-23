@@ -58,9 +58,9 @@ def nail(s, f):
     o = P[i] + nb * 0; h = -s.value(o[None])[0]; e = 0.0
     while s.value((o + nb * e)[None])[0] < 0: e += 0.05
     at = o + nb * (e - 0.10) + t * 0.25 * w; q = lambda a, b, c: at + M @ np.array([a, b, c])
-    s.slab(q(0, 0.75, 0.25 * w), (2.6 * w, 1.5, 3.1 * w), r=M, op='cut', k=0.1)
+    ls.slab_m(s, q(0, 0.75, 0.25 * w), (2.6 * w, 1.5, 3.1 * w), M, op='cut', k=0.1)
     u = np.linspace(-1, 1, 15); s.tube([q(1.0 * w * 0.86 * math.sin(a * 1.75), 0.03, -0.75 * w * math.cos(a * 1.1) + 0.1 * w) for a in u], 0.13, op='cut', k=0.05)
-    s.slab(q(0, 0.02, 0.42 * w), (1.45 * w, 0.3, 2.05 * w), r=M, taper=(0.86, 0.9), round=0.12, k=0.03)
+    ls.slab_m(s, q(0, 0.0, 0.12 * w), (1.4 * w, 0.26, 1.62 * w), M, taper=(0.86, 0.9), round=0.12, k=0.03)
 
 
 BREAK = 31.5
@@ -68,16 +68,16 @@ def break_index(s, f, keep_top=False):
     """The index finger is broken above its first joint. keep_top leaves the lost piece instead (for the fallen finger)."""
     P = f['P']; j = int(np.argmin(np.abs(P[:, 2] - BREAK))); T, S, N = ls.frames(P, f['f']); c, t = P[j], T[j]; r = kit.rng(5); G = np.zeros(s.D.shape, np.float32) + 1e3; b = sculpt.Sculpt.__new__(sculpt.Sculpt); b.lo, b.h, b.D = s.lo, s.h, G
     for a in range(4):   # overlapping wedges leave a splintered, stepped face
-        n = [-t + 0.62 * (S[j] * r.uniform(-1, 1) + N[j] * r.uniform(-1, 1)) for _ in range(4)]; o = c + S[j] * r.uniform(-1.3, 1.3) + N[j] * r.uniform(-1.3, 1.3) + t * r.uniform(-0.3, 0.75); n = np.array(n + [S[j], -S[j], N[j], -N[j], t]); off = np.array([0.0] * 4 + [3.2] * 4 + [14.0]); off[:4] = r.uniform(0.0, 0.25, 4)
+        n = [-t + 0.62 * (S[j] * r.uniform(-1, 1) + N[j] * r.uniform(-1, 1)) for _ in range(4)]; o = c + S[j] * r.uniform(-1.3, 1.3) + N[j] * r.uniform(-1.3, 1.3) + t * r.uniform(-0.3, 0.75); n = np.array(n + [S[j], -S[j], N[j], -N[j], t]); off = np.array([0.0] * 4 + [2.35] * 4 + [14.0]); off[:4] = r.uniform(0.0, 0.25, 4)
         l = np.linalg.norm(n, axis=1); b.convex(n / l[:, None], off + (n / l[:, None]) @ o, (c - 4.2, c + (4.2, 4.2, 12)))
     s.D = np.maximum(s.D, b.D if keep_top else -b.D)
 
 
 def wear(s, seed=9, chips=64):
     """Two thousand years: long cracks that start where the stone is thin, chips along the ridges, a few lost flakes."""
-    ls.crack(s, [(5.9, -1.9, 19.4), (4.6, -3.7, 15.8), (4.5, -4.7, 12.2), (3.2, -4.3, 9.0), (2.4, -3.0, 5.0), (2.9, -2.6, 0.5)], 0.17, 0.5, 1); ls.crack(s, [(-3.4, -1.9, 21.6), (-3.8, -2.4, 18.4), (-4.9, -2.9, 15.0), (-4.3, -3.7, 11.0), (-3.5, -3.0, 6.6)], 0.15, 0.5, 2)
-    ls.crack(s, [(3.4, -1.2, 27.6), (2.2, -1.4, 26.2), (1.2, -1.2, 24.6), (0.9, -0.9, 22.6)], 0.13, 0.4, 3, wander=0.2); ls.crack(s, [(-4.2, -0.6, 34.4), (-3.3, -2.0, 33.2), (-2.0, -1.4, 32.2)], 0.12, 0.35, 4, wander=0.18)
-    ls.crack(s, [(3.4, 3.3, 20.0), (2.0, 3.6, 16.2), (2.4, 3.6, 11.8), (0.6, 3.4, 7.2), (0.9, 3.2, 1.0)], 0.16, 0.5, 5); ls.crack(s, [(-5.9, 2.0, 18.4), (-4.6, 3.0, 14.8), (-3.2, 3.2, 12.4)], 0.13, 0.4, 6)
+    ls.crack(s, [(5.9, -1.9, 19.4), (4.6, -3.7, 15.8), (4.5, -4.7, 12.2), (3.2, -4.3, 9.0), (2.4, -3.0, 5.0), (2.9, -2.6, 0.5)], 0.24, 0.55, 1); ls.crack(s, [(-3.4, -1.9, 21.6), (-3.8, -2.4, 18.4), (-4.9, -2.9, 15.0), (-4.3, -3.7, 11.0), (-3.5, -3.0, 6.6)], 0.2, 0.5, 2)
+    ls.crack(s, [(3.4, -1.2, 27.6), (2.2, -1.4, 26.2), (1.2, -1.2, 24.6), (0.9, -0.9, 22.6)], 0.17, 0.4, 3, wander=0.2); ls.crack(s, [(-4.2, -0.6, 34.4), (-3.3, -2.0, 33.2), (-2.0, -1.4, 32.2)], 0.16, 0.4, 4, wander=0.18)
+    ls.crack(s, [(3.4, 3.3, 20.0), (2.0, 3.6, 16.2), (2.4, 3.6, 11.8), (0.6, 3.4, 7.2), (0.9, 3.2, 1.0)], 0.23, 0.5, 5); ls.crack(s, [(-5.9, 2.0, 18.4), (-4.6, 3.0, 14.8), (-3.2, 3.2, 12.4)], 0.13, 0.4, 6)
     r = kit.rng(seed); V, _ = s.surface(); cav = s.cavity(V, 0.55); ridge = np.nonzero((cav < -0.16) & (V[:, 2] > 0.5))[0]
     for i in r.choice(ridge, min(chips, len(ridge)), replace=False):
         a = r.uniform(0.28, 0.75) * (1.0 if V[i, 2] < 24 else 0.7); g = np.array([s.value((V[i] + d)[None])[0] - s.value((V[i] - d)[None])[0] for d in np.eye(3) * s.h]); g /= np.linalg.norm(g) + 1e-9
@@ -107,7 +107,7 @@ def hand(voxel=0.2, stage=9, log=print, whole=False):
     for x, z in ((-1.9, 20.5), (1.6, 20.7), (4.5, 19.9)): ls.gem(s, (x, -0.62, z), (2.0, 1.3, 2.7), planes=11, seed=int(z * 10), k=1.1)
     # ---- the hollow, with a basin in it that holds the pool
     s.ellipsoid((0.3, -4.9, 16.6), (3.5, 3.75, 4.5), r=(0, 20, 0), op='cut', k=2.4)
-    ls.gem(s, (0.35, -2.3, 11.9), (3.4, 2.35, 3.4), planes=18, seed=21, k=1.0)                                                   # the lip
+    ls.gem(s, (0.35, -2.3, 11.9), (3.6, 2.3, 3.6), planes=26, seed=21, k=1.7)                                                   # the lip
     s.ellipsoid((0.35, -1.9, 16.3), (2.75, 1.75, 2.9), r=(0, 10, 0), op='cut', k=0.5)
     log(f'form {time.time() - t0:.1f}s {s.D.shape}')
     if stage < 1: return s, F

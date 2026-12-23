@@ -53,7 +53,7 @@ float kKeyShadow(vec3 wp, vec3 n, float viewDist, float softness) {
 vec3 kAmbient(vec3 n, float low) {
   float up = max(n.y, 0.0), dn = max(-n.y, 0.0), side = 1.0 - abs(n.y);
   float toSun = dot(normalize(n.xz + 1e-4), normalize(uSunDir.xz)) * 0.5 + 0.5;
-  vec3 upperSide = mix(uUpSide, uUpBounce * 1.15, toSun * 0.55);
+  vec3 upperSide = mix(uUpSide * 0.88, uUpBounce * 1.35, toSun * 0.62);   // walls that look west catch the evening, walls that look east stay cool
   vec3 a = uUpSky * up + upperSide * side + uUpBounce * dn;
   vec3 b = uLoSky * up + uLoSide * side + uLoBounce * dn;
   return mix(a, b, low);
@@ -78,6 +78,8 @@ vec4 kVolume(vec3 wp, vec3 n, out vec3 dir) {
       r.rgb += v;
     }
   }
+  // pools with darkness between them: faint light falls away faster than nature allows, and where many lamps meet the eye closes a little
+  float lum = kLuma(r.rgb); r.rgb *= 1.30 * pow(lum + 1e-4, 0.38) / (1.0 + 0.36 * lum);
   return r;
 }
 
@@ -126,6 +128,21 @@ float kLowHaze(vec3 a, vec3 b) {
   return 1.0 - exp(-uFogLoDensity * (0.38 * veil + 0.75 * street) * dist);
 }
 
+/** The air over the Lees as you look down into it: teal, lighter where the evening falls in at the rim, deep in the middle, with sheets of mist drifting at two heights. */
+vec3 kDeepAir(vec3 color, vec3 wp, vec3 v, float fl) {
+  float r = distance(wp.xz, uGap.xy) / uGap.z;
+  vec3 hz = mix(vec3(0.026, 0.092, 0.108), vec3(0.110, 0.248, 0.285), smoothstep(0.15, 1.35, r));
+  float up = kSat(wp.y / 120.0), m = 0.0;
+  if (v.y < -0.05) {
+    vec2 a = (cameraPosition + v * max((cameraPosition.y - 34.0) / -v.y, 0.0)).xz, b = (cameraPosition + v * max((cameraPosition.y - 92.0) / -v.y, 0.0)).xz;
+    float s1 = kNoise2(a * 0.017 + uTime * 0.004) * 0.65 + kNoise2(a * 0.052 - uTime * 0.007) * 0.35, s2 = kNoise2(b * 0.012 - uTime * 0.005) * 0.7 + kNoise2(b * 0.040) * 0.3;
+    m = smoothstep(0.48, 0.80, s1) * 0.20 * (1.0 - smoothstep(20.0, 40.0, wp.y)) + smoothstep(0.50, 0.82, s2) * 0.22 * (1.0 - smoothstep(75.0, 100.0, wp.y));
+  }
+  color *= 5.0 - 4.0 * up;                                        // eyes used to the sunset still see the lamps and roofs down there
+  color = mix(color, hz, kSat(fl * 0.66));
+  return mix(color, hz * 1.55 + vec3(0.012, 0.012, 0.010), m);
+}
+
 vec3 kFog(vec3 color, vec3 wp) {
   vec3 ray = wp - cameraPosition;
   float dist = length(ray);
@@ -134,7 +151,7 @@ vec3 kFog(vec3 color, vec3 wp) {
 
   // ---- above: far things take the colour of the sky behind them
   vec3 air = kAir(v);
-  float fu = kHighHaze(cameraPosition, wp) * (1.0 - low * 0.85);
+  float fu = kHighHaze(cameraPosition, wp) * (1.0 - low);
 
   // ---- below: teal under the opening, violet in the far corners
   float fl = kLowHaze(cameraPosition, wp);
@@ -142,7 +159,9 @@ vec3 kFog(vec3 color, vec3 wp) {
   vec3 lo = mix(uFogLoNear, uFogLoFar, kSat(dist / 150.0) * kSat(0.45 + wp.y / 110.0)) * mix(0.55, 1.1, under);
   lo = mix(lo, uFogLoCorner, (1.0 - under) * (1.0 - kSat(wp.y / 45.0)) * 0.7);
 
-  vec3 fromAbove = mix(mix(color, lo, fl), air, fu);
+  vec3 fromAbove = mix(color, lo, fl);
+  if (low > 0.0 && below < 1.0) fromAbove = mix(fromAbove, kDeepAir(color, wp, v, fl), low);
+  fromAbove = mix(fromAbove, air, fu);
   vec3 fromBelow = mix(mix(color, uFogGold, fu * 0.8), lo, fl);
   vec3 c = mix(fromAbove, fromBelow, below);
   // ---- inside the cloud layer

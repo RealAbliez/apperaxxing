@@ -117,7 +117,8 @@ def _leaf(C, A, P, col, K, line):
 
 
 class Cell:
-    """One painted card. aspect = width / height; px = final height in pixels."""
+    """One painted card. aspect = width / height; px = final height in pixels. FIT shrinks a drawing towards its foot until it ends inside the cell."""
+    FIT = 1.0
 
     def __init__(self, px, aspect=1.0, seed=1, ss=2):
         self.ss, self.n = ss, px * ss; self.w = int(round(px * aspect)) * ss; self.aspect = aspect; self.r = np.random.default_rng(seed)
@@ -125,7 +126,7 @@ class Cell:
 
     def leaf(self, x, y, ang, L, W, ramp, tone, hue=0.0, bend=0.0, curl=0.0, shape=(0.62, 0.86), fold=0.3, contrast=0.16, rim=0.75, midrib=0.5, strokes=5, shadow=0.35, wob=0.10, soft=1.4, light=None, chroma=1.0, tip=0.0, skew=0.30):
         """A leaf from its stalk (x, y) towards `ang` degrees. fold = how much the half turned away is narrower and darker. light = direction the light comes from (degrees)."""
-        r, n = self.r, self.n; P = np.zeros(NP); a = math.radians(ang); P[PX], P[PY], P[ANG], P[LEN], P[WID] = x * n, y * n, a, L * n, W * n; P[BEND], P[CURL] = bend, curl; P[SA], P[SB] = shape
+        r, n = self.r, self.n; k = Cell.FIT; x, y, L, W = self.aspect / 2 + (x - self.aspect / 2) * k, y * k, L * k, W * k; P = np.zeros(NP); a = math.radians(ang); P[PX], P[PY], P[ANG], P[LEN], P[WID] = x * n, y * n, a, L * n, W * n; P[BEND], P[CURL] = bend, curl; P[SA], P[SB] = shape
         lit = 1.0 if light is None else (1.0 if math.sin(math.radians(light) - a) >= 0 else -1.0)                   # which half faces the light
         P[WOB], P[SEED], P[SOFT], P[MIDW], P[TIPW] = wob, r.integers(1, 1 << 20), soft, 1.1 * self.ss, tip
         P[LIT] = lit; P[FL], P[FR] = (1.0, 1.0 - fold) if lit > 0 else (1.0 - fold, 1.0)
@@ -144,7 +145,7 @@ class Cell:
 
     def twig(self, pts, w0, w1, col, dark):
         """Thin stem along points, two tones."""
-        P = np.asarray(pts, float) * self.n; s = 16; m = len(P)
+        P = (np.asarray(pts, float) - [self.aspect / 2, 0]) * Cell.FIT * self.n + [self.aspect / 2 * self.n, 0]; s = 16; m = len(P)
         for q, off, k in ((hexc(dark), 0.0, 1.0), (hexc(col), 0.22, 0.6)):
             M = np.zeros((self.n, self.w), np.uint8)
             for i in range(m - 1):

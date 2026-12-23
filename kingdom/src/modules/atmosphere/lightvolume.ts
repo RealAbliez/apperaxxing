@@ -35,11 +35,11 @@ export async function loadBake(ctx: Ctx): Promise<LightBake | null> {
   return { ...h, colour: volume(body.slice(0, count * 4), ...h.dim), dir: volume(dir, ...h.dim) };
 }
 
-/** Lights the bake does not know. If most of the baked lights no longer exist, the file is out of date and null is returned. */
+/** Lights the bake does not know. If many of the baked lights no longer exist, the file is out of date and null is returned. */
 export function missingLights(bake: LightBake, lights: BakedLight[]): BakedLight[] | null {
   const near = (p: { x: number; y: number; z: number }, q: number[]): boolean => Math.abs(p.x - q[0]) < 0.25 && Math.abs(p.y - q[1]) < 0.25 && Math.abs(p.z - q[2]) < 0.25;
   const alive = bake.lights.filter((q) => lights.some((l) => near(l.position, q))).length;
-  return alive < bake.lights.length * 0.9 ? null : lights.filter((l) => !bake.lights.some((q) => near(l.position, q)));
+  return alive < bake.lights.length * 0.75 ? null : lights.filter((l) => !bake.lights.some((q) => near(l.position, q)));
 }
 
 export function buildLightVolume(U: SharedUniforms, lights: BakedLight[], bounds: Box3, cell = 1): void {

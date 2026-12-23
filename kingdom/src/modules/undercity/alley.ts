@@ -2,7 +2,7 @@
 import type { Ctx } from '../../core/types';
 
 /** GLBs authored in place, relative to the undercity anchor (0, 0, 0). */
-const MODELS: string[] = [];
+const MODELS: string[] = ['ground', 'south', 'stall', 'life_s', 'life_n', 'arch', 'shop', 'face', 'mid', 'upper', 'north'].map((n) => `undercity/alley_${n}.glb`);
 
 export class Alley {
   async load(ctx: Ctx): Promise<void> { await Promise.all(MODELS.map((m) => ctx.assets.model(m))); }

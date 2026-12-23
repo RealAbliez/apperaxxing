@@ -91,10 +91,10 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
   float shadow = 1.0;
   if (ndl > -0.25 || s.translucency > 0.0) {
     vec3 t = normalize(abs(s.Ng.y) < 0.92 ? cross(vec3(0, 1, 0), s.Ng) : cross(vec3(1, 0, 0), s.Ng));
-    vec2 w = (vec2(brush.g, brush.a) - 0.5) * 0.11 * stroke;      // shift whole dabs along the surface, by about half a stroke
+    vec2 w = (vec2(brush.g, brush.a) - 0.5) * 0.085 * stroke;      // shift whole dabs along the surface, by about half a stroke
     vec3 lift = s.Ng * (0.02 + 0.09 * (1.0 - kSat(nd0 * 2.5)));   // where light only grazes, a surface must not shade itself
     shadow = kKeyShadow(wp + lift + t * w.x + cross(s.Ng, t) * w.y, s.Ng, viewDist, mix(0.05, 0.16, kSat(viewDist / 40.0)));
-    shadow = smoothstep(0.14, 0.86, shadow + j * 0.34);
+    shadow = smoothstep(0.14, 0.86, shadow + (mix(kWide.r - 0.5, j, 0.5)) * 0.34);
   }
   // The key belongs to the world the camera is in; the other world gets it without shadows, dimmed.
   float mine = 1.0 - abs(low - uWorldMix);
@@ -118,8 +118,11 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
   vec3 shadeHue = shadeTint / max(kLuma(shadeTint), 1e-3);
   vec3 amb = kAmbient(s.N, low);
   float inShade = 1.0 - smoothstep(0.0, 0.45, lit);
-  amb = mix(amb, kLuma(amb) * shadeHue, 0.36 * inShade) * mix(shadeTint * 0.62, vec3(1.0), occ);
-  vec3 cool = mix(s.albedo, la * shadeHue, 0.20 * inShade * (1.0 - s.metal));
+  float cold = mix(0.24, 0.40, smoothstep(0.1, 0.9, kWide.g));   // warm and cool strokes side by side keep large shaded walls alive
+  amb = mix(amb, kLuma(amb) * shadeHue, cold * inShade) * mix(shadeTint * 0.62, vec3(1.0), occ);
+  // Below, dark timber would sink into black: a painter keeps a little of the air's colour in it, and lets the strokes speak.
+  vec3 cool = mix(s.albedo, (la + 0.055 * low) * shadeHue, (0.10 + 0.22 * cold + 0.14 * low) * inShade * (1.0 - s.metal));
+  amb *= 1.0 + (brush.g - 0.5) * 0.38 * low * inShade;
 
   // ---- baked small lights
   float vdl = 0.55 + 0.75 * dot(s.N, dir) + j * 0.16 * length(dir);
@@ -136,7 +139,7 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
   }
 
   // ---- sun shafts in the undercity
-  if (low > 0.5) key += uShaftColor * kShaft(wp, s.N, j * 0.5);
+  if (low > 0.5) key += uShaftColor * kShaft(wp, normalize(s.N + s.Ng), (kWide.r - 0.5) * 0.65 + j * 0.15);
 
   float body = 1.0 - s.metal * 0.45;
   vec3 c = (kPigment(mix(s.albedo, rich, band * 0.55), key + local) + cool * amb) * body;
@@ -145,6 +148,7 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
   if (s.gloss > 0.02) {
     vec3 H = normalize(uKeyDir + V);
     float sp = smoothstep(0.86, 0.985, dot(s.N, H) + j * 0.05) * lit;
+    sp *= 1.0 - 0.7 * smoothstep(25.0, 110.0, viewDist);   // far away a highlight is a touch of light paint, not a spark
     vec3 R = reflect(-V, s.N);
     vec3 env = kAmbient(R, low) * 1.3 + local * 0.6;
     float fr = pow(1.0 - kSat(dot(s.N, V)), 4.0);

@@ -31,3 +31,6 @@ Rows of colossal pointed ribs (24 m high, 3.2 m piers, blocks of 1-2 m, `stone_r
 
 ## Check
 `--shots s_down,down,s_up,up,s_alley,street --only undercity,atmosphere,islands` (add `--blockout upper` until the islands exist). From above: can you point at the main street and the hand in a thumbnail? From below: does the hand touch your heart a little?
+
+## Notes from the lead (added while you work)
+* 18:12: the hand in `s_up` and the glowing street net in `s_down` are excellent. In `s_down` the city is still faint: stronger light pools at the squares, a few roofs with lit edges, the hand readable as a hand.

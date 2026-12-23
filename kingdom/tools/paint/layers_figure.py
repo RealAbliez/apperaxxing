@@ -153,7 +153,7 @@ def sign_shapes(name):
 def sign_atlas():
     c = Canvas(2.0, seed=111, wrap=False); r = c.r; H = np.zeros((c.n, c.n), F); D = np.zeros((c.n, c.n, 3), F); ids = np.zeros((c.n, c.n), np.int32); wood = ['#6b5040', '#5a4638', '#74583f', '#4f4340']
     schemes = [('#31545a', 'ivory'), ('#7a4238', 'ivory'), ('#b08a4a', 'dark'), ('#3c4a42', 'ivory'), ('#6a3f58', 'ivory'), ('#33485c', 'ivory'), ('#8a5a34', 'ivory'), ('#c0ad84', 'dark')]; order = [0, 6, 4, 3, 2, 5, 1, 7, 6, 7, 3, 0, 4, 5, 2, 1]; cmap = {}
-    mains = {'fish': '#7FB0A8', 'boot': '#8f5a36', 'bottle': '#9FD08A', 'tooth': '#EDE2C8', 'key': '#D9AC52', 'candle': '#a8743c', 'scissors': '#c7ccc4', 'eye': '#4E9A9A', 'bread': '#D08F4A', 'gear': '#8a4a2c', 'mushroom': '#b5484b', 'cup': '#C98A5A', 'hammer': '#94694a', 'moon': '#E9C878', 'snail': '#B0657A', 'flame': '#E07A3A'}
+    mains = {'fish': '#7FB0A8', 'boot': '#A8464C', 'bottle': '#9FD08A', 'tooth': '#EDE2C8', 'key': '#D9AC52', 'candle': '#a8743c', 'scissors': '#c7ccc4', 'eye': '#4E9A9A', 'bread': '#D08F4A', 'gear': '#8a4a2c', 'mushroom': '#b5484b', 'cup': '#C98A5A', 'hammer': '#94694a', 'moon': '#E9C878', 'snail': '#B0657A', 'flame': '#E07A3A'}
     acc = {'fish': '#C98A5A', 'boot': '#D9B27C', 'bottle': '#5FB56A', 'eye': '#D9AC52', 'mushroom': '#EFE2C4', 'flame': '#F6C65A', 'moon': '#E9C878', 'candle': '#F8C860', 'scissors': '#b5583c'}
     lay = []
     for i, nm in enumerate(SIGNS):

@@ -51,8 +51,9 @@ vec3 kCeiling(vec3 wp, vec3 n, float edge) {
   c += vec3(0.16, 0.085, 0.045) * city * (0.4 + 0.6 * relief);
   float look = smoothstep(8.0, 70.0, wp.y - cameraPosition.y);                                  // only when we look up at it
   c = mix(mix(vec3(0.30, 0.31, 0.44), vec3(0.50, 0.44, 0.56), relief), c, max(look, kLow(cameraPosition.y)));
-  float thin = exp(-max(edge, 0.0) / 17.0) * (0.55 + 0.75 * (1.0 - relief)) * look;
-  c = mix(c, vec3(0.93, 0.74, 0.50), kSat(thin) * 0.85);
+  float e = max(edge, 0.0), west = 0.65 + 0.35 * dot(normalize(wp.xz - uGap.xy), normalize(uSunDir.xz));
+  c = mix(c, vec3(0.40, 0.37, 0.42), exp(-e / 26.0) * 0.60 * look * (0.45 + 0.75 * relief));
+  c = mix(c, vec3(0.90, 0.70, 0.46), exp(-e / 5.5) * 0.80 * look * west);
   return kOnScreen(c);
 }
 

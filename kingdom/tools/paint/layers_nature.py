@@ -58,36 +58,34 @@ def strokes(c, x, y, ang, L, W, cols, weights, op, spread=8, j=(.018, .004), **k
 
 
 def rock_cliff():
-    c = Canvas(size('rock_cliff'), seed=22); r = c.r; s = c.size
-    H1, k1, G1 = carve(c, scatter(c, 32, 1.15), (16, 38), .17, (1.45, 1.0), pen=.16, seed=1, wander=.04); H2, k2, G2 = carve(c, scatter(c, 72, .75), (10, 30), .05, (1.6, 1.0), pen=.3, seed=2, wander=.03)
-    some = c.noise(2.2, 3, 2) > .34; H = H1 + (H2 - H2.mean()) * .8 * c.blur(some.astype(F), .05); ids = tidy(c, k1 * 256 + np.where(some, k2 + 1, 0), .11); k1, k2 = ids // 256, np.maximum(ids % 256 - 1, 0); some = ids % 256 > 0
-    T = -(G1[k1] * [-.42, .80]).sum(-1) * 1.35 - (G2[k2] * [-.42, .80]).sum(-1) * .8 * some; T = np.tanh(T * 1.2).astype(F)                                      # one tone per plane: lighter where it faces up
-    base = jitter(r, pick(r, len(G1), ['#9C8674', '#A8917B', '#927D70', '#9B827C', '#A78E72', '#8F8286'], [4, 2.4, 2.2, 1.6, 1.4, 1.2]), .010, .004, .10); D = base[k1]
-    D = mix(D, '#C2A184', .26 * sstep(.15, .85, c.noise(2.6, 6, 2))); D = mix(D, '#84798C', .32 * sstep(.15, .85, c.noise(2.3, 7, 2))); D = mix(D, '#CDB899', .60 * np.clip(T, 0, 1)); D = mix(D, '#6A5A64', .62 * np.clip(-T, 0, 1))
-    con = H - c.blur(H, .08); D = mix(D, '#544757', .50 * sstep(.006, .040, -con)); D = mix(D, '#D6C2A2', .30 * sstep(.006, .035, con))
-    turn = np.random.default_rng(5).normal(0, 9, 4096); A = np.degrees(np.arctan2(-G1[k1][..., 0], G1[k1][..., 1])); A = ((A + 90) % 180 - 90); A = (np.clip(A, -48, 48) + turn[(k1 * 7 + k2 * some) % 4096]).astype(F)   # strokes lie along their plane
-    c.fill('#6A5A5F'); sd = c.use_ids(ids); wash(c, D, .24, .15, .85, .26, ang=A, spread=7, op=.95, h=.4)
-    form(c, D, .18, .10, .62, .17, ang=A, spread=6, op=.93, inside=.95, h=.55, two=.3); form(c, D, .20, .12, .44, .10, ang=A, spread=10, op=.70, inside=.88, h=.7)
-    TT = {}                                                                                      # ridges and creases: one confident line each, broken, light above and dark below
-    for i in np.unique(ids): TT[int(i)] = float(np.median(T[ids == i])) if (ids == i).sum() > 30 else 0.
-    up = np.array([-.42, .80])
-    for P, a_, b_ in borders(c, ids, .30):
-        if len(P) < 3: continue
-        P = np.stack([np.convolve(np.pad(P[:, k], 1, mode='edge'), [.25, .5, .25], 'valid') for k in (0, 1)], 1); mid = P[len(P) // 2]; h = float(c.at(con, *mid)); L = np.linalg.norm(P[-1] - P[0]); d = (P[-1] - P[0]) / (L + 1e-6); N = np.array([-d[1], d[0]]); N = N if N @ up > 0 else -N
-        taper = np.interp(np.linspace(0, 1, len(P)), [0, .2, .6, 1], [.4, 1, .7, .12]); P, taper = (P[::-1], taper) if r.random() < .5 else (P, taper)
-        if h < -.009 and r.random() < .72: c.line(P + N * r.normal(0, .008), taper * r.uniform(.05, .11), jitter(r, pick(r, 1, ['#41394B', '#4f4250', '#3f3d54', '#5a4a52'], [3, 2, 1.2, 1.2]), .015)[0], op=r.uniform(.45, .78), h=.1, dry=.35, rag=.7, step=.40, bristles=7)
-        elif h > .005 and r.random() < .74:
-            i0 = r.integers(0, max(1, len(P) // 3)); i1 = max(i0 + 3, len(P) - r.integers(0, max(1, len(P) // 3))); lit = abs(d[0]) > .45
-            c.line((P - N * (.018 if lit else -.006))[i0:i1], taper[i0:i1] * r.uniform(.035, .075), jitter(r, pick(r, 1, ['#DCC8A8', '#CDB899', '#E2CDA9', '#D3B9A0'], [2, 3, 1, 1.2]), .015)[0], op=r.uniform(.5, .85) * (1 if lit else .6), h=.9, dry=.4, rag=.7, step=.30, bristles=6)
-    for _ in range(5):                                                                            # a few long shelves: shadow line, lit lip under it, never right across
-        y0, x0, L = r.uniform(0, s), r.uniform(0, s), r.uniform(1.2, 2.5); t = np.linspace(0, 1, int(L / .1)); P = np.stack([x0 + t * L, y0 + .22 * np.interp(t, np.linspace(0, 1, 6), r.normal(0, .5, 6)) + .12 * t], 1); w = np.interp(t, [0, .15, .8, 1], [.2, 1, .8, .15])
-        c.line(P, w * r.uniform(.055, .095), jitter(r, hexc('#4b4152')[None], .015)[0], op=.66, h=.08, dry=.3, rag=.6, step=.42, bristles=7); c.line(P + [0.05, -.085], w * r.uniform(.05, .08), jitter(r, hexc('#D8C4A4')[None], .015)[0], op=.62, h=.9, dry=.5, rag=.8, step=.36, bristles=6)
-        q = (P * c.ppm).astype(np.float32); mask = np.zeros((c.n, c.n), F); import cv2
-        for ox in (-c.n, 0, c.n):
-            for oy in (-c.n, 0, c.n): cv2.polylines(mask, [np.round((q + [ox, oy]) * 8).astype(np.int32)], False, 1.0, 9, cv2.LINE_AA, 3)
-        c.M -= c.blur(mask, .03) * .035; c.cav *= 1 - .6 * np.clip(c.blur(mask, .02), 0, 1)
-    x, y = c.spots(.62, .5); m = (c.at(sd, x, y) > .10) & (r.random(len(x)) < .5); strokes(c, x[m], y[m], c.at(A, x, y)[m], (.3, .7), (.06, .12), ['#C79F86', '#8B84A0', '#C9B07E', '#9A8F8C'], [1.2, 1.4, 1, 1], (.14, .32), 12, h=.6)   # colour flecks on calm planes
-    c.M += c.blur(H, .018) * .42; c.cav *= 1 - .7 * sstep(.006, .050, -con); return c, {}
+    """Calm cliff paint: broad strokes along slightly slanted layers, warm sand drifting to violet grey. The models bring the planes, so this stays quiet.
+    The layers lie level here; the shader tilts them all by the same dip when it projects the paint."""
+    c = Canvas(size('rock_cliff'), seed=22); r = c.r; s = c.size; N = 5
+    p = c.y / s * N + .42 * c.noise(4.0, 1, 2, 1.6) + .10 * c.noise(1.3, 2, 2, 2.4) + .34 * np.sin(2 * np.pi * c.y / s + 1.0); i = np.floor(p).astype(int); f = (p - i).astype(F); ids = (i % N).astype(np.int32)
+    tone = jitter(r, np.stack([hexc(h) for h in ('#A08A76', '#AC967C', '#93807A', '#A48C74', '#8D7C7C')]), .006, .003); D = tone[ids]; soft = sstep(.0, .30, f)[..., None]; D = D * soft + mix(tone[(ids - 1) % N], D, .5) * (1 - soft)
+    D = mix(D, '#C6AE8C', .46 * sstep(.05, .8, c.noise(3.4, 6, 2, 1.7))); D = mix(D, '#7F7386', .44 * sstep(.05, .8, c.noise(3.0, 7, 2, 1.7))); D = mix(D, '#B08C78', .24 * sstep(.2, .8, c.noise(2.6, 8, 2, 1.5)))
+    D = mix(D, '#CBB694', .22 * sstep(.70, .98, f)); D = mix(D, '#6A5A64', .30 * sstep(.26, .02, f) * sstep(-.3, .4, c.noise(2.0, 9, 2, 2)))                 # every layer: lighter shoulder, darker foot
+    A = (9 * c.noise(3.2, 5, 2, 1.4) + np.degrees(np.arctan(-.25 * c.noise(2.0, 3, 1)))).astype(F)
+    c.fill('#7c6c6c').under(D, .8); c.use_ids(ids)
+    wash(c, D, .62, .30, 2.5, .56, ang=A, spread=6, op=.94, h=.35, j=(.012, .004), bristles=18, soft=2.5); wash(c, D, .55, .26, 1.7, .36, ang=A, spread=8, op=.72, h=.5, j=(.014, .004), bristles=15, soft=2)
+    form(c, D, .60, .30, 1.15, .22, ang=A, spread=9, op=.50, inside=.35, h=.65, two=.3, j=(.018, .005), soft=1.8)
+    for px, py in scatter(c, 13, 1.7):                                                                                                          # flat facets, one step lighter or darker: broad parallel strokes that close up to one plane
+        a0 = r.choice([-32, 26, 48, -54, 66]) + r.normal(0, 5); q = np.radians(a0); k = r.integers(4, 7); wd = r.uniform(.26, .40); o = (np.arange(k) - (k - 1) / 2) * wd * .60; L = r.uniform(1.1, 2.3) * np.interp(np.linspace(0, 1, k), [0, .4, 1], [.55, 1, .7]); sh = np.linspace(-.35, .35, k) * r.uniform(-1, 1)
+        fx, fy = px - np.sin(q) * o + np.cos(q) * sh, py + np.cos(q) * o + np.sin(q) * sh; up = r.random() < .5; C = mix(c.at(D, fx, fy).mean(0)[None].repeat(k, 0), '#D0BB99' if up else '#6E606E', .20 if up else .24); c.paint(fx % s, fy % s, np.full(k, a0), L * 1.25, np.full(k, wd), jitter(r, C, .006, .003), op=.62, dry=.30, rag=.7, soft=5, bristles=17, h=.6, streak=.012)
+    x, y = c.spots(1.0, .62); n = len(x); m = r.random(n) < .40; a = c.at(A, x, y)                                                          # a second, steeper hand: pulled down over the layers here and there
+    c.paint(x[m], y[m], a[m] + r.choice([62, 74, 100], m.sum()) + r.normal(0, 8, m.sum()), r.uniform(.5, 1.2, m.sum()), r.uniform(.16, .34, m.sum()), jitter(r, mix(c.at(D, x, y)[m], '#8A7A80', .22), .012, .004), op=r.uniform(.22, .45, m.sum()), dry=.6, rag=.9, soft=4, bristles=14, h=.5)
+    T = []                                                                                                                                      # shelves: parts of a few layer borders only
+    for k in range(6):
+        y0, x0, L = r.uniform(0, s), r.uniform(0, s), r.uniform(1.2, 2.8); q = np.linspace(0, 1, int(L / .12)); P = [(x0, y0)]
+        col = np.argmin(np.abs(((c.y[:, 0] - y0 + s / 2) % s) - s / 2)); P = []; yy = y0
+        for t in q:                                                                                                                         # walk along the border: step to the nearest foot of a layer
+            xx = x0 + t * L; ix = int(xx * c.ppm) % c.n; near = (int(yy * c.ppm) + np.arange(-70, 71)) % c.n; w = np.abs(((f[near, ix] + .5) % 1) - .5) + np.abs(np.arange(-70, 71)) * .0015; yy = yy + (np.arange(-70, 71)[np.argmin(w)] / c.ppm) * (1. if not P else .6); P.append((xx, yy))
+        P = np.array(P); P[:, 1] = np.convolve(np.pad(P[:, 1], 3, mode='edge'), np.ones(7) / 7, 'valid'); w = np.interp(q, [0, .2, .7, 1], [.2, 1, .75, .1]) * r.uniform(.8, 1.2, len(q)); T.append((P, w))
+        c.line(P, w * r.uniform(.12, .21), jitter(r, pick(r, 1, ['#65566A', '#5D5063', '#6E5C68'], [2, 1, 2]), .012)[0], op=r.uniform(.42, .62), h=.1, dry=.35, rag=.7, step=.5, bristles=8)
+        c.line((P + [.06, -.17])[2:-2], w[2:-2] * r.uniform(.09, .15), jitter(r, pick(r, 1, ['#D3BD9B', '#CDB899', '#C9AE98'], [2, 2, 1]), .012)[0], op=r.uniform(.40, .65), h=.8, dry=.5, rag=.8, step=.45, bristles=7)
+    rifts(c, (72, 112), '#66586A', '#C9B395')
+    x, y = c.spots(1.25, .9); m = r.random(len(x)) < .42; strokes(c, x[m], y[m], c.at(A, x, y)[m], (.5, 1.1), (.09, .17), ['#C79F86', '#8B84A0', '#C9B07E', '#A9A08E'], [1.2, 1.4, 1, 1], (.16, .34), 8, h=.6, bristles=9)
+    foot = sstep(.10, .0, f) * sstep(-.2, .5, c.noise(1.8, 12, 2)); c.M += c.blur(f, .06) * .035 + c.noise(1.6, 14, 2, 1.8) * .018; c.cav = np.clip(1 - .25 * c.blur(foot, .03), 0, 1) * c.cav; return c, dict(lo=.18)
 
 
 def gold_aged():
@@ -95,15 +93,15 @@ def gold_aged():
     c = Canvas(size('gold_aged'), seed=14); r = c.r; H, k, G = carve(c, scatter(c, 120, .15), (4, 15), .012, (1.7, 1.0), pen=.5, seed=1, wander=.02); ids = tidy(c, k, .006); k = ids; a = c.noise(.75, 1, 2, 2.2)
     T = np.tanh(-(G[k] * [-.35, .85]).sum(-1) * 5.0).astype(F); v = T * .62 + a * .55; D = np.broadcast_to(hexc('#C08F3C'), (c.n, c.n, 3))
     D = mix(D, '#DBAC50', .85 * sstep(.04, .34, v)); D = mix(D, '#F2CC72', .80 * sstep(.42, .80, v)); D = mix(D, '#A06E32', .85 * sstep(-.04, -.34, v)); D = mix(D, '#7A502C', .85 * sstep(-.42, -.80, v)); D = mix(D, '#B87440', .36 * sstep(.2, .8, c.noise(.7, 3, 2)))
-    wet = sstep(.26, .62, c.noise(.40, 9, 2, 1.5)) * sstep(.40, -.20, v); D = mix(D, '#6C9A82', .66 * wet)
+    wet = sstep(.34, .80, c.noise(.62, 9, 2, 1.4)) * sstep(.45, -.10, v); D = mix(D, '#8C9A66', .62 * wet)
     c.fill('#8d6231'); sd = c.use_ids(ids); wash(c, D, .10, .05, .34, .085, spread=8, op=.95, h=.4, j=(.012, .003)); form(c, D, .055, .036, .17, .046, spread=9, op=.90, inside=.88, h=.55, two=.3, j=(.013, .003)); form(c, D, .07, .040, .13, .028, spread=13, op=.60, inside=.8, h=.7, j=(.016, .003))
     con = H - c.blur(H, .02)
-    for P, _, _ in borders(c, ids, .07, .02):
+    for P, _, _ in borders(c, ids, .10, .02):
         if len(P) < 3: continue
         mid = P[len(P) // 2]; h = float(c.at(con, *mid)); d = P[-1] - P[0]; flat_ = abs(d[0]) > abs(d[1]) * .8; t = np.interp(np.linspace(0, 1, len(P)), [0, .3, .7, 1], [.3, 1, .9, .2]); g = float(c.at(wet, *mid))
-        if h > .0006 and r.random() < (.62 if flat_ else .28): c.line(P + [-.002, -.004], t * r.uniform(.010, .020), jitter(r, pick(r, 1, ['#FBE3A2', '#F6D27A', '#FFF0C0'], [3, 3, 1]), .012)[0], op=r.uniform(.55, .92) * (1 - .6 * g), h=.95, dry=.35, rag=.6, step=.10, bristles=4)
-        elif h < -.0006 and r.random() < .55: c.line(P, t * r.uniform(.012, .024), jitter(r, pick(r, 1, ['#6A4530', '#7A4E2B', '#5E4640'], [2, 2, 1]), .012)[0], op=r.uniform(.40, .75), h=.1, dry=.3, rag=.6, step=.10, bristles=5)
-    x, y = c.spots(.060, .045); m = c.at(wet, x, y) > r.uniform(.35, 1.2, len(x)); n = m.sum(); c.paint(x[m], y[m], r.normal(0, 24, n), r.uniform(.06, .15, n), r.uniform(.026, .052, n), jitter(r, pick(r, n, ['#5F9A88', '#79AF99', '#4F8678'], [3, 1.4, 1.2]), .014, .004), op=r.uniform(.40, .75, n), dry=.3, rag=.6, soft=2.2, h=.8, bristles=6)
+        if h > .0006 and r.random() < (.20 if flat_ else .03): c.line(P + [-.002, -.004], t * r.uniform(.010, .020), jitter(r, pick(r, 1, ['#FBE3A2', '#F6D27A', '#FFF0C0'], [3, 3, 1]), .012)[0], op=r.uniform(.55, .92) * (1 - .6 * g), h=.95, dry=.35, rag=.6, step=.10, bristles=4)
+        elif h < -.0006 and r.random() < .10: c.line(P, t * r.uniform(.012, .024), jitter(r, pick(r, 1, ['#6A4530', '#7A4E2B', '#5E4640'], [2, 2, 1]), .012)[0], op=r.uniform(.40, .75), h=.1, dry=.3, rag=.6, step=.10, bristles=5)
+    growth(c, wet, '#6E6B45', '#71A08A', '#9CC0A4', L=(.10, .20), W=(.050, .095), ang=12, spread=22, soft=7, thin=.62, body=.6)
     x, y = c.spots(.34, .20); q = c.at(v, x, y); m = q > .28; n = m.sum(); c.paint(x[m], y[m], r.normal(0, 5, n), r.uniform(.10, .26, n), r.uniform(.014, .028, n), jitter(r, hexc('#FFEDB6')[None].repeat(n, 0), .012, .003), op=r.uniform(.5, .85, n), dry=.5, rag=.7, h=1., bristles=5)
     c.M += c.blur(H, .006) * .55; c.cav = np.clip(1 - .5 * sstep(.35, .85, -v) - 60 * np.clip(-con, 0, .006), .2, 1); return c, dict(lo=.12, hi=.92)
 
@@ -136,9 +134,7 @@ def bark():
     D = jitter(r, pick(r, k, ['#73594A', '#7F6552', '#69514A', '#7A6258'], [3, 2, 2, 1.5]), .012)[rib]; D = mix(D, '#927459', .50 * sstep(.0, .8, c.noise(.8, 4, 2, .4))); D = mix(D, '#5A4648', .55 * sstep(.0, .8, c.noise(.7, 5, 2, .4))); D = mix(D, '#7D6B78', .40 * sstep(.2, .9, c.noise(.9, 6, 2, .5)))
     D, ang, ao = relief(c, H, D, '#AE9072', '#54413E', '#463540', .75, .6, .95, ao=.03, up=(-.9, .3)); b = c.blur(ph, .05); g = np.degrees(np.arctan2(1.0, -np.gradient(b, 1 / c.ppm, axis=0) / np.maximum(np.gradient(b, 1 / c.ppm, axis=1), 2.0))).astype(F); g = np.clip(g, 62, 118); c.fill('#46363A')
     wash(c, D, .07, .13, .46, .080, ang=g, spread=4, op=.94, h=.4); form(c, D, .052, .11, .32, .042, ang=g, spread=6, op=.82, inside=0, h=.6)
-    v = sstep(.28, .62, c.noise(.75, 8, 2, .75)) * sstep(.10, .45, f); L1 = mix(D, '#7F8A5A', .72); x, y = c.spots(.062, .075); m = c.at(v, x, y) > r.uniform(.25, .8, len(x)); n = m.sum()                                  # lichen: soft patches first, a few light touches in their middle
-    c.paint(x[m], y[m], c.at(g, x, y)[m] + r.normal(0, 26, n), r.uniform(.09, .20, n), r.uniform(.045, .085, n), jitter(r, c.at(L1, x, y)[m], .014, .004), op=r.uniform(.45, .75, n), dry=.35, rag=.6, h=.7, soft=2.5)
-    v2 = sstep(.55, .85, c.noise(.75, 8, 2, .75)) * sstep(.45, .8, f); m = c.at(v2, x, y) > r.uniform(.4, 1.3, len(x)); strokes(c, x[m], y[m], c.at(g, x, y)[m], (.05, .13), (.026, .050), ['#A2AA7A', '#949E70'], [1, 2], (.45, .75), 28, h=.9)
+    v = sstep(.22, .62, c.noise(.85, 18, 2, .55)) * sstep(.12, .50, f); growth(c, v, '#56513F', '#7F8460', '#A3A681', L=(.09, .19), W=(.045, .085), ang=g, spread=20, body=.62, soft=6, thin=.72)          # lichen on the ribs
     x, y = c.spots(.05, .16); q = c.at(f, x, y); m = q < .16; strokes(c, x[m], y[m], c.at(g, x, y)[m], (.16, .50), (.014, .034), ['#3b2d36', '#46363A', '#3a3345'], [2, 2, 1.2], (.55, .9), 4, j=(.014, .004), bristles=4, h=.05)
     m = (q > .80) & (r.random(len(q)) < .62); strokes(c, x[m] - .008, y[m], c.at(g, x, y)[m], (.10, .34), (.011, .026), ['#BD9F7C', '#A98B6C', '#C6A98C', '#B3978A'], [2, 2, 1, 1], (.45, .85), 4, j=(.018, .004), bristles=4, h=.9)
     c.M += H * .55; c.cav = sstep(.02, .42, f); return c, dict(lo=.14)

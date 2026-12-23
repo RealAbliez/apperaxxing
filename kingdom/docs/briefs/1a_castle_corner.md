@@ -37,3 +37,7 @@ With the same kit: towers `se`, `west`, `chapel`, `keepW`, `keepE`, `crown`, `cr
 
 ## Check
 `--shots s_hero,s_bridge,s_court,hero,bridge` with `--blockout upper` while neighbours are missing; close-ups with `--view`. Flat black silhouette test. Then the honest question: is this a castle somebody would travel to see?
+
+## Notes from the lead (added while you work)
+* 18:12, first complete corner: silhouettes, gate, towers and banners are excellent in `s_bridge` and `s_hero`. Keep them.
+* `s_hero`: the south wall and the ivy tower are one even cream value. Give the wall two or three calm tone steps (bays, water streaks under the ledges, warmer foot), so the tower stands in front of the wall instead of melting into it.

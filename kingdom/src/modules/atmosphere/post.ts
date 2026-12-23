@@ -101,8 +101,10 @@ export class FramePipeline {
         vec2 q = vUv - 0.5; c *= 1.0 - uVignette * smoothstep(0.12, 0.62, dot(q, q) * 1.35);
         c = ${ATMO2 ? 'kTone' : 'tone'}(c * uExposure);
         c = pow(max(c, 0.0), 1.0 / uGamma) * uGain; c = c + uLift * (1.0 - c);
-        float g = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(g), c, uSaturation); c = (c - 0.42) * uContrast + 0.42;
-        c = clamp(c, 0.0, 1.0);
+        float g = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(g), c, uSaturation); c = clamp(c, 0.0, 1.0);
+        // contrast bends around the brightness of lit clouds: shade gets deeper, light gets brighter, nothing is cut off at either end
+        float y = max(dot(c, vec3(0.2126, 0.7152, 0.0722)), 1e-4), k = y < 0.42 ? pow(y / 0.42, uContrast) * 0.42 : 1.0 - 0.58 * pow((1.0 - y) / 0.58, uContrast);
+        c = clamp(c * (k / y), 0.0, 1.0);
         c = mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
         c += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
         outColor = vec4(c, 1.0);

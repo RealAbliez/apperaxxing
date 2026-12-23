@@ -103,3 +103,10 @@ def crack(s, pts, width=0.16, depth=0.5, seed=0, wander=0.35, step=0.7, taper=Tr
     for a in range(n - 1):
         m = [Q[a] + gr[a] * 0.25, Q[a + 1] + gr[a + 1] * 0.25, Q[a] - gr[a] * depth, Q[a + 1] - gr[a + 1] * depth]; s.capsule(m[0], m[1], w[a], w[a + 1], op=op, k=0.02); s.capsule(Q[a] - gr[a] * depth * 0.3, Q[a + 1] - gr[a + 1] * depth * 0.3, w[a] * 0.7, w[a + 1] * 0.7, op=op, k=0.02); s.capsule((m[0] + m[2]) / 2, (m[1] + m[3]) / 2, w[a] * 0.5, w[a + 1] * 0.5, op=op, k=0.02)
     return Q
+
+
+def slab_m(s, at, size, M, taper=(1.0, 1.0), round=0.0, **o):
+    """Like Sculpt.slab, but turned by a 3x3 matrix instead of angles."""
+    M = np.asarray(M, float); hx, hy, hz = np.asarray(size, float) / 2; tx, ty = taper; ax, ay = hx * (1 - tx) / (2 * hz), hy * (1 - ty) / (2 * hz); mx, my = hx * (1 + tx) / 2, hy * (1 + ty) / 2
+    N = np.array([(1, 0, ax), (-1, 0, ax), (0, 1, ay), (0, -1, ay), (0, 0, 1), (0, 0, -1)], float); l = np.linalg.norm(N, axis=1); d = np.array([mx, mx, my, my, hz, hz]) / l; W = (N / l[:, None]) @ M.T; c = np.asarray(at, float); e = np.abs(M) @ np.array([hx, hy, hz]) * 1.3
+    return s.convex(W, d + W @ c, (c - e, c + e), round, **o)

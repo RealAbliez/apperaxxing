@@ -11,3 +11,9 @@ Owner of `blender/castles/` (not bridge*/court*), `src/modules/castles/corner.ts
 * Passage floor x -24..-16, z 62.5..69.5 at y = 300 is in `gatehouse.glb`.
 
 ## State
+* `blender/castles/towers.py`: class Tower (shaft, crown, roof, place). Ivy tower and gatehouse exist and are in the engine.
+  Rebuild: `for f in corner_tower gatehouse; do /opt/kingdom/venv/bin/python blender/castles/$f.py; done` (3 s each). Shots: `shots/tmp/castles/go.sh <sheet> <width> <cols> <shot.mjs args>`; triangle audit `shots/tmp/castles/tri.py <script>`.
+  Next: east turret, curtain walls, south front + skyline, then second passes.
+* `turret.py`, `walls.py [east|west]` exist and are in the engine (turret, wall_east with culvert at x = 22, opening z -0.95..2.25, wall_west). Next: south front + skyline (`skyline.py`), then second passes.
+* COMPLETE FIRST VERSION of everything in the engine: `skyline.py [hall|keep|east|west]` adds hall with portal and rose, terrace 2, all skyline towers, far curtain walls.
+  Rebuild all: `P=/opt/kingdom/venv/bin/python; for f in corner_tower gatehouse turret walls "skyline.py hall" ...; do $P blender/castles/$f; done`. Next: qa.py, second passes on s_bridge, s_court, s_hero.

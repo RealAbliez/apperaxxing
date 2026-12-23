@@ -4,7 +4,8 @@ Bakes all small lights of the undercity, with soft occlusion and one coloured bo
 
   /opt/kingdom/venv/bin/python tools/atmosphere/bake_lights.py                      all of .build/undercity/*.glb
   /opt/kingdom/venv/bin/python tools/atmosphere/bake_lights.py a.glb b.glb          only these files
-  options: --out public/assets/atmosphere/lights.bin  --cell 0.5  --rays 6  --max 3.0 (million voxels; the cell grows to fit)
+  The houses, lamps and windows of public/assets/undercity/land_city.json are added when it exists (--plan "" leaves them out).
+  options: --box x0,z0,x1,z1 (only lamps in here; the streets one can walk through)  --out public/assets/atmosphere/lights.bin  --cell 0.5  --rays 6  --max 3.0 (million voxels; the cell grows to fit)
 
 Reads raw GLBs in place (anchor 0,0,0). Lights are nodes called SKT_light_<colour>_<nn> with extras radius and intensity; the
 colours come from src/core/lights.ts. COL_ meshes are ignored. Run it again whenever the geometry or a lamp has changed.
@@ -58,7 +59,11 @@ def node_matrix(n):
 def read_glb(path, colours):
     """World-space triangles, their reflectance, and the lights."""
     import pygltflib
-    g = pygltflib.GLTF2().load(path); blob = g.binary_blob(); tris, alb, lights = [], [], []
+    return read_nodes(pygltflib.GLTF2().load(path), colours)
+
+
+def read_nodes(g, colours):
+    blob = g.binary_blob(); tris, alb, lights = [], [], []
     kinds = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.uint32, 5126: np.float32}; width = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
 
     def data(i):
@@ -86,6 +91,23 @@ def read_glb(path, colours):
 
     for i in g.scenes[g.scene or 0].nodes: walk(i, np.eye(4))
     return (np.concatenate(tris) if tris else np.zeros((0, 3, 3))), (np.concatenate(alb) if alb else np.zeros((0, 3))), lights
+
+
+def read_plan(path, houses, colours):
+    """The city that landmarks.ts builds at start-up: simple houses as shade, street lamps and windows as light. Offsets as in lamps() there."""
+    import pygltflib
+    plan = json.load(open(path)); g = pygltflib.GLTF2().load(houses); part = {}
+    for i, n in enumerate(g.nodes):
+        m = re.match(r'H(\d+)_FAR$', n.name or '')
+        if m:
+            keep = g.scenes[g.scene or 0].nodes; g.scenes[g.scene or 0].nodes = [i]; part[int(m[1])] = read_nodes(g, colours)[:2]; g.scenes[g.scene or 0].nodes = keep
+    tris, alb = [], []
+    for v, x, y, z, yaw, s in plan['houses']:
+        if int(v) not in part: continue
+        t, a = part[int(v)]; c, k = np.cos(yaw), np.sin(yaw); tris.append(t @ (np.array([[c, 0, k], [0, 1, 0], [-k, 0, c]]).T * s) + np.array([x, y, z])); alb.append(a)
+    L = [(x + np.sin(w) * 0.55, y + 2.7, z + np.cos(w) * 0.55, *colours[c], r, k) for x, y, z, c, k, r, w in plan['lamps']]
+    L += [(x, y, z, *colours['window' if c == 'amber' else c], 5.5, 0.7) for x, y, z, c in plan['windows']]
+    return (np.concatenate(tris) if tris else np.zeros((0, 3, 3))), (np.concatenate(alb) if alb else np.zeros((0, 3))), L
 
 
 # ------------------------------------------------------------------ rays
@@ -118,13 +140,17 @@ def falloff(d, R, k):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('files', nargs='*'); ap.add_argument('--out', default=f'{ROOT}/public/assets/atmosphere/lights.bin'); ap.add_argument('--cell', type=float, default=0.5)
-    ap.add_argument('--rays', type=int, default=6); ap.add_argument('--max', type=float, default=3.0); ap.add_argument('--bounce', type=float, default=1.0); a = ap.parse_args(); t0 = time.time()
+    ap.add_argument('--rays', type=int, default=6); ap.add_argument('--max', type=float, default=3.0); ap.add_argument('--box', default='-17,86,50,228'); ap.add_argument('--plan', default=f'{ROOT}/public/assets/undercity/land_city.json'); ap.add_argument('--bounce', type=float, default=1.0); a = ap.parse_args(); t0 = time.time()
     log = lambda m: print(f'{time.time() - t0:5.1f}s  {m}', flush=True)
-    files = a.files or sorted(glob.glob(f'{ROOT}/.build/undercity/*.glb')); colours = light_colours(); tris, alb, lights = [], [], []
+    files = a.files or sorted(f for f in glob.glob(f'{ROOT}/.build/undercity/*.glb') if not f.endswith('land_houses.glb')); colours = light_colours(); tris, alb, lights = [], [], []
     for f in files:
         if f.endswith('.npz'): z = np.load(f); t, c, l = z['tri'], z['albedo'], [tuple(x) for x in z['lights']]   # for tests
         else: t, c, l = read_glb(f, colours)
         tris.append(t); alb.append(c); lights += l; log(f'{os.path.basename(f)}: {len(t)} triangles, {len(l)} lights')
+    houses = f'{ROOT}/.build/undercity/land_houses.glb'
+    if a.plan and os.path.exists(a.plan) and os.path.exists(houses):
+        t, c, l = read_plan(a.plan, houses, colours); tris.append(t); alb.append(c); lights += l; log(f'city plan: {len(t)} triangles, {len(l)} lights')
+    x0, z0, x1, z1 = map(float, a.box.split(',')); lights = [l for l in lights if x0 < l[0] < x1 and z0 < l[2] < z1]
     if not lights: sys.exit('No SKT_light_ sockets found: nothing to bake.')
     tri = np.concatenate(tris); alb = np.concatenate(alb); L = np.array(lights, float); rng = np.random.default_rng(5); rays = Rays(tri)
 
@@ -190,7 +216,7 @@ def main():
     rgb = clean(rgb); vec = clean(vec); sky = clean(sky)[..., 0]
     vec = vec / np.maximum((rgb @ [.3, .6, .1])[..., None], 1e-4); colour = np.concatenate([np.sqrt(np.clip(rgb / RANGE, 0, 1)), np.clip(0.10 + 0.90 * sky, 0, 1)[..., None]], -1)
     body = (colour * 255 + 0.5).astype(np.uint8).tobytes() + (np.clip(vec, -1, 1) * 127.5 + 127.5).astype(np.uint8).tobytes()
-    head = json.dumps({'min': lo.round(3).tolist(), 'size': (dim * cell).round(3).tolist(), 'dim': dim.tolist(), 'range': RANGE, 'lights': L[:, :3].round(2).tolist()}, separators=(',', ':')).encode(); head += b' ' * (-len(head) % 4)
+    head = json.dumps({'min': lo.round(3).tolist(), 'size': (dim * cell).round(3).tolist(), 'dim': dim.tolist(), 'range': RANGE, 'lights': L[:, :3].round(3).tolist()}, separators=(',', ':')).encode(); head += b' ' * (-len(head) % 4)
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True); packed = gzip.compress(body, 6)
     with open(a.out, 'wb') as f: f.write(b'KLIT' + struct.pack('<I', len(head)) + head + packed)
     log(f'{a.out}: {os.path.getsize(a.out) / 1024:.0f} KB, {len(body) / 1e6:.1f} MB in memory')

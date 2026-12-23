@@ -16,7 +16,7 @@ const LAYER_DEFAULTS: Record<SurfaceId, [string, number, number, number, number]
   stone_ivory: ['#DCCBA8', 0.25, 0.0, 0, 0.20], stone_trim: ['#E8D8B6', 0.25, 0.04, 0, 0.14],
   stone_frieze: ['#E8D8B6', 1.0, 0.04, 0, 0.12], paving_ivory: ['#BFAE8F', 0.25, 0.05, 0, 0.16],
   slate_teal: ['#3F8283', 1 / 3, 0.16, 0, 0.18], gold_aged: ['#C9973F', 0.5, 0.9, 1, 0.18],
-  rock_cliff: ['#9C8674', 0.125, 0.0, 0, 0.30], turf: ['#5F8D3B', 0.2, 0.0, 0, 0.30],
+  rock_cliff: ['#9C8674', 0.125, 0.0, 0, 0.18], turf: ['#5F8D3B', 0.2, 0.0, 0, 0.30],
   bark: ['#73594A', 0.4, 0.0, 0, 0.26], cloth_royal: ['#1F5F68', 1.0, 0.05, 0, 0.12],
   stone_ruin: ['#566268', 0.2, 0.05, 0, 0.22], cobble_wet: ['#424A4F', 0.25, 0.55, 0, 0.22],
   mud: ['#3B3A3C', 0.25, 0.35, 0, 0.25], wood_plank: ['#64493A', 0.4, 0.03, 0, 0.18],
@@ -24,7 +24,7 @@ const LAYER_DEFAULTS: Record<SurfaceId, [string, number, number, number, number]
   metal_dark: ['#3B454C', 0.5, 0.45, 0.7, 0.2], plaster_grime: ['#85786A', 0.25, 0.0, 0, 0.22],
   shingle_scrap: ['#54443F', 0.4, 0.1, 0, 0.2], cloth_patch: ['#C9B9A0', 0.5, 0.0, 0, 0.16],
   rope: ['#8A7250', 1.0, 0.0, 0, 0.1], moss: ['#6F8438', 0.4, 0.0, 0, 0.3],
-  door_royal: ['#4A5A50', 0.5, 0.08, 0, 0.14], bone_plaster: ['#6E7A78', 0.125, 0.04, 0, 0.26],
+  door_royal: ['#4A5A50', 0.5, 0.08, 0, 0.14], bone_plaster: ['#6E7A78', 0.125, 0.04, 0, 0.13],
   sign_atlas: ['#8A6A4A', 0.5, 0.02, 0, 0.12], glass_stained: ['#D9A860', 1.0, 0.5, 0, 0.06],
   brick_soot: ['#6A4038', 0.4, 0.02, 0, 0.2], copper_green: ['#4F8F7C', 0.5, 0.45, 0.6, 0.18], glass_window: ['#FFC27A', 1.0, 0.4, 0, 0.06],
 };

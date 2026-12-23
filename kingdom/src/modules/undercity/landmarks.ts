@@ -1,11 +1,177 @@
 /** The Bearer, the old nave and the city that fills the basin. */
+import {
+  BufferGeometry, Color, Euler, Float32BufferAttribute, InstancedBufferAttribute, InstancedBufferGeometry, InstancedMesh, Matrix4, Mesh, Object3D,
+  Quaternion, Vector3, type ShaderMaterial,
+} from 'three';
+import { LIGHT_COLORS } from '../../core/lights';
 import type { Ctx } from '../../core/types';
 
 /** GLBs authored in place, relative to the undercity anchor (0, 0, 0). */
-const MODELS: string[] = [];
+const MODELS: string[] = ['undercity/land_bearer.glb', 'undercity/land_ground.glb', 'undercity/land_street.glb', 'undercity/land_nave.glb'];
+const HOUSES = 'undercity/land_houses.glb', PLAN = 'undercity/land_city.json';
+/** Houses closer than this are drawn with beams, frames and stairs (metres, times lodScale). */
+const NEAR = 88;
+
+type LightName = 'amber' | 'green' | 'magenta';
+interface CityPlan {
+  /** variant, x, y, z, yaw, scale */
+  houses: [number, number, number, number, number, number][];
+  floors: number[];
+  /** x, y, z, colour, strength, radius, yaw */
+  lamps: [number, number, number, LightName, number, number, number][];
+  windows: [number, number, number, LightName][];
+  /** x, y, z, size, colour index, brightness, 0 = lamp, 1 = window, 2 = glow of a street (far away only) */
+  sprites: number[][];
+}
+
+const GLOW_VERT = /* glsl */ `
+in vec4 aSpot;
+in vec4 aLook;
+out vec2 vQ;
+out vec3 vC;
+out vec3 vWP;
+void main() {
+  vec3 p = aSpot.xyz;
+  float d = distance(cameraPosition, p);
+  float px = aSpot.w * projectionMatrix[1][1] * 0.5 * uResolution.y / max(d, 1.0);
+  float want = max(px, 2.4);                                    // never smaller than a few pixels, so the town glitters instead of flickering
+  float keep = pow(min(px / want, 1.0), 0.75);
+  float close = mix(smoothstep(8.0, 60.0, d) * 0.8 + 0.2, smoothstep(50.0, 130.0, d), min(aLook.z, 1.0));
+  if (aLook.z > 1.5) close = smoothstep(130.0, 230.0, d);   // near by, the real windows do the work
+  float beat = 0.88 + 0.12 * sin(uTime * (1.3 + 2.4 * aLook.w) + aLook.w * 60.0) * sin(uTime * 0.7 + aLook.w * 23.0);
+  vec3 cols[3] = vec3[3](vec3(1.0, 0.42, 0.10), vec3(0.16, 0.95, 0.32), vec3(1.0, 0.16, 0.55));
+  vC = cols[int(aLook.x + 0.5)] * aLook.y * keep * close * beat;
+  vec4 v = viewMatrix * vec4(p, 1.0);
+  v.xy += position.xy * aSpot.w * want / max(px, 1e-3);
+  v.z += min(0.6, d * 0.02);
+  vQ = position.xy; vWP = p;
+  gl_Position = projectionMatrix * v;
+}`;
+const GLOW_FRAG = /* glsl */ `
+in vec2 vQ; in vec3 vC; in vec3 vWP;
+layout(location = 0) out vec4 outColor;
+uniform float uGlowGain;
+void main() {
+  float r = length(vQ) * 2.0;
+  if (r > 1.0) discard;
+  float core = exp(-r * r * 22.0), halo = (1.0 - r) * (1.0 - r);
+  vec3 c = vC * (halo * 0.34 + core * 1.25) + vec3(0.9, 0.75, 0.45) * core * 0.5 * kLuma(vC);
+  vec3 through = kFog(vec3(1.0), vWP) - kFog(vec3(0.0), vWP);   // only what the haze lets pass: the haze itself is painted by the surfaces behind
+  outColor = vec4(c * uGlowGain * pow(kSat(through.g), 0.7), 0.0);
+}`;
+
+const WATER_VERT = /* glsl */ `
+out vec3 vWP;
+void main() { vec4 w = modelMatrix * vec4(position, 1.0); vWP = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const WATER_FRAG = /* glsl */ `
+in vec3 vWP;
+layout(location = 0) out vec4 outColor;
+void main() {
+  float dist = distance(cameraPosition, vWP);
+  vec2 q = vWP.xz * 0.5;
+  float a = kNoise2(q + vec2(uTime * 0.10, uTime * 0.05)), b = kNoise2(q * 2.3 - vec2(uTime * 0.13, -uTime * 0.09)), flat_ = 1.0 / (1.0 + dist * 0.03);
+  vec4 brush = kBrush(vWP.xz + vec2(a, b) * 0.4, dist);
+  KSurface s;
+  s.albedo = mix(vec3(0.010, 0.026, 0.032), vec3(0.030, 0.075, 0.075), smoothstep(0.35, 0.75, a * 0.6 + brush.g * 0.5));
+  s.Ng = vec3(0.0, 1.0, 0.0);
+  s.N = normalize(vec3((a - 0.5) * 0.5 * flat_ + (brush.b - 0.5) * 0.12, 1.0, (b - 0.5) * 0.5 * flat_ + (brush.a - 0.5) * 0.12));
+  s.ao = 1.0; s.gloss = 0.92; s.metal = 0.0; s.translucency = 0.0;
+  float line = smoothstep(0.66, 0.72, a * 0.55 + b * 0.45 + (brush.r - 0.5) * 0.12);
+  s.emissive = uLoSky * line * 0.10;
+  outColor = vec4(kFog(kPaintLight(s, vWP, brush, dist), vWP), 1.0);
+}`;
 
 export class Landmarks {
-  async load(ctx: Ctx): Promise<void> { await Promise.all(MODELS.map((m) => ctx.assets.model(m))); }
-  async init(ctx: Ctx): Promise<void> { for (const m of MODELS) await ctx.place(m, 'lees'); }
-  update?(ctx: Ctx, dt: number, t: number): void;
+  private plan!: CityPlan;
+  private readonly near: InstancedMesh[] = [];
+  private readonly far: InstancedMesh[] = [];
+  private readonly mats: Matrix4[] = [];
+  private readonly centre: Vector3[] = [];
+  private readonly lastPos = new Vector3(1e9, 0, 0);
+  private readonly lastDir = new Vector3();
+  private readonly dir = new Vector3();
+  private lod = 1;
+
+  async load(ctx: Ctx): Promise<void> {
+    const [bytes] = await Promise.all([ctx.assets.bytes(PLAN), ctx.assets.model(HOUSES), ...MODELS.map((m) => ctx.assets.model(m))]);
+    this.plan = JSON.parse(new TextDecoder().decode(bytes)) as CityPlan;
+  }
+
+  async init(ctx: Ctx): Promise<void> {
+    const water = ctx.materials.createShader({ name: 'canal', vertex: WATER_VERT, fragment: WATER_FRAG });
+    for (const m of MODELS) {
+      const { root } = await ctx.place(m, 'lees', { shadow: m !== MODELS[1] });
+      if (m === MODELS[1]) root.traverse((o) => { if (o.name.startsWith('UND_Canal')) o.traverse((c) => { if ((c as Mesh).isMesh) (c as Mesh).material = water; }); });
+    }
+    await this.city(ctx);
+    await this.lamps(ctx);
+    this.sprites(ctx);
+  }
+
+  private async city(ctx: Ctx): Promise<void> {
+    const { root } = await ctx.assets.model(HOUSES), { houses, floors } = this.plan, up = new Vector3(0, 1, 0), q = new Quaternion();
+    for (const [, x, y, z, yaw, s] of houses) {
+      this.mats.push(new Matrix4().compose(new Vector3(x, y, z), q.setFromAxisAngle(up, yaw), new Vector3(s, s, s)));
+      this.centre.push(new Vector3(x, y + 4, z));
+    }
+    floors.forEach((_, v) => {
+      const mine = houses.map((h, i) => (h[0] === v ? i : -1)).filter((i) => i >= 0), id = `H${String(v).padStart(2, '0')}`;
+      const make = (name: string): InstancedMesh => {
+        const src = findMesh(root, name), m = new InstancedMesh(src.geometry, ctx.materials.surface, Math.max(1, mine.length));
+        m.name = `UND_City_${name}`; m.frustumCulled = false; m.count = mine.length; m.userData.mine = mine; return m;
+      };
+      const far = make(`${id}_FAR`), near = make(id), cast = make(`${id}_FAR`);
+      mine.forEach((h, i) => cast.setMatrixAt(i, this.mats[h]));
+      near.count = 0; ctx.shadows.add(cast); this.near.push(near); this.far.push(far); ctx.scene.add(near, far);
+    });
+  }
+
+  /** Near houses in view get the detailed model, all others the simple one. Only redone when the camera has moved or turned. */
+  private sort(ctx: Ctx): void {
+    const cam = ctx.camera; cam.getWorldDirection(this.dir);
+    if (this.lastPos.distanceToSquared(cam.position) < 4 && this.lastDir.dot(this.dir) > 0.995) return;
+    this.lastPos.copy(cam.position); this.lastDir.copy(this.dir);
+    const reach = NEAR * this.lod, half = Math.atan(Math.tan((cam.fov * Math.PI) / 360) * Math.hypot(1, cam.aspect)) + 0.2, edge = Math.cos(Math.min(half, 3)), { x: px, y: py, z: pz } = cam.position;
+    for (let v = 0; v < this.near.length; v++) {
+      const n = this.near[v], f = this.far[v], mine = n.userData.mine as number[]; let a = 0, b = 0;
+      for (const h of mine) {
+        const c = this.centre[h], dx = c.x - px, dy = c.y - py, dz = c.z - pz, d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+        if (d > 14 && (dx * this.dir.x + dy * this.dir.y + dz * this.dir.z) / d < edge - 9 / d) continue;
+        if (d < reach) n.setMatrixAt(a++, this.mats[h]); else f.setMatrixAt(b++, this.mats[h]);
+      }
+      n.count = a; f.count = b; n.visible = a > 0; f.visible = b > 0; n.instanceMatrix.needsUpdate = f.instanceMatrix.needsUpdate = true;
+    }
+  }
+
+  private async lamps(ctx: Ctx): Promise<void> {
+    const { root } = await ctx.assets.model(HOUSES), { lamps, windows } = this.plan, m = new Matrix4(), q = new Quaternion(), e = new Euler(), one = new Vector3(1, 1, 1);
+    const post = new InstancedMesh(findMesh(root, 'LAMP_POST').geometry, ctx.materials.surface, lamps.length); post.name = 'UND_LampPosts';
+    const heads = (['amber', 'green', 'magenta'] as const).map((c) => { const h = new InstancedMesh(findMesh(root, `LAMP_${c}`).geometry, ctx.materials.get('glow'), lamps.length); h.name = `UND_Lamps_${c}`; h.count = 0; return h; });
+    lamps.forEach(([x, y, z, c, k, r, yaw], i) => {
+      m.compose(new Vector3(x, y, z), q.setFromEuler(e.set(Math.sin(i * 7.1) * 0.05, yaw, Math.sin(i * 3.7) * 0.05)), one); post.setMatrixAt(i, m);
+      const h = heads[c === 'green' ? 1 : c === 'magenta' ? 2 : 0]; h.setMatrixAt(h.count++, m);
+      ctx.lights.add({ position: new Vector3(x + Math.sin(yaw) * 0.55, y + 2.7, z + Math.cos(yaw) * 0.55), color: new Color(LIGHT_COLORS[c]), radius: r, intensity: k });
+    });
+    for (const [x, y, z, c] of windows) ctx.lights.add({ position: new Vector3(x, y, z), color: new Color(LIGHT_COLORS[c === 'amber' ? 'window' : c]), radius: 5.5, intensity: 0.7 });
+    for (const o of [post, ...heads]) { o.computeBoundingSphere(); ctx.scene.add(o); }
+  }
+
+  /** One soft additive spot per lamp and lit window: from the island this is what the city is made of. */
+  private sprites(ctx: Ctx): void {
+    const s = this.plan.sprites, g = new InstancedBufferGeometry(), spot = new Float32Array(s.length * 4), look = new Float32Array(s.length * 4);
+    s.forEach(([x, y, z, size, c, k, kind], i) => { spot.set([x, y, z, size * 2.6], i * 4); look.set([c, k, kind, (i * 0.618034) % 1], i * 4); });
+    g.setAttribute('position', new Float32BufferAttribute([-0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
+    g.setAttribute('aSpot', new InstancedBufferAttribute(spot, 4)); g.setAttribute('aLook', new InstancedBufferAttribute(look, 4)); g.instanceCount = s.length;
+    const mat: ShaderMaterial = ctx.materials.createShader({ name: 'city-glitter', vertex: GLOW_VERT, fragment: GLOW_FRAG, additive: true, uniforms: { uGlowGain: { value: 1.6 } } });
+    const mesh = new Mesh(g as BufferGeometry, mat); mesh.name = 'UND_CityGlitter'; mesh.frustumCulled = false; mesh.renderOrder = 5; ctx.scene.add(mesh);
+  }
+
+  update(ctx: Ctx, _dt: number, _t: number): void { this.lod = ctx.quality.lodScale; if (this.near.length) this.sort(ctx); }
+}
+
+function findMesh(root: Object3D, name: string): Mesh {
+  let found: Mesh | null = null;
+  root.traverse((o) => { if (!found && o.name === name) o.traverse((c) => { if ((c as Mesh).isMesh) found ??= c as Mesh; }); });
+  if (!found) throw new Error(`No mesh "${name}" in ${root.name}`);
+  return found;
 }

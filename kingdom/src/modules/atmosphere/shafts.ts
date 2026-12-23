@@ -11,19 +11,20 @@ void main() {
   float h = position.y, r = mix(aTop.w, aBottom.w, h); vec3 c = aTop.xyz + ax * h * len;
   vec3 v = normalize(cameraPosition - c), side = cross(ax, v); float turn = length(side); side /= max(turn, 1e-3);
   vWP = c + side * position.x * 2.0 * r * 1.15; vQ = vec2(position.x * 2.0, h);
-  vZ = vec2(projectionMatrix[2][2], projectionMatrix[3][2]); vInfo = vec3(smoothstep(0.12, 0.45, turn), r, float(gl_InstanceID));
+  vZ = vec2(projectionMatrix[2][2], projectionMatrix[3][2]); vInfo = vec3(smoothstep(0.14, mix(0.45, 0.80, smoothstep(150.0, 215.0, cameraPosition.y)), turn), r, float(gl_InstanceID));
   gl_Position = projectionMatrix * viewMatrix * vec4(vWP, 1.0);
 }`;
 const BEAM_FRAG = /* glsl */ `
 in vec2 vQ; in vec3 vWP; flat in vec2 vZ; flat in vec3 vInfo; layout(location = 0) out vec4 outColor;
 uniform float uBeam;
 void main() {
+  float above = smoothstep(150.0, 215.0, cameraPosition.y);   // from the bridges only the landing light shows, never a stick with an end
   float x = abs(vQ.x), core = 1.0 - x * x; core *= core;
   // a beam is a bundle of rays: broad brushed streaks along it, sliding very slowly
   float t = uTime * 0.012 + vInfo.z * 3.7;
   float s = kNoise2(vec2(vQ.x * 3.2 + t, vInfo.z * 9.0 + vQ.y * 0.7)) * 0.65 + kNoise2(vec2(vQ.x * 8.5 - t * 1.7, vQ.y * 1.5)) * 0.35;
   float mist = 0.72 + 0.5 * kNoise3(vWP * 0.085 + vec3(uTime * 0.05, uTime * 0.02, 0.0));
-  float a = core * (0.25 + 1.05 * smoothstep(0.22, 0.78, s)) * mist * smoothstep(0.0, 0.22, vQ.y) * (1.0 - smoothstep(0.93, 1.0, vQ.y)) * vInfo.x;
+  float a = core * (0.25 + 1.05 * smoothstep(0.22, 0.78, s)) * mist * mix(smoothstep(0.0, 0.34, vQ.y), smoothstep(0.50, 0.95, vQ.y) * 0.26, above) * (1.0 - smoothstep(0.93, 1.0, vQ.y)) * vInfo.x;
   a *= kSoft(vZ, vInfo.y * 0.8) * smoothstep(1.5, 14.0, distance(vWP, cameraPosition));
   float haze = 0.45 + 0.75 * smoothstep(0.15, 1.0, vQ.y);                 // brighter where the haze is thick
   outColor = vec4(uShaftColor * a * haze * uBeam, 1.0);

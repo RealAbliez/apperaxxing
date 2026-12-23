@@ -49,3 +49,6 @@ Sockets `SKT_light_*` with radius and intensity: amber 70 %, green around E4 (2-
 
 ## Check
 `--shots s_alley,s_up --only undercity,atmosphere` and with neighbours; also the back view and a view from a roof. Blurred thumbnail: does the green shop win? Is there one dark, quiet area on each side?
+
+## Notes from the lead (added while you work)
+* 18:12: the stone face, the stall and the lit windows are excellent. The middle of `s_alley` is too dark and too empty: between the face and the far green light there is nothing to read. Add 3 or 4 warm lamps at different heights that light walls and ground, laundry across the alley at 5 to 7 m against the lighter sky, one lit doorway on the left behind the face, wet stones that reflect the lamps.

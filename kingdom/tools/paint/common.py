@@ -61,18 +61,26 @@ def crack_path(r, x, y, ang, length, step=0.05, turn=22):
         P.append((P[-1][0] + math.cos(math.radians(a)) * s, P[-1][1] + math.sin(math.radians(a)) * s)); d += s
     return np.array(P)
 
-def cracks(c, starts, dark, light, W=0.010, length=(0.25, 0.7), depth=0.0035, op=0.75, fork=0.4):
+def cracks(c, starts, dark, light, W=0.010, length=(0.25, 0.7), depth=0.0035, op=0.75, fork=0.4, **path):
     """Cracks with a light lower lip; also cut into the sculpted height and the cavity map."""
     r = c.r; mask = np.zeros((c.n, c.n), F); import cv2
     for x, y, a in starts:
-        L = r.uniform(*length); paths = [crack_path(r, x, y, a, L)]
-        if r.random() < fork: q = paths[0][len(paths[0]) // 2]; paths.append(crack_path(r, q[0], q[1], a + r.choice([-1, 1]) * r.uniform(30, 60), L * .45))
+        L = r.uniform(*length); paths = [crack_path(r, x, y, a, L, **path)]
+        if r.random() < fork: q = paths[0][len(paths[0]) // 2]; paths.append(crack_path(r, q[0], q[1], a + r.choice([-1, 1]) * r.uniform(30, 60), L * .45, **path))
         for i, P in enumerate(paths):
             w = W * (1.0 if i == 0 else .7) * np.interp(np.linspace(0, 1, len(P)), [0, .25, 1], [.6, 1.2, .3]); c.line(P + [W * .3, -W * .9], w * .8, jitter(r, hexc(light)[None], .02)[0], op=op * .5, h=.6); c.line(P, w, jitter(r, hexc(dark)[None], .015)[0], op=op, h=.0)
             q = (P * c.ppm).astype(np.float32)
             for ox in (-c.n, 0, c.n):
                 for oy in (-c.n, 0, c.n): cv2.polylines(mask, [np.round((q + [ox, oy]) * 8).astype(np.int32)], False, 1.0, max(1, int(round(W * c.ppm * .9))), cv2.LINE_AA, 3)
     m = c.blur(mask, .005); c.M -= m * depth; c.cav *= 1 - .75 * np.clip(m, 0, 1); return c
+
+def rifts(c, angles, dark, light, W=.10, length=(1.6, 2.6), op=.55):
+    """Long splits in natural rock: broad and torn, a dark side and a lit side, never forked like a twig."""
+    r = c.r; s = c.size
+    for a in angles:
+        P = crack_path(r, r.uniform(0, s), r.uniform(0, s), a, r.uniform(*length), step=.42, turn=17); w = np.interp(np.linspace(0, 1, len(P)), [0, .3, 1], [.5, 1.2, .15]) * r.uniform(.8, 1.2, len(P)) * W
+        c.line(P + [W * .9, -W * .3], w * .9, light, op=op * .7, h=.7, dry=.4, rag=.7, step=.5, bristles=7); c.line(P, w, dark, op=op, h=.05, dry=.25, rag=.6, step=.5, bristles=7)
+    return c
 
 def number(c, t):
     """Write a number per cell into the data map. The shader uses it to give every stone in every repeat its own tone, warmth and tilt.
@@ -119,7 +127,7 @@ def dabs(c, D, sp, L, W, ang, spread=25, op=0.85, j=(0.02, 0.005), clip=None, wh
     a = (c.at(ang, x, y) if np.ndim(ang) else ang) + r.normal(0, spread, n); k.setdefault('dry', r.uniform(.1, .5, n)); C = c.at(D, x, y) if np.ndim(D) == 3 else np.broadcast_to(hexc(D), (n, 3))
     return c.paint(x, y, a, L * r.uniform(.6, 1.4, n), W * r.uniform(.6, 1.4, n), jitter(r, C, *j), op=op, clip=c.at(c.ids, x, y) if clip == 'cell' else None, bend=r.uniform(-.15, .15, n), **k)
 
-def growth(c, w, dark, mid, light, L=(.08, .19), W=(.035, .070), ang=90, spread=26, clip=None, body=.72, top=.30, h=.75):
+def growth(c, w, dark, mid, light, L=(.08, .19), W=(.035, .070), ang=90, spread=26, clip=None, body=.72, top=.30, h=.75, soft=2.6, thin=1.0):
     """Moss, lichen, verdigris, rust: something that creeps over a surface. A dark lower rim, dabs that melt into each other, a few light ones on top.
     w = mask 0..1 in the painting. Mix the design with `mid` under the same mask first, so the strokes below already carry the colour."""
     r = c.r; sp = (W[0] + W[1]) / 2
@@ -127,7 +135,7 @@ def growth(c, w, dark, mid, light, L=(.08, .19), W=(.035, .070), ang=90, spread=
         x, y = c.spots(sx, sx * .85); m = c.at(mask, x, y) > r.uniform(.30, .75, len(x)); n = int(m.sum())
         if not n: return
         x, y = x[m], y[m]; a = (c.at(ang, x, y) if np.ndim(ang) else ang) + r.normal(0, spread, n)
-        c.paint(x, y, a, r.uniform(*L, n) * scale, r.uniform(*W, n) * scale, jitter(r, mix(c.at(c.rgb, x, y), col, r.uniform(dl, 1., n)), .012, .004), op=r.uniform(*op, n), dry=r.uniform(.2, .5, n), rag=.6, soft=2.6, h=hh, bristles=7, clip=c.at(c.ids, x, y) if clip == 'cell' else None, bend=r.uniform(-.15, .15, n))
+        c.paint(x, y, a, r.uniform(*L, n) * scale, r.uniform(*W, n) * scale, jitter(r, mix(c.at(c.rgb, x, y), col, r.uniform(dl, 1., n)), .012, .004), op=r.uniform(*op, n) * thin, dry=r.uniform(.2, .5, n), rag=.6, soft=soft, h=hh, bristles=7, clip=c.at(c.ids, x, y) if clip == 'cell' else None, bend=r.uniform(-.15, .15, n))
     lay(np.clip(c.warp(w, 0, sp * .9) - w * .8, 0, 1) * 1.6, dark, sp * .9, .9, (.35, .70), .2, .7)
     lay(w * (body + .28), mid, sp * .95, 1., (.45, .80), h, .55)
     lay(w * sstep(.45, 1., w) * (.45 + top), light, sp * 1.5, .75, (.40, .75), min(1., h + .2), .45); return c

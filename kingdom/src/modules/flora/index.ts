@@ -6,10 +6,12 @@ import type { Ctx, KingdomModule } from '../../core/types';
 import { buildChunks, parseCards, type CardFile, type Chunk } from './cards';
 import { LEAF_FRAG, LEAF_SHADOW_FRAG, LEAF_SHADOW_VERT, LEAF_VERT, LOOKS } from './shader';
 
-const FILES = ['trees'];
+const FILES = ['trees', 'ivy', 'ground', 'lees'];
+/** Trunks, limbs and roots, modelled in Blender. */
+const MODELS = ['flora/tree_gate.glb', 'flora/ivy_stems.glb', 'flora/trees_small.glb'];
 /** Per look: distance where thinning starts and ends, share of cards that is left. */
-const LOD: Record<string, [number, number, number]> = { canopy: [90, 420, 0.3], ivy: [22, 130, 0.3], ground: [22, 110, 0.18] };
-const CASTS = new Set(['canopy']);
+const LOD: Record<string, [number, number, number]> = { canopy: [90, 420, 0.3], far: [2000, 4000, 1], ivy: [26, 130, 0.3], hang: [40, 160, 0.4], ground: [22, 110, 0.18] };
+const CASTS = new Set(['canopy', 'hang']);
 
 export class Flora implements KingdomModule {
   readonly name = 'flora' as const;
@@ -28,14 +30,14 @@ export class Flora implements KingdomModule {
     leaves.anisotropy = Math.min(ctx.quality.anisotropy, ctx.renderer.capabilities.getMaxAnisotropy()); leaves.needsUpdate = true;
   }
 
-  init(ctx: Ctx): void {
+  async init(ctx: Ctx): Promise<void> {
     const file = this.files[0], cells = Array.from({ length: 64 }, (_, i) => new Vector4(...(file.cells[i] ?? [0, 0, 0, 0])));
     const shared = { uLeaves: { value: this.leaves }, uCells: { value: cells }, uCard: { value: new Vector4(file.maxSize, file.maxExit, 3 / 2048, 0) }, uCut: this.uCut };
     for (const [look, o] of Object.entries(LOOKS)) {
       this.lod[look] = { value: new Vector4(...LOD[look], 1) };
       const f = (v: number) => v.toFixed(4);
       const defines: Record<string, string | number> = { TURN: f(o.turn), FACE: f(o.face), PUFF: f(o.puff), TRANSLUCENCY: f(o.translucency), SWAY: f(o.sway), SWAY_ROOT: look === 'canopy' ? '1.0' : '0.0', FLUTTER: f(o.flutter), LIFT: f(o.lift) };
-      if (look === 'ground') defines.GROUND = 1;
+      if (look === 'ground' || look === 'hang') defines.GROUND = 1;
       const uniforms = { ...shared, uLod: this.lod[look] };
       const m = ctx.materials.createShader({ name: `leaf_${look}`, vertex: LEAF_VERT, fragment: LEAF_FRAG, uniforms, defines, doubleSided: true, alphaToCoverage: true });
       if (CASTS.has(look)) m.userData.shadowMaterial = new ShaderMaterial({
@@ -46,6 +48,7 @@ export class Flora implements KingdomModule {
     }
     for (const f of this.files) this.chunks.push(...buildChunks(f, this.materials));
     for (const c of this.chunks) { this.root.add(c.mesh); if (CASTS.has(c.look)) ctx.shadows.add(c.mesh, { wind: true }); }
+    await Promise.all(MODELS.map((m) => ctx.place(m, 'hero')));
     this.root.name = 'FLO'; ctx.scene.add(this.root);
   }
 

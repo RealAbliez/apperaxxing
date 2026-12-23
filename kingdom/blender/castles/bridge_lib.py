@@ -221,7 +221,7 @@ def clip(F, n, d, label=1):
     return out
 
 
-def solid(p, F, mats=('stone_ivory', 'rock_cliff'), bevel=0.04, m=None, tints=((1, 1, 1), (1, 1, 1)), rnd=None, wear=0.0, weld=0.03, seg=2, sharp=16.0, grain=None):
+def solid(p, F, mats=('stone_ivory', 'rock_cliff'), bevel=0.04, m=None, tints=((1, 1, 1), (1, 1, 1)), rnd=None, wear=0.0, weld=0.03, seg=2, sharp=16.0, grain=None, single=True):
     """Bevelled solid from convex faces with labels; label 0 -> mats[0] (cut), 1 -> mats[1] (broken)."""
     V, I = [], []
     for P, l in F:
@@ -246,7 +246,7 @@ def solid(p, F, mats=('stone_ivory', 'rock_cliff'), bevel=0.04, m=None, tints=((
             if f.material_index != l: continue
             idx = [v.index for v in f.verts]; fs.append(idx); ax = int(np.argmax(np.abs(np.array(f.normal)))); s = f.normal[ax] >= 0
             ua = (g if ax != g else (g + 1) % 3) if not courses else 1 - ax if ax < 2 else int(size[1] > size[0]); va = 3 - ax - ua
-            if (ax, s) not in rects: rects[(ax, s)] = kit.cell_rect(mat, size[ua], size[va], p.r)
+            if (ax, s) not in rects: rects[(ax, s)] = kit.cell_rect(mat, size[ua], size[va], p.r, single=single)
             x, y, w, h = rects[(ax, s)]; U += [(x + (co[i][ua] - lo[ua]) / size[ua] * w, y + (co[i][va] - lo[va]) / size[va] * h) for i in idx]
         if not fs: continue
         used = sorted({i for f in fs for i in f}); at = {k: i for i, k in enumerate(used)}; Q = co[used]; w = wear(Q if m is None else Q @ np.asarray(m)[:3, :3].T + np.asarray(m)[:3, 3]) if callable(wear) else wear
@@ -349,7 +349,7 @@ def loft(p, rings, mat='stone_trim', G=None, closed=True, caps=(False, False), t
         if on: f = tuple(range(i * n, i * n + n)); f = f[::-1] if rev != flip else f; F.append(f); a = int(np.argmax(np.abs(np.cross(R[i][1] - R[i][0], R[i][n // 2] - R[i][0])))); U += [tuple(np.delete(V[x], a) + o) for x in f]
     if G is None: E = np.zeros(len(V))
     else: E = np.concatenate([np.broadcast_to(np.asarray(g, float), (n,)) for g in G])
-    return p.mesh(V, F, mat, U, E, tint, rnd, wear, m)
+    return p.mesh(V, F, mat, U, E, tint, rnd, wear(V) if callable(wear) else wear, m)
 
 
 # ------------------------------------------------------------------ passes over a finished part

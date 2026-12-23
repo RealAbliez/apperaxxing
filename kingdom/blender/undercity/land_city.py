@@ -1,0 +1,167 @@
+"""The town that fills the basin.   python blender/undercity/land_city.py [houses] [ground] [street] [data]   (no argument = all)
+
+houses -> land_houses.glb   every variant at the origin, near version H00 and far version H00_FAR, plus lamp posts
+ground -> land_ground.glb   basin, lanes, plaza, canal, small bridges
+street -> land_street.glb   stalls, lamp strings, washing and boxes to bump into along the main street
+data   -> land_city.json    where everything stands, lamps, glow sprites
+"""
+import json, math, os, sys, time
+sys.path[:0] = ['/home/user/apperaxxing/kingdom/blender/lib', '/home/user/apperaxxing/kingdom/blender/undercity']
+import numpy as np
+import kit
+import land_kit as lk, land_plan as lp, parts as pt
+from land_kit import bar, lantern, lamp_line, ribbons, socket, U
+from parts import light, unit
+OUT = '/home/user/apperaxxing/kingdom/public/assets/undercity/'; T0 = time.time(); what = set(a for a in sys.argv[1:]) or {'houses', 'ground', 'street', 'data'}
+W, P_, R_, B_ = 'wood_plank', 'plaster_grime', 'metal_rust', 'brick_soot'; SH, MR = 'shingle_scrap', 'metal_rust'
+VAR = [dict(seed=11, w=4.8, d=4.6, floors=1, roof='gable', axis='x', roofmat=(SH, '#6A5650'), wall=(W, '#6A5142'), extras=('leanto',)),
+       dict(seed=12, w=6.4, d=5.0, floors=1, roof='shed', roofmat=(MR, '#9A5A36'), wall=(P_, '#A08F78'), extras=('pipe',)),
+       dict(seed=13, w=4.6, d=4.8, floors=2, roof='gable', axis='y', roofmat=(SH, '#4F5A60'), wall=(P_, '#8A7A72')),
+       dict(seed=14, w=5.8, d=5.0, floors=2, roof='gable', axis='x', roofmat=(MR, '#7A6458'), wall=(W, '#7A5C44'), extras=('stairs',)),
+       dict(seed=15, w=5.0, d=5.0, floors=2, roof='barrel', roofmat=(MR, '#5F7A72'), wall=(R_, '#8C5434'), extras=('pipe',)),
+       dict(seed=16, w=5.2, d=4.8, floors=3, roof='gable', axis='y', roofmat=(SH, '#7C6048'), wall=(W, '#5B4B48'), extras=('stairs',)),
+       dict(seed=17, w=4.4, d=4.6, floors=3, roof='shed', roofmat=(SH, '#5C4A5C'), wall=(P_, '#7F8478'), stone=True, extras=('pipe',)),
+       dict(seed=18, w=6.2, d=5.2, floors=3, roof='gable', axis='x', roofmat=(SH, '#4F5A60'), wall=(B_, '#7A5A50'), rise=3.4),
+       dict(seed=19, w=4.6, d=4.6, floors=3, roof='cone', roofmat=(SH, '#6A5650'), wall=(P_, '#A08F78'), stone=True, rise=2.6),
+       dict(seed=20, w=4.8, d=4.8, floors=4, roof='gable', axis='y', roofmat=(MR, '#9A5A36'), wall=(W, '#6A5142'), out=0.5, extras=('pipe',)),
+       dict(seed=21, w=5.2, d=5.0, floors=4, roof='flat', wall=(R_, '#6E5048'), extras=('stairs',)),
+       dict(seed=22, w=5.0, d=5.0, floors=5, roof='gable', axis='x', roofmat=(SH, '#5C4A5C'), wall=(P_, '#8A7A72'), stone=True, rise=3.2, out=0.45),
+       dict(seed=23, w=5.6, d=4.6, floors=1, roof='barrel', roofmat=(MR, '#7A6458'), wall=(W, '#5B4B48')),
+       dict(seed=24, w=5.0, d=5.0, floors=2, roof='flat', wall=(P_, '#A08F78'), extras=('leanto',))]
+PLAN = [lk.plan_house(**v) for v in VAR]
+COL = {'amber': '#FFC070', 'green': '#7CF08A', 'magenta': '#F060B0', 'violet': '#A880F0'}
+
+
+def houses():
+    kit.reset(); near, far = [], []
+    for i, H in enumerate(PLAN):
+        for lod in (0, 1): p = kit.Part(f'H{i:02d}' + ('_FAR' if lod else ''), seed=60 + i); lk.build_house(p, H, lod); o = p.build(); o.location = (i * 40, lod * 60, 0); (far if lod else near).append(o); print(p.name, p.tris, end='  ')
+    import bpy; bpy.context.view_layer.update()
+    for i, c in enumerate(('amber', 'green', 'magenta')):
+        p = kit.Part(f'LAMP_{c}', seed=3 + i); lantern(p, (0, -0.55, 3.05), COL[c], 0.62, 1.0, cap=False); near.append(p.build())
+    p = kit.Part('LAMP_POST', seed=8); bar(p, (0, 0, -0.6), (0.06, 0.03, 3.5), 0.17, 0.17, 'wood_beam', up=(1, 0, 0)); bar(p, (0.05, 0.25, 3.25), (0.04, -0.75, 3.38), 0.11, 0.12); bar(p, (0.05, 0, 2.6), (0.04, -0.45, 3.28), 0.08, 0.08); lk.quadbox(p, lk.corners(0.36, 0.36, 2.98, 3.2, 0.06, 0.06, (0, -0.55)), 'metal_dark', (0.8, 0.8, 0.8), '', 0.5); pt.hexa(p, lk.corners(0.3, 0.3, -0.4, 0.35, 0.22, 0.22), 'stone_ruin', 0.05, skip='b'); near.append(p.build())
+    print(); kit.finish(dist=4.0, rays=40, ground=0.0); [setattr(o, 'location', (0, 0, 0)) for o in near + far]; bpy.context.view_layer.update(); kit.export('undercity/land_houses.glb')
+
+
+def ribbon(p, L, w, mat, y=0.07, ragged=0.35, across=4, crown=0.05, step=2.0, tint=(1, 1, 1), flat=None):
+    """A path that lies on the ground, with a wandering edge that dives under the mud."""
+    Q = kit.resample(L, step); n = len(Q); T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1); d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(Q, axis=0), axis=1))]; u = np.linspace(-1, 1, across + 1); V, UV, G = [], [], []
+    for i in range(n):
+        for k, a in enumerate(u):
+            e = w / 2 * a * (1 + ragged * p.r.uniform(-0.12, 0.16) * (abs(a) == 1)) ; q = Q[i] + N[i] * e; h = lp.ground(q[:1], q[1:])[0] if flat is None else flat; V.append((q[0], -q[1], h + y + crown * (1 - a * a) - (0.16 if abs(a) == 1 else 0))); UV.append((d[i], e))
+    F = [(i * (across + 1) + k, i * (across + 1) + k + 1, (i + 1) * (across + 1) + k + 1, (i + 1) * (across + 1) + k) for i in range(n - 1) for k in range(across)]; V = np.array(V); a, b, c = V[list(F[0][:3])]
+    if np.cross(b - a, c - b)[2] < 0: F = [f[::-1] for f in F]
+    p.mesh(V, F, mat, [UV[i] for f in F for i in f], None, tint, 0.5, 0.0); return p
+
+def ground():
+    kit.reset(); R, n = 330, 190; s = np.linspace(-1, 1, n + 1); w = np.sign(s) * (0.55 * np.abs(s) + 0.45 * np.abs(s) ** 3.2) * R; X, Z = np.meshgrid(lp.BX + w, lp.BZ + w); Y = lp.ground(X, Z); rr = np.hypot(X - lp.BX, Z - lp.BZ)
+    # rubble ledges where the old walls end: the slope breaks into steps
+    k = np.clip((rr - 112) / 30, 0, 1); st = 3.4; q = (Y + 1.3 * kit.noise(np.stack([X.ravel() / 13, Z.ravel() / 13, 0 * X.ravel()], 1), 3).reshape(X.shape)) / st; f = np.floor(q) + np.clip((q % 1 - 0.55) / 0.3, 0, 1); Y = Y * (1 - k) + (f * st) * k
+    p = kit.Part('UND_Basin', seed=1); V = np.stack([X.ravel(), -Z.ravel(), Y.ravel()], 1); parts_ = {}
+    F = []; mats = []
+    slope = np.hypot(*np.gradient(Y, axis=(0, 1))) / np.maximum(np.gradient(X, axis=1), 0.1)
+    for j in range(n):
+        for i in range(n):
+            if rr[j, i] > R * 1.02: continue
+            a = j * (n + 1) + i; F.append((a + n + 1, a + n + 2, a + 1, a)); mats.append('stone_ruin' if slope[j, i] > 0.95 and rr[j, i] > 105 else 'mud')
+    for m in ('mud', 'stone_ruin'):
+        g = [f for f, q_ in zip(F, mats) if q_ == m]; ids = np.unique(np.array(g)); inv = {v: i for i, v in enumerate(ids)}; 
+        uv = [(V[i][0], V[i][1]) for f in g for i in f] if m == 'mud' else [(math.atan2(V[i][1] + lp.BZ, V[i][0]) * 150, V[i][2] * 1.3) for f in g for i in f]; p.mesh(V[ids], [tuple(inv[i] for i in f) for f in g], m, uv, None, (0.95, 0.95, 1.0) if m == 'mud' else (0.85, 0.9, 1), 0.5, 0.35 if m == 'stone_ruin' else 0.0)
+    p.build(); print('basin', p.tris); q = kit.Part('UND_Lanes', seed=2)
+    ribbon(q, lp.STREET, 8.6, 'cobble_wet', 0.06, across=6, crown=0.10)
+    for l, w_, b in lp.LANES: ribbon(q, l, w_ + 0.5, 'cobble_wet', 0.10, across=4, step=2.4)
+    for i, (x, z, r_, c) in enumerate(lp.SQUARES + [(lp.HAND[0], lp.HAND[1], 21.5, '')]):
+        A = np.arange(28) / 28 * 2 * math.pi; C = [(x, -z, lp.level(x, z) + 0.16)]; UV = [(0, 0)]
+        for f in (0.5, 0.9, 1.0):
+            for a in A: rr_ = r_ * f * (1 + 0.05 * q.r.uniform(-1, 1) * (f == 1)); X_, Z_ = x + math.cos(a) * rr_, z + math.sin(a) * rr_; C.append((X_, -Z_, lp.level(X_, Z_) + (0.15 if f < 1 else -0.12))); UV.append((math.cos(a) * rr_, math.sin(a) * rr_))
+        F = [(0, 1 + (i + 1) % 28, 1 + i) for i in range(28)] + [(1 + 28 * k + i, 1 + 28 * k + (i + 1) % 28, 29 + 28 * k + (i + 1) % 28, 29 + 28 * k + i) for k in (0, 1) for i in range(28)]; q.mesh(C, F, 'cobble_wet', [UV[i] for f in F for i in f], None, (1.0, 1, 1), 0.5, 0.0)
+    for L in (lp.CANAL, lp.CANAL2):   # kerbs
+        Q = kit.resample(L, 3.0); T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1)
+        for sd in (-1, 1):
+            K = Q + N * sd * (lp.CW / 2 + 0.25)
+            for a, b in zip(K[:-1], K[1:]):
+                if q.r.random() < 0.12 or np.hypot(*(a - lp.POOL)) < 10.5: continue
+                ha, hb = lp.level(*a), lp.level(*b); bar(q, (a[0], -a[1], ha - 0.12), (b[0], -b[1], hb - 0.12), 0.62, 0.75, 'stone_ruin', (0.9, 0.95, 1), c=0.05)
+    A = np.radians(np.arange(0, 360, 12))
+    for a, b in zip(A, A + math.radians(11.4)):
+        if q.r.random() < 0.1: continue
+        r_ = U['pool']['radius'] + 0.3; bar(q, (lp.POOL[0] + r_ * math.cos(a), -lp.POOL[1] + r_ * math.sin(a), 0.15 + q.r.uniform(-0.1, 0.1)), (lp.POOL[0] + r_ * math.cos(b), -lp.POOL[1] + r_ * math.sin(b), 0.15), 1.0, 0.9, 'stone_ruin', (0.9, 0.95, 1), c=0.06)
+    nb = 0
+    for l, w_, _ in lp.LANES:   # plank bridges where a lane meets the canal
+        for C in (lp.CANAL, lp.CANAL2):
+            d = lp.dist(l, C); i = int(np.argmin(d))
+            if d[i] > 1.2: continue
+            t = l[min(i + 1, len(l) - 1)] - l[max(i - 1, 0)]; t = t / np.linalg.norm(t); o = l[i]; h = max(lp.level(*(o + t * 4.5)), lp.level(*(o - t * 4.5))) + 0.25; m = np.array([-t[1], t[0]]); nb += 1
+            for e in np.arange(-5.0, 5.01, 0.42): a, b = o + t * e - m * (w_ / 2 + 0.2), o + t * e + m * (w_ / 2 + 0.2); up = 0.7 * (1 - (e / 5) ** 2); bar(q, (a[0], -a[1], h + up), (b[0], -b[1], h + up), 0.38, 0.12, 'wood_plank', c=0.02)
+            for sd in (-1, 1):
+                for e in (-4.8, -1.6, 1.6): a, b = o + t * e + m * sd * w_ / 2, o + t * (e + 3.2) + m * sd * w_ / 2; ua, ub = [0.7 * (1 - (x / 5) ** 2) for x in (e, e + 3.2)]; bar(q, (a[0], -a[1], h + ua + 1), (b[0], -b[1], h + ub + 1), 0.12); bar(q, (a[0], -a[1], h + ua - 0.6), (a[0], -a[1], h + ua + 1.1), 0.14, up=(1, 0, 0)); bar(q, (a[0], -a[1], h + ua - 0.2), (b[0], -b[1], h + ub - 0.2), 0.2, 0.26)
+    q.build(); print('lanes', q.tris, 'bridges', nb); wtr = kit.Part('UND_Canal', seed=4)
+    for L in (lp.CANAL, lp.CANAL2):
+        Q = kit.resample(L, 4.0); T = np.gradient(Q, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; N = np.stack([-T[:, 1], T[:, 0]], 1); h = [min(lp.level(*c), *(lp.level(*(c + s_ * m * 2)) for s_ in (-1, 1))) - 0.75 for c, m in zip(Q, N)]; V = np.array([(c[0] + s_ * m[0] * 3.2, -(c[1] + s_ * m[1] * 3.2), y) for c, m, y in zip(Q, N, h) for s_ in (-1, 1)]); F = [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(len(Q) - 1)]; a, b, c = V[list(F[0][:3])]; F = [f[::-1] for f in F] if np.cross(b - a, c - b)[2] < 0 else F; wtr.mesh(V, F, 'water', [(V[i][0], V[i][1]) for f in F for i in f], None, (1, 1, 1), 0.5, 0.0)
+    r_ = U['pool']['radius'] + 0.2; V = [(lp.POOL[0], -lp.POOL[1], -0.6)] + [(lp.POOL[0] + r_ * math.cos(a), -lp.POOL[1] + r_ * math.sin(a), -0.6) for a in np.radians(np.arange(0, 360, 12))]; F = [(0, 1 + i, 1 + (i + 1) % 30) for i in range(30)]; wtr.mesh(V, F, 'water', [(V[i][0], V[i][1]) for f in F for i in f], None, (1, 1, 1), 0.5, 0.0); wtr.build()
+    # something to stand on: a coarse copy of the middle
+    c = kit.Part('UND_GroundCol', seed=5); m = 44; g = np.linspace(-132, 132, m + 1); Xc, Zc = np.meshgrid(lp.BX + g, lp.BZ + g); Yc = lp.ground(Xc, Zc) + 0.1; c.collider_mesh('Basin', np.stack([Xc.ravel(), -Zc.ravel(), Yc.ravel()], 1), [(j * (m + 1) + i + m + 1, j * (m + 1) + i + m + 2, j * (m + 1) + i + 1, j * (m + 1) + i) for j in range(m) for i in range(m)]); c.build()
+    kit.finish(ao=False); kit.export('undercity/land_ground.glb')
+
+
+def street(H):
+    """Along the main street: lamp strings, washing, stalls, crates, steps, and boxes to bump into."""
+    kit.reset(); p = kit.Part('UND_StreetLife', seed=9); r = p.r; S = lp.STREET; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(S, axis=0), axis=1))]
+    at = lambda q: (np.array([np.interp(q, d, S[:, 0]), np.interp(q, d, S[:, 1])]), unit([np.interp(q + 1, d, S[:, 0]) - np.interp(q - 1, d, S[:, 0]), np.interp(q + 1, d, S[:, 1]) - np.interp(q - 1, d, S[:, 1])]))
+    B3 = lambda c, h: np.array([c[0], -c[1], h])
+    for i, q in enumerate(np.arange(5, d[-1] - 6, 6.5)):
+        c, t = at(q); m = np.array([t[1], -t[0]]); hot = 126 < c[1] < 159
+        if not hot and i % 2 == 0: lamp_line(p, B3(c - m * 4.6, r.uniform(5.2, 6.6)), B3(c + m * 4.6 + t * r.uniform(-3, 3), r.uniform(5.2, 6.6)), r.uniform(0.7, 1.3), 1.5, cols=('#FFC070', '#FFB050', '#FFD08A', '#FFC070', '#F060B0'), light_every=5, intensity=0.6, radius=6)
+        elif not hot: ribbons(p, B3(c - m * 4.6, r.uniform(4.6, 8)), B3(c + m * 4.6 + t * r.uniform(-3, 3), r.uniform(4.6, 8)), 0.7, 1.15, (0.8, 1.2))
+    for i, q in enumerate(np.arange(4, d[-1] - 4, 4.6)):
+        c, t = at(q); sd = 1 if i % 2 else -1; m = np.array([t[1], -t[0]]) * sd; yaw = math.degrees(math.atan2(t[1] * sd, 0) if False else math.atan2(-(-m[1]), -m[0])) + 90; o = c + m * 3.2; k = i % 4; base = B3(o, 0.08); M = kit.mat4(base, (0, 0, yaw))
+        if k in (0, 1):   # stall: counter, awning, goods, lamp
+            w = r.uniform(2.4, 3.2); col = ('#C98A5A', '#7E9C93', '#A5667A', '#C9B27C')[int(r.integers(4))]; s = kit.Part('s', seed=100 + i); pt.box(s, (w, 0.9, 0.85), (0, 0, 0), mat='wood_plank', c=0.03, tint=(0.8, 0.8, 0.85)); pt.box(s, (w + 0.25, 1.1, 0.09), (0, 0, 0.85), mat='wood_plank', c=0.025)
+            for x in (-w / 2, w / 2): bar(s, (x, -0.55, -0.2), (x, -0.6, 2.25), 0.10, up=(1, 0, 0)); bar(s, (x, 0.55, -0.2), (x, 0.55, 2.75), 0.10, up=(1, 0, 0))
+            u = np.linspace(0, 1, 7); V = [((x - 0.5) * (w + 0.6), -0.95 + 1.75 * y, 2.22 + 0.6 * y - 0.14 * math.sin(x * math.pi * 3) ** 2 * (1 - y * 0.5)) for y in (0, 0.5, 1) for x in u]; V += [(v[0], v[1] - 0.02, v[2] - 0.24 - 0.06 * (j % 2)) for j, v in enumerate(V[:7])]; F = [(j * 7 + e, j * 7 + e + 1, j * 7 + e + 8, j * 7 + e + 7) for j in (0, 1) for e in range(6)] + [(21 + e, 22 + e, e + 1, e) for e in range(6)]; s.mesh(V, F, 'cloth_patch', [(V[e][0] + 4, V[e][1] + V[e][2] + 2) for f in F for e in f], None, pt.cloth(col), 0.5, 0.0)
+            for e in range(9): x, z = r.uniform(-w / 2 + 0.2, w / 2 - 0.2), r.uniform(-0.35, 0.3); s.blob(r.uniform(0.10, 0.17), (x, z, 1.02), 'cloth_patch' if False else 'plaster_grime', sub=1, tint=pt.tone(('#C98A5A', '#7FA05A', '#D08748', '#B5484B', '#C9B27C')[int(r.integers(5))], 'plaster_grime'))
+            lantern(s, (w * 0.25, -0.5, 2.15), '#FFC070', 0.42); socket(s, (w * 0.25, -0.9, 1.6), 'amber', 5, 0.6); p.merge(s, M); p.collider('Stall', (w, 1.0, 1.6), base, (0, 0, yaw))
+        else:   # crates, barrels, sacks against the wall
+            for e in range(int(r.integers(2, 5))):
+                a = r.uniform(-1.6, 1.6); b = r.uniform(-0.2, 0.7); g = (M @ np.array([a, b, 0, 1]))[:3]; z = r.uniform(0.5, 0.85)
+                if r.random() < 0.55: pt.box(p, (z, z, z * 0.9), g, (0, 0, yaw + r.uniform(-25, 25)), 'wood_plank', c=0.03, tint=pt.shade((0.9, 0.85, 0.85), r)); (pt.box(p, (z * 0.7, z * 0.7, z * 0.6), g + (0.05, 0.05, z * 0.9), (0, 0, yaw + r.uniform(-25, 25)), 'wood_plank', c=0.03) if r.random() < 0.4 else None)
+                else: p.lathe([(z * 0.36, 0), (z * 0.46, z * 0.5), (z * 0.36, z)], g, 'wood_plank', seg=9, bevel=0.0, tint=(0.85, 0.8, 0.8)); p.lathe([(z * 0.36, z * 0.98), (0.01, z * 0.98)], g, 'wood_plank', seg=9, bevel=0)
+    for v, x, y, z, yaw, s in H:
+        if abs(x) < 14 and 98 < z < 226: V = VAR[v]; p.collider('House', (V['w'] * s, V['d'] * s, 3 + 2.7 * V['floors'] - 2.7), (x, -z, y), (0, 0, math.degrees(yaw)))
+    p.build(); print('street', p.tris); kit.finish(dist=3.0, rays=40); kit.export('undercity/land_street.glb')
+
+
+def data(H):
+    L = lp.lamps(); r = kit.rng(8); spr, wins = [], []; ci = {'amber': 0, 'green': 1, 'magenta': 2}
+    main = lambda x, z: lp.dist([(x, z)], lp.STREET)[0] < 5.5
+    # seen from the island the street itself is one warm vein: wide soft spots that only exist from far away
+    for i, (x, z) in enumerate(kit.resample(lp.STREET, 3.6)): spr.append((x, 1.5, z, 5.2, 0, r.uniform(0.30, 0.55), 2))
+    for l, w, b in lp.LANES:
+        for x, z in kit.resample(l, 7.5):
+            if math.hypot(x - lp.BX, z - lp.BZ) < 125 and r.random() < 0.35 + 0.5 * b: spr.append((x, lp.level(x, z) + 1.5, z, 3.4, 0, r.uniform(0.10, 0.24), 2))
+    for x, y, z, c, k, rad, yaw in L: spr.append((x + 0.55 * math.sin(yaw), y + 2.8, z + 0.55 * math.cos(yaw), 1.5 if main(x, z) else 1.1, ci[c], 2.6 if main(x, z) else 1.5, 0))
+    for v, x, y, z, yaw, s in H:
+        P = PLAN[v]; cs, sn = math.cos(yaw), math.sin(yaw)
+        for i, f in enumerate(P['F']):
+            W_ = lk._walls(f)
+            for side, u, vv, w, h, c in f['win']:
+                if not c: continue
+                q = W_[side](u, vv + (1 if i == 0 else 0) + h / 2, 1.0) * s; X, Z = x + q[0] * cs - q[1] * sn, z - q[0] * sn - q[1] * cs; col = 1 if c == lk.OTHER['green'] else 2 if c == lk.OTHER['magenta'] else 0; spr.append((X, y + q[2], Z, r.uniform(0.55, 0.9), col, r.uniform(0.7, 2.0), 1)); wins.append((X, y + q[2], Z, col, side == 'f'))
+    # a few window lights, spread evenly over the town
+    pick, used = [], []
+    for i in r.permutation(len(wins)):
+        X, Y, Z, c, fr = wins[i]
+        if not fr or math.hypot(X - lp.BX, Z - lp.BZ) > 120 or any((X - a) ** 2 + (Z - b) ** 2 < 130 for a, b in used): continue
+        used.append((X, Z)); pick.append((round(X, 2), round(Y, 2), round(Z, 2), ('amber', 'green', 'magenta')[c]))
+        if len(pick) >= 90: break
+    f2 = lambda t, n=2: [round(float(q), n) if isinstance(q, (float, np.floating)) else q for q in t]
+    json.dump(dict(houses=[f2(h, 3) for h in H], floors=[v['floors'] for v in VAR], lamps=[f2(l) for l in L], windows=pick, sprites=[f2(s) for s in spr]), open(OUT + 'land_city.json', 'w'), separators=(',', ':')); print('lamps', len(L), 'window lights', len(pick), 'sprites', len(spr), 'json', os.path.getsize(OUT + 'land_city.json') // 1024, 'KB')
+
+if __name__ == '__main__':
+    if 'houses' in what: houses()
+    if 'ground' in what: ground()
+    if what & {'street', 'data'}:
+        H, _ = lp.plots(VAR)
+        if 'data' in what: data(H)
+        if 'street' in what: street(H)
+    print('total', round(time.time() - T0, 1), 's')

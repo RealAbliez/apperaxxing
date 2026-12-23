@@ -392,10 +392,10 @@ def window(p, m, w=1.2, h=3.0, kind='lancet', detail=2, depth=0.5, tint=WARM, si
     r = p.r; O, lights = tracery(kind, w, h, rise, n=7 if detail > 1 else 4); f = frame
     if kind == 'slot':
         if detail > 1:
-            C = arch_curve(w, h, rise, 4); wedges(p, C, f, -0.05, 0.34, m, size=0.62, bevel=0.04); reveal(p, O, 0.10, depth + 0.25, m, splay=0.0, tint=(0.80, 0.77, 0.86)); p.block((w + 2 * f + 0.12, 0.42, 0.24), at=(0, 0.06, -0.22), m=m, mat=TRIM, bevel=0.05)
+            C = arch_curve(w, h, rise, 4); wedges(p, C, f, -0.05, 0.34, m, size=0.62, bevel=0.04); reveal(p, offset(O, 0.02), 0.10, depth + 0.25, m, splay=0.0, tint=(0.80, 0.77, 0.86)); p.block((w + 2 * f + 0.12, 0.42, 0.24), at=(0, 0.06, -0.22), m=m, mat=TRIM, bevel=0.05)
             p.mesh(np.c_[O[:, 0], np.full(len(O), depth + 0.2), O[:, 1]], [tuple(range(len(O)))], TRIM, O * 0.5, tint=DARK, rnd=0.2, m=m)
         else:
-            plate(p, offset(O, f * 0.8), [O], thick=0.3, y=-0.09, bevel=0.0, m=m); reveal(p, O, 0.05, 0.4, m, tint=(0.7, 0.66, 0.78)); p.mesh(np.c_[O[:, 0], np.full(len(O), 0.38), O[:, 1]], [tuple(range(len(O)))], TRIM, O * 0.5, tint=DARK, rnd=0.2, m=m)
+            plate(p, offset(O, f * 0.8), [O], thick=0.3, y=-0.09, bevel=0.0, m=m); reveal(p, offset(O, 0.02), 0.05, 0.4, m, tint=(0.7, 0.66, 0.78)); p.mesh(np.c_[O[:, 0], np.full(len(O), 0.38), O[:, 1]], [tuple(range(len(O)))], TRIM, O * 0.5, tint=DARK, rnd=0.2, m=m)
         return offset(O, 0.10)
     if detail > 1:
         C = arch_curve(w, h, rise, 8); sp = h - (min(w * 0.92, h * 0.6) if rise is None else rise)
@@ -431,7 +431,7 @@ def rose(p, m, r=1.6, petals=10, detail=2, tint=WARM, frame=0.42, depth=0.5, rim
 
 def door(p, m, w=1.3, h=2.6, detail=2, frame=0.36, step=True, open_=0.0, lit=True, hood=True, rise=None):
     """Side door: pointed frame, studded teal planks with gold straps, a step and a small light above. Returns the outline to leave open. Stands on local z = 0."""
-    O = arch(w, h, rise, 6); C = arch_curve(w, h, rise, 6); wedges(p, C, frame, -0.10, 0.44, m, size=0.56, key=1.35, keyout=0.08); reveal(p, O, 0.06, 0.5, m); top = O[2:] ; x = np.linspace(-w / 2, w / 2, 5); y = 0.26
+    O = arch(w, h, rise, 6); C = arch_curve(w, h, rise, 6); wedges(p, C, frame, -0.10, 0.44, m, size=0.56, key=1.35, keyout=0.08); reveal(p, offset(O, 0.02), 0.06, 0.5, m); top = O[2:] ; x = np.linspace(-w / 2, w / 2, 5); y = 0.26
     ev = lambda q: h - (min(w * 0.92, h * 0.6) if rise is None else rise) + _arch_y(w, min(w * 0.92, h * 0.6) if rise is None else rise, q)
     for i in range(4):
         a, b = x[i] + 0.006, x[i + 1] - 0.006; k = [a, b] if i in (0, 3) else [a, b]; poly = np.array([(a, 0.02), (b, 0.02)] + [(q, ev(q) - 0.01) for q in np.linspace(b, a, 3)]); s = b - a; row = p.r.integers(8)
@@ -525,8 +525,8 @@ def balustrade(p, a, b, h=1.1, thick=0.34, m=None, detail=2, posts=True, bay=1.9
     """Pierced parapet from a to b: posts, panels with small pointed openings, a fat hand rail."""
     a, b = np.asarray(a, float), np.asarray(b, float); L = np.linalg.norm(b - a); x = (b - a) / L; az = math.degrees(math.atan2(x[1], x[0])); n = max(1, int(round(L / bay))); s = L / n; B = np.eye(4) if m is None else np.asarray(m); pw = thick * 1.35
     for i in range(n):
-        q = B @ at(a + x * s * (i + 0.5), az); w = s - pw * 0.9; k = max(1, int(round(w / 0.62))); e = w / k; H = [arch(e * 0.60, h * 0.50, n=4) + [-w / 2 + e * (j + 0.5), h * 0.17] for j in range(k)] if detail > 1 else []
-        plate(p, rect(w + 0.05, h - 0.16), H, thick=thick * 0.72, y=-thick * 0.36, bevel=0.035, m=q, back=detail > 1, wear=wear)
+        q = B @ at(a + x * s * (i + 0.5), az); w = s - pw * 0.9; k = max(1, int(round(w / (0.62 if detail > 1 else 0.95)))); e = w / k; H = [arch(e * 0.60, h * 0.50, n=4 if detail > 1 else 2) + [-w / 2 + e * (j + 0.5), h * 0.17] for j in range(k)] if detail > 0 else []
+        plate(p, rect(w + 0.05, h - 0.16), H, thick=thick * 0.72, y=-thick * 0.36, bevel=0.035 if detail > 1 else 0.0, m=q, back=True, wear=wear)
         if not H: pass
     p.sweep([(thick * 0.62, 0.0), (thick * 0.70, 0.13), (thick * 0.42, 0.25), (-thick * 0.42, 0.25), (-thick * 0.70, 0.13), (-thick * 0.62, 0.0)], np.linspace(a, b, max(2, n + 1)) + [0, 0, h - 0.2], TRIM, bevel=0.035, m=B)
     if posts:
@@ -590,7 +590,11 @@ def gargoyle(p, m, s=1.0, mat=TRIM):
 def gable(p, m, w=10.0, h=8.0, thick=0.8, crockets=5, detail=2, hole=None, coping=0.55, finial_s=1.0, mat=IVORY, base=0.0):
     """Steep gable wall with a heavy raking coping, buds along its edges and a gold tip. Local z = 0 is its foot. hole = outlines to leave open (rose window)."""
     k = h / (w / 2); P = np.array([(-w / 2, base), (w / 2, base), (w / 2, 0.0), (0, h), (-w / 2, 0.0)]) if base < 0 else np.array([(-w / 2, 0), (w / 2, 0), (0, h)]); a = np.array([0, 0, 0.0]); sf = flat((-w / 2, 0, 0), (w / 2, 0, 0)); half = 0.3
-    plate(p, P, hole or [], thick=thick, bevel=0.0, m=m, mat=mat)
+    if detail > 0:                                                  # a dense surface, so that shade from the coping stays near the coping
+        M = np.eye(4) if m is None else np.asarray(m); surf = lambda u, v, d: np.c_[np.asarray(u, float), -np.asarray(d, float), np.asarray(v, float), np.ones(len(np.atleast_1d(u)))] @ M.T[:, :3]; e = w / 2; g = 2.0
+        cut = [np.array([(-e, 0), (0, h), (0, h + g), (-e - g, h + g), (-e - g, 0)]), np.array([(e, 0), (e + g, 0), (e + g, h + g), (0, h + g), (0, h)])]; H = [ccw(q) for q in (hole or [])]
+        skin(p, surf, (-e, e), (min(base, 0.0), h - 0.05), H + cut, step=(1.1, 1.1), mat=mat); stones(p, surf, (-e, e), (0, h), 0.12, holes=H + cut, margin=0.3, bevel=0.045, mat=mat)
+    else: plate(p, P, hole or [], thick=thick, bevel=0.0, m=m, mat=mat)
     L = math.hypot(w / 2, h); n = np.array([h, w / 2]) / L; steps = max(3, int(L / 1.5)); r = p.r; o = coping
     for s in (-1, 1):
         t = np.linspace(0, 1, steps + 1)

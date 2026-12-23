@@ -1,0 +1,303 @@
+"""The gate bridge: four spans, one gap, piers that come apart in the air.   python blender/castles/bridge.py -> castles/bridge.glb
+
+Everything is modelled straight in the bridge frame (s away from the gate, q east, h above the deck) and bent into place at the very end."""
+import math, sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from bridge_lib import *  # noqa: F403
+import parts as P  # noqa: E402
+
+N = BR['spans']; SPAN = LEN / N; PIER = [SPAN * i for i in range(N + 1)]; G0, G1 = GAP; CLEAR = BR['width'] / 2
+HALF, RISE, SPRING, RING = SPAN / 2 - 1.5, 5.1, -7.2, 0.82       # arch: half opening, height, spring line, thickness of the ring
+WALL, OUT = 3.30, 3.62                                            # spandrel face, outer face of the parapet
+IVORY, TRIM, PAVE, GOLD = 'stone_ivory', 'stone_trim', 'paving_ivory', 'gold_aged'
+ARCH = arch_curve(HALF, RISE, 0.55, 14) + [0, SPRING]
+kit.reset(); R = kit.rng(7)
+CENTRE = [(i + 0.5) * SPAN for i in range(N)]
+
+
+def side(k):
+    """Rotation that turns a piece made for the east side (k = 1) into one for the west side (k = -1). Along the wall use k * s."""
+    return spin(0 if k > 0 else 180)
+
+
+def stonetint(g, a=0.10):
+    """Every stone leans a little towards butter, rose or lavender."""
+    h = [(1.0, 0.97, 0.90), (1.0, 0.94, 0.92), (0.94, 0.93, 1.0), (1.0, 1.0, 0.98)][g.integers(4)]; v = 1 - g.uniform(0, a); return tuple(1 - (1 - v * c) * 0.9 for c in h)
+
+
+def soffit(s):
+    """Height of the arch soffit at s (nan over a pier)."""
+    i = min(int(s / SPAN), N - 1); return float(np.interp(s - CENTRE[i], ARCH[:, 0], ARCH[:, 1], left=np.nan, right=np.nan))
+
+
+# ------------------------------------------------------------------ arches
+def ribs(p, i):
+    """Three ribs of wedge stones and the vault between them. Over the gap each rib ends somewhere else."""
+    c = CENTRE[i]; broken = PIER[i] < G0 < PIER[i + 1]
+    for q0, q1, size, seg, cut in ((WALL - 0.80, WALL + 0.13, 0.80, 2, (0.35, 0.10)), (-0.48, 0.48, 1.25, 1, (-0.35, 0.75)), (-WALL - 0.13, -WALL + 0.80, 0.80, 2, (0.95, -0.35))):
+        C = kit.resample(ARCH, size); n = len(C) - 1; T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; M = np.stack([-T[:, 1], T[:, 0]], 1); mid = int(np.argmin(np.abs((C[:-1, 0] + C[1:, 0]) / 2)))
+        for k in range(n):
+            s = c + (C[k, 0] + C[k + 1, 0]) / 2; key = k == mid and seg == 2 and not broken
+            if broken and G0 + cut[0] < s < G1 - cut[1]: continue
+            g = 0.012; a, b = C[k] + T[k] * g, C[k + 1] - T[k + 1] * g; t = RING * (1.22 if key else 1 + p.r.uniform(-0.03, 0.07)); e = (0.10 if key else 0) + p.r.uniform(0, 0.03); a0 = a - (M[k] * 0.14 if key else 0); b0 = b - (M[k + 1] * 0.14 if key else 0)
+            y0, y1 = q0 - (e if q0 < -1 else 0), q1 + (e if q0 > 1 else 0); u, v = a + M[k] * t, b + M[k + 1] * t; z = lambda w, y: (c + w[0], y, w[1])
+            p.hexa([z(a0, y0), z(b0, y0), z(b0, y1), z(a0, y1), z(u, y0), z(v, y0), z(v, y1), z(u, y1)], TRIM, bevel=0.05, seg=1, tint=stonetint(p.r, 0.08), skip_faces=(1,))
+    V, F, U = [], [], []; C = offset_curve(kit.resample(ARCH, 0.9), 0.24); m = 5; d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(C, axis=0), axis=1))]
+    for a in C: V += [(c + a[0], q, a[1]) for q in np.linspace(-WALL + 0.5, WALL - 0.5, m)]
+    for k in range(len(C) - 1):
+        s = c + (C[k, 0] + C[k + 1, 0]) / 2
+        if broken and G0 - 0.1 < s < G1 + 0.2: continue
+        for j in range(m - 1): f = (k * m + j, k * m + j + 1, (k + 1) * m + j + 1, (k + 1) * m + j); F.append(f); U += [(d[x // m], V[x][1]) for x in f]
+    V = np.array(V); V[:, 2] += kit.noise(V * 0.8, 5) * 0.03; p.mesh(V, F, IVORY, U, None, (0.93, 0.91, 0.95))
+
+
+# ------------------------------------------------------------------ side walls with a round opening over every pier
+EYE = (0.98, -4.35)
+
+def spandrel(p, i):
+    s0 = PIER[i]; lo = CENTRE[i - 1] if i else -1.4; hi = CENTRE[i] if i < N else LEN + 1.4; top = -0.30; right = i == 2; left = i == 3
+    X = offset_curve(ARCH, RING * 0.6)
+    outl = [(lo, top)]
+    if i: outl += [(CENTRE[i - 1] + x, y) for x, y in X if x > 0.02]
+    else: outl += [(lo, SPRING - 0.2)]
+    if i < N: outl += [(CENTRE[i] + x, y) for x, y in X if x < -0.02]
+    else: outl += [(hi, SPRING - 0.2)]
+    outl += [(hi, top)]; outl = np.array(outl)
+    if i: outl = np.vstack([outl[:1], [(CENTRE[i - 1], X[:, 1].max())], outl[1:]])
+    if i < N: outl = np.vstack([outl[:-1], [(CENTRE[i], X[:, 1].max())], outl[-1:]])
+    if right: outl = clip2(outl, (1, 0), G0 - 0.55)                       # the torn stones take over from here
+    if left:                                                               # this side of the gap keeps the crown of the broken arch and a little more
+        more = [(CENTRE[2] + x, float(np.interp(x, X[:, 0], X[:, 1]))) for x in np.linspace(-0.03, G1 + 0.5 - CENTRE[2], 4)]; outl = np.vstack([[(G1 + 0.5, top)], more[::-1], outl[1:]])
+    a = np.linspace(0, 2 * np.pi, 20, endpoint=False); hole = np.stack([s0 + np.cos(a) * (EYE[0] + 0.12), EYE[1] + np.sin(a) * (EYE[0] + 0.12)], 1); holes = [hole] if 0 < i < N else []
+    for k in (1, -1):
+        surf = lambda U, V, D, k=k: np.c_[-k * U, k * (WALL + D), V]; f = (lambda Q: np.c_[-Q[:, 0], Q[:, 1]][::-1]) if k > 0 else (lambda Q: np.asarray(Q))
+        def rel(u, v, w, h, k=k):
+            s = -k * (u + w / 2); d = abs(s - s0); y = v + h / 2; e = math.hypot(s - s0, y - EYE[1])
+            return 0.85 if d < 2.2 and y < -5.6 else 0.7 if e < 2.0 else 0.55 if min(abs(s - G0), abs(s - G1)) < 1.8 else 0.16
+        wall(p, surf, ccw(f(outl)), [ccw(f(h)) for h in holes], IVORY, 1.0, (R.uniform(0, 4), 0.0), 0.02, rel, (0.03, 0.09), 0.03, (1, 1, 1))
+        if holes:                                                          # ring of wedge stones
+            n = 11; r0, r1 = EYE[0] - 0.04, EYE[0] + 0.42
+            for j in range(n):
+                t0, t1 = (2 * np.pi * (j + o) / n + 0.3 for o in (0.012, 0.988)); z = lambda r, t, q: (s0 + math.cos(t) * r, q, EYE[1] + math.sin(t) * r); e = R.uniform(0.09, 0.14); y = (WALL - 0.3, WALL + e) if k > 0 else (-WALL - e, -WALL + 0.3)
+                p.hexa([z(r0, t1, y[0]), z(r0, t0, y[0]), z(r0, t0, y[1]), z(r0, t1, y[1]), z(r1, t1, y[0]), z(r1, t0, y[0]), z(r1, t0, y[1]), z(r1, t1, y[1])], TRIM, bevel=0.045, seg=1, tint=stonetint(p.r, 0.07))
+    if holes:                                                              # tunnel through the pier
+        r = EYE[0]; n = 14; V, F, U = [], [], []
+        for q in np.linspace(-WALL + 0.2, WALL - 0.2, 4): V += [(s0 + math.cos(t) * r, q, EYE[1] + math.sin(t) * r) for t in np.linspace(0, 2 * np.pi, n, endpoint=False)]
+        for b in range(3):
+            for j in range(n): x = (j + 1) % n; f = (b * n + j, b * n + x, (b + 1) * n + x, (b + 1) * n + j); F.append(f); U += [(0.45 * (j + (o in (1, 2))), V[v][1]) for o, v in enumerate(f)]
+        V = np.array(V); p.mesh(V, F, IVORY, U, None, (0.95, 0.92, 0.96))
+
+
+def clip2(P_, n, d):
+    """Cut a polygon with a straight line: keeps n.x <= d."""
+    n = np.asarray(n, float); out = []; s = P_ @ n - d
+    for i in range(len(P_)):
+        a, b, sa, sb = P_[i], P_[(i + 1) % len(P_)], s[i], s[(i + 1) % len(P_)]
+        if sa <= 0: out.append(a)
+        if sa * sb < 0: out.append(a + (b - a) * sa / (sa - sb))
+    return np.array(out)
+
+def ccw(P_): x, y = P_[:, 0], P_[:, 1]; return P_ if np.sum(x * np.roll(y, -1) - y * np.roll(x, -1)) > 0 else P_[::-1]
+
+
+# ------------------------------------------------------------------ torn edges at the gap
+def torn(p, edge, d):
+    """The wall of separate stones you see where the bridge broke off. d = +1: the gap lies towards +s."""
+    g = p.r; bottom = soffit(edge + d * 0.1) + 0.32; z = -0.22; row = 0
+    while z > bottom:
+        h = g.uniform(0.46, 0.66); h = z - bottom if z - bottom - h < 0.3 else h; q = -WALL - 0.02 + (0 if row % 2 else -0.0); first = True
+        while q < WALL - 0.05:
+            w = g.uniform(0.85, 1.5) * (0.6 if first and row % 2 else 1); w = WALL + 0.02 - q if WALL - q - w < 0.5 else w; first = False
+            reach = d * (0.30 * math.sin(q * 1.3 + row * 0.9 + (0 if d > 0 else 2)) + g.uniform(-0.25, 0.30)) - d * (0.10 * row if d > 0 else 0.0); L = g.uniform(1.0, 1.5)
+            x = edge + reach - d * L / 2; chunk(p, (L, w - 0.025, h - 0.02), (x, q + w / 2, z - h / 2), g.normal(0, 1.1, 3), chips=int(g.integers(1, 4)), broken=[(d, 0, g.uniform(-0.3, 0.3))] if g.random() < 0.35 else (), bevel=0.045, seg=1, tints=(stonetint(g), (0.96, 0.90, 0.88))); q += w
+        z -= h; row += 1
+
+
+# ------------------------------------------------------------------ piers that come apart
+def pier(p, i, full=True):
+    """Impost, two sound courses, then every course a little smaller, further apart and more tilted: a spindle of stones that ends in single blocks."""
+    s0 = PIER[i]; g = kit.rng(100 + i); z = SPRING
+    for k in (1, -1):                                                      # impost moulding on the four sides
+        prof = [(WALL - 0.1, -0.34), (WALL + 0.06, -0.34), (WALL + 0.10, -0.20), (WALL + 0.27, -0.10), (WALL + 0.27, 0.10), (WALL + 0.10, 0.16)]
+        bar(p, prof, 3.46, TRIM, m=kit.mat4((s0, 0, SPRING)) @ side(k), r=0.04, seg=1)
+        prof = [(1.35, -0.34), (1.52, -0.34), (1.56, -0.20), (1.72, -0.10), (1.72, 0.08), (1.45, 0.16)]
+        bar(p, prof, 2 * WALL + 0.52, TRIM, m=kit.mat4((s0, 0, SPRING)) @ spin(90 if k < 0 else -90), r=0.04, seg=1)
+    H = [0.95, 0.92, 0.95, 0.88, 0.86, 0.80, 0.78, 0.66, 0.60, 0.46]; GAPS = [0, 0.0, 0.05, 0.16, 0.32, 0.50, 0.66, 0.85, 1.05, 1.2]; swirl = g.choice([-1, 1]); bend = g.uniform(-0.5, 0.5, 2) * [0.8, 1.3]
+    n = len(H) if full else 4
+    for L in range(n):
+        t = L / (len(H) - 1); h = H[L]; z -= GAPS[L]; hs = 1.52 * (1 - 0.70 * t ** 0.85) - (0.0 if L < 1 else 0.10); hq = WALL * (1 - t) ** 0.85 + 0.34 - (0.34 if L < 1 else 0.24); ns = 2 if hs > 0.85 else 1; nq = max(1, int(round(2 * hq / 1.35))); yaw = swirl * 22 * t ** 1.3; c = bend * math.sin(t * 2.4) * t; spread = 1 + 0.42 * max(t - 0.15, 0)
+        qs = np.linspace(-hq, hq, nq + 1) + np.r_[0, g.uniform(-0.18, 0.18, max(nq - 1, 0)), 0]
+        for a in range(ns):
+            split = g.uniform(-0.15, 0.15) if ns == 2 else 0; x0, x1 = ((-hs, split), (split, hs))[a] if ns == 2 else (-hs, hs)
+            for b in range(nq):
+                if L > 2 and g.random() < 0.10 and nq > 1: continue
+                w, l = qs[b + 1] - qs[b], x1 - x0; loose = max(t - 0.12, 0); k = 1 - 0.10 * g.random() * (L > 1); m = kit.rot(z=yaw); pos = m @ np.array([(x0 + x1) / 2 * spread, (qs[b] + qs[b + 1]) / 2 * spread, 0]); drop = loose * g.uniform(-0.45, 0.55); tilt = g.normal(0, 1, 3) * 24 * loose ** 1.15
+                out = [(np.sign(pos[0]) * g.random(), np.sign(pos[1]) * g.random(), -0.6)] if g.random() < 0.15 + 0.35 * t and L > 1 else []
+                chunk(p, ((l - 0.02) * k, (w - 0.02) * k, (h - 0.015) * k), (s0 + c[0] + pos[0], c[1] + pos[1], z - h / 2 - drop), tilt + [0, 0, yaw], chips=int(g.integers(1, 3) + (L > 2)), broken=out, bevel=0.05, seg=1 if L > 0 else 1, tints=(stonetint(g), (0.95, 0.89, 0.88)), rng=g)
+        z -= h
+        if L in (1, 4) and full: p.socket(f'SKT_drip_pier_{i}{L}', (s0 + c[0], c[1], z - 0.2))
+
+
+# ------------------------------------------------------------------ deck
+def flags(p, s0, s1, torn0=0.0, torn1=0.0):
+    """Hand-laid flagstones in wandering courses, a paler path in the middle, edges sunken and mossy."""
+    g = p.r; q = np.linspace(-3.2, 3.2, 9); nq = len(q); ns = int((s1 - s0) / 0.8) + 1; S = np.linspace(s0, s1, ns); V = np.array([(s, b, -0.055 - 0.05 * abs(b / 3) ** 3) for s in S for b in q]); F = [(i * nq + j, (i + 1) * nq + j, (i + 1) * nq + j + 1, i * nq + j + 1) for i in range(ns - 1) for j in range(nq - 1)]
+    p.mesh(V, F, PAVE, [(V[x][0], V[x][1]) for f in F for x in f], None, (0.60, 0.56, 0.62), None, 0.25 + 0.6 * ramp(np.abs(V[:, 1]) + kit.noise(V * 0.7, 3) * 0.8, 1.2, 2.8))
+    cuts = [s0]
+    while cuts[-1] < s1 - 0.5: cuts.append(cuts[-1] + g.uniform(0.62, 1.12))
+    cuts[-1] = s1; line = lambda k, y: cuts[k] + (0 if k in (0, len(cuts) - 1) else 1) * (0.10 * math.sin(y * 0.9 + k * 1.7) + 0.05 * math.sin(y * 2.3 + k * 4.1)) + (torn0 * (math.sin(y * 2.1) * 0.5 + 0.3) if k == 0 else torn1 * (math.sin(y * 1.7 + 1) * 0.5 - 0.3) if k == len(cuts) - 1 else 0)
+    surf = lambda U, V, D: np.c_[U, V, D - 0.055 * np.abs(V / 3) ** 3 - 0.012 * np.exp(-(V / 0.8) ** 2)]; prev = []
+    for k in range(len(cuts) - 1):
+        while True:
+            e = [-3.04]
+            mids = [-1.12 + g.uniform(-0.12, 0.12), 1.12 + g.uniform(-0.12, 0.12)] if g.random() < 0.75 else [g.uniform(-0.4, 0.4)]
+            for t in mids + [3.04]:
+                n = max(1, int(round((t - e[-1]) / g.uniform(0.75, 1.35)))); a = e[-1]; e += [a + (t - a) * (j + 1) / n + (g.uniform(-0.12, 0.12) if j < n - 1 else 0) for j in range(n)]
+            if not prev or min(abs(x - y) for x in e[1:-1] for y in prev[1:-1]) > 0.09 or g.random() < 0.04: break
+        prev = e
+        for a, b in zip(e[:-1], e[1:]):
+            sk = g.uniform(-0.05, 0.05, 2); o = [(line(k, a), a), (line(k + 1, a), a + sk[0])]; mid = (a + b) / 2
+            if b - a > 1.0: o += [(line(k + 1, mid), mid)]
+            o += [(line(k + 1, b), b + sk[1]), (line(k, b), b)]
+            if b - a > 1.0: o += [(line(k, mid), mid)]
+            o = ccw(np.array(o)); path = abs(mid) < 1.1; edge = ramp(abs(mid), 1.5, 3.0); j = g.uniform(0.010, 0.026); o = cut_corners(inset(o, j), g, 0.03, 0.10, 0.75); z = g.uniform(-0.014, 0.014); lift = g.random() < 0.035 and not path
+            base = np.array(stonetint(g, 0.10)); t = base * (1.0 if path else 0.90) * (1 if path else [0.97, 0.95, 1.0]) * (1 - 0.05 * edge)
+            tl = (g.uniform(0.03, 0.06) * g.choice([-1, 1]), g.uniform(-0.05, 0.05)) if lift else tuple(g.normal(0, 0.006, 2)); end = k in (0, len(cuts) - 2)
+            stone(p, o, surf, z + (0.03 if lift else 0), -0.24 if end and (torn0 or torn1) else -0.12, PAVE, 0.028, tuple(np.clip(t, 0, 1)), 0.0, tl, rings=2)
+
+
+# ------------------------------------------------------------------ parapets
+def parapet(p, k, s0, s1, ends=(True, True), broken=(False, False), missing=0.08, ruin=()):
+    """Solid parapet of big blocks with a saddle-backed coping. ruin = (from, to): only the footing is left there."""
+    g = p.r; m = side(k); a, b = sorted((k * s0, k * s1)); f0, f1 = (sorted((k * ruin[0], k * ruin[1])) if ruin else (1e9, 1e9)); x = a; inn, out = CLEAR + 0.02, OUT
+    foot = lambda V: 0.0
+    while x < b - 0.05:
+        L = g.uniform(1.25, 2.1); L = b - x if b - x - L < 0.7 else L; r = [(x + 0.008, inn + g.uniform(-0.012, 0.012)), (x + L - 0.008, inn + g.uniform(-0.012, 0.012)), (x + L - 0.008, out + g.uniform(-0.012, 0.012)), (x + 0.008, out + g.uniform(-0.012, 0.012))]; mid = x + L / 2
+        if f0 < mid < f1: prism(p, r, -0.12, g.uniform(0.07, 0.20), IVORY, 0.05, 0.05, m=m, tint=stonetint(g), slope=(g.uniform(-0.05, 0.05), g.uniform(-0.08, 0.08)), seg=1)
+        elif (f0 - 1.6 < mid < f1 + 1.6): prism(p, r, -0.12, g.uniform(0.42, 0.62), IVORY, 0.05, 0.05, m=m, tint=stonetint(g), slope=(g.uniform(-0.1, 0.1), g.uniform(-0.08, 0.08)), seg=1)
+        else: prism(p, r, -0.12, 0.86, IVORY, 0.045, 0.03, m=m, tint=stonetint(g), seg=1, top=True)
+        x += L
+    x = a - 0.02
+    while x < b - 0.05:
+        L = g.uniform(0.95, 1.75); L = b + 0.02 - x if b - x - L < 0.55 else L; mid = x + L / 2; near = f0 - 1.3 < mid < f1 + 1.3
+        if not near and g.random() > missing:
+            h = g.uniform(0.20, 0.27); prof = [(out - 0.05, 0.0), (out + 0.10, 0.0), (out + 0.10, h * 0.62), (out - 0.16, h), (inn + 0.16, h), (inn - 0.10, h * 0.62), (inn - 0.10, 0.0), (inn + 0.05, 0.0)]
+            bar(p, prof, L - 0.02, TRIM, 0.035, 0.05, m @ kit.mat4((mid, 0, 0.855), g.normal(0, 1, 3) * [0.7, 0.5, 0.5]), stonetint(g, 0.08), seg=1)
+        x += L
+
+
+def ledge(p, k, s0, s1):
+    """Under the parapet: a slab course on corbels, and a string course on the wall."""
+    g = p.r; m = side(k); a, b = sorted((k * s0, k * s1)); x = a
+    while x < b - 0.05:
+        L = g.uniform(1.6, 2.6); L = b - x if b - x - L < 0.9 else L
+        bar(p, [(WALL - 0.1, -0.34), (OUT + 0.02, -0.34), (OUT + 0.10, -0.26), (OUT + 0.10, -0.06), (OUT + 0.02, 0.01), (CLEAR + 0.2, 0.01)], L - 0.015, TRIM, 0.03, 0.035, m @ kit.mat4((x + L / 2, 0, g.uniform(-0.01, 0.01))), stonetint(g, 0.07), seg=1); x += L
+    n = max(1, int(round((b - a) / 1.12)))
+    for i in range(n):
+        x = a + (b - a) * (i + 0.5) / n + g.uniform(-0.03, 0.03); bar(p, [(WALL - 0.05, -1.10), (WALL + 0.07, -1.10), (WALL + 0.12, -0.92), (WALL + 0.17, -0.80), (WALL + 0.33, -0.66), (WALL + 0.35, -0.33)], 0.48 * g.uniform(0.94, 1.06), TRIM, 0.035, 0.0, m @ kit.mat4((x, 0, 0)), stonetint(g, 0.07), seg=1)
+    x = a
+    while x < b - 0.05: L = g.uniform(2.0, 3.0); L = b - x if b - x - L < 1.1 else L; bar(p, [(WALL - 0.05, -1.32), (WALL + 0.10, -1.32), (WALL + 0.17, -1.24), (WALL + 0.17, -1.14), (WALL - 0.02, -1.06)], L - 0.012, TRIM, 0.025, 0.025, m @ kit.mat4((x + L / 2, 0, 0)), stonetint(g, 0.05), seg=1); x += L
+
+
+# ------------------------------------------------------------------ bays over the piers
+BAY = np.array([(1.62, OUT - 0.06), (0.92, 4.52), (-0.92, 4.52), (-1.62, OUT - 0.06)])           # outer outline, counter-clockwise from above on the east side
+
+def bay(p, i, k, lamp):
+    g = p.r; s0 = PIER[i]; m = kit.mat4((s0, 0, 0)) @ side(k); B_ = BAY
+    grow = lambda d, z: np.c_[B_ + np.array([(d * 1.0, 0), (d * 0.45, d), (-d * 0.45, d), (-d * 1.0, 0)]), np.full(4, z)]
+    levels = [(0.10, 0.0), (0.12, -0.30), (0.02, -0.38), (-0.10, -0.62), (-0.16, -0.70), (-0.30, -0.74), (-0.34, -1.02), (-0.44, -1.12), (-0.60, -1.16), (-0.66, -1.44), (-0.80, -1.58), (-0.92, -2.05)]
+    rings = []
+    for d, z in levels: q = grow(d, z); q[:, 1] = np.maximum(q[:, 1], WALL - 0.02); q[[0, 3], 1] = WALL - 0.05; rings.append(q)
+    edge = [0.6, 0.9, 0.2, 0.2, 0.9, 0.2, 0.2, 0.9, 0.2, 0.2, 0.7, 0.0]
+    loft(p, rings[::-1], TRIM, edge[::-1], closed=False, m=m)
+    q0 = grow(0.10, 0.0); p.mesh(np.vstack([q0[:, :3], [(-1.7, CLEAR - 0.05, 0), (1.7, CLEAR - 0.05, 0)]]) - [0, 0, 0.05], [(0, 1, 2, 3, 4, 5)], PAVE, [(x, y) for x, y, _ in np.vstack([q0, [(-1.7, 3, 0), (1.7, 3, 0)]])], None, (0.7, 0.66, 0.7), None, 0.7, m)
+    surf = lambda U, V, D: np.c_[U, V, D - 0.05]
+    for a, b in ((-1.36, -0.46), (-0.44, 0.42), (0.44, 1.36)):
+        o = clip2(clip2(np.array([(a, 3.06), (b, 3.06), (b, 4.04), (a, 4.04)]), (0.79, 0.61), 3.02), (-0.79, 0.61), 3.02); tmp = kit.Part('t', int(g.integers(1e6))); stone(tmp, inset(ccw(o), 0.015), surf, g.uniform(-0.01, 0.015), -0.1, PAVE, 0.028, stonetint(g), 0.1); p.merge(tmp, m)
+    inner = np.array([(1.62 - 0.50, CLEAR + 0.02), (0.66, 3.98), (-0.66, 3.98), (-1.62 + 0.50, CLEAR + 0.02)]); O = grow(0, 0)[:, :2]; O[0] += [0.02, 0]; O[3] -= [0.02, 0]
+    for a in range(3):
+        quad = [O[a], O[a + 1], inner[a + 1], inner[a]]; prism(p, ccw(np.array(quad)), -0.10, 0.86, IVORY, 0.04, 0.03, m=m, tint=stonetint(g), seg=1)
+        n = (O[a + 1] - O[a]); n = np.array([n[1], -n[0]]) / np.linalg.norm(n); quad = [O[a] + n * 0.10, O[a + 1] + n * 0.10, inner[a + 1] - n * 0.10, inner[a] - n * 0.10]; prism(p, ccw(np.array(quad)), 0.855, 1.10, TRIM, 0.05, 0.07, m=m, tint=stonetint(g, 0.06), seg=1, bottom=False)
+    q = m @ kit.mat4((0, 4.20, 0)); W = 0.46
+    if i == 3 and k > 0: chunk(p, (0.92, 0.92, 1.36), (0, 0, 0.56), (0, 0, 2), 2, [(0.5, -0.2, 1.0)], 0.35, 0.05, m=q, tints=(stonetint(g), (0.98, 0.93, 0.90)), seg=1); return
+    sq = lambda w: [(w, -w), (w, w), (-w, w), (-w, -w)]
+    prism(p, sq(W), -0.1, 1.42 if lamp else 1.30, TRIM, 0.07, 0.05, m=q, taper=0.94, tint=stonetint(g, 0.05)); prism(p, sq(W + 0.10), 1.36 if lamp else 1.24, 1.58 if lamp else 1.46, TRIM, 0.06, 0.06, bottom=True, m=q)
+    if not lamp: prism(p, sq(0.32), 1.44, 1.60, TRIM, 0.05, 0.04, m=q); p.lathe([(0.16, 1.58), (0.13, 1.70), (0.30, 1.84), (0.36, 2.04), (0.28, 2.24), (0.10, 2.34), (0.0, 2.36)], mat=TRIM, seg=12, bevel=0.03, m=q); return
+    prism(p, sq(0.30), 1.56, 1.74, TRIM, 0.05, 0.05, m=q)
+    p.lathe([(0.23, 1.70), (0.24, 1.80), (0.15, 1.88), (0.19, 1.98), (0.10, 2.08), (0.075, 2.30), (0.07, 2.62), (0.12, 2.68), (0.12, 2.74), (0.06, 2.80)], mat=GOLD, seg=8, bevel=0.0, m=q)
+    lamp_head(p, q @ kit.mat4((0, 0, 2.76)), 1.05, f'SKT_light_amber_bridge{i}{"ew"[k < 0]}')
+
+
+def lamp_head(p, m, s, name):
+    """Six-sided gold lantern that stands on a post: a cup, a glowing core behind ribs, a swept roof with a crown of points."""
+    q = np.asarray(m) @ kit.mat4(s=s); p.lathe([(0.06, 0.0), (0.12, 0.03), (0.24, 0.12), (0.29, 0.17), (0.27, 0.22), (0.10, 0.23)], mat=GOLD, seg=6, bevel=0, m=q)
+    p.lathe([(0.10, 0.84), (0.33, 0.83), (0.41, 0.88), (0.39, 0.93), (0.20, 1.10), (0.10, 1.26), (0.045, 1.36), (0.085, 1.42), (0.045, 1.50), (0.0, 1.62)], mat=GOLD, seg=6, bevel=0, m=q)
+    for i in range(6): a = math.radians(60 * i); c, d = math.cos(a), math.sin(a); p.tube([(c * 0.25, d * 0.25, 0.19), (c * 0.315, d * 0.315, 0.52), (c * 0.33, d * 0.33, 0.87)], 0.030, GOLD, seg=5, caps=False, m=q); p.lathe([(0.0, 0), (0.05, 0.03), (0.035, 0.09), (0.0, 0.17)], at=(c * 0.37, d * 0.37, 0.90), mat=GOLD, seg=5, bevel=0, m=q)
+    p.lathe([(0.0, 0.23), (0.17, 0.28), (0.215, 0.48), (0.17, 0.70), (0.0, 0.84)], mat='glow', seg=8, bevel=0, tint=(1.0, 0.72, 0.36), m=q); p.socket(name, P.pt(q, (0, 0, 0.5)), radius=8.5, intensity=1.0)
+
+
+# ------------------------------------------------------------------ gate end: posts with tall banner poles
+def pole(p, cloth, k, s, h=9.6):
+    g = p.r; m = kit.mat4((s, 0, 0)) @ side(k) @ kit.mat4((0, 3.52, 0)); sq = lambda w: [(w, -w), (w, w), (-w, w), (-w, -w)]
+    prism(p, sq(0.74), -1.5, 0.30, TRIM, 0.08, 0.07, m=m, bottom=True); prism(p, sq(0.60), 0.26, 1.52, IVORY, 0.07, 0.05, m=m, taper=0.95); prism(p, sq(0.72), 1.46, 1.74, TRIM, 0.07, 0.08, bottom=True, m=m)
+    p.lathe([(0.34, 1.72), (0.36, 1.90), (0.20, 2.02), (0.25, 2.16), (0.14, 2.30)], mat=GOLD, seg=10, bevel=0.02, m=m); L = g.uniform(-0.12, 0.12)
+    p.tube([(0, 0, 1.9), (0.02, L * 0.4, h * 0.5), (0.05, L, h)], [0.11, 0.095, 0.075], 'wood_beam', seg=8, m=m)
+    for z in (h * 0.42, h * 0.72): p.lathe([(0.10, z - 0.08), (0.15, z - 0.04), (0.15, z + 0.06), (0.10, z + 0.10)], at=(0.02, L * z / h, 0), mat=GOLD, seg=8, bevel=0, m=m)
+    top = m @ kit.mat4((0.05, L, h)); P.finial(p, top, 0.9)
+    P.banner(cloth, p, kit.mat4((*P.pt(m, (0.05, L, h - 0.25)),), (0, 0, 90)), 1.75, 5.6, out=0.42, seed=3 + k, nx=8, nz=18)
+
+
+# ------------------------------------------------------------------ assemble
+def colliders(p, s0, s1):
+    n = max(2, int((s1 - s0) / 1.5)); S = np.linspace(s0, s1, n + 1); V, F = [], []
+    for s in S: V += [(s, -3.05, 0), (s, 3.05, 0), (s, 3.05, -0.6), (s, -3.05, -0.6)]
+    for i in range(n):
+        a, b = 4 * i, 4 * i + 4; F += [(a, b, b + 1, a + 1), (a + 3, a + 2, b + 2, b + 3), (a, a + 3, b + 3, b), (a + 1, b + 1, b + 2, a + 2)]
+    F += [(0, 1, 2, 3), (4 * n + 3, 4 * n + 2, 4 * n + 1, 4 * n)]; p.collider_mesh('COL_BridgeDeck', V, F)
+
+
+def build():
+    _parts.clear()
+    north, south, cloth = kit.Part('BRG_North', 11), kit.Part('BRG_South', 12), kit.Part('BRG_Banners', 13); half = lambda i: north if i <= 2 else south
+    for i in range(N + 1): spandrel(half(i), i); pier(half(i), i, 0 < i < N)
+    for i in range(2): ribs(north, i)
+    tmp = kit.Part('t', 14); ribs(tmp, 2); split(tmp, north, south, (G0 + G1) / 2); ribs(south, 3)
+    torn(north, G0, 1); torn(south, G1, -1); flags(north, -0.02, G0, 0, 0.5); flags(south, G1, LEN + 0.02, 0.5, 0)
+    fall = (G1 + 0.05, G1 + 2.7); w = 1.62
+    for k in (1, -1):
+        end = PIER[2] + w; ledge(north, k, 2.7, G0 - 0.45); ledge(south, k, G1 + 0.40, LEN)
+        parapet(north, k, 2.4, PIER[1] - w); parapet(north, k, PIER[1] + w, PIER[2] - w); parapet(north, k, end, G0 - (0.25 if k > 0 else 0.55), missing=1.0 if k < 0 else 0.0)
+        parapet(south, k, G1 + (0.35 if k > 0 else 0.10), PIER[3] - w, ruin=fall if k < 0 else ()); parapet(south, k, PIER[3] + w, LEN - 0.1)
+        for i in (1, 2, 3): bay(half(i), i, k, lamp=(i, k) not in ((3, 1), (1, -1)))
+        pole(north, cloth, k, 1.7)
+    colliders(north, -0.1, G0); colliders(south, G1, LEN + 0.1)
+    for p, a, b in ((north, 1.0, G0 - 0.4), (south, G1 + 0.4, LEN)):
+        for k in (1, -1): x0, x1 = (a, b) if (k > 0 or p is north) else (G1 + 2.8, b); p.collider(f'COL_Parapet{k}', (x1 - x0, 0.6, 1.8), ((x0 + x1) / 2, k * 3.3, -0.3))
+    return north, south, cloth
+
+
+def split(src, a, b, at):
+    """Send every shell of a part to one of two parts, by its place along the bridge."""
+    V = np.vstack(src.V); off = np.r_[0, np.cumsum([len(v) for v in src.V])]; own = np.array([np.searchsorted(off, f[0], 'right') - 1 for f in src.F]); n = np.array([len(f) for f in src.F]); st = np.r_[0, np.cumsum(n)]; UV = np.vstack([np.asarray(u, float).reshape(-1, 2) for u in src.UV])
+    for f, o, m_, r, t, i in zip(src.F, own, src.fm, src.fr, src.ft, range(len(n))):
+        c = V[list(f)].mean(0); dst = a if c[0] < at else b; key = (id(dst), o)
+        if key not in _parts: _parts[key] = [dst, o, [], []]
+        _parts[key][2].append((f, m_, r, t)); _parts[key][3].append(UV[st[i]:st[i + 1]])
+    for dst, o, fs, uv in _parts.values():
+        used = sorted({i for f in fs for i in f[0]}); at_ = {x: i for i, x in enumerate(used)}; loc = np.array(used) - off[o]
+        dst.mesh(src.V[o][loc], [tuple(at_[i] for i in f[0]) for f in fs], fs[0][1], np.vstack(uv), src.E[o][loc], fs[0][3], fs[0][2], src.W[o][loc])
+_parts = {}
+
+
+def moss(V, N_, W):
+    """Where green grows: joints and edges of the deck, feet of the parapet, ledges, tops of the hanging stones, more on the shaded east side."""
+    q, h = V[:, 1], V[:, 2]; up = np.clip(N_[:, 2], 0, 1); n = kit.noise(V * 0.45, 21) * 0.5 + kit.noise(V * 1.3, 22) * 0.25; east = 0.12 * np.sign(q)
+    low = ramp(-h, 6.0, 9.0) * up ** 3 * 0.42; led = up * ((h < -0.2) & (h > -5.9)) * 0.5; foot = ramp(np.abs(q), 2.3, 3.0) * (np.abs(q) < 3.75) * (h > -0.3) * np.clip(1 - h / 0.45, 0, 1) * 0.75; under = ramp(-h, 6.8, 8.6) * 0.22 + ((h < -0.9) & (h > -2.2)) * 0.12
+    return np.maximum(W, np.clip(low + led + foot + under + east + n, 0, 0.9) * (low + led + foot + under > 0.04))
+
+
+if __name__ == '__main__':
+    parts = build()
+    for p in parts[:2]: finish_paint(p, moss)
+    for p in parts: p.deform(place); print(p.name, p.tris); p.build()
+    kit.finish(rays=40); kit.export('castles/bridge.glb')

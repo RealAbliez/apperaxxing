@@ -39,7 +39,7 @@ def twigs(c, col='#8A6B4E', dark='#46363A', n=5, reach=.30, at=(.5, .5), start=0
 
 def cluster(seed, rings, L=.27, W=.62, droop=14, tilt=0.0, warm=0.0, sector=(0, 360), at=(.5, .5), hue=0.0, stem=0, light=UP):
     """Leaves around one shoot, painted from the back to the front. rings = [(how many, distance of the stalks, tone)]."""
-    c = Cell(384, 1, seed); r = c.r
+    c = Cell(384 if L > .2 else 256, 1, seed); r = c.r
     if stem: twigs(c, n=stem, at=at, start=r.uniform(0, 90))
     for k, (n, rad, tone) in enumerate(rings):
         full = sector[1] - sector[0] >= 359; span = sector[1] - sector[0]; a0 = r.uniform(0, 360 / n) + sector[0]
@@ -78,10 +78,10 @@ def leaf6():
 # ------------------------------------------------------------------ ivy
 def ivy_leaf(c, x, y, ang, L, tone, hue=0.0, lobes=5, light=UP, shadow=.3, veins=.85, ramp=IVY, wide=1.0, rim=.9):
     """Three or five lobes that share one stalk. ang = where the tip points."""
-    r = c.r; J = [(0, 1.0, .60)]; J = [(-112, .42, .62), (112, .42, .62)] * (lobes == 5) + [(-52, .74, .56), (52, .74, .56)] + J; h = hue + r.normal(0, .004); k = 0
+    r = c.r; J = [(0, 1.0, .56)]; J = [(-122, .46, .58), (122, .46, .58)] * (lobes == 5) + [(-62, .76, .50), (62, .76, .50)] + J; h = hue + r.normal(0, .004); k = 0
     for a, l, w in J:
         s = 1 if a > 0 else -1 if a < 0 else 0; l_ = L * l * r.uniform(.93, 1.07); toward = math.sin(math.radians(light - (ang + a)))
-        c.leaf(x, y, ang + a * wide + r.normal(0, 3), l_, l_ * w * r.uniform(.95, 1.08), ramp, tone + .05 * math.cos(math.radians(light - ang - a)) + r.normal(0, .018), hue=h, bend=.07 * s, curl=-.03 * s, shape=(.42, .80), fold=.10, contrast=.15, rim=rim, midrib=veins, strokes=4, shadow=shadow if k == 0 else shadow * .45, light=light, wob=.16); k += 1
+        c.leaf(x, y, ang + a * wide + r.normal(0, 3), l_, l_ * w * r.uniform(.95, 1.08), ramp, tone + .05 * math.cos(math.radians(light - ang - a)) + r.normal(0, .018), hue=h, bend=.07 * s, curl=-.03 * s, shape=(.40, 1.02), fold=.10, contrast=.15, rim=rim, midrib=veins, strokes=4, shadow=shadow if k == 0 else shadow * .45, light=light, wob=.16); k += 1
     return c
 
 def ivy0(): c = Cell(256, 1, 21); return ivy_leaf(c, .50, .24, 90, .72, .52, lobes=5)
@@ -102,25 +102,32 @@ def patch(seed, tone, n=26, ring=.40):
 def ivy_mass0(): return patch(25, .40)
 def ivy_mass1(): return patch(26, .52, n=20, ring=.36)
 
-def strand(seed, tone, n=17, small=.45):
+def strand(seed, tone, n=15, small=.45):
     """A hanging shoot: thick leaves near its root, small light ones at the tip."""
-    c = Cell(512, .5, seed); r = c.r; t = np.linspace(0, 1, 7); X = .25 + np.cumsum(r.normal(0, .016, 7)) * np.linspace(.3, 1, 7); X -= (X[-1] - .25) * t * .5; Y = .02 + t * .86; c.twig(np.stack([X, Y], 1), .011, .004, '#93785A', '#4B3B3A')
+    c = Cell(512, .5, seed); r = c.r; t = np.linspace(0, 1, 7); X = .25 + np.cumsum(r.normal(0, .022, 7)) * np.linspace(.3, 1, 7); X -= (X[-1] - .25) * t * .5; Y = .02 + t * .88; c.twig(np.stack([X, Y], 1), .012, .005, '#93785A', '#4B3B3A')
     for i in range(n):
-        f = (i + .4) / n; x, y = np.interp(f, t, X), np.interp(f, t, Y); s = 1 if i % 2 else -1; ivy_leaf(c, x, y, 90 - s * r.uniform(28, 74) * (1 - .5 * f), .125 * (1.12 - small * f) * r.uniform(.88, 1.15), tone + .16 * f + r.normal(0, .05), r.normal(0, .006), lobes=3 if r.random() < .5 else 5, light=DOWN, shadow=.35, veins=.6)
+        f = (i + .3) / n; x, y = np.interp(f, t, X), np.interp(f, t, Y); s = 1 if i % 2 else -1; k = (1.15 - small * f) * r.uniform(.85, 1.2); a = 90 - s * r.uniform(48, 96) * (1 - .35 * f); q = math.radians(a); d = .055 * k * r.uniform(.5, 1.2)
+        ex, ey = x + math.cos(q) * d, y + math.sin(q) * d; c.twig([(x, y), (ex, ey)], .006, .004, '#8CA44C', '#3C6A40')
+        ivy_leaf(c, ex, ey, a + s * r.uniform(5, 30), .155 * k, tone + .16 * f + r.normal(0, .06), r.normal(0, .007), lobes=3 if r.random() < .35 else 5, light=DOWN, shadow=.35, veins=.6)
+        if r.random() < .55: ivy_leaf(c, x, y + .01, 90 + s * r.uniform(0, 24), .115 * k, tone - .06 + .16 * f, r.normal(0, .007), lobes=5, light=DOWN, shadow=.35, veins=.6)
     ivy_leaf(c, X[-1], Y[-1] - .01, 90, .10, tone + .25, .006, lobes=3, light=DOWN, wide=.8); return c
 def strand0(): return strand(27, .48)
-def strand1(): return strand(28, .56, n=15, small=.35)
+def strand1(): return strand(28, .56, n=12, small=.35)
 
 
 # ------------------------------------------------------------------ ferns, broad leaves, grass
-def frond(seed, pairs=15, lean=.05, tone=.50, wide=.40, hue=0.0):
-    c = Cell(512, .5, seed); r = c.r; t = np.linspace(0, 1, 9); X = .25 + lean * (t ** 2 - .3 * t); Y = .015 + .94 * t; c.twig(np.stack([X, Y], 1), .010, .003, '#8FA457', '#3A5A3C')
-    for i in range(pairs):
-        f = .10 + .88 * (i / (pairs - 1)) ** .92; x, y = np.interp(f, t, X), np.interp(f, t, Y); l = wide * .5 * (min(1, (f - .02) / .22) ** .7) * (1 - f) ** .62 * 1.18 + .018; dr = 74 - 34 * f
-        for s in (-1, 1): c.leaf(x, y, 90 - s * (dr + r.normal(0, 3)), l * r.uniform(.93, 1.07), .056 * (1 - .52 * f), FERN, tone + .24 * f + (.05 if s < 0 else -.03) + r.normal(0, .04), hue + r.normal(0, .005), bend=-.05 * s, curl=.16 * s, shape=(.34, .72), fold=.22, contrast=.14, rim=.8, midrib=.3, strokes=3, shadow=.30, light=UP)
+def frond(seed, n=46, lean=.10, tone=.50, wide=.42, hue=0.0, curl=1.0):
+    """A fern frond: leaflets overlap and alternate, the midrib bows and rolls up at the tip."""
+    c = Cell(512, .5, seed); r = c.r; t = np.linspace(0, 1, 60); a = math.radians(90 + 260 * lean) - np.cumsum(np.interp(t, [0, .5, .86, 1], [lean * 6, lean * 9, 4 * curl * np.sign(lean), 17 * curl * np.sign(lean)])) / 60
+    ds = .93 / 60; X = np.r_[0, np.cumsum(np.cos(a) * ds)][:60]; Y = np.r_[0, np.cumsum(np.sin(a) * ds)][:60] + .012; X += .25 - (X.min() + X.max()) / 2; c.twig(np.stack([X, Y], 1)[::3], .012, .004, '#8FA457', '#3A5A3C'); S = []
+    for i in range(n):
+        f = .07 + .90 * (i / (n - 1)) ** .95; s = 1 if i % 2 else -1; l = wide * .5 * min(1, f / .26) ** .75 * (1 - f) ** .72 * 1.28 + .012; S.append((f, s, l))
+    for f, s, l in S:
+        x, y, q = np.interp(f, t, X), np.interp(f, t, Y), math.degrees(np.interp(f, t, a)); lit = .07 if s < 0 else -.05
+        c.leaf(x, y, q - s * (76 - 30 * f + r.normal(0, 4)), l * r.uniform(.90, 1.10), (.030 + .15 * l) * r.uniform(.9, 1.1), FERN, tone - .10 + .34 * f + lit + r.normal(0, .045), hue + r.normal(0, .006), bend=-.05 * s, curl=.13 * s, shape=(.36, .66), fold=.22, contrast=.15, rim=.8, midrib=.35, strokes=3, shadow=.42, light=UP)
     return c
 def fern0(): return frond(31)
-def fern1(): return frond(32, pairs=13, lean=-.06, tone=.42, wide=.44, hue=-.006)
+def fern1(): return frond(32, n=38, lean=-.05, tone=.42, wide=.46, hue=-.006, curl=.7)
 
 def broad():
     """Big plain leaves for shade and water edges."""
@@ -139,12 +146,12 @@ def tuft(seed, px, aspect, n, spread, L, W, tone, hue=0.0, base=.10, curl=.35, s
         f = r.uniform(-.6, .6); a = 90 - f * spread * .8; q = math.radians(a); l = L * r.uniform(.85, 1.0); x, y = aspect * .5 + f * base * aspect, .012; ex, ey = x + math.cos(q) * l * .82, y + math.sin(q) * l * .82; c.twig([(x, y), (ex, ey)], .006, .004, '#B7B468', '#6F8438')
         for i in range(7): c.leaf(ex + math.cos(q) * i * .014, ey + math.sin(q) * i * .014, a + (24 if i % 2 else -24), .045, .017, GOLD, .55 + r.normal(0, .08), shape=(.5, .8), strokes=1, shadow=.1, midrib=0, contrast=.1)
     return c
-def grass_long0(): return tuft(41, 512, .5, 13, 26, .90, .034, .50, seedheads=0)
-def grass_long1(): return tuft(42, 512, .5, 11, 30, .84, .036, .54, hue=.006, seedheads=4)
-def grass_mid0(): return tuft(43, 256, 1.0, 13, 46, .88, .075, .52, base=.20)
-def grass_mid1(): return tuft(44, 256, 1.0, 11, 52, .82, .085, .46, hue=-.008, base=.22)
-def grass_low0(): return tuft(45, 256, 1.0, 12, 62, .66, .105, .54, base=.30, curl=.28)
-def grass_low1(): return tuft(46, 256, 1.0, 10, 66, .60, .115, .60, hue=.008, base=.30, curl=.28)
+def grass_long0(): return tuft(41, 512, .5, 15, 17, .93, .040, .50, base=.08, curl=.17)
+def grass_long1(): return tuft(42, 512, .5, 13, 18, .90, .042, .54, hue=.006, base=.08, curl=.18, seedheads=4)
+def grass_mid0(): return tuft(43, 256, 1.0, 14, 30, .95, .095, .52, base=.13, curl=.24)
+def grass_mid1(): return tuft(44, 256, 1.0, 12, 34, .92, .105, .46, hue=-.008, base=.14, curl=.24)
+def grass_low0(): return tuft(45, 256, 1.0, 13, 48, .74, .135, .54, base=.22, curl=.2)
+def grass_low1(): return tuft(46, 256, 1.0, 11, 52, .70, .15, .60, hue=.008, base=.22, curl=.2)
 
 def blade(seed, tone):
     c = Cell(384, 1 / 6, seed); c.leaf(1 / 12, .01, 90, .97, .115, GRASS, tone, bend=.0, curl=.01, shape=(.10, .80), fold=.12, contrast=.16, rim=.9, midrib=.5, strokes=7, shadow=0, light=150, skew=.02); return c
@@ -246,6 +253,26 @@ def shelf0(): return shelf(66, 5)
 def shelf1(): return shelf(67, 7)
 
 
+def box(seed, tone):
+    """Clipped shrub: many small round leaves, close together."""
+    return cluster(seed, [(20, .33, tone - .16), (17, .25, tone - .05), (13, .16, tone + .06), (8, .08, tone + .18), (3, .02, tone + .26)], L=.135, W=.74, hue=-.004, droop=10)
+def box0(): return box(71, .42)
+def box1(): return box(72, .50)
+
+def lawn0():
+    """Very short grass and clover with three small daisies: breaks up the mown lawn."""
+    c = tuft(73, 256, 1.0, 15, 58, .48, .10, .60, hue=.004, base=.28, curl=.16); r = c.r
+    for x, y in ((.30, .26), (.55, .36), (.74, .22)): bloom(c, x, y, .055, WHITE, .66, 8, heart=BUTTER, wide=.6)
+    return c
+def heather():
+    """A low cushion full of small lilac flowers, for edges and joints."""
+    c = Cell(256, 1, 74); r = c.r; P = []
+    for _ in range(120): x = r.uniform(-1, 1); P.append((x, r.uniform(0, 1) ** .7 * math.sqrt(1 - x * x)))
+    for x, y in sorted(P, key=lambda p: -p[1]):
+        w = r.random() < .15 + .55 * y; c.leaf(.5 + x * .36, .02 + y * .42, 90 - x * 60 + r.normal(0, 22), .13 * r.uniform(.8, 1.2) if not w else .085, .05 if not w else .075, LILAC if w else FERN, .34 + .36 * y + r.normal(0, .07), 0, shape=(.5, .55), contrast=.16, strokes=2, shadow=.3, midrib=.2, light=UP)
+    return c
+
+
 # ------------------------------------------------------------------ where everything lies on the sheet
 def layout():
     T = {}
@@ -253,12 +280,17 @@ def layout():
     for i, n in enumerate(names): T[n] = (i % 5 * 384, i // 5 * 384, 384, 384)
     T['blade0'], T['blade1'] = (1920, 0, 64, 384), (1984, 0, 64, 384)
     for i, n in enumerate(['fern0', 'fern1', 'strand0', 'strand1', 'grass_long0', 'grass_long1', 'broad', 'flower_lilac0']): T[n] = (i * 256, 768, 256, 512)
-    small = ['ivy0', 'ivy1', 'ivy2', 'ivy3', 'grass_mid0', 'grass_mid1', 'grass_low0', 'grass_low1', 'flower_coral0', 'flower_coral1', 'flower_butter0', 'flower_butter1', 'flower_white0', 'cover', 'moss0', 'moss1', 'mushroom0', 'mushroom1', 'shelf0', 'shelf1']
+    small = ['ivy0', 'ivy1', 'ivy2', 'ivy3', 'grass_mid0', 'grass_mid1', 'grass_low0', 'grass_low1', 'flower_coral0', 'flower_coral1', 'flower_butter0', 'flower_butter1', 'flower_white0', 'cover', 'moss0', 'moss1', 'mushroom0', 'mushroom1', 'shelf0', 'shelf1', 'box0', 'box1', 'lawn0', 'heather']
     for i, n in enumerate(small): T[n] = (i % 8 * 256, 1280 + i // 8 * 256, 256, 256)
     return T
 
 def one(name):
-    t = time.time(); img = globals()[name]().result(); np.save(f'{OUT}/cells/{name}.npy', img.astype(np.float16)); return f'{name:15s} {time.time() - t:4.1f}s  covers {np.mean(img[..., 3] > .5):.0%}'
+    t = time.time(); Cell.FIT = 1.0
+    for _ in range(9):                                                         # nothing may be cut off at the border of its cell
+        img = globals()[name]().result(); a = img[..., 3]
+        if max(a[:, :3].max(), a[:, -3:].max(), a[-3:].max()) < .15: break
+        Cell.FIT *= .93
+    np.save(f'{OUT}/cells/{name}.npy', img.astype(np.float16)); return f'{name:15s} {time.time() - t:4.1f}s  covers {np.mean(img[..., 3] > .5):.0%}'
 
 def assemble():
     T = layout(); S = np.zeros((SIZE, SIZE, 4), F)

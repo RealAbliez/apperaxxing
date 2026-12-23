@@ -49,11 +49,14 @@ export function createDome(ctx: Ctx, tex: { band: Texture; cap: Texture }): Mesh
         if (below > 0.0) {
           float west = 0.5 + 0.5 * dot(normalize(d.xz + 1e-4), normalize(uSunDir.xz)), l = kLuma(c) / uPaintGain;
           vec3 gold = mix(vec3(0.93, 0.66, 0.36), vec3(1.0, 0.80, 0.46), west);
-          gold = mix(gold, vec3(0.86, 0.84, 0.66), smoothstep(46.0, 80.0, el) * 0.75) * (0.35 + 1.35 * l) * uPaintGain;
-          float down = 1.0 - smoothstep(12.0, 26.0, el); c = mix(c, mix(gold, dark, down), below * mix(0.90, 1.0, down));
+          gold = mix(gold, vec3(0.86, 0.84, 0.66), smoothstep(46.0, 80.0, el) * 0.75) * (0.12 + 1.75 * l * l + 0.35 * l) * uPaintGain;
+          float down = 1.0 - smoothstep(12.0, 26.0, el); c = mix(c, mix(gold, dark, down), below * mix(0.68, 1.0, down));
         }
         // from above, whatever lies below the horizon is seen through the opening: the dark air of the Lees
-        c = mix(c, dark, (1.0 - smoothstep(-4.5, -2.6, el)) * (1.0 - below));
+        if (el < -2.6 && below < 1.0) {
+          vec3 floor_ = cameraPosition + d * (cameraPosition.y / max(-d.y, 0.05));
+          c = mix(c, kDeepAir(vec3(0.010, 0.022, 0.026), vec3(floor_.x, 0.0, floor_.z), d, kLowHaze(cameraPosition, floor_)), (1.0 - smoothstep(-4.5, -2.6, el)) * (1.0 - below));
+        }
         // level with the clouds or below them, there is no horizon to see, only the dark under the ceiling
         c = mix(c, dark, (1.0 - smoothstep(3.0, 13.0, el)) * (1.0 - smoothstep(uGap.w - 14.0, uGap.w + 10.0, cameraPosition.y)));
         // inside the cloud layer the mist hides the sky as well
