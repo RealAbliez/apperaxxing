@@ -22,8 +22,8 @@ export class Blockout implements KingdomModule {
       const vat = g.at[1] > 20 && g.tint === '#4CF07A', row = distPath(g.at[0], g.at[2], L.undercity.alley.points) < 6;
       ctx.lights.add({ position: new Vector3(...g.at), color: new Color(g.tint), radius: vat ? 22 : row ? 7 : 5.5, intensity: vat ? 3.2 : row ? 0.3 : 0.11 });
     }
-    people(up, [[-18.4, 301.5, 112], [-20.6, 301.2, 92], [-19, 300, 74], [4, 300, 40], [-8, 300, 34]]);
-    people(low, [[3.5, 0, 202], [-3.6, 0, 186], [-1.4, 0, 168], [2.4, 0, 150], [33.2, 0, 170], [31.4, 0, 150], [-6, 0, 101]]);
+    people(up, [[-18.4, 300.4, 112], [-20.6, 301.2, 92], [-19, 300, 74], [4, 300, 42], [-9, 300, 36], [1.5, 307, 27]]);
+    people(low, [[3.5, 0, 202], [-3.6, 0, 186], [-1.4, 0, 168], [2.4, 0, 150], [33.2, 0, 170], [31.4, 0, 150], [-6, 0, 101], [9.4, 28.2, 81.4]]); // the last one stands on the thumb of the Bearer
     const group = [up.build(ctx.materials.surface, 'blockout-upper'), low.build(ctx.materials.surface, 'blockout-lower'), glow.build(ctx.materials.get('glow'), 'blockout-glow'), water.build(ctx.materials.cloth, 'blockout-water')];
     const part = new URLSearchParams(location.search).get('blockout') ?? 'all';
     group.forEach((m, i) => {

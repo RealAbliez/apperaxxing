@@ -25,13 +25,14 @@ export interface Layout {
     gate: { pos: Vec3; width: number; height: number; depth: number; top: number };
     stairs: { x: number; z0: number; z1: number; y: number; rise: number; width: number }[];
     fountain: { pos: Vec3; radius: number };
+    portal: { pos: Vec3; width: number; height: number };
   };
   tree: { id: string; pos: Vec3; height: number; canopy: number; lean: Vec2 };
   undercity: {
     street: { points: Vec2[]; width: number };
-    naveArches: { z: number; x: number; broken: 'none' | 'left' | 'right' | 'top' }[];
+    naveArches: { z: number; x: number; broken: 'none' | 'left' | 'right' | 'top'; halfSpan?: number; height?: number }[];
     arch: { halfSpan: number; height: number; pier: number };
-    bearer: { pos: Vec3; height: number; plazaRadius: number; yaw: number };
+    bearer: { pos: Vec3; height: number; plazaRadius: number; yaw: number; palm: Vec2; thumbReach: number };
     alley: { name: string; points: Vec2[]; width: number };
     pool: { name: string; pos: Vec3; radius: number };
     fallenSpire: { pos: Vec3; height: number; tilt: number };

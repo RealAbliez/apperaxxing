@@ -103,7 +103,7 @@ Colours are *painted albedo targets*, before lighting. Pick from these lists. Mi
 | Undercity street level | **y = 0** |
 | Cloud sea surface | y = 175-200, with an opening of about 120 m radius over the Lees |
 | Hero island | about 185 m across, tapering to a point at about y = 120 |
-| Hero castle | tallest spire tip at about y = 445 (145 m above the courtyard) |
+| Hero castle | tallest spire tip at about y = 458 (158 m above the courtyard) |
 | Castle door (grand / side) | 3.4 x 2.0 m / 2.6 x 1.3 m |
 | Gate arch | 7-8 m wide, 11-12 m high |
 | Castle storey | 5-6 m |

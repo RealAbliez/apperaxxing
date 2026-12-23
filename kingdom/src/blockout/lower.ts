@@ -71,7 +71,9 @@ export function streets(b: Builder, glow: Builder, L: Layout): void {
     for (const side of [-1, 1]) for (let s = 2.4; s < len - 2; ) {
       const w = 4 + r() * 2.6, p = c.getPointAt(Math.min(1, (s + w / 2) / len)), t = c.getTangentAt(Math.min(1, (s + w / 2) / len)), d = 4.4 + r() * 1.6;
       const o = half + d / 2 + 0.35 + r() * 0.5, x = p.x + t.z * o * side, z = p.z - t.x * o * side;
-      if (r() > 0.07) shack(b, glow, x, z, Math.atan2(-t.z * side, t.x * side), w, d, minF + Math.floor(r() * (maxF - minF + (s > len * 0.68 ? 0 : 1))) - (s > len * 0.84 ? 1 : 0), Math.floor(r() * 1e6), 0);
+      const open = side > 0 ? z > 133 && z < 152 : z > 134 && z < 157, cap = side > 0 ? (z >= 152 && z < 158.5 ? 2 : 9) : z < 122 ? 2 : z <= 134 ? 1 : 9; // low where a roof would hide the hand
+      const floors = minF + Math.floor(r() * (maxF - minF + (s > len * 0.68 ? 0 : 1))) - (s > len * 0.84 ? 1 : 0), seed = Math.floor(r() * 1e6);
+      if (r() > 0.07 && !open) shack(b, glow, x, z, Math.atan2(-t.z * side, t.x * side), w, d, Math.min(floors, cap), seed, 0);
       s += w + 0.25 + r() * 0.7;
     }
   }
@@ -87,8 +89,9 @@ export function streets(b: Builder, glow: Builder, L: Layout): void {
 const used = new Set<string>();
 
 export function nave(b: Builder, L: Layout): void {
-  const { halfSpan: S, height: H, pier } = L.undercity.arch;
+  const { halfSpan, height, pier } = L.undercity.arch, S0 = halfSpan;
   for (const a of L.undercity.naveArches) {
+    const S = a.halfSpan ?? halfSpan, H = a.height ?? height, thin = S / halfSpan;
     for (const side of [-1, 1]) {
       const full = a.broken === 'none' || a.broken === 'top' || (a.broken === 'left') !== (side < 0);
       const h = full ? H * 0.52 : H * 0.34, x = a.x + side * S;
@@ -97,28 +100,29 @@ export function nave(b: Builder, L: Layout): void {
       b.box(pier * 1.25, 1.2, pier * 1.25, 'stone_ruin', { at: [x, h - 0.6, a.z] });
       const pts: Vector3[] = [], reach = a.broken === 'top' ? 0.7 : 1.0;
       for (let i = 0; i <= 8; i++) { const f = (i / 8) * reach, ang = f * 1.2; pts.push(new Vector3(a.x + side * (S - (1 - Math.cos(ang)) * S * 1.57), h + Math.sin(ang) * (H - h) / Math.sin(1.2), a.z)); }
-      b.tube(pts, 1.35, 6, 'stone_ruin');
+      b.tube(pts, 0.75 + 0.6 * thin, 6, 'stone_ruin');
     }
   }
   // longitudinal ruin walls behind the rows
   const r = rng(5);
-  for (let z = 116; z < 220; z += 9.5) for (const s of [-1, 1]) if (r() < 0.75) b.box(2.2, 7 + r() * 11, 7.6, 'stone_ruin', { at: [s * (S + 9 + r() * 3), -0.5, z], rot: [0, (r() - 0.5) * 0.2, (r() - 0.5) * 0.05] }, undefined, 0.8);
+  for (let z = 116; z < 220; z += 9.5) for (const s of [-1, 1]) if (r() < 0.75) b.box(2.2, 7 + r() * 11, 7.6, 'stone_ruin', { at: [s * (S0 + 9 + r() * 3), -0.5, z], rot: [0, (r() - 0.5) * 0.2, (r() - 0.5) * 0.05] }, undefined, 0.8);
 }
 
-/** The Bearer: a colossal stone hand, palm up, reaching for the island. */
+/** The Bearer: a colossal stone right hand, palm towards the street, reaching for the island. Written in metres for a height of 42. */
 export function bearer(b: Builder, glow: Builder, L: Layout): void {
-  const { pos: [x, y, z], height, yaw } = L.undercity.bearer, s = height / 26, A = (yaw * Math.PI) / 180, ca = Math.cos(A), sa = Math.sin(A);
+  const { pos: [x, y, z], height, yaw, palm: [W, T], thumbReach } = L.undercity.bearer, s = height / 42, A = (yaw * Math.PI) / 180, ca = Math.cos(A), sa = Math.sin(A);
   const V = (a: number, c: number, d: number) => new Vector3(x + (a * ca + d * sa) * s, y + c * s, z + (d * ca - a * sa) * s);
-  b.tube([V(1.4, -3, -1.4), V(0.8, 4, -1), V(0, 10, -0.2)], 3.7 * s, 14, 'bone_plaster', undefined, 0.92);
-  const palm = V(0, 13.4, 0.2); b.blob(5.2 * s, 'bone_plaster', { at: [palm.x, palm.y, palm.z], scale: [1.16, 0.92, 0.7], rot: [0.12, A, 0] }, undefined, 0.05, 2);
+  const lump = (a: number, c: number, d: number, sx: number, sy: number, sz: number, tilt = 0) => { const p = V(a, c, d); b.blob(1, 'bone_plaster', { at: [p.x, p.y, p.z], scale: [sx * s, sy * s, sz * s], rot: [0, A, tilt] }, undefined, 0.02, 3); };
+  b.tube([V(0.8, -4, -1.2), V(0.4, 4, -0.8), V(0, 11, -0.2)], 4.2 * s, 14, 'bone_plaster', undefined, 1.05);
+  lump(0, 17, 0, W / 2, 8.6, T / 2); lump(-0.3, 21.6, -0.1, W / 2 - 0.2, 3.6, T / 2 - 0.5); lump(3.9, 13.4, 1.5, 3.2, 5.6, 2.9, 0.35); lump(-3.8, 13, 1.2, 2.9, 5.6, 2.5, -0.12);
   const finger = (pts: [number, number, number][], r: number, end = 0.7) => { b.tube(pts.map((p) => V(...p)), r * s, 10, 'bone_plaster', undefined, end); pts.slice(1, -1).forEach((p) => { const q = V(...p); b.blob(r * s * 1.1, 'bone_plaster', { at: [q.x, q.y, q.z] }, undefined, 0.05, p[0]); }); };
-  finger([[-4.6, 13, 0.2], [-6.6, 18.0, 0.2], [-6.9, 21.6, 1.6], [-5.8, 23.6, 3.0]], 1.65);
-  finger([[-1.9, 15.4, -0.4], [-2.9, 20.8, -1.0], [-2.9, 24.6, 0.4], [-2.0, 26.6, 2.0]], 1.85);
-  finger([[1.4, 15.6, -0.5], [1.6, 21.2, -1.4], [2.0, 24.9, -0.4], [2.4, 26.6, 1.2]], 1.85);
-  finger([[4.2, 14.6, -0.2], [5.9, 18.8, -0.9], [6.2, 20.4, -0.7]], 1.75, 0.95); // broken off
-  finger([[4.4, 11.4, 1.4], [8.0, 13.0, 4.0], [9.6, 16.0, 5.2], [9.4, 18.2, 5.4]], 1.95);
-  b.tube([V(9, 0.9, 11), V(13, 1.2, 13), V(15.4, 0.8, 16)], 1.7 * s, 9, 'bone_plaster', undefined, 0.7); // the fallen finger
-  const g = V(0.2, 16.6, 1.6); glow.blob(1.5 * s, 'moss', { at: [g.x, g.y, g.z], scale: [1.3, 0.5, 1] }, GREEN, 0.12, 4);
+  finger([[-5.1, 21, 0], [-7.4, 28, -0.2], [-8.2, 32.6, 1.2], [-7.6, 36, 3.6]], 1.6);
+  finger([[-1.8, 23, -0.4], [-2.6, 31.5, -1.2], [-2.8, 37.4, 0.4], [-2.3, 41.6, 3.2]], 1.85);
+  finger([[1.7, 23, -0.5], [2.2, 32, -1.5], [2.7, 38, -0.4], [2.9, 42, 1.8]], 1.9);
+  finger([[5, 22, -0.2], [6.9, 29, -0.9], [7.4, 31.6, -0.7]], 1.75, 0.95); // broken off
+  finger([[4.2, 12.6, 1.6], [8.6, 17.4, 3.4], [thumbReach - 0.4, 22.6, 4.0], [thumbReach, 26.4, 3.4]], 2.0);
+  b.tube([V(13, 1.4, 16), V(18, 1.9, 19), V(21.5, 1.2, 23)], 1.7 * s, 9, 'bone_plaster', undefined, 0.7); // the fallen finger
+  const g = V(0.2, 25.4, 2.4); glow.blob(2.2 * s, 'moss', { at: [g.x, g.y, g.z], scale: [1.3, 0.5, 1] }, GREEN, 0.12, 4);
 }
 
 export function links(b: Builder, L: Layout): void {
@@ -134,7 +138,7 @@ export function links(b: Builder, L: Layout): void {
   }
   const h = L.islands[0], r = rng(21);
   for (let i = 0; i < 15; i++) {
-    const a = 0.2 + (i / 15) * 6.1, R = 42 + r() * 30, x = h.pos[0] + Math.cos(a) * R, z = h.pos[2] + Math.sin(a) * R, y = h.pos[1] - 50 - r() * 50, len = i === 4 ? 175 : 35 + r() * 75;
+    const a = 0.2 + (i / 15) * 6.1, f0 = 0.2 + r() * 0.3, k0 = 0.8 * (f0 < 0.24 ? 0.68 : f0 < 0.38 ? 0.55 : 0.36), y = h.pos[1] - f0 * h.depth, x = h.pos[0] + Math.cos(a) * h.radius[0] * k0, z = h.pos[2] + Math.sin(a) * h.radius[1] * k0, len = i === 4 ? 175 : 35 + r() * 75;
     const V = (f: number, k: number) => new Vector3(x + Math.sin(f * 7 + i) * k + f * Math.cos(a) * 8, y - len * f, z + Math.cos(f * 6 + i) * k + f * (18 + 12 * Math.sin(a)));
     b.tube([V(-0.1, 1), V(0.2, 3), V(0.45, 4), V(0.7, 3), V(1, 2)], 1.5 + r() * 0.9, 6, 'bark', undefined, 0.16);
   }
@@ -186,7 +190,7 @@ export function clutter(b: Builder, glow: Builder, L: Layout): void {
         b.cyl(0.06, 0.05, y + 0.5, 6, 'metal_dark', { at: [px, 0, pz] }); b.tube([new Vector3(px, y + 0.4, pz), new Vector3((px + x) / 2, y + 0.6, (pz + z) / 2), new Vector3(x, y + 0.3, z)], 0.035, 5, 'metal_dark');
         glow.blob(0.19 + r() * 0.05, 'moss', { at: [x, y, z], scale: [1, 1.25, 1] }, r() < 0.85 ? AMBER : r() < 0.6 ? GREEN : MAGENTA, 0);
       }
-      if (i % 4 === 0 && f < 0.8) { // washing lines and rope bridges between the rows
+      if (i % 4 === 0 && f < 0.8 && (p.z > 158 || p.z < 128)) { // washing lines and rope bridges between the rows
         const y = i % 8 ? 4.4 + r() * 1.2 : 9.5 + r() * 2, a = new Vector3(p.x + t.z * (half + 1), y, p.z - t.x * (half + 1)), d = new Vector3(p.x - t.z * (half + 1), y + (r() - 0.5) * 2, p.z + t.x * (half + 1)), m = a.clone().lerp(d, 0.5); m.y -= 0.8;
         b.tube([a, m, d], i % 8 ? 0.04 : 0.16, 4, 'rope');
         for (const k of [0.6, 1.3, 4.7, 5.4]) { const q = a.clone().lerp(d, k / 6); b.box(0.7, 1 + r() * 0.5, 0.05, 'cloth_patch', { at: [q.x, y - 2.1, q.z], rot: [0, yaw + 1.57, 0] }, ['#C98A5A', '#7E9C93', '#A5667A', '#C9B27C', '#5F6F95'][Math.floor(r() * 5)]); }

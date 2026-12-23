@@ -18,11 +18,11 @@ From (-20, 300, 69.5) to (-16, 299, 126.5): 57 m long, 6 m clear width, rises 1.
 
 ## 3. Courtyard ground and life (view `s_court`)
 From the threshold at y = 300 inwards, about 26 x 26 m around (-20, 50), softly ending in lawn (agent 2 and 3 do lawn and grass; the island top is at 299.9):
-* Paving that fans out from the gate and becomes a 7 m path towards the great stair (`heroCastle.stairs[0]`, foot at (1, 41)) and around the fountain (-7, 49). In front of the gate a circle in the paving with the emblem laid in darker and golden stones.
+* Paving that fans out from the gate and becomes a 7 m path towards the great stair (`heroCastle.stairs[0]`, foot at (1, 41)) and a second, narrower one to the fountain (-21.5, 42). In front of the gate a circle in the paving with the emblem laid in darker and golden stones.
 * **Stair to the wall-walk** along the inside of the west wall, from about (-44, 36) up to the ivy tower's door at 14 m, two flights, thick solid balustrade, a small arch under the landing with a wooden door.
-* **Fountain** (-7, 49), radius 4.2: eight-sided basin, a stem of three carved bowls, gold crown on top, water surface for agent 2's water material (name the material `water`), wet moss.
+* **Fountain** (`heroCastle.fountain`, (-21.5, 42)), radius 4.2, on a round paved place of 8.5 m radius; it is seen through the gate arch from the bridge: eight-sided basin, a stem of three carved bowls, gold crown on top, water surface for agent 2's water material (name the material `water`), wet moss.
 * Against the wall between tower and gate: a gardener's lean-to with teal slates and timber posts, a wall spout with a stone trough, two stone benches, big planters with topiary sockets, a hand-cart with flower pots, stacked firewood. All chunky, rounded, a little crooked. 25-35 k triangles in all.
-* The first terrace (`terraces[1]`, y = 7, south edge at z = 30): retaining wall with a blind arcade 5.4 m high, balustrade, floor (paving near the edge, lawn behind), and the **great stair**: 12 m wide, 35 steps, solid stepped cheeks with planters. It is the second focal point of the wide courtyard view. The second terrace and everything on it is agent 1a's.
+* The first terrace (`terraces[1]`, y = 7, south edge at z = 30): retaining wall with a blind arcade 5.4 m high, balustrade, floor (paving near the edge, lawn behind), and the **great stair**: 12 m wide, 35 steps, solid stepped cheeks with planters. It is the second focal point of the wide courtyard view. Then the **upper flight** (`stairs[1]`, 10 m wide, z 25 to 11, rises to y = 16) with a landing 15 m wide up to the hall's portal at z = 7. The second terrace itself, its wall and the portal are agent 1a's.
 
 ## Rules
 * All positions from `src/world/layout.json`. Deck height function: write it once and share it (the player walks on it; the flora agent needs it: also export the deck as a clean collider).

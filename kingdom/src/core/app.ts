@@ -86,8 +86,7 @@ export class App {
     this.resize();
     addEventListener('resize', () => this.resize());
     if (ctx.shotMode) { this.installShotApi(); return; }
-    const c = layout.cameras[this.params.get('cam') ?? 's_bridge'] ?? layout.cameras.bridge;
-    ctx.camera.fov = c.fov; ctx.camera.position.fromArray(c.pos); ctx.camera.updateProjectionMatrix(); ctx.camera.lookAt(new Vector3().fromArray(c.look));
+    if (!this.goTo(this.params.get('cam') ?? location.hash.slice(1))) this.goTo('s_bridge');
     this.timer.connect(document);
     this.resume();
   }
@@ -138,6 +137,12 @@ export class App {
     ctx.scene.updateMatrixWorld();
     this.atmosphere.shadows.update(ctx.camera, still);
     this.atmosphere.pipeline.render(ctx.scene, ctx.camera, ctx.quality);
+  }
+
+  /** Puts the camera at a named view of the layout. */
+  goTo(view: string): boolean {
+    const c = layout.cameras[view], { camera } = this.ctx; if (!c) return false;
+    camera.fov = c.fov; camera.position.fromArray(c.pos); camera.updateProjectionMatrix(); camera.lookAt(new Vector3().fromArray(c.look)); return true;
   }
 
   step(dt: number, t: number): void { this.frame(dt, t); }
