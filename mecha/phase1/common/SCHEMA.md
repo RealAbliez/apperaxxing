@@ -20,3 +20,9 @@ See `test_firstpass.py` for a minimal valid example.
 `null` for "after losing a stance leg" means only 3 or fewer feet were down, so losing one always falls.
 
 Revision P1-0.2: `mining` results are given for `axis_horizontal` (pass/fail basis for R13/R14) and `any` (information). Chains do not generate sideways feed; drums and wheels do.
+
+## Revision P1-0.4 additions (required for C1 and C4)
+- `slew: {axis: [x,y], arm_offset_y: y}`: slew axis and the arm's sideways offset from it (left positive) at zero slew. Tool heading and slewed CoG are then derived; `face_normal` is ignored.
+- `slews: true` on every mass item that turns with the torso.
+- `worst_leg_static_kN_after_loss`: smallest achievable worst-foot load after losing a leg. The leg cylinders must hold it at or below 350 bar.
+- `low_net_t_h`: low output estimate; quote output as a range from this to `net_t_h`.

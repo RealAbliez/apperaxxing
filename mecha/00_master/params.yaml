@@ -1,6 +1,6 @@
 # MASTER PARAMETER FILE. Owner: lead engineer only. Sub-agents: read only; send change requests.
 # Every value: value, unit, basis (S = source id in sources/SOURCES.md, A = assumption, D = decision, C = calculated).
-meta: {project: Legged mining mecha, revision: P1-0.3, status: Phase 1 baseline, units: "SI (t, kN, kW, MPa, m, deg where named)"}
+meta: {project: Legged mining mecha, revision: P1-0.4, status: Phase 1 baseline, units: "SI (t, kN, kW, MPa, m, deg where named)"}
 
 client_decisions:   # answers given before Phase 1
   output_target: none fixed; lead maximises within budget and stability, proposes figure at Phase 1 gate
@@ -16,14 +16,16 @@ rock:
 
 cutting_model:      # used identically by all concepts
   k_transfer: 0.5              # S5 (0.45-0.55 roadheaders)
-  pick_tip_angle_deg: 75       # A-CUT-1; standard picks in S2 are "xx/75/70/30 Q", TO VERIFY that 75 is not a length
+  pick_tip_angle_deg: 75       # A-CUT-1 TO VERIFY; no source (80 deg lowers rate 12 %, 90 deg 31 %)
   pick_friction_angle_deg: 10  # A-CUT-2 (Goktan model input)
   spacing_to_depth: 3          # A-CUT-3
   ucs_to_tensile_ratio: 12     # A-CUT-4, limestone typically 8-15
   normal_to_cutting_ratio: 1.0 # A-CUT-5, sharp-to-part-worn conical picks; test 1.5 for worn
   tool_dynamic_factor: 1.25    # A-CUT-6 applied to catalogue max cutting force
   ucs_ratio_full: 0.6          # A-CUT-7 full modelled rate up to 0.6 x tool rated UCS limit...
-  ucs_ratio_floor_factor: 0.4  # A-CUT-7 ...falling linearly to 0.4 at the limit; shape from maker curve (S3 p5, unscaled), floor from 100 MPa dolomite case (0.39)
+  ucs_ratio_floor_factor: 0.55 # A-CUT-7 ...falling linearly to this at the limit. Maker curve digitised by reviewer C gives 0.52-0.61; one dolomite job suggests 0.4, one limestone job suggests no penalty
+  chain_field_factor_low: 0.69 # mean field/model of the only three chain-cutter rates found (S13); used for the low estimate only
+  side_force_fraction: 0.10    # A-CUT-8 sideways force along the cutter axis as a share of tangential; to be measured
 
 site:
   slope_walk_deg: {value: 25, basis: "client"}
@@ -49,6 +51,12 @@ calc:
   diesel_density_kg_l: 0.84
   mass_growth_allowance: 0.15  # D-2 included in every concept mass before load calcs
 
+structure_common:              # same design limits for every concept (reviews A2, C-03, C-04)
+  weld_design_stress_mpa: 180          # A-STR-1, at design leg load, including sideways bending from yaw torque
+  cylinder_design_pressure_bar: 320    # A-STR-2, at every pose of the actual gaits incl. body sway
+  cylinder_relief_bar: 350             # also the limit for the static leg-lost case
+  leg_lost_ground_drop_m: 0.15         # A-STR-3 ground under the lifted foot may be this much lower than expected
+
 cost_basis:                    # A-COST: common rates so concepts compare fairly
   loaded_staff_gbp_per_person_year: 120000
   fabricated_structural_steel_gbp_per_kg: 20     # one-off, S690QL, machined, NDT
@@ -59,6 +67,12 @@ decisions:
   D-2: 15 % mass growth allowance on every concept
   D-3: cutting head axis locked horizontal, no rotator, so the cutter cannot push the machine sideways at full reach other than by drum side-sweep
 change_log:
+  P1-0.4 (after independent reviews A, B, C):
+    - A1 tool heading and slewed centre of mass derived from arm geometry; slope directions every 10 deg around the worst case
+    - A6 10 % side force added; A2 smallest possible worst-leg load after losing a leg now reported
+    - B2-B5, C-01 field-rate table corrected and extended; penalty floor 0.4 -> 0.55; low output estimate added
+    - B9 KEMROC 2026-09 catalogue adopted (EK 160 65 rpm, EK 220 45 rpm)
+    - common weld stress, cylinder pressure and leg-loss ground case set for all concepts
   P1-0.3:
     - calculator runs from any folder (no numerical change)
     - R09 governing margin and R10 evidence rule clarified; ISO 3471 row above 59.5 t added to S1

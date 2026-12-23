@@ -40,6 +40,13 @@ def test_cop_sign():
     # push of 10 kN in -X at height 6 on 100 kN machine at origin moves the centre of pressure to x=-0.6
     cg=np.array([0,0,2.]);g=np.array([0,0,-100.]);F=np.array([-10.,0,0]);p=np.array([5,0,6.]);Mo=np.cross(cg,g)+np.cross(p,F);N=100.
     assert np.allclose(np.array([Mo[1],-Mo[0]])/N,[-.6,0])
+def test_heading():
+    # axis at (1,0), arm offset -0.3: straight ahead point must give psi=0, and reviewer A's C4 points 24.8 and 35.1 deg
+    c={'slew':{'axis':[1.0,0.0],'arm_offset_y':-0.3}}
+    assert abs(f.heading(c,[5.7,-0.3,6]))<1e-9
+    assert abs(math.degrees(f.heading(c,[5.4,1.7,6]))-24.8)<.1 and abs(math.degrees(f.heading(c,[5.5,2.8,3]))-35.1)<.1
+def test_minmax_load():
+    assert abs(f.minmax_load([[1,1],[-1,1],[-1,-1],[1,-1]],np.array([0,0]),400)-100)<1e-6
 def test_ik_closure():
     l=W0['leg_geometry']; k=f.ik(l,1.5,-1.8); assert abs(math.hypot(*k)-1.6)<1e-9 and abs(math.hypot(1.5-k[0],-1.8-k[1])-2.2)<1e-9
 if __name__=='__main__':

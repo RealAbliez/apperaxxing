@@ -35,6 +35,21 @@ def slide_fos(pts,cap,H,Mz):
     for i in range(n): G_[i*_K:(i+1)*_K,2*i:2*i+2]=_D
     r=linprog(np.r_[np.zeros(2*n),-1],A_ub=G_,b_ub=np.repeat(cap*_IN,_K),A_eq=A,b_eq=np.zeros(3),bounds=[(None,None)]*(2*n)+[(0,99)],method='highs')
     return r.x[-1] if r.success else 0.0
+def heading(c,p):
+    """slew angle (rad) that puts the arm's vertical plane through tool point p. Needs c['slew']={axis:[x,y], arm_offset_y}"""
+    d=np.array(p[:2],float)-np.array(c['slew']['axis'],float); return math.atan2(d[1],d[0])-math.asin(c['slew']['arm_offset_y']/np.linalg.norm(d))
+def cog_slewed(c,psi):
+    """CoG with every mass item flagged slews: true turned by psi about the slew axis"""
+    m=np.array([i['kg'] for i in c['masses']],float); x=np.array([i.get('pos_mine',i['pos']) for i in c['masses']],float)
+    a=np.array(c['slew']['axis'],float); R=np.array([[math.cos(psi),-math.sin(psi)],[math.sin(psi),math.cos(psi)]])
+    for k,i in enumerate(c['masses']):
+        if i.get('slews'): x[k,:2]=a+R@(x[k,:2]-a)
+    return (m[:,None]*x).sum(0)/m.sum()
+def minmax_load(pts,q,W):
+    """smallest achievable worst-foot load (kN) for any load split: LP"""
+    n=len(pts); p=np.array(pts); r=linprog(np.r_[np.zeros(n),1],A_ub=np.hstack([np.eye(n),-np.ones((n,1))]),b_ub=np.zeros(n),
+        A_eq=np.hstack([np.vstack([np.ones(n),p.T]),np.zeros((3,1))]),b_eq=W*np.array([1,q[0],q[1]]),bounds=[(0,None)]*(n+1),method='highs')
+    return r.x[-1] if r.success else float('inf')
 def tool_forces(t,face,Ft,rn,mode):
     """reaction on the machine. mode 'any': tangential swept 360 deg about the face normal.
     mode 'axis_horizontal': drum/chain axis locked horizontal and parallel to the face: feed swept in the vertical
@@ -47,6 +62,7 @@ def tool_forces(t,face,Ft,rn,mode):
     for a in range(-90,91,15):
         c_,s_=math.cos(math.radians(a)),math.sin(math.radians(a)); N=c_*face+s_*z; T=-s_*face+c_*z
         o+=[((a,k),N*Ft*rn+k*T*Ft) for k in (-1,1)]
+    sf=P['cutting_model']['side_force_fraction']; o=[((*k,j),F+j*sf*e1*Ft) for k,F in o for j in (-1,1)]
     if t['type']!='chain': o+=[((side,k),sd*e1*Ft*rn+k*v*Ft) for side,sd in (('left',1),('right',-1)) for k in (-1,1) for v in (z,face)]
     return o
 def masses(c,pose):
@@ -76,7 +92,7 @@ def walking(c):
     lean=max(0,th-lev); acc=C['walk_accel_g']; worst=(9,None); worstlf=(9,None); fmax=0; perleg={}
     shift=np.array(c['gait'].get('body_shift_xy_per_phase') or [[0,0]]*len(c['gait']['phases']),float)
     for name,off,cosk in (('level',cg[2]*acc,1.0),('slope25',cg[2]*(math.tan(lean)+acc),math.cos(th))):
-        mm=9; ml=9
+        mm=9; ml=9; lost=0.
         for ph in range(len(c['gait']['phases'])):
             for fr in (0,1):
                 ft=gait_feet(c,ph,fr); ids=list(ft)
@@ -90,9 +106,12 @@ def walking(c):
                         f=loads(p,q,W)*C['leg_dynamic_factor']; fmax=max(fmax,f.max())
                         for i,v in zip(ids,f): perleg[i]=max(perleg.get(i,0),float(v))
                     # one further stance leg lost (component failure mid-step)
-                    if len(ids)>3: ml=min(ml,min(margin([p[j] for j in range(len(ids)) if j!=x],q) for x in range(len(ids))))
-                    else: ml=min(ml,-9)
-        res[name]={'min_margin_m':round(mm,3),'min_margin_after_losing_a_stance_leg_m':None if ml==-9 else round(ml,3)}
+                    if len(ids)>3:
+                        for x in range(len(ids)):
+                            pp=[p[j] for j in range(len(ids)) if j!=x]; k=margin(pp,q); ml=min(ml,k)
+                            if k>0: lost=max(lost,minmax_load(pp,q,W))
+                    else: ml=-9
+        res[name]={'min_margin_m':round(mm,3),'min_margin_after_losing_a_stance_leg_m':None if ml==-9 else round(ml,3),'worst_leg_static_kN_after_loss':round(float(lost),1)}
     res.update(mass_kg=round(M),weight_kN=round(W,1),cog_walk=[round(float(v),2) for v in cg],
       worst_leg_vertical_kN=round(fmax,1),worst_foot_pressure_kPa=round(fmax/c['foot_area_m2'],0),
       static_all_feet_pressure_kPa=round(W/len(c['legs'])/c['foot_area_m2'],0),
@@ -131,48 +150,54 @@ def working_force_kN(t):
     if t['type']=='breaker': return t['feed_force_kN']
     return t['power_kW']/(math.pi*t['drum_diameter_m']*t['rpm']/60)
 def mining(c):
-    """All feet down on slope_mine, slope direction and tangential force direction swept fully (conservative).
-    LC1 working: rated-power force x dynamic factor, no stabiliser credit. LC1w: same with worn picks (normal ratio 1.5).
-    LC2 stall: catalogue maximum force x dynamic factor, deployed stabilisers/brace credited."""
-    M,cg=masses(c,'mine'); W=M*G; t=c['tool']; D=P['cutting_model']; cg=np.array(cg)
+    """All feet down on slope_mine. LC1 working: rated-power force x dynamic factor, feet only. LC1w: worn picks (normal ratio 1.5).
+    LC2 stall: catalogue maximum force x factor, stabilisers credited. Slope directions: 45 deg sweep, then 10 deg refinement of the worst cases."""
+    M,cg0=masses(c,'mine'); W=M*G; t=c['tool']; D=P['cutting_model']; sl=c.get('slew')
     feet=[l['foot'] for l in c['legs']]; stab=c.get('stabilisers') or []
     th=math.radians(S['slope_mine_deg']['value']); mu=S['mu_mine']['value']; Fw=working_force_kN(t); Fs=t['max_cutting_force_kN']
-    out={'working_force_kN':round(Fw,1),'stall_force_kN':Fs}
-    az=np.radians(np.arange(0,360,45)); g=W*np.stack([math.sin(th)*np.cos(az),math.sin(th)*np.sin(az),-math.cos(th)*np.ones_like(az)],1)
+    pos={}
+    for cn,p in t['cut_points'].items():
+        if sl and t['type']!='breaker': psi=heading(c,p); face=-np.array([math.cos(psi),math.sin(psi),0]); cg=cog_slewed(c,psi)
+        else: psi=0.; face=np.array((t.get('face_normal') or {}).get(cn,[-1,0,0]),float); cg=np.array(cg0)
+        pos[cn]=(np.array(p,float),face,cg,round(math.degrees(psi),1))
+    out={'working_force_kN':round(Fw,1),'stall_force_kN':Fs,'slew_deg':{k:v[3] for k,v in pos.items()},'heading_basis':'derived from arm geometry' if sl else 'typed in (face_normal)'}
+    gv=lambda az: W*np.array([math.sin(th)*math.cos(az),math.sin(th)*math.sin(az),-math.cos(th)])
     for lc,F0,rn,sup,spade in (('LC1_working',Fw,D['normal_to_cutting_ratio'],feet,0),('LC1w_worn_picks',Fw,1.5,feet,0),
                          ('LC2_stall',Fs,D['normal_to_cutting_ratio'],feet+stab,c.get('spade_shear_kN',0)*1e3)):
         h=hull(sup); Ft=F0*1e3*D['tool_dynamic_factor']; pts=np.array(sup,float); o=out[lc]={}
+        def slide(cn,F,az):
+            p,face,cg,_=pos[cn]; g=gv(az); R=g+F; N=-R[2]; Mo=np.cross(cg,g)+np.cross(p,F)
+            if N<=0: return 0.
+            q=np.array([Mo[1],-Mo[0]])/N
+            if margin(sup,q)<=0: return 99.                             # tips first; covered by the tipping factor
+            cap=mu*loads(sup,q,N)+np.r_[np.zeros(len(feet)),np.full(len(sup)-len(feet),spade)]
+            return slide_fos(pts,cap,R[:2],Mo[2])
         for mode in ('axis_horizontal','any'):
-            tip=(99,None); sl=(99,None)
-            for cn,p in t['cut_points'].items():
-                face=np.array((t.get('face_normal') or {}).get(cn,[-1,0,0]),float); p=np.array(p,float)
+            tip=(99,None); al=[]
+            for cn,(p,face,cg,_) in pos.items():
                 for a,F in tool_forces(t,face,Ft,rn,mode):
                     for A,B in zip(h,np.roll(h,-1,0)):
-                        A3=np.array([*A,0.]); tt=np.array([*(B-A),0.]); tt/=np.linalg.norm(tt)
-                        # about a CCW edge, positive moment lifts the inside = overturning; gravity gives mg<0
-                        mg=(np.cross(cg-A3,g)@tt).max(); mf=np.cross(p-A3,F)@tt
+                        A3=np.array([*A,0.]); tt=np.array([*(B-A),0.]); tt/=np.linalg.norm(tt); r=cg-A3
+                        # about a CCW edge, positive moment lifts the inside = overturning; worst slope direction found exactly
+                        v=np.cross(tt,r); mg=W*(math.sin(th)*math.hypot(v[0],v[1])-math.cos(th)*v[2]); mf=np.cross(p-A3,F)@tt
                         fos=99 if mf<=0 else -mg/mf
                         if fos<tip[0]: tip=(fos,[cn,a])
-                    Mf=np.cross(p,F)
-                    for k in range(len(az)):
-                        R=g[k]+F; N=-R[2]; Mo=np.cross(cg,g[k])+Mf
-                        if N<=0: sl=(0,[cn,a,k*45]); continue
-                        q=np.array([Mo[1],-Mo[0]])/N                      # centre of pressure
-                        if margin(sup,q)<=0: continue                      # tips first; reported by tipping FoS
-                        cap=mu*loads(sup,q,N)+np.r_[np.zeros(len(feet)),np.full(len(sup)-len(feet),spade)]
-                        # cheap upper bound first: pure translation
-                        ub=cap.sum()/max(1.,math.hypot(R[0],R[1]))
-                        if ub*_IN>=sl[0] and sl[0]<1.0: continue
-                        v=slide_fos(pts,cap,R[:2],Mo[2])
-                        if v<sl[0]: sl=(v,[cn,a,k*45])
-            o[mode]={'tipping_fos':round(float(tip[0]),2),'tip_case':tip[1],'sliding_fos':round(float(sl[0]),2),'slide_case':sl[1]}
-    out['cog_mine']=[round(float(v),2) for v in cg]; out['mass_t']=round(M/1000,1); return out
+                    al+=[(slide(cn,F,math.radians(k)),cn,a,k,F) for k in range(0,360,45)]
+            al.sort(key=lambda x:x[0]); best=al[0]
+            for _,cn,a,k,F in al[:12]:
+                for d in (-30,-20,-10,10,20,30):
+                    v=slide(cn,F,math.radians(k+d)); best=min(best,(v,cn,a,(k+d)%360,F),key=lambda x:x[0])
+            o[mode]={'tipping_fos':round(float(tip[0]),3),'tip_case':tip[1],'sliding_fos':round(float(best[0]),3),'slide_case':list(best[1:4])}
+    out['cog_mine']=[round(float(v),2) for v in cg0]; out['mass_t']=round(M/1000,1); return out
+def low(t,u):
+    """low estimate: chain field factor and the 0.4 penalty floor"""
+    D=P['cutting_model']; x=(u/t['ucs_limit_MPa']-D['ucs_ratio_full'])/(1-D['ucs_ratio_full']); return 0 if x>1 else icr(t['power_kW'],u)*D['chain_field_factor_low']*(1-0.6*max(0,x))
 def production(c):
     t=c['tool']; rho=P['rock']['density_t_m3']['value']; out={}
     for u in (50,75,100):
         if t['type']=='breaker': q=c['tool']['breaker_rate_m3_h'][u]        # agent supplies, with source
-        else: q=icr(t['power_kW'],u,t['ucs_limit_MPa'])*t.get('cutting_multiplier',1)
-        out[f'UCS{u}']={'net_m3_h':round(q,1),'net_t_h':round(q*rho,1),'shift_avg_t_h':round(q*rho*P['duty']['time_split']['cutting'],1)}
+        else: q=icr(t['power_kW'],u,t['ucs_limit_MPa'])
+        out[f'UCS{u}']={'net_m3_h':round(q,1),'net_t_h':round(q*rho,1),'shift_avg_t_h':round(q*rho*P['duty']['time_split']['cutting'],1),'low_net_t_h':None if t['type']=='breaker' else round(low(t,u)*rho,1)}
     return out
 def power(c,mass):
     d=c['drive']; W=mass*G/1000; th=math.radians(S['slope_walk_deg']['value']); eps=C['specific_resistance']
