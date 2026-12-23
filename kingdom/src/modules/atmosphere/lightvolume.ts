@@ -3,16 +3,47 @@
  * Every material samples them once, so small lights are free no matter how many there are.
  *   texture 0: rgb = sqrt(light / range), a = sky visibility
  *   texture 1: xyz = dominant light direction * directionality, packed to 0..1
- * Version 0 fills the volume at start-up without occlusion. An offline bake with occlusion can replace it (loadBaked).
+ * The good version, with occlusion and one bounce, comes from tools/atmosphere/bake_lights.py. Lights that are not in that file
+ * (new, moved, or grey-box) are added at start-up into a second, coarser volume without occlusion.
  */
 import { Box3, ClampToEdgeWrapping, Data3DTexture, LinearFilter, RGBAFormat, UnsignedByteType, Vector3 } from 'three';
-import type { BakedLight } from '../../core/types';
+import type { BakedLight, Ctx } from '../../core/types';
 import type { SharedUniforms } from '../../core/uniforms';
 
 const RANGE = 6;
 
+const volume = (d: Uint8Array<ArrayBuffer>, nx: number, ny: number, nz: number): Data3DTexture => {
+  const t = new Data3DTexture(d, nx, ny, nz);
+  t.format = RGBAFormat; t.type = UnsignedByteType; t.minFilter = t.magFilter = LinearFilter;
+  t.wrapS = t.wrapT = t.wrapR = ClampToEdgeWrapping; t.unpackAlignment = 1; t.needsUpdate = true;
+  return t;
+};
+/** One dark voxel: stands in while there is no bake. */
+export const emptyVolume = (): Data3DTexture => volume(new Uint8Array([0, 0, 0, 255]), 1, 1, 1);
+
+export interface LightBake { min: number[]; size: number[]; lights: number[][]; colour: Data3DTexture; dir: Data3DTexture }
+
+/** Reads the file written by bake_lights.py. Null when there is none. */
+export async function loadBake(ctx: Ctx): Promise<LightBake | null> {
+  const raw = await ctx.assets.bytes('atmosphere/lights.bin').catch(() => null);
+  if (!raw || new TextDecoder().decode(new Uint8Array(raw, 0, 4)) !== 'KLIT') return null;
+  const n = new DataView(raw).getUint32(4, true), h = JSON.parse(new TextDecoder().decode(new Uint8Array(raw, 8, n))) as { min: number[]; size: number[]; dim: [number, number, number]; range: number; lights: number[][] };
+  if (h.range !== RANGE) return null;
+  const body = new Uint8Array(await new Response(new Blob([new Uint8Array(raw, 8 + n)]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+  const count = h.dim[0] * h.dim[1] * h.dim[2], dir = new Uint8Array(count * 4);
+  for (let i = 0, a = count * 4, b = 0; i < count; i++) { dir[b++] = body[a++]; dir[b++] = body[a++]; dir[b++] = body[a++]; dir[b++] = 255; }
+  return { ...h, colour: volume(body.slice(0, count * 4), ...h.dim), dir: volume(dir, ...h.dim) };
+}
+
+/** Lights the bake does not know. If most of the baked lights no longer exist, the file is out of date and null is returned. */
+export function missingLights(bake: LightBake, lights: BakedLight[]): BakedLight[] | null {
+  const near = (p: { x: number; y: number; z: number }, q: number[]): boolean => Math.abs(p.x - q[0]) < 0.25 && Math.abs(p.y - q[1]) < 0.25 && Math.abs(p.z - q[2]) < 0.25;
+  const alive = bake.lights.filter((q) => lights.some((l) => near(l.position, q))).length;
+  return alive < bake.lights.length * 0.9 ? null : lights.filter((l) => !bake.lights.some((q) => near(l.position, q)));
+}
+
 export function buildLightVolume(U: SharedUniforms, lights: BakedLight[], bounds: Box3, cell = 1): void {
-  if (!lights.length) return;
+  if (!lights.length) { U.uLightVolScale.value = 0; return; }
   const size = bounds.getSize(new Vector3()), nx = Math.ceil(size.x / cell), ny = Math.ceil(size.y / cell), nz = Math.ceil(size.z / cell), n = nx * ny * nz;
   const rgb = new Float32Array(n * 3), dir = new Float32Array(n * 3);
   for (const l of lights) {
@@ -35,14 +66,8 @@ export function buildLightVolume(U: SharedUniforms, lights: BakedLight[], bounds
     for (let k = 0; k < 3; k++) { a[i * 4 + k] = 255 * Math.sqrt(Math.min(1, rgb[i * 3 + k] / RANGE)); b[i * 4 + k] = 127.5 + 127.5 * Math.max(-1, Math.min(1, dir[i * 3 + k] / Math.max(L, 1e-4))); }
     a[i * 4 + 3] = 255; b[i * 4 + 3] = 255;
   }
-  const make = (d: Uint8Array<ArrayBuffer>) => {
-    const t = new Data3DTexture(d, nx, ny, nz);
-    t.format = RGBAFormat; t.type = UnsignedByteType; t.minFilter = t.magFilter = LinearFilter;
-    t.wrapS = t.wrapT = t.wrapR = ClampToEdgeWrapping; t.unpackAlignment = 1; t.needsUpdate = true;
-    return t;
-  };
   U.uLightVol.value?.dispose(); U.uLightVolDir.value?.dispose();
-  U.uLightVol.value = make(a); U.uLightVolDir.value = make(b);
+  U.uLightVol.value = volume(a, nx, ny, nz); U.uLightVolDir.value = volume(b, nx, ny, nz);
   U.uLightVolMin.value.copy(bounds.min);
   U.uLightVolSize.value.set(nx * cell, ny * cell, nz * cell);
   U.uLightVolScale.value = RANGE;

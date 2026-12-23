@@ -1,8 +1,8 @@
 /** Paint module: the shared painterly material, its texture arrays and the brush map. Owned by the paint agent. */
 import {
-  AdditiveBlending, DataArrayTexture, DataTexture, DoubleSide, FrontSide, GLSL3, LinearFilter, LinearMipmapLinearFilter,
+  AdditiveBlending, type BufferAttribute, DataArrayTexture, DataTexture, DoubleSide, FrontSide, GLSL3, LinearFilter, LinearMipmapLinearFilter,
   Mesh, NoColorSpace, NormalBlending, RepeatWrapping, RGBAFormat, ShaderMaterial, SRGBColorSpace, UnsignedByteType,
-  Color, type Material, type Object3D, type Texture,
+  Color, type Material, type Object3D, type Texture, Vector4,
 } from 'three';
 import { K_COMMON, K_UNIFORMS, K_WIND } from '../../core/glsl';
 import { SURFACE_LAYERS, type MaterialLibrary, type SpecialId, type SurfaceId } from '../../core/materials';
@@ -77,6 +77,38 @@ function placeholderBrush(size = 512): DataTexture {
   return t;
 }
 
+/** Per layer: flat stand-in colour (linear) and 1 while no painting is loaded. */
+const uLayerFlat = { value: Array.from({ length: 32 }, () => new Vector4(0.5, 0.5, 0.5, 1)) };
+
+/**
+ * Per layer, for paintings made of stones, planks or tiles: how much each single one differs in value (x), warmth (y) and tilt (z).
+ * The number of every stone is in the data map, so no two repeats of a tile look the same.
+ */
+const VARIETY: Partial<Record<SurfaceId, [number, number, number]>> = {
+  stone_ivory: [0.075, 0.050, 0.045], stone_trim: [0.040, 0.030, 0.020], paving_ivory: [0.080, 0.050, 0.030], slate_teal: [0.130, 0.070, 0.060],
+  stone_ruin: [0.100, 0.050, 0.050], brick_soot: [0.130, 0.060, 0.040], cobble_wet: [0.110, 0.050, 0.060], wood_plank: [0.140, 0.050, 0.030],
+  wood_beam: [0.100, 0.040, 0.030], metal_rust: [0.100, 0.050, 0.035], shingle_scrap: [0.150, 0.060, 0.060], door_royal: [0.060, 0.030, 0.015],
+};
+const uLayerVariety = {
+  value: Array.from({ length: 32 }, (_, layer) => {
+    const v = (Object.entries(VARIETY) as [SurfaceId, [number, number, number]][]).find(([id]) => SURFACE_LAYERS[id] === layer)?.[1];
+    return new Vector4(...(v ?? [0, 0, 0]), 0);
+  }),
+};
+
+/** Called by the loader: these layers have a painting now. */
+export function markPainted(ids: SurfaceId[]): void { for (const id of ids) uLayerFlat.value[SURFACE_LAYERS[id]].w = 0; }
+
+/** glTF counts V from the top, Blender and patterns.json from the bottom. Turn it back once per geometry, so paint is never upside down. */
+const turned = new WeakSet<object>();
+function turnUv(mesh: Mesh): void {
+  const uv = mesh.geometry.getAttribute('uv') as BufferAttribute | undefined;
+  if (!uv || turned.has(uv)) return;
+  turned.add(uv);
+  for (let i = 0; i < uv.count; i++) uv.setY(i, 1 - uv.getY(i));
+  uv.needsUpdate = true;
+}
+
 const DEFAULT_ATTRIBUTES = { aPaint: [1, 0, 0.5, 0], aTint: [1, 1, 1, 0], uv: [0, 0], normal: [0, 1, 0] };
 
 export function createMaterialLibrary(U: SharedUniforms): MaterialLibrary {
@@ -87,6 +119,8 @@ export function createMaterialLibrary(U: SharedUniforms): MaterialLibrary {
   for (const [id, layer] of Object.entries(SURFACE_LAYERS)) {
     const d = LAYER_DEFAULTS[id as SurfaceId];
     U.uLayerInfo.value[layer].set(d[1], d[2], d[3], d[4]);
+    const flat = new Color(d[0]);
+    uLayerFlat.value[layer].set(flat.r, flat.g, flat.b, 1);
   }
 
   const uDebug = { value: Number(new URLSearchParams(location.search).get('dbg') ?? 0) };
@@ -97,7 +131,7 @@ export function createMaterialLibrary(U: SharedUniforms): MaterialLibrary {
       glslVersion: GLSL3,
       defines: { ...(o.defines ?? {}) },
       // shared uniforms are passed by reference, so one update reaches every material
-      uniforms: { ...(U as unknown as Record<string, { value: unknown }>), uDebug, ...(o.uniforms ?? {}) } as ShaderMaterial['uniforms'],
+      uniforms: { ...(U as unknown as Record<string, { value: unknown }>), uDebug, uLayerFlat, uLayerVariety, ...(o.uniforms ?? {}) } as ShaderMaterial['uniforms'],
       vertexShader: `${K_UNIFORMS}\n${K_COMMON}\n${K_WIND}\n${o.vertex}`,
       fragmentShader: `precision highp sampler2DArray;\nprecision highp sampler3D;\nprecision highp sampler2DShadow;\n${K_UNIFORMS}\n${K_COMMON}\n${K_ATMOSPHERE}\n${K_PAINT}\n${o.fragment}`,
       transparent: o.transparent ?? o.additive ?? false,
@@ -151,6 +185,7 @@ export function createMaterialLibrary(U: SharedUniforms): MaterialLibrary {
         const mesh = o as Mesh;
         const name = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material).name.replace(/\.\d+$/, '');
         mesh.material = name === 'surface' ? surface : name === 'cloth' ? cloth : get(name as SurfaceId);
+        if (mesh.material === surface || mesh.material === cloth) turnUv(mesh);
       });
     },
     setTextures(t: { albedo?: Texture; data?: Texture; brush?: Texture }) {

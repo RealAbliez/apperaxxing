@@ -6,7 +6,7 @@ uniform sampler2D uBrush;
 
 struct KSurface {
   vec3 albedo;
-  vec3 N;        // shading normal (after dab tilt)
+  vec3 N;        // shading normal (after relief and dab tilt)
   vec3 Ng;       // geometric normal
   float ao;
   float gloss;
@@ -15,12 +15,27 @@ struct KSurface {
   vec3 emissive;
 };
 
-/** World-anchored brush marks whose size on screen stays roughly constant. uvMetres = surface coordinates in metres. */
+/** Strokes grow with distance so that they keep roughly the same size on screen. 1 up to 5 m. */
+float kStrokeScale(float viewDist) { return exp2(log2(max(viewDist, 5.0) / 5.0) * 0.8); }
+
+/** Tilt of the single stone we are on (world space). It moves the light border stone by stone. Set by the surface shader. */
+vec3 kTilt = vec3(0.0);
+/** The next larger strokes, set by kBrush: they shape the border between light and shade. */
+vec4 kWide = vec4(0.5);
+
+/**
+ * World-anchored brush marks. uvMetres = surface coordinates in metres. R threshold, G value variation, BA dab tilt.
+ * One tile is 2 m close by, then 4, 8, 16 m ..., so walls that are a multiple of 8 m around close without a seam.
+ */
 vec4 kBrush(vec2 uvMetres, float viewDist) {
-  float l = log2(max(viewDist, 3.0) / 5.0) * 0.8;
+  float l = log2(max(viewDist, 5.0) / 5.0) * 0.8;
   float i = floor(l), f = smoothstep(0.25, 0.75, l - i);
-  vec4 a = texture(uBrush, uvMetres * 0.42 * exp2(-i));
-  vec4 b = texture(uBrush, uvMetres * 0.42 * exp2(-i - 1.0) + 0.37);
+  float s = 0.5 * exp2(-i);
+  vec2 gx = dFdx(uvMetres) * s, gy = dFdy(uvMetres) * s;   // explicit, because the scale jumps from one octave to the next
+  vec2 p = uvMetres * s;
+  vec4 b = textureGrad(uBrush, p * 0.5 + (i + 1.0) * 0.37, gx * 0.5, gy * 0.5);
+  vec4 a = f < 1.0 ? textureGrad(uBrush, p + i * 0.37, gx, gy) : b;
+  kWide = f > 0.0 ? mix(b, textureGrad(uBrush, p * 0.25 + (i + 2.0) * 0.37, gx * 0.25, gy * 0.25), f) : b;
   return mix(a, b, f);
 }
 
@@ -40,42 +55,74 @@ vec3 kDabNormal(vec3 n, vec4 brush, float amount) {
 
 /** Three soft steps: shade, half-tone, light. */
 float kRamp(float x) {
-  return smoothstep(-0.10, 0.10, x) * 0.52 + smoothstep(0.26, 0.52, x) * 0.48;
+  return smoothstep(-0.08, 0.10, x) * 0.56 + smoothstep(0.34, 0.60, x) * 0.44;
+}
+
+/**
+ * Light on pigment the way a painter mixes it. A plain product makes warm light on a warm surface far too saturated
+ * (amber on rust turns pure red). Here light and pigment of a similar hue meet half-way; opposite hues still multiply.
+ */
+vec3 kPigment(vec3 albedo, vec3 light) {
+  vec3 m = albedo * light;
+  float la = max(kLuma(albedo), 1e-4), ll = max(kLuma(light), 1e-4);
+  vec3 ca = albedo / la - 1.0, cl = light / ll - 1.0;
+  float na = length(ca), nl = length(cl);
+  float same = kSat(dot(ca, cl) / max(na * nl, 1e-4)) * smoothstep(0.04, 0.34, na) * smoothstep(0.04, 0.34, nl);
+  vec3 meet = (1.0 + 0.5 * (ca + cl)) * kLuma(m);
+  return mix(m, max(meet, 0.0), same);
 }
 
 vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
   float low = kLow(wp.y);
   vec3 V = normalize(cameraPosition - wp);
   float j = brush.r - 0.5;
+  float stroke = kStrokeScale(viewDist);
 
-  // ---- key light
-  float ndl = dot(s.N, uKeyDir);
+  // ---- key light. The zone where strokes break the light edge is about one stroke wide, however slowly the surface turns:
+  // round towers get one deliberate border of a few broad dabs, and flat walls stay calm.
+  float nd0 = dot(s.Ng, uKeyDir);
+  float perMetre = length(vec2(dFdx(nd0), dFdy(nd0))) / max(length(vec2(length(dFdx(wp)), length(dFdy(wp)))), 1e-5);
+  float turn = min(perMetre * 0.46 * stroke, 0.30);
+  float bump = dot(s.N, uKeyDir) - nd0;
+  float grain = bump * (1.0 - smoothstep(0.06, 0.22, abs(bump)));   // fine relief shades gently, only joints and edges move the border
+  float ndl = nd0 + (bump - grain) * 0.75 + dot(kTilt, uKeyDir);
+  float broad = mix(kWide.r, brush.r, 0.7 * smoothstep(12.0, 60.0, viewDist)) - 0.5;   // a few broad dabs close by, smaller ones on far towers
+  float x = ndl + j * 0.03 + (broad + j * 0.22) * turn;
   float shadow = 1.0;
   if (ndl > -0.25 || s.translucency > 0.0) {
-    vec3 wobble = (vec3(brush.b, brush.a, brush.g) - 0.5) * mix(0.10, 0.9, kSat(viewDist / 90.0));
-    shadow = kKeyShadow(wp + wobble, s.Ng, viewDist, mix(0.05, 0.16, kSat(viewDist / 40.0)));
-    shadow = smoothstep(0.12, 0.88, shadow + j * 0.5);
+    vec3 t = normalize(abs(s.Ng.y) < 0.92 ? cross(vec3(0, 1, 0), s.Ng) : cross(vec3(1, 0, 0), s.Ng));
+    vec2 w = (vec2(brush.g, brush.a) - 0.5) * 0.11 * stroke;      // shift whole dabs along the surface, by about half a stroke
+    vec3 lift = s.Ng * (0.02 + 0.09 * (1.0 - kSat(nd0 * 2.5)));   // where light only grazes, a surface must not shade itself
+    shadow = kKeyShadow(wp + lift + t * w.x + cross(s.Ng, t) * w.y, s.Ng, viewDist, mix(0.05, 0.16, kSat(viewDist / 40.0)));
+    shadow = smoothstep(0.14, 0.86, shadow + j * 0.34);
   }
   // The key belongs to the world the camera is in; the other world gets it without shadows, dimmed.
   float mine = 1.0 - abs(low - uWorldMix);
-  float lit = kRamp(ndl + j * 0.34) * mix(0.35, shadow, mine);
-  float back = s.translucency * kRamp(-ndl + j * 0.3) * shadow;
+  float hit = mix(0.35, shadow, mine);
+  float lit = kRamp(x) * hit * (1.0 + grain * 1.6);
+  float back = s.translucency * kRamp(-ndl + j * 0.2) * shadow;
   vec3 key = mix(uSunColor, uKeyColor, uWorldMix) * (lit + back * 0.6);
   key *= mix(1.0, step(0.5, uWorldMix), step(0.5, low));
 
-  // ---- a thin, more saturated band where light turns to shade
-  float band = lit * (1.0 - lit) * 4.0;
-  vec3 warmAlbedo = s.albedo * s.albedo / max(kLuma(s.albedo), 0.08);
+  // ---- a thin, more saturated band exactly where light turns to shade
+  float e1 = smoothstep(-0.10, 0.14, x);
+  float band = max(4.0 * e1 * (1.0 - e1) * hit, 4.0 * shadow * (1.0 - shadow) * step(0.0, x)) * mine;
+  float la = kLuma(s.albedo);
+  vec3 rich = s.albedo * s.albedo / max(la, 0.08);
 
-  // ---- ambient with coloured occlusion
+  // ---- ambient with coloured occlusion. In shade the pigment leans towards the shade colour: shadows are colours, not grey.
   vec3 shadeTint = mix(uUpShade, uLoShade, low);
   vec3 dir;
   vec4 vol = kVolume(wp, s.Ng, dir);
   float occ = s.ao * mix(1.0, vol.a, low);
-  vec3 amb = kAmbient(s.N, low) * mix(shadeTint * 0.55, vec3(1.0), occ);
+  vec3 shadeHue = shadeTint / max(kLuma(shadeTint), 1e-3);
+  vec3 amb = kAmbient(s.N, low);
+  float inShade = 1.0 - smoothstep(0.0, 0.45, lit);
+  amb = mix(amb, kLuma(amb) * shadeHue, 0.36 * inShade) * mix(shadeTint * 0.62, vec3(1.0), occ);
+  vec3 cool = mix(s.albedo, la * shadeHue, 0.20 * inShade * (1.0 - s.metal));
 
   // ---- baked small lights
-  float vdl = 0.55 + 0.75 * dot(s.N, dir) + j * 0.3 * length(dir);
+  float vdl = 0.55 + 0.75 * dot(s.N, dir) + j * 0.16 * length(dir);
   vec3 local = vol.rgb * (0.35 + 0.85 * smoothstep(0.1, 0.95, vdl)) * mix(0.45, 1.0, s.ao);
 
   // ---- real-time small lights
@@ -85,14 +132,14 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
     vec3 d = uPointPos[i].xyz - wp; float dist = length(d);
     if (dist > r) continue;
     float at = 1.0 - dist / r; at *= at;
-    local += uPointColor[i] * at * kRamp(dot(s.N, d / max(dist, 1e-3)) + j * 0.3);
+    local += uPointColor[i] * at * kRamp(dot(s.N, d / max(dist, 1e-3)) + j * 0.12);
   }
 
   // ---- sun shafts in the undercity
-  if (low > 0.5) key += uShaftColor * kShaft(wp, s.N, j);
+  if (low > 0.5) key += uShaftColor * kShaft(wp, s.N, j * 0.5);
 
-  vec3 light = key + amb + local;
-  vec3 c = mix(s.albedo, warmAlbedo, band * 0.35 * mine) * light * (1.0 - s.metal * 0.45);
+  float body = 1.0 - s.metal * 0.45;
+  vec3 c = (kPigment(mix(s.albedo, rich, band * 0.55), key + local) + cool * amb) * body;
 
   // ---- soft stepped highlight for metal, wet and polished surfaces
   if (s.gloss > 0.02) {
@@ -102,14 +149,14 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
     vec3 env = kAmbient(R, low) * 1.3 + local * 0.6;
     float fr = pow(1.0 - kSat(dot(s.N, V)), 4.0);
     vec3 f0 = mix(vec3(0.06), s.albedo * 1.25, s.metal);
-    c += (sp * key * 1.4 + env * (0.3 + 0.7 * fr) * s.ao) * f0 * s.gloss * 1.6;
+    c += kPigment(f0, sp * key * 1.4 + env * (0.3 + 0.7 * fr) * s.ao) * s.gloss * 1.6;
   }
 
   // ---- subtle painted rim
   float rim = pow(1.0 - kSat(dot(s.Ng, V)), 3.2);
   rim *= smoothstep(0.35, 0.7, brush.g) * s.ao;
   vec3 rimCol = mix(uUpSky * 0.9 + uSunColor * 0.16 * kSat(dot(-V, uSunDir) + 0.5), uLoSky * 1.2 + local * 0.5, low);
-  c += rimCol * rim * 0.30 * (0.3 + kLuma(s.albedo));
+  c += rimCol * rim * 0.30 * (0.3 + la);
 
   return c + s.emissive;
 }

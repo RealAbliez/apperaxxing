@@ -1,21 +1,57 @@
 /** Atmosphere module: sun, ambient, shadows, sky, fog, post-processing and the blend between worlds. */
-import { Box3, Vector3 } from 'three';
+import { Box3, Vector3, Vector4, type DataTexture, type ShaderMaterial, type Texture } from 'three';
 import type { Ctx, KingdomModule } from '../../core/types';
-import { hex } from '../../core/uniforms';
-import { buildLightVolume } from './lightvolume';
+import { hex, type SharedUniforms } from '../../core/uniforms';
+import { loadAir, plainAir } from './air';
+import { CloudSea, loadClouds, type CloudAssets } from './clouds';
+import { createDome, loadSky } from './dome';
+import { ATMO2 } from './glsl';
+import { buildLightVolume, emptyVolume, loadBake, missingLights, type LightBake } from './lightvolume';
+import { EXPOSURE, LOOK } from './look';
 import { FramePipeline } from './post';
 import { KeyShadows } from './shadows';
+import { Sunbeams } from './shafts';
 import { createSky } from './sky';
+
+/** A colour as it shall look on the screen, not converted to linear light. */
+const paint = (h: string): Vector3 => new Vector3(parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)).divideScalar(255);
+
+/** Uniforms this module adds to the shared set. Declared in glsl.ts, so every material has them. */
+function ownUniforms(layout: Ctx['layout']) {
+  const { cloudHole, cloudTop } = layout.levels;
+  return {
+    uAirMap: { value: plainAir() as DataTexture },
+    uGap: { value: new Vector4(cloudHole.center[0], cloudHole.center[1], cloudHole.radius, cloudTop) },
+    uCloudFog: { value: 0 },
+    uFogLoCorner: { value: hex('#2E2549', 0.55) },
+    uFogGold: { value: hex('#FBD8A0', 1.0) },
+    /** Depth of everything opaque, copied before the first transparent object is drawn. */
+    uSceneDepth: { value: null as Texture | null },
+    uBakeVol: { value: emptyVolume() }, uBakeDir: { value: emptyVolume() }, uBakeMin: { value: new Vector3() }, uBakeSize: { value: new Vector3(1, 1, 1) }, uBakeOn: { value: 0 },
+    uCloudCol: { value: ['#F8DCB6', '#E6BBA2', '#A894B6', '#6C7DA0'].map(paint) },
+    uCloudSun: { value: new Vector3() },
+    uPaintGain: { value: 1 },
+  };
+}
+export type AtmosphereUniforms = SharedUniforms & ReturnType<typeof ownUniforms>;
 
 export class Atmosphere implements KingdomModule {
   readonly name = 'atmosphere' as const;
   readonly shadows: KeyShadows;
   readonly pipeline: FramePipeline;
+  private readonly own: ReturnType<typeof ownUniforms>;
   private readonly keyLow = new Vector3(-0.32, 0.86, 0.40).normalize();
   private readonly sunCol = hex('#FFE2BC', 2.35);
   private readonly lowCol = hex('#8FC7C4', 0.62);
+  private sky: Awaited<ReturnType<typeof loadSky>> | null = null;
+  private cloudTex: CloudAssets | null = null;
+  private clouds: CloudSea | null = null;
+  private bake: LightBake | null = null;
+  private beams: Sunbeams | null = null;
 
   constructor(ctx: Pick<Ctx, 'renderer' | 'U' | 'layout' | 'quality'>) {
+    this.own = ownUniforms(ctx.layout);
+    Object.assign(ctx.U, this.own);
     this.shadows = new KeyShadows(ctx.renderer, ctx.U);
     this.pipeline = new FramePipeline(ctx.renderer, ctx.U);
     ctx.U.uSunDir.value.fromArray(ctx.layout.sun.toSun).normalize();
@@ -24,18 +60,46 @@ export class Atmosphere implements KingdomModule {
       ctx.U.uShaftBottom.value[i].set(...s.bottom, s.r1);
     });
     this.shadows.setSize(ctx.quality.shadowMapSize, ctx.quality.shadowCascades);
+    const s = ctx.U.uSunDir.value, flat = Math.hypot(s.x, s.z), el = 26 * Math.PI / 180;
+    this.own.uCloudSun.value.set(s.x / flat * Math.cos(el), Math.sin(el), s.z / flat * Math.cos(el));
+    if (ATMO2) this.applyLook(ctx.U);
   }
 
-  init(ctx: Ctx): void { ctx.scene.add(createSky(ctx)); }
+  private applyLook(U: SharedUniforms): void {
+    const { up, low } = LOOK;
+    this.sunCol.copy(up.key); this.lowCol.copy(low.key); this.keyLow.copy(low.keyDir);
+    U.uSunColor.value.copy(up.key);
+    U.uUpSky.value.copy(up.sky); U.uUpSide.value.copy(up.side); U.uUpBounce.value.copy(up.bounce); U.uUpShade.value.copy(up.shade);
+    U.uLoSky.value.copy(low.sky); U.uLoSide.value.copy(low.side); U.uLoBounce.value.copy(low.bounce); U.uLoShade.value.copy(low.shade);
+    U.uFogUpDensity.value = up.fogDensity; U.uShaftColor.value.copy(low.shaft);
+  }
+
+  async load(ctx: Ctx): Promise<void> {
+    // materials made before this module existed share the old uniform list: hand them the new entries too
+    for (const m of [ctx.materials.surface, ctx.materials.cloth, ctx.materials.get('glow') as ShaderMaterial]) Object.assign(m.uniforms, this.own);
+    if (!ATMO2) return;
+    const [air, sky, clouds, bake] = await Promise.all([loadAir(ctx), loadSky(ctx), loadClouds(ctx), loadBake(ctx)]);
+    this.bake = bake;
+    this.own.uAirMap.value = air; this.sky = sky; this.cloudTex = clouds;
+  }
+
+  init(ctx: Ctx): void {
+    if (this.sky && this.cloudTex) {
+      this.clouds = new CloudSea(ctx, this.cloudTex, this.pipeline.copyDepth);
+      this.beams = new Sunbeams(ctx);
+      ctx.scene.add(createDome(ctx, this.sky), this.clouds.group, this.beams.group);
+    } else ctx.scene.add(createSky(ctx));
+  }
 
   ready(ctx: Ctx): void {
-    const [cx, cz] = ctx.layout.undercity.basin.center;
-    buildLightVolume(ctx.U, ctx.lights.baked, new Box3(new Vector3(cx - 128, -4, cz - 128), new Vector3(cx + 128, 52, cz + 112)), 1.25);
+    const [cx, cz] = ctx.layout.undercity.basin.center, rest = this.bake && missingLights(this.bake, ctx.lights.baked), o = this.own;
+    if (this.bake && rest) { o.uBakeVol.value = this.bake.colour; o.uBakeDir.value = this.bake.dir; o.uBakeMin.value.fromArray(this.bake.min); o.uBakeSize.value.fromArray(this.bake.size); o.uBakeOn.value = 1; }
+    buildLightVolume(ctx.U, rest ?? ctx.lights.baked, new Box3(new Vector3(cx - 128, -4, cz - 128), new Vector3(cx + 128, 52, cz + 112)), 1.25);
   }
 
-  setQuality(ctx: Ctx): void { this.shadows.setSize(ctx.quality.shadowMapSize, ctx.quality.shadowCascades); }
+  setQuality(ctx: Ctx): void { this.shadows.setSize(ctx.quality.shadowMapSize, ctx.quality.shadowCascades); this.clouds?.setQuality(ctx); this.beams?.setQuality(ctx); }
 
-  update(ctx: Ctx, dt: number): void {
+  update(ctx: Ctx, dt: number, t: number): void {
     const { blendHigh, blendLow } = ctx.layout.levels;
     const y = ctx.camera.position.y;
     const target = 1 - Math.min(1, Math.max(0, (y - blendLow) / (blendHigh - blendLow)));
@@ -50,10 +114,23 @@ export class Atmosphere implements KingdomModule {
     U.uKeyColor.value.copy(lower ? this.lowCol : this.sunCol).multiplyScalar(fade);
     U.uSunColor.value.copy(this.sunCol);
     const g = this.pipeline.grade;
-    g.uExposure.value = 0.92 + (1.7 - 0.92) * m;
-    g.uSaturation.value = 1.1 + 0.06 * m;
-    g.uBloom.value = 0.12 + 0.16 * m;
-    g.uVignette.value = 0.24 + 0.14 * m;
+    if (this.clouds) {
+      // falling through the cloud layer: light mist in the opening, blind white inside the cloud itself
+      const c = ctx.camera.position, f = this.clouds.field, d = (y - (f.top - 10)) / 27, inside = Math.min(1, Math.max(0, (f.inland(c.x, c.z) + 12) / 30));
+      this.own.uCloudFog.value = Math.exp(-d * d) * (0.0085 + 0.055 * inside);
+    }
+    this.clouds?.update(ctx.camera, t); this.beams?.update(ctx.camera.position);
+    if (ATMO2) {
+      this.own.uPaintGain.value = 1 / (EXPOSURE.up + (EXPOSURE.low - EXPOSURE.up) * m);
+      g.uExposure.value = EXPOSURE.up + (EXPOSURE.low - EXPOSURE.up) * m;
+      g.uSaturation.value = 1.04 + 0.04 * m; g.uContrast.value = 1.0; g.uLift.value.set(0.004, 0.005, 0.009);
+      g.uBloom.value = 0.05 + 0.10 * m; g.uVignette.value = 0.10 + 0.16 * m;
+    } else {
+      g.uExposure.value = 0.92 + (1.7 - 0.92) * m;
+      g.uSaturation.value = 1.1 + 0.06 * m;
+      g.uBloom.value = 0.12 + 0.16 * m;
+      g.uVignette.value = 0.24 + 0.14 * m;
+    }
     g.uAoTint.value.copy(hex('#5A4A78')).lerp(hex('#142A38'), m);
   }
 }

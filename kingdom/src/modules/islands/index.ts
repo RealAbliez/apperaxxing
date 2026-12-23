@@ -1,7 +1,8 @@
 /** Islands, rocks and waterfalls. Owned by the islands agent. */
 import type { Ctx, KingdomModule } from '../../core/types';
 
-const MODELS: string[] = [];
+/** GLBs authored in place, relative to the hero anchor (0, 300, 0). */
+const MODELS: string[] = ['islands/hero.glb'];
 
 export class Islands implements KingdomModule {
   readonly name = 'islands' as const;

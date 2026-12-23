@@ -1,52 +1,24 @@
 /** Frame pipeline: HDR scene with depth, ambient occlusion, bloom, one grading and tone-mapping step, anti-aliasing. */
 import {
-  BufferAttribute, BufferGeometry, DepthFormat, DepthTexture, FloatType, GLSL3, HalfFloatType, LinearFilter, LinearSRGBColorSpace, Matrix4,
-  Mesh, NearestFilter, NoBlending, NoToneMapping, OrthographicCamera, PerspectiveCamera, RGBAFormat, Scene, ShaderMaterial, UnsignedByteType, Vector2, Vector3,
-  WebGLRenderTarget, type WebGLRenderer,
+  DepthFormat, DepthTexture, FloatType, HalfFloatType, LinearFilter, LinearSRGBColorSpace, Matrix4, NearestFilter, NoToneMapping, PerspectiveCamera,
+  RGBAFormat, Scene, UnsignedByteType, Vector2, Vector3, WebGLRenderTarget, type WebGLRenderer,
 } from 'three';
 import type { QualitySettings } from '../../core/quality';
 import type { SharedUniforms } from '../../core/uniforms';
 import { hex } from '../../core/uniforms';
-
-const QUAD_VERT = 'out vec2 vUv; void main() { vUv = position.xy * 0.5 + 0.5; gl_Position = vec4(position.xy, 0.0, 1.0); }';
-
-class Pass {
-  readonly material: ShaderMaterial;
-  private readonly scene = new Scene();
-  private static readonly camera = new OrthographicCamera(-1, 1, 1, -1, 0, 1);
-  constructor(name: string, fragment: string, uniforms: Record<string, { value: unknown }>, defines: Record<string, string | number> = {}) {
-    this.material = new ShaderMaterial({
-      name, glslVersion: GLSL3, uniforms: uniforms as ShaderMaterial['uniforms'], defines, vertexShader: QUAD_VERT,
-      fragmentShader: `in vec2 vUv; layout(location = 0) out vec4 outColor;\n${fragment}`, depthTest: false, depthWrite: false, blending: NoBlending,
-    });
-    const g = new BufferGeometry();
-    g.setAttribute('position', new BufferAttribute(new Float32Array([-1, -1, 0, 3, -1, 0, -1, 3, 0]), 3));
-    const m = new Mesh(g, this.material);
-    m.frustumCulled = false;
-    this.scene.add(m);
-  }
-  render(r: WebGLRenderer, target: WebGLRenderTarget | null): void { r.setRenderTarget(target); r.render(this.scene, Pass.camera); }
-}
-
-const DEPTH_FUNCS = /* glsl */ `
-uniform highp sampler2D tDepth; uniform mat4 uInvProj; uniform vec2 uTexel;
-vec3 viewPos(vec2 uv) {
-  float d = texture(tDepth, uv).r;
-  #ifdef USE_REVERSED_DEPTH_BUFFER
-    float z = d;
-  #else
-    float z = d * 2.0 - 1.0;
-  #endif
-  vec4 p = uInvProj * vec4(uv * 2.0 - 1.0, z, 1.0); return p.xyz / p.w;
-}`;
+import { ATMO2 } from './glsl';
+import { K_TONE } from './look';
+import { AirMarch } from './march';
+import { DEPTH_FUNCS, Pass } from './pass';
 
 export class FramePipeline {
   private main!: WebGLRenderTarget; private ao!: WebGLRenderTarget; private aoB!: WebGLRenderTarget; private ldr!: WebGLRenderTarget;
   private readonly down: WebGLRenderTarget[] = []; private readonly up: WebGLRenderTarget[] = [];
   private readonly aoPass: Pass; private readonly aoBlur: Pass; private readonly downPass: Pass; private readonly upPass: Pass;
   private readonly composite: Pass; private readonly aa: Pass;
+  readonly march: AirMarch;
   private size = new Vector2(1, 1); private msaa = -1; private readonly invProj = { value: new Matrix4() };
-  private readonly black: WebGLRenderTarget;
+  private readonly black: WebGLRenderTarget; private depthCopy!: WebGLRenderTarget;
   readonly grade = {
     uExposure: { value: 1 },
     uLift: { value: new Vector3(0.012, 0.012, 0.022) }, uGamma: { value: new Vector3(1, 1, 1) }, uGain: { value: new Vector3(1, 1, 1) },
@@ -102,7 +74,15 @@ export class FramePipeline {
         for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) c += texture(tSrc, vUv + vec2(x, y) * uTexel).rgb * k[x + 1] * k[y + 1];
         outColor = vec4(c / 16.0 + texture(tBase, vUv).rgb, 1.0);
       }`, { tSrc: { value: null }, tBase: { value: null }, uTexel: { value: new Vector2() } });
+    this.march = new AirMarch(U);
     this.composite = new Pass('composite', /* glsl */ `
+      ${DEPTH_FUNCS} uniform sampler2D tAir; uniform float uAir;
+      /** Light in the air, brought up from low resolution without bleeding over silhouettes. */
+      vec3 airLight() {
+        float z = -viewPos(vUv).z; vec2 size = vec2(textureSize(tAir, 0)), p = vUv * size - 0.5, f = fract(p); ivec2 i = ivec2(floor(p)), hi = ivec2(size) - 1; vec4 s = vec4(0.0);
+        for (int k = 0; k < 4; k++) { ivec2 o = ivec2(k & 1, k >> 1); vec4 q = texelFetch(tAir, clamp(i + o, ivec2(0), hi), 0); vec2 b = mix(1.0 - f, f, vec2(o)); float w = b.x * b.y / (0.02 + abs(q.a - z) / z); s += vec4(q.rgb, 1.0) * w; }
+        return s.rgb / max(s.a, 1e-5);
+      }
       uniform sampler2D tColor, tAO, tBloom; uniform float uExposure, uSaturation, uContrast, uVignette, uBloom, uAoAmount, uWorldMix; uniform vec3 uLift, uGamma, uGain, uAoTint;
       vec3 tone(vec3 x) { // filmic curve with a soft shoulder, hue preserving
         float p = max(x.r, max(x.g, x.b)); vec3 r = x / max(p, 1e-5);
@@ -110,21 +90,23 @@ export class FramePipeline {
         r = mix(r, vec3(1.0), pow(clamp((p - 1.2) / 9.0, 0.0, 1.0), 0.7) * 0.75);
         return r * clamp(t, 0.0, 1.0);
       }
+      ${K_TONE}
       void main() {
-        vec3 c = texture(tColor, vUv).rgb; float ao = texture(tAO, vUv).r;
+        vec4 src = texture(tColor, vUv); vec3 c = src.rgb; float ao = texture(tAO, vUv).r;
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
-        ao = mix(1.0, ao, uAoAmount * (1.0 - smoothstep(1.0, 3.5, l)));
+        ao = mix(1.0, ao, uAoAmount * (1.0 - smoothstep(1.0, 3.5, l)) * ${ATMO2 ? 'clamp(src.a, 0.0, 1.0)' : '1.0'});   // alpha: how much of the solid picture shows through the clouds
         c *= mix(uAoTint * 1.1, vec3(1.0), ao);
+        if (uAir > 0.0) c += airLight();
         c += texture(tBloom, vUv).rgb * uBloom;
         vec2 q = vUv - 0.5; c *= 1.0 - uVignette * smoothstep(0.12, 0.62, dot(q, q) * 1.35);
-        c = tone(c * uExposure);
+        c = ${ATMO2 ? 'kTone' : 'tone'}(c * uExposure);
         c = pow(max(c, 0.0), 1.0 / uGamma) * uGain; c = c + uLift * (1.0 - c);
         float g = dot(c, vec3(0.2126, 0.7152, 0.0722)); c = mix(vec3(g), c, uSaturation); c = (c - 0.42) * uContrast + 0.42;
         c = clamp(c, 0.0, 1.0);
         c = mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
         c += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
         outColor = vec4(c, 1.0);
-      }`, { tColor: { value: null }, tAO: { value: null }, tBloom: { value: null }, uWorldMix: U.uWorldMix, ...this.grade });
+      }`, { tColor: { value: null }, tAO: { value: null }, tBloom: { value: null }, tAir: { value: null }, uAir: { value: 0 }, tDepth: { value: null }, uInvProj: this.invProj, uTexel: texel, uWorldMix: U.uWorldMix, ...this.grade });
     this.aa = new Pass('fxaa', /* glsl */ `
       uniform sampler2D tSrc; uniform vec2 uTexel;
       float L(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
@@ -145,10 +127,14 @@ export class FramePipeline {
   resize(w: number, h: number, q: QualitySettings): void {
     if (this.size.x === w && this.size.y === h && this.msaa === q.msaa) return;
     this.size.set(w, h); this.msaa = q.msaa;
-    [this.main, this.ao, this.aoB, this.ldr, ...this.down, ...this.up].forEach((t) => { t?.depthTexture?.dispose(); t?.dispose(); });
+    [this.main, this.depthCopy, this.ao, this.aoB, this.ldr, ...this.down, ...this.up].forEach((t) => { t?.depthTexture?.dispose(); t?.dispose(); });
     this.down.length = this.up.length = 0;
     const depth = new DepthTexture(w, h, FloatType); depth.format = DepthFormat; depth.minFilter = depth.magFilter = NearestFilter;
     this.main = new WebGLRenderTarget(w, h, { type: HalfFloatType, format: RGBAFormat, samples: q.msaa, depthTexture: depth });
+    const copy = new DepthTexture(w, h, FloatType); copy.format = DepthFormat; copy.minFilter = copy.magFilter = NearestFilter;
+    this.depthCopy = new WebGLRenderTarget(w, h, { type: UnsignedByteType, depthTexture: copy });
+    this.renderer.initRenderTarget(this.depthCopy);
+    const shared = this.U as SharedUniforms & { uSceneDepth?: { value: unknown } }; if (shared.uSceneDepth) shared.uSceneDepth.value = copy;
     const hw = Math.max(1, w >> 1), hh = Math.max(1, h >> 1);
     const small = () => new WebGLRenderTarget(hw, hh, { type: HalfFloatType, depthBuffer: false });
     this.ao = small(); this.aoB = small();
@@ -157,16 +143,29 @@ export class FramePipeline {
       this.down.push(new WebGLRenderTarget(x, y, { type: HalfFloatType, depthBuffer: false }));
       this.up.push(new WebGLRenderTarget(x, y, { type: HalfFloatType, depthBuffer: false }));
     }
+    this.march.resize(w, h, q);
     this.U.uResolution.value.set(w, h);
   }
+
+  /** Copies the depth of everything solid while the frame is being drawn, so that clouds and glows can fade softly where they touch it. */
+  readonly copyDepth = (): void => {
+    const r = this.renderer; if (r.getRenderTarget() !== this.main) return;
+    const gl = r.getContext() as WebGL2RenderingContext, get = (t: WebGLRenderTarget) => r.properties.get(t) as { __webglFramebuffer: WebGLFramebuffer; __webglMultisampledFramebuffer?: WebGLFramebuffer };
+    const from = get(this.main).__webglMultisampledFramebuffer ?? get(this.main).__webglFramebuffer, { x: w, y: h } = this.size;
+    r.state.bindFramebuffer(gl.READ_FRAMEBUFFER, from); r.state.bindFramebuffer(gl.DRAW_FRAMEBUFFER, get(this.depthCopy).__webglFramebuffer);
+    gl.blitFramebuffer(0, 0, w, h, 0, 0, w, h, gl.DEPTH_BUFFER_BIT, gl.NEAREST);
+    r.state.bindFramebuffer(gl.READ_FRAMEBUFFER, null); r.state.bindFramebuffer(gl.DRAW_FRAMEBUFFER, from);
+  };
 
   render(scene: Scene, camera: PerspectiveCamera, q: QualitySettings): void {
     const r = this.renderer, { x: w, y: h } = this.size;
     r.setRenderTarget(this.main); r.setClearColor(0x000000, 1); r.clear(); r.render(scene, camera);
+    this.invProj.value.copy(camera.projectionMatrixInverse);
+    const air = ATMO2 ? this.march.render(r, camera, this.main.depthTexture!) : null;
     let aoTex = this.black.texture; let aoAmount = this.grade.uAoAmount.value;
     if (q.ambientOcclusion) {
       const u = this.aoPass.material.uniforms;
-      this.invProj.value.copy(camera.projectionMatrixInverse); u.uProj.value.copy(camera.projectionMatrix);
+      u.uProj.value.copy(camera.projectionMatrix);
       u.tDepth.value = this.main.depthTexture; u.uTexel.value.set(2 / w, 2 / h);
       this.aoPass.render(r, this.ao);
       const b = this.aoBlur.material.uniforms;
@@ -184,6 +183,7 @@ export class FramePipeline {
     }
     const c = this.composite.material.uniforms; const keep = c.uAoAmount.value;
     c.tColor.value = this.main.texture; c.tAO.value = aoTex; c.tBloom.value = bloom; c.uAoAmount.value = aoAmount;
+    c.tAir.value = air ?? this.black.texture; c.uAir.value = air ? 1 : 0; c.tDepth.value = this.main.depthTexture;
     this.composite.render(r, this.ldr); c.uAoAmount.value = keep;
     const a = this.aa.material.uniforms; a.tSrc.value = this.ldr.texture; a.uTexel.value.set(1 / w, 1 / h);
     this.aa.render(r, null);
