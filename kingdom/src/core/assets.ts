@@ -5,6 +5,7 @@ import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { ATTRIBUTES, SURFACE_LAYERS, type MaterialLibrary, type SurfaceId } from './materials';
 import type { Socket } from './types';
+import sizes from './asset-sizes.json';
 
 export interface LoadedModel {
   root: Object3D;
@@ -23,6 +24,8 @@ export class AssetStore {
   /** Materials that a module supplies for everybody ('water', ...), and the meshes waiting for them. */
   private readonly provided = new Map<string, Material>();
   private readonly byMaterial = new Map<string, Mesh[]>();
+  /** Everything that will be downloaded, in bytes (tools/sizes.mjs). */
+  private readonly expected = Object.values(sizes as Record<string, number>).reduce((a, b) => a + b, 1);
   onProgress: (fraction: number, label: string) => void = () => {};
 
   constructor(renderer: WebGLRenderer, private readonly library: () => MaterialLibrary) {
@@ -35,7 +38,7 @@ export class AssetStore {
     this.loaded.set(key, { got, total: Math.max(total, got, 1) });
     let g = 0, t = 0;
     for (const v of this.loaded.values()) { g += v.got; t += v.total; }
-    this.onProgress(t ? g / t : 0, key);
+    this.onProgress(g / Math.max(t, this.expected), key);
   }
 
   /** Fetch bytes with progress. Throws with the path in the message when the file is missing. */

@@ -63,7 +63,7 @@ export class App {
 
   async start(onProgress: (fraction: number, label: string) => void): Promise<void> {
     const { ctx } = this;
-    ctx.assets.onProgress = onProgress;
+    ctx.assets.onProgress = (f, label) => onProgress(f * 0.85, label);
     const only = this.params.get('only')?.split(',');
     const hide = new Set(this.params.get('hide')?.split(',') ?? []);
     const viewing = this.params.has('view');
@@ -80,7 +80,11 @@ export class App {
     }));
     this.modules = [this.atmosphere, ...made.filter((m): m is KingdomModule => !!m)];
     await Promise.all([loadPaint(ctx).catch((e: unknown) => this.fail('paint', e)), ...this.modules.map(async (m) => { try { await m.load?.(ctx); } catch (e) { this.fail(m.name, e); } })]);
-    for (const m of this.modules) { try { await m.init?.(ctx); } catch (e) { this.fail(m.name, e); } }
+    for (const [i, m] of this.modules.entries()) {
+      try { await m.init?.(ctx); } catch (e) { this.fail(m.name, e); }
+      onProgress(0.85 + (0.15 * (i + 1)) / this.modules.length, 'build');
+      if (!ctx.shotMode) await new Promise((r) => setTimeout(r)); // lets the browser show the progress
+    }
     for (const m of this.modules) { try { await m.ready?.(ctx); } catch (e) { this.fail(m.name, e); } }
     this.applyQuality(ctx.quality.level);
     this.resize();
