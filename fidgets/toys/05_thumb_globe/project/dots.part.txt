@@ -1,0 +1,35 @@
+partdown 2
+part "Ball half, dimpled" {
+  material "PETG"
+  color "#e8604c"
+  made by print(walls: 4, infill: 40)
+
+  // why: chosen by optimize.py, with the crown and the pads. The other parts read it from here.
+  param ball_d: length = 33 in 26..40 "Ball diameter"
+  param dimple_w: length = 3.1 in 2..4.5 "Dimple width"
+  param dimple_deep: length = 0.45 in 0.3..0.8 "Dimple depth"
+  param dimples: count = 88 in 20..140 "Dimples"
+  let r = ball_d / 2
+
+  // Half a ball, printed on its flat face, so it needs no supports.
+  sketch half_plan on xz { half = path([0, 0], line([r, 0]), arc([0, r], center: [0, 0], way: ccw)) }
+  dome = revolve(half_plan, axis: y)
+  // The two rims make a fine V where the halves meet: it hides a small mismatch and marks the middle by touch.
+  seam = chamfer(edges(dome.bottom), 0.4)
+
+  // Dimples only sink in, so the pads and the crown still meet a true ball. They follow a sunflower spiral, so no row lines up.
+  let dimple_r = (dimple_w * dimple_w / 4 + dimple_deep * dimple_deep) / (2 * dimple_deep)
+  let far = r + dimple_r - dimple_deep
+  let up = formula(i, is: 1 - (i + 0.5) / dimples * 0.86)
+  let seeds = plot(i, from: 0, to: dimples - 1, count: dimples, at: [far * sqrt(1 - up(i) * up(i)) * cos(i * 137.508 deg), far * sqrt(1 - up(i) * up(i)) * sin(i * 137.508 deg), far * up(i)])
+  sketch dimple_plan on xz(-seeds[0][1]) { half = path([seeds[0][0], seeds[0][2] - dimple_r], arc([seeds[0][0], seeds[0][2] + dimple_r], through: [seeds[0][0] + dimple_r, seeds[0][2]])) }
+  dimple = cut(dimple_plan, axis: y, at: seeds[0][0])
+  more_dimples = repeat(dimple, at: seeds)
+
+  // The key's pocket: a slot at the seam, wider behind a sloped ledge for the key's barbs.
+  sketch pocket_plan on xz { pocket = polygon([[-4.6, -1], [4.6, -1], [4.6, 9], [5.6, 9.36], [5.6, 11], [4.1, 12.5], [-4.1, 12.5], [-5.6, 11], [-5.6, 9.36], [-4.6, 9]]) }
+  pocket = cut(pocket_plan, depth: 5.3, both: true)
+
+  frame seam_face = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(dome.bottom, at: [0, 0])
+}

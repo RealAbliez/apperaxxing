@@ -1,0 +1,4 @@
+partdown 2
+assembly "Stillwave" {
+  use rocker = part("rocker.part")
+}

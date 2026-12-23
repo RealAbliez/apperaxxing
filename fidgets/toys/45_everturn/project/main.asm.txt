@@ -1,0 +1,4 @@
+partdown 2
+assembly "Everturn" {
+  use half = part("half.part")
+}

@@ -1,0 +1,65 @@
+partdown 2
+part "Stillwave, one piece" {
+  material "PETG"
+  color "#a2607f"
+  made by print(walls: 3, infill: 25)
+
+  // Drawn as it's held: x across, z up, the front at -Y. The origin is the line where the two leaves cross, and the pad turns about it.
+  // It prints on its back (+Y), so every leaf bends in the plane of its own layers.
+
+  // The four that optimize.py chose
+  param leaf_len: length = 31 in 22..32 "Leaf length"
+  param leaf_t: length = 0.8 in 0.8..1.4 "Leaf thickness at the crossing"
+  param lean: angle = 42.5 in 30..60 "Lean of each leaf from upright"
+  param waist: length = 5 in 3..8 "Half length of the narrow waist"
+
+  param depth: length = 20 in 16..24 "Front to back"
+  param stop: angle = 18 in 15..22 "Rock each way"
+  param cradle_w: length = 3 in 2..4 "Cradle wall"
+  param slit_in: length = 0.9 in 0.6..1.2 "Slit inside the legs"
+  param leg_w: length = 2.6 in 2..4 "Leg thickness"
+  param slit_out: length = 0.5 in 0.4..0.8 "Slit outside the legs"
+  param seat: length = 3.2 in 2.5..5 "Plastic under the dish"
+  param rim: length = 2.4 in 1.5..4 "Depth of the thumb dish"
+
+  let r0 = leaf_len / 2
+  let root_z = r0 * cos(lean)
+  let half = depth / 2
+  let r_cradle = r0 + cradle_w
+  let r_leg_in = r_cradle + slit_in
+  let r_leg_out = r_leg_in + leg_w
+
+  let r_bowl = r_leg_out + slit_out
+  let floor_z = -(r_bowl + 3.4)
+  let leg_end = -48 deg
+  let ear_end = -22 deg
+  let half_wide = r_bowl + 6
+  let foot_r = 15
+  let side_r = 80
+  let tip_z = r_bowl * sin(20 deg)
+  let tip_x = half_wide - side_r + sqrt(side_r * side_r - (tip_z - floor_z - foot_r) * (tip_z - floor_z - foot_r))
+
+  // Base: a soft cup
+  sketch cup_plan on xz(-half) { cup = round(path([foot_r - half_wide, floor_z], line([half_wide - foot_r, floor_z]), arc([half_wide, floor_z + foot_r], radius: foot_r, way: ccw), arc([tip_x, tip_z], radius: side_r, way: ccw), line([-tip_x, tip_z]), arc([-half_wide, floor_z + foot_r], radius: side_r, way: ccw), arc([foot_r - half_wide, floor_z], radius: foot_r, way: ccw)), 3.2) }
+  cup = extrude(cup_plan, depth)
+  soft_front = fillet(edges(cup.front, cup.sides), 3.2)
+  soft_back = chamfer(edges(cup.back, cup.sides), 1.2)
+
+  // Hollowed by one circle about the crossing. A cradle that holds the lower leaf roots stays, on a neck whose flanks stop the legs
+  sketch bowl_plan on cup.front {
+    below_ears = polygon([[0, 0], [40 * cos(ear_end), 40 * sin(ear_end)], [40, -40], [-40, -40], [-40 * cos(ear_end), 40 * sin(ear_end)]])
+    under = rect(80, 40, center: [0, -root_z - 20])
+    cradle = round((circle(r: r_cradle) - circle(r: r0) + (circle(r: r_cradle) & under)) & below_ears, 1.3)
+    neck = polygon([[0, 0], [40 * cos(leg_end - stop), 40 * sin(leg_end - stop)], [-40 * cos(leg_end - stop), 40 * sin(leg_end - stop)]]) - circle(r: r_cradle - 1)
+    hollow = circle(r: r_bowl) - round(cradle + neck, 0.7)
+  }
+  bowl = cut(bowl_plan)
+  soft_bowl = fillet(edges(bowl.walls, cup.front + cup.top + soft_front), 0.8)
+  bed_relief = chamfer(edges(bowl.walls, cup.back + soft_back), 0.4)
+
+  // The pad floats in the bowl, held by the leaves alone
+  use pad_file = part("pad.part", leaf_len: leaf_len, lean: lean, depth: depth, cradle_w: cradle_w, slit_in: slit_in, leg_w: leg_w, seat: seat, rim: rim)
+  pad = import(pad_file)
+  use leaf_file = part("leaves.part", leaf_len: leaf_len, leaf_t: leaf_t, lean: lean, waist: waist, depth: depth)
+  leaves = import(leaf_file)
+}

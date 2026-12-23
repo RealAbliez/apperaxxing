@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8">
+<title>Fifty fidget toys</title>
+<meta name="claude:search" content="A gallery of fifty printable fidget toys shown as live 3D models that move the way they would in the hand. Filter by family, noise and hands, open a toy to turn it round, see inside it, take it apart, slow it down and read what was optimised. Full-bleed colour tiles, like a toy shop wall or product catalogue.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#17121f);--ink:light-dark(#1d1729,#f4effa);--soft:light-dark(#5b5469,#b9b0c8);--line:light-dark(#ddd7e6,#3a3249);--hot:light-dark(#e2452c,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;max-width:66ch}a{color:inherit;text-decoration-color:var(--hot);text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px;border-radius:6px}
+.pad{padding-inline:max(16px,3.2vw)}
+header{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 40px;align-items:end;padding-block:clamp(22px,3.2vw,44px) clamp(16px,2vw,26px)}
+h1{font-size:clamp(34px,5vw,52px)}
+header p{color:var(--soft)}
+nav{position:sticky;top:0;z-index:3;background:var(--bg);display:flex;gap:8px;align-items:center;overflow-x:auto;padding-block:10px;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav button,nav select,.tools button,.dl button{flex:none;min-height:44px;border:1.5px solid var(--line);background:none;border-radius:22px;padding:0 16px;cursor:pointer;white-space:nowrap}
+nav button[aria-pressed=true],.tools button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav select{appearance:none;padding-right:34px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%23888' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center}
+#count{flex:none;margin-left:auto;color:var(--soft);padding-left:12px}
+main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(168px,24.9vw)),1fr))}
+.tile{position:relative;display:block;aspect-ratio:1/1.12;text-decoration:none;background:light-dark(var(--f),color-mix(in oklab,var(--f),#120c1c 52%));color:light-dark(var(--fi),#fff);overflow:hidden}
+.tile canvas,.tile img{position:absolute;inset:0 0 auto;width:100%;aspect-ratio:1;transition:scale .3s cubic-bezier(.2,.8,.3,1)}
+.tile:hover canvas,.tile:hover img{scale:1.045}
+.tile canvas{opacity:0}.tile.live canvas{opacity:1}.tile.live img{visibility:hidden}
+.tile span{position:absolute;inset:auto 0 0;padding:0 clamp(12px,1.4vw,20px) clamp(10px,1.2vw,18px)}
+.tile b{display:block;font:700 clamp(18px,1.7vw,24px)/1.1 Gabarito,Figtree,sans-serif}
+.tile small{display:block;font-size:14px;line-height:1.35;opacity:.92}
+.none{padding-block:80px;grid-column:1/-1}
+dialog{border:0;padding:0;margin:0;width:100vw;max-width:none;height:100dvh;max-height:none;background:var(--bg);color:var(--ink)}
+dialog[open]{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr)}
+.view{position:relative;background:light-dark(var(--f),color-mix(in oklab,var(--f),#120c1c 52%));color:light-dark(var(--fi),#fff);display:grid;grid-template-rows:minmax(0,1fr) auto}
+.view canvas{width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab}.view canvas:active{cursor:grabbing}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px max(16px,2vw) max(14px,env(safe-area-inset-bottom,0px))}
+.tools button{border-color:color-mix(in oklab,currentColor,transparent 55%)}
+.tools label{display:flex;gap:10px;align-items:center;flex:1 1 170px;min-height:44px}
+input[type=range]{flex:1;accent-color:currentColor;width:60px;height:32px}
+.text{overflow-y:auto;padding:22px max(18px,2.4vw) 40px;display:grid;gap:20px;align-content:start}
+.bar{display:flex;gap:8px;justify-content:space-between;align-items:center}
+.bar button{border:0;background:none;min-width:44px;min-height:44px;padding:0 10px;cursor:pointer;border-radius:22px;font-weight:600}.bar button:hover{background:var(--line)}
+.text h2{font-size:clamp(30px,3.4vw,44px)}.text h3{font-size:20px;margin-bottom:6px}
+.lead{font-size:19px;line-height:1.4}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:12px 18px;margin:0;border-block:1.5px solid var(--line);padding-block:14px}
+dt{color:var(--soft);font-size:14px}dd{margin:0;font-weight:600}
+.vs{display:grid;gap:8px;margin-block:10px}.vs div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.vs i{grid-column:1/-1;height:12px;border-radius:6px;background:var(--line)}.vs div:first-child i{background:var(--hot)}
+.soft{color:var(--soft)}ul{margin:0;padding-left:20px}li+li{margin-top:4px}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+footer{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:34px 48px;padding-block:clamp(34px,5vw,72px)}
+footer h2{font-size:26px;margin-bottom:10px}footer p+p{margin-top:10px}
+@media(max-width:820px){header{grid-template-columns:minmax(0,1fr)}dialog[open]{display:block;overflow-y:auto}.view{height:min(74dvh,118vw)}.text{overflow:visible}}
+@media(max-width:560px){main{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{aspect-ratio:1/1.34}}
+@media(prefers-reduced-motion:reduce){.tile canvas,.tile img{transition:none}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/examples/jsm/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head><body>
+<header class="pad"><h1>Fifty fidget toys, all working</h1>
+<p>Each one runs on a different mechanism, prints without bought parts, and is meant to keep your hands busy while your eyes stay on something else. Open one to turn it round, look inside or take it apart.</p></header>
+<nav class="pad" aria-label="Filter the toys"><span id="fams" style="display:contents"></span>
+<select id="noise" aria-label="Noise"><option value="">Any noise</option><option value="silent">Silent</option><option value="soft">Soft</option><option value="clicky">Clicky</option></select>
+<select id="hands" aria-label="Hands"><option value="">One or two hands</option><option value="1">One hand</option><option value="2">Two hands</option></select>
+<button id="still" aria-pressed="false">Hold still</button><span id="count" role="status"></span></nav>
+<main id="wall"></main>
+<dialog id="toy" aria-labelledby="t-name">
+<div class="view"><canvas id="big" aria-label="3D model. Drag to turn it, scroll to zoom."></canvas>
+<div class="tools"><button id="play" aria-pressed="true">Playing</button><button id="slow" aria-pressed="false">Slow</button><button id="tips" aria-pressed="true">Fingertips</button><button id="xray" aria-pressed="false">See inside</button><label for="apart">Take apart<input id="apart" type="range" min="0" max="1" step=".01" value="0"></label><label for="time">Moment<input id="time" type="range" min="0" max="1" step=".001" value="0"></label></div></div>
+<div class="text" id="text"></div></dialog>
+<footer class="pad" id="about">
+<section><h2>What fidgeting can and can't do</h2><p>In a study of 70 adults with ADHD, people fidgeted more on the trials they got right. There was no control group, so it doesn't show that fidgeting caused it (<a href="https://pubmed.ncbi.nlm.nih.gov/39011341/">Son and colleagues, 2024</a>).</p><p>Spinners did the opposite in a study of young children: attention was poorer when they had one (<a href="https://pubmed.ncbi.nlm.nih.gov/29676193/">Graziano and colleagues, 2018</a>). A toy you watch competes with the thing you meant to do.</p><p>None of these toys is a treatment, and none has been tested with people.</p></section>
+<section><h2>What was optimised</h2><p>Each toy has one number that decides how it feels, such as click force, travel or glide. A search over its dimensions looked for the best value that still met the limits on strain, clearance, size and hand force. The toy's page shows what it found and what it beat.</p><p>Those numbers come from calculation. The models assume typical plastic and a typical printer.</p></section>
+<section><h2>Before you print one</h2><p>Nothing here has been printed yet. Print one, try every part of its movement, and check that nothing cracks, pinches or comes loose before you rely on it.</p><p>Have someone qualified check the design first, above all if it's for a child. Small parts can choke a child under three.</p></section>
+</footer>
+<script type="module" src="app.js"></script>
+</body></html>

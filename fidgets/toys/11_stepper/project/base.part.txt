@@ -1,0 +1,122 @@
+partdown 2
+part "Stepper body" {
+  material "PETG"
+  color "#3d6df2"
+  made by print(walls: 3, infill: 20)
+
+  // The five numbers optimize.py chose. The star turns about [0, 0]; the crank's axis is `spacing` toward the front.
+  param slots: count = 5 in 4..8 "Slots in the star"
+  param spacing: length = 28.5 in 26..34 "Axle spacing"
+  param leaf_t: length = 0.8 in 0.8..1.6 "Click leaf thickness"
+  param pad_depth: length = 1.3 in 0.4..1.5 "Click depth"
+  param pad_half: length = 5 in 3..9 "Click pad half length"
+
+  // Heights, all from the bed.
+  param floor_t: length = 2.6 in 2..4 "Floor under the crank"
+  param crank_z: length = 3.1 in 2.8..4 "Crank's underside"
+  param star_z: length = 5.8 in 5..7 "Star's underside"
+  param star_t: length = 5.2 in 4..6 "Star thickness"
+  param rim_z: length = 11.8 in 11..14 "Top of the body"
+
+  // Exact Geneva: the pin must enter along the slot, so both radii follow from the spacing and the slot count.
+  let pin_r = 1.8
+  let slot_air = 0.25
+  let crank_r = spacing * sin(180 deg / slots)
+  let star_r = spacing * cos(180 deg / slots)
+  let carrier_r = crank_r + pin_r + 0.8
+  let step = 360 deg / slots
+
+  // Click leaves: each runs 78 deg round the star, rooted at the back, with its pad at the free end.
+  let leaf_air = 0.35
+  let leaf_in = star_r + leaf_air
+  let leaf_out = leaf_in + leaf_t
+  // why: the leaf's tip moves about 1.6 times as far as its pad, even 0.16 deeper on a tight print.
+  let leaf_gap = 1.62 * (pad_depth + 0.16) + 0.1
+  let moat_out = leaf_out + leaf_gap
+  let pad_at = step - 90 deg
+  let pad_w = 180 deg * pad_half / (pi * star_r)
+  let tip_at = pad_at - pad_w
+  let root_at = tip_at + 78 deg
+  let leaf_len = pi * 78 / 180 * (leaf_in + leaf_t / 2)
+  let bend = formula(s, is: s * s * (3 * leaf_len - s))
+  let mid_s = leaf_len - pad_half
+  // why: the pad is lower toward the root, where the leaf is stiffer, so a lobe sliding along it meets no second bump.
+  let pad_tip_r = star_r - pad_depth * bend(leaf_len) / bend(mid_s)
+  let pad_mid_r = star_r - pad_depth
+  let pad_root_r = star_r - pad_depth * bend(mid_s - pad_half) / bend(mid_s)
+  let polar = formula(r, a, is: [r * cos(a), r * sin(a)])
+
+  // Outline: a round over the star and one over the crank, joined by soft waists.
+  let big_r = moat_out + 2.8
+  let small_r = carrier_r + 0.5 + 2.4
+  let waist_r = 40
+  let d1 = big_r + waist_r
+  let d2 = small_r + waist_r
+  let waist_up = (spacing * spacing + d2 * d2 - d1 * d1) / (2 * spacing)
+  let waist_y = waist_up - spacing
+  let waist_x = sqrt(d2 * d2 - waist_up * waist_up)
+  let big_x = waist_x * big_r / d1
+  let big_y = waist_y * big_r / d1
+  let small_x = waist_x * small_r / d2
+  let small_y = waist_up * small_r / d2 - spacing
+
+  sketch outline_plan on xy {
+    outline = path([big_x, big_y], arc([0 - big_x, big_y], through: [0, big_r]), arc([0 - small_x, small_y], radius: waist_r, way: cw), arc([small_x, small_y], through: [0, 0 - spacing - small_r]), arc([big_x, big_y], radius: waist_r, way: cw))
+  }
+  body = extrude(outline_plan, rim_z)
+  // 45 degrees, so it prints without support and leaves no hard edge in the palm.
+  bottom_edge = chamfer(edges(body.bottom, body.sides), 1.4)
+  top_edge = fillet(edges(body.top, body.sides), 2)
+
+  // Crank well: the crank's disc turns here, under the star.
+  sketch crank_well_plan on xy(rim_z) { well = circle(r: carrier_r + 0.5, center: [0, 0 - spacing]) }
+  crank_well = cut(crank_well_plan, depth: rim_z - floor_t)
+  // Star well: shallower, so the star runs just over solid floor.
+  sketch star_well_plan on xy(rim_z) { well = circle(r: star_r + 0.7) }
+  star_well = cut(star_well_plan, depth: rim_z - star_z + 0.4)
+  well_edges = fillet(edges(body.top, crank_well.walls + star_well.walls), 0.8)
+
+  // Moats: room for each leaf to swing out, cut right through so the leaves print up from the bed.
+  sketch moat_plan on xy {
+    ring_out = circle(r: moat_out)
+    ring_in = circle(r: leaf_in - 0.6)
+    sector = polygon([[0, 0], polar(60, tip_at - 3 deg), polar(60, (tip_at + root_at) / 2), polar(60, root_at)])
+    pad_room = path(polar(pad_tip_r - 0.6, tip_at - 3 deg), arc(polar(pad_root_r - 0.6, pad_at + pad_w + 2 deg), through: polar(pad_mid_r - 0.6, pad_at)), line(polar(leaf_out, pad_at + pad_w + 2 deg)), line(polar(leaf_out, tip_at - 3 deg)))
+    right_moat = round((ring_out - ring_in) & sector + pad_room, 0.6)
+    outline = right_moat + mirror(right_moat, across: y)
+  }
+  moats = cut(moat_plan)
+
+  // Click leaves, bending in the plane of the layers.
+  sketch leaf_plan on xy {
+    band_out = circle(r: leaf_out)
+    band_in = circle(r: leaf_in)
+    band_sector = polygon([[0, 0], polar(60, tip_at + 2 deg), polar(60, (tip_at + root_at) / 2), polar(60, root_at + 3 deg)])
+    pad_block = path(polar(pad_tip_r, tip_at), arc(polar(pad_root_r, pad_at + pad_w), through: polar(pad_mid_r, pad_at)), line(polar(32, pad_at + pad_w)), line(polar(32, tip_at)))
+    right_leaf = (band_out - band_in) & band_sector + round(pad_block, 1.2) & band_out
+    outline = right_leaf + mirror(right_leaf, across: y)
+  }
+  leaves = extrude(leaf_plan, star_z + star_t)
+
+  // Crank post, and the ring that carries the thumb's weight wider than the thumb ever leans.
+  sketch crank_post_plan on xy(floor_t - 0.5) { post = circle(r: 3, center: [0, 0 - spacing]) }
+  crank_post = extrude(crank_post_plan, 11 - floor_t + 0.5)
+  crank_post_lead = chamfer(edges(crank_post.end, crank_post.sides), 0.6)
+  sketch crank_ring_plan on xy(floor_t - 0.5) {
+    outer = circle(r: 8.8, center: [0, 0 - spacing])
+    inner = circle(r: 7.2, center: [0, 0 - spacing])
+    outline = outer - inner
+  }
+  crank_ring = extrude(crank_ring_plan, crank_z - floor_t + 0.5)
+
+  // Star post: a wide journal the star turns on, a neck, and a button head that the star's two clip arms snap under.
+  let top_z = star_z + star_t
+  sketch star_post_plan on xz {
+    half = path([0, star_z - 1.4], line([7.6, star_z - 1.4]), line([7.6, star_z]), line([5.05, star_z]), line([5.05, star_z + 2.2]), line([4.75, star_z + 2.5]), line([3.8, star_z + 2.5]), line([3.8, top_z - 0.2]), line([4.3, top_z + 0.3]), line([4.95, top_z + 0.3]), line([4.95, top_z + 0.8]), arc([0, top_z + 2.2], radius: 7.4, way: ccw))
+  }
+  star_post = revolve(star_post_plan, axis: y)
+
+  frame print_bed = place(body.bottom, at: [0, 0])
+  frame star_axis = place(origin: [0, 0, star_z + 0.02], z: [0, 0, 1], x: [1, 0, 0])
+  frame crank_axis = place(origin: [0, 0 - spacing, crank_z + 0.02], z: [0, 0, 1], x: [1, 0, 0])
+}

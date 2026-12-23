@@ -1,0 +1,26 @@
+partdown 2
+part "Ball key" {
+  material "PETG"
+  color "#f3e3cf"
+  made by print(walls: 4, infill: 100)
+
+  // why: 1.2 thick and 7.8 long bends 0.55 mm at 1.6 % strain, in the plane of the layers.
+  param leg_t: length = 1.2 in 0.8..1.8 "Leg thickness"
+  param barb: length = 0.65 in 0.4..1 "Barb"
+  param thick: length = 5 in 4..5.2 "Thickness"
+  let w = 4.5
+  let inner = w - leg_t
+
+  // Four legs on a short web. Each barb's catch slopes 20 degrees, so a leg springing out draws the two halves tight.
+  sketch plan on xy {
+    leg = polygon([[inner, 0], [w, 0], [w, 9.02], [w + barb, 9.02 + barb * tan(20 deg)], [w + barb, 9.7], [w - 0.3, 12], [inner, 12]])
+    legs = leg + mirror(leg, across: y)
+    web = rect(2 * w, 2.4)
+    outline = legs + mirror(legs, across: x) + web
+  }
+  key = extrude(plan, thick, both: true)
+  roots = fillet(edges(key.side(web.top) + key.side(web.bottom), vertical, concave), 0.8)
+
+  frame middle = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(key.bottom, at: [0, 0])
+}

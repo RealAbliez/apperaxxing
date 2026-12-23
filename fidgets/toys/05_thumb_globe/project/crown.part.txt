@@ -1,0 +1,64 @@
+partdown 2
+part "Crown collar" {
+  use dots = part("dots.part")
+  material "PETG"
+  color "#f3e3cf"
+  made by print(walls: 4, infill: 40)
+
+  // The origin of every part is the ball's centre, so heights here are heights above it.
+  // why: tip and dip come from optimize.py. Lower tips bare more ball, but under 7.5 they stop holding it on a loose printer.
+  param tip: length = 7.5 in 5..11 "Height of the crown's tips"
+  param dip: length = 2.5 in 0..6 "Height of its valleys"
+  param gap: length = 0.4 in 0.25..0.6 "Gap to the ball"
+  param neck_r: length = 18.7 in 17..20 "Radius of the neck"
+  param lug_reach: length = 1.3 in 0.8..1.8 "Reach of the lugs"
+  param rim_r: length = 21.4 in 20..23 "Outer radius"
+  param click: length = 0.7 in 0.4..0.9 "Bump of the catch"
+  let r = dots.ball_d / 2 + gap
+  let foot = dip - 7.6
+  let neck_top = foot + 3.9
+  let seat_top = neck_top + rim_r - neck_r
+
+  // Section: a neck that drops into the pod, a 45 degree seat that prints without supports, and a domed crown that
+  // closes over the ball past its equator.
+  sketch section on xz {
+    half = path([r, foot], line([neck_r + lug_reach, foot]), line([neck_r + lug_reach, foot + 1.3]), line([neck_r, foot + 1.3 + lug_reach]), line([neck_r, neck_top]), line([rim_r, seat_top]), arc([18, 9], through: [20.4, 5.4]), line([sqrt(r * r - 81), 9]), arc([r, 0], center: [0, 0], way: cw))
+  }
+  ring = revolve(section, axis: y)
+
+  // Only three lugs stay on the neck, one under each tip, where the ball pulls.
+  sketch between_lugs on xy(foot + 1.3 + lug_reach) {
+    band = circle(r: 24) - circle(r: neck_r)
+    lug = path([0, 0], line([30 * cos(13 deg), -30 * sin(13 deg)]), line([30 * cos(13 deg), 30 * sin(13 deg)]))
+    waste = band - spin(turn(lug, 60 deg), count: 3)
+  }
+  lug_gaps = cut(between_lugs, depth: 1.3 + lug_reach)
+
+  // Between the lugs, three fingers of the neck are cut free. They bend sideways in the plane of the layers, and the bump
+  // on each one's end drops into a notch in the pod when the crown is home.
+  sketch slots_plan on xy(foot + 4) {
+    band = circle(r: 19.3) - circle(r: 15)
+    free = path([0, 0], line([30 * cos(110 deg), 30 * sin(110 deg)]), line([30 * cos(130 deg), 30 * sin(130 deg)]), line([30 * cos(149 deg), 30 * sin(149 deg)]))
+    slots = band & spin(free, count: 3)
+  }
+  finger_tops = cut(slots_plan, depth: 0.6)
+  sketch ends_plan on xy(foot + 4) {
+    band = circle(r: 19.3) - circle(r: 15)
+    end = path([0, 0], line([30 * cos(110 deg), 30 * sin(110 deg)]), line([30 * cos(112.6 deg), 30 * sin(112.6 deg)]))
+    slots = band & spin(end, count: 3)
+  }
+  finger_ends = cut(ends_plan, depth: 5)
+  sketch bump_plan on xy(foot) {
+    pin = circle(r: 1.5, center: [neck_r + click - 1.5, 0])
+    bumps = spin(turn(pin, 118 deg), count: 3) - circle(r: 17.4)
+  }
+  bumps = extrude(bump_plan, 3.4)
+
+  // The crown's edge is one wave: three tips to hold the ball, three valleys to let the thumb roll off it.
+  let wave = plot(j, from: -14, to: 14, count: 29, at: plot(i, from: -14, to: 14, count: 29, at: [2 * i, 2 * j, dip + (tip - dip) * (1 - 8 * (i * i * i - 3 * i * j * j) / max(sqrt(4 * i * i + 4 * j * j) * (4 * i * i + 4 * j * j), 600)) / 2]))
+  crest = cut(surface: wave, toward: [0, 0, 1])
+  soft = fillet(edges(crest), 0.8)
+
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

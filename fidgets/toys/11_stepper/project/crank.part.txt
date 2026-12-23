@@ -1,0 +1,59 @@
+partdown 2
+part "Crank" {
+  material "PETG"
+  color "#eef1f7"
+  made by print(walls: 3, infill: 25)
+
+  use base = part("base.part")
+  use star = part("star.part")
+  // Disc that carries the pin under the star. The star lying over it is what keeps the crank in.
+  param disc_t: length = 2.2 in 1.8..3 "Pin disc thickness"
+  param lock_air: length = 0.25 in 0.2..0.4 "Air in the lock"
+  param flare: length = 3.5 in 2..4 "Flare of the thumb disc"
+  param dish_r: length = 8.5 in 7..10 "Thumb dish radius"
+  param dish_deep: length = 2.2 in 1..3 "Thumb dish depth"
+  let lock_r = star.lock_r - lock_air
+  let star_top = base.star_z + base.star_t - base.crank_z
+  let flare_z = star_top + 0.4
+  let top_z = flare_z + flare + 1.3
+  let dish_y = 0 - (lock_r + flare - 1.2 - dish_r)
+
+  // The pin is on +Y; the dish is opposite, so the thumb is out of the way whenever the star steps.
+  sketch disc_plan on xy { disc = circle(r: base.carrier_r) }
+  disc = extrude(disc_plan, disc_t)
+  disc_edges = chamfer(edges(disc, circular), 0.5)
+  sketch pin_plan on xy(1) { pin = circle(r: base.pin_r, center: [0, base.crank_r]) }
+  pin = extrude(pin_plan, star_top - 1.2)
+  pin_lead = fillet(edges(pin.end, pin.sides), 0.6)
+
+  // Locking disc with a bite that the star's lobes swing through.
+  let bite_at = 0.68 * base.spacing
+  sketch lock_plan on xy(1) {
+    lock_disc = circle(r: lock_r)
+    bite = circle(r: bite_at - 5, center: [0, bite_at])
+    outline = round(lock_disc - bite, 0.8)
+  }
+  lock = extrude(lock_plan, flare_z)
+  // Thumb disc: the same shape grown over the star at 45 degrees.
+  sketch thumb_plan on xy(flare_z) {
+    lock_disc = circle(r: lock_r)
+    bite = circle(r: bite_at - 5, center: [0, bite_at])
+    core = round(lock_disc - bite, 0.8)
+    outline = offset(core, flare)
+  }
+  thumb_disc = extrude(thumb_plan, flare + 1.3)
+  flare_cone = chamfer(edges(thumb_disc.start, thumb_disc.sides), flare)
+  rim = fillet(edges(thumb_disc.end, thumb_disc.sides), 1)
+
+  // Finger dish: a shallow bowl, off centre, that the thumb pad settles into.
+  let ball_r = (dish_r * dish_r + dish_deep * dish_deep) / (2 * dish_deep)
+  sketch dish_plan on yz { half = path([dish_y, top_z - dish_deep], arc([dish_y + dish_r * 1.1, top_z - dish_deep + ball_r - sqrt(ball_r * ball_r - dish_r * dish_r * 1.21)], radius: ball_r, way: ccw), line([dish_y, top_z + 6])) }
+  dish = cut(dish_plan, axis: y, at: dish_y)
+  dish_edge = fillet(edges(dish, thumb_disc.end), 1)
+
+  bore = hole(disc.bottom, at: [0, 0], d: 6.5, depth: 11.5 - base.crank_z)
+  bore_lead = chamfer(edges(bore.wall, disc.bottom), 0.5)
+
+  frame print_bed = place(disc.bottom, at: [0, 0])
+  frame axis_low = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

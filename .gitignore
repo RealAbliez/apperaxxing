@@ -4,3 +4,16 @@ __pycache__/
 !scene/*.blend
 *.blend1
 data/
+fidgets/kit/node_modules
+# Keep each toy's finished files, not its scratch work
+fidgets/toys/*/out/*
+!fidgets/toys/*/out/model.glb
+!fidgets/toys/*/out/anim.json
+!fidgets/toys/*/out/report.json
+!fidgets/toys/*/out/sheet.png
+!fidgets/toys/*/out/poster.jpg
+!fidgets/toys/*/out/still.webp
+!fidgets/toys/*/out/film.mp4
+!fidgets/toys/*/out/print/
+fidgets/toys/*/project/*.mesh.txt
+fidgets/gallery/site/

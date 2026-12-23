@@ -1,0 +1,9 @@
+partdown 2
+assembly "Stepper" {
+  use base = part("base.part")
+  use crank = part("crank.part")
+  use star = part("star.part")
+  // Both axles are free; motion.py turns them together by the exact Geneva law. At 0 the pin points at the star.
+  joint crank_turn = revolute(base.crank_axis, crank.axis_low, same_way: true, at: 180 deg)
+  joint star_turn = revolute(base.star_axis, star.axis_low, same_way: true, at: 0 deg)
+}

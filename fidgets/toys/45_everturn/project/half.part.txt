@@ -1,0 +1,56 @@
+partdown 2
+part "Half tetrahedron, plain" {
+  // The shape that all twelve halves share. sun.part and sea.part import it and add their own touch faces.
+  // Flat side down is the middle of the tetrahedron; the hinge runs along x at the top.
+  material "PETG"
+  made by print(walls: 3, infill: 25)
+
+  param link: length = 32 in 24..36 "Hinge line to hinge line, through one tetrahedron"
+  param hinge_len: length = 32 in 24..36 "Length of a hinge"
+  param pin_d: length = 3.4 in 3..4 "Hinge pin"
+  param seam: length = 0.9 in 0.6..1.4 "Even gap between neighbours when the ring shuts"
+  param play: length = 0.25 in 0.2..0.4 "Clearance round the pin, each side"
+  param wall: length = 1.2 in 1.2..2 "Wall round the pin's head"
+  param bodies: count = 6 in 6..10 "Tetrahedra in the ring"
+
+  // why: with this length, the faces of two neighbours stand parallel when the ring shuts, so the gap is even
+  let edge = 2 * link / tan(360 deg / bodies)
+  let half_h = link / 2
+  let slope = (edge / 4) / half_h
+  let inset = seam / 2 * sqrt(1 + slope * slope)
+  let head_d = pin_d + 1.3
+  let barrel_r = head_d / 2 + 0.2 + wall
+  let bore_r = pin_d / 2 + play
+
+  // half width along the hinge, and across it, at height z over the middle
+  let along = formula(z, is: min(edge / 4 * (1 + z / half_h) - inset, hinge_len / 2))
+  let across = formula(z, is: edge / 4 * (1 - z / half_h) - inset)
+
+  // Body: a rounded square that opens along the hinge and closes across it. All four sides lean 30 degrees, so nothing needs support.
+  let z_neck = half_h - barrel_r * 0.86
+  let z_full = min((hinge_len / 2 + inset) / (edge / 4) * half_h - half_h, z_neck - 0.5)
+  sketch low on xy { outline = rect(2 * along(0), 2 * across(0), corner: 3.5) }
+  sketch mid_out on xy(z_full) { outline = rect(2 * along(z_full), 2 * across(z_full), corner: 0.85 * across(z_full)) }
+  sketch high on xy(z_neck) { outline = rect(2 * along(z_neck), 2 * across(z_neck), corner: 0.85 * across(z_neck)) }
+  wedge = loft([low, mid_out])
+  neck = loft([mid_out, high])
+
+  // Knuckles: outer left and inner right. Turned half a turn, the neighbour's fill the two gaps.
+  let c45 = barrel_r * cos(45 deg)
+  let k_in = 0.15
+  let k_out = hinge_len / 4 + 0.15
+  let k_end = hinge_len / 2
+  // why: the drop shape under the barrel leans 45 degrees, so the knuckle prints without support
+  let drop = formula(r, is: circle(r: r, center: [0, half_h]) + polygon([[-r * cos(45 deg), half_h - r * sin(45 deg)], [0, half_h - r * 1.4142], [r * cos(45 deg), half_h - r * sin(45 deg)]]))
+  sketch outer_plan on yz(-k_end) { outline = drop(barrel_r) }
+  outer = extrude(outer_plan, k_end - k_out)
+  sketch inner_plan on yz(k_in) { outline = drop(barrel_r) }
+  inner = extrude(inner_plan, k_out - k_in - 0.3)
+
+  // Reliefs: the neighbour's knuckles turn in these two round troughs.
+  let relief_r = barrel_r + 0.45
+  sketch trough_plan on yz(0) { outline = circle(r: relief_r, center: [0, half_h]) }
+  trough_in = cut(trough_plan, depth: k_out)
+  sketch trough_plan2 on yz(k_end + 1) { outline = circle(r: relief_r, center: [0, half_h]) }
+  trough_out = cut(trough_plan2, depth: k_end + 1 - (k_out - 0.3))
+}

@@ -1,0 +1,12 @@
+{"id": 5, "slug": "thumb_globe", "name": "Thumb globe", "family": "Spin & roll",
+ "tagline": "A trackball for no computer",
+ "mechanism": "Captive ball in a socket", "gesture": "Roll the ball any way with your thumb",
+ "how": "x", "feel": "x", "noise": "soft", "hands": 1, "eyes_free": true,
+ "best_for": "x", "why_optimal": "x", "assembly": "x",
+ "in_place": false,
+ "print_side": {"pod.part": "bottom", "crown.part": "bottom", "dots.part": "bottom", "ridges.part": "bottom", "key.part": "bottom"},
+ "materials": ["PETG"],
+ "contacts": [["dots", "pod", "the ball rests on six pads"], ["ridges", "pod", "the ball rests on six pads"]],
+ "flexures": [], "holds": {},
+ "xray": ["pod"], "explode": {"crown": [0, 0, 22], "ridges": [0, 0, 48], "key": [0, 0, 30], "dots": [0, 0, 26]},
+ "camera": {"az": 35, "el": 34, "zoom": 1.0, "hero": 0.35}}

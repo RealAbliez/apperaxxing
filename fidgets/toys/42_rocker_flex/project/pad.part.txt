@@ -1,0 +1,51 @@
+partdown 2
+part "Stillwave pad" {
+  material "PETG"
+  color "#a2607f"
+  made by print(walls: 3, infill: 25)
+
+  // Only the rocking pad, for rocker.part, which sets every size and joins it to the leaves.
+  param leaf_len: length = 31 in 22..32 "Leaf length"
+  param lean: angle = 42.5 in 30..60 "Lean of each leaf from upright"
+  param depth: length = 20 in 16..24 "Front to back"
+  param cradle_w: length = 3 in 2..4 "Cradle wall"
+  param slit_in: length = 0.9 in 0.6..1.2 "Slit inside the legs"
+  param leg_w: length = 2.6 in 2..4 "Leg thickness"
+  param seat: length = 3.2 in 2.5..5 "Plastic under the dish"
+  param rim: length = 2.4 in 1.5..4 "Depth of the thumb dish"
+
+  let r0 = leaf_len / 2
+  let root_z = r0 * cos(lean)
+  let half = depth / 2
+  let r_cradle = r0 + cradle_w
+  let r_leg_in = r_cradle + slit_in
+  let r_leg_out = r_leg_in + leg_w
+  let dish_z = root_z + seat
+  let top_z = dish_z + rim
+  let leg_end = -48 deg
+
+  // One disc, cut flat above for the thumb
+  sketch disc_plan on xz(-half) { disc = round(circle(r: r_leg_out) & rect(80, 60, center: [0, top_z - 30]), 4) }
+  disc = extrude(disc_plan, depth)
+
+  // Thumb dish, hollow both ways, so the thumb finds the middle by itself
+  let dish_r = 26
+  let dish_long = 14.5
+  let dish_rx = (dish_long * dish_long + rim * rim) / (2 * rim)
+  let far_z = dish_z + dish_rx - sqrt(dish_rx * dish_rx - 400)
+  sketch dish_plan on xz { scoop = path([-20, dish_z + dish_r], line([-20, far_z]), arc([20, far_z], through: [0, dish_z]), line([20, dish_z + dish_r])) }
+  dish = cut(dish_plan, axis: x, at: dish_z + dish_r)
+  soft_front = fillet(edges(disc.front, disc + dish), 1.7)
+  soft_back = chamfer(edges(disc.back, disc + dish), 1)
+
+  // Open the middle. What is left below the cap is two legs that curl down inside the bowl:
+  // they're the stops, they take a hard push off the leaves, and they keep the pad in if a leaf ever breaks
+  sketch window_plan on disc.front {
+    inside = round(circle(r: r_leg_in) & rect(80, 60, center: [0, root_z - 30]), 2)
+    below_legs = polygon([[0, 0], [40 * cos(leg_end), 40 * sin(leg_end)], [40, -40], [-40, -40], [-40 * cos(leg_end), 40 * sin(leg_end)]])
+    outline = inside + below_legs
+  }
+  window = cut(window_plan)
+  soft_window = fillet(edges(window.walls, disc.front + soft_front), 0.7)
+  bed_relief = chamfer(edges(window.walls, disc.back + soft_back), 0.4)
+}

@@ -1,0 +1,32 @@
+partdown 2
+part "Ball half, ridged" {
+  use dots = part("dots.part")
+  material "PETG"
+  color "#2a9d8f"
+  made by print(walls: 4, infill: 40)
+
+  param groove_w: length = 2.3 in 1.4..3 "Groove width"
+  param groove_deep: length = 0.5 in 0.2..0.7 "Groove depth"
+  param grooves: count = 13 in 5..17 "Grooves"
+  let r = dots.ball_d / 2
+
+  sketch half_plan on xz { half = path([0, 0], line([r, 0]), arc([0, r], center: [0, 0], way: ccw)) }
+  dome = revolve(half_plan, axis: y)
+  seam = chamfer(edges(dome.bottom), 0.4)
+
+  // Soft grooves side by side, like combed sand. They only sink in, so the ball stays true.
+  let groove_r = (groove_w * groove_w / 4 + groove_deep * groove_deep) / (2 * groove_deep)
+  let far = r + groove_r - groove_deep
+  sketch comb on xz {
+    bead = circle(r: groove_r)
+    beads = repeat(bead, at: plot(a, from: -69, to: 69, count: grooves, at: [far * sin(a * 1 deg), far * cos(a * 1 deg)]))
+  }
+  combed = cut(comb, axis: x)
+
+  sketch pocket_plan on xz { pocket = polygon([[-4.6, -1], [4.6, -1], [4.6, 9], [5.6, 9.36], [5.6, 11], [4.1, 12.5], [-4.1, 12.5], [-5.6, 11], [-5.6, 9.36], [-4.6, 9]]) }
+  pocket = cut(pocket_plan, depth: 5.3, both: true)
+
+  frame seam_face = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(dome.bottom, at: [0, 0])
+}
