@@ -63,15 +63,15 @@ void main(){
   #endif
   vec2 um=p.xz-uUmb.xz;if(p.y<uUmb.y+.05&&dot(um,um)<uUmb.w*uUmb.w)return;
   vec3 rel=vel-uCamV;float len=length(rel),hl=len*uPassDt*.62+rad;vec3 ax=rel/len,sd=cross(ax,e/d);float sl=length(sd);if(sl<.05)return;sd/=sl;
-  float w0=rad*.8,w=max(max(w0,.62*d/uPxPerRad),lensGap(d));float hh=hl+(w-w0)*.6;vQ=position.xy;p+=sd*position.x*w+ax*position.y*hh;
-  vC=dropLight(p,-e/d)*(iC.y*3.14159*rad*rad/(4.*w*hh)*1.85*fade*exp(-d*uHaze));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
+  float w0=rad*.8,w=max(max(w0,.62*d/uPxPerRad),lensGap(d));float bright=.12+3.52*h*h*h;/* most drops are nearly nothing, a few flash: mean 1 */float hh=hl+(w-w0)*.6;vQ=position.xy;p+=sd*position.x*w+ax*position.y*hh;
+  vC=dropLight(p,-e/d)*(iC.y*3.14159*rad*rad/(4.*w*hh)*1.85*bright*fade*exp(-d*uHaze));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`, fragmentShader: FRAG })); m.frustumCulled = false; m.name = 'rain'; return m;
 }
 /** where a splash happens: x, z inside the area, chosen anew every period */
 export interface SplashOpts { n: number; x: [number, number]; z: [number, number]; seed: string; roof: RoofMap; gain: number; drips: { p: V3; period: number; phase: number }[] }
 export function makeSplashes(o: SplashOpts, U: Record<string, THREE.IUniform>): THREE.Mesh {
   const n = o.n + o.drips.length, A = new Float32Array(n * 4), B = new Float32Array(n * 4), r = new Rng(o.seed);
-  for (let i = 0; i < o.n; i++) { A.set([0, -1e3, 0, r.next()], i * 4); B.set([r.range(0.16, 0.4), r.next() * 97, Math.exp(r.gauss(0, 0.35)) * 0.011, 0], i * 4); } o.drips.forEach((d, j) => { const i = o.n + j; A.set([...d.p, d.phase], i * 4); B.set([d.period, r.next() * 97, r.range(0.024, 0.042), 1], i * 4); });
+  for (let i = 0; i < o.n; i++) { A.set([0, -1e3, 0, r.next()], i * 4); B.set([r.range(0.16, 0.4), r.next() * 97, Math.exp(r.gauss(0, 0.35)) * 0.015, 0], i * 4); } o.drips.forEach((d, j) => { const i = o.n + j; A.set([...d.p, d.phase], i * 4); B.set([d.period, r.next() * 97, r.range(0.024, 0.042), 1], i * 4); });
   const g = quad(new THREE.InstancedBufferGeometry()); g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new THREE.InstancedBufferAttribute(B, 4)); g.instanceCount = n;
   const m = new THREE.Mesh(g, makeForwardMaterial({
     uniforms: { ...U, ...o.roof.uniforms, uArea: { value: new THREE.Vector4(o.x[0], o.z[0], o.x[1] - o.x[0], o.z[1] - o.z[0]) }, uGain: { value: o.gain } },
@@ -94,7 +94,7 @@ void main(){float x=abs(vQ.x),y=vQ.y,a=vS.x;/* a crown seen from the side: a rim
 /** slow fat drips from rims, cables and pipes, and thin ropes of runoff from the lowest corners */
 export function makeDrips(edges: Edge[], seed: string, U: Record<string, THREE.IUniform>, gain: number): { mesh: THREE.Mesh; hits: { p: V3; period: number; phase: number }[] } {
   const r = new Rng(seed), A: number[] = [], B: number[] = [], hits: { p: V3; period: number; phase: number }[] = [];
-  edges.forEach((e, i) => { const fall = Math.max(0.3, e.p[1] - e.land), tf = Math.sqrt(2 * fall / 9.4), low = i < edges.length * 0.45, per = low ? r.range(0.16, 0.9) : r.range(0.6, 3.4), ph = r.next(), k = Math.max(1, Math.ceil(tf / per)), size = r.range(0.0016, 0.0026); for (let j = 0; j < k; j++) { A.push(...e.p, e.land); B.push(per * k, (ph + j) / k, size, tf); } hits.push({ p: [e.p[0], e.land, e.p[2]], period: per, phase: (ph - tf / per) % 1 + 1 }); });
+  edges.forEach((e, i) => { const fall = Math.max(0.3, e.p[1] - e.land), tf = Math.sqrt(2 * fall / 9.4), rope = i % 9 === 4, low = i < edges.length * 0.45, per = rope ? 0.055 : low ? r.range(0.16, 0.9) : r.range(0.6, 3.4), ph = r.next(), k = Math.max(1, Math.ceil(tf / per)), size = rope ? 0.0012 : r.range(0.0016, 0.0026); for (let j = 0; j < k; j++) { A.push(...e.p, e.land); B.push(per * k, (ph + j) / k, size, tf); } hits.push({ p: [e.p[0], e.land, e.p[2]], period: rope ? 0.19 : per, phase: (ph - tf / per) % 1 + 1 }); });
   const g = quad(new THREE.InstancedBufferGeometry()); g.setAttribute('iA', new THREE.InstancedBufferAttribute(new Float32Array(A), 4)); g.setAttribute('iB', new THREE.InstancedBufferAttribute(new Float32Array(B), 4)); g.instanceCount = A.length / 4;
   const m = new THREE.Mesh(g, makeForwardMaterial({ uniforms: { ...U, uGain: { value: gain } }, vertexShader: HEAD + /* glsl */`
 in vec4 iA,iB;uniform float uGain;out vec2 vQ;flat out vec3 vC;

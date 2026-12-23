@@ -1,10 +1,10 @@
-# ABLIEZ TOWN: city bible
+# NEVERTIDE: city bible
 
 The single source of truth for story, colour, scale, shape, material and naming. If a design choice is not here, ask "what would the wet, the salt and forty years of repairs do to it?" and follow that.
 
 ## 1. Story
 
-Abliez Town stands on the floor of a sea that was pumped out. The **Wall**, a kilometre of concrete, holds the rest of that sea back. The water is still there, 940 m up, higher than most of the roofs. Everybody lives below a sea they can hear.
+Nevertide stands on the floor of a sea that was pumped out. The pump crews gave it the name: the tide that never comes in. It began as a joke, became a promise, and is now closer to a prayer. The **Wall**, a kilometre of concrete, holds the rest of that sea back. The water is still there, 940 m up, higher than most of the roofs. Everybody lives below a sea they can hear.
 
 The city was built for one reason: the **Spindle**, a space elevator anchored in bedrock where the crust was thinnest. Forty-one years ago, on a still night, it snapped. The lower stump stayed up. The **Tether**, a cable as thick as an apartment block, came down across the city over eleven minutes. Nobody could afford to move it. Within a year there were lamps inside it; within ten, a railway.
 

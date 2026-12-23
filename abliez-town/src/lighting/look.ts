@@ -35,7 +35,7 @@ export function apply(s: ShotId, t: number) {
   U.uLkOff.value.set(mod1(0.13 - f.wind[0] * t / f.tile[0]), mod1(0.37 - f.wind[1] * t / f.tile[1]), mod1(0.71 - f.wind[2] * t / f.tile[0])); U.uLkPh.value.set(f.g1, f.share, f.g2);
   set(U.uLkGlow, h.glow); set(U.uLkBase, h.base); set(U.uLkASky, h.sky); set(U.uLkFar, h.far); U.uLkMoonC.value.set(h.moon, 0, 0); U.uLkH.value.set(1 / h.glowFall, h.skyFrom, 1 / (h.skyTo - h.skyFrom), 1 / h.farDist); set(U.uLkEye, SHOTS[s - 1].camera(t).pos);
   set(U.uLkMoonD, dirOf(L.moon.az, L.moon.el)); set(U.uLkHaloD, dirOf(...(k.haloAt ?? [L.moon.az, L.moon.el] as [number, number]))); set(U.uLkZen, k.zenith); set(U.uLkHor, k.horizon); set(U.uLkHalo, k.haloColor, k.halo); set(U.uLkCloud, k.cloud); set(U.uLkCity, k.city); set(U.uLkBankD, dirOf(...k.bank)); set(U.uLkBank, k.bankColor); U.uLkS.value.set(k.cover, k.bankTight, mod1(0.0011 * t), mod1(0.0006 * t));
-  const a = g.contrast, mi = Math.pow(0.18, a), W = Math.pow(g.white, a), b = (mi / 0.18 - W) / (mi - W); U.uLkG1.value.set(a, g.white, g.toe, g.sat); U.uLkG2.value.set(g.bleed, b, W * (1 - b), 0); set(U.uLkGS, g.shadow); set(U.uLkGM, g.mid); set(U.uLkGH, g.high);
+  const a = g.contrast, mi = Math.pow(0.18, a), W = Math.pow(g.white, a), b = (mi / 0.18 - W) / (mi - W); U.uLkG1.value.set(a, g.white, g.toe, g.sat); U.uLkG2.value.set(g.bleed, b, W * (1 - b), g.shadowSat ?? 1); set(U.uLkGS, g.shadow); set(U.uLkGM, g.mid); set(U.uLkGH, g.high);
 }
 export function createLook(): Look {
   need(); return {

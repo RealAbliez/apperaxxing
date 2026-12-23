@@ -14,7 +14,7 @@ export function streetPlumes(): Plume[] {
   pots.forEach((p, i) => { o.push({ p: [p[0], p[1] - 0.04, p[2]], H: [2.0, 1.5, 2.1][i], r0: 0.17, k: 0.24, v: 0.62 + 0.07 * i, dens: [3.4, 1.4, 3.8][i], lean: [0.25 - 0.1 * i, 0.95], wisp: 0.62, seed: 1 + i }); });
   o.push({ p: [-2.1, Y + 2.15, -27.9], H: 0, r0: 0, k: 0, v: 0, dens: 0.62, bank: [2.7, 0.75, 1.15], drift: [0.10, 0, 0.16], wisp: 0.45, seed: 5, tile: 2.2 });
   // the grate beside her: the column that carries the light up into the dark
-  o.push({ p: [0.42, Y + 0.02, -26.9], H: 5.4, r0: 0.34, k: 0.19, v: 0.95, dens: 1.55, lean: [-1.15, 1.3], wisp: 0.6, seed: 7, fade: 0.45 }, { p: [-0.55, Y, -26.2], H: 2.6, r0: 0.5, k: 0.3, v: 0.5, dens: 0.5, lean: [-0.4, 0.5], wisp: 0.4, seed: 8 });
+  o.push({ p: [0.42, Y + 0.02, -26.9], H: 5.2, r0: 0.32, k: 0.25, v: 0.95, dens: 1.25, lean: [1.7, 0.9], wisp: 0.95, seed: 7, fade: 0.66, tile: 2.3 }, { p: [0.05, Y + 0.02, -27.3], H: 3.4, r0: 0.16, k: 0.26, v: 0.75, dens: 1.5, lean: [-1.2, 0.6], wisp: 0.95, seed: 6.3, fade: 0.6 }, { p: [-0.55, Y, -26.2], H: 2.6, r0: 0.5, k: 0.3, v: 0.5, dens: 0.5, lean: [-0.4, 0.5], wisp: 0.4, seed: 8 });
   // extractor stack, high over the stall, into the light of the board and the coral sign
   o.push({ p: [-2.05, Y + 5.45, -30.45], H: 6.5, r0: 0.24, k: 0.2, v: 1.5, dens: 2.6, lean: [1.5, 1.9], wisp: 0.6, seed: 9, fade: 0.5 });
   // other trades: grill smoke, tea urns, kelp boilers
@@ -31,8 +31,8 @@ export async function buildStreet(ctx: CityContext) {
   const edges = dripEdges(roof, Y + 1.9, 'drips2', 230, -46, -16.5); let set: ((t: number) => void) | null = null;
   late(ctx, 2, bank => {
     const D = dropUniforms(ctx, { ambient: [0.012, 0.011, 0.010], haze: 0.016, grid: bank.grid([-10, Y - 0.5, -92], [10, Y + 13, -12], 1.6) }, bank); set = t => D.set(t, 2, true);
-    const rain = makeRain({ seed: 'rain2', slant: [0.22, 0, 0.55], haze: 0.016, ambient: [0.012, 0.011, 0.010], roof, grid: {}, layers: [{ box: [5, 4.2, 6], n: 9000, from: 0.8, gain: 6 }, { box: [13, 9, 17], n: 30000, from: 5, gain: 9 }, { box: [18, 15, 36], n: 26000, from: 18, gain: 22 }] }, D.u);
-    const drips = makeDrips(edges, 'drip2', D.u, 3), splash = makeSplashes({ n: 5200, x: [-6.8, 6.8], z: [-38, -16.5], seed: 'splash2', roof, gain: 1, drips: drips.hits }, D.u);
+    const rain = makeRain({ seed: 'rain2', slant: [0.22, 0, 0.55], haze: 0.016, ambient: [0.012, 0.011, 0.010], roof, grid: {}, layers: [{ box: [5, 4.2, 6], n: 9000, from: 0.8, gain: 9 }, { box: [13, 9, 17], n: 30000, from: 5, gain: 20 }, { box: [18, 15, 36], n: 26000, from: 18, gain: 62 }] }, D.u);
+    const drips = makeDrips(edges, 'drip2', D.u, 14), splash = makeSplashes({ n: 5200, x: [-6.8, 6.8], z: [-38, -16.5], seed: 'splash2', roof, gain: 4, drips: drips.hits }, D.u);
     return [{ obj: makeSteam(streetPlumes(), bank, cam.pos) }, { obj: rain, reflect: false }, { obj: drips.mesh, reflect: false }, { obj: splash, reflect: false }];
   }, t => set?.(t));
 }

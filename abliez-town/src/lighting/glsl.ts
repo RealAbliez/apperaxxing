@@ -44,13 +44,13 @@ float fogPhase(float c){return mix(lkHg(c,uLkPh.z),lkHg(c,uLkPh.x),uLkPh.y);}
  * saturation, then the split tone. Turquoise is found by hue before all this and kept out of the warm tone, so the whale stays the whale.
  */
 export const GRADE_GLSL = /* glsl */`
-uniform vec4 uLkG1;/* contrast, white, toe, saturation */uniform vec4 uLkG2;/* bleed, curve b, curve c */uniform vec3 uLkGS,uLkGM,uLkGH;
+uniform vec4 uLkG1;/* contrast, white, toe, saturation */uniform vec4 uLkG2;/* bleed, curve b, curve c, shadow saturation */uniform vec3 uLkGS,uLkGM,uLkGH;
 vec3 lkCurve(vec3 x){vec3 z=pow(x,vec3(uLkG1.x));return z/(z*uLkG2.y+uLkG2.z);}
 vec3 grade(vec3 c,vec2 uv){
   c=max(c,0.);float cool=min(c.g,c.b)-c.r,whale=clamp(cool/max(max(c.g,c.b),1e-5)*1.7-.25,0.,1.)*smoothstep(.015,.12,c.g);
   float mx=max(c.r,max(c.g,c.b)),l0=dot(c,vec3(.25,.60,.15));/* the hotter the light, the more it spills into the other layers */float bl=uLkG2.x*(.35+.65*smoothstep(.12,3.,mx));c=mix(c,vec3(l0),bl*(1.-.45*whale));
   vec3 y=lkCurve(c);float l=dot(y,vec3(.2126,.7152,.0722));y=max(mix(vec3(l),y,uLkG1.w*mix(1.,.90,smoothstep(.35,.95,l))),0.);
-  float s=1.-smoothstep(0.,.16,l),h=smoothstep(.30,.85,l),m=1.-s-h;vec3 t=uLkGS*max(s,0.)+uLkGM*max(m,0.)+uLkGH*h;t=mix(t,vec3(1.),whale*.85);y*=t;
+  float s=1.-smoothstep(0.,.21,l),h=smoothstep(.30,.85,l),m=1.-s-h;y=mix(vec3(l),y,mix(1.,uLkG2.w,max(s,0.)*(1.-whale)));vec3 t=uLkGS*max(s,0.)+uLkGM*max(m,0.)+uLkGH*h;t=mix(t,vec3(1.),whale*.85);y*=t;
   /* the base of the film is never quite black, and faintly blue */
   y+=vec3(.0009,.0014,.0019)*uLkG1.z*exp(-l*60.);
   return clamp(y,0.,1.);

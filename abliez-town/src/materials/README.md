@@ -7,7 +7,7 @@
 - **Painted materials** (paintedMetal, corrugated, tile, plaster, plastic, fabric, hullPlate, ceramic, tarp): the tint **is** the paint colour (sRGB). Rust, primer, grout, cracks and brick under blown plaster keep their own colour. White = off-white paint. Use muddy, mid-dark colours: `#5D7C78 #3E5A60 #6B2A20 #B7A184 #8FA79A #4B4E4B`.
 
 ## surface
-`grime` 0-1 drives dirt in hollows, streaks, rust runs and chipped edges (0.3 cared for, 0.5 normal, 0.8 neglected). `ao` (and `aoFn`) also starts streaks: **dark AO under a ledge makes the wall below it streaky**, so set it. `wear` is set to 1 on chamfers by `box({bevel})`; bevel everything that is seen closer than 30 m.
+`grime` 0-1 drives dirt in hollows, streaks, rust runs and chipped edges (0.3 cared for, 0.5 normal, 0.8 neglected). `ao` (and `aoFn`) also starts streaks: **dark AO under a ledge makes the wall below it streaky**, so set it. `wear` is set to 1 on chamfers by `box({bevel})`; bevel everything that is seen closer than 30 m. Wear shows as knocks and rubs in patches, about a third of an edge at grime 0.5. AO may be ramped across a whole part: the shader keeps the dark for the last of the ramp.
 Vertical faces run with water, upward faces hold film and moss, both automatically.
 
 | flag (add them up) | effect |
@@ -50,7 +50,7 @@ Texture sizes, metres per tile: ribs of `corrugated` run along v, 75 mm; `wood` 
 0 living, 1 kitchen, 2 bedroom with washing line, 3 workshop, 4 bar (bottles, drinkers), 5 office, 6 corridor, 7 shop, 8 stairwell, 9 greenhouse, 10 laundry/baths, 11 storage, 12 canteen kitchen (strip light, steam), 13 empty, 14 shrine (candles, dark red), 15 coats on a rail (Second Skin).
 
 ## street (lies on the shot's `reflectY`)
-`mat` = asphalt, tile, concrete or wood; `aux: [film, 0, 0, 0]`: 0 damp only, 0.35 small puddles, 0.5 normal, 0.8 mostly standing water. Covers, gullies, patches, leaves and paper come by themselves from world position. Rings from `ripples.ts`.
+`mat` = asphalt, tile, concrete or wood; `aux: [film, 0, 0, 0]`: a thin reflecting film lies nearly everywhere; `film` sets the share of standing water: 0.2 few puddles and some dry-ish islands, 0.35 small puddles, 0.5 normal, 0.8 mostly water. Covers, gullies, patches, leaves and paper come by themselves from world position. Rings from `ripples.ts`.
 
 ## cloth: uv 0-1 on the sheet (v = 1 at the top), tessellate about 12 x 16
 `mat` fabric or tarp, `tint` = dye, `aux: [phase, amplitude m, seed, pin]`; pin 0 top edge, 1 left edge (flag), 2 top corners, 3 all round (awning, tarp roof), 4 top and bottom. `flags` pattern: 0 plain, 1 stripes, 2 band, 3 check, 4 printed bars. Amplitude 0.02 sheltered, 0.08 breeze.

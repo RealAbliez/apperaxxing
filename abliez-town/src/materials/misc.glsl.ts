@@ -49,8 +49,8 @@ void main(){
   /* grit in the low places, tyre and foot wear down the middle of things */
   float grit=smoothstep(.52,.68,B.g*.5+C.g*.3+.25*(1.-h));alb=mix(alb,vec3(.050,.041,.031)*(.5+E.a),grit*.55*(.4+gr));
   /* standing water: large dips, small dips, and the texture's own relief decide the shoreline */
-  float bed=(A.r-.5)*1.35+(B.r-.5)*.85+(C.r-.5)*.30+(h-.45)*.34+(E.r-.5)*.05;float film=clamp(vAux.x,0.,1.);float level=mix(-.60,.36,film);float depth=level-bed-iron*.02*0.;float pud=smoothstep(.0,.018+px*.6,depth);float damp=smoothstep(-.42,-.02,depth);
-  float skin=damp*smoothstep(1.02,.52,h+.22*(E.g-.5));  /* film sits between the stones; crowns stand proud */
+  float bed=(A.r-.5)*1.35+(B.r-.5)*.85+(C.r-.5)*.30+(h-.45)*.34+(E.r-.5)*.05;float film=clamp(vAux.x,0.,1.);float level=mix(-.52,.40,film);float depth=level-bed-iron*.02*0.;float pud=smoothstep(.0,.018+px*.6,depth);float isle=smoothstep(-.34,-.62,depth+.16*(C.r-.5)-.10*(h-.45))*(1.-.75*film);float damp=1.-.8*isle;  /* it never stops raining: dry-ish islands are rare and small */
+  float skin=(1.-isle)*mix(1.,smoothstep(1.06,.60,h+.22*(E.g-.5)+.22*smoothstep(-.05,-.45,depth)),near*.8+.2);  /* film sits between the stones; crowns stand proud */
   /* rubbish */
   vec3 lc=vec3(0.);float lit=0.;vec2 ln=vec2(0.);if(px<.05){for(int i=0;i<2;i++){float cs=i==0?.62:.23;vec2 q=x/cs+float(i)*13.7,ci=floor(q);vec3 r=hash32(ci+float(i)*31.),r2=hash32(ci*1.3+7.);float clump=smoothstep(.45,.70,B.g+.25*(A.g-.5));if(r.z>(i==0?.05+.12*clump:.06+.22*clump))continue;vec2 d=(fract(q)-.25-.5*r.xy)*cs;float an=r2.x*6.283;d=mat2(cos(an),-sin(an),sin(an),cos(an))*d;float s;vec3 c;
       if(i==0){vec2 hs=vec2(.045+.05*r2.y,.03+.035*r2.z);d+=(C.ga-.5)*.02;s=bx(d,vec2(0.),hs);c=mix(vec3(.42,.38,.30),r2.y<.4?vec3(.22,.07,.045):vec3(.30,.29,.26),step(.5,r2.z))*(.6+.7*E.r);c*=.5+.5*smoothstep(.0,.02,abs(d.x-.01));}
@@ -59,12 +59,13 @@ void main(){
       else{s=bx(d,vec2(0.),vec2(.034,.0035));c=vec3(.36,.32,.25);}
       float v=iv2(s,max(px,.0015));if(v>lit){lit=v;lc=c;ln=d*6.;}}}
   /* put together */
-  float por=MPR[id].z;alb*=mix(1.,mix(1.,.48,por),damp);alb=mix(alb,alb*vec3(.55,.56,.52),pud*smoothstep(0.,.25,depth));alb*=1.-.94*hole;
-  float rf=.17+.14*(C.g-.5)+.16*(E.r-.5)*near+.12*(B.r-.5);float r2=mix(ro,rf,skin*.92);r2=mix(r2,clamp(ro*.62,.30,.62),(1.-skin)*damp);float rp=.030+.020*smoothstep(.12,.0,depth);r2=mix(r2,rp,pud);
+  float por=MPR[id].z;alb*=mix(1.,mix(1.,.36,por),damp);alb=mix(alb,alb*vec3(.55,.56,.52),pud*smoothstep(0.,.25,depth));alb*=1.-.94*hole;
+  float rf=clamp(mix(.150,.330,smoothstep(.0,-.38,depth))+.13*(C.g-.5)+.12*(E.r-.5)*near+.13*(B.r-.5),.08,.44);float r2=mix(clamp(ro*.68,.36,.66),rf,skin);float rp=.030+.020*smoothstep(.12,.0,depth);r2=mix(r2,rp,pud);
   float amt=pud*smoothstep(.0,.05,depth)*mix(.35,1.,smoothstep(.40,.62,B.a*.0+A.g));vec3 rn=vec3(0,1,0);if(pud>.01&&px<.07)rn=rippleNormal(x,uTime,amt*1.05*(1.-.6*smoothstep(.02,.07,px)));
-  vec2 nn=n*mix(1.,.16,skin)*(1.-pud);if(lit>0.){float fl=mix(1.,.75,pud);alb=mix(alb,lc*mix(1.,.6,damp),lit*fl);r2=mix(r2,.34+.3*E.g,lit*fl);nn=mix(nn,ln*.25,lit);pud*=1.-lit*.8;skin*=1.-lit;}
+  /* the film follows the hand-width unevenness of the deck: that is what breaks a lamp's streak into pieces */
+  vec2 wob=((C.gb-.5)*.095+(texture(uNoise,x*1.55+.6).rg-.5)*.070)*mix(1.,.35,smoothstep(.01,.06,px));vec2 nn=(n*mix(1.,.20,skin)+wob)*(1.-pud);if(lit>0.){float fl=mix(1.,.75,pud);alb=mix(alb,lc*mix(1.,.6,damp),lit*fl);r2=mix(r2,.34+.3*E.g,lit*fl);nn=mix(nn,ln*.25,lit);pud*=1.-lit*.8;skin*=1.-lit;}
   vec3 nw=normalize(F*normalize(vec3(nn,1.)));nw=normalize(nw+vec3(rn.x,0.,rn.z)*pud);
-  float mir=clamp(max(pud,skin*.80+.22*damp),0.,1.)*(1.-.9*hole);
+  float mir=clamp(max(pud,.25+.75*skin),0.,1.)*(1.-.9*hole);
   /* the faintest oil: only at low angles, only near the gullies, never a rainbow */
   float oil=pud*smoothstep(.62,.74,B.r*.5+C.r*.5)*.012;alb+=oil*vec3(1.,.8,.55)*(.5+.5*sin(C.r*40.+B.g*20.));
   r2=mix(r2,clamp(r2+.10,0.,1.),smoothstep(.03,.25,px)*(1.-pud));writeG(alb*mix(1.,m.ao,.5)*vao,r2,nw,metal*(1.-pud),vec3(0.),mir);

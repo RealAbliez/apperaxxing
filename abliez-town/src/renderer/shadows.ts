@@ -19,21 +19,26 @@ const FACE_TAN = Math.tan(45.8 * Math.PI / 180);
 export const MAX_SLOTS = 16;
 /** layers for the depth pass before each G-buffer */
 export const PRE = { main: 29, reflect: 30 } as const;
+interface Entry { o: THREE.Mesh; cast: boolean; main: THREE.Material | THREE.Material[]; depth: THREE.Material | THREE.Material[]; pre: THREE.Material | THREE.Material[] }
 export class Shadows {
   dome!: THREE.WebGLRenderTarget; moon!: THREE.WebGLRenderTarget; atlas!: THREE.WebGLRenderTarget; slots = new Float32Array(4 * 4 * MAX_SLOTS); slotTex: THREE.DataTexture; faces = 0;
-  private view = new View(); private size = ''; private d0 = setup(plain()); private d1 = setup(plain()); private list: { o: THREE.Mesh; main: THREE.Material | THREE.Material[]; depth: THREE.Material | THREE.Material[]; pre: THREE.Material | THREE.Material[] }[] = []; private pres = new Map<THREE.Material, THREE.Material>();
+  private view = new View(); private size = ''; private d0 = setup(plain()); private d1 = setup(plain()); private list: Entry[] = []; private known = new WeakMap<THREE.Mesh, Entry>(); private pres = new Map<THREE.Material, THREE.Material>();
   constructor(private gl: THREE.WebGLRenderer, public u: Uni) { this.slotTex = new THREE.DataTexture(this.slots, 4, MAX_SLOTS, THREE.RGBAFormat, THREE.FloatType); this.slotTex.needsUpdate = true; }
   configure(c: RendererConfig) {
     const k = [c.domeMap, c.moonMap, c.atlas].join(); if (k === this.size) return; this.free(); this.size = k; const map = (n: number) => target(Math.max(1, n), Math.max(1, n), [{ type: THREE.UnsignedByteType, format: THREE.RedFormat }], true); this.dome = map(c.domeMap); this.moon = map(c.moonMap); this.atlas = map(c.atlas);
     this.u.uDomeMap.value = this.dome.depthTexture; this.u.uMoonMap.value = this.moon.depthTexture; this.u.uAtlas.value = this.atlas.depthTexture; this.u.uSlots.value = this.slotTex;
   }
-  /** find the casters once per frame; materials are swapped for their depth twins around the shadow stage */
-  collect(city: City) {
-    this.list = []; const pick = (o: THREE.Mesh, m: THREE.Material) => { const t = m.userData?.depth as THREE.Material | undefined; return t ? setup(t) : (o as unknown as THREE.InstancedMesh).isInstancedMesh ? this.d1 : this.d0; };
-    const walk = (o: THREE.Object3D) => { if (!o.visible) return; const m = o as THREE.Mesh; if (m.material && m.geometry) {
-        const cast = o.layers.isEnabled(LAYER.cast), mm = m.material, all = Array.isArray(mm) ? mm : [mm]; if (cast) { const depth = all.map(x => pick(m, x)), pre = all.map((x, i) => this.preOf(x, depth[i])); this.list.push(Array.isArray(mm) ? { o: m, main: mm, depth, pre } : { o: m, main: mm, depth: depth[0], pre: pre[0] }); }
-        const solid = cast && all.every(x => !x.transparent && (x.userData?.depth || !/\bdiscard\b/.test((x as THREE.ShaderMaterial).fragmentShader ?? ''))); for (const [from, to] of [[LAYER.main, PRE.main], [LAYER.reflect, PRE.reflect]]) if (solid && o.layers.isEnabled(from)) o.layers.enable(to); else o.layers.disable(to);
-      } for (const c of o.children) walk(c); }; walk(city.scene);
+  /** find the casters once per frame; materials are swapped for their depth twins around the shadow stage. Entries are kept, so playback allocates nothing here */
+  collect(city: City) { this.list.length = 0; this.walk(city.scene); }
+  private walk(o: THREE.Object3D) {
+    if (!o.visible) return; const m = o as THREE.Mesh; if (m.material && m.geometry) { let e = this.known.get(m); if (!e || e.main !== m.material) this.known.set(m, e = this.entry(m)); if (e.cast) this.list.push(e); }
+    for (let i = 0; i < o.children.length; i++) this.walk(o.children[i]);
+  }
+  private entry(m: THREE.Mesh): Entry {
+    const pick = (x: THREE.Material) => { const t = x.userData?.depth as THREE.Material | undefined; return t ? setup(t) : (m as unknown as THREE.InstancedMesh).isInstancedMesh ? this.d1 : this.d0; };
+    const cast = m.layers.isEnabled(LAYER.cast), mm = m.material, all = Array.isArray(mm) ? mm : [mm], depth = all.map(pick), pre = cast ? all.map((x, i) => this.preOf(x, depth[i])) : depth;
+    const solid = cast && all.every(x => !x.transparent && (x.userData?.depth || !/\bdiscard\b/.test((x as THREE.ShaderMaterial).fragmentShader ?? ''))); for (const [from, to] of [[LAYER.main, PRE.main], [LAYER.reflect, PRE.reflect]]) if (solid && m.layers.isEnabled(from)) m.layers.enable(to); else m.layers.disable(to);
+    return Array.isArray(mm) ? { o: m, cast, main: mm, depth, pre } : { o: m, cast, main: mm, depth: depth[0], pre: pre[0] };
   }
   begin() { for (const e of this.list) { e.main = e.o.material; e.o.material = e.depth; } } end() { for (const e of this.list) e.o.material = e.main; }
   /** the same swap for the depth pass that runs before a G-buffer: afterwards only visible pixels run the costly surface shaders */
@@ -51,14 +56,14 @@ export class Shadows {
     (this.u[name + 'I'].value as THREE.Vector4).set(tw, 2 * R + back, slope, 1); (this.u[name + 'X'].value as THREE.Vector3).set(...X); (this.u[name + 'Y'].value as THREE.Vector3).set(...Y);
   }
   /** `seen`: points spread over what the cameras can see; faces that light none of them are skipped */
-  local(city: City, lits: Lit[], cfg: RendererConfig, seen: V3[]) {
+  local(city: City, lits: Lit[], cfg: RendererConfig, seen: Float32Array, count: number) {
     const n = cfg.atlas / cfg.faceTile, used = new Uint8Array(n * n), big = Math.max(1, Math.round(cfg.spotTile / cfg.faceTile)); this.faces = 0; this.slots.fill(0);
     const find = (w: number, h: number) => { for (let y = 0; y + h <= n; y++) for (let x = 0; x + w <= n; x++) { let ok = true; for (let j = 0; ok && j < h; j++) for (let i = 0; i < w; i++) if (used[(y + j) * n + x + i]) { ok = false; break; } if (ok) { for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) used[(y + j) * n + x + i] = 1; return [x * cfg.faceTile, y * cfg.faceTile]; } } return null; };
     const rt = this.atlas, gl = this.gl; lits.forEach((L, s) => {
       const l = L.v.l, near = Math.min(1.5, Math.max(0.04, l.radius * 0.9)), far = Math.max(near * 4, Math.min(L.range, L.v.key ? cfg.keyShadowRange : cfg.guestShadowRange)), half = l.dir && l.cosOuter !== undefined ? Math.acos(Math.max(-1, Math.min(1, l.cosOuter))) + 0.03 : 9, cone = half < 1.13; const at = cone ? find(big, big) : find(3, 2);
       if (!at) { this.slots.set([1, 1, 1e9, 1e9 + 1], s * 16); return; } // atlas full: nothing blocks
       if (cone) { const F = l.dir!, [a, b] = basis([-F[0], -F[1], -F[2]]), tn = Math.tan(half), sz = big * cfg.faceTile; this.slots.set([2, 1 / tn, near, far, at[0], at[1], sz, 0, ...a, 0, ...b, 0], s * 16); this.view.pose(L.pos, a, b, F).persp(1 / tn, 1 / tn, 0, 0, near, far).finish(); this.draw(city, rt, at[0], at[1], sz, sz); this.faces++; return; }
-      const sz = cfg.faceTile; this.slots.set([1, 1 / FACE_TAN, near, far, at[0], at[1], sz, 0], s * 16); const hit = new Uint8Array(6); for (const p of seen) { const x = p[0] - L.pos[0], y = p[1] - L.pos[1], z = p[2] - L.pos[2]; if (x * x + y * y + z * z > L.range * L.range) continue; const ax = Math.abs(x), ay = Math.abs(y), az = Math.abs(z); hit[ax >= ay && ax >= az ? (x < 0 ? 1 : 0) : ay >= az ? (y < 0 ? 3 : 2) : z < 0 ? 5 : 4] = 1; }
+      const sz = cfg.faceTile; this.slots.set([1, 1 / FACE_TAN, near, far, at[0], at[1], sz, 0], s * 16); const hit = new Uint8Array(6); for (let q = 0; q < count * 3; q += 3) { const x = seen[q] - L.pos[0], y = seen[q + 1] - L.pos[1], z = seen[q + 2] - L.pos[2]; if (x * x + y * y + z * z > L.range * L.range) continue; const ax = Math.abs(x), ay = Math.abs(y), az = Math.abs(z); hit[ax >= ay && ax >= az ? (x < 0 ? 1 : 0) : ay >= az ? (y < 0 ? 3 : 2) : z < 0 ? 5 : 4] = 1; }
       rt.viewport.set(at[0], at[1], sz * 3, sz * 2); rt.scissor.copy(rt.viewport); rt.scissorTest = true; gl.setRenderTarget(rt); gl.clear(false, true, false);
       FACES.forEach((f, i) => { if (!hit[i]) return; if (l.dir && f.F[0] * l.dir[0] + f.F[1] * l.dir[1] + f.F[2] * l.dir[2] < -0.72) return; const R = vec.cross(f.F, f.U); this.view.pose(L.pos, R, f.U, f.F).persp(1 / FACE_TAN, 1 / FACE_TAN, 0, 0, near, far).finish(); this.draw(city, rt, at[0] + f.cx * sz, at[1] + f.cy * sz, sz, sz, false); this.faces++; });
     }); this.slotTex.needsUpdate = true;

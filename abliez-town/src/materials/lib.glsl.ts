@@ -62,7 +62,7 @@ Surf weather(int id,vec2 uv,vec2 dx,vec2 dy,float px,mat3 F,vec3 wp,vec3 N,vec3 
   float metal=pr.y*(1.-smoothstep(.55,.72,ro));bool clean=(fl&F_CLEAN)!=0;
   /* streaks: water leaves the ledge above and carries dirt, then rust, down the face */
   vec4 K=texture(uNoise,vec2(hp.x*.62+M.r*.05,hp.y*.043)),K2=texture(uNoise,vec2(hp.x*2.1,hp.y*.11)+.37);
-  float under=1.-vao;float streak=smoothstep(.50,.74,K.r*.62+K2.r*.38+.22*under)*side;
+  float under=smoothstep(.12,.95,1.-vao);vao=1.-pow(1.-vao,1.7); /* builders ramp AO across a whole part; the dark belongs in the last of it */float streak=smoothstep(.50,.74,K.r*.62+K2.r*.38+.22*under)*side;
   float g=gr*(clean?.35:1.);
   float dirt=clamp(g*(.30+1.0*(1.-ao)*1.3+.75*smoothstep(.42,.70,M.g*.6+D.r*.4)*.8+.8*under)-.10,0.,1.);
   alb*=mix(vec3(1.),vec3(.40,.37,.32),dirt*.85);ro=mix(ro,.82,dirt*.6*(1.-pr.y*.3));metal*=1.-dirt*.6;
@@ -70,8 +70,8 @@ Surf weather(int id,vec2 uv,vec2 dx,vec2 dy,float px,mat3 F,vec3 wp,vec3 N,vec3 
   float rr=pr.w*g*side*smoothstep(.60,.80,K2.g*.55+K.g*.45+.10*under)*(clean?0.:1.);
   vec3 rustC=mix(vec3(.085,.041,.022),vec3(.180,.082,.035),D.r);alb=mix(alb,rustC*(.55+.8*K2.r),rr*.80);ro=mix(ro,.80,rr*.7);metal*=1.-rr;
   /* worn edges */
-  if(wear>.02){float e=wear*(.35+.65*gr),c=smoothstep(.52,.60,e*.62+D.g*.42+(M.b-.5)*.18-.06);
-    if(id==2||id==4||id==15||id==5||id==3){float inner=smoothstep(.60,.70,e*.62+D.g*.42);vec3 st=mix(vec3(.30,.125,.075),mix(rustC,vec3(.40,.38,.36),.35+.5*D.a),inner);alb=mix(alb,st,c);metal=mix(metal,inner*.75,c);ro=mix(ro,mix(.75,.42,inner),c);}
+  if(wear>.02){float e=wear*(.35+.65*gr),wn=texture(uNoise,uv*.83+.21).r*.55+D.g*.45,ed=e-(.18+1.02*wn),c=mix(smoothstep(.0,.05,ed),.30*e,smoothstep(.008,.04,px)); /* knocks and rubs, never a line drawn along the edge */
+    if(id==2||id==4||id==15||id==5||id==3){float inner=smoothstep(.10,.20,ed);vec3 st=mix(mix(alb*.6,vec3(.17,.085,.055),.7),mix(rustC,vec3(.30,.285,.27),.25+.5*D.a),inner);alb=mix(alb,st,c);metal=mix(metal,inner*.75,c);ro=mix(ro,mix(.75,.42,inner),c);}
     else if(id==20){alb=mix(alb,vec3(.68,.48,.21),c);ro=mix(ro,.2,c);metal=mix(metal,1.,c);}
     else{alb=mix(alb,alb*1.55+.018,c*.7);ro=mix(ro,.88,c*.6);}}
   /* life and dust on what faces the sky */

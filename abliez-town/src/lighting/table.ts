@@ -9,6 +9,7 @@ import { PALETTE, lin } from '../core/canon';
 export interface NamedLight extends Omit<CityLight, 'shots' | 'pos' | 'update' | 'color'> { name: string; pos: V3; color: RGB; at?(t: number): V3; aim?: V3; /** cone: full brightness inside, nothing outside, degrees from the axis */ cone?: [number, number]; /** power multiplier over time */ dim?(t: number): number }
 /** rebalance lights that other modules registered, by name (regular expression; '' = lights without a name) */
 export interface Adjust { match: string; gain?: number; fog?: number; radius?: number; /** only those within r metres of x, y, z */ at?: [x: number, y: number, z: number, r: number] }
+/** big soft moonlit-cloud lights far outside the city are `key` without shadow and fog 0 */
 /** a local bank of steam or mist baked into the shot's fog map: x, z, radius, amount 0..1 */
 export type Puff = [x: number, z: number, r: number, k: number];
 export interface ShotLook {
@@ -26,7 +27,7 @@ export interface ShotLook {
   };
   /** light that has already bounced around inside the mist */
   haze: { /** radiance the city's own lamps put into the mist at street level where it is busiest, and the height over which it fades */ glow: RGB; glowFall: number; /** same everywhere, however dark the street */ base: RGB; /** moonlit from above: radiance above the mist */ sky: RGB; skyFrom: number; skyTo: number; /** extra toward the moon */ moon: number; /** colour that distance turns it into, and over how many metres */ far: RGB; farDist: number };
-  grade: { contrast: number; /** white point: exposed radiance that reaches 1 */ white: number; toe: number; sat: number; shadow: RGB; mid: RGB; high: RGB; /** share of colour bled between channels before the curve: how pale bright lamps burn */ bleed: number };
+  grade: { /** saturation left in the shadows before they are tinted (1 = all): lets the tint win over warm spill */ shadowSat?: number; contrast: number; /** white point: exposed radiance that reaches 1 */ white: number; toe: number; sat: number; shadow: RGB; mid: RGB; high: RGB; /** share of colour bled between channels before the curve: how pale bright lamps burn */ bleed: number };
   /** area of the baked maps on the ground: x0, z0, x1, z1; blur of the glow in metres */ map: [number, number, number, number]; blur: [number, number]; /** below 1 lifts the quieter streets toward the busy ones */ glowGamma: number;
   adjust: Adjust[];
   lights: NamedLight[];

@@ -60,18 +60,18 @@ export class FilmRenderer implements FilmRendererAPI {
   // ---------- begin ----------
   async begin(cityIn: unknown, o: RenderOpts) {
     const city = cityIn as City, extra = o as RenderOpts & { config?: Partial<RendererConfig> }; const N = Math.max(1, Math.round(o.passes)), over = (city.root.userData.shot ?? {}) as Partial<ShotDef>, base = SHOTS[o.shot - 1]; const def: ShotDef = { ...base, ...over, id: o.shot };
-    const cfg: RendererConfig = { ...DEFAULTS, ...(this.gpu.software ? {} : GPU), ...(SHOT_CONFIG[o.shot] ?? {}), ...(N <= 4 ? PREVIEW : {}), ...(extra.config ?? {}) }; this.gpu.profile = cfg.profile || !!(globalThis as { ABLIEZ_PROF?: boolean }).ABLIEZ_PROF; this.gpu.budget = cfg.tileBudgetMs;
+    const cfg: RendererConfig = { ...DEFAULTS, ...(this.gpu.software ? {} : GPU), ...(SHOT_CONFIG[o.shot] ?? {}), ...(N <= 4 ? PREVIEW : {}), ...(N <= 4 && !this.gpu.software ? { prepass: false } : {}) /* few pixels: drawing everything twice costs more than it saves */, ...(extra.config ?? {}) }; this.gpu.profile = cfg.profile || !!(globalThis as { ABLIEZ_PROF?: boolean }).ABLIEZ_PROF; this.gpu.budget = cfg.tileBudgetMs;
     if (o.cam) { const c = o.cam; def.camera = () => c; if (!over.shadowCenter && Math.hypot(...vec.sub(c.pos, base.shadowCenter)) > base.shadowRadius) { def.shadowCenter = c.target; def.shadowRadius = Math.max(30, 1.5 * Math.hypot(...vec.sub(c.target, c.pos))); } }
     if (!over.camera && !o.cam) def.camera = t => base.camera(t); city.setShot(o.shot); city.scene.matrixWorldAutoUpdate = city.forward.matrixWorldAutoUpdate = false;
     const W = Math.round(o.w), H = Math.round(o.h), m = o.crop ? 48 : 0, c = (o.crop ?? [0, 0, W, H]).map(Math.round), x0 = Math.max(0, c[0] - m) & ~15, x1 = Math.min(W, c[0] + c[2] + m), yB = H - (c[1] + c[3]), y0 = Math.max(0, yB - m) & ~15, /* on the mip grid of the full frame */ y1 = Math.min(H, yB + c[3] + m), w = x1 - x0, h = y1 - y0;
     if (!this.main || this.main.w !== w || this.main.h !== h) { this.main?.dispose(); this.main = new Buffers(this.gpu, w, h); this.sum.forEach(s => s.dispose()); this.sum = Array.from({ length: this.gpu.floatBlend ? 1 : 2 }, () => target(w, h, [{ type: F32 }])); this.gpu.forget(); }
-    this.shadows.configure(cfg); if (this.cache.city !== city || this.cache.n !== city.lights.all.length) this.cache = { city, n: city.lights.all.length, probes: new Map(), plans: new Map(), env: '' };
+    this.shadows.configure(cfg); if (this.cache.city !== city || this.cache.n !== city.lights.all.length) { this.dropEnvs(); this.cache = { city, n: city.lights.all.length, probes: new Map(), plans: new Map(), env: '' }; }
     const job: Job = this.job = { city, o, cfg, def, plan: null as unknown as LightPlan, i: 0, N, full: [W, H], win: [x0, y0, w, h], out: [c[0], yB, c[2], c[3]], mir: null, view: o.view ?? 'beauty' };
     this.shadows.collect(city); const key = o.shot + (o.cam ? JSON.stringify(o.cam) + o.t : '') + (over.camera ? 'x' : ''), pk = `${key}|${N}|${cfg.guests}|${cfg.lightsPerPass}`;
     try {
       let probes = this.cache.probes.get(key); if (!probes) this.cache.probes.set(key, probes = this.probe(job)); let plan = this.cache.plans.get(pk); if (!plan) this.cache.plans.set(pk, plan = planLights(city.shotLights(o.shot), probes, N, cfg)); job.plan = plan;
       if (this.gpu.profile) console.log(`[prof] lights: ${plan.total} total, ${plan.keys} key, ${plan.guests} guests, ${plan.plain} plain, ${plan.dropped} dropped (${(plan.lost * 100).toFixed(2)}% of the light); ${this.gpu.name}`);
-      const ek = key + cfg.envSize; if (this.cache.env !== ek) { this.captureEnv(job); this.cache.env = ek; }
+      const ek = key + cfg.envSize; if (this.cache.env !== ek) { this.env = this.envs.get(ek) ?? null; if (!this.env) this.captureEnv(job, ek, probes); this.cache.env = ek; }
     } finally { city.scene.matrixWorldAutoUpdate = city.forward.matrixWorldAutoUpdate = true; }
     // the part of the frame where the mirror plane can be seen, with room for rough reflections of lamps outside the picture
     if (def.reflectY !== null) {
@@ -87,12 +87,14 @@ export class FilmRenderer implements FilmRendererAPI {
     b.dispose(); rt.dispose(); m.dispose(); return out;
   }
   /** what glossy surfaces see when the picture itself cannot tell them: one cube around the middle of the shot, simply lit */
-  private captureEnv(j: Job) {
-    const { city, def, cfg } = j, u = this.u, n = cfg.envSize, t = j.o.cam ? j.o.t : (def.start + def.end) / 2, s = def.camera(t); if (!this.env || this.env.width !== n) { this.env?.dispose(); this.env = new THREE.WebGLCubeRenderTarget(n, { type: F16, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, mipmapsAutoUpdate: false, depthBuffer: false }); this.gl.initRenderTarget(this.env); }
-    city.update(t); city.scene.updateMatrixWorld(); this.look.apply(def.id, t); this.moonSetup(j, 0, 1); this.domeSetup(j, 0, 1, false); const near = planLights(city.shotLights(def.id), this.cache.probes.values().next().value ?? [], 1, { ...cfg, lightsPerPass: 60 }).passes[0].slice(0, MAX_LIGHTS); u.uNL.value = this.lights.fill(near, t, () => 0, () => -1); this.rows();
+  private envs = new Map<string, THREE.WebGLCubeRenderTarget>(); /** one cube per shot, so playback does not stop at a cut it has seen */
+  private dropEnvs() { for (const e of this.envs.values()) e.dispose(); this.envs.clear(); this.env = null; }
+  private captureEnv(j: Job, key: string, probes: Probe[]) {
+    const { city, def, cfg } = j, u = this.u, n = cfg.envSize, t = j.o.cam ? j.o.t : (def.start + def.end) / 2, s = def.camera(t); { if (this.envs.size > 7) this.dropEnvs(); this.env = new THREE.WebGLCubeRenderTarget(n, { type: F16, minFilter: THREE.LinearMipmapLinearFilter, magFilter: THREE.LinearFilter, generateMipmaps: true, mipmapsAutoUpdate: false, depthBuffer: false }); this.gl.initRenderTarget(this.env); this.envs.set(key, this.env); }
+    city.update(t); city.scene.updateMatrixWorld(); this.look.apply(def.id, t); this.moonSetup(j, 0, 1); this.domeSetup(j, 0, 1, false); const near = planLights(city.shotLights(def.id), probes, 1, { ...cfg, lightsPerPass: 60 }).passes[0].slice(0, MAX_LIGHTS); u.uNL.value = this.lights.fill(near, t, () => 0, () => -1); this.rows();
     const b = new Buffers(this.gpu, n, n), v = new View(); u.uTaps.value = 3; u.uContact.value = u.uKeyContact.value = 0; u.uView.value = 0; u.uEnvOn.value = 0; u.uEmCap.value = 5; u.uWin.value.set(0, 0); u.uFogFar.value = Math.min(s.far, 2e4); u.uDomeDir.value.set(0.2, 0.9, 0.35).normalize(); u.uDomeK.value = 2.2 * this.look.dome(def.id); (u.uDomeI.value as THREE.Vector4).w = 0; u.uDomeOut.value = 0.4; u.uEnv.value = null;
     CUBE.forEach(([R, U, F], f) => { v.pose(s.pos, R, U, F).persp(1, 1, 0, 0, Math.max(0.05, s.near), s.far).finish(); this.drawScene(city, v, b.g, LAYER.main); this.useView(v, b); this.gpu.now(this.mat('lit2'), b.lit); u.uSrc.value = b.lit.textures[0]; this.gpu.now(this.mat('copy'), b.hdr); this.gpu.now(this.mat('fog', 6), b.hdr); u.uSrc.value = b.hdr.texture; this.gpu.now(this.mat('copy'), this.env!, f); });
-    this.gpu.mipmaps(this.env.texture, true); b.dispose(); u.uDomeOut.value = 0.55; u.uSrc.value = null;
+    this.gpu.mipmaps(this.env!.texture, true); b.dispose(); u.uDomeOut.value = 0.55; u.uSrc.value = null;
   }
   private rows() { const n = this.u.uNL.value; this.u.uNK.value = this.lights.shadowedKeys; this.u.uNS.value = this.lights.shadowed; this.u.uNG.value = this.lights.shadowed + this.lights.glowing; this.u.uNFl.value = n - this.lights.fills; }
   private moonSetup(j: Job, i: number, N: number) {
@@ -118,17 +120,17 @@ export class FilmRenderer implements FilmRendererAPI {
     // camera of this pass
     const s: CameraState = def.camera(time), [sx, sy] = lens(s.focal, W, H), px = pixelJitter(sample2(i, DIM.pixel)), lu = lensPoint(sample2(i, DIM.lens)), rad = N > 1 ? s.focal / s.fstop / 2000 : 0, lx = lu[0] * rad, ly = lu[1] * rad, e = this.eye.lookAt(s); e.eye = vec.mad(vec.mad(e.eye, e.R, lx), e.U, ly);
     e.persp(sx, sy, sx * lx / s.focus + 2 * px[0] / W, sy * ly / s.focus + 2 * px[1] / H, s.near, s.far); const uncropped = Float64Array.from(e.P); let mv: View | null = null;
-    if (j.mir) { mv = this.mirEye.mirrorOf(e, def.reflectY!); mv.crop(-j.mir.x, j.mir.x, j.mir.y0, j.mir.y1); mv.clipBelow(def.reflectY! + 0.0005).finish(); }
+    const fresh = i === 0 || !cfg.reuse; if (j.mir && !fresh) mv = this.mirEye; else if (j.mir) { mv = this.mirEye.mirrorOf(e, def.reflectY!); mv.crop(-j.mir.x, j.mir.x, j.mir.y0, j.mir.y1); mv.clipBelow(def.reflectY! + 0.0005).finish(); }
     e.P.set(uncropped); const [wx, wy, ww, wh] = j.win; e.crop(2 * wx / W - 1, 2 * (wx + ww) / W - 1, 2 * wy / H - 1, 2 * (wy + wh) / H - 1).finish();
     // per-pass numbers
     const a = sample2(i, DIM.noise), b = sample2(i, DIM.misc), c = sample2(i, DIM.ssr), f = sample2(i, DIM.fog), r = sample2(i, DIM.refl); u.uS0.value.set(a[0], a[1], b[0], b[1]); u.uS1.value.set(b[1], c[1], c[0], f[0]); u.uS2.value.set(r[0], r[1], f[1], c[0]); u.uN.value = N;
     // lights and shadow maps
-    const vis: Visit[] = j.plan.passes[i]; let slots = 0; const mp = def.reflectY; u.uNL.value = this.lights.fill(vis, time, p => { if (!mv) return 0; const q = mv.project(p); if (!q || p[1] < mp!) return 0; return Math.min(1, Math.max(0, (1 - Math.max(Math.abs(q[0]), Math.abs(q[1]))) / 0.04)); }, v => v.shadow && slots < MAX_SLOTS ? slots++ : -1); this.rows(); G.mark('update');
-    this.moonSetup(j, i, N); G.mark('moon'); this.shadows.begin(); this.domeSetup(j, i, N, true); G.mark('dome');
-    const lit = this.lights.list.filter(l => l.v.shadow).slice(0, MAX_SLOTS); if (lit.length) this.shadows.local(city, lit, cfg, this.seenPoints(e, mp)); this.shadows.end(); G.mark('local');
+    const vis: Visit[] = j.plan.passes[i]; let slots = 0; const mp = def.reflectY; u.uNL.value = this.lights.fill(vis, time, p => { if (!mv) return 0; const q = mv.project(p); if (!q || p[1] < mp!) return 0; return Math.min(1, Math.max(0, (1 - Math.max(Math.abs(q[0]), Math.abs(q[1]))) / 0.04)); }, v => v.shadow && slots < MAX_SLOTS ? slots++ : -1, !fresh); this.rows(); G.mark('update');
+    if (fresh) this.moonSetup(j, i, N); G.mark('moon'); this.shadows.begin(); this.domeSetup(j, i, N, true); G.mark('dome');
+    if (fresh && this.lights.shadowed) this.shadows.local(city, this.lights.list.slice(0, Math.min(MAX_SLOTS, this.lights.shadowed)), cfg, this.seen, this.seenPoints(e, mp)); this.shadows.end(); G.mark('local');
     const dbg = view === 'beauty' || view === 'raw' ? null : VIEWS[view]; u.uView.value = view === 'light' ? 1 : view === 'sky' ? 2 : view === 'reflect' ? 3 : 0; u.uTaps.value = cfg.shadowTaps; u.uEnv.value = this.env!.texture; u.uEnvSize.value = cfg.envSize; u.uFogFar.value = Math.min(s.far, 2e4); u.uPlane.value = def.reflectY ?? 0;
     // planar mirror
-    if (mv && this.mirror) {
+    if (mv && this.mirror && fresh) {
       const b = this.mirror, keep = u.uView.value; this.drawScene(city, mv, b.g, LAYER.reflect); G.mark('mirror geo'); this.useView(mv, b); u.uWin.value.set(0, 0); u.uContact.value = u.uKeyContact.value = 0; u.uEnvOn.value = 1; u.uEmCap.value = 1e5; u.uView.value = 0; await heavy('mirror light', this.mat('lit2', 1), b.lit); u.uSrc.value = b.lit.textures[0]; G.now(this.mat('copy'), b.hdr); u.uKeyS.value = 1; await heavy('mirror fog', this.mat('fog2', Math.max(4, cfg.fogSteps >> 1)), b.hdr);
       this.drawForward(city, mv, b, LAYER.reflect, time, i, N); G.mipmaps(b.hdr.texture); u.uView.value = keep; const q = mv.rays(b.w, b.h), P = mv.P; u.uMir.value = b.hdr.texture; u.uMirZ.value = b.z; u.uMVP.value.copy(mv.vp); u.uMR0.value.set(...q.r0); u.uMRX.value.set(...q.rx); u.uMRY.value.set(...q.ry); u.uMEye.value.set(...mv.eye); u.uMM3.value.set(P[2], P[6], P[10], P[14]); u.uMRXY0.value.set((P[8] - 1) / P[0], (P[9] - 1) / P[5]); u.uMRXYs.value.set(2 / b.w / P[0], 2 / b.h / P[5]); u.uMirPx.value = 2 / (b.h * P[5]); G.mark('mirror fwd');
     } u.uMirOn.value = mv ? 1 : 0;
@@ -144,8 +146,11 @@ export class FilmRenderer implements FilmRendererAPI {
     if (G.floatBlend) await heavy('accumulate', this.mat('accum'), this.sum[0]); else { u.uPrev.value = this.sum[this.cur].texture; this.cur ^= 1; await heavy('accumulate', this.mat('accum'), this.sum[this.cur]); u.uPrev.value = null; } u.uSrc.value = null; this.gl.setRenderTarget(null);
   }
   /** points spread through the volume the camera (and the mirror) sees, for choosing cube faces */
-  private seenPoints(e: View, h: number | null): V3[] {
-    const out: V3[] = [e.eye]; for (let y = -1; y <= 1; y += 0.5) for (let x = -1; x <= 1; x += 0.25) for (let d = 0.6; d < Math.min(e.far, 500); d *= 1.5) { const a = (x * 1.05 + e.P[8]) / e.P[0], b = (y * 1.05 + e.P[9]) / e.P[5], p = [0, 1, 2].map(i => e.eye[i] + d * (e.F[i] + a * e.R[i] + b * e.U[i])) as V3; out.push(p); if (h !== null && p[1] < h) out.push([p[0], 2 * h - p[1], p[2]]); } return out;
+  private seen = new Float32Array(3 * 3000);
+  private seenPoints(e: View, h: number | null): number {
+    const o = this.seen; let n = 0; const add = (x: number, y: number, z: number) => { if (n < o.length) { o[n++] = x; o[n++] = y; o[n++] = z; } }; add(e.eye[0], e.eye[1], e.eye[2]);
+    for (let y = -1; y <= 1; y += 0.5) for (let x = -1; x <= 1; x += 0.25) for (let d = 0.6; d < Math.min(e.far, 500); d *= 1.5) { const a = d * (x * 1.05 + e.P[8]) / e.P[0], b = d * (y * 1.05 + e.P[9]) / e.P[5], px = e.eye[0] + d * e.F[0] + a * e.R[0] + b * e.U[0], py = e.eye[1] + d * e.F[1] + a * e.R[1] + b * e.U[1], pz = e.eye[2] + d * e.F[2] + a * e.R[2] + b * e.U[2]; add(px, py, pz); if (h !== null && py < h) add(px, 2 * h - py, pz); }
+    return n / 3;
   }
 
   // ---------- output ----------
@@ -154,5 +159,5 @@ export class FilmRenderer implements FilmRendererAPI {
     this.look.apply(j.def.id, j.o.t); this.post.run(this.sum[this.cur].texture, this.main.w, this.main.h, j.full, -j.win[0], -j.win[1], x, y, this.look.post(j.def.id, j.o.t), Math.round(j.o.t * FPS), j.view !== 'beauty');
   }
   async renderFrame(city: unknown, o: RenderOpts) { await this.begin(city, o); for (; ;) { const r = await this.step(); if (o.signal?.aborted) return; if (r.done) break; } this.present(); }
-  dispose() { this.main?.dispose(); this.mirror?.dispose(); this.env?.dispose(); for (const s of this.sum) s.dispose(); for (const m of this.mats.values()) m.dispose(); this.mats.clear(); this.shadows.dispose(); this.lights.tex.dispose(); this.bn.dispose(); this.lobe.dispose(); this.post.dispose(); this.gpu.dispose(); this.main = this.mirror = null; this.env = null; this.sum = []; this.job = null; }
+  dispose() { this.main?.dispose(); this.mirror?.dispose(); this.dropEnvs(); for (const s of this.sum) s.dispose(); for (const m of this.mats.values()) m.dispose(); this.mats.clear(); this.shadows.dispose(); this.lights.tex.dispose(); this.bn.dispose(); this.lobe.dispose(); this.post.dispose(); this.gpu.dispose(); this.main = this.mirror = null; this.env = null; this.sum = []; this.job = null; }
 }

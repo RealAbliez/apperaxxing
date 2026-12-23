@@ -4,7 +4,7 @@ import type { V3 } from './types';
  */
 export const FPS = 24, DURATION = 30, FRAMES = 720, WIDTH = 1920, HEIGHT = 804, SHUTTER = 0.5 / 24;
 export const GATE_W = 36, GATE_H = 36 * 804 / 1920;
-export const SEED = 71077345; // ABLIEZ on a phone keypad would be too cute; this is just a number that never changes
+export const SEED = 71077345; // just a number that never changes
 
 export const LEVEL = {
   water: 0,          // Lowtide canals

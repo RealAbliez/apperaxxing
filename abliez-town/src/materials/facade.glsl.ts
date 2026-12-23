@@ -42,7 +42,9 @@ void main(){
   float far=smoothstep(.16,.30,px);
   float glassFrac=W.kind==1?.785:1.;float mf=1.-min(.6,W.fr*(W.pn.x+1.)/max(.1,2.*wh.x)+W.fr*(W.pn.y+1.)/max(.1,2.*wh.y));float dd=W.kind==3?.62:W.d*.5;vec2 hid=clamp(abs(k)*dd/(2.*wh),0.,.85);float vis=(1.-hid.x)*(1.-hid.y)*mf*glassFrac*W.glass*(W.kind==6?.30:1.)*(W.cur>0.?.88:1.);if(W.kind==4)vis*=.8;
   vec3 eFar=vec3(0.);float covF=0.;
-  if(far>.001){covF=blank?0.:iv(q.x,q.z,g.x,w2.x)*iv(q.y,q.w,g.y,w2.y);vec3 cell=R.col*R.lev*vec3(1.,.90,.76)*.54*KFAR[st]*vis;float a=4.*wh.x*wh.y/(cs.x*cs.y);vec3 mean=vec3(1.,.55,.23)*.46*share*.54*KFAR[st]*vis*a*(st==2||st==3?1.25:1.);eFar=mix(cell*covF,mean,smoothstep(.9,2.2,max(w2.x/cs.x,w2.y/cs.y)));covF=mix(covF,a,smoothstep(.9,2.2,max(w2.x/cs.x,w2.y/cs.y)));}
+  if(far>.001){covF=blank?0.:iv(q.x,q.z,g.x,w2.x)*iv(q.y,q.w,g.y,w2.y);vec3 cell=R.col*R.lev*vec3(1.,.90,.76)*.54*KFAR[st]*vis;float a=4.*wh.x*wh.y/(cs.x*cs.y);vec3 mean=vec3(1.,.55,.23)*.46*share*.54*KFAR[st]*vis*a*(st==2||st==3?1.25:1.);/* windows smaller than a pixel still come in clumps: blocks of rooms, then whole parts of the tower, mean kept at 1 */
+    vec2 fw=max(w2/cs,vec2(1e-3));vec2 g1=vec2(4.,2.),g2=vec2(13.,7.);float b1=hash12(floor((c+floor(hash12(vec2(floor(c.y/g1.y),seed))*4.))/g1)+seed*1.7),b2=hash12(floor(c/g2+seed*.31)+seed*.9+40.);float k1=1.-smoothstep(.6,1.5,max(fw.x/g1.x,fw.y/g1.y)),k2=1.-smoothstep(.6,1.5,max(fw.x/g2.x,fw.y/g2.y));mean*=mix(1.,.08+3.68*b1*b1*b1,k1)*mix(1.,.10+2.70*b2*b2,k2);
+    eFar=mix(cell*covF,mean,smoothstep(.9,2.2,max(fw.x,fw.y)));covF=mix(covF,a,smoothstep(.9,2.2,max(w2.x/cs.x,w2.y/cs.y)));}
   float gr=vMat.z/255.,vao=vMat.w/255.;
   if(far>.999){Smp m=matSample(id,uv,dx,dy);vec4 M=texture(uNoise,vec2(abs(N.x)>abs(N.z)?vWorld.z:vWorld.x,vWorld.y)*.021);vec3 a=applyTint(id,m.alb,vTint.rgb);a*=(.75+.5*M.r)*mix(1.,.62,gr*(.4+M.g))*mix(.8,.62,MPR[id].z)*vao;float led=W.band>0.?iv(0.,W.band,g.y,w2.y):0.;a*=1.+.25*led;writeG(mix(a,vec3(.012,.013,.014),covF),mix(clamp(m.ro*.7,.2,.9),.10,covF),N,0.,eFar,0.);return;}
   /* ---------- near ---------- */

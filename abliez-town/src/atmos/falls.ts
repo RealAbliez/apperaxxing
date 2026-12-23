@@ -30,7 +30,7 @@ void main(){
   float ts=sqrt(uSc),x=vA.x,y=vA.y/uSc,w=vA.w/uSc,sd=vS.y,st=vS.z,m=x*w,a,T=uTime/ts,tf=vA.z/ts;/* small falls are big falls played faster */
   if(vS.x<.5){ /* falling water. b is constant along the path of one clump */
     float b=tf-T,br=smoothstep(12.,120.,y);vec4 S=texture(uN3,vec3(m/17.+sd,b*.105,sd)),F=texture(uN3,vec3(m/5.2+sd*3.,b*.21+S.r*.35,sd*1.7)),Q=texture(uN3,vec3(m/44.,b*.42,sd*2.3));
-    float edge=1.-smoothstep(.45,1.,abs(x)+(F.g-.5)*.7*br),th=mix(.10,.45,br)+.15*smoothstep(90.,420.,y)-.14*st;a=smoothstep(th,th+.22,F.r*.55+S.b*.45+(Q.r-.5)*.55)*edge;a*=mix(1.,.38,smoothstep(60.,460.,y));a=mix(a,edge*.92,1.-smoothstep(4.,45.,y));a*=smoothstep(0.,2.5,y)*(.5+.5*st);
+    float edge=1.-smoothstep(.45,1.,abs(x)+(F.g-.5)*.7*br),th=mix(.10,.45,br)+.15*smoothstep(90.,420.,y)-.14*st;a=smoothstep(th,th+.22,F.r*.55+S.b*.45+(Q.r-.5)*.55)*edge;a*=mix(1.,.55,smoothstep(60.,460.,y));a=mix(a,edge*.92,1.-smoothstep(4.,45.,y));a*=smoothstep(0.,2.5,y)*(.5+.5*st);
   }else{ /* veil torn off it, slower, spreading downwind */
     float b=y/13.-T,e=1.-x*x;vec4 S=texture(uN3,vec3(m/70.+sd,b*.022,sd+T*.004)),F=texture(uN3,vec3(m/24.+sd+S.r*.4,b*.047,sd*1.3));a=e*e*smoothstep(.34,.86,S.r*.55+F.r*.55)*smoothstep(8.,170.,y)*(.24+.44*st);}
   float soft=clamp((sceneDistance(gl_FragCoord.xy)-length(vW-uCam))*.06/uSc+.35,0.,1.),f=fogTransmittance(vW);a*=vK.x*soft;
@@ -41,6 +41,6 @@ void main(){
 /** slow clouds of spray where the big falls land */
 export function sprayPlumes(leaks: Leak[], minStrength: number): Plume[] {
   return leaks.filter(l => l.strength >= minStrength).flatMap((l, i) => { const s = l.strength, o = l.pos[1] - l.fall, tf = fallTime(l.fall), out = (2 + 4 * s) * tf * 0.8, at = (k: number, y: number): V3 => [l.pos[0] + l.out[0] * (out + k), o + y, l.pos[2] + l.out[2] * (out + k)];
-    return [{ p: at(20, 0), H: 150 + 130 * s, r0: 16 + l.width * 0.9, k: 0.34, v: 7, dens: 0.030 * s, lean: [46 + 20 * s, 60] as [number, number], wisp: 0.35, seed: 31 + i, fade: 0.42, tile: 150 + 60 * s }, ...(s > 0.55 ? [{ p: at(110, 26), H: 0, r0: 0, k: 0, v: 0, dens: 0.012 * s, bank: [190 + 120 * s, 44, 150 + 60 * s] as V3, drift: [3.2, 0, 4] as V3, seed: 61 + i, tile: 230, wisp: 0.2 }] : [])] as Plume[]; });
+    return [{ p: at(20, 0), H: 150 + 130 * s, r0: 16 + l.width * 0.9, k: 0.34, v: 7, dens: 0.045 * s, sky: 0.05 * s, snake: 0.4, lean: [46 + 20 * s, 60] as [number, number], wisp: 0.35, seed: 31 + i, fade: 0.42, tile: 150 + 60 * s }, ...(s > 0.55 ? [{ p: at(110, 26), H: 0, r0: 0, k: 0, v: 0, dens: 0.014 * s, sky: 0.045 * s, bank: [190 + 120 * s, 44, 150 + 60 * s] as V3, drift: [3.2, 0, 4] as V3, seed: 61 + i, tile: 230, wisp: 0.2 }] : [])] as Plume[]; });
 }
 export { LEAKS };

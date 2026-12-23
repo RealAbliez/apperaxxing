@@ -29,6 +29,8 @@ return uNF.x*uNF.y/((uNF.y-uNF.x)*(1.-z)+uNF.x);
 #endif
 }
 float zAt(ivec2 p){return texelFetch(gZ,p,0).r;}
+/* how much the normal turns from pixel to pixel (squared, both axes), on this surface only: across an outline it would light up the edge */
+float bendOf(ivec2 p,vec3 n,float vz){ivec2 mx=textureSize(gZ,0)-1;float s=0.,c=0.;for(int i=0;i<4;i++){ivec2 q=clamp(p+(i==0?ivec2(1,0):i==1?ivec2(-1,0):i==2?ivec2(0,1):ivec2(0,-1)),ivec2(0),mx);vec3 m=texelFetch(gN,q,0).xyz,d=m-n;if(dot(m,n)>.6&&abs(viewZ(zAt(q),vec2(q)+.5)-vz)<.06*vz){s+=dot(d,d);c+=1.;}}return 2.*s/max(c,1.);}
 mat3 frame(vec3 n){float s=n.z>=0.?1.:-1.,a=-1./(s+n.z),b=n.x*n.y*a;return mat3(vec3(1.+s*n.x*n.x*a,s*b,-s*n.x),vec3(b,s+n.y*n.y*a,-n.y),n);}
 /* scale and bias on F0 of the specular lobe's total reflectance, integrated numerically at start-up */
 vec2 dfg(float r,float nv){return textureLod(uLobe,vec2(r,nv),0.).rg;}
@@ -88,13 +90,13 @@ uniform samplerCube uEnv;uniform float uEnvOn,uEmCap;
 void main(){
   ivec2 px=ivec2(gl_FragCoord.xy);float z=zAt(px);vec3 rd=rayAt(gl_FragCoord.xy);float rl=length(rd);
   if(z>=1.){oLit=vec4(uView==0?skyRadiance(rd/rl):vec3(0.),1.);oDist=vec4(1e6,0,0,1);}
-  vec4 M=texelFetch(gN,px,0);vec3 dn1=dFdx(M.xyz),dn2=dFdy(M.xyz);
+  vec4 M=texelFetch(gN,px,0);
   if(z<1.){
   float vz=viewZ(z,gl_FragCoord.xy);vec3 P=uEye+rd*vz,V=-rd/rl;oDist=vec4(vz*rl,0,0,1);vec4 A=texelFetch(gA,px,0),E=texelFetch(gE,px,0);
   vec3 N=normalize(M.xyz);float nv=dot(N,V);if(nv<.02){N=normalize(N+V*(.02-nv));nv=.02;}
   float rough=max(A.a,.03),al=rough*rough,metal=clamp(M.w,0.,1.),tr=clamp(-M.w,0.,1.),mask=E.a;vec3 F0=mix(vec3(mask>.5?.021:.04),A.rgb,metal);vec2 ab=dfg(rough,nv);float ess=ab.x+ab.y;vec3 comp=1.+F0*(1./ess-1.),kd=(1.-metal)*(1.-(F0*ab.x+ab.y));
   /* highlights from lights that visit only some passes see fewer pixel samples: widen the lobe where normals change fast */
-  float al2=min(1.,sqrt(al*al+min(.5*(dot(dn1,dn1)+dot(dn2,dn2)),.12)));
+  float al2=min(1.,sqrt(al*al+min(.5*bendOf(px,M.xyz,vz),.12)));
   vec4 b0=bn4(ivec2(0)),b1=bn4(ivec2(23,41));vec2 r0=fract(b0.xy+uS0.xy),r1=fract(b0.zw+uS0.zw),r2=fract(b1.xy+uS1.xy);float r3=fract(b1.z+uS1.z),r4=fract(b1.w+uS1.w);
   vec3 dif=vec3(0.),spc=vec3(0.),sky=vec3(0.);float contact=1.;
   { /* dome: one direction per pass, so its average is true ambient occlusion */
@@ -144,13 +146,13 @@ vec4 ssr(vec3 P,vec3 N,vec3 R,float vz,float jit,int steps,float spr){
   return vec4(0.);
 }
 void main(){
-  ivec2 px=ivec2(gl_FragCoord.xy);vec4 lit=texelFetch(uLit,px,0);float z=zAt(px);o=vec4(uView==3?vec3(0.):lit.rgb,1.);vec4 M=texelFetch(gN,px,0);vec3 n1=dFdx(M.xyz),n2=dFdy(M.xyz);if(z<1.){vec4 A=texelFetch(gA,px,0);float mask=texelFetch(gE,px,0).a,rough=max(A.a,.02),metal=clamp(M.w,0.,1.);
+  ivec2 px=ivec2(gl_FragCoord.xy);vec4 lit=texelFetch(uLit,px,0);float z=zAt(px);o=vec4(uView==3?vec3(0.):lit.rgb,1.);vec4 M=texelFetch(gN,px,0);if(z<1.){vec4 A=texelFetch(gA,px,0);float mask=texelFetch(gE,px,0).a,rough=max(A.a,.02),metal=clamp(M.w,0.,1.);
   float vz=viewZ(z,gl_FragCoord.xy);vec3 rd=rayAt(gl_FragCoord.xy),P=uEye+rd*vz,V=-normalize(rd),N=normalize(M.xyz);float nv=dot(N,V);if(nv<.02){N=normalize(N+V*(.02-nv));nv=max(dot(N,V),.02);}
   vec4 b=bn4(ivec2(11,29)),b2=bn4(ivec2(37,7));vec2 u=fract(b.xy+uS2.xy);bool mir=uMirOn>0&&fract(b.z+uS2.z)<mask;float a=max(rough*rough,.0004),a2=a*a;vec3 F0=mix(vec3(mask>.5?.021:.04),A.rgb,metal);vec2 ab=dfg(rough,nv);vec3 comp=1.+F0*(1./(ab.x+ab.y)-1.);
   mat3 B=frame(N);vec3 v=vec3(dot(V,B[0]),dot(V,B[1]),nv),h=vndf(v,a,u);vec3 R=B*reflect(-v,h);float vh=max(dot(v,h),0.),nh=h.z,nl=dot(R,N);if(mir){R.y=abs(R.y)+1e-3;R=normalize(R);nl=max(nl,.02);}if(nl>0.){
   float lv=.5*(sqrt(1.+a2*(1./(nv*nv)-1.))-1.),ll=.5*(sqrt(1.+a2*(1./(nl*nl)-1.))-1.),dd=(nh*a2-nh)*nh+1.,pdf=a2/(PI_*dd*dd)/((1.+lv)*4.*nv);
   /* each sample is prefiltered over its share of the lobe. Small ripples that change from pixel to pixel are part of that lobe */
-  float rip=min(.25*(dot(n1,n1)+dot(n2,n2)),.05);pdf=min(pdf,1./(PI_*max(a2,2.*rip)*(1.+lv)*4.*nv));float sp=(1.5+6.*rip/(rip+.5*a2+1e-7))/(uN*max(pdf,1e-6)),spr=sqrt(sp/PI_);vec3 W=(F0+(1.-F0)*pow(1.-vh,5.))*comp*((1.+lv)/(1.+lv+ll)),rad=vec3(0.);
+  float rip=min(.25*bendOf(px,M.xyz,vz),.05);pdf=min(pdf,1./(PI_*max(a2,2.*rip)*(1.+lv)*4.*nv));float sp=(1.5+6.*rip/(rip+.5*a2+1e-7))/(uN*max(pdf,1e-6)),spr=sqrt(sp/PI_);vec3 W=(F0+(1.-F0)*pow(1.-vh,5.))*comp*((1.+lv)/(1.+lv+ll)),rad=vec3(0.);
   if(mir){
     vec3 p0=vec3(P.x,uPlane,P.z);vec4 c=mirUv(p0),s=mirSurf(c.xy);float t=s.w>0.?distance(s.xyz,p0):4e4;for(int i=0;i<3;i++){c=mirUv(p0+R*t);if(c.z<=0.)break;s=mirSurf(c.xy);t=s.w>0.?max(.02,distance(s.xyz,p0)):4e4;}c=mirUv(p0+R*t);
     /* where an object stands on the plane, the texel across the contact line shows what is behind it. Within a texel of such a line, use the object itself */

@@ -1,23 +1,29 @@
 /** SHOT 2, THE DROP. Key: the noodle boat. Behind it steam and one hard backlight for the umbrella's rim. Cold moon down the slot. Everything else falls away into the dark */
 import { CORAL, MOON, TUNGSTEN, SODIUM, hex, tone, type ShotLook } from './table';
 const L: ShotLook = {
-  post: { exposure: 0.74, bloom: 0.06, halation: 0.035, distortion: 0.012, aberration: 0.0006, vignette: 0.30, grain: 0.014 },
-  moon: { az: -1, el: 52, color: tone(MOON, 1), power: 0.5, size: 0.05 },
-  dome: 3,
-  sky: { zenith: hex('#0B1622', 0.02), horizon: hex('#22384a', 0.03), halo: 0.12, haloColor: tone([0.60, 0.72, 0.86], 1), cover: 0.6, cloud: hex('#5d7080', 0.03), city: hex('#C8601A', 0.004), bank: [-110, 30], bankColor: [0, 0, 0], bankTight: 5 },
+  post: { exposure: 0.86, bloom: 0.06, halation: 0.035, distortion: 0.012, aberration: 0.0006, vignette: 0.30, grain: 0.014 },
+  moon: { az: -1, el: 52, color: tone(MOON, 1), power: 1.5, size: 0.05 },
+  dome: 9,
+  sky: { zenith: hex('#12304a', 0.024), horizon: hex('#1f4256', 0.034), halo: 0.12, haloColor: tone([0.60, 0.72, 0.86], 1), cover: 0.6, cloud: hex('#456a86', 0.036), city: hex('#C8601A', 0.004), bank: [-110, 30], bankColor: [0, 0, 0], bankTight: 5 },
   fog: { sigma: 0.0040, fall: 45, ground: 14, layer: 0, top: 10, soft: 6, billow: 6, air: 0.0006, airFall: 400, tile: [17, 11], lumpy: 0.85, wind: [0.12, 0.30, 0.22], steam: 0, steamY: 14.6, steamFall: 2.2, puffs: [], g1: 0.70, share: 0.5, g2: -0.1 },
-  haze: { glow: [0.006, 0.006, 0.006], glowFall: 16, base: hex('#27424A', 0.0010), sky: hex('#3a5a70', 0.008), skyFrom: 12, skyTo: 70, moon: 1.0, far: [0.9, 1.02, 1.0], farDist: 400 },
-  grade: { contrast: 1.18, white: 11, toe: 1, sat: 1.0, shadow: [0.88, 1.0, 1.12], mid: [1.03, 1.0, 0.95], high: [1.0, 0.985, 0.95], bleed: 0.28 },
+  haze: { glow: [0.006, 0.006, 0.006], glowFall: 16, base: hex('#1f5563', 0.0022), sky: hex('#2c5f80', 0.014), skyFrom: 12, skyTo: 70, moon: 1.0, far: [0.72, 1.04, 1.08], farDist: 160 },
+  grade: { contrast: 1.18, white: 11, toe: 1, sat: 1.0, shadowSat: 0.62, shadow: [0.72, 1.0, 1.26], mid: [1.02, 1.0, 0.97], high: [1.0, 0.985, 0.95], bleed: 0.28 },
   map: [-24, -120, 24, 0], blur: [1.8, 7], glowGamma: 0.7,
   adjust: [
-    { match: '', gain: 1.8, at: [5.2, 16, -30, 7.5] }, // the stalls on the right: a second, lower pool
+    { match: '', gain: 0.35, at: [-0.44, 16.3, -27.2, 0.7] }, // the paper lantern inside the steam: it burned a white hole
+    { match: '^street-end', gain: 0.4 }, { match: '^noodles-key', gain: 1.5 }, { match: '', gain: 1.5, at: [-2.1, 16.6, -29.6, 2.6] }, // the stall is the key of the shot
+    { match: '', gain: 1.4, at: [5.6, 16, -31, 6.5] }, // the stalls on the right: a second, lower pool
   ],
   lights: [
-    { name: 'k-rim', pos: [1.05, 18.0, -31.8], aim: [-1.05, 15.3, -24.6], cone: [16, 34], color: tone(TUNGSTEN, 1), power: 24, radius: 0.22, key: true, shadow: true, fog: 0.6 },
+    { name: 'k-rim', pos: [1.05, 18.0, -31.8], aim: [-1.05, 15.3, -24.6], cone: [16, 34], color: tone(TUNGSTEN, 1), power: 26, radius: 0.22, key: true, shadow: true, fog: 0.6 },
+    { name: 'c-rim', pos: [2.9, 17.2, -29.2], aim: [-1.0, 15.3, -24.8], cone: [9, 17], color: hex('#a4c8de', 1), power: 60, radius: 0.15, key: true, fill: true, fog: 0 }, // cold edge on the figure's right side, under the umbrella; `fill` keeps it out of the steam
     { name: 'a-coral', pos: [4.7, 18.2, -40.5], aim: [2.4, 14, -31], color: tone(CORAL, 1), power: 9, radius: 0.9, range: 26, fog: 1.2 },
-    { name: 'd-mid', pos: [0.9, 20.2, -54], color: tone(SODIUM, 1), power: 34, radius: 0.5, range: 34, fog: 3 },
-    { name: 'd-far', pos: [0.2, 22.5, -77], color: tone(SODIUM, 1), power: 110, radius: 0.8, range: 50, fog: 3 },
-    { name: 's-left', pos: [-8.6, 18.4, -36.5], aim: [-3, 14, -30], cone: [30, 62], color: tone(SODIUM, 1), power: 26, radius: 0.35, range: 26, fog: 1.5 },
+    // the cold half of the picture: sea-green and ink-blue air behind the stall, and a cold slot of sky on the left-hand walls
+    { name: 'c-mid', pos: [0.6, 23, -52], color: hex('#2f7480', 1), power: 95, radius: 1.2, range: 40, fog: 3 },
+    { name: 'c-far', pos: [0.2, 30, -80], color: hex('#2b6788', 1), power: 400, radius: 2, range: 75, fog: 3 },
+    { name: 'c-left', pos: [-6.2, 24, -30], aim: [-7.5, 15, -24], cone: [40, 80], color: hex('#3a6f92', 1), power: 48, radius: 1.5, range: 30, fog: 1 },
+    { name: 'c-fore', pos: [2.5, 25, -15], aim: [0, 14, -20], cone: [35, 75], color: hex('#33688c', 1), power: 22, radius: 2, range: 30, fog: 0.5 },
+    { name: 'd-far', pos: [-3.4, 21, -70], color: tone(SODIUM, 1), power: 40, radius: 0.6, range: 26, fog: 2 },
   ],
 };
 export default L;

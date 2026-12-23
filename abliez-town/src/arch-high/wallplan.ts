@@ -33,7 +33,7 @@ function plan() {
   for (const f of fixed) { fill(f.s - f.w / 2); cuts.push({ s0: s, s1: s + f.w, type: f.type, gate: f.gate }); s += f.w; } fill(S1);
   // sections run between major buttresses: every 2 to 5 bays, always beside a gate
   let sec: Section | null = null, since = 0;
-  const open = (c: number): Section => { const tn = r.pick([[0.60, 0.60, 0.565], [0.52, 0.535, 0.515], [0.66, 0.645, 0.59], [0.47, 0.49, 0.48], [0.57, 0.555, 0.51], [0.62, 0.63, 0.62]] as T3[]); const ys = r.shuffle([r.range(150, 235), r.range(330, 420), r.range(560, 660), r.range(760, 850)]).slice(0, r.int(1, 3)).sort((a, b) => a - b); return { s0: c, s1: c, terraces: ys.map(y => ({ y: Math.round(y / 5) * 5, d: y < 430 ? r.range(16, 46) : r.range(7, 20) })), tone: tn, seed: r.int(1, 1e6), damp: r.range(0.1, 1) }; };
+  const open = (c: number): Section => { const pale = sections.length % 2 === 0, tn = (pale ? r.pick([[0.96, 0.95, 0.88], [1.02, 0.99, 0.9], [0.92, 0.93, 0.9]] as T3[]) : r.pick([[0.45, 0.47, 0.46], [0.51, 0.51, 0.48], [0.41, 0.44, 0.44]] as T3[])); const ys = r.shuffle([r.range(150, 235), r.range(330, 420), r.range(560, 660), r.range(760, 850)]).slice(0, r.int(1, 3)).sort((a, b) => a - b); return { s0: c, s1: c, terraces: ys.map(y => ({ y: Math.round(y / 5) * 5, d: y < 430 ? r.range(16, 46) : r.range(7, 20) })), tone: tn, seed: r.int(1, 1e6), damp: r.range(0.1, 1) }; };
   cuts.forEach((c, i) => {
     const prev = cuts[i - 1], major = !sec || c.type === 'gate' || prev?.type === 'gate' || c.type === 'plug' || (since >= 2 && r.chance(0.45)) || since >= 4;
     if (major) { if (sec) { sec.s1 = c.s0; } sec = open(c.s0); sections.push(sec); since = 0; if (c.type === 'gate' || c.type === 'letters' || c.type === 'plug') sec.terraces = sec.terraces.filter(t => t.y < 330 || t.y > 850); }
@@ -60,7 +60,7 @@ function plan() {
     const n = r.int(3, 7); for (let i = 0; i < n; i++) { const y0 = r.chance(0.5) ? r.range(560, 965) : (r.pick(sections[b.sec].terraces)?.y ?? 960) - 1; stains.push({ s: r.range(b.s0, b.s1), w: Math.exp(r.range(0.9, 3.5)), y0, y1: y0 - Math.exp(r.range(4, 6.4)), kind: r.weighted([['damp', 5], ['lime', 3.6], ['algae', 1.6], ['rust', 1.4]] as const), k: r.range(0.4, 1), seed: r.int(1, 999) }); }
   }
   // three or four enormous old stains, the largest tonal shapes on the Wall
-  for (const [q, w, y0, y1, kind, k] of [[-0.195, 110, 990, 60, 'damp', 0.9], [-0.085, 90, 960, 330, 'lime', 0.62], [0.0, 120, 985, 120, 'damp', 0.85], [0.135, 100, 960, 260, 'lime', 0.55], [0.245, 150, 985, 0, 'damp', 0.9], [0.32, 120, 965, 420, 'lime', 0.7], [0.41, 160, 980, 60, 'damp', 0.8], [0.62, 130, 975, 300, 'lime', 0.6], [0.7, 170, 985, 40, 'damp', 0.85], [-0.31, 120, 975, 300, 'damp', 0.7]] as const) stains.push({ s: q * R, w, y0, y1, kind, k, seed: r.int(1, 999) });
+  for (const [q, w, y0, y1, kind, k] of [[-0.195, 110, 990, 60, 'damp', 0.9], [-0.085, 90, 960, 330, 'lime', 0.62], [0.0, 120, 985, 120, 'damp', 0.85], [0.135, 100, 960, 260, 'lime', 0.55], [0.245, 150, 985, 0, 'damp', 0.9], [0.32, 120, 965, 420, 'lime', 0.7], [0.41, 160, 980, 60, 'damp', 0.8], [0.62, 130, 975, 300, 'lime', 0.6], [0.7, 170, 985, 40, 'damp', 0.85], [-0.31, 120, 975, 300, 'damp', 0.7], [0.105, 70, 990, 180, 'damp', 0.95], [0.16, 64, 992, 40, 'damp', 0.95], [0.215, 54, 800, 120, 'lime', 0.8], [0.285, 84, 990, 90, 'damp', 0.95], [0.37, 60, 985, 330, 'lime', 0.8], [-0.03, 52, 760, 60, 'lime', 0.7], [-0.115, 58, 990, 240, 'damp', 0.95]] as const) stains.push({ s: q * R, w, y0, y1, kind, k, seed: r.int(1, 999) });
   const bins = new Map<number, Stain[]>(); for (const t of stains) for (let i = Math.floor((t.s - t.w * 3) / 40); i <= Math.floor((t.s + t.w * 3) / 40); i++) { if (!bins.has(i)) bins.set(i, []); bins.get(i)!.push(t); }
   return { sections, bays, butts, stains, leaks, bins, secAt, zAt, wp };
 }
@@ -68,13 +68,17 @@ export const PLAN = plan();
 /** where water leaves the Wall. Agent 8 hangs waterfalls here */
 export const LEAKS: Leak[] = PLAN.leaks;
 
-const DAMP: T3 = [0.25, 0.285, 0.275], LIME: T3 = [0.93, 0.915, 0.85], ALGAE: T3 = [0.20, 0.275, 0.175], RUST: T3 = [0.44, 0.27, 0.16];
+const DAMP: T3 = [0.21, 0.245, 0.245], LIME: T3 = [0.93, 0.915, 0.85], ALGAE: T3 = [0.20, 0.245, 0.19], RUST: T3 = [0.44, 0.27, 0.16];
+/** the Wall went up in three building campaigns, years apart, each from another quarry. The joint between two steps up and down from bay to bay */
+function campaign(sec: Section, s: number, y: number) { const j = (i: number, a: number, c: number) => lerp(a, c, noise1(sec.seed * 0.013 + i * 7.7, 21)) + 46 * Math.round(3 * (noise1(s / 150, 60 + i) - 0.5)), k = (i: number) => [0.8, 1.16, 0.92, 1.24, 0.74][(sec.seed + i * 2) % 5]; return y < j(0, 200, 380) ? k(0) * 0.9 : y < j(1, 540, 740) ? k(1) : k(2) * 1.06; }
+/** the pale light rakes in from the west: every buttress leaves a long shade on the face to its right. 0 in the shade .. 1 open. Painted, because no shadow map reaches six kilometres */
+export function rake(s: number, y: number) { let k = 1; for (const B of PLAN.butts) { const u = s - B.s - B.w * 0.42; if (u < -4 || u > 260 || y > B.top) continue; const L = (B.d + 24) * (1.15 - 0.5 * y / 1000) * (B.kind === 'major' ? 0.95 : 0.8); k = Math.min(k, smoothstep(L * 0.82, L * 1.12, u) + 0.12 * clamp(u / L)); } return clamp(k); }
 /** painted tone of the concrete, sRGB tint, at arc length s and height y. `pour` shifts it per lift */
-export function tone(s: number, y: number, pour = 0): T3 {
+export function tone(s: number, y: number, pour = 0, open = false): T3 {
   const sec = PLAN.secAt(s), m = fbm2(s / 230, y / 340, 4, 11), m2 = fbm2(s / 34, y / 120, 3, 23), v = noise2(s / 7.5, y / 300, 5), v2 = noise2(s / 19, y / 420, 6);
-  let k = 0.9 + (m - 0.5) * 1.05 + (m2 - 0.5) * 0.42 + pour; const c: T3 = [sec.tone[0] * k, sec.tone[1] * k, sec.tone[2] * k];
+  let k = 0.9 + (m - 0.5) * 1.05 + (m2 - 0.5) * 0.42 + pour; k *= campaign(sec, s, y); if (open) k *= 0.42 + 0.58 * rake(s, y); { const q = Math.abs(s - LETTERS.a * R) / (LETTERS.w / 2); if (q < 1.02 && y > 500 && y < 830) k = lerp(k, 0.62 * k * 0.66 / Math.max(...sec.tone), smoothstep(500, 560, y) * smoothstep(830, 790, y)); } const c: T3 = [sec.tone[0] * k, sec.tone[1] * k, sec.tone[2] * k];
   const mix = (t: T3, w: number) => { w = clamp(w); c[0] += (t[0] - c[0]) * w; c[1] += (t[1] - c[1]) * w; c[2] += (t[2] - c[2]) * w; };
-  mix(DAMP, smoothstep(0.56, 0.82, v) * 0.42 * (0.4 + 0.6 * sec.damp)); mix(LIME, smoothstep(0.7, 0.9, v2) * 0.24);
+  mix(DAMP, smoothstep(0.56, 0.82, v) * 0.36 * (0.3 + 0.7 * sec.damp)); mix(LIME, smoothstep(0.7, 0.9, v2) * 0.24);
   for (const t of sec.terraces) { const d = t.y - y; if (d > 0 && d < 130) mix(DAMP, smoothstep(130 * (0.25 + 0.75 * noise1(s / 11, t.y | 0)), 0, d) * 0.6); }
   { const d = 972 - y; if (d > 0) mix(DAMP, smoothstep(160 * (0.15 + 0.85 * noise1(s / 14, 77) ** 1.6), 0, d) * 0.62); }
   mix(ALGAE, smoothstep(250 + 130 * noise1(s / 60, 4), 30, y) * 0.75);
@@ -85,4 +89,4 @@ export function tone(s: number, y: number, pour = 0): T3 {
   return [curve(c[0]), curve(c[1]), curve(c[2])];
 }
 /** the material multiplies concrete by the tint as is, so the painted tone is opened up here: stains stay deep, lime stays bright */
-const curve = (v: number) => clamp(0.02 + 2.15 * clamp(v) ** 2.1);
+const curve = (v: number) => 0.02 + 0.97 * (1 - Math.exp(-2.5 * Math.max(0, v) ** 2.1));
