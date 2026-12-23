@@ -28,7 +28,7 @@ export const SHOTS: ShotDef[] = [
   { // 40 mm on a dolly at eye height: 0.42 m/s
     id: 2, name: 'THE DROP', start: 6, end: 12, reflectY: 14, shadowCenter: [0, 34, -50], shadowRadius: 95,
     camera(t): CameraState {
-      const s = t - 6, c = rig({ pos: [-1.35 + 0.055 * s, 15.6, -14 - 0.42 * s], yaw: 2.4 - 0.1 * s, pitch: 0.6 }, t, 23, 1.2, 0.3);
+      const s = t - 6, c = rig({ pos: [-1.35 + 0.055 * s, 15.6, -14 - 0.42 * s], yaw: 2.4 - 0.1 * s, pitch: -0.7 }, t, 23, 1.2, 0.3);
       const fig = along(c, figureAt(t).pos), stall = along(c, [-2.3, 15.5, -28.4]); return { ...c, focal: 40, fstop: 1.2, focus: lerp(fig, stall, 0.35), near: 0.3, far: 2500 };
     },
   },

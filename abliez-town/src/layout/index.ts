@@ -8,7 +8,7 @@ import * as P from './plan';
 import { SHOTS } from './shots';
 
 /** the director flips these to false one by one */
-export const BLOCKOUT: Record<string, boolean> = { wall: true, ocean: true, crown: true, spindle: true, fabric: true, ground: true, tether: true, drop: true, stalls: true, lowtide: true, water: true, boat: true, whale: true, people: true, traffic: true, signs: true, lights: true, title: true };
+export const BLOCKOUT: Record<string, boolean> = { wall: false, ocean: false, crown: false, spindle: false, fabric: false, ground: true, tether: false, drop: false, stalls: false, lowtide: false, water: false, boat: false, whale: false, people: false, traffic: false, signs: false, lights: false, title: false };
 
 const UP: V3 = [0, 1, 0], ry = (yaw: number) => -yaw; // plan yaw is clockwise from north
 const glow = (hex: string, radiance: number, seed = 0): StyleOpt => ({ cls: 'tube', tint: hex, aux: [radiance, seed, 0, 0] });

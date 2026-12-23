@@ -1,0 +1,22 @@
+# Director's notes, round 1 (integrated city, all real modules on, blockout off)
+Look at `out/dir/a2.png` (shot 2, t = 9) and `out/dir/a5.png` (shot 5, t = 29.5) first. They already read as film. Keep what works: the umbrella figure against the boat stall, the lens, the Motel blade, the whale, HOLD THE SEA on the Wall, the glitter on the ocean, the Tether's S.
+The two approval stills are **shot 2 at t = 9.0** and **shot 5 at t = 29.5**. Only those two matter now. BLOCKOUT is all off except `ground`; do not turn it back on.
+
+## Shot 2
+1. **Depth (4).** It reads as a courtyard, not a canyon 40 storeys deep. The gap right of the stall must open onto a street that recedes at least 120 m: overlapping stalls, lamps getting smaller, walkways one behind another, haze, a sliver of night. Above the stalls we must sense floors stacking up out of frame.
+2. **Wet street (5, with film thickness from 4).** The deck is nearly matte. This is a street under permanent drizzle: long broken vertical reflections of the stall, lanterns and coral sign all the way to the camera, crisp in puddles, smeared on thin film, dry-ish islands rare. This is the biggest missing cue of photographic quality.
+3. **Colour (6).** It is one brown. Shadows, sky slot, far haze and unlit metal must go to ink blue and sea green so the tungsten has something to fight. Keep the stall warm, sodium for a few far lamps, coral once. The bare lamp beside the steam clips to a white blob: tame it.
+4. **Steam (8).** Right now a hard-edged vertical pillar with vertical striping, like a waterfall. It should come from pots and a grate, curl, shear, thin out and fray, brightest where the lamp is behind it, and let the street be seen through it.
+5. **Rain (8).** None visible. Fine lit drizzle in front of dark areas and around lamps, drips off the awning edge, splashes on the deck.
+6. **Banding (4/5).** The boat hull's stripes shimmer at low passes: soften them, worn paint, fewer and wider.
+
+## Shot 5
+1. **Light in clumps (3).** Thousands of equal dots spread evenly read as noise. Group windows and lamps: bright knots at markets, junctions and along two or three avenues, long dark areas between, brightness differing by 20:1. Far fewer lamps on the Wall.
+2. **The Crown (3, 6).** It reads as thin masts. It must read as a separate rich district: fewer, broader, elegant towers in pale stone with moonlit edges and warm gold interiors standing clear of the mist, one clear tallest.
+3. **The Wall (3, 6).** Too flat and close. Moonlight raking the ribs and gates, tone shifts between pours, long damp stains, haze gathering at its foot, so it looks a kilometre high and three kilometres away.
+4. **Waterfalls (8).** Not visible. Three to five clear white threads of different size down the Wall ending in glowing spray, plus one broad fall at a gate.
+5. **Feathers (8).** The curved white plumes among the towers near the Tether look like feathers. Remove them or turn them into real drifting mist banks.
+6. **Mist layers (6, 8).** Streets need lit fog with shaped tops so districts separate in depth; the lower third is a dark jumble.
+7. **Whale light (6, 7).** Its turquoise should pool on the roofs and mist beneath it.
+
+Rules: 960 px, 8-12 passes while working; use `--crop` for detail; one render at a time, under about a minute each. Report in under 150 words. Usage is limited, so be economical: no more than about 6 render-and-look rounds, then report.
