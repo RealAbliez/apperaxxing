@@ -62,7 +62,7 @@ export function makeBirds(ctx: Ctx): Mesh {
   };
   flock(9, [-6, 362, 40], 46, 7.5, 0.16, 1.9, 15, 0.9);           // round the gate and the ivy tower
   flock(11, [-12, 348, 10], 57, -8.5, 0.44, 1.9, 18, 1.0);        // wider, round the whole keep
-  flock(2, [0, 268, 96], 26, 6.0, 0.86, 2.1, 7, -0.7);           // the pale pair that crosses below the bridge
+  flock(2, [-13, 268, 108], 26, 6.0, 0.93, 2.1, 7, -0.7);           // the pale pair that crosses below the bridge
   flock(5, [16, 88, 104], 30, -6.0, 0.70, 1.5, 12, 0.8);          // in the light between the island and the Lees
   return rows.mesh('Birds', bird(), ctx.materials.createShader({ name: 'birds', vertex: VERT, fragment: FRAG, doubleSided: true }), 0);
 }

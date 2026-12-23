@@ -63,7 +63,7 @@ void main() {
   if (vK.w > 6.5) {   // strokes that stretch as they fall and break into beads near the end
     float y = 0.5 - 0.5 * vQ.y, f = sqrt(y) * 3.0 - uTime * 5.2 + vWP.x * 7.0, n = kNoise2(vec2(vQ.x * 1.6 + vWP.z * 9.0, f * 1.5)), w = (0.55 + 0.45 * n) * (1.0 - 0.45 * y);
     a = vC.a * (1.0 - smoothstep(w * 0.6, w, abs(vQ.x))) * smoothstep(0.75 * y * y, 0.75 * y * y + 0.35, n + 0.25) * 0.75; c = vC.rgb * (0.35 + 0.9 * smoothstep(0.35, 0.75, n));
-  } else if (vK.w > 4.5) { float r = dot(vQ, vQ); a = vC.a * exp(-r * 7.0) * (1.0 - r) * step(r, 1.0); c = vC.rgb; }   // too small on screen for a painting
+  } else if (vK.w > 4.5) { float r = dot(vQ, vQ); a = vC.a * (vK.w > 5.5 ? exp(-r * 22.0) + 0.16 * exp(-r * 4.0) : exp(-r * 7.0)) * (1.0 - r) * step(r, 1.0); c = vC.rgb; }   // too small on screen for a painting
   if (a < 0.004) discard;
   if (vK.z > 0.5) {
     vec3 l;
@@ -110,7 +110,7 @@ export class Bits {
   }
 
   fireflies(at: Vector3, n: number): void {
-    for (let i = 0; i < n; i++) this.rows.add([at.x, at.y, at.z, this.r()], [0, 1, 0, 6], [0.95, 1.25, 0.42, 0.06], [0.4 + 0.3 * this.r(), 0.35, 0.4 + 0.3 * this.r(), 0]);
+    for (let i = 0; i < n; i++) this.rows.add([at.x, at.y, at.z, this.r()], [0, 1, 0, 6], [1.05, 1.2, 0.45, 0.11], [0.4 + 0.3 * this.r(), 0.35, 0.4 + 0.3 * this.r(), 0]);
   }
 
   mesh(ctx: Ctx, atlas: Texture): Mesh {

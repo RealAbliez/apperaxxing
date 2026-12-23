@@ -26,8 +26,8 @@ void main() {
   vec3 a = vec3(1.1 * sin(w * 1.25 + 0.6) + sin(w * 0.7), w * 1.1 + s * 20.0, 0.9 * cos(w * 1.7)) * vec3(air, 1.0, air);
   if (rest > 0.0 || air < 1.0) a.y = mix(s * 20.0 + aTo.w * slide * 2.0, a.y, air);
   mat3 M = turn(a); float size = min(aRun.w, 0.026 * distance(p, cameraPosition)) * smoothstep(0.0, 0.03, f) * (1.0 - (aRun.y < 0.5 ? smoothstep(0.88, 1.0, f) : smoothstep(aRun.y - 1.2, aRun.y - 0.1, rest)));
-  vec3 q = position; q.y += (0.16 * position.x * position.x + 0.22 * position.z * position.z) * (1.0 + 0.5 * sin(w * 2.0) * air);
-  p += M * q * size; p.y += 0.02 * (1.0 - air);
+  vec3 q = position; q.y += (0.16 * position.x * position.x + 0.22 * position.z * position.z) * (1.5 + (0.5 * sin(w * 2.0) - 0.5) * air);
+  p += M * q * size; p.y += 0.055 * (1.0 - air);
   vWP = p; vN = M * normalize(vec3(-position.x * 0.5, 1.0, -position.z * 0.7)); vUv2 = position.xz; vHue = vec4(aHue.rgb, s);
   gl_Position = size < 0.004 ? vec4(2.0, 2.0, 2.0, 1.0) : projectionMatrix * viewMatrix * vec4(p, 1.0);
 }`;
@@ -55,7 +55,7 @@ function leaf(): BufferGeometry {
 
 export function makeLeaves(ctx: Ctx, ground: Ground): Mesh {
   const rows = new Rows(['aFrom', 'aTo', 'aRun', 'aHue']), r = random(2024), wind = ctx.U.uWind.value, tree = ctx.layout.tree, bridge = ctx.layout.bridges.find((b) => b.id === 'gate')!;
-  const hues = ['#AEB968', '#9DAE5C', '#7F9A56', '#CDB070', '#D6BC7C', '#AEB968', '#C9A266', '#BFC07A'].map((h) => new Color(h)), a = new Vector3(), b = new Vector3(), c = new Color();
+  const hues = ['#B4BC62', '#9DAE5C', '#86A056', '#D2AE62', '#DBBE74', '#BFC07A', '#CF9C5A', '#D9A070'].map((h) => new Color(h)), a = new Vector3(), b = new Vector3(), c = new Color();
   const add = (from: Vector3, drop: number, speed: number, drift: number, scale: number, rest = 5 + 6 * r()): void => {
     a.copy(from); const time = drop / speed; b.set(a.x + wind.x * drift * time * 0.55, a.y - drop, a.z + wind.y * drift * time * 0.55);
     // follow the slanted path in steps until something is under it
@@ -65,7 +65,7 @@ export function makeLeaves(ctx: Ctx, ground: Ground): Mesh {
       if (d !== null) { b.set(p.x, p.y - d, p.z); land = true; }
     }
     const fall = Math.max((a.y - b.y) / speed, 1.2); c.copy(hues[Math.floor(r() * hues.length)]);
-    rows.add([a.x, a.y, a.z, r()], [b.x, b.y, b.z, land ? 0.4 + r() : 0], [fall, land ? rest : 0.1, r(), scale * (0.8 + 0.5 * r())], [c.r, c.g, c.b, land ? 1 : 1.5]);
+    rows.add([a.x, a.y, a.z, r()], [b.x, b.y, b.z, land ? 0.1 + 0.3 * r() : 0], [fall, land ? rest : 0.1, r(), scale * (0.8 + 0.5 * r())], [c.r, c.g, c.b, land ? 1 : 1.5]);
   };
   const from = new Vector3(), foot = tree.pos;
   for (let i = 0; i < 58; i++) {                       // out of the crown

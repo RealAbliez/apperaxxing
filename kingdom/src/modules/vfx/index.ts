@@ -46,7 +46,7 @@ export class Vfx implements KingdomModule {
     for (let i = 0; i < 4; i++) { const a = i * 1.7; list.push({ at: V(pool.pos[0] + Math.cos(a) * 4, 0.4, pool.pos[2] + Math.sin(a) * 4), way: V(Math.cos(a) * 5, 3.5, Math.sin(a) * 5), life: 14, from: 1.6, to: 4.4, power: 0.16, albedo: 0.55, count: 5 }); }
     // the gutter of the alley breathes: a low haze that takes the colour of the lamps and sets the houses apart
     const line = ctx.layout.undercity.alley.points;
-    for (let i = 0; i < 6; i++) { const k = 1 + (i >> 1), f = (i % 2) * 0.5 + 0.2, [x0, z0] = line[k], [x1, z1] = line[k + 1]; list.push({ at: V(x0 + (x1 - x0) * f, 0.35, z0 + (z1 - z0) * f), way: V(i % 2 ? 1.1 : -1.1, 0.7, -1.6), life: 13 + i, from: 0.7, to: 2.1, power: 0.13, albedo: 0.5, count: 5 }); }
+    for (let i = 0; i < 4; i++) { const k = 1 + (i >> 1), f = (i % 2) * 0.5 + 0.2, [x0, z0] = line[k], [x1, z1] = line[k + 1]; list.push({ at: V(x0 + (x1 - x0) * f, 0.35, z0 + (z1 - z0) * f), way: V(i % 2 ? 1.1 : -1.1, 0.7, -1.6), life: 13 + i, from: 0.7, to: 2.1, power: 0.10, albedo: 0.5, count: 5 }); }
     return list;
   }
 
