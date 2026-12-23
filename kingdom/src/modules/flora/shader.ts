@@ -159,7 +159,7 @@ vec3 leafLight(vec3 albedo, vec3 soft, float value, vec3 N, vec3 wp, vec4 brush,
   // a saturated band where light turns to shade, and a thin rim on the outline of the mass
   float e = kRamp(x) * hit; c = mix(c, c * c / max(kLuma(c), 0.06), 0.35 * 4.0 * e * (1.0 - e) * mine);
   float rim = pow(1.0 - kSat(dot(normalize(vN), V)), 3.0) * smoothstep(0.35, 0.7, brush.g) * occ;
-  c += mix(uUpSky * 0.9 + uSunColor * 0.16 * kSat(dot(-V, uSunDir) + 0.5), uLoSky * 1.2 + local * 0.5, low) * rim * 0.22 * (0.3 + la);
+  c += mix(uUpSky * 0.9 + uSunColor * 0.16 * kSat(dot(-V, uSunDir) + 0.5), uLoSky * 1.2 + local * 0.5, low) * rim * RIM * (0.3 + la);
   return c;
 }
 

@@ -11,14 +11,14 @@ I = {i['id']: i for i in preview.LAYOUT['islands']}; BR = preview.LAYOUT['bridge
 
 # grow = size factor while sculpting, tips = [(x, z, depth), ...] in real metres (three.js), tris = rock budget. k = coast radius multiplier per angle (lobes)
 SPEC = {
-    'halfway':  dict(grow=3.0, tris=11000, tips=[(1.5, 1.5, 34), (-5, -2.0, 25)], extra=[(6.5, 1.5, 3.6, 20), (2.0, 6.8, 3.6, 17), (-6.5, 5.0, 3.0, 14), (-1, -7, 3.4, 16)], lobes=[(2, .05, .5), (3, .07, 2.1), (5, .045, 1.0)], vox=0.42, turf=0.45, roll=0.5),
-    'abbey':    dict(grow=1.4, tris=10500, tips=[(-14, 4, 88), (19, -5, 70)], lobes=[(2, .08, 1.2), (3, .07, .3), (5, .05, 2.0)], waist=0.4),                       # a double tooth
-    'sundered': dict(grow=1.5, tris=10500, tips=[(-17, 2, 78), (18, -3, 58)], lobes=[(2, .06, .2), (3, .09, 1.7), (4, .05, .6)], waist=0.42, split=True),            # broken in two, held by one bridge of rock
-    'wick':     dict(grow=2.0, tris=9000, tips=[(13, 6, 84)], extra=[(-12, 5, 8.5, 44), (3, 13, 7.0, 31), (12, -8, 7.5, 38)], lobes=[(2, .13, 2.4), (3, .12, .9), (5, .06, .2)], bend=1.5, levels=5),                                                     # one leaning blade
-    'orrery':   dict(grow=1.6, tris=10000, tips=[(-15, 3, 50), (17, -2, 76)], lobes=[(2, .06, 1.9), (3, .06, .4), (5, .04, 1.3)], waist=0.3, hole=True),              # a table with a window through it
-    'twins':    dict(grow=1.5, tris=10500, tips=[(-19, 0, 80), (20, 2, 64)], lobes=[(2, .20, 0.05), (3, .05, 1.0)], waist=0.55),                                  # two islands that grew together
-    'farA':     dict(grow=1.0, tris=4200, tips=[(4, 4, 130), (-34, -6, 92), (33, 2, 76)], lobes=[(3, .12, .5), (2, .06, 2.2), (5, .05, .9)], vox=1.0, waist=0.5),    # a cluster of three
-    'farB':     dict(grow=1.3, tris=3600, tips=[(-9, 3, 96), (18, 0, 44)], lobes=[(2, .12, .1), (3, .07, 1.4)], vox=1.0, waist=0.35),                              # thin table on one long needle
+    'halfway':  dict(grow=3.0, tris=11200, tips=[(1.5, 1.5, 34), (-5, -2.0, 25)], extra=[(6.5, 1.5, 3.6, 20), (2.0, 6.8, 3.6, 17), (-6.5, 5.0, 3.0, 14), (-1, -7, 3.4, 16)], lobes=[(2, .05, .5), (3, .07, 2.1), (5, .045, 1.0)], vox=0.42, slab=0.40, turf=0.45, roll=0.5),
+    'abbey':    dict(grow=1.4, tris=20000, tips=[(-14, 4, 88), (19, -5, 70)], lobes=[(2, .08, 1.2), (3, .07, .3), (5, .05, 2.0)], waist=0.4),                       # a double tooth
+    'sundered': dict(grow=1.5, tris=17000, tips=[(-17, 2, 78), (18, -3, 58)], lobes=[(2, .06, .2), (3, .09, 1.7), (4, .05, .6)], waist=0.42, split=True),            # broken in two, held by one bridge of rock
+    'wick':     dict(grow=2.0, tris=17000, tips=[(13, 6, 84)], extra=[(-12, 5, 8.5, 44), (3, 13, 7.0, 31), (6, -8, 6.0, 34)], lobes=[(2, .13, 2.4), (3, .12, .9), (5, .06, .2)], bend=1.5),                                                     # one leaning blade
+    'orrery':   dict(grow=1.6, tris=17000, tips=[(-15, 3, 50), (17, -2, 76)], lobes=[(2, .06, 1.9), (3, .06, .4), (5, .04, 1.3)], waist=0.3, hole=True),              # a table with a window through it
+    'twins':    dict(grow=1.5, tris=17000, tips=[(-19, 0, 80), (20, 2, 64)], lobes=[(2, .20, 0.05), (3, .05, 1.0)], waist=0.55),                                  # two islands that grew together
+    'farA':     dict(grow=1.0, tris=17000, tips=[(4, 4, 130), (-34, -6, 92), (33, 2, 76)], lobes=[(3, .12, .5), (2, .06, 2.2), (5, .05, .9)], vox=0.8, slab=1.15, waist=0.5),    # a cluster of three
+    'farB':     dict(grow=1.3, tris=12000, tips=[(-9, 3, 96), (18, 0, 44)], lobes=[(2, .12, .1), (3, .07, 1.4)], vox=0.8, slab=1.0, waist=0.35),                              # thin table on one long needle
 }
 
 def lands(i):
@@ -64,11 +64,11 @@ def build(i):
     strata.shelf(s, line(0.012 * R, 0), L, 0.5, -0.30 * cut, sz, [0.3, 0.4, 0.3], seed + 1, dz=0.05 * cut, rim=0.055 * cut, foot=0.10 * cut, layers=(1, 2), step=0.012 * R, **g2)
     strata.shelf(s, line(step, 6), L, -0.27 * cut, -0.62 * cut, sz * 1.1, [0.3, 0.4, 0.3], seed + 2, dz=0.08 * cut, rim=0.08 * cut, foot=0.13 * cut, layers=(1, 3), step=0.014 * R, **g2)
     strata.shelf(s, line(step * 2.4, 12), L * 0.94, -0.56 * cut, -1.02 * cut, sz, [0.3, 0.4, 0.3], seed + 3, dz=0.12 * cut, rim=0.09 * cut, foot=0.18 * cut, layers=(1, 3), step=0.018 * R, **g2)
-    strata.shards(s, line(step * 4.4, 18), L * 0.8, -0.85 * cut, -min(2.5 * cut, 0.62 * D), sz * 0.95, [0.35, 0.35, 0.3], seed + 4, gap=0.12, jitter=0.5, lean=0.05 * R)
+    kk = S * q.get('slab', 0.72); strata.shards(s, line(step * 4.4, 18), L * 0.8, -0.85 * cut, -min(2.5 * cut, 0.62 * D), sz * 0.95, [0.35, 0.35, 0.3], seed + 4, gap=0.12, jitter=0.5, lean=0.05 * R, k=kk)
     n = len(tips)
     for j, (tip, dep) in enumerate(tips):
-        c0 = np.array(tip) * (0.75 if n > 1 else 0.05); r0 = np.array([rx, rz]) * S * (0.60 if n == 1 else [0.46, 0.38, 0.36][j]); d0 = cut * 0.8; core(s, [(d0 * 0.6, c0, r0 * 0.8), ((d0 + dep) / 2, (c0 + tip) / 2, r0 * 0.3)]); strata.spire(s, c0, r0, -d0, tip, -dep, seed + 10 + j, sides=6 + (j == 0), levels=q.get('levels', 3), bend=q.get('bend', 1.2), spurs=6, twist=8)
-    for (x, z, r, dd) in q.get('extra', []): strata.spire(s, (x * S * 0.9, -z * S * 0.9), (r * S, r * S), -cut * 0.75, (x * S, -z * S), -dd * S, seed + 30 + int(abs(x)), sides=6, levels=2, spurs=3)
+        c0 = np.array(tip) * (0.75 if n > 1 else 0.05); r0 = np.array([rx, rz]) * S * (0.60 if n == 1 else [0.46, 0.38, 0.36][j]); d0 = cut * 0.8; core(s, [(d0 * 0.6, c0, r0 * 0.8), ((d0 + dep) / 2, (c0 + tip) / 2, r0 * 0.3)]); strata.spire(s, c0, r0, -d0, tip, -dep, seed + 10 + j, sides=5 if j == 0 else 4, bend=q.get('bend', 1.2), spurs=5, k=kk, end=4.4, power=1.7)
+    for (x, z, r, dd) in q.get('extra', []): strata.spire(s, (x * S * 0.9, -z * S * 0.9), (r * S, r * S), -cut * 0.75, (x * S, -z * S), -dd * S, seed + 30 + int(abs(x)), sides=3, spurs=2, k=kk, end=2.6)
     s.commit(); X, Y = [s.lo[a] + np.arange(s.D.shape[a]) * s.h for a in (0, 1)]; gx, gy = np.meshgrid(X, Y, indexing='ij'); Z = s.lo[2] + np.arange(s.D.shape[2]) * s.h
     H = height(gx.ravel() / S, gy.ravel() / S).reshape(gx.shape) * S - 0.55 * S ** 0.6
     if q.get('split'):  # a gorge with leaning walls that stops at a last neck of rock

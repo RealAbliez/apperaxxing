@@ -45,7 +45,7 @@ uniform vec4 uLayerFlat[32];
 uniform vec4 uLayerVariety[32];
 
 const int L_IVORY = 0, L_TRIM = 1, L_FRIEZE = 2, L_PLANK = 13, L_BEAM = 14, L_BARK = 8, L_DOOR = 22, L_PAVING = 3, L_RUIN = 10;
-const int L_GOLD = 5, L_ROCK = 6, L_TURF = 7, L_MUD = 12, L_IRON = 16, L_MOSS = 21, L_BONE = 23, L_STAINED = 25, L_COPPER = 27, L_PANE = 28;
+const int L_GOLD = 5, L_ROCK = 6, L_TURF = 7, L_MUD = 12, L_IRON = 16, L_MOSS = 21, L_BONE = 23, L_STAINED = 25, L_BRICK = 26, L_COPPER = 27, L_PANE = 28;
 
 /** How the layers of the island rock slope: metres up per metre along x and z. */
 const vec2 DIP = vec2(0.115, -0.07);
@@ -90,6 +90,27 @@ void project(int axis, bool rock, vec3 N, vec3 dpx, vec3 dpy, out vec2 uv, out v
   if (rock) { uv.y += dot(vWP.xz, DIP); dx.y += dot(dpx.xz, DIP); dy.y += dot(dpy.xz, DIP); }   // all layers of the island dip the same way, also around corners
 }
 
+/**
+ * Single long strokes side by side, painted down the fall line. p in metres: x across, y along. Every stroke has one random value; its
+ * sides wander, its ends are torn by the bristles, half of them are missing (0.5). No texture read.
+ */
+float laid(vec2 p, float size) {
+  p.x += (kNoise2(p * vec2(0.35, 0.11) / size + 5.0) - 0.5) * 1.5 * size;
+  float x = p.x / (0.85 * size), col = floor(x), across = x - col;
+  float hair = kHash22(vec2(floor(across * 5.0), col)).x;
+  vec2 own = kHash22(vec2(col, 17.0));
+  float y = p.y / (size * mix(2.6, 4.2, own.y)) + own.x * 13.0 + (hair - 0.5) * 0.28 + 0.12 * across;
+  vec2 h = kHash22(vec2(col, floor(y)) + 0.5);
+  return h.x < 0.5 ? 0.5 : h.y;
+}
+/** The same with strokes that grow with distance, two sizes blended. */
+float laidFar(vec2 p, float dist) {
+  float l = log2(max(dist, 60.0) / 60.0) * 0.7, i = floor(l), f = smoothstep(0.35, 0.65, l - i), s = exp2(i);
+  float a = laid(p, s); return f > 0.0 ? mix(a, laid(p + 41.0, 2.0 * s), f) : a;
+}
+/** Slow drift of tone over 20 m, -0.5 to 0.5. */
+float wide_noise(vec3 p) { return kNoise3(p * 0.05 + 7.0) - 0.5; }
+
 void main() {
   vec4 paintIn = clamp(vPaint, 0.0, 1.0);
   vec3 tint = clamp(vTint, 0.0, 4.0);
@@ -117,7 +138,10 @@ void main() {
   }
   float k = info.x, layer = float(vLayer);
   const mat2 SLANT = mat2(0.788, 0.616, -0.616, 0.788);                        // big strokes on rock run across its layers
+  float cliff = rock ? smoothstep(32.0, 64.0, dist) : 0.0;                     // 1 = the rock is seen from afar and painted at the scale of the picture
   vec4 brush = rock ? kBrushG(SLANT * uvM, dist, SLANT * dux, SLANT * duy) : kBrushG(uvM, dist, dux, duy);
+  float mark = 0.5;                                                            // from afar strokes of 2 to 4 m run down the fall line, leaning a little from place to place
+  if (cliff > 0.0) { mark = laidFar(axis == 1 ? SLANT * uvM : uvM + vec2(uvM.y * (kNoise2(uvM * 0.018 + 3.0) - 0.5) * 0.5, 0.0), dist); brush.rg = mix(brush.rg, vec2(mark), cliff); }
   if (rock) {
     vec2 cell = region(uvM * k, (kWide.rg - 0.5) * 0.075);
     // the painted facets have a light upper edge and a dark foot, so on faces a region may only lean a little; from above and below any direction is right
@@ -127,6 +151,10 @@ void main() {
   } else if (vLayer == L_BONE || vLayer == L_TURF || vLayer == L_MUD || vLayer == L_MOSS || vLayer == L_GOLD || vLayer == L_IRON || vLayer == L_COPPER)
     uvM = shuffled(uvM * k, (brush.rg - 0.5) * 0.10 * k) / k;
   if (rock) { float crisp = mix(1.0, 0.68, smoothstep(25.0, 90.0, dist)); dux *= crisp; duy *= crisp; }   // from afar the facets of the painting stay readable
+  // ---- a painted joint is about 2 cm wide. Where that is less than three pixels it is read softer: wide and faint instead of a dotted hairline
+  bool dressed = vLayer <= L_PAVING, laidStone = dressed || vLayer == L_RUIN || vLayer == L_BRICK;
+  float foot = max(length(dux), length(duy)), soft = laidStone ? smoothstep(0.0050, 0.0135, foot) : 0.0;
+  if (soft > 0.0) { float w = exp2(1.25 * soft); dux *= w; duy *= w; }
   vec4 tex = textureGrad(uPaintAlbedo, vec3(uvM * k, layer), dux * k, duy * k);
   vec4 data = textureGrad(uPaintData, vec3(uvM * k, layer), dux * k, duy * k);
   if (second > 0.01) {
@@ -136,14 +164,26 @@ void main() {
   vec4 flatCol = uLayerFlat[vLayer];
   if (flatCol.w > 0.5) { tex.rgb = flatCol.rgb; data = vec4(1.0, 0.0, 0.5, 0.5); }
 
+  if (soft > 0.0) {
+    tex.rgb = mix(tex.rgb, uLayerFlat[vLayer].rgb * vec3(0.70, 0.66, 0.74), (1.0 - data.r) * 0.62 * soft);
+    data.r = mix(data.r, 1.0, 0.55 * soft);
+  }
+  // the narrow sides of raised flagstones: a step of a few centimetres that looks away from the sun would be a dark dotted line, so it becomes a soft brown one
+  float ledge = 0.0;
+  if (vLayer == L_PAVING && abs(Ng.y) < 0.75) {
+    float metre = max(length(dpx), length(dpy)), slopeG = length(vec2(dFdx(vPaint.g), dFdy(vPaint.g))) / max(metre, 1e-5);
+    ledge = smoothstep(2.0, 5.0, slopeG) * smoothstep(0.0050, 0.0130, metre);
+    Ng = normalize(mix(Ng, vec3(Ng.x * 0.25, 1.0, Ng.z * 0.25), ledge)); paintIn.r = mix(paintIn.r, max(paintIn.r, 0.62), ledge); paintIn.g *= 1.0 - ledge;
+    tex.rgb *= mix(vec3(1.0), vec3(0.72, 0.68, 0.70), ledge);
+  }
+
   // ---- dressed stone from afar: planes first. Joints lose two thirds of their contrast, single blocks merge
-  bool dressed = vLayer <= L_PAVING;
   float level = smoothstep(0.45, 0.80, abs(Ng.y));
   kCalm = dressed || vLayer == L_RUIN ? mix(0.35, 1.0, level) : vLayer == L_BONE ? 0.9 * smoothstep(0.55, 0.90, Ng.y) : 0.0;   // plaster is calm where it lies flat (steps, copings)
   float afar = dressed ? smoothstep(34.0, 72.0, dist) * (1.0 - low) : 0.0;
   if (afar > 0.0) { tex.rgb = mix(tex.rgb, textureLod(uPaintAlbedo, vec3(uvM * k, layer), 7.5).rgb, 0.60 * afar); data.r = mix(data.r, 1.0, 0.65 * afar); }
   // ---- a joint thinner than two pixels would break into dashes: it fades to a violet grey instead
-  float thin = dressed ? smoothstep(0.35, 0.95, max(length(dux), length(duy)) / 0.017) : 0.0;
+  float thin = dressed ? smoothstep(0.35, 0.95, foot / 0.017) : 0.0;
   tex.rgb = mix(tex.rgb, max(tex.rgb, vec3(0.105, 0.091, 0.117)), thin);
 
   vec3 paint = tex.rgb;
@@ -172,7 +212,7 @@ void main() {
     float want = paintIn.a * (0.75 + 0.5 * kSat(Ng.y)) + (1.0 - cavity) * 0.45 * smoothstep(0.02, 0.3, paintIn.a);
     // rounded cushions of half a metre with small ones around them; brush marks only fray the rim
     float hold = 0.16 + 0.46 * kNoise2(uvM * 1.25 + 5.0) + 0.22 * kNoise2(uvM * 4.1) + (0.13 * kWide.r + 0.09 * brush.r) * (1.0 - 0.7 * kCalm);
-    float rimW = mix(0.045, 0.20, low * kCalm);                    // soot on a slab is a soft stain, not a map of islands
+    float rimW = mix(0.045, 0.20, low * (vLayer == L_BONE ? 1.0 : kCalm));                    // soot on a slab is a soft stain, not a map of islands
     grown = smoothstep(hold - rimW, hold + rimW, want);
     float under = smoothstep(hold - 0.17, hold - 0.02, want) * (1.0 - grown) * (1.0 - low);
     paint *= mix(vec3(1.0), vec3(0.66, 0.68, 0.70), under);      // a cushion throws a little shade on the stone around it
@@ -182,7 +222,7 @@ void main() {
       vec4 md = textureGrad(uPaintData, vec3(mu, float(L_MOSS)), dux * 0.4, duy * 0.4);
       vec3 grime = mix(paint * vec3(0.42, 0.47, 0.50), vec3(0.030, 0.052, 0.036), 0.45 * brush.g);
       moss *= mix(0.70, 1.12, smoothstep(hold - 0.02, hold + 0.30, want));   // thin and dark at the rim, full and light in the middle
-      paint = mix(paint, mix(moss, grime, low), grown * mix(0.96, 0.72 - 0.42 * kCalm, low));
+      paint = mix(paint, mix(moss, grime, low), grown * mix(0.96, 0.72 - 0.42 * (vLayer == L_BONE ? 0.8 : kCalm), low));
       slope = mix(slope, (md.ba * 2.0 - 1.0) * 2.0, grown * (1.0 - low));
       cavity = mix(cavity, md.r, grown * (1.0 - low));
     }
@@ -199,14 +239,25 @@ void main() {
     paint *= 1.0 + (patch1 * 0.14 + patch2 * 0.42 + (brush.g - 0.5) * 0.10) * vec3(1.10, 0.95, 0.70);
   }
 
+  // ---- rock from afar: the small painting fades out. A plane is one of three tones, chosen by where it looks; strokes only fray the borders
+  if (cliff > 0.0) {
+    float look = dot(Ng, vec3(-0.60, 0.62, 0.36)) + (kLuma(tint) - 0.85) * 0.5 + wide_noise(vWP) * 0.10 + (mark - 0.5) * 0.11;
+    vec3 tone = mix(vec3(0.144, 0.102, 0.114), vec3(0.332, 0.238, 0.174), smoothstep(-0.38, -0.28, look));
+    tone = mix(tone, vec3(0.610, 0.479, 0.319), smoothstep(0.17, 0.27, look));
+    // seen from below against the sky hundreds of small planes face the eye: there they stand closer together and drift in large masses of light and dark
+    tone = mix(tone, vec3(0.335, 0.250, 0.190) * (1.0 + 0.9 * (kNoise3(vWP * 0.030 + 3.0) - 0.5)), 0.42 * uWorldMix * (1.0 - low));
+    tone *= 1.0 + (mark - 0.5) * vec3(0.26, 0.25, 0.20);
+    paint = mix(paint, mix(tone, paint, grown), cliff); slope *= 1.0 - cliff * (1.0 - grown); cavity = mix(cavity, 1.0, 0.8 * cliff);
+  }
+
   // ---- along a cliff the eye squeezes all strokes into parallel lines: there the plane is one broad tone
   if (rock) {
     // value follows the form: planes that look up and towards the evening are light, planes that look down or away are violet
     float open = smoothstep(-0.45, 0.65, dot(Ng, vec3(-0.52, 0.80, 0.30)));
-    paint *= mix(vec3(0.76, 0.73, 0.83), vec3(1.20, 1.16, 1.05), open);
-    if (vLayer == L_ROCK) paint *= mix(vec3(1.04), vec3(1.30, 1.27, 1.20), open);   // facets can only be tinted darker, so the light ones start lighter
-    float graze = smoothstep(0.62, 0.22, abs(dot(Ng, normalize(cameraPosition - vWP)))) * smoothstep(8.0, 25.0, dist);
-    quiet = 1.35 - 0.70 * graze;
+    vec3 form = mix(vec3(0.76, 0.73, 0.83), vec3(1.20, 1.16, 1.05), open) * mix(vec3(1.04), vec3(1.30, 1.27, 1.20), open);   // facets can only be tinted darker, so the light ones start lighter
+    paint *= mix(form, mix(vec3(1.0), form, grown) , cliff);
+    float graze = smoothstep(0.62, 0.22, abs(dot(Ng, normalize(cameraPosition - vWP)))) * smoothstep(8.0, 25.0, dist) * (1.0 - cliff);
+    quiet = mix(1.35 - 0.70 * graze, 0.35, cliff);
     if (graze > 0.0) { paint = mix(paint, textureLod(uPaintAlbedo, vec3(uvM * k, layer), 6.0).rgb, 0.45 * graze); slope *= 1.0 - graze; cavity = mix(cavity, 1.0, graze); }
   }
 
@@ -215,7 +266,7 @@ void main() {
     float h = vWP.y + dot(vWP.xz, DIP) + (kNoise2(vWP.xz * 0.05) - 0.5) * 5.0 + (brush.r - 0.5) * 0.5;
     float bed = smoothstep(0.38, 0.62, kNoise2(vec2(h * 0.21, 3.7))) - 0.5 + (kNoise2(vec2(h * 0.55, 9.1)) - 0.5) * 0.5;
     bed *= 1.0 - smoothstep(0.55, 0.85, Ng.y);
-    paint *= 1.0 + bed * vec3(0.12, 0.13, 0.10) * (1.0 - grown);
+    paint *= 1.0 + bed * vec3(0.12, 0.13, 0.10) * (1.0 - grown) * (1.0 - 0.45 * cliff);
   }
 
   // ---- wood above gets light through the pigment: tints can only darken, and timber in violet shade would sink to black
@@ -230,7 +281,7 @@ void main() {
     float half1 = smoothstep(0.59, 0.63, g), half2 = smoothstep(0.685, 0.72, g);
     vec3 mean = uLayerFlat[vLayer].rgb;
     kSunPaint = (vLayer == L_IVORY ? 1.10 : 0.94) * pow(clamp(paint / mean, 0.25, 1.5), vec3(0.65)) * mix(vec3(1.0), vec3(0.88, 0.84, 0.78), half1) * mix(vec3(1.0), vec3(0.86, 0.80, 0.73), half2);
-    kZone = afar;
+    kZone = afar; kTrimmed = afar * smoothstep(0.22, 0.60, paintIn.g);
     if (afar > 0.0) {   // a painter hints at the masonry in a few places only: loose groups of blocks, the rest of the wall stays calm
       vec2 q = uvM / vec2(1.45, 0.72); q.x += 0.5 * mod(floor(q.y), 2.0);
       float some = smoothstep(0.50, 0.66, kNoise2(uvM * vec2(0.10, 0.13) + 2.7)), tone = kHash22(floor(q) + 9.0).x - 0.5;
@@ -254,8 +305,9 @@ void main() {
   if (eg > 0.05) {
     float spread = kSat(fwidth(eg) * 1.4);
     float line = smoothstep(mix(0.52, 0.10, spread), mix(0.80, 0.55, spread), eg);
+    float hairline = (1.0 - low) * smoothstep(0.40, 0.95, spread);               // a bevel of one or two pixels: a faint even line, never dashes
     float raw = vLayer == L_ROCK || vLayer == L_BONE ? 1.0 : 0.0;       // chiselled and grown shapes: fewer, warmer touches than dressed stone
-    line *= smoothstep(0.24, 0.50, brush.g * 0.75 + brush.r * 0.25 - raw * 0.13) * (1.0 - grown) * (1.0 - mix(0.65, 0.70, raw) * smoothstep(45.0, 200.0, dist)) * (1.0 - 0.75 * afar);   // far castles: planes first, edges second
+    line *= mix(smoothstep(0.24, 0.50, brush.g * 0.75 + brush.r * 0.25 - raw * 0.13), 0.42, hairline) * (1.0 - grown) * (1.0 - mix(0.65, 0.70, raw) * smoothstep(45.0, 200.0, dist)) * (1.0 - 0.75 * afar);   // far castles: planes first, edges second
     vec3 body = textureLod(uPaintAlbedo, vec3(uvM * k, layer), 6.0).rgb * tint;
     float close = 1.0 - smoothstep(30.0, 48.0, dist);
     vec3 lit = mix(body, vec3(kLuma(body)), 0.10) * (1.42 + 0.12 * close) + mix(vec3(0.040, 0.032, 0.020), vec3(0.075, 0.046, 0.018), raw) * (1.0 - 0.6 * low);

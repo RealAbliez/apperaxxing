@@ -22,3 +22,10 @@ Files: `blender/castles/bridge_lib.py` (helpers, deck height `deck(s)`, `place()
   - `court_ground.py`: `inlay()` = flat gold crown over half a sun, turned towards the s_court camera. It is merged after `cull()`: before, the cull took away the stones under it.
   - `court_terrace.py`: seat with carved copings; no moss from the general pass there.
   - Triangles: bridge and courtyard just under 80 k and 140 k. Pictures: `shots/tmp/bridge/r2/` (before/).
+* REVIEW ROUND 3 (after `reviews/sample_round3.md`), all in the engine. Rebuild: the same five scripts, then the plants (`tools/flora/build_all.sh quick`): walls and paving changed.
+  - new `masonry.py`: `mass()` = one dressed stone with worn edges, own tone, calm paint turned 0/90/180/270 degrees (`calm()`); breaks are chiselled planes (`fracture()`). `courses()` = two courses and coping slabs along two plan lines with gaps; `post()` = pedestal; `fallen()`; `hearts()` puts the mortar in AFTER `cull()`. Test sheet `castles/dev/masonry.glb`.
+  - `bridge.py`: `southwall()` = both parapets from the gap to the island end (1.5 m gap and three fallen blocks beside s_bridge), bays 2 and 3 and all pedestals in the same masonry. `breach()` and `baycoping()` are gone. `dusk()` = violet fall on the lower piers, moss clumps on them.
+  - joints: a strip of earth 8 to 12 mm below the slabs (bridge deck, `earth()`, `ground()`), `stone(soft=...)` darkens the last 5 cm of a slab, `worn()` = one slab in four lost a corner. `brushed()` = calm gold for the crown.
+  - `bridge.ts`: drifting stones cast no shadow, the garden is hidden from the bridge (draw calls).
+  - `court_terrace.py`: `seat()` = one heavy `mass()` slab each instead of the grooved copings. Emblem: dark joints. Triangles: bridge 79 k, courtyard with terrace 138 k; s_bridge 333 draw calls. Pictures `shots/tmp/bridge/r3/` (before/, e/ and g/ final).
+  - mortar also between the copings (`courses()`, third row of the heart): without it the joints were open to the background.

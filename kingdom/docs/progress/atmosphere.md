@@ -34,3 +34,10 @@ Bake the lights again after the last change of alley or landmarks. Then: city st
 - Values set in this round: brush step 70 % (10 % on strong contrast), extra far gold 0.40, far shade 0.64/0.64/0.79, city gain from above 8.6 (goes to 1 while the camera sinks into the clouds).
 ## Open
 In the cloud layer (y 160 to 215) the roofs of `above.ts` take less mist than walls and chains around them, so the town looks like a dark disc: that shader has to take the full `kFog`.
+
+## Sample round 3 (critic's fixes, no rebuild needed: all in the shaders)
+- s_court: `courtbeams.ts` (new) = five beams over the west wall and one through the stair arch (table `BEAMS`, strength `full`, colour in FRAG). Six quads, one draw call, all quality levels, fade out when the camera leaves the yard (40 to 58 m from its middle). `kWestWall` in glsl2.ts = mask of that wall: warm foot, blue violet under the battlements. Tall warm wash on west wall foot and gate front in `courtLight()`.
+- s_hero: `kNorthMist` (glsl2.ts) = warm mist before the violet banks in the north, used by the painted sky (dome.ts) and by the cloud heads (cloudglsl.ts) with the same colour. The big banks there are in the painting, not in the mesh.
+- edges: new last pass `edges` (post.ts): edge search in the manner of FXAA 3.11, brightness in alpha (composite and brush write it), 5 reads on calm pixels, 14 to 24 on edges. Low keeps the short one. Measured against a 2 x 2 supersampled picture on the strong edges of s_hero (error x 1000): no smoothing 42, old 57, new 48: the old one mainly blurred. Compare with `--query aa=old` and `aa=off`.
+- edgeLight: three depth steps, only on broad things (looks 3 and 7 widths inwards), not on foliage, half as strong above. `--query rim=0` switches it off.
+- lights baked again at the end of this round (command above, 27 s). Again after the next change of alley, landmarks or city lamps. Pictures: `shots/tmp/atmosphere/r4/fin/`, before: `r4/a/`; Low and Medium `r4/q.jpg`.

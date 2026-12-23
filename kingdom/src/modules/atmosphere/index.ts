@@ -4,6 +4,7 @@ import type { Ctx, KingdomModule } from '../../core/types';
 import { hex, type SharedUniforms } from '../../core/uniforms';
 import { loadAir, plainAir } from './air';
 import { CloudSea, loadClouds, type CloudAssets } from './clouds';
+import { CourtBeams } from './courtbeams';
 import { COURT_RANGE, LANE, courtLight } from './courtlight';
 import { createDome, loadSky } from './dome';
 import { ATMO2 } from './glsl';
@@ -51,6 +52,7 @@ export class Atmosphere implements KingdomModule {
   private clouds: CloudSea | null = null;
   private bake: LightBake | null = null;
   private beams: Sunbeams | null = null;
+  private yard: CourtBeams | null = null;
 
   constructor(ctx: Pick<Ctx, 'renderer' | 'U' | 'layout' | 'quality'>) {
     this.own = ownUniforms(ctx.layout);
@@ -89,8 +91,8 @@ export class Atmosphere implements KingdomModule {
   init(ctx: Ctx): void {
     if (this.sky && this.cloudTex) {
       this.clouds = new CloudSea(ctx, this.cloudTex, this.pipeline.copyDepth);
-      this.beams = new Sunbeams(ctx);
-      ctx.scene.add(createDome(ctx, this.sky), this.clouds.group, this.beams.group);
+      this.beams = new Sunbeams(ctx); this.yard = new CourtBeams(ctx);
+      ctx.scene.add(createDome(ctx, this.sky), this.clouds.group, this.beams.group, this.yard.mesh);
     } else ctx.scene.add(createSky(ctx));
   }
 
@@ -127,7 +129,7 @@ export class Atmosphere implements KingdomModule {
       const c = ctx.camera.position, f = this.clouds.field, d = (y - (f.top - 10)) / 27, inside = Math.min(1, Math.max(0, (f.inland(c.x, c.z) + 12) / 30));
       this.own.uCloudFog.value = Math.exp(-d * d) * (0.0085 + 0.055 * inside);
     }
-    this.clouds?.update(ctx.camera, t); this.beams?.update(ctx.camera.position);
+    this.clouds?.update(ctx.camera, t); this.beams?.update(ctx.camera.position); this.yard?.update(ctx.camera.position);
     if (ATMO2) {
       this.own.uPaintGain.value = 1 / (EXPOSURE.up + (EXPOSURE.low - EXPOSURE.up) * m);
       g.uExposure.value = EXPOSURE.up + (EXPOSURE.low - EXPOSURE.up) * m;
@@ -143,7 +145,7 @@ export class Atmosphere implements KingdomModule {
     {   // edge light: the low sun above, the pale gap in the clouds below. Strongest when we look against it
       const v = this.edge.copy(m < 0.5 ? U.uSunDir.value : this.gapDir).transformDirection(ctx.camera.matrixWorldInverse), l = Math.hypot(v.x, v.y) || 1, R = this.pipeline.rim, k = Math.min(1, Math.abs(m - 0.5) * 3);
       R.uRim.value.x = v.x / l; R.uRim.value.y = v.y / l;
-      if (m < 0.5) { const s = Math.min(1, Math.max(0, (0.12 - v.z) / 0.35)); R.uRim.value.w = k * (0.12 + 0.88 * s); R.uRimCol.value.set(0.62, 0.40, 0.19); } else { R.uRim.value.x *= 0.3; R.uRim.value.y = Math.sqrt(1 - R.uRim.value.x ** 2); R.uRim.value.w = k * 0.42; R.uRimCol.value.set(0.075, 0.125, 0.135); }   // below only top edges catch the pale sky: ridges, chimneys, the brow of the stone head
+      if (m < 0.5) { const s = Math.min(1, Math.max(0, (0.12 - v.z) / 0.35)); R.uRim.value.w = k * (0.06 + 0.44 * s); R.uRimCol.value.set(0.62, 0.40, 0.19); } else { R.uRim.value.x *= 0.3; R.uRim.value.y = Math.sqrt(1 - R.uRim.value.x ** 2); R.uRim.value.w = k * 0.42; R.uRimCol.value.set(0.075, 0.125, 0.135); }   // below only top edges catch the pale sky: ridges, chimneys, the brow of the stone head
     }
     g.uAoTint.value.copy(hex('#5A4A78')).lerp(hex('#142A38'), m);
   }

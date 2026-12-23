@@ -117,15 +117,21 @@ void main() {
   // long pale strokes in loose groups, never on more than about a seventh of the surface
   float row = kNoise2(vec2(q.x * 0.55 + 9.0, (q.y + bow * 0.4) * 5.5 + drift)), group = kNoise2(vec2(q.x * 0.30 - drift * 0.5, q.y * 0.75 + 31.0));
   float stroke = smoothstep(0.66, 0.74, row * 0.80 + group * 0.34 + (br.r - 0.5) * 0.22) * smoothstep(0.35, 0.62, group);
+  if (speed > 0.01) {   // running water: two or three long pale strokes with the current
+    float lane = kNoise2(vec2(q.x * 0.13 + 3.0, (q.y + bow * 0.25) * 1.7 + 0.6)), fray = (br.r - 0.5) * 0.16;
+    stroke = smoothstep(0.60, 0.67, lane + fray); row = lane;
+  }
   float dark = smoothstep(0.60, 0.72, kNoise2(vec2(q.x * 0.42 + 50.0, (q.y + bow * 0.4) * 3.4 - drift)) + (br.g - 0.5) * 0.18);   // a few deeper strokes between them
   vec3 n = normalize(vN + vec3(along.x, 0.0, along.y) * (br.b - 0.5) * 0.06 + vec3(across.x, 0.0, across.y) * ((br.a - 0.5) * 0.16 + (row - 0.5) * 0.10));
   float fres = pow(1.0 - kSat(dot(normalize(vN), V)), 2.2) * (1.0 - 0.65 * min(speed, 1.0));
   float sun = kKeyShadow(vWP + vN * 0.05, vN, dist, 0.1); sun = smoothstep(0.15, 0.85, sun + (br.r - 0.5) * 0.4);
   // #24545C is the base; the sky lies on it as one soft gradient, lighter and warmer towards the far edge
   vec3 deep = vec3(0.0176, 0.0887, 0.1070), base = mix(deep * 2.9, deep * 3.6, sun), sky = mix(vec3(0.30, 0.52, 0.52), vec3(0.92, 0.84, 0.62), smoothstep(0.22, 0.75, fres + (br.g - 0.5) * 0.08));
+  if (speed > 0.01) base = mix(vec3(0.085, 0.150, 0.185), vec3(0.190, 0.300, 0.310), sun);   // running water has the colours of the fall it feeds
   vec3 up = mix(base, sky, kSat(0.10 + 0.85 * fres)); up *= 1.0 - 0.24 * dark;
   up = mix(up, mix(vec3(0.46, 0.62, 0.66), vec3(1.0, 0.92, 0.72), sun), stroke * mix(0.55, 0.70, sun));
-  up = mix(up, vec3(0.72, 0.78, 0.78) * mix(0.55, 1.1, sun), min(speed, 1.0) * 0.55 * smoothstep(0.52, 0.66, kNoise2(vec2(q.x * 0.8, q.y * 3.8)) + (br.r - 0.5) * 0.3));
+  float steep = smoothstep(0.92, 0.60, normalize(vN).y) * min(speed, 1.0);   // where the stream bends over the sill it turns pale
+  up = mix(up, mix(vec3(0.42, 0.50, 0.58), vec3(0.95, 0.90, 0.76), sun), steep * smoothstep(0.30, 0.62, kNoise2(vec2(q.x * 0.3, q.y * 2.4)) + (br.r - 0.5) * 0.3) * 0.7);
   vec3 down = mix(vec3(0.012, 0.034, 0.040), vec3(0.09, 0.17, 0.17), kSat(0.08 + fres * 0.8)) * (1.0 - 0.2 * dark) + vec3(0.05, 0.10, 0.10) * stroke;
   vec3 c = mix(up, down, low);
   float rim = smoothstep(0.30, 0.86, vAo + (br.r - 0.5) * 0.16); c *= mix(vec3(0.40, 0.44, 0.56), vec3(1.0), rim);   // the stone edge lies on the water as a dark band
@@ -157,9 +163,9 @@ export class Water {
       const home = ctx.layout.islands.find((i) => i.id === (w.id === 'abbeyFall' ? 'abbey' : 'hero'))!, top = new Vector3(...w.top);
       const out = w.id === 'gateFall' ? new Vector3(0.05, 0, 1).normalize() : new Vector3(top.x - home.pos[0], 0, top.z - home.pos[2]).normalize().multiplyScalar(0.75).add(new Vector3(0, 0, 0.8)).normalize(), side = new Vector3(out.z, 0, -out.x);
       const gate = w.id === 'gateFall', S: Strand[] = [], W = w.width, D = w.drop, p = (s: number, y: number, o: number) => top.clone().addScaledVector(side, s * W).addScaledVector(out, o).setY(top.y + y);
-      const shelf = w.id === 'gateFall' ? 9 : 0, lip = w.id === 'gateFall' ? 0.75 : 0.2;
+      const shelf = w.id === 'gateFall' ? 9 : 0, lip = w.id === 'gateFall' ? 0.96 : 0.2;
       if (!gate) this.veils(S, p, out, side, D, k);
-      if (gate) S.push({ at: p(0, lip, -0.5), out, speed: 1.6, width: W * 0.98, spread: 0.10, from: 0, length: shelf ? shelf + 0.6 : D * 0.9, solid: 1, seed: 0.13 + k, curl: 0.5, whole: shelf > 0 }, { at: p(0.04, lip - 0.1, -0.7), out, speed: 1.25, width: W * 0.8, spread: 0.05, from: 0, length: shelf ? shelf + 0.4 : D * 0.6, solid: 0.9, seed: 0.57 + k, curl: 0.35, whole: shelf > 0 });
+      if (gate) S.push({ at: p(0, lip, 0.55), out, speed: 1.75, width: W * 0.76, spread: 0.12, from: 0, length: shelf ? shelf + 0.6 : D * 0.9, solid: 1, seed: 0.13 + k, curl: 0.5, whole: shelf > 0 }, { at: p(0.03, lip - 0.06, 0.40), out, speed: 1.6, width: W * 0.66, spread: 0.10, from: 0, length: shelf ? shelf + 0.4 : D * 0.6, solid: 0.9, seed: 0.57 + k, curl: 0.35, whole: shelf > 0 });
       const edge = shelf ? 4.9 : 0.4, y0 = shelf ? -shelf + 0.5 : -1;
       // unequal strands: one carries most of the water, the thin ones break up first
       if (gate) ([[-0.06, 0.62, 1.0, 1.0, 3.3], [0.40, 0.34, 0.72, 0.9, 3.9], [-0.55, 0.26, 0.60, 0.85, 2.7], [0.78, 0.16, 0.40, 0.75, 4.4], [0.16, 0.5, 0.86, 0.62, 2.2], [-0.30, 0.18, 0.48, 0.8, 4.6]] as const).forEach(([s, wd, len, solid, speed], i) => S.push({ at: p(s, y0 + (i % 3) * 0.25, edge - Math.abs(s) * 1.1), out: out.clone().addScaledVector(side, s * 0.22).normalize(), speed, width: W * wd * 1.25, spread: 0.030 + 0.012 * i, from: shelf, length: (D - shelf) * len, solid, seed: 0.21 * i + 0.9 + k, curl: 0.7, drift: 2 + 2.6 * i }));
@@ -188,15 +194,16 @@ export class Water {
       S.push({ at: p(0, 0.25 - 0.12 * (i % 2), -0.5).addScaledVector(side, x), out: out.clone().addScaledVector(side, x * 0.05).normalize(), speed, width, spread: 0.028 + 0.006 * i, from: 0, length: D * len, solid, seed: 0.31 * i + 0.17 + k, curl: 0.8, drift, veil: true }));
   }
 
-  /** The stream from the culvert to the lip: a slightly domed sheet that lies in its channel. */
+  /** The stream from the culvert over the sill: one sheet in a stone channel, its end bends down as a tongue, just behind the first metre of the fall. */
   private bed(): Mesh {
-    const n = 12, m = 7, pos: number[] = [], nor: number[] = [], idx: number[] = [];
+    const flat = 14, bend = 8, n = flat + bend, m = 9, pos: number[] = [], nor: number[] = [], paint: number[] = [], idx: number[] = [];
     for (let i = 0; i <= n; i++) for (let j = 0; j < m; j++) {
-      const f = i / n, u = (j / (m - 1)) * 2 - 1, z = 61.8 + f * 7.0, w = (1.75 + 0.75 * f * f + 0.18 * Math.sin(z * 2.3)) , drop = 0.55 * Math.max(0, f - 0.86) ** 2 * 40;
-      pos.push(22 + u * w + 0.25 * Math.sin(z * 0.9), 299.52 - 0.16 * f - drop - 0.09 * u * u, z); nor.push(u * 0.12, 1, drop * 0.5);
+      const u = (j / (m - 1)) * 2 - 1, f = Math.min(i / flat, 1), t = Math.max(0, i - flat) / bend * 0.62, fray = 1 + 0.22 * Math.sin(j * 2.4 + 1);   // t = falling time
+      const z = 61.8 + f * 6.75 + 1.7 * t * fray, w = 1.80 + 0.12 * Math.sin(z * 1.9) + 0.22 * f * f + 0.5 * t, y = 299.50 - 0.10 * f - 0.07 * Math.max(0, f - 0.7) - 4.5 * (t * fray) ** 2 + 0.05 * (1 - u * u);
+      pos.push(22 + u * w + 0.12 * Math.sin(z * 0.9), y, z); nor.push(u * 0.12, 1, 5.3 * t); paint.push(1 - 0.55 * Math.abs(u) ** 6, 0, 0.5, 0);
       if (i < n && j < m - 1) { const a = i * m + j; idx.push(a, a + m, a + 1, a + 1, a + m, a + m + 1); }
     }
-    const g = new BufferGeometry(); g.setAttribute('position', new BufferAttribute(new Float32Array(pos), 3)); g.setAttribute('normal', new BufferAttribute(new Float32Array(nor), 3)); g.setIndex(idx);
+    const g = new BufferGeometry(); ([['position', pos, 3], ['normal', nor, 3], ['aPaint', paint, 4]] as const).forEach(([k, v, s]) => g.setAttribute(k, new BufferAttribute(new Float32Array(v), s))); g.setIndex(idx);
     const mesh = new Mesh(g, this.stream); mesh.name = 'ISL_Stream'; return mesh;
   }
 

@@ -1,5 +1,5 @@
 /** Trees, ivy, grass, flowers and wind. Owned by the flora agent. Everything green is baked into card files by tools/flora; this module draws them. */
-import { DoubleSide, GLSL3, Group, LinearFilter, LinearMipmapLinearFilter, ShaderMaterial, SRGBColorSpace, Vector4, type Texture } from 'three';
+import { DoubleSide, GLSL3, Group, LinearFilter, LinearMipmapLinearFilter, ShaderMaterial, SRGBColorSpace, Vector4, type Texture, type Vector3 } from 'three';
 import { K_COMMON, K_UNIFORMS, K_WIND } from '../../core/glsl';
 import type { QualitySettings } from '../../core/quality';
 import type { Ctx, KingdomModule } from '../../core/types';
@@ -18,6 +18,17 @@ const REACH: Record<string, number> = { ground: 230, drift: 420, hang: 240, ivy:
 /** Single ivy leaves vanish from here on, big clumps in three values take their place. Metres, not scaled by the quality level. */
 const SWAP = 48;
 const CASTS = new Set(['canopy']);
+
+/**
+ * The 14 m walls hide one side from the other. Returns the zone that cannot be seen from here: 1 = the court (from outside, low enough),
+ * 2 = the lawn outside (from inside the court), 0 = none. Plants in the line of the gate belong to neither, see zone() in tools/flora/cards.py.
+ */
+function hiddenZone(p: Vector3): number {
+  const y = p.y - 300, x = p.x, z = p.z;
+  if (y < -1) return 0;
+  if (z > 70) return y < 14 + 0.18 * (z - 66) ? 1 : 0;
+  return y < 11.5 && z < 60 && z > 12 && x > -36 && x < 44 && z < 63 - Math.max(0, x + 6) * 0.15 && x > -58 + z * 0.45 ? 2 : 0;
+}
 
 export class Flora implements KingdomModule {
   readonly name = 'flora' as const;
@@ -42,7 +53,7 @@ export class Flora implements KingdomModule {
     for (const [look, o] of Object.entries(LOOKS)) {
       this.lod[look] = { value: new Vector4(...LOD[look], 1) };
       const f = (v: number) => v.toFixed(4);
-      const defines: Record<string, string | number> = { TURN: f(o.turn), FACE: f(o.face), PUFF: f(o.puff), TRANSLUCENCY: f(o.translucency), SWAY: f(o.sway), SWAY_ROOT: look === 'canopy' ? '1.0' : '0.0', FLUTTER: f(o.flutter), LIFT: f(o.lift), LEAFY: f(o.leafy), CALM: look === 'clump' || look === 'ivy' ? '0.8' : look === 'canopy' || look === 'far' ? '0.55' : '0.25' };
+      const defines: Record<string, string | number> = { TURN: f(o.turn), FACE: f(o.face), PUFF: f(o.puff), TRANSLUCENCY: f(o.translucency), SWAY: f(o.sway), SWAY_ROOT: look === 'canopy' ? '1.0' : '0.0', FLUTTER: f(o.flutter), LIFT: f(o.lift), LEAFY: f(o.leafy), RIM: look === 'canopy' || look === 'far' ? '0.16' : '0.0', CALM: look === 'clump' || look === 'ivy' ? '0.8' : look === 'canopy' || look === 'far' ? '0.55' : '0.25' };
       if (look === 'clump') defines.APPEAR = f(SWAP);
       if (look === 'ivy') defines.VANISH = f(SWAP * 1.2);
       if (look === 'ground' || look === 'drift' || look === 'hang') defines.GROUND = 1;
@@ -67,10 +78,10 @@ export class Flora implements KingdomModule {
   }
 
   update(ctx: Ctx): void {
-    const p = ctx.camera.position;
+    const p = ctx.camera.position, hidden = hiddenZone(p);
     for (const c of this.chunks) {
       const l = this.lod[c.look].value, d = Math.max(0, c.center.distanceTo(p) - c.radius), s = Math.min(1, Math.max(0, (d - l.x) / (l.y - l.x)));
-      c.mesh.visible = d < (REACH[c.look] ?? 1e9) && (c.look !== 'clump' || d + 2 * c.radius > SWAP - 8);
+      c.mesh.visible = (hidden === 0 || c.zone !== hidden) && d < (REACH[c.look] ?? 1e9) && (c.look !== 'clump' || d + 2 * c.radius > SWAP - 8);
       c.geometry.instanceCount = Math.max(1, Math.ceil(c.count * Math.min(1, (1 + (l.z - 1) * s * s * (3 - 2 * s)) * l.w)));
     }
   }

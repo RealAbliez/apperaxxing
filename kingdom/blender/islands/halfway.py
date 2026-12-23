@@ -8,7 +8,12 @@ def stone(p, at, lean, h, w, seed, top=12):
     """One standing stone: a tall splinter with a slanted head, taller than a man."""
     K = 4.0; h4, w4 = h * K, w * K; a = np.array(lean, float); face = math.degrees(math.atan2(a[1], a[0])); d = np.r_[a * 0.10 * h4, 0]; o = Rock((-6.4, -6.4, -4.4), (6.4, 6.4, h4 + 3), 0.3, seed=seed, beds=(4, 10))  # carved four times as large, then shrunk
     o.blade(np.r_[0, 0, -4.0], np.r_[d[:2], h4], face + 180, w4 * 1.15, w4 * 0.62, breaks=0.25, step=0.3, chips=2.4, point=0.72, thin=0.75, cut=[top], round=0.4, k=0.3, flat=0.8); o.commit()
-    V, T, G = mesh.reduce(o, 620, 0.36); mesh.add(p, V / K + at, T, 'rock_cliff', np.maximum(G, 0.82 * smooth(0.10, 0.45, V[:, 2] / h4)), None, lambda P, N: 0.8 * smooth(at[2] + 0.8, at[2], P[:, 2]) + 0.5 * smooth(0.5, 0.9, N[:, 2]), facet=strata.tones(V / K, T, seed=seed, lift=0.24, small=0.2))
+    V, T, G = mesh.reduce(o, 620, 0.36); FN = mesh.vertex_normals(V, T)[1]; X = np.array([math.cos(math.radians(face)), math.sin(math.radians(face)), 0.0]); Y = np.array([-X[1], X[0], 0.0]); L = V[T] / K; uv = np.zeros((len(T), 3, 2)); r = kit.rng(seed); D = np.stack([X, -X, Y, -Y, [0, 0, 1.0]]); lab = np.argmax(FN @ D.T * [1, 1, 1, 1, 0.8], 1)
+    for j in range(5):   # pale dressed stone, one painted stone per side, its long side upright (rock paint is too dark for something that stands in its own shade)
+        q = lab == j
+        if not q.any(): continue
+        u, v = (L[q] @ [0, 0, 1.0], L[q] @ (Y if j < 2 else X)) if j < 4 else (L[q] @ X, L[q] @ Y); x0, y0, w0, h0 = kit.cell_rect('stone_ivory', np.ptp(u), np.ptp(v), r, single=True); uv[q] = np.stack([x0 + w0 * (0.04 + 0.92 * (u - u.min()) / np.ptp(u)), y0 + h0 * (0.05 + 0.90 * (v - v.min()) / np.ptp(v))], 2)
+    mesh.add(p, V / K + at, T, 'stone_ivory', G, None, lambda P, N: 0.8 * smooth(at[2] + 0.8, at[2], P[:, 2]) + 0.5 * smooth(0.5, 0.9, N[:, 2]), uv=uv.reshape(-1, 2), facet=np.clip(strata.tones(V / K, T, seed=seed, lift=0.12, small=0.2) * [0.92, 0.86, 0.80], 0, 1))
 
 def dress(rock, height, coast):
     g = kit.rng(12); c = np.array([1.2, -5.6]); z = lambda q: float(height(np.array([q[0]]), np.array([q[1]]))[0]); p = kit.Part('ISL_Halfway_Shrine', seed=9); top = []

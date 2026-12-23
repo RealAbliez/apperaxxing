@@ -19,10 +19,12 @@ float townMap(vec2 xz) { vec2 e = min(townUv(xz), 1.0 - townUv(xz)); return smoo
 vec3 townLamp(vec2 xz, float lod) { vec3 v = textureLod(uTownLight, townUv(xz), lod).rgb * townMap(xz); v *= v * 4.0; return v / (1.0 + 0.55 * kLuma(v)); }
 /** Sun at a point: follow the ray down to the ground, where the shadow of the hand was painted. */
 float townSun(vec3 wp, float lod) { vec2 q = wp.xz + vec2(0.08, -1.35) * wp.y; return textureLod(uTownSun, townUv(q), lod).r * townMap(q); }
+/** 1 while the camera is inside the cloud layer: there the town keeps no window of clear air, the full mist closes over it. */
+float townCloud() { return smoothstep(140.0, 160.0, cameraPosition.y) * (1.0 - smoothstep(208.0, 232.0, cameraPosition.y)); }
 /** Less haze over the middle of the town than elsewhere. The rest, sheets of mist and cloud included, is the shared air. */
 vec3 townAir(vec3 c, vec3 wp) {
   vec3 full = kFog(c, wp), air = kFog(vec3(0.0), wp), pass = max(kFog(vec3(1.0), wp) - air, 0.0);
-  float near = 1.0 - smoothstep(80.0, 160.0, distance(wp.xz, vec2(0.0, 112.0)));
+  float near = (1.0 - smoothstep(80.0, 160.0, distance(wp.xz, vec2(0.0, 112.0)))) * (1.0 - townCloud());
   air *= min(1.0, 0.030 / max(kLuma(air), 1e-4)) * 0.8 + 0.12;     // a veil, never a lid: roofs and streets stay readable whatever the weather does
   return mix(full, c * min(pass * 1.7, vec3(2.1)) + air, near);
 }
@@ -53,7 +55,7 @@ void main() {
   vec4 brush = kBrush(N.y > 0.55 && !isHouse ? vWP.xz : vUvM * vec2(0.6, 1.6), dist);
   vec4 f = uLayerFlat[vLayer]; vec3 alb = f.w > 0.5 ? f.rgb : textureLod(uPaintAlbedo, vec3(vUvM * uLayerInfo[vLayer].x, float(vLayer)), 8.0).rgb; alb *= tint;
   float la = max(kLuma(alb), 0.004), top = smoothstep(0.25, 0.55, N.y);
-  float warm = 0.0, glint = 0.0;
+  float warm = 0.0, glint = 0.0; vec3 lit_ = vec3(0.0);
   if (isHouse) {   // slate, rust and timber keep a breath of their hue; every gable has one pale and one dark side
     float own = vHouse.y; vec3 hue = max(mix(vec3(1.0), alb / la, own > 0.80 ? 0.9 : 0.55), 0.25); hue = mix(hue, vec3(1.0), 0.6 * smoothstep(0.93, 0.99, N.y));
     warm = smoothstep(0.10, 0.34, kLuma(townLamp(vWP.xz, 4.2)));                 // a light pool within about eight metres
@@ -63,8 +65,21 @@ void main() {
     float pick = fract(own * 5.77 + 0.13);                                        // every house has its own covering: slate, rusty tin, violet slate, clay, old shingle
     vec3 cover = pick < 0.28 ? vec3(0.74, 1.02, 1.18) : pick < 0.54 ? vec3(1.72, 0.80, 0.50) : pick < 0.69 ? vec3(1.06, 0.84, 1.28) : pick < 0.84 ? vec3(1.42, 0.98, 0.56) : vec3(1.0);
     roof *= mix(cover, vec3(1.0), 0.35 * lid);
-    vec2 cell = floor(vUvM / vec2(2.3, 1.15) + vec2(own * 17.0, 0.0)); float h = fract(sin(dot(cell, vec2(12.99, 78.23)) + own * 41.0) * 4375.5);   // mended places
-    roof *= h > 0.88 ? 1.32 : h < 0.13 ? 0.72 : 1.0;
+    // what a painter puts on a roof: broad courses with loose shadows, sheets in other colours, a broken light ridge, here and there a lit skylight.
+    // paint.g runs from 0.9 at the eave to 0 at the ridge, so rise is the way up the slope; everything is held wider than two pixels.
+    float rise = 1.0 - paint.g / 0.9, step_ = fwidth(rise), px = 1.0 / max(step_, 1e-4), slope = step(1e-4, step_) * top * smoothstep(4.0, 8.0, px);
+    if (slope > 0.0) {
+      float rows = own < 0.45 ? 2.0 : 3.0, wave = (brush.r - 0.5) * 0.9 / rows * 0.35, at = clamp(rise + wave, 0.0, 0.999) * rows, row = floor(at), low = fract(at);
+      float wide = 1.5 + 1.3 * fract(own * 9.1), u = vUvM.x / wide + own * 17.0 + row * 0.37 + (brush.b - 0.5) * 0.12; vec2 id = vec2(floor(u), row);
+      vec3 h = fract(sin(vec3(dot(id, vec2(12.99, 78.23)), dot(id, vec2(39.35, 11.13)), dot(id, vec2(73.16, 52.24))) + own * 41.0) * 4375.5);
+      roof *= mix(1.0, 0.74 + 0.50 * h.x, slope);                                                                                           // sheets and rows of tiles, each its own tone
+      vec3 patch_ = h.z < 0.35 ? vec3(1.75, 0.86, 0.50) : h.z < 0.65 ? vec3(0.66, 1.12, 1.08) : vec3(1.36, 1.26, 1.04); roof *= mix(vec3(1.0), patch_ / max(cover, vec3(0.4)) * 1.12, step(0.86, h.y) * slope * 0.8);   // mended
+      float lip = (1.0 - smoothstep(1.6, 2.6, low / rows * px)) * step(0.5, row) * step(0.34, h.x + (brush.g - 0.5) * 0.6); roof *= 1.0 - 0.58 * lip * slope;     // shadow under the lip of a course, not everywhere
+      float ridge = (1.0 - smoothstep(1.5, 2.5, (1.0 - rise) * px)) * smoothstep(0.34, 0.44, kNoise2(vec2(vUvM.x * 0.55 + own * 60.0, own * 9.0))) ; roof = mix(roof, max(roof * 2.3, ROOF_PALE * 0.85), ridge * slope * 0.9);
+      float su = fract(vUvM.x / 4.6 + own * 5.3), sid = fract(sin(floor(vUvM.x / 4.6 + own * 5.3) * 7.7 + own * 311.0) * 917.3);                      // skylights: one window of 1.1 m on every eighth bay
+      vec2 sky_ = abs(vec2((su - 0.5) * 4.6, (rise - 0.50) * px * length(fwidth(vWP)) * 0.75)) - vec2(0.55, 0.42); float pane_ = max(sky_.x, sky_.y);
+      if (sid > 0.88 && slope > 0.5) { roof = mix(roof, ROOF_DARK * 0.45, 1.0 - smoothstep(0.22, 0.42, pane_)); lit_ = vec3(1.0, 0.50, 0.17) * (0.14 + 0.30 * fract(sid * 37.0)) * (0.7 + 0.6 * brush.g) * (1.0 - smoothstep(-0.10, 0.10, pane_)); }
+    }
     bool chimney = (vLayer == 26 || vLayer == 16) && N.y > 0.6;
     alb = mix(WALL, roof, top) * hue; alb *= min(1.0, 0.215 / max(kLuma(alb), 1e-3));   // no roof is ever white
     if (vLayer == 27) alb = mix(vec3(0.050, 0.125, 0.112), vec3(0.150, 0.300, 0.255), smoothstep(-0.35, 0.65, dot(N.xz, vec2(-0.64, 0.77)))) * (0.8 + 0.4 * brush.g);   // the copper dome of the bath
@@ -77,7 +92,8 @@ void main() {
   else if (vLayer == 6) alb = vec3(0.046, 0.062, 0.068);                        // steep earth beyond the town
   else if (vLayer == 12) alb = vec3(0.036, 0.050, 0.054) + alb * 0.3;          // mud between the houses
   else if (stone) alb *= 1.05;
-  else if (vLayer == 19) { alb = mix(alb, vec3(la), 0.25) * mix(0.62, 1.3, smoothstep(0.10, 0.34, kLuma(townLamp(vWP.xz, 4.2)))) + 0.01; alb *= min(1.0, 0.20 / max(kLuma(alb), 1e-3)); }                                // awnings are the colour spots of the squares
+  else if (vLayer == 19) { alb = mix(alb, vec3(la), 0.25) * mix(0.62, 1.3, smoothstep(0.10, 0.34, kLuma(townLamp(vWP.xz, 4.2)))) + 0.01; alb *= min(1.0, 0.20 / max(kLuma(alb), 1e-3));
+    if (N.y > 0.35) { float w = 1.45, e = max(fwidth(vUvM.x) / w, 1e-3), f_ = abs(fract(vUvM.x / w + 0.25) - 0.5) - 0.25; alb = mix(alb, vec3(0.255, 0.215, 0.140) * mix(0.62, 1.0, kLuma(alb) * 5.0), smoothstep(-e, e, f_) * (1.0 - smoothstep(0.28, 0.5, e))); } }                                // awnings are the colour spots of the squares
   else if (vLayer == 21) alb = mix(vec3(0.030, 0.062, 0.050), vec3(0.075, 0.120, 0.062), smoothstep(-0.2, 0.7, N.y - 0.45 * N.x));   // yard trees: dark clumps with a pale cap
   alb *= 0.80 + 0.42 * brush.g;
 
@@ -94,7 +110,7 @@ void main() {
   if (top < 0.5 && !ground) lamp = townLamp(vWP.xz + normalize(N.xz + 1e-4) * 1.7, 1.0) * exp(-max(vWP.y - 2.5, 0.0) * 0.16) * 1.5;
   else if (isHouse) { vec3 r = max(townLamp(vWP.xz + N.xz * 1.4 + torn * 0.5, 2.4) - 0.02, 0.0); lamp = r * (0.75 + 0.9 * brush.r); }
   else lamp = townLamp(vWP.xz + torn * 0.6, 0.5) * exp(-max(vWP.y - 3.0, 0.0) * 0.12) * (0.62 + 0.76 * brush.g);
-  c += (alb * 0.95 + 0.028) * lamp * 2.5 * mix(0.6, 1.0, ao);
+  c += (alb * 0.95 + 0.028) * lamp * 2.5 * mix(0.6, 1.0, ao) + lit_;
 
   // evening sun: the open hand stands in it and throws its shadow over the square behind
   bool hand = distance(vWP.xz, vec2(-2.0, 80.0)) < 15.0 && vWP.y > 1.2;
@@ -111,6 +127,7 @@ void main() {
     vec3 mist = kFog(vec3(0.0), vWP), dark = vec3(0.013, 0.019, 0.030); float rise = 1.0 - paint.a, nearby = 1.0 - smoothstep(118.0, 150.0, away);
     float k = mix(0.52, 0.60, nearby) * mix(0.10, 1.0, smoothstep(0.05, 0.62, rise)) * (0.78 + 0.44 * paint.b) * (0.86 + 0.28 * brush.g), lit = smoothstep(0.35, 0.72, q) * mix(0.4, 1.0, paint.r) * (0.7 + 0.6 * paint.b);
     c = mix(mist, dark * (1.0 + 1.2 * paint.g), k) + mist * lit * mix(0.62, 0.85, nearby) * smoothstep(0.0, 0.5, rise) + c * nearby * 0.35;
+    c = mix(c, mist + dark * 0.4 * (kFog(vec3(1.0), vWP) - mist), townCloud());
   }
 #else
   if (ground) {   // the empty slopes: wide strokes, and violet where no light of the town arrives

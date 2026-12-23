@@ -55,6 +55,21 @@ class Group:
     def __init__(self, look, grid, cards, chunk=0.0, order=None): self.look, self.grid, self.cards, self.chunk, self.order = look, grid, cards, chunk, order
 
 
+def zone(P):
+    """0 = can be seen from both sides, 1 = only from inside the courtyard, 2 = only from outside the walls. P in the world. index.ts hides the wrong side."""
+    x, y, z = (np.asarray(P, float) - np.array(LAYOUT['anchors']['hero'], float)).T; ins = (z < np.interp(x, [-60, -36, -28, -6, 47, 62], [8, 57, 62, 65, 56, 0])) & (x > np.interp(z, [-60, 8, 57], [-32, -60, -36])) & (x < 60) & (z > -60)
+    return np.where(ins, np.where((y < 9) & ((x < -38) | (x > -8)), 1, 0), np.where((y < 11) & (y > -40) & (z > 8) & (np.abs(x + 18) > 7.5) & (np.hypot(x, z) < 110), 2, 0))
+
+def by_zone(groups):
+    """Splits groups in three, so that everything behind the walls can stay out of the picture."""
+    out = []
+    for g in groups:
+        a = g.cards.all(); k = zone(a['at']) if g.cards.n else np.zeros(0)
+        for i in range(3):
+            m = k == i; q = Cards(); q.n = int(m.sum()); q.d = {n: [v[m]] for n, v in a.items()}; h = Group(g.look, g.grid, q, g.chunk); h.zone = i; out.append(h)
+    return out
+
+
 def write(path, groups, seed=1):
     r = np.random.default_rng(seed); head, blob, at, total = [], [], 0, 0
     for g in groups:
@@ -68,7 +83,7 @@ def write(path, groups, seed=1):
             parts = [pos, u8(np.c_[oct_encode(a['grow'][i]), oct_encode(a['face'][i])]), u8(np.c_[oct_encode(a['normal'][i]), a['occ'][i], a['sun'][i]]), np.c_[u8(a['tint'][i] / 2), C],
                      u8(np.c_[a['width'][i] / 2, a['bend'][i] * .5 + .5, a['fold'][i], (np.arange(m) + r.random(m)) / m]), u8(np.c_[a['sway'][i], a['exit'][i] / MAX_EXIT, a['warm'][i], r.random(m)])]
             raw = b''.join(p.tobytes() for p in parts); ch.append({'n': m, 'at': at, 'box': [round(float(v), 4) for v in (*lo, *sz)], 'ball': [round(float(v), 3) for v in (*cen, rad)]}); blob.append(raw); at += len(raw); total += m
-        head.append({'look': g.look, 'grid': g.grid, 'chunks': ch})
+        head.append({'look': g.look, 'grid': g.grid, 'zone': getattr(g, 'zone', 0), 'chunks': ch})
     J = json.dumps({'cells': [[v / ATLAS['size'] for v in ATLAS['cells'][n]] for n in CELLS], 'maxSize': MAX_SIZE, 'maxExit': MAX_EXIT, 'groups': head}, separators=(',', ':')).encode(); J += b' ' * (-len(J) % 8)
     out = os.path.join(ROOT, 'public', 'assets', path); os.makedirs(os.path.dirname(out), exist_ok=True)
     with open(out, 'wb') as f: f.write(b'FLO1' + struct.pack('<I', len(J)) + J + b''.join(blob))

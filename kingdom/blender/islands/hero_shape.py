@@ -12,7 +12,7 @@ COAST = [(-93, -2), (-91.5, 9), (-90, 17), (-84, 25), (-78.5, 33), (-78, 43), (-
 coast = Outline(COAST, CENTRE)
 body_coast = Outline([p for p in COAST if p not in ((-6, 75.5), (-3.5, 81), (3, 84.5), (9.5, 82.5), (12.5, 77))], CENTRE)  # the tree ledge is a rock of its own (hero_south.py)
 TOWER = np.array([-33.0, -62.0])  # Blender x, y of the ivy tower; its foot stands in a recess of the cliff
-OUTCROPS = [(-49, 61.5, 1.0), (-66.5, 48.5, 1.25), (-81, 30, 1.1), (-86, 7, 0.8), (34, 67.6, 0.8), (58, 59.5, 1.2), (77, 16, 1.2), (-72, -44, 1.3), (-24, -72, 1.2), (30, -76, 1.1), (76, -36, 1.2), (11.2, 75.4, 0.55), (-6.6, 73.2, 0.5)]  # three.js x, z, size: real rocks that stand in the lawn
+OUTCROPS = [(-49, 61.5, 1.0), (-66.5, 48.5, 1.25), (-76.5, 28.5, 1.1), (-86, 7, 0.8), (34, 67.6, 0.8), (55.0, 58.0, 1.1), (77, 16, 1.2), (-72, -44, 1.3), (-24, -72, 1.2), (30, -76, 1.1), (76, -36, 1.2), (11.2, 75.4, 0.55), (-6.6, 73.2, 0.5)]  # three.js x, z, size: real rocks that stand in the lawn
 C0 = np.array([0.0, 10.0])  # Blender x, y of the centre
 TIPS = [((9.0, -8.0), 178.0), ((-52.0, -6.0), 128.0), ((57.0, 1.0), 104.0)]  # Blender x, y and depth of the three points
 
@@ -37,7 +37,7 @@ def clip_top(s, gap=0.75):
     """Keeps the rock under the lawn, and opens the recess in which the ivy tower stands."""
     X, Y = s.lo[0] + np.arange(s.D.shape[0]) * s.h, s.lo[1] + np.arange(s.D.shape[1]) * s.h; gx, gy = np.meshgrid(X, Y, indexing='ij'); top = top_height(gx.ravel(), gy.ravel()).reshape(gx.shape) - gap; k0 = int((-9 - s.lo[2]) / s.h); z = s.lo[2] + np.arange(k0, s.D.shape[2]) * s.h
     s.D[:, :, k0:] = np.maximum(s.D[:, :, k0:], z[None, None] - top[:, :, None])
-    out = lawn_coast.inside(gx.ravel(), gy.ravel()).reshape(gx.shape); out[np.hypot(gx - TOWER[0], gy - TOWER[1]) < 16] = -99; out[(np.abs(gx - 23) < 9) & (gy < -55)] = -99; near = np.abs(out) < 8  # under the grass lip the rock steps back, so that the lip can hang over it
+    out = lawn_coast.inside(gx.ravel(), gy.ravel()).reshape(gx.shape); out[np.hypot(gx - TOWER[0], gy - TOWER[1]) < 16] = -99; out[(np.abs(gx - 22) < 4.6) & (gy < -55)] = -99; near = np.abs(out) < 8  # under the grass lip the rock steps back, so that the lip can hang over it
     s.D[:, :, k0:][near] = np.maximum(s.D[:, :, k0:][near], (out[near][:, None] + 0.35 - 0.85 * np.maximum(top[near][:, None] - z[None] - 1.0, 0)) * 0.76)
 
 def recess(s, depth=9.5, r=14.0):

@@ -42,6 +42,7 @@ vec3 kCloudPaint(float L, vec3 wp) {
   c = mix(c, vec3(1.0, 0.945, 0.845), smoothstep(0.78, 0.94, L));   // the last, rare touch of light
   vec2 far = wp.xz - cameraPosition.xz; float d = length(far);
   c *= mix(vec3(1.0), vec3(0.93, 0.93, 0.975), smoothstep(250.0, 900.0, d) * smoothstep(0.35, -0.55, dot(far / max(d, 1e-3), normalize(uSunDir.xz))) * (1.0 - uWorldMix));   // the banks away from the sun stay behind the castle, as in dome.ts (here still sRGB)
+  if (d > 250.0) c = mix(c, vec3(0.960, 0.800, 0.715), 0.66 * kNorthMist(wp - cameraPosition));
   return kOnScreen(c);
 }
 

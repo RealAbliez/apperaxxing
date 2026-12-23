@@ -42,8 +42,10 @@ export function courtLight(ctx: Ctx, lights: BakedLight[]): { map: Data3DTexture
     if (!yard[z * nx + x]) continue;
     const px = MIN[0] + (x + 0.5) * CELL, pz = MIN[2] + (z + 0.5) * CELL; let e = 0; for (const [a, b] of lane) e += 1 / ((px - a) ** 2 + (pz - b) ** 2 + 26);
     e = 0.04 + 0.36 * Math.min(1, e * 1.7);
+    // the west wall stands across the sun: the lawn in front of it throws the evening back. The gate front takes a taller, calmer share, so it stays the lightest wall
+    const off = (px + 36) * 0.878 - (pz - 57) * 0.479, west = Math.min(1, Math.max(0, (7 - off) / 5)), front = Math.min(1, Math.max(0, (pz - 57) / 4)) * Math.min(1, Math.max(0, (px + 31) / 4)) * Math.min(1, Math.max(0, (-4 - px) / 4));
     for (let y = 0; y < ny; y++) {
-      const h = Math.max(0, MIN[1] + (y + 0.5) * CELL - 300), k = e * Math.exp(-((h / 4.6) ** 1.6)); if (k < 0.002) break;
+      const h = Math.max(0, MIN[1] + (y + 0.5) * CELL - 300), k = e * Math.exp(-((h / 4.6) ** 1.6)) + west * 0.15 * Math.exp(-((h / 5.4) ** 1.7)) + front * 0.30 * Math.exp(-((h / 13) ** 2)); if (k < 0.002) break;
       c.copy(warm).multiplyScalar(k); const i = ((z * ny + y) * nx + x) * 3; rgb[i] += c.r; rgb[i + 1] += c.g; rgb[i + 2] += c.b;
     }
   }

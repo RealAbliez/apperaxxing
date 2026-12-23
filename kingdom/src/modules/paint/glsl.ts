@@ -26,6 +26,8 @@ vec4 kWide = vec4(0.5);
 vec3 kSunPaint = vec3(1.0);
 /** 0..1: far castle walls are painted in fixed zones (light, half-tone, shade, deep shade) with a brushed border. Set by the surface shader for ivory stone. */
 float kZone = 0.0;
+/** 0..1: a face that is nothing but bevel, so a trim one or two pixels wide: from afar it is a soft accent between light and shade, not a hairline. */
+float kTrimmed = 0.0;
 /** 0..1: dressed slabs and blocks. Loose dabs of light on a flat stone read as camouflage, so there the brush only works at the borders. */
 float kCalm = 0.0;
 
@@ -164,6 +166,7 @@ vec3 kPaintLight(KSurface s, vec3 wp, vec4 brush, float viewDist) {
     vec3 sunSide = mix(vec3(0.74, 0.615, 0.385), vec3(0.93, 0.86, 0.70), full);
     float rise = smoothstep(298.0, 352.0, wp.y);                    // big shaded planes run from a dusky foot to an airy top
     vec3 offSide = mix(vec3(0.350, 0.312, 0.445), vec3(0.235, 0.210, 0.335), away) * mix(vec3(0.86, 0.87, 0.88), vec3(1.12, 1.09, 1.10), rise) * mix(shadeTint * 0.75 + 0.12, vec3(1.0), pow(occ, 0.55));
+    sunny = mix(sunny, 0.16 + 0.60 * sunny, kTrimmed); full = mix(full, 0.55, kTrimmed); away *= 1.0 - kTrimmed;
     vec3 z = pow(s.albedo / vec3(0.716, 0.597, 0.392), vec3(0.8)) * mix(offSide, sunSide * mix(0.75, 1.0, s.ao), sunny);
     z *= mix(vec3(1.0), vec3(1.07, 0.95, 0.90), 4.0 * sunny * (1.0 - sunny) * 0.6);
     c = mix(c, z + s.albedo * local, 0.9 * kZone);

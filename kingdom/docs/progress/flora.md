@@ -30,3 +30,12 @@ Python bakes all cards into world-space chunks (`public/assets/flora/*.bin`), th
   - ground: `hem` = turf border of all paving, `meadow()` = planned drifts, flowers, shrubs (east lawn, Halfway Rock), `hang()` = roots and cliff as s_down sees them, eave of s_up found through the picture, beard on the lip, flowers in groups with an edge. New look `drift` (no thinning up to 70 m).
   - trees: style `twist` (skeleton.py), planned trees on other islands in `ISLE`. `tools/flora/count.py [low]` = plant triangles per camera, `tools/flora/eye.py` = what a camera sees at a picture position.
 * 20:55 round 2 finished: ledges get leaves that bend over their edge, no leaves closer than 2.35 m to the s_bridge camera, no dark cards on the bridge, Low = half of the cards (setQuality). Pictures: shots/tmp/flora/r2/g, h, final. Run `tools/flora/build_all.sh quick` after the last change of castle, bridge, islands or alley.
+* 23:05 critic round 3 (all in `tools/flora/build_all.sh quick`):
+  - zones: `zone()` in cards.py marks every card as court side / outside / both, `hiddenZone()` in index.ts hides the side behind the 14 m walls. s_court 751k -> about 390k plant triangles. count.py knows it too and prints the calls per look.
+  - south wall ivy = `fan()` in grow_ivy.py: fingers of (s, height, width of the green), bare 30 cm stems (`stem`), `flush` keeps buttresses bare, banners (cloth_royal) keep 0.65 m free. Smaller far clumps for them (`shrink`, `glow`).
+  - s_bridge: right parapet bare, one strand in the lower right corner, found through the picture (`seen()`), `flat` = leaves close to the stone.
+  - s_down: `held()` and `backed()` in `hang()`: moss, ferns and vines only where rock or root lies under and behind them.
+  - court: `BOUQUETS` and `FANS` in scatter.py = flower groups and fern fans at the focal points. Alley fungus sits 5 cm deep and only on flat wall.
+* 23:30 round 3 finished: fans measure their bay between two buttresses on the raw wall, so they follow a rebuild; joints in the court paving stay calm (`between` in scatter.py); near leaves never stand alone (cov > .16, close neighbours). Pictures: shots/tmp/flora/r3/z (hero, alley), r3/y (bridge, court, down, up).
+  After the last change of castle, bridge, islands or alley run once more: `tools/flora/build_all.sh quick` (2 minutes).
+* 23:35 fans: lighter leaf clusters where the towers' shadow falls (`dim` in the far clumps), tapering fingers for the plant right of the culvert. Final pictures: shots/tmp/flora/r3/end2 (hero), r3/end3 (bridge), r3/y/s_court.png.

@@ -2,6 +2,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from court_lib import *  # noqa: F403
+from masonry import mass  # noqa: E402
 
 T1 = HC['terraces'][1]; Z1 = float(T1['y']); POLY = np.array([(x, -z) for x, z in T1['poly']], float); EDGE = POLY[0][1]; XW, XE = POLY[0][0], POLY[1][0]; Z2 = float(HC['terraces'][2]['y'])
 SX, SW = STAIR['x'], STAIR['width']; CH = 1.35; S0, S1 = SX - SW / 2 - CH, SX + SW / 2 + CH
@@ -70,8 +71,8 @@ def seat(p, x0, x1):
     g = p.r; x = x0 + 0.3; y = FACE + 0.02; b = x1 - 0.3; i = 0
     while x < b - 0.05:
         L = g.uniform(0.95, 1.25); L = b - x if b - x - L < 0.7 else L; prism(p, rect(x + 0.006, y - 0.22, L - 0.012, 0.50), Z1 - 0.05, Z1 + 0.28, IVORY, 0.04, 0.03, tint=tint(g), seg=1); mid = x + L / 2; eye = -18.6 < mid < -12.4
-        i += 1; S = carved(L - 0.018, 0.40, 0.225, int(g.integers(1e6)), corner=(g.choice([-1, 1]), g.choice([-1, 1])) if i % 3 == 0 else None, chips=int(i % 3 == 1), crack=i % 4 == 2, voxel=0.016)
-        S.carve(p, (TRIM, 'rock_cliff'), 400 if eye else 110, 0.024, kit.mat4((mid, y + 0.03, Z1 + 0.27), (g.normal(0, 0.9), g.normal(0, 0.5), g.normal(0, 0.8))), (tuple(np.array([(0.78, 0.725, 0.71), (0.66, 0.60, 0.575), (0.64, 0.61, 0.70)][i % 3]) * tint(g, 0.05)), (0.62, 0.57, 0.60)), wear=lambda V, N, mid=mid, L=L: np.clip(N[:, 2], 0, 1) * np.clip(0.6 * np.exp(-(L / 2 - np.abs(V[:, 0] - mid)) / 0.07) + 0.05 * kit.noise(V * 1.5, 12), 0, 0.6)); x += L
+        i += 1; wear = lambda V, L=L: np.clip(0.55 * np.exp(-(L / 2 - np.abs(V[:, 0])) / 0.05) - 0.12, 0, 0.45) * (V[:, 2] > 0)
+        mass(p, (L - 0.006, 0.84, 0.235), None, g.uniform(0.060, 0.085), (0, 1, 2, 1)[i % 4], chips=int(i % 2 == 1), m=kit.mat4((mid, y + 0.03, Z1 + 0.388 + g.uniform(-0.004, 0.004)), (g.normal(0, 0.6), g.normal(0, 0.3), g.normal(0, 0.6))), g=g, cuts=((), (0.0,), ()), ridge=0.018, wear=wear, shade=0.70); x += L      # one heavy slab each
     p.collider('COL_Seat', (x1 - x0, 0.7, 0.48), ((x0 + x1) / 2, y, Z1))
 
 
@@ -96,7 +97,7 @@ def great(p):
 
 
 def floor(p):
-    g = p.r; ground(p, np.array([(XW + 0.4, FACE + 0.1), (S0 + 0.1, FACE + 0.1), (S0 + 0.1, -STAIR['z1'] + 0.02), (S1 - 0.1, -STAIR['z1'] + 0.02), (S1 - 0.1, FACE + 0.1), (XE - 0.3, FACE + 0.1), (XE, -26.6), (SX + 8, -26.4), (SX + 7, -24.8), (SX - 6, -24.8), (SX - 7, -26.4), (XW, -26.6)]), Z1 - 0.06, step=1.6)
+    g = p.r; ground(p, np.array([(XW + 0.4, FACE + 0.1), (S0 + 0.1, FACE + 0.1), (S0 + 0.1, -STAIR['z1'] + 0.02), (S1 - 0.1, -STAIR['z1'] + 0.02), (S1 - 0.1, FACE + 0.1), (XE - 0.3, FACE + 0.1), (XE, -26.6), (SX + 8, -26.4), (SX + 7, -24.8), (SX - 6, -24.8), (SX - 7, -26.4), (XW, -26.6)]), Z1 - 0.014, step=1.6)
     turf = POLY.copy(); turf[0] += [0.5, 0.4]; turf[1] += [-0.5, 0.4]; surf = lambda U, V, D: np.c_[U, V, Z1 - 0.115 + D * 3]; wall(p, surf, ccw(turf), (), 'turf', 3.2, wander=0.010)
     k = -STAIR['z1'] + 0.03; trim = lambda o: o
     for y, w, xa, xb in ((-28.85, 2.05, XW + 0.6, S0 + 0.05), (-28.85, 2.05, S1 - 0.05, XE - 0.6)): path(p, [(xa, y - 0.55), (xb, y - 0.55)], w, across=(0.9, 1.1), course=(1.0, 1.7) if xa < S0 else (1.5, 2.2), ragged=0.0, z=Z1, drop=0)
@@ -131,7 +132,7 @@ def upper(p):
         a, b = sorted((x + s * (w / 2 + T - 0.02), x + s * LW)); wall(p, lambda U, V, D: np.c_[U, y1 - D, V], rect(a, z0 - 0.3, b - a, top - z0 + 0.25), (), IVORY, 1.6, relief=lambda u, v, c, d: 0.15); xs = x + s * LW; wall(p, lambda U, V, D, s=s: np.c_[xs + s * D, s * U, V], ccw(np.array([(s * y1, z0 - 0.3), (s * yb, z0 - 0.3), (s * yb, top - 0.05), (s * y1, top - 0.05)])), (), IVORY, 1.6, relief=lambda u, v, c, d: 0.15)
         P.string_course(p, (a, y1 + 0.02, top - 0.42), (b, y1 + 0.02, top - 0.42), 0.26, 0.42); P.balustrade(p, (a + 0.3, y1 + 0.2, top - 0.008), (b - 0.02, y1 + 0.2, top), 1.05, 0.34, detail=1); e0, e1 = ((xs - s * 0.2, y1 + 0.52, top + 0.012), (xs - s * 0.2, yb, top + 0.012)); P.balustrade(p, e0, e1, 1.05, 0.34, detail=1)
         p.collider(f'COL_Flight{s}', (T, y1 - y0 + 1, 0.1), (x + s * (w / 2 + T / 2), (y0 + y1) / 2, z0)) if False else None
-    m = kit.Part('t', 5); path(p, [(x - LW + 0.1, (y1 + yb) / 2 + 0.05), (x + LW - 0.1, (y1 + yb) / 2 + 0.05)], yb - y1 - 0.12, across=(1.0, 1.3), course=(1.3, 2.0), ragged=0.0, z=top, drop=0); ground(p, rect(x - LW, y1 + 0.05, 2 * LW, yb - y1), top - 0.06, step=2.0)
+    m = kit.Part('t', 5); path(p, [(x - LW + 0.1, (y1 + yb) / 2 + 0.05), (x + LW - 0.1, (y1 + yb) / 2 + 0.05)], yb - y1 - 0.12, across=(1.0, 1.3), course=(1.3, 2.0), ragged=0.0, z=top, drop=0); ground(p, rect(x - LW, y1 + 0.05, 2 * LW, yb - y1), top - 0.014, step=2.0)
     for s_ in (-1, 1): xr = x + s_ * (w / 2 + T / 2); p.collider_mesh('COL_FlightRail', [(a, y, z) for a in (xr - T / 2, xr + T / 2) for y, z in ((y0 - 0.5, z0 + 1.1), (y1, top + 1.1), (y1, z0 - 1), (y0 - 0.5, z0 - 1))], [(0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0), (0, 1, 2, 3), (7, 6, 5, 4)])
     p.collider_mesh('COL_UpperFlight', [(a, y, z) for a in (x - w / 2, x + w / 2) for y, z in ((y0, z0), (y1, top), (y1, z0 - 1), (y0, z0 - 1))], [(0, 4, 5, 1), (1, 5, 6, 2), (2, 6, 7, 3), (3, 7, 4, 0), (0, 1, 2, 3), (7, 6, 5, 4)]); p.collider('COL_Landing', (2 * LW, yb - y1, 1), (x, (y1 + yb) / 2, top - 1))
 

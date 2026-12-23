@@ -9,7 +9,7 @@ wear = lambda u, v: np.clip(.6 * np.clip(1 - np.asarray(v) / 3.5, 0, 1) ** 1.4 *
 wearN = lambda u, v: np.clip(wear(u, v) * 1.2 + .22 * np.clip(kit.noise(np.c_[np.asarray(u) * .35, np.asarray(v) * .2, np.zeros(len(v))], 8) + .3, 0, 1), 0, .85)
 def wall(m, holes, z0, z1, relief, wr, y=0.12, x=B, seed=0):
     sf = lambda u, v, d: (np.c_[np.asarray(u, float), y - np.asarray(d, float) - .05 * np.clip(1 - np.asarray(v) / 6, 0, 1) * 6, np.asarray(v, float), np.ones(len(np.atleast_1d(u)))] @ np.asarray(m).T)[:, :3]
-    tn = P.wash(sf, 40 + int(seed * 9), (13.6, z1, 15.7), inner=(lambda q: np.ones(len(q))) if seed else None, runs=(-x, x, 3.0), size=7, zones=((5.0, 60, NZ),) if seed else ()); P.skin(p, sf, (-x, x), (z0, z1), holes, cols=tn.cols, wear=wr, wander=.03, uv0=(0, seed), tint=tn); P.stones(p, sf, (-x, x), (z0, z1), relief, depth=(.03, .085), holes=holes, margin=.34, bevel=.05, uv0=(0, seed), wear=wr, tint=tn)
+    tn = P.wash(sf, 40 + int(seed * 9), (13.6, z1, 15.7), inner=(lambda q: np.ones(len(q))) if seed else None, runs=(-x, x, 3.0), size=7, zones=((5.0, 60, NZ),) if seed else ()); P.skin(p, sf, (-x, x), (z0, z1), holes, cols=tn.cols, wear=wr, wander=.03, uv0=(0, seed), tint=tn); av = P.patches(p, sf, (-x + .2, x - .2), (max(z0, -1), z1 - .5), 21 + int(seed * 9), holes, margin=.5, wear=wr, tint=tn); P.stones(p, sf, (-x, x), (z0, z1), relief, depth=(.03, .085), holes=holes, margin=.34, bevel=.05, uv0=(0, seed), wear=wr, tint=tn, avoid=av)
 near = lambda c0, hs: lambda u, v: np.maximum(.28 * c0(u, v), max((.45 * np.clip(1.4 - np.hypot(np.maximum(np.abs(u - (h.min(0)[0] + h.max(0)[0]) / 2) - np.ptp(h[:, 0]) / 2, 0), np.maximum(np.abs(v - (h.min(0)[1] + h.max(0)[1]) / 2) - np.ptp(h[:, 1]) / 2, 0)), 0, 1) for h in hs), key=lambda a: a.sum()))
 
 # ---------------------------------------------------------------- south front
@@ -25,7 +25,7 @@ P.balustrade(p, (-6.0, -.84, zg + .26), (6.0, -.84, zg + .26), .80, .30, bay=2.0
 for x, h, k in ((-2.8, 2.65, 'lancet'), (0, 2.85, 'lancet'), (2.8, 2.65, 'lancet')): hs.append(P.shift(P.window(p, P.at((x, .10, zg + .62), 0), 1.45, h, k, gold=True, frame=.30, tint=P.LIT), (x, zg + .62)))
 wall(S, hs, -3, TOP, near(P.clump(5, 3, .1, .5), hs), wear)
 P.string_course(p, (-6.5, .12, TOP - .32), (6.5, .12, TOP - .32), .42, .55, gold=True)
-GH, GW = 7.6, 12.6; zr = 2.55; ro = P.rose(p, P.at((0, .10, TOP + zr), 0), 1.42, 8, frame=.42, tint=P.LIT); P.gable(p, P.at((0, .10, TOP + .15), 0), GW, GH, .8, crockets=5, hole=[P.shift(ro, (0, zr - .15))], finial_s=1.25)
+GH, GW = 7.6, 12.6; zr = 2.55; ro = P.rose(p, P.at((0, .10, TOP + zr), 0), 1.42, 8, frame=.42, tint=P.LIT); P.gable(p, P.at((0, .10, TOP + .15), 0), GW, GH, .8, crockets=3, coping=.68, hole=[P.shift(ro, (0, zr - .15))], finial_s=1.25)
 P.emblem(p, P.at((0, -.07, TOP + 5.2), 0), 1.35, thick=.2)
 for s in (-1, 1):       # slim piers that lean towards each other, with pinnacles
     q = P.at((s * 6.45, .10, 0), 0, roll=-s * .9); P.buttress(p, q, 1.25, 1.75, 17.4, stages=(.34, .72), top='slope', shrink=.80, foot=3.2, wear=.45); P.pinnacle(p, P.mul(q, (0, -.42, 16.6)), 1.05, 7.2 if s < 0 else 6.4, crockets=4)
@@ -44,7 +44,7 @@ hn.append(P.shift(P.window(p, P.at(P.pt(N, (3.75, .10, za + .75)), 180), 1.9, 3.
 P.sun_disc(p, P.at(P.pt(N, (-.35, .10, za + 3.0)), 180), 1.42)
 wall(N, hn, -3, TOP, near(P.clump(9, 3, .1, .5), hn), wearN, seed=1.3)
 P.string_course(p, P.pt(N, (-6.5, .12, TOP - .32)), P.pt(N, (6.5, .12, TOP - .32)), .42, .55)
-rn = P.rose(p, P.at(P.pt(N, (0, .10, TOP + 2.5)), 180), 1.05, 6, frame=.34, tint=P.LIT); P.gable(p, P.at(P.pt(N, (0, .10, TOP + .15)), 180), GW, GH, .8, crockets=4, hole=[P.shift(rn, (0, 2.35))], finial_s=1.0, tint=lambda u, v: np.repeat([[.90, .855, .945]], len(np.atleast_1d(u)), 0))
+rn = P.rose(p, P.at(P.pt(N, (0, .10, TOP + 2.5)), 180), 1.05, 6, frame=.34, tint=P.LIT); P.gable(p, P.at(P.pt(N, (0, .10, TOP + .15)), 180), GW, GH, .8, crockets=3, coping=.66, bud=.8, hole=[P.shift(rn, (0, 2.35))], finial_s=1.0, tint=lambda u, v: np.repeat([[.90, .855, .945]], len(np.atleast_1d(u)), 0))
 C_ = P.arch_curve(W, H, min(W * .86, H * .6), 12, .05, grow=2 * .55 + .42, jambs=False); zf = 11.22; xf = float(np.interp(zf + .95, C_[len(C_) // 2:, 1][::-1], C_[len(C_) // 2:, 0][::-1]))      # carved band under the gallery, left and right of the arch
 xl = float(np.interp(zf, C_[len(C_) // 2:, 1][::-1], C_[len(C_) // 2:, 0][::-1])); print('frieze from', round(xf, 2), round(xl, 2))
 for a, b in ((-6.9, -xl), (xl, 6.9)): P.frieze(p, P.pt(N, (a, .12, zf)), P.pt(N, (b, .12, zf)), .95, .08); [p.E.__setitem__(i, -np.ones(len(p.E[i]))) for i in (-3,)]
@@ -82,7 +82,7 @@ for s in (-1, 1):       # two leaves, folded back against the wall
     t = np.linspace(0, 2 * math.pi, 11); p.tube(np.stack([w * .82 + .19 * np.sin(t), np.full(11, -.16), 2.15 + .19 * np.cos(t)], 1), .04, GOLD, seg=6, caps=False, m=M); p.blob(.10, (w * .82, -.10, 2.36), GOLD, sub=1, noise_amp=0, m=M)
     P.lantern_bracket(p, P.at((s * (wv / 2 - .02), yb - .72, 6.2), -90 * s), .85, 1.0, name=f'SKT_light_amber_{5 if s < 0 else 6:02d}', radius=12, intensity=2.4)
 fl = lambda u, v, d: np.stack([np.asarray(u, float), np.asarray(v, float), -.03 + np.asarray(d, float)], -1); P.skin(p, fl, (-4.4, 4.4), (0.0, D), mat='paving_ivory', step=(1.5, 1.5), wear=lambda u, v: .75 * np.clip((np.abs(u) - 2.8) / 1.2, 0, 1), wander=.015); P.stones(p, fl, (-4.4, 4.4), (0.02, D - .02), 1.0, depth=(.025, .05), bevel=.03, mat='paving_ivory', margin=0, wear=lambda u, v: .6 * np.clip((np.abs(u) - 2.6) / 1.2, 0, 1))
-for y in (.10, D - .10): p.block((W + 1.2, .5, 1.6), at=(0, y + (.15 if y < 1 else -.15), -1.62), mat=TRIM, bevel=.06)
+for y in (.10, D - .10): p.block((W + 1.2, .5, 1.6), at=(0, y + (.15 if y < 1 else -.15), -1.72), mat=TRIM, bevel=.06)
 
 for s in (-1, 1): p.collider(f'GatePier_{"W" if s < 0 else "E"}', (3.4, D, TOP), (s * (3.8 + 1.7), D / 2, -.5)); p.collider(f'GateLeaf_{"W" if s < 0 else "E"}', (.55, 3.6, 8), (s * 3.75, 4.4, 0))
 p.collider('GateFloor', (W + .4, D, 1), (0, D / 2, -1)); p.collider('GateTop', (2 * B, D, 6), (0, D / 2, 11.5)); p.collider('GateRail', (13.2, .35, 1.1), (0, D + 1.32, za)); p.collider('GateWalk', (13.2, 1.7, .4), (0, D + .7, za - .4))

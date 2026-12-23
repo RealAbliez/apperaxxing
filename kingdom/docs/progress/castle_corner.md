@@ -43,3 +43,12 @@ Owner of `blender/castles/` (not bridge*/court*), `src/modules/castles/corner.ts
 * Crown tower: tower(ring=(start, gallery, count)) = tall corbels with arches, thick gold moulding. Shield on the ivy tower: dark teal, gold rim, own light socket SKT_light_window_90.
 * STATE AT REPORT (round 2): nine models 428,439 tris, 11.96 MB, no slivers, tsc and console clean. Before/after: shots/tmp/castles/r3/final_ba.jpg. After a rebuild: lead's tools/bake_world.py upper, agent 3's tools/flora/build_all.sh.
   Next if continued: medallions in the hall windows are plain shapes from closer than about 40 m; ruin is narrow seen from the east; flicker finds left (hall 13.6 m2, others below 7 m2, 0.00 to 0.11 % of samples).
+
+## Round 3 of the critic loop
+* Rebuild: `.build/castles/all4.sh [corner_tower gatehouse turret walls skyline]` (= the five scripts in blender/castles, prints triangles). Old script versions: .build/castles/bak4/. Afterwards agent 3's `tools/flora/build_all.sh quick`.
+* parts.tallglass: one picture behind a whole tall window (amber fan, teal head with pale strokes, colours in `GL`); window(lit=False) = dark teal with a slanting reflection. Hall: windows 0 and 3 are unlit. Two crossbars, 25 cm mullion.
+* parts.patches: breaks up even masonry (blocks 1.6x larger in patches, about 40 % calm dressed stone); returns the rectangles for stones(avoid=...). Used by walls, gatehouse, Tower.big (corner tower, turret). RELIEF = 0.55 pays for it.
+* parts.gable: FAR coping in long pieces, `bud` = size of the few chunky crockets. towers 'broad' band is 1.25 m high in the skyline.
+* walls.py: plinth to ZP = 3.15 m (all walls), Wall.quoins (big stones round a slit), Wall.mend (closed breach), Wall.turret (stair turret, west wall L - 5.8), Wall.pennant. South wall, local x: buttresses 6.6 14.4 22.6 cv+7; arches 3.6 9.1 12 | cv+10 cv+13; banners cv-4.5 cv+4.35; mended patch cv+15.2..18.9. SKT_ivy_stop on banners and buttress fronts.
+* Camera tools: .build/castles/ray.py (pixel to surface), proj.py (point to pixel).
+* STATE AT REPORT (round 3): nine models about 427,000 tris, tsc and console clean. Before/after: shots/tmp/castles/r4/before_after.jpg. Finished; open: wall_west was rebuilt after the last ivy run (stair turret door), hidden double faces inside the hall gable (15 m2, not visible).

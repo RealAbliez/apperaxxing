@@ -18,9 +18,9 @@ def wash(c, D, dx, dy, L, W, ang=0, spread=20, op=0.5, j=(0.018, 0.005), **k):
     x, y = c.spots(dx, dy); n = len(x); r = c.r; a = c.at(ang, x, y) if np.ndim(ang) else ang
     return c.paint(x, y, a + r.normal(0, spread, n), L * r.uniform(.7, 1.35, n), W * r.uniform(.7, 1.35, n), jitter(r, c.at(D, x, y), *j), op=op, bend=r.uniform(-.12, .12, n), **k)
 
-def form(c, D, dx, dy, L, W, ang=0, spread=12, op=0.8, j=(0.016, 0.0045), inside=0.8, two=0.5, **k):
-    """Medium strokes that model each cell. `inside` = share of strokes clipped to their own cell. `two` = how far the second brush colour reads ahead."""
-    x, y = c.spots(dx, dy); n = len(x); r = c.r; a = (c.at(ang, x, y) if np.ndim(ang) else ang) + r.normal(0, spread, n); a = a + 180 * (r.random(n) < .5)
+def form(c, D, dx, dy, L, W, ang=0, spread=12, op=0.8, j=(0.016, 0.0045), inside=0.8, two=0.5, hatch=None, **k):
+    """Medium strokes that model each cell. `hatch` = angles to choose from per stroke, as with a flat brush. `inside` = share of strokes clipped to their own cell. `two` = how far the second brush colour reads ahead."""
+    x, y = c.spots(dx, dy); n = len(x); r = c.r; a = (c.at(ang, x, y) if np.ndim(ang) else ang) + r.normal(0, spread, n); a = a + 180 * (r.random(n) < .5) + (0 if hatch is None else r.choice(hatch, n))
     W_ = W * r.uniform(.65, 1.4, n); q = np.radians(a); x2, y2 = x - np.sin(q) * W_ * two, y + np.cos(q) * W_ * two; c1 = jitter(r, c.at(D, x, y), *j); c2 = mix(c1, c.at(D, x2, y2), 0.5)
     k.setdefault('dry', r.uniform(.15, .6, n))
     cl = np.where(r.random(n) < inside, c.at(c.ids, x, y), -1); return c.paint(x, y, a, L * r.uniform(.65, 1.4, n), W_, c1, c2, op=op, bend=r.uniform(-.10, .10, n), clip=cl, **k)
@@ -60,6 +60,20 @@ def crack_path(r, x, y, ang, length, step=0.05, turn=22):
         s = step * r.uniform(.6, 1.6); a = ang + (a - ang) * .5 + r.normal(0, turn) + (r.choice([-1, 1]) * 35 if r.random() < .14 else 0)
         P.append((P[-1][0] + math.cos(math.radians(a)) * s, P[-1][1] + math.sin(math.radians(a)) * s)); d += s
     return np.array(P)
+
+def planes(c, t, D, light, dark, k=.22, soft=.035, count=2, per=1.0):
+    """Dressed stone is cut in broad flat planes: straight borders through every stone, one side a little lighter, the other a little darker."""
+    r = c.r; s = c.size
+    for i in range(count):
+        a = np.radians(r.choice([28, -32, 58, -64, 12], t.n) + r.normal(0, 7, t.n)); o = r.uniform(-.24, .24, t.n) * np.minimum(t.C[:, 2], t.C[:, 3]); on = (r.random(t.n) < per) * k * r.uniform(.5, 1., t.n)
+        px = (c.x - (t.C[:, 0] + t.C[:, 2] / 2)[t.id] + s / 2) % s - s / 2; py = (c.y - (t.C[:, 1] + t.C[:, 3] / 2)[t.id] + s / 2) % s - s / 2
+        q = py * np.cos(a)[t.id] - px * np.sin(a)[t.id] - o[t.id] + c.noise(.35, 60 + i) * .02; D = mix(D, light, on[t.id] * sstep(-soft, soft, q)); D = mix(D, dark, .7 * on[t.id] * sstep(soft, -soft, q))
+    return D
+
+def pits(c, t, per, dark, light):
+    """A few chips in dressed stone: a dark dab with a light lower lip. per = share of stones that have one."""
+    r = c.r; i = np.flatnonzero(r.random(t.n) < per); n = len(i); x = t.C[i, 0] + t.C[i, 2] * r.uniform(.15, .85, n); y = t.C[i, 1] + t.C[i, 3] * r.uniform(.2, .85, n); a = r.normal(8, 20, n); L = r.uniform(.035, .085, n); W = L * r.uniform(.35, .55, n)
+    c.paint(x % c.size, (y - W * .6) % c.size, a, L * 1.1, W * .6, jitter(r, np.broadcast_to(hexc(light), (n, 3)), .01), op=.7, dry=.3, rag=.5, bristles=4, clip=i, h=.8, streak=.008); return c.paint(x % c.size, y % c.size, a, L, W, jitter(r, np.broadcast_to(hexc(dark), (n, 3)), .01), op=.62, dry=.2, rag=.5, bristles=5, clip=i, h=.1, streak=.008)
 
 def cracks(c, starts, dark, light, W=0.010, length=(0.25, 0.7), depth=0.0035, op=0.75, fork=0.4, **path):
     """Cracks with a light lower lip; also cut into the sculpted height and the cavity map."""

@@ -11,14 +11,15 @@ import { K_TONE } from './look';
 import { AirMarch } from './march';
 import { DEPTH_FUNCS, Pass } from './pass';
 
-/** ?brush=0 shows the picture without the brush step, to compare. */
+/** To compare: ?brush=0 without the brush step, ?aa=old with the short edge smoothing, ?rim=0 without light on silhouettes. */
+const AA_OLD = new URLSearchParams(location.search).get('aa') === 'old', AA_OFF = new URLSearchParams(location.search).get('aa') === 'off', RIM_OFF = new URLSearchParams(location.search).get('rim') === '0';
 const BRUSH_OFF = new URLSearchParams(location.search).get('brush') === '0';
 
 export class FramePipeline {
   private main!: WebGLRenderTarget; private ao!: WebGLRenderTarget; private aoB!: WebGLRenderTarget; private ldr!: WebGLRenderTarget; private brushed: WebGLRenderTarget | null = null;
   private readonly down: WebGLRenderTarget[] = []; private readonly up: WebGLRenderTarget[] = [];
   private readonly aoPass: Pass; private readonly aoBlur: Pass; private readonly downPass: Pass; private readonly upPass: Pass;
-  private readonly composite: Pass; private readonly aa: Pass; private readonly brush: Pass;
+  private readonly composite: Pass; private readonly aa: Pass; private readonly edges: Pass; private readonly brush: Pass;
   readonly march: AirMarch;
   private size = new Vector2(1, 1); private msaa = -1; private readonly invProj = { value: new Matrix4() };
   private readonly black: WebGLRenderTarget; private depthCopy!: WebGLRenderTarget;
@@ -100,18 +101,24 @@ export class FramePipeline {
       }
       ${K_TONE}
       uniform vec4 uRim; uniform vec3 uRimCol;
-      /** 1 on the edge of a thing that stands well in front of what lies behind it, on the side the light comes from. */
+      /**
+       * 1 on the edge of a thing that stands well in front of what lies behind it, on the side the light comes from. Three steps make a soft slope, because the depth has
+       * no smoothed edges. Only broad things take it: bars, posts, poles and single leaves would get an outline, and foliage a row of dots.
+       */
       float edgeLight() {
-        float z = -viewPos(vUv).z; if (z > 160.0) return 0.0; vec2 o = uRim.xy * uRim.z * uTexel * mix(1.0, 0.55, smoothstep(15.0, 80.0, z));
-        float gap = max(1.6, z * 0.12), a = -viewPos(vUv + o).z - z, b = -viewPos(vUv + o * 0.5).z - z;
-        return (smoothstep(gap, gap * 2.0, a) * 0.5 + smoothstep(gap, gap * 2.0, b) * 0.5) * smoothstep(1.0, 2.5, z) * (1.0 - smoothstep(90.0, 160.0, z));
+        float z = -viewPos(vUv).z; if (z > 160.0) return 0.0; vec2 o = uRim.xy * uRim.z * uTexel * mix(1.0, 0.65, smoothstep(15.0, 80.0, z));
+        float gap = max(1.6, z * 0.12), a = smoothstep(gap, gap * 2.0, -viewPos(vUv + o).z - z); if (a <= 0.0) return 0.0;
+        a = (a + smoothstep(gap, gap * 2.0, -viewPos(vUv + o * 0.67).z - z) + smoothstep(gap, gap * 2.0, -viewPos(vUv + o * 0.34).z - z)) / 3.0;
+        float broad = min(1.0 - smoothstep(gap * 0.6, gap * 1.2, abs(-viewPos(vUv - o * 3.0).z - z)), 1.0 - smoothstep(gap * 0.6, gap * 1.2, abs(-viewPos(vUv - o * 7.0).z - z)));
+        vec3 q = texture(tColor, vUv - o * 2.0).rgb; broad *= 1.0 - smoothstep(0.02, 0.16, (q.g - max(q.r, q.b * 1.15)) / max(q.g, 1e-3));
+        return a * a * broad * smoothstep(1.0, 2.5, z) * (1.0 - smoothstep(90.0, 160.0, z));
       }
       void main() {
         vec4 src = texture(tColor, vUv); vec3 c = src.rgb; float ao = texture(tAO, vUv).r;
         float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
         ao = mix(1.0, ao, uAoAmount * (1.0 - smoothstep(1.0, 3.5, l)) * ${ATMO2 ? 'clamp(src.a, 0.0, 1.0)' : '1.0'});   // alpha: how much of the solid picture shows through the clouds
         c *= mix(uAoTint * 1.1, vec3(1.0), ao);
-        if (uRim.w > 0.0) { float e = edgeLight(); if (e > 0.0) c += uRimCol * e * uRim.w * (0.35 + 1.3 * min(sqrt(max(dot(c, vec3(0.2126, 0.7152, 0.0722)), 0.0)), 1.0)); }
+        if (uRim.w > 0.0) { float e = edgeLight() * (1.0 - smoothstep(0.02, 0.20, (c.g - max(c.r, c.b)) / max(c.g, 1e-3))); if (e > 0.0) c += uRimCol * e * uRim.w * (0.35 + 1.3 * min(sqrt(max(dot(c, vec3(0.2126, 0.7152, 0.0722)), 0.0)), 1.0)); }
         if (uAir > 0.0) c += airLight();
         c += texture(tBloom, vUv).rgb * uBloom;
         vec2 q = vUv - 0.5; c *= 1.0 - uVignette * smoothstep(0.12, 0.62, dot(q, q) * 1.35);
@@ -124,7 +131,7 @@ export class FramePipeline {
         c = mix(c * 12.92, 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055, step(0.0031308, c));
         c = mix(c, uCorner.rgb * (0.55 + 0.9 * dot(c, vec3(0.3, 0.59, 0.11))), uCorner.a * smoothstep(0.20, 0.50, dot(q, q)));
         c += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) - 0.5) / 255.0;
-        outColor = vec4(c, 1.0);
+        outColor = vec4(c, dot(c, vec3(0.299, 0.587, 0.114)));   // brightness in alpha saves the edge search its sums
       }`, { tColor: { value: null }, tAO: { value: null }, tBloom: { value: null }, tAir: { value: null }, uAir: { value: 0 }, tDepth: { value: null }, uInvProj: this.invProj, uTexel: texel, uWorldMix: U.uWorldMix, ...this.grade, ...this.rim });
     /**
      * Far things as a painter puts them down: every pixel takes the colour of the calmest of the four squares around it (Kuwahara), so joints, leaves and
@@ -134,7 +141,7 @@ export class FramePipeline {
       uniform sampler2D tSrc; uniform float uStep;
       void main() {
         vec3 own = texture(tSrc, vUv).rgb; float z = -viewPos(vUv).z, k = smoothstep(45.0, 90.0, z) * (1.0 - step(1500.0, z)) * mix(1.0, 0.35, smoothstep(210.0, 280.0, z));   // beyond that a house is only a few dabs anyway
-        if (k <= 0.0) { outColor = vec4(own, 1.0); return; }
+        if (k <= 0.0) { outColor = vec4(own, dot(own, vec3(0.299, 0.587, 0.114))); return; }
         vec2 px = uTexel * uStep; vec4 sum = vec4(0.0); vec3 M = vec3(0.0), Q = vec3(0.0);
         for (int s = 0; s < 4; s++) {
           vec2 d = vec2(s & 1, s >> 1) * 2.0 - 1.0; vec3 m = vec3(0.0), q = vec3(0.0);
@@ -142,7 +149,7 @@ export class FramePipeline {
           M += m; Q += q; m /= 9.0; vec3 v = abs(q / 9.0 - m * m); float w = 1.0 / (1e-5 + pow(v.r + v.g + v.b, 2.0)); sum += vec4(m, 1.0) * w;
         }
         M /= 36.0; vec3 V = abs(Q / 36.0 - M * M); float rich = sqrt((V.r + V.g + V.b) / 3.0);   // joints and leaves are faint contrasts and melt; windows, lamps and gold are strong ones and stay
-        outColor = vec4(mix(own, sum.rgb / sum.a, k * mix(0.70, 0.10, smoothstep(0.05, 0.13, rich))), 1.0);
+        own = mix(own, sum.rgb / sum.a, k * mix(0.70, 0.10, smoothstep(0.05, 0.13, rich))); outColor = vec4(own, dot(own, vec3(0.299, 0.587, 0.114)));
       }`, { tSrc: { value: null }, tDepth: { value: null }, uInvProj: this.invProj, uTexel: { value: new Vector2() }, uStep: { value: 1 } });
     this.aa = new Pass('fxaa', /* glsl */ `
       uniform sampler2D tSrc; uniform vec2 uTexel;
@@ -158,6 +165,40 @@ export class FramePipeline {
         vec3 A = 0.5 * (texture(tSrc, vUv + dir * (1.0 / 3.0 - 0.5)).rgb + texture(tSrc, vUv + dir * (2.0 / 3.0 - 0.5)).rgb);
         vec3 B = A * 0.5 + 0.25 * (texture(tSrc, vUv - dir * 0.5).rgb + texture(tSrc, vUv + dir * 0.5).rgb);
         float lb = L(B); outColor = vec4(lb < lo || lb > hi ? A : B, 1.0);
+      }`, { tSrc: { value: null }, uTexel: { value: new Vector2() } });
+    /**
+     * Edge search (the idea of FXAA 3.11): find the edge a pixel lies on, walk along it both ways to its ends, and move the one colour read by the part of
+     * the step that belongs to this pixel. Long, nearly level or upright edges become one clean slope. Calm pixels stop after 5 reads, edge pixels need 14 to 24.
+     */
+    this.edges = new Pass('edges', /* glsl */ `
+      uniform sampler2D tSrc; uniform vec2 uTexel;
+      float L(vec2 p) { return textureLod(tSrc, p, 0.0).a; }
+      const float STEP[8] = float[8](1.0, 1.0, 1.5, 2.0, 2.0, 2.5, 4.0, 8.0);
+      void main() {
+        vec4 own = textureLod(tSrc, vUv, 0.0); float M = own.a; vec2 t = uTexel;
+        float N = L(vUv + vec2(0.0, t.y)), S = L(vUv - vec2(0.0, t.y)), E = L(vUv + vec2(t.x, 0.0)), W = L(vUv - vec2(t.x, 0.0));
+        float hi = max(M, max(max(N, S), max(E, W))), lo = min(M, min(min(N, S), min(E, W))), range = hi - lo;
+        #ifdef OFF
+        range = 0.0;
+        #endif
+        if (range < max(0.045, hi * 0.110)) { outColor = vec4(own.rgb, 1.0); return; }
+        float NE = L(vUv + t), SW = L(vUv - t), NW = L(vUv + vec2(-t.x, t.y)), SE = L(vUv + vec2(t.x, -t.y));
+        float level = abs(NW + SW - 2.0 * W) + 2.0 * abs(N + S - 2.0 * M) + abs(NE + SE - 2.0 * E), upright = abs(NW + NE - 2.0 * N) + 2.0 * abs(W + E - 2.0 * M) + abs(SW + SE - 2.0 * S);
+        bool h = level >= upright;
+        float a = h ? S : W, b = h ? N : E, ga = abs(a - M), gb = abs(b - M), len = h ? t.y : t.x;
+        bool first = ga >= gb; if (first) len = -len;
+        float mid = 0.5 * (M + (first ? a : b)), g = 0.25 * max(ga, gb);
+        vec2 p = vUv + (h ? vec2(0.0, len * 0.5) : vec2(len * 0.5, 0.0)), along = h ? vec2(t.x, 0.0) : vec2(0.0, t.y), p1 = p - along, p2 = p + along;
+        float e1 = L(p1) - mid, e2 = L(p2) - mid; bool d1 = abs(e1) >= g, d2 = abs(e2) >= g;
+        for (int i = 1; i < 8 && !(d1 && d2); i++) {
+          if (!d1) { p1 -= along * STEP[i]; e1 = L(p1) - mid; d1 = abs(e1) >= g; }
+          if (!d2) { p2 += along * STEP[i]; e2 = L(p2) - mid; d2 = abs(e2) >= g; }
+        }
+        float s1 = h ? vUv.x - p1.x : vUv.y - p1.y, s2 = h ? p2.x - vUv.x : p2.y - vUv.y; bool near = s1 < s2;
+        float move = ((near ? e1 : e2) < 0.0) != (M < mid) ? 0.5 - min(s1, s2) / (s1 + s2) : 0.0;
+        // single dots, the beads of thin bright lines: melt them into their neighbours
+        float mean = (2.0 * (N + S + E + W) + NE + NW + SE + SW) / 12.0, dot_ = clamp(abs(mean - M) / range, 0.0, 1.0); dot_ = dot_ * dot_ * (3.0 - 2.0 * dot_); move = max(move, dot_ * dot_ * 0.62);
+        outColor = vec4(textureLod(tSrc, vUv + (h ? vec2(0.0, move * len) : vec2(move * len, 0.0)), 0.0).rgb, 1.0);
       }`, { tSrc: { value: null }, uTexel: { value: new Vector2() } });
   }
 
@@ -221,7 +262,7 @@ export class FramePipeline {
     }
     const c = this.composite.material.uniforms; const keep = c.uAoAmount.value;
     c.tColor.value = this.main.texture; c.tAO.value = aoTex; c.tBloom.value = bloom; c.uAoAmount.value = aoAmount;
-    this.rim.uRim.value.z = 2.6 * h / 1080;
+    this.rim.uRim.value.z = Math.max(2, 3.2 * h / 1080); if (RIM_OFF) this.rim.uRim.value.w = 0;
     c.tAir.value = air ?? this.black.texture; c.uAir.value = air ? 1 : 0; c.tDepth.value = this.main.depthTexture;
     this.composite.render(r, this.ldr); c.uAoAmount.value = keep;
     let picture = this.ldr;
@@ -229,7 +270,7 @@ export class FramePipeline {
       const b = this.brush.material.uniforms; b.tSrc.value = this.ldr.texture; b.tDepth.value = this.main.depthTexture; b.uTexel.value.set(1 / w, 1 / h); b.uStep.value = Math.min(1.5, Math.max(0.6, h / 1080));
       this.brush.render(r, this.brushed); picture = this.brushed;
     }
-    const a = this.aa.material.uniforms; a.tSrc.value = picture.texture; a.uTexel.value.set(1 / w, 1 / h);
-    this.aa.render(r, null);
+    const last = q.level === 'low' || AA_OLD ? this.aa : this.edges, a = last.material.uniforms; if (AA_OFF) (last.material.defines.OFF = 1); a.tSrc.value = picture.texture; a.uTexel.value.set(1 / w, 1 / h);
+    last.render(r, null);
   }
 }

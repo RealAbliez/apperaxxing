@@ -5,8 +5,9 @@ import type { Ctx } from '../../core/types';
 
 /** GLBs authored in place, relative to the hero anchor (0, 300, 0). */
 const MODELS = ['bridge', 'court_ground', 'court_terrace', 'court_life'].map((n) => `castles/${n}.glb`);
-/** Garden things behind the walls: not drawn from further away than this (metres, times the quality's lodScale). */
-const LIFE = 'castles/court_life.glb', LIFE_RANGE = 130, LIFE_CENTRE = new Vector3(-20, 303, 50);
+/** Garden things behind the walls: not drawn from further away than this (metres, times the quality's lodScale). A visitor below the top of the
+ *  curtain wall sees the garden through the gate only: from the bridge it stops at LIFE_LOW. */
+const LIFE = 'castles/court_life.glb', LIFE_RANGE = 130, LIFE_LOW = 62, WALL_TOP = 314, LIFE_CENTRE = new Vector3(-20, 303, 50);
 const STONES = 'castles/bridge_stones.glb';
 
 /** One drifting stone: where it rests and how it moves. */
@@ -43,7 +44,7 @@ export class Bridge {
         this.drifts.push(d); this.pose(d, 0);
       });
       mesh.computeBoundingSphere(); if (mesh.boundingSphere) mesh.boundingSphere.radius += 0.5;
-      ctx.scene.add(mesh); ctx.shadows.add(mesh);
+      ctx.scene.add(mesh);      // no shadows: they hang over the void, and six more draw calls per shadow map buy nothing
     });
   }
 
@@ -57,6 +58,6 @@ export class Bridge {
 
   update(ctx: Ctx, _dt: number, t: number): void {
     for (const d of this.drifts) this.pose(d, t);
-    if (this.life) this.life.visible = ctx.camera.position.distanceTo(LIFE_CENTRE) < LIFE_RANGE * ctx.quality.lodScale;
+    if (this.life) this.life.visible = ctx.camera.position.distanceTo(LIFE_CENTRE) < (ctx.camera.position.y < WALL_TOP ? LIFE_LOW : LIFE_RANGE * ctx.quality.lodScale);
   }
 }

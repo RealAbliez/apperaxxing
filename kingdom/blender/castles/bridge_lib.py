@@ -73,6 +73,14 @@ def cut_corners(P, r, lo=0.03, hi=0.09, p=1.0):
     return np.array(out)
 
 
+def worn(P, r, lo=0.09, hi=0.19):
+    """One corner of a stone has gone: chipped off in two short edges, or trodden round."""
+    P = np.asarray(P, float); n = len(P); c = [i for i in range(n) if abs(np.dot(P[i - 1] - P[i], P[(i + 1) % n] - P[i])) < 0.6 * np.linalg.norm(P[i - 1] - P[i]) * np.linalg.norm(P[(i + 1) % n] - P[i])]
+    if not c: return P
+    i = int(r.choice(c)); a, b, d = P[i - 1], P[i], P[(i + 1) % n]; u, v = a - b, d - b; lu, lv = np.linalg.norm(u), np.linalg.norm(v); A = b + u / lu * min(r.uniform(lo, hi), lu * 0.42); D = b + v / lv * min(r.uniform(lo, hi), lv * 0.42)
+    m = (A + D) / 2 + (b - (A + D) / 2) * r.uniform(0.10, 0.42) + (D - A) * r.uniform(-0.15, 0.15); return np.vstack([P[:i], [A, m, D], P[i + 1:]])
+
+
 def inside(poly, P):
     """Which points lie in a polygon."""
     P = np.atleast_2d(P); q = np.asarray(poly, float); x, y = P[:, 0], P[:, 1]; res = np.zeros(len(P), bool)
@@ -123,15 +131,16 @@ def turned(P):
 
 
 # ------------------------------------------------------------------ one stone lying in a surface
-def stone(p, poly, surf, h=0.05, base=-0.03, mat='paving_ivory', b=0.03, tint=(1, 1, 1), wear=0.0, tilt=(0, 0), rnd=None, uv=None, swap=None, rings=2, dish=0.0, cell=None):
+def stone(p, poly, surf, h=0.05, base=-0.03, mat='paving_ivory', b=0.03, tint=(1, 1, 1), wear=0.0, tilt=(0, 0), rnd=None, uv=None, swap=None, rings=2, dish=0.0, cell=None, soft=0.0, crest=1.0):
     """A stone whose face is the polygon `poly` (u, v; counter-clockwise from outside) on surf(U, V, D), standing out by h, its sides going down to `base`.
     tilt = rise per metre in u and v. uv = (du, dv): keep the painting's own metres; otherwise the stone gets one painted cell of its own.
     rings = 3 adds a proper round-over for stones close to the camera."""
     P = np.asarray(poly, float); n = len(P); r = p.r; lo, hi = P.min(0), P.max(0); size = np.maximum(hi - lo, 1e-3); mid = (lo + hi) / 2
     b = min(b, size.min() * 0.28); up = lambda q, d: d + (q - mid) @ np.asarray(tilt, float)
-    R = [(inset(P, b), h, 0.0), (inset(P, b * 0.36), h - b * 0.30, 1.0)]
-    if rings == 3: R.append((P, h - b, 0.0))
-    R.append((P, base, 0.0))
+    R = [(inset(P, b), h, 0.0), (inset(P, b * 0.36), h - b * 0.30, crest)]; shade = [0.93, 0.80] if soft else [1.0, 1.0]
+    if soft: s_ = min(soft, size.min() * 0.30); R[0] = (inset(P, s_), h, 0.0); shade[0] = 1.0      # the stone darkens softly over its last few centimetres: the joint is a band, not a line
+    if rings == 3: R.append((P, h - b, 0.0)); shade.append(0.70 if soft else 1.0)
+    R.append((P, base, 0.0)); shade.append(0.62 if soft else 1.0)
     if uv is None:
         A = turned(P) if swap is None else 0.0; A = np.array([[math.cos(A), -math.sin(A)], [math.sin(A), math.cos(A)]]); lq = (P @ A).min(0); sq = np.maximum((P @ A).max(0) - lq, 1e-3)      # the paint follows the stone, not the map
         turn = (sq[1] > sq[0] * 1.2) if swap is None else swap
@@ -155,8 +164,9 @@ def stone(p, poly, surf, h=0.05, base=-0.03, mat='paving_ivory', b=0.03, tint=(1
     for a in range(len(R) - 1):
         for i in range(n):
             j = (i + 1) % n; F.append((a * n + i, (a + 1) * n + i, (a + 1) * n + j, a * n + j)); FU += [U[a][i], U[a + 1][i], U[a + 1][j], U[a][j]]
-    V = np.vstack(V); w = wear(V) if callable(wear) else wear
-    return p.mesh(V, F, mat, FU, np.concatenate(G), tint, rnd, w)
+    V = np.vstack(V); w = wear(V) if callable(wear) else wear; vt = None
+    if soft: q = np.repeat(np.array(shade), n)[:, None]; q = np.vstack([q, np.ones((len(V) - len(q), 1))]); vt = 1 - (1 - q) * np.array([[1.0, 1.06, 0.88]])
+    return p.mesh(V, F, mat, FU, np.concatenate(G), tint, rnd, w, vtint=vt)
 
 
 def cells(mat, u, v, uv0=(0.0, 0.0)):

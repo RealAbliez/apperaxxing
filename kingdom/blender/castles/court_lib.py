@@ -35,12 +35,12 @@ def outside_circle(P_, c, r):
 def area(P_): x, y = P_[:, 0], P_[:, 1]; return abs(np.sum(x * np.roll(y, -1) - y * np.roll(x, -1))) / 2
 
 
-def flag(p, o, z=0.0, col=(1, 1, 1), wear=0.0, tilt=None, h=0.0, base=-0.13, gap=None, cutp=0.75, mat=PAVE, b=0.03, var=0.014):
+def flag(p, o, z=0.0, col=(1, 1, 1), wear=0.0, tilt=None, h=0.0, base=-0.13, gap=None, cutp=0.75, mat=PAVE, b=0.03, var=0.005, soft=0.055, chip=0.26):
     """One flagstone lying flat with its top at z."""
     g = p.r; o = ccw(o); 
     if area(o) < 0.10: return
-    o = cut_corners(inset(o, g.uniform(0.006, 0.020) if gap is None else gap), g, 0.03, 0.11, cutp * 0.65); surf = lambda U, V, D: np.c_[U, V, D + z]
-    stone(p, o, surf, h + g.uniform(-var, var), base, mat, b, col, wear, tuple(g.normal(0, 0.007, 2)) if tilt is None else tilt, rings=2)
+    o = cut_corners(inset(o, g.uniform(0.013, 0.021) if gap is None else gap), g, 0.03, 0.09, cutp * 0.55); o = worn(o, g) if cutp > 0.5 and g.random() < chip else o; surf = lambda U, V, D: np.c_[U, V, D + z]
+    stone(p, o, surf, h + g.uniform(-var, var), base, mat, b, col, wear, tuple(g.normal(0, 0.003, 2)) if tilt is None else tilt, rings=2, soft=soft, crest=0.7)
 
 
 _LAWN = []
@@ -61,9 +61,9 @@ SLAB = np.array([(1.0, 0.97, 0.90), (0.82, 0.74, 0.62), (0.68, 0.61, 0.54), (0.6
 def slabtone(g, c): k = kit.noise(np.array([[c[0] * 0.42, c[1] * 0.42, 1.7]]), 77)[0] * 2.6 + 1.25 + g.normal(0, 0.55); return SLAB[int(np.clip(round(k), 0, 3))] * tint(g, 0.05)
 
 
-def earth(p, outline, dz=0.005, step=0.8, mat=PAVE, col=(0.50, 0.44, 0.40), wear=0.55):
+def earth(p, outline, dz=0.010, step=0.8, mat=TRIM, col=(0.47, 0.40, 0.37), wear=0.26):
     """Earth and moss under slabs that are let into the lawn: a skin that follows the turf."""
-    surf = lambda U, V, D: np.c_[U, V, lawn(np.c_[U, V]) + dz + D * 0.2]; wall(p, surf, ccw(outline), (), mat, step, wander=0.012, tint=col, wear=(lambda V: np.clip(wear + 0.5 * kit.noise(V * 0.8, 9), 0, 1)) if mat == PAVE else 0.0)
+    surf = lambda U, V, D: np.c_[U, V, lawn(np.c_[U, V]) + dz + D * 0.2]; wall(p, surf, ccw(outline), (), mat, step, wander=0.012, tint=col, wear=(lambda V: np.clip(wear + 0.5 * kit.noise(V * 0.8, 9), 0, 1)) if mat != 'turf' else 0.0)
 
 
 def path(p, line, width, course=(0.65, 1.1), across=(0.8, 1.4), ragged=0.18, avoid=(), col=(1, 1, 1), drop=0.04, z=0.0, wear=None, sunk=False, gone=0.0):
@@ -86,8 +86,8 @@ def path(p, line, width, course=(0.65, 1.1), across=(0.8, 1.4), ragged=0.18, avo
             for c, r in avoid: o = None if o is None or np.linalg.norm(o.mean(0) - c) < r else outside_circle(o, np.asarray(c, float), r)
             if o is None: continue
             if sunk:                                                       # let into the lawn: hardly higher than the turf; here and there one is missing and grass has moved in
-                if edge < 0.95 and area(o) > 0.6 and g.random() < gone: earth(p, inset(ccw(o), 0.02), 0.012, 0.6, 'turf', (0.90, 0.92, 0.86)); p.socket(f'SKT_plant_grass_slab{int(g.integers(1e5))}', (*o.mean(0), float(lawn(o.mean(0))[0]) + 0.01), scale=0.6); continue
-                flag(p, o, float(lawn(o.mean(0))[0]) + 0.021, slabtone(g, o.mean(0)), 0.0, var=0.003, tilt=tuple(g.normal(0, 0.002, 2)), gap=g.uniform(0.012, 0.022)); continue
+                if edge < 0.95 and area(o) > 0.6 and g.random() < gone: earth(p, inset(ccw(o), 0.02), 0.019, 0.6, 'turf', (0.90, 0.92, 0.86)); p.socket(f'SKT_plant_grass_slab{int(g.integers(1e5))}', (*o.mean(0), float(lawn(o.mean(0))[0]) + 0.01), scale=0.6); continue
+                flag(p, o, float(lawn(o.mean(0))[0]) + 0.021, slabtone(g, o.mean(0)), 0.0, var=0.003, tilt=tuple(g.normal(0, 0.002, 2)), gap=g.uniform(0.015, 0.024)); continue
             pale = 1.0 if edge < 0.45 else 0.90; flag(p, o, z, tint(g, 0.12, np.array(col) * pale), 0.0)
 
 
@@ -98,10 +98,10 @@ def ring(p, c, r0, r1, n, a0=0.0, col=(1, 1, 1), var=0.10, z=0.0, skip=None, arc
     for i in range(n):
         a, b = A[i], A[i + 1]; m = max(1, int(math.ceil((b - a) * r1 / 0.9))); t = np.linspace(a, b, m + 1); q = lambda r, t: np.stack([c[0] + r * np.cos(t), c[1] + r * np.sin(t)], 1); o = np.vstack([q(r1, t), q(r0, t[::-1])]) if r0 > 0.05 else np.vstack([q(r1, t), [c]])
         if skip is not None and skip(o.mean(0)): continue
-        flag(p, o, z, tint(g, var, col), var=0.0 if flat else 0.014, **k)
+        flag(p, o, z, tint(g, var, col), var=0.0 if flat else 0.005, **k)
 
 
-def ground(p, outline, z, col=(0.82, 0.76, 0.74), wear=0.7, step=1.0, mat=PAVE):
+def ground(p, outline, z, col=(0.50, 0.42, 0.40), wear=0.26, step=1.0, mat=TRIM):
     """Earth and mortar under the stones: a flat sheet, mossy."""
     surf = lambda U, V, D: np.c_[U, V, D + z]; wall(p, surf, ccw(outline), (), mat, step, wander=0.012, tint=col, wear=lambda V: np.clip(wear + 0.35 * kit.noise(V * 0.6, 9), 0, 1))
 

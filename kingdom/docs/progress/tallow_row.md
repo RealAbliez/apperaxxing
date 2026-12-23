@@ -3,8 +3,9 @@
 ## State
 Everything of the brief exists in the engine in a first version: houses, Face, arch + rope bridge, alchemy shop, stall, washing, cables, pipes, stair, tanks, signs, props, sockets, colliders.
 Rebuild all: `/opt/kingdom/venv/bin/python blender/undercity/build.py` (30 s), or by group: south face stall life_s mid upper arch shop life_n north ground.
+**Always finish with `/opt/kingdom/venv/bin/python blender/undercity/cull.py`** (3 to 5 min, run it in the background): takes out every triangle nobody can see and packs again. After moving a big piece rebuild ALL groups first, then cull once.
 Second pass done: puddle shader in alley.ts, light plan, Face with a lit room, clear view to the green shop, qa.py run.
-Review round 1 worked in (see below). Review round 2 worked in (last section). Known: about 370 k triangles; the arch crown shows only as a sliver in s_alley (frozen layout).
+Review round 1 worked in (see below). Review round 2 worked in (last section). Known: the arch crown shows only as a sliver in s_alley (frozen layout).
 
 ## Files (blender/undercity)
 * `parts.py` kit of beams, skins, openings, roofs. `props.py` lamps, signs, goods. `houses.py` one function per plot + PLOTS. `street.py` ground. `face.py` W1. `arch.py` arch + bridge. `alchemy.py` E4. `stall.py` market stall. `life.py` washing, cables, pipes, clutter per plot. `build.py` groups -> `public/assets/undercity/alley_<group>.glb`.
@@ -35,3 +36,15 @@ Rebuild everything touched: `.build/tallow/b.sh face ground life_s life_n south 
 * **Puddles** (`src/modules/undercity/alley.ts`): strokes are rows of dabs with constant height on screen, own width, dark gaps, taper towards the viewer. Mesh 1,776 triangles lighter.
 * Saved triangles: puddle mesh, room in the mouth, rafters behind the houses (`gable`).
 * helper: `.build/tallow/blotch.py image box` measures patch contrast. State before this round: `.build/tallow/bak_r3/`.
+
+## Review round 3: what was changed
+Rebuild: `.build/tallow/b.sh face`, `.build/tallow/b.sh ground stall life_s`, then `cull.py`. Afterwards the lead runs `tools/bake_world.py lower`, `tools/atmosphere/bake_lights.py` and the flora scatter.
+* **cull.py** (new): 338 eyes in the lane, on bridges, roofs, in a ring and in the sky; keeps a triangle if one of its 4 to 7 points is seen from anywhere. Works on the raw GLB after occlusion and normals are finished, so the look stays the same.
+* **Head** (`face`): `Planes` = flat chisel cuts over everything convex (width `sp`, depth `dl`), one tone per plane, light on some borders. `Strokes` + `MARKS` = groups of painted brush marks. `refine()` splits the mesh where the paint changes, so marks keep their borders. Paint order is in `paint()` inside `head()`: plane tones, strokes, lid, socket, nostril, joints, carving, rust, edge light. `SUN` = small carved sun, `CRAMPS` + `RUST` = iron cramps.
+* **Door** (`face`): gap 2 cm, light 70 % dimmer, bar on the jamb removed. Bell pull, boot scraper, glazed pot.
+* **Slabs** (`face`, `ground`): `worn(chips=, wet=)`: two broken corners each, ragged wet edge.
+* **Stall** (`stall`): `slate`, `herbs`, `cut_root`, `knife`. **Footbridge** (`life_s`): `chair`; the three cloths moved to make room.
+* **Corner left of the head** (`life_s`): `life.drum`, stump of a fluted column and the piece that broke off.
+* helper: `.build/tallow/px.py s_alley "x,y;..."` pixel -> place on the head (degrees around, height). State before this round: `.build/tallow/bak_r4/`.
+* Rebuild everything and cull: `.build/tallow/all.sh` (6 min, background). State at the end: 368,650 triangles (442 k before this round). Dense looks from the review cameras are part of the cull: narrow gaps need them (`looks()`); water and cloth never hide anything.
+* Do not use `stone_trim`, `stone_ruin` or `bone_plaster` for small level things: the flora scatter grows moss on them (cut root slice and chair seat are `cloth_patch` for that reason). `SKT_drip_brow` is gone: fungus grew on the teeth beside it.

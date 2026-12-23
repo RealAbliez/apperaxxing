@@ -111,22 +111,16 @@ def rock_cliff():
 
 
 def gold_aged():
-    """Old hammered gold: small flat facets with one tone each, bright ridges, umber patina and verdigris where water stands."""
-    c = Canvas(size('gold_aged'), seed=14); r = c.r; H, k, G = carve(c, scatter(c, 120, .15), (4, 15), .012, (1.7, 1.0), pen=.5, seed=1, wander=.02); ids = tidy(c, k, .006); k = ids; a = c.noise(.75, 1, 2, 2.2)
-    T = np.tanh(-(G[k] * [-.35, .85]).sum(-1) * 5.0).astype(F); v = T * .62 + a * .55; D = np.broadcast_to(hexc('#C08F3C'), (c.n, c.n, 3))
-    D = mix(D, '#DBAC50', .85 * sstep(.04, .34, v)); D = mix(D, '#F2CC72', .80 * sstep(.42, .80, v)); D = mix(D, '#A06E32', .85 * sstep(-.04, -.34, v)); D = mix(D, '#7A502C', .85 * sstep(-.42, -.80, v)); D = mix(D, '#B87440', .36 * sstep(.2, .8, c.noise(.7, 3, 2)))
-    wet = sstep(.34, .80, c.noise(.62, 9, 2, 1.4)) * sstep(.45, -.10, v); D = mix(D, '#8C9A66', .62 * wet)
-    c.fill('#8d6231'); sd = c.use_ids(ids); wash(c, D, .10, .05, .34, .085, spread=8, op=.95, h=.4, j=(.012, .003)); form(c, D, .055, .036, .17, .046, spread=9, op=.90, inside=.88, h=.55, two=.3, j=(.013, .003)); form(c, D, .07, .040, .13, .028, spread=13, op=.60, inside=.8, h=.7, j=(.016, .003))
-    con = H - c.blur(H, .02)
-    for P, _, _ in borders(c, ids, .10, .02):
-        if len(P) < 3: continue
-        mid = P[len(P) // 2]; h = float(c.at(con, *mid)); d = P[-1] - P[0]; flat_ = abs(d[0]) > abs(d[1]) * .8; t = np.interp(np.linspace(0, 1, len(P)), [0, .3, .7, 1], [.3, 1, .9, .2]); g = float(c.at(wet, *mid))
-        if h > .0006 and r.random() < (.20 if flat_ else .03): c.line(P + [-.002, -.004], t * r.uniform(.010, .020), jitter(r, pick(r, 1, ['#FBE3A2', '#F6D27A', '#FFF0C0'], [3, 3, 1]), .012)[0], op=r.uniform(.55, .92) * (1 - .6 * g), h=.95, dry=.35, rag=.6, step=.10, bristles=4)
-        elif h < -.0006 and r.random() < .10: c.line(P, t * r.uniform(.012, .024), jitter(r, pick(r, 1, ['#6A4530', '#7A4E2B', '#5E4640'], [2, 2, 1]), .012)[0], op=r.uniform(.40, .75), h=.1, dry=.3, rag=.6, step=.10, bristles=5)
-    growth(c, wet, '#6E6B45', '#71A08A', '#9CC0A4', L=(.10, .20), W=(.050, .095), ang=12, spread=22, soft=7, thin=.62, body=.6)
-    x, y = c.spots(.34, .20); q = c.at(v, x, y); m = q > .28; n = m.sum(); c.paint(x[m], y[m], r.normal(0, 5, n), r.uniform(.10, .26, n), r.uniform(.014, .028, n), jitter(r, hexc('#FFEDB6')[None].repeat(n, 0), .012, .003), op=r.uniform(.5, .85, n), dry=.5, rag=.7, h=1., bristles=5)
-    c.M += c.blur(H, .006) * .55; c.cav = np.clip(1 - .5 * sstep(.35, .85, -v) - 60 * np.clip(-con, 0, .006), .2, 1); return c, dict(lo=.12, hi=.92)
-
+    """Old gold: broad bands of light and dark along the moulding, one highlight, umber in the lows. No grain and no small facets, or it turns into wood."""
+    c = Canvas(size('gold_aged'), seed=14); r = c.r; s = c.size
+    v = .62 * np.sin(2 * np.pi * (c.y / s * 3 + .10 * c.noise(1.0, 1, 2))) + .30 * np.sin(2 * np.pi * (c.y / s * 5 + c.x / s) + 1.3) + .42 * c.noise(.8, 2, 2, 2.4)
+    D = np.broadcast_to(hexc('#C9973F'), (c.n, c.n, 3)); D = mix(D, '#DDAF55', sstep(.10, .34, v)); D = mix(D, '#F0C86E', sstep(.62, .82, v)); D = mix(D, '#A87334', sstep(-.12, -.34, v)); D = mix(D, '#8F6230', .8 * sstep(-.62, -.84, v)); D = mix(D, '#BE7C45', .30 * sstep(.2, .8, c.noise(.7, 3, 2)))
+    wet = sstep(.52, .86, c.noise(.62, 9, 2, 1.4)) * sstep(.15, -.30, v); D = mix(D, '#8C9A66', .5 * wet)
+    c.fill('#A87334').under(D, .8); kw = dict(streak=.009, bristles=9)
+    wash(c, D, .13, .06, .40, .10, spread=5, op=.95, h=.4, j=(.008, .002), **kw); form(c, D, .10, .055, .26, .075, spread=7, op=.80, inside=0, h=.55, two=.3, j=(.009, .002), hatch=[0, 16, -14], **kw)
+    growth(c, wet, '#6E6B45', '#71A08A', '#9CC0A4', L=(.10, .20), W=(.050, .095), ang=8, spread=14, soft=7, thin=.55, body=.55)
+    x, y = c.spots(.46, .11); q = c.at(v, x, y); m = q > .66; n = m.sum(); c.paint(x[m], y[m], r.normal(0, 4, n), r.uniform(.22, .46, n), r.uniform(.022, .040, n), jitter(r, hexc('#FFEDB6')[None].repeat(n, 0), .010, .002), op=r.uniform(.55, .85, n), dry=.45, rag=.7, h=.9, streak=.008, bristles=6)
+    c.M += v * .006; return c, dict(lo=.14)
 
 def turf():
     """Broad calm patches of green, painted with short soft strokes; tufts stand only in clusters."""

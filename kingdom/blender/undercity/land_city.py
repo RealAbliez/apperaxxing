@@ -114,12 +114,60 @@ def ground():
     kit.finish(ao=False); kit.export('undercity/land_ground.glb')
 
 
+BALL = [(0.02, -0.92), (0.72, -0.66), (1.0, 0.0), (0.72, 0.68), (0.02, 0.94)]
+def goods(s, w, r):
+    """Two or three tilted boxes on the counter: round fruit, cabbages, loaves. Smooth shapes, one kind per box, its colour varies a little."""
+    n = 2; cw = min((w - 0.3) / n, 1.12)
+    for k in range(n):
+        q = kit.Part('g', seed=int(r.integers(1e6))); a, b = cw / 2 - 0.05, 0.32; t = 0.035
+        for (x, y, u, v) in ((0, -b, a, t), (0, b, a, t), (-a, 0, t, b), (a, 0, t, b)): lk.quadbox(q, lk.corners(u, v, 0, 0.17, o=(x, y)), 'wood_plank', pt.shade((0.8, 0.72, 0.7), r), 'b', 0.6)
+        lk.quadbox(q, lk.corners(a, b, 0.0, 0.05), 'wood_plank', (0.3, 0.27, 0.27), 'b'); kind = int(r.integers(5))
+        if kind < 4:
+            col = ('#C9743A', '#6F9A4E', '#A83F42', '#C9A94C')[kind]; R_ = (0.15, 0.19, 0.14, 0.15)[kind]
+            for x, y, h in ((-0.56, -0.38, 0), (0.55, -0.30, 0), (0.02, -0.02, 0.06), (-0.45, 0.46, 0), (0.48, 0.50, 0))[:4 + (kind != 1)]: z_ = R_ * r.uniform(0.9, 1.1); q.lathe([(e * z_, f * z_ * (0.85 if kind == 1 else 1)) for e, f in BALL], (x * a + r.uniform(-0.03, 0.03), y * b, 0.05 + z_ + h), 'plaster_grime', seg=8, bevel=0, tint=pt.shade(pt.tone(col, 'plaster_grime'), r, 0.16), r=(r.uniform(-14, 14), r.uniform(-14, 14), 0))
+        else:
+            for x in np.linspace(-0.62, 0.62, 4): L = r.uniform(0.27, 0.32); q.lathe([(0.02, -L), (0.095, -L * 0.75), (0.13, 0), (0.095, L * 0.75), (0.02, L)], (x * a, r.uniform(-0.03, 0.03), 0.15), 'plaster_grime', seg=8, bevel=0, tint=pt.shade(pt.tone('#C98A5A', 'plaster_grime'), r), r=(90, 0, r.uniform(-8, 8)))
+        s.merge(q, kit.mat4(((k - (n - 1) / 2) * cw, -0.08, 0.93), (13, 0, r.uniform(-4, 4))))
+
+
+def flanks(H, at_part):
+    """Bare house sides that look at the square of the hand or stand free at the main street get timber framing, a lamp and something at their foot."""
+    r = kit.rng(91); C = np.array([(h[1], h[3]) for h in H]); found = []
+    for i, (v, x, y, z, yaw, s) in enumerate(H):
+        P = PLAN[v]
+        if 'wings' in P or 'make' in P: continue
+        f = P['F'][0]; cs, sn = math.cos(yaw), math.sin(yaw); dh = math.hypot(x - lp.HAND[0], z - lp.HAND[1]); near = dh < 40; st = lp.dist([(x, z)], lp.STREET)[0] < 13 and 98 < z < 226
+        if not (near or st): continue
+        for sd, n, w in (('l', (-1, 0), f['y']), ('r', (1, 0), f['y']), ('k', (0, 1), f['x'])):
+            d = f['x'] if n[0] else f['y']; o = np.array(f['o']) + np.array(n) * d; g = lambda q: np.array([x + (q[0] * cs - q[1] * sn) * s, z - (q[0] * sn + q[1] * cs) * s]); c, e = g(o), g(o + np.array(n) * 3.4); look = lp.HAND - c; free = np.delete(np.linalg.norm(C - e, axis=1), i).min(); out = (e - c) / 3.4 / s
+            if free < 5.0 or lp.dist([e], lp.ALLEY)[0] < 10 or min(lp.dist([e], lp.CANAL)[0], lp.dist([e], lp.CANAL2)[0]) < 3.6: continue
+            if near and out @ look / np.linalg.norm(look) > 0.25: found.append((dh, i, sd, n, w, d))
+            elif st and free > 6.5 and sd != 'k': found.append((60 + abs(z - 150) / 10, i, sd, n, w, d))
+    found.sort(); print('flanks', len(found))
+    for k, (dh, i, sd, n, w, d) in enumerate(found[:14]):
+        v, x, y, z, yaw, s = H[i]; f = PLAN[v]['F'][0]; p = at_part(x, z); M = kit.mat4((x, -z, y), (0, 0, math.degrees(yaw)), s); a = math.atan2(n[1], n[0]) + math.pi / 2; N = M @ kit.mat4((f['o'][0], f['o'][1], 0), (0, 0, math.degrees(a)))      # local -y = away from the wall
+        T = lambda q: (N @ np.array([*q, 1.0]))[:3]; h = f['z1']; up = N[:3, 1]; D = -d - 0.05; wd = ((0.86, 0.80, 0.80), (0.70, 0.70, 0.76))[k % 2]; B = lambda u0, h0, u1, h1, t=0.22: bar(p, T((u0, D, h0)), T((u1, D, h1)), t, 0.18, tint=wd, up=tuple(up))
+        B(-w + 0.1, 1.15, w - 0.1, 1.12); m = r.uniform(-0.25, 0.25) * w; B(m, -0.3, m, h - 0.1); B(-w + 0.2, 0.0, m - 0.25, 1.1, 0.18) if k % 2 else B(m + 0.2, 1.25, w - 0.2, h - 0.2, 0.18); B(w - 0.25, 0.0, m + 0.3, 1.1, 0.18)
+        q = np.array([m, D - 0.05, 2.35]); bar(p, T(q), T(q + (0, -0.85, 0.12)), 0.12); bar(p, T(q - (0, 0, 0.6)), T(q + (0, -0.6, 0.05)), 0.09); L = T(q + (0, -0.75, 0.05)); lantern(p, L, '#FFC070', 0.6); socket(p, L - (0, 0, 0.7) + (T((0, -0.5, 0)) - T((0, 0, 0))), 'amber', 7.5, 1.0)
+        G3 = lambda u, o_: np.array([*T((u, D - o_, 0))[:2], lp.level(T((u, D - o_, 0))[0], -T((u, D - o_, 0))[1]) + 0.08]); sd_ = 1 if m < 0 else -1; u0 = sd_ * w * 0.55; ya = math.degrees(yaw + a)
+        if k % 3 == 0:     # firewood between two posts
+            for row in range(3):
+                for c in range(5 - row): t = r.uniform(0.13, 0.17); u = u0 + (c - (4 - row) / 2) * 0.31; o3 = G3(u, 0.12); o3[2] += 0.12 + row * 0.27; e3 = o3 + (T((0, -0.95, 0)) - T((0, 0, 0))) * r.uniform(0.9, 1.05); p.tube([o3, e3], [t, t * 0.94], 'bark', seg=7, tint=pt.shade((0.9, 0.85, 0.85), r))
+        elif k % 3 == 1:   # barrels and a box
+            for u, o_, R_ in ((u0 - 0.5, 0.55, 0.40), (u0 + 0.42, 0.50, 0.34)): p.lathe([(R_ * 0.8, 0), (R_, R_ * 0.9), (R_ * 1.02, R_ * 1.3), (R_ * 0.82, R_ * 2.3), (R_ * 0.74, R_ * 2.26), (0.02, R_ * 2.24)], tuple(G3(u, o_)), 'wood_plank', seg=11, bevel=0.0, tint=pt.shade((0.85, 0.78, 0.78), r))
+            pt.box(p, (0.75, 0.6, 0.55), G3(u0 - 0.1, 1.15), (0, 0, ya + 14), 'wood_plank', c=0.03, tint=(0.9, 0.82, 0.8))
+        else:              # a patched canvas on two poles with a bench under it
+            col = ('#C98A5A', '#7E9C93', '#C9B27C', '#A5667A')[k % 4]; u, v_ = np.meshgrid(np.linspace(-1, 1, 6), np.linspace(0, 1, 3)); u, v_ = u.ravel(), v_.ravel(); V = np.array([T((u0 + a_ * 1.25, D - 0.02 - b_ * 1.6, 2.15 - b_ * 0.45 - 0.16 * math.sin((a_ + 1) * math.pi * 1.5) ** 2 * b_)) for a_, b_ in zip(u, v_)]); F = [(j * 6 + c, j * 6 + c + 1, j * 6 + c + 7, j * 6 + c + 6)[::-1] for j in range(2) for c in range(5)]; p.mesh(V, F, 'cloth_patch', [(u[c] * 1.25 + 3, v_[c] * 1.7) for q_ in F for c in q_], None, pt.cloth(col), 0.5, 0.0)
+            for e in (-1.2, 1.2): g_ = G3(u0 + e, 1.55); bar(p, g_ - (0, 0, 0.4), T((u0 + e, D - 1.57, 1.72)), 0.11, up=(1, 0, 0))
+            A, Z = G3(u0 - 0.9, 0.5) + (0, 0, 0.45), G3(u0 + 0.9, 0.5) + (0, 0, 0.45); bar(p, A, Z, 0.36, 0.09, 'wood_plank'); [bar(p, A + (Z - A) * e - (0, 0, 0.5), A + (Z - A) * e, 0.28, 0.1, up=(1, 0, 0)) for e in (0.12, 0.88)]
+
+
 def stall(p, M, base, yaw, number, r, lit=True):
     """Counter, awning, goods, lamp."""
     w = r.uniform(2.4, 3.2); col = ('#C98A5A', '#7E9C93', '#A5667A', '#C9B27C')[int(r.integers(4))]; s = kit.Part('s', seed=number); pt.box(s, (w, 0.9, 0.85), (0, 0, 0), mat='wood_plank', c=0.03, tint=(0.8, 0.8, 0.85)); pt.box(s, (w + 0.25, 1.1, 0.09), (0, 0, 0.85), mat='wood_plank', c=0.025)
-    for x in (-w / 2, w / 2): bar(s, (x, -0.55, -0.2), (x, -0.6, 2.25), 0.10, up=(1, 0, 0)); bar(s, (x, 0.55, -0.2), (x, 0.55, 2.75), 0.10, up=(1, 0, 0))
+    for x in (-w / 2, w / 2): bar(s, (x, -0.55, -0.2), (x, -0.6, 2.25), 0.11, up=(1, 0, 0), lod=1); bar(s, (x, 0.55, -0.2), (x, 0.55, 2.75), 0.11, up=(1, 0, 0), lod=1)
     u = np.linspace(0, 1, 7); V = [((x - 0.5) * (w + 0.6), -0.95 + 1.75 * y, 2.22 + 0.6 * y - 0.14 * math.sin(x * math.pi * 3) ** 2 * (1 - y * 0.5)) for y in (0, 0.5, 1) for x in u]; V += [(v[0], v[1] - 0.02, v[2] - 0.24 - 0.06 * (j % 2)) for j, v in enumerate(V[:7])]; F = [(j * 7 + e, j * 7 + e + 1, j * 7 + e + 8, j * 7 + e + 7) for j in (0, 1) for e in range(6)] + [(21 + e, 22 + e, e + 1, e) for e in range(6)]; s.mesh(V, F, 'cloth_patch', [(V[e][0] + 4, V[e][1] + V[e][2] + 2) for f in F for e in f], None, pt.cloth(col), 0.5, 0.0)
-    for e in range(9): x, z = r.uniform(-w / 2 + 0.2, w / 2 - 0.2), r.uniform(-0.35, 0.3); s.blob(r.uniform(0.10, 0.17), (x, z, 1.02), 'cloth_patch' if False else 'plaster_grime', sub=1, tint=pt.tone(('#C98A5A', '#7FA05A', '#D08748', '#B5484B', '#C9B27C')[int(r.integers(5))], 'plaster_grime'))
+    goods(s, w, r)
     lantern(s, (w * 0.25, -0.5, 2.15), '#FFC070', 0.5)
     if lit: socket(s, (w * 0.25, -0.9, 1.6), 'amber', 5, 0.6)
     p.merge(s, M); p.collider('Stall', (w, 1.0, 1.6), base, (0, 0, yaw))
@@ -151,13 +199,13 @@ def life(H, at_part):
         if k in (0, 3) and R > 2.3 or k == 1 and R > 3.4: tree(p, x, z, R, r)
         elif k in (1, 2):   # two or three lines of washing between posts
             for j in (-0.5, 0.5) if R < 3 else (-0.7, 0, 0.7):
-                A, B = g(o + e * w + f * j * w * 0.9), g(o - e * w + f * j * w * 0.9); [bar(p, q - (0, 0, 0.4), q + (0, 0, 2.7), 0.13, up=(1, 0, 0)) for q in (A, B)]
+                A, B = g(o + e * w + f * j * w * 0.9), g(o - e * w + f * j * w * 0.9); [bar(p, q - (0, 0, 0.4), q + (0, 0, 2.7), 0.13, up=(1, 0, 0), lod=1) for q in (A, B)]
                 ribbons(p, A + (0, 0, 2.55), B + (0, 0, 2.55), 0.25, r.uniform(1.0, 1.35), (1.05, 1.35), C_ if r.random() < 0.6 else ('#C9B27C', '#7E9C93', '#C9B27C'), 0.03)
         elif k == 4:        # an awning on four poles
-            c = [g(o + e * w * i + f * w * 0.8 * j) + (0, 0, 2.5 + 0.5 * (i * j > 0) + r.uniform(-0.2, 0.2)) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; [bar(p, q - (0, 0, 3.2), q + (0, 0, 0.1), 0.13, up=(1, 0, 0)) for q in c]; u, v = np.meshgrid(np.linspace(0, 1, 5), np.linspace(0, 1, 5)); u, v = u.ravel(), v.ravel(); V = np.outer((1 - u) * (1 - v), c[0]) + np.outer(u * (1 - v), c[1]) + np.outer(u * v, c[2]) + np.outer((1 - u) * v, c[3]); V[:, 2] -= 0.55 * np.sin(u * math.pi) * np.sin(v * math.pi)
+            c = [g(o + e * w * i + f * w * 0.8 * j) + (0, 0, 2.5 + 0.5 * (i * j > 0) + r.uniform(-0.2, 0.2)) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; [bar(p, q - (0, 0, 3.2), q + (0, 0, 0.1), 0.13, up=(1, 0, 0), lod=1) for q in c]; u, v = np.meshgrid(np.linspace(0, 1, 5), np.linspace(0, 1, 5)); u, v = u.ravel(), v.ravel(); V = np.outer((1 - u) * (1 - v), c[0]) + np.outer(u * (1 - v), c[1]) + np.outer(u * v, c[2]) + np.outer((1 - u) * v, c[3]); V[:, 2] -= 0.55 * np.sin(u * math.pi) * np.sin(v * math.pi)
             F = [(i * 5 + j, i * 5 + j + 1, i * 5 + j + 6, i * 5 + j + 5) for i in range(4) for j in range(4)]; p.mesh(V, F, 'cloth_patch', [(u[i] * 2 * w, v[i] * 1.6 * w) for q in F for i in q], None, pt.cloth(C_[int(r.integers(5))]), 0.5, 0.0)
         for i in range(int(r.integers(2, 6))):
-            q = g(o + e * r.uniform(-1, 1) * R * 0.8 + f * r.choice([-1, 1]) * R * r.uniform(0.6, 0.9)); s_ = r.uniform(0.5, 0.95); (pt.box(p, (s_, s_, s_ * 0.9), q - (0, 0, 0.06), (0, 0, r.uniform(0, 90)), 'wood_plank', c=0.03, tint=pt.shade((0.9, 0.85, 0.85), r)) if r.random() < 0.6 else (p.lathe([(s_ * 0.40, -0.06), (s_ * 0.5, s_ * 0.55), (s_ * 0.40, s_ * 1.1), (s_ * 0.36, s_ * 1.02), (0.02, s_ * 1.02)], tuple(q), 'wood_plank', seg=9, bevel=0.0, tint=(0.85, 0.8, 0.8))))
+            q = g(o + e * r.uniform(-1, 1) * R * 0.8 + f * r.choice([-1, 1]) * R * r.uniform(0.6, 0.9)); s_ = r.uniform(0.5, 0.95); (lk.quadbox(p, lk.corners(s_ / 2, s_ / 2, 0, s_ * 0.9, s_ * 0.48, s_ * 0.48) @ kit.rot(0, 0, r.uniform(0, 90)).T + q - (0, 0, 0.06), 'wood_plank', pt.shade((0.9, 0.85, 0.85), r), 'b', 0.4) if r.random() < 0.6 else (p.lathe([(s_ * 0.40, -0.06), (s_ * 0.5, s_ * 0.55), (s_ * 0.40, s_ * 1.1), (s_ * 0.36, s_ * 1.02), (0.02, s_ * 1.02)], tuple(q), 'wood_plank', seg=9, bevel=0.0, tint=(0.85, 0.8, 0.8))))
 
 
 def street(H):
@@ -180,7 +228,7 @@ def street(H):
                 a = r.uniform(-1.6, 1.6); b = r.uniform(-0.2, 0.7); g = (M @ np.array([a, b, 0, 1]))[:3]; z = r.uniform(0.5, 0.85)
                 if r.random() < 0.55: pt.box(p, (z, z, z * 0.9), g, (0, 0, yaw + r.uniform(-25, 25)), 'wood_plank', c=0.03, tint=pt.shade((0.9, 0.85, 0.85), r)); (pt.box(p, (z * 0.7, z * 0.7, z * 0.6), g + (0.05, 0.05, z * 0.9), (0, 0, yaw + r.uniform(-25, 25)), 'wood_plank', c=0.03) if r.random() < 0.4 else None)
                 else: p.lathe([(z * 0.36, 0), (z * 0.46, z * 0.5), (z * 0.36, z)], g, 'wood_plank', seg=9, bevel=0.0, tint=(0.85, 0.8, 0.8)); p.lathe([(z * 0.36, z * 0.98), (0.01, z * 0.98)], g, 'wood_plank', seg=9, bevel=0)
-    squares(at_part); life(H, at_part)
+    squares(at_part); life(H, at_part); flanks(H, at_part)
     smoke = []; V_near = lambda x, z, L: any((x - a) ** 2 + (z - b) ** 2 < 900 for a, b in L)
     for v, x, y, z, yaw, s in H:
         if abs(x) < 14 and 98 < z < 226: V = VAR[v]; at_part(x, z).collider('House', (V['w'] * s, V['d'] * s, 3 + 2.7 * V['floors'] - 2.7), (x, -z, y), (0, 0, math.degrees(yaw)))

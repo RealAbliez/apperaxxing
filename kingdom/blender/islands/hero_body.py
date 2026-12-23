@@ -17,19 +17,19 @@ near_ledge = lambda p: abs(p[0] - 3.5) < 8 and p[1] < -60
 
 if 'shelves' in what:   # what people see from the side: fine
     s = Rock((-97, -78, -40), (97, 94, 3), 0.42, seed=3)
-    core(s, [(-1.0, (0, 10), (81, 68)), (12, (0, 10), (77, 64)), (26, (0, 9), (66, 54)), (38, (0, 8), (52, 42))]); core(s, [(5, (20, -50), (13, 13)), (28, (20, -47), (12, 10))])   # closes the back of the fall
+    core(s, [(-1.0, (0, 10), (81, 68)), (12, (0, 10), (80, 67)), (22, (0, 9), (71, 58)), (27, (0, 9), (65, 53)), (38, (0, 8), (52, 42))]); core(s, [(5, (20, -50), (13, 13)), (28, (20, -47), (12, 10))])   # closes the back of the fall
     shelf(s, line(0.2, 0), L, -0.2, -7.2, [9, 17, 28], [0.30, 0.40, 0.30], 11, t=12, dz=1.3, foot=1.9, rim=0.9, layers=(1, 2), step=0.35, gap=0.0, skip=near_tower)
     shelf(s, line(2.6, 6), L, -6.6, -15.2, [10, 18, 30], [0.30, 0.40, 0.30], 12, t=14, dz=1.8, foot=2.6, rim=1.7, layers=(1, 3), step=0.4, gap=0.0, skip=lambda p: near_tower(p) or near_fall(p))
     shelf(s, line(5.4, 12), L, -14.4, -25.5, [9, 17, 28], [0.30, 0.40, 0.30], 13, t=16, dz=3.0, foot=4.2, rim=2.0, layers=(1, 3), step=0.5, gap=0.0, skip=near_tower)
-    s.commit(); clip_top(s); recess(s); V, T, G = mesh.reduce(s, 50000, 0.42, long=9.0); np.savez(OUT.format('shelves'), V=V, T=T, G=G); print('shelves', s.count, round(time.time() - t0, 1))
+    s.commit(); clip_top(s); recess(s); V, T, G = mesh.reduce(s, 41000, 0.42, long=9.0); np.savez(OUT.format('shelves'), V=V, T=T, G=G); print('shelves', s.count, round(time.time() - t0, 1))
 if 'under' in what:   # large and calm
-    s = Rock((-96, -76, -184), (96, 94, -14), 0.8, seed=4)
+    s = Rock((-96, -76, -184), (96, 94, -14), 0.58, seed=4)
     core(s, [(16, (0, 9), (70, 57)), (30, (0, 8), (56, 45)), (46, (2, 6), (38, 30)), (60, (4, 2), (20, 16))])
-    shards(s, line(9.0, 18), L * 0.92, -20, -58, [9, 17, 27], [0.30, 0.35, 0.35], 21, thick=0.62, gap=0.12, jitter=0.5, lean=6)
-    shards(s, line(24.0, 30), L * 0.70, -28, -76, [14, 26], [0.45, 0.55], 22, thick=0.7, gap=0.25, jitter=0.5, lean=8)
-    for c0, r0, z0, tip, z1, sides, lv, sd in (((6, 0), (29, 27), -34, (9, -8), -178, 7, 4, 31), ((-45, 0), (22, 24), -28, (-53, -8), -128, 6, 3, 32), ((49, 8), (20, 22), -26, (58, 0), -104, 6, 3, 37), ((-14, 40), (24, 20), -28, (-20, 46), -92, 6, 3, 34), ((28, -27), (15, 15), -26, (31, -34), -84, 6, 3, 35), ((-17, -28), (14, 14), -26, (-20, -35), -70, 6, 2, 36), ((30, 48), (18, 17), -26, (35, 54), -76, 6, 2, 38), ((18, -54), (12, 10), -24, (17, -60), -74, 6, 3, 39)):
-        spire(s, c0, r0, z0, tip, z1, sd, sides, lv)
-    s.commit(); V, T, G = mesh.reduce(s, 20000, 0.55, long=13.0); np.savez(OUT.format('under'), V=V, T=T, G=G); print('under', s.count, round(time.time() - t0, 1))
+    shards(s, line(9.0, 18), L * 0.92, -20, -60, [10, 22, 34], [0.22, 0.38, 0.40], 21, thick=0.62, gap=0.10, jitter=0.5, lean=6, k=1.3, flakes=0.45, crumbs=0.1)
+    shards(s, line(24.0, 30), L * 0.70, -28, -76, [18, 32], [0.4, 0.6], 22, thick=0.7, gap=0.25, jitter=0.5, lean=8, k=1.3, flakes=0.45, crumbs=0.1)
+    for c0, r0, z0, tip, z1, sides, lv, sd in (((6, 0), (29, 27), -34, (9, -8), -178, 6, 4, 31), ((-45, 0), (22, 24), -28, (-53, -8), -128, 5, 3, 32), ((49, 8), (20, 22), -26, (58, 0), -104, 5, 3, 37), ((-14, 40), (24, 20), -28, (-20, 46), -92, 5, 3, 34), ((28, -27), (15, 15), -26, (31, -34), -84, 5, 3, 35), ((-17, -28), (14, 14), -26, (-20, -35), -70, 4, 2, 36), ((30, 48), (18, 17), -26, (35, 54), -76, 4, 2, 38), ((18, -54), (12, 10), -24, (17, -60), -74, 5, 3, 39)):
+        spire(s, c0, r0, z0, tip, z1, sd, sides, end=5.0 if z1 < -170 else 3.4, k=1.15, flakes=0.5, spurs=3, crumbs=0.25)
+    s.commit(); V, T, G = mesh.reduce(s, 37000, 0.42, long=11.0); np.savez(OUT.format('under'), V=V, T=T, G=G); print('under', s.count, round(time.time() - t0, 1))
 if '--look' in sys.argv:
     M = []
     for k in ('shelves', 'under'):

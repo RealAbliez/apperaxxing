@@ -8,6 +8,12 @@ def at_walk(): return mat4((CX + 0.10, -Z0, 0))
 PALE, SAIL = '#D9CBA6', '#C9B27C'
 LIT = (0.92, 0.90, 0.88); GREY = (0.80, 0.84, 0.90)
 
+def chair(p, m, tint=fine('#8FBDB2')):
+    """Kitchen chair with a tall slatted back, painted once in teal. Seat 0.46 m, back 1.02 m, front = -y."""
+    b = lambda a, c, w, h, **k: beam(p, [(m @ np.array((*q, 1)))[:3] for q in (a, c)], w, h, 'stone_trim', c=0.008, ends=(0, 0), step=9, tint=shade(tint, p.r, 0.12), up=tuple(m[:3, 1]), **k)
+    for x in (-0.20, 0.20): b((x, -0.19, 0), (x, -0.18, 0.44), 0.048, 0.048); b((x * 1.05, 0.22, 0), (x, 0.19, 0.46), 0.048, 0.048); b((x, 0.19, 0.44), (x * 1.08, 0.27, 1.02), 0.048, 0.048)
+    box(p, (0.47, 0.45, 0.060), (0, 0, 0.44), mat='cloth_patch', c=0.014, m=m, tint=cloth('#A5667A')); b((-0.21, 0.27, 0.99), (0.21, 0.27, 0.99), 0.09, 0.035); b((-0.20, 0.215, 0.60), (0.20, 0.215, 0.60), 0.055, 0.03); [b((x, 0.21, 0.60), (x, 0.265, 0.97), 0.055, 0.02) for x in (-0.10, 0.0, 0.10)]; b((-0.2, -0.185, 0.20), (0.2, -0.185, 0.20), 0.035, 0.03); return p
+
 def walk():
     p = kit.Part('UND_Walk', 517); r = p.r; L = 2.95; W = 0.56; z = 4.95; WALL = 0.80            # half length, half width, floor, y of the walls behind
     top = lambda x: z + 0.10 * (1 - (x / L) ** 2)                          # it was built level and has crept upwards in the middle
@@ -36,8 +42,9 @@ def walk():
     S = Storey(-L, L, -W - 0.02, W + 0.02, z + H - 0.02, 0.12, (0.0, 0.0, 0.0, 0.0), 0.02, seed=8); gable(p, S, 0.62, 'x', (0.34, 0.24), 0.10, skin='shingles', skin2='sheets', tint=(0.86, 0.92, 1.02), wall_tint=GREY, rafters=0.62, tip=0.05, boards_tint=LIT)
     # life: pale washing over the rail, a rug, lamp below and lamp inside
     f = -W * 1.10 - 0.075
-    pr.hanging(p, ((-1.30, f, top(-1.3) + 1.02), (-0.36, f, top(-.4) + 1.01)), 0.94, 1.16, PALE, 0.75, 2, 3); pr.hanging(p, ((-0.24, f, top(0) + 1.01), (0.26, f, top(0) + 1.01)), 0.50, 0.80, '#7E9C93', 0.75, 2, 6); pr.hanging(p, ((0.40, f, top(.4) + 1.01), (1.18, f, top(1.2) + 1.00)), 0.78, 1.02, SAIL, 0.75, 3, 9)
-    for a, b in ((-1.32, -0.34), (-0.26, 0.28), (0.38, 1.20)): p.tube([(a, f + 0.02, top(a) + 1.03), (b, f + 0.02, top(b) + 1.02)], 0.022, 'rope', seg=5)
+    pr.hanging(p, ((-1.36, f, top(-1.3) + 1.02), (-0.50, f, top(-.4) + 1.01)), 0.86, 1.16, PALE, 0.75, 2, 3); pr.hanging(p, ((-0.42, f, top(0) + 1.01), (-0.08, f, top(0) + 1.01)), 0.34, 0.80, '#7E9C93', 0.75, 2, 6); pr.hanging(p, ((0.68, f, top(.4) + 1.01), (1.34, f, top(1.2) + 1.00)), 0.66, 1.02, SAIL, 0.75, 3, 9)
+    for a, b in ((-1.38, -0.48), (-0.44, -0.06), (0.66, 1.36)): p.tube([(a, f + 0.02, top(a) + 1.03), (b, f + 0.02, top(b) + 1.02)], 0.022, 'rope', seg=5)
+    chair(p, mat4((0.34, -0.12, top(0.34)), (0, 0, -24)))                   # somebody sits here in the evening
     pr.tin_plant(p, (2.0, -W * 1.10, top(2.0) + 1.0), 0, 1.0); pr.tin_plant(p, (-2.2, -W * 1.10, top(2.2) + 1.0), 2, 0.95)
     pr.lantern(p, (1.62, -W + 0.06, z - 0.98), 'amber', 'cage', light=(7.5, 0.95), hang=0.30); pr.lantern(p, (-0.72, 0.05, z + 1.42), 'amber', 'jar', light=(4.6, 0.62), hang=0.36)
     pr.sock(p, 'sound_creak', (0, 0, z)); pr.sock(p, 'plant_moss', (0.6, -W - 0.2, z + H + 0.2)); p.collider('Walk', (2 * L, 1.2, 0.2), (0, 0, z - 0.2)); return p

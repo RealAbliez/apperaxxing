@@ -29,7 +29,7 @@ class Tower:
         s.zc = h - (0.42 + 0.68 * r) if zc is None else zc                                  # where the crown starts to swell
         s.zt = max(h - 2.75 if detail > 1 else h * .925, s.zc + 1.2)                        # top of the corbels
         k = min(foot, -1.0); z = [k, 0, h * .05, h * .1, h * .2, h * .3, h * .62, s.zc]; f = [1.36 + (0.05 if k < -5 else 0), 1.32, 1.22, 1.13, 1.04, 1.0, 0.92, 0.95]; s._R = PchipInterpolator(z, np.array(f) * r)
-        s.open, s.bands = [], []; s.zones = (); s.tone, s.court = (1, 1, 1), detail > 1                   # factor on the wall colour; does its north side look into the courtyard?
+        s.open, s.bands = [], []; s.zones = (); s.big = None; s.tone, s.court = (1, 1, 1), detail > 1                   # factor on the wall colour; does its north side look into the courtyard?
 
     # ---- where things are
     def R(s, z): return s._R(np.clip(z, min(s.foot, -1.0), s.zc))
@@ -40,7 +40,7 @@ class Tower:
 
     # ---- openings and things on the shaft
     def window(s, az, z, w=1.2, h=3.0, kind='lancet', **k):
-        k.setdefault('tint', P.LIT if 95 < az % 360 < 265 else (1.7, 1.4, .95)); half = w / 2 + (0.34 if kind != 'slot' else 0.1); R = float(s.R(z + h / 2)); m = s.m(az, z, 0.75 * (R - math.sqrt(R * R - half * half))); s.cut(az, z, P.window(s.p, m, w, h, kind, detail=s.detail, **k)); return m
+        k.setdefault('tint', P.LIT if 95 < az % 360 < 265 else (1.7, 1.4, .95)); half = w / 2 + (0.34 if kind != 'slot' else 0.1); R = float(s.R(z + h / 2)); m = s.m(az, z, 0.75 * (R - math.sqrt(R * R - half * half))); s.cut(az, z, P.window(s.p, m, w, h, kind, detail=k.pop('detail', s.detail), **k)); return m
     def door(s, az, z, w=1.3, h=2.7, **k): m = s.m(az, z, 0.06, tilt=False); s.cut(az, z, P.door(s.p, m, w, h, detail=s.detail, **k)); return m
     def slots(s, zs, az0, step=62, w=0.42, h=2.0, skip=(), jit=6):
         for i, z in enumerate(zs):
@@ -71,7 +71,8 @@ class Tower:
                     for h in holes: x, z = (h.min(0) + h.max(0)) / 2; hw = (h.max(0) - h.min(0)) / 2; dx = np.maximum(np.abs(np.asarray(u) - x) - hw[0], 0); dz = np.maximum(np.abs(v - z) - hw[1], 0); q = np.maximum(q, 0.5 * np.clip(1.5 - np.hypot(dx, dz), 0, 1))
                     for a, w, c0, c1 in calm: q = np.where((np.abs((az - a + 180) % 360 - 180) < w) & (v > c0) & (v < c1), q * 0.25, q)
                     return q * relief
-                P.stones(p, surf, (0, N), (max(z0, -4), z1), rel, depth=(0.03, 0.09), holes=holes, margin=0.30, bevel=0.05, uv0=(0, i * 1.7), closed=True, wear=wf, tint=tn)
+                av = P.patches(p, surf, (0, N), (max(z0, -4) + .3, z1 - .3), s.big + i, holes, closed=True, margin=.48, wear=wf, tint=tn, uv0=(0, 0)) if s.big is not None else None
+                P.stones(p, surf, (0, N), (max(z0, -4), z1), rel, avoid=av, depth=(0.03, 0.09), holes=holes, margin=0.30, bevel=0.05, uv0=(0, i * 1.7), closed=True, wear=wf, tint=tn)
         for z, kind in bands: s.band(z * s.h if z < 1.5 else z, kind)
 
     def band(s, z, kind='plain', h=None):
@@ -79,6 +80,8 @@ class Tower:
         if kind == 'carved':
             H = 1.0; s.frieze(R + (0.17 if P.FAR else 0.10), z, H, sg)
             for zz, k in ((z - 0.22, 1), (z + H - 0.03, 1.25)): R2 = float(s.R(zz)); P.ring(p, [(R2 - .1, zz), (R2 + .22 * k, zz + .04), (R2 + .30 * k, zz + .15), (R2 + .16, zz + .26), (R2 - .1, zz + .30)], seg=sg, bevel=b * .7)
+        elif kind == 'broad' and P.FAR:      # one band that still reads as a band from 200 m
+            H = 1.25; R1 = float(s.R(z + H)); P.ring(p, [(R - .1, z), (R + .22, z), (R + .30, z + .12), (R1 + .28, z + H - .42), (R1 + .52, z + H - .30), (R1 + .52, z + H), (R1 - .1, z + H + .34)], seg=24, bevel=.07)
         elif kind == 'broad':      # pale dressed stone with a drip lip: hides a value step of the wall
             R1 = float(s.R(z + .8)); P.ring(p, [(R - .1, z), (R + .13, z), (R + .19, z + .07), (R1 + .17, z + .60), (R1 + .36, z + .70), (R1 + .36, z + .84), (R1 + .2, z + .95), (R1 - .1, z + 1.0)], seg=sg, bevel=b * .8)
         else:

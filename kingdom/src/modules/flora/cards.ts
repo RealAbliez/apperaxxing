@@ -2,9 +2,9 @@
 import { BufferAttribute, BufferGeometry, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, Sphere, Vector3, type ShaderMaterial } from 'three';
 
 export interface ChunkInfo { n: number; at: number; box: number[]; ball: number[] }
-export interface GroupInfo { look: string; grid: string; chunks: ChunkInfo[] }
+export interface GroupInfo { look: string; grid: string; zone?: number; chunks: ChunkInfo[] }
 export interface CardFile { cells: number[][]; maxSize: number; maxExit: number; groups: GroupInfo[]; data: ArrayBuffer; start: number }
-export interface Chunk { mesh: Mesh; geometry: InstancedBufferGeometry; count: number; center: Vector3; radius: number; look: string }
+export interface Chunk { mesh: Mesh; geometry: InstancedBufferGeometry; count: number; center: Vector3; radius: number; look: string; zone: number }
 
 export function parseCards(data: ArrayBuffer): CardFile {
   const head = new DataView(data);
@@ -48,7 +48,7 @@ export function buildChunks(file: CardFile, materials: Record<string, ShaderMate
       const mesh = new Mesh(g, material);
       mesh.name = `FLO_${group.look}`;
       mesh.position.set(x, y, z); mesh.scale.set(sx, sy, sz); mesh.updateMatrixWorld(true); mesh.matrixAutoUpdate = false; mesh.matrixWorldAutoUpdate = false;
-      out.push({ mesh, geometry: g, count: n, center: new Vector3(cx, cy, cz), radius: r, look: group.look });
+      out.push({ mesh, geometry: g, count: n, center: new Vector3(cx, cy, cz), radius: r, look: group.look, zone: group.zone ?? 0 });
     }
   }
   return out;

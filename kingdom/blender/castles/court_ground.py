@@ -28,10 +28,19 @@ def inlay(p, top=0.0):
     for a in (12, 34, 146, 168): piece([arc(1.36, a - 6, a - 6, 1)[0], arc(1.90, a, a, 1)[0], arc(1.36, a + 6, a + 6, 1)[0]])
 
 
+def brushed(p):
+    """Calm gold: every piece shows a small part of the painting, much enlarged and turned its own way, so that no fine strokes run through the crown."""
+    g = kit.rng(5); turn = {}
+    for i, (s, m) in enumerate(zip(p.fs, p.fm)):
+        if m != GOLD: continue
+        if s not in turn: a = g.uniform(0, 6.28); turn[s] = np.array([[math.cos(a), -math.sin(a)], [math.sin(a), math.cos(a)]]) * 0.42
+        p.UV[i] = np.asarray(p.UV[i], float).reshape(-1, 2) @ turn[s].T
+
+
 def paving(p):
     g = p.r; av = [(DISC, DISC_R), (FOUNT, PLACE_R)]
     apron = [(GATE + [-4.6, 0.1]), (GATE + [4.6, 0.1]), (GATE + [6.2, 4.4]), (GATE + [-5.4, 4.4])]
-    ground(p, apron, -0.060); ground(p, circle(DISC, DISC_R - 0.1), -0.034, wear=0.35); ground(p, circle(FOUNT, PLACE_R - 0.25, 40), -0.044)
+    ground(p, apron, -0.014); ground(p, circle(DISC, DISC_R - 0.1), -0.017, col=(0.36, 0.31, 0.33), wear=0.1); ground(p, circle(FOUNT, PLACE_R - 0.18, 48), -0.0125)
     C = kit.resample(MAIN, 1.0); T = np.gradient(C, axis=0); T /= np.linalg.norm(T, axis=1)[:, None]; Q = np.stack([T[:, 1], -T[:, 0]], 1); W_ = lambda f: (6.6 + 0.8 * f + 5.4 * np.maximum(0, f - 0.72) ** 1.2 * 3) / 2 - 0.25; f_ = np.linspace(0, 1, len(C))[:, None]; earth(p, np.vstack([C + Q * W_(f_), (C - Q * W_(f_))[::-1]]))
     path(p, [GATE + [0, -0.02], GATE + [0.3, 6.0]], lambda f: 8.6 + 3.4 * f, avoid=av[:1])
     path(p, MAIN, lambda f: 6.6 + 0.8 * f + 5.4 * max(0, f - 0.72) ** 1.2 * 3, avoid=av, across=(0.95, 1.7), course=(0.8, 1.3), sunk=True, gone=0.055, ragged=0.24)
@@ -46,7 +55,7 @@ def paving(p):
     ring(p, DISC, 4.42, DISC_R - 0.02, 26, 0.1, dark, 0.14); ring(p, DISC, 4.22, 4.42, 20, 0.3, honey, 0.10, gap=0.012, cutp=0.2, b=0.02)
     ring(p, DISC, 3.42, 4.22, 18, 0.0, pale, 0.06); ring(p, DISC, 3.27, 3.42, 16, 0.2, dark, 0.1, gap=0.010, cutp=0.2, b=0.02)
     #                                                                              the dark field is ground flat, so that the gold can lie in it
-    ground(p, circle(DISC, 3.34), -0.022, col=(0.22, 0.18, 0.27), wear=0.0)
+    ground(p, circle(DISC, 3.34, 40), -0.012, col=(0.15, 0.12, 0.19), wear=0.0)
     ring(p, DISC, 2.1, 3.27, 13, 0.12, (0.25, 0.225, 0.44), 0.14, tilt=(0, 0), cutp=0.3, flat=True); ring(p, DISC, 0.0, 2.1, 7, 0.4, (0.28, 0.25, 0.47), 0.14, tilt=(0, 0), cutp=0.3, flat=True)
     # round place: rings that get calmer outwards, the last one ragged
     r = 5.0; R_ = [5.0, 5.75, 6.55, 7.4, 8.05, PLACE_R + 0.05]
@@ -88,6 +97,6 @@ def fountain(p, wat):
 kit.reset(); a, b, c = kit.Part('CRT_Paving', 21), kit.Part('CRT_Fountain', 22), kit.Part('CRT_Water', 23)
 paving(a); fountain(b, c); p0 = np.array([*DISC, 0])
 _m = moss_up(0.16, 0, 3); finish_paint(a, lambda V, N, X: np.where(np.linalg.norm(V[:, :2] - DISC, axis=1) < 3.35, X * 0.0, _m(V, N, X)));      # the emblem is kept clean
-finish_paint(b, moss_up(0.16, 0.02, 8, (1.0, 0.45))); gone = cull((a, b), reach=0.4, share=0.12); gold = kit.Part('t', 24); inlay(gold); a.merge(gold, vary=False)      # after the cull: it would take the stones under the gold for hidden ones
+finish_paint(b, moss_up(0.16, 0.02, 8, (1.0, 0.45))); gone = cull((a, b), reach=0.4, share=0.12); gold = kit.Part('t', 24); inlay(gold); brushed(gold); a.merge(gold, vary=False)      # after the cull: it would take the stones under the gold for hidden ones
 for q in (a, b, c): print(q.name, q.tris); q.build()
 kit.finish(rays=40, dist=4.0, occluders=[gone]); kit.save('blender/castles/court_ground.blend'); kit.export('castles/court_ground.glb')

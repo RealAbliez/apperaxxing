@@ -39,3 +39,14 @@ Rebuild of everything repainted: `/opt/kingdom/venv/bin/python tools/paint/build
 * After pictures: `shots/tmp/paint/s3h/` (hero, court, bridge, alley), `shots/tmp/paint/s3f/` (down, up). Crops: before `s3a/sheet1.jpg`, after `s3f/z.jpg`.
 ## Left
 GPU cost not measured; `afar` adds one albedo read on dressed stone, new rock tone adds none. Cyan silhouette lines in the undercity come from the rim pass in atmosphere/post.ts, not from Paint G.
+
+## Round 4 (after the third review)
+Backup of scripts, shader and encoded layers before this round: `.build/paint/bak4/` (restore = copy back). Before pictures: `shots/tmp/paint/r4a/`. Crop tool: `.build/paint/crop.py`.
+* Rock from afar (`cliff` in surface.ts, 32 to 64 m): the tile fades out; three tones by the direction of the plane, single long strokes down the fall line (`laid`, no texture read). No rebuild.
+* Joints (`soft`): narrower than three pixels = read with larger gradients and paled by the cavity map. Sides of raised flagstones (`ledge`): soft brown line instead of a dark dotted one. Bevels of one or two pixels: even faint line (`hairline`). Trims in the far castle: `kTrimmed` in glsl.ts.
+* Repainted `stone_ivory`, `stone_trim`, `paving_ivory`, `gold_aged`: `hatch` (strokes in two or three directions), `planes` (chiselled halves), `pits`, half the bristle streaks; gold = broad bands, no facets. Rebuild: `/opt/kingdom/venv/bin/python tools/paint/build.py --layers stone_ivory,stone_trim,paving_ivory,gold_aged --encode` (25 s).
+* `metal_rust`, `bone_plaster` calmer, hatched, flat bent sheets; soot on statues is a soft stain. Rebuild: `/opt/kingdom/venv/bin/python tools/paint/build.py --layers metal_rust,bone_plaster --encode`. Picture script: `.build/paint/six.sh <outdir> s_up,s_alley,...`.
+* From the undercity (`uWorldMix`) the three rock tones stand 42 % closer together and drift in 30 m masses.
+* Checked at full size in all six cameras, plus two views of the near rock (transition 32 to 64 m has no visible border): `shots/tmp/paint/r4f/`. tsc and console clean.
+## Left
+s_up: the rock is now many small blocks (model), the paint can only calm them. Gold lantern posts still a little brown. GPU cost not measured: no texture read added, some noise and hash work on rock beyond 32 m.

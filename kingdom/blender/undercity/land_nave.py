@@ -5,7 +5,7 @@ import math, sys, time
 sys.path[:0] = ['/home/user/apperaxxing/kingdom/blender/lib', '/home/user/apperaxxing/kingdom/blender/undercity']
 import numpy as np
 import kit
-import land_kit as lk, land_plan as lp, parts as pt
+import land_kit as lk, land_plan as lp, parts as pt, land_fallen as fallen
 from land_kit import bar, lantern, lamp_line, ribbons, socket, U
 T0 = time.time(); kit.reset(); ARCH = U['arch']; OLD = (0.94, 0.97, 1.0); objs = []
 def part(n, seed): p = kit.Part(n, seed=seed); objs.append(p); return p
@@ -90,24 +90,26 @@ q = kit.Part('cap', seed=5); [pt.hexa(q, lk.corners(a * 1.6, a * 1.6, z0, z0 + 0
 C = half(6, 0, 11, 0, 0, 1, 0.5); q = kit.Part('arc', seed=6); rib(q, C, YD, 1.5, 1.8, 1.1, 0.09, (0, 1)); d.merge(q, kit.mat4((16.6, -155.0, 0.35), (-82, 0, 118)) @ kit.mat4((-6, 0, 0))); moss(d, 0.7)
 
 # ---- the leaning wall with the empty rose window
-w = part('UND_RoseWall', 51); r = w.r; WW, HH, TH, cu, ch = 27.0, 25.0, 2.2, 1.7, 1.25; nx, nz = int(round(WW / cu)), int(round(HH / ch)); RC = np.array([0.4, 14.6]); RR = 5.4
-top = lambda x: 25 - 0.10 * abs(x - 1) ** 1.45 - (5.5 if x < -8.5 else 0) - (8 if x > 10.5 else 0) + 1.4 * math.sin(x * 1.7); cell = lambda i, j: ((i + 0.5) * cu - WW / 2 + (0.35 if j % 2 else -0.35), (j + 0.5) * ch - 1); full = lambda i, j: 0 <= i < nx and 0 <= j < nz and cell(i, j)[1] < top(cell(i, j)[0]) and math.hypot(*(np.array(cell(i, j)) - RC)) > RR + 0.45 and not (abs(cell(i, j)[0] + 9.2) < 1.3 and 1 < cell(i, j)[1] < 9) and not (abs(cell(i, j)[0] - 9.6) < 1.3 and 1 < cell(i, j)[1] < 8.5)
+w = part('UND_RoseWall', 51); r = w.r; OLD = (0.48, 0.53, 0.58); WW, HH, TH, cu, ch = 27.0, 25.0, 2.2, 1.7, 1.25; nx, nz = int(round(WW / cu)), int(round(HH / ch)); RC = np.array([0.4, 14.6]); RR = 5.4
+top = lambda x: min(25 - 0.10 * abs(x - 1) ** 1.45 - (5.5 if x < -8.5 else 0) + 1.4 * math.sin(x * 1.7), 99 if x < 4.6 else fallen.under(x + 0.4) - (4.6 if x < 9 else 0.6)); cell = lambda i, j: ((i + 0.5) * cu - WW / 2 + (0.35 if j % 2 else -0.35), (j + 0.5) * ch - 1); full = lambda i, j: 0 <= i < nx and 0 <= j < nz and cell(i, j)[1] < top(cell(i, j)[0]) and math.hypot(*(np.array(cell(i, j)) - RC)) > RR + 0.45 and not (abs(cell(i, j)[0] + 9.2) < 1.3 and 1 < cell(i, j)[1] < 9) and not (abs(cell(i, j)[0] - 9.6) < 1.3 and 1 < cell(i, j)[1] < 8.5)
 for i in range(nx):
     for j in range(nz):
         if not full(i, j): continue
         x, z = cell(i, j); edge = not all(full(i + a, j + b) for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1), (1, 1), (-1, 1))) and z > -0.5; skip = '' if edge else 'btlr'
         t = TH / 2 * (1 + 0.25 * max(0, 1 - z / 9)) + r.uniform(-0.05, 0.10) * (1.6 if edge else 1); b = lk.corners(cu / 2 - 0.006, t, z - ch / 2, z + ch / 2 * (r.uniform(0.6, 1) if edge and z > 16 else 1), o=(x, 0)); pt.hexa(w, b + r.uniform(-0.02, 0.02, (8, 3)), 'stone_ruin', 0.07, skip=skip, tint=pt.shade(OLD, r, 0.13))
-A = np.linspace(0, 2 * math.pi, 41); ring = np.stack([RC[0] + (RR + 0.1) * np.cos(A), 0 * A, RC[1] + (RR + 0.1) * np.sin(A)], 1); rib(w, ring, YD, 1.1, 2.9, 1.3, 0.08); ring2 = np.stack([RC[0] + (RR - 0.75) * np.cos(A), 0 * A, RC[1] + (RR - 0.75) * np.sin(A)], 1); rib(w, ring2, YD, 0.7, 1.1, 1.2, 0.07)
-for i, f in enumerate((1.0, 0.45, 0.0, 0.3, 1.0, 1.0, 0.25, 0.0, 0.4, 0.2, 0.0, 0.6)):   # what is left of the tracery
+A = np.radians(np.linspace(62, 334, 32)); ring = np.stack([RC[0] + (RR + 0.1) * np.cos(A), 0 * A, RC[1] + (RR + 0.1) * np.sin(A)], 1); rib(w, ring, YD, 1.1, 2.9, 1.3, 0.08); ring2 = np.stack([RC[0] + (RR - 0.75) * np.cos(A), 0 * A, RC[1] + (RR - 0.75) * np.sin(A)], 1); rib(w, ring2, YD, 0.7, 1.1, 1.2, 0.07)
+for i, f in enumerate((0.0, 0.0, 0.0, 0.3, 1.0, 1.0, 0.25, 0.0, 0.4, 0.2, 0.0, 0.6)):   # what is left of the tracery
     if f: a = i * math.pi / 6 + 0.13; e = np.array([math.cos(a), 0, math.sin(a)]); c = np.array([RC[0], 0, RC[1]]); rib(w, np.array([c + e * (RR - 1.0), c + e * (RR - 1.0 - (RR - 2.7) * f)]), YD, 0.42, 0.7, 0.9, 0.05, (0, f < 1))
 g = np.linspace(-0.5, 2.8, 12); rib(w, np.stack([RC[0] + 1.6 * np.cos(g), 0 * g, RC[1] + 1.6 * np.sin(g)], 1), YD, 0.42, 0.7, 0.8, 0.05, (0, 1))
-for x in (-12.4, -5.9, 6.6, 12.2):   # buttresses towards the street
-    n = 9 if abs(x) < 8 else 6
+for x in (-12.4, -5.9, 7.2, 12.0):   # buttresses towards the street; the eastern ones broke under the tower
+    n = 9 if x == -5.9 else 6 if x < 0 else 5 if x < 8 else 3
     for k in range(n): z = k * 1.5 - 1; pt.hexa(w, lk.corners(0.95, 1.0 - 0.05 * k, z, z + 1.5, 0.93, 1.0 - 0.05 * (k + 1), (x, -TH / 2 - 0.75 + 0.05 * k)) + r.uniform(-0.03, 0.03, (8, 3)), 'stone_ruin', 0.09, skip='k' if k < n - 1 else '', tint=pt.shade(OLD, r))
 for x, z in ((-7, 3.0), (-3.5, 4.2), (4, 3.6), (8, 5.2), (0.5, 5), (-10.5, 4.4), (11.5, 3.4)): s = r.uniform(1.0, 1.9); w.block((s * 1.3, s, s), (x, -z, -0.3), tuple(r.uniform(-20, 20, 2)) + (r.uniform(0, 180),), 'stone_ruin', bevel=0.09, jitter=0.1, single=True, tint=pt.shade(OLD, r))
 w.collider('RoseWall', (WW, TH + 1.5, 12), (0, 0, -1)); moss(w, 0.55)
 # a lit nest in the rose: somebody lives in the window
 h = kit.Part('nest', seed=77); lk.build_house(h, lk.plan_house(77, 3.0, 2.8, 1, 'gable', h0=2.2, lit=1, rise=1.6, axis='y', lean=2, wall=('wood_plank', '#6A5142'), roofmat=('metal_rust', '#7A6458'))); w.merge(h, kit.mat4((-0.6, -0.4, RC[1] - RR + 1.05))); socket(w, (-0.6, -2.6, RC[1] - RR + 2.4), 'amber', 8, 1.2); w.deform(lambda V: V @ kit.rot(-4.5, 0, 0).T); w.deform(lambda V: V @ kit.rot(0, 0, 6).T + np.array([0, -55.6, 0]))
+
+OLD = (0.94, 0.97, 1.0); fallen.tower(part('UND_NaveFallenTower', 52))
 
 # ---- stumps of the outer aisles, behind the rows of houses
 s = part('UND_NaveAisle', 61); r = s.r

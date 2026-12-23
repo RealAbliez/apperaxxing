@@ -51,7 +51,27 @@ def south():
         pipe(q, [(-3.7, -0.75, 8.4), (-3.7, -0.75, 6.2), (-3.7, -0.35, 5.5), (-3.7, -0.35, 3.3), (-3.72, -0.12, 2.8), (-3.72, -0.12, -0.1)], 0.085, 'metal_dark', tint=COOL); pr.valve(q, (-3.72, -0.22, 1.3))
         for x, k in ((0.3, 1), (0.62, 0), (0.95, 2)): pr.tin_plant(q, (x, -1.02, 6.46), k)
         q.collider('Barrels', (1.4, 0.7, 0.9), (-2.85, -0.4, 0)); pr.lantern(q, (1.6, -0.95, 4.42), 'amber', 'cage', light=(5.4, 0.61), hang=0.28, s=0.9); beam(q, [(1.6, -0.22, 5.10), (1.6, -1.05, 5.13)], 0.05, 0.06, 'metal_dark', c=0.008, ends=(0, 1), step=9); beam(q, [(1.6, -0.24, 4.98), (1.6, -0.72, 5.10)], 0.03, 0.035, 'metal_dark', c=0.006, ends=(0, 0), step=9)
-    sub(p, 'E2', e2, 6); return p
+    sub(p, 'E2', e2, 6); drum(p); return p
+
+def drum(p):
+    """Left of the head, in the dark: the stump of a fluted old-kingdom column, broken at the height of a table. Quiet; its worn top catches the cool light from the gap."""
+    from kit import rot
+    def one(m, R, h, seed, cols=(1.35, 1.6, 1.75)):
+        r = kit.rng(seed); n = 60; a = np.arange(n) / n * 2 * math.pi; fl = 1 - 0.12 * np.abs(np.sin(a * 6)) ** 0.8; bite = 1 - 0.16 * np.exp(-((a - 3.9) / 0.30) ** 2) - 0.10 * np.exp(-((a - 5.2) / 0.16) ** 2); top = h - 0.20 * np.exp(-((a - 3.9) / 0.42) ** 2) - 0.10 * np.exp(-((a - 5.2) / 0.2) ** 2) + 0.012 * np.sin(3 * a)
+        rows, E = [], []
+        for f, z, e in ((1.0, 0.0, 0.0), (1.0, 0.45, 0.0), (1.0, None, 0.35), (0.965, 0, 1.0), (0.90, 0.005, 0.2), (0.72, 0.0, 0.0), (0.70, -0.035, 0.0), (0.30, -0.035, 0.0)):
+            k = (fl if f > 0.95 else 1) * (bite if (z is None or f < 1) and f > 0.8 else 1); zz = np.full(n, z * h) if f == 1 and z is not None else top - 0.05 if z is None else top * (1 if f > 0.8 else 0) + (h if f <= 0.8 else 0) + z; rows.append(np.stack([np.cos(a) * R * f * k, np.sin(a) * R * f * k, zz], 1)); E += [e] * n
+        E[2 * n:3 * n] = 0.35 + 0.65 * (np.abs(np.sin(a * 6)) < 0.05); E[:2 * n] = [0.95 * (abs(math.sin(x * 6)) < 0.05) for x in a] * 2; V = np.vstack(rows + [[(0, 0, h - 0.035)]]); q = len(rows); F = [(j * n + i, j * n + (i + 1) % n, (j + 1) * n + (i + 1) % n, (j + 1) * n + i) for j in range(q - 1) for i in range(n)] + [((q - 1) * n + i, (q - 1) * n + (i + 1) % n, q * n) for i in range(n)]
+        side = [(2.0 + i / n * 2 * math.pi * R, V[j * n + i][2]) for j in range(3) for i in range(n + 1)]
+        uv = []
+        for f in F:
+            lo = min(f) // n
+            if lo < 3: i = f[0] % n; uv += [(i / n * 2 * math.pi * R, V[f[0]][2]), ((i + 1) / n * 2 * math.pi * R, V[f[1]][2]), ((i + 1) / n * 2 * math.pi * R, V[f[2]][2] + (0.05 if lo == 2 else 0)), (i / n * 2 * math.pi * R, V[f[3]][2] + (0.05 if lo == 2 else 0))]
+            else: uv += [(4.88 + V[k][0] * 0.55 / R, 2.47 + V[k][1] * 0.45 / R) for k in f]
+        c = np.where(np.arange(len(V)) >= 3 * n, 1.0, 0.55)[:, None] * np.array(cols); c[:3 * n] *= np.tile(1.35 - 0.75 * np.abs(np.sin(a * 6)), 3)[:, None]; p.mesh(V, F, 'stone_ruin', uv, np.array(E + [0.0]), wear=np.where(np.arange(len(V)) < n, 0.6, 0.0), vtint=np.minimum(c, 1.75) / 1.75, tint=(1.0, 1.0, 1.0), m=m)
+    one(DRUM, 0.64, 1.15, 3)
+    p.block((0.62, 0.44, 0.34), at=(27.92, -178.05, -0.02), r=(6, -9, 34), mat='stone_ruin', bevel=0.05, jitter=0.05, tint=(0.62, 0.70, 0.78), single=True)      # the piece that broke off
+DRUM = mat4((27.02, -177.36, -0.12), (5, -7, 30))
 
 def booth(q):
     """The candle maker's dipping booth: a glazed box in front of the south corner of the shop. Its lit window looks straight down the alley to the camera of s_alley, he stands behind it at the vat."""

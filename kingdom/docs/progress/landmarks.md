@@ -35,3 +35,10 @@ Files: `blender/undercity/land_*.py` -> `public/assets/undercity/land_*`, code `
 - Rebuild: `land_city.py houses`, `land_city.py ground data`, `land_city.py street`, `land_above.py`, `land_ruins.py` (each under 45 s), then tools/atmosphere/bake_lights.py and tools/bake_world.py lower (lead).
 - 21:00 squares now try a bath or a tenement first; copper domes keep their colour from above; six smoking chimneys only, away from the main street (the new plumes of agent 7 are very bright from above). Pictures: before `shots/tmp/landmarks/r2/base/`, after `shots/tmp/landmarks/r2/k/s_down.png`, eye level `r2/j/`.
 - Open: only two baths found room; near models of the big houses have 4 to 7 k triangles; trees in the yards are simple clumps (keep 20 m from street and alley).
+
+## Round 3 of the art critic
+- The pale "igloo" in s_up was the east end of the ROSE WALL (land_nave.py), not the fallen spire (that one lies at -46, 140). NEW `land_fallen.py`: head of a castle tower that fell into the rose wall; `land_nave.py` calls it and leaves the gap. Rebuild: `land_nave.py` (5 s).
+- `above.ts`: courses, mended sheets, broken ridge, few skylights on all simple houses (from paint.g: 0.9 at the eave, 0 at the ridge), two-colour awnings; `townCloud()` = full mist while the camera is between about 150 and 230 m.
+- `.build/landmarks/ray.py <camera or x,y,z,lx,ly,lz,fov> px,py` = which undercity mesh is seen.
+- `land_city.py street`: `goods()` = boxes with round fruit, cabbages and loaves instead of faceted lumps; `flanks()` = timber framing, wall lamp, firewood, barrels or canvas at 14 bare house sides around the square of the hand and at the main street; posts and crates of the yards are plain boxes with a painted edge. 113.6 k -> 107.0 k triangles. Nave with tower 70.7 k -> 82.7 k. Rebuild: `land_city.py street` (43 s), `land_nave.py` (5 s). New lamps glow without a new bake; run tools/atmosphere/bake_lights.py for soft occlusion.
+- Pictures: before `shots/tmp/landmarks/r3/a/b_*.png`, after `r3/z/`.
