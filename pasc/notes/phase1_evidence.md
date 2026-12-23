@@ -191,3 +191,52 @@ GSE226260 and GSE275334 were titled independently around **immune exhaustion**.
 That is suggestive but is NOT independent replication: both must be re-analysed
 from raw data with matched methods before the convergence means anything. Two
 papers agreeing in their titles is not two datasets agreeing in their data.
+
+---
+
+## 6. CORRECTION to §5 — GSE226260 is far smaller than its sample count
+
+**This supersedes the optimistic reading in §5.** In §5 I wrote that GPL34284
+(52 PASC vs 51 Recovered) was "the usable case/control cohort" and that its lack
+of a `subject id` field meant independence "cannot be verified". Independence
+*can* be verified: the submitters encoded subject identity in the **expression
+matrix column names**, which the GEO metadata omits.
+
+`GSE226260_AdditionalSamples.rawCounts.csv.gz` column headers are shaped
+`BI<subject>.<n>.<n><label>`, e.g. `BI4001.1060.1469PASC`. Parsing them  `[MEASURED]`:
+
+| | samples | subjects |
+|---|---|---|
+| GPL34284 | 103 (52 PASC / 49 Recovered / 2 unlabelled) | **38** (18 PASC / 19 Recovered / 1 conflicting) |
+| GPL24676 | 228 | **36** (28 PASC / 8 NOPASC labelled) |
+
+- GPL34284 samples per subject: 1×5, 2×11, 3×13, 4×8, 5×1.
+  **Pseudoreplication factor 2.71.**
+- `BI4305` carries both `Recovered` and `UNKNOWN` labels across its samples.
+
+### Consequences — these are not small
+1. **The balanced cohort is n=18 vs 19 subjects, not 52 vs 51.** Combined with
+   GPL24676's 28 vs 8, *no part of this dataset supports a well-powered
+   case/control transcriptomic contrast.*
+2. **Published analyses citing "124 PASC / 63 controls" are counting samples.**
+   Any differential expression treating those as independent is pseudoreplicated
+   by ~2.7×, which inflates significance. This is a methodological criticism of
+   the secondary literature, not of the submitters, who deposited the subject
+   information — just not in a metadata field.
+3. **Cross-platform subject overlap CANNOT be determined.** GPL34284 uses `BI####`
+   ids; GPL24676 uses 6-digit ids. The two id spaces are not reconcilable from
+   deposited data. So the dataset is between ~38 people (complete overlap) and
+   ~74 (disjoint). We do not know which, and will not guess.
+
+### What this does to the project
+A PASC disease signature derived from this dataset cannot carry more than **LOW**
+confidence, regardless of how carefully the statistics are done. Mixed-effects
+modelling with a per-subject random intercept is the correct analysis and will be
+used, but it cannot manufacture power that 37 subjects do not contain.
+
+Downstream, this caps the confidence of **every** signature-reversal result,
+because signature reversal inherits the disease signature's uncertainty. That
+ceiling will be stated in the shortlist rather than discovered by a reader.
+
+**Honest summary:** the single most load-bearing dataset in this project is
+roughly 20× weaker than the figure the review literature repeats.
