@@ -663,10 +663,10 @@
    "fov": 60
   },
   "s_court": {
-   "label": "Sample: inside the gate",
-   "pos": [-9, 301.8, 38],
-   "look": [-26, 309.5, 64],
-   "fov": 64
+   "label": "Sample: courtyard and gate from the terrace",
+   "pos": [-14, 308.75, 28.9],
+   "look": [-21, 305, 64],
+   "fov": 62
   },
   "s_down": {
    "label": "Sample: view down from the bridge gap",

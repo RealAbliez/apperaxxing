@@ -48,7 +48,7 @@ node tools/shot.mjs --view castles/tower.glb --world upper --orbit "30,8,1.2;-50
 node tools/shot.mjs --view castles/tower.glb --world upper --near "2,3,9,0,5,0,45" --out shots/tmp/castles        # close-up, relative to the model origin
 # look at the real scene from a named camera, or from anywhere (absolute world coordinates)
 node tools/shot.mjs --shots s_hero,s_bridge --out shots/tmp/castles --size 960x540 --q medium
-node tools/shot.mjs --at "x,y,z,lookx,looky,lookz,fov" --name test --out shots/tmp/castles
+node tools/shot.mjs --at "x,y,z,lookx,looky,lookz,fov;x2,y2,..." --name test --out shots/tmp/castles   # several cameras in one run are much faster than several runs
 # only some modules (faster), or with the grey-box backdrop
 node tools/shot.mjs --shots s_alley --only undercity --blockout lower
 # debug views: 1 albedo, 2 normals, 3 baked occlusion, 4 edge mask, 5 brush
@@ -202,7 +202,7 @@ A castle corner with bridge, tree and ivy, and one undercity alley, to final qua
 Behind and above it: haze, the gap in the clouds, the hero island's underside, a sun shaft landing in the alley near (28, 137) (agent 6), drips and steam (agent 7, later).
 
 ### Review cameras
-`s_hero` (corner from the air), `s_bridge` (bridge at eye height), `s_court` (inside the gate), `s_down` (from the bridge gap to the undercity), `s_alley` (undercity street level), `s_up` (from the alley to the island). They stand in for the six final cameras until the whole world exists. Everything visible in them must be finished.
+`s_hero` (corner from the air), `s_bridge` (bridge at eye height), `s_court` (from the terrace inside, looking back at the gate), `s_down` (from the bridge gap to the undercity), `s_alley` (undercity street level), `s_up` (from the alley to the island). They stand in for the six final cameras until the whole world exists. Everything visible in them must be finished.
 
 ---
 

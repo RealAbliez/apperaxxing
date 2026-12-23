@@ -66,7 +66,7 @@ try {
       return [a.length > 1 ? `${base}_${i + 1}` : base, { pos: [look[0] + Math.sin(A) * Math.cos(E) * r, look[1] + Math.sin(E) * r, look[2] + Math.cos(A) * Math.cos(E) * r], look, fov }];
     });
   };
-  const list = args.view ? await orbit() : args.at ? [[args.name ?? 'custom', (([a, b, c, d, e, f, g]) => ({ pos: [a, b, c], look: [d, e, f], fov: g ?? 55 }))(args.at.split(',').map(Number))]]
+  const list = args.view ? await orbit() : args.at ? args.at.split(';').map((v, i, all) => { const [a, b, c, d, e, f, g] = v.split(',').map(Number); return [`${args.name ?? 'custom'}${all.length > 1 ? `_${i + 1}` : ''}`, { pos: [a, b, c], look: [d, e, f], fov: g ?? 55 }]; })
     : (args.shots ?? 'hero,bridge,courtyard,down,street,up').split(',').map((s) => [s, s]);
   for (const [name, cam] of list) {
     const r = await page.evaluate(([c, t]) => window.__kingdom.shot(c, t), [cam, Number(args.t ?? 20)]);

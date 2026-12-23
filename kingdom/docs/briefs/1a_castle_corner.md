@@ -7,6 +7,8 @@ Own: `blender/castles/` (except files starting with `bridge` or `court`), `src/m
 1. **`s_bridge`**, eye height on the bridge: a tall pale gatehouse with a deep pointed arch, evening light glowing through the passage from the courtyard behind. Gold and stained glass catch the sun. On the left a fat tower rises over your head and its crown flares out on heavy corbels; on the right a thin turret leans the other way. Behind them spires step up to one tall open stone crown.
 2. **`s_hero`**, from the air, south-west: a clear, irregular silhouette against the sky. West faces are in full sun, south faces in half-tone, so depth and overhang matter: every ledge throws a shadow.
 
+3. **`s_court`**, from the terrace inside, looking back at the gate: the courtyard faces of tower, gatehouse, turret and both walls, all in violet shade, with the sunlit bridge glowing through the arch. These inner faces fill the picture: windows with warm light behind them, a wall-walk stair door, a gold sun disc, brackets with lanterns, a balcony, ivy sockets.
+
 Sun comes from `layout.sun.toSun` (west-south-west, 18 degrees). Design with it.
 
 ## 1. Parts kit first: `blender/castles/parts.py`

@@ -17,6 +17,7 @@ From (-20, 300, 69.5) to (-16, 299, 126.5): 57 m long, 6 m clear width, rises 1.
 4-5 stone models at the origin (`bridge_stones.glb`, 80-250 triangles each, broken faces rough, cut faces clean), placed by a JSON list or sockets and drawn as `InstancedMesh` with a slow bob and turn (6-14 s, all phases different, 5-25 cm). The bridge itself stays perfectly still. Update the matrices from `t` only. Shadows: they are small, a static shadow is fine.
 
 ## 3. Courtyard ground and life (view `s_court`)
+The picture (`shots/tmp/lead4/courtc_1.png`): standing on the first terrace behind its balustrade, you look down into a cool violet courtyard; fountain in front on the right, a path leads to the gate, and through the arch the bridge glows in full sun. The whole ground is visible from here, so paving, lawn edges and small life must carry the picture.
 From the threshold at y = 300 inwards, about 26 x 26 m around (-20, 50), softly ending in lawn (agent 2 and 3 do lawn and grass; the island top is at 299.9):
 * Paving that fans out from the gate and becomes a 7 m path towards the great stair (`heroCastle.stairs[0]`, foot at (1, 41)) and a second, narrower one to the fountain (-21.5, 42). In front of the gate a circle in the paving with the emblem laid in darker and golden stones.
 * **Stair to the wall-walk** along the inside of the west wall, from about (-44, 36) up to the ivy tower's door at 14 m, two flights, thick solid balustrade, a small arch under the landing with a wooden door.
