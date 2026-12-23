@@ -12,7 +12,7 @@
   },
   "leaf[0]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1284,
@@ -22,7 +22,7 @@
   },
   "leaf[1]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1284,
@@ -32,7 +32,7 @@
   },
   "leaf[2]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1284,
@@ -42,7 +42,7 @@
   },
   "leaf[3]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1284,
@@ -52,7 +52,7 @@
   },
   "leaf[4]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1284,
@@ -62,7 +62,7 @@
   },
   "leaf[5]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1284,
@@ -72,7 +72,7 @@
   },
   "peg[0]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 420,
@@ -82,7 +82,7 @@
   },
   "peg[1]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 420,
@@ -92,7 +92,7 @@
   },
   "peg[2]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 420,
@@ -102,7 +102,7 @@
   },
   "peg[3]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 420,
@@ -112,7 +112,7 @@
   },
   "peg[4]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 420,
@@ -122,7 +122,7 @@
   },
   "peg[5]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.71,
+   "max_step_mm": 0.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 420,
@@ -131,7 +131,7 @@
    "material": "PETG"
   },
   "rim": {
-   "max_step_deg": 4.7,
+   "max_step_deg": 1.6,
    "max_step_mm": 0.0,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
@@ -142,8 +142,8 @@
   }
  },
  "seconds": 4.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 2,
- "glb_kb": 283,
+ "glb_kb": 297,
  "source": "b60cfa6545aa7f50"
 }

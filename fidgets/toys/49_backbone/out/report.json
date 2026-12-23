@@ -92,9 +92,9 @@
  },
  "animation": {
   "seconds": 7.0,
-  "fps": 8,
+  "fps": 24,
   "fingers": 2,
-  "glb_kb": 287,
+  "glb_kb": 319,
   "source": "7b6b43ac2ea8a4a7"
  },
  "optimum": {

@@ -1,5 +1,11 @@
 import sys; sys.path.insert(0, __file__.rsplit("/designs", 1)[0])
 from author import *
+import sys, re, importlib.util
+def wrapped(s):
+    """Lay the slats round the drums, where they are at the start of the animation."""
+    sys.path.insert(0, str(ROOT / "kit")); m = importlib.util.spec_from_file_location("m06", next((ROOT / "toys").glob("06_*")) / "motion.py"); M = importlib.util.module_from_spec(m); m.loader.exec_module(M); P = M.place(0)
+    for n, i in re.findall(r"frame (slat|drum)_at_(\d+)", s): A = P["%s[%s]" % (n, i)]; s = re.sub(r"(frame %s_at_%s = place\().*" % (n, i), lambda q: q[1] + "origin: [%.5f, %.5f, %.5f], z: [%.7f, %.7f, %.7f], x: [%.7f, %.7f, %.7f])" % (*A[:3, 3], *A[:3, 2], *A[:3, 0]), s)
+    return s
 import math, numpy as np
 C, S = lambda a: math.cos(math.radians(a)), lambda a: math.sin(math.radians(a))
 
@@ -57,7 +63,7 @@ sketch hook_plan on xz(7.4) { hook = circle(r: 2.6, center: [p, 0]) + polygon([[
 hook = extrude(hook_plan, 7, down: true)
 sketch top_plan on xz(7.4) { top = path([-p / 2 + 0.25, 3.1], line([p / 2 - 0.25, 3.1]), line([p / 2 - 0.25, 4.2]), arc([-p / 2 + 0.25, 4.2], through: [0, 5.4])) }
 top = extrude(top_plan, 14.8, down: true)''')),
- copies=lambda V: dict(drum=[(-((V['n']*V['pitch']-2*math.pi*(V['drum_r']+2.75))/2+.25)/2,0,0,0),(((V['n']*V['pitch']-2*math.pi*(V['drum_r']+2.75))/2+.25)/2,0,0,0)], slat=[(i*V['pitch']-60,0,60,0) for i in range(int(V['n']))]),
+ asm_edit=wrapped, copies=lambda V: dict(drum=[(-((V['n']*V['pitch']-2*math.pi*(V['drum_r']+2.75))/2+.25)/2,0,0,0),(((V['n']*V['pitch']-2*math.pi*(V['drum_r']+2.75))/2+.25)/2,0,0,0)], slat=[(i*V['pitch']-60,0,60,0) for i in range(int(V['n']))]),
  motion='''
 SECONDS = 5
 V = chosen(__file__); N, P, RD = int(V["n"]), V["pitch"], V["drum_r"]; R = RD + 2.75; L = (N * P - 2 * math.pi * R) / 2 + .25; PER = 2 * L + 2 * math.pi * R

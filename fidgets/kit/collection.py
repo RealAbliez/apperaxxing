@@ -12,10 +12,11 @@ def squeeze(text):
 def anchor(d):
     """The toy's first part and where it rests, so the whole toy can be placed by it."""
     keep = d / "out/anchor.json"; s = (d / "project/main.asm.txt").read_text(); tag = hashlib.sha1(s.encode()).hexdigest()
-    if keep.exists() and json.loads(keep.read_text())[0] == tag: _, n, v = json.loads(keep.read_text()); return n, np.array(v)
+    if keep.exists() and json.loads(keep.read_text())[0] == tag and len(json.loads(keep.read_text())) == 4: _, n, v, b = json.loads(keep.read_text()); return n, np.array(v), b
     m = re.search(r'use (\w+) = \w+\("[^"]+"(, copies: \d+)?', s); n = m[1] + ("[0]" if m[2] else "")
     text = subprocess.run(["cad", str(d / "project"), "--places"], capture_output=True, text=True).stdout
-    g = re.search(r"^main\.asm#%s(?:\.\S+)? \(.*?\): origin \[([^\]]+)\] mm, x \[([^\]]+)\], y \[([^\]]+)\], z \[([^\]]+)\]" % re.escape(n), text, re.M); v = [[float(v) for v in g[i].split(",")] for i in (1, 2, 4)]; keep.write_text(json.dumps([tag, n, v])); return n, np.array(v)
+    g = re.search(r"^main\.asm#%s(?:\.\S+)? \(.*?\): origin \[([^\]]+)\] mm, x \[([^\]]+)\], y \[([^\]]+)\], z \[([^\]]+)\]" % re.escape(n), text, re.M); v = [[float(v) for v in g[i].split(",")] for i in (1, 2, 4)]; stl = d / "out/anchor.stl"; subprocess.run(["cad", str(d / "project"), "--stl", str(stl)], capture_output=True); raw = np.fromfile(stl, dtype=[("n", "<f4", 3), ("v", "<f4", (3, 3)), ("z", "<u2")], offset=84)["v"].reshape(-1, 3); stl.unlink()
+    b = [float(f(raw[:, k])) for k in range(3) for f in (np.min, np.max)]; keep.write_text(json.dumps([tag, n, v, b])); return n, np.array(v), b
 def main():
     out = Path(sys.argv[1]); shutil.rmtree(out, ignore_errors=True); out.mkdir(parents=True); ids = set(map(int, sys.argv[2:])); rows = {}; bodies = 0
     for d in sorted((HERE / "toys").iterdir()):
@@ -36,8 +37,20 @@ def main():
             x += s[0] / 2; P.append((t, name, x, y)); L.append('  use %s = assembly("%s.asm")' % (name, name)); x += s[0] / 2 + 14
         y -= depth / 2
     with ThreadPoolExecutor(3) as ex: A = list(ex.map(lambda p: anchor(p[0]["dir"]), P))
-    for (t, name, x, y), (n, (o, ax, az)) in zip(P, A): L += ["  frame at_%s = place(origin: [%.4f, %.4f, %.4f], z: [%.7f, %.7f, %.7f], x: [%.7f, %.7f, %.7f])" % (name, x + o[0], y + o[1], o[2], *az, *ax), "  joint seat_%s = fixed(at_%s, %s.%s.home, same_way: true)" % (name, name, name, n)]
-    (out / "main.asm.txt").write_text("\n".join(L + ["}", ""]))
-    (out / "design.json").write_text(json.dumps({"v": 1, "createdOnFiles": {"v": 1, "at": "2026-12-23T18:20:00Z"}, "title": "Fidget toy collection", "units": "metric", "couldInjure": True}))
+    for (t, name, x, y), (n, (o, ax, az), _) in zip(P, A): L += ["  frame at_%s = place(origin: [%.4f, %.4f, %.4f], z: [%.7f, %.7f, %.7f], x: [%.7f, %.7f, %.7f])" % (name, x + o[0], y + o[1], o[2], *az, *ax), "  joint seat_%s = fixed(at_%s, %s.%s.home, same_way: true)" % (name, name, name, n)]
+    main = "\n".join(L + ["}", ""]); (out / "main.asm.txt").write_text(main)
+    box = {p[1]: a[2] for p, a in zip(P, A)}                        # then stand each toy on the floor, centred on its own spot
+    for (_, n, x, y), a in zip(P, A): b = box[n]; box[n] = [b[0] + x, b[1] + x, b[2] + y, b[3] + y, b[4], b[5]]
+    print(len(box), "measured"); rows2 = {}
+    for t, name, x, y in P: rows2.setdefault(t["family"], []).append((t, name, x, y))
+    y = 0.0
+    for fam, ts in rows2.items():
+        depth = max(box[n][3] - box[n][2] for _, n, *_ in ts) + 16; x = 0.0; y -= depth / 2
+        for _, n, ox, oy in ts:
+            b = box[n]; dx, dy, dz = x - b[0], y - (b[2] + b[3]) / 2, -b[4]; x += b[1] - b[0] + 14
+            main = re.sub(r"(frame at_%s = place\(origin: \[)([^\]]+)" % n, lambda q: q[1] + "%.4f, %.4f, %.4f" % tuple(np.array([float(v) for v in q[2].split(",")]) + [dx, dy, dz]), main)
+        y -= depth / 2
+    (out / "main.asm.txt").write_text(main)
+    (out / "design.json").write_text(json.dumps({"v": 1, "createdOnFiles": {"v": 1, "at": "2026-12-23T18:20:00Z"}, "title": "Fidget toy collection", "units": "metric", "couldInjure": True, "suggest": [{"title": "Build it", "about": "Print and assemble one toy"}, {"title": "Stress test", "about": "Do the clips survive being pressed in?"}]}))
     print(len(P), "toys", bodies, "bodies", len(list(out.iterdir())), "files", round(sum(f.stat().st_size for f in out.iterdir()) / 1e6, 1), "MB")
 main()

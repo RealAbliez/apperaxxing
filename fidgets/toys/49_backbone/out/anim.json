@@ -1,8 +1,8 @@
 {
  "bodies": {
   "bone[0]": {
-   "max_step_deg": 16.5,
-   "max_step_mm": 9.65,
+   "max_step_deg": 5.6,
+   "max_step_mm": 4.6,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 6286,
@@ -11,8 +11,8 @@
    "material": "PETG"
   },
   "bone[1]": {
-   "max_step_deg": 9.0,
-   "max_step_mm": 9.51,
+   "max_step_deg": 3.0,
+   "max_step_mm": 3.95,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 6286,
@@ -22,7 +22,7 @@
   },
   "bone[2]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 10.38,
+   "max_step_mm": 4.05,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 6286,
@@ -31,8 +31,8 @@
    "material": "PETG"
   },
   "bone[3]": {
-   "max_step_deg": 8.8,
-   "max_step_mm": 10.38,
+   "max_step_deg": 3.0,
+   "max_step_mm": 4.05,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 6286,
@@ -41,8 +41,8 @@
    "material": "PETG"
   },
   "bone[4]": {
-   "max_step_deg": 16.6,
-   "max_step_mm": 8.66,
+   "max_step_deg": 5.6,
+   "max_step_mm": 3.57,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 6286,
@@ -51,8 +51,8 @@
    "material": "PETG"
   },
   "bone[5]": {
-   "max_step_deg": 21.9,
-   "max_step_mm": 8.19,
+   "max_step_deg": 7.4,
+   "max_step_mm": 3.02,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 6286,
@@ -61,8 +61,8 @@
    "material": "PETG"
   },
   "bone[6]": {
-   "max_step_deg": 23.3,
-   "max_step_mm": 12.54,
+   "max_step_deg": 8.0,
+   "max_step_mm": 4.46,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 6286,
@@ -71,8 +71,8 @@
    "material": "PETG"
   },
   "head": {
-   "max_step_deg": 22.3,
-   "max_step_mm": 16.7,
+   "max_step_deg": 7.6,
+   "max_step_mm": 5.96,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 4366,
@@ -81,8 +81,8 @@
    "material": "PETG"
   },
   "tail": {
-   "max_step_deg": 21.2,
-   "max_step_mm": 13.78,
+   "max_step_deg": 7.3,
+   "max_step_mm": 6.02,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 4934,
@@ -92,8 +92,8 @@
   }
  },
  "seconds": 7.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 2,
- "glb_kb": 287,
+ "glb_kb": 319,
  "source": "7b6b43ac2ea8a4a7"
 }

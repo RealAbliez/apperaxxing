@@ -1,10 +1,10 @@
 {
  "notes": [
   "NOTE slat.part: separate solids have become one",
-  "WARNING Some parts OVERLAP, as listed near the start (14 in all). Fix any that you caused.",
-  "ERROR [\"main.asm\"] The check \"no_collisions(sweep: [])\" FAILS. These share room: `slat[0]` and `slat[1]`, `slat[1]` and `slat[2]`, `slat[2]` and `slat[3]`, `slat[3]` and `slat[4]`, `slat[4]` and `slat[5]`, `slat[5]` and `slat[6]`, `slat[6]` and `slat[7]`, `slat[7]` and `slat[8]`, `slat[8]` and `slat[9]`, `slat[9]` and `slat[10]`, `slat[10]` and `slat[11]`, `slat[11]` and `slat[12]`, and 2 more."
+  "WARNING Some parts OVERLAP, as listed near the start (3 in all). Fix any that you caused.",
+  "ERROR [\"main.asm\"] The check \"no_collisions(sweep: [])\" FAILS. These share room: `slat[0]` and `slat[1]`, `slat[1]` and `slat[2]`, `slat[8]` and `slat[9]`."
  ],
- "kernel_sweep": "FAILS. These share room: `slat[0]` and `slat[1]`, `slat[1]` and `slat[2]`, `slat[2]` and `slat[3]`, `slat[3]` and `slat[4]`, `slat[4]` and `slat[5]`, `slat[5]` and `slat[6]`, `slat[6]` and `slat[7]`, `slat[7]` and `slat[8]`, `slat[8]` and `slat[9]`, `slat[9]` and `slat[10]`, `slat[10]` and `slat[11]`, `slat[11]` and `slat[12]`, and 2 more.",
+ "kernel_sweep": "FAILS. These share room: `slat[0]` and `slat[1]`, `slat[1]` and `slat[2]`, `slat[8]` and `slat[9]`.",
  "filament_g": 31.0,
  "walls": {
   "chassis.part": "FAILS. It is 0.5 mm. It is thinnest near [-2.5, -8.1, -8.2] mm.",
@@ -321,7 +321,7 @@
   "fps": 24,
   "fingers": 1,
   "glb_kb": 273,
-  "source": "00c16d4c2c226b58"
+  "source": "e0f8f2f7c4d31a41"
  },
  "optimum": {
   "objective": "Rise and fall felt by the thumb, mm (minimise)",
@@ -346,5 +346,5 @@
  "fails": [],
  "warnings": [],
  "pass": true,
- "source": "00c16d4c2c226b58"
+ "source": "e0f8f2f7c4d31a41"
 }

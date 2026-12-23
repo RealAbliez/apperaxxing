@@ -23,8 +23,8 @@
    "material": "PETG"
   },
   "cam": {
-   "max_step_deg": 11.2,
-   "max_step_mm": 4.38,
+   "max_step_deg": 5.6,
+   "max_step_mm": 4.03,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 45.0,
    "tris": 2288,
@@ -34,7 +34,7 @@
   },
   "button": {
    "max_step_deg": 0.0,
-   "max_step_mm": 1.99,
+   "max_step_mm": 0.75,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 4950,
@@ -54,8 +54,8 @@
   }
  },
  "seconds": 5.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 968,
+ "glb_kb": 972,
  "source": "2e87acdf16fd2010"
 }

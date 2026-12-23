@@ -2,7 +2,7 @@
 
 Fifty printable fidget toys, each built on a different mechanism, with CAD, an animated 3D model, a short film and print files for every one.
 
-**Nothing here has been printed or tried by people yet.** All 49 toys pass the computer checks below. Those are calculations, so read them as estimates. Have someone qualified check a design before anyone relies on it, above all for a child. Small parts can choke a child under three.
+**Nothing here has been printed or tried by people yet.** All 50 toys pass the computer checks below. Those are calculations, so read them as estimates. Have someone qualified check a design before anyone relies on it, above all for a child. Small parts can choke a child under three.
 
 ## What's in each toy's folder
 
@@ -11,7 +11,7 @@ Fifty printable fidget toys, each built on a different mechanism, with CAD, an a
 | `project/` | The CAD, in Partdown (plain text). Sizes are named at the top of each part |
 | `out/model.glb` | The 3D model with its animation. Opens in Blender, Windows 3D Viewer and most web viewers |
 | `out/film.mp4` | The same animation as a film |
-| `out/print/` | STL files laid the way up they print, and `plate.3mf` with everything on one bed |
+| `out/print/` | STL files laid the way up they print, and a 3MF plate with everything arranged on one bed (one plate for each plastic) |
 | `toy.json` | How to use it, how to put it together, materials |
 | `optimize.py`, `optimum.json` | The search that chose its sizes, and what it found |
 | `out/report.json` | Results of every check |

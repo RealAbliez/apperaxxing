@@ -32,7 +32,7 @@
   },
   "bead[0]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 4.07,
+   "max_step_mm": 1.37,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -42,7 +42,7 @@
   },
   "bead[1]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 4.08,
+   "max_step_mm": 1.37,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -52,7 +52,7 @@
   },
   "bead[2]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 4.08,
+   "max_step_mm": 1.37,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -62,7 +62,7 @@
   },
   "bead[3]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 4.08,
+   "max_step_mm": 1.37,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -72,7 +72,7 @@
   },
   "bead[4]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 4.07,
+   "max_step_mm": 1.37,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -82,7 +82,7 @@
   },
   "bead[5]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 3.98,
+   "max_step_mm": 1.33,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -92,7 +92,7 @@
   },
   "bead[6]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 4.07,
+   "max_step_mm": 1.37,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -102,7 +102,7 @@
   },
   "bead[7]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 4.08,
+   "max_step_mm": 1.37,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -112,7 +112,7 @@
   },
   "bead[8]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 4.08,
+   "max_step_mm": 1.37,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -122,7 +122,7 @@
   },
   "bead[9]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 4.08,
+   "max_step_mm": 1.37,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -132,7 +132,7 @@
   },
   "bead[10]": {
    "max_step_deg": 0.0,
-   "max_step_mm": 4.07,
+   "max_step_mm": 1.37,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1342,
@@ -142,7 +142,7 @@
   },
   "driver": {
    "max_step_deg": 0.0,
-   "max_step_mm": 3.98,
+   "max_step_mm": 1.33,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
    "tris": 1394,
@@ -152,8 +152,8 @@
   }
  },
  "seconds": 6.0,
- "fps": 8,
+ "fps": 24,
  "fingers": 1,
- "glb_kb": 248,
+ "glb_kb": 263,
  "source": "2b0ddcada2889b2b"
 }

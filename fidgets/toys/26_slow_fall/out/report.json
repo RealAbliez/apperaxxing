@@ -6,8 +6,8 @@
  "filament_g": 34.0,
  "walls": {
   "cap.part": "passes. It is 3.2 mm. It is thinnest near [-0.6, 5, 58.2] mm.",
-  "column.part": "passes. It is 2.152 mm. It is thinnest near [-4.5, -1.1, 60] mm.",
-  "nut.part": "passes. It is 6.307 mm. It is thinnest near [-1.5, 11.6, 9.1] mm."
+  "column.part": "passes. It is 2.153 mm. It is thinnest near [-4.6, -0.9, 60] mm.",
+  "nut.part": "passes. It is 6.149 mm. It is thinnest near [-14.3, 3.3, 0.9] mm."
  },
  "overhangs": {
   "cap.part": {
@@ -72,7 +72,7 @@
   "fps": 24,
   "fingers": 2,
   "glb_kb": 1007,
-  "source": "37cbdaa31af488dd"
+  "source": "e42e2414395b797e"
  },
  "optimum": {
   "objective": "Time to spin down at middling friction, s (maximise)",
@@ -95,10 +95,8 @@
   }
  },
  "bodies": 3,
- "fails": [
-  "animation: nut turns 111 deg between frames, which strobes"
- ],
+ "fails": [],
  "warnings": [],
- "pass": false,
- "source": "37cbdaa31af488dd"
+ "pass": true,
+ "source": "e42e2414395b797e"
 }

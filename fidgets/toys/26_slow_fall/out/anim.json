@@ -11,11 +11,11 @@
    "material": "PETG"
   },
   "nut": {
-   "max_step_deg": 111.3,
-   "max_step_mm": 10.52,
+   "max_step_deg": 67.2,
+   "max_step_mm": 8.55,
    "loop_gap_mm": 0.0,
    "loop_gap_deg": 0.0,
-   "tris": 18242,
+   "tris": 18246,
    "file": "nut.part",
    "color": "#c8e04a",
    "material": "PETG"
@@ -35,5 +35,5 @@
  "fps": 24,
  "fingers": 2,
  "glb_kb": 1007,
- "source": "37cbdaa31af488dd"
+ "source": "e42e2414395b797e"
 }

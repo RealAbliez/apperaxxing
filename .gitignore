@@ -17,3 +17,4 @@ fidgets/toys/*/out/*
 !fidgets/toys/*/out/print/
 fidgets/toys/*/project/*.mesh.txt
 fidgets/gallery/site/
+fidgets/gallery/c/
