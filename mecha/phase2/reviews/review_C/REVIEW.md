@@ -345,3 +345,98 @@ If the foot may carry a side force of 0.3 of its load meanwhile (assumed), 12 mm
 3. **Small:** state the 20 bar margin, the V1 and V2 link and the AC1 precharge; complete the 80 t package; correct the two references and the 12 kg.
 
 Everything else that is open needs a maker, a rig, the assessor or another package.
+
+## Recheck 3
+Package B, repair 4 (`report.md` of 24 December, params P2-1.0). Only the five points asked for were checked. Own scripts: `check_repair3.py`, `check_repair3b.py`; results `repair3_own.json`, `repair3b_own.json`, `repair3_halfjam.txt`. B's `calc.py` was run in a copy: it ends without error and gives the filed numbers. Nothing here has been tested on hardware.
+
+| Point | State | Severity of what is left |
+|---|---|---|
+| R1, a limiter stuck **wide open** or shut | Closed by calculation, if the valve bank's own port sensors are good enough | Minor |
+| **R1, a limiter jammed part open** | **Not closed.** Larger hole than B states | **Major** |
+| R2, press-down time | Closed by calculation | Minor: package E's rerun is due |
+| Engine package at 80 t | Closed by calculation | Major until Cummins and Rexroth answer |
+| CR-C16, CR-C17 | Fit the circuit | Major: 260 kN is open. Minor: 5 bar spare in the feed supply |
+| List of failures | **Not complete** | Minor to fix, but two of the missing items matter |
+
+### 1. R1: the limiter test
+**Inflow is now readable.** I get the same figures: good 80 bar, wide open 244, shut 0; level setting 90, 233 or 207, 13. (I treat only the added level cartridge as jammed at 233 bar; B's 207 is the lower case.) With sensors 2 x 15 bar, spool opening 5 % and limiter setting 5 % all added, a good limiter reads 35 to 128 bar (44 to 140 on the level setting) and a wide-open one at least 197. Those extremes lie just outside the pass band, so they give a false alarm, not a missed fault. A spool opening 20 % off gives a false alarm, not a missed fault. 67 s for eight legs repeats.
+
+Two limits on that:
+- **The reading needs a sensor between spool and limiter.** The pressure sensors at the cylinders sit after the limiter and would show 287 bar difference whatever the limiter does. The only sensors in the right place are those inside the CMA200 (`signal_list.csv:30`, "2 pressures", maker data TO VERIFY). B's 1 % and 2.5 % are not maker figures for them. `components.yaml:78` says only "port sensor".
+- **"At every port, even if all sensor errors add up" (`report.md:12`) is not right for two joint readings.** The knee rod with LE on has 0.33 deg between good and open, and the knee bore on level setting 0.34 deg between good and shut. All errors added make 0.40 deg. B's 0.28 is the root of squares. Reading both for longer (0.7 s for the knee rod) cures it at no cost.
+
+**The part-open jam is the real gap.** B admits that a limiter that lets 69 l/min through in a fault can pass (`report.md:57`). That is the **inflow** test, and I get the same 69 l/min at 216 bar (46 % of wide open, 85 l/min at 330 bar). B does not give the figure for the **outflow** test. Those are separate cartridges, and they are the ones that let a leg sink. The angle reading is coarse:
+
+| Outflow cartridge | Good, deg | Largest jam that still passes, share of wide open | Flow in a fault at 216 bar, l/min (right / hidden / wide open) |
+|---|---|---|---|
+| **Hip pair, 0.40 s** | 0.43 | **76 %** | 38 / **114** / 149 |
+| Hip pair, read for 1.0 s | 1.08 | 59 % | 38 / 87 / 149 |
+| Knee bore | 0.74 | 46 % | 38 / 69 / 149 |
+| Knee rod | 1.17 | 96 % | 19 / 72 / 75 |
+| Yaw bore | 1.58 | 37 % | 27 / 39 / 104 |
+
+This takes the tightest limit that gives no false alarms (5 % setting and 0.14 deg). B gives no pass limits for the angles.
+
+**What it does.** In a leg loss alone, nothing: the spool still sets the flow. It counts only if the gait computer also fails. By hand, a jam of 69 l/min lets that leg sink 2.3 mm more before the valves shut, which can move up to 35 kN to its neighbours. I then ran a copy of package E's own fault model with only the jammed orifice changed (25 deg, one safety set shutting the valves). It is a short random search, so the loads are lower bounds:
+
+| Jammed cartridge | 76.5 t | 80 t | Limit |
+|---|---|---|---|
+| None | - | 349 kN | 373 |
+| Inflow hidden (46 %), any port | 361 | 369 | 373, passes with 1 % |
+| **Hip outflow hidden (76 %)** | **379** | **390** | **Fails** |
+| Hip outflow, read for 1.0 s (59 %) | - | **391** | **Fails** |
+| Wide open | 419 | 403 | Fails, and the test finds it |
+
+So **a jam the test cannot see can break the 373 kN limit, at 76.5 t as well.** It needs two faults: the hidden jam and a computer fault in the same walk. A longer reading does not cure it. A pressure reading would: run the outflow with the leg spool part open to tank, as is now done for the inflow. The limit must then be set with package E at about 46 % or less.
+
+### 2. R2: the press-down
+- **The times repeat.** With 49 l/min from the knee rod I get 0.27 / 0.35 / 0.44 s on the level and 0.30 / 0.38 / 0.47 s on slopes for 0 / 12 / 27 mm of give. The knee rod is no longer the slowest part.
+- **The next leg is ready after 0.38 s level and 0.50 s on slopes** at 12 mm (B 0.40 and 0.50), of 0.53.
+- **Little is spare on slopes.** If the foot meets the ground early (B adds 0.05 s) it is 0.55 s. With 27 mm of give it is 0.59 s. The machine then waits a moment. The speeds hold up to 0.65 s, so R07 stands.
+- **Checked and harmless:** with the swing pilots off 0.05 s early the wide knee checks also shut. The knee rod still gives off 160 to 300 l/min at that moment. If the checks need 30 ms to shut, as B's figures imply, the foot is 0 to 1 mm out of place at contact. If they shut at once it is 5 to 13 mm. The rig test should look at this.
+- **Still due:** package E has not rerun its fault cases with 49 l/min on the landing leg (CR-B28).
+
+### 3. The engine package at 80 t
+| Item | B | Mine |
+|---|---|---|
+| Speed, level / up / down, m/s | 0.275 / 0.112 / 0.112 | 0.274 / 0.119 / 0.113 |
+| Level with an even foot path | 0.259 | 0.264 |
+| Level without P3 | 0.242 | 0.242 |
+| Engine at 0.25 / at 0.275, limit 345 kW | 297 / 336 | 293 / 325 |
+| Swing rail at 0.275, needed / held, bar | 188 / 190 | 179 / 190 |
+| Limiters at 0.275 | 99 % | 100 % |
+| Parts list, power group / leg, kg | 6 884 / 1 248 | 6 881 / 1 248 |
+
+- **R07 is met by calculation at 80 t.** The 10 % on the level has no reserve, as B says.
+- **What B no longer says: the body cannot be steered in height at 0.275 m/s.** The knee limiter is fully used by walking. At the worst instant the height control left is 0 mm/s at 0.275 and 10 mm/s at 0.25, against package E's 15. B's own `calc_leg.py` still prints the 10 mm/s at 0.25, but this report has dropped it. The usable level speed is therefore nearer 0.25 than 0.275 until package E accepts less.
+- **Cummins data.** I saw them only as search excerpts of the maker's pages; I did not open the site. They list a Stage V rating of 373 kW (500 hp) at 1 800 rpm with 2 169 Nm at 1 400 rpm. 373 kW at 1 800 is 1 979 Nm, so 363 kW at 1 750 rpm needs torque just flat below 1 800. The published points allow that. **No excerpt gives a figure at 1 750 rpm or a continuous rating.** Dry mass is 862 kg on the web page and 930 in a bulletin; B uses the higher one.
+- **Params D-36 still says 383 kW** (`params.yaml:306`). That is the other rating, at 1 900 rpm. B uses 373.
+- **Mass repeats** within 3 kg. The limits are 7 100 and 1 250; the leg has 2 kg left. The pumps in line depend on through-drive figures that no maker has confirmed. If Rexroth refuses, the fallback is 42 kg too heavy.
+
+### 4. CR-C16 and CR-C17
+- **Feed supply 185 bar:** 1.05 x 130 + 14 + 14 + 10 + 5 = 179.5 bar needed. 5.5 bar is spare. A reducing valve that sags by 3 % uses all of it. B should state its tolerance.
+- **Tilt relief 75 bar:** with the reliefs alone, 5 % high, my static push rises from 219 to 246 kN. B and C have 222 and 260. All are above the accidental 200 kN. **It fails when both trips are dead.** Params D-37 records it as open and not accepted. The structure or the relief must change, or someone must accept it by name.
+- **Slew damper:** with both lines trapped at 70 bar the high line reaches 137 bar at 111 kNm and 164 at 147 kNm, below its 210 rating. The low line stays at 38 bar or more, above the 30 bar precharge, so both dampers work. Oil 20 K warmer lifts the trapped 70 bar to about 102; oil 20 K colder drops it to 51. Both are acceptable. The trap pressure must be read before every cut, because the damper works much less well without it (B: 153 not 127 kNm).
+- **Order of work:** the limiter test before levelling back is right.
+
+### 5. Is the list of failures complete?
+No. Section 8 is the table a reader will use. These are missing from it:
+
+| Missing in section 8 | Where it is now |
+|---|---|
+| **Hidden hip outflow jam plus computer fault, 379 to 391 kN of 373** | Nowhere |
+| **Height control 10 mm/s at 0.25 and 0 at 0.275, 15 wanted** | Nowhere; dropped since the last issue |
+| Lost leg, peak 484 of 463 kN at 80 t | Section 5 |
+| 280 bar foothold rule at 80 t | Section 5 |
+| Fault with frozen load signals, 374-379 kN at 80 t | Section 5 |
+| Static push 260 of 200 kN with both trips dead | Section 7 |
+| R11, output below target | Section 6 |
+| Without P3 0.066 m/s downhill; one accumulator 0.235; ground resistance doubled 0.225 | Section 3 |
+| Cold start at -10 deg C without heat | Section 4 |
+
+Section 8 also quotes 401 and 382 kN for 76.5 t only, not 409-419 at 80 t. `components.yaml:49` still points to report section 11; it is now section 9. SF02 at PL d for eight legs is listed correctly as not proven.
+
+### 6. Still open from earlier rechecks
+M3 and N4 (trip and slide: rig test, friction 0.92), M8 (safety level per leg or per machine: assessor), minor 4 (short cylinders: maker), N1 (with package E), N6 (P3 through drive: maker), all maker data. The 12 kg a leg is now traced: closed.
+
+**Before the next freeze:** (1) add a pressure reading to the hip outflow test, with pass limits agreed with package E; (2) put the nine missing items in section 8; (3) correct the claim in `report.md:12` and the 383 kW in D-36.

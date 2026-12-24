@@ -1,0 +1,17 @@
+Half-jammed limiter runs, Recheck 3. A copy of package E's fault_model.py and sf02b.py (state of 24 Dec) with one change: the jammed cartridge passes PHI x sqrt(dp) where E has sqrt(dp), never less than a sound one.
+Case: set A sends anything, set B shuts the valves, 25 deg, one cartridge jammed. PHI = share of a wide-open cartridge; 0.01 = sound. Random search, 25 or 40 s each, one start: the loads are lower bounds.
+Any port:
+PHI 0.76 80000.0 slope settled 398 peak 434 runs 161894 ['25 deg, uphill 135, ahead', 7.0] 59
+PHI 0.46 80000.0 slope settled 369 peak 389 runs 149368 ['25 deg, uphill 225, ahead', 3.5] 52
+PHI 0.01 80000.0 slope settled 349 peak 372 runs 182881 ['25 deg, uphill 225, ahead, landing', 4.0] 52
+PHI 0.76 76500.0 slope settled 376 peak 410 runs 215472 ['25 deg, uphill 135, ahead', 7.5] 53
+PHI 0.46 76500.0 slope settled 361 peak 390 runs 215113 ['25 deg, uphill 225, ahead', 3.5] 50
+PHI 1 76500.0 slope settled 419 peak 435 runs 197103 ['25 deg, uphill 135, start and stop, landing', 18.0] 50
+PHI 0.76 80000.0 level settled 340 peak 390 runs 220501 ['10 deg, uphill 90, ahead, landing', 2.0] 47
+PHI 1 80000.0 level settled 332 peak 407 runs 181378 ['10 deg, uphill 135, ahead', 0.5] 51
+One port only (ax 0 = hip pair, 1 = knee; sense -1 = oil out of the bore, 1 = in):
+ax 0 sense -1: PHI 0.76 80000.0 slope settled 390 peak 435 runs 97472 ['25 deg, uphill 225, ahead', 3.5] 38
+ax 0 sense 1: PHI 0.46 80000.0 slope settled 366 peak 393 runs 110595 ['25 deg, uphill 225, ahead', 3.0] 36
+ax 0 sense -1: PHI 0.59 80000.0 slope settled 391 peak 427 runs 118840 ['25 deg, uphill 135, ahead', 7.5] 35
+ax 1 sense -1: PHI 0.46 80000.0 slope settled 367 peak 393 runs 150953 ['25 deg, uphill 135, ahead', 7.0] 34
+ax 0 sense -1: PHI 0.76 76500.0 slope settled 379 peak 422 runs 145629 ['25 deg, uphill 225, ahead', 3.0] 35
