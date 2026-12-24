@@ -1,7 +1,7 @@
 /** What eighty years and the people did to the Crown: torn cladding, bare frames, mismatched patches, risers, tanks, shacks under the ledges, scaffolds. Everything is laid on one face of a tower, in metres from the middle of that face. */
 import { GeoBuilder } from '../core/kit';
 import { MAT } from '../core/canon';
-import { clamp, lerp, noise2, smoothstep } from '../core/rng';
+import { clamp, hash2, lerp, noise2, smoothstep } from '../core/rng';
 import type { V3 } from '../core/types';
 import { EMBER, Rng, SODIUM, TUNG, WARMWHITE, beam, glowQuad, hexT, lamp, mixT, mulT, type P2, type T3 } from './util';
 import { hut } from './wall';
@@ -12,7 +12,7 @@ export interface Light { p: V3; w: number; r?: number }
 /** hand-placed work. v = height as a share of the tower, u = -1..1 across the face, w and h in metres */
 export type Work = { kind: 'bare' | 'shacks' | 'scaffold' | 'tanks' | 'risers' | 'boards'; v: number; u: number; w: number; h: number; /** which part of a twin, which edge of the outline */ part?: string; e?: number; glass?: boolean };
 /** how one tower has aged: share of the face under patches, number of risers per 100 m of width, colour of its water stains */
-export interface Wear { patches: number; risers: number; rust: number; salt: number; soot: number; work: Work[] }
+export interface Wear { /** 0..1, share of the small lamps and hut windows left dark */ calm?: number; patches: number; risers: number; rust: number; salt: number; soot: number; work: Work[] }
 
 const frame = (f: Face) => {
   const ends = (y: number) => { const q = f.P(clamp(y, f.y0, f.y1)); return [q[f.e], q[(f.e + 1) % q.length]] as const; }, len = (y: number) => { const [a, c] = ends(y); return Math.hypot(c[0] - a[0], c[1] - a[1]); };
@@ -31,11 +31,11 @@ export function soil(t: T3, x: number, y: number, d: number, seed: number, w: We
 }
 
 /** cladding gone: the frame behind it, floor by floor, with torn edges, sheets that have not fallen yet and a worklight or two */
-function bare(b: GeoBuilder, F: Fr, r: Rng, X: number, Y: number, w: number, h: number, L: Light[]) {
+function bare(b: GeoBuilder, F: Fr, r: Rng, X: number, Y: number, w: number, h: number, L: Light[], calm = 0) {
   const cw = 6.4, ch = 7.6, nx = Math.max(2, Math.round(w / cw)), ny = Math.max(2, Math.round(h / ch)), sd = r.next() * 90, on = (i: number, j: number) => { if (i < 0 || j < 0 || i >= nx || j >= ny) return false; const u = (i + 0.5) / nx * 2 - 1, v = (j + 0.5) / ny * 2 - 1; return Math.hypot(u * 0.92, v * 0.96) + 0.75 * (noise2(i * 0.7 + sd, j * 0.55) - 0.5) < 0.98; }, x = (i: number) => X - w / 2 + i * cw, y = (j: number) => Y - h / 2 + j * ch; let lit = 0;
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) {
     if (!on(i, j)) continue; b.set({ mat: MAT.concrete, tint: mulT([0.1, 0.095, 0.088], r.range(0.5, 1.5)), grime: 1 }); quad(b, F, x(i), x(i + 1), y(j), y(j + 1), 0.4);
-    if (r.chance(0.17)) { const C = r.pick([TUNG, EMBER, WARMWHITE, TUNG]), g = r.range(0.35, 1.7), Z = mulT(C, 0.25), a = F.pt(x(i) + 0.9, y(j) + 1.2, 0.7), c = F.pt(x(i + 1) - 0.9, y(j) + 1.2, 0.7), d = F.pt(x(i + 1) - 0.9, y(j + 1) - 1.6, 0.7), e = F.pt(x(i) + 0.9, y(j + 1) - 1.6, 0.7); glowQuad(b, a, c, d, e, g, r.chance(0.5) ? [C, Z, Z, C] : [Z, Z, C, C], r.chance(0.2) ? 0.41 : 0); lit++; }
+    if (r.chance(0.17)) { const C = r.pick([TUNG, EMBER, WARMWHITE, TUNG]), g = r.range(0.35, 1.7), Z = mulT(C, 0.25), a = F.pt(x(i) + 0.9, y(j) + 1.2, 0.7), c = F.pt(x(i + 1) - 0.9, y(j) + 1.2, 0.7), d = F.pt(x(i + 1) - 0.9, y(j + 1) - 1.6, 0.7), e = F.pt(x(i) + 0.9, y(j + 1) - 1.6, 0.7); const cols: [T3, T3, T3, T3] = r.chance(0.5) ? [C, Z, Z, C] : [Z, Z, C, C], fk = r.chance(0.2) ? 0.41 : 0; if (hash2(i + sd, j) >= calm) { glowQuad(b, a, c, d, e, g, cols, fk); lit++; } }
     else if (r.chance(0.16)) { b.set({ mat: MAT.tarp, tint: r.pick(['#77725f', '#5d5a50', '#6b4a38', '#4b5058']), grime: 0.7 }); quad(b, F, x(i) + r.range(0, 1.5), x(i + 1) - r.range(0, 1.5), y(j) + r.range(0, 3), y(j + 1), 1.9); }
   }
   for (let j = 0; j <= ny; j++) for (let i = 0; i < nx; i++) if (on(i, j) || on(i, j - 1)) { b.set({ mat: MAT.concrete, tint: mulT([0.92, 0.88, 0.8], r.range(0.6, 1.08)), grime: 0.35 }); const s = r.chance(0.08) ? r.range(-2.4, -0.8) : 0; beam(b, F.pt(x(i), y(j), 1.2), F.pt(x(i + 1), y(j) + s, 1.2), 2.4, 2); }
@@ -51,8 +51,8 @@ function scaffold(b: GeoBuilder, F: Fr, r: Rng, X: number, Y: number, w: number,
   lamp(b, F.pt(X, Y + h * 0.1, 8), 1.4, WARMWHITE, 20); L.push({ p: F.pt(X, Y + h * 0.1, 11), w: 260, r: 3 });
 }
 /** a hamlet hanging from a ledge: thick against it, ragged below, with its props, decks and lamps */
-function shacks(b: GeoBuilder, F: Fr, r: Rng, X: number, Y: number, w: number, h: number, L: Light[]) {
-  const k = r.next() * 99; let n = 0; for (let y = Y - 6; y > Y - h; y -= r.range(4.6, 6.6)) { const v = (Y - y) / h, half = w / 2 * (1 - 0.75 * v ** 1.4) * r.range(0.6, 1.1), c = X + (noise2(y / 14, k) - 0.5) * w * 0.5; let x = c - half; while (x < c + half) { const hw = r.range(5, 11); if (noise2(x / 11 + k, y / 10) > 0.3 + 0.12 * v) { b.at(F.pt(x + hw / 2, y + r.range(-0.7, 0.7), r.range(-0.3, 0.8)), () => hut(b, r, hw, r.range(4, 6.4), r.range(4, 9), 1.3), F.ry(y) + r.range(-0.07, 0.07)); n++; } x += hw + r.range(0, 2); } if (r.chance(0.6)) { b.set({ mat: MAT.wood, tint: '#57493b', grime: 0.8 }); beam(b, F.pt(c - half - 1, y - 0.3, 3.6), F.pt(c + half + 1, y - 0.3, 3.6), 7, 0.6); } if (r.chance(0.5)) lamp(b, F.pt(c + r.range(-0.9, 0.9) * half, y + 2.6, 7.6), 0.9, r.pick([SODIUM, TUNG, WARMWHITE]), 15, r.chance(0.12) ? 0.13 : 0); }
+function shacks(b: GeoBuilder, F: Fr, r: Rng, X: number, Y: number, w: number, h: number, L: Light[], calm = 0) {
+  const k = r.next() * 99; let n = 0; for (let y = Y - 6; y > Y - h; y -= r.range(4.6, 6.6)) { const v = (Y - y) / h, half = w / 2 * (1 - 0.75 * v ** 1.4) * r.range(0.6, 1.1), c = X + (noise2(y / 14, k) - 0.5) * w * 0.5; let x = c - half; while (x < c + half) { const hw = r.range(5, 11); if (noise2(x / 11 + k, y / 10) > 0.3 + 0.12 * v) { b.at(F.pt(x + hw / 2, y + r.range(-0.7, 0.7), r.range(-0.3, 0.8)), () => hut(b, r, hw, r.range(4, 6.4), r.range(4, 9), hash2(n, k) < calm ? 0.05 : 1.3), F.ry(y) + r.range(-0.07, 0.07)); n++; } x += hw + r.range(0, 2); } if (r.chance(0.6)) { b.set({ mat: MAT.wood, tint: '#57493b', grime: 0.8 }); beam(b, F.pt(c - half - 1, y - 0.3, 3.6), F.pt(c + half + 1, y - 0.3, 3.6), 7, 0.6); } if (r.chance(0.5)) { const p = F.pt(c + r.range(-0.9, 0.9) * half, y + 2.6, 7.6), C = r.pick([SODIUM, TUNG, WARMWHITE]), fk = r.chance(0.12) ? 0.13 : 0; if (hash2(y, k) >= calm) lamp(b, p, 0.9, C, 15, fk); } }
   for (let i = 0; i < w / 7; i++) { b.set({ mat: MAT.rustMetal, tint: '#5a4538', grime: 0.8 }); const x = X + r.range(-0.48, 0.48) * w; beam(b, F.pt(x, Y - r.range(2, h * 0.6), 6), F.pt(x + r.range(-2, 2), Y - h * r.range(0.4, 1) - 6, 0.3), 0.8); }
   L.push({ p: F.pt(X, Y - h * 0.35, 15), w: 90 + n * 9, r: 5 });
 }
@@ -77,5 +77,5 @@ export function age(b: GeoBuilder, f: Face, H: number, part: string, w: Wear, L:
   const F = frame(f), r = new Rng(f.seed), W = F.len((f.y0 + f.y1) / 2); if (W < 16) return;
   patches(b, F, f, r, W * (f.y1 - f.y0) / 1000 * w.patches * (f.glass ? 0.7 : 1)); const n = Math.round(W / 100 * w.risers * (f.glass ? 0.4 : 0.6) * r.range(0.7, 1.4) * clamp((f.y1 - f.y0) / 160, 0.3, 1.4)); for (let i = 0; i < n; i++) { const y0 = lerp(f.y0, f.y1, r.range(0, 0.55)); riser(b, F, r, r.range(-0.42, 0.42) * W, y0, Math.min(f.y1 - 5, y0 + r.range(50, 200))); }
   for (const q of w.work) { const y = q.v * H; if (y < f.y0 || y >= f.y1 || !!q.glass !== f.glass || (q.part && q.part !== part) || (q.e !== undefined && q.e !== f.e)) continue; const near = q.kind === 'shacks' || q.kind === 'tanks' ? f.belts.reduce((a, c) => Math.abs(c - y) < Math.abs(a - y) ? c : a, f.y1) : y, Y = Math.abs(near - y) < 45 ? near : y, l = F.len(Y) / 2, wd = Math.min(q.w, l * 1.9), X = clamp(q.u * l, -l + wd / 2, l - wd / 2);
-    if (q.kind === 'bare') bare(b, F, r, X, Y, wd, q.h, L); else if (q.kind === 'scaffold') scaffold(b, F, r, X, Y, wd, q.h, L); else if (q.kind === 'shacks') shacks(b, F, r, X, Y - 1, wd, q.h, L); else if (q.kind === 'tanks') tanks(b, F, r, X, Y + 2, wd); else if (q.kind === 'risers') { for (let i = 0; i < 3; i++) riser(b, F, r, X + (i - 1) * 7, Y - q.h / 2 + r.range(0, 30), Y + q.h / 2 - r.range(0, 40)); } else patches(b, F, { ...f, y0: Math.max(f.y0, Y - q.h / 2), y1: Math.min(f.y1, Y + q.h / 2) }, r, wd * q.h / 90); }
+    if (q.kind === 'bare') bare(b, F, r, X, Y, wd, q.h, L, w.calm); else if (q.kind === 'scaffold') scaffold(b, F, r, X, Y, wd, q.h, L); else if (q.kind === 'shacks') shacks(b, F, r, X, Y - 1, wd, q.h, L, w.calm); else if (q.kind === 'tanks') tanks(b, F, r, X, Y + 2, wd); else if (q.kind === 'risers') { for (let i = 0; i < 3; i++) riser(b, F, r, X + (i - 1) * 7, Y - q.h / 2 + r.range(0, 30), Y + q.h / 2 - r.range(0, 40)); } else patches(b, F, { ...f, y0: Math.max(f.y0, Y - q.h / 2), y1: Math.min(f.y1, Y + q.h / 2) }, r, wd * q.h / 90); }
 }

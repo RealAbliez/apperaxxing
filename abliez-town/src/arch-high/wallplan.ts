@@ -77,7 +77,7 @@ export const SOURCES: Source[] = [{ s: 886, y: 784, w: 19, kind: 'burst', seed: 
 for (const q of SOURCES) { if (Math.abs(q.s + 718) < 12) q.kind = 'pipe'; if (Math.abs(q.s - 3638) < 12) q.kind = 'plug'; }
 const wounds = new Map<number, Source[]>(); for (const q of SOURCES) for (let i = Math.floor((q.s - 130) / 60); i <= Math.floor((q.s + 130) / 60); i++) wounds.set(i, [...(wounds.get(i) ?? []), q]);
 /** the wet round a wound: a black halo, then a stain that widens as it runs down. 1 = dry */
-export function wet(s: number, y: number) { let k = 1; for (const q of wounds.get(Math.floor(s / 60)) ?? []) { const u = s - q.s, v = y - q.y - 6, g = q.w > 15 ? 98 : 26 + q.w * 2.2, n = 0.55 + 0.9 * noise2(s / 13 + q.seed, y / 80, 3); if (v > -20) k = Math.min(k, lerp(0.2, 1, smoothstep(0.45, 1.25, Math.hypot(u, v * 0.62) / (g * n)))); else { const h = (g * 0.72 - v * 0.055) * n, f = smoothstep(620, 90, -v); k = Math.min(k, lerp(1, lerp(1, 0.24, f), smoothstep(1.3, 0.55, Math.abs(u) / h))); } } return k; }
+export function wet(s: number, y: number) { let k = 1; for (const q of wounds.get(Math.floor(s / 60)) ?? []) { const u = s - q.s, v = y - q.y - 6, g = q.w > 15 ? 98 : 26 + q.w * 2.2, n = 0.55 + 0.9 * noise2(s / 13 + q.seed, y / 80, 3); if (v > -20) k = Math.min(k, lerp(q.kind === 'burst' ? 0.55 : 0.2, 1, smoothstep(0.45, 1.25, Math.hypot(u, v * 0.62) / (g * n)))); else { const h = (g * 0.72 - v * 0.055) * n, f = smoothstep(620, 90, -v); k = Math.min(k, lerp(1, lerp(1, 0.24, f), smoothstep(1.3, 0.55, Math.abs(u) / h))); } } return k; }
 /** where water leaves the Wall. Agent 8 hangs waterfalls here */
 export const LEAKS: Leak[] = PLAN.leaks;
 
