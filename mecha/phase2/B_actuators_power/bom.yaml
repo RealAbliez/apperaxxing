@@ -1,4 +1,4 @@
-# Package B bill of materials, params P2-0.6. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package B bill of materials, params P2-0.7. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
 - id: B-AC-01
   name: Accumulator 32 l, swing rail
@@ -221,6 +221,23 @@ items:
   supplier: Liebherr Components
   source: S-B8
   status: specified
+- id: B-GD-01
+  name: Walk-on cover over the valves on the rear crossing, 2.10 x 0.60 m, two hinged halves, aluminium
+  assembly: AC
+  qty: 1
+  make_or_buy: make
+  maker: fabrication
+  model: own design, 5 mm 6082-T6 tread plate on 60 x 40 x 4 beams
+  unit_mass_kg: 45.2
+  unit_cost_gbp:
+    value: 2500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: UK fabricator
+  source: A
+  status: 'CR-D10; mass on the access line. TO VERIFY: ISO 2867 loads, clash with package A'
 - id: B-HO-01
   name: Leg hose, pipe and guard set
   assembly: LG
@@ -494,6 +511,24 @@ items:
   supplier: Bosch Rexroth
   source: S-B14,S-B7,S-B18
   status: 'TO VERIFY: measured closing time, 39 ms calculated against 55; cover code; cover and block mass 21.5 kg are estimates'
+- id: B-LV-19
+  name: 'Cutting feed valve block: 3 proportional valves with monitored spools, 6 flow controls with rectifier plates (one per cylinder line), 2 spring-shut seat
+    valves, reducing valve 160 bar, cutter interlock valve, steel block'
+  assembly: PW
+  qty: 1
+  make_or_buy: make to specification
+  maker: Bosch Rexroth
+  model: 4WREEM 6, 32 l/min (RE 29064); 2FRM 6 B76-3X, 10Q/16Q/25Q, with Z4S 6 plates (RE 28163); M-3SEW 10; reducing valve ZDR 6
+  unit_mass_kg: 63.4
+  unit_cost_gbp:
+    value: 20800
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 20
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B19,S-B20,S-B21
+  status: 'TO VERIFY: 4WREEM 6 mass, switch logic and delivery; seat valve size 10 and reducing valve data; start-up jump of the flow controls. Block mass is an estimate'
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW

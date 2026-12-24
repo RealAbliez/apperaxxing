@@ -163,7 +163,7 @@ machine:
     pos: [-3.80, 0.00, 2.40]
     basis: 'A: 1.7 kg per kW rejected at 0.25 m/s walking, 35 deg C'
   - name: pumps and pump gearbox
-    kg: 800
+    kg: 575
     pos: [-2.10, 0.00, 2.20]
     basis: '2 x A11VLO260 and gearbox, package B'
   - name: fuel, DEF and tank
@@ -175,7 +175,7 @@ machine:
     pos: [-0.90, 0.00, 2.00]
     basis: '1 100 l oil in tank, lines, cylinders x 0.87 + tank 400 kg'
   - name: central valves, accumulators, hoses, swivel loop
-    kg: 1465
+    kg: 1690
     pos: [-0.30, 0.00, 2.00]
     basis: 'package B, CR-B6 (345 kg from engine and cooling)'
   - name: hip frame
@@ -281,6 +281,7 @@ decisions:
   D-19: lean trip 21 deg from gravity (CR-D8), so a lean sensor error cannot take leg pressure past a low-set relief
   D-20: leg yaw holding stays at PL d (package D ruling); no shared part may serve all legs of one side
   D-21: withdrawn as a safety measure (package C - no fixed device can cap the feed). Feed-speed trip and spool position checks are PL e (CR-C11)
+  D-23: one flow cap on each of the six arm feed lines, with monitored spools; a jammed spool then gives at most 25 mm/s and 112 kN (package B)
   D-22: mass band. The machine must weigh at least 72 t when cutting with empty water and 30 % fuel, and at most 76.5 t ready to work. Removable steel ballast low and rearward on the hip frame makes up the minimum and comes off as real parts use the growth allowance. Growth is never counted as ballast in any stability check
   D-5: no rear spades; R13 and R14 must pass on the feet alone, for force in any direction
   D-6: body levelling and gait interlocked; C4b needs its 5 deg levelling to survive a lost leg on 25 deg

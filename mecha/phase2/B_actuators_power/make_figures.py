@@ -3,7 +3,7 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from 
 plt.rcParams.update({'svg.fonttype':'none','font.size':7.5,'font.family':'DejaVu Sans'})
 BL,OR,AQ,GY,INK='#257de0','#f47230','#00b894','#8a8a8a','#191919'
 def circuit():
-    fg,ax=plt.subplots(figsize=(17,11.2)); ax.set_xlim(-.35,17); ax.set_ylim(0,11.6); ax.axis('off')
+    fg,ax=plt.subplots(figsize=(17,12.36)); ax.set_xlim(-.35,17); ax.set_ylim(0,12.8); ax.axis('off')
     L=lambda p,c=INK,w=1.3,ls='-':ax.plot([a for a,_ in p],[b for _,b in p],c=c,lw=w,ls=ls,solid_joinstyle='miter',zorder=1)
     T=lambda x,y,s,**k:ax.text(x,y,s,color=k.pop('color',INK),ha=k.pop('ha','center'),va=k.pop('va','center'),zorder=5,**k)
     B=lambda x,y,w,h,s='',**k:(ax.add_patch(Rectangle((x,y),w,h,fc=k.pop('fc','white'),ec=INK,lw=1.1,zorder=3)),T(x+w/2,y+h/2,s,**k))
@@ -22,7 +22,8 @@ def circuit():
     for x,y,n in ((4.35,10.75,'RV1 350'),(5.35,10.75,'AC1 20 l'),(6.35,10.75,'RV2 230'),(7.35,10.75,'AC2 32 l')):
         ax.add_patch(Rectangle((x-.35,y-.16),.7,.32,fc='white',ec=INK,lw=1,zorder=3)); T(x,y,n,fontsize=6.3); L([(x,y-.16),(x,ht if x<6 else sw)],OR if x<6 else BL,1.1); dot(x,ht if x<6 else sw,OR if x<6 else BL)
     # arm supply
-    L([(9.0,ht),(9.0,10.8),(9.3,10.8)],OR,1.5); dot(9.0,ht,OR); B(9.3,10.6,1.0,.4,'AV1 supply',fontsize=6.3); L([(10.3,10.8),(10.7,10.8)],OR,1.5); B(10.7,10.55,1.9,.9,'S7 arm valve\nCMA200, 8 sections',fontsize=6.5); B(9.3,11.05,1.0,.36,'AV2 return',fontsize=6.3); L([(10.3,11.23),(10.7,11.23)],GY,1.5); L([(9.3,11.23),(8.75,11.23)],GY,1.5); T(8.7,11.23,'tank',ha='right',fontsize=6.3); L([(12.6,11.0),(13.0,11.0)]); B(13.0,10.7,1.25,.6,'RV9, six arm ports\ndrain to tank',fontsize=6); L([(14.25,11.0),(14.6,11.0)]); B(14.6,10.7,1.95,.6,'holding valves and\narm cylinders (package C)',fontsize=6)
+    L([(9.0,ht),(9.0,10.8),(9.3,10.8)],OR,1.5); dot(9.0,ht,OR); B(9.3,10.6,1.0,.4,'AV1 supply',fontsize=6.3); L([(10.3,10.8),(10.7,10.8)],OR,1.5); B(10.7,10.55,1.9,.9,'S7 arm valve\nCMA200, 8 sections',fontsize=6.5); B(9.3,11.05,1.0,.36,'AV2 return',fontsize=6.3); L([(10.3,11.23),(10.7,11.23)],GY,1.5); L([(9.3,11.23),(8.75,11.23)],GY,1.5); T(8.7,11.23,'tank',ha='right',fontsize=6.3); L([(12.6,11.0),(14.0,11.0)]); B(14.0,10.7,1.05,.6,'RV9, six arm\nports, to tank',fontsize=6); L([(15.05,11.0),(15.25,11.0)]); B(15.25,10.7,1.5,.6,'holding valves,\narm cylinders (C)',fontsize=6)
+    L([(9.0,10.8),(9.0,12.05),(9.3,12.05)],OR,1.5); dot(9.0,10.8,OR); B(9.3,11.87,1.0,.36,'SV1 supply',fontsize=6.3); B(9.3,12.32,1.0,.36,'SV2 return',fontsize=6.3); L([(9.3,12.5),(8.75,12.5)],GY,1.5); T(8.7,12.5,'tank',ha='right',fontsize=6.3); L([(10.3,12.05),(10.7,12.05)],OR,1.5); L([(10.3,12.5),(10.7,12.5)],GY,1.5); B(10.7,11.82,1.9,.9,'FV cutting feed valves\n3 monitored spools, 160 bar',fontsize=6.3); L([(12.6,12.27),(12.85,12.27)]); B(12.85,11.97,.85,.6,'FC, six\nline caps',fontsize=6); L([(13.7,12.27),(13.85,12.27),(13.85,11.0)]); dot(13.85,11.0); T(14.0,12.3,'cutter running: only this path, AV1 and AV2 held shut',ha='left',fontsize=6.2)
     # pilot block
     B(.15,4.3,2.75,2.55,''); T(1.52,6.7,'PILOT BLOCK, one per leg, 135 bar',fontsize=7,weight='bold')
     for y,n,t in ((6.2,'SE1','coil: gait computer, supply cut by safety'),(5.55,'SE2','coil: safety controller of the diagonal pair')): B(.35,y-.18,.6,.36,n,fontsize=7); L([(.0,y),(.35,y)],INK,1); L([(.95,y),(2.9,y)],INK,1); ax.add_patch(Circle((2.35,y),.11,fc='white',ec=INK,lw=1,zorder=4)); T(2.35,y,'p',fontsize=6); T(1.55,y-.29,t,fontsize=5.6)
@@ -58,7 +59,7 @@ def circuit():
     B(3.95,.12,1.3,.34,'AC3 50 l, one per corner',fontsize=5.8); L([(4.2,.46),(4.2,pr)],AQ); dot(4.2,pr,AQ); B(5.7,.12,.9,.34,'RV6 16 bar',fontsize=6); L([(6.1,.46),(6.1,pr)],AQ); dot(6.1,pr,AQ); B(7.1,.12,1.6,.34,'PR1 make-up from swing rail',fontsize=5.8); L([(7.9,.46),(7.9,pr)],AQ); dot(7.9,pr,AQ)
     T(.1,3.95,'SWING: all pilots on, V1 shut. Bores and hip rod 2 float\non the prefill rail; the swing rail drives hip rod 1,\nknee rod and yaw rods only.\nSTANCE: WE off, PF seated by the load, V1 open. S1-S6\nmeter through both holding stages.\nPOWER LOSS: all pilots and V1 drop out. Every loaded\nport has two shut seat valves; either holds the leg.\nPAIRS: L1+R4, L4+R1, L2+R3, L3+R2 each have their\nown controller and SE2/WE2 supply filter.\nEach leg has two pilot drains, one per stage.\nVent test at each landing: A one step, B the next.\nOR: hip pair 100 l/min at 320 bar, free inflow.\nRV5 341 bar (332-350) behind a 1.5 mm orifice.\nRV8 320 bar +/-5 %, 250 l/min. Taps p on each pilot line.',ha='left',va='top',fontsize=6.2,linespacing=1.38)
     B(2.45,2.0-1.75,1.3,.52,'T1 tank 480 l\nspring-shut remote\nshut-offs, all outlets',fontsize=5.4)
-    T(.1,11.4,'One leg of eight, common supply and arm supply. Tags match components.yaml',ha='left',fontsize=9,weight='bold')
+    T(.1,12.55,'One leg of eight, common supply and arm supply. Tags match components.yaml',ha='left',fontsize=9,weight='bold')
     fg.savefig('circuit.svg',bbox_inches='tight'); fg.savefig('circuit.png',dpi=130,bbox_inches='tight'); plt.close(fg)
 def flows():
     from calc_gait import balance,B

@@ -17,7 +17,7 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 | TS torso frame; cab; slew set | 4 760; 2 400; 1 450 | A; D; A | slew ring, slew cylinders (B sizes them), lock pin, hose loop |
 | AC cutter; hitch; stick; boom | 3 650; 340; 2 350; 3 350 | C | |
 | AB rake arm (bracing has no stability value, D-13) | 2 658 | C | |
-| PW power | 6 600 | B | engine set 1 450, cooling 885, pumps 800, fuel and DEF 650, oil and tank 1 350, central valves 1 465 |
+| PW power | 6 600 | B | engine set 1 450, cooling 885, pumps 575, fuel and DEF 650, oil and tank 1 350, central valves 1 690 |
 | CS electrics and controls | 500 | E | |
 
 **Positions, m.** Feet x = +4.50, +1.33, -1.83, -5.00; y = +/-3.40. Yaw axis (vertical) y = +/-1.45. Hip pitch pin y = +/-1.90, z = 1.70 in the nominal stance. Femur 2.00, tibia 1.80 (knee pin to foot ankle at ground level; foot height inside this length). Waist axis x = 1.00, y = 0; slew ring plane z about 2.15; range +/-40 deg. Cab centre (0.9, 1.15, 3.9). Cut points: params `tool.cut_points`.
@@ -85,6 +85,6 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - Four HIMatrix F35 units with paired sensors carry SF01, SF03 and the limiter (E). Series holding valves carry SF02 (B). Separate WE1 and WE2 supplies and a pilot drain per leg (CR-E8).
 - Walking on seven legs is limited to 10 deg; above that the machine locks and is recovered (CR-E9).
 - Uphill-shift monitor trips at 0.10 m; body shift along a 0.5 m step is 0.51 m (E). A second independent shut-off in the arm supply completes the limiter's second channel (CR-E12, B).
-- Yaw holding is PL d; no shared part may serve all legs of one side (B, E). The feed-speed trip and arm spool position checks are PL e (C, E, B); the fixed flow device is a second layer only.
+- Yaw holding is PL d; no shared part may serve all legs of one side (B, E). The feed-speed trip and arm spool position checks are PL e (C, E, B); six line flow caps hold a jammed spool to 25 mm/s and 112 kN (D-23).
 - Escape: rear door is the main route, with a step, valve cover and self-dropping ladders (CR-D10; A, B). The left door counts only from -5 to 0 deg slew.
 - **Mass band (D-22):** 72 t minimum when cutting (empty water, 30 % fuel), 76.5 t maximum ready to work. Removable ballast up to 6.5 t, low and rearward on the hip frame (A).
