@@ -1,0 +1,90 @@
+partdown 2
+part "Palm pod" {
+  use dots = part("dots.part")
+  use crown = part("crown.part")
+  material "PLA"
+  color "#2a9d8f"
+  made by print(walls: 3, infill: 25)
+
+  // The origin is the ball's centre. The desk is one ball radius and a millimetre below it.
+  // why: six pads at 56 degrees come from optimize.py. Three pads let a sideways push throw the ball off its seat, and pads set
+  // wider than this wedge the ball on a rough print.
+  param pads: count = 6 in 3..8 "Number of pads"
+  param pad_angle: angle = 56 in 30..70 "Pads, round from the ball's lowest point"
+  param pad_r: length = 3 in 2..4 "Pad radius"
+  param tail: length = 37.5 in 30..45 "Reach of the tail"
+  param side: length = 24.2 in 23.5..28 "Half width at the ball"
+  param foot_gap: length = 1 in 0.6..3 "Ball above the desk"
+  let r = dots.ball_d / 2
+  let base = -r - foot_gap
+  let rim = crown.seat_top - 0.1
+  let girth = base + 7
+  let top_r = 22.7
+  let under = 7 / sin(43 deg)
+
+  // Outside: one smooth skin from an egg-shaped foot up to a round rim, low at the tail and full round the ball.
+  let phi = formula(s, is: (66.5 * s + 23.5 * abs(s)) * 1 deg)
+  let inset = formula(s, is: under * (1 - cos(min(phi(s), 0 deg))))
+  let bow = formula(s, is: cos(max(phi(s), 0 deg)))
+  let level = formula(s, is: girth + (rim - girth) * max(sin(phi(s)), 0) + under * min(sin(phi(s)), 0))
+  let back = formula(s, is: top_r + (tail - top_r) * bow(s) * (0.25 + 0.75 * bow(s)) - inset(s))
+  let front = formula(s, is: top_r + (side - top_r) * bow(s) - inset(s))
+  let ring_at = formula(s, is: plot(t, from: 0, to: 360, count: 41, at: [(back(s) - front(s)) / 2 + (back(s) + front(s)) / 2 * cos(t * 1 deg), front(s) * sin(t * 1 deg) * (1 - 0.14 * bow(s) * cos(t * 1 deg)), level(s)]))
+  shape = sew([plot(s, from: -1, to: 1, count: 17, at: ring_at(s))])
+
+  // A soft edge where the skin meets the desk, for the fingers that wrap under.
+  foot_edge = fillet(edges(shape.bottom), 1)
+
+  // Bowl: 1 mm clear of the ball, so only the pads touch it. Open below, so lint falls out and the pod can be 2 mm lower.
+  // The hole's rim is bevelled, since a fingertip finds it.
+  sketch bowl_plan on xz {
+    half = path([0, base - 1], line([10, base - 1]), line([8.2, base + 0.8]), line([8.2, -sqrt((r + 1) * (r + 1) - 8.2 * 8.2)]), arc([r + 1, 0], center: [0, 0], way: ccw), line([r + 1, 8]), line([0, 8]))
+  }
+  bowl = cut(bowl_plan, axis: y)
+
+  // The crown's place: a bore for its neck and a 45 degree seat for its flange.
+  let neck = crown.neck_r + 0.25
+  let floor = crown.foot - 0.3
+  sketch bore_plan on xz {
+    half = polygon([[0, floor], [neck, floor], [neck, crown.neck_top - 0.1], [neck + 6, crown.neck_top + 5.9], [0, crown.neck_top + 5.9]])
+  }
+  bore = cut(bore_plan, axis: y)
+
+  // Twist lock: three pockets under a 45 degree roof. Lug and leaf drop in through the open part, then a 28 degree turn
+  // clockwise takes the lug under the roof until it meets the pocket's end.
+  let start = 100 deg
+  let roof = crown.foot + crown.lug_edge + 0.18
+  sketch groove_plan on place(origin: [0, 0, 0], z: [sin(start), -cos(start), 0], x: [cos(start), sin(start), 0]) {
+    half = polygon([[15, floor], [neck + crown.lug_reach, floor], [neck + crown.lug_reach, roof], [neck, roof + crown.lug_reach], [15, roof + crown.lug_reach]])
+  }
+  groove = cut(groove_plan, axis: y, angle: 54.2 deg)
+  grooves = spin(groove, count: 3, about: z)
+  let door_r = crown.leaf_r + 0.25
+  sketch door_plan on xy(8) {
+    band = circle(r: door_r) - circle(r: 15)
+    door = path([0, 0], line([30 * cos(72.2 deg), 30 * sin(72.2 deg)]), line([32 * cos(107 deg), 32 * sin(107 deg)]), line([30 * cos(140.5 deg), 30 * sin(140.5 deg)]))
+    doors = band & spin(door, count: 3)
+  }
+  doors = cut(door_plan, depth: 8 - floor)
+
+  // Notches for the bump on each leaf: a wide one where the crown drops in, so it leaves by an easy ramp, and a close one where it locks.
+  sketch notch_plan on xy(8) {
+    let_in = circle(r: 3, center: [door_r + 0.6 - 3, 0])
+    lock = circle(r: 1.75, center: [crown.leaf_r + crown.bump - 1.5, 0])
+    notches = spin(turn(lock, 108 deg) + turn(let_in, 136 deg), count: 3)
+  }
+  notches = cut(notch_plan, depth: 8 - floor)
+
+  // Six pads: each is a shallow dish 0.3 mm flatter than the ball, on a 45 degree flare. Ball and pad touch in the middle of
+  // the dish, never on its edge, so dimples and grooves glide over.
+  let dish = r + 0.3
+  let sag = formula(x, is: r + 0.02 - dish + sqrt(dish * dish - x * x))
+  sketch pad_plan on place(origin: [0, 0, 0], z: [0, -1, 0], x: [-cos(pad_angle), 0, -sin(pad_angle)]) {
+    half = path([0, r + 2.6], line([0, r + 0.02]), arc([pad_r - 0.5, sag(pad_r - 0.5)], center: [0, r + 0.02 - dish], way: cw), line([pad_r, sag(pad_r - 0.5) + 0.35]), line([pad_r + 1.3, sag(pad_r - 0.5) + 1.65]), line([pad_r + 1.3, r + 2.6]))
+  }
+  pad = revolve(pad_plan, axis: y)
+  more_pads = spin(pad, count: pads, about: z)
+
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(shape.bottom, at: [0, 0])
+}

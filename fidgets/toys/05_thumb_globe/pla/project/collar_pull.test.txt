@@ -1,0 +1,63 @@
+{
+ "title": "Ball pried up at 2 kg",
+ "format": "2.127",
+ "target": 2,
+ "body": "crown",
+ "dependsOn": [
+  "pod",
+  "dots"
+ ],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "di78kub2166136261:3fglw zby3z up847 0.0107 18000 0 0 0 -8.2,7w3wf 8fkaz 41var 0.0305 54300 0 6.7 0 -8.5,opphb,pvof8",
+  "touchedWhenRun": [1,0,0,0],
+  "ranOn": "di78kub2166136261z 1622357658 4099137154 [0,0,1] 2444894625 17"
+ },
+ "partBox": [
+  [-21.4,-21.4,-6.1],
+  [21.4,21.4,7.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 5,
+ "clamps": [
+  {
+   "name": "Lugs",
+   "faces": [
+    "ring convex [0,0,-1] from [5.53,13.68,-4.9] to [13.64,19.11,-3.6] 0t7z-h916-36-16fm-759r-@cmy9",
+    "ring convex [0,0,-1] from [-20,-4.46,-4.9] to [-18.22,4.5,-3.6] 0t7z-s83n-100-5vk4-zv9l-@cmy9",
+    "ring convex [0,0,-1] from [5.47,-19.13,-4.9] to [13.61,-13.72,-3.6] 0t7z-0d0t-36-jl4g-t0pk-@cmy9"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ball at tip 1",
+   "faces": [
+    "ring curved [0,0,-0.14] from [-16.9,-16.9,0] to [16.9,16.9,6.4] 0t7z-m3x4-32-oqul-@zudy"
+   ],
+   "spot": [7.9,13.68,6],
+   "newtons": [8.8,15.24,6.7],
+   "supports": false
+  },
+  {
+   "name": "Ball at tip 2",
+   "faces": [
+    "ring curved [0,0,-0.14] from [-16.9,-16.9,0] to [16.9,16.9,6.4] 0t7z-m3x4-32-oqul-@zudy"
+   ],
+   "spot": [-15.8,0,6],
+   "newtons": [-17.6,0,6.7],
+   "supports": false
+  },
+  {
+   "name": "Ball at tip 3",
+   "faces": [
+    "ring curved [0,0,-0.14] from [-16.9,-16.9,0] to [16.9,16.9,6.4] 0t7z-m3x4-32-oqul-@zudy"
+   ],
+   "spot": [7.9,-13.68,6],
+   "newtons": [8.8,-15.24,6.7],
+   "supports": false
+  }
+ ]
+}
