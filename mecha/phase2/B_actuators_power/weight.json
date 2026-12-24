@@ -1,0 +1,456 @@
+{
+ "package_I_sizes": {
+  "hip": {
+   "saves": 29.4,
+   "stress": 272,
+   "ok": true
+  },
+  "knee": {
+   "saves": 50.7,
+   "stress": 233,
+   "ok": true
+  },
+  "yaw": {
+   "saves": 14.8,
+   "stress": 230,
+   "ok": true
+  }
+ },
+ "package_I_saves": 1113,
+ "rods": {
+  "hip": {
+   "n": 16,
+   "rod": "130/95",
+   "push_kN": 1063,
+   "pull_kN": 565,
+   "stress": [
+    169,
+    300
+   ],
+   "axial": 172,
+   "reserve": [
+    3.25,
+    2.33
+   ],
+   "limit": 467,
+   "buckling": [
+    15.4,
+    11.4
+   ],
+   "nose": 160,
+   "oil_outside": 221,
+   "leak": 123,
+   "plug_mm": 21,
+   "squeeze_um": 69,
+   "kg_solid": 233.9,
+   "saves": 32.5,
+   "oil_if_leaking_l": 4.6,
+   "pass": true
+  },
+  "knee": {
+   "n": 8,
+   "rod": "160/120",
+   "push_kN": 1425,
+   "pull_kN": 672,
+   "stress": [
+    133,
+    255
+   ],
+   "axial": 162,
+   "reserve": [
+    4.13,
+    2.75
+   ],
+   "limit": 467,
+   "buckling": [
+    21.5,
+    15.6
+   ],
+   "nose": 122,
+   "oil_outside": 220,
+   "leak": 134,
+   "plug_mm": 26,
+   "squeeze_um": 93,
+   "kg_solid": 339.2,
+   "saves": 54.9,
+   "oil_if_leaking_l": 7.9,
+   "pass": true
+  },
+  "yaw": {
+   "n": 16,
+   "rod": "110/80",
+   "push_kN": 754,
+   "pull_kN": 398,
+   "stress": [
+    143,
+    258
+   ],
+   "axial": 168,
+   "reserve": [
+    3.85,
+    2.71
+   ],
+   "limit": 467,
+   "buckling": [
+    18.6,
+    13.8
+   ],
+   "nose": 176,
+   "oil_outside": 218,
+   "leak": 122,
+   "plug_mm": 18,
+   "squeeze_um": 58,
+   "kg_solid": 144.0,
+   "saves": 16.8,
+   "oil_if_leaking_l": 2.4,
+   "pass": true
+  },
+  "lift": {
+   "n": 2,
+   "rod": "140/70",
+   "push_kN": 1271,
+   "pull_kN": 1530,
+   "stress": [
+    184,
+    219
+   ],
+   "axial": 110,
+   "reserve": [
+    2.99,
+    3.2
+   ],
+   "limit": 467,
+   "buckling": [
+    7.0,
+    6.7
+   ],
+   "nose": 176,
+   "oil_outside": 209,
+   "leak": 67,
+   "plug_mm": 16,
+   "squeeze_um": 37,
+   "kg_solid": 365.7,
+   "saves": 31.8,
+   "oil_if_leaking_l": 4.2,
+   "pass": true
+  },
+  "stick": {
+   "n": 1,
+   "rod": "180/125",
+   "push_kN": 1034,
+   "pull_kN": 1299,
+   "stress": [
+    83,
+    134
+   ],
+   "axial": 78,
+   "reserve": [
+    6.03,
+    4.47
+   ],
+   "limit": 400,
+   "buckling": [
+    19.7,
+    15.6
+   ],
+   "nose": 137,
+   "oil_outside": 246,
+   "leak": 135,
+   "plug_mm": 31,
+   "squeeze_um": 103,
+   "kg_solid": 646.9,
+   "saves": 107.8,
+   "oil_if_leaking_l": 14.8,
+   "pass": true
+  },
+  "tilt": {
+   "n": 1,
+   "rod": "140/70",
+   "push_kN": 1110,
+   "pull_kN": 1290,
+   "stress": [
+    135,
+    163
+   ],
+   "axial": 96,
+   "reserve": [
+    4.08,
+    4.29
+   ],
+   "limit": 467,
+   "buckling": [
+    33.1,
+    31.2
+   ],
+   "nose": 149,
+   "oil_outside": 197,
+   "leak": 72,
+   "plug_mm": 17,
+   "squeeze_um": 39,
+   "kg_solid": 278.7,
+   "saves": 12.4,
+   "oil_if_leaking_l": 1.8,
+   "pass": true
+  },
+  "slew": {
+   "n": 2,
+   "rod": "90/60",
+   "push_kN": 239,
+   "pull_kN": 140,
+   "stress": [
+    87,
+    131
+   ],
+   "axial": 68,
+   "reserve": [
+    6.32,
+    5.35
+   ],
+   "limit": 467,
+   "buckling": [
+    10.6,
+    8.6
+   ],
+   "nose": 80,
+   "oil_outside": 83,
+   "leak": 40,
+   "plug_mm": 9,
+   "squeeze_um": 15,
+   "kg_solid": 153.4,
+   "saves": 19.9,
+   "oil_if_leaking_l": 2.6,
+   "pass": true
+  }
+ },
+ "saves": {
+  "leg": 1228,
+  "arm": 184,
+  "slew": 40
+ },
+ "saves_per_leg": 153.5,
+ "lift_stop": {
+  "70": 415,
+  "95": 661
+ },
+ "kt": {
+  "hip": [
+   1.41,
+   1.13
+  ],
+  "knee": [
+   1.4,
+   1.12
+  ],
+  "yaw": [
+   1.41,
+   1.13
+  ],
+  "lift": [
+   1.51,
+   1.21
+  ],
+  "stick": [
+   1.43,
+   1.14
+  ],
+  "tilt": [
+   1.51,
+   1.21
+  ],
+  "slew": [
+   1.44,
+   1.15
+  ]
+ },
+ "fatigue": {
+  "hip": {
+   "body": 0.035,
+   "bore_end": 0.104,
+   "weld_hollow": 0.772,
+   "weld_solid": 0.048,
+   "nose_thread": 0.029,
+   "eye_thread": 0,
+   "endurance": [
+    98,
+    184
+   ]
+  },
+  "knee": {
+   "body": 0.0,
+   "bore_end": 0.001,
+   "weld_hollow": 0.037,
+   "weld_solid": 0.0,
+   "nose_thread": 0.0,
+   "eye_thread": 0,
+   "endurance": [
+    89,
+    184
+   ]
+  },
+  "yaw": {
+   "body": 0.021,
+   "bore_end": 0.062,
+   "weld_hollow": 0.427,
+   "weld_solid": 0.027,
+   "nose_thread": 0.04,
+   "eye_thread": 0.0,
+   "endurance": [
+    102,
+    184
+   ]
+  },
+  "lift": {
+   "damage": 0.75,
+   "largest_range": 59,
+   "thread": [
+    12.6,
+    18.9
+   ]
+  },
+  "stick": {
+   "damage": 0.37,
+   "largest_range": 50,
+   "thread": [
+    11.2,
+    17.7
+   ]
+  },
+  "tilt": {
+   "damage": 0.55,
+   "largest_range": 54,
+   "thread": [
+    11.5,
+    18.9
+   ]
+  }
+ },
+ "wound_kg": 981,
+ "wound_net_kg": 861,
+ "tank": {
+  "480.0": {
+   "stay_s": 31,
+   "bubble_mm": 0.81,
+   "lowest_l": 224,
+   "depth_m": 0.23,
+   "needed_m": 0.27,
+   "full_l": 617,
+   "gross_l": 667
+  },
+  "380.0": {
+   "stay_s": 24,
+   "bubble_mm": 0.81,
+   "lowest_l": 124,
+   "depth_m": 0.13,
+   "needed_m": 0.27,
+   "full_l": 517,
+   "gross_l": 559
+  }
+ },
+ "fire": {
+  "aluminium 6 mm": [
+   33,
+   175
+  ],
+  "stainless 2.5 mm": [
+   81,
+   null
+  ],
+  "aluminium behind shield": 635
+ },
+ "tanks_kg": {
+  "oil": 294,
+  "fuel": 130,
+  "old": [
+   330,
+   124
+  ],
+  "oil_l": 380
+ },
+ "tank_saves": 117,
+ "caps": {
+  "bore": [
+   11.5,
+   17.3,
+   14.0
+  ],
+  "rod": [
+   5.8,
+   9.0,
+   9.2
+  ],
+  "old_bore": [
+   11.3,
+   17.5,
+   15.3
+  ],
+  "old_rod": [
+   5.7,
+   9.1,
+   9.1
+  ],
+  "chosen_bore": [
+   11.3,
+   17.2,
+   13.9
+  ],
+  "chosen_rod": [
+   5.7,
+   9.0,
+   9.1
+  ]
+ },
+ "jam": {
+  "old arm, shared cap 12": [
+   25.0,
+   32.8,
+   32.8
+  ],
+  "new arm, shared cap 12": [
+   24.9,
+   39.0,
+   39.0
+  ],
+  "new arm, shared cap 10": [
+   24.9,
+   33.8,
+   33.8
+  ],
+  "new arm, shared cap stuck open": [
+   24.9,
+   48.6,
+   66.2
+  ]
+ },
+ "jam_kN": {
+  "old arm, shared cap 12": 187,
+  "new arm, shared cap 12": 203,
+  "new arm, shared cap 10": 186,
+  "new arm, shared cap stuck open": 242
+ },
+ "descent_mm_s": {
+  "old arm, shared cap 12": 12.41,
+  "old arm, shared cap 10": 11.72,
+  "new arm, shared cap 12": 12.44,
+  "new arm, shared cap 10": 11.87
+ },
+ "arm_oil_l": [
+  143,
+  144
+ ],
+ "arm_kg": {
+  "lift": 342,
+  "stick": 592,
+  "tilt": 281,
+  "slew": 130
+ },
+ "feed_supply": {
+  "185": [
+   177.6,
+   192.4
+  ],
+  "194": [
+   186.2,
+   201.8
+  ]
+ }
+}

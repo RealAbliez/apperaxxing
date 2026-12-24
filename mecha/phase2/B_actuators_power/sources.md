@@ -45,5 +45,9 @@ Grade A: read at source (maker's document). B: search excerpt or product listing
 | S-B37 | Rexroth A15VLO280, search excerpts of RE 92801 (series 11) and RA 92800, third-party copies | 2 150 rpm at full stroke with charge pump, 1 560 Nm at 350 bar; input shaft up to 5 780 Nm; through drive 2 225 Nm (series 11), 1 950 (series 10), 1 915 in one copy. **TO VERIFY with the maker** | C |
 | S-B38 | HYDAC DF filter data sheet and SBO210 diaphragm accumulator listings, search excerpts | DF: 420 bar, no bypass, BH4HC element 3 micron, 210 bar collapse; mass of size 60 not found. SBO210: 210 bar, ratio 8 to 1, 0.75 l 2.8 kg and 95 l/min, 1.4 l 5.4 kg | B / C |
 | S-B39 | Package C `report.md` section 6 and 11 (repair 1), `slew.py`, `feed_caps.py`, `limiter.py`, `arm.py` (read only) | CR-C16, CR-C17, slewing model, jam speeds, trip pairs | - |
+| S-B40 | Package I `report.md`, `cylinders_pins.py` (read only) | Bored rods 130/90, 160/115, 110/75; wound barrels 10 to 25 % of a cylinder (Liebherr brochure excerpt); tank idea | - |
+| S-B41 | Package H `design.py`, `statics.json`, `amplification.json`, `limits.json`, `report.md` (read only) | New arm geometry, cylinder forces, strokes, end-stop pulls | - |
+| S-B42 | Package A `spectrum.py` (read only) | Load spectrum of the leg steps for rod fatigue | - |
+| S-B43 | EN 10083-3 (34CrNiMo6+QT, 42CrMo4+QT), EN 1993-1-9, EN 1999-1-3, DIN 51524 and ISO 9120 (air release), 5083 and 5454 at 65 C, stainless 1.4301: from memory, not read | Yield, fatigue classes, air release time, tank alloys. **TO VERIFY at the standards** | C |
 | S-E4, S-E9 | Package E register | Danfoss DST P92S; ISO 13849 method | see E |
 | S1, reviews C and D | Register in `sources/SOURCES.md` and Phase 1 reviews | Earlier swing figures | - |

@@ -95,11 +95,11 @@
  "settled foot load after a lost leg": 372,
  "peak": 484,
  "pack": {
-  "DESIGN: Cummins X12 930 kg dry, tandem pumps": 6884,
-  "X12 and Liebherr PVG 450 D splitter, 288 kg, four drives, 500 kW": 7142,
-  "X12 at the maker's lower figure, 862 kg": 6816,
-  "Volvo TAD1385VE 1 267 kg wet, aftertreatment scaled to 405 kW [A], tandem pumps": 7248,
-  "Volvo and splitter PVG 450 D": 7506
+  "DESIGN: Cummins X12 930 kg dry, tandem pumps": 6767,
+  "X12 and Liebherr PVG 450 D splitter, 288 kg, four drives, 500 kW": 7025,
+  "X12 at the maker's lower figure, 862 kg": 6699,
+  "Volvo TAD1385VE 1 267 kg wet, aftertreatment scaled to 405 kW [A], tandem pumps": 7131,
+  "Volvo and splitter PVG 450 D": 7389
  },
  "tandem": [
   1596,

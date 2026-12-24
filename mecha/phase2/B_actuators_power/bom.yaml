@@ -1,4 +1,4 @@
-# Package B bill of materials, params P2-1.0, INTERFACES P2-2.8, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package B bill of materials, params P2-1.0, INTERFACES P2-3.1, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
 - id: B-AC-01
   name: Accumulator 32 l, swing rail, precharge 160 bar
@@ -120,15 +120,16 @@ items:
   source: A
   status: mass is an estimate
 - id: B-CY-01
-  name: Hip cylinder 190/130, stroke 0.59 m, 350 bar, cushioned both ends, spherical eyes, chrome or HVOF rod, short build
+  name: Hip cylinder 190/130, stroke 0.59 m, 350 bar, cushioned both ends, spherical eyes, chrome or HVOF rod, short build; one-piece forged rod and eye in 34CrNiMo6+QT,
+    bored 95 mm from the piston end to 140 mm before the eye end, pointed bore end, sealed plug, no weld
   assembly: LG
   qty: 16
   make_or_buy: make to specification
   maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
   model: 'custom: closed dead length 0.55 m, approved CR-B7; Liebherr 380 bar series needs 0.72-0.75 m'
-  unit_mass_kg: 234
+  unit_mass_kg: 201.4
   unit_cost_gbp:
-    value: 9500
+    value: 10500
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 28
@@ -137,15 +138,16 @@ items:
   source: S-B5,S-B6
   status: 'TO VERIFY: a maker must confirm the short build; mass from the project rule'
 - id: B-CY-02
-  name: Knee cylinder 220/160, stroke 0.64 m, 350 bar, cushioned, spherical eyes, short build
+  name: Knee cylinder 220/160, stroke 0.64 m, 350 bar, cushioned, spherical eyes, short build; one-piece forged rod and eye in 34CrNiMo6+QT, bored 120 mm from the
+    piston end to 140 mm before the eye end, pointed bore end, sealed plug, no weld
   assembly: LG
   qty: 8
   make_or_buy: make to specification
   maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
   model: 'custom: closed dead length 0.654 m; Liebherr series needs 0.80 m and stops at a 150 mm rod'
-  unit_mass_kg: 339
+  unit_mass_kg: 284.3
   unit_cost_gbp:
-    value: 13000
+    value: 14500
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 30
@@ -154,15 +156,16 @@ items:
   source: S-B5,S-B6
   status: 'TO VERIFY: as B-CY-01'
 - id: B-CY-03
-  name: Yaw cylinder 160/110, stroke 0.42 m, 350 bar, cushioned, spherical eyes, short build
+  name: Yaw cylinder 160/110, stroke 0.42 m, 350 bar, cushioned, spherical eyes, short build; one-piece forged rod and eye in 34CrNiMo6+QT, bored 80 mm from the piston
+    end to 140 mm before the eye end, pointed bore end, sealed plug, no weld
   assembly: LG
   qty: 16
   make_or_buy: make to specification
   maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
   model: 'custom: closed dead length about 0.47 m; Liebherr series needs 0.62 m'
-  unit_mass_kg: 144
+  unit_mass_kg: 127.2
   unit_cost_gbp:
-    value: 7500
+    value: 8500
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 28
@@ -171,15 +174,15 @@ items:
   source: S-B5,S-B6
   status: 'TO VERIFY: as B-CY-01'
 - id: B-CY-04
-  name: Slew cylinder 140/90, stroke 0.87 m, cushioned
+  name: Slew cylinder 140/90, stroke 0.87 m, cushioned; rod bored 60 mm, as the leg cylinders
   assembly: TS
   qty: 2
   make_or_buy: make to specification
   maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
   model: no standard part number
-  unit_mass_kg: 150
+  unit_mass_kg: 130
   unit_cost_gbp:
-    value: 7000
+    value: 7800
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 26
@@ -254,7 +257,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: HYDAC UK
   source: S-B38
-  status: 'TO VERIFY: type code, size, loss at 12 l/min and 200 mm2/s; mass is an estimate. Replaces C-HY-02'
+  status: 'TO VERIFY: type code, size, loss at 10 l/min and 200 mm2/s; mass is an estimate. Replaces C-HY-02'
 - id: B-GD-01
   name: Walk-on cover over the valves on the rear crossing, 2.10 x 0.60 m, two hinged halves, aluminium
   assembly: AC
@@ -547,7 +550,7 @@ items:
   status: 'TO VERIFY: measured closing time, 39 ms calculated against 55; cover code; cover and block mass 21.5 kg are estimates'
 - id: B-LV-19
   name: 'Cutting feed valve block: 3 proportional valves with monitored spools, 6 flow controls with rectifier plates (one per cylinder line), two independent pairs
-    of spring-shut seat valves (CR-E17), reducing valve 185 bar, cutter interlock valve, steel block'
+    of spring-shut seat valves (CR-E17), reducing valve 194 bar, cutter interlock valve, steel block'
   assembly: PW
   qty: 1
   make_or_buy: make to specification
@@ -768,7 +771,7 @@ items:
   source: S-B4
   status: specified
 - id: B-LV-32
-  name: Shared flow cap of the arm feed supply, 12 l/min +/-0.32, ahead of all three feed spools (CR-C16)
+  name: Shared flow cap of the arm feed supply, 10 l/min +/-0.32, ahead of all three feed spools (CR-C16)
   assembly: PW
   qty: 1
   make_or_buy: buy
@@ -787,7 +790,7 @@ items:
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW
-  qty: 1136
+  qty: 1036
   make_or_buy: buy
   maker: Cepsa or equal
   model: Hidrosic HVLP 46
@@ -922,32 +925,33 @@ items:
   source: A
   status: mass is an estimate
 - id: B-TK-01
-  name: Oil reservoir 480 l with return filters, breather, level and temperature sensors, heater
+  name: Oil reservoir, 380 l of oil (shell for 480 l), stainless 1.4301 2.5 mm, pressed ribs every 220 mm, floor 1.2 x 0.8 m, two suction wells 200 mm deep, with
+    return filters, breather, level and temperature sensors, heater
   assembly: PW
   qty: 1
   make_or_buy: make
   maker: fabrication; filters HYDAC
   model: candidates RF 1300 return, 10 micron, and 2 x DF 660, 420 bar, on the rails
-  unit_mass_kg: 330
+  unit_mass_kg: 294
   unit_cost_gbp:
-    value: 14000
+    value: 18000
     basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: 12
+    value: 14
     basis: engineering estimate, no quotation
   supplier: UK fabricator
   source: S-B17
-  status: 'TO VERIFY: filter codes and flow; DF 660 listings give 660 and 960 l/min'
+  status: 'full-size air release test needed before 480 l is given up (calc_weight.py); TO VERIFY: filter codes and flow; DF 660 listings give 660 and 960 l/min'
 - id: B-TK-02
-  name: Fuel tank 470 l and DEF tank 40 l
+  name: Fuel tank 470 l, stainless 2.5 mm with pressed ribs, and DEF tank 40 l
   assembly: PW
   qty: 1
   make_or_buy: make
   maker: fabrication
   model: none
-  unit_mass_kg: 124
+  unit_mass_kg: 130
   unit_cost_gbp:
-    value: 5500
+    value: 8000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 10
