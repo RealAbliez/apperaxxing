@@ -1,13 +1,13 @@
 {
  "leg_stiffness_MN_m": {
-  "cylinders only": 27.9,
+  "cylinders only": 27.7,
   "bench floor": 16.2,
   "loose rubble": 10.7
  },
  "kN_per_10mm_at_that_foot": [
   85,
-  118,
-  118,
+  117,
+  117,
   85
  ],
  "mm_low_until_foot_unloads": 8,
@@ -15,9 +15,9 @@
  "no_sharing_bench floor": {
   "height sd mm": 10.0,
   "rms error kN": 86,
-  "rms % of mean": 92,
+  "rms % of mean": 91,
   "worst foot, median and 95 % kN": [
-   234,
+   233,
    332
   ],
   "median feet carrying load": 6.0
@@ -56,13 +56,13 @@
   "35 ms": 1.7
  },
  "body_modes_Hz": {
-  "bounce": 6.6,
+  "bounce": 6.5,
   "pitch": 8.2,
   "body loop at a quarter": 1.6
  },
  "settle_30mm_sharing_on": {
   "lowest_kN": 0,
-  "back_within_20pct_s": 0.43,
+  "back_within_20pct_s": 0.42,
   "ripple_kN": 0.0
  },
  "settle_30mm_sharing_off": {
@@ -124,7 +124,7 @@
    "14 along a 0.5 m step under the body, 25 deg"
   ],
   "bar_reach": [
-   278,
+   286,
    "ahead, stride 1.0"
   ],
   "bar_pose": [
@@ -136,7 +136,7 @@
    "curve right, stride 0.6"
   ],
   "hip_any": [
-   215,
+   194,
    "5 25 deg sideways, stride 0.5"
   ],
   "yaw": [
@@ -176,7 +176,7 @@
    "T 14 along a 0.5 m step under the body, 25 deg"
   ],
   "bar_reach": [
-   291,
+   299,
    "T ahead, stride 1.0"
   ],
   "bar_pose": [
@@ -188,7 +188,7 @@
    "T curve right, stride 0.6"
   ],
   "hip_any": [
-   218,
+   197,
    "T 5 25 deg sideways, stride 0.5"
   ],
   "yaw": [
@@ -228,7 +228,7 @@
    "H 21.2 deg, along a 0.5 m step, stride 0.8"
   ],
   "bar_reach": [
-   305,
+   314,
    "H 21.8 deg, ahead, stride 1.0"
   ],
   "bar_pose": [
@@ -240,8 +240,8 @@
    "H 21.6 deg, curve right, stride 0.6"
   ],
   "hip_any": [
-   219,
-   "H 21.2 deg, sideways left, stride 0.5"
+   198,
+   "H 21.6 deg, sideways left, stride 0.5"
   ],
   "yaw": [
    30.0,
@@ -280,7 +280,7 @@
    "W 15 m/s, along a 0.5 m step, stride 0.8"
   ],
   "bar_reach": [
-   305,
+   314,
    "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
   ],
   "bar_pose": [
@@ -292,7 +292,7 @@
    "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
   ],
   "hip_any": [
-   216,
+   195,
    "W 15 m/s, sideways left, stride 0.5"
   ],
   "yaw": [
@@ -301,6 +301,9 @@
   ]
  },
  "rejected_or_failing_rows": {
+  "0 sideways in the ahead order": [
+   "pressure at worst reach, leg lost"
+  ],
   "0 step on 25 deg, any heading, continuous wave": [
    "yaw",
    "belly"
@@ -313,7 +316,8 @@
   ],
   "X ahead, no uphill shift": [
    "foot load",
-   "walking foot load over 263"
+   "walking foot load over 263",
+   "pressure after a leg loss"
   ],
   "X sideways, 0.10 m shift, first leg as in the steady order": [
    "foot load"
@@ -321,9 +325,9 @@
  },
  "hip_rule": {
   "highest static hip bar in the pose": 159,
-  "if 387 kN stood on any foot position used": 243,
+  "if 356 kN stood on any foot position used": 223,
   "limit": 280.0,
-  "bar per kN allowed at 387 kN": 0.724
+  "bar per kN allowed at 356 kN": 0.787
  },
  "reach_limit_table": [
   [
@@ -332,11 +336,11 @@
   ],
   [
    0,
-   2.12
+   2.2
   ],
   [
    21,
-   1.42
+   1.64
   ]
  ],
  "shift_monitor": {
@@ -559,6 +563,28 @@
    "mass t": 72.7
   }
  },
+ "pick_rule": {
+  "limit m/s by push/chain ratio": {
+   "1.0": 19.0,
+   "1.05": 17.5,
+   "1.1": 15.9,
+   "1.15": 14.4,
+   "1.2": 12.9,
+   "1.25": 9.9,
+   "1.3": 0.0
+  },
+  "capacity from package D's sliding factors, my wind formula, m/s": {
+   "1.0": 19.3,
+   "1.05": 18.0,
+   "1.1": 16.6,
+   "1.15": 14.9,
+   "1.2": 12.9,
+   "1.25": 10.4,
+   "1.299": 7.1
+  },
+  "measured as": "mean hitch-pin push over mean chain force (cutter pressure x motor constant) over 10 min of cutting above half load",
+  "error of the ratio (pins 2 %, pressure 1 %, motor efficiency 4 %, root sum square) %": 4.6
+ },
  "proof_load": {
   "highest static share in the coming stance kN": [
    104,
@@ -581,7 +607,7 @@
   "left for transfer s": 0.52,
   "seat test fits": true,
   "full test fits": true,
-  "speed with full test m/s": 0.265
+  "speed with full test m/s": 0.266
  },
  "phase, 25 deg wave, stride 1.0, 0.10 m/s": {
   "phase s": 1.43,
@@ -611,7 +637,7 @@
   "phase s": 1.14,
   "swing s": 0.86,
   "left for transfer s": 0.28,
-  "seat test fits": true,
+  "seat test fits": false,
   "full test fits": false,
   "speed with full test m/s": 0.088
  },
@@ -631,14 +657,14 @@
   {
    "case": "light leg, worst reach",
    "load_kN": 124,
-   "bar": 101,
-   "trip_bar": 4.1,
+   "bar": 104,
+   "trip_bar": 4.2,
    "detect_ms": 11,
    "fault_to_shut_ms": 85,
    "same_valves_20pct_slower": 96,
    "if_rate_is_proportional_to_pressure": 90,
-   "old_fixed_10_bar_ms": 101,
-   "old_fixed_10_bar_proportional": 113,
+   "old_fixed_10_bar_ms": 100,
+   "old_fixed_10_bar_proportional": 112,
    "load_kept_pct_floor_rock": [
     76,
     54
@@ -647,16 +673,16 @@
   {
    "case": "heavy leg, worst reach",
    "load_kN": 197,
-   "bar": 161,
-   "trip_bar": 6.4,
-   "detect_ms": 13,
-   "fault_to_shut_ms": 87,
-   "same_valves_20pct_slower": 98,
+   "bar": 166,
+   "trip_bar": 6.6,
+   "detect_ms": 14,
+   "fault_to_shut_ms": 88,
+   "same_valves_20pct_slower": 99,
    "if_rate_is_proportional_to_pressure": 90,
    "old_fixed_10_bar_ms": 95,
-   "old_fixed_10_bar_proportional": 99,
+   "old_fixed_10_bar_proportional": 98,
    "load_kept_pct_floor_rock": [
-    81,
+    80,
     63
    ]
   },
@@ -694,7 +720,7 @@
  "feed_delay_ms": {
   "oil supply shut, either channel (seat valves SV, 15 ms)": 41,
   "arm holding valves shut (pilot 15, seat 40)": 81,
-  "arm main shut-off AV1/AV2 (39 ms, package B)": 65,
+  "arm main shut-off AV1/AV2 (39 ms, package B): stops the big spools only; NOT a channel of the feed limiter, it is already shut while cutting and the feed runs past it (D-27)": 65,
   "guaranteed, either channel alone": 60,
   "sensor_and_filter": 10,
   "supervisor": 15,

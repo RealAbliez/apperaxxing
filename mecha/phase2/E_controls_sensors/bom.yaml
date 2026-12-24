@@ -20,15 +20,15 @@ items:
   source: S-E1
   status: '24 inputs read 4-20 mA direct, 12 more read 0-32 V through a 250 ohm shunt; 31 needed. TO VERIFY: 5 ms task, PFHd, safety rating of the shunt inputs'
 - id: E-24A
-  name: 'PL e supervisor, set A: logic X20cSL8100, 13 analogue modules X20cSA4430, 7 output modules X20cSO4120, 1 switch module X20cSI9100, X20 processor (type open), bases'
+  name: 'PL e supervisor, set A: logic X20cSL8100, 20 analogue modules X20cSA4430, 7 output modules X20cSO4120, 1 switch module X20cSI9100, X20 processor (type open), bases'
   assembly: CS
   qty: 1
   make_or_buy: buy
   maker: B&R
   model: X20 coated safety modules
-  unit_mass_kg: 3.5
+  unit_mass_kg: 4.4
   unit_cost_gbp:
-    value: 19350
+    value: 25650
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 16
@@ -37,15 +37,15 @@ items:
   source: S-E25
   status: 'module mass 0.12 kg with base ASSUMED. TO VERIFY: analogue update time (200 ms with old firmware is far too slow), 15 ms from input to output, temperature and vibration, coil load per output'
 - id: E-24B
-  name: 'PL e supervisor, set B: logic X20cSL8100, 7 analogue modules X20cSA4430, 7 output modules X20cSO4120, 1 switch module X20cSI9100, X20 processor (type open), bases'
+  name: 'PL e supervisor, set B: logic X20cSL8100, 13 analogue modules X20cSA4430, 7 output modules X20cSO4120, 1 switch module X20cSI9100, X20 processor (type open), bases'
   assembly: CS
   qty: 1
   make_or_buy: buy
   maker: B&R
   model: X20 coated safety modules
-  unit_mass_kg: 2.8
+  unit_mass_kg: 3.5
   unit_cost_gbp:
-    value: 13950
+    value: 19350
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 16
@@ -94,7 +94,7 @@ items:
   make_or_buy: make
   maker: igus cable
   model: chainflex CF9 / CF77.UL.D
-  unit_mass_kg: 25.3
+  unit_mass_kg: 32.4
   unit_cost_gbp:
     value: 2900
     basis: engineering estimate, no quotation
@@ -105,9 +105,9 @@ items:
   source: S-E16
   status: to design
 - id: E-31
-  name: 'Second angle sensor: leg yaw 8, arm joints 2 each'
+  name: 'Second angle sensor: every leg joint 2 (48), arm joints 2 each (6), waist 2'
   assembly: CS
-  qty: 14
+  qty: 56
   make_or_buy: buy
   maker: Novotechnik
   model: RFC4800, 4-20 mA
@@ -121,13 +121,13 @@ items:
   supplier: Novotechnik
   source: S-E27
   status: 290 y a channel (excerpt); mass with magnet and bracket ASSUMED; sealing and shock TO VERIFY
-- id: E-32
-  name: Wind sensor on the cab roof
+- id: E-32A
+  name: Wind sensor A, ultrasonic, on a mast above the cab
   assembly: CS
   qty: 1
   make_or_buy: buy
-  maker: various
-  model: ultrasonic anemometer, TO VERIFY
+  maker: Gill Instruments
+  model: WindSonic class with 4-20 mA output
   unit_mass_kg: 0.5
   unit_cost_gbp:
     value: 900
@@ -136,8 +136,76 @@ items:
     value: 6
     basis: engineering estimate, no quotation
   supplier: distributor
+  source: S-E30
+  status: failure rate, shock and exact order code TO VERIFY; 18 y MTTFd needed for PL d
+- id: E-32B
+  name: Wind sensor B, cup type with 4-20 mA output, on a mast at the rear
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: various
+  model: crane anemometer, TO VERIFY
+  unit_mass_kg: 0.6
+  unit_cost_gbp:
+    value: 500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 6
+    basis: engineering estimate, no quotation
+  supplier: distributor
+  source: S-E30
+  status: a different working principle from sensor A; model open
+- id: E-34
+  name: Inclinometers for the PL e supervisor, one per set, two makes
+  assembly: CS
+  qty: 2
+  make_or_buy: buy
+  maker: Pepperl+Fuchs; POSITAL
+  model: INY360D-F99-2I2E2 class; ACS-080-2 class, 4-20 mA
+  unit_mass_kg: 0.4
+  unit_cost_gbp:
+    value: 600
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: distributor
+  source: S-E29
+  status: mass with bracket ASSUMED; accuracy over temperature and shock TO VERIFY
+- id: E-35
+  name: Oil particle counter in the return line
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: HYDAC
+  model: CS1000 series, 4-20 mA
+  unit_mass_kg: 1.3
+  unit_cost_gbp:
+    value: 3500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: HYDAC
+  source: S-E31
+  status: ISO 4406 class; pressure rating and order code TO VERIFY
+- id: E-36
+  name: Switches with current read-back for the eight leg block heaters
+  assembly: CS
+  qty: 8
+  make_or_buy: buy
+  maker: various
+  model: TO VERIFY
+  unit_mass_kg: 0.15
+  unit_cost_gbp:
+    value: 60
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: distributor
   source: '-'
-  status: alarm only
+  status: heater mats and their temperature sensors are in package B
 - id: E-33
   name: 'Supply for the engine block and oil heaters: shore inlet, fuses, contactor'
   assembly: CS
@@ -173,22 +241,22 @@ items:
   source: S-E16
   status: mass per metre ASSUMED; 24 m more trunk than a corner layout
 - id: E-29
-  name: 'Uncrewed trial kit, test programme only: socket and wiring on the machine. Pendant with 40 m cable or radio, and cab trapped-key lock, stay outside or in the cab budget'
+  name: 'Walking from outside by radio: receiver, station key in the cab, video link with two antennas. The hand unit and its screen stay with the operator'
   assembly: CS
   qty: 1
   make_or_buy: buy
-  maker: various
-  model: TO VERIFY
-  unit_mass_kg: 0.5
+  maker: HBC-radiomatic or Autec; video link TO VERIFY
+  model: radio with safety stop and safe enable, model TO VERIFY
+  unit_mass_kg: 6.5
   unit_cost_gbp:
-    value: 6000
+    value: 38000
     basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: 12
+    value: 16
     basis: engineering estimate, no quotation
   supplier: distributor
-  source: '-'
-  status: enable and stop to PL d; maker open
+  source: S-E32
+  status: 'HBC excerpt: stop PL d Cat 3; Autec FJS excerpt: stop PL e, safe motion PL d. Range and picture delay TO VERIFY by test'
 - id: E-02
   name: Gait computer, prototype
   assembly: CS
@@ -258,9 +326,9 @@ items:
   source: '-'
   status: screws to the sensor pads A provides on the pin ends
 - id: E-06
-  name: 'Pressure transmitter, SIL 2: 16 pilot lines, 13 central, 4 arm. The 56 leg units are in package B bill; use this model there'
+  name: 'Pressure transmitter, SIL 2: 16 pilot lines, 18 central, 4 arm. The 56 leg units are in package B bill; use this model there'
   assembly: CS
-  qty: 33
+  qty: 38
   make_or_buy: buy
   maker: Danfoss
   model: DST P92S

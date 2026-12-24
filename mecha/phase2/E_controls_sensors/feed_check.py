@@ -11,8 +11,8 @@ print('-- highest fast level, slow level 75 kN on a 1 s mean, feed 20 mm/s'); lv
 for d_ in (G,.100):
     for t_ in (75,80,85,90,100): lv[d_,t_]=go(f'20 mm/s, fast level {t_} kN, stop {d_*1e3:.0f} ms',v=.020,delay=d_,trip=t_*1e3,**SLOW)
 O['highest fast level within M2, kN']={f'{d_*1e3:.0f} ms':max([t_ for (e_,t_),x in lv.items() if e_==d_ and x<=M2],default=None) for d_ in (G,.100)}
-F=80.; print(f'-- chosen: fast level {F:.0f} kN, stop {G*1e3:.0f} ms'); A=dict(trip=F*1e3,**SLOW)
-go('chosen, pins read 6 kN low',v=.020,delay=G,trip=(F+6)*1e3,**SLOW); go('chosen, stop 20 % slower (72 ms)',v=.020,delay=.072,**A); go('chosen, feed 24 mm/s',v=.024,delay=G,**A); K0=L.K.copy(); L.K[:]=1.2*K0; go('chosen, oil and plates 20 % stiffer',v=.020,delay=G,**A); L.K[:]=K0; go('chosen, rock 300 MPa',v=.020,delay=G,ucs=300.,**A)
+F=90.; print(f'-- chosen: fast level {F:.0f} kN, stop {G*1e3:.0f} ms'); A=dict(trip=F*1e3,**SLOW)
+go('chosen, pins read 7 kN low',v=.020,delay=G,trip=(F+7)*1e3,**SLOW); go('chosen, stop 20 % slower (72 ms)',v=.020,delay=.072,**A); go('chosen, feed 24 mm/s',v=.024,delay=G,**A); K0=L.K.copy(); L.K[:]=1.2*K0; go('chosen, oil and plates 20 % stiffer',v=.020,delay=G,**A); L.K[:]=K0; go('chosen, rock 300 MPa',v=.020,delay=G,ucs=300.,**A)
 go('chosen, push already 70 kN when it happens',v=.020,delay=G,F0=70e3,**A)
 print('-- jammed feed spools behind the six line caps, 200 MPa inclusion or void, arm reliefs act')
 for i,v in enumerate(JAM):

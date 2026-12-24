@@ -38,7 +38,7 @@
   ],
   "bar_with_0p47": [
    188,
-   161,
+   160,
    241
   ],
   "torque_kNm": [
@@ -49,7 +49,7 @@
   "kingpin_kNm": 743,
   "bar_leg_lost": [
    154,
-   183,
+   182,
    209
   ],
   "foot_kN": [
@@ -61,17 +61,17 @@
   "neighbours_lost": -0.92,
   "bar_controller_lost": [
    154,
-   183,
+   182,
    209
   ],
-  "hip_if_W4_on_any_foot": 219,
+  "hip_if_W4_on_any_foot": 198,
   "foot_controller_lost_kN": 367,
   "poses": 576,
   "lightest_foot_kN": 3,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   300,
-   256
+   309,
+   287
   ],
   "cyl": {
    "hip": [
@@ -79,8 +79,8 @@
     1.59
    ],
    "knee": [
-    1.38,
-    1.69
+    1.44,
+    1.75
    ]
   },
   "fails": []
@@ -124,7 +124,7 @@
   ],
   "bar_with_0p47": [
    189,
-   178,
+   177,
    252
   ],
   "torque_kNm": [
@@ -150,14 +150,14 @@
    162,
    257
   ],
-  "hip_if_W4_on_any_foot": 201,
+  "hip_if_W4_on_any_foot": 181,
   "foot_controller_lost_kN": 379,
   "poses": 288,
   "lightest_foot_kN": 3,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   310,
-   265
+   319,
+   296
   ],
   "cyl": {
    "hip": [
@@ -165,8 +165,8 @@
     1.56
    ],
    "knee": [
-    1.34,
-    1.69
+    1.4,
+    1.75
    ]
   },
   "fails": []
@@ -210,7 +210,7 @@
   ],
   "bar_with_0p47": [
    201,
-   263,
+   261,
    272
   ],
   "torque_kNm": [
@@ -221,7 +221,7 @@
   "kingpin_kNm": 779,
   "bar_leg_lost": [
    151,
-   257,
+   258,
    215
   ],
   "foot_kN": [
@@ -233,17 +233,17 @@
   "neighbours_lost": -0.99,
   "bar_controller_lost": [
    151,
-   257,
+   258,
    219
   ],
-  "hip_if_W4_on_any_foot": 232,
+  "hip_if_W4_on_any_foot": 209,
   "foot_controller_lost_kN": 404,
   "poses": 288,
   "lightest_foot_kN": 6,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   330,
-   282
+   340,
+   316
   ],
   "cyl": {
    "hip": [
@@ -251,11 +251,13 @@
     1.59
    ],
    "knee": [
-    1.26,
-    1.77
+    1.32,
+    1.83
    ]
   },
-  "fails": []
+  "fails": [
+   "pressure at worst reach, leg lost"
+  ]
  },
  "0 pairs on 25 deg": {
   "margin": 1.57,
@@ -322,14 +324,14 @@
    165,
    226
   ],
-  "hip_if_W4_on_any_foot": 201,
+  "hip_if_W4_on_any_foot": 181,
   "foot_controller_lost_kN": 377,
   "poses": 144,
   "lightest_foot_kN": 62,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   308,
-   263
+   317,
+   295
   ],
   "cyl": {
    "hip": [
@@ -337,8 +339,8 @@
     1.56
    ],
    "knee": [
-    1.34,
-    1.69
+    1.4,
+    1.75
    ]
   },
   "fails": []
@@ -382,7 +384,7 @@
   ],
   "bar_with_0p47": [
    196,
-   273,
+   272,
    258
   ],
   "torque_kNm": [
@@ -408,14 +410,14 @@
    180,
    206
   ],
-  "hip_if_W4_on_any_foot": 235,
+  "hip_if_W4_on_any_foot": 212,
   "foot_controller_lost_kN": 315,
   "poses": 2576,
   "lightest_foot_kN": 19,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   257,
-   220
+   265,
+   246
   ],
   "cyl": {
    "hip": [
@@ -423,8 +425,8 @@
     1.63
    ],
    "knee": [
-    1.28,
-    1.8
+    1.34,
+    1.86
    ]
   },
   "fails": [
@@ -471,7 +473,7 @@
   ],
   "bar_with_0p47": [
    127,
-   119,
+   120,
    175
   ],
   "torque_kNm": [
@@ -497,14 +499,14 @@
    63,
    0
   ],
-  "hip_if_W4_on_any_foot": 172,
+  "hip_if_W4_on_any_foot": 155,
   "foot_controller_lost_kN": 253,
   "poses": 24,
   "lightest_foot_kN": 110,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   209,
-   179
+   215,
+   200
   ],
   "cyl": {
    "hip": [
@@ -512,8 +514,8 @@
     1.44
    ],
    "knee": [
-    1.49,
-    1.53
+    1.54,
+    1.58
    ]
   },
   "fails": []
@@ -583,14 +585,14 @@
    87,
    48
   ],
-  "hip_if_W4_on_any_foot": 194,
+  "hip_if_W4_on_any_foot": 175,
   "foot_controller_lost_kN": 287,
   "poses": 576,
   "lightest_foot_kN": 95,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   234,
-   201
+   241,
+   224
   ],
   "cyl": {
    "hip": [
@@ -598,8 +600,8 @@
     1.59
    ],
    "knee": [
-    1.38,
-    1.67
+    1.43,
+    1.73
    ]
   },
   "fails": []
@@ -669,14 +671,14 @@
    138,
    190
   ],
-  "hip_if_W4_on_any_foot": 199,
+  "hip_if_W4_on_any_foot": 180,
   "foot_controller_lost_kN": 325,
   "poses": 576,
   "lightest_foot_kN": 16,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   265,
-   227
+   273,
+   254
   ],
   "cyl": {
    "hip": [
@@ -684,8 +686,8 @@
     1.56
    ],
    "knee": [
-    1.34,
-    1.69
+    1.4,
+    1.74
    ]
   },
   "fails": []
@@ -755,14 +757,14 @@
    138,
    190
   ],
-  "hip_if_W4_on_any_foot": 199,
+  "hip_if_W4_on_any_foot": 180,
   "foot_controller_lost_kN": 325,
   "poses": 576,
   "lightest_foot_kN": 16,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   265,
-   227
+   273,
+   254
   ],
   "cyl": {
    "hip": [
@@ -770,8 +772,8 @@
     1.56
    ],
    "knee": [
-    1.34,
-    1.69
+    1.4,
+    1.74
    ]
   },
   "fails": []
@@ -815,7 +817,7 @@
   ],
   "bar_with_0p47": [
    183,
-   211,
+   210,
    241
   ],
   "torque_kNm": [
@@ -826,7 +828,7 @@
   "kingpin_kNm": 709,
   "bar_leg_lost": [
    120,
-   154,
+   153,
    193
   ],
   "foot_kN": [
@@ -838,17 +840,17 @@
   "neighbours_lost": -0.71,
   "bar_controller_lost": [
    120,
-   154,
+   153,
    193
   ],
-  "hip_if_W4_on_any_foot": 215,
+  "hip_if_W4_on_any_foot": 194,
   "foot_controller_lost_kN": 331,
   "poses": 576,
   "lightest_foot_kN": 12,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   270,
-   231
+   278,
+   259
   ],
   "cyl": {
    "hip": [
@@ -856,8 +858,8 @@
     1.58
    ],
    "knee": [
-    1.29,
-    1.73
+    1.35,
+    1.79
    ]
   },
   "fails": []
@@ -912,7 +914,7 @@
   "kingpin_kNm": 687,
   "bar_leg_lost": [
    115,
-   129,
+   128,
    182
   ],
   "foot_kN": [
@@ -924,17 +926,17 @@
   "neighbours_lost": -0.64,
   "bar_controller_lost": [
    115,
-   129,
+   128,
    182
   ],
-  "hip_if_W4_on_any_foot": 210,
+  "hip_if_W4_on_any_foot": 190,
   "foot_controller_lost_kN": 303,
   "poses": 1152,
   "lightest_foot_kN": 19,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   247,
-   212
+   255,
+   237
   ],
   "cyl": {
    "hip": [
@@ -942,8 +944,8 @@
     1.58
    ],
    "knee": [
-    1.3,
-    1.72
+    1.36,
+    1.78
    ]
   },
   "fails": []
@@ -1013,14 +1015,14 @@
    148,
    192
   ],
-  "hip_if_W4_on_any_foot": 203,
+  "hip_if_W4_on_any_foot": 183,
   "foot_controller_lost_kN": 332,
   "poses": 1152,
   "lightest_foot_kN": 13,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   271,
-   232
+   279,
+   260
   ],
   "cyl": {
    "hip": [
@@ -1028,8 +1030,8 @@
     1.57
    ],
    "knee": [
-    1.32,
-    1.7
+    1.38,
+    1.76
    ]
   },
   "fails": []
@@ -1099,14 +1101,14 @@
    84,
    188
   ],
-  "hip_if_W4_on_any_foot": 191,
+  "hip_if_W4_on_any_foot": 173,
   "foot_controller_lost_kN": 280,
   "poses": 498,
   "lightest_foot_kN": 25,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   229,
-   196
+   235,
+   219
   ],
   "cyl": {
    "hip": [
@@ -1114,8 +1116,8 @@
     1.69
    ],
    "knee": [
-    1.33,
-    1.77
+    1.39,
+    1.83
    ]
   },
   "fails": []
@@ -1185,14 +1187,14 @@
    96,
    188
   ],
-  "hip_if_W4_on_any_foot": 194,
+  "hip_if_W4_on_any_foot": 176,
   "foot_controller_lost_kN": 296,
   "poses": 996,
   "lightest_foot_kN": 18,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   242,
-   207
+   249,
+   231
   ],
   "cyl": {
    "hip": [
@@ -1200,8 +1202,8 @@
     1.69
    ],
    "knee": [
-    1.33,
-    1.81
+    1.39,
+    1.87
    ]
   },
   "fails": []
@@ -1271,14 +1273,14 @@
    126,
    68
   ],
-  "hip_if_W4_on_any_foot": 186,
+  "hip_if_W4_on_any_foot": 168,
   "foot_controller_lost_kN": 301,
   "poses": 320,
   "lightest_foot_kN": 30,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   246,
-   210
+   253,
+   235
   ],
   "cyl": {
    "hip": [
@@ -1286,8 +1288,8 @@
     1.55
    ],
    "knee": [
-    1.37,
-    1.67
+    1.43,
+    1.72
    ]
   },
   "fails": []
@@ -1331,7 +1333,7 @@
   ],
   "bar_with_0p47": [
    197,
-   225,
+   224,
    250
   ],
   "torque_kNm": [
@@ -1357,14 +1359,14 @@
    136,
    192
   ],
-  "hip_if_W4_on_any_foot": 201,
+  "hip_if_W4_on_any_foot": 182,
   "foot_controller_lost_kN": 301,
   "poses": 9520,
   "lightest_foot_kN": 20,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   246,
-   210
+   253,
+   235
   ],
   "cyl": {
    "hip": [
@@ -1372,8 +1374,8 @@
     1.64
    ],
    "knee": [
-    1.34,
-    1.77
+    1.39,
+    1.82
    ]
   },
   "fails": []
@@ -1412,12 +1414,12 @@
   "ballast": 0.36,
   "bar_1p3": [
    102,
-   110,
+   109,
    161
   ],
   "bar_with_0p47": [
    207,
-   243,
+   242,
    256
   ],
   "torque_kNm": [
@@ -1443,14 +1445,14 @@
    148,
    188
   ],
-  "hip_if_W4_on_any_foot": 203,
+  "hip_if_W4_on_any_foot": 183,
   "foot_controller_lost_kN": 327,
   "poses": 768,
   "lightest_foot_kN": 16,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   267,
-   228
+   275,
+   256
   ],
   "cyl": {
    "hip": [
@@ -1458,8 +1460,8 @@
     1.66
    ],
    "knee": [
-    1.33,
-    1.8
+    1.39,
+    1.86
    ]
   },
   "fails": []
@@ -1529,14 +1531,14 @@
    61,
    0
   ],
-  "hip_if_W4_on_any_foot": 183,
+  "hip_if_W4_on_any_foot": 165,
   "foot_controller_lost_kN": 242,
   "poses": 1020,
   "lightest_foot_kN": 48,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   198,
-   169
+   203,
+   189
   ],
   "cyl": {
    "hip": [
@@ -1544,8 +1546,8 @@
     1.55
    ],
    "knee": [
-    1.44,
-    1.64
+    1.5,
+    1.7
    ]
   },
   "fails": []
@@ -1589,7 +1591,7 @@
   ],
   "bar_with_0p47": [
    183,
-   171,
+   170,
    245
   ],
   "torque_kNm": [
@@ -1600,7 +1602,7 @@
   "kingpin_kNm": 726,
   "bar_leg_lost": [
    136,
-   154,
+   153,
    205
   ],
   "foot_kN": [
@@ -1612,17 +1614,17 @@
   "neighbours_lost": -0.8,
   "bar_controller_lost": [
    136,
-   154,
+   153,
    205
   ],
-  "hip_if_W4_on_any_foot": 204,
+  "hip_if_W4_on_any_foot": 184,
   "foot_controller_lost_kN": 340,
   "poses": 576,
   "lightest_foot_kN": 11,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   278,
-   238
+   286,
+   266
   ],
   "cyl": {
    "hip": [
@@ -1630,8 +1632,8 @@
     1.54
    ],
    "knee": [
-    1.37,
-    1.65
+    1.43,
+    1.71
    ]
   },
   "fails": []
@@ -1675,7 +1677,7 @@
   ],
   "bar_with_0p47": [
    183,
-   171,
+   170,
    245
   ],
   "torque_kNm": [
@@ -1686,7 +1688,7 @@
   "kingpin_kNm": 726,
   "bar_leg_lost": [
    136,
-   154,
+   153,
    205
   ],
   "foot_kN": [
@@ -1698,17 +1700,17 @@
   "neighbours_lost": -0.8,
   "bar_controller_lost": [
    136,
-   154,
+   153,
    205
   ],
-  "hip_if_W4_on_any_foot": 204,
+  "hip_if_W4_on_any_foot": 184,
   "foot_controller_lost_kN": 340,
   "poses": 576,
   "lightest_foot_kN": 11,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   278,
-   238
+   286,
+   266
   ],
   "cyl": {
    "hip": [
@@ -1716,8 +1718,8 @@
     1.54
    ],
    "knee": [
-    1.37,
-    1.65
+    1.43,
+    1.71
    ]
   },
   "fails": []
@@ -1787,14 +1789,14 @@
    170,
    212
   ],
-  "hip_if_W4_on_any_foot": 218,
+  "hip_if_W4_on_any_foot": 197,
   "foot_controller_lost_kN": 347,
   "poses": 576,
   "lightest_foot_kN": 6,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   283,
-   242
+   292,
+   271
   ],
   "cyl": {
    "hip": [
@@ -1802,8 +1804,8 @@
     1.56
    ],
    "knee": [
-    1.32,
-    1.7
+    1.37,
+    1.75
    ]
   },
   "fails": []
@@ -1847,7 +1849,7 @@
   ],
   "bar_with_0p47": [
    174,
-   181,
+   180,
    232
   ],
   "torque_kNm": [
@@ -1858,7 +1860,7 @@
   "kingpin_kNm": 684,
   "bar_leg_lost": [
    123,
-   144,
+   143,
    200
   ],
   "foot_kN": [
@@ -1870,17 +1872,17 @@
   "neighbours_lost": -0.72,
   "bar_controller_lost": [
    123,
-   144,
+   143,
    200
   ],
-  "hip_if_W4_on_any_foot": 213,
+  "hip_if_W4_on_any_foot": 193,
   "foot_controller_lost_kN": 318,
   "poses": 1152,
   "lightest_foot_kN": 14,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   260,
-   222
+   267,
+   249
   ],
   "cyl": {
    "hip": [
@@ -1888,8 +1890,8 @@
     1.56
    ],
    "knee": [
-    1.33,
-    1.68
+    1.38,
+    1.74
    ]
   },
   "fails": []
@@ -1959,14 +1961,14 @@
    164,
    210
   ],
-  "hip_if_W4_on_any_foot": 206,
+  "hip_if_W4_on_any_foot": 186,
   "foot_controller_lost_kN": 348,
   "poses": 1152,
   "lightest_foot_kN": 8,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   284,
-   243
+   293,
+   272
   ],
   "cyl": {
    "hip": [
@@ -1974,8 +1976,8 @@
     1.54
    ],
    "knee": [
-    1.35,
-    1.67
+    1.4,
+    1.72
    ]
   },
   "fails": []
@@ -2045,14 +2047,14 @@
    88,
    204
   ],
-  "hip_if_W4_on_any_foot": 193,
+  "hip_if_W4_on_any_foot": 175,
   "foot_controller_lost_kN": 292,
   "poses": 498,
   "lightest_foot_kN": 20,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   239,
-   204
+   245,
+   228
   ],
   "cyl": {
    "hip": [
@@ -2060,8 +2062,8 @@
     1.69
    ],
    "knee": [
-    1.34,
-    1.77
+    1.4,
+    1.83
    ]
   },
   "fails": []
@@ -2116,7 +2118,7 @@
   "kingpin_kNm": 686,
   "bar_leg_lost": [
    127,
-   104,
+   103,
    204
   ],
   "foot_kN": [
@@ -2128,17 +2130,17 @@
   "neighbours_lost": -0.79,
   "bar_controller_lost": [
    127,
-   104,
+   103,
    204
   ],
-  "hip_if_W4_on_any_foot": 194,
+  "hip_if_W4_on_any_foot": 176,
   "foot_controller_lost_kN": 308,
   "poses": 996,
   "lightest_foot_kN": 13,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   252,
-   215
+   259,
+   241
   ],
   "cyl": {
    "hip": [
@@ -2146,8 +2148,8 @@
     1.69
    ],
    "knee": [
-    1.33,
-    1.8
+    1.39,
+    1.86
    ]
   },
   "fails": []
@@ -2217,14 +2219,14 @@
    140,
    74
   ],
-  "hip_if_W4_on_any_foot": 192,
+  "hip_if_W4_on_any_foot": 173,
   "foot_controller_lost_kN": 314,
   "poses": 320,
   "lightest_foot_kN": 27,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   256,
-   219
+   264,
+   246
   ],
   "cyl": {
    "hip": [
@@ -2232,8 +2234,8 @@
     1.53
    ],
    "knee": [
-    1.4,
-    1.64
+    1.45,
+    1.7
    ]
   },
   "fails": []
@@ -2277,7 +2279,7 @@
   ],
   "bar_with_0p47": [
    192,
-   208,
+   207,
    248
   ],
   "torque_kNm": [
@@ -2303,14 +2305,14 @@
    148,
    204
   ],
-  "hip_if_W4_on_any_foot": 204,
+  "hip_if_W4_on_any_foot": 184,
   "foot_controller_lost_kN": 308,
   "poses": 1360,
   "lightest_foot_kN": 17,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   252,
-   215
+   259,
+   241
   ],
   "cyl": {
    "hip": [
@@ -2318,8 +2320,8 @@
     1.62
    ],
    "knee": [
-    1.36,
-    1.73
+    1.42,
+    1.79
    ]
   },
   "fails": []
@@ -2363,7 +2365,7 @@
   ],
   "bar_with_0p47": [
    205,
-   226,
+   225,
    257
   ],
   "torque_kNm": [
@@ -2389,14 +2391,14 @@
    165,
    204
   ],
-  "hip_if_W4_on_any_foot": 206,
+  "hip_if_W4_on_any_foot": 186,
   "foot_controller_lost_kN": 342,
   "poses": 768,
   "lightest_foot_kN": 11,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   279,
-   239
+   287,
+   267
   ],
   "cyl": {
    "hip": [
@@ -2404,8 +2406,8 @@
     1.63
    ],
    "knee": [
-    1.35,
-    1.77
+    1.41,
+    1.82
    ]
   },
   "fails": []
@@ -2444,7 +2446,7 @@
   "ballast": 0.46,
   "bar_1p3": [
    137,
-   143,
+   142,
    220
   ],
   "bar_with_0p47": [
@@ -2475,14 +2477,14 @@
    184,
    274
   ],
-  "hip_if_W4_on_any_foot": 180,
+  "hip_if_W4_on_any_foot": 163,
   "foot_controller_lost_kN": 436,
   "poses": 896,
   "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   356,
-   305
+   367,
+   341
   ],
   "cyl": {
    "hip": [
@@ -2490,8 +2492,8 @@
     1.55
    ],
    "knee": [
-    1.33,
-    1.68
+    1.38,
+    1.74
    ]
   },
   "fails": [
@@ -2531,28 +2533,28 @@
   "belly": 0.34,
   "ballast": 0.46,
   "bar_1p3": [
-   147,
-   127,
+   149,
+   124,
    220
   ],
   "bar_with_0p47": [
-   260,
-   238,
-   354
+   257,
+   239,
+   349
   ],
   "torque_kNm": [
-   885,
-   467,
-   347
+   875,
+   473,
+   343
   ],
-  "kingpin_kNm": 1032,
+  "kingpin_kNm": 1019,
   "bar_leg_lost": [
    171,
    184,
    267
   ],
   "foot_kN": [
-   346,
+   342,
    436
   ],
   "controller_lost": -0.62,
@@ -2563,14 +2565,14 @@
    184,
    274
   ],
-  "hip_if_W4_on_any_foot": 180,
+  "hip_if_W4_on_any_foot": 163,
   "foot_controller_lost_kN": 436,
   "poses": 896,
   "lightest_foot_kN": 0,
-  "share_of_W1": 1.37,
+  "share_of_W1": 1.36,
   "bar_leg_lost_worst_reach": [
-   356,
-   305
+   367,
+   341
   ],
   "cyl": {
    "hip": [
@@ -2578,8 +2580,8 @@
     1.55
    ],
    "knee": [
-    1.33,
-    1.68
+    1.38,
+    1.74
    ]
   },
   "fails": [
@@ -2619,21 +2621,21 @@
   "belly": 0.38,
   "ballast": 0.48,
   "bar_1p3": [
-   122,
+   120,
    69,
    91
   ],
   "bar_with_0p47": [
-   213,
-   202,
-   284
+   212,
+   206,
+   281
   ],
   "torque_kNm": [
-   722,
-   376,
-   279
+   719,
+   381,
+   276
   ],
-  "kingpin_kNm": 838,
+  "kingpin_kNm": 834,
   "bar_leg_lost": [
    175,
    105,
@@ -2651,14 +2653,14 @@
    107,
    129
   ],
-  "hip_if_W4_on_any_foot": 173,
+  "hip_if_W4_on_any_foot": 156,
   "foot_controller_lost_kN": 395,
   "poses": 896,
   "lightest_foot_kN": 0,
   "share_of_W1": 1.05,
   "bar_leg_lost_worst_reach": [
-   323,
-   276
+   332,
+   309
   ],
   "cyl": {
    "hip": [
@@ -2666,8 +2668,8 @@
     1.56
    ],
    "knee": [
-    1.32,
-    1.69
+    1.38,
+    1.75
    ]
   },
   "fails": []
@@ -2706,27 +2708,27 @@
   "ballast": 0.51,
   "bar_1p3": [
    122,
-   71,
+   72,
    44
   ],
   "bar_with_0p47": [
-   204,
-   192,
-   269
+   203,
+   196,
+   265
   ],
   "torque_kNm": [
-   692,
-   363,
-   264
+   686,
+   369,
+   260
   ],
-  "kingpin_kNm": 806,
+  "kingpin_kNm": 799,
   "bar_leg_lost": [
    180,
-   105,
+   106,
    67
   ],
   "foot_kN": [
-   258,
+   256,
    385
   ],
   "controller_lost": -0.23,
@@ -2737,14 +2739,14 @@
    106,
    67
   ],
-  "hip_if_W4_on_any_foot": 174,
+  "hip_if_W4_on_any_foot": 157,
   "foot_controller_lost_kN": 385,
   "poses": 1344,
   "lightest_foot_kN": 0,
-  "share_of_W1": 1.0,
+  "share_of_W1": 1.02,
   "bar_leg_lost_worst_reach": [
-   314,
-   269
+   324,
+   301
   ],
   "cyl": {
    "hip": [
@@ -2752,8 +2754,8 @@
     1.58
    ],
    "knee": [
-    1.34,
-    1.67
+    1.4,
+    1.73
    ]
   },
   "fails": []
@@ -2823,14 +2825,14 @@
    63,
    0
   ],
-  "hip_if_W4_on_any_foot": 172,
+  "hip_if_W4_on_any_foot": 155,
   "foot_controller_lost_kN": 253,
   "poses": 96,
   "lightest_foot_kN": 105,
-  "share_of_W1": 0.68,
+  "share_of_W1": 0.7,
   "bar_leg_lost_worst_reach": [
-   208,
-   178
+   214,
+   199
   ],
   "cyl": {
    "hip": [
@@ -2838,8 +2840,8 @@
     1.44
    ],
    "knee": [
-    1.49,
-    1.53
+    1.54,
+    1.58
    ]
   },
   "fails": []
@@ -2883,7 +2885,7 @@
   ],
   "bar_with_0p47": [
    140,
-   123,
+   124,
    180
   ],
   "torque_kNm": [
@@ -2909,14 +2911,14 @@
    84,
    48
   ],
-  "hip_if_W4_on_any_foot": 194,
+  "hip_if_W4_on_any_foot": 175,
   "foot_controller_lost_kN": 286,
   "poses": 96,
   "lightest_foot_kN": 75,
-  "share_of_W1": 0.72,
+  "share_of_W1": 0.74,
   "bar_leg_lost_worst_reach": [
-   234,
-   200
+   240,
+   224
   ],
   "cyl": {
    "hip": [
@@ -2924,8 +2926,8 @@
     1.59
    ],
    "knee": [
-    1.38,
-    1.67
+    1.43,
+    1.73
    ]
   },
   "fails": []
@@ -2964,27 +2966,27 @@
   "ballast": 0.62,
   "bar_1p3": [
    99,
-   89,
+   88,
    136
   ],
   "bar_with_0p47": [
    165,
-   155,
+   157,
    217
   ],
   "torque_kNm": [
-   558,
-   287,
+   559,
+   291,
    214
   ],
-  "kingpin_kNm": 648,
+  "kingpin_kNm": 649,
   "bar_leg_lost": [
    126,
    132,
    184
   ],
   "foot_kN": [
-   216,
+   213,
    322
   ],
   "controller_lost": 0.38,
@@ -2995,14 +2997,14 @@
    132,
    184
   ],
-  "hip_if_W4_on_any_foot": 198,
+  "hip_if_W4_on_any_foot": 179,
   "foot_controller_lost_kN": 322,
   "poses": 192,
   "lightest_foot_kN": 30,
-  "share_of_W1": 0.84,
+  "share_of_W1": 0.85,
   "bar_leg_lost_worst_reach": [
-   263,
-   225
+   271,
+   252
   ],
   "cyl": {
    "hip": [
@@ -3010,8 +3012,8 @@
     1.56
    ],
    "knee": [
-    1.35,
-    1.69
+    1.4,
+    1.74
    ]
   },
   "fails": []
@@ -3050,27 +3052,27 @@
   "ballast": 0.62,
   "bar_1p3": [
    99,
-   89,
+   88,
    136
   ],
   "bar_with_0p47": [
    165,
-   155,
+   157,
    217
   ],
   "torque_kNm": [
-   558,
-   287,
+   559,
+   291,
    214
   ],
-  "kingpin_kNm": 648,
+  "kingpin_kNm": 649,
   "bar_leg_lost": [
    126,
    132,
    184
   ],
   "foot_kN": [
-   216,
+   213,
    322
   ],
   "controller_lost": 0.38,
@@ -3081,14 +3083,14 @@
    132,
    184
   ],
-  "hip_if_W4_on_any_foot": 198,
+  "hip_if_W4_on_any_foot": 179,
   "foot_controller_lost_kN": 322,
   "poses": 192,
   "lightest_foot_kN": 30,
-  "share_of_W1": 0.84,
+  "share_of_W1": 0.85,
   "bar_leg_lost_worst_reach": [
-   263,
-   225
+   271,
+   252
   ],
   "cyl": {
    "hip": [
@@ -3096,8 +3098,8 @@
     1.56
    ],
    "knee": [
-    1.35,
-    1.69
+    1.4,
+    1.74
    ]
   },
   "fails": []
@@ -3135,28 +3137,28 @@
   "belly": 0.49,
   "ballast": 0.61,
   "bar_1p3": [
-   98,
-   114,
+   97,
+   113,
    144
   ],
   "bar_with_0p47": [
-   160,
-   162,
-   219
+   158,
+   163,
+   217
   ],
   "torque_kNm": [
-   544,
-   297,
-   215
+   538,
+   308,
+   213
   ],
-  "kingpin_kNm": 637,
+  "kingpin_kNm": 630,
   "bar_leg_lost": [
    120,
    143,
    182
   ],
   "foot_kN": [
-   224,
+   221,
    328
   ],
   "controller_lost": 0.32,
@@ -3167,14 +3169,14 @@
    151,
    182
   ],
-  "hip_if_W4_on_any_foot": 213,
+  "hip_if_W4_on_any_foot": 192,
   "foot_controller_lost_kN": 328,
   "poses": 192,
   "lightest_foot_kN": 30,
-  "share_of_W1": 0.87,
+  "share_of_W1": 0.88,
   "bar_leg_lost_worst_reach": [
-   268,
-   229
+   276,
+   256
   ],
   "cyl": {
    "hip": [
@@ -3182,8 +3184,8 @@
     1.57
    ],
    "knee": [
-    1.29,
-    1.73
+    1.35,
+    1.79
    ]
   },
   "fails": []
@@ -3226,23 +3228,23 @@
    137
   ],
   "bar_with_0p47": [
+   154,
    155,
-   152,
-   208
+   205
   ],
   "torque_kNm": [
-   527,
-   281,
-   204
+   521,
+   291,
+   202
   ],
-  "kingpin_kNm": 617,
+  "kingpin_kNm": 610,
   "bar_leg_lost": [
    114,
    123,
    178
   ],
   "foot_kN": [
-   212,
+   209,
    302
   ],
   "controller_lost": 0.44,
@@ -3253,14 +3255,14 @@
    127,
    178
   ],
-  "hip_if_W4_on_any_foot": 208,
+  "hip_if_W4_on_any_foot": 188,
   "foot_controller_lost_kN": 302,
   "poses": 192,
   "lightest_foot_kN": 30,
-  "share_of_W1": 0.82,
+  "share_of_W1": 0.84,
   "bar_leg_lost_worst_reach": [
-   247,
-   211
+   254,
+   236
   ],
   "cyl": {
    "hip": [
@@ -3268,8 +3270,8 @@
     1.57
    ],
    "knee": [
-    1.3,
-    1.72
+    1.36,
+    1.77
    ]
   },
   "fails": []
@@ -3309,26 +3311,26 @@
   "bar_1p3": [
    101,
    55,
-   138
+   137
   ],
   "bar_with_0p47": [
-   160,
-   152,
-   205
+   161,
+   153,
+   207
   ],
   "torque_kNm": [
-   538,
-   250,
-   201
+   542,
+   249,
+   203
   ],
-  "kingpin_kNm": 623,
+  "kingpin_kNm": 628,
   "bar_leg_lost": [
    135,
    74,
    188
   ],
   "foot_kN": [
-   204,
+   202,
    277
   ],
   "controller_lost": 0.51,
@@ -3339,14 +3341,14 @@
    74,
    188
   ],
-  "hip_if_W4_on_any_foot": 186,
+  "hip_if_W4_on_any_foot": 168,
   "foot_controller_lost_kN": 277,
   "poses": 680,
   "lightest_foot_kN": 30,
-  "share_of_W1": 0.79,
+  "share_of_W1": 0.81,
   "bar_leg_lost_worst_reach": [
-   226,
-   194
+   233,
+   217
   ],
   "cyl": {
    "hip": [
@@ -3354,8 +3356,8 @@
     1.64
    ],
    "knee": [
-    1.35,
-    1.75
+    1.41,
+    1.81
    ]
   },
   "fails": []
@@ -3393,28 +3395,28 @@
   "belly": 0.28,
   "ballast": 0.36,
   "bar_1p3": [
-   105,
+   103,
    92,
    136
   ],
   "bar_with_0p47": [
-   181,
-   205,
-   222
+   183,
+   206,
+   224
   ],
   "torque_kNm": [
-   597,
-   293,
-   218
+   604,
+   292,
+   221
   ],
-  "kingpin_kNm": 686,
+  "kingpin_kNm": 694,
   "bar_leg_lost": [
    127,
    139,
    185
   ],
   "foot_kN": [
-   218,
+   215,
    324
   ],
   "controller_lost": 0.35,
@@ -3425,14 +3427,14 @@
    139,
    185
   ],
-  "hip_if_W4_on_any_foot": 202,
+  "hip_if_W4_on_any_foot": 182,
   "foot_controller_lost_kN": 324,
   "poses": 256,
   "lightest_foot_kN": 30,
   "share_of_W1": 0.86,
   "bar_leg_lost_worst_reach": [
-   265,
-   226
+   272,
+   253
   ],
   "cyl": {
    "hip": [
@@ -3440,8 +3442,8 @@
     1.66
    ],
    "knee": [
-    1.33,
-    1.81
+    1.39,
+    1.87
    ]
   },
   "fails": []
@@ -3511,14 +3513,14 @@
    151,
    213
   ],
-  "hip_if_W4_on_any_foot": 201,
+  "hip_if_W4_on_any_foot": 182,
   "foot_controller_lost_kN": 338,
   "poses": 576,
   "lightest_foot_kN": 11,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   276,
-   236
+   284,
+   264
   ],
   "cyl": {
    "hip": [
@@ -3526,8 +3528,8 @@
     1.5
    ],
    "knee": [
-    1.38,
-    1.63
+    1.43,
+    1.68
    ]
   },
   "fails": []
@@ -3597,14 +3599,14 @@
    172,
    252
   ],
-  "hip_if_W4_on_any_foot": 209,
+  "hip_if_W4_on_any_foot": 189,
   "foot_controller_lost_kN": 359,
   "poses": 576,
   "lightest_foot_kN": 5,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   293,
-   251
+   302,
+   281
   ],
   "cyl": {
    "hip": [
@@ -3612,8 +3614,8 @@
     1.44
    ],
    "knee": [
-    1.43,
-    1.55
+    1.48,
+    1.61
    ]
   },
   "fails": []
@@ -3657,7 +3659,7 @@
   ],
   "bar_with_0p47": [
    185,
-   152,
+   151,
    241
   ],
   "torque_kNm": [
@@ -3683,14 +3685,14 @@
    190,
    222
   ],
-  "hip_if_W4_on_any_foot": 220,
+  "hip_if_W4_on_any_foot": 199,
   "foot_controller_lost_kN": 374,
   "poses": 576,
   "lightest_foot_kN": 1,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   305,
-   261
+   314,
+   292
   ],
   "cyl": {
    "hip": [
@@ -3698,8 +3700,8 @@
     1.56
    ],
    "knee": [
-    1.4,
-    1.66
+    1.46,
+    1.71
    ]
   },
   "fails": []
@@ -4249,7 +4251,7 @@
    0.16
   ],
   "body_shift_m": 0.32,
-  "params": "P2-0.8",
+  "params": "P2-0.9",
   "mass_kg": 76500.0,
   "cog": [
    0.133,
@@ -4262,12 +4264,12 @@
     35
    ],
    "hip": [
-    1.141,
-    1.731
+    1.144,
+    1.734
    ],
    "knee": [
-    1.264,
-    1.845
+    1.293,
+    1.933
    ],
    "depth": [
     0.77,

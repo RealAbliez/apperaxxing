@@ -1,251 +1,261 @@
 # Package E: controls and sensors
-Params P2-0.8, loads at the 76.5 t ceiling. Run in this order: `gait_check.py` (52 s), `gait_starts.py` (56 s), `calc.py` (5 s), `feed_check.py` (37 s), `calc_safety.py` (1 s, writes `signal_list.csv` and `bom.yaml`). Sources (S-E#) are in `sources.md`. **All results are calculations and simple simulations. No hardware has been tested.** This issue answers review A.
+Params P2-0.9, loads at the 76.5 t ceiling. Run in this order: `gait_check.py`, `gait_starts.py`, `calc.py`, `feed_check.py`, `sf02b.py`, `sf02b.py normal`, `envelope.py`, `arm_guard.py`, `calc_safety.py` (writes `signal_list.csv`, `bom.yaml`). Each takes 1 to 70 s. Sources (S-E#) are in `sources.md`. **All results are calculations and simple simulations. No hardware has been tested.**
 
 ## 1. Decision summary
-- **The last issue was wrong in three places.** SF01 was counted with too few feet and is PL d as then designed. The walking script froze the path before time zero, so feet stood in the wrong places. And starts from a square stance failed.
-- **Every released manoeuvre, start, stop and change now passes,** at the 21 deg trip too, if **the uphill shift goes from 0.12 to 0.20 m** (trip at 0.16). Lowest lost-leg margin 0.20 m, highest foot load after a leg loss 356 of 373 kN.
-- **The controller is replaced.** Two separate B&R X20 safety sets can drive the coils. By numbers, SF01, SF02, SF03, the force limiter and the feed-speed trip reach PL e.
-- **None may be claimed yet.** The foot sensor is a custom part with no level data. The hitch pins need 300 years a channel (110 at least), and no maker figure exists.
-- **Failed:** walking on seven legs at 25 deg; detecting a single jammed feed spool *while it moves* (PL d of e); three feed spools jammed at once (145 of 141 kN); C's 100 kN fast trip level (151 kN).
-- **Mass 522 kg of 580.** The cap is enough.
+- **One gait computer fault can be caught (SF02b), but only with a change to package B's circuit.** With today's circuit the feet reach 635 kN settled and 1 575 kN peak against 373 and 463. With flow limits on every leg port plus the new trip, the worst is **356 and 382 kN**, and 1.73 m of standing margin is left.
+- **SF02b is PL e by numbers with almost nothing to spare:** 9.4e-8 per hour against 1e-7. It counts the sensors and valves of one leg. A stricter count misses e (section 4).
+- **Still open:** the flow limits need about 72 kg (my estimate) that package B does not have. Lead to decide (CR-E23).
+- **With crew aboard,** lean and slope stops now reach PL e by numbers, and the wind stop PL d. No crewed walking before SF02b is proven on the leg rig (D-26).
+- **All planned poses fit the new cylinders.** The barred corners are gone. The knee has 5 mm to spare at full length.
+- **Mass 548 kg of 580.**
 
 ## 2. Walking logic
-"Standing" must be at least 0.30 m. "Lost" is the margin after one more leg fails, limit 0. Both include 0.05 g and a 0.05 m centre-of-mass error. Foot loads are kN walking (limit 263) / after a leg loss (limit 373). "Walking" is the highest cylinder pressure at 1.3 times load (limit 320 bar). "Hip" is after a leg loss at worst reach, with the 0.05 g push (limit 332, the lowest relief opening). Belly clearance is to the hull / to the ballast (limit 0.10 m).
+"Standing" must be at least 0.30 m. "Lost" is the margin after one more leg fails, limit 0. Both include 0.05 g and a 0.05 m centre-of-mass error. Foot loads are kN walking (limit 263) / after a leg loss (limit 373). "Walking" is the highest cylinder pressure at 1.3 times load (limit 320 bar). "Worst reach" is after a leg loss (limit 332). Belly clearance is to the hull / ballast (limit 0.10 m).
 
-| Steady walking, 0.20 m uphill | Standing / lost, m | At the trip, m | Foot, at the trip | Walking / hip at the trip, bar | Belly, m |
+| Steady walking, 0.20 m uphill | Standing / lost, m | At the 21 deg trip, m | Foot, at the trip | Walking / worst reach at the trip, bar | Belly, m |
 |---|---|---|---|---|---|
-| Level pairs, stride 1.0 | 2.40 / 0.79 | cannot reach 21 deg | 182 / 256 | 175 / 209 | 1.05 / 1.12 |
-| 10 deg pairs, any direction | 2.15 / 0.58 | cannot reach 21 deg | 202 / 287 | 190 / 234 | 0.55 / 0.64 |
-| 25 deg ahead or astern, stride 1.0 | 2.00 / 0.38 | 1.93 / 0.30 | 246 / 340 | 245 / 278 | 0.43 / 0.54 |
-| 25 deg sideways, stride 0.5 | 1.75 / 0.32 | 1.68 / 0.25 | 245 / 347 | 242 / 283 | 0.43 / 0.54 |
-| 25 deg turn, 6 deg a cycle | 1.91 / 0.43 | 1.84 / 0.36 | 240 / 318 | 232 / 260 | 0.44 / 0.55 |
-| 25 deg curve, 3 deg a cycle, stride 0.6 | 1.89 / 0.32 | 1.82 / 0.25 | 249 / 348 | 244 / 284 | 0.43 / 0.55 |
-| Toe of slope, within 15 deg | 2.08 / 0.53 | 2.00 / 0.46 | 230 / 292 | 208 / 239 | 0.21 / 0.96 |
-| Crest, within 15 deg | 1.97 / 0.43 | 1.89 / 0.37 | 236 / 308 | 229 / 252 | 0.16 / 0.27 |
-| Along a toe or crest, stride 0.8 | 2.35 / 0.58 | 2.27 / 0.53 | 236 / 314 | 234 / 256 | 0.37 / 0.44 |
-| 0.5 m step, level | 2.66 / 0.93 | cannot reach 21 deg | 203 / 242 | 212 / 198 | 0.65 / 0.72 |
-| 0.5 m step on 25 deg | 1.93 / 0.47 | 1.90 / 0.45 | 234 / 308 | 248 / 252 | **0.11** / 0.19 |
-| Along a 0.5 m step, 25 deg | 1.95 / 0.37 | 1.88 / 0.30 | 246 / 342 | 257 / 279 | 0.28 / 0.36 |
+| Level pairs; 10 deg pairs | 2.40 / 0.79; 2.15 / 0.58 | cannot reach 21 deg | 182 / 256; 202 / 287 | 175 / 215; 190 / 241 | 0.55 / 0.64 |
+| 25 deg ahead or astern, stride 1.0 | 2.00 / 0.38 | 1.93 / 0.30 | 246 / 340 | 245 / 286 | 0.43 / 0.54 |
+| 25 deg sideways, stride 0.5 | 1.75 / 0.32 | 1.68 / 0.25 | 245 / 347 | 242 / 292 | 0.43 / 0.54 |
+| 25 deg turn; curve | 1.91 / 0.43; 1.89 / 0.32 | 1.84 / 0.36; 1.82 / 0.25 | 240 / 318; 249 / 348 | 232 / 267; 244 / 293 | 0.43 / 0.55 |
+| Toe; crest, within 15 deg | 2.08 / 0.53; 1.97 / 0.43 | 2.00 / 0.46; 1.89 / 0.37 | 230 / 292; 236 / 308 | 208 / 245; 229 / 259 | 0.16 / 0.27 |
+| Along a toe or crest, stride 0.8 | 2.35 / 0.58 | 2.27 / 0.53 | 236 / 314 | 234 / 264 | 0.37 / 0.44 |
+| 0.5 m step, level; on 25 deg | 2.66 / 0.93; 1.93 / 0.47 | -; 1.90 / 0.45 | 203 / 242; 234 / 308 | 212 / 203; 248 / 259 | **0.11** / 0.19 |
+| Along a 0.5 m step, 25 deg | 1.95 / 0.37 | 1.88 / 0.30 | 246 / 342 | 257 / 287 | 0.28 / 0.36 |
+| **Starts and stops, 25 deg, worst of each** | 1.75 / 0.28 | 1.68 / **0.20** | 251 / **356** | 254 / **299** | 0.25 / 0.34 |
 
-**First cycle and stop, from and to a square stance,** any order start point, both directions:
+- **Changing manoeuvre:** only through a square stop with eight feet down, so the starts and stops cover every change.
+- **280 bar rule: passes.** With 356 kN on any foot position of the gait files, the hip holds 223 bar statically. Each foothold is refused above 0.787 bar per kN. That caps reach at 1.64 m if the load leans 21 deg outward.
+- **Seat test spread, for package B's gait** (ground give is assumed: median 1, 4, 12 mm, factor 2 at one standard deviation; over 50 mm the foot is refused):
 
-| Start or stop, 25 deg | Lost, normal / trip, m | Foot after a loss, trip, kN | Hip at the trip, bar |
+| Hip flow per landed leg | Rock, median / 95 % | Firm floor | **Rubble, median / 90 / 95 / 99 %** |
 |---|---|---|---|
-| Ahead or astern | 0.28 / **0.20** | **356** | **291** |
-| Sideways, left or right | 0.32 / 0.24 | 348 | 284 |
-| Turn, left or right | 0.37 / 0.30 | 335 | 274 |
-| Curve | 0.31 / 0.23 | 349 | 285 |
-| Across / along a toe or crest | 0.47 / 0.38; 0.68 / 0.46 | 295; 325 | 241; 265 |
-| Along a 0.5 m step | 0.28 / 0.20 | 353 | 288 |
+| 38 l/min | 0.46 / 0.54 s | 0.56 / 0.87 | 0.84 / 1.39 / 1.63 / 2.08, too slow |
+| **200 l/min (chosen)** | 0.29 / 0.31 | 0.31 / 0.37 | **0.36 / 0.46 / 0.51 / 0.60 s** |
+| 300 l/min | 0.27 / 0.29 | 0.29 / 0.33 | 0.32 / 0.39 / 0.42 / 0.48 |
 
-- **Changing manoeuvre:** only through a square stop with eight feet down. Direct changes are locked out, so the starts and stops above cover every change.
-- **280 bar rule (B): passes.** The highest static hip pressure in any pose is 152 bar after a leg loss at the trip, 159 with hidden sensor errors. With B's settled 387 kN on *any* foot position used it is 243 bar, 13 % spare.
-- **How the rule is enforced:** each foothold is refused if 387 kN there would pass 280 bar, which is 0.724 bar per kN. That caps reach at 1.42 m when the load leans 21 deg outward and 2.12 m when upright. The safety controllers compute it from joint angles and tilt, and check it against measured hip pressure over foot load. **Level: PL d.** It matters only after a separate leg loss, so I ask D to accept d.
-- **Yaw** stays within 33.4 of 35 deg. Near the ends of its travel the yaw lever arm is about 7 % shorter than assumed, so 257 bar becomes about 275.
-- **Loads are steered, not shared equally.** Every foot keeps at least 30 kN.
-- **Astern on slopes:** my earlier 0.10 m reasoning came from the frozen-path error. Astern now equals ahead. Starts from square decide the shift.
+- **So 0.53 s covers about 96 % of rubble landings.** The rest wait: the next leg may not lift before the test passes. About 2 % are refused.
+- **Test order is corrected as review C asks:** rod sides stay open to tank while the foot is loaded, then both stages shut (0.055 s, included), then the hold. The ankle sensor is the main measure. The pressure relation waits for package B (72 bar on hard ground, not 52).
+- **The test does not fit** R07's 0.10 m/s sideways (0.051 reached, **fails**) or stride 0.8 at 0.10 m/s.
 
 **Failing or rejected cases, all from the results files**
 
 | Case | Result |
 |---|---|
-| Seven legs, 25 deg, equal / steered loads | **373 / 354 bar walking, fails;** 365 / 346 kN on a walking foot; a second loss tips (-0.62 m) |
-| Seven legs, 15 / 10 deg, steered | 284 / 269 bar, but a second loss tips (-0.28 / -0.23 m) and loads a foot to 394 / 385 kN. Lock and recover |
-| Two neighbouring legs lost together, any walk | **Tips** (-0.32 to -0.85 m) |
-| Start ahead from square, no uphill shift, at the trip | **403 kN, fails;** 267 kN walking, also over |
-| Sideways from square, 0.10 m shift, old leg order | **377 kN, fails.** Fixed by a new first leg and 0.20 m |
-| Sideways or astern in the ahead order | 404 / 379 kN, locked out |
-| Diagonal pairs on 25 deg | 377 kN, locked out above 10 deg |
-| Continuous walk over a 0.5 m step on 25 deg | Yaw 38 deg, belly 0.05 m, **fails.** Stop-and-step only |
+| Seven legs, 25 deg, equal / steered loads | **373 / 349 bar walking, fails;** a second loss tips (-0.62 m) |
+| Seven legs, 15 / 10 deg, steered | 281 / 265 bar, but a second loss tips (-0.28 / -0.23 m) at 394 / 385 kN. Lock and recover |
+| Two neighbouring legs lost together | **Tips** (-0.32 to -0.99 m) |
+| Start ahead, no uphill shift, at the trip | **403 kN, 339 bar, fails** |
+| Sideways from square, 0.10 m shift, old order | **377 kN, fails;** fixed by new order and 0.20 m |
+| Sideways; astern, in the ahead order | **404 kN, 340 bar;** 379 kN. Locked out |
+| Pairs on 25 deg; walk over a 0.5 m step without stopping | 377 kN; **yaw 38 deg, belly 0.05 m.** Locked out |
 
-**Wind** on 40 m2 with shape factor 1.3 (both assumed), at the trip: 15, 20 and 25 m/s push 7, 13 and 20 kN and cost 25, 44 and 69 mm. At 20 m/s the lowest margin is 0.15 m, at 25 m/s 0.12. With 15 m/s and a hidden 0.6 deg lean error together it is 0.13 m and 370 kN. **Limits: stop walking at a 20 m/s gust.** For cutting, the light machine has only 3 kN spare against sliding at an 80 kN chain stall, so **9 m/s**. If the chain relief is set for 72 kN it is **19 m/s**, set by the working case. Worn picks take the working sliding factor to 1.22, under the 1.3 for sharp ones (lead to judge).
+## 3. SF02b: one gait computer fault moves several standing legs
+**Trip, in both safety sets, from their own sensors and stored limits only.** Nothing from the gait computer is used. Any one of these shuts both stages of all legs:
 
-**State machine.** Each leg runs: loaded, unload, lift, swing, search down, seat test, proof load, share.
+| Signal | Trips at |
+|---|---|
+| Leg movement, load give removed | 6 mm gathered above 20 mm/s |
+| Foot load over the set's own statics | +60 kN, or +90 kN predicted 74 ms ahead |
+| Lean; body travel; leg swing | 1.5 deg/s or 1 deg; 0.175 m a phase (level 0.37); 5 mm above 0.125 m/s (level 0.32) |
 
-| Step | Must be true to go on | What stops it |
-|---|---|---|
-| Unload and lift | Own leg unloaded; **every other foot reads 25 kN or more**; lost-leg margin positive; last foot passed | Any "no": leg stays locked |
-| Swing | Lean and other seven loads in band | Valves shut; foot runs on about 0.10 m |
-| Search down | Contact within 0.15 m of the map height; foothold inside the 280 bar reach | Foot returns to its old place |
-| Seat test 0.27 s, proof load 0.17 s | Hip bores hold; 1.1 x the coming load; sinking under 5 mm/s and 50 mm (assumed) | Try 0.3 m away, then ask the driver |
-| Body move | Mode, lean, **uphill shift**, slope, friction, wind | Legs lock |
+**Review C is right that a plain 3 mm trip acts on healthy legs.** I take out the leg's give under load, 0.058 mm per kN stored, true value 0.036 to 0.081:
 
-## 3. Landing test
-- **Proof load works:** one foot can be pressed to 1.7 to 2 times its coming load while all others keep 25 kN.
-- **The full test (0.44 s) fits at package B's speeds:** 0.265 m/s level, 0.110 on 25 deg, **0.051 sideways.** At R07's 0.10 m/s sideways it does not fit (**fails**), nor at stride 0.8 (0.28 s free).
-- **25 kN threshold:** the true load is then 22.5 to 27.5 kN with A's estimated error. If the leg-angle correction were fully wrong it would still be 12 kN.
-- **Vent test:** the valve side is briefly vented while the bore pressure is watched. This proves each holding stage shut by itself. Without it SF02 has 55 % coverage and loses PL e.
-
-## 4. Reaction time
-The trip is now the larger of 4 bar and 4 % of each leg's own pressure. After detection: sensor 3, supervisor 15 (assumed), output 1, pilot 15, seat 40 = 74 ms.
-
-| Leg load, hip pressure | Fault to shut | If oil loss follows pressure directly | Old fixed 10 bar | Load kept, floor / rock |
+| Healthy leg, load change | Moves | Plain 3 mm trip | Mine without correction | **Mine, corrected** (acts at 6) |
 |---|---|---|---|---|
-| 94 kN, 41 bar | 91 ms | 112 ms | 118-170 ms | not computed |
-| 124 kN, 101 bar | 85 | 90 | 101-113 | 76 / 54 % |
-| 197 kN, 161 bar | 87 | 90 | 95-99 | 81 / 63 % |
+| 84 kN in 0.11 s (slope) | 6.8 mm | acts | 4.7 mm | **1.0 mm** |
+| 84 kN in 0.05 s | 6.8 | acts | 5.8 | **2.6** |
+| 110 kN in 0.05 s (30 % over) | 8.9 | acts | **7.9, acts** | **3.7, factor 1.6 left** |
 
-- **Guaranteed: 100 ms from 100 bar up, 112 ms for the lightest legs.** Valves 20 % slower add 11 ms: 101 and 123, **over the 100 ms limit.**
-- **A slow release of a light leg is harmless.** Section 2 treats *any* leg as wholly gone, with no credit for closing in time, and keeps 0.20 m and 356 kN.
-- **Danger to settle first:** an excerpt gives 200 ms update for the analogue module with old firmware. The reaction would be **291 ms, a fail.** Newer firmware must be proven. The leg-pair controllers would still act in 69 ms after detection, at PL d.
-- **Unproven:** the 15 ms, the 40 ms seat time, and the noise at a 4 bar trip. All need the leg rig. Pressure through one central controller is rejected (126 ms).
+The correction also helps in the true fault: a sinking leg loses load, so its movement counts more. Sink fell from 25 to 15-22 mm.
 
-## 5. Load sharing and damping
-- **Sharing off:** with 10 mm unevenness only six feet carry load, the worst 234 kN (332 in 5 % of stances). If sharing fails, the machine stops.
-- **Sharing on:** 1.7 Hz through the gait computer. A foot that sinks 30 mm is back within 20 % in 0.4 s.
-- **Leg yaw at 3.7 Hz:** damping ratio 0.35, only with a loop delay of 15 ms or less. It must run in the valve or a local node.
+**Design change (CR-E23): pressure-compensated flow limits on every leg port, both ways.** Hip pair 38, knee bore 38, knee rod 19 l/min; yaw 22 mm/s at the cylinder. On ground under 10 deg one central valve pair, one valve per safety set, opens knee 57 and yaw 52 mm/s. The larger 200 l/min for pressing down goes through the leg's own swing path. The safety sets open that path only for the leg whose turn it is. So yes, only that leg is enabled for fast motion.
 
-## 6. Accuracy, lean and uphill shift
-- **Margin error** is 25 mm (1 sd) and 80 mm at 1 in 740. With a 0.10 m centre-of-mass error ahead still keeps 0.33 m.
-- **Lean:** present sensors drift 0.8 deg and would stop 56 % of machines falsely within an hour on rough ground. With two precise inclinometers and a 0.5 s average it is 6 %. A second trip without average sits at 21.4 deg (3 %).
-- **Hidden errors pass:** true lean 21.8 deg with a true shift of 0.134 m leaves 0.15 m, 368 kN and 305 bar.
-- **Uphill shift** is checked two ways (joint angles, and centre of foot loads). The trip is 3.1 sd below the 0.20 m used.
-- **Body shift for the lead:** -0.32 passes. A scan at 0.13 m uphill shift balances best at **-0.36 to -0.38**: the lowest start margin rises from 0.17 to about 0.20 m. I have not rerun the full set there.
+**Fault simulation** (six degrees of freedom, all poses at the 21 deg trip, random and then worst-searched mixes of legs sinking, pushing and swinging):
 
-## 7. Feed force and feed speed
-**Force limiter.** Three hitch pins (C), two channels each. Each channel shuts its own supply and return seat valves in the feed block: 41 ms calculated, **60 ms guaranteed** (was 100). It needs a second SV pair from B. Until then one channel has only AV1/AV2 (65 ms) or the arm holding valves (81 ms).
+| Case | Settled / peak, kN | Sink, mm | Body shift, mm | Lean, deg | Verdict |
+|---|---|---|---|---|---|
+| **Today's circuit with the new trip:** 25 deg rock; floor | **635 / 1 575; 610 / 1 301** | 21 | 186 | 1.18 | **Fails** (92 %) |
+| Today's circuit, level | **527 / 1 182** | 17 | 81 | 1.11 | **Fails** |
+| Today's circuit, legs only sink | 347 / 411 | 23 | 9 | 0.20 | ok |
+| New limits without a trip | **514 / 546** | 77 | 301 | 2.60 | **Fails** |
+| **Chosen, 25 deg:** rubble; floor; rock | 295 / 312; 306 / 327; 338 / 357 | 22 | 28 | 0.21 | **ok** |
+| Chosen, level and 10 deg | 344 / 369 | 14 | 46 | 0.23 | ok |
+| Chosen, legs only swing: 25 deg; level and 10 deg | 235 / 245; 195 / 201 | 0 | 92; 288 | 0.10 | ok, standing margin 1.85; 2.25 m |
+| **Level limit stuck open on a slope** | **356 / 382** | 14 | 40 | 0.13 | ok |
+| Slow fault, a quarter of the limits | 272 / 276 | 30 | 30 | 0.41 | ok |
+| Valves 20 % slower | 342 / 361 | 15 | 25 | 0.22 | ok |
+| All angles of the first leg dead in both sets | 328 / 341 | **35** | 25 | 0.16 | ok on load, over D's 30 mm |
+| Its load signal dead in both sets | **429 / 498** | 24 | 47 | 0.19 | **Fails** (4 %) |
 
-| Fast trip level (slow level 75 kN on a 1 s mean) | Stop in 60 ms | Stop in 100 ms |
-|---|---|---|
-| 75 / 80 kN | 125 / **130 kN** | 133 / 140 |
-| 85 / 90 kN | 134 / 141 | **144 / 152, fail** |
-| 100 kN (C's proposal) | **151, fails** | **162, fails** |
+- **Margin after the catch: 1.73 m or more.** If one more leg is then lost: 0.29 m or more in the poses simulated.
+- **Knee included.** A faulty link to the stance rail does not raise my sink, because the limits hold the flow whatever the pressure. The 30 mm you asked me to use is covered by the slow-fault and dead-angle rows.
+- **Slide on 25 deg, only yaw oil holding:** B's case is 18 mm, 125 with sway. Mine is **52 mm, 78 with sway;** 133 if only one rod side holds, as B assumes. My shut-off comes later, but at a third of the speed. **With 133 mm of sway the standing margin stays above 1.5 m, but the lost-leg margin at the trip falls from 0.20 to about 0.07 m.**
+- **Reaction:** 74 ms from trip to shut. From the start of the fault: median 109 to 200 ms, longest 0.93 s on slopes and 2.3 s on the level for faint faults. When legs sink or push, the case with the highest load was shut in 89 to 139 ms. Faults too faint to act keep every load inside the limits. Package D's 100 ms holds only from detection.
+- **Rough ground, no false trips** up to a 5 mm sudden drop of a foot (3 mm on rock) in 500 walks each. A 10 mm drop trips 2 % on rubble and 33 % on floor. A 30 mm drop trips 98 %: a safe stop, but it will cost time.
+- **Price:** load sharing is held to 15 mm/s, so a foot 30 mm low recovers in 2 s, not 0.4. Toes and crests at a third of the speed. Slopes at most 0.11 m/s.
+- **Not a proof for every fault mix.** Ground stiffness, radial leg stiffness 12 MN/m, friction 0.7 and 5 % damping are assumed. The rig must prove it.
 
-- **Chosen: 80 kN fast, 75 kN slow.** Pins 6 kN low, 24 mm/s, 20 % slower stop or stiffer oil: 132 to 135 kN of 141 (M2). If the push is already 70 kN, the arm sees 140.
-- **Feed-speed trip at 24 mm/s, PL e by numbers,** from two angle sensors per arm joint. From angles alone it is slow just over the limit (1.5 s at 25 mm/s, 0.17 s at 67).
-
-| Fault, behind B's six line caps | Force limiter alone | With the fast check |
-|---|---|---|
-| One spool jams, 25 mm/s | 130 kN | 112 (spool check, 46 ms) |
-| Two jam together, 49 mm/s | **144, over** | 130 |
-| Three jam together, 67 mm/s | **155, over** | **145, over** |
-| Controller opens two / three spools | not run; jam values apply | 130 / 140 (speed from spool positions) |
-| Big arm spool, 525 mm/s, if AV1 and AV2 stand open | **609, over** | Interlock: cutter runs only with both proved shut |
-
-- **It works with the 4WREEM 6 valves, within limits.** Before each cut both shut-offs close, all three spools must read centre, then a small test stroke follows. Channel A uses the spool position, channel B the monitored switch, judged in logic as the maker demands. This check is PL e.
-- **While moving, the switch cannot show a jam.** Only channel A sees it, so that part is **PL d of e.** One such jam stays inside M2 on the PL e force limiter alone. Two or three jams at once are separate faults; I report them, not hide them.
-
-## 8. Safety functions
-Method, reliability classes and coverage are from IFA Report 2/2017e (S-E9). My formula matches eleven worked examples, 1 to 16 % on the safe side, one 40 %.
+## 4. Safety functions
+Method and classes from IFA Report 2/2017e (S-E9). My formula matches eleven worked examples, 1 to 16 % on the safe side, one 40 %.
 
 | Function | Needed | Reached | PFHd per h |
 |---|---|---|---|
-| **SF01 Lift permission, all eight feet** | e | **e by numbers** | 6.1e-8 |
-| **SF02 Load holding, per leg** (eight legs 2.9e-7) | e | **e by numbers** | 3.6e-8; B with 200-year outputs 6.1e-8 |
-| **SF03 Landing proof** | e | **e by numbers; no foot sensor data** | 2.1e-8 |
-| **EX4 Force limiter** | e | **e by numbers; no pin data** | 4.1e-8 |
-| **EX6 Feed-speed trip; spool check before a cut; too much feed commanded** | e | **e by numbers** | 3.8; 6.5; 4.7e-8 |
-| **EX6 One spool jams while moving** | e | **d, FAILS** | 2.3e-7 |
+| **SF02b Unplanned movement, whole machine** | e | **e by numbers, barely** | **9.4e-8** |
+| SF01 Lift permission, eight feet; SF03 Landing proof | e | e by numbers; no foot sensor data | 6.1; 2.1e-8 |
+| SF02 Load holding, per leg (eight legs 2.9e-7) | e | e by numbers | 3.6e-8 |
+| **SF04 Lean; SF12 Slope: crew aboard** | e | **e by numbers** | 4.4; 8.3e-8 |
+| SF04; SF12 uncrewed | d | d | 3.4e-7 each |
+| **SF20 Wind stop: crew aboard (d) and uncrewed (c)** | d | d; sensor 30 years assumed, 18 needed | 4.5e-7 |
+| **SF21 Arm keep-out** | d | d | 2.5e-7 |
+| SF19 280 bar reach limit; SF04a uphill shift | d | d | 5.6; 6.3e-7 |
+| EX4 Force limiter | e | e by numbers; no pin data | 4.1e-8 |
+| EX6 Feed speed; spool check; too much feed commanded | e | e by numbers | 3.8; 6.5; 4.7e-8 |
+| EX6a One spool jams while moving | d (D's ruling) | d | 2.3e-7 |
 | SF02a Yaw holding | d | e by numbers | 3.7e-8 |
-| 280 bar reach limit; uphill shift | d (D to confirm); d | d | 5.6; 6.3e-7 |
-| SF04 lean; SF05 start; SF08 cutter; SF10 slew; SF12 slope | d | d | 3.4 to 3.7e-7 |
-| SF06 stop, legs; engine. SF07 operator; SF11 slip; EX5 trial | d | d | 5.9 to 7.1e-7 |
-| EX1; EX2; EX3 | d | d | 2.9 to 3.7e-7 |
-| SF09 People detection | d | **none, FAILS:** no rated product; key EX2 and radio stop EX3 instead | - |
-| SF16 Foot cameras | c | c | 2.6e-6 |
+| **EX5 Walking by radio** | d | d | 8.3e-7 |
+| SF05; SF06 legs; engine; SF07; SF08; SF10; SF11 | d | d | 3.7; 6.6; 7.1; 7.1; 3.5; 3.5; 5.9e-7 |
+| EX1; EX2; EX3 | d | d | 2.9; 3.7; 3.2e-7 |
+| SF16 Foot cameras; SF18 cab air | c; b | c; b | 2.6; 2.7e-6 |
+| SF09 People detection | d | **none, FAILS;** key EX2 and radio stop instead | - |
 
-**Earlier and rejected designs that miss PL e**
+**How SF02b is counted.** Many legs move in such a fault and each one can trip it, so the sensors of one leg are counted. One valve that fails to shut loses one leg, which the machine survives.
 
-| Design | Result |
+| Count | Channel | Result |
+|---|---|---|
+| Chosen: one leg's sensors and valves, one tilt sensor | 35 years | 9.4e-8, e |
+| Angle sensors left out (they may be dead, section 3) | 56 | 5.4e-8, e |
+| Valves of two legs in series | 25 | **1.4e-7, d** |
+| Every sensor, valves of one leg; every sensor and valve | 9; 5 | **6.3e-7; 1.4e-6, c** |
+
+An assessor must accept the first row.
+
+**What drops to a lower level**
+
+| Change | Falls |
 |---|---|
-| HIMatrix F35, SF01 with eight feet; same with 300-year foot sensors | **d, 1.84e-7; d, 1.06e-7** |
-| F35 with an added output stage: SF01 (only two feet counted); limiter with two pins | **d, 1.01e-7; d, 1.05e-7** |
-| New supervisor, SF01 on 100-year foot sensors instead of pressures | **d, 1.4e-7** |
-| Limiter on the two leg-pair controllers | **d, 2.3e-7** |
+| All parts 20 % worse | **SF02b, SF12 to d;** EX5 to c; SF16 to b |
+| **Fault coverage 95 %, not 99** | **Every PL e function to d** |
+| **Common cause 5 %, not 2** | **SF01, SF02b, SF12, spool check, commanded feed to d** |
+| Leg valves 300 / 150 years, not 600 | SF02b, SF12 / also SF02, SF02a, SF04 |
+| Inclinometers 75; leg angle sensors 91 years | SF02b, SF12 |
+| Pressure sensors 100 years, not 981 | **SF01 to c;** SF02b to d |
+| Hitch pins 100 years, not 300 (110 needed) | Force limiter |
 
-**New supervisor: two separate sets, one per channel, each in its own heated, sprung tray**
+- **To keep e with crew aboard:** two inclinometers of different make straight into the two sets, proven 99 % coverage, and a friction value two people confirm. No controller can rate that value.
+- **Rejected designs that miss PL e:** HIMatrix F35 for SF01 (1.84e-7; 1.06e-7 with 300-year sensors), F35 with added outputs (1.01e-7; limiter 1.05e-7), SF01 on 100-year foot sensors (1.4e-7), limiter on the leg-pair controllers (2.3e-7).
+- **Valve life:** each holding stage is vented every fourth step: 338 000 movements a year of 500 000. Replace at 800 000 or 5 years.
+- **Pressure loss (SF02):** guaranteed 100 ms from 100 bar up, **112 ms for the lightest legs,** 101 / 123 with valves 20 % slower. If the analogue modules update every 200 ms (old firmware) it is **291 ms, a fail.** Prove the firmware first.
+- **Shared parts:** none of twelve reviewed can release two neighbouring legs alone. Dirty oil stays open.
 
-- **Parts (S-E25, excerpts):** B&R X20cSL8100 logic, X20cSA4430 analogue inputs (PFHd under 1e-9 per channel), X20cSO4120 outputs of 2 A (I load at most three 1.25 A coils on each), X20cSI9100 switch inputs. All are listed to PL e.
-- **Inputs and outputs:** set A 51 analogue, 19 coils, 13 + 7 modules. Set B 27 analogue, 19 coils, 7 + 7 modules. If the analogue module needs input pairs, their number doubles: +2.4 kg, +GBP 18 k, and SF01 is 8.5e-8, still e.
-- **SF01:** A reads hip bore 1 less hip rod 1 on all eight legs, B reads hip bore 2. The foot sensor is a third check that can only say no. So SF01 does not depend on the custom sensor.
-- **SF03:** A reads the foot sensor (100 years *assumed*), B hip bore 2. The sensor needs at least 35 years a channel.
-- **SF02:** each set drops one of B's two holding stages. A power loss shuts both.
+## 5. Released pose envelope for package B
+Files: `pose_envelope.csv` (reach, pin lengths and pressures by height), `pose_envelope_poses.csv` (outer poses of each manoeuvre). Normal and trip poses, 200 000 in all.
 
-**How thin it is**
+| Pin to pin | Planned poses | With 0.15 m rough ground, 0.05 m placing | Available | Stroke used | Spare at the ends |
+|---|---|---|---|---|---|
+| Hip | 1.217-1.678 m | 1.173-1.715 | 1.144-1.734 | 0.542 of 0.59 | 29 / 19 mm |
+| Knee | 1.348-1.866 m | 1.312-1.928 | 1.293-1.933 | 0.616 of 0.64 | 19 / **5 mm** |
 
-| Change | What drops to PL d |
+- **No planned pose is barred,** and none of the `loads.json` box. Software still refuses a foothold closer than 5 mm to a cylinder end.
+- **356 kN on any planned pose:** hip 236 bar (limit 280), knee 237. **463 kN peak:** 307 and 309, under the 332 of the reliefs.
+
+## 6. Feed force and feed speed
+- **Settings: 90 kN fast, 75 kN as a 1.0 s mean, stop in 60 ms (D-29). They fit:** three two-channel hitch pins, 10 ms filter, 41 ms calculated by me, 46 by B. The peak is 137 kN of 141, in my model and in C's.
+- **SV1/SV2 are channel A, SV3/SV4 channel B.** AV1/AV2 are on the other branch and are shut while cutting. They are only an interlock now, not a channel.
+
+| Case at 90 kN | Peak, kN (limit 141) |
 |---|---|
-| All parts 20 % worse | Nothing at e (SF16 falls to b) |
-| **Fault coverage 95 %, not 99** | **Every PL e function** |
-| **Common cause 5 %, not 2** | **SF01 (1.1e-7), spool check, commanded-feed check** |
-| Leg valves 300 / 150 years | None / **SF02 and SF02a** |
-| Hitch pins 100 years, not 300 | **Force limiter (1.1e-7)** |
-| Pressure sensors 100 years, not the maker's 981 | **SF01, to c** |
-| Arm angle sensors 91 years (another variant), not 290 | **Feed-speed trip (1.1e-7);** needs 105 |
+| 72 ms stop; 24 mm/s; stiffer oil; 300 MPa rock | 141; 138; 139; 138 |
+| **Pins read 7 kN low** | **144, over** |
+| 100 kN level; 90 kN in 100 ms; 100 kN in 100 ms | **148; 149; 159, over** |
+| One spool jams: limiter alone / spool check in 46 ms | 134 / 107 |
+| Two jam together | **147, over** / 126 |
+| Three jam together | **154 (C: 167), over** / 141 |
+| Controller opens two / three spools | 126 / 136 |
+| Big arm spool with AV1 and AV2 open | **608, over;** interlock: cutter runs only with both shut |
 
-**Valve life (package B's 270 000 steps a leg a year).** Venting at every second step gives 405 000 movements, 19 % under the 500 000 class limit. I vent each stage every fourth step: **338 000, 32 % under.** The supervisor counts movements, warns at 400 000 in 12 months and stops walking at 450 000. **Replace holding, pilot and prefill valves at 800 000 movements or 5 years;** at full use that is 2.4 years. Pressure sensors: 5 years.
+C's 167 kN stays under the 170 kN allowed once (D-29).
 
-**Evidence still needed**
+- **Dirty oil, caught early:** a HYDAC CS1000 particle counter in the return line warns one ISO class above target and stops cutting at two. Before each cut and at every square stop, each spool's centre error and response time are compared with its stored value; 50 % slower blocks the start. No performance level.
 
-1. B&R: analogue update time and single-input use, 15 ms input to output, coil load, cold and vibration ratings.
-2. Danfoss: reliability class of the 4CK300 (600 years used). Leg rig: closing times.
-3. Foot sensor and hitch pins: maker, level data, accuracy.
-4. Proof of 99 % coverage and 2 % common cause when both stages share the same oil.
-5. An assessor's agreement, including prefill valves, relief valves and cylinders, which have no second stage.
+**Arm keep-out SF21.** Both sets work out the gap from their own boom, stick, tilt, waist and front-leg angles. They slow the arm at 0.5 m and stop it at **0.20 m plus 0.10 s of closing speed.** The arm runs on 85 mm at 0.8 m/s. With three-sigma errors 0.04 m is left. The arm is locked while walking. C's end stops protect the cab.
 
-**Shared parts:** none of twelve reviewed can by itself release two neighbouring legs. Dirty oil stays open.
+**This costs reach.** Drum positions that can be cut with a 0.20 m gap: 88 % straight ahead, 71 % at 10 deg slew, 58 at 20, 54 at 30, 50 at 40. With C's 0.10 m gap it is 100, 75, 62, 54, 50.
+
+## 7. Wind, picks and dust
+- **Wind:** ultrasonic sensor above the cab to set A, cup sensor at the rear to set B, 3 s gust. Walking: warn at 16, stop at **20 m/s** (finish the step, square, lock), lock at once at 25. Losing one sensor, or 3 m/s difference for 60 s, stops work. Restart after 10 min below 80 %.
+- **At the trip and 20 m/s** the lost-leg margin is 0.15 m, at 25 m/s 0.12, at 15 m/s with hidden lean error 0.13.
+- **Picks:** wear is hitch push over chain force, 10 min mean, about 5 % error. **Change at 1.2, stop at 1.3.** The cutting wind limit follows it:
+
+| Push / chain ratio | 1.0 | 1.1 | 1.2 | 1.25 | 1.3 |
+|---|---|---|---|---|---|
+| Wind limit, m/s | 19 | 16 | 13 | **10** | no cutting |
+| What the machine can stand | 19.3 | 16.6 | 12.9 | 10.4 | 7.1 |
+
+A flat 13 m/s between 1.2 and 1.3 would be above what the machine stands, so I let it fall further.
+
+- **Dust (SF18):** D's live monitor and two cab pressure sensors stop the cutter after 1 min at a running 8 h silica dose of 50 ug/m3 or below 50 Pa for 30 s. No restart that shift on dose.
+
+## 8. Walking from outside by radio (EX5), and other modes
+- **Both ways are designed in full;** which is normal is the client's decision. **One station live:** a single key fits either the cab console or the radio dock. The change needs a square stance and both stations' sticks at rest. For radio the cab must be locked and empty.
+- **Hand unit:** two sticks, held enable, stop, feet and margin display. HBC-radiomatic or Autec (S-E32).
+- **Range:** operator 50 m or more from the machine, outside the fence. I set 100 m as the limit until a site test (TO VERIFY).
+- **Link loss:** the raised foot goes down, then all legs lock. The stop button locks at once.
+- **Views:** package D's 19 cameras by a separate video link. A picture older than 0.5 s (assumed) stops walking.
+- **Other modes:** Park, Walk level, Walk slope, Step, Turn, Cut, Recover. One at a time, each change through a square stop.
+- **Cold start:** no leg moves below 10 deg C in the tank or 0 deg C in any leg block. Warn at 65, stop walking at 68.
 
 ## 9. Hardware
 | Item | Choice | Number |
 |---|---|---|
-| Safety controllers | HYDAC/TTControl HY-TTC 580, PL d | 4 leg-pair, 1 main |
-| PL e supervisor | B&R X20 coated safety modules | 2 sets |
+| PL e supervisor | B&R X20 coated safety modules, two sets, heated trays | 20 + 13 analogue, 7 + 7 output modules |
+| Safety controllers | HYDAC/TTControl HY-TTC 580, PL d | 5 |
 | Gait; perception computer | dSPACE MicroAutoBox III (prototype); Advantech REX-52N | 1; 1 |
-| Joint angles; second channel for yaw and arm | SIKO WV58MR; Novotechnik RFC4800 | 30; 14 |
-| Pressures | Danfoss DST P92S | 56 legs, 33 other |
-| Foot load | Two strain-gauge bridges in the ankle stud (A), **custom, no level data** | 8, counted by A |
-| Hitch load | Two-channel pins, Magtrol LE 600 class, two axes TO VERIFY | 3 |
-| Lean | SIKO IMS365R (75 years used), corrected by Baumer GIM600R | 3; 2 |
+| Joint angles; second and third channel | SIKO WV58MR; Novotechnik RFC4800 | 30; **56** |
+| Lean for PL e; for control | **Pepperl+Fuchs INY360D, POSITAL ACS classes;** SIKO IMS365R, Baumer GIM600R | 1 + 1; 3 + 2 |
+| Pressures | Danfoss DST P92S | 56 legs (B), 38 other |
+| Foot load; hitch load | Custom strain gauges, **no level data;** Magtrol LE 600 class | 8 (A); 3 |
+| Wind; oil particles | Gill WindSonic class and a cup sensor TO VERIFY; HYDAC CS1000 | 2; 1 |
 | Footholds; people warning; radio stop | Ouster OS0; Blaxtair; Cattron Safe-E-Stop | 4; 6; 1 |
 
-- **Signals:** 416 rows. Valve bus 65 % for each leg pair (56 bus sections, 3 analogue feed valves).
-- **24 V:** 104 A running; stopped with legs locked 515 W, 5.0 h (B allows 3.6 h to keep a start). Batteries are the 1 400 A type.
-- **Cost:** about GBP 296 k hardware (estimate), without the foot sensors that A counts.
+- **Signals:** 498 rows. **24 V:** 110 A running, **196 A while the leg blocks are heated** (B to confirm both alternators cover it). Stopped 515 W, 5.0 h.
+- **Mass 548 kg of 580** (was 522): angle sensors, analogue modules, cable, radio. **Cost** about GBP 357 k (estimate).
+- If the analogue modules must be used in pairs: about +4 kg and +GBP 30 k.
 
-## 10. Driver, development and tests
-- **Modes:** Park, Walk level, Walk slope, Step, Turn, Cut, Recover, Uncrewed trial. One at a time by key; every change needs a square stop.
-- **Walk:** left stick direction, right stick turn, an enable held on both. **Cut:** automatic feed, at most 20 mm/s.
-- **Display:** feet, loads, margin and "margin if a leg fails", lean, wind, foothold map, drum position. Red stops itself, amber act now, white information.
-- **Uncrewed first:** no one on board above 10 deg until D's three conditions are met.
-- **Order of tests:** safety plan and assessor; simulation with faults injected for every signal; one-leg rig; tethered trials; quarry trials.
-- **Staffing (estimate):** 50 person-years, range 40-69, about GBP 5.9 M. F uses 63.
-
-## 11. Results against tests
+## 10. Results against tests
 | Test | Value | Limit | Status |
 |---|---|---|---|
-| Standing margin (R03, R08, R25) | 1.68 m | 0.30 | Pass |
-| One more leg lost (R09): normal / trip | 0.28 / 0.20 m | 0 | Pass |
-| Foot load: walking / after a loss, at the trip | 251 / 356 kN | 263 / 373 | Pass, 5 % spare |
-| Pressure: walking / hip after a loss, at the trip | 257 / 291 bar | 320 / 332 | Pass |
-| 280 bar rule, 387 kN on any foot position | 243 bar | 280 | Pass |
-| Belly, hull / ballast | 0.11 / 0.19 m | 0.10 | Pass, hull thin |
-| Seven-leg walk, 25 deg | 354 bar | 320 | **Fail** |
-| Sideways at R07's 0.10 m/s with full landing test | 0.051 m/s | 0.10 | **Fail** |
-| Reaction, from 100 bar / lightest leg | 90 / 112 ms | 100 | Pass / **over**, harmless |
-| Force limiter, 20 mm/s | 130 kN | 141 | Pass on C's model |
-| Spool jam while moving; SF09 | d; none | e; d | **Fail** |
-| Mass | 522 kg | 580 | Pass |
+| Standing margin; one more leg lost, at the trip | 1.68; 0.20 m | 0.30; 0 | Pass |
+| Foot load walking / after a loss | 251 / 356 kN | 263 / 373 | Pass |
+| **One computer fault, foot load settled / peak** | 356 / 382 kN | 373 / 463 | Pass **with CR-E23 only** |
+| One computer fault, today's circuit | 635 / 1 575 kN | same | **Fail** |
+| Belly, hull | 0.11 m | 0.10 | Pass, thin |
+| Seven-leg walk, 25 deg | 349 bar | 320 | **Fail** |
+| Sideways at R07's speed with full landing test | 0.051 m/s | 0.10 | **Fail** |
+| Reaction, lightest leg | 112 ms | 100 | **Over** |
+| Force limiter; pins 7 kN low | 137; 144 kN | 141 | Pass; **over** |
+| SF09 people detection | none | d | **Fail** |
 
-**20 % changes (25 deg ahead, 0.38 m):** slope 30 deg 0.16; centre of mass higher 0.21; inertia 0.35; ballast off and not corrected 0.19; no shift 0.18; no levelling 0.22; neither 0.02.
+**20 % changes (25 deg ahead, lost margin 0.38 m):** slope 30 deg 0.16; centre of mass higher 0.21; inertia 0.35; ballast off 0.19; no shift 0.18; no levelling 0.22; neither 0.02.
+
+## 11. Tests and staffing
+- **Order:** safety plan and assessor; simulation with a fault on every signal; one-leg rig; tethered trials; quarry. Uncrewed first. Staffing 50 person-years, range 40-69 (estimate).
+- **Rig, first:** SF02b trip and closing times, the 200 l/min press-down on rubble, limits in cold and dirty oil.
 
 ## 12. Better if money allows
-**Used in this update:** separate supervisor sets, second angle sensors, third hitch pin. Figures below are rough estimates.
-
-| Part | What it improves | Cost, GBP | Mass |
+| Part | What it improves | Cost, GBP (rough) | Mass |
 |---|---|---|---|
-| Second one-leg rig, 2 million cycles in dirty oil | Weakest PL e evidence | 1.5 M | none |
+| Second one-leg rig, 2 million cycles in dirty oil | Weakest PL e evidence: coverage and common cause | 1.5 M | none |
 | Assessor and type tests of foot sensor and pins from day one | Turns "by numbers" into a claim | 0.5 M | none |
 | Safety radar (Inxpect 200, SICK safeRS3) | Rated people detection; mobile use TO VERIFY | 60 k | 12 kg, fits |
 
 ## 13. Change requests
-- **CR-E17 (B):** second supply and return seat valve in the feed block, own coil supply, about 5 kg.
-- **CR-E18 (lead):** uphill shift 0.20 m, trip 0.16 m; released reach 0.97-2.01 m; feed limiter stops in 60 ms; replace "HIMatrix" by "two B&R X20 sets" in INTERFACES section 9.
-- **CR-E19 (lead):** body shift about -0.36 m at the next load run.
-- **CR-E20 (C):** fast trip level 80 kN, not 100; chain relief for 72 kN. **CR-E21 (lead, D):** wind limits 20 m/s walking, 19 or 9 m/s cutting.
-- **CR-E22 (D):** accept PL d for the 280 bar reach limit and for a single spool jam while moving, or tell me what else is needed.
-- **Built in:** CR-A8, B11, B15, C9, C11. **Withdrawn:** E10, E15.
+- **CR-E23 (B, lead), critical:** the flow limits of section 3 as cartridges, the central level valve pair, and 200 l/min for the landed leg with its rod side open to tank. My mass guess is 9 kg a leg, 72 kg in all; B has 53 kg of its power budget and 1 kg a leg left. About 5 kW at 10 bar. Type TO VERIFY: Rexroth 2FRM 10 fits by function but is too heavy (S-E33).
+- **CR-E24 (B):** use my trip values, not 3 mm; corrected pressure relation for the seat test.
+- **CR-E25 (D):** accept the SF02b count, 35 mm sink with dead angles, EX4 at 90 kN, and wind limits below 13 m/s from ratio 1.2 to 1.3.
+- **CR-E26 (C):** plan cuts with a 0.25 m gap to legs and frame; end stops as safety parts.
+- **CR-E19 (lead), still open:** body shift about -0.36 m at the next load run.
 
 ## 14. TO VERIFY
-- **B&R modules, foot sensor, hitch pins:** section 8. **4WREEM 6:** switch logic, failure rate. **RFC4800:** sealing, shock.
-- **HY-TTC 580:** 5 ms task, shunt inputs. **SIKO:** encoder failure rate, IMS365R certificate. **CMA200:** protection rating, bus loss.
-- **ISO 13849-1:2023** itself was not read. **Assumed:** wind area, cable and tray mass, soil stiffness, error sizes in `calc.py`.
+- **First:** B&R analogue update time, flow limit cartridges, Danfoss 4CK300 closing time and life, foot sensor and hitch pin data. **Then:** failure rates and sealing of angle, lean and wind sensors; radio range; picture delay; CMA200 rating.
+- **ISO 13849-1:2023** was not read. **Assumed:** wind area 40 m2, cable and tray mass, soil give, slew speed 10 deg/s, error sizes in the scripts.

@@ -25,7 +25,7 @@ def w4bar(lean):
     """hip and knee bar per kN of foot load at the worst reach and height, load leaning by `lean`: same envelope as loads.py"""
     r_,d_,sg=[x.ravel() for x in np.meshgrid(np.linspace(*LD['foot']['pose_range']['reach_from_hip_m'],7),np.unique(np.r_[np.linspace(-.93,.93,17),-.68,.68]),[-1,0,1],indexing='ij')]; k=abs(d_)<=.68+1e-9; th,kn,Th,Tk=torques(l,r_[k],ZF+d_[k],F4,sg[k]*math.tan(math.radians(lean))*F4)
     return [float(np.nanmax(bar(CYL[j],th,kn,T)))/F4 for j,T in (('hip',Th),('knee',Tk))]
-W4B=w4bar(TRIP); assert all(abs(W4B[i]*F4-LD['joints']['pressure_bar_W4'][j])<2 for i,j in enumerate(('hip','knee'))),(W4B[0]*F4,W4B[1]*F4); SHL=SHW=(.20,.16); HID=.026      # uphill shift used on every slope gait, m, and the trip 0.04 m (three standard deviations) below it (params still has 0.12: change request in the report). HID: trip less two standard deviations of the measurement
+W4B=w4bar(TRIP); assert all(abs(W4B[i]*F4-LD['joints']['pressure_bar_W4'][j])<2 for i,j in enumerate(('hip','knee'))),(W4B[0]*F4,W4B[1]*F4); SHL=SHW=(c['gait']['uphill_shift_m'],.16); HID=.026      # uphill shift used on every slope gait (params), m, and the trip 0.04 m (three standard deviations) below it. HID: trip less two standard deviations of the measurement
 W1MAX=263.      # kN, highest walking foot load incl. 1.3 that the knee allows (lead)
 P_HIP=280.      # bar, static hip pressure in the actual pose of every remaining leg after a leg loss, so the hip reliefs shut again (lead, from package B's sudden leg-loss simulation)
 STR=c['gait']['stride_m']; SWU=c['gait'].get('uphill_shift_m',0.)
@@ -70,6 +70,7 @@ def steer(P,g,w,goal,cap=None,lo=0.):
     return (q.x[:n],q.x[n]) if q.status==0 else (None,0.)
 class Sim:
     """path(t) -> ground point under the body reference, heading. t in phases. sway: body moved uphill, m, or a function of t; up: body raised; dead: leg carried in the air"""
+    rec=None
     def __init__(s,T,path,phases,sway=0.,up=0.,dead=None,shift=SH,cgz=0.,press=True,start=False,steered=None,end=None):
         s.T,s.path,s.ph,s.sway,s.up,s.dead,s.press,s.start=T,path,phases,sway,up,dead,press,start; s.N=len(phases); s.nom=FT+np.array([shift-XR,0]); s.c={}; s.g={}
         s.cg=CG+np.array([0,0,cgz]); s.sw=[next((k for k,p in enumerate(phases) if i in p),None) for i in IDS]; s.Q=[]; s.Ql=[]; s.Qp=[]
@@ -120,6 +121,7 @@ class Sim:
         for k,x in (('reach',re),('yaw',ya),('dep',de)): o[k]=[min(o[k][0],x.min()),max(o[k][1],x.max())]
         for a_,b_ in ((0,1),(1,2),(2,3),(4,5),(5,6),(6,7)):              # neighbours on one side turning toward each other
             if a_ in ids and b_ in ids: o['close']=max(o['close'],ya[ids.index(b_)]-ya[ids.index(a_)])
+        if s.rec is not None: s.rec.append(dict(t=tag[0],who=tag[1],ids=list(ids),F=F.copy(),gc=gc.copy(),R=R.copy(),d=d.copy(),re=re.copy(),de=de.copy(),ya=ya.copy(),g=g.copy()))      # for sf02b.py and envelope.py
         ta=np.degrees(torques(l,re,de,1.,0.)[0]); o['fem']=[min(o['fem'][0],np.nanmin(ta)),max(o['fem'][1],np.nanmax(ta))]
         b=Q3+s.BB@R.T; o['ballast']=min(o['ballast'],(b[:,2]-s.T.z(b[:,:2])).min()); b=Q3+s.B@R.T; o['belly']=min(o['belly'],(b[:,2]-s.T.z(b[:,:2])).min()); o['half']=max(o['half'],h); o['tilt']=max(o['tilt'],math.degrees(math.acos(R[2,2]))); o['n']+=1
         if s.press:                                    # foot loads by firstpass.loads (equal sharing), reaction vertical in the world, turned into body axes
@@ -213,7 +215,7 @@ if __name__=='__main__':
     print('columns: name, stance margin, margin after one more leg lost (both after 0.05 m centre-of-mass error), verdict | posture | bar = hip, knee, yaw')
     SW=SHL[0]; print(f"cylinder pin-to-pin limits used, m: {LIM['hip']} {LIM['knee']}; stride {STR}, uphill shift {SW}")
     A30=range(0,360,30); print('\n-- why the leg orders matter (rejected cases, stride and shift from params)'); r=show('0 ahead, no uphill shift',P(walk(STR,8),WAVE))
-    print(f"check 2: before the 0.05 m error: {r['margin']+ERR:.2f} / {r['leg_lost']+ERR:.2f} m; loads.json, with the 0.12 m uphill shift, has {LD['machine']['margin_25deg_m']} / {LD['machine']['margin_leg_lost_25deg_m']} (planar approximation)")
+    print(f"check 2: before the 0.05 m error: {r['margin']+ERR:.2f} / {r['leg_lost']+ERR:.2f} m; loads.json has {LD['machine']['margin_25deg_m']} / {LD['machine']['margin_leg_lost_25deg_m']} (planar approximation)")
     show('0 astern in the ahead order',P(walk(STR,8,math.pi),WAVE,az=A30,sway=SW)); show('0 sideways in the ahead order',P(walk(.8,8,rd(90)),WAVE,az=A30,sway=SW)); show('0 pairs on 25 deg',P(walk(STR,4),PAIR,25,A30,n=4,sway=SW))
     show('0 step on 25 deg, any heading, continuous wave',[((a,h,s),Sim(Terr(slope(a),s*STEP,(math.cos(rd(h)),math.sin(rd(h)))),walk(.8,8,0,0,(-6.5/max(math.cos(rd(h)),.5),0)),WAVE,sway=SW).run(int(13/.114/math.cos(rd(h))),F2)) for a in range(0,360,90) for h in (45,) for s in (1,-1)])
     print('\n-- released manoeuvres (rules in report)')

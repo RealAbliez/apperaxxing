@@ -1,4 +1,4 @@
-# Interface document, revision P2-2.2 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-2.3 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -17,7 +17,7 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 | TS torso frame; cab; slew set | 4 757; 2 400; 1 612 | A; D; A | slew ring, slew cylinders (B sizes them), lock pin, hose loop |
 | AC cutter; hitch; stick; boom | 3 650; 400; 2 700; 3 500 | C | |
 | AB rake arm (bracing has no stability value, D-13) | 2 658 | C | |
-| PW power | 6 600 (limit now 7 000, CR-B20) | B | engine set 1 450, cooling 885, pumps 575, fuel and DEF 650, oil and tank 1 350, central valves 1 690 |
+| PW power | 6 600 (limit now 7 100, D-30) | B | engine set 1 450, cooling 885, pumps 575, fuel and DEF 650, oil and tank 1 350, central valves 1 690 |
 | CS electrics and controls | 580 | E | |
 
 **Positions, m.** Feet x = +4.50, +1.33, -1.83, -5.00; y = +/-3.40. Yaw axis (vertical) y = +/-1.45. Hip pitch pin y = +/-1.90, z = 1.70 in the nominal stance. Femur 2.00, tibia 1.80 (knee pin to foot ankle at ground level; foot height inside this length). Waist axis x = 1.00, y = 0; slew ring plane z about 2.15; range +/-40 deg. Cab centre (0.9, 1.15, 3.9). Cut points: params `tool.cut_points`.
@@ -96,3 +96,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Leg plates, yaw brackets and bulkheads behind them, ankle neck: package G** (`phase2/G_leg_structure`). Package A keeps the frame, slew ring, torso, ballast, pins and bushes.
 - **Knee cylinder (B, G, E):** stroke 0.64 m, pin length 1.305-1.945 m, base pin 1.66 m from the knee (CR-B17).
 - **Space for package B's larger cooler (3.6 m2), 76 mm prefill ring and second 32 l accumulator (A):** CR-B21.
+- **Leg port flow limits (B, E):** hip pair 38, knee bore 38, knee rod 19 l/min, yaw 22 mm/s; opened to knee 57 and yaw 52 mm/s under 10 deg by two valves, one per safety set. Only the leg whose turn it is gets fast flow (D-30).

@@ -1,0 +1,50 @@
+{
+ "slow zone works, 0.2 m/s": {
+  "run-on m": 0.036,
+  "trip gap for 0.05 m left, 3 sd error, m": 0.24
+ },
+ "gait computer ignores the slow zone, 0.8 m/s": {
+  "run-on m": 0.085,
+  "trip gap for 0.05 m left, 3 sd error, m": 0.29
+ },
+ "slew at 10 deg/s": {
+  "run-on m": 0.108,
+  "trip gap for 0.05 m left, 3 sd error, m": 0.31
+ },
+ "both together": {
+  "run-on m": 0.129,
+  "trip gap for 0.05 m left, 3 sd error, m": 0.33
+ },
+ "error 1 sd m": 0.051,
+ "gap rule": "stop when gap < 0.20 m + 0.10 s x closing speed (own angles); never less than 0.20",
+ "left at 0.8 m/s, m": 0.2,
+ "left at 0.8 m/s with 3 sd error, m": 0.04,
+ "worst: both together, 3 sd error, left m": 0.05,
+ "share of 24 drum positions (radius 4.4-5.32 m, height 0.4-6 m) that can be cut with a gap of 0.10 / 0.20 / 0.25 m, by slew deg": {
+  "0": [
+   1.0,
+   0.88,
+   0.75
+  ],
+  "10": [
+   0.75,
+   0.71,
+   0.67
+  ],
+  "20": [
+   0.62,
+   0.58,
+   0.58
+  ],
+  "30": [
+   0.54,
+   0.54,
+   0.54
+  ],
+  "40": [
+   0.5,
+   0.5,
+   0.5
+  ]
+ }
+}

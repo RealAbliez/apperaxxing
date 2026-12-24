@@ -87,10 +87,10 @@
    "ok": true
   },
   {
-   "id": "REACH",
+   "id": "SF19",
    "name": "No foot where a lost leg would put over 280 bar in a hip",
    "required": "d",
-   "provisional": true,
+   "provisional": false,
    "category": "3",
    "MTTFd": [
     18,
@@ -105,8 +105,44 @@
    "ok": true
   },
   {
+   "id": "SF02b",
+   "name": "Unplanned movement of standing legs, whole machine",
+   "required": "e",
+   "provisional": false,
+   "category": "4",
+   "MTTFd": [
+    35,
+    35
+   ],
+   "MTTFd_used": 35,
+   "DCavg": 99,
+   "PL_table": "e",
+   "PFHd": 9.4e-08,
+   "PL_formula": "e",
+   "PL": "e",
+   "ok": true
+  },
+  {
    "id": "SF04",
-   "name": "Lean limit and levelling",
+   "name": "Lean limit, crew aboard",
+   "required": "e",
+   "provisional": false,
+   "category": "4",
+   "MTTFd": [
+    63,
+    63
+   ],
+   "MTTFd_used": 63,
+   "DCavg": 99,
+   "PL_table": "e",
+   "PFHd": 4.4e-08,
+   "PL_formula": "e",
+   "PL": "e",
+   "ok": true
+  },
+  {
+   "id": "SF04",
+   "name": "Lean limit, uncrewed (inertial units alone)",
    "required": "d",
    "provisional": false,
    "category": "3",
@@ -123,7 +159,7 @@
    "ok": true
   },
   {
-   "id": "SF04",
+   "id": "SF04a",
    "name": "Uphill-shift check, trips below 0.16 m",
    "required": "d",
    "provisional": false,
@@ -268,7 +304,25 @@
   },
   {
    "id": "SF12",
-   "name": "Slope and friction limit",
+   "name": "Slope limit, crew aboard",
+   "required": "e",
+   "provisional": false,
+   "category": "4",
+   "MTTFd": [
+    38,
+    38
+   ],
+   "MTTFd_used": 38,
+   "DCavg": 99,
+   "PL_table": "e",
+   "PFHd": 8.3e-08,
+   "PL_formula": "e",
+   "PL": "e",
+   "ok": true
+  },
+  {
+   "id": "SF12",
+   "name": "Slope limit, uncrewed",
    "required": "d",
    "provisional": false,
    "category": "3",
@@ -280,6 +334,59 @@
    "DCavg": 95,
    "PL_table": "d",
    "PFHd": 3.4e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF18",
+   "name": "Cab air: dust dose and cab pressure stop the cutter",
+   "required": "b",
+   "provisional": false,
+   "category": "2",
+   "MTTFd": [
+    14
+   ],
+   "MTTFd_used": 14,
+   "DCavg": 70,
+   "PL_table": "b",
+   "PFHd": 2.7e-06,
+   "PL_formula": "c",
+   "PL": "b",
+   "ok": true
+  },
+  {
+   "id": "SF20",
+   "name": "Wind stop, crew aboard and uncrewed",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    22,
+    22
+   ],
+   "MTTFd_used": 22,
+   "DCavg": 92,
+   "PL_table": "d",
+   "PFHd": 4.5e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF21",
+   "name": "Arm keep-out from legs and hip frame",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    35,
+    35
+   ],
+   "MTTFd_used": 35,
+   "DCavg": 90,
+   "PL_table": "d",
+   "PFHd": 2.5e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -411,9 +518,9 @@
    "ok": true
   },
   {
-   "id": "EX6",
+   "id": "EX6a",
    "name": "One spool jams while moving: position channel only",
-   "required": "e",
+   "required": "d",
    "provisional": false,
    "category": "2",
    "MTTFd": [
@@ -425,22 +532,22 @@
    "PFHd": 2.3e-07,
    "PL_formula": "d",
    "PL": "d",
-   "ok": false
+   "ok": true
   },
   {
    "id": "EX5",
-   "name": "Uncrewed trial mode: cab proved empty, enable held outside",
+   "name": "Walking by radio: enable, link loss, one station, cab empty",
    "required": "d",
    "provisional": false,
    "category": "3",
    "MTTFd": [
-    24,
-    21
+    19,
+    18
    ],
-   "MTTFd_used": 23,
-   "DCavg": 91,
+   "MTTFd_used": 19,
+   "DCavg": 92,
    "PL_table": "d",
-   "PFHd": 7.1e-07,
+   "PFHd": 8.3e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -499,6 +606,33 @@
    324,
    99,
    2.1e-08,
+   "e"
+  ],
+  [
+   "base",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   35,
+   35,
+   99,
+   9.4e-08,
+   "e"
+  ],
+  [
+   "base",
+   "SF04 Lean limit, crew aboard",
+   63,
+   63,
+   99,
+   4.4e-08,
+   "e"
+  ],
+  [
+   "base",
+   "SF12 Slope limit, crew aboard",
+   38,
+   38,
+   99,
+   8.3e-08,
    "e"
   ],
   [
@@ -575,6 +709,33 @@
   ],
   [
    "all MTTFd 20 % lower",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   28,
+   28,
+   99,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "SF04 Lean limit, crew aboard",
+   51,
+   51,
+   99,
+   5.6e-08,
+   "e"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "SF12 Slope limit, crew aboard",
+   31,
+   31,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "all MTTFd 20 % lower",
    "EX4 Feed-force limiter on the arm, three load pins",
    66,
    66,
@@ -643,6 +804,33 @@
    324,
    95,
    2.4e-08,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   35,
+   35,
+   95,
+   1.6e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF04 Lean limit, crew aboard",
+   63,
+   63,
+   95,
+   6.6e-08,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF12 Slope limit, crew aboard",
+   38,
+   38,
+   95,
+   1.4e-07,
    "d"
   ],
   [
@@ -719,6 +907,33 @@
   ],
   [
    "common cause 5 %, not 2",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   35,
+   35,
+   99,
+   1.9e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF04 Lean limit, crew aboard",
+   63,
+   63,
+   99,
+   9.8e-08,
+   "e"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF12 Slope limit, crew aboard",
+   38,
+   38,
+   99,
+   1.7e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
    "EX4 Feed-force limiter on the arm, three load pins",
    83,
    83,
@@ -788,6 +1003,33 @@
    99,
    2.5e-08,
    "e"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   25,
+   25,
+   99,
+   1.4e-07,
+   "d"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF04 Lean limit, crew aboard",
+   36,
+   36,
+   99,
+   8.2e-08,
+   "e"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF12 Slope limit, crew aboard",
+   26,
+   26,
+   99,
+   1.3e-07,
+   "d"
   ],
   [
    "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
@@ -862,6 +1104,78 @@
    "e"
   ],
   [
+   "leg valves 150 y (over a million a year)",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   16,
+   16,
+   99,
+   2.4e-07,
+   "d"
+  ],
+  [
+   "leg valves 150 y (over a million a year)",
+   "SF04 Lean limit, crew aboard",
+   20,
+   20,
+   99,
+   1.7e-07,
+   "d"
+  ],
+  [
+   "leg valves 150 y (over a million a year)",
+   "SF12 Slope limit, crew aboard",
+   16,
+   16,
+   99,
+   2.3e-07,
+   "d"
+  ],
+  [
+   "inclinometers 75 y, not 300",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   26,
+   26,
+   99,
+   1.3e-07,
+   "d"
+  ],
+  [
+   "inclinometers 75 y, not 300",
+   "SF04 Lean limit, crew aboard",
+   39,
+   39,
+   99,
+   7.6e-08,
+   "e"
+  ],
+  [
+   "inclinometers 75 y, not 300",
+   "SF12 Slope limit, crew aboard",
+   28,
+   28,
+   99,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "leg angle sensors 91 y, not 290",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   20,
+   20,
+   99,
+   1.9e-07,
+   "d"
+  ],
+  [
+   "leg angle sensors 91 y, not 290",
+   "SF12 Slope limit, crew aboard",
+   21,
+   21,
+   99,
+   1.7e-07,
+   "d"
+  ],
+  [
    "valves and sensors replaced every 5 years",
    "SF01 Lift permission: own leg empty, all other feet loaded",
    54,
@@ -895,6 +1209,33 @@
    324,
    99,
    2e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   35,
+   35,
+   99,
+   8.1e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF04 Lean limit, crew aboard",
+   63,
+   63,
+   99,
+   4e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF12 Slope limit, crew aboard",
+   38,
+   38,
+   99,
+   7.2e-08,
    "e"
   ],
   [
@@ -968,6 +1309,15 @@
    99,
    3.3e-08,
    "e"
+  ],
+  [
+   "pressure sensors 100 y, not 981",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   22,
+   22,
+   99,
+   1.6e-07,
+   "d"
   ],
   [
    "hitch pins 100 y a channel, not 300",
@@ -1052,6 +1402,33 @@
   ],
   [
    "outputs without line test, 100 y",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   21,
+   21,
+   99,
+   1.7e-07,
+   "d"
+  ],
+  [
+   "outputs without line test, 100 y",
+   "SF04 Lean limit, crew aboard",
+   29,
+   29,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "outputs without line test, 100 y",
+   "SF12 Slope limit, crew aboard",
+   22,
+   22,
+   99,
+   1.6e-07,
+   "d"
+  ],
+  [
+   "outputs without line test, 100 y",
    "EX4 Feed-force limiter on the arm, three load pins",
    46,
    46,
@@ -1124,6 +1501,33 @@
   ],
   [
    "two analogue inputs used per signal, if the module needs pairs",
+   "SF02b Unplanned movement of standing legs, whole machine",
+   35,
+   35,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "two analogue inputs used per signal, if the module needs pairs",
+   "SF04 Lean limit, crew aboard",
+   63,
+   63,
+   99,
+   4.6e-08,
+   "e"
+  ],
+  [
+   "two analogue inputs used per signal, if the module needs pairs",
+   "SF12 Slope limit, crew aboard",
+   38,
+   38,
+   99,
+   9.1e-08,
+   "e"
+  ],
+  [
+   "two analogue inputs used per signal, if the module needs pairs",
    "EX4 Feed-force limiter on the arm, three load pins",
    83,
    83,
@@ -1161,10 +1565,10 @@
  ],
  "sf02_B": {
   "B_channels": [
-   52,
-   55
+   48,
+   50
   ],
-  "B_PFHd": 6.1e-08,
+  "B_PFHd": 6.6e-08,
   "mine_with_B_inputs": [
    57,
    60,
@@ -1175,6 +1579,37 @@
  "angle_needed_y": 105,
  "ankle_needed_y": 35,
  "sf02_eight_legs": 2.9e-07,
+ "sf02b_counts": {
+  "chosen: sensors, outputs and valves of one leg, one tilt sensor": [
+   35,
+   9.4e-08,
+   "e"
+  ],
+  "angles not counted (all of one leg may be dead and the trip still works, sf02b.py)": [
+   56,
+   5.4e-08,
+   "e"
+  ],
+  "valves of two legs in series": [
+   25,
+   1.4e-07,
+   "d"
+  ],
+  "every sensor and valve of all eight legs in series": [
+   5,
+   1.4e-06,
+   "c"
+  ],
+  "every sensor of all eight legs, valves of one": [
+   9,
+   6.3e-07,
+   "c"
+  ]
+ },
+ "wind_needed_y": {
+  "c": 10,
+  "d": 18
+ },
  "rejected_designs": [
   [
    "HIMatrix F35 design, SF01, all eight feet read (ankle sensors 100 y)",
@@ -1229,10 +1664,22 @@
  "enc24": 1.0742188140364045e-06,
  "minus20": [
   [
+   "SF18",
+   "Cab air: dust dose and cab pressure stop the cutter",
+   "b",
+   3.3e-06
+  ],
+  [
    "SF16",
    "Foot-camera integrity",
    "b",
    3.9e-06
+  ],
+  [
+   "EX5",
+   "Walking by radio: enable, link loss, one station, cab empty",
+   "c",
+   1.1e-06
   ]
  ],
  "sf02_no_vent_test": [
@@ -1380,18 +1827,39 @@
    100
   ],
   [
-   "joint encoders and yaw angle sensors",
-   44,
+   "joint encoders",
+   30,
    1.2,
    1,
-   53
+   36
+  ],
+  [
+   "second angle sensors",
+   56,
+   0.5,
+   1,
+   28
   ],
   [
    "pressure transmitters",
-   97,
+   102,
    0.5,
    1,
-   48
+   51
+  ],
+  [
+   "inclinometers, wind, particles, dust, block temperatures",
+   15,
+   1.5,
+   1,
+   22
+  ],
+  [
+   "radio receiver and video link",
+   1,
+   40,
+   1,
+   40
   ],
   [
    "ankle pins, inertial units, switches",
@@ -1443,11 +1911,11 @@
    660
   ],
   [
-   "other coils: mode, dump, pumps, slew pin, feed and arm shut-offs",
-   14,
+   "other coils: mode, dump, pumps, slew pin, slew, level, feed and arm shut-offs",
+   20,
    30,
    0.6,
-   252
+   360
   ],
   [
    "work lights",
@@ -1478,54 +1946,55 @@
    210
   ]
  ],
- "run_W": 2899,
- "conn_W": 4070,
+ "cold_start_A": 196,
+ "run_W": 3083,
+ "conn_W": 4326,
  "stopped_W": 515,
  "hold_h": 5.0,
  "signals": [
-  416,
-  288
+  498,
+  357
  ],
  "counts": {
-  "P92S": 89,
+  "P92S": 94,
   "WV58MR": 30,
   "IMS365R": 3
  },
  "supervisor_io": {
   "A": {
-   "analogue in": 51,
-   "coil outputs": 19,
-   "switch inputs": 15
+   "analogue in": 78,
+   "coil outputs": 21,
+   "switch inputs": 16
   },
   "B": {
-   "analogue in": 27,
-   "coil outputs": 19,
-   "switch inputs": 18
+   "analogue in": 50,
+   "coil outputs": 21,
+   "switch inputs": 19
   }
  },
  "supervisor_modules": {
   "A": {
+   "analogue_4_way": 20,
+   "output_3_coils_each": 7,
+   "switch_20_way": 1,
+   "logic": 1,
+   "cpu": 1
+  },
+  "B": {
    "analogue_4_way": 13,
    "output_3_coils_each": 7,
    "switch_20_way": 1,
    "logic": 1,
    "cpu": 1
-  },
-  "B": {
-   "analogue_4_way": 7,
-   "output_3_coils_each": 7,
-   "switch_20_way": 1,
-   "logic": 1,
-   "cpu": 1
   }
  },
- "extra_cable_kg": 17.3,
+ "extra_cable_kg": 24.4,
  "box": {
   "shell_and_plate_kg": 16.6,
   "same_in_steel_kg": 29.3,
   "contents_allowance_kg": 26
  },
- "mass_kg": 522,
- "cost_gbp": 295840,
+ "mass_kg": 548,
+ "cost_gbp": 357340,
  "staff_py": 49.5
 }

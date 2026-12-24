@@ -1,0 +1,64 @@
+{
+ "poses": 200496,
+ "pin_to_pin_available_m": {
+  "hip": [
+   1.144,
+   1.734
+  ],
+  "knee": [
+   1.293,
+   1.933
+  ]
+ },
+ "used_in_planned_poses_m": {
+  "hip": [
+   1.217,
+   1.678
+  ],
+  "knee": [
+   1.348,
+   1.866
+  ]
+ },
+ "used_with_0.15_rough_ground_and_0.05_placing_m": {
+  "hip": [
+   1.173,
+   1.715
+  ],
+  "knee": [
+   1.312,
+   1.928
+  ]
+ },
+ "stroke_used_m": {
+  "hip": 0.542,
+  "knee": 0.616
+ },
+ "stroke_available_m": {
+  "hip": 0.59,
+  "knee": 0.64
+ },
+ "spare_at_ends_mm": {
+  "hip": [
+   29,
+   19
+  ],
+  "knee": [
+   19,
+   5
+  ]
+ },
+ "share_of_planned_poses_barred": 0.0,
+ "if_356_kN_on_any_planned_pose_bar": {
+  "hip": 236,
+  "knee": 237
+ },
+ "peak_463_kN_on_any_planned_pose_bar": {
+  "hip": 307,
+  "knee": 309
+ },
+ "hip_limit_bar_per_kN_at_356": 0.787,
+ "share_of_loads_json_box_barred_reach_1.30_1.87_depth_0.77_2.63": 0.0,
+ "params": "P2-0.9",
+ "box_corners_barred_reach_depth": []
+}

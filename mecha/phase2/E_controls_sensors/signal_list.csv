@@ -16,7 +16,14 @@ L1_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 L1_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-1,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L1_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-1,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L1_foot_load,in,"two strain-gauge bridges in the bored ankle stud, custom (package A)","ankle stud, 105 mm above the ball",2,0..450 kN,independent of cylinder pressure; zeroed at each swing; lift needs 25 kN,SUP A (bridge 1) and SC-M (bridge 2),"4-20 mA, two wire pairs past the corner controller",5,SF03 channel A; third check in SF01 SF02; SF11,TO VERIFY
-L1_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B,"IP67 to IP69K, TO VERIFY"
+L1_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L1_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L1_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L1_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L1_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
+L1_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-1,"4-20 mA, wired",1000,- (cold start lock),IP67
+L1_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
+L1_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 L1_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
 L1_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
 L1_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
@@ -51,7 +58,14 @@ L2_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 L2_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-3,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L2_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-3,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L2_foot_load,in,"two strain-gauge bridges in the bored ankle stud, custom (package A)","ankle stud, 105 mm above the ball",2,0..450 kN,independent of cylinder pressure; zeroed at each swing; lift needs 25 kN,SUP A (bridge 1) and SC-M (bridge 2),"4-20 mA, two wire pairs past the corner controller",5,SF03 channel A; third check in SF01 SF02; SF11,TO VERIFY
-L2_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B,"IP67 to IP69K, TO VERIFY"
+L2_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L2_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L2_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L2_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L2_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
+L2_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-3,"4-20 mA, wired",1000,- (cold start lock),IP67
+L2_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
+L2_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 L2_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
 L2_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
 L2_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
@@ -86,7 +100,14 @@ L3_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 L3_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-4,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L3_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-4,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L3_foot_load,in,"two strain-gauge bridges in the bored ankle stud, custom (package A)","ankle stud, 105 mm above the ball",2,0..450 kN,independent of cylinder pressure; zeroed at each swing; lift needs 25 kN,SUP A (bridge 1) and SC-M (bridge 2),"4-20 mA, two wire pairs past the corner controller",5,SF03 channel A; third check in SF01 SF02; SF11,TO VERIFY
-L3_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B,"IP67 to IP69K, TO VERIFY"
+L3_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L3_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L3_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L3_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L3_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
+L3_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-4,"4-20 mA, wired",1000,- (cold start lock),IP67
+L3_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
+L3_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 L3_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
 L3_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
 L3_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
@@ -121,7 +142,14 @@ L4_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 L4_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-2,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L4_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-2,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L4_foot_load,in,"two strain-gauge bridges in the bored ankle stud, custom (package A)","ankle stud, 105 mm above the ball",2,0..450 kN,independent of cylinder pressure; zeroed at each swing; lift needs 25 kN,SUP A (bridge 1) and SC-M (bridge 2),"4-20 mA, two wire pairs past the corner controller",5,SF03 channel A; third check in SF01 SF02; SF11,TO VERIFY
-L4_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B,"IP67 to IP69K, TO VERIFY"
+L4_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L4_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L4_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L4_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L4_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
+L4_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-2,"4-20 mA, wired",1000,- (cold start lock),IP67
+L4_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
+L4_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 L4_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
 L4_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
 L4_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
@@ -156,7 +184,14 @@ R1_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 R1_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-2,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R1_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-2,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R1_foot_load,in,"two strain-gauge bridges in the bored ankle stud, custom (package A)","ankle stud, 105 mm above the ball",2,0..450 kN,independent of cylinder pressure; zeroed at each swing; lift needs 25 kN,SUP A (bridge 1) and SC-M (bridge 2),"4-20 mA, two wire pairs past the corner controller",5,SF03 channel A; third check in SF01 SF02; SF11,TO VERIFY
-R1_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B,"IP67 to IP69K, TO VERIFY"
+R1_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R1_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R1_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R1_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R1_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
+R1_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-2,"4-20 mA, wired",1000,- (cold start lock),IP67
+R1_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
+R1_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 R1_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
 R1_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
 R1_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
@@ -191,7 +226,14 @@ R2_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 R2_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-4,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R2_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-4,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R2_foot_load,in,"two strain-gauge bridges in the bored ankle stud, custom (package A)","ankle stud, 105 mm above the ball",2,0..450 kN,independent of cylinder pressure; zeroed at each swing; lift needs 25 kN,SUP A (bridge 1) and SC-M (bridge 2),"4-20 mA, two wire pairs past the corner controller",5,SF03 channel A; third check in SF01 SF02; SF11,TO VERIFY
-R2_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B,"IP67 to IP69K, TO VERIFY"
+R2_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R2_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R2_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R2_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R2_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
+R2_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-4,"4-20 mA, wired",1000,- (cold start lock),IP67
+R2_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
+R2_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 R2_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
 R2_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
 R2_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
@@ -226,7 +268,14 @@ R3_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 R3_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-3,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R3_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-3,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R3_foot_load,in,"two strain-gauge bridges in the bored ankle stud, custom (package A)","ankle stud, 105 mm above the ball",2,0..450 kN,independent of cylinder pressure; zeroed at each swing; lift needs 25 kN,SUP A (bridge 1) and SC-M (bridge 2),"4-20 mA, two wire pairs past the corner controller",5,SF03 channel A; third check in SF01 SF02; SF11,TO VERIFY
-R3_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B,"IP67 to IP69K, TO VERIFY"
+R3_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R3_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R3_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R3_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R3_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
+R3_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-3,"4-20 mA, wired",1000,- (cold start lock),IP67
+R3_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
+R3_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 R3_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
 R3_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
 R3_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
@@ -261,7 +310,14 @@ R4_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 R4_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-1,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R4_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-1,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R4_foot_load,in,"two strain-gauge bridges in the bored ankle stud, custom (package A)","ankle stud, 105 mm above the ball",2,0..450 kN,independent of cylinder pressure; zeroed at each swing; lift needs 25 kN,SUP A (bridge 1) and SC-M (bridge 2),"4-20 mA, two wire pairs past the corner controller",5,SF03 channel A; third check in SF01 SF02; SF11,TO VERIFY
-R4_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B,"IP67 to IP69K, TO VERIFY"
+R4_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R4_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R4_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R4_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,against the joint encoder and the other set,SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R4_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
+R4_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-1,"4-20 mA, wired",1000,- (cold start lock),IP67
+R4_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
+R4_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 R4_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
 R4_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
 R4_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
@@ -279,10 +335,10 @@ R4_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with
 R4_SE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-1, supply through SUP B",wired,5,SF02 channel B; SF06,IP67 connector
 R4_WE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-1, supply through SUP B",wired,5,SF01 SF03,IP67 connector
 R4_V1,out,coil per package B,leg valve bank,1,"24 V, off = safe",spring shut,SC-1,wired,5,SF02,IP67 connector
-FL_p_prefill,in,Danfoss DST P92S,corner accumulator,1,0..25 bar range TO VERIFY,-,SC-1,analogue,10,SF03,IP67
-RL_p_prefill,in,Danfoss DST P92S,corner accumulator,1,0..25 bar range TO VERIFY,-,SC-2,analogue,10,SF03,IP67
-FR_p_prefill,in,Danfoss DST P92S,corner accumulator,1,0..25 bar range TO VERIFY,-,SC-3,analogue,10,SF03,IP67
-RR_p_prefill,in,Danfoss DST P92S,corner accumulator,1,0..25 bar range TO VERIFY,-,SC-4,analogue,10,SF03,IP67
+FL_p_prefill,in,Danfoss DST P92S,corner accumulator,1,0..25 bar range TO VERIFY,0.53 x this pressure is taken off hip bore 2 for the foot load,SC-1 and SUP B,analogue,10,SF01 SF02b SF03 channel B,IP67
+RL_p_prefill,in,Danfoss DST P92S,corner accumulator,1,0..25 bar range TO VERIFY,0.53 x this pressure is taken off hip bore 2 for the foot load,SC-2 and SUP B,analogue,10,SF01 SF02b SF03 channel B,IP67
+FR_p_prefill,in,Danfoss DST P92S,corner accumulator,1,0..25 bar range TO VERIFY,0.53 x this pressure is taken off hip bore 2 for the foot load,SC-3 and SUP B,analogue,10,SF01 SF02b SF03 channel B,IP67
+RR_p_prefill,in,Danfoss DST P92S,corner accumulator,1,0..25 bar range TO VERIFY,0.53 x this pressure is taken off hip bore 2 for the foot load,SC-4 and SUP B,analogue,10,SF01 SF02b SF03 channel B,IP67
 C_p_stance_rail,in,Danfoss DST P92S,central manifold,1,0..600 bar,-,SC-M,analogue,10,-,IP67
 C_p_swing_rail,in,Danfoss DST P92S,central manifold,1,0..600 bar,-,SC-M,analogue,10,-,IP67
 C_p_cutter_rail,in,Danfoss DST P92S,central manifold,2,0..600 bar,-,SC-M,analogue,10,SF08 EX1,IP67
@@ -294,6 +350,35 @@ C_p_pilot_120bar,in,Danfoss DST P92S,central manifold,1,0..600 bar,-,SC-M,analog
 C_p_pilot_16bar,in,Danfoss DST P92S,central manifold,1,0..600 bar,-,SC-M,analogue,10,-,IP67
 IMU1,in,SIKO IMS365R,hip frame front,1,"2 tilts, 3 rates",two units compared,SC-M and GC,CANopen Safety backbone B,10,SF04 SF11 SF12,IP65/67; 490 m/s2
 IMU2,in,SIKO IMS365R,hip frame rear,1,"2 tilts, 3 rates",two units compared,SC-M and GC,CANopen Safety backbone B,10,SF04 SF11 SF12,IP65/67; 490 m/s2
+LEAN_A,in,"Pepperl+Fuchs INY360D class, 4-20 mA, TO VERIFY",hip frame front,2,2 tilts,against the other set and both inertial units,SUP A,"2 x 4-20 mA, wired",5,SF02b SF04 SF12 SF20,IP67 or better
+LEAN_B,in,"POSITAL ACS class, 4-20 mA, TO VERIFY",hip frame rear,2,2 tilts,against the other set and both inertial units,SUP B,"2 x 4-20 mA, wired",5,SF02b SF04 SF12 SF20,IP67 or better
+LEVEL_A,out,pilot valve of the level-walking flow limits (CR-E23),central manifold,1,"24 V, off = slope limits",the two valves are in series; opened only below 10 deg,SUP A,wired,5,SF02b,IP67 connector
+LEVEL_A_shut,in,position switch,central manifold,1,on/off,proves the valve shut before a slope,SUP A,wired,5,SF02b,IP67
+waist_ang2_A,in,"Novotechnik RFC4800, 4-20 mA",slew ring,1,-45..45 deg,against the waist encoder and the other set,SUP A,"4-20 mA, wired",5,SF21,"IP67 to IP69K, TO VERIFY"
+slew_shutoff_A,out,slew valve pilot supply,torso manifold,1,"24 V, off = safe",read back,SUP A,wired,5,SF21 SF10,IP67 connector
+LEVEL_B,out,pilot valve of the level-walking flow limits (CR-E23),central manifold,1,"24 V, off = slope limits",the two valves are in series; opened only below 10 deg,SUP B,wired,5,SF02b,IP67 connector
+LEVEL_B_shut,in,position switch,central manifold,1,on/off,proves the valve shut before a slope,SUP B,wired,5,SF02b,IP67
+waist_ang2_B,in,"Novotechnik RFC4800, 4-20 mA",slew ring,1,-45..45 deg,against the waist encoder and the other set,SUP B,"4-20 mA, wired",5,SF21,"IP67 to IP69K, TO VERIFY"
+slew_shutoff_B,out,slew valve pilot supply,torso manifold,1,"24 V, off = safe",read back,SUP B,wired,5,SF21 SF10,IP67 connector
+C_p_pilot_supply_SE1,in,Danfoss DST P92S,central manifold,1,0..160 bar TO VERIFY,per pilot line,SC-M,analogue,10,SF02 test,IP67
+C_p_pilot_supply_SE2,in,Danfoss DST P92S,central manifold,1,0..160 bar TO VERIFY,per pilot line,SC-M,analogue,10,SF02 test,IP67
+C_p_pilot_supply_WE1,in,Danfoss DST P92S,central manifold,1,0..160 bar TO VERIFY,per pilot line,SC-M,analogue,10,SF02 test,IP67
+C_p_pilot_supply_WE2,in,Danfoss DST P92S,central manifold,1,0..160 bar TO VERIFY,per pilot line,SC-M,analogue,10,SF02 test,IP67
+C_p_pilot_supply_V1,in,Danfoss DST P92S,central manifold,1,0..25 bar TO VERIFY,per pilot line,SC-M,analogue,10,SF02 test,IP67
+oil_particles,in,HYDAC CS1000 with 4-20 mA output,tank or return line,1,ISO 4406 class,trend and limits; no safety function,GC,wired,1000,-,IP67
+tank_heater,out,heater of package B,tank or return line,1,24 V or shore supply,on below 10 C,GC,wired,1000,-,IP67
+tank_shutoff_1,in,"switch on the tank suction shut-off, TO VERIFY",tank or return line,1,open or not,no start unless open,SC-M,wired,1000,-,IP67
+tank_shutoff_2,in,"switch on the tank return shut-off, TO VERIFY",tank or return line,1,open or not,no start unless open,SC-M,wired,1000,-,IP67
+dust_monitor,in,live respirable dust monitor (package D),cab,1,0..10 mg/m3 TO VERIFY,two pressures compared; dust reading checked against the weekly samples,SC-M,4-20 mA,1000,SF18,cab
+cab_pressure_1,in,cab pressure sensor (package D),cab,1,0..500 Pa,two pressures compared; dust reading checked against the weekly samples,SC-M,4-20 mA,1000,SF18,cab
+cab_pressure_2,in,cab pressure sensor (package D),cab,1,0..500 Pa,two pressures compared; dust reading checked against the weekly samples,SC-M,4-20 mA,1000,SF18,cab
+station_key_cab_1,in,"keyed selector, contact 1, TO VERIFY",cab console,2,on/off,"one key: cab console or radio dock, never both",SC-M,wired from the receiver,20,EX5,in sealed box
+station_key_cab_2,in,"keyed selector, contact 2, TO VERIFY",cab console,2,on/off,pair,SC-M,wired from the receiver,20,EX5,in sealed box
+radio_enable,in,"radio remote, stop and enable to PL d or e, TO VERIFY","radio receiver, main box",2,on/off,three-position enable held in the hand,SC-M,wired from the receiver,20,EX5,in sealed box
+radio_sticks,in,"radio remote, two sticks, TO VERIFY","radio receiver, main box",1,2 x 2 axes,must be at rest when the station changes,SC-M,wired from the receiver,20,EX5,in sealed box
+radio_link_ok,in,"radio receiver, safety output, TO VERIFY","radio receiver, main box",2,on/off,"loss: raised foot set down, all legs lock",SC-M,wired from the receiver,20,EX5,in sealed box
+radio_stop_button,in,"radio remote, stop, TO VERIFY","radio receiver, main box",2,on/off,locks all legs at once,SC-M,wired from the receiver,20,EX5,in sealed box
+video_link_ok,in,"video link, picture age, TO VERIFY","radio receiver, main box",1,on/off,loss of the picture stops walking,SC-M and GC,wired from the receiver,20,EX5 (no level claimed),in sealed box
 IMU3,in,SIKO IMS365R,torso,1,2 tilts,waist angle check,SC-M,CANopen Safety backbone B,10,SF10,IP65/67
 INCL1,in,"Baumer GIM600R, redundant",hip frame front,2,2 tilts,slow reference that corrects the drift of IMU1,SC-M,CANopen Safety backbone B,100,SF04 SF12,IP69K
 INCL2,in,"Baumer GIM600R, redundant",hip frame rear,2,2 tilts,slow reference that corrects the drift of IMU2,SC-M,CANopen Safety backbone B,100,SF04 SF12,IP69K
@@ -327,11 +412,7 @@ arm_p_1,in,Danfoss DST P92S,arm cylinder holding valve,2,0..600 bar,control of f
 arm_p_2,in,Danfoss DST P92S,arm cylinder holding valve,2,0..600 bar,control of feed force; plausibility only,SC-M,"analogue pair, wired",10,-,IP67; 500 g; 20 g
 arm_p_3,in,Danfoss DST P92S,arm cylinder holding valve,2,0..600 bar,control of feed force; plausibility only,SC-M,"analogue pair, wired",10,-,IP67; 500 g; 20 g
 arm_p_4,in,Danfoss DST P92S,arm cylinder holding valve,2,0..600 bar,control of feed force; plausibility only,SC-M,"analogue pair, wired",10,-,IP67; 500 g; 20 g
-trial_enable_1,in,"pendant or trapped key, model TO VERIFY","outside pendant, 40 m cable or radio",2,on/off,"three-position enable, contact 1; two contacts",SC-M,wired loop,10,EX5,test programme only
-trial_enable_2,in,"pendant or trapped key, model TO VERIFY","outside pendant, 40 m cable or radio",2,on/off,"three-position enable, contact 2; two contacts",SC-M,wired loop,10,EX5,test programme only
-trial_stop,in,"pendant or trapped key, model TO VERIFY","outside pendant, 40 m cable or radio",2,on/off,emergency stop on the pendant; two contacts,SC-M,wired loop,10,EX5,test programme only
-trial_mode_key,in,"pendant or trapped key, model TO VERIFY",cab door,2,on/off,key held by the trial leader; frees the cab lock; two contacts,SC-M,wired loop,10,EX5,test programme only
-cab_locked_empty,in,"pendant or trapped key, model TO VERIFY",cab door,2,on/off,"cab door locked from outside, exclusion key out of the cab; two contacts",SC-M,wired loop,10,EX5,test programme only
+cab_locked_empty,in,"trapped key, model TO VERIFY",cab door,2,on/off,"cab door locked from outside, exclusion key out of the cab; two contacts",SC-M,wired loop,10,EX5,IP67
 hitch_pin_left_A,in,"load measuring pin, two separate channels (Magtrol LE 600 class, special) TO VERIFY","wrist pin, left",1,"force, 2 axes","own bridge and amplifier per channel; reads the 45 kN hitch and cutter weight before every pass, then zeroed",SUP A,"2 x 4-20 mA, wired",5,EX4,TO VERIFY
 hitch_pin_left_B,in,"load measuring pin, two separate channels (Magtrol LE 600 class, special) TO VERIFY","wrist pin, left",1,"force, 2 axes","own bridge and amplifier per channel; reads the 45 kN hitch and cutter weight before every pass, then zeroed",SUP B,"2 x 4-20 mA, wired",5,EX4,TO VERIFY
 hitch_pin_right_A,in,"load measuring pin, two separate channels (Magtrol LE 600 class, special) TO VERIFY","wrist pin, right",1,"force, 2 axes","own bridge and amplifier per channel; reads the 45 kN hitch and cutter weight before every pass, then zeroed",SUP A,"2 x 4-20 mA, wired",5,EX4,TO VERIFY
@@ -356,25 +437,26 @@ feed_tilt_cmd,out,Rexroth 4WREEM 6,feed valve block,1,4-20 mA,spool position ret
 feed_tilt_cmd_read,in,series input in the command loop,main electrics box,1,4-20 mA,against the 20 mm/s limit,SUP B,"4-20 mA, wired",5,EX6 channel B,in sealed box
 feed_tilt_spool,in,"Rexroth 4WREEM 6, spool position",feed valve block,1,spool stroke,error against the command; drum speed worked out from the three spools,SUP A,"analogue, wired",5,EX6 channel A,maker data TO VERIFY
 feed_tilt_switch,in,"Rexroth 4WREEM 6, monitored position switch",feed valve block,1,centre or not,"judged by logic, never switches anything directly (maker rule)",SUP B,"24 V, wired",5,"EX6 channel B, before each cut",maker data TO VERIFY
-feed_shutoff_supply_A,out,Rexroth M-3SEW 10 class seat valve (channel A pair is CR-E17),feed valve block,1,"24 V, off = safe",each closed by itself before every cut,SUP A,wired,5,EX4 EX6,IP67 connector
-feed_shutoff_supply_A_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP A,wired,5,EX4 EX6 test,IP67
-feed_shutoff_return_A,out,Rexroth M-3SEW 10 class seat valve (channel A pair is CR-E17),feed valve block,1,"24 V, off = safe",each closed by itself before every cut,SUP A,wired,5,EX4 EX6,IP67 connector
-feed_shutoff_return_A_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP A,wired,5,EX4 EX6 test,IP67
-feed_shutoff_supply_B,out,Rexroth M-3SEW 10 class seat valve (channel A pair is CR-E17),feed valve block,1,"24 V, off = safe",each closed by itself before every cut,SUP B,wired,5,EX4 EX6,IP67 connector
-feed_shutoff_supply_B_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP B,wired,5,EX4 EX6 test,IP67
-feed_shutoff_return_B,out,Rexroth M-3SEW 10 class seat valve (channel A pair is CR-E17),feed valve block,1,"24 V, off = safe",each closed by itself before every cut,SUP B,wired,5,EX4 EX6,IP67 connector
-feed_shutoff_return_B_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP B,wired,5,EX4 EX6 test,IP67
-arm_main_shutoff,out,pilot SA2 of AV1 and AV2,arm manifold,1,"24 V, off = safe",held shut while the cutter turns,SUP B,wired,5,EX4,IP67 connector
-arm_holding_pilot,out,pilot of the arm cylinder holding valves,arm manifold,1,"24 V, off = safe",-,SUP A,wired,5,EX4,IP67 connector
-AV1_closed,in,position switch in the cover,arm manifold,1,on/off,cutter starts only if shut,SUP A,wired,5,EX4 EX6,IP67
-AV2_closed,in,position switch in the cover,arm manifold,1,on/off,cutter starts only if shut,SUP B,wired,5,EX4 EX6,IP67
+SV1_feed_supply,out,Rexroth M-3SEW 10 class seat valve (package B),feed valve block,1,"24 V, off = safe",each closed by itself before every cut,SUP A,wired,5,EX4 EX6 SF21,IP67 connector
+SV1_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP A,wired,5,EX4 EX6 test,IP67
+SV2_feed_return,out,Rexroth M-3SEW 10 class seat valve (package B),feed valve block,1,"24 V, off = safe",each closed by itself before every cut,SUP A,wired,5,EX4 EX6 SF21,IP67 connector
+SV2_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP A,wired,5,EX4 EX6 test,IP67
+SV3_feed_supply,out,Rexroth M-3SEW 10 class seat valve (package B),feed valve block,1,"24 V, off = safe",each closed by itself before every cut,SUP B,wired,5,EX4 EX6 SF21,IP67 connector
+SV3_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP B,wired,5,EX4 EX6 test,IP67
+SV4_feed_return,out,Rexroth M-3SEW 10 class seat valve (package B),feed valve block,1,"24 V, off = safe",each closed by itself before every cut,SUP B,wired,5,EX4 EX6 SF21,IP67 connector
+SV4_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP B,wired,5,EX4 EX6 test,IP67
+arm_main_shutoff,out,pilot SA2 of AV1 and AV2,arm manifold,1,"24 V, off = safe","other branch: held shut while the cutter turns, so NOT a feed channel (D-27)",SUP B,wired,5,SF21; interlock for EX4,IP67 connector
+arm_holding_pilot,out,pilot of the arm cylinder holding valves,arm manifold,1,"24 V, off = safe",-,SUP A,wired,5,SF21,IP67 connector
+AV1_closed,in,position switch in the cover,arm manifold,1,on/off,cutter starts only if both are shut (IV1 interlock),SUP A,wired,5,interlock for EX4 EX6,IP67
+AV2_closed,in,position switch in the cover,arm manifold,1,on/off,cutter starts only if both are shut (IV1 interlock),SUP B,wired,5,interlock for EX4 EX6,IP67
 SC1_vent_test_ok,in,safety controller output,corner node,2,on/off,both holding stages proved shut in turn,SUP A and SUP B,wired,10,SF02 test,IP67
 SC2_vent_test_ok,in,safety controller output,corner node,2,on/off,both holding stages proved shut in turn,SUP A and SUP B,wired,10,SF02 test,IP67
 SC3_vent_test_ok,in,safety controller output,corner node,2,on/off,both holding stages proved shut in turn,SUP A and SUP B,wired,10,SF02 test,IP67
 SC4_vent_test_ok,in,safety controller output,corner node,2,on/off,both holding stages proved shut in turn,SUP A and SUP B,wired,10,SF02 test,IP67
 SUP_A_valve_count,in/out,supervisor to gait computer,main electrics box,1,"movements per valve, last 12 months","warns at 400 000, stops walking at 450 000",GC,network,1000,SF02 class,in sealed box
 SUP_B_valve_count,in/out,supervisor to gait computer,main electrics box,1,"movements per valve, last 12 months","warns at 400 000, stops walking at 450 000",GC,network,1000,SF02 class,in sealed box
-wind_gust,in,"ultrasonic anemometer, model TO VERIFY",cab roof,1,0..40 m/s,alarm only,GC,CAN or 4-20 mA,500,-,IP66 or better
+wind_A,in,"ultrasonic, Gill WindSonic class, 4-20 mA, TO VERIFY",mast above the cab,1,0..60 m/s,"3 s gust; against wind_B, 3 m/s for 60 s",SUP A,"4-20 mA, wired",250,SF20,IP65 or better
+wind_B,in,"cup type with 4-20 mA output, crane class, TO VERIFY",mast at the rear of the hip frame,1,0..60 m/s,against wind_A; no reading above 5 m/s on A is a fault,SUP B,"4-20 mA, wired",250,SF20,IP65 or better
 joy_left,in,Gessmann V28 class,cab armrest,2,"2 axes, enable, 6 buttons",redundant Hall,SC-M and GC,CANopen Safety torso,10,SF07 SF08,IP67
 joy_right,in,Gessmann V28 class,cab armrest,2,"2 axes, enable, 6 buttons",redundant Hall,SC-M and GC,CANopen Safety torso,10,SF07 SF08,IP67
 fuel_level,in,per package B or TO VERIFY,tank or line,1,-,-,GC,analogue or pulse,100,-,IP67
