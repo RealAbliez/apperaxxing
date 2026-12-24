@@ -97,12 +97,13 @@ machine:
     hip:  {n: 2, bore: 190, rod: 130, base_arm_m: 0.60, lug_arm_m: 1.60, offset_deg: -25, stroke_m: 0.59, sign: 1}    # base on coxa, above the hip pin; lug on top of femur; pushes femur down
     knee: {n: 1, bore: 220, rod: 160, base_arm_m: 1.60, lug_arm_m: 0.52, offset_deg: -5, stroke_m: 0.58, sign: -1}   # base on femur 1.40 m from the knee pin; lug on tibia
     yaw:  {n: 2, bore: 160, rod: 110, arm_m: 0.32, stroke_m: 0.42}
+  max_mass_kg: 76500            # D-22 ceiling; loads are taken here, whatever the item list adds up to. Lightest cutting mass is checked by phase2/loads/light_mass.py
   lean_trip_deg: 21             # package D/E limit; W4 and W5 loads are taken at this lean
   body_level_capability_deg: 5
   gait:
     stride_m: 1.0
     phases: [[L4], [L3], [L2], [L1], [R4], [R3], [R2], [R1]]
-    body_shift_xy_per_phase: [[-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0]]
+    body_shift_xy_per_phase: [[-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0]]
     uphill_shift_m: 0.12          # D-10, slopes only, held for the whole crossing
   masses:
   - name: cutting tool
@@ -113,21 +114,21 @@ machine:
     slews: true
     basis: 'S2b; positions from package C'
   - name: tool adapter, quick-hitch and pins
-    kg: 340
+    kg: 400
     pos: [4.30, 0.00, 5.92]
     pos_walk: [4.03, 0.00, 4.70]
     pos_mine: [4.30, 0.00, 5.92]
     slews: true
     basis: 'package C'
   - name: stick with stick and tilt cylinders
-    kg: 2350
+    kg: 2700
     pos: [3.14, 0.00, 5.28]
     pos_walk: [3.11, 0.00, 5.03]
     pos_mine: [3.14, 0.00, 5.28]
     slews: true
     basis: 'package C'
   - name: boom with two lift cylinders, hoses
-    kg: 3350
+    kg: 3500
     pos: [2.65, 0.00, 4.09]
     pos_walk: [2.57, 0.00, 4.14]
     pos_mine: [2.65, 0.00, 4.09]
@@ -141,7 +142,7 @@ machine:
     slews: true
     basis: 'package C'
   - name: torso frame and arm mounts
-    kg: 4760
+    kg: 4757
     pos: [0.80, 0.00, 2.90]
     slews: true
     basis: 'package A'
@@ -151,7 +152,7 @@ machine:
     slews: true
     basis: 'A: 50 t class cab about 1.0 t plus 1.4 t guard for ROPS loads in extra_calcs 10'
   - name: slew ring, two slew cylinders, lock pin, hose loop
-    kg: 1450
+    kg: 1612
     pos: [1.00, 0.00, 2.15]
     basis: 'ring 762 kg Liebherr KUD01800-050VJ15 (B) + cylinders, bolts, stops, travel lock 690 kg'
   - name: engine with aftertreatment, mounts, coupling
@@ -178,12 +179,20 @@ machine:
     kg: 1690
     pos: [-0.30, 0.00, 2.00]
     basis: 'package B, CR-B6 (345 kg from engine and cooling)'
+  - name: ballast, ten removable blocks
+    kg: 4619
+    pos: [-3.55, 0.00, 1.19]
+    basis: 'package A; fitted number set by weighing the machine (D-22)'
+  - name: fasteners, paint and markings
+    kg: 445
+    pos: [-0.25, 0.00, 1.60]
+    basis: 'package A count, spread over the machine'
   - name: hip frame
-    kg: 10050
+    kg: 10663
     pos: [-0.20, 0.00, 1.60]
     basis: 'package A'
   - name: electrics, controls, batteries
-    kg: 500
+    kg: 580
     pos: [-0.50, 0.00, 2.30]
     basis: 'A'
   - name: access, guards, fire suppression, water tank
@@ -191,37 +200,37 @@ machine:
     pos: [-1.00, 0.00, 2.30]
     basis: 'A: 700 l water for dust sprays at shift start + 800 kg guards and fixed fire suppression'
   - name: leg L1
-    kg: 3365
+    kg: 3457
     pos: [4.50, 2.50, 1.35]
-    basis: 'package A 2 150 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
+    basis: 'package A 2 242 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg L2
-    kg: 3365
+    kg: 3457
     pos: [1.33, 2.50, 1.35]
-    basis: 'package A 2 150 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
+    basis: 'package A 2 242 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg L3
-    kg: 3365
+    kg: 3457
     pos: [-1.83, 2.50, 1.35]
-    basis: 'package A 2 150 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
+    basis: 'package A 2 242 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg L4
-    kg: 3365
+    kg: 3457
     pos: [-5.00, 2.50, 1.35]
-    basis: 'package A 2 150 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
+    basis: 'package A 2 242 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg R1
-    kg: 3365
+    kg: 3457
     pos: [4.50, -2.50, 1.35]
-    basis: 'package A 2 150 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
+    basis: 'package A 2 242 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg R2
-    kg: 3365
+    kg: 3457
     pos: [1.33, -2.50, 1.35]
-    basis: 'package A 2 150 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
+    basis: 'package A 2 242 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg R3
-    kg: 3365
+    kg: 3457
     pos: [-1.83, -2.50, 1.35]
-    basis: 'package A 2 150 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
+    basis: 'package A 2 242 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg R4
-    kg: 3365
+    kg: 3457
     pos: [-5.00, -2.50, 1.35]
-    basis: 'package A 2 150 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
+    basis: 'package A 2 242 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   gait_level:                 # CR-B2; the `gait` block above is the slope gait
     stride_m: 1.0
     pairs: [[L1, R4], [L4, R1], [L2, R3], [L3, R2]]

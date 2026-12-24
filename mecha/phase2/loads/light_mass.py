@@ -1,7 +1,7 @@
-"""Cutting stability at the LIGHTEST machine: no growth allowance, water tank empty, fuel at 30 %. argv: chain force kN set by the cutter relief, ballast kg (removable steel low on the hip frame).
+"""Cutting stability at the LIGHTEST machine: no growth allowance, water tank empty, fuel at 30 %. argv: chain force kN set by the cutter relief, extra ballast kg beyond params.
 Needed because weight resists sliding: growth allowance must never be counted as ballast (independent review A, finding C1)."""
 import sys,json; sys.path.insert(0,'../common'); from machine import f,M
-F=float(sys.argv[1]); B=float(sys.argv[2]); c=M(); f.C['mass_growth_allowance']=0.
+F=float(sys.argv[1]); B=float(sys.argv[2]) if len(sys.argv)>2 else 0.; c=M(); c.pop('max_mass_kg',None); f.C['mass_growth_allowance']=0.
 for i in c['masses']:
     if 'water tank' in i['name']: i['kg']-=700
     if i['name'].startswith('fuel'): i['kg']-=round(.7*550*.84)

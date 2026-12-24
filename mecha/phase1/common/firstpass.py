@@ -69,7 +69,7 @@ def tool_forces(t,face,Ft,rn,mode):
 def masses(c,pose):
     m=np.array([i['kg'] for i in c['masses']],float)
     x=np.array([i.get('pos_'+pose,i['pos']) for i in c['masses']],float)
-    k=1+C['mass_growth_allowance']; return m.sum()*k, (m[:,None]*x).sum(0)/m.sum()
+    k=c['max_mass_kg']/m.sum() if c.get('max_mass_kg') else 1+C['mass_growth_allowance']; return m.sum()*k, (m[:,None]*x).sum(0)/m.sum()
 def gait_feet(c,phase,frac):
     """foot xy at start(0)/end(1) of a phase, body moving +x continuously, and the swinging set"""
     g=c['gait']; N=len(g['phases']); L={l['id']:np.array(l['foot'],float) for l in c['legs']}
