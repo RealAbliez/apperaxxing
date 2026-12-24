@@ -28,7 +28,7 @@ export interface Plume {
   /** velocity of a bank, m/s */ drift?: V3;
   /** multiplies lamp light / ambient light */ glow?: number; amb?: number;
   /** how much a column snakes, 0..1. default 1 */ snake?: number;
-  /** how fast it is gone with height, 0..1. default 0.5 */ fade?: number;
+  /** how fast it is gone with height, 0..1. default 0.5. A bank only knows 1: it fades out toward its top */ fade?: number;
 }
 const VERT = /* glsl */`
 in vec4 iA,iB,iC,iD,iE,iF,iG;in vec4 iH;
@@ -55,7 +55,7 @@ float body(vec3 p){
   w=texture(uCurl,c*1.45+vec3(.3,-.30*ev,.1)).xyz;c+=w*.052;          /* each finer round slips past the one before: this is the curling */
   w=texture(uCurl,c*3.6+vec3(.7,.45*ev,.4)).xyz;c+=w*.010;
   vec4 A=texture(uN3,c),B=texture(uN3,c*2.7+.37);float wi=vC.z,n=mix(A.r,A.b*1.2+.06,wi)+(mix(B.g,B.b*1.15,wi)-.45)*mix(.45,.72,wi);
-  if(vH.y>0.){float top=.35+.65*smoothstep(1.,.0,h),th=mix(.30,.74,h)+.30*e;return vB.w*smoothstep(0.,.22,n-th+.12)*smoothstep(0.,.16,h)*top*(1.-e);}
+  if(vH.y>0.){float top=.35+.65*smoothstep(1.,.0,h),th=mix(.30,.74,h)+.30*e;return vB.w*smoothstep(0.,.22,n-th+.12)*smoothstep(0.,.16,h)*top*(1.-e)*(vE.w>.9?smoothstep(1.,.62,h):1.);}
   /* vapour thins as the column widens; what is left condenses only where it is thick enough, so the edge breaks up instead of blurring */
   float sh=exp(-e*1.35),th=mix(.12,.16+1.05*vE.w,h*h*.45+h*.55),d=sh*(.34+1.35*n)-th-(1.-smoothstep(.30,.64,puff))*.36*smoothstep(0.,.35,h);
   return d<=0.?0.:vB.w*d*(.55+2.2*d)*smoothstep(0.,.03,h)*smoothstep(1.,.55,h)*(.10+.90*vB.x/(vB.x+vB.y*q.y));

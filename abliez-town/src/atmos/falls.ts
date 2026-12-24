@@ -15,20 +15,20 @@ export const VT = 60; const G = 9.81;
 /** seconds to fall y metres for a clump with terminal speed vt */
 export const fallTime = (y: number, vt = VT) => vt / G * Math.acosh(Math.exp(Math.min(60, y * G / (vt * vt))));
 /** a leak as the lens should see it */
-export interface Fall extends Leak { /** metres the wind has carried it sideways at the foot, + = right on screen */ lean?: number; /** share of the drop after which the water is mostly mist */ cut?: number; /** metres in front of the crest arc at height y: keeps the water outside a face that leans out toward its foot, and clear of the buttresses */ clear?: (y: number) => number; /** lip in the same measure */ z0?: number; /** 0 = no cloud where it lands */ cloud?: number; /** brightness against the others */ gain?: number; /** warm lamps at the lip, 0..1 */ lit?: number }
+export interface Fall extends Leak { /** metres the wind has carried it sideways at the foot, + = right on screen */ lean?: number; /** share of the drop after which the water is mostly mist */ cut?: number; /** metres in front of the crest arc at height y: keeps the water outside a face that leans out toward its foot, and clear of the buttresses */ clear?: (y: number) => number; /** lip in the same measure */ z0?: number; /** 0 = no cloud where it lands */ cloud?: number; /** brightness against the others */ gain?: number; /** warm lamps at the lip, 0..1 */ lit?: number; /** the lip is a broken edge: metres by which thin threads start beside and below it before they join the fall */ rag?: number; /** brightness of the cloud at its foot, if not the same as `gain` */ mist?: number; /** its cloud fades out upward instead of ending at the top of its box */ soft?: boolean }
 const reachOut = (l: Fall, y: number) => { const o = (2 + 4 * l.strength) * fallTime(y) * 0.8; return l.clear ? Math.max(o, l.clear(l.pos[1] - y) - (l.z0 ?? 0)) : o; };
 /** one ribbon per leak, turned to the lens in the shader. Three kinds of water are laid over each other in it: strands that fray from the lip on, each at its own speed; spray the wind tears off their side; and the veil they turn into */
 export function makeFalls(leaks: Fall[], gain: number): THREE.Mesh {
   const P: number[] = [], A: number[] = [], B: number[] = [], C: number[] = [], I: number[] = [], NS = 36;
-  leaks.forEach((l, i) => { const n0 = P.length / 3, seed = hash2(i, 5) * 40; for (let j = 0; j <= NS; j++) for (const s of [-1, 1]) { const y = l.fall * Math.pow(j / NS, 1.25), out = reachOut(l, y); P.push(l.pos[0] + l.out[0] * out, l.pos[1] - y, l.pos[2] + l.out[2] * out); A.push(s, y, l.fall, l.width); B.push(fallTime(y), l.gain ?? 1, seed, l.strength); C.push(l.kind === 'gate' ? 1 : l.lit ?? 0.15, l.lean ?? 0, l.cut ?? 0.8); if (j && s > 0) { const b = n0 + j * 2; I.push(b - 2, b - 1, b + 1, b - 2, b + 1, b); } } });
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aA', new THREE.Float32BufferAttribute(A, 4)); g.setAttribute('aB', new THREE.Float32BufferAttribute(B, 4)); g.setAttribute('aC', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); const N = noiseTextures();
+  leaks.forEach((l, i) => { const n0 = P.length / 3, seed = hash2(i, 5) * 40; for (let j = 0; j <= NS; j++) for (const s of [-1, 1]) { const y = l.fall * Math.pow(j / NS, 1.25), out = reachOut(l, y); P.push(l.pos[0] + l.out[0] * out, l.pos[1] - y, l.pos[2] + l.out[2] * out); A.push(s, y, l.fall, l.width); B.push(fallTime(y), l.gain ?? 1, seed, l.strength); C.push(l.lit ?? (l.kind === 'gate' ? 1 : 0.15), l.lean ?? 0, l.cut ?? 0.8, l.rag ?? 0); if (j && s > 0) { const b = n0 + j * 2; I.push(b - 2, b - 1, b + 1, b - 2, b + 1, b); } } });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('aA', new THREE.Float32BufferAttribute(A, 4)); g.setAttribute('aB', new THREE.Float32BufferAttribute(B, 4)); g.setAttribute('aC', new THREE.Float32BufferAttribute(C, 4)); g.setIndex(I); const N = noiseTextures();
   const m = new THREE.Mesh(g, makeForwardMaterial({ uniforms: { uN3: N.noise, uCurl: N.curl, uGain: { value: gain } },
-    vertexShader: /* glsl */`in vec4 aA,aB;in vec3 aC;out vec4 vA;out vec3 vW;out vec2 vK;flat out vec4 vS;
+    vertexShader: /* glsl */`in vec4 aA,aB,aC;out vec4 vA;out vec3 vW,vK;flat out vec4 vS;
 void main(){vec3 p=position,e=p-uCam,sd=normalize(cross(e,vec3(0.,1.,0.)));float y=aA.y,u=y/aA.z,W=aA.w*.5+14.+y*.24;
   p+=sd*(aA.x*W+aC.y*pow(u,1.7)); /* the wind: little at the lip, more the longer the water has been in the air */
-  vA=vec4(aA.x*W,y,aB.x,u);vS=vec4(aB.y,aB.z,aB.w,aA.w*.5);vK=vec2(aC.x,aC.z);vW=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+  vA=vec4(aA.x*W,y,aB.x,u);vS=vec4(aB.y,aB.z,aB.w,aA.w*.5);vK=aC.xzw;vW=p;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
     fragmentShader: /* glsl */`
-precision highp float;precision highp sampler3D;in vec4 vA;in vec3 vW;in vec2 vK;flat in vec4 vS;uniform sampler3D uN3,uCurl;uniform float uGain;
+precision highp float;precision highp sampler3D;in vec4 vA;in vec3 vW,vK;flat in vec4 vS;uniform sampler3D uN3,uCurl;uniform float uGain;
 ${AMBER_GLSL}
 float h1(float n){return fract(sin(n*12.9898+4.1)*43758.5453);}
 /* one set of strands, vr times as fast as the heaviest water. b is constant along the path of one clump, so everything drawn from it falls with it */
@@ -45,7 +45,12 @@ void main(){
   float X=vA.x,y=vA.y,tf=vA.z,u=vA.w,sd=vS.y,st=vS.z,lip=vS.w,cut=vK.y,far=smoothstep(cut*.30,cut*1.05,u);
   float sw=texture(uCurl,vec3(sd,(tf-uTime)*.045,.3)).x,sw2=texture(uCurl,vec3(sd*1.3,(tf*2.4-uTime)*.022,.7)).x; /* slow gusts; the finer water swings further */
   float w=lip+y*.038,a1=strands(X-sw*y*.030,y,tf,w,lip,1.,4.6,sd),a2=strands(X-sw*y*.045-y*.012,y,tf,w*1.25+1.,lip,.66,6.4,sd+5.3);
-  float A=clamp(a1*.80+a2*.55*smoothstep(4.,40.,y),0.,1.)*smoothstep(0.,2.5,y)*(.35+.60*st)*(1.-.88*far);
+  float A=clamp(a1*.80+a2*.55*smoothstep(4.,40.,y),0.,1.)*(.35+.60*st)*(1.-.88*far);
+  float h=vK.z*1.5*clamp(texture(uN3,vec3(X/26.+sd*2.,.37,sd)).g*2.-.5,0.,1.);A*=smoothstep(h,h+2.5,y);if(cut>2.)A*=smoothstep(1.,.92,u); /* cut > 2: it strikes something and ends there */
+  if(vK.z>0.&&y<50.){ /* a broken lip: threads leave the crack beside the mouth, each from its own height, and run into the fall */
+    float q=X/(1.-.5*smoothstep(0.,46.,y)),hw=lip+vK.z,t=0.;for(int k=0;k<2;k++){float c=q/3.8+float(k)*.5+sd,id=floor(c),r=h1(id*1.9+sd+float(k)*17.),s0=vK.z*1.9*h1(id*2.7+sd*3.+float(k)*5.);
+      t=max(t,smoothstep(.5,.10,abs(fract(c)-.5))*smoothstep(1.,.72,abs(q)/hw)*smoothstep(.08,.45,r)*smoothstep(s0,s0+3.,y));}
+    A=max(A,t*(.40+.65*texture(uN3,vec3(q/16.+sd,(tf-uTime)*.45,sd*1.1)).r)*(.25+.60*st)*smoothstep(50.,24.,y));}
   /* side spray: leaves the edge of the falling water and slants away downwind, slower than the water it came from */
   float xs=X-sw*y*.030-w*.45,b3=y/27.-uTime,n3=xs-y*.30;vec4 Q=texture(uN3,vec3(n3/52.+sd,b3*.17,sd+.2)),Q2=texture(uN3,vec3(n3/20.+sd,b3*.45+Q.r*.4,sd+.6));
   float ws=6.+w*.85+y*.060,B=smoothstep(-.7,.25,xs/ws)*exp(-max(xs,0.)/ws*1.5)*smoothstep(.36,.80,Q.b*.62+Q2.r*.42+(Q.r-.5)*.5)*smoothstep(5.,60.,y)*(1.-.70*far)*(.26+.62*st);
@@ -61,8 +66,8 @@ void main(){
 }
 /** where the big falls land: a heap of spray thrown up in front of the buttresses, and a wider, thinner skirt round it. Tops stand clear of the even fog layer, lit by the sky and by the lamps near the foot */
 export function sprayPlumes(leaks: Fall[], minStrength: number): Plume[] {
-  return leaks.filter(l => l.strength >= minStrength && l.cloud !== 0).flatMap((l, i) => { const s = l.strength * (l.cloud ?? 1), g = l.gain ?? 1, o = l.pos[1] - l.fall, out = reachOut(l, l.fall), le = l.lean ?? 0, at = (k: number, y: number, side0 = 0, side = side0 - k * 0.42 /* shot 5 looks 25 degrees east: a cloud nearer to the lens has to stand further west to stay under its fall */): V3 => [l.pos[0] + l.out[0] * (out + k) + l.out[2] * (le + side), o + y, l.pos[2] + l.out[2] * (out + k) - l.out[0] * (le + side)], r = 66 + 62 * s + l.width, k0 = l.kind === 'gate' ? 172 : 110;
-    const c = (p: V3, b: V3, dens: number, sky: number, n: number): Plume => ({ p, H: 0, r0: 0, k: 0, v: 0, dens, sky: sky * g, bank: b, drift: [3, 0, 4], seed: 38 + i * 3.1 + n, tile: 170 + r * 1.1, wisp: 0, amb: 1.5 });
+  return leaks.filter(l => l.strength >= minStrength && l.cloud !== 0).flatMap((l, i) => { const s = l.strength * (l.cloud ?? 1), g = l.mist ?? l.gain ?? 1, o = l.pos[1] - l.fall, out = reachOut(l, l.fall), le = l.lean ?? 0, at = (k: number, y: number, side0 = 0, side = side0 - k * 0.42 /* shot 5 looks 25 degrees east: a cloud nearer to the lens has to stand further west to stay under its fall */): V3 => [l.pos[0] + l.out[0] * (out + k) + l.out[2] * (le + side), o + y, l.pos[2] + l.out[2] * (out + k) - l.out[0] * (le + side)], r = 66 + 62 * s + l.width, k0 = l.kind === 'gate' ? 172 : 110;
+    const c = (p: V3, b: V3, dens: number, sky: number, n: number): Plume => ({ p, H: 0, r0: 0, k: 0, v: 0, dens, sky: sky * g, bank: b, drift: [3, 0, 4], seed: 38 + i * 3.1 + n, tile: 170 + r * 1.1, wisp: 0, amb: 1.5, fade: l.soft ? 1 : 0.5 });
     return [c(at(k0, 122), [r * 1.15, 126, r * 0.8], 0.018 * s, 0.70 * s, 0), c(at(k0 + 60, 98, r * 0.25), [r * 2.2, 92, r], 0.013 * s, 0.32 * s, 1)]; }); // buttresses stand 140 to 165 m proud of the face
 }
 export { LEAKS };
