@@ -71,3 +71,7 @@ To do after the approval.
 
 # Blind judge (fresh), shot 5 round 2 against round 3: round 3 wins, "slight, leaning clear"
 Better: falls that read as water, no blown lamp, lit gatehouses, winch wheels, floor bands. Bring back: the glowing Tether openings, now too dark (815,500), (1150,705), (1570,745): between round 2 and round 3. Hero fall (1040,390) a little quieter against the whale. Gate numbers 8 and 6 faint. The amber glow under HOLD THE SEA ends in a hard lower edge (880,378).
+
+# Critic, shot 5, round 3: 8.5/10 ("holds as a big-budget film frame at normal viewing size", only minor problems)
+Orange ball with a hard rim (1582,497) first; plank-like left ribs; falls start from blank wall; gates 8 and 6 alike; neon-like whale tail; speckle over SEA; drone blob (1693,520). Keep: large fall, moonlit sea with ships, Tether interior.
+Critic and judge differ on the Tether openings (restrained / too dark): three largest +30 %. Round 3 = state of commit aedd416.
