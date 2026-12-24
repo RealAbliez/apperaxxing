@@ -1,6 +1,6 @@
 # MASTER PARAMETER FILE. Owner: lead engineer only. Sub-agents: read only; send change requests.
 # Every value: value, unit, basis (S = source id in sources/SOURCES.md, A = assumption, D = decision, C = calculated).
-meta: {project: Legged mining mecha, revision: P2-0.2, status: Phase 2 in work, units: "SI (t, kN, kW, MPa, m, deg where named)"}
+meta: {project: Legged mining mecha, revision: P2-0.3, status: Phase 2 in work, units: "SI (t, kN, kW, MPa, m, deg where named)"}
 
 client_decisions:   # answers given before Phase 1
   output_target: none fixed; lead maximises within budget and stability, proposes figure at Phase 1 gate
@@ -94,7 +94,7 @@ machine:
     nominal_reach_m: 1.5
     femur_joint_height_m: 1.7
   leg_linkage:                # D-9, fixed. base_arm: joint pin to cylinder base pin; lug_arm: joint pin to cylinder lug; offset: added to the angle between them
-    hip:  {n: 2, bore: 180, rod: 125, base_arm_m: 0.55, lug_arm_m: 1.40, offset_deg: -25, stroke_m: 0.57, sign: 1}    # base on coxa, above the hip pin; lug on top of femur; pushes femur down
+    hip:  {n: 2, bore: 180, rod: 125, base_arm_m: 0.55, lug_arm_m: 1.40, offset_deg: -25, stroke_m: 0.54, sign: 1}    # base on coxa, above the hip pin; lug on top of femur; pushes femur down
     knee: {n: 1, bore: 220, rod: 160, base_arm_m: 1.40, lug_arm_m: 0.45, offset_deg: -10, stroke_m: 0.59, sign: -1}   # base on femur 1.40 m from the knee pin; lug on tibia
     yaw:  {n: 2, bore: 160, rod: 110, arm_m: 0.32, stroke_m: 0.42}
   body_level_capability_deg: 5
@@ -220,6 +220,17 @@ machine:
     kg: 3100
     pos: [-5.0, -2.50, 1.35]
     basis: phase2/loads/leg_trade.py first sizing plus margin
+  gait_level:                 # CR-B2; the `gait` block above is the slope gait
+    stride_m: 0.8
+    pairs: [[L1, R4], [L4, R1], [L2, R3], [L3, R2]]
+    swing_s: 0.80
+    transfer_s: 0.20
+    lift_m: 0.25
+  power_unit:                 # CR-B3; maker data mostly search excerpts, TO VERIFY
+    engine: Volvo Penta TAD1183VE, 315 kW, Stage V
+    main_pumps: 2 x Bosch Rexroth A11VLO260 (one serves either leg swing or cutter, never both)
+    slew_relief_bar: 140
+    cutter_relief_bar: 345
   tool:
     type: chain
     model: 'KEMROC EK 160 (S2b: 150 kW, 65 rpm, 120 MPa, 3 650 kg)'
@@ -259,6 +270,10 @@ decisions:
   D-5: no rear spades; R13 and R14 must pass on the feet alone, for force in any direction
   D-6: body levelling and gait interlocked; C4b needs its 5 deg levelling to survive a lost leg on 25 deg
 change_log:
+  P2-0.3 (package B requests):
+    - CR-B1 hip cylinder stroke 0.57 to 0.54 m
+    - CR-B2 level gait recorded; CR-B3 engine and pumps recorded; no mass or load change
+    - CR-B5 (1.0 m stride) held for Phase 4
   P2-0.2:
     - leg re-proportioned (femur 2.0, tibia 1.8, reach 1.5 m; feet unchanged) so 0.5 m steps on a 25 deg slope hold; leg budget 2800 to 3100 kg
     - leg cylinder linkage fixed (D-9)

@@ -1,4 +1,4 @@
-# Interface document, revision P2-1.0 (lead-owned; change requests to the lead)
+# Interface document, revision P2-1.1 (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -49,11 +49,18 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design, 350 bar relief). Fatigue is to be checked separately, not assumed.
 
 ## 5. Power and fluid
-- One diesel, HVO-capable, Stage V. Calculator estimate 303 kW needed at the shaft; 405 kW (Volvo Penta TAD1385VE) carried over from the EK 220 machine. **B decides the engine.**
+- One diesel, HVO-capable, Stage V. Volvo Penta TAD1183VE, 315 kW (CR-B3); 243 kW needed when cutting, 231 kW walking level (B).
 - Leg circuit 320 bar design, 350 relief. Passive load-holding valve on every leg cylinder port. Cutter circuit separate: 150 kW, 330-350 l/min, 380 bar maximum (S2b). Oil HVLP 46.
 - Low-voltage supply 24 V DC. Power take-off for the cab: 24 V, up to 6 kW including air conditioning compressor drive if electric (D confirms).
 
 ## 6. Data
-- Each leg: 3 joint angles (redundant), 5 cylinder pressures (bore and rod side), foot contact. Tool: chain pressure and speed. Body: two inertial units. All signals listed by E.
+- Each leg: 3 joint angles (redundant), 7 cylinder-side pressures (CR-B4), foot contact. Tool: chain pressure and speed. Body: two inertial units. All signals listed by E.
 - Safety functions run on a safety controller separate from the gait computer. Performance levels come from D's risk assessment (ISO 12100, ISO 13849-1); E designs to them.
 - Emergency stop: cutter stops, legs lock hydraulically in place, engine stops. It must never let a loaded leg sink.
+
+## 7. Package B outputs others rely on
+- Slew cylinders 140/90 x 0.87 m on a 0.65 m lug radius, base pins at x = -0.75, y = +/-0.65 (A). Slew relief 140 bar: holds 147 kNm, opens by 245 kNm. Side load at the tool can reach 47-66 kN before it opens (C).
+- Leg valve banks, 55 kg each, on the hip frame beside each yaw axis; a 50 l accumulator at each corner (A).
+- Arm supply 320 bar with 350 bar port reliefs: 400 l/min with the cutter off, 130 l/min while cutting. A holding valve on every arm cylinder (C).
+- 1 095 l HVLP 46 in total, 480 l in the tank; 550 l fuel. Accumulators dump on stop (D).
+- Per leg: 5 CAN valve sections, pilots SE1/WE1 from the gait computer, SE2/WE2/V1 from the safety controller. A landing test must pass before the next leg lifts; safety reaction 0.10 s (E).
