@@ -1,6 +1,6 @@
 """Package C (CR-C10): how far the machine slides and tilts under a short overload at the tool. Rigid body, six degrees of freedom, on eight feet: vertical springs that can lift off, horizontal springs that slip
 at friction 0.6 x foot load. Lightest cutting mass: params P2-0.8 with ballast, no growth allowance, water tank empty, fuel at 30 % (as loads/light_mass.py), with this folder's arm masses, 10 deg bench sloping in the worst of eight directions, all ten cut points, force in the arm plane every 15 deg plus 66 kN sideways (slew relief).
-Writes slide_data.json. Run: python slide.py (about 3 min)"""
+Writes slide_data.json. Run: python slide.py (about 6 min). Horizontal leg stiffness 5 MN/m (assumed) and 1.1 (package D, from the yaw oil spring)"""
 import json,math,sys,numpy as np
 import arm as A
 from arm import f,P,M
@@ -39,15 +39,15 @@ def run(c,cs,Pk,tau,side=SIDE,karm=None,after=.5,dt=5e-4,settle=1.0):
     sl=np.linalg.norm((x[:,None]+np.cross(q[:,None],r))[...,:2]-u0,axis=2).max(1)      # where the machine ends up, back at the mean cutting force: largest shift of the body at any foot
     return sl*1e3,np.degrees(tl),lift
 if __name__=='__main__':
-    c,m0=machine(); cs=cases(c); print(f"lightest cutting mass {m0/1e3:.1f} t with the strengthened arm; {len(cs)} cases"); O['mass_kg']=round(m0)
-    a,b,_=run(c,cs,BASE,.2,side=0); print(f"check, no overload: shift {a.max():.2f} mm, tilt {b.max():.3f} deg"); O['cases']={}
-    for lab,sd in (('20 % sideways',.2),('66 kN sideways, slew relief open',None)):
-        s0,t0,_=run(c,cs,200e3,.2,side=SIDE if sd is None else sd*200e3); kp=np.unique(np.r_[np.argsort(-s0)[:150],np.argsort(-t0)[:40]]); c2=[cs[i] for i in kp]; print(' ',lab,'worst:',c2[int(np.argmax(s0[kp]))][:4],f'; middle case {np.median(s0):.1f} mm at 200 kN, 0.2 s')
-        for Pk in (141e3,151e3,160e3,180e3,250e3):
-            row=[]
-            for tau in (.05,.1,.2,.3,.5): a,b,l=run(c,c2,Pk,tau,side=SIDE if sd is None else sd*Pk); row.append((round(float(a.max()),1),round(float(b.max()),2),int(l.max())))
-            O['cases'][f'{Pk/1e3:.0f} kN, {lab}']=dict(zip(('0.05','0.1','0.2','0.3','0.5'),row)); print(f"  {Pk/1e3:.0f} kN in the arm plane, {lab}, for 0.05/0.1/0.2/0.3/0.5 s: slide "+' / '.join(f'{r[0]:.1f}' for r in row)+' mm; extra tilt '+' / '.join(f'{r[1]:.2f}' for r in row)+' deg; feet lifted '+'/'.join(str(r[2]) for r in row),flush=True)
-    print('  jam held: the arm stays pressed against the rock, force falls as the machine gives way; arm stiffness 2 / 5 / 10 / 28 MN/m; shift after 2 s')
-    s0,_,_=run(c,cs,200e3,.2,side=40e3); c2=[cs[i] for i in np.argsort(-s0)[:150]]
-    for Pk in (151e3,160e3,180e3): r=[round(float(run(c,c2,Pk,2.,side=.2*Pk,karm=k)[0].max()),1) for k in (2e6,5e6,10e6,28e6)]; O[f'jam held {Pk/1e3:.0f} kN, 2 s']=r; print(f'  {Pk/1e3:.0f} kN: slide {r} mm',flush=True)
+    c,m0=machine(); cs=cases(c); print(f"lightest cutting mass {m0/1e3:.1f} t with the strengthened arm; {len(cs)} cases"); O['mass_kg']=round(m0); O['cases']={}
+    for KH in (5e6,1.1e6):
+        a,b,_=run(c,cs,BASE,.2,side=0); print(f"legs {KH/1e6} MN/m; check, no overload: shift {a.max():.2f} mm, tilt {b.max():.3f} deg")
+        for lab,sd in (('20 % sideways',.2),('66 kN sideways, slew relief open',None)):
+            s0,t0,_=run(c,cs,200e3,.2,side=SIDE if sd is None else sd*200e3); kp=np.unique(np.r_[np.argsort(-s0)[:150],np.argsort(-t0)[:40]]); c2=[cs[i] for i in kp]
+            for Pk in (141e3,151e3,180e3,200e3):
+                row=[]
+                for tau in (.05,.1,.2,.5): a,b,l=run(c,c2,Pk,tau,side=SIDE if sd is None else sd*Pk); row.append((round(float(a.max()),1),round(float(b.max()),2),int(l.max())))
+                O['cases'][f'legs {KH/1e6}, {Pk/1e3:.0f} kN, {lab}']=dict(zip(('0.05','0.1','0.2','0.5'),row)); print(f"  {Pk/1e3:.0f} kN in the arm plane, {lab}, for 0.05/0.1/0.2/0.5 s: slide "+' / '.join(f'{r[0]:.1f}' for r in row)+' mm; extra tilt '+' / '.join(f'{r[1]:.2f}' for r in row)+' deg; feet lifted '+'/'.join(str(r[2]) for r in row),flush=True)
+        s0,_,_=run(c,cs,200e3,.2,side=40e3); c2=[cs[i] for i in np.argsort(-s0)[:150]]
+        for Pk in (151e3,180e3,200e3): r=[round(float(run(c,c2,Pk,2.,side=.2*Pk,karm=k)[0].max()),1) for k in (2e6,5e6,10e6,28e6)]; O[f'legs {KH/1e6}, jam held {Pk/1e3:.0f} kN, 2 s']=r; print(f'  jam stays pressed 2 s, {Pk/1e3:.0f} kN, arm stiffness 2/5/10/28 MN/m: slide {r} mm',flush=True)
     json.dump(O,open(A.HERE/'slide_data.json','w'),indent=1)

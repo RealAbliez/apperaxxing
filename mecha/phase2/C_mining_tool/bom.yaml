@@ -1,4 +1,4 @@
-# Package C bill of materials. Prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package C bill of materials. Prices and lead times are engineering estimates, not quotations. null = unknown. Package H owns boom, stick, hitch, pins, bushes, hoses on the arm and guards: items C-ST-01, C-ST-02, C-HI-01, C-PN-01, C-PN-02, C-HO-01 and C-GD-01 are superseded by H's list and must not be counted twice.
 items:
 - id: C-CU-01
   name: Chain cutter 150 kW, 800 mm cutting width
@@ -10,13 +10,13 @@ items:
   unit_mass_kg: 3650
   unit_cost_gbp:
     value: null
-    basis: unknown, quotation needed
+    basis: 'unknown, quotation needed; package F carries GBP 240 000 estimated by weight, TO VERIFY'
   lead_time_weeks:
     value: null
     basis: unknown, quotation needed
   supplier: KEMROC
   source: S2b, S-C1
-  status: 'UCS limit conflict 120 or 80 MPa: cutting trial decides'
+  status: 'UCS limit conflict 120 or 80 MPa and use at 395-425 l/min with limited pressure: cutting trial and KEMROC decide'
 - id: C-CU-02
   name: 'Round-shank pick, spare set (107 fitted: 44 drum, 63 chain)'
   assembly: AC
@@ -92,7 +92,7 @@ items:
   make_or_buy: buy
   maker: not selected
   model: null
-  unit_mass_kg: null
+  unit_mass_kg: 36
   unit_cost_gbp:
     value: null
     basis: counted in package E, two hitch pins
@@ -101,7 +101,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: null
   source: hitch_pins.py
-  status: 'same parts as the two hitch pins in package E''s list: count once; mass, maker, range and two-axis version TO VERIFY'
+  status: 'same parts as the two hitch pins in package E''s list: count once; mass from its size as solid steel; maker, range and two-axis version TO VERIFY'
 - id: C-HI-03
   name: Two-axis load pin, two separate channels, tilt rod eye on the hitch horn, diameter 120 mm, about 344 mm long
   assembly: AC
@@ -109,7 +109,7 @@ items:
   make_or_buy: buy
   maker: same maker as C-HI-02
   model: null
-  unit_mass_kg: null
+  unit_mass_kg: 31
   unit_cost_gbp:
     value: 5000
     basis: engineering estimate, no quotation
@@ -228,7 +228,7 @@ items:
   make_or_buy: buy
   maker: Sun Hydraulics
   model: size and code to be chosen with package B
-  unit_mass_kg: null
+  unit_mass_kg: 4
   unit_cost_gbp:
     value: 350
     basis: engineering estimate, no quotation
@@ -237,15 +237,16 @@ items:
     basis: engineering estimate, no quotation
   supplier: null
   source: S-B4
+  mass_basis: allowance, not a maker figure
   status: flow size TO VERIFY
 - id: C-HV-03
-  name: 'Fixed port relief valve, arm cylinders: push lift 130, stick 58, tilt 130 bar; pull lift 122, stick 99, tilt 51 bar; sealed settings'
+  name: 'Fixed port relief valve, arm cylinders: push lift 130, stick 58, tilt 130 bar; pull lift 122, stick 99, tilt 75 bar (51 until CR-C16 is accepted); sealed settings'
   assembly: AC
   qty: 6
   make_or_buy: buy
   maker: not selected
   model: null
-  unit_mass_kg: null
+  unit_mass_kg: 1
   unit_cost_gbp:
     value: 350
     basis: engineering estimate, no quotation
@@ -254,7 +255,59 @@ items:
     basis: engineering estimate, no quotation
   supplier: null
   source: cr_d6.py
-  status: 'final settings, same as RV9 in package B''s list: count once'
+  mass_basis: allowance, not a maker figure
+  status: 'same as RV9 in package B''s list: count once'
+- id: C-HY-01
+  name: 'Shared pressure-compensated flow regulator, 12 l/min +/-5 %, in the supply to the three arm feed spools'
+  assembly: AC
+  qty: 1
+  make_or_buy: buy
+  maker: not selected
+  model: null
+  unit_mass_kg: 3
+  unit_cost_gbp:
+    value: 600
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: null
+  source: jams.py, limiter.py
+  status: 'CR-C16; mass is an allowance; count once with package B; part TO VERIFY'
+- id: C-HY-02
+  name: 'Pressure filter without bypass, 3 micron, high-collapse element, for the 12 l/min arm feed supply, with clogging sensor'
+  assembly: AC
+  qty: 1
+  make_or_buy: buy
+  maker: not selected
+  model: null
+  unit_mass_kg: 6
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: null
+  source: report section 3
+  status: 'CR-C16; mass is an allowance; count once with package B; part TO VERIFY'
+- id: C-HY-03
+  name: 'Slew damper: adjustable orifice and small accumulator on each slew line, tuned near 2.1 Hz'
+  assembly: AC
+  qty: 2
+  make_or_buy: buy
+  maker: not selected
+  model: null
+  unit_mass_kg: 12
+  unit_cost_gbp:
+    value: 1500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: null
+  source: slew.py
+  status: 'CR-C16; mass is an allowance; size with package B; part TO VERIFY'
 - id: C-GD-01
   name: 'Rockfall guards for lift rods, tilt cylinder, hoses and hitch: 12 mm S690, bolted'
   assembly: AC
@@ -279,7 +332,7 @@ items:
   make_or_buy: buy
   maker: not selected
   model: null
-  unit_mass_kg: null
+  unit_mass_kg: 25
   unit_cost_gbp:
     value: 3500
     basis: engineering estimate, no quotation
@@ -288,6 +341,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: null
   source: S-C6, S-C7
+  mass_basis: allowance, not a maker figure
   status: nozzle maker and part number TO VERIFY
 - id: C-BR-01
   name: Brace boom box 400 x 500, 10 mm, S690QL, 3.20 m
@@ -449,7 +503,7 @@ items:
   make_or_buy: buy
   maker: Sun Hydraulics
   model: size and code to be chosen with package B
-  unit_mass_kg: null
+  unit_mass_kg: 3
   unit_cost_gbp:
     value: 250
     basis: engineering estimate, no quotation
@@ -458,4 +512,5 @@ items:
     basis: engineering estimate, no quotation
   supplier: null
   source: S-B4
+  mass_basis: allowance, not a maker figure
   status: TO VERIFY

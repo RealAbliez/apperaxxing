@@ -1,6 +1,6 @@
 """Package C, feed-force limiter (CR-C3): time simulation of the arm on its oil and steel springs when the drum meets a hard inclusion, or
 breaks into a void and strikes its far side. Three joints and the body (x, z, pitch) on its legs, all poses of calc.py, five feed directions. Writes limiter_data.json. Run: python limiter.py (about 2 min)"""
-import json,math,numpy as np
+import json,math,sys,numpy as np
 import arm as A
 from arm import P,T,FM,CP,LIFT,STICK,TILT,GROW
 D=json.load(open(A.HERE/'arm_data.json')); cyl=D['cylinders']; m=D['mass_kg']['parts']; CM=P['cutting_model']; O={}
@@ -34,49 +34,58 @@ for M_,K_ in zip(Mq,Kq):          # modal damping
 Cq=np.stack(Cq); comp=np.einsum('ni,nij,nj->n',Je,np.linalg.inv(Kq),Je); meff=1/np.einsum('ni,nij,nj->n',Je,Mi,Je)
 thc=np.zeros((N,6)); thc[:,3:5]=np.stack([np.linalg.solve(Jt[i][:,3:5],e[i]) for i in range(N)]); yd=np.einsum('nij,nj->ni',g,thc)      # cylinder speeds for 1 m/s along e, tool pitch held
 print(f"stiffness at the drum along the feed {1/comp.max()/1e6:.1f}-{1/comp.min()/1e6:.1f} MN/m; mass felt at the drum {meff.min()/1e3:.1f}-{meff.max()/1e3:.1f} t; push that gives M2 with the chain at {FT/1e3:.0f} kN: {FNOK/1e3:.0f} kN; rated push {FN0/1e3:.0f} kN")
-PK=180e3     # design peak behind the hitch, N: the structure is checked for it (overload.py)
-def run(v,gap=None,ucs=200.,F0=FN0,delay=.060,trip=90e3,slow=75e3,Tw=1.0,stop=True,relief=None,tv=.010,npk=25,T_=.45,dt=1e-4,free=False,fixed=False,sense='hitch'):
-    """v m/s feed; gap None = inclusion under the picks, else rock again after gap (m). Two-level trip: feed stops 'delay' after the push passes 'trip', or its mean over Tw seconds passes 'slow'. relief: push (N) held by pose-set relief
-    valves on the cylinders, time constant tv. free: arm starts unloaded. fixed: the fixed port reliefs of CR-D6 act. Returns peak push at the tool and peak load carried by the arm and by the hitch, all as push in N, per case"""
-    c=crush(ucs,npk); F0=0. if free else F0; th=np.zeros((N,6)); w=np.zeros((N,6)); y=np.zeros((N,3)); g3=g[:,:,3:]; dg=np.abs(np.diagonal(g3,axis1=1,axis2=2)); f0=np.linalg.solve(np.swapaxes(g3,1,2),Je[:,3:,None])[:,:,0]*F0   # cylinder force carrying F0
-    if free: w=thc*v
-    d0=math.sqrt(F0/c) if gap is None else -gap; dm=np.full(N,max(d0,0)); tt=np.full(N,np.inf); pk=np.full(N,F0); ap=np.zeros(N); hp=np.zeros(N); Jce=np.einsum('nij,ni->nj',Jc,e); fcap=None if relief is None else relief*lev/dg; HI=CU*np.array(A.RELIEF_BAR[:3])*1e3-HOLD; LO=-CD*np.array(A.RELIEF_BAR[3:])*1e3-HOLD
-    nw=int(Tw/dt); buf=np.full((nw,N),float(F0)); av=np.full(N,float(F0))
+PK=200e3     # accidental force behind the hitch, N, once (D-29)
+RT=1.05     # fixed arm reliefs taken 5 % high here
+VF=.013      # fastest feed while cutting, m/s
+def runs(v,combos,F0=FN0,delay=.060,trip=90e3,slow=75e3,Tw=1.0,stop=True,relief=None,tv=.010,npk=25,T_=None,dt=4e-4,fixed=False,sense='hitch',mean=.10):
+    """v m/s feed; combos: list of (gap, rock MPa, free), solved side by side for every pose and direction. gap None = harder rock under the picks, else rock again after gap (m); free: the arm meets the rock unloaded and moving. Fast trip: feed stops 'delay' after the push,
+    averaged over 'mean' seconds, passes 'trip'; slow trip: its mean over Tw seconds passes 'slow'. relief: push (N) held by pose-set relief valves, time constant tv. fixed: the fixed port reliefs of CR-D6 act, RT times nominal. T_: length, by default long enough to cross the void
+    and then trip, stop and settle (0.45 s was used until this repair: too short below about 20 mm/s and for voids over 9 mm). Returns peak push at the tool and peak load carried by the arm and by the hitch, all as push in N, array (combo, case)"""
+    nc=len(combos); tl=lambda x:np.tile(x,(nc,)+(1,)*(x.ndim-1)); Mi_,g_,K_,Jt_,lev_,Jc_,e_,Je_,Cq_,HO_,yd_,th_,GI_=[tl(x) for x in (Mi,g,K,Jt,lev,Jc,e,Je,Cq,HOLD,yd,thc,GI)]; n=nc*N; rp=lambda f:np.repeat(np.array([f(*q) for q in combos],float),N)
+    c=rp(lambda g0,u,fr:crush(u,npk)); F0=rp(lambda g0,u,fr:0. if fr else F0); d0=np.where(rp(lambda g0,u,fr:g0 is None),np.sqrt(F0/c),-rp(lambda g0,u,fr:g0 or 0.)); fr=rp(lambda g0,u,fr:fr)[:,None]
+    if T_ is None: T_=max((q[0] or 0.) for q in combos)/v+max(.45,min(1.3,.45*.020/v+.6))
+    th=np.zeros((n,6)); w=th_*v*fr; y=np.zeros((n,3)); g3=g_[:,:,3:]; dg=np.abs(np.diagonal(g3,axis1=1,axis2=2)); f0=np.linalg.solve(np.swapaxes(g3,1,2),Je_[:,3:,None])[:,:,0]*F0[:,None]   # cylinder force carrying F0
+    dm=np.maximum(d0,0); tt=np.full(n,np.inf); pk=F0.copy(); ap=np.zeros(n); hp=np.zeros(n); Jce=np.einsum('nij,ni->nj',Jc_,e_); fcap=None if relief is None else relief*lev_/dg; HI=CU*RT*np.array(A.RELIEF_BAR[:3])*1e3-HO_; LO=-CD*RT*np.array(A.RELIEF_BAR[3:])*1e3-HO_
+    gT=np.swapaxes(g_,1,2); mv=lambda M_,x:(M_@x[:,:,None])[:,:,0]; nw=int(Tw/dt); buf=np.tile(F0,(nw,1)); av=F0.copy(); nf=max(1,int(mean/dt)); bf=np.tile(F0,(nf,1)); lf=F0.copy()
     for i in range(int(T_/dt)):
-        t=i*dt; x=np.einsum('nj,nj->n',Je,th)+d0; dm=np.maximum(dm,x); F=c*dm**2*np.clip((x-dm+.001)/.001,0,1)*(dm>0); pk=np.maximum(pk,F)
-        fs=K*(y-np.einsum('nij,nj->ni',g,th)); ft=f0+fs; ap=np.maximum(ap,(np.abs(ft)*dg/lev).max(1))
-        rd=F if sense=='hitch' else np.hypot(*np.einsum('nij,nj->ni',GI,ft).T); av=av+(rd-buf[i%nw])/nw; buf[i%nw]=rd; tt=np.where(((rd>trip)|(av>slow))&np.isinf(tt),t,tt); go=(t<tt+delay) if stop else np.ones(N,bool); yv=yd*(v*go)[:,None]
-        if relief is not None:
-            ex=np.sign(ft)*np.maximum(np.abs(ft)-fcap,0); yv=yv-ex/K/tv
-        if fixed: yv=yv-(np.maximum(ft-HI,0)+np.minimum(ft-LO,0))/K/tv
-        ac=np.einsum('nij,nj->ni',Mi,np.einsum('nji,nj->ni',g,fs)-np.einsum('ij,nj->ni',KB,th)-np.einsum('nij,nj->ni',Cq,w-(thc*(v*go)[:,None]))-Je*(F-F0)[:,None]); hp=np.maximum(hp,np.abs(F+CUT*np.einsum('nj,nj->n',Jce,ac))); w=w+ac*dt; th=th+w*dt; y=y+yv*dt
-    return pk,ap,hp
+        t=i*dt; x=(Je_*th).sum(1)+d0; dm=np.maximum(dm,x); F=c*dm**2*np.clip((x-dm+.001)/.001,0,1)*(dm>0); pk=np.maximum(pk,F)
+        fs=K_*(y-mv(g_,th)); ft=f0+fs; ap=np.maximum(ap,(np.abs(ft)*dg/lev_).max(1))
+        rd=F if sense=='hitch' else np.hypot(*mv(GI_,ft).T); lf=lf+(rd-bf[i%nf])/nf; bf[i%nf]=rd; av=av+(rd-buf[i%nw])/nw; buf[i%nw]=rd; tt=np.where(((lf>trip)|(av>slow))&np.isinf(tt),t,tt); go=(t<tt+delay) if stop else np.ones(n,bool); yv=yd_*(v*go)[:,None]
+        if relief is not None: ex=np.sign(ft)*np.maximum(np.abs(ft)-fcap,0); yv=yv-ex/K_/tv
+        if fixed: yv=yv-(np.maximum(ft-HI,0)+np.minimum(ft-LO,0))/K_/tv
+        ac=mv(Mi_,mv(gT,fs)-th@KB.T-mv(Cq_,w-(th_*(v*go)[:,None]))-Je_*(F-F0)[:,None]); hp=np.maximum(hp,np.abs(F+CUT*(Jce*ac).sum(1))); w=w+ac*dt; th=th+w*dt; y=y+yv*dt
+        if i%50==0 and stop and t>tt.max()+delay+.4: break
+    return [q.reshape(nc,N) for q in (pk,ap,hp)]
+def run(v,gap=None,ucs=200.,free=False,**k): return [q[0] for q in runs(v,[(gap,ucs,free)],**k)]
 GI=np.stack([np.linalg.pinv(np.linalg.solve(g[i][:,3:].T,Jt[i][:,3:].T)) for i in range(N)])   # tool push (2 components) from the three cylinder forces, for the fallback sensing
 R=lambda x:np.sqrt(x*x+np.minimum(x,FT)**2)/1e3
 def show(n,*rs,key=None):
     a,b,h=[max(float(R(r[i]).max()) for r in rs) for i in (0,1,2)]; i_=max(rs,key=lambda r:r[1].max()); w=cases[int(i_[1].argmax())]; lim=PK/1e3+.5
-    print(f"  {n:72} picks {a:4.0f}  hitch {h:4.0f}  arm {b:4.0f} kN  {'within M2' if max(b,h)<=M2/1e3+.5 else 'over M2, within the 180 kN design peak' if max(b,h)<=lim else 'OVER'}   ({w[0]}, {w[1]} deg)"); O[key or n]=dict(picks_kN=round(a),hitch_kN=round(h),arm_kN=round(b)); return a,h,b
-GAPS=(.005,.01,.015,.02,.03,.05,.1,.2)
-def both(n,**k): return show(n,run(**k),*[run(gap=h,**k) for h in GAPS],key=k.pop('key',None))
+    print(f"  {n:88} picks {a:4.0f}  hitch {h:4.0f}  arm {b:4.0f} kN  {'within M2' if max(b,h)<=M2/1e3+.5 else 'over M2, below the accidental 200 kN' if max(b,h)<=lim else 'OVER'}   ({w[0]}, {w[1]} deg)",flush=True); O[key or n]=dict(picks_kN=round(a),hitch_kN=round(h),arm_kN=round(b)); return a,h,b
+GAPS=(.0025,.005,.0075,.01,.0125,.015,.0175,.02,.03)     # wider voids: the arm is unloaded and moving steadily when it meets the far side, same as the free arm (free=True), which every worst case includes
 if __name__=='__main__':
-    print(f"\nDesign peak {PK/1e3:.0f} kN resultant behind the hitch (push with the chain force; M2 is {M2/1e3:.0f}). Two-level trip: push 90 kN at once, or 75 kN as a 1.0 s mean; feed stopped 60 ms later (package E). 'hitch' = what passes the hitch into arm and machine; 'arm' = same from joint moments; 'picks' also accelerates the cutter")
-    print('== A. INCLUSION OR VOID (5-200 mm), 200 MPa, 20 mm/s: fast trip level against stop time')
-    for d_ in (.060,.100):
-        for t_ in (80e3,90e3,100e3): both(f'trip {t_/1e3:.0f} kN, stop in {d_*1e3:.0f} ms',v=.020,delay=d_,trip=t_)
-    [show(f'inclusion, feed {v*1e3:.0f} mm/s, stop fails, fixed reliefs only, 0.45 s',run(v,stop=False,fixed=True)) for v in (.020,.11)]
-    print('== B2. ONE SPOOL JAMS OPEN WHILE CUTTING, six flow caps, worst of inclusion and voids 5 and 20 mm, 100 and 200 MPa, reliefs act')
-    for v in (.025,.030):
-        for n_,kw in (('spool check stops the feed 46 ms after the jam',dict(delay=.046,trip=0.)),('only the force trip acts',{})): show(f'{v*1e3:.0f} mm/s, {n_}',*[run(v,gap=g_,ucs=u_,fixed=True,**kw) for g_ in (None,.005,.02) for u_ in (100.,200.)])
-    for n_,v in (('two spools',.049),('three spools',.067)): show(f'{n_} jammed open, {v*1e3:.0f} mm/s, only the force trip acts',*[run(v,gap=g_,ucs=u_,fixed=True) for g_ in (None,.005,.02) for u_ in (100.,200.)])
-    print('== C. FREE ARM DRIVEN INTO ROCK'); [show(f'approach {v*1e3:.0f} mm/s, fixed reliefs',run(v,gap=0.,free=True,fixed=True)) for v in (.020,.11)]
-    print('== C2. A SLOW JAM: feed 20 mm/s into material that stiffens slowly; which level catches it, and the peak'); 
-    for u_ in (1.,3.,10.,30.,100.): r_=run(.020,ucs=u_,T_=5.,dt=2e-4); show(f'contact {u_:.0f} MPa',r_)
-    show('stuck cutter, feed creeping at 2 mm/s on 200 MPa',run(.002,T_=5.,dt=2e-4)); show('same, stop fails: fixed reliefs hold, 5 s',run(.002,T_=5.,dt=2e-4,stop=False,fixed=True))
-    print('== D. SENSITIVITY of the 90 kN trip at 20 mm/s and 60 ms, worst of inclusion and voids')
-    K0,KB0=K.copy(),KB.copy()
-    both('push 70 kN when it happens',v=.020,F0=70e3); both('inclusion and far side 300 MPa',v=.020,ucs=300.); both('stop 20 % slower (72 ms)',v=.020,delay=.072); both('push read 7 kN low (trips at 97)',v=.020,trip=97e3); both('push read 7 kN low, 24 mm/s, stop 72 ms, reliefs act',v=.024,trip=97e3,delay=.072,fixed=True); both('push read 7 kN low, 24 mm/s, stop 72 ms, no reliefs',v=.024,trip=97e3,delay=.072); both('fallback: push from cylinder rod pins',v=.020,sense='cylinder pins'); both('chain and push 61 kN (55 rpm, 150 kW)',v=.020,F0=61e3)
-    KB[:]=2*KB0; both('legs twice as stiff',v=.020); KB[:]=KB0; K[:]=1.2*K0; both('oil and plates 20 % stiffer',v=.020); K[:]=K0; globals().__setitem__('FT',79.1e3); both('chain at 79 kN (old relief)',v=.020)
-    print('== E. OIL FLOW'); ar=np.abs(np.diagonal(g[:,:,3:],axis1=1,axis2=2)); Aj=np.array([[D['cylinder_areas'][j]['area_cm2_'+x]/1e4 for x in ('push','pull')] for j in ('lift','stick','tilt')])
-    need=np.where(yd>0,yd*Aj[:,0],-yd*Aj[:,1]).sum(1)*6e4*.020; dn=[i for i,(k,d) in enumerate(cases) if d==-90 and k.startswith('r5.05')]
-    print(f"  oil for 20 mm/s: cutting down at r 5.05 m {need[dn].min():.0f}-{need[dn].max():.0f} l/min; any pose and direction, middle {np.median(need):.0f}, most {need.max():.0f}. 40 l/min gives {.020*40/need[dn].max()*1e3:.0f}-{.020*40/need[dn].min()*1e3:.0f} mm/s on the way down"); O['flow_20mm_s_l_min']=dict(cut_down=[round(float(need[dn].min())),round(float(need[dn].max()))],worst=round(float(need.max())))
-    json.dump(O,open(A.HERE/'limiter_data.json','w'),indent=1)
+    print(f"\nLimit for normal events {M2/1e3:.0f} kN resultant behind the hitch; accidental case {PK/1e3:.0f} kN once. Fast trip on the push averaged over 100 ms, slow trip 75 kN over 1.0 s, feed stopped 60 ms later, reliefs 5 % high. 'hitch' = what passes the hitch into arm and machine")
+    U=(100.,200.,300.); G0=(None,0.,*GAPS)
+    def all_(n,ucs=U,gaps=G0,fixed=True,**k): r_=runs(k.pop('v'),[(g_,u_,False) for g_ in gaps for u_ in ucs]+[(0.,u_,True) for u_ in ucs],fixed=fixed,**k); return show(n,*[[q[j] for q in r_] for j in range(len(r_[0]))])
+    part=sys.argv[1] if len(sys.argv)>1 else 'ABCDE'; fn=A.HERE/'limiter_data.json'; SET=(('soft rock: 13 mm/s, 90 kN',.013,90e3),('hard rock: 10 mm/s, 97 kN',.010,97e3))
+    if 'A' in part:
+        print('== A. INCLUSION OR VOID, 100-300 MPa')
+        for n_,v,t_ in SET: all_(n_,v=v,trip=t_); all_(n_+', pins 7 kN low',v=v,trip=t_+7e3); all_(n_+', pins low, stop 72 ms',v=v,trip=t_+7e3,delay=.072); all_(n_+', pins low, stop 72 ms, feed at the speed trip, 1.25 x',v=1.25*v,trip=t_+7e3,delay=.072)
+        all_('old settings as filed: 90 kN at once, 20 mm/s',v=.020,trip=90e3,mean=0.); all_('old settings, pins 7 kN low',v=.020,trip=97e3,mean=0.); all_('87 kN at once, 20 mm/s, pins 7 kN low',v=.020,trip=94e3,mean=0.); all_('hard-rock trip with soft-rock feed by mistake, pins low',v=.013,trip=104e3)
+    if 'B' in part:
+        print('== B. JAMMED FEED SPOOLS (speeds from jams.py), trip level of the hard-rock setting'); J=json.load(open(A.HERE/'jams_data.json'))['jam_mm_s']
+        for lab,k in (('line caps only',"line caps"),('shared cap too',"shared cap")):
+            for n_,v in zip(('one','two','three'),J[k]):
+                if k=='shared cap' and n_!='three': continue
+                v/=1e3; h=f'{n_} jammed, {lab}, {v*1e3:.0f} mm/s, '; all_(h+'force trip only',v=v,trip=97e3); all_(h+'force trip only, pins low, 72 ms',v=v,trip=104e3,delay=.072); all_(h+'speed trip, feed stopped 110 ms after the jam',v=v,trip=0.,mean=0.,delay=.110); all_(h+'no trip at all, reliefs only',v=v,stop=False)
+    if 'C' in part:
+        print('== C. SLOW JAM, FREE ARM, STOP FAILS')
+        for u_ in (1.,3.,10.,30.,100.): show(f'slow contact {u_:.0f} MPa, 13 mm/s, 90 kN',run(.013,ucs=u_,T_=6.,trip=90e3,fixed=True))
+        show('stuck cutter, feed creeping at 2 mm/s on 200 MPa',run(.002,T_=8.,fixed=True)); all_('stop fails, 13 mm/s, fixed reliefs only',v=.013,stop=False); all_('stop fails, big arm spool open at 110 mm/s, fixed reliefs only',v=.110,stop=False)
+    if 'D' in part:
+        print('== D. SENSITIVITY, soft-rock setting, pins exact'); K0,KB0=K.copy(),KB.copy(); q=dict(v=.013,trip=90e3)
+        all_('push already 70 kN',F0=70e3,**q); all_('mean push 54 kN (62 rpm)',F0=54.4e3,**q); KB[:]=2*KB0; all_('legs twice as stiff',**q); KB[:]=base(kh=1.1e6); all_('legs 1.1 MN/m sideways and fore-aft (package D)',**q); KB[:]=KB0; K[:]=1.2*K0; all_('oil and plates 20 % stiffer',**q); K[:]=K0; FT=79.1e3; all_('chain at 79 kN',**q); FT=72e3; all_('arm reliefs ignored',fixed=False,**q)
+    if 'E' in part:
+        print('== E. JAMS WITH THE SETTINGS FILED BEFORE: 90 kN at once, 60 ms, line caps only')
+        for n_,v in (('one',.0249),('two',.0486),('three',.0659)): all_(f'{n_} jammed, {v*1e3:.0f} mm/s, old settings',v=v,trip=90e3,mean=0.); all_(f'{n_} jammed, {v*1e3:.0f} mm/s, old settings, pins low, 72 ms',v=v,trip=97e3,mean=0.,delay=.072)
+    old=json.load(open(fn)) if len(sys.argv)>1 and fn.exists() else {}; old.update(O); json.dump(old,open(fn,'w'),indent=1)

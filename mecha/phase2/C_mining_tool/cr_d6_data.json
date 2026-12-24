@@ -155,5 +155,907 @@
   "sliding": 1.28,
   "share_sliding": 0.0
  },
- "slide_start_kN": 188
+ "slide_start_kN": 188,
+ "R13_sliding_by_force": {
+  "51.9": 1.512,
+  "56.0": 1.434,
+  "60.0": 1.366,
+  "64.0": 1.299,
+  "70.9": 1.193
+ },
+ "chain_force_limit_kN": 63.9,
+ "speed": {
+  "chain force held at 52 kN, 45 rpm": {
+   "power_kW": 104,
+   "chain_kN": 51.9,
+   "out": {
+    "50": {
+     "cutting": [
+      23.0,
+      33.3
+     ],
+     "with_moving": [
+      21.2,
+      29.7
+     ],
+     "t_shift": [
+      127,
+      178
+     ],
+     "t_shift_3_6h": [
+      83,
+      120
+     ],
+     "rate_3_6h": [
+      13.8,
+      20.0
+     ]
+    },
+    "75": {
+     "cutting": [
+      14.7,
+      21.6
+     ],
+     "with_moving": [
+      14.0,
+      20.0
+     ],
+     "t_shift": [
+      84,
+      120
+     ],
+     "t_shift_3_6h": [
+      53,
+      78
+     ],
+     "rate_3_6h": [
+      8.8,
+      12.9
+     ]
+    },
+    "100": {
+     "cutting": [
+      7.5,
+      12.3
+     ],
+     "with_moving": [
+      7.3,
+      11.7
+     ],
+     "t_shift": [
+      44,
+      70
+     ],
+     "t_shift_3_6h": [
+      27,
+      44
+     ],
+     "rate_3_6h": [
+      4.5,
+      7.4
+     ]
+    }
+   }
+  },
+  "chain force held at 52 kN, 55 rpm": {
+   "power_kW": 127,
+   "chain_kN": 51.9,
+   "out": {
+    "50": {
+     "cutting": [
+      28.1,
+      40.7
+     ],
+     "with_moving": [
+      25.4,
+      35.4
+     ],
+     "t_shift": [
+      153,
+      212
+     ],
+     "t_shift_3_6h": [
+      101,
+      146
+     ],
+     "rate_3_6h": [
+      16.8,
+      24.4
+     ]
+    },
+    "75": {
+     "cutting": [
+      18.0,
+      26.4
+     ],
+     "with_moving": [
+      16.9,
+      24.0
+     ],
+     "t_shift": [
+      101,
+      144
+     ],
+     "t_shift_3_6h": [
+      65,
+      95
+     ],
+     "rate_3_6h": [
+      10.8,
+      15.8
+     ]
+    },
+    "100": {
+     "cutting": [
+      9.1,
+      15.0
+     ],
+     "with_moving": [
+      8.8,
+      14.2
+     ],
+     "t_shift": [
+      53,
+      85
+     ],
+     "t_shift_3_6h": [
+      33,
+      54
+     ],
+     "rate_3_6h": [
+      5.5,
+      9.0
+     ]
+    }
+   }
+  },
+  "chain force held at 52 kN, 65 rpm": {
+   "power_kW": 150,
+   "chain_kN": 51.9,
+   "out": {
+    "50": {
+     "cutting": [
+      33.2,
+      48.1
+     ],
+     "with_moving": [
+      29.6,
+      40.9
+     ],
+     "t_shift": [
+      177,
+      245
+     ],
+     "t_shift_3_6h": [
+      119,
+      173
+     ],
+     "rate_3_6h": [
+      19.9,
+      28.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      21.3,
+      31.1
+     ],
+     "with_moving": [
+      19.7,
+      27.9
+     ],
+     "t_shift": [
+      118,
+      168
+     ],
+     "t_shift_3_6h": [
+      77,
+      112
+     ],
+     "rate_3_6h": [
+      12.8,
+      18.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.8,
+      17.7
+     ],
+     "with_moving": [
+      10.4,
+      16.6
+     ],
+     "t_shift": [
+      62,
+      100
+     ],
+     "t_shift_3_6h": [
+      39,
+      64
+     ],
+     "rate_3_6h": [
+      6.5,
+      10.6
+     ]
+    }
+   }
+  },
+  "chain force up to the R13 limit, 45 rpm": {
+   "power_kW": 128,
+   "chain_kN": 63.9,
+   "out": {
+    "50": {
+     "cutting": [
+      28.3,
+      41.0
+     ],
+     "with_moving": [
+      25.6,
+      35.7
+     ],
+     "t_shift": [
+      154,
+      214
+     ],
+     "t_shift_3_6h": [
+      102,
+      148
+     ],
+     "rate_3_6h": [
+      17.0,
+      24.6
+     ]
+    },
+    "75": {
+     "cutting": [
+      18.2,
+      26.6
+     ],
+     "with_moving": [
+      17.0,
+      24.2
+     ],
+     "t_shift": [
+      102,
+      145
+     ],
+     "t_shift_3_6h": [
+      65,
+      96
+     ],
+     "rate_3_6h": [
+      10.9,
+      16.0
+     ]
+    },
+    "100": {
+     "cutting": [
+      9.2,
+      15.1
+     ],
+     "with_moving": [
+      8.9,
+      14.3
+     ],
+     "t_shift": [
+      53,
+      86
+     ],
+     "t_shift_3_6h": [
+      33,
+      54
+     ],
+     "rate_3_6h": [
+      5.5,
+      9.1
+     ]
+    }
+   }
+  },
+  "chain force up to the R13 limit, 55 rpm": {
+   "power_kW": 150,
+   "chain_kN": 61.3,
+   "out": {
+    "50": {
+     "cutting": [
+      33.2,
+      48.1
+     ],
+     "with_moving": [
+      29.6,
+      40.9
+     ],
+     "t_shift": [
+      177,
+      245
+     ],
+     "t_shift_3_6h": [
+      119,
+      173
+     ],
+     "rate_3_6h": [
+      19.9,
+      28.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      21.3,
+      31.1
+     ],
+     "with_moving": [
+      19.7,
+      27.9
+     ],
+     "t_shift": [
+      118,
+      168
+     ],
+     "t_shift_3_6h": [
+      77,
+      112
+     ],
+     "rate_3_6h": [
+      12.8,
+      18.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.8,
+      17.7
+     ],
+     "with_moving": [
+      10.4,
+      16.6
+     ],
+     "t_shift": [
+      62,
+      100
+     ],
+     "t_shift_3_6h": [
+      39,
+      64
+     ],
+     "rate_3_6h": [
+      6.5,
+      10.6
+     ]
+    }
+   }
+  },
+  "chain force up to the R13 limit, 65 rpm": {
+   "power_kW": 150,
+   "chain_kN": 51.9,
+   "out": {
+    "50": {
+     "cutting": [
+      33.2,
+      48.1
+     ],
+     "with_moving": [
+      29.6,
+      40.9
+     ],
+     "t_shift": [
+      177,
+      245
+     ],
+     "t_shift_3_6h": [
+      119,
+      173
+     ],
+     "rate_3_6h": [
+      19.9,
+      28.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      21.3,
+      31.1
+     ],
+     "with_moving": [
+      19.7,
+      27.9
+     ],
+     "t_shift": [
+      118,
+      168
+     ],
+     "t_shift_3_6h": [
+      77,
+      112
+     ],
+     "rate_3_6h": [
+      12.8,
+      18.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.8,
+      17.7
+     ],
+     "with_moving": [
+      10.4,
+      16.6
+     ],
+     "t_shift": [
+      62,
+      100
+     ],
+     "t_shift_3_6h": [
+      39,
+      64
+     ],
+     "rate_3_6h": [
+      6.5,
+      10.6
+     ]
+    }
+   }
+  },
+  "150 kW or pump cut-off, breaks R13, 45 rpm": {
+   "power_kW": 142,
+   "chain_kN": 70.9,
+   "out": {
+    "50": {
+     "cutting": [
+      31.4,
+      45.5
+     ],
+     "with_moving": [
+      28.2,
+      39.0
+     ],
+     "t_shift": [
+      169,
+      234
+     ],
+     "t_shift_3_6h": [
+      113,
+      164
+     ],
+     "rate_3_6h": [
+      18.8,
+      27.3
+     ]
+    },
+    "75": {
+     "cutting": [
+      20.1,
+      29.5
+     ],
+     "with_moving": [
+      18.8,
+      26.6
+     ],
+     "t_shift": [
+      113,
+      160
+     ],
+     "t_shift_3_6h": [
+      73,
+      106
+     ],
+     "rate_3_6h": [
+      12.1,
+      17.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.2,
+      16.8
+     ],
+     "with_moving": [
+      9.8,
+      15.8
+     ],
+     "t_shift": [
+      59,
+      95
+     ],
+     "t_shift_3_6h": [
+      37,
+      60
+     ],
+     "rate_3_6h": [
+      6.1,
+      10.1
+     ]
+    }
+   }
+  },
+  "150 kW or pump cut-off, breaks R13, 55 rpm": {
+   "power_kW": 150,
+   "chain_kN": 61.3,
+   "out": {
+    "50": {
+     "cutting": [
+      33.2,
+      48.1
+     ],
+     "with_moving": [
+      29.6,
+      40.9
+     ],
+     "t_shift": [
+      177,
+      245
+     ],
+     "t_shift_3_6h": [
+      119,
+      173
+     ],
+     "rate_3_6h": [
+      19.9,
+      28.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      21.3,
+      31.1
+     ],
+     "with_moving": [
+      19.7,
+      27.9
+     ],
+     "t_shift": [
+      118,
+      168
+     ],
+     "t_shift_3_6h": [
+      77,
+      112
+     ],
+     "rate_3_6h": [
+      12.8,
+      18.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.8,
+      17.7
+     ],
+     "with_moving": [
+      10.4,
+      16.6
+     ],
+     "t_shift": [
+      62,
+      100
+     ],
+     "t_shift_3_6h": [
+      39,
+      64
+     ],
+     "rate_3_6h": [
+      6.5,
+      10.6
+     ]
+    }
+   }
+  },
+  "150 kW or pump cut-off, breaks R13, 65 rpm": {
+   "power_kW": 150,
+   "chain_kN": 51.9,
+   "out": {
+    "50": {
+     "cutting": [
+      33.2,
+      48.1
+     ],
+     "with_moving": [
+      29.6,
+      40.9
+     ],
+     "t_shift": [
+      177,
+      245
+     ],
+     "t_shift_3_6h": [
+      119,
+      173
+     ],
+     "rate_3_6h": [
+      19.9,
+      28.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      21.3,
+      31.1
+     ],
+     "with_moving": [
+      19.7,
+      27.9
+     ],
+     "t_shift": [
+      118,
+      168
+     ],
+     "t_shift_3_6h": [
+      77,
+      112
+     ],
+     "rate_3_6h": [
+      12.8,
+      18.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.8,
+      17.7
+     ],
+     "with_moving": [
+      10.4,
+      16.6
+     ],
+     "t_shift": [
+      62,
+      100
+     ],
+     "t_shift_3_6h": [
+      39,
+      64
+     ],
+     "rate_3_6h": [
+      6.5,
+      10.6
+     ]
+    }
+   }
+  }
+ },
+ "swing_life_h": {
+  "65 rpm, all at drum speed": {
+   "0.1": [
+    "lift lug hole",
+    202059
+   ],
+   "0.25": [
+    "lift lug hole",
+    202059
+   ],
+   "0.5": [
+    "lift lug hole",
+    202059
+   ]
+  },
+  "65 rpm, half at drum speed, rest at 2 and 3 times": {
+   "0.1": [
+    "lift lug hole",
+    202059
+   ],
+   "0.25": [
+    "lift lug hole",
+    109320
+   ],
+   "0.5": [
+    "lift lug hole",
+    3053
+   ]
+  },
+  "55 rpm, all at drum speed": {
+   "0.1": [
+    "lift lug hole",
+    202059
+   ],
+   "0.25": [
+    "lift lug hole",
+    202059
+   ],
+   "0.5": [
+    "lift lug hole",
+    202059
+   ]
+  },
+  "55 rpm, half at drum speed, rest at 2 and 3 times": {
+   "0.1": [
+    "lift lug hole",
+    202059
+   ],
+   "0.25": [
+    "lift lug hole",
+    202059
+   ],
+   "0.5": [
+    "lift lug hole",
+    18417
+   ]
+  },
+  "45 rpm, all at drum speed": {
+   "0.1": [
+    "lift lug hole",
+    202059
+   ],
+   "0.25": [
+    "lift lug hole",
+    202059
+   ],
+   "0.5": [
+    "lift lug hole",
+    202059
+   ]
+  },
+  "45 rpm, half at drum speed, rest at 2 and 3 times": {
+   "0.1": [
+    "lift lug hole",
+    202059
+   ],
+   "0.25": [
+    "lift lug hole",
+    202059
+   ],
+   "0.5": [
+    "lift lug hole",
+    73576
+   ]
+  }
+ },
+ "life_55rpm_150kW": [
+  "lift lug hole",
+  60338
+ ],
+ "life_at_R13_force": [
+  "lift lug hole",
+  45445
+ ],
+ "details_50pc_h": {
+  "65": {
+   "stick tail forging": 3138,
+   "stick tail forging, 0.4 m back": 7169,
+   "stick cylinder lug holes, boom and tail": 3069,
+   "stick cylinder lug weld on boom": 3381,
+   "lift lug hole": 3053,
+   "lift lug weld": 3476,
+   "tilt lug hole": 3078,
+   "tilt base lug weld": 3715,
+   "wrist boss hole": 3148,
+   "elbow boss hole": 3172,
+   "shoulder boss hole": 3109,
+   "hitch forging": 3393,
+   "boom root plates, treated welds": 3278,
+   "boom plates, treated welds": 3575,
+   "stick elbow end, forging": 6241,
+   "stick plates, treated welds": 4021
+  },
+  "60": {
+   "stick tail forging": 6430,
+   "stick tail forging, 0.4 m back": 15259,
+   "stick cylinder lug holes, boom and tail": 6288,
+   "stick cylinder lug weld on boom": 6964,
+   "lift lug hole": 6255,
+   "lift lug weld": 7100,
+   "tilt lug hole": 7044,
+   "tilt base lug weld": 8449,
+   "wrist boss hole": 8100,
+   "elbow boss hole": 8164,
+   "shoulder boss hole": 7967,
+   "hitch forging": 8863,
+   "boom root plates, treated welds": 6102,
+   "boom plates, treated welds": 6669,
+   "stick elbow end, forging": 15708,
+   "stick plates, treated welds": 9776
+  },
+  "55": {
+   "stick tail forging": 19516,
+   "stick tail forging, 0.4 m back": 85181,
+   "stick cylinder lug holes, boom and tail": 18922,
+   "stick cylinder lug weld on boom": 21935,
+   "lift lug hole": 18417,
+   "lift lug weld": 22876,
+   "tilt lug hole": 20664,
+   "tilt base lug weld": 26044,
+   "wrist boss hole": 25967,
+   "elbow boss hole": 26343,
+   "shoulder boss hole": 25327,
+   "hitch forging": 29869,
+   "boom root plates, treated welds": 18683,
+   "boom plates, treated welds": 20057,
+   "stick elbow end, forging": 79903,
+   "stick plates, treated welds": 33948
+  },
+  "50": {
+   "stick tail forging": 53001,
+   "stick tail forging, 0.4 m back": 256967,
+   "stick cylinder lug holes, boom and tail": 51478,
+   "stick cylinder lug weld on boom": 61704,
+   "lift lug hole": 43415,
+   "lift lug weld": 52622,
+   "tilt lug hole": 48221,
+   "tilt base lug weld": 72002,
+   "wrist boss hole": 70329,
+   "elbow boss hole": 71952,
+   "shoulder boss hole": 67493,
+   "hitch forging": 91241,
+   "boom root plates, treated welds": 45402,
+   "boom plates, treated welds": 46303,
+   "stick elbow end, forging": 458091,
+   "stick plates, treated welds": 133465
+  },
+  "45": {
+   "stick tail forging": 106755,
+   "stick tail forging, 0.4 m back": 561134,
+   "stick cylinder lug holes, boom and tail": 101404,
+   "stick cylinder lug weld on boom": 124307,
+   "lift lug hole": 73576,
+   "lift lug weld": 89486,
+   "tilt lug hole": 87786,
+   "tilt base lug weld": 137062,
+   "wrist boss hole": 207703,
+   "elbow boss hole": 217664,
+   "shoulder boss hole": 204885,
+   "hitch forging": 273106,
+   "boom root plates, treated welds": 80037,
+   "boom plates, treated welds": 73785,
+   "stick elbow end, forging": 1058268,
+   "stick plates, treated welds": 316611
+  }
+ },
+ "swing_allowed": {
+  "65": {
+   "damping_8pc": 0.5,
+   "damping_5pc": 0.4,
+   "stress_20pc_up": 0.41,
+   "full_150kW_or_R13_force": 0.5
+  },
+  "60": {
+   "damping_8pc": 0.59,
+   "damping_5pc": 0.49,
+   "stress_20pc_up": 0.49,
+   "full_150kW_or_R13_force": 0.55
+  },
+  "55": {
+   "damping_8pc": 0.73,
+   "damping_5pc": 0.71,
+   "stress_20pc_up": 0.6,
+   "full_150kW_or_R13_force": 0.61
+  },
+  "50": {
+   "damping_8pc": 0.83,
+   "damping_5pc": 0.82,
+   "stress_20pc_up": 0.69,
+   "full_150kW_or_R13_force": 0.67
+  },
+  "45": {
+   "damping_8pc": 0.91,
+   "damping_5pc": 0.91,
+   "stress_20pc_up": 0.75,
+   "full_150kW_or_R13_force": 0.73
+  }
+ },
+ "upgrades_65rpm": {
+  "as designed": {
+   "swing": 0.5,
+   "life_50pc_h": 3053,
+   "weakest": "lift lug hole"
+  },
+  "hole edges proven 1.4 times better by an expanded bush (test)": {
+   "swing": 0.5,
+   "life_50pc_h": 3138,
+   "weakest": "stick tail forging"
+  },
+  "active damping, 15 % instead of 8 %": {
+   "swing": 0.63,
+   "life_50pc_h": 10164,
+   "weakest": "stick cylinder lug holes, boom and tail"
+  },
+  "both": {
+   "swing": 0.64,
+   "life_50pc_h": 10460,
+   "weakest": "stick tail forging"
+  }
+ },
+ "swing_allowed_at_hitch": {
+  "share": 0.93,
+  "kN": 68
+ }
 }

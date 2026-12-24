@@ -1,0 +1,34 @@
+{
+ "soft rock 13 mm/s, 89 kN, pins low": [
+  126,
+  139.9
+ ],
+ "soft rock 13 mm/s, 89 kN, pins low, stop 72 ms": [
+  126,
+  141.5
+ ],
+ "hard rock 10 mm/s, 96 kN, pins low": [
+  123,
+  139.8
+ ],
+ "hard rock 10 mm/s, 96 kN, pins low, stop 72 ms": [
+  123,
+  140.9
+ ],
+ "three jammed, shared cap, force trip only": [
+  138,
+  177.0
+ ],
+ "three jammed, shared cap, pins low, 72 ms": [
+  141,
+  186.7
+ ],
+ "three jammed, shared cap, speed trip": [
+  116,
+  137.0
+ ],
+ "three jammed, shared cap, reliefs only": [
+  165,
+  260.1
+ ]
+}

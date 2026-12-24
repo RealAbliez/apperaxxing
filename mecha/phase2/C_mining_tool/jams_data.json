@@ -1,58 +1,104 @@
 {
- "normal feed 20 mm/s, 90 kN trip, 60 ms": {
-  "hitch": 139,
-  "arm": 106,
-  "picks": 142,
-  "void_m": 0.0,
-  "rock_MPa": 300.0,
-  "pose": "('r4.75 z0.425', -60)"
+ "caps_bore": [
+  11.3,
+  17.5,
+  15.3
+ ],
+ "caps_rod": [
+  5.7,
+  9.1,
+  9.1
+ ],
+ "jam_mm_s": {
+  "line caps": [
+   24.9,
+   48.6,
+   65.9
+  ],
+  "shared cap": [
+   24.9,
+   33.3,
+   33.3
+  ]
  },
- "one spool 25 mm/s, 90 kN trip, 60 ms": {
-  "hitch": 140,
-  "arm": 111,
-  "picks": 140,
-  "void_m": 0.0,
-  "rock_MPa": 200.0,
-  "pose": "('r5.05 z0.425', -60)"
- },
- "one spool 25 mm/s, stop fails too, reliefs only": {
-  "hitch": 194,
-  "arm": 137,
-  "picks": 194,
-  "void_m": null,
-  "rock_MPa": 300.0,
-  "pose": "('r5.05 z0.425', -60)"
- },
- "two spools 49 mm/s, 90 kN trip, 60 ms": {
-  "hitch": 179,
-  "arm": 117,
-  "picks": 220,
-  "void_m": 0.01,
-  "rock_MPa": 300.0,
-  "pose": "('r5.05 z0.425', -60)"
- },
- "two spools 49 mm/s, stop fails too, reliefs only": {
-  "hitch": 245,
-  "arm": 161,
-  "picks": 245,
-  "void_m": null,
-  "rock_MPa": 300.0,
-  "pose": "('r5.05 z0.425', -60)"
- },
- "three spools 67 mm/s, 90 kN trip, 60 ms": {
-  "hitch": 196,
-  "arm": 125,
-  "picks": 223,
-  "void_m": 0.0175,
-  "rock_MPa": 300.0,
-  "pose": "('r5.05 z0.425', -60)"
- },
- "three spools 67 mm/s, stop fails too, reliefs only": {
-  "hitch": 257,
-  "arm": 163,
-  "picks": 257,
-  "void_m": null,
-  "rock_MPa": 300.0,
-  "pose": "('r4.75 z0.425', -60)"
+ "shared": {
+  "None": {
+   "jam": [
+    24.9,
+    48.6,
+    65.9
+   ],
+   "t_h": [
+    24.0,
+    28.0,
+    31.6,
+    33.4
+   ]
+  },
+  "18": {
+   "jam": [
+    24.9,
+    48.6,
+    48.9
+   ],
+   "t_h": [
+    24.0,
+    27.9,
+    31.5,
+    33.2
+   ]
+  },
+  "16": {
+   "jam": [
+    24.9,
+    44.1,
+    44.1
+   ],
+   "t_h": [
+    23.9,
+    27.8,
+    31.3,
+    33.0
+   ]
+  },
+  "14": {
+   "jam": [
+    24.9,
+    38.7,
+    38.7
+   ],
+   "t_h": [
+    23.9,
+    27.7,
+    31.0,
+    32.5
+   ]
+  },
+  "12": {
+   "jam": [
+    24.9,
+    33.3,
+    33.3
+   ],
+   "t_h": [
+    23.7,
+    27.2,
+    30.1,
+    31.2
+   ]
+  },
+  "10": {
+   "jam": [
+    24.9,
+    30.4,
+    30.4
+   ],
+   "t_h": [
+    23.2,
+    26.0,
+    27.8,
+    28.4
+   ]
+  }
  }
 }

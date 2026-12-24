@@ -1,179 +1,247 @@
 {
- "trip 80 kN, stop in 60 ms": {
-  "picks_kN": 180,
-  "hitch_kN": 126,
-  "arm_kN": 115
- },
- "trip 90 kN, stop in 60 ms": {
-  "picks_kN": 180,
-  "hitch_kN": 137,
-  "arm_kN": 123
- },
- "trip 100 kN, stop in 60 ms": {
-  "picks_kN": 180,
-  "hitch_kN": 148,
-  "arm_kN": 132
- },
- "trip 80 kN, stop in 100 ms": {
-  "picks_kN": 180,
-  "hitch_kN": 136,
-  "arm_kN": 120
- },
- "trip 90 kN, stop in 100 ms": {
-  "picks_kN": 180,
-  "hitch_kN": 149,
-  "arm_kN": 128
- },
- "trip 100 kN, stop in 100 ms": {
-  "picks_kN": 180,
-  "hitch_kN": 159,
-  "arm_kN": 136
- },
- "inclusion, feed 20 mm/s, stop fails, fixed reliefs only, 0.45 s": {
-  "picks_kN": 169,
-  "hitch_kN": 168,
-  "arm_kN": 122
- },
- "inclusion, feed 110 mm/s, stop fails, fixed reliefs only, 0.45 s": {
-  "picks_kN": 287,
-  "hitch_kN": 287,
-  "arm_kN": 168
- },
- "25 mm/s, spool check stops the feed 46 ms after the jam": {
-  "picks_kN": 177,
-  "hitch_kN": 107,
-  "arm_kN": 113
- },
- "25 mm/s, only the force trip acts": {
-  "picks_kN": 177,
+ "soft rock: 13 mm/s, 90 kN": {
+  "picks_kN": 198,
   "hitch_kN": 134,
   "arm_kN": 121
  },
- "30 mm/s, spool check stops the feed 46 ms after the jam": {
-  "picks_kN": 180,
-  "hitch_kN": 111,
-  "arm_kN": 114
+ "soft rock: 13 mm/s, 90 kN, pins 7 kN low": {
+  "picks_kN": 198,
+  "hitch_kN": 141,
+  "arm_kN": 127
  },
- "30 mm/s, only the force trip acts": {
-  "picks_kN": 180,
+ "soft rock: 13 mm/s, 90 kN, pins low, stop 72 ms": {
+  "picks_kN": 198,
+  "hitch_kN": 141,
+  "arm_kN": 127
+ },
+ "soft rock: 13 mm/s, 90 kN, pins low, stop 72 ms, feed at the speed trip, 1.25 x": {
+  "picks_kN": 200,
+  "hitch_kN": 146,
+  "arm_kN": 129
+ },
+ "hard rock: 10 mm/s, 97 kN": {
+  "picks_kN": 197,
+  "hitch_kN": 136,
+  "arm_kN": 123
+ },
+ "hard rock: 10 mm/s, 97 kN, pins 7 kN low": {
+  "picks_kN": 197,
   "hitch_kN": 140,
+  "arm_kN": 123
+ },
+ "hard rock: 10 mm/s, 97 kN, pins low, stop 72 ms": {
+  "picks_kN": 197,
+  "hitch_kN": 141,
+  "arm_kN": 123
+ },
+ "hard rock: 10 mm/s, 97 kN, pins low, stop 72 ms, feed at the speed trip, 1.25 x": {
+  "picks_kN": 198,
+  "hitch_kN": 146,
+  "arm_kN": 129
+ },
+ "old settings as filed: 90 kN at once, 20 mm/s": {
+  "picks_kN": 202,
+  "hitch_kN": 140,
+  "arm_kN": 122
+ },
+ "old settings, pins 7 kN low": {
+  "picks_kN": 202,
+  "hitch_kN": 146,
+  "arm_kN": 128
+ },
+ "87 kN at once, 20 mm/s, pins 7 kN low": {
+  "picks_kN": 202,
+  "hitch_kN": 144,
   "arm_kN": 125
  },
- "two spools jammed open, 49 mm/s, only the force trip acts": {
-  "picks_kN": 188,
-  "hitch_kN": 153,
-  "arm_kN": 131
+ "hard-rock trip with soft-rock feed by mistake, pins low": {
+  "picks_kN": 198,
+  "hitch_kN": 145,
+  "arm_kN": 129
  },
- "three spools jammed open, 67 mm/s, only the force trip acts": {
-  "picks_kN": 196,
-  "hitch_kN": 167,
-  "arm_kN": 136
+ "one jammed, line caps only, 25 mm/s, force trip only": {
+  "picks_kN": 205,
+  "hitch_kN": 158,
+  "arm_kN": 133
  },
- "approach 20 mm/s, fixed reliefs": {
-  "picks_kN": 109,
-  "hitch_kN": 109,
-  "arm_kN": 70
+ "one jammed, line caps only, 25 mm/s, force trip only, pins low, 72 ms": {
+  "picks_kN": 205,
+  "hitch_kN": 168,
+  "arm_kN": 139
  },
- "approach 110 mm/s, fixed reliefs": {
-  "picks_kN": 233,
-  "hitch_kN": 239,
-  "arm_kN": 148
+ "one jammed, line caps only, 25 mm/s, speed trip, feed stopped 110 ms after the jam": {
+  "picks_kN": 205,
+  "hitch_kN": 118,
+  "arm_kN": 115
  },
- "contact 1 MPa": {
-  "picks_kN": 118,
-  "hitch_kN": 124,
+ "one jammed, line caps only, 25 mm/s, no trip at all, reliefs only": {
+  "picks_kN": 242,
+  "hitch_kN": 242,
+  "arm_kN": 164
+ },
+ "two jammed, line caps only, 49 mm/s, force trip only": {
+  "picks_kN": 220,
+  "hitch_kN": 195,
+  "arm_kN": 146
+ },
+ "two jammed, line caps only, 49 mm/s, force trip only, pins low, 72 ms": {
+  "picks_kN": 220,
+  "hitch_kN": 214,
+  "arm_kN": 149
+ },
+ "two jammed, line caps only, 49 mm/s, speed trip, feed stopped 110 ms after the jam": {
+  "picks_kN": 220,
+  "hitch_kN": 145,
   "arm_kN": 119
  },
- "contact 3 MPa": {
+ "two jammed, line caps only, 49 mm/s, no trip at all, reliefs only": {
+  "picks_kN": 255,
+  "hitch_kN": 254,
+  "arm_kN": 166
+ },
+ "three jammed, line caps only, 66 mm/s, force trip only": {
+  "picks_kN": 231,
+  "hitch_kN": 224,
+  "arm_kN": 151
+ },
+ "three jammed, line caps only, 66 mm/s, force trip only, pins low, 72 ms": {
+  "picks_kN": 241,
+  "hitch_kN": 240,
+  "arm_kN": 159
+ },
+ "three jammed, line caps only, 66 mm/s, speed trip, feed stopped 110 ms after the jam": {
+  "picks_kN": 231,
+  "hitch_kN": 165,
+  "arm_kN": 123
+ },
+ "three jammed, line caps only, 66 mm/s, no trip at all, reliefs only": {
+  "picks_kN": 268,
+  "hitch_kN": 268,
+  "arm_kN": 168
+ },
+ "three jammed, shared cap too, 33 mm/s, force trip only": {
+  "picks_kN": 211,
+  "hitch_kN": 175,
+  "arm_kN": 138
+ },
+ "three jammed, shared cap too, 33 mm/s, force trip only, pins low, 72 ms": {
+  "picks_kN": 211,
+  "hitch_kN": 182,
+  "arm_kN": 142
+ },
+ "three jammed, shared cap too, 33 mm/s, speed trip, feed stopped 110 ms after the jam": {
+  "picks_kN": 211,
+  "hitch_kN": 125,
+  "arm_kN": 116
+ },
+ "three jammed, shared cap too, 33 mm/s, no trip at all, reliefs only": {
+  "picks_kN": 246,
+  "hitch_kN": 246,
+  "arm_kN": 165
+ },
+ "slow contact 1 MPa, 13 mm/s, 90 kN": {
+  "picks_kN": 117,
+  "hitch_kN": 119,
+  "arm_kN": 114
+ },
+ "slow contact 3 MPa, 13 mm/s, 90 kN": {
   "picks_kN": 120,
+  "hitch_kN": 123,
+  "arm_kN": 117
+ },
+ "slow contact 10 MPa, 13 mm/s, 90 kN": {
+  "picks_kN": 123,
+  "hitch_kN": 124,
+  "arm_kN": 120
+ },
+ "slow contact 30 MPa, 13 mm/s, 90 kN": {
+  "picks_kN": 125,
   "hitch_kN": 126,
   "arm_kN": 120
  },
- "contact 10 MPa": {
-  "picks_kN": 123,
-  "hitch_kN": 128,
+ "slow contact 100 MPa, 13 mm/s, 90 kN": {
+  "picks_kN": 129,
+  "hitch_kN": 129,
   "arm_kN": 121
- },
- "contact 30 MPa": {
-  "picks_kN": 127,
-  "hitch_kN": 131,
-  "arm_kN": 122
- },
- "contact 100 MPa": {
-  "picks_kN": 133,
-  "hitch_kN": 135,
-  "arm_kN": 124
  },
  "stuck cutter, feed creeping at 2 mm/s on 200 MPa": {
-  "picks_kN": 117,
-  "hitch_kN": 117,
-  "arm_kN": 109
+  "picks_kN": 114,
+  "hitch_kN": 114,
+  "arm_kN": 107
  },
- "same, stop fails: fixed reliefs hold, 5 s": {
-  "picks_kN": 171,
-  "hitch_kN": 171,
-  "arm_kN": 128
+ "stop fails, 13 mm/s, fixed reliefs only": {
+  "picks_kN": 227,
+  "hitch_kN": 227,
+  "arm_kN": 163
  },
- "push 70 kN when it happens": {
-  "picks_kN": 252,
-  "hitch_kN": 135,
-  "arm_kN": 136
+ "stop fails, big arm spool open at 110 mm/s, fixed reliefs only": {
+  "picks_kN": 297,
+  "hitch_kN": 297,
+  "arm_kN": 173
  },
- "inclusion and far side 300 MPa": {
-  "picks_kN": 202,
-  "hitch_kN": 138,
-  "arm_kN": 123
+ "push already 70 kN": {
+  "picks_kN": 281,
+  "hitch_kN": 140,
+  "arm_kN": 137
  },
- "stop 20 % slower (72 ms)": {
-  "picks_kN": 180,
-  "hitch_kN": 141,
-  "arm_kN": 125
- },
- "push read 7 kN low (trips at 97)": {
-  "picks_kN": 180,
-  "hitch_kN": 144,
-  "arm_kN": 130
- },
- "push read 7 kN low, 24 mm/s, stop 72 ms, reliefs act": {
-  "picks_kN": 183,
-  "hitch_kN": 142,
+ "mean push 54 kN (62 rpm)": {
+  "picks_kN": 209,
+  "hitch_kN": 134,
   "arm_kN": 121
  },
- "push read 7 kN low, 24 mm/s, stop 72 ms, no reliefs": {
-  "picks_kN": 183,
-  "hitch_kN": 153,
-  "arm_kN": 133
- },
- "fallback: push from cylinder rod pins": {
-  "picks_kN": 180,
-  "hitch_kN": 136,
-  "arm_kN": 124
- },
- "chain and push 61 kN (55 rpm, 150 kW)": {
-  "picks_kN": 217,
-  "hitch_kN": 135,
-  "arm_kN": 124
- },
  "legs twice as stiff": {
-  "picks_kN": 181,
-  "hitch_kN": 141,
-  "arm_kN": 125
+  "picks_kN": 199,
+  "hitch_kN": 137,
+  "arm_kN": 122
+ },
+ "legs 1.1 MN/m sideways and fore-aft (package D)": {
+  "picks_kN": 199,
+  "hitch_kN": 134,
+  "arm_kN": 121
  },
  "oil and plates 20 % stiffer": {
-  "picks_kN": 169,
-  "hitch_kN": 139,
-  "arm_kN": 124
- },
- "chain at 79 kN (old relief)": {
   "picks_kN": 183,
-  "hitch_kN": 141,
-  "arm_kN": 128
+  "hitch_kN": 135,
+  "arm_kN": 122
  },
- "flow_20mm_s_l_min": {
-  "cut_down": [
-   14,
-   140
-  ],
-  "worst": 184
+ "chain at 79 kN": {
+  "picks_kN": 201,
+  "hitch_kN": 138,
+  "arm_kN": 126
+ },
+ "arm reliefs ignored": {
+  "picks_kN": 198,
+  "hitch_kN": 147,
+  "arm_kN": 125
+ },
+ "one jammed, 25 mm/s, old settings": {
+  "picks_kN": 205,
+  "hitch_kN": 143,
+  "arm_kN": 125
+ },
+ "one jammed, 25 mm/s, old settings, pins low, 72 ms": {
+  "picks_kN": 205,
+  "hitch_kN": 151,
+  "arm_kN": 131
+ },
+ "two jammed, 49 mm/s, old settings": {
+  "picks_kN": 220,
+  "hitch_kN": 180,
+  "arm_kN": 137
+ },
+ "two jammed, 49 mm/s, old settings, pins low, 72 ms": {
+  "picks_kN": 220,
+  "hitch_kN": 186,
+  "arm_kN": 142
+ },
+ "three jammed, 66 mm/s, old settings": {
+  "picks_kN": 231,
+  "hitch_kN": 195,
+  "arm_kN": 138
+ },
+ "three jammed, 66 mm/s, old settings, pins low, 72 ms": {
+  "picks_kN": 231,
+  "hitch_kN": 203,
+  "arm_kN": 146
  }
 }

@@ -18,6 +18,12 @@ Grade A read at source, B search excerpt only, C trade or marketing data. Read o
 | S-C10 | Cerchar index of Turkish limestones, below 1.72 and mostly 0.2-1 | Reason to expect low pick wear; the client's rock is not tested | B |
 | S-C13 | Fatigue class 125 for machined forgings; gain from expanded (cold-worked) bushes | Stick tail, hitch, pin holes. General knowledge, not read: TO VERIFY. No credit taken for the bushes | - |
 | S-C14 | Yield of S690 plate 50-100 mm thick (650 MPa) and of 42CrMo4 QT at 100-160 mm (550 MPa) | Accidental case in `overload.py`. General knowledge, not read: TO VERIFY | - |
+| S-C1b | KEMROC catalogue 2026-09 and product pages: EK 220, EK 240, KRC 160, KRC 220/240, KR 165, KR 200/250 | Cutter study: power, torque, force, oil, mass, rock limit, LB40 hole pattern | A |
+| S-C15 | Antraquip AQ-5 data sheets (arag-bau.ch and companywrench.com PDFs) | 200 kW, 53 300 Nm and 127.7 kN at 400 bar, 360-610 l/min, 3 355-3 560 kg, 1 345 mm wide, 50-80 t carrier. No rock limit given for the AQ-5 | A (dealer copies) |
+| S4 | Antraquip AQ-4XL data (on file) | 160 kW, 38 125 Nm, 107 kN, 245-495 l/min, 2 220 kg | A |
+| S3 | Erkat brochure (on file) | ER 3000: 200 kW, 98.5 kN, 45 800 Nm, 450/500 l/min, 3 500 kg | A |
+| S-C16 | Trade press on an AQ-4XL in Tennessee limestone of 110-152 MPa, about 19-23 t/h; an ER 3000 in 109 MPa limestone in Kentucky | Only field reports found above 100 MPa. Search excerpts, pages not opened: **TO VERIFY**, not used in any number | B |
+| S-C17 | Review D (`phase2/reviews/review_D/REVIEW.md`) and package D leg stiffness 1.1 MN/m | Field factors 0.47 / 0.78 / 0.90, sliding case, return pressure | - |
 | S-B4, S-B5, S-B6 | Package B sources | Holding valves; cylinder ranges and UK maker | B, C |
 | Phase 1 model | `phase1/common/firstpass.py`, used unchanged | Output, stability, walking margins | - |
 
@@ -26,6 +32,8 @@ Grade A read at source, B search excerpt only, C trade or marketing data. Read o
 |---|---|
 | pmc.ncbi.nlm.nih.gov | Pick wear review (S-C4) and pick force statistics at source |
 | www.liebherr.com | Cylinder range and closed lengths |
+| epiroc.com | Epiroc ER and ERC cutter data at source (answered 403, not worked around) |
+| www.constructionequipmentguide.com | AQ-4XL Knoxville job report (S-C16) at source |
 | kemroc.com (without www) | Nothing further: www.kemroc.com works |
 
 The EN and IIW fatigue documents are paid or not looked for online; they need buying, not a network change.

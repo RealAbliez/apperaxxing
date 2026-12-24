@@ -5,7 +5,7 @@ import json,math,sys,itertools,warnings,numpy as np
 import arm as A
 warnings.simplefilter('ignore'); JN=('lift','stick','tilt'); G3=(A.LIFT,A.STICK,A.TILT); Ab=np.array([g['n']*A.area(g['bore']) for g in G3]); Ar=Ab-np.array([g['n']*A.area(g['rod']) for g in G3]); RT=Ar/Ab
 CY=json.load(open(A.HERE/'arm_data.json'))['cylinders']; ST=[(CY[j]['pin_min'],CY[j]['pin_min']+CY[j]['stroke']) for j in JN]
-TB,TR=np.array([.02*16,.02*25,.02*16]),np.array([.02*10]*3); VTOP=.020; WEB,XS,DZ,DB=.40,(5.8,6.2),.125,1.0; VSEL=25.     # speed a jammed spool may reach with the caps asked for
+TB,TR=np.array([.02*16,.02*25,.02*16]),np.array([.02*10]*3); VTOP=.020; QS=None; WEB,XS,DZ,DB=.40,(5.8,6.2),.125,1.0; VSEL=25.     # speed a jammed spool may reach with the caps asked for
 RATE={50:(33.2,48.1),75:(21.3,31.1),100:(10.8,17.7)}; TG={50:30,75:20,100:10}
 def feas(r,z,b,psi):
     q=A.ik(r,z,b)
@@ -27,11 +27,11 @@ def table(ln=None,web=None):
         o.append((np.array([[f if (f:=feas(*p[:2],b,p[2])) is not None else [np.nan]*3 for b in BG] for p in pt]),pt,len(xs)))
     return o
 def path(tab,yb,yr,vR,ease=None):
-    """time of sump and cut; vR m/s down at the rock's rate; yb, yr cylinder speed limits out and in (m/s, bore and rod cap); ease(r,z,sump) = share of the full push that can be used"""
+    """QS: shared cap on the whole arm feed supply, m3/s. Time of sump and cut; vR m/s down at the rock's rate; yb, yr cylinder speed limits out and in (m/s, bore and rod cap); ease(r,z,sump) = share of the full push that can be used"""
     L,pt,ns=tab; ok=~np.isnan(L[:,:,0]); i0=int(np.argmax(ok.any(1))); t=np.where(ok[i0],0.,np.inf); H=[]; lim=[]
     for n in range(i0+1,len(pt)):
         (r0,z0,_),(r1,z1,_)=pt[n-1],pt[n]; s=n<ns; e=1. if ease is None else ease((r0+r1)/2,(z0+z1)/2,s)
-        tr=.425/(ns-1)/(vR*e) if s else (z0-z1)/(vR*e); d=np.hypot(r1-r0,z1-z0); tr=max(tr,d/VTOP); dl=L[n][:,None]-L[n-1][None]; D=np.where(dl>0,dl/yb,-dl/yr).max(2); D=np.where(np.isnan(D),np.inf,np.maximum(D,tr)); X=D+t[None]; i=X.argmin(1); H.append((i,D,tr)); t=X.min(1)
+        tr=.425/(ns-1)/(vR*e) if s else (z0-z1)/(vR*e); d=np.hypot(r1-r0,z1-z0); tr=max(tr,d/VTOP); dl=L[n][:,None]-L[n-1][None]; D=np.where(dl>0,dl/yb,-dl/yr).max(2); D=np.maximum(D,0 if QS is None else np.where(dl>0,dl*Ab,-dl*Ar).sum(2)/QS); D=np.where(np.isnan(D),np.inf,np.maximum(D,tr)); X=D+t[None]; i=X.argmin(1); H.append((i,D,tr)); t=X.min(1)
     k=int(t.argmin()); T=float(t.min()); bs=[BG[k]]; slow=0.
     for i,D,tr in H[::-1]: j=int(i[k]); slow+=(D[k,j]>tr*1.001)*D[k,j]; k=j; bs.append(BG[k])
     return T,bs[::-1],slow/T,i0
@@ -39,6 +39,27 @@ def out(tabs,yb,yr,R,ease=None,web=None,wt=None):
     q=[path(t,yb,yr,vdown(R,web),ease) for t in tabs]; return thr(sum(w*x[0] for w,x in zip(wt or WT,q)),web,wt),q
 def caps(V,km):      # nominal settings that keep one jammed spool to V mm/s with the valve at the high end of its tolerance; rod lines above 10 l/min need the 16Q size
     q=V/km*RT; t=np.where(q>10,.32,TR); return V/km-TB,q-t,t
+def jam(qb,qr,Qs=None,poses=None):
+    """fastest drum speed, mm/s, with one, two or three spools stuck open in the worst directions: each line passes its cap (l/min, high end of tolerance), all together no more than the shared cap Qs"""
+    if not _P:
+        for r in (4.3,4.4,4.6,4.75,4.9,5.05,5.2,5.3):
+            for z in np.r_[.425,.6:6.01:.3]:
+                for b in np.arange(-88,30,6.):
+                    if feas(r,z,b,0.) is None: continue
+                    q=A.ik(r,z,b); p=A.pts(q); a=A.arms(q); _P.append(np.stack([np.array([-(p['D']-p[k])[1],(p['D']-p[k])[0]])/a[j][1]/6e4 for j,k in zip(JN,'SEW')]))      # m/s of drum per m2/s ...
+    J=np.stack(_P)*1e3; o=[]
+    for n in (1,2,3):
+        best=0.
+        for S in itertools.combinations(range(3),n):
+            for sg in itertools.product((1,-1),repeat=n):
+                c=[(qb[i] if s>0 else qr[i]) for i,s in zip(S,sg)]; ar=[(Ab[i] if s>0 else Ar[i]) for i,s in zip(S,sg)]
+                for od in itertools.permutations(range(n)):
+                    left=Qs or 1e9; v=np.zeros((len(J),2))
+                    for k in od: q=min(c[k],left); left-=q; v+=sg[k]*J[:,S[k]]*q/ar[k]
+                    best=max(best,float(np.hypot(*v.T).max()))
+        o.append(round(best,1))
+    return o
+_P=[]
 def kmax():
     m=np.zeros(3); n=0
     for r in (4.3,4.4,4.6,4.75,4.9,5.05,5.2,5.25,5.3):

@@ -1,0 +1,385 @@
+{
+ "R13_force_kN": 60.6,
+ "sliding": {
+  "52.0": 1.455,
+  "56.0": 1.381,
+  "60.0": 1.31,
+  "64.0": 1.244
+ },
+ "trip_force_kN": 53,
+ "KEMROC EK 160 (now)": {
+  "recommended": {
+   "oil": 350,
+   "rpm": 60,
+   "speed_m_s": 2.69,
+   "force_at_rated_kN": 56,
+   "usable_kW_sliding": 150,
+   "usable_kW_trip": 142,
+   "bar": 252
+  },
+  "maximum": {
+   "oil": 425,
+   "rpm": 73,
+   "speed_m_s": 3.26,
+   "force_at_rated_kN": 46,
+   "usable_kW_sliding": 150,
+   "usable_kW_trip": 150,
+   "bar": 218
+  },
+  "mid_rate_t_h": [
+   28.3,
+   18.9,
+   10.2
+  ],
+  "mid_rate_full_power_no_caps": [
+   29.4,
+   19.0,
+   10.2
+  ],
+  "for_full_power": {
+   "chain_force_kN": 46,
+   "M1_kN": 81,
+   "machine_t": 72,
+   "engine_kW": 276
+  },
+  "kg": 3650,
+  "maker_rpm": 65,
+  "maker_force_kN": 80,
+  "rating_MPa": 120,
+  "rating_with_80kN_cap": [
+   120,
+   120
+  ],
+  "relief_bar_for_80kN": 380,
+  "kN_per_engaged_pick": 2.1,
+  "engine_kW": 276,
+  "source": "S2b"
+ },
+ "KEMROC EK 220": {
+  "recommended": {
+   "oil": 550,
+   "rpm": 44,
+   "speed_m_s": 2.3,
+   "force_at_rated_kN": 96,
+   "usable_kW_sliding": 139,
+   "usable_kW_trip": 122,
+   "bar": 137
+  },
+  "maximum": {
+   "oil": 650,
+   "rpm": 52,
+   "speed_m_s": 2.72,
+   "force_at_rated_kN": 81,
+   "usable_kW_sliding": 165,
+   "usable_kW_trip": 144,
+   "bar": 137
+  },
+  "mid_rate_t_h": [
+   27.3,
+   18.7,
+   12.0
+  ],
+  "mid_rate_full_power_no_caps": [
+   43.1,
+   28.8,
+   18.3
+  ],
+  "for_full_power": {
+   "chain_force_kN": 81,
+   "M1_kN": 143,
+   "machine_t": 97,
+   "engine_kW": 356
+  },
+  "kg": 5900,
+  "maker_rpm": 45,
+  "maker_force_kN": 147,
+  "rating_MPa": 140,
+  "rating_with_80kN_cap": [
+   76,
+   103
+  ],
+  "relief_bar_for_80kN": 207,
+  "kN_per_engaged_pick": 2.4,
+  "engine_kW": 269,
+  "source": "S2b, S-C1b"
+ },
+ "KEMROC KRC 160": {
+  "recommended": {
+   "oil": 360,
+   "rpm": 65,
+   "speed_m_s": 2.37,
+   "force_at_rated_kN": 68,
+   "usable_kW_sliding": 143,
+   "usable_kW_trip": 125,
+   "bar": 217
+  },
+  "maximum": {
+   "oil": 360,
+   "rpm": 65,
+   "speed_m_s": 2.37,
+   "force_at_rated_kN": 68,
+   "usable_kW_sliding": 143,
+   "usable_kW_trip": 125,
+   "bar": 217
+  },
+  "mid_rate_t_h": [
+   24.1,
+   15.8,
+   8.5
+  ],
+  "mid_rate_full_power_no_caps": [
+   31.4,
+   20.2,
+   10.9
+  ],
+  "for_full_power": {
+   "chain_force_kN": 68,
+   "M1_kN": 120,
+   "machine_t": 81,
+   "engine_kW": 287
+  },
+  "kg": 2000,
+  "maker_rpm": 75,
+  "maker_force_kN": 93,
+  "rating_MPa": 120,
+  "rating_with_80kN_cap": [
+   103,
+   111
+  ],
+  "relief_bar_for_80kN": 327,
+  "kN_per_engaged_pick": 3.7,
+  "engine_kW": 247,
+  "source": "S2b"
+ },
+ "KEMROC KRC 240": {
+  "recommended": {
+   "oil": 560,
+   "rpm": 50,
+   "speed_m_s": 2.44,
+   "force_at_rated_kN": 98,
+   "usable_kW_sliding": 148,
+   "usable_kW_trip": 129,
+   "bar": 143
+  },
+  "maximum": {
+   "oil": 630,
+   "rpm": 57,
+   "speed_m_s": 2.74,
+   "force_at_rated_kN": 88,
+   "usable_kW_sliding": 166,
+   "usable_kW_trip": 145,
+   "bar": 143
+  },
+  "mid_rate_t_h": [
+   27.5,
+   18.9,
+   12.1
+  ],
+  "mid_rate_full_power_no_caps": [
+   47.0,
+   31.4,
+   20.0
+  ],
+  "for_full_power": {
+   "chain_force_kN": 88,
+   "M1_kN": 156,
+   "machine_t": 105,
+   "engine_kW": 379
+  },
+  "kg": 4300,
+  "maker_rpm": 50,
+  "maker_force_kN": 141,
+  "rating_MPa": 140,
+  "rating_with_80kN_cap": [
+   79,
+   105
+  ],
+  "relief_bar_for_80kN": 216,
+  "kN_per_engaged_pick": 3.4,
+  "engine_kW": 270,
+  "source": "S2b"
+ },
+ "KEMROC KR 250": {
+  "recommended": {
+   "oil": 580,
+   "rpm": 57,
+   "speed_m_s": 2.45,
+   "force_at_rated_kN": 82,
+   "usable_kW_sliding": 148,
+   "usable_kW_trip": 130,
+   "bar": 139
+  },
+  "maximum": {
+   "oil": 600,
+   "rpm": 59,
+   "speed_m_s": 2.53,
+   "force_at_rated_kN": 79,
+   "usable_kW_sliding": 154,
+   "usable_kW_trip": 134,
+   "bar": 139
+  },
+  "mid_rate_t_h": [
+   25.8,
+   17.5,
+   11.2
+  ],
+  "mid_rate_full_power_no_caps": [
+   39.2,
+   26.1,
+   16.7
+  ],
+  "for_full_power": {
+   "chain_force_kN": 79,
+   "M1_kN": 140,
+   "machine_t": 94,
+   "engine_kW": 333
+  },
+  "kg": 3720,
+  "maker_rpm": 60,
+  "maker_force_kN": 145.3,
+  "rating_MPa": 140,
+  "rating_with_80kN_cap": [
+   77,
+   103
+  ],
+  "relief_bar_for_80kN": 209,
+  "kN_per_engaged_pick": 3.4,
+  "engine_kW": 258,
+  "source": "S2b"
+ },
+ "Antraquip AQ-5": {
+  "recommended": {
+   "oil": 510,
+   "rpm": 59,
+   "speed_m_s": 2.6,
+   "force_at_rated_kN": 77,
+   "usable_kW_sliding": 158,
+   "usable_kW_trip": 138,
+   "bar": 166
+  },
+  "maximum": {
+   "oil": 610,
+   "rpm": 71,
+   "speed_m_s": 3.11,
+   "force_at_rated_kN": 64,
+   "usable_kW_sliding": 188,
+   "usable_kW_trip": 165,
+   "bar": 166
+  },
+  "mid_rate_t_h": [
+   30.1,
+   20.7,
+   11.2
+  ],
+  "mid_rate_full_power_no_caps": [
+   39.2,
+   25.3,
+   13.6
+  ],
+  "for_full_power": {
+   "chain_force_kN": 64,
+   "M1_kN": 113,
+   "machine_t": 77,
+   "engine_kW": 333
+  },
+  "kg": 3560,
+  "maker_rpm": 60,
+  "maker_force_kN": 127.7,
+  "rating_MPa": null,
+  "rating_with_80kN_cap": null,
+  "relief_bar_for_80kN": 251,
+  "kN_per_engaged_pick": 3.4,
+  "engine_kW": 293,
+  "source": "S-C15"
+ },
+ "Antraquip AQ-4XL": {
+  "recommended": {
+   "oil": 416,
+   "rpm": 67,
+   "speed_m_s": 2.5,
+   "force_at_rated_kN": 64,
+   "usable_kW_sliding": 152,
+   "usable_kW_trip": 133,
+   "bar": 198
+  },
+  "maximum": {
+   "oil": 495,
+   "rpm": 80,
+   "speed_m_s": 2.98,
+   "force_at_rated_kN": 54,
+   "usable_kW_sliding": 160,
+   "usable_kW_trip": 158,
+   "bar": 198
+  },
+  "mid_rate_t_h": [
+   29.3,
+   19.9,
+   10.7
+  ],
+  "mid_rate_full_power_no_caps": [
+   31.4,
+   20.2,
+   10.9
+  ],
+  "for_full_power": {
+   "chain_force_kN": 54,
+   "M1_kN": 95,
+   "machine_t": 72,
+   "engine_kW": 287
+  },
+  "kg": 2220,
+  "maker_rpm": 70,
+  "maker_force_kN": 107.1,
+  "rating_MPa": null,
+  "rating_with_80kN_cap": null,
+  "relief_bar_for_80kN": 299,
+  "kN_per_engaged_pick": null,
+  "engine_kW": 285,
+  "source": "S4"
+ },
+ "Erkat/Epiroc ER 3000": {
+  "recommended": {
+   "oil": 450,
+   "rpm": 53,
+   "speed_m_s": 2.24,
+   "force_at_rated_kN": 89,
+   "usable_kW_sliding": 136,
+   "usable_kW_trip": 119,
+   "bar": 188
+  },
+  "maximum": {
+   "oil": 500,
+   "rpm": 59,
+   "speed_m_s": 2.49,
+   "force_at_rated_kN": 80,
+   "usable_kW_sliding": 151,
+   "usable_kW_trip": 132,
+   "bar": 188
+  },
+  "mid_rate_t_h": [
+   25.4,
+   16.6,
+   9.0
+  ],
+  "mid_rate_full_power_no_caps": [
+   39.2,
+   25.3,
+   13.6
+  ],
+  "for_full_power": {
+   "chain_force_kN": 80,
+   "M1_kN": 141,
+   "machine_t": 96,
+   "engine_kW": 333
+  },
+  "kg": 3500,
+  "maker_rpm": 55,
+  "maker_force_kN": 98.5,
+  "rating_MPa": null,
+  "rating_with_80kN_cap": null,
+  "relief_bar_for_80kN": 284,
+  "kN_per_engaged_pick": 3.3,
+  "engine_kW": 255,
+  "source": "S3"
+ }
+}
