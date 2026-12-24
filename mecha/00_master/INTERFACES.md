@@ -20,7 +20,7 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 | PW power | 6 600 | B | engine set 1 450, cooling 885, pumps 800, fuel and DEF 650, oil and tank 1 350, central valves 1 465 |
 | CS electrics and controls | 500 | E | |
 
-**Positions, m.** Feet x = +4.50, +1.33, -1.83, -5.00; y = +/-3.40. Yaw axis (vertical) y = +/-1.45. Hip pitch pin y = +/-1.90, z = 1.70 in the nominal stance. Femur 2.00, tibia 1.80 (knee pin to foot ankle at ground level; foot height inside this length). Waist axis x = 1.00, y = 0; slew ring plane z about 2.15; range +/-40 deg. Cab centre (0.9, 1.1, 3.9). Cut points: params `tool.cut_points`.
+**Positions, m.** Feet x = +4.50, +1.33, -1.83, -5.00; y = +/-3.40. Yaw axis (vertical) y = +/-1.45. Hip pitch pin y = +/-1.90, z = 1.70 in the nominal stance. Femur 2.00, tibia 1.80 (knee pin to foot ankle at ground level; foot height inside this length). Waist axis x = 1.00, y = 0; slew ring plane z about 2.15; range +/-40 deg. Cab centre (0.9, 1.15, 3.9). Cut points: params `tool.cut_points`.
 
 **Leg cylinder linkage (D-9, fixed).** Angles in the leg plane, 0 = outward horizontal, femur angle = th.
 - Hip (2 off, side by side): base pin on the coxa 0.60 m from the hip pin, at 65 deg above horizontal: 0.25 m outboard, 0.54 m up. Lug on the femur axis line 1.60 m from the hip pin. Bore 190, rod 130, stroke 0.59 m; pin-to-pin 1.143-1.729 m. Short-built custom cylinder, 0.55 m dead length (CR-B7).
