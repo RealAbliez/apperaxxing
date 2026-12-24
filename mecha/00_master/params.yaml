@@ -7,7 +7,7 @@ client_decisions:   # answers given before Phase 1
   max_cut_height_m: 6.0        # taller faces worked top-down in lifts <= 6 m, no undercutting
   power: diesel or hybrid allowed (HVO-capable)
   broken_rock: cut, and clear own footing; separate plant loads and hauls
-  budget_gbp: 50000000
+  budget_gbp: 50000000          # reference figure, not a limit, since D-18
 
 rock:
   ucs_min_mpa: {value: 50, basis: "client"}
@@ -277,9 +277,11 @@ decisions:
   D-13: the second arm is a rake only; bracing has no stability value (CR-C5)
   D-16: safety controllers and pilot supplies serve diagonal leg pairs L1+R4, L4+R1, L2+R3, L3+R2 (CR-D5, E8)
   D-17: cutting feed capped at 20 mm/s (CR-E7); walking on seven legs only up to 10 deg (CR-E9)
+  D-18: client, 24 Dec 2026 - going over GBP 50 M is acceptable; the best product comes before the lowest price. Cost is still estimated and reported in full. Safety and performance requirements unchanged
   D-5: no rear spades; R13 and R14 must pass on the feet alone, for force in any direction
   D-6: body levelling and gait interlocked; C4b needs its 5 deg levelling to survive a lost leg on 25 deg
 change_log:
+  P2-0.6a (note only, no engineering value changed): D-18 budget limit relaxed by the client
   P2-0.6 (freeze for Phase 2 review):
     - CR-C7 stronger boom 3 350 kg and stick 2 350 kg (caps); CR-C3a two-axis hitch pins
     - R11 basis stated - net cutting rate means output while cutting, as approved; output including moving time is reported beside it

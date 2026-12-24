@@ -25,7 +25,7 @@ Requirements derived by the lead rather than given by the client are marked (D) 
 | R18 | Operator exposure | Noise <= 80 dB(A) daily; whole-body vibration <= 0.5 m/s2 A(8); respirable crystalline silica and dust below UK limits in pressurised filtered cab | M |
 | R19 | Emergency stop and two escape routes, one usable with the machine on its side | Inspection and drill | M |
 | R20 | Clear own footing | Brace arm rakes >= 0.5 m3/min from the foot area (D) | M |
-| R21 | Development, testing and one prototype | <= GBP 50 M including >= 20 % contingency | M |
+| R21 | Development, testing and one prototype | Reference GBP 50 M; going over is acceptable (client, 24 Dec 2026: best product over lowest price). Full cost with >= 20 % contingency must be reported. Was: <= GBP 50 M, M | T |
 | R22 | Buildable now | No component below commercial availability; every part has >= 1 real supplier | M |
 | R24 | Rockfall (D) | Cab outside the undercut zone; stand-off and FOPS level set by face survey rule; no person or machine under an unsupported undercut | M |
 | R25 | Turning, slope transitions and steps on a slope (D) | R03 and R08 margins hold in each manoeuvre; Phase 2 gait check, Phase 4 simulation | M |
