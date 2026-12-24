@@ -6,6 +6,7 @@ Params P2-0.6, interfaces P2-1.5. Run `calc_leg.py`, `calc_linkage.py`, `calc_re
 |---|---|---|---|---|
 | Femur, W4 / W5 at the 22 deg lean trip | 174 / 166 MPa | 175 target, 180 | 3 % to 180 | Pass |
 | Other leg parts, worst case W4 | 178 MPa (coxa cylinder arm) | 180 | **1 %** | Pass, thin |
+| Same at 1.01 x W1 and W4 | 179.7 MPa | 180 | **0.2 %** | Pass, W4 at most 384 kN |
 | Frame stress, all cases | 176 MPa (yaw bracket, W4) | 180 | 2 % | Pass |
 | Fatigue life, worst detail | 12 200 h (hip-lug pin) | 5 000 | 144 % | Pass |
 | Hip / knee pressure, W1 | 252 / 314 bar | 320 | 21 / 2 % | Pass |
@@ -27,12 +28,12 @@ Params P2-0.6, interfaces P2-1.5. Run `calc_leg.py`, `calc_linkage.py`, `calc_re
 ![Layout](leg_layout.png)
 
 ## 2. What changed at the freeze
-- **Loads:** W1 259, W4 380 and W5 362 kN, with 0.40 sideways in W4 and W5 (22 deg lean trip). W4 now governs almost everything.
+- **Loads:** W1 259, W4 380 and W5 362 kN, with 0.40 sideways in W4 and W5 (22 deg lean trip). W4 now governs almost everything. E's trip loads (261 and 383 kN) are 0.9 % above W1 and W4 and still pass. E's 391 kN, with only 0.08 m of the 0.12 m uphill lean, would not (183 MPa).
 - **Femur (CR-A5):** 20 mm plate for the first 0.53 m, then 16 mm. It is 40 mm deeper over most of its length, which was lighter than thicker plate.
 - **Tibia and coxa:** tibia cheeks 23 mm and a deeper, wider lower end; coxa decks 24 mm; cylinder arms 410 mm deep. Before this they reached 192, 183 and 199 MPa in W4.
 - **Hip linkage:** base arm 0.60 m, lug 1.60 m. The lug boss first cut 16 mm into the tibia cheek on tight folds. It now ends 14 mm inside the cheeks.
 - **Pins:** larger bores in the hip-lug, knee, king, hip base, knee base and yaw pins save 36 kg a leg.
-- **Frame front:** L1 and R1 brackets go from 22 to 24 mm plate and their deck strip is 0.95 m long. They reached 187 MPa before. Deck stiffeners drop from 100 to 90 mm to pay for this; they buckle at over 5 times the design stress.
+- **Frame front:** L1 and R1 brackets go from 22 to 24 mm plate and their deck strip is 0.95 m long. Deck stiffeners drop from 100 to 90 mm to pay for this.
 - **Better steel at no extra mass:** all pins change from 34CrNiMo6 to 36NiCrMo16 (yield 800 MPa, was 700 and 600). The cab mount beams change to S960QL. All of them now hold at +20 % load; before, four pin types and the beams did not.
 - **Weld toes:** outside toes at the hip-lug bosses, coxa roots, yaw brackets and foot ribs are peened. I take no credit for it in the lives.
 
@@ -147,7 +148,7 @@ E should hold these as limits by reach. They apply at depths of 0.85-2.63 m, nar
 - **For D:** its report uses the right ladder for the rear exit, and gives the hatch a descent line. The rear exit also needs a step from the torso deck (z 2.95) to the hip frame (z 2.13).
 
 ## 8. Slew ring: Liebherr KUD01800-050VJ15-900-000
-Dimensions, 762 kg mass, 13 028 kN static rating and limiting-load curve are now read at source (S-A1). Liebherr's method multiplies loads by 1.8 for a hydraulic excavator and asks for a safety above 1.0. This replaces my earlier factor of 1.45.
+Dimensions, 762 kg mass, 13 028 kN static rating and limiting-load curve are now read at source (S-A1). Liebherr's method multiplies loads by 1.8 for a hydraulic excavator and asks for a safety above 1.0.
 
 | Case | Axial kN, moment kNm, radial kN | Safety | Share of curve | Bolt load / preload |
 |---|---|---|---|---|
@@ -163,7 +164,7 @@ Dimensions, 762 kg mass, 13 028 kN static rating and limiting-load curve are now
 - **Preheat (S-A4, read at source):** none to 30 mm, 75 deg C to about 44 mm, 100 above. Add 25 deg C for clamped or damp joints, or heat input of 1.0-1.6 kJ/mm. Treat every joint welded in a fixture as clamped. Consumables above 700 MPa yield need more (140-190, excerpt only).
 - **Welding:** EN 1090-2 EXC3, ISO 5817 level B, B90 at the fatigue details. Interpass 300 deg C at most by SSAB's brochure; I specify 210. No furnace stress relief. All main welds tested after 48 h.
 - **Bushes:** GGB's site refused access, so its limits stay grade B. SKF's PWM type (140 / 200 MPa, excerpt) is a second source and passes every case. **Wear in grit is unknown.** Kingpins slide 28 km in 5 000 h.
-- **Service:** rod collars 190/130 (66 MPa at relief), four 30 t stands (208 kN each), magnetic particle checks every 1 000 h.
+- **Service:** four 30 t stands (208 kN each), magnetic particle checks every 1 000 h.
 
 ## 10. +/-20 % load
 **At +20 % these fail in W4:** femur 209, tibia 210, coxa 213, yaw brackets 211 and deck strips 195 MPa; hip 391 and knee 382 bar (knee also 376 in W1, limit 320); femur welds at the hip lug (112 against 104); ankle stud 209 MPa. The foot reaches 517 kPa, the ring in rollover falls to 0.85, and recovery with a further leg lost fails at 1.5-1.9 m reach. The walking limit at 1.86-1.90 m reach (knee pressure) is also exceeded. **At -20 % everything passes.** Fatigue passes both.
@@ -181,7 +182,7 @@ My rough estimates for the whole machine; no quotations.
 | **5. Bush and seal rig test in grit,** then the best bush and double seals | Wear life, now unknown | 0.1-0.2 M | +1-2 kg a leg |
 | **6. Load-sensing pins** at hip and knee | Measures real loads and counts fatigue | 0.1-0.2 M | +1-3 kg a leg |
 
-- **S960QL in the leg boxes is not worth it yet.** Welded fatigue strength does not rise with yield, and the 180 MPa limit stays. It would only help in rare overloads.
+- **S960QL in the leg boxes is not worth it yet.** Welded fatigue strength does not rise with yield, and the 180 MPa limit stays.
 - **The 1-3 % margins in the leg plate need mass or item 3, not dearer plate.** Each leg has 1 kg left, so items 5 and 6 need a small budget increase.
 
 ## 12. Failure cases, assumptions, TO VERIFY
@@ -189,7 +190,7 @@ My rough estimates for the whole machine; no quotations.
 |---|---|
 | Interlock fails, neighbours yaw fully toward each other | Knees collide from about 60 deg closing angle |
 | Hip cylinder relieves at 350 bar; lock pin left in during a stall | Parts hold |
-| Later welding or added brackets | Category 36-50 details are not allowed on main members |
+| Later welding or added brackets | Not allowed on main members |
 
 **Assumed:** step spectrum, touchdown and load-sharing factors; equal load in the two hip cylinders; cylinder eye sizes; category 125 for pins; 0.35 m rake post housing radius and 0.50 m boom width in plan.
 
