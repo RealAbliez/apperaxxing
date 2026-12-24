@@ -127,7 +127,7 @@ void main(){
   #ifdef SECONDARY
   em=clampL(em,uEmCap);if(uEnvOn>.5){vec3 R=reflect(-V,N);spc+=textureLod(uEnv,R,rough*7.).rgb*(F0*ab.x+ab.y);}
   #endif
-  oLit=vec4(uView==1?dif/PI_+spc:uView==2?sky/PI_:em+dif*A.rgb*kd/PI_+spc,contact);}
+  oLit=vec4(uView==1?dif/PI_+spc:uView==2?sky/PI_:em+clampL(dif*A.rgb*kd/PI_+spc,500.)/* white is near 15. A point a hand's breadth from a lamp that visits few passes reached 1e5 in one pass, and bloom made a one-frame flash of it */,contact);}
 }`);
 
 /* ---------- reflections: planar mirror, screen space, environment ---------- */
