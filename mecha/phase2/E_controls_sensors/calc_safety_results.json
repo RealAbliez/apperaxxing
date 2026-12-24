@@ -34,38 +34,21 @@
   },
   {
    "id": "SF02",
-   "name": "Load holding, valve fault or power loss (per leg)",
+   "name": "Load holding: valve fault, hose burst, power loss (per leg)",
    "required": "e",
    "provisional": false,
-   "category": "3",
+   "category": "4",
    "MTTFd": [
-    22,
-    16
+    38,
+    57
    ],
-   "MTTFd_used": 19,
-   "DCavg": 93,
-   "PL_table": "d",
-   "PFHd": 7.5e-07,
-   "PL_formula": "d",
-   "PL": "d",
-   "ok": false
-  },
-  {
-   "id": "SF02",
-   "name": "Load holding, hose burst (one port, one valve)",
-   "required": "e",
-   "provisional": false,
-   "category": "2",
-   "MTTFd": [
-    52
-   ],
-   "MTTFd_used": 52,
-   "DCavg": 92,
-   "PL_table": "d",
-   "PFHd": 3.7e-07,
-   "PL_formula": "d",
-   "PL": "d",
-   "ok": false
+   "MTTFd_used": 48,
+   "DCavg": 99,
+   "PL_table": "e",
+   "PFHd": 8.1e-08,
+   "PL_formula": "e",
+   "PL": "e",
+   "ok": true
   },
   {
    "id": "SF03",
@@ -105,7 +88,7 @@
   },
   {
    "id": "SF04",
-   "name": "Uphill-shift check, 0.10 m present on slopes",
+   "name": "Uphill-shift check, trips below 0.10 m",
    "required": "d",
    "provisional": false,
    "category": "3",
@@ -322,17 +305,35 @@
   {
    "id": "EX4",
    "name": "Feed-force limiter on the arm (package C)",
-   "required": "d",
+   "required": "e",
    "provisional": false,
+   "category": "4",
+   "MTTFd": [
+    39,
+    44
+   ],
+   "MTTFd_used": 42,
+   "DCavg": 99,
+   "PL_table": "e",
+   "PFHd": 8.8e-08,
+   "PL_formula": "e",
+   "PL": "e",
+   "ok": true
+  },
+  {
+   "id": "EX4b",
+   "name": "Feed-speed trip at 24 mm/s (jammed feed valve)",
+   "required": "d",
+   "provisional": true,
    "category": "3",
    "MTTFd": [
-    23,
-    38
+    24,
+    21
    ],
-   "MTTFd_used": 31,
+   "MTTFd_used": 23,
    "DCavg": 91,
    "PL_table": "d",
-   "PFHd": 5.2e-07,
+   "PFHd": 7.1e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -341,7 +342,7 @@
    "id": "EX5",
    "name": "Uncrewed trial mode: cab proved empty, enable held outside",
    "required": "d",
-   "provisional": true,
+   "provisional": false,
    "category": "3",
    "MTTFd": [
     24,
@@ -374,29 +375,6 @@
    "ok": true
   }
  ],
- "PLe": [
-  [
-   "SF01",
-   23,
-   18,
-   1.8e-07,
-   "d"
-  ],
-  [
-   "SF02",
-   22,
-   16,
-   2e-07,
-   "d"
-  ],
-  [
-   "SF03",
-   79,
-   38,
-   6.2e-08,
-   "e"
-  ]
- ],
  "supervisor": [
   [
    "base",
@@ -404,7 +382,16 @@
    38,
    115,
    99,
-   6.5e-08,
+   8.5e-08,
+   "e"
+  ],
+  [
+   "base",
+   "SF02 load holding",
+   38,
+   57,
+   99,
+   8.1e-08,
    "e"
   ],
   [
@@ -413,7 +400,16 @@
    60,
    130,
    99,
-   5.1e-08,
+   7.1e-08,
+   "e"
+  ],
+  [
+   "base",
+   "EX4 feed limiter",
+   39,
+   44,
+   99,
+   8.8e-08,
    "e"
   ],
   [
@@ -422,7 +418,16 @@
    30,
    92,
    99,
-   7.8e-08,
+   9.8e-08,
+   "e"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "SF02 load holding",
+   30,
+   45,
+   99,
+   9.9e-08,
    "e"
   ],
   [
@@ -431,8 +436,17 @@
    48,
    104,
    99,
-   5.9e-08,
+   7.9e-08,
    "e"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "EX4 feed limiter",
+   31,
+   36,
+   99,
+   1.1e-07,
+   "d"
   ],
   [
    "coverage 95 %, not 99",
@@ -440,7 +454,16 @@
    38,
    115,
    95,
-   8.6e-08,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF02 load holding",
+   38,
+   57,
+   95,
+   1.2e-07,
    "d"
   ],
   [
@@ -449,7 +472,16 @@
    60,
    130,
    95,
-   6.2e-08,
+   8.2e-08,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "EX4 feed limiter",
+   39,
+   44,
+   95,
+   1.4e-07,
    "d"
   ],
   [
@@ -458,7 +490,16 @@
    38,
    115,
    99,
-   1.3e-07,
+   1.5e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF02 load holding",
+   38,
+   57,
+   99,
+   1.6e-07,
    "d"
   ],
   [
@@ -467,30 +508,66 @@
    60,
    130,
    99,
-   9.2e-08,
-   "e"
+   1.1e-07,
+   "d"
   ],
   [
-   "pilot valves 300 y (500 000 to a million operations a year)",
+   "common cause 5 %, not 2",
+   "EX4 feed limiter",
+   39,
+   44,
+   99,
+   1.7e-07,
+   "d"
+  ],
+  [
+   "next hydraulic class down: leg checks 300 y, arm valves 600 y",
    "SF01 lift permission",
-   43,
-   186,
+   38,
+   115,
    99,
-   5.6e-08,
+   8.5e-08,
    "e"
   ],
   [
-   "pilot valves 300 y (500 000 to a million operations a year)",
-   "SF03 landing proof",
-   75,
-   230,
+   "next hydraulic class down: leg checks 300 y, arm valves 600 y",
+   "SF02 load holding",
+   26,
+   34,
    99,
-   4.1e-08,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "next hydraulic class down: leg checks 300 y, arm valves 600 y",
+   "SF03 landing proof",
+   60,
+   130,
+   99,
+   7.1e-08,
    "e"
+  ],
+  [
+   "next hydraulic class down: leg checks 300 y, arm valves 600 y",
+   "EX4 feed limiter",
+   32,
+   40,
+   99,
+   1e-07,
+   "d"
   ],
   [
    "pressure sensor at 100 y, not 981",
    "SF01 lift permission",
+   38,
+   38,
+   99,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "pressure sensor at 100 y, not 981",
+   "SF02 load holding",
    38,
    38,
    99,
@@ -503,7 +580,16 @@
    60,
    60,
    99,
-   6.4e-08,
+   8.4e-08,
+   "e"
+  ],
+  [
+   "pressure sensor at 100 y, not 981",
+   "EX4 feed limiter",
+   39,
+   44,
+   99,
+   8.8e-08,
    "e"
   ],
   [
@@ -512,10 +598,167 @@
    12,
    67,
    99,
-   1.6e-07,
+   1.8e-07,
    "d"
+  ],
+  [
+   "an extra output switch at 200 y in each channel",
+   "SF01 lift permission",
+   32,
+   73,
+   99,
+   1e-07,
+   "d"
+  ],
+  [
+   "an extra output switch at 200 y in each channel",
+   "SF03 landing proof",
+   46,
+   79,
+   99,
+   8.5e-08,
+   "e"
+  ],
+  [
+   "an extra output switch at 200 y in each channel",
+   "EX4 feed limiter",
+   32,
+   36,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "PL d controllers in place of the F35 pair",
+   "SF01 lift permission",
+   38,
+   115,
+   99,
+   2.5e-07,
+   "d"
+  ],
+  [
+   "PL d controllers in place of the F35 pair",
+   "SF02 load holding",
+   38,
+   57,
+   99,
+   2.6e-07,
+   "d"
+  ],
+  [
+   "PL d controllers in place of the F35 pair",
+   "SF03 landing proof",
+   60,
+   130,
+   99,
+   2.3e-07,
+   "d"
+  ],
+  [
+   "PL d controllers in place of the F35 pair",
+   "EX4 feed limiter",
+   39,
+   44,
+   99,
+   2.7e-07,
+   "d"
+  ],
+  [
+   "load pins at 300 y a channel, not 100",
+   "SF01 lift permission",
+   75,
+   115,
+   99,
+   6.8e-08,
+   "e"
+  ],
+  [
+   "load pins at 300 y a channel, not 100",
+   "SF02 load holding",
+   50,
+   57,
+   99,
+   7.1e-08,
+   "e"
+  ],
+  [
+   "load pins at 300 y a channel, not 100",
+   "SF03 landing proof",
+   100,
+   130,
+   99,
+   6.2e-08,
+   "e"
+  ],
+  [
+   "load pins at 300 y a channel, not 100",
+   "EX4 feed limiter",
+   80,
+   109,
+   99,
+   4.7e-08,
+   "e"
+  ],
+  [
+   "load pins at 300 y, everything else 20 % lower",
+   "SF01 lift permission",
+   67,
+   92,
+   99,
+   7.3e-08,
+   "e"
+  ],
+  [
+   "load pins at 300 y, everything else 20 % lower",
+   "SF02 load holding",
+   41,
+   45,
+   99,
+   8.5e-08,
+   "e"
+  ],
+  [
+   "load pins at 300 y, everything else 20 % lower",
+   "SF03 landing proof",
+   86,
+   104,
+   99,
+   6.7e-08,
+   "e"
+  ],
+  [
+   "load pins at 300 y, everything else 20 % lower",
+   "EX4 feed limiter",
+   72,
+   102,
+   99,
+   5e-08,
+   "e"
   ]
  ],
+ "sf02_B": {
+  "B_channels": [
+   52,
+   55
+  ],
+  "B_PFHd": 6.1e-08,
+  "mine": [
+   57,
+   60,
+   5.6e-08
+  ],
+  "hydraulics_and_outputs_only": 4.6e-08
+ },
+ "f35_io_per_channel": {
+  "analogue": 12,
+  "outputs": 13,
+  "one_F35": [
+   8,
+   8
+  ],
+  "units": 2
+ },
  "enc24": 1.0742188140364045e-06,
  "minus20": [
   [
@@ -525,12 +768,6 @@
    1.1e-06
   ],
   [
-   "SF02",
-   "Load holding, valve fault or power loss (per leg)",
-   "c",
-   1e-06
-  ],
-  [
    "SF16",
    "Foot-camera integrity",
    "b",
@@ -538,34 +775,34 @@
   ]
  ],
  "sf02_no_vent_test": [
-  65,
-  "c"
+  73,
+  "d"
  ],
  "ops_per_walking_hour": 1800.0,
  "sf02_classes": [
   [
    150,
    [
-    22,
-    16
+    16,
+    19
    ],
-   7.5e-07
+   2.2e-07
   ],
   [
    300,
    [
-    40,
-    21
+    26,
+    34
    ],
-   4.7e-07
+   1.2e-07
   ],
   [
    600,
    [
-    67,
-    26
+    38,
+    57
    ],
-   3.6e-07
+   8.1e-08
   ]
  ],
  "wiring": {
@@ -616,16 +853,16 @@
    "status": "as designed"
   },
   {
-   "part": "Supervisor unit",
-   "legs it serves": "all eight, supply of WE1 or of WE2 only",
-   "effect": "the other unit still blocks the lift",
+   "part": "Supervisor channel A or B",
+   "legs it serves": "all eight, one stage of SE and WE only",
+   "effect": "the other channel still blocks the lift and holds the load",
    "status": "as designed"
   },
   {
    "part": "Gait computer",
    "legs it serves": "all eight spools, SE1, WE1 command",
-   "effect": "cannot lift. **It can move the spools of all loaded legs at once: every corner controller must then shut its valves**",
-   "status": "PL d, SF02"
+   "effect": "cannot lift. **It can move the spools of all loaded legs at once: SF02 must then shut the holding valves**",
+   "status": "SF02"
   },
   {
    "part": "Pilot supply 120 bar or 16 bar",
@@ -635,9 +872,9 @@
   },
   {
    "part": "Pilot drain line",
-   "legs it serves": "all eight if shared",
-   "effect": "blocked or pressurised: holding valves of many legs may shut late or not at all",
-   "status": "**OPEN: B to give each leg its own vent**"
+   "legs it serves": "SE2 and WE2: one diagonal pair. SE1 and WE1: all eight",
+   "effect": "a blocked drain disables one stage only; the other stage holds; found by the vent test",
+   "status": "closed by B"
   },
   {
    "part": "Prefill accumulator",
@@ -649,7 +886,7 @@
    "part": "Dirty or aerated oil",
    "legs it serves": "all eight",
    "effect": "holding valves of several legs may stick",
-   "status": "**OPEN: 2 % shared cause alone is 1.2e-7 per h (D)**"
+   "status": "**OPEN: both stages use the same oil. 2 % shared cause over eight legs, D method, is now 1.3e-8 per h**"
   }
  ],
  "bus safety bus per leg pair": 26,
@@ -666,11 +903,11 @@
    60
   ],
   [
-   "PL e supervisor, 2 units, with heater",
+   "PL e supervisor, 4 units, with heater",
    1,
-   45,
+   80,
    1,
-   45
+   80
   ],
   [
    "gait computer",
@@ -695,10 +932,10 @@
   ],
   [
    "pressure transmitters",
-   89,
+   97,
    0.5,
    1,
-   44
+   48
   ],
   [
    "ankle pins, inertial units, switches",
@@ -778,20 +1015,26 @@
    210
   ]
  ],
- "run_W": 2563,
- "conn_W": 3533,
- "stopped_W": 450,
- "hold_h": 5.8,
+ "run_W": 2602,
+ "conn_W": 3572,
+ "stopped_W": 485,
+ "hold_h": 5.3,
  "signals": [
-  340,
-  229
+  367,
+  246
  ],
  "counts": {
-  "P92S": 81,
+  "P92S": 89,
   "WV58MR": 30,
   "IMS365R": 3
  },
- "mass_kg": 499,
- "cost_gbp": 270280,
+ "extra_cable_kg": 2.9,
+ "box": {
+  "shell_and_plate_kg": 16.6,
+  "same_in_steel_kg": 29.3,
+  "contents_allowance_kg": 21
+ },
+ "mass_kg": 498,
+ "cost_gbp": 308760,
  "staff_py": 49.5
 }

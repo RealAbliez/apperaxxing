@@ -82,5 +82,6 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - Escape ladders both sides: L2-L3 and R2-R3 (A).
 - **Test-programme rule, needs client agreement at the gate:** nobody on board above 10 deg until D's three conditions in its report are met.
 - Hip reliefs are bench-set at 341 bar and sealed, opening 332-350 bar (B).
-- Two HIMatrix F35 units with paired sensors carry SF01, SF03 and the limiter (E). Series holding valves carry SF02 (B). Separate WE1 and WE2 supplies and a pilot drain per leg (CR-E8).
+- Four HIMatrix F35 units with paired sensors carry SF01, SF03 and the limiter (E). Series holding valves carry SF02 (B). Separate WE1 and WE2 supplies and a pilot drain per leg (CR-E8).
 - Walking on seven legs is limited to 10 deg; above that the machine locks and is recovered (CR-E9).
+- Uphill-shift monitor trips at 0.10 m; body shift along a 0.5 m step is 0.51 m (E). A second independent shut-off in the arm supply completes the limiter's second channel (CR-E12, B).

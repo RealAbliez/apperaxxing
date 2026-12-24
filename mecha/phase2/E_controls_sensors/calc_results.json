@@ -1,41 +1,41 @@
 {
  "leg_stiffness_MN_m": {
-  "cylinders only": 25.9,
-  "bench floor": 15.5,
-  "loose rubble": 10.4
+  "cylinders only": 28.1,
+  "bench floor": 16.3,
+  "loose rubble": 10.7
  },
  "kN_per_10mm_at_that_foot": [
-  81,
-  112,
-  112,
-  81
+  86,
+  118,
+  118,
+  86
  ],
  "mm_low_until_foot_unloads": 8,
- "mm_high_until_202kN": 10,
+ "mm_high_until_202kN": 9,
  "no_sharing_bench floor": {
   "height sd mm": 10.0,
-  "rms error kN": 84,
-  "rms % of mean": 90,
+  "rms error kN": 86,
+  "rms % of mean": 92,
   "worst foot, median and 95 % kN": [
-   229,
-   325
+   234,
+   333
   ],
   "median feet carrying load": 6.0
  },
  "no_sharing_loose rubble": {
   "height sd mm": 30.0,
-  "rms error kN": 109,
-  "rms % of mean": 117,
+  "rms error kN": 111,
+  "rms % of mean": 118,
   "worst foot, median and 95 % kN": [
-   285,
-   373
+   288,
+   375
   ],
   "median feet carrying load": 5.0
  },
- "hip_bar_mean_load": 45,
+ "hip_bar_mean_load": 41,
  "sensor_drift_estimate_kN": {
   "5 % of reading": 1.8,
-  "2.5 % of 600 bar span": 11.7
+  "2.5 % of 600 bar span": 12.8
  },
  "sensor_drift_real_load": {
   "5 % of reading": {
@@ -44,25 +44,25 @@
    "worst neighbour kN": 0.6
   },
   "2.5 % of span": {
-   "kN": 8.5,
-   "% of mean": 9.1,
-   "worst neighbour kN": 3.8
+   "kN": 9.3,
+   "% of mean": 9.9,
+   "worst neighbour kN": 4.2
   }
  },
- "foot_load_sd_kN": 3.3,
- "weight_check_kN": 28.2,
+ "foot_load_sd_kN": 3.4,
+ "weight_check_kN": 29.0,
  "sharing_bandwidth_Hz": {
   "15 ms": 3.0,
   "35 ms": 1.7
  },
  "body_modes_Hz": {
-  "bounce": 6.4,
-  "pitch": 8.0,
+  "bounce": 6.6,
+  "pitch": 8.2,
   "body loop at a quarter": 1.6
  },
  "settle_30mm_sharing_on": {
   "lowest_kN": 0,
-  "back_within_20pct_s": 0.41,
+  "back_within_20pct_s": 0.43,
   "ripple_kN": 0.0
  },
  "settle_30mm_sharing_off": {
@@ -92,49 +92,68 @@
    "pressure gain": 0.028
   }
  },
- "lean_no shift, 5 deg levelling": {
-  "worst surviving foot kN": 365,
-  "hip bar, scaled from W4 349 bar at 376 kN": 339,
+ "lean_normal, 20 deg lean": {
+  "worst surviving foot kN": 356,
+  "hip bar at worst reach (W4 scaled by foot load)": 306,
   "pressures in the pose, hip knee yaw": [
-   187,
-   174,
-   238
+   146,
+   162,
+   210
   ],
-  "margin after losing a leg m": 0.14,
-  "below relief": true
+  "margin after losing a leg m": 0.18,
+  "at or below 332": true
  },
- "lean_shift 0.10, 5 deg": {
-  "worst surviving foot kN": 344,
-  "hip bar, scaled from W4 349 bar at 376 kN": 319,
+ "lean_trip, 22 deg and 0.10 m": {
+  "worst surviving foot kN": 382,
+  "hip bar at worst reach (W4 scaled by foot load)": 328,
   "pressures in the pose, hip knee yaw": [
-   170,
-   151,
-   226
+   157,
+   185,
+   240
   ],
-  "margin after losing a leg m": 0.24,
-  "below relief": true
+  "margin after losing a leg m": 0.09,
+  "at or below 332": true
  },
- "lean_shift 0.10, 3 deg": {
-  "worst surviving foot kN": 358,
-  "hip bar, scaled from W4 349 bar at 376 kN": 332,
+ "lean_trip, start from square": {
+  "worst surviving foot kN": 383,
+  "hip bar at worst reach (W4 scaled by foot load)": 329,
   "pressures in the pose, hip knee yaw": [
-   180,
-   165,
+   161,
+   183,
    256
   ],
-  "margin after losing a leg m": 0.17,
-  "below relief": true
+  "margin after losing a leg m": 0.09,
+  "at or below 332": true
  },
- "lean_shift 0.10, none": {
-  "worst surviving foot kN": 393,
-  "hip bar, scaled from W4 349 bar at 376 kN": 364,
+ "lean_no levelling": {
+  "worst surviving foot kN": 389,
+  "hip bar at worst reach (W4 scaled by foot load)": 334,
   "pressures in the pose, hip knee yaw": [
-   191,
-   191,
-   305
+   176,
+   189,
+   303
   ],
-  "margin after losing a leg m": 0.07,
-  "below relief": false
+  "margin after losing a leg m": 0.11,
+  "at or below 332": false
+ },
+ "released_all": {
+  "manoeuvres and trip repeats": 25,
+  "any fail": [],
+  "highest walking bar": [
+   "T 14 along a 0.5 m step under the body, 25 deg",
+   268
+  ],
+  "highest after a leg loss, worst reach": [
+   "T 8 25 deg start from square stance, stride 0.8",
+   329
+  ],
+  "highest after a leg loss, in the pose": 257,
+  "lowest margins": [
+   1.56,
+   0.09
+  ],
+  "highest foot after a leg loss kN": 383,
+  "W4 kN": 379.6
  },
  "imu_window_deg": {
   "single unit at 25 C": 0.3,
@@ -142,18 +161,18 @@
   "22 deg limit minus 20 normal": 2.0
  },
  "shift_monitor": {
-  "hip bar at 22 deg lean after a leg loss, by shift": {
-   "0.00": 364,
-   "0.04": 348,
-   "0.06": 340,
+  "hip bar astern at 22 deg after a leg loss, by shift": {
+   "0.00": 367,
    "0.08": 336,
-   "0.08, astern": 352,
-   "0.10, astern": 343
+   "0.12": 320,
+   "0.10": 328
   },
-  "lowest relief (5 % low)": 332,
+  "lowest relief opening": 332.0,
+  "smallest shift that stays at 332 bar, m": 0.09,
   "shift error 1 sd mm (joint angles and tilt, section 3)": 13,
-  "trip below, measured m": 0.08,
-  "true shift at trip, 2 sd low, m": 0.054
+  "trip below, measured m": 0.1,
+  "true shift at trip, 2 sd low, m": 0.07400000000000001,
+  "hip bar there": 338
  },
  "margin_error_joint angles": {
   "1 sd mm": 9,
@@ -161,9 +180,9 @@
   "1 in 740 mm": -24
  },
  "margin_error_body tilt": {
-  "1 sd mm": 9,
+  "1 sd mm": 10,
   "mean mm": 0,
-  "1 in 740 mm": -29
+  "1 in 740 mm": -30
  },
  "margin_error_mass model": {
   "1 sd mm": 18,
@@ -180,37 +199,37 @@
   "mean mm": 0,
   "1 in 740 mm": -79
  },
- "rock_500kg_mm": 35,
+ "rock_500kg_mm": 34,
  "cop_check_mm": [
-  45,
-  43
+  46,
+  44
  ],
  "cut_all_feet": [
-  3.05,
-  1.98
+  3.07,
+  1.99
  ],
  "cut_leg_lost": {
-  "L1": 2.2,
-  "L2": 3.05,
-  "L3": 3.05,
-  "L4": 2.35,
-  "R1": 2.2,
-  "R2": 3.05,
-  "R3": 3.05,
-  "R4": 2.35
+  "L1": 2.18,
+  "L2": 3.07,
+  "L3": 3.07,
+  "L4": 2.39,
+  "R1": 2.18,
+  "R2": 3.07,
+  "R3": 3.07,
+  "R4": 2.38
  },
  "proof_load": {
   "highest static share in the coming stance kN": [
-   97,
-   189
+   98,
+   190
   ],
   "load that can be applied kN": [
-   235,
-   391
+   239,
+   392
   ],
   "ratio min / median": [
    1.73,
-   2.0
+   2.03
   ],
   "share of landings that reach 1.1": 1.0
  },
@@ -259,31 +278,31 @@
   "fault to shut ms": 86,
   "after detection ms": 69,
   "load kept %, foot stiffness 10 MN/m": 76,
-  "same, 15.5 MN/m on hard floor": 63
+  "same, 16.3 MN/m on hard floor": 61
  },
  "react, same, 10 ms task": {
   "fault to shut ms": 96,
   "after detection ms": 79,
   "load kept %, foot stiffness 10 MN/m": 73,
-  "same, 15.5 MN/m on hard floor": 58
+  "same, 16.3 MN/m on hard floor": 56
  },
  "react, same, 10 ms task, pilot 30 ms": {
   "fault to shut ms": 111,
   "after detection ms": 94,
   "load kept %, foot stiffness 10 MN/m": 69,
-  "same, 15.5 MN/m on hard floor": 52
+  "same, 16.3 MN/m on hard floor": 49
  },
  "react, pressure over CAN to one central controller, 10 ms": {
   "fault to shut ms": 127,
   "after detection ms": 110,
   "load kept %, foot stiffness 10 MN/m": 64,
-  "same, 15.5 MN/m on hard floor": 45
+  "same, 16.3 MN/m on hard floor": 42
  },
  "react, 5 mm cylinder movement on CAN encoders": {
   "fault to shut ms": 225,
   "after detection ms": 91,
   "load kept %, foot stiffness 10 MN/m": 37,
-  "same, 15.5 MN/m on hard floor": 2
+  "same, 16.3 MN/m on hard floor": -3
  },
  "react_plus20": {
   "5 ms task, valves 20 % slower ms": 97,

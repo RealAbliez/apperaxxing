@@ -20,9 +20,9 @@ items:
   source: S-E1
   status: '24 inputs read 4-20 mA direct, 12 more read 0-32 V through a 250 ohm shunt; 31 needed. TO VERIFY: 5 ms task, PFHd, safety rating of the shunt inputs'
 - id: E-24
-  name: PL e supervisor controller (lift permission and landing proof)
+  name: PL e supervisor controller, two per channel (lift permission, landing proof, load holding, feed limiter)
   assembly: CS
-  qty: 2
+  qty: 4
   make_or_buy: buy
   maker: HIMA
   model: HIMatrix F35
@@ -35,17 +35,17 @@ items:
     basis: engineering estimate, no quotation
   supplier: HIMA
   source: S-E20
-  status: 8 safe analogue inputs, 24 inputs, 8 outputs each; variant, mass, output current, temperature and vibration rating TO VERIFY
+  status: '8 analogue inputs, 24 inputs, 8 outputs each; one channel needs 12 and 13. Excerpt for variant F35 011: 1.2 kg, -20 to 60 C. PFHd, output current and vibration rating TO VERIFY'
 - id: E-25
-  name: Spring-mounted heated tray for the supervisor, inside the main electrics box
+  name: Spring-mounted heated tray for the four supervisor units, inside the main electrics box
   assembly: CS
   qty: 1
   make_or_buy: make
   maker: '-'
   model: '-'
-  unit_mass_kg: 2
+  unit_mass_kg: 3
   unit_cost_gbp:
-    value: 900
+    value: 1200
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 8
@@ -54,9 +54,9 @@ items:
   source: '-'
   status: to design
 - id: E-26
-  name: Pressure switch on the WE pilot lines, 2 per leg
+  name: 'Pressure switch: WE pilot lines, 2 per leg, and arm shut-offs, 2'
   assembly: CS
-  qty: 16
+  qty: 18
   make_or_buy: buy
   maker: various
   model: TO VERIFY
@@ -71,15 +71,15 @@ items:
   source: '-'
   status: model open
 - id: E-27
-  name: Extra cable, supervisor to legs
+  name: Extra cable, supervisor to legs and to the hitch
   assembly: CS
   qty: 1
   make_or_buy: make
   maker: igus cable
   model: chainflex CF9 / CF77.UL.D
-  unit_mass_kg: 8
+  unit_mass_kg: 10.9
   unit_cost_gbp:
-    value: 1500
+    value: 1900
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 10
@@ -190,9 +190,9 @@ items:
   source: '-'
   status: screws to the sensor pads A provides on the pin ends
 - id: E-06
-  name: 'Pressure transmitter, SIL 2: 8 pilot lines, 13 central, 4 arm. The 56 leg units are in package B bill; use this model there'
+  name: 'Pressure transmitter, SIL 2: 16 pilot lines, 13 central, 4 arm. The 56 leg units are in package B bill; use this model there'
   assembly: CS
-  qty: 25
+  qty: 33
   make_or_buy: buy
   maker: Danfoss
   model: DST P92S
@@ -224,39 +224,39 @@ items:
   source: S-E6
   status: certificate TO VERIFY (sources disagree)
 - id: E-08
-  name: Ankle load pin, redundant, made to measure (extra mass over a plain pin)
+  name: Ankle load pin, two separate channels, made to measure (extra mass over a plain pin)
   assembly: CS
   qty: 8
   make_or_buy: buy
-  maker: BROSA
-  model: 0201 family, special
+  maker: Magtrol
+  model: LE 600 dual-channel class, special
   unit_mass_kg: 1.5
   unit_cost_gbp:
-    value: 2800
+    value: 4500
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 20
     basis: engineering estimate, no quotation
-  supplier: BROSA
-  source: S-E10
-  status: PL c only; used for diagnosis
+  supplier: Magtrol
+  source: S-E22
+  status: 'excerpt: LE 6xx dual channel is Category 4, PL e, SIL 3; replaces a PL c pin. Size, sealing, range, response and PFHd TO VERIFY'
 - id: E-23
-  name: Hitch load pin for the feed-force limiter, made to measure
+  name: Hitch load pins, wrist and tilt link, two axes, two separate channels each (extra mass over the plain pins in package C pin set)
   assembly: CS
-  qty: 1
+  qty: 2
   make_or_buy: buy
-  maker: BROSA
-  model: 0201 family, special
-  unit_mass_kg: 4
+  maker: Magtrol
+  model: LE 600 dual-channel class, special
+  unit_mass_kg: 1.5
   unit_cost_gbp:
-    value: 3500
+    value: 6000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 20
     basis: engineering estimate, no quotation
-  supplier: BROSA
-  source: S-E10
-  status: needed by package C CR-C3; two-axis version TO VERIFY
+  supplier: Magtrol
+  source: S-E22
+  status: as E-08. Two-axis version TO VERIFY; same part as C-HI-02, count once
 - id: E-09
   name: Lidar for footholds
   assembly: CS
@@ -394,22 +394,22 @@ items:
   source: '-'
   status: to design
 - id: E-19
-  name: Main electrics box, fuses, relays, 24 V distribution
+  name: Main electrics box in aluminium, fuses, relays, 24 V distribution
   assembly: CS
   qty: 1
   make_or_buy: make
   maker: '-'
   model: '-'
-  unit_mass_kg: 45
+  unit_mass_kg: 38
   unit_cost_gbp:
-    value: 11000
+    value: 11500
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 10
     basis: engineering estimate, no quotation
   supplier: panel shop
   source: '-'
-  status: to design
+  status: to design; 21 kg allowance for fuses, relays, terminals, heater; replaces a 45 kg lump estimate
 - id: E-20
   name: Network switches, terminators, service port
   assembly: CS

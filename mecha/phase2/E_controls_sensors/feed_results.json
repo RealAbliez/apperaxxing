@@ -22,7 +22,7 @@
   "within M2": false
  },
  "20 mm/s, 120 ms (delay 20 % longer)": {
-  "hitch_kN": 137,
+  "hitch_kN": 138,
   "arm_kN": 123,
   "within M2": true
  },
@@ -47,7 +47,7 @@
   "within M2": true
  },
  "110 mm/s (130 l/min, valve jammed open), 100 ms": {
-  "hitch_kN": 329,
+  "hitch_kN": 330,
   "arm_kN": 200,
   "within M2": false
  }

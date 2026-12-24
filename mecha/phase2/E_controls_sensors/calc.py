@@ -1,5 +1,5 @@
 """Package E calculations other than the gait (gait_check.py) and the safety functions (calc_safety.py): load sharing, loops, centre-of-mass error,
-cutting stance, landing test, reaction time. SI, kN, m, bar. Assumed inputs are marked A-E. About 40 s."""
+cutting stance, landing test, reaction time. SI, kN, m, bar. Assumed inputs are marked A-E. A few seconds."""
 import math,json,time; import numpy as np; from scipy.optimize import linprog,brentq
 from gait_check import *
 t0=time.time(); rng=np.random.default_rng(1); R={}
@@ -60,12 +60,14 @@ for Td in (.010,.015,.035):
 nk=max((Kv for Kv in np.arange(.1,14,.1) if yaw(Kv,0,.015)>=.35),default=0); out('yaw_no_pressure_feedback',{'damping at gain 2/s':round(z0,2),'highest gain for damping 0.35':round(float(nk),1)},'leg yaw 3.7 Hz (package B), position loop alone'); out('yaw_with_pressure_feedback',best,'with washed-out pressure feedback (0.3 Hz), highest gain that keeps damping 0.35, by loop delay')
 print('--- 2b lean limit'); G=json.load(open(HERE/'gait_check_results.json'))
 W4=(LD['joints']['pressure_bar_W4']['hip'],LD['foot']['W4_leg_lost_static_vertical'])
-for nm,kk in (('no shift, 5 deg levelling','0 ahead, no uphill shift'),('shift 0.10, 5 deg','3 25 deg ahead, stride 1.0'),('shift 0.10, 3 deg','S levelling only 3 deg'),('shift 0.10, none','S levelling only 0 deg')): F_=G[kk]['foot_kN'][1]; out('lean_'+nm,{'worst surviving foot kN':F_,f'hip bar, scaled from W4 {W4[0]} bar at {W4[1]:.0f} kN':round(W4[0]*F_/W4[1]),'pressures in the pose, hip knee yaw':G[kk]['bar_leg_lost'],'margin after losing a leg m':G[kk]['leg_lost'],'below relief':bool(W4[0]*F_/W4[1]<P_REL)},f'25 deg slope, {nm}')
+hp=lambda k_: G[k_]['bar_leg_lost_worst_reach'][0]; brief=lambda k_: {'worst surviving foot kN':G[k_]['foot_kN'][1],'hip bar at worst reach (W4 scaled by foot load)':hp(k_),'pressures in the pose, hip knee yaw':G[k_]['bar_leg_lost'],'margin after losing a leg m':G[k_]['leg_lost'],'at or below 332':bool(hp(k_)<=P_REL)}
+for nm,kk in (('normal, 20 deg lean','4 25 deg astern, stride 1.0'),('trip, 22 deg and 0.10 m','T 4 25 deg astern, stride 1.0'),('trip, start from square','T 8 25 deg start from square stance, stride 0.8'),('no levelling','S levelling only 0 deg')): out('lean_'+nm,brief(kk),nm)
+rel=[k_ for k_ in G if k_[0] in '123456789T' and not k_.startswith('15')]; wl=max(rel,key=hp); ww=max(rel,key=lambda k_:max(G[k_]['bar_with_0p47'])); out('released_all',{'manoeuvres and trip repeats':len(rel),'any fail':[k_ for k_ in rel if G[k_]['fails']],'highest walking bar':[ww,max(G[ww]['bar_with_0p47'])],'highest after a leg loss, worst reach':[wl,hp(wl)],'highest after a leg loss, in the pose':max(max(G[k_]['bar_leg_lost']) for k_ in rel),'lowest margins':[min(G[k_]['margin'] for k_ in rel),min(G[k_]['leg_lost'] for k_ in rel)],'highest foot after a leg loss kN':max(G[k_]['foot_kN'][1] for k_ in rel),'W4 kN':W4[1]},'released manoeuvres, normal and at the trip')
 out('imu_window_deg',{'single unit at 25 C':.3,'single unit over full temperature':.8,'22 deg limit minus 20 normal':2.0},'lean accuracy against the trip window')
-SHF={x:round(W4[0]*G[f'S lean 22 deg, uphill shift {x}']['foot_kN'][1]/W4[1]) for x in ('0.00','0.04','0.06','0.08','0.08, astern','0.10, astern')}; out('shift_monitor',{'hip bar at 22 deg lean after a leg loss, by shift':SHF,'lowest relief (5 % low)':round(.95*P_REL),'shift error 1 sd mm (joint angles and tilt, section 3)':13,'trip below, measured m':.08,'true shift at trip, 2 sd low, m':.054},'uphill shift check')
+SHF={x:hp(f'S lean 22 deg, uphill shift {x}, astern') for x in ('0.00','0.08','0.12')}; SHF['0.10']=hp('T 4 25 deg astern, stride 1.0'); sl=(SHF['0.08']-SHF['0.10'])/.02; out('shift_monitor',{'hip bar astern at 22 deg after a leg loss, by shift':SHF,'lowest relief opening':P_REL,'smallest shift that stays at 332 bar, m':round(.10-(P_REL-SHF['0.10'])/sl,3),'shift error 1 sd mm (joint angles and tilt, section 3)':13,'trip below, measured m':SHT,'true shift at trip, 2 sd low, m':SHT-.026,'hip bar there':round(SHF['0.10']+.026*sl)},'uphill shift check')
 print('--- 3 centre-of-mass and margin error (Monte Carlo, worst case of gait_check case 3)')
-S3=Sim(Terr(slope(315)),walk(1.,8),WAVE,sway=.10,press=False); ids=[0,1,4,5,6,7]; F0=np.array([S3.foot(i,((0-1-S3.sw[i])//8)*8+S3.sw[i]+1) for i in ids]); q,psi,g=S3.at(0); Rb=basis(g*math.tan(rd(20))/math.tan(rd(25)),psi)
-v=F0@Rb[:,2]; Q3=np.array([*(q+.10*g/np.linalg.norm(g)),0]); Q3[2]=((F0-Q3)@Rb[:,2]).mean()/Rb[2,2]; gc=Q3+Rb@(CG-np.array([XR,0,0])); m0=mrg(F0,gc,ACC); print('margin before error',round(float(m0),3))
+S3=Sim(Terr(slope(315)),walk(1.,8),WAVE,sway=SWU,press=False); ids=[0,1,4,5,6,7]; F0=np.array([S3.foot(i,((0-1-S3.sw[i])//8)*8+S3.sw[i]+1) for i in ids]); q,psi,g=S3.at(0); Rb=basis(g*math.tan(rd(20))/math.tan(rd(25)),psi)
+v=F0@Rb[:,2]; Q3=np.array([*(q+SWU*g/np.linalg.norm(g)),0]); Q3[2]=((F0-Q3)@Rb[:,2]).mean()/Rb[2,2]; gc=Q3+Rb@(CG-np.array([XR,0,0])); m0=mrg(F0,gc,ACC); print('margin before error',round(float(m0),3))
 def mc(which='all',sj=.25,simu=.20,smod=(.015,.015,.03),fluid=.05,mud=100,cargo=0.,n=6000):
     """A-E6 1 sd: joint angle 0.25 deg (sensor +/-0.1 at 20 C, drift, mounting), tilt 0.20 deg, weighed mass model 15/15/30 mm, fuel and water level 5 %, mud 100 kg per leg"""
     e=[]
@@ -93,11 +95,11 @@ def tip(ids,F):
             A3=np.array([*A_,0.]); tt=np.array([*(B_-A_),0.]); tt/=np.linalg.norm(tt); v=np.cross(tt,cg-A3); mg=Mx*9.81e-3*(math.sin(th10)*math.hypot(v[0],v[1])-math.cos(th10)*v[2]); mf=(np.cross(p-A3,dirs)@tt).max()*F*1.25
             if mf>0: b=min(b,-mg/mf)
     return round(float(b),2)
-FW=f.working_force_kN(c['tool']); A8=list(range(8)); out('cut_all_feet',[tip(A8,FW),tip(A8,80.)],'tipping factor at rated power and at stall (limits 1.5, 1.1; loads/stability.json gives 3.00, 1.95)'); out('cut_leg_lost',{IDS[i]:tip([j for j in A8 if j!=i],FW) for i in A8},'R29 tipping factor with that leg lost (limit 1.0)')
+FW=f.working_force_kN(c['tool']); A8=list(range(8)); out('cut_all_feet',[tip(A8,FW),tip(A8,80.)],'tipping factor at rated power and at stall (limits 1.5, 1.1)'); out('cut_leg_lost',{IDS[i]:tip([j for j in A8 if j!=i],FW) for i in A8},'R29 tipping factor with that leg lost (limit 1.0)')
 print('--- 5 landing test: load that can be put on the new foot, 25 deg, case 3'); rat=[]
 for a in range(0,360,45):
-    S_=Sim(Terr(slope(a)),walk(1.,8),WAVE,sway=.10,press=False); td=lambda j,kk: ((kk-1-S_.sw[j])//8)*8+S_.sw[j]+1
-    def gp(tt): q,psi,g=S_.at(tt); Rb=basis(g*math.tan(rd(20))/math.tan(rd(25)),psi); return (np.array([*(q+.10*g/np.linalg.norm(g)),0])+Rb@(CG-np.array([XR,0,0])))[:2]
+    S_=Sim(Terr(slope(a)),walk(1.,8),WAVE,sway=SWU,press=False); td=lambda j,kk: ((kk-1-S_.sw[j])//8)*8+S_.sw[j]+1
+    def gp(tt): q,psi,g=S_.at(tt); Rb=basis(g*math.tan(rd(20))/math.tan(rd(25)),psi); return (np.array([*(q+SWU*g/np.linalg.norm(g)),0])+Rb@(CG-np.array([XR,0,0])))[:2]
     for kp in range(8,16):
         i=IDS.index(WAVE[kp%8][0]); Fz=np.array([S_.foot(j,kp+1 if j==i else td(j,kp)) for j in range(8)]); r=linprog(-np.eye(8)[i],A_eq=np.vstack([np.ones(8),Fz[:,:2].T]),b_eq=W*np.r_[1,gp(kp+1)],bounds=[(20,None)]*8); pk=0
         for kk in range(kp+1,kp+8):
