@@ -5,10 +5,10 @@ const L: ShotLook = {
   moon: { az: -1, el: 52, color: tone(MOON, 1), power: 1.5, size: 0.05 },
   dome: 9,
   sky: { zenith: hex('#12304a', 0.024), horizon: hex('#1f4256', 0.034), halo: 0.12, haloColor: tone([0.60, 0.72, 0.86], 1), cover: 0.6, cloud: hex('#456a86', 0.036), city: hex('#C8601A', 0.004), bank: [-110, 30], bankColor: [0, 0, 0], bankTight: 5 },
-  fog: { sigma: 0.0052, fall: 17, ground: 14, layer: 0, top: 10, soft: 6, billow: 6, air: 0.0006, airFall: 400, tile: [19, 10], lumpy: 1, wind: [0.12, 0.30, 0.22], steam: 0, steamY: 14.6, steamFall: 2.2, puffs: [], g1: 0.70, share: 0.5, g2: -0.1 },
+  fog: { sigma: 0.0040, fall: 17, ground: 14, layer: 0, top: 10, soft: 6, billow: 6, air: 0.0006, airFall: 400, tile: [19, 10], lumpy: 1, wind: [0.12, 0.30, 0.22], steam: 0, steamY: 14.6, steamFall: 2.2, puffs: [], g1: 0.70, share: 0.5, g2: -0.1 },
   haze: { glow: [0.006, 0.006, 0.006], glowFall: 16, base: hex('#1f5563', 0.0022), sky: hex('#22525c', 0.008), skyFrom: 12, skyTo: 70, moon: 1.0, far: [0.72, 1.04, 1.08], farDist: 160,
     // the depth of the canyon: ink near, slate far, dark again toward the top of the frame
-    deep: { near: hex('#234f66', 0.95), far: hex('#4a7a96', 1.10), from: 40, to: 125, top: 11, fall: 13, thick: 1.0 } },
+    deep: { near: hex('#234f66', 0.95), far: hex('#4a7a96', 1.10), from: 40, to: 125, top: 11, fall: 13, thick: 0.6 } },
   grade: { contrast: 1.18, white: 11, toe: 1, sat: 1.0, shadowSat: 0.62, shadow: [0.72, 1.0, 1.26], mid: [1.02, 1.0, 0.97], high: [1.0, 0.985, 0.95], bleed: 0.28 },
   map: [-24, -120, 24, 0], blur: [1.8, 7], glowGamma: 0.7,
   adjust: [
