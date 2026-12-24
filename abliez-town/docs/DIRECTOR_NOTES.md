@@ -120,3 +120,6 @@ Cause: vAux was a flat varying, so the street's wetness was one value per triang
 # Blind judge (fresh), shot 5 round 5 against the polished frame (s5_r6, 64 passes): polished frame wins, "slight"
 Better: paler ragged spray at gate 6, outlet as broken pipework, small lit windows on the near slabs. Both: one featureless black tower (1438,660).
 Render time: 770 s for 64 passes at 1920x804 with another render beside it.
+
+# Critic, shot 5, polished frame (s5_r6): 8.5/10, only minor problems, ACCEPTED as the final still
+Last small jobs before the final render: straight left edge of the fall under the whale (207,440), pale ships (795,185), (1467,160), drawn rims on flipper and tail, even lamp spacing (1200,500), (870,400), (1610,725), featureless slabs (1438,660), (1680,785), (880,650). Left for later: crown tubes smooth like reeds, wheel houses near twins, flat wall panels (1720,280).
