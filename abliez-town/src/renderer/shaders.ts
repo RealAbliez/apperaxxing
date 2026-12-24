@@ -190,7 +190,7 @@ void main(){
   /* Glow of every light of this pass. In the angle seen from the light, 1/d^2 cancels and the integrand is smooth: a few points suffice, and shadowed lights show their shafts.
      Every light steps evenly through its integral from visit to visit. Shadowed ones are dithered by one step, and their light sample is spread over its own share of the lamp, so a shaft's edge is soft and not a row of copies. */
   float il=1./len;for(int i=0;i<uNS;i++){vec4 l5=texelFetch(uLights,ivec2(5,i),0);S+=glow(i,rd,t0,t1,il,i<uNK?uKeyS:int(texelFetch(uLights,ivec2(3,i),0).z),l5.w+(fract(b2.x+float(i)*.7548777)-.5)*l5.y/uN,true,(fract(b2.yzw+uS0.xyz)-.5)*2.*texelFetch(uLights,ivec2(4,i),0).w);}
-  for(int i=uNS;i<uNG;i++)S+=glow(i,rd,t0,t1,il,1,texelFetch(uLights,ivec2(5,i),0).w,false,vec3(0.));
+  for(int i=uNS;i<uNG;i++)S+=glow(i,rd,t0,t1,il,int(texelFetch(uLights,ivec2(3,i),0).z),texelFetch(uLights,ivec2(5,i),0).w,false,vec3(0.));
   o=vec4(S,T);
 }`);
 
