@@ -10,17 +10,20 @@ const L: ShotLook = {
   moon: { /* the glitter path on the sea stands at this azimuth: between the Spindle (22) and the Crown (32-46). Keep it stable, atmos/ocean.ts follows it */ az: 27.5, el: 19, color: tone(MOON, 1), power: 0.32, size: 0.014 },
   dome: 1,
   sky: { zenith: hex('#0B1622', 0.006), horizon: hex('#22384a', 0.016), halo: 0.10, haloColor: tone([0.60, 0.72, 0.86], 1), cover: 0.55, cloud: hex('#5d7080', 0.016), city: hex('#C8601A', 0.0008), bank: [-104, 14], bankColor: tone([0.58, 0.73, 0.92], 0.20), bankTight: 7 },
-  fog: { sigma: 0.0009, fall: 95, ground: 8, layer: 0.0062, top: 88, soft: 72, billow: 145, air: 0.00003, airFall: 1400, tile: [1500, 420], lumpy: 0.8, wind: [4, 0.3, 1.5], steam: 0, steamY: 0, steamFall: 1, puffs: [], g1: 0.78, share: 0.55, g2: -0.12 },
-  haze: { glow: [0.13, 0.118, 0.105], glowFall: 85, base: hex('#27424A', 0.0010), sky: hex('#3c5563', 0.0085), skyFrom: 25, skyTo: 240, moon: 1.6, far: [0.74, 1.0, 1.06], farDist: 4200 },
+  fog: { sigma: 0.0009, fall: 95, ground: 8, layer: 0.0052, top: 88, soft: 72, billow: 145, air: 0.00003, airFall: 1400, tile: [1500, 420], lumpy: 0.8, wind: [4, 0.3, 1.5], steam: 0, steamY: 0, steamFall: 1, puffs: [], g1: 0.78, share: 0.55, g2: -0.12 },
+  haze: { glow: [0.19, 0.17, 0.13], glowFall: 105, base: hex('#27424A', 0.0010), sky: hex('#3c5563', 0.0085), skyFrom: 25, skyTo: 240, moon: 1.6, far: [0.74, 1.0, 1.06], farDist: 4200 },
   grade: { contrast: 1.18, white: 11, toe: 1, sat: 1.04, shadowSat: 0.85, shadow: [0.84, 1.0, 1.16], mid: [1.04, 1.0, 0.95], high: [1.0, 0.985, 0.95], bleed: 0.22 },
   map: [-3400, -3050, 4600, 2300], blur: [45, 210], glowGamma: 0.7, 
   adjust: [{ match: '^wall$', gain: 2.6, fog: 2 }, { match: '^wall-bounce', gain: 0.6 } /* flat fill: more of it and the ribs vanish */, { match: '^crown', gain: 2 },
     { match: '^wall$', key: true, gain: 0.5, test: l => (l.radius === 6 || l.radius === 7) && l.pos[1] < 150 }, // ember lamps at the outfalls of the gates, deep in the mist
     { match: '^wall$', key: true, gain: 0.54, cone: [24, 112], at: [412, 544, -2840, 280] }, // floods of HOLD THE SEA: soft lower edge, held under the whale
-    { match: '^spindle', gain: 0.45, at: [-691, 62, -1727, 8] }, // beside the last letter of the title
+    // the amber depth of the city: lamps glowing through the mist, strongest right of the title
+    { match: '^street$', fog: 2 }, { match: '^street$', fog: 2.2, at: [-720, 25, -1650, 130] }, { match: '^spindle', fog: 1.15 },
+    { match: '^spindle', gain: 0.35, at: [-691, 62, -1727, 8] }, // beside the last letter of the title
     { match: '^wall$', gain: 0.25, at: [3482, 82, -1816, 8] }, // cut by the right edge of the frame
     { match: '^whale', gain: 8, fog: 0.4 }],
-  pool: { at: pool(0, 2.9, 90), r: 760, h: 210, color: tone(WHALE, 0.1), hold: 0.55 },
+  pool: { at: pool(0, 2.9, 90), r: 760, h: 210, color: tone(WHALE, 0.108), hold: 0.65 },
+  ember: { at: [-690, 40, -1640], r: 330, h: 95, color: hex('#FFA04A', 0.1) }, // the lit quarter between the title and the foot of the Spindle
   lights: [
     // moonlit gaps in the cloud far in the west, almost in the plane of the Wall: they graze it, so ribs and gates catch and the flat face stays dark.
     // Three separate pools make large light and dark shapes on it. The dark gap between a and b belongs to HOLD THE SEA. None of them reaches the near city (z > -500)

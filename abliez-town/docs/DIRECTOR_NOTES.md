@@ -97,3 +97,6 @@ Test render: with dry iron the bars are straight and even over dark slots, the m
 # Shots 1 and 3 with the new towers (960 px, 8 passes): intact, nothing broken
 After approval. Shot 1: oarsman's arms sit too high, elbows up beside the head (415,150 at 960 px), check the new elbow code; middle distance still too dark. Shot 3: still all brown, no clear focal point, lamps at the edges burn out.
 Shot 5, round 5: small checkered mark (518,672) and ragged teal mist share one dither grain, a fault in the fog integral; must be cured before clips, it would flicker.
+
+# Fog integral cured (commit 3671967), lighting retuned to it
+Ragged teal mist, checkered mark and speckle in shot 5 came from one density sample per march cell; averaged over up to 8 now. Frame to frame, blurred: mean 0.115, max 1.0 of 255 beside the title. The truer density dimmed distant glows; Agent 6 brought the amber back in shot 5 (red share beside the title 12.4 % in round 4, 5.0 after the fix, 10.5 now). Shots 1 to 4 hold.
