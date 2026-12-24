@@ -27,17 +27,17 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 - Knee (1 off): base pin 1.60 m from the knee pin toward the hip, lug 0.52 m from the knee pin on the tibia, with a combined offset of -5 deg between them. Bore 220, rod 160, stroke 0.58 m; pin-to-pin 1.275-1.855 m.
 - Yaw (2 off): 0.32 m effective arm, +/-35 deg.
 
-**Leg pose envelope.** Reach 1.38-1.79 m from hip pin to ankle at full W1 load, 0.97-2.01 m in the other released manoeuvres (E checks their pressures); ankle 0.77-2.63 m below the hip pin; swing foot lift 0.65 m; yaw +/-35 deg; femur -26 to +31 deg. Neighbouring legs interlocked at 50 deg closing yaw angle (D-11). Body held 0.20 m uphill on slopes (D-10). Stride 1.0 m.
+**Leg pose envelope.** Reach 1.30-1.87 m from hip pin to ankle at full W1 load, 0.97-2.01 m in the other released manoeuvres (E checks their pressures); ankle 0.77-2.63 m below the hip pin; swing foot lift 0.65 m; yaw +/-35 deg; femur -26 to +31 deg. Neighbouring legs interlocked at 50 deg closing yaw angle (D-11). Body held 0.20 m uphill on slopes (D-10). Stride 1.0 m.
 
 ## 4. Loads (phase2/loads/loads.json; quasi-static, Phase 4 will confirm dynamics)
 | Case | Load |
 |---|---|
-| W1 worst leg walking, 1.3 dynamic factor included | 257 kN vertical with 121 kN horizontal in any direction (package A sized for 263) |
-| W4 one leg lost on 25 deg at the 21 deg lean trip, 0.05 g included, static | 349 kN vertical; 0.38 x that horizontal (package A sized for 373 static; W4D sudden loss 485, accidental) |
-| W5 one more foot not bearing, static | 348 kN |
-| Hip / knee / yaw torque (W1) | 776 / 363 / 270 kNm |
-| Hip cylinder, each; knee cylinder | +689 / +33 kN; +713 / -487 kN (push +). Pressures: W1 hip 243, knee 272, yaw 275 bar; W4 hip 285, knee 244 |
-| Hip pin; knee pin; moment on kingpin set | 1 662 kN; 997 kN; 892 kNm |
+| W1 worst leg walking, 1.3 dynamic factor included | 250 kN vertical with 118 kN horizontal in any direction (package A sized for 263) |
+| W4 one leg lost on 25 deg at the 21 deg lean trip, 0.05 g included, static | 315 kN vertical; 0.38 x that horizontal (package A sized for 373 static; W4D sudden loss 485, accidental) |
+| W5 one more foot not bearing, static | 333 kN |
+| Hip / knee / yaw torque (W1) | 778 / 371 / 273 kNm |
+| Hip cylinder, each; knee cylinder | +691 / +14 kN; +747 / -536 kN (push +). Pressures: W1 hip 244, knee 299, yaw 278 bar; W4 hip 265, knee 246 |
+| Hip pin; knee pin; moment on kingpin set | 1 658 kN; 1 024 kN; 891 kNm |
 | M1 cutting, 1.25 factor included | 91.7 kN resultant at the tool, any direction; foot 184 kN with 49 kN shear |
 | M2 stall, 1.25 factor included | 141.4 kN resultant at the tool, any direction; foot 212 kN with 66 kN shear |
 | Slew ring: tool overturning; dead load | M2 909 kNm; 381 kNm from 23 075 kg |

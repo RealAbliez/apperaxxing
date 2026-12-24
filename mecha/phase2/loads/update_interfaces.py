@@ -12,5 +12,5 @@ row('Hip pin; knee pin',f"{sp(J['hip_pin_resultant_max'])} kN; {sp(J['knee_pin_r
 row('M1 cutting',f"{m1['tool_force_resultant_incl_1.25']} kN resultant at the tool, any direction; foot {m1['foot_vertical_max']:.0f} kN with {m1['foot_shear_share_max']:.0f} kN shear")
 row('M2 stall',f"{m2['tool_force_resultant_incl_1.25']} kN resultant at the tool, any direction; foot {m2['foot_vertical_max']:.0f} kN with {m2['foot_shear_share_max']:.0f} kN shear")
 row('Slew ring: tool',f"M2 {m2['slew_overturning_moment_from_tool']} kNm; {o['slew_dead_load']['moment_kNm']} kNm from {sp(o['slew_dead_load']['mass_kg'])} kg")
-row('ROPS',f"lateral {R['lateral_kN']} kN and {R['lateral_energy_kJ']} kJ; vertical {sp(R['vertical_kN'])} kN; longitudinal {R['longitudinal_kN']} kN"); row('Lifting',f"1.5 factor / {o['tow_or_recovery_pull_kN']} kN")
+row('ROPS',f"lateral {R['lateral_kN']} kN and {R['lateral_energy_kJ']} kJ; vertical {sp(R['vertical_kN'])} kN; longitudinal {R['longitudinal_kN']} kN"); row('Lifting',f"1.5 factor / {o['handling']['tow_or_recovery_pull_kN']} kN")
 s='\n'.join(L)+'\n'; import re; q=F['pose_range']['reach_from_hip_m']; s,n=re.subn(r"Reach [\d.]+-[\d.]+ m from hip pin",f"Reach {q[0]:.2f}-{q[1]:.2f} m from hip pin",s); assert n==1; open(p,'w').write(s)
