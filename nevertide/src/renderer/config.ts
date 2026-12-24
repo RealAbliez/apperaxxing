@@ -33,7 +33,7 @@ export const GPU: Partial<RendererConfig> = { domeMap: 4096, moonMap: 4096, gues
 /** live playback: a handful of passes, stable rather than exact */
 export const PREVIEW: Partial<RendererConfig> = { domeMap: 1024, moonMap: 1024, atlas: 2048, spotTile: 512, faceTile: 256, maxShadowKeys: 2, guests: 0, lightsPerPass: 24, mirrorScale: 0.5, shadowTaps: 2, contactSteps: 5, keyContactSteps: 0, ssrSteps: 8, fogSteps: 5, fogKeySamples: 1, dofTaps: 8, reuse: true };
 /** the whole film on a machine without a graphics card: about 10 passes a frame. Every lamp must still get its turn, or the haze loses its colour */
-export const FILM_CPU: Partial<RendererConfig> = { allLights: true, lightsPerPass: 96, guests: 1, mirrorEvery: 2, fogSteps: 5, fogKeySamples: 1 };
+export const FILM_CPU: Partial<RendererConfig> = { allLights: true, lightsPerPass: 96, guests: 5, mirrorEvery: 2, fogSteps: 5, fogKeySamples: 1 };
 /** per shot */
 export const SHOT_CONFIG: Partial<Record<ShotId, Partial<RendererConfig>>> = {
   4: { keyShadowRange: 400, guestShadowRange: 80 },

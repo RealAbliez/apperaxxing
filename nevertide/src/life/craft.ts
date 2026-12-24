@@ -80,12 +80,23 @@ export function drone(b: GeoBuilder) {
   b.with(mat.plastic('#3a3a36', 0.5), () => { for (const x of [-1, 1]) for (const z of [-1, 1]) { b.lathe([x * 1.45, 0.16, z * 1.45], [0, 1, 0], [[0.84, 0], [0.87, 0.02], [0.87, 0.18], [0.84, 0.20], [0.82, 0.10], [0.84, 0]], 26); for (let i = 0; i < 3; i++) b.at([x * 1.45, 0.29, z * 1.45], () => b.box([0.42, 0, 0], [0.76, 0.012, 0.09]), i * TAU / 3 + x + z * 0.4, 0.2); } });
   lamp(b, [0, -0.02, -0.80], 0.07, HEAD, 16, 0); lamp(b, [-1.45, 0.02, -1.45], 0.05, TAIL, 12, 0); lamp(b, [1.45, 0.02, -1.45], 0.05, PALETTE.bone, 9, 0); for (const x of [-1, 1]) lamp(b, [x * 1.45, 0.02, 1.45], 0.05, TAIL, 8, 0);
 }
+/** the lamps on the slung load, in its own space: out from two opposite corners, so that each lights the two faces beside it */
+export const LOAD_LAMPS: V3[] = [[0.84, -2.62, 0.84], [-0.84, -2.62, -0.84]];
 export function slungLoad(b: GeoBuilder, seed: number) {
-  const L = 3.6, r = new Rng('sling' + seed);
-  b.with(mat.steel('#ffffff', 0.5), () => { for (const x of [-1, 1]) for (const z of [-1, 1]) b.tube([[0, -0.9, 0], [x * 0.62, -L + 0.95, z * 0.62]], 0.012, 4); b.tube([[0, 0, 0], [0, -0.9, 0]], 0.016, 5); });
-  b.with(mat.wood('#ffffff', 0.6), () => b.box([0, -L - 0.02, 0], [1.3, 0.12, 1.3], { bevel: 0.01 }));
-  b.with(mat.tarp(r.pick(['#7a4a30', '#6f6a5c', '#3b5550']), 0.6), () => { b.at([0, -L + 0.46, 0], () => { const R: V3[][] = []; for (let i = 0; i <= 7; i++) R.push(ring(-0.58 + i * 0.166, 0.58 - (i % 7 ? 0 : 0.10) + 0.04 * noise2(i, 2, seed), -0.44, 0.40 + 0.10 * noise2(i * 0.9, 5, seed) - (i % 7 ? 0 : 0.14), 4, 18)); b.loft(R, { capStart: true, capEnd: true }); }); });
-  b.with(GLOW(PALETTE.sodium, 7), () => b.ellipsoid([0.55, -L + 0.2, -0.66], [0.05, 0.05, 0.05], 7, 5));
+  const L = 3.6;
+  b.with(mat.steel('#ffffff', 0.5), () => { for (const x of [-1, 1]) for (const z of [-1, 1]) b.tube([[0, -0.9, 0], [x * 0.62, -L + 0.95, z * 0.62]], 0.021, 5); b.tube([[0, 0, 0], [0, -0.9, 0]], 0.026, 6); });
+  // a dented freight box on a pallet: painted panels in a bare frame, a pale band, two webbing straps, a lamp at each of two corners (LOAD_LAMPS)
+  const W = 0.60, y0 = -L + 0.04, H = 1.0, paint = ['#8c8a74', '#b08a4e', '#94664a'][seed % 3], side = (k: number, f: () => void) => b.at([0, y0, 0], f, k * Math.PI / 2);
+  b.with(mat.wood('#ffffff', 0.6), () => { b.box([0, -L, 0], [1.32, 0.045, 1.34], { bevel: 0.004 }); for (const z of [-0.58, 0, 0.58]) b.box([0, -L - 0.07, z], [1.32, 0.09, 0.10], { bevel: 0.006 }); });
+  b.with(mat.paint(paint, 0.75), () => b.box([0, y0 + H / 2, 0], [2 * W, H, 2 * W], { bevel: 0.02 }));
+  for (let k = 0; k < 4; k++) side(k, () => {
+    b.with(mat.paint(paint, 0.95), () => { for (let i = 0; i < 5; i++) b.box([-0.42 + i * 0.21, H * 0.5, W + 0.012], [0.085, H - 0.2, 0.03], { bevel: 0.01 }); });
+    b.with(mat.paint('#cbbf9f', 0.8), () => b.box([0.02 * (k - 1), H * 0.66, W + 0.031], [2 * W - 0.16, 0.17, 0.008]));
+    b.with(mat.rust('#ffffff', 0.8), () => { for (const y of [0.05, H - 0.04]) b.box([0, y, W + 0.012], [2 * W + 0.07, 0.09, 0.05], { bevel: 0.008 }); b.box([W + 0.008, H / 2, W + 0.008], [0.09, H + 0.02, 0.09], { bevel: 0.012 }); });
+  });
+  b.with(mat.cloth('#c2a868', 0.35), () => { for (const x of [-0.30, 0.31]) { for (const s of [-1, 1]) b.box([x, y0 + H / 2, s * (W + 0.052)], [0.075, H + 0.05, 0.012]); b.box([x, y0 + H + 0.03, 0], [0.075, 0.012, 2 * W + 0.11]); } for (const s of [-1, 1]) b.box([s * (W + 0.052), y0 + H / 2, 0.04], [0.012, H + 0.05, 0.075]); });
+  b.with(mat.steel('#ffffff', 0.4), () => { for (const x of [-0.30, 0.31]) for (const s of [-1, 1]) b.box([x, y0 + 0.36, s * (W + 0.066)], [0.11, 0.13, 0.03], { bevel: 0.008 }); for (const p of LOAD_LAMPS) { const u = 0.66 / Math.abs(p[0]); b.tube([[p[0] * u, y0 + H - 0.02, p[2] * u], [p[0] * 0.94, p[1] + 0.09, p[2] * 0.94], [p[0], p[1] + 0.05, p[2]]], 0.014, 5); b.cyl([p[0], p[1] + 0.03, p[2]], [p[0], p[1] + 0.09, p[2]], 0.075, 0.03, 9); } });
+  b.with(GLOW(PALETTE.sodium, 9), () => { for (const p of LOAD_LAMPS) b.ellipsoid([p[0], p[1], p[2]], [0.045, 0.05, 0.045], 8, 6); });
 }
 
 /** ships on the sea above. A few dozen pixels long, so each is drawn for its outline: sheer that rises to a raked bow and again to the stern, a white bridge
@@ -122,6 +133,8 @@ export function lanternBoat(b: GeoBuilder, o: { length?: number; beam?: number; 
   const strip = (s: number, a0: number, a1: number, lap: number, inner: boolean) => { for (let k = 0; k < nu; k++) { const q = (u: number, a: number, l: number): V3 => { const p = P(u, a, s); return inner ? [p[0] - s * 0.02, p[1] + 0.01, p[2]] : [p[0] + s * l, p[1], p[2]]; }, A = q(k / nu, a0, lap), C = q((k + 1) / nu, a0, lap), D = q((k + 1) / nu, a1, 0), F = q(k / nu, a1, 0); if ((s > 0) !== inner) b.quad(C, A, F, D); else b.quad(A, C, D, F); } };
   for (const s of [-1, 1]) for (let i = 0; i < ns; i++) { const a0 = i / ns, a1 = Math.min(1, (i + 1.15) / ns); b.with(i === ns - 1 ? mat.paint('#b7a184', 0.7) : mat.paint(t, i < 2 ? 0.95 : 0.7), () => strip(s, a0, a1, 0.014, false)); b.with({ ...mat.wood('#ffffff', 0.8), ao: 0.55 }, () => strip(s, a0, a1, 0, true)); }
   b.with(mat.wood('#ffffff', 0.6), () => { const m = lod ? 8 : 19; for (const s of [-1, 1]) b.tube(Array.from({ length: m + 1 }, (_, i) => v3.add(P(i / m, 1, s), [0, 0.01, 0])), 0.026, lod ? 4 : 6); b.tube(Array.from({ length: 9 }, (_, i) => { const p = P(0, i / 8, 1); return [0, p[1] + (i === 8 ? 0.12 : 0), p[2] - 0.015] as V3; }), 0.035, 6, { caps: true }); for (const u of [0.28, 0.55, 0.78]) { const p = P(u, 0.82, 1); b.box([0, p[1], p[2]], [p[0] * 2 - 0.03, 0.03, 0.22], { bevel: 0.005 }); } if (!lod) for (let i = 0; i < 13; i++) b.box([0, -0.06, -L * 0.27 + i * L * 0.045], [B * 1.15, 0.02, L * 0.036], { bevel: 0.004 }); });
+  // keel and stern post: they close the seam where the two sides meet
+  b.with(mat.paint(t, 0.9), () => { const n = lod ? 5 : 12, mid = (u: number, a: number): V3 => { const p = P(u, a, 1); return [0, p[1], p[2]]; }; b.tube(Array.from({ length: n + 1 }, (_, i) => v3.add(mid(1, 1 - i / n), [0, i ? 0 : 0.05, 0.012])), 0.042, lod ? 5 : 8, { caps: true }); b.tube(Array.from({ length: n + 1 }, (_, i) => mid(1 - 0.5 * i / n, 0)), 0.055, lod ? 5 : 8, { caps: true }); });
   const l = o.lantern ?? [0.12, 2.0, L * 0.38]; b.with(mat.wood('#ffffff', 0.5), () => b.tube([[0, 0.35, -l[2] * 1.02], [0.01, 1.4, -l[2] * 1.03], [0.03, 2.05, -l[2] * 1.02], [0.08, l[1] + 0.22, -l[2]], [l[0], l[1] + 0.20, -l[2]]], 0.019, 6)); if (o.lit !== false) put(b, 'paperLantern', [l[0], l[1] + 0.20, -l[2]], seed, { seed, s: 0.95 });
   put(b, r.pick(['basket', 'fishBox', 'crateGoods']), [0.02, -0.03, -L * 0.17], r.range(-0.3, 0.3), { seed }); put(b, r.pick(['ropeCoil', 'vegCrate', 'bucket']), [0.1, -0.03, L * 0.07], r.range(-1, 1), { seed: seed + 1, s: 0.9 }); if (r.chance(0.5)) put(b, 'tarpRoll', [-0.1, 0.0, L * 0.2], 0.2, { seed, s: 0.8 });
 }

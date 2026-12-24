@@ -7,22 +7,31 @@ import { hash2, smoothstep } from '../core/rng';
 import { BOAT, MOORED, STILTS, WALKERS, WATCH_ROOF, boatAt, walkerAt } from '../layout/plan';
 import { lanternBoat } from './craft';
 import { HOLD, brolly, holdArm, passerBy, person, stroll } from './people';
-import { stand, type Pose } from './rig';
+import { solve, stand, type ArmIK, type Pose } from './rig';
 import { Figure } from './figure';
 import { aim } from './carry';
 import { propLod } from './props';
 const E = new THREE.Euler();
 /** SHOT 1. Boat and man share one group that rides layout's boatAt(t) */
 export async function stageCanal(ctx: CityContext) {
-  const S: ShotId[] = [1], M = ctx.materials, g = new THREE.Group(), b = new GeoBuilder(41); propLod(1.3); lanternBoat(b, { length: BOAT.length, beam: BOAT.beam, lantern: BOAT.lantern, seed: 3 }); b.with({ cls: 'surface', mat: MAT.wood, grime: 0.7, tint: '#ffffff' }, () => { for (let i = 0; i < 5; i++) b.box([0, BOAT.man[1] - 0.015, -BOAT.man[2] - 0.30 + i * 0.15], [0.98 - i * 0.09, 0.03, 0.14], { bevel: 0.004 }); }); g.add(b.build(M, 'life/boat'));
-  const f = new Figure({ seed: 81, build: { H: 1.72, shoulder: 1.03, girth: 1.0, hip: 0.98 }, coat: 'mid', head: 'brim', hem: 0.60, col: { coat: '#3a3a30', legs: '#17191c', head: '#4a4232' }, snood: '#2a2622', armR: { flex: 0.8, abd: 0.2, twist: 0.4, elbow: 0.9 }, armL: { flex: 0.8, abd: 0.2, twist: 0.4, elbow: 0.9 }, cell: 0.018 }, ctx); f.group.position.set(BOAT.man[0], BOAT.man[1], -BOAT.man[2]); f.group.rotation.y = Math.PI; g.add(f.group);
-  const pole = new GeoBuilder(42); pole.with({ cls: 'surface', mat: MAT.wood, tint: '#ffffff', grime: 0.5 }, () => pole.tube([[0, -3.3, 0], [0.012, -1, 0], [0, 1.35, 0]], u => 0.021 - 0.005 * u, 7, { caps: true }));
-  /** one push every 2.6 s, in step with the surge in boatAt */
-  const stroke = (t: number) => { const c = ((t / 2.6 + 0.15) % 1 + 1) % 1, k = c < 0.62 ? smoothstep(0, 0.62, c) : 1 - smoothstep(0.62, 1, c), lift = c > 0.62 ? Math.sin(Math.PI * (c - 0.62) / 0.38) : 0, d = v3.norm([0.16, 1, -0.06 + 0.52 * k]), G: V3 = [-0.33, 1.20 + 0.20 * lift - 0.06 * k, 0.20 + 0.10 * k]; return { k, lift, d, G }; };
-  f.attach(pole.build(M, 'life/pole'), (_s, t) => { const q = stroke(t); return aim(q.G, q.d, [0, 0, 1]); });
+  const S: ShotId[] = [1], M = ctx.materials, g = new THREE.Group(), b = new GeoBuilder(41); propLod(1.3); lanternBoat(b, { length: BOAT.length, beam: BOAT.beam, lantern: BOAT.lantern, seed: 3 }); b.with({ cls: 'surface', mat: MAT.wood, grime: 0.7, tint: '#ffffff' }, () => { for (let i = 0; i < 5; i++) b.box([0, BOAT.man[1] - 0.015, -BOAT.man[2] - 0.30 + i * 0.15], [0.98 - i * 0.09, 0.03, 0.14], { bevel: 0.004 }); });
+  /** the oar lock on the starboard gunwale, in the figure's space (x to his left, z ahead): the oar turns about this point and nothing else */
+  const LOCK: V3 = [-0.70, 0.36, 0.30], lk = (x: number, y: number, z: number): V3 => [-(LOCK[0] + x), BOAT.man[1] + LOCK[1] + y, -BOAT.man[2] - LOCK[2] - z];
+  b.with({ cls: 'surface', mat: MAT.wood, grime: 0.7, tint: '#ffffff' }, () => { b.tube([lk(0.05, -0.24, 0), lk(0.01, -0.07, 0)], 0.032, 7, { caps: true }); for (const z of [-0.055, 0.055]) b.tube([lk(0.01, -0.075, 0), lk(0, -0.03, z), lk(-0.01, 0.075, z * 1.1)], 0.017, 6, { caps: true }); }); g.add(b.build(M, 'life/boat'));
+  const f = new Figure({ seed: 81, build: { H: 1.72, shoulder: 1.03, girth: 1.0, hip: 0.98 }, coat: 'mid', head: 'brim', hem: 0.60, col: { coat: '#3a3a30', legs: '#17191c', head: '#4a4232' }, snood: '#2a2622', armR: { flex: 0.2, abd: 0.35, twist: 0.4, elbow: 0.75 }, armL: { flex: 0.2, abd: 0.4, twist: 0.6, elbow: 1.2 }, cell: 0.018 }, ctx); f.group.position.set(BOAT.man[0], BOAT.man[1], -BOAT.man[2]); f.group.rotation.y = Math.PI; g.add(f.group);
+  // the oar: a round loom he holds, a flat blade that stays under the water
+  const oar = new GeoBuilder(42); oar.with({ cls: 'surface', mat: MAT.wood, tint: '#ffffff', grime: 0.5 }, () => { oar.tube([[0, -1.25, 0], [0.004, -0.3, 0], [0, 1.22, 0]], u => 0.024 - 0.006 * u, 9, { caps: true }); oar.box([0, -1.45, 0], [0.15, 1.05, 0.022], { bevel: 0.008 }); });
+  /** one push every 2.6 s, in step with the surge in boatAt. k: how far the hands have gone forward; d: the oar, from the lock up to the hands */
+  const stroke = (t: number) => { const c = ((t / 2.6 + 0.15) % 1 + 1) % 1, k = c < 0.62 ? smoothstep(0, 0.62, c) : 1 - smoothstep(0.62, 1, c), lift = c > 0.62 ? Math.sin(Math.PI * (c - 0.62) / 0.38) : 0, d = v3.norm([0.52, 0.75 - 0.05 * lift, -0.10 + 0.31 * k]); return { k, d }; };
+  f.attach(oar.build(M, 'life/oar'), (_s, t) => aim(LOCK, stroke(t).d, [0, 0, 1]));
+  const pose = (t: number): Pose => {
+    const { k, d } = stroke(t), edge = v3.mul(d, -1), at = (u: number) => v3.add(LOCK, v3.mul(d, u)), L: ArmIK = { hand: at(1.12), pole: [1.5, -0.75, -0.7], world: true, dir: [-0.62, 0.30, 0.72], edge }, R: ArmIK = { hand: at(0.78), pole: [-0.95, -1, -0.55], world: true, dir: [0.30, -0.34, 0.89], edge };
+    const p = stand(f.b, { seed: 12, weight: 0.45 - 0.9 * k, stance: 0.14, footZ: [0.19, -0.17], footYaw: [0.1, 0.5], lean: 0.03 + 0.11 * k, hunch: 0.12 + 0.08 * k, drop: 0.03 + 0.025 * k, turn: -0.10 + 0.14 * k, head: [0.26, 0.02 - 0.08 * k, 0], armL: L, armR: R }, t); p.pelvis = [p.pelvis[0], p.pelvis[1], p.pelvis[2] - 0.04 + 0.10 * k];
+    const q = solve(f.b, p), on = (a: ArmIK, W: V3, H: V3): ArmIK => ({ ...a, hand: v3.sub(a.hand, v3.sub(H, W)) }); p.armL = on(L, q.j.wrL, f.hold(q, 'L')); p.armR = on(R, q.j.wrR, f.hold(q, 'R')); return p; // the wrists go where they must for the fists to close on the oar
+  };
   ctx.add(g, { shots: S }); g.matrixAutoUpdate = false; ctx.onUpdate(t => {
-    const p = boatAt(t), q = stroke(t), hi = v3.add(q.G, v3.mul(q.d, 0.26)), lo = v3.sub(q.G, v3.mul(q.d, 0.20)); g.matrix.makeRotationFromEuler(E.set(p.pitch, -p.heading, -p.roll, 'YXZ')).setPosition(...p.pos); g.matrixWorldNeedsUpdate = true;
-    f.update(stand(f.b, { seed: 12, stance: 0.13, footZ: [0.16, -0.16], footYaw: [0.1, 0.5], lean: 0.05 + 0.13 * q.k, hunch: 0.14 + 0.10 * q.k, drop: 0.02 + 0.03 * q.k, turn: -0.22 + 0.10 * q.k, head: [0.12, -0.02 - 0.1 * q.k, 0], armR: () => ({ hand: hi, pole: [-1, -0.7, -0.3], world: true, grip: [0.6, -1.2, 0.2] }), armL: () => ({ hand: lo, pole: [0.5, -1, -0.2], world: true, grip: [-0.8, -1.2, 0] }) }, t), t); g.updateMatrixWorld(true);
+    const p = boatAt(t); g.matrix.makeRotationFromEuler(E.set(p.pitch, -p.heading, -p.roll, 'YXZ')).setPosition(...p.pos); g.matrixWorldNeedsUpdate = true;
+    f.update(pose(t), t); g.updateMatrixWorld(true);
   }, S); await ctx.yield('boat');
   // moored boats: one bucket, they only breathe with the water, so three groups with three phases
   for (let q = 0; q < 3; q++) { const c = new GeoBuilder(43 + q), y: number[] = []; propLod(2.5); for (const [i, m] of MOORED.entries()) { if (i % 3 !== q) continue; const near = m.z > 330; propLod(near ? 1.6 : 2.5); c.at([m.x, 0, m.z], () => lanternBoat(c, { length: m.length, lantern: [0.1, m.lanternY, m.length * 0.37], lit: m.lit, seed: m.seed, lod: near ? 0 : 1 }), -m.yaw); y.push(m.z); if (m.lit) ctx.lights.add({ pos: [m.x + Math.sin(m.yaw) * m.length * 0.37, m.lanternY, m.z - Math.cos(m.yaw) * m.length * 0.37], color: [1, 0.52, 0.2], power: 5, radius: 0.18, range: 22, shots: S, name: 'moored lantern' }); } const G = c.build(M, 'life/moored' + q); ctx.add(G, { shots: S, cast: q < 3 }); ctx.onUpdate(t => { G.position.y = 0.03 * Math.sin(t * (1.1 + 0.17 * q) + q * 2.1); }, S); await ctx.yield('moored'); }

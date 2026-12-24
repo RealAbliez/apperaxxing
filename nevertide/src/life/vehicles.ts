@@ -7,7 +7,7 @@ import { hash2, noise1 } from '../core/rng';
 import { makeForwardMaterial } from '../renderer/forward';
 import { createLook } from '../lighting/index';
 import { DRONES, FLOCKS, LANES, SHIPS, birdAt, droneAt, laneVehicles, shipAt } from '../layout/plan';
-import { CRAFT, WING0, drone, gull, ship, shipLamps, slungLoad } from './craft';
+import { CRAFT, LOAD_LAMPS, WING0, drone, gull, ship, shipLamps, slungLoad } from './craft';
 const E = new THREE.Euler(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P0 = new THREE.Vector3(), S1 = new THREE.Vector3();
 /** a cloud of small lamps: energy is kept when a lamp is smaller than a pixel, so far threads stay thin, ordered and steady */
 export class Lamps {
@@ -44,8 +44,8 @@ export async function buildTraffic(ctx: CityContext) {
 export async function buildDrones(ctx: CityContext) {
   for (const [i, d0] of DRONES.entries()) {
     const d = { ...d0, shots: d0.shots.filter(s => s !== 5) }; // shot 5 only passes one 340 m off: 30 pixels, too small to read as anything
-    if (!d.shots.some(s => ctx.shots.includes(s))) continue; const g = new THREE.Group(), a = new GeoBuilder('dr' + i), b = new GeoBuilder('sl' + i); drone(a); slungLoad(b, i + 1); const A = a.build(ctx.materials, 'life/drone' + i), B = b.build(ctx.materials, 'life/sling' + i); B.position.y = -0.36; g.add(A, B); ctx.add(g, { shots: d.shots }); const lm = new Lamps(4); ctx.addForward(lm.pts, { shots: d.shots });
-    ctx.onUpdate(t => { const q = droneAt(i, t), h = Math.atan2(q.dir[0], -q.dir[2]); g.position.set(...q.p); g.rotation.set(-0.09 + 0.02 * Math.sin(t * 1.9 + i), -h + 0.05 * Math.sin(t * 0.6 + i), 0.03 * Math.sin(t * 1.4 + i * 2), 'YXZ'); B.rotation.set(0.12 + 0.07 * Math.sin(t * 1.55 + i * 3), 0.15 * Math.sin(t * 0.5 + i), 0.06 * Math.sin(t * 1.62 + i), 'YXZ'); g.updateMatrixWorld(true); lm.begin(); lm.add([q.p[0] + q.dir[0], q.p[1], q.p[2] + q.dir[2]], HEAD, 14, 0.12, q.dir); if ((t * 0.9 + i * 0.37) % 1 < 0.16) lm.add([q.p[0], q.p[1] + 0.5, q.p[2]], TAIL, 40, 0.16); lm.add([q.p[0], q.p[1] - 3.9, q.p[2]], AMB, 7, 0.1); lm.end(); }, d.shots); await ctx.yield('drones');
+    if (!d.shots.some(s => ctx.shots.includes(s))) continue; const g = new THREE.Group(), a = new GeoBuilder('dr' + i), b = new GeoBuilder('sl' + i); drone(a); slungLoad(b, i + 1); const A = a.build(ctx.materials, 'life/drone' + i), B = b.build(ctx.materials, 'life/sling' + i); B.position.y = -0.36; g.add(A, B); ctx.add(g, { shots: d.shots }); const at = new THREE.Vector3(), lit = LOAD_LAMPS.map(p => ctx.lights.add({ name: 'load lamp', pos: [0, 0, 0], color: lin(PALETTE.sodium), power: 2.2, radius: 0.05, range: 7, shots: d.shots, key: true })); const lm = new Lamps(5); ctx.addForward(lm.pts, { shots: d.shots });
+    ctx.onUpdate(t => { const q = droneAt(i, t), h = Math.atan2(q.dir[0], -q.dir[2]); g.position.set(...q.p); g.rotation.set(-0.09 + 0.02 * Math.sin(t * 1.9 + i), -h + 0.05 * Math.sin(t * 0.6 + i), 0.03 * Math.sin(t * 1.4 + i * 2), 'YXZ'); B.rotation.set(0.12 + 0.07 * Math.sin(t * 1.55 + i * 3), 0.15 * Math.sin(t * 0.5 + i), 0.06 * Math.sin(t * 1.62 + i), 'YXZ'); g.updateMatrixWorld(true); lit.forEach((l, k) => { at.set(...LOAD_LAMPS[k]).applyMatrix4(B.matrixWorld); l.pos = [at.x, at.y, at.z]; }); lm.begin(); lm.add([q.p[0] + q.dir[0], q.p[1], q.p[2] + q.dir[2]], HEAD, 14, 0.12, q.dir); if ((t * 0.9 + i * 0.37) % 1 < 0.16) lm.add([q.p[0], q.p[1] + 0.5, q.p[2]], TAIL, 40, 0.16); for (const l of lit) lm.add(l.pos, AMB, 5, 0.07); lm.end(); }, d.shots); await ctx.yield('drones');
   }
 }
 /** far ships, repainted over their own depth. Nine kilometres of moonlit air would leave them paler than the sea they sit on; here they get the sea's own haze (the formula of atmos/ocean.ts): near-black hulls, a dim deckhouse, moonlight along what faces up, a few lit cabins */
