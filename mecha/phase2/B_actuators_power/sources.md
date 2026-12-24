@@ -53,5 +53,6 @@ Grade A: read at source (maker's document). B: search excerpt or product listing
 | S-B45 | Danfoss FAR1-16 sheet, BC479462311539en-000301, assets.danfoss.com | V3 caps: 3.8-114 l/min, 350 bar, +/-10 % at 30-114 l/min and 350 bar, reverse check opens at 1.7 bar, 0.67 kg, cavity SDC16-2 | A |
 | S-B46 | Danfoss FR5-10 sheet, BC479381670465en-000101, assets.danfoss.com | Option of two side by side: fixed, 0.4-23 l/min, 350 bar, +/-10 % above 5.7 l/min, 0.12 kg; control starts at about 10 bar at 13 l/min, read from the curve. One way only | A |
 | S-B47 | Package E `report.md`, `gate.py`, `fault_model.py`, `rubble.py` (read only; its poses were rerun from scratch without writing) | Hip limiter 26, height control 5 mm/s, 230 l/min; how its body moves on slopes | - |
+| S-B48 | Review E `REVIEW.md`, recheck 1 (read only) | 130 l/min condition for a jammed hip cartridge; loads with a jammed V3 cap | - |
 | S-E4, S-E9 | Package E register | Danfoss DST P92S; ISO 13849 method | see E |
 | S1, reviews C and D | Register in `sources/SOURCES.md` and Phase 1 reviews | Earlier swing figures | - |

@@ -737,15 +737,15 @@ items:
   source: A
   status: mass is an estimate
 - id: B-LV-30
-  name: Limiter block, hip and knee, per leg, with cavities for V3 and its two caps
+  name: Limiter block, hip and knee, per leg, with cavities for V3, its two caps and its check
   assembly: LG
   qty: 8
   make_or_buy: make
   maker: machined steel, own drawing
   model: none
-  unit_mass_kg: 7.45
+  unit_mass_kg: 9.03
   unit_cost_gbp:
-    value: 1150
+    value: 1200
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 12
@@ -804,6 +804,23 @@ items:
   supplier: Danfoss Power Solutions distributor
   source: S-B45
   status: 'specified; TO VERIFY: +/-5 % after bench setting (sheet +/-10 %), stuck behaviour'
+- id: B-LV-34
+  name: 'Check in series with hip bypass V3, oil into the leg only: same cartridge as the holding valves, pilot port vented'
+  assembly: LG
+  qty: 8
+  make_or_buy: buy
+  maker: Danfoss
+  model: 4CK300 cartridge, cavity A6935
+  unit_mass_kg: 0.86
+  unit_cost_gbp:
+    value: 220
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Danfoss Power Solutions distributor
+  source: S-B4
+  status: specified
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW

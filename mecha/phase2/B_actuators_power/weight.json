@@ -232,6 +232,56 @@
   "70": 415,
   "95": 661
  },
+ "sensor": {
+  "hip": {
+   "rod_mm": 130.0,
+   "bore_mm": 95.0,
+   "wall_mm": 17.5,
+   "stroke_mm": 590.0,
+   "rod_length_mm": 790,
+   "bore_depth_from_piston_end_mm": 650,
+   "tip_ellipse_depth_mm": 95,
+   "bore_diameter_20mm_before_tip_mm": 58,
+   "solid_to_eye_mm": 140,
+   "plug_mm": 21,
+   "plug_with_20mm_hole_mm": 29,
+   "nose_thread_mm": 120.0,
+   "eye_pin_radius_mm": 80.0,
+   "tube_length_mm": 630,
+   "room_beyond_stroke_mm": 40,
+   "tube_hoop_MPa_at_525_bar": 153,
+   "tube_first_mode_Hz": 186,
+   "oil_in_tube_l": 0.1,
+   "oil_if_bore_open_l": 4.4,
+   "added_kg": 1.6
+  },
+  "knee": {
+   "rod_mm": 160.0,
+   "bore_mm": 120.0,
+   "wall_mm": 20.0,
+   "stroke_mm": 640.0,
+   "rod_length_mm": 840,
+   "bore_depth_from_piston_end_mm": 700,
+   "tip_ellipse_depth_mm": 120,
+   "bore_diameter_20mm_before_tip_mm": 66,
+   "solid_to_eye_mm": 140,
+   "plug_mm": 26,
+   "plug_with_20mm_hole_mm": 37,
+   "nose_thread_mm": 150.0,
+   "eye_pin_radius_mm": 75.0,
+   "tube_length_mm": 680,
+   "room_beyond_stroke_mm": 40,
+   "tube_hoop_MPa_at_525_bar": 153,
+   "tube_first_mode_Hz": 159,
+   "oil_in_tube_l": 0.1,
+   "oil_if_bore_open_l": 7.5,
+   "added_kg": 2.5
+  },
+  "softer_if_open": [
+   40,
+   49
+  ]
+ },
  "kt": {
   "hip": [
    1.41,

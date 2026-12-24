@@ -1,14 +1,14 @@
 {
  "LIM": {
   "slope": {
-   "hip": 38.0,
+   "hip": 26.0,
    "knee_in": 38.0,
    "knee_out": 38.0,
    "knee_rod": 19.0,
    "yaw": 26.54017473752657
   },
   "level": {
-   "hip": 38.0,
+   "hip": 26.0,
    "knee_in": 38.0,
    "knee_out": 66.0,
    "knee_rod": 19.0,
@@ -900,62 +900,62 @@
    35.3
   ],
   "slope 0": [
-   85,
-   10.1,
-   16.4
+   67,
+   8.6,
+   20.2
   ],
   "slope 216": [
-   85,
-   10.1,
-   15.0
+   67,
+   8.6,
+   14.6
   ],
   "slope 300": [
-   85,
-   10.1,
-   15.0
+   67,
+   8.6,
+   14.6
   ],
   "level 0": [
-   108,
-   12.1,
-   16.4
+   104,
+   11.7,
+   16.2
   ],
   "level 216": [
-   108,
-   12.1,
-   16.4
+   104,
+   11.7,
+   16.2
   ],
   "level 300": [
-   108,
-   12.1,
-   16.4
+   104,
+   11.7,
+   16.2
   ],
-  "mm": 16.4,
-  "rate": 108,
-  "stop_kN": 41,
+  "mm": 16.2,
+  "rate": 104,
+  "stop_kN": 39,
   "lean": 0.14
  },
  "push": [
   397,
-  56
+  49
  ],
  "level": {
   "level 0.25 m/s": [
-   17,
+   6,
    10,
-   96
+   44
   ],
   "level 0.26 m/s": [
-   16,
+   5,
    6,
-   93
+   43
   ],
   "25 deg up 0.10": [
-   20,
-   38,
-   100
+   9,
+   28,
+   34
   ],
   "25 deg down 0.10": [
-   38,
+   27,
    7,
    77
   ]
@@ -1010,9 +1010,9 @@
   ],
   "hip pair out": [
    70,
-   4.5,
+   4.6,
    12,
-   0.43,
+   0.44,
    2.2
   ],
   "knee bore out": [
@@ -1057,8 +1057,8 @@
    2.52,
    1.1
   ],
-  "leg_s": 8.2,
-  "all_s": 67.0,
+  "leg_s": 8.8,
+  "all_s": 71.0,
   "margin": {
    "level": [
     2.41,
@@ -1082,8 +1082,8 @@
  },
  "read": {
   "hip pair": {
-   "right_l_min": 38.0,
-   "spool_area_share": 0.085,
+   "right_l_min": 26.0,
+   "spool_area_share": 0.058,
    "bar": {
     "good": 80,
     "open": 244,
@@ -1091,16 +1091,16 @@
     "open1": 244
    },
    "l_min": {
-    "good": 38,
-    "open": 66,
+    "good": 26,
+    "open": 45,
     "shut": 0,
-    "open1": 66
+    "open1": 45
    },
-   "error_1pct": 12,
-   "error_2p5pct": 23,
-   "error_worst": 38,
-   "gap_open": 93,
-   "gap_shut": 12
+   "error_1pct": 14,
+   "error_2p5pct": 24,
+   "error_worst": 46,
+   "gap_open": 81,
+   "gap_shut": 4
   },
   "knee bore": {
    "right_l_min": 38.0,
@@ -1117,11 +1117,11 @@
     "shut": 0,
     "open1": 66
    },
-   "error_1pct": 12,
-   "error_2p5pct": 23,
-   "error_worst": 38,
-   "gap_open": 93,
-   "gap_shut": 12
+   "error_1pct": 14,
+   "error_2p5pct": 24,
+   "error_worst": 46,
+   "gap_open": 81,
+   "gap_shut": 4
   },
   "yaw bore, each": {
    "right_l_min": 26.5,
@@ -1138,11 +1138,11 @@
     "shut": 0,
     "open1": 46
    },
-   "error_1pct": 12,
-   "error_2p5pct": 23,
-   "error_worst": 38,
-   "gap_open": 93,
-   "gap_shut": 12
+   "error_1pct": 14,
+   "error_2p5pct": 24,
+   "error_worst": 46,
+   "gap_open": 81,
+   "gap_shut": 4
   },
   "yaw bore, each, level": {
    "right_l_min": 71.2,
@@ -1159,23 +1159,66 @@
     "shut": 27,
     "open1": 108
    },
-   "error_1pct": 12,
-   "error_2p5pct": 23,
-   "error_worst": 39,
-   "gap_open": 42,
-   "gap_shut": 7
+   "error_1pct": 15,
+   "error_2p5pct": 25,
+   "error_worst": 48,
+   "gap_open": 28,
+   "gap_shut": -3
   }
  },
+ "caps": {
+  "both good": [
+   80,
+   170,
+   24,
+   -48,
+   -92
+  ],
+  "one jammed wide open": [
+   205,
+   272,
+   23,
+   78,
+   37
+  ],
+  "one jammed wide open, control starting at 30 bar": [
+   164,
+   244,
+   23,
+   37,
+   -6
+  ],
+  "one stuck shut": [
+   27,
+   98,
+   22,
+   8,
+   -28
+  ],
+  "both stuck shut": [
+   2,
+   26,
+   21,
+   33,
+   2
+  ],
+  "spool_share": 0.38,
+  "half": [
+   139,
+   173,
+   283
+  ]
+ },
  "partial": [
-  53,
-  69
+  37,
+  50
  ],
  "read_out": {
   "hip pair out": {
    "bar": 70,
-   "seconds": 0.4,
-   "good": 0.43,
-   "open": 0.96,
+   "seconds": 0.6,
+   "good": 0.44,
+   "open": 0.98,
    "shut": 0.0,
    "error": 0.14,
    "foot_mm": 12,
@@ -1241,5 +1284,6 @@
    "foot_mm": 79,
    "ok": true
   }
- }
+ },
+ "dp130": 8.6
 }
