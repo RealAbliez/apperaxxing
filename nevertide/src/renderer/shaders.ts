@@ -15,7 +15,7 @@ const HEAD = /* glsl */`
 precision highp float;precision highp int;precision highp sampler2D;precision highp samplerCube;
 #define PI_ 3.14159265359
 uniform vec3 uR0,uRX,uRY,uEye,uF;uniform vec2 uNF;uniform vec4 uM3;uniform vec2 uRXY0,uRXYs;uniform mat4 uVP;uniform vec2 uWin;
-uniform sampler2D gA,gN,gE,gZ,uBN,uLobe;uniform vec4 uS0,uS1,uS2;uniform float uN;
+uniform sampler2D gA,gN,gE,gZ,uBN,uLobe;uniform vec4 uS0,uS1,uS2;uniform float uN,uMove;
 float luma(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 vec3 clampL(vec3 c,float m){return c*min(1.,m/max(luma(c),1e-6));}
 vec4 bn4(ivec2 o){return texelFetch(uBN,(ivec2(gl_FragCoord.xy)+ivec2(uWin)+o)&63,0);}
@@ -189,7 +189,7 @@ void main(){
   for(int i=0;i<STEPS;i++){float x1=float((i+1)*(i+1))/float(STEPS*STEPS)*len+t0,dt=x1-ta,q=fract(j+float(i)*.618034),t=ta+dt*q,sg=0.;vec3 p=uEye+rd*t;int K=uN<12.?2:min(8,2+i);/* density averaged over the cell: far cells are longer than a wisp of mist, and with one sample a wisp was there in one pass and gone in the next; exp() of that never averages out, it left ragged borders and dither on lit haze */for(int k=0;k<K;k++)sg+=fogSigma(uEye+rd*(ta+dt*(float(k)+q)/float(K)));sg/=float(K);float e=exp(-sg*dt);vec3 in_=fogAmbient(p,rd);if(luma(uMoonE)>0.)in_+=uMoonE*(ph*dirVis1(uMoonMap,uMoonM,uMoonI,p,1.));S+=in_*(T*(1.-e));T*=e;tau[i+1]=tau[i]+sg*dt;ta=x1;}
   /* Glow of every light of this pass. In the angle seen from the light, 1/d^2 cancels and the integrand is smooth: a few points suffice, and shadowed lights show their shafts.
      Every light steps evenly through its integral from visit to visit. Shadowed ones are dithered by one step, and their light sample is spread over its own share of the lamp, so a shaft's edge is soft and not a row of copies. */
-  float il=1./len;for(int i=0;i<uNS;i++){vec4 l5=texelFetch(uLights,ivec2(5,i),0);S+=glow(i,rd,t0,t1,il,i<uNK?uKeyS:int(texelFetch(uLights,ivec2(3,i),0).z),l5.w+(fract(b2.x+float(i)*.7548777)-.5)*l5.y/uN,true,(fract(b2.yzw+uS0.xyz)-.5)*2.*texelFetch(uLights,ivec2(4,i),0).w);}
+  float il=1./len;for(int i=0;i<uNS;i++){vec4 l5=texelFetch(uLights,ivec2(5,i),0);S+=glow(i,rd,t0,t1,il,i<uNK?uKeyS:int(texelFetch(uLights,ivec2(3,i),0).z),l5.w+(fract(b2.x+uMove+float(i)*.7548777)-.5)*l5.y/uN,true,(fract(b2.yzw+uS0.xyz)-.5)*2.*texelFetch(uLights,ivec2(4,i),0).w);}
   for(int i=uNS;i<uNG;i++)S+=glow(i,rd,t0,t1,il,int(texelFetch(uLights,ivec2(3,i),0).z),texelFetch(uLights,ivec2(5,i),0).w,false,vec3(0.));
   o=vec4(S,T);
 }`);
