@@ -3,7 +3,7 @@ const U = /* glsl */`
 uniform highp sampler3D uLkVol;uniform highp sampler2D uLkSky,uLkMapA,uLkMapB;
 uniform vec4 uLkRect;/* map origin, 1/size */uniform vec4 uLkF1;/* sigma, fall, ground, lumpy */uniform vec4 uLkF2;/* layer, top, 1/soft, billow */uniform vec4 uLkF3;/* air, 1/air fall, steam, 1/steam fall */uniform vec4 uLkF4;/* noise scale xz, noise scale y, steam foot, - */uniform vec3 uLkOff,uLkPh;
 uniform vec3 uLkGlow,uLkBase,uLkASky,uLkFar,uLkMoonD,uLkMoonC,uLkEye;uniform vec4 uLkH;/* 1/glow fall, sky from, 1/(to-from), 1/far distance */
-uniform vec3 uLkZen,uLkHor,uLkHalo,uLkHaloD,uLkCloud,uLkCity,uLkBankD,uLkBank;uniform vec4 uLkS;/* cover, bank tightness, cloud drift */
+uniform vec4 uLkD0,uLkD1,uLkD2;/* deep haze: near colour + from, far colour + 1/(to-from), top, 1/fall, thickening */uniform vec3 uLkZen,uLkHor,uLkHalo,uLkHaloD,uLkCloud,uLkCity,uLkBankD,uLkBank;uniform vec4 uLkS;/* cover, bank tightness, cloud drift */
 `;
 /** also usable alone by our own forward shaders: they get the whole look */
 export const LOOK_GLSL = U + /* glsl */`
@@ -26,6 +26,7 @@ float fogSigma(vec3 p){
   float s=uLkF1.x*exp(-max(h,0.)/(uLkF1.y*tall))*lump*(2.*b.r);
   s+=uLkF2.x*b.r*2.*clamp((uLkF2.y*(1.+1.2*b.b)+(n-.5)*uLkF2.w-h)*uLkF2.z,0.,1.)*(.35+1.3*n);
   s+=uLkF3.z*b.g*exp(-max(p.y-uLkF4.z,0.)*uLkF3.w)*(.08+2.2*n*n);
+  if(uLkD2.z>0.)s*=1.+uLkD2.z*smoothstep(0.,1.,(distance(p,uLkEye)-uLkD0.w)*uLkD1.w);
   return s+uLkF3.x*exp(-max(p.y,0.)*uLkF3.y);
 }
 vec3 fogAmbient(vec3 p,vec3 v){
@@ -33,7 +34,8 @@ vec3 fogAmbient(vec3 p,vec3 v){
   float m=max(dot(v,uLkHaloD),0.);m*=m;m*=m;
   vec3 warm=g.rgb*uLkGlow*exp(-max(h,0.)*uLkH.x),sky=uLkASky*mix(.18,1.,s)*(1.+uLkMoonC.x*m);
   float far=1.-exp(-distance(p,uLkEye)*uLkH.w);
-  return warm*mix(vec3(1.),vec3(.80,.86,1.),far)+uLkBase*(1.-s)+mix(sky,sky*uLkFar,far);
+  vec3 deep=vec3(0.);if(uLkD1.w>0.){float u=clamp((distance(p,uLkEye)-uLkD0.w)*uLkD1.w,0.,1.);deep=mix(uLkD0.rgb,uLkD1.rgb,u)*u*exp(-max(h-uLkD2.x,0.)*uLkD2.y);}
+  return deep+warm*mix(vec3(1.),vec3(.80,.86,1.),far)+uLkBase*(1.-s)+mix(sky,sky*uLkFar,far);
 }
 /* fog droplets: a strong forward lobe and a weak backward one */
 float lkHg(float c,float g){float d=1.+g*g-2.*g*c;return (1.-g*g)/(12.566371*d*sqrt(d));}
