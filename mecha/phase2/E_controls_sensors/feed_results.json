@@ -1,172 +1,114 @@
 {
- "package C defaults are not used": "trip, slow level and delay are set here",
  "M2_kN": 141.4,
- "jam speeds, one two three spools, mm/s": [
-  25,
-  49,
-  67
+ "jam speeds with the shared cap, mm/s": [
+  24.9,
+  33.3,
+  33.3
  ],
- "delays_ms": {
-  "oil supply shut, either channel (seat valves SV, 15 ms)": 41,
-  "arm holding valves shut (pilot 15, seat 40)": 81,
-  "arm main shut-off AV1/AV2 (39 ms, package B): stops the big spools only; NOT a channel of the feed limiter, it is already shut while cutting and the feed runs past it (D-27)": 65,
-  "guaranteed, either channel alone": 60,
+ "stop_time_ms": {
   "sensor_and_filter": 10,
-  "supervisor": 15,
+  "controller_with_0p1_s_mean_updated_every_5_ms": 15,
   "output": 1,
-  "seat_valve": 15
+  "seat_valve": 15,
+  "calculated": 41,
+  "guaranteed": 60,
+  "note": "counted from the moment the 0.1 s mean passes the trip; the mean itself lags by 50 ms in a steady rise and is inside the simulation"
  },
- "20 mm/s, fast level 80 kN, stop 60 ms": {
-  "hitch_kN": 126,
-  "arm_kN": 115,
-  "within M2": true
+ "soft 13 mm/s, 89 kN, pins 7 kN low, 60 ms": {
+  "hitch_kN": 139.9,
+  "arm_kN": 125.9,
+  "within_M2": true,
+  "within_200": true
  },
- "20 mm/s, fast level 87 kN, stop 60 ms": {
-  "hitch_kN": 133,
-  "arm_kN": 118,
-  "within M2": true
+ "hard 10 mm/s, 96 kN, pins 7 kN low, 60 ms": {
+  "hitch_kN": 139.8,
+  "arm_kN": 123.0,
+  "within_M2": true,
+  "within_200": true
  },
- "20 mm/s, fast level 90 kN, stop 60 ms": {
-  "hitch_kN": 137,
-  "arm_kN": 120,
-  "within M2": true
+ "soft 13 mm/s, 89 kN, pins 7 kN low, 72 ms": {
+  "hitch_kN": 141.5,
+  "arm_kN": 126.5,
+  "within_M2": false,
+  "within_200": true
  },
- "20 mm/s, fast level 100 kN, stop 60 ms": {
-  "hitch_kN": 148,
-  "arm_kN": 125,
-  "within M2": false
+ "hard 10 mm/s, 96 kN, pins 7 kN low, 72 ms": {
+  "hitch_kN": 140.9,
+  "arm_kN": 123.4,
+  "within_M2": true,
+  "within_200": true
  },
- "20 mm/s, fast level 80 kN, stop 100 ms": {
-  "hitch_kN": 136,
-  "arm_kN": 120,
-  "within M2": true
+ "soft pair with feed at its speed trip, 16 mm/s, pins 7 kN low, 60 ms": {
+  "hitch_kN": 144.9,
+  "arm_kN": 127.8,
+  "within_M2": false,
+  "within_200": true
  },
- "20 mm/s, fast level 87 kN, stop 100 ms": {
-  "hitch_kN": 144,
-  "arm_kN": 123,
-  "within M2": false
+ "hard pair with feed at its speed trip, 12.5 mm/s, pins 7 kN low, 60 ms": {
+  "hitch_kN": 146.8,
+  "arm_kN": 128.1,
+  "within_M2": false,
+  "within_200": true
  },
- "20 mm/s, fast level 90 kN, stop 100 ms": {
-  "hitch_kN": 149,
-  "arm_kN": 124,
-  "within M2": false
+ "one set has the wrong selector: 13 mm/s, that set trips at 96 kN, pins exact": {
+  "hitch_kN": 139.9,
+  "arm_kN": 125.9,
+  "within_M2": true,
+  "within_200": true
  },
- "20 mm/s, fast level 100 kN, stop 100 ms": {
-  "hitch_kN": 159,
-  "arm_kN": 124,
-  "within M2": false
+ "both sets have the wrong selector and no speed trip: 13 mm/s, 96 kN, pins 7 kN low": {
+  "hitch_kN": 145.2,
+  "arm_kN": 129.0,
+  "within_M2": false,
+  "within_200": true
  },
- "highest fast level within M2, kN": {
-  "60 ms": 90,
-  "100 ms": 80
+ "spools jammed, shared cap, 33 mm/s, spool check, stopped 46 ms after the jam": {
+  "hitch_kN": 125.4,
+  "arm_kN": 116.0,
+  "within_M2": true,
+  "within_200": true
  },
- "chosen, pins 7 kN low and 72 ms": {
-  "hitch_kN": 145,
-  "arm_kN": 123,
-  "within M2": false
+ "spools jammed, shared cap, 33 mm/s, speed trip 110 ms after the jam": {
+  "hitch_kN": 137.0,
+  "arm_kN": 116.0,
+  "within_M2": true,
+  "within_200": true
  },
- "chosen, pins 7 kN low and 24 mm/s": {
-  "hitch_kN": 142,
-  "arm_kN": 126,
-  "within M2": false
+ "one spool jammed, 25 mm/s, speed trip 110 ms after the jam": {
+  "hitch_kN": 125.2,
+  "arm_kN": 114.8,
+  "within_M2": true,
+  "within_200": true
  },
- "chosen, pins 3 kN low (checked before each cut) and 72 ms": {
-  "hitch_kN": 141,
-  "arm_kN": 122,
-  "within M2": true
+ "arm encoders alone, s to stop at the shared-cap speed": 0.42,
+ "spools jammed, 33 mm/s, arm encoders alone see it, stopped after 0.42 s": {
+  "hitch_kN": 239.1,
+  "arm_kN": 144.7,
+  "within_M2": false,
+  "within_200": false
  },
- "chosen, pins read 7 kN low": {
-  "hitch_kN": 141,
-  "arm_kN": 121,
-  "within M2": true
+ "spools jammed, 33 mm/s, force trip alone, 60 ms": {
+  "hitch_kN": 177.0,
+  "arm_kN": 137.8,
+  "within_M2": false,
+  "within_200": true
  },
- "chosen, stop 20 % slower (72 ms)": {
-  "hitch_kN": 136,
-  "arm_kN": 120,
-  "within M2": true
- },
- "chosen, feed 24 mm/s": {
-  "hitch_kN": 136,
-  "arm_kN": 122,
-  "within M2": true
- },
- "chosen, oil and plates 20 % stiffer": {
-  "hitch_kN": 134,
-  "arm_kN": 122,
-  "within M2": true
- },
- "chosen, rock 300 MPa": {
-  "hitch_kN": 132,
-  "arm_kN": 119,
-  "within M2": true
- },
- "chosen, push already 70 kN when it happens": {
-  "hitch_kN": 133,
-  "arm_kN": 136,
-  "within M2": true
- },
- "1 spool jammed, 25 mm/s, force limiter only, 60 ms": {
-  "hitch_kN": 131,
-  "arm_kN": 113,
-  "within M2": true
- },
- "1 spool jammed, 25 mm/s, spool check, stopped 46 ms after the jam": {
-  "hitch_kN": 107,
-  "arm_kN": 113,
-  "within M2": true
- },
- "2 spools jammed, 49 mm/s, force limiter only, 60 ms": {
-  "hitch_kN": 145,
-  "arm_kN": 127,
-  "within M2": false
- },
- "2 spools jammed, 49 mm/s, spool check, stopped 46 ms after the jam": {
-  "hitch_kN": 126,
-  "arm_kN": 118,
-  "within M2": true
- },
- "3 spools jammed, 67 mm/s, force limiter only, 60 ms": {
-  "hitch_kN": 153,
-  "arm_kN": 128,
-  "within M2": false
- },
- "3 spools jammed, 67 mm/s, spool check, stopped 46 ms after the jam": {
-  "hitch_kN": 141,
-  "arm_kN": 121,
-  "within M2": true
- },
- "2 spools opened by a controller fault, 49 mm/s, speed from spool positions, 53 ms": {
-  "hitch_kN": 126,
-  "arm_kN": 118,
-  "within M2": true
- },
- "3 spools opened by a controller fault, 67 mm/s, speed from spool positions, 50 ms": {
-  "hitch_kN": 136,
-  "arm_kN": 124,
-  "within M2": true
- },
- "big arm spool open, 525 mm/s (only if AV1 and AV2 stand open), force limiter 60 ms": {
-  "hitch_kN": 608,
-  "arm_kN": 298,
-  "within M2": false
- },
- "swing": {
-  "largest swing without a trip at 87 kN, pins exact": 0.4,
-  "largest swing without a trip at 87 kN, pins 7.8 % high": 0.31,
-  "peak push at 30 % swing, kN, exact / 7.8 % high": [
-   79.8,
-   86.0
-  ]
+ "spools jammed, 33 mm/s, force trip alone, pins 7 kN low, 72 ms": {
+  "hitch_kN": 186.7,
+  "arm_kN": 141.3,
+  "within_M2": false,
+  "within_200": true
  },
  "over_M2": [
-  "20 mm/s, fast level 100 kN, stop 60 ms",
-  "20 mm/s, fast level 87 kN, stop 100 ms",
-  "20 mm/s, fast level 90 kN, stop 100 ms",
-  "20 mm/s, fast level 100 kN, stop 100 ms",
-  "chosen, pins 7 kN low and 72 ms",
-  "chosen, pins 7 kN low and 24 mm/s",
-  "2 spools jammed, 49 mm/s, force limiter only, 60 ms",
-  "3 spools jammed, 67 mm/s, force limiter only, 60 ms",
-  "big arm spool open, 525 mm/s (only if AV1 and AV2 stand open), force limiter 60 ms"
+  "soft 13 mm/s, 89 kN, pins 7 kN low, 72 ms",
+  "soft pair with feed at its speed trip, 16 mm/s, pins 7 kN low, 60 ms",
+  "hard pair with feed at its speed trip, 12.5 mm/s, pins 7 kN low, 60 ms",
+  "both sets have the wrong selector and no speed trip: 13 mm/s, 96 kN, pins 7 kN low",
+  "spools jammed, 33 mm/s, arm encoders alone see it, stopped after 0.42 s",
+  "spools jammed, 33 mm/s, force trip alone, 60 ms",
+  "spools jammed, 33 mm/s, force trip alone, pins 7 kN low, 72 ms"
+ ],
+ "over_200": [
+  "spools jammed, 33 mm/s, arm encoders alone see it, stopped after 0.42 s"
  ]
 }

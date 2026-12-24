@@ -1,7 +1,7 @@
 tag,direction,device,location,channels,range,redundancy or check,destination,network,period_ms,safety function,environment rating (maker excerpt)
-L1_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M,"CANopen Safety 1, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-L1_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M,"CANopen Safety 1, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-L1_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M,"CANopen Safety 1, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
+L1_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M and SUP B,"CANopen Safety 1, all listen",10,SF01 SF11 SF02a channel B; SF02b SF12,IP65/67; 500 m/s2
+L1_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M,"CANopen Safety 1, all listen",10,SF01 SF11,IP65/67; 500 m/s2
+L1_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M,"CANopen Safety 1, all listen",10,SF01 SF11,IP65/67; 500 m/s2
 L1_ps_WE_between,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP A and SC-1,wired,5,SF01 SF03 test,IP67
 L1_ps_WE_after,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP B and SC-1,wired,5,SF01 SF03 test,IP67
 L1_WE1_enable,out,coil supply of the pilot,leg valve bank,1,"24 V, off = safe","own output per coil, read back",SUP A,wired,5,SF01 SF03,IP67 connector
@@ -20,30 +20,33 @@ L1_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against t
 L1_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 L1_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 L1_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L1_yaw_angB,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set A,SUP B,"4-20 mA, wired",5,SF02b SF12 SF23,"IP67 to IP69K, TO VERIFY"
+L1_hip_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.59 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
+L1_knee_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.64 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
 L1_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 L1_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-1,"4-20 mA, wired",1000,- (cold start lock),IP67
 L1_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
-L1_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
-L1_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-L1_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-L1_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-L1_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-L1_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-L1_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-L1_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-L1_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-L1_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-L1_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-L1_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-L1_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-L1_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF02 channel A,IP67 connector
-L1_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF01 SF03,IP67 connector
+L1_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP A,CAN valve A1,10,SF02b,maker data TO VERIFY
+L1_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve A1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L1_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+L1_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L1_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+L1_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L1_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+L1_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L1_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+L1_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L1_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+L1_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L1_V3_closed,in,"position switch on the hip bypass V3, TO VERIFY",leg valve bank,1,two contacts,"V3 must be shut 0.2 s after each landing, or no leg lifts again; found within one step, not only at the standstill test",SUP A and SUP B,wired,5,SF02b,IP67
+L1_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF02 channel A; SF02b,IP67 connector
+L1_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF01 SF03,IP67 connector
 L1_SE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-1, supply through SUP B",wired,5,SF02 channel B; SF06,IP67 connector
 L1_WE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-1, supply through SUP B",wired,5,SF01 SF03,IP67 connector
 L1_V1,out,coil per package B,leg valve bank,1,"24 V, off = safe",spring shut,SC-1,wired,5,SF02,IP67 connector
-L2_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M,"CANopen Safety 3, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-L2_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M,"CANopen Safety 3, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-L2_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M,"CANopen Safety 3, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
+L2_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M and SUP B,"CANopen Safety 3, all listen",10,SF01 SF11 SF02a channel B; SF02b SF12,IP65/67; 500 m/s2
+L2_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M,"CANopen Safety 3, all listen",10,SF01 SF11,IP65/67; 500 m/s2
+L2_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M,"CANopen Safety 3, all listen",10,SF01 SF11,IP65/67; 500 m/s2
 L2_ps_WE_between,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP A and SC-3,wired,5,SF01 SF03 test,IP67
 L2_ps_WE_after,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP B and SC-3,wired,5,SF01 SF03 test,IP67
 L2_WE1_enable,out,coil supply of the pilot,leg valve bank,1,"24 V, off = safe","own output per coil, read back",SUP A,wired,5,SF01 SF03,IP67 connector
@@ -62,30 +65,33 @@ L2_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against t
 L2_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 L2_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 L2_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L2_yaw_angB,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set A,SUP B,"4-20 mA, wired",5,SF02b SF12 SF23,"IP67 to IP69K, TO VERIFY"
+L2_hip_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.59 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
+L2_knee_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.64 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
 L2_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 L2_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-3,"4-20 mA, wired",1000,- (cold start lock),IP67
 L2_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
-L2_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
-L2_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-L2_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-L2_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-L2_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-L2_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-L2_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-L2_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-L2_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-L2_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-L2_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-L2_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-L2_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-L2_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF02 channel A,IP67 connector
-L2_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF01 SF03,IP67 connector
+L2_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP A,CAN valve A2,10,SF02b,maker data TO VERIFY
+L2_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve A2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L2_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+L2_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L2_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+L2_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L2_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+L2_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L2_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+L2_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L2_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+L2_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L2_V3_closed,in,"position switch on the hip bypass V3, TO VERIFY",leg valve bank,1,two contacts,"V3 must be shut 0.2 s after each landing, or no leg lifts again; found within one step, not only at the standstill test",SUP A and SUP B,wired,5,SF02b,IP67
+L2_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF02 channel A; SF02b,IP67 connector
+L2_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF01 SF03,IP67 connector
 L2_SE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-3, supply through SUP B",wired,5,SF02 channel B; SF06,IP67 connector
 L2_WE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-3, supply through SUP B",wired,5,SF01 SF03,IP67 connector
 L2_V1,out,coil per package B,leg valve bank,1,"24 V, off = safe",spring shut,SC-3,wired,5,SF02,IP67 connector
-L3_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M,"CANopen Safety 4, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-L3_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M,"CANopen Safety 4, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-L3_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M,"CANopen Safety 4, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
+L3_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M and SUP B,"CANopen Safety 4, all listen",10,SF01 SF11 SF02a channel B; SF02b SF12,IP65/67; 500 m/s2
+L3_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M,"CANopen Safety 4, all listen",10,SF01 SF11,IP65/67; 500 m/s2
+L3_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M,"CANopen Safety 4, all listen",10,SF01 SF11,IP65/67; 500 m/s2
 L3_ps_WE_between,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP A and SC-4,wired,5,SF01 SF03 test,IP67
 L3_ps_WE_after,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP B and SC-4,wired,5,SF01 SF03 test,IP67
 L3_WE1_enable,out,coil supply of the pilot,leg valve bank,1,"24 V, off = safe","own output per coil, read back",SUP A,wired,5,SF01 SF03,IP67 connector
@@ -104,30 +110,33 @@ L3_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against t
 L3_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 L3_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 L3_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L3_yaw_angB,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set A,SUP B,"4-20 mA, wired",5,SF02b SF12 SF23,"IP67 to IP69K, TO VERIFY"
+L3_hip_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.59 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
+L3_knee_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.64 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
 L3_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 L3_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-4,"4-20 mA, wired",1000,- (cold start lock),IP67
 L3_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
-L3_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
-L3_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-L3_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-L3_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-L3_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-L3_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-L3_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-L3_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-L3_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-L3_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-L3_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-L3_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-L3_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-L3_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF02 channel A,IP67 connector
-L3_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF01 SF03,IP67 connector
+L3_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP A,CAN valve A2,10,SF02b,maker data TO VERIFY
+L3_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve A2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L3_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+L3_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L3_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+L3_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L3_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+L3_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L3_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+L3_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L3_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+L3_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L3_V3_closed,in,"position switch on the hip bypass V3, TO VERIFY",leg valve bank,1,two contacts,"V3 must be shut 0.2 s after each landing, or no leg lifts again; found within one step, not only at the standstill test",SUP A and SUP B,wired,5,SF02b,IP67
+L3_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF02 channel A; SF02b,IP67 connector
+L3_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF01 SF03,IP67 connector
 L3_SE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-4, supply through SUP B",wired,5,SF02 channel B; SF06,IP67 connector
 L3_WE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-4, supply through SUP B",wired,5,SF01 SF03,IP67 connector
 L3_V1,out,coil per package B,leg valve bank,1,"24 V, off = safe",spring shut,SC-4,wired,5,SF02,IP67 connector
-L4_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M,"CANopen Safety 2, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-L4_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M,"CANopen Safety 2, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-L4_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M,"CANopen Safety 2, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
+L4_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M and SUP B,"CANopen Safety 2, all listen",10,SF01 SF11 SF02a channel B; SF02b SF12,IP65/67; 500 m/s2
+L4_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M,"CANopen Safety 2, all listen",10,SF01 SF11,IP65/67; 500 m/s2
+L4_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M,"CANopen Safety 2, all listen",10,SF01 SF11,IP65/67; 500 m/s2
 L4_ps_WE_between,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP A and SC-2,wired,5,SF01 SF03 test,IP67
 L4_ps_WE_after,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP B and SC-2,wired,5,SF01 SF03 test,IP67
 L4_WE1_enable,out,coil supply of the pilot,leg valve bank,1,"24 V, off = safe","own output per coil, read back",SUP A,wired,5,SF01 SF03,IP67 connector
@@ -146,30 +155,33 @@ L4_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against t
 L4_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 L4_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 L4_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+L4_yaw_angB,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set A,SUP B,"4-20 mA, wired",5,SF02b SF12 SF23,"IP67 to IP69K, TO VERIFY"
+L4_hip_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.59 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
+L4_knee_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.64 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
 L4_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 L4_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-2,"4-20 mA, wired",1000,- (cold start lock),IP67
 L4_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
-L4_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
-L4_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-L4_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-L4_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-L4_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-L4_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-L4_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-L4_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-L4_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-L4_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-L4_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-L4_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-L4_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-L4_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF02 channel A,IP67 connector
-L4_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF01 SF03,IP67 connector
+L4_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP A,CAN valve A1,10,SF02b,maker data TO VERIFY
+L4_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve A1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L4_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+L4_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L4_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+L4_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L4_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+L4_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L4_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+L4_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L4_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+L4_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+L4_V3_closed,in,"position switch on the hip bypass V3, TO VERIFY",leg valve bank,1,two contacts,"V3 must be shut 0.2 s after each landing, or no leg lifts again; found within one step, not only at the standstill test",SUP A and SUP B,wired,5,SF02b,IP67
+L4_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF02 channel A; SF02b,IP67 connector
+L4_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF01 SF03,IP67 connector
 L4_SE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-2, supply through SUP B",wired,5,SF02 channel B; SF06,IP67 connector
 L4_WE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-2, supply through SUP B",wired,5,SF01 SF03,IP67 connector
 L4_V1,out,coil per package B,leg valve bank,1,"24 V, off = safe",spring shut,SC-2,wired,5,SF02,IP67 connector
-R1_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M,"CANopen Safety 2, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-R1_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M,"CANopen Safety 2, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-R1_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M,"CANopen Safety 2, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
+R1_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M and SUP B,"CANopen Safety 2, all listen",10,SF01 SF11 SF02a channel B; SF02b SF12,IP65/67; 500 m/s2
+R1_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M,"CANopen Safety 2, all listen",10,SF01 SF11,IP65/67; 500 m/s2
+R1_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-2 and SC-M,"CANopen Safety 2, all listen",10,SF01 SF11,IP65/67; 500 m/s2
 R1_ps_WE_between,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP A and SC-2,wired,5,SF01 SF03 test,IP67
 R1_ps_WE_after,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP B and SC-2,wired,5,SF01 SF03 test,IP67
 R1_WE1_enable,out,coil supply of the pilot,leg valve bank,1,"24 V, off = safe","own output per coil, read back",SUP A,wired,5,SF01 SF03,IP67 connector
@@ -188,30 +200,33 @@ R1_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against t
 R1_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 R1_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 R1_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R1_yaw_angB,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set A,SUP B,"4-20 mA, wired",5,SF02b SF12 SF23,"IP67 to IP69K, TO VERIFY"
+R1_hip_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.59 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
+R1_knee_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.64 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
 R1_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 R1_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-2,"4-20 mA, wired",1000,- (cold start lock),IP67
 R1_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
-R1_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
-R1_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-R1_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-R1_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-R1_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-R1_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-R1_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-R1_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-R1_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-R1_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-R1_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-R1_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
-R1_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
-R1_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF02 channel A,IP67 connector
-R1_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF01 SF03,IP67 connector
+R1_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP A,CAN valve A1,10,SF02b,maker data TO VERIFY
+R1_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve A1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R1_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+R1_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R1_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+R1_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R1_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+R1_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R1_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+R1_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R1_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+R1_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R1_V3_closed,in,"position switch on the hip bypass V3, TO VERIFY",leg valve bank,1,two contacts,"V3 must be shut 0.2 s after each landing, or no leg lifts again; found within one step, not only at the standstill test",SUP A and SUP B,wired,5,SF02b,IP67
+R1_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF02 channel A; SF02b,IP67 connector
+R1_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF01 SF03,IP67 connector
 R1_SE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-2, supply through SUP B",wired,5,SF02 channel B; SF06,IP67 connector
 R1_WE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-2, supply through SUP B",wired,5,SF01 SF03,IP67 connector
 R1_V1,out,coil per package B,leg valve bank,1,"24 V, off = safe",spring shut,SC-2,wired,5,SF02,IP67 connector
-R2_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M,"CANopen Safety 4, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-R2_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M,"CANopen Safety 4, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-R2_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M,"CANopen Safety 4, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
+R2_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M and SUP B,"CANopen Safety 4, all listen",10,SF01 SF11 SF02a channel B; SF02b SF12,IP65/67; 500 m/s2
+R2_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M,"CANopen Safety 4, all listen",10,SF01 SF11,IP65/67; 500 m/s2
+R2_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-4 and SC-M,"CANopen Safety 4, all listen",10,SF01 SF11,IP65/67; 500 m/s2
 R2_ps_WE_between,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP A and SC-4,wired,5,SF01 SF03 test,IP67
 R2_ps_WE_after,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP B and SC-4,wired,5,SF01 SF03 test,IP67
 R2_WE1_enable,out,coil supply of the pilot,leg valve bank,1,"24 V, off = safe","own output per coil, read back",SUP A,wired,5,SF01 SF03,IP67 connector
@@ -230,30 +245,33 @@ R2_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against t
 R2_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 R2_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 R2_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R2_yaw_angB,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set A,SUP B,"4-20 mA, wired",5,SF02b SF12 SF23,"IP67 to IP69K, TO VERIFY"
+R2_hip_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.59 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
+R2_knee_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.64 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
 R2_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 R2_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-4,"4-20 mA, wired",1000,- (cold start lock),IP67
 R2_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
-R2_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
-R2_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-R2_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-R2_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-R2_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-R2_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-R2_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-R2_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-R2_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-R2_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-R2_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-R2_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
-R2_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
-R2_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF02 channel A,IP67 connector
-R2_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF01 SF03,IP67 connector
+R2_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP A,CAN valve A2,10,SF02b,maker data TO VERIFY
+R2_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve A2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R2_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+R2_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R2_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+R2_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R2_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+R2_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R2_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+R2_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R2_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+R2_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R2_V3_closed,in,"position switch on the hip bypass V3, TO VERIFY",leg valve bank,1,two contacts,"V3 must be shut 0.2 s after each landing, or no leg lifts again; found within one step, not only at the standstill test",SUP A and SUP B,wired,5,SF02b,IP67
+R2_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF02 channel A; SF02b,IP67 connector
+R2_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF01 SF03,IP67 connector
 R2_SE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-4, supply through SUP B",wired,5,SF02 channel B; SF06,IP67 connector
 R2_WE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-4, supply through SUP B",wired,5,SF01 SF03,IP67 connector
 R2_V1,out,coil per package B,leg valve bank,1,"24 V, off = safe",spring shut,SC-4,wired,5,SF02,IP67 connector
-R3_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M,"CANopen Safety 3, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-R3_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M,"CANopen Safety 3, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-R3_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M,"CANopen Safety 3, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
+R3_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M and SUP B,"CANopen Safety 3, all listen",10,SF01 SF11 SF02a channel B; SF02b SF12,IP65/67; 500 m/s2
+R3_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M,"CANopen Safety 3, all listen",10,SF01 SF11,IP65/67; 500 m/s2
+R3_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-3 and SC-M,"CANopen Safety 3, all listen",10,SF01 SF11,IP65/67; 500 m/s2
 R3_ps_WE_between,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP A and SC-3,wired,5,SF01 SF03 test,IP67
 R3_ps_WE_after,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP B and SC-3,wired,5,SF01 SF03 test,IP67
 R3_WE1_enable,out,coil supply of the pilot,leg valve bank,1,"24 V, off = safe","own output per coil, read back",SUP A,wired,5,SF01 SF03,IP67 connector
@@ -272,30 +290,33 @@ R3_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against t
 R3_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 R3_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 R3_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R3_yaw_angB,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set A,SUP B,"4-20 mA, wired",5,SF02b SF12 SF23,"IP67 to IP69K, TO VERIFY"
+R3_hip_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.59 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
+R3_knee_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.64 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
 R3_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 R3_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-3,"4-20 mA, wired",1000,- (cold start lock),IP67
 R3_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
-R3_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
-R3_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-R3_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-R3_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-R3_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-R3_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-R3_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-R3_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-R3_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-R3_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-R3_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-R3_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
-R3_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
-R3_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF02 channel A,IP67 connector
-R3_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF01 SF03,IP67 connector
+R3_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP A,CAN valve A2,10,SF02b,maker data TO VERIFY
+R3_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve A2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R3_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+R3_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R3_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+R3_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R3_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+R3_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R3_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+R3_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R3_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B2,10,SF02b,maker data TO VERIFY
+R3_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B2,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R3_V3_closed,in,"position switch on the hip bypass V3, TO VERIFY",leg valve bank,1,two contacts,"V3 must be shut 0.2 s after each landing, or no leg lifts again; found within one step, not only at the standstill test",SUP A and SUP B,wired,5,SF02b,IP67
+R3_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF02 channel A; SF02b,IP67 connector
+R3_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF01 SF03,IP67 connector
 R3_SE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-3, supply through SUP B",wired,5,SF02 channel B; SF06,IP67 connector
 R3_WE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-3, supply through SUP B",wired,5,SF01 SF03,IP67 connector
 R3_V1,out,coil per package B,leg valve bank,1,"24 V, off = safe",spring shut,SC-3,wired,5,SF02,IP67 connector
-R4_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M,"CANopen Safety 1, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-R4_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M,"CANopen Safety 1, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
-R4_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M,"CANopen Safety 1, both controllers listen",10,SF01 SF11,IP65/67; 500 m/s2
+R4_yaw_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-40..40 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M and SUP B,"CANopen Safety 1, all listen",10,SF01 SF11 SF02a channel B; SF02b SF12,IP65/67; 500 m/s2
+R4_hip_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-35..40 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M,"CANopen Safety 1, all listen",10,SF01 SF11,IP65/67; 500 m/s2
+R4_knee_ang,in,SIKO WV58MR,"joint pin, inboard side under guard",2,-20..150 deg,"2 channels in one housing, plus foot-pattern check",SC-1 and SC-M,"CANopen Safety 1, all listen",10,SF01 SF11,IP65/67; 500 m/s2
 R4_ps_WE_between,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP A and SC-1,wired,5,SF01 SF03 test,IP67
 R4_ps_WE_after,in,"hydraulic pressure switch, model TO VERIFY",leg valve bank,1,on/off,"two contacts; proves WE1 and WE2 shut one at a time, every step",SUP B and SC-1,wired,5,SF01 SF03 test,IP67
 R4_WE1_enable,out,coil supply of the pilot,leg valve bank,1,"24 V, off = safe","own output per coil, read back",SUP A,wired,5,SF01 SF03,IP67 connector
@@ -314,24 +335,27 @@ R4_hip_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against t
 R4_hip_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-35..40 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 R4_knee_angA,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP A,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
 R4_knee_angB,in,"Novotechnik RFC4800, 4-20 mA",leg joint,1,-20..150 deg,"against the joint encoder and the other set, limit 0.6 deg, every cycle",SUP B,"4-20 mA, wired",5,SF02b SF12 SF19 SF21,"IP67 to IP69K, TO VERIFY"
+R4_yaw_angB,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set A,SUP B,"4-20 mA, wired",5,SF02b SF12 SF23,"IP67 to IP69K, TO VERIFY"
+R4_hip_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.59 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
+R4_knee_cylB,in,"HYDAC HLT 1100-R2, CANopen Safety",in the cylinder,1,0.64 m,"second principle inside set B: against its own angle sensor, 0.6 deg; distances between standing feet must stay constant",SUP B,CANopen Safety B,10,SF02b SF12 SF19,TO VERIFY
 R4_yaw_angA,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and set B,SUP A,"4-20 mA, wired",5,SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
 R4_block_temp,in,"temperature sensor, model TO VERIFY",leg valve bank,1,-30..120 C,no leg moves below 0 C,SC-1,"4-20 mA, wired",1000,- (cold start lock),IP67
 R4_block_heater,out,"heater mat of package B, 300 W",leg valve bank,1,24 V,current read back; on below 5 C,GC,switched,1000,-,IP67
-R4_yaw_ang2,in,"Novotechnik RFC4800, 4-20 mA",yaw joint,1,-40..40 deg,against the yaw encoder and yaw bore pressures,SUP B,"4-20 mA, wired",5,SF02a channel B; SF02b SF12 SF21,"IP67 to IP69K, TO VERIFY"
-R4_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-R4_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-R4_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-R4_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-R4_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-R4_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-R4_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-R4_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-R4_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-R4_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-R4_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
-R4_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
-R4_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF02 channel A,IP67 connector
-R4_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"GC, supply through SUP A",wired,10,SF01 SF03,IP67 connector
+R4_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP A,CAN valve A1,10,SF02b,maker data TO VERIFY
+R4_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve A1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R4_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+R4_S2_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R4_S3_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+R4_S3_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R4_S4_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+R4_S4_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R4_S5_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+R4_S5_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R4_S6_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,"request of the gait computer, passed only if both sets accept it; the other set listens",SUP B,CAN valve B1,10,SF02b,maker data TO VERIFY
+R4_S6_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",spool against command; both sets and the gait computer listen,SUP A and SUP B,CAN valve B1,20,SF02b; SF02 channel 2,maker data TO VERIFY
+R4_V3_closed,in,"position switch on the hip bypass V3, TO VERIFY",leg valve bank,1,two contacts,"V3 must be shut 0.2 s after each landing, or no leg lifts again; found within one step, not only at the standstill test",SUP A and SUP B,wired,5,SF02b,IP67
+R4_SE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF02 channel A; SF02b,IP67 connector
+R4_WE1,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,SUP A,wired,5,SF01 SF03,IP67 connector
 R4_SE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-1, supply through SUP B",wired,5,SF02 channel B; SF06,IP67 connector
 R4_WE2,out,coil per package B,leg valve bank,1,"24 V, off = safe",in series with its twin,"SC-1, supply through SUP B",wired,5,SF01 SF03,IP67 connector
 R4_V1,out,coil per package B,leg valve bank,1,"24 V, off = safe",spring shut,SC-1,wired,5,SF02,IP67 connector
@@ -350,16 +374,16 @@ C_p_pilot_120bar,in,Danfoss DST P92S,central manifold,1,0..600 bar,-,SC-M,analog
 C_p_pilot_16bar,in,Danfoss DST P92S,central manifold,1,0..600 bar,-,SC-M,analogue,10,-,IP67
 IMU1,in,SIKO IMS365R,hip frame front,1,"2 tilts, 3 rates",two units compared,SC-M and GC,CANopen Safety backbone B,10,SF04 SF11 SF12,IP65/67; 490 m/s2
 IMU2,in,SIKO IMS365R,hip frame rear,1,"2 tilts, 3 rates",two units compared,SC-M and GC,CANopen Safety backbone B,10,SF04 SF11 SF12,IP65/67; 490 m/s2
-LEAN_A,in,"Pepperl+Fuchs INY360D class, 4-20 mA, TO VERIFY",hip frame front,2,2 tilts,against the other set and both inertial units,SUP A,"2 x 4-20 mA, wired",5,SF02b SF04 SF12 SF20,IP67 or better
-LEAN_B,in,"POSITAL ACS class, 4-20 mA, TO VERIFY",hip frame rear,2,2 tilts,against the other set and both inertial units,SUP B,"2 x 4-20 mA, wired",5,SF02b SF04 SF12 SF20,IP67 or better
+LEAN_A,in,"Pepperl+Fuchs INY360D class, 4-20 mA, TO VERIFY",hip frame front,2,2 tilts,5 s mean; against the other set and both inertial units,SUP A,"2 x 4-20 mA, wired",5,SF02b SF04 SF12 SF20,IP67 or better
+LEAN_B,in,"POSITAL ACS class, 4-20 mA, TO VERIFY",hip frame rear,2,2 tilts,5 s mean; against the other set and both inertial units,SUP B,"2 x 4-20 mA, wired",5,SF02b SF04 SF12 SF20,IP67 or better
 LEVEL_A,out,pilot valve of the level-walking flow limits (CR-E23),central manifold,1,"24 V, off = slope limits",the two valves are in series; opened only below 10 deg; each opened alone at every change to level walking,SUP A,wired,5,SF02b,IP67 connector
 LEVEL_A_shut,in,pressure switch after the valve,central manifold,1,on/off,both must read shut before any ground over 10 deg is released,SUP A,wired,5,SF02b,IP67
-waist_ang2_A,in,"Novotechnik RFC4800, 4-20 mA",slew ring,1,-45..45 deg,against the waist encoder and the other set,SUP A,"4-20 mA, wired",5,SF21,"IP67 to IP69K, TO VERIFY"
-slew_shutoff_A,out,slew valve pilot supply,torso manifold,1,"24 V, off = safe",read back,SUP A,wired,5,SF21 SF10,IP67 connector
+waist_ang2_A,in,"Novotechnik RFC4800, 4-20 mA",slew ring,1,-45..45 deg,against the waist encoder and the other set,SUP A,"4-20 mA, wired",5,SF21 SF24,"IP67 to IP69K, TO VERIFY"
+slew_shutoff_A,out,slew valve pilot supply,torso manifold,1,"24 V, off = safe",read back,SUP A,wired,5,SF21 SF10 SF24,IP67 connector
 LEVEL_B,out,pilot valve of the level-walking flow limits (CR-E23),central manifold,1,"24 V, off = slope limits",the two valves are in series; opened only below 10 deg; each opened alone at every change to level walking,SUP B,wired,5,SF02b,IP67 connector
 LEVEL_B_shut,in,pressure switch after the valve,central manifold,1,on/off,both must read shut before any ground over 10 deg is released,SUP B,wired,5,SF02b,IP67
-waist_ang2_B,in,"Novotechnik RFC4800, 4-20 mA",slew ring,1,-45..45 deg,against the waist encoder and the other set,SUP B,"4-20 mA, wired",5,SF21,"IP67 to IP69K, TO VERIFY"
-slew_shutoff_B,out,slew valve pilot supply,torso manifold,1,"24 V, off = safe",read back,SUP B,wired,5,SF21 SF10,IP67 connector
+waist_ang2_B,in,"Novotechnik RFC4800, 4-20 mA",slew ring,1,-45..45 deg,against the waist encoder and the other set,SUP B,"4-20 mA, wired",5,SF21 SF24,"IP67 to IP69K, TO VERIFY"
+slew_shutoff_B,out,slew valve pilot supply,torso manifold,1,"24 V, off = safe",read back,SUP B,wired,5,SF21 SF10 SF24,IP67 connector
 C_p_pilot_supply_SE1,in,Danfoss DST P92S,central manifold,1,0..160 bar TO VERIFY,per pilot line,SC-M,analogue,10,SF02 test,IP67
 C_p_pilot_supply_SE2,in,Danfoss DST P92S,central manifold,1,0..160 bar TO VERIFY,per pilot line,SC-M,analogue,10,SF02 test,IP67
 C_p_pilot_supply_WE1,in,Danfoss DST P92S,central manifold,1,0..160 bar TO VERIFY,per pilot line,SC-M,analogue,10,SF02 test,IP67
@@ -376,12 +400,14 @@ station_key_cab_1,in,"keyed selector, contact 1, TO VERIFY",cab console,2,on/off
 station_key_cab_2,in,"keyed selector, contact 2, TO VERIFY",cab console,2,on/off,pair,SC-M,wired from the receiver,20,EX5,in sealed box
 radio_enable,in,"radio remote, stop and enable to PL d or e, TO VERIFY","radio receiver, main box",2,on/off,three-position enable held in the hand,SC-M,wired from the receiver,20,EX5,in sealed box
 radio_sticks,in,"radio remote, two sticks, TO VERIFY","radio receiver, main box",1,2 x 2 axes,must be at rest when the station changes,SC-M,wired from the receiver,20,EX5,in sealed box
-radio_link_ok,in,"radio receiver, safety output, TO VERIFY","radio receiver, main box",2,on/off,"loss: raised foot set down, all legs lock",SC-M,wired from the receiver,20,EX5,in sealed box
+radio_link_ok,in,"radio receiver, safety output, TO VERIFY","radio receiver, main box",2,on/off,"loss or jamming: raised foot set down, all legs lock; paired only by cable in the dock",SC-M,wired from the receiver,20,EX5,in sealed box
 radio_stop_button,in,"radio remote, stop, TO VERIFY","radio receiver, main box",2,on/off,locks all legs at once,SC-M,wired from the receiver,20,EX5,in sealed box
 video_link_ok,in,"video link, picture age, TO VERIFY","radio receiver, main box",1,on/off,loss of the picture stops walking,SC-M and GC,wired from the receiver,20,EX5 (no level claimed),in sealed box
 IMU3,in,SIKO IMS365R,torso,1,2 tilts,waist angle check,SC-M,CANopen Safety backbone B,10,SF10,IP65/67
 INCL1,in,"Baumer GIM600R, redundant",hip frame front,2,2 tilts,slow reference that corrects the drift of IMU1,SC-M,CANopen Safety backbone B,100,SF04 SF12,IP69K
 INCL2,in,"Baumer GIM600R, redundant",hip frame rear,2,2 tilts,slow reference that corrects the drift of IMU2,SC-M,CANopen Safety backbone B,100,SF04 SF12,IP69K
+slew_pin_home_A,in,"position switch on the slew lock pin, TO VERIFY",slew ring,1,on/off,"pin home, waist angle within 1 deg of zero, then a light slew push must move it less than 0.2 deg; before the first step with crew aboard",SUP A,wired,10,SF24,IP67
+slew_pin_home_B,in,"position switch on the slew lock pin, TO VERIFY",slew ring,1,on/off,"pin home, waist angle within 1 deg of zero, then a light slew push must move it less than 0.2 deg; before the first step with crew aboard",SUP B,wired,10,SF24,IP67
 slew_pin_in_1,in,"switch, model TO VERIFY",see tag,1,on/off,pair,SC-M,wired,10,SF08,"IP67 switches; radio receiver IP30, in sealed box"
 slew_pin_in_2,in,"switch, model TO VERIFY",see tag,1,on/off,pair,SC-M,wired,10,SF08,"IP67 switches; radio receiver IP30, in sealed box"
 mode_valve_pos,in,"switch, model TO VERIFY",see tag,1,on/off,valve pressure compared,SC-M,wired,10,SF08,"IP67 switches; radio receiver IP30, in sealed box"
@@ -428,16 +454,16 @@ stick_ang2_B,in,"Novotechnik RFC4800, 4-20 mA",arm joint,1,120 deg span,"A again
 tilt_ang2_A,in,"Novotechnik RFC4800, 4-20 mA",arm joint,1,120 deg span,"A against B, and both against the arm encoder",SUP A,"4-20 mA, wired",5,EX6,"IP67 to IP69K, TO VERIFY"
 tilt_ang2_B,in,"Novotechnik RFC4800, 4-20 mA",arm joint,1,120 deg span,"A against B, and both against the arm encoder",SUP B,"4-20 mA, wired",5,EX6,"IP67 to IP69K, TO VERIFY"
 feed_lift_cmd,out,Rexroth 4WREEM 6,feed valve block,1,4-20 mA,spool position returned; loop also read by SUP B,GC,"4-20 mA, wired",5,- (supply cut: EX4 EX6),maker data TO VERIFY
-feed_lift_cmd_read,in,series input in the command loop,main electrics box,1,4-20 mA,against the 20 mm/s limit,SUP B,"4-20 mA, wired",5,EX6 channel B,in sealed box
-feed_lift_spool,in,"Rexroth 4WREEM 6, spool position",feed valve block,1,spool stroke,error against the command; drum speed worked out from the three spools,SUP A,"analogue, wired",5,EX6 channel A,maker data TO VERIFY
+feed_lift_cmd_read,in,series input in the command loop,main electrics box,1,4-20 mA,"drum speed worked out from the three commands, trip at 16 or 12.5 mm/s",SUP B,"4-20 mA, wired",5,EX6 channel B,in sealed box
+feed_lift_spool,in,"Rexroth 4WREEM 6, spool position",feed valve block,1,spool stroke,"error against the command; drum speed worked out from the three spools, trip at 16 or 12.5 mm/s",SUP A,"analogue, wired",5,EX6 channel A,maker data TO VERIFY
 feed_lift_switch,in,"Rexroth 4WREEM 6, monitored position switch",feed valve block,1,centre or not,"judged by logic, never switches anything directly (maker rule)",SUP B,"24 V, wired",5,"EX6 channel B, before each cut",maker data TO VERIFY
 feed_stick_cmd,out,Rexroth 4WREEM 6,feed valve block,1,4-20 mA,spool position returned; loop also read by SUP B,GC,"4-20 mA, wired",5,- (supply cut: EX4 EX6),maker data TO VERIFY
-feed_stick_cmd_read,in,series input in the command loop,main electrics box,1,4-20 mA,against the 20 mm/s limit,SUP B,"4-20 mA, wired",5,EX6 channel B,in sealed box
-feed_stick_spool,in,"Rexroth 4WREEM 6, spool position",feed valve block,1,spool stroke,error against the command; drum speed worked out from the three spools,SUP A,"analogue, wired",5,EX6 channel A,maker data TO VERIFY
+feed_stick_cmd_read,in,series input in the command loop,main electrics box,1,4-20 mA,"drum speed worked out from the three commands, trip at 16 or 12.5 mm/s",SUP B,"4-20 mA, wired",5,EX6 channel B,in sealed box
+feed_stick_spool,in,"Rexroth 4WREEM 6, spool position",feed valve block,1,spool stroke,"error against the command; drum speed worked out from the three spools, trip at 16 or 12.5 mm/s",SUP A,"analogue, wired",5,EX6 channel A,maker data TO VERIFY
 feed_stick_switch,in,"Rexroth 4WREEM 6, monitored position switch",feed valve block,1,centre or not,"judged by logic, never switches anything directly (maker rule)",SUP B,"24 V, wired",5,"EX6 channel B, before each cut",maker data TO VERIFY
 feed_tilt_cmd,out,Rexroth 4WREEM 6,feed valve block,1,4-20 mA,spool position returned; loop also read by SUP B,GC,"4-20 mA, wired",5,- (supply cut: EX4 EX6),maker data TO VERIFY
-feed_tilt_cmd_read,in,series input in the command loop,main electrics box,1,4-20 mA,against the 20 mm/s limit,SUP B,"4-20 mA, wired",5,EX6 channel B,in sealed box
-feed_tilt_spool,in,"Rexroth 4WREEM 6, spool position",feed valve block,1,spool stroke,error against the command; drum speed worked out from the three spools,SUP A,"analogue, wired",5,EX6 channel A,maker data TO VERIFY
+feed_tilt_cmd_read,in,series input in the command loop,main electrics box,1,4-20 mA,"drum speed worked out from the three commands, trip at 16 or 12.5 mm/s",SUP B,"4-20 mA, wired",5,EX6 channel B,in sealed box
+feed_tilt_spool,in,"Rexroth 4WREEM 6, spool position",feed valve block,1,spool stroke,"error against the command; drum speed worked out from the three spools, trip at 16 or 12.5 mm/s",SUP A,"analogue, wired",5,EX6 channel A,maker data TO VERIFY
 feed_tilt_switch,in,"Rexroth 4WREEM 6, monitored position switch",feed valve block,1,centre or not,"judged by logic, never switches anything directly (maker rule)",SUP B,"24 V, wired",5,"EX6 channel B, before each cut",maker data TO VERIFY
 SV1_feed_supply,out,Rexroth M-3SEW 10 class seat valve (package B),feed valve block,1,"24 V, off = safe",each closed by itself before every cut,SUP A,wired,5,EX4 EX6 SF21,IP67 connector
 SV1_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP A,wired,5,EX4 EX6 test,IP67
@@ -447,6 +473,12 @@ SV3_feed_supply,out,Rexroth M-3SEW 10 class seat valve (package B),feed valve bl
 SV3_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP B,wired,5,EX4 EX6 test,IP67
 SV4_feed_return,out,Rexroth M-3SEW 10 class seat valve (package B),feed valve block,1,"24 V, off = safe",each closed by itself before every cut,SUP B,wired,5,EX4 EX6 SF21,IP67 connector
 SV4_closed,in,position switch,feed valve block,1,on/off,proves the shut-off,SUP B,wired,5,EX4 EX6 test,IP67
+rock_selector_A,in,"keyed selector, one contact pair to each set, TO VERIFY",cab console,2,soft or hard,"each set picks its own force and speed limits; if the two sets or the two contacts differ, both use 89 kN and 12.5 mm/s",SUP A,wired,10,EX4 EX6,cab
+rock_selector_B,in,"keyed selector, one contact pair to each set, TO VERIFY",cab console,2,soft or hard,"each set picks its own force and speed limits; if the two sets or the two contacts differ, both use 89 kN and 12.5 mm/s",SUP B,wired,10,EX4 EX6,cab
+level_setting_line_A,in,Danfoss DST P92S,limiter pilot line of level valve LV1,1,pilot range TO VERIFY,must read under 5 bar before the first step above 10 deg and all the time there; else the walk stops,SUP A,"analogue, wired",5,SF02b,IP67
+level_setting_line_B,in,Danfoss DST P92S,limiter pilot line of level valve LV2,1,pilot range TO VERIFY,must read under 5 bar before the first step above 10 deg and all the time there; else the walk stops,SUP B,"analogue, wired",5,SF02b,IP67
+SV5_feed_common,out,seat valve in the shared 12 l/min feed line (package B),feed valve block,1,"24 V, off = safe","third way to stop the feed, apart from both safety sets",SC-M,wired,5,"speed trip, no level claimed",IP67 connector
+feed_common_flow,in,"oil flow sensor in the shared feed line, TO VERIFY",feed valve block,1,0..15 l/min,over the asked flow by 25 %: SV5 shuts; checked against the arm encoders,SC-M,"4-20 mA, wired",5,"speed trip, no level claimed",TO VERIFY
 arm_main_shutoff,out,pilot SA2 of AV1 and AV2,arm manifold,1,"24 V, off = safe","other branch: held shut while the cutter turns, so NOT a feed channel (D-27)",SUP B,wired,5,SF21; interlock for EX4,IP67 connector
 arm_holding_pilot,out,pilot of the arm cylinder holding valves,arm manifold,1,"24 V, off = safe",-,SUP A,wired,5,SF21,IP67 connector
 AV1_closed,in,position switch in the cover,arm manifold,1,on/off,cutter starts only if both are shut (IV1 interlock),SUP A,wired,5,interlock for EX4 EX6,IP67
@@ -457,10 +489,22 @@ SC3_vent_test_ok,in,safety controller output,corner node,2,on/off,both holding s
 SC4_vent_test_ok,in,safety controller output,corner node,2,on/off,both holding stages proved shut in turn,SUP A and SUP B,wired,10,SF02 test,IP67
 SUP_A_valve_count,in/out,supervisor to gait computer,main electrics box,1,"movements per valve, last 12 months","warns at 400 000, stops walking at 450 000",GC,network,1000,SF02 class,in sealed box
 SUP_B_valve_count,in/out,supervisor to gait computer,main electrics box,1,"movements per valve, last 12 months","warns at 400 000, stops walking at 450 000",GC,network,1000,SF02 class,in sealed box
+GC_request_L1,in,gait computer,main electrics box,1,"speeds of 7 spools, foot down or lifted, whose turn","running number and check sum; refused unless all standing legs fit one body motion within 10 mm/s sideways, 15 up and down",SUP A and SUP B,CAN request bus,10,SF02b,in sealed box
+GC_request_L2,in,gait computer,main electrics box,1,"speeds of 7 spools, foot down or lifted, whose turn","running number and check sum; refused unless all standing legs fit one body motion within 10 mm/s sideways, 15 up and down",SUP A and SUP B,CAN request bus,10,SF02b,in sealed box
+GC_request_L3,in,gait computer,main electrics box,1,"speeds of 7 spools, foot down or lifted, whose turn","running number and check sum; refused unless all standing legs fit one body motion within 10 mm/s sideways, 15 up and down",SUP A and SUP B,CAN request bus,10,SF02b,in sealed box
+GC_request_L4,in,gait computer,main electrics box,1,"speeds of 7 spools, foot down or lifted, whose turn","running number and check sum; refused unless all standing legs fit one body motion within 10 mm/s sideways, 15 up and down",SUP A and SUP B,CAN request bus,10,SF02b,in sealed box
+GC_request_R1,in,gait computer,main electrics box,1,"speeds of 7 spools, foot down or lifted, whose turn","running number and check sum; refused unless all standing legs fit one body motion within 10 mm/s sideways, 15 up and down",SUP A and SUP B,CAN request bus,10,SF02b,in sealed box
+GC_request_R2,in,gait computer,main electrics box,1,"speeds of 7 spools, foot down or lifted, whose turn","running number and check sum; refused unless all standing legs fit one body motion within 10 mm/s sideways, 15 up and down",SUP A and SUP B,CAN request bus,10,SF02b,in sealed box
+GC_request_R3,in,gait computer,main electrics box,1,"speeds of 7 spools, foot down or lifted, whose turn","running number and check sum; refused unless all standing legs fit one body motion within 10 mm/s sideways, 15 up and down",SUP A and SUP B,CAN request bus,10,SF02b,in sealed box
+GC_request_R4,in,gait computer,main electrics box,1,"speeds of 7 spools, foot down or lifted, whose turn","running number and check sum; refused unless all standing legs fit one body motion within 10 mm/s sideways, 15 up and down",SUP A and SUP B,CAN request bus,10,SF02b,in sealed box
+SUP_A_accept,in/out,answer of the set to each request,main electrics box,1,"accept or refuse, running number",no answer in 20 ms counts as refused,the other set and GC,CAN request bus,10,SF02b,in sealed box
+SUP_B_accept,in/out,answer of the set to each request,main electrics box,1,"accept or refuse, running number",no answer in 20 ms counts as refused,the other set and GC,CAN request bus,10,SF02b,in sealed box
+SUPPLY_A_volts,in,supply and buffer of one set,main electrics box,1,0..32 V,below 21 V: set the raised foot down and lock,SUP A,wired,5,SF02b SF02,in sealed box
+SUPPLY_B_volts,in,supply and buffer of one set,main electrics box,1,0..32 V,below 21 V: set the raised foot down and lock,SUP B,wired,5,SF02b SF02,in sealed box
 wind_A,in,"ultrasonic, Gill WindSonic class, 4-20 mA, TO VERIFY",mast above the cab,1,0..60 m/s,"3 s gust; against wind_B, 3 m/s for 60 s",SUP A,"4-20 mA, wired",250,SF20,IP65 or better
 wind_B,in,"cup type with 4-20 mA output, crane class, TO VERIFY",mast at the rear of the hip frame,1,0..60 m/s,against wind_A; no reading above 5 m/s on A is a fault,SUP B,"4-20 mA, wired",250,SF20,IP65 or better
-joy_left,in,Gessmann V28 class,cab armrest,2,"2 axes, enable, 6 buttons",redundant Hall,SC-M and GC,CANopen Safety torso,10,SF07 SF08,IP67
-joy_right,in,Gessmann V28 class,cab armrest,2,"2 axes, enable, 6 buttons",redundant Hall,SC-M and GC,CANopen Safety torso,10,SF07 SF08,IP67
+joy_left,in,Gessmann V28 class,cab armrest,2,"2 axes, enable, 6 buttons",redundant Hall; both sets compare the asked body motion with it,"SC-M, GC, SUP A and SUP B",CANopen Safety torso,10,SF02b SF07 SF08,IP67
+joy_right,in,Gessmann V28 class,cab armrest,2,"2 axes, enable, 6 buttons",redundant Hall; both sets compare the asked body motion with it,"SC-M, GC, SUP A and SUP B",CANopen Safety torso,10,SF02b SF07 SF08,IP67
 fuel_level,in,per package B or TO VERIFY,tank or line,1,-,-,GC,analogue or pulse,100,-,IP67
 water_level,in,per package B or TO VERIFY,tank or line,1,-,-,GC,analogue or pulse,100,-,IP67
 oil_level,in,per package B or TO VERIFY,tank or line,1,-,-,GC,analogue or pulse,100,-,IP67

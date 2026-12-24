@@ -1,0 +1,195 @@
+{
+ "1 and 2 level": {
+  "correct_walk_sideways_mm_s": [
+   3.3,
+   7.1,
+   9.8
+  ],
+  "correct_walk_up_down_mm_s": [
+   3.3,
+   6.0,
+   7.2
+  ],
+  "refused_wrongly": 0.0,
+  "random_faults_let_through": 0.0
+ },
+ "3 wrong but consistent body motion, level": {
+  "standing": 2.14,
+  "lost": 0.51,
+  "off_path_m": 0.08
+ },
+ "4 slow common sinking, level": {
+  "2 mm/s": {
+   "with_height_limit_mm": 20.2,
+   "without_after_5_s_mm": 10
+  },
+  "5 mm/s": {
+   "with_height_limit_mm": 20.5,
+   "without_after_5_s_mm": 25
+  },
+  "10 mm/s": {
+   "with_height_limit_mm": 21.0,
+   "without_after_5_s_mm": 50
+  },
+  "15 mm/s": {
+   "with_height_limit_mm": 21.5,
+   "without_after_5_s_mm": 75
+  },
+  "22 mm/s": {
+   "with_height_limit_mm": 22.2,
+   "without_after_5_s_mm": 110
+  }
+ },
+ "1 and 2 slope": {
+  "correct_walk_sideways_mm_s": [
+   3.0,
+   5.1,
+   6.9
+  ],
+  "correct_walk_up_down_mm_s": [
+   3.6,
+   6.0,
+   7.5
+  ],
+  "refused_wrongly": 0.0,
+  "random_faults_let_through": 0.0
+ },
+ "3 wrong but consistent body motion, slope": {
+  "standing": 1.61,
+  "lost": 0.15,
+  "off_path_m": 0.068
+ },
+ "4 slow common sinking, slope": {
+  "2 mm/s": {
+   "with_height_limit_mm": 20.2,
+   "without_after_5_s_mm": 9
+  },
+  "5 mm/s": {
+   "with_height_limit_mm": 20.4,
+   "without_after_5_s_mm": 23
+  },
+  "10 mm/s": {
+   "with_height_limit_mm": 20.9,
+   "without_after_5_s_mm": 47
+  },
+  "15 mm/s": {
+   "with_height_limit_mm": 21.3,
+   "without_after_5_s_mm": 70
+  },
+  "22 mm/s": {
+   "with_height_limit_mm": 22.0,
+   "without_after_5_s_mm": 103
+  }
+ },
+ "5 slope reading": {
+  "five_second_mean_deg": 0.91,
+  "gravity_only_deg": 4.37,
+  "two_second_filter_deg": 1.04,
+  "with_gyro_deg": 0.43,
+  "gravity_only_rate_deg_s": 9.0
+ },
+ "6 frozen load signal, statics only": {
+  "level pairs": {
+   "within one step (one lift and one landing)": 0.71,
+   "within two steps": 0.85,
+   "longest, steps": 4
+  },
+  "25 deg": {
+   "within one step (one lift and one landing)": 0.46,
+   "within two steps": 0.64,
+   "longest, steps": 7
+  }
+ },
+ "6 frozen load signal, asked change": {
+  "frozen_reading_found": "at the second transfer at the latest: 100 % within two steps",
+  "healthy_reading_suspect": 0.00238,
+  "false_stop_per_hour_level": 0.127
+ },
+ "7 foot drift from angle errors, level, mm/s (50, 99, 99.9 %)": [
+  0.2,
+  1.6,
+  2.2
+ ],
+ "7 load error left at the end of a phase, level, rock or floor, kN (99 %), by correction limit in mm/s": {
+  "0": 55,
+  "2": 22,
+  "3": 21,
+  "5": 21,
+  "10": 21,
+  "15": 21
+ },
+ "7 load error left at the end of a phase, level, rubble, kN (99 %), by correction limit in mm/s": {
+  "0": 62,
+  "2": 30,
+  "3": 25,
+  "5": 21,
+  "10": 20,
+  "15": 20
+ },
+ "7 foot drift from angle errors, slope, mm/s (50, 99, 99.9 %)": [
+  0.1,
+  0.7,
+  0.9
+ ],
+ "7 load error left at the end of a phase, slope, rock, kN (99 %), by correction limit in mm/s": {
+  "0": 35,
+  "2": 20,
+  "3": 20,
+  "5": 20,
+  "10": 20,
+  "15": 20
+ },
+ "7 load error left at the end of a phase, slope, rubble, kN (99 %), by correction limit in mm/s": {
+  "0": 61,
+  "2": 36,
+  "3": 25,
+  "5": 21,
+  "10": 20,
+  "15": 20
+ },
+ "8 highest speed ahead, level, by height correction in mm/s": {
+  "0": 0.271,
+  "5": 0.259,
+  "10": 0.196,
+  "15": 0.126,
+  "15 with the hip limiter at 38": 0.234
+ },
+ "8 highest speed ahead, 10 deg, by height correction in mm/s": {
+  "0": 0.247,
+  "5": 0.239,
+  "10": 0.18,
+  "15": 0.115,
+  "15 with the hip limiter at 38": 0.222
+ },
+ "8 highest speed ahead, 25 deg, by height correction in mm/s": {
+  "0": 0.127,
+  "5": 0.119,
+  "10": 0.111,
+  "15": 0.077,
+  "15 with the hip limiter at 38": 0.101
+ },
+ "8 highest speed sideways, 10 deg, by height correction in mm/s": {
+  "0": 0.053,
+  "5": 0.042,
+  "0 with the hip limiter at 38": 0.061,
+  "5 with the hip limiter at 38": 0.057
+ },
+ "8 highest speed turning, 10 deg, by height correction in mm/s": {
+  "0": 0.614,
+  "5": 0.485,
+  "0 with the hip limiter at 38": 0.652,
+  "5 with the hip limiter at 38": 0.613
+ },
+ "8 highest speed sideways, 25 deg, by height correction in mm/s": {
+  "0": 0.042,
+  "5": 0.033,
+  "0 with the hip limiter at 38": 0.059,
+  "5 with the hip limiter at 38": 0.052
+ },
+ "8 highest speed turning, 25 deg, by height correction in mm/s": {
+  "0": 0.444,
+  "5": 0.35,
+  "0 with the hip limiter at 38": 0.627,
+  "5 with the hip limiter at 38": 0.555
+ }
+}

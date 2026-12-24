@@ -20,56 +20,141 @@ items:
   source: S-E1
   status: '24 inputs read 4-20 mA direct, 12 more read 0-32 V through a 250 ohm shunt; 31 needed. TO VERIFY: 5 ms task, PFHd, safety rating of the shunt inputs'
 - id: E-24A
-  name: 'PL e supervisor, set A: logic X20cSL8100, 20 analogue modules X20cSA4430, 7 output modules X20cSO4120, 1 switch module X20cSI9100, X20 processor (type open), bases'
+  name: 'Safety set A: three controllers (legs left, legs right, arm and feed)'
   assembly: CS
-  qty: 1
+  qty: 3
   make_or_buy: buy
-  maker: B&R
-  model: X20 coated safety modules
-  unit_mass_kg: 4.4
+  maker: TTControl / HYDAC
+  model: HY-TTC 580
+  unit_mass_kg: 1.2
   unit_cost_gbp:
-    value: 25650
+    value: 2200
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 16
     basis: engineering estimate, no quotation
-  supplier: B&R
-  source: S-E25
-  status: 'module mass 0.12 kg with base ASSUMED. TO VERIFY: analogue update time (200 ms with old firmware is far too slow), 15 ms from input to output, temperature and vibration, coil load per output'
+  supplier: HYDAC
+  source: S-E1
+  status: MTTFd, 5 ms task and 2 ms output TO VERIFY
 - id: E-24B
-  name: 'PL e supervisor, set B: logic X20cSL8100, 17 analogue modules X20cSA4430, 7 output modules X20cSO4120, 1 switch module X20cSI9100, X20 processor (type open), bases'
+  name: 'Safety set B: three controllers of another maker, processor, compiler and software team'
   assembly: CS
-  qty: 1
+  qty: 3
   make_or_buy: buy
-  maker: B&R
-  model: X20 coated safety modules
-  unit_mass_kg: 4.1
+  maker: STW
+  model: ESX-3XL
+  unit_mass_kg: 1.6
   unit_cost_gbp:
-    value: 23450
+    value: 2600
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 16
     basis: engineering estimate, no quotation
-  supplier: B&R
-  source: S-E25
-  status: 'module mass 0.12 kg with base ASSUMED. TO VERIFY: analogue update time (200 ms with old firmware is far too slow), 15 ms from input to output, temperature and vibration, coil load per output'
-- id: E-25
-  name: Sprung, heated tray in its own sealed compartment, one for each supervisor set
+  supplier: STW
+  source: S-E35
+  status: ratings, analogue input count, mass and MTTFd TO VERIFY
+- id: E-37
+  name: Cylinder position sensor, hip and knee, second principle inside set B (fitted by the cylinder maker, package B)
+  assembly: CS
+  qty: 16
+  make_or_buy: buy
+  maker: HYDAC
+  model: HLT 1100-R2, CANopen Safety
+  unit_mass_kg: 1.5
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: HYDAC
+  source: S-E37
+  status: MTTFd, shock and fit in the short cylinders TO VERIFY; mass ASSUMED
+- id: E-38
+  name: 'Buffered 24 V supply, one for each safety set: buffer module, diode, undervoltage relay, own fuse and return'
   assembly: CS
   qty: 2
-  make_or_buy: make
-  maker: '-'
-  model: '-'
-  unit_mass_kg: 4.5
+  make_or_buy: buy
+  maker: AutomationDirect, PULS or Beckhoff
+  model: DC buffer 20 A class, model TO VERIFY
+  unit_mass_kg: 3.0
   unit_cost_gbp:
-    value: 1500
+    value: 700
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 8
     basis: engineering estimate, no quotation
-  supplier: panel shop
+  supplier: distributor
+  source: S-E39
+  status: 1.5 s at 20 A needed; vibration rating TO VERIFY
+- id: E-39
+  name: 'Electromagnetic compatibility: screened glands, ferrites, coil suppressors, bonding straps'
+  assembly: CS
+  qty: 1
+  make_or_buy: make
+  maker: '-'
+  model: '-'
+  unit_mass_kg: 6
+  unit_cost_gbp:
+    value: 1800
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: harness shop
   source: '-'
-  status: to design; keeps the modules above 5 C and away from track shock
+  status: to design; test to ISO 13766 and radio immunity on the leg rig
+- id: E-42
+  name: Position switch on the hip bypass V3
+  assembly: CS
+  qty: 8
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: monitored version of LC 16 TO VERIFY
+  unit_mass_kg: 0.4
+  unit_cost_gbp:
+    value: 180
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-E41
+  status: shows V3 shut after every landing
+- id: E-41
+  name: Oil flow sensor for the shared feed line, third way to see feed speed
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: various
+  model: TO VERIFY
+  unit_mass_kg: 1.0
+  unit_cost_gbp:
+    value: 700
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: distributor
+  source: '-'
+  status: 0 to 15 l/min, response under 50 ms needed; model open
+- id: E-40
+  name: Radio dock with wired pairing key and second-transmitter lock
+  assembly: CS
+  qty: 1
+  make_or_buy: make
+  maker: radio maker
+  model: TO VERIFY
+  unit_mass_kg: 1.5
+  unit_cost_gbp:
+    value: 1500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: radio maker
+  source: S-E40
+  status: pairing only by cable in the dock
 - id: E-26
   name: 'Pressure switch: WE pilot lines, 2 per leg'
   assembly: CS
@@ -137,7 +222,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: distributor
   source: S-E30
-  status: failure rate, shock and exact order code TO VERIFY; 18 y MTTFd needed for PL d
+  status: failure rate, shock and exact order code TO VERIFY; 22 y MTTFd needed for PL d
 - id: E-32B
   name: Wind sensor B, cup type with 4-20 mA output, on a mast at the rear
   assembly: CS
@@ -328,7 +413,7 @@ items:
 - id: E-06
   name: 'Pressure transmitter, SIL 2: 16 pilot lines, 18 central, 4 arm. The 56 leg units are in package B bill; use this model there'
   assembly: CS
-  qty: 38
+  qty: 40
   make_or_buy: buy
   maker: Danfoss
   model: DST P92S

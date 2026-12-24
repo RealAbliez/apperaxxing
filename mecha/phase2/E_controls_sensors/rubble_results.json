@@ -1,0 +1,466 @@
+{
+ "feet landed an hour, level": 5581,
+ "foot speed per hip cylinder speed, level: 5 %, median, 95 %": [
+  2.16,
+  2.78,
+  3.02
+ ],
+ "level, median give 6 mm, as filed, 170 l/min": {
+  "median_s": 0.37,
+  "p95_s": 0.46,
+  "within_053": 0.986,
+  "refused_per_hour": 4.9,
+  "late_per_hour": 77,
+  "speed_m_s": {
+   "refused foothold costs 3 s": 0.258,
+   "refused foothold costs 10 s": 0.254
+  }
+ },
+ "level, median give 6 mm, second press, 170 l/min": {
+  "median_s": 0.37,
+  "p95_s": 0.46,
+  "within_053": 0.985,
+  "refused_per_hour": 0.0,
+  "late_per_hour": 81,
+  "speed_m_s": {
+   "refused foothold costs 3 s": 0.259,
+   "refused foothold costs 10 s": 0.259
+  }
+ },
+ "level, median give 6 mm, second press, 230 l/min": {
+  "median_s": 0.34,
+  "p95_s": 0.41,
+  "within_053": 0.997,
+  "refused_per_hour": 0.4,
+  "late_per_hour": 18,
+  "speed_m_s": {
+   "refused foothold costs 3 s": 0.26,
+   "refused foothold costs 10 s": 0.259
+  }
+ },
+ "25 deg, median give 6 mm, second press, 170 l/min": {
+  "median_s": 0.37,
+  "p95_s": 0.47,
+  "within_053": 0.986,
+  "speed_m_s": 0.109
+ },
+ "25 deg, median give 6 mm, second press, 110 l/min": {
+  "median_s": 0.43,
+  "p95_s": 0.58,
+  "within_053": 0.893,
+  "speed_m_s": 0.106
+ },
+ "level, median give 12 mm, as filed, 170 l/min": {
+  "median_s": 0.41,
+  "p95_s": 0.57,
+  "within_053": 0.907,
+  "refused_per_hour": 106.9,
+  "late_per_hour": 517,
+  "speed_m_s": {
+   "refused foothold costs 3 s": 0.226,
+   "refused foothold costs 10 s": 0.185
+  }
+ },
+ "level, median give 12 mm, second press, 170 l/min": {
+  "median_s": 0.41,
+  "p95_s": 0.6,
+  "within_053": 0.888,
+  "refused_per_hour": 5.3,
+  "late_per_hour": 626,
+  "speed_m_s": {
+   "refused foothold costs 3 s": 0.248,
+   "refused foothold costs 10 s": 0.244
+  }
+ },
+ "level, median give 12 mm, second press, 230 l/min": {
+  "median_s": 0.37,
+  "p95_s": 0.51,
+  "within_053": 0.962,
+  "refused_per_hour": 5.7,
+  "late_per_hour": 210,
+  "speed_m_s": {
+   "refused foothold costs 3 s": 0.253,
+   "refused foothold costs 10 s": 0.25
+  }
+ },
+ "25 deg, median give 12 mm, second press, 170 l/min": {
+  "median_s": 0.41,
+  "p95_s": 0.61,
+  "within_053": 0.886,
+  "speed_m_s": 0.105
+ },
+ "25 deg, median give 12 mm, second press, 110 l/min": {
+  "median_s": 0.5,
+  "p95_s": 0.8,
+  "within_053": 0.612,
+  "speed_m_s": 0.099
+ },
+ "level, median give 20 mm, as filed, 170 l/min": {
+  "median_s": 0.46,
+  "p95_s": 0.64,
+  "within_053": 0.762,
+  "refused_per_hour": 508.3,
+  "late_per_hour": 1330,
+  "speed_m_s": {
+   "refused foothold costs 3 s": 0.149,
+   "refused foothold costs 10 s": 0.086
+  }
+ },
+ "level, median give 20 mm, second press, 170 l/min": {
+  "median_s": 0.47,
+  "p95_s": 1.06,
+  "within_053": 0.7,
+  "refused_per_hour": 56.5,
+  "late_per_hour": 1676,
+  "speed_m_s": {
+   "refused foothold costs 3 s": 0.212,
+   "refused foothold costs 10 s": 0.192
+  }
+ },
+ "level, median give 20 mm, second press, 230 l/min": {
+  "median_s": 0.41,
+  "p95_s": 0.91,
+  "within_053": 0.862,
+  "refused_per_hour": 53.9,
+  "late_per_hour": 768,
+  "speed_m_s": {
+   "refused foothold costs 3 s": 0.225,
+   "refused foothold costs 10 s": 0.202
+  }
+ },
+ "25 deg, median give 20 mm, second press, 170 l/min": {
+  "median_s": 0.47,
+  "p95_s": 1.07,
+  "within_053": 0.696,
+  "speed_m_s": 0.094
+ },
+ "25 deg, median give 20 mm, second press, 110 l/min": {
+  "median_s": 0.59,
+  "p95_s": 1.38,
+  "within_053": 0.339,
+  "speed_m_s": 0.085
+ },
+ "drop 3 mm, level, floor, old trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 5 mm, level, floor, old trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 10 mm, level, floor, old trip": {
+  "stops": 0.992,
+  "by": {
+   "load": 397
+  }
+ },
+ "drop 15 mm, level, floor, old trip": {
+  "stops": 1.0,
+  "by": {
+   "load": 400
+  }
+ },
+ "drop 20 mm, level, floor, old trip": {
+  "stops": 1.0,
+  "by": {
+   "load": 193,
+   "sum": 207
+  }
+ },
+ "drop 30 mm, level, floor, old trip": {
+  "stops": 1.0,
+  "by": {
+   "load": 135,
+   "sum": 265
+  }
+ },
+ "drop 3 mm, level, floor, narrow trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 5 mm, level, floor, narrow trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 10 mm, level, floor, narrow trip": {
+  "stops": 0.99,
+  "by": {
+   "load": 396
+  }
+ },
+ "drop 15 mm, level, floor, narrow trip": {
+  "stops": 1.0,
+  "by": {
+   "load": 400
+  }
+ },
+ "drop 20 mm, level, floor, narrow trip": {
+  "stops": 1.0,
+  "by": {
+   "load": 198,
+   "sum": 202
+  }
+ },
+ "drop 30 mm, level, floor, narrow trip": {
+  "stops": 1.0,
+  "by": {
+   "load": 116,
+   "sum": 284
+  }
+ },
+ "drop 3 mm, level, floor, wide trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 5 mm, level, floor, wide trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 10 mm, level, floor, wide trip": {
+  "stops": 0.07,
+  "by": {
+   "load": 28
+  }
+ },
+ "drop 15 mm, level, floor, wide trip": {
+  "stops": 0.855,
+  "by": {
+   "load": 342
+  }
+ },
+ "drop 20 mm, level, floor, wide trip": {
+  "stops": 0.848,
+  "by": {
+   "load": 339
+  }
+ },
+ "drop 30 mm, level, floor, wide trip": {
+  "stops": 0.895,
+  "by": {
+   "load": 303,
+   "sum": 55
+  }
+ },
+ "drop 3 mm, level, rubble, old trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 5 mm, level, rubble, old trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 10 mm, level, rubble, old trip": {
+  "stops": 0.02,
+  "by": {
+   "load": 8
+  }
+ },
+ "drop 15 mm, level, rubble, old trip": {
+  "stops": 0.988,
+  "by": {
+   "load": 395
+  }
+ },
+ "drop 20 mm, level, rubble, old trip": {
+  "stops": 1.0,
+  "by": {
+   "load": 391,
+   "sum": 9
+  }
+ },
+ "drop 30 mm, level, rubble, old trip": {
+  "stops": 1.0,
+  "by": {
+   "load": 121,
+   "sum": 279
+  }
+ },
+ "drop 3 mm, level, rubble, narrow trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 5 mm, level, rubble, narrow trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 10 mm, level, rubble, narrow trip": {
+  "stops": 0.025,
+  "by": {
+   "load": 10
+  }
+ },
+ "drop 15 mm, level, rubble, narrow trip": {
+  "stops": 0.992,
+  "by": {
+   "load": 397
+  }
+ },
+ "drop 20 mm, level, rubble, narrow trip": {
+  "stops": 1.0,
+  "by": {
+   "load": 390,
+   "sum": 10
+  }
+ },
+ "drop 30 mm, level, rubble, narrow trip": {
+  "stops": 1.0,
+  "by": {
+   "load": 106,
+   "sum": 294
+  }
+ },
+ "drop 3 mm, level, rubble, wide trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 5 mm, level, rubble, wide trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 10 mm, level, rubble, wide trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 15 mm, level, rubble, wide trip": {
+  "stops": 0.09,
+  "by": {
+   "load": 36
+  }
+ },
+ "drop 20 mm, level, rubble, wide trip": {
+  "stops": 0.842,
+  "by": {
+   "load": 333,
+   "sum": 4
+  }
+ },
+ "drop 30 mm, level, rubble, wide trip": {
+  "stops": 0.82,
+  "by": {
+   "load": 308,
+   "sum": 20
+  }
+ },
+ "drop 3 mm, slope, rubble, old trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 5 mm, slope, rubble, old trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 10 mm, slope, rubble, old trip": {
+  "stops": 0.02,
+  "by": {
+   "load": 2,
+   "sum": 6
+  }
+ },
+ "drop 15 mm, slope, rubble, old trip": {
+  "stops": 0.852,
+  "by": {
+   "load": 340,
+   "sum": 1
+  }
+ },
+ "drop 20 mm, slope, rubble, old trip": {
+  "stops": 0.94,
+  "by": {
+   "load": 311,
+   "sum": 65
+  }
+ },
+ "drop 30 mm, slope, rubble, old trip": {
+  "stops": 0.958,
+  "by": {
+   "load": 200,
+   "sum": 183
+  }
+ },
+ "drop 3 mm, slope, rubble, narrow trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 5 mm, slope, rubble, narrow trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 10 mm, slope, rubble, narrow trip": {
+  "stops": 0.035,
+  "by": {
+   "load": 4,
+   "sum": 10
+  }
+ },
+ "drop 15 mm, slope, rubble, narrow trip": {
+  "stops": 0.818,
+  "by": {
+   "load": 326,
+   "sum": 1
+  }
+ },
+ "drop 20 mm, slope, rubble, narrow trip": {
+  "stops": 0.938,
+  "by": {
+   "load": 315,
+   "sum": 60
+  }
+ },
+ "drop 30 mm, slope, rubble, narrow trip": {
+  "stops": 0.942,
+  "by": {
+   "load": 184,
+   "sum": 193
+  }
+ },
+ "drop 3 mm, slope, rubble, wide trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 5 mm, slope, rubble, wide trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 10 mm, slope, rubble, wide trip": {
+  "stops": 0.0,
+  "by": {}
+ },
+ "drop 15 mm, slope, rubble, wide trip": {
+  "stops": 0.075,
+  "by": {
+   "load": 6,
+   "sum": 24
+  }
+ },
+ "drop 20 mm, slope, rubble, wide trip": {
+  "stops": 0.382,
+  "by": {
+   "load": 147,
+   "sum": 6
+  }
+ },
+ "drop 30 mm, slope, rubble, wide trip": {
+  "stops": 0.53,
+  "by": {
+   "load": 154,
+   "sum": 58
+  }
+ },
+ "false stops an hour, level, rubble, old trip": {
+  "1 % of landings settle later, median 3 mm": 1.28,
+  "5 % of landings settle later, median 3 mm": 6.42
+ },
+ "false stops an hour, level, rubble, narrow trip": {
+  "1 % of landings settle later, median 3 mm": 1.31,
+  "5 % of landings settle later, median 3 mm": 6.67
+ },
+ "false stops an hour, level, rubble, wide trip": {
+  "1 % of landings settle later, median 3 mm": 0.34,
+  "5 % of landings settle later, median 3 mm": 1.8
+ },
+ "false stops an hour, 25 deg, rubble, narrow trip": {
+  "feet landed an hour": 2906,
+  "1 % of landings settle later, median 3 mm": 0.64,
+  "5 % of landings settle later, median 3 mm": 3.13
+ }
+}

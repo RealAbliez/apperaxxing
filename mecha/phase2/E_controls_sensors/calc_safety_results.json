@@ -1,5 +1,10 @@
 {
- "ccf": 80,
+ "ccf": {
+  "sensors_and_controllers_without_the_EMC_points": 75,
+  "valves_same_make_without_the_contamination_points": 55,
+  "valves_two_makes": 75,
+  "valves_same_make_if_oil_cleanliness_is_accepted": 80
+ },
  "formula_check": {
   "Ex14": 1.11,
   "Ex15": 1.06,
@@ -21,16 +26,16 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    54,
-    98
+    36,
+    25
    ],
-   "MTTFd_used": 78,
+   "MTTFd_used": 31,
    "DCavg": 99,
-   "PL_table": "e",
-   "PFHd": 6.1e-08,
-   "PL_formula": "e",
-   "PL": "e",
-   "ok": true
+   "PL_table": "d",
+   "PFHd": 1e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": false
   },
   {
    "id": "SF02",
@@ -39,13 +44,13 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    76,
-    76
+    44,
+    44
    ],
-   "MTTFd_used": 76,
+   "MTTFd_used": 44,
    "DCavg": 99,
    "PL_table": "e",
-   "PFHd": 3.6e-08,
+   "PFHd": 6.3e-08,
    "PL_formula": "e",
    "PL": "e",
    "ok": true
@@ -57,13 +62,13 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    80,
-    72
+    45,
+    33
    ],
-   "MTTFd_used": 76,
+   "MTTFd_used": 40,
    "DCavg": 99,
    "PL_table": "e",
-   "PFHd": 3.7e-08,
+   "PFHd": 7.4e-08,
    "PL_formula": "e",
    "PL": "e",
    "ok": true
@@ -75,13 +80,13 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    83,
-    324
+    46,
+    79
    ],
-   "MTTFd_used": 227,
+   "MTTFd_used": 64,
    "DCavg": 99,
    "PL_table": "e",
-   "PFHd": 2.1e-08,
+   "PFHd": 4.5e-08,
    "PL_formula": "e",
    "PL": "e",
    "ok": true
@@ -106,21 +111,21 @@
   },
   {
    "id": "SF02b",
-   "name": "Unplanned movement of standing legs, whole machine",
+   "name": "Command check: movement and load of one leg, all in series",
    "required": "e",
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    38,
-    38
+    28,
+    28
    ],
-   "MTTFd_used": 38,
+   "MTTFd_used": 28,
    "DCavg": 99,
-   "PL_table": "e",
-   "PFHd": 8.3e-08,
-   "PL_formula": "e",
-   "PL": "e",
-   "ok": true
+   "PL_table": "d",
+   "PFHd": 1.1e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": false
   },
   {
    "id": "SF04",
@@ -129,13 +134,13 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    63,
-    63
+    40,
+    40
    ],
-   "MTTFd_used": 63,
+   "MTTFd_used": 40,
    "DCavg": 99,
    "PL_table": "e",
-   "PFHd": 4.4e-08,
+   "PFHd": 7.1e-08,
    "PL_formula": "e",
    "PL": "e",
    "ok": true
@@ -304,21 +309,21 @@
   },
   {
    "id": "SF12",
-   "name": "Slope limit, crew aboard",
+   "name": "Slope limit, crew aboard, ground plane from three feet",
    "required": "e",
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    38,
-    38
+    18,
+    18
    ],
-   "MTTFd_used": 38,
+   "MTTFd_used": 18,
    "DCavg": 99,
-   "PL_table": "e",
-   "PFHd": 8.3e-08,
-   "PL_formula": "e",
-   "PL": "e",
-   "ok": true
+   "PL_table": "d",
+   "PFHd": 2e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": false
   },
   {
    "id": "SF12",
@@ -341,35 +346,53 @@
   {
    "id": "SF23",
    "name": "Crewed walking stops when the ground is over 10 deg",
-   "required": "d",
-   "provisional": true,
+   "required": "e",
+   "provisional": false,
    "category": "4",
    "MTTFd": [
-    36,
-    36
+    17,
+    17
    ],
-   "MTTFd_used": 36,
+   "MTTFd_used": 17,
    "DCavg": 99,
-   "PL_table": "e",
-   "PFHd": 8.9e-08,
-   "PL_formula": "e",
-   "PL": "e",
+   "PL_table": "d",
+   "PFHd": 2e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": false
+  },
+  {
+   "id": "SF24",
+   "name": "Torso locked at zero slew: crew aboard and walking",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    33,
+    33
+   ],
+   "MTTFd_used": 33,
+   "DCavg": 91,
+   "PL_table": "d",
+   "PFHd": 2.5e-07,
+   "PL_formula": "d",
+   "PL": "d",
    "ok": true
   },
   {
    "id": "EX7",
    "name": "Radio station works only with nobody in the cab",
    "required": "d",
-   "provisional": true,
+   "provisional": false,
    "category": "3",
    "MTTFd": [
-    42,
-    19
+    30,
+    16
    ],
-   "MTTFd_used": 32,
-   "DCavg": 93,
+   "MTTFd_used": 24,
+   "DCavg": 92,
    "PL_table": "d",
-   "PFHd": 2.7e-07,
+   "PFHd": 4.5e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -398,13 +421,13 @@
    "provisional": false,
    "category": "3",
    "MTTFd": [
-    22,
-    22
+    18,
+    18
    ],
-   "MTTFd_used": 22,
+   "MTTFd_used": 18,
    "DCavg": 92,
    "PL_table": "d",
-   "PFHd": 4.5e-07,
+   "PFHd": 6.6e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -416,13 +439,13 @@
    "provisional": false,
    "category": "3",
    "MTTFd": [
-    35,
-    35
+    27,
+    27
    ],
-   "MTTFd_used": 35,
+   "MTTFd_used": 27,
    "DCavg": 90,
    "PL_table": "d",
-   "PFHd": 2.5e-07,
+   "PFHd": 3.9e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -488,31 +511,31 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    83,
-    83
+    35,
+    35
    ],
-   "MTTFd_used": 83,
+   "MTTFd_used": 35,
    "DCavg": 99,
    "PL_table": "e",
-   "PFHd": 4.1e-08,
+   "PFHd": 8.2e-08,
    "PL_formula": "e",
    "PL": "e",
    "ok": true
   },
   {
    "id": "EX6",
-   "name": "Feed-speed trip at 24 mm/s from arm angles",
+   "name": "Feed-speed trip at 16 or 12.5 mm/s from arm angles",
    "required": "e",
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    81,
-    81
+    45,
+    45
    ],
-   "MTTFd_used": 81,
+   "MTTFd_used": 45,
    "DCavg": 99,
    "PL_table": "e",
-   "PFHd": 3.8e-08,
+   "PFHd": 6.1e-08,
    "PL_formula": "e",
    "PL": "e",
    "ok": true
@@ -524,13 +547,13 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    45,
-    45
+    32,
+    32
    ],
-   "MTTFd_used": 45,
+   "MTTFd_used": 32,
    "DCavg": 99,
    "PL_table": "e",
-   "PFHd": 6.5e-08,
+   "PFHd": 9.4e-08,
    "PL_formula": "e",
    "PL": "e",
    "ok": true
@@ -542,13 +565,13 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    45,
-    105
+    32,
+    52
    ],
-   "MTTFd_used": 79,
+   "MTTFd_used": 43,
    "DCavg": 99,
    "PL_table": "e",
-   "PFHd": 4.7e-08,
+   "PFHd": 7.1e-08,
    "PL_formula": "e",
    "PL": "e",
    "ok": true
@@ -560,9 +583,9 @@
    "provisional": false,
    "category": "2",
    "MTTFd": [
-    45
+    46
    ],
-   "MTTFd_used": 45,
+   "MTTFd_used": 46,
    "DCavg": 91,
    "PL_table": "d",
    "PFHd": 2.3e-07,
@@ -611,420 +634,411 @@
   [
    "base",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   54,
-   98,
+   36,
+   25,
+   99,
+   1e-07,
+   "d"
+  ],
+  [
+   "base",
+   "SF02 Load holding, hip and knee ports (per leg)",
+   44,
+   44,
+   99,
+   6.3e-08,
+   "e"
+  ],
+  [
+   "base",
+   "SF02a Yaw holding (per leg)",
+   45,
+   33,
+   99,
+   7.4e-08,
+   "e"
+  ],
+  [
+   "base",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   46,
+   79,
+   99,
+   4.5e-08,
+   "e"
+  ],
+  [
+   "base",
+   "SF02b Command check: movement and load of one leg, all in series",
+   28,
+   28,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "base",
+   "SF04 Lean limit, crew aboard",
+   40,
+   40,
+   99,
+   7.1e-08,
+   "e"
+  ],
+  [
+   "base",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   18,
+   18,
+   99,
+   2e-07,
+   "d"
+  ],
+  [
+   "base",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   17,
+   17,
+   99,
+   2e-07,
+   "d"
+  ],
+  [
+   "base",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   35,
+   35,
+   99,
+   8.2e-08,
+   "e"
+  ],
+  [
+   "base",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   45,
+   45,
    99,
    6.1e-08,
    "e"
   ],
   [
    "base",
-   "SF02 Load holding, hip and knee ports (per leg)",
-   76,
-   76,
-   99,
-   3.6e-08,
-   "e"
-  ],
-  [
-   "base",
-   "SF02a Yaw holding (per leg)",
-   80,
-   72,
-   99,
-   3.7e-08,
-   "e"
-  ],
-  [
-   "base",
-   "SF03 Landing proof, ankle bridge against hip bore 2",
-   83,
-   324,
-   99,
-   2.1e-08,
-   "e"
-  ],
-  [
-   "base",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   38,
-   38,
-   99,
-   8.3e-08,
-   "e"
-  ],
-  [
-   "base",
-   "SF04 Lean limit, crew aboard",
-   63,
-   63,
-   99,
-   4.4e-08,
-   "e"
-  ],
-  [
-   "base",
-   "SF12 Slope limit, crew aboard",
-   38,
-   38,
-   99,
-   8.3e-08,
-   "e"
-  ],
-  [
-   "base",
-   "SF23 Crewed walking stops when the ground is over 10 deg",
-   36,
-   36,
-   99,
-   8.9e-08,
-   "e"
-  ],
-  [
-   "base",
-   "EX4 Feed-force limiter on the arm, three load pins",
-   83,
-   83,
-   99,
-   4.1e-08,
-   "e"
-  ],
-  [
-   "base",
-   "EX6 Feed-speed trip at 24 mm/s from arm angles",
-   81,
-   81,
-   99,
-   3.8e-08,
-   "e"
-  ],
-  [
-   "base",
    "EX6 Feed spool check before each cut",
-   45,
-   45,
+   32,
+   32,
    99,
-   6.5e-08,
+   9.4e-08,
    "e"
   ],
   [
    "base",
    "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
-   45,
-   105,
+   32,
+   52,
    99,
-   4.7e-08,
+   7.1e-08,
    "e"
   ],
   [
    "all MTTFd 20 % lower",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   44,
-   78,
-   99,
-   7.2e-08,
-   "e"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "SF02 Load holding, hip and knee ports (per leg)",
-   61,
-   61,
-   99,
-   4.6e-08,
-   "e"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "SF02a Yaw holding (per leg)",
-   64,
-   58,
-   99,
-   4.7e-08,
-   "e"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "SF03 Landing proof, ankle bridge against hip bore 2",
-   66,
-   259,
-   99,
-   2.5e-08,
-   "e"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   31,
-   31,
-   99,
-   1.1e-07,
-   "d"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "SF04 Lean limit, crew aboard",
-   51,
-   51,
-   99,
-   5.6e-08,
-   "e"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "SF12 Slope limit, crew aboard",
-   31,
-   31,
-   99,
-   1.1e-07,
-   "d"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "SF23 Crewed walking stops when the ground is over 10 deg",
    29,
-   29,
+   20,
    99,
-   1.1e-07,
-   "d"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "EX4 Feed-force limiter on the arm, three load pins",
-   66,
-   66,
-   99,
-   5e-08,
-   "e"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "EX6 Feed-speed trip at 24 mm/s from arm angles",
-   64,
-   64,
-   99,
-   4.7e-08,
-   "e"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "EX6 Feed spool check before each cut",
-   36,
-   36,
-   99,
-   8.3e-08,
-   "e"
-  ],
-  [
-   "all MTTFd 20 % lower",
-   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
-   36,
-   84,
-   99,
-   5.9e-08,
-   "e"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "SF01 Lift permission: own leg empty, all other feet loaded",
-   54,
-   98,
-   95,
-   7.8e-08,
-   "d"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "SF02 Load holding, hip and knee ports (per leg)",
-   76,
-   76,
-   95,
-   5.1e-08,
-   "d"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "SF02a Yaw holding (per leg)",
-   80,
-   72,
-   95,
-   5.2e-08,
-   "d"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "SF03 Landing proof, ankle bridge against hip bore 2",
-   83,
-   324,
-   95,
-   2.4e-08,
-   "d"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   38,
-   38,
-   95,
    1.4e-07,
    "d"
   ],
   [
-   "coverage 95 %, not 99",
-   "SF04 Lean limit, crew aboard",
-   63,
-   63,
-   95,
-   6.6e-08,
-   "d"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "SF12 Slope limit, crew aboard",
-   38,
-   38,
-   95,
-   1.4e-07,
-   "d"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "SF23 Crewed walking stops when the ground is over 10 deg",
-   36,
-   36,
-   95,
-   1.6e-07,
-   "d"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "EX4 Feed-force limiter on the arm, three load pins",
-   83,
-   83,
-   95,
-   5.4e-08,
-   "d"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "EX6 Feed-speed trip at 24 mm/s from arm angles",
-   81,
-   81,
-   95,
-   5.2e-08,
-   "d"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "EX6 Feed spool check before each cut",
-   45,
-   45,
-   95,
-   1.1e-07,
-   "d"
-  ],
-  [
-   "coverage 95 %, not 99",
-   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
-   45,
-   105,
-   95,
-   6.6e-08,
-   "d"
-  ],
-  [
-   "common cause 5 %, not 2",
-   "SF01 Lift permission: own leg empty, all other feet loaded",
-   54,
-   98,
-   99,
-   1.1e-07,
-   "d"
-  ],
-  [
-   "common cause 5 %, not 2",
+   "all MTTFd 20 % lower",
    "SF02 Load holding, hip and knee ports (per leg)",
-   76,
-   76,
-   99,
-   8.1e-08,
-   "e"
-  ],
-  [
-   "common cause 5 %, not 2",
-   "SF02a Yaw holding (per leg)",
-   80,
-   72,
+   35,
+   35,
    99,
    8.2e-08,
    "e"
   ],
   [
-   "common cause 5 %, not 2",
-   "SF03 Landing proof, ankle bridge against hip bore 2",
-   83,
-   324,
+   "all MTTFd 20 % lower",
+   "SF02a Yaw holding (per leg)",
+   36,
+   27,
    99,
-   4.6e-08,
+   9.7e-08,
+   "d"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   37,
+   63,
+   99,
+   5.8e-08,
    "e"
   ],
   [
-   "common cause 5 %, not 2",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   38,
-   38,
+   "all MTTFd 20 % lower",
+   "SF02b Command check: movement and load of one leg, all in series",
+   22,
+   22,
    99,
-   1.7e-07,
+   1.5e-07,
+   "d"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "SF04 Lean limit, crew aboard",
+   32,
+   32,
+   99,
+   9.3e-08,
+   "e"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   14,
+   14,
+   99,
+   2.7e-07,
+   "d"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   14,
+   14,
+   99,
+   2.8e-07,
+   "d"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   28,
+   28,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   36,
+   36,
+   99,
+   7.9e-08,
+   "e"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "EX6 Feed spool check before each cut",
+   25,
+   25,
+   99,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
+   25,
+   42,
+   99,
+   9.3e-08,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   36,
+   25,
+   95,
+   2e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF02 Load holding, hip and knee ports (per leg)",
+   44,
+   44,
+   95,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF02a Yaw holding (per leg)",
+   45,
+   33,
+   95,
+   1.3e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   46,
+   79,
+   95,
+   6.9e-08,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF02b Command check: movement and load of one leg, all in series",
+   28,
+   28,
+   95,
+   2.3e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF04 Lean limit, crew aboard",
+   40,
+   40,
+   95,
+   1.3e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   18,
+   18,
+   95,
+   4.7e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   17,
+   17,
+   95,
+   5e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   35,
+   35,
+   95,
+   1.5e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   45,
+   45,
+   95,
+   1e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "EX6 Feed spool check before each cut",
+   32,
+   32,
+   95,
+   1.8e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
+   32,
+   52,
+   95,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   36,
+   25,
+   99,
+   2.2e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF02 Load holding, hip and knee ports (per leg)",
+   44,
+   44,
+   99,
+   1.4e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF02a Yaw holding (per leg)",
+   45,
+   33,
+   99,
+   1.6e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   46,
+   79,
+   99,
+   1e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF02b Command check: movement and load of one leg, all in series",
+   28,
+   28,
+   99,
+   2.3e-07,
    "d"
   ],
   [
    "common cause 5 %, not 2",
    "SF04 Lean limit, crew aboard",
-   63,
-   63,
+   40,
+   40,
    99,
-   9.8e-08,
-   "e"
+   1.6e-07,
+   "d"
   ],
   [
    "common cause 5 %, not 2",
-   "SF12 Slope limit, crew aboard",
-   38,
-   38,
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   18,
+   18,
    99,
-   1.7e-07,
+   3.8e-07,
    "d"
   ],
   [
    "common cause 5 %, not 2",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   36,
-   36,
+   17,
+   17,
+   99,
+   4e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   35,
+   35,
    99,
    1.8e-07,
    "d"
   ],
   [
    "common cause 5 %, not 2",
-   "EX4 Feed-force limiter on the arm, three load pins",
-   83,
-   83,
-   99,
-   8.2e-08,
-   "e"
-  ],
-  [
-   "common cause 5 %, not 2",
-   "EX6 Feed-speed trip at 24 mm/s from arm angles",
-   81,
-   81,
-   99,
-   8e-08,
-   "e"
-  ],
-  [
-   "common cause 5 %, not 2",
-   "EX6 Feed spool check before each cut",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
    45,
    45,
    99,
@@ -1033,642 +1047,1074 @@
   ],
   [
    "common cause 5 %, not 2",
+   "EX6 Feed spool check before each cut",
+   32,
+   32,
+   99,
+   2e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
    "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
-   45,
-   105,
+   32,
+   52,
+   99,
+   1.6e-07,
+   "d"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   34,
+   24,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF02 Load holding, hip and knee ports (per leg)",
+   29,
+   29,
    99,
    1e-07,
    "d"
   ],
   [
    "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
-   "SF01 Lift permission: own leg empty, all other feet loaded",
-   50,
-   84,
+   "SF02a Yaw holding (per leg)",
+   31,
+   25,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   43,
+   70,
+   99,
+   5e-08,
+   "e"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF02b Command check: movement and load of one leg, all in series",
+   21,
+   21,
+   99,
+   1.6e-07,
+   "d"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF04 Lean limit, crew aboard",
+   27,
+   27,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   15,
+   15,
+   99,
+   2.6e-07,
+   "d"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   14,
+   14,
+   99,
+   2.6e-07,
+   "d"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   33,
+   33,
+   99,
+   8.8e-08,
+   "e"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   42,
+   42,
    99,
    6.6e-08,
    "e"
   ],
   [
    "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
-   "SF02 Load holding, hip and knee ports (per leg)",
-   40,
-   40,
-   99,
-   7.2e-08,
-   "e"
-  ],
-  [
-   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
-   "SF02a Yaw holding (per leg)",
-   45,
-   42,
-   99,
-   6.8e-08,
-   "e"
-  ],
-  [
-   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
-   "SF03 Landing proof, ankle bridge against hip bore 2",
-   73,
-   210,
-   99,
-   2.5e-08,
-   "e"
-  ],
-  [
-   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   26,
-   26,
-   99,
-   1.3e-07,
-   "d"
-  ],
-  [
-   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
-   "SF04 Lean limit, crew aboard",
-   36,
-   36,
-   99,
-   8.2e-08,
-   "e"
-  ],
-  [
-   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
-   "SF12 Slope limit, crew aboard",
-   26,
-   26,
-   99,
-   1.3e-07,
-   "d"
-  ],
-  [
-   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
-   "SF23 Crewed walking stops when the ground is over 10 deg",
-   25,
-   25,
-   99,
-   1.3e-07,
-   "d"
-  ],
-  [
-   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
-   "EX4 Feed-force limiter on the arm, three load pins",
-   73,
-   73,
-   99,
-   4.6e-08,
-   "e"
-  ],
-  [
-   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
-   "EX6 Feed-speed trip at 24 mm/s from arm angles",
-   71,
-   71,
-   99,
-   4.3e-08,
-   "e"
-  ],
-  [
-   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
    "EX6 Feed spool check before each cut",
-   42,
-   42,
+   30,
+   30,
    99,
-   7e-08,
-   "e"
+   1e-07,
+   "d"
   ],
   [
    "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
    "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
-   42,
-   89,
+   30,
+   48,
    99,
-   5.2e-08,
-   "e"
+   7.7e-08,
+   "d"
   ],
   [
    "leg valves 150 y (over a million a year)",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   43,
-   66,
+   30,
+   22,
    99,
-   7.6e-08,
-   "e"
+   1.2e-07,
+   "d"
   ],
   [
    "leg valves 150 y (over a million a year)",
    "SF02 Load holding, hip and knee ports (per leg)",
-   21,
-   21,
+   17,
+   17,
    99,
-   1.6e-07,
+   2e-07,
    "d"
   ],
   [
    "leg valves 150 y (over a million a year)",
    "SF02a Yaw holding (per leg)",
-   24,
-   23,
+   19,
+   17,
+   99,
+   2e-07,
+   "d"
+  ],
+  [
+   "leg valves 150 y (over a million a year)",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   37,
+   57,
+   99,
+   6.1e-08,
+   "e"
+  ],
+  [
+   "leg valves 150 y (over a million a year)",
+   "SF02b Command check: movement and load of one leg, all in series",
+   14,
+   14,
+   99,
+   2.7e-07,
+   "d"
+  ],
+  [
+   "leg valves 150 y (over a million a year)",
+   "SF04 Lean limit, crew aboard",
+   17,
+   17,
+   99,
+   2.2e-07,
+   "d"
+  ],
+  [
+   "leg valves 150 y (over a million a year)",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   11,
+   11,
+   99,
+   3.9e-07,
+   "d"
+  ],
+  [
+   "controllers 50 y, not 100",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   26,
+   20,
    99,
    1.4e-07,
    "d"
   ],
   [
-   "leg valves 150 y (over a million a year)",
-   "SF03 Landing proof, ankle bridge against hip bore 2",
-   59,
-   124,
-   99,
-   3.4e-08,
-   "e"
-  ],
-  [
-   "leg valves 150 y (over a million a year)",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   16,
-   16,
-   99,
-   2.3e-07,
-   "d"
-  ],
-  [
-   "leg valves 150 y (over a million a year)",
-   "SF04 Lean limit, crew aboard",
-   20,
-   20,
-   99,
-   1.7e-07,
-   "d"
-  ],
-  [
-   "leg valves 150 y (over a million a year)",
-   "SF12 Slope limit, crew aboard",
-   16,
-   16,
-   99,
-   2.3e-07,
-   "d"
-  ],
-  [
-   "inclinometers 75 y, not 300",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   28,
-   28,
-   99,
-   1.2e-07,
-   "d"
-  ],
-  [
-   "inclinometers 75 y, not 300",
-   "SF04 Lean limit, crew aboard",
-   39,
-   39,
-   99,
-   7.6e-08,
-   "e"
-  ],
-  [
-   "inclinometers 75 y, not 300",
-   "SF12 Slope limit, crew aboard",
-   28,
-   28,
-   99,
-   1.2e-07,
-   "d"
-  ],
-  [
-   "leg angle sensors 91 y, not 290",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   21,
-   21,
-   99,
-   1.7e-07,
-   "d"
-  ],
-  [
-   "leg angle sensors 91 y, not 290",
-   "SF12 Slope limit, crew aboard",
-   21,
-   21,
-   99,
-   1.7e-07,
-   "d"
-  ],
-  [
-   "valves and sensors replaced every 5 years",
-   "SF01 Lift permission: own leg empty, all other feet loaded",
-   54,
-   98,
-   99,
-   5.8e-08,
-   "e"
-  ],
-  [
-   "valves and sensors replaced every 5 years",
+   "controllers 50 y, not 100",
    "SF02 Load holding, hip and knee ports (per leg)",
-   76,
-   76,
+   31,
+   31,
    99,
-   3.3e-08,
+   9.8e-08,
    "e"
   ],
   [
-   "valves and sensors replaced every 5 years",
+   "controllers 50 y, not 100",
    "SF02a Yaw holding (per leg)",
-   80,
-   72,
+   31,
+   25,
    99,
-   3.4e-08,
-   "e"
+   1.1e-07,
+   "d"
   ],
   [
-   "valves and sensors replaced every 5 years",
+   "controllers 50 y, not 100",
    "SF03 Landing proof, ankle bridge against hip bore 2",
-   83,
-   324,
+   32,
+   44,
    99,
-   2e-08,
+   7.8e-08,
    "e"
   ],
   [
-   "valves and sensors replaced every 5 years",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   38,
-   38,
+   "controllers 50 y, not 100",
+   "SF02b Command check: movement and load of one leg, all in series",
+   22,
+   22,
    99,
-   7.2e-08,
-   "e"
+   1.5e-07,
+   "d"
   ],
   [
-   "valves and sensors replaced every 5 years",
+   "controllers 50 y, not 100",
    "SF04 Lean limit, crew aboard",
-   63,
-   63,
+   29,
+   29,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "controllers 50 y, not 100",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   15,
+   15,
+   99,
+   2.5e-07,
+   "d"
+  ],
+  [
+   "controllers 50 y, not 100",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   15,
+   15,
+   99,
+   2.6e-07,
+   "d"
+  ],
+  [
+   "controllers 50 y, not 100",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   26,
+   26,
+   99,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "controllers 50 y, not 100",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   31,
+   31,
+   99,
+   9.6e-08,
+   "e"
+  ],
+  [
+   "controllers 50 y, not 100",
+   "EX6 Feed spool check before each cut",
+   24,
+   24,
+   99,
+   1.3e-07,
+   "d"
+  ],
+  [
+   "controllers 50 y, not 100",
+   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
+   24,
+   34,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "controllers 300 y",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   47,
+   30,
+   99,
+   7.8e-08,
+   "d"
+  ],
+  [
+   "controllers 300 y",
+   "SF02 Load holding, hip and knee ports (per leg)",
+   62,
+   62,
+   99,
+   4.2e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y",
+   "SF02a Yaw holding (per leg)",
+   65,
+   43,
+   99,
+   5.2e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   67,
+   166,
+   99,
+   2.6e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y",
+   "SF02b Command check: movement and load of one leg, all in series",
+   34,
+   34,
+   99,
+   8.6e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y",
+   "SF04 Lean limit, crew aboard",
+   55,
+   55,
+   99,
+   4.9e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   20,
+   20,
+   99,
+   1.7e-07,
+   "d"
+  ],
+  [
+   "controllers 300 y",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   20,
+   20,
+   99,
+   1.7e-07,
+   "d"
+  ],
+  [
+   "controllers 300 y",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   46,
+   46,
+   99,
+   6e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   65,
+   65,
    99,
    4e-08,
    "e"
   ],
   [
-   "valves and sensors replaced every 5 years",
-   "SF12 Slope limit, crew aboard",
-   38,
-   38,
+   "controllers 300 y",
+   "EX6 Feed spool check before each cut",
+   40,
+   40,
+   99,
+   7.1e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y",
+   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
+   40,
+   80,
+   99,
+   5e-08,
+   "e"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   36,
+   25,
+   96,
+   1.7e-07,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "SF02 Load holding, hip and knee ports (per leg)",
+   44,
+   44,
+   95,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "SF02a Yaw holding (per leg)",
+   45,
+   33,
+   96,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   46,
+   79,
+   94,
+   7.7e-08,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "SF02b Command check: movement and load of one leg, all in series",
+   28,
+   28,
+   97,
+   1.8e-07,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "SF04 Lean limit, crew aboard",
+   40,
+   40,
+   95,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   18,
+   18,
+   97,
+   3.1e-07,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   17,
+   17,
+   97,
+   3.2e-07,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   35,
+   35,
+   96,
+   1.4e-07,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   45,
+   45,
+   95,
+   1e-07,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "EX6 Feed spool check before each cut",
+   32,
+   32,
+   96,
+   1.6e-07,
+   "d"
+  ],
+  [
+   "controllers find 90 % of their own faults, not 99",
+   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
+   32,
+   52,
+   95,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   52,
+   40,
+   99,
+   6.1e-08,
+   "e"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF02 Load holding, hip and knee ports (per leg)",
+   45,
+   45,
+   99,
+   6.1e-08,
+   "e"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF02a Yaw holding (per leg)",
+   48,
+   33,
    99,
    7.2e-08,
    "e"
   ],
   [
-   "valves and sensors replaced every 5 years",
-   "SF23 Crewed walking stops when the ground is over 10 deg",
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   46,
+   82,
+   99,
+   4.4e-08,
+   "e"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF02b Command check: movement and load of one leg, all in series",
    36,
    36,
    99,
-   7.6e-08,
+   8e-08,
    "e"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF04 Lean limit, crew aboard",
+   40,
+   40,
+   99,
+   7.1e-08,
+   "e"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   27,
+   27,
+   99,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   26,
+   26,
+   99,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   35,
+   35,
+   99,
+   8.2e-08,
+   "e"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   63,
+   63,
+   99,
+   4.2e-08,
+   "e"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "EX6 Feed spool check before each cut",
+   32,
+   32,
+   99,
+   9.4e-08,
+   "e"
+  ],
+  [
+   "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
+   32,
+   52,
+   99,
+   7.1e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   79,
+   54,
+   99,
+   4.1e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF02 Load holding, hip and knee ports (per leg)",
+   65,
+   65,
+   99,
+   4.1e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF02a Yaw holding (per leg)",
+   70,
+   43,
+   99,
+   5e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   67,
+   182,
+   99,
+   2.5e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF02b Command check: movement and load of one leg, all in series",
+   48,
+   48,
+   99,
+   5.8e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF04 Lean limit, crew aboard",
+   55,
+   55,
+   99,
+   4.9e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   33,
+   33,
+   99,
+   9.1e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   31,
+   31,
+   99,
+   9.7e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   46,
+   46,
+   99,
+   6e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   109,
+   109,
+   99,
+   2.3e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "EX6 Feed spool check before each cut",
+   40,
+   40,
+   99,
+   7.1e-08,
+   "e"
+  ],
+  [
+   "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
+   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
+   40,
+   80,
+   99,
+   5e-08,
+   "e"
+  ],
+  [
+   "inclinometers 75 y, not 300",
+   "SF02b Command check: movement and load of one leg, all in series",
+   28,
+   28,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "inclinometers 75 y, not 300",
+   "SF04 Lean limit, crew aboard",
+   29,
+   29,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "inclinometers 75 y, not 300",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   15,
+   15,
+   99,
+   2.5e-07,
+   "d"
+  ],
+  [
+   "leg angle sensors 91 y, not 290",
+   "SF02b Command check: movement and load of one leg, all in series",
+   17,
+   17,
+   99,
+   2.1e-07,
+   "d"
+  ],
+  [
+   "leg angle sensors 91 y, not 290",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   8,
+   8,
+   99,
+   6.2e-07,
+   "c"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   36,
+   25,
+   99,
+   8.4e-08,
+   "d"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF02 Load holding, hip and knee ports (per leg)",
+   44,
+   44,
+   99,
+   5.5e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF02a Yaw holding (per leg)",
+   45,
+   33,
+   99,
+   6.3e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   46,
+   79,
+   99,
+   4.1e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF02b Command check: movement and load of one leg, all in series",
+   28,
+   28,
+   99,
+   9e-08,
+   "d"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF04 Lean limit, crew aboard",
+   40,
+   40,
+   99,
+   6.1e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   18,
+   18,
+   99,
+   1.5e-07,
+   "d"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   17,
+   17,
+   99,
+   1.5e-07,
+   "d"
   ],
   [
    "valves and sensors replaced every 5 years",
    "EX4 Feed-force limiter on the arm, three load pins",
-   83,
-   83,
+   35,
+   35,
    99,
-   3.9e-08,
+   6.9e-08,
    "e"
   ],
   [
    "valves and sensors replaced every 5 years",
-   "EX6 Feed-speed trip at 24 mm/s from arm angles",
-   81,
-   81,
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   45,
+   45,
    99,
-   3.6e-08,
+   5.3e-08,
    "e"
   ],
   [
    "valves and sensors replaced every 5 years",
    "EX6 Feed spool check before each cut",
-   45,
-   45,
+   32,
+   32,
    99,
-   5.7e-08,
+   7.8e-08,
    "e"
   ],
   [
    "valves and sensors replaced every 5 years",
    "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
-   45,
-   105,
+   32,
+   52,
    99,
-   4.4e-08,
+   6.1e-08,
    "e"
   ],
   [
    "pressure sensors 100 y, not 981",
    "SF01 Lift permission: own leg empty, all other feet loaded",
    6,
-   12,
+   3,
    99,
-   5.9e-07,
+   1.6e-06,
    "c"
   ],
   [
    "pressure sensors 100 y, not 981",
    "SF02 Load holding, hip and knee ports (per leg)",
-   45,
-   45,
+   32,
+   32,
    99,
-   6.3e-08,
+   9.4e-08,
    "e"
   ],
   [
    "pressure sensors 100 y, not 981",
    "SF02a Yaw holding (per leg)",
+   25,
    33,
-   72,
    99,
-   6.3e-08,
-   "e"
+   1.1e-07,
+   "d"
   ],
   [
    "pressure sensors 100 y, not 981",
    "SF03 Landing proof, ankle bridge against hip bore 2",
-   83,
-   83,
+   46,
+   46,
    99,
-   3.3e-08,
+   6e-08,
    "e"
   ],
   [
    "pressure sensors 100 y, not 981",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   38,
-   38,
+   "SF02b Command check: movement and load of one leg, all in series",
+   14,
+   14,
    99,
-   8.3e-08,
-   "e"
+   2.8e-07,
+   "d"
   ],
   [
    "hitch pins 100 y a channel, not 300",
    "EX4 Feed-force limiter on the arm, three load pins",
-   31,
-   31,
+   16,
+   16,
    99,
-   1.1e-07,
+   2.2e-07,
    "d"
   ],
   [
    "ankle bridge 50 y",
    "SF03 Landing proof, ankle bridge against hip bore 2",
-   45,
-   324,
+   32,
+   79,
    99,
-   3.3e-08,
+   5.9e-08,
    "e"
   ],
   [
    "ankle bridge 300 y",
    "SF03 Landing proof, ankle bridge against hip bore 2",
-   185,
-   324,
+   67,
+   79,
    99,
-   1.2e-08,
+   3.6e-08,
    "e"
   ],
   [
    "angle sensors 91 y (another RFC4800 variant), not 290",
-   "SF02a Yaw holding (per leg)",
-   80,
-   47,
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   22,
+   22,
    99,
-   4.8e-08,
-   "e"
-  ],
-  [
-   "angle sensors 91 y (another RFC4800 variant), not 290",
-   "EX6 Feed-speed trip at 24 mm/s from arm angles",
-   29,
-   29,
-   99,
-   1.1e-07,
+   1.5e-07,
    "d"
   ],
   [
    "outputs without line test, 100 y",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   36,
-   50,
+   26,
+   20,
    99,
-   9.1e-08,
-   "e"
+   1.4e-07,
+   "d"
   ],
   [
    "outputs without line test, 100 y",
    "SF02 Load holding, hip and knee ports (per leg)",
-   44,
-   44,
-   99,
-   6.5e-08,
-   "e"
-  ],
-  [
-   "outputs without line test, 100 y",
-   "SF02a Yaw holding (per leg)",
-   45,
-   43,
-   99,
-   6.7e-08,
-   "e"
-  ],
-  [
-   "outputs without line test, 100 y",
-   "SF03 Landing proof, ankle bridge against hip bore 2",
-   46,
-   79,
-   99,
-   4.8e-08,
-   "e"
-  ],
-  [
-   "outputs without line test, 100 y",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   22,
-   22,
-   99,
-   1.6e-07,
-   "d"
-  ],
-  [
-   "outputs without line test, 100 y",
-   "SF04 Lean limit, crew aboard",
-   29,
-   29,
-   99,
-   1.1e-07,
-   "d"
-  ],
-  [
-   "outputs without line test, 100 y",
-   "SF12 Slope limit, crew aboard",
-   22,
-   22,
-   99,
-   1.6e-07,
-   "d"
-  ],
-  [
-   "outputs without line test, 100 y",
-   "SF23 Crewed walking stops when the ground is over 10 deg",
-   21,
-   21,
-   99,
-   1.6e-07,
-   "d"
-  ],
-  [
-   "outputs without line test, 100 y",
-   "EX4 Feed-force limiter on the arm, three load pins",
-   46,
-   46,
-   99,
-   7e-08,
-   "e"
-  ],
-  [
-   "outputs without line test, 100 y",
-   "EX6 Feed-speed trip at 24 mm/s from arm angles",
-   45,
-   45,
-   99,
-   6.7e-08,
-   "e"
-  ],
-  [
-   "outputs without line test, 100 y",
-   "EX6 Feed spool check before each cut",
-   32,
-   32,
+   31,
+   31,
    99,
    9.8e-08,
    "e"
   ],
   [
    "outputs without line test, 100 y",
-   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
+   "SF02a Yaw holding (per leg)",
+   31,
+   25,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "outputs without line test, 100 y",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
    32,
-   52,
+   44,
    99,
    7.8e-08,
    "e"
   ],
   [
-   "two analogue inputs used per signal, if the module needs pairs",
-   "SF01 Lift permission: own leg empty, all other feet loaded",
-   54,
-   98,
+   "outputs without line test, 100 y",
+   "SF02b Command check: movement and load of one leg, all in series",
+   18,
+   18,
    99,
-   8.5e-08,
-   "e"
+   2e-07,
+   "d"
   ],
   [
-   "two analogue inputs used per signal, if the module needs pairs",
-   "SF02 Load holding, hip and knee ports (per leg)",
-   76,
-   76,
-   99,
-   3.8e-08,
-   "e"
-  ],
-  [
-   "two analogue inputs used per signal, if the module needs pairs",
-   "SF02a Yaw holding (per leg)",
-   80,
-   72,
-   99,
-   4e-08,
-   "e"
-  ],
-  [
-   "two analogue inputs used per signal, if the module needs pairs",
-   "SF03 Landing proof, ankle bridge against hip bore 2",
-   83,
-   324,
-   99,
-   2.3e-08,
-   "e"
-  ],
-  [
-   "two analogue inputs used per signal, if the module needs pairs",
-   "SF02b Unplanned movement of standing legs, whole machine",
-   38,
-   38,
-   99,
-   9.1e-08,
-   "e"
-  ],
-  [
-   "two analogue inputs used per signal, if the module needs pairs",
+   "outputs without line test, 100 y",
    "SF04 Lean limit, crew aboard",
-   63,
-   63,
+   22,
+   22,
    99,
-   4.6e-08,
-   "e"
+   1.5e-07,
+   "d"
   ],
   [
-   "two analogue inputs used per signal, if the module needs pairs",
-   "SF12 Slope limit, crew aboard",
-   38,
-   38,
+   "outputs without line test, 100 y",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   13,
+   13,
    99,
-   9.1e-08,
-   "e"
+   3e-07,
+   "d"
   ],
   [
-   "two analogue inputs used per signal, if the module needs pairs",
+   "outputs without line test, 100 y",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   36,
-   36,
+   13,
+   13,
    99,
-   9.7e-08,
-   "e"
+   3.1e-07,
+   "d"
   ],
   [
-   "two analogue inputs used per signal, if the module needs pairs",
+   "outputs without line test, 100 y",
    "EX4 Feed-force limiter on the arm, three load pins",
-   83,
-   83,
+   26,
+   26,
    99,
-   5.1e-08,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "outputs without line test, 100 y",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   31,
+   31,
+   99,
+   9.6e-08,
    "e"
   ],
   [
-   "two analogue inputs used per signal, if the module needs pairs",
-   "EX6 Feed-speed trip at 24 mm/s from arm angles",
-   81,
-   81,
-   99,
-   4.4e-08,
-   "e"
-  ],
-  [
-   "two analogue inputs used per signal, if the module needs pairs",
+   "outputs without line test, 100 y",
    "EX6 Feed spool check before each cut",
-   45,
-   45,
+   24,
+   24,
    99,
-   6.8e-08,
-   "e"
+   1.3e-07,
+   "d"
   ],
   [
-   "two analogue inputs used per signal, if the module needs pairs",
+   "outputs without line test, 100 y",
    "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
-   45,
-   105,
+   24,
+   34,
    99,
-   5.3e-08,
-   "e"
+   1.1e-07,
+   "d"
   ]
  ],
  "sf02_B": {
@@ -1683,50 +2129,76 @@
    5.6e-08
   ]
  },
- "pin_needed_y": 110,
- "angle_needed_y": 105,
- "ankle_needed_y": 35,
- "sf02_eight_legs": 2.9e-07,
+ "pin_needed_y": 235,
+ "angle_needed_y": 140,
+ "ankle_needed_y": 50,
+ "sf02_eight_legs": 5e-07,
  "sf02b_counts": {
-  "everything of one leg in series, one tilt sensor": [
-   33,
+  "SF02b, one leg, valves of one leg (chosen)": [
+   28,
+   28,
    1.1e-07,
    "d"
   ],
-  "movement half alone (loads dead, sf02b.py sensors)": [
-   38,
-   8.3e-08,
-   "e"
-  ],
-  "load half alone (angles dead, sf02b.py sensors)": [
-   50,
-   6.4e-08,
-   "e"
-  ],
-  "load half with the ankle bridge (100 y) in series too": [
-   33,
-   9.8e-08,
-   "e"
-  ],
-  "valves of two legs in series": [
-   23,
-   1.5e-07,
+  "SF02b, two legs": [
+   16,
+   16,
+   2.3e-07,
    "d"
   ],
-  "every sensor and valve of all eight legs in series": [
-   5,
-   1.4e-06,
+  "SF02b, sensors of all eight legs, valves of one": [
+   7,
+   7,
+   7.2e-07,
    "c"
   ],
-  "every sensor of all eight legs, valves of one": [
-   9,
-   6.3e-07,
+  "SF02b, every sensor and valve": [
+   5,
+   5,
+   1.5e-06,
    "c"
+  ],
+  "SF12, all eight feet for the ground plane": [
+   9,
+   9,
+   5e-07,
+   "c"
+  ],
+  "SF12, if set B used the cylinder sensors and encoders (100 y) as its only angles": [
+   18,
+   9,
+   3.4e-07,
+   "c"
+  ],
+  "ten limiters of one leg, tested before every walk": [
+   15.0,
+   7.6e-07,
+   "c"
+  ],
+  "all 80 limiters": [
+   1.9,
+   6.1e-06,
+   "b"
   ]
  },
+ "option_two_gait_channels": [
+  16,
+  2.4e-07
+ ],
+ "needed_for_e": {
+  "SF02b: controllers, y": 150,
+  "SF02b: controllers, with 726 y angle sensors, y": 80,
+  "SF12: controllers and angle sensors both, y": 550,
+  "SF12: controllers, with 726 y angle sensors, y": 180,
+  "SF23: controllers, with 726 y angle sensors, y": 250,
+  "SF01: controllers, y": 330,
+  "SF01: controllers, with 2 090 y pressure sensors, y": 60,
+  "SF04: controllers, y": 60,
+  "EX4: controllers, y": 70
+ },
  "wind_needed_y": {
-  "c": 10,
-  "d": 18
+  "c": 11,
+  "d": 22
  },
  "rejected_designs": [
   [
@@ -1760,22 +2232,22 @@
   [
    "B&R design, SF01 with ankle bridges at 100 y as channel A",
    12.2,
-   97.8,
-   1.4e-07,
+   101.8,
+   1.22e-07,
    "d"
   ],
   [
    "B&R design, SF01 with ankle bridges at 300 y as channel A",
-   34.8,
-   97.8,
-   6.73e-08,
+   35.3,
+   101.8,
+   4.97e-08,
    "e"
   ],
   [
    "Limiter on two PL d leg-pair controllers, not the supervisor",
-   82.9,
-   82.9,
-   2.31e-07,
+   35.3,
+   35.3,
+   2.82e-07,
    "d"
   ]
  ],
@@ -1801,8 +2273,8 @@
   ]
  ],
  "sf02_no_vent_test": [
-  55,
-  "-"
+  74,
+  "d"
  ],
  "valve_movements": {
   "vent each stage every second step": {
@@ -1821,7 +2293,7 @@
   },
   "stricter reading: 150 y at a million, falling in proportion": [
    444,
-   4.8e-08,
+   7.7e-08,
    "e"
   ]
  },
@@ -1880,9 +2352,27 @@
   },
   {
    "part": "Gait computer",
-   "legs it serves": "all eight spools, SE1, WE1 command",
-   "effect": "cannot lift. **It can move the spools of all loaded legs at once: SF02 must then shut the holding valves**",
-   "status": "SF02"
+   "legs it serves": "none directly: it only sends requests",
+   "effect": "both safety sets check every request; a wrong one is not passed on",
+   "status": "closed by the command check (SF02b)"
+  },
+  {
+   "part": "One safety set sends wrong valve commands",
+   "legs it serves": "hips (A) or knees and yaws (B) of all legs",
+   "effect": "the other set hears them on the valve bus and shuts its holding stage in 75 ms; loads in sf02b.py gate",
+   "status": "closed by split valve buses"
+  },
+  {
+   "part": "Both safety sets wrong the same way (same error in the requirement)",
+   "legs it serves": "all legs",
+   "effect": "only the motion trip is left: loads over the limit in sf02b.py old",
+   "status": "**OPEN: needs two teams, two compilers and a test against each other**"
+  },
+  {
+   "part": "All 24 V lost in mid-step",
+   "legs it serves": "all",
+   "effect": "every valve shuts; six or seven legs stand; a 1.5 s buffer first sets the raised foot down",
+   "status": "two supplies, two buffers"
   },
   {
    "part": "Pilot supply 120 bar or 16 bar",
@@ -1910,25 +2400,33 @@
   }
  ],
  "bus safety bus per leg pair": 26,
- "bus valve bus per leg pair": 65,
+ "bus valve bus of set A, each of two": 8,
+ "bus valve bus of set B, each of two": 40,
  "bus valve bus arm": 43,
  "bus safety backbone A": 54,
  "bus safety backbone B": 54,
  "margin_ops_k": 34,
  "load24": [
   [
-   "safety controllers",
+   "leg pair and main controllers",
    5,
    12,
    1,
    60
   ],
   [
-   "PL e supervisor, 2 sets, with tray heaters",
+   "two safety sets, three controllers each",
+   6,
+   12,
    1,
-   110,
+   72
+  ],
+  [
+   "cylinder position sensors",
+   16,
+   1.5,
    1,
-   110
+   24
   ],
   [
    "gait computer",
@@ -2064,46 +2562,42 @@
    210
   ]
  ],
- "cold_start_A": 196,
- "run_W": 3083,
- "conn_W": 4326,
- "stopped_W": 515,
- "hold_h": 5.0,
+ "cold_start_A": 195,
+ "run_W": 3069,
+ "conn_W": 4312,
+ "stopped_W": 501,
+ "hold_h": 5.2,
  "signals": [
-  500,
-  359
+  544,
+  402
  ],
  "counts": {
-  "P92S": 94,
+  "P92S": 96,
   "WV58MR": 30,
   "IMS365R": 3
  },
  "supervisor_io": {
   "A": {
-   "analogue in": 78,
-   "coil outputs": 21,
-   "switch inputs": 18
+   "analogue in": 79,
+   "coil outputs": 45,
+   "switch inputs": 19
   },
   "B": {
-   "analogue in": 66,
-   "coil outputs": 21,
-   "switch inputs": 22
+   "analogue in": 67,
+   "coil outputs": 61,
+   "switch inputs": 23
   }
  },
  "supervisor_modules": {
   "A": {
-   "analogue_4_way": 20,
-   "output_3_coils_each": 7,
-   "switch_20_way": 1,
-   "logic": 1,
-   "cpu": 1
+   "units_for_analogue_36_each": 3,
+   "units_for_coils_36_each": 2,
+   "chosen": 3
   },
   "B": {
-   "analogue_4_way": 17,
-   "output_3_coils_each": 7,
-   "switch_20_way": 2,
-   "logic": 1,
-   "cpu": 1
+   "units_for_analogue_36_each": 2,
+   "units_for_coils_36_each": 2,
+   "chosen": 3
   }
  },
  "extra_cable_kg": 24.4,
@@ -2112,7 +2606,7 @@
   "same_in_steel_kg": 29.3,
   "contents_allowance_kg": 26
  },
- "mass_kg": 549,
- "cost_gbp": 361440,
- "staff_py": 49.5
+ "mass_kg": 582,
+ "cost_gbp": 345460,
+ "staff_py": 54.0
 }

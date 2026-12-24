@@ -1386,28 +1386,28 @@
   "fails": []
  },
  "wind 15": {
-  "kN": 8.8,
-  "margin_lost_mm": 30
+  "kN": 10.1,
+  "margin_lost_mm": 42
  },
  "W 15 m/s, ahead, stride 1.0": {
-  "standing": 1.69,
-  "leg_lost": 0.169,
+  "standing": 1.67,
+  "leg_lost": 0.154,
   "leg_lost_case": [
    "(225,)",
    "(4.0, 'L1 up', 'then lose L2')"
   ],
-  "controller_lost": 0.17,
+  "controller_lost": 0.15,
   "foot_walking_kN": 251,
-  "foot_leg_lost_kN": 361,
+  "foot_leg_lost_kN": 363,
   "bar_walking": 245,
-  "bar_leg_lost_worst_reach": 303,
-  "bar_leg_lost_pose": 221,
+  "bar_leg_lost_worst_reach": 305,
+  "bar_leg_lost_pose": 222,
   "hip_leg_lost_pose": 152,
   "hip_if_W4_on_any_foot": 184,
   "hip_worst_leg": {
-   "reach_m": 1.37,
-   "below_hip_m": 1.8,
-   "load_kN": 284
+   "reach_m": 1.41,
+   "below_hip_m": 1.91,
+   "load_kN": 291
   },
   "yaw": [
    -12.0,
@@ -1420,24 +1420,24 @@
   "fails": []
  },
  "W 15 m/s, sideways left, stride 0.5": {
-  "standing": 1.63,
-  "leg_lost": 0.209,
+  "standing": 1.62,
+  "leg_lost": 0.194,
   "leg_lost_case": [
    "(135,)",
    "(18, 'R2 up', 'then lose R1')"
   ],
-  "controller_lost": 0.21,
+  "controller_lost": 0.19,
   "foot_walking_kN": 247,
-  "foot_leg_lost_kN": 353,
+  "foot_leg_lost_kN": 356,
   "bar_walking": 240,
-  "bar_leg_lost_worst_reach": 297,
-  "bar_leg_lost_pose": 222,
-  "hip_leg_lost_pose": 148,
+  "bar_leg_lost_worst_reach": 299,
+  "bar_leg_lost_pose": 223,
+  "hip_leg_lost_pose": 149,
   "hip_if_W4_on_any_foot": 195,
   "hip_worst_leg": {
    "reach_m": 1.41,
    "below_hip_m": 1.72,
-   "load_kN": 283
+   "load_kN": 284
   },
   "yaw": [
    3.0,
@@ -1450,24 +1450,24 @@
   "fails": []
  },
  "W 15 m/s, curve right, stride 0.6": {
-  "standing": 1.69,
-  "leg_lost": 0.198,
+  "standing": 1.67,
+  "leg_lost": 0.183,
   "leg_lost_case": [
    "(135,)",
    "(16.0, 'R1 up', 'then lose R2')"
   ],
-  "controller_lost": 0.2,
+  "controller_lost": 0.18,
   "foot_walking_kN": 249,
-  "foot_leg_lost_kN": 354,
+  "foot_leg_lost_kN": 356,
   "bar_walking": 243,
-  "bar_leg_lost_worst_reach": 298,
-  "bar_leg_lost_pose": 227,
+  "bar_leg_lost_worst_reach": 299,
+  "bar_leg_lost_pose": 228,
   "hip_leg_lost_pose": 154,
   "hip_if_W4_on_any_foot": 186,
   "hip_worst_leg": {
    "reach_m": 1.43,
    "below_hip_m": 1.87,
-   "load_kN": 290
+   "load_kN": 291
   },
   "yaw": [
    -8.0,
@@ -1480,24 +1480,24 @@
   "fails": []
  },
  "W 15 m/s, crewed, 10.5 deg, pairs ahead": {
-  "standing": 2.06,
-  "leg_lost": 0.462,
+  "standing": 2.05,
+  "leg_lost": 0.449,
   "leg_lost_case": [
    "(240,)",
    "(3.0, 'L2+R3 up', 'then lose L1')"
   ],
-  "controller_lost": 0.46,
+  "controller_lost": 0.45,
   "foot_walking_kN": 209,
-  "foot_leg_lost_kN": 314,
+  "foot_leg_lost_kN": 317,
   "bar_walking": 196,
-  "bar_leg_lost_worst_reach": 264,
-  "bar_leg_lost_pose": 135,
-  "hip_leg_lost_pose": 135,
+  "bar_leg_lost_worst_reach": 266,
+  "bar_leg_lost_pose": 136,
+  "hip_leg_lost_pose": 136,
   "hip_if_W4_on_any_foot": 177,
   "hip_worst_leg": {
    "reach_m": 1.52,
    "below_hip_m": 1.67,
-   "load_kN": 277
+   "load_kN": 279
   },
   "yaw": [
    -7.6,
@@ -1510,24 +1510,24 @@
   "fails": []
  },
  "W 15 m/s, crewed, 10.5 deg, pairs astern": {
-  "standing": 2.06,
-  "leg_lost": 0.462,
+  "standing": 2.05,
+  "leg_lost": 0.449,
   "leg_lost_case": [
    "(240,)",
    "(9, 'L2+R3 up', 'then lose L1')"
   ],
-  "controller_lost": 0.46,
+  "controller_lost": 0.45,
   "foot_walking_kN": 209,
-  "foot_leg_lost_kN": 314,
+  "foot_leg_lost_kN": 317,
   "bar_walking": 196,
-  "bar_leg_lost_worst_reach": 264,
-  "bar_leg_lost_pose": 135,
-  "hip_leg_lost_pose": 135,
+  "bar_leg_lost_worst_reach": 266,
+  "bar_leg_lost_pose": 136,
+  "hip_leg_lost_pose": 136,
   "hip_if_W4_on_any_foot": 177,
   "hip_worst_leg": {
    "reach_m": 1.52,
    "below_hip_m": 1.67,
-   "load_kN": 277
+   "load_kN": 279
   },
   "yaw": [
    -7.6,
@@ -1540,24 +1540,24 @@
   "fails": []
  },
  "W 15 m/s, crewed, 10.5 deg, pairs sideways": {
-  "standing": 2.25,
-  "leg_lost": 0.575,
+  "standing": 2.23,
+  "leg_lost": 0.561,
   "leg_lost_case": [
    "(210,)",
    "(3.0, 'L2+R3 up', 'then lose L1')"
   ],
-  "controller_lost": 0.57,
+  "controller_lost": 0.56,
   "foot_walking_kN": 202,
-  "foot_leg_lost_kN": 297,
+  "foot_leg_lost_kN": 300,
   "bar_walking": 195,
-  "bar_leg_lost_worst_reach": 250,
+  "bar_leg_lost_worst_reach": 252,
   "bar_leg_lost_pose": 131,
   "hip_leg_lost_pose": 131,
   "hip_if_W4_on_any_foot": 186,
   "hip_worst_leg": {
    "reach_m": 1.76,
-   "below_hip_m": 1.65,
-   "load_kN": 234
+   "below_hip_m": 1.86,
+   "load_kN": 244
   },
   "yaw": [
    7.6,
@@ -1570,24 +1570,24 @@
   "fails": []
  },
  "W 15 m/s, crewed, 10.5 deg, pairs turning": {
-  "standing": 2.25,
-  "leg_lost": 0.545,
+  "standing": 2.24,
+  "leg_lost": 0.532,
   "leg_lost_case": [
    "(150,)",
    "(5, 'L4+R1 up', 'then lose R2')"
   ],
-  "controller_lost": 0.55,
+  "controller_lost": 0.53,
   "foot_walking_kN": 197,
-  "foot_leg_lost_kN": 281,
+  "foot_leg_lost_kN": 283,
   "bar_walking": 190,
-  "bar_leg_lost_worst_reach": 236,
-  "bar_leg_lost_pose": 130,
-  "hip_leg_lost_pose": 130,
+  "bar_leg_lost_worst_reach": 238,
+  "bar_leg_lost_pose": 131,
+  "hip_leg_lost_pose": 131,
   "hip_if_W4_on_any_foot": 179,
   "hip_worst_leg": {
    "reach_m": 1.67,
    "below_hip_m": 1.79,
-   "load_kN": 248
+   "load_kN": 250
   },
   "yaw": [
    4.1,
@@ -1600,24 +1600,24 @@
   "fails": []
  },
  "W 15 m/s, along a 0.5 m step, stride 0.8": {
-  "standing": 1.72,
-  "leg_lost": 0.165,
+  "standing": 1.7,
+  "leg_lost": 0.15,
   "leg_lost_case": [
    "(225, 0, -1)",
    "(4.0, 'L1 up', 'then lose L2')"
   ],
-  "controller_lost": 0.17,
+  "controller_lost": 0.15,
   "foot_walking_kN": 250,
-  "foot_leg_lost_kN": 358,
+  "foot_leg_lost_kN": 360,
   "bar_walking": 254,
-  "bar_leg_lost_worst_reach": 301,
+  "bar_leg_lost_worst_reach": 303,
   "bar_leg_lost_pose": 175,
-  "hip_leg_lost_pose": 142,
+  "hip_leg_lost_pose": 143,
   "hip_if_W4_on_any_foot": 173,
   "hip_worst_leg": {
    "reach_m": 1.36,
    "below_hip_m": 1.67,
-   "load_kN": 298
+   "load_kN": 299
   },
   "yaw": [
    -3.0,
@@ -1630,28 +1630,28 @@
   "fails": []
  },
  "wind 20": {
-  "kN": 15.6,
-  "margin_lost_mm": 53
+  "kN": 17.9,
+  "margin_lost_mm": 74
  },
  "W 20 m/s, ahead, stride 1.0": {
-  "standing": 1.65,
-  "leg_lost": 0.141,
+  "standing": 1.62,
+  "leg_lost": 0.115,
   "leg_lost_case": [
    "(225,)",
    "(4.0, 'L1 up', 'then lose L2')"
   ],
-  "controller_lost": 0.14,
+  "controller_lost": 0.12,
   "foot_walking_kN": 251,
-  "foot_leg_lost_kN": 365,
+  "foot_leg_lost_kN": 369,
   "bar_walking": 245,
-  "bar_leg_lost_worst_reach": 307,
-  "bar_leg_lost_pose": 223,
-  "hip_leg_lost_pose": 153,
+  "bar_leg_lost_worst_reach": 310,
+  "bar_leg_lost_pose": 226,
+  "hip_leg_lost_pose": 154,
   "hip_if_W4_on_any_foot": 184,
   "hip_worst_leg": {
-   "reach_m": 1.37,
-   "below_hip_m": 1.8,
-   "load_kN": 287
+   "reach_m": 1.41,
+   "below_hip_m": 1.91,
+   "load_kN": 295
   },
   "yaw": [
    -12.0,
@@ -1664,24 +1664,24 @@
   "fails": []
  },
  "W 20 m/s, sideways left, stride 0.5": {
-  "standing": 1.6,
-  "leg_lost": 0.182,
+  "standing": 1.57,
+  "leg_lost": 0.157,
   "leg_lost_case": [
    "(135,)",
    "(18, 'R2 up', 'then lose R1')"
   ],
-  "controller_lost": 0.18,
+  "controller_lost": 0.16,
   "foot_walking_kN": 247,
-  "foot_leg_lost_kN": 358,
+  "foot_leg_lost_kN": 362,
   "bar_walking": 240,
-  "bar_leg_lost_worst_reach": 301,
-  "bar_leg_lost_pose": 224,
-  "hip_leg_lost_pose": 150,
+  "bar_leg_lost_worst_reach": 304,
+  "bar_leg_lost_pose": 227,
+  "hip_leg_lost_pose": 151,
   "hip_if_W4_on_any_foot": 195,
   "hip_worst_leg": {
    "reach_m": 1.41,
    "below_hip_m": 1.72,
-   "load_kN": 286
+   "load_kN": 288
   },
   "yaw": [
    3.0,
@@ -1694,24 +1694,24 @@
   "fails": []
  },
  "W 20 m/s, turn left, 6 deg": {
-  "standing": 1.71,
-  "leg_lost": 0.238,
+  "standing": 1.68,
+  "leg_lost": 0.211,
   "leg_lost_case": [
    "(135,)",
    "(3, 'R1 up', 'then lose R2')"
   ],
-  "controller_lost": 0.24,
+  "controller_lost": 0.21,
   "foot_walking_kN": 243,
-  "foot_leg_lost_kN": 344,
+  "foot_leg_lost_kN": 348,
   "bar_walking": 231,
-  "bar_leg_lost_worst_reach": 289,
-  "bar_leg_lost_pose": 224,
-  "hip_leg_lost_pose": 147,
+  "bar_leg_lost_worst_reach": 293,
+  "bar_leg_lost_pose": 227,
+  "hip_leg_lost_pose": 148,
   "hip_if_W4_on_any_foot": 193,
   "hip_worst_leg": {
-   "reach_m": 1.4,
-   "below_hip_m": 1.73,
-   "load_kN": 281
+   "reach_m": 1.41,
+   "below_hip_m": 1.75,
+   "load_kN": 284
   },
   "yaw": [
    -0.6,
@@ -1724,24 +1724,24 @@
   "fails": []
  },
  "W 20 m/s, curve right, stride 0.6": {
-  "standing": 1.65,
-  "leg_lost": 0.17,
+  "standing": 1.62,
+  "leg_lost": 0.144,
   "leg_lost_case": [
    "(135,)",
    "(16.0, 'R1 up', 'then lose R2')"
   ],
-  "controller_lost": 0.17,
+  "controller_lost": 0.14,
   "foot_walking_kN": 249,
-  "foot_leg_lost_kN": 358,
+  "foot_leg_lost_kN": 362,
   "bar_walking": 243,
-  "bar_leg_lost_worst_reach": 301,
-  "bar_leg_lost_pose": 230,
-  "hip_leg_lost_pose": 155,
+  "bar_leg_lost_worst_reach": 304,
+  "bar_leg_lost_pose": 232,
+  "hip_leg_lost_pose": 156,
   "hip_if_W4_on_any_foot": 186,
   "hip_worst_leg": {
    "reach_m": 1.43,
    "below_hip_m": 1.87,
-   "load_kN": 292
+   "load_kN": 295
   },
   "yaw": [
    -8.0,
@@ -1754,24 +1754,24 @@
   "fails": []
  },
  "W 20 m/s, crewed, 10.5 deg, pairs ahead": {
-  "standing": 2.03,
-  "leg_lost": 0.438,
+  "standing": 2.01,
+  "leg_lost": 0.414,
   "leg_lost_case": [
    "(240,)",
    "(3.0, 'L2+R3 up', 'then lose L1')"
   ],
-  "controller_lost": 0.44,
+  "controller_lost": 0.41,
   "foot_walking_kN": 209,
-  "foot_leg_lost_kN": 320,
+  "foot_leg_lost_kN": 325,
   "bar_walking": 196,
-  "bar_leg_lost_worst_reach": 269,
-  "bar_leg_lost_pose": 137,
-  "hip_leg_lost_pose": 137,
+  "bar_leg_lost_worst_reach": 273,
+  "bar_leg_lost_pose": 138,
+  "hip_leg_lost_pose": 138,
   "hip_if_W4_on_any_foot": 177,
   "hip_worst_leg": {
    "reach_m": 1.52,
    "below_hip_m": 1.67,
-   "load_kN": 280
+   "load_kN": 283
   },
   "yaw": [
    -7.6,
@@ -1784,24 +1784,24 @@
   "fails": []
  },
  "W 20 m/s, crewed, 10.5 deg, pairs astern": {
-  "standing": 2.03,
-  "leg_lost": 0.438,
+  "standing": 2.01,
+  "leg_lost": 0.414,
   "leg_lost_case": [
    "(240,)",
    "(9, 'L2+R3 up', 'then lose L1')"
   ],
-  "controller_lost": 0.44,
+  "controller_lost": 0.41,
   "foot_walking_kN": 209,
-  "foot_leg_lost_kN": 320,
+  "foot_leg_lost_kN": 325,
   "bar_walking": 196,
-  "bar_leg_lost_worst_reach": 269,
-  "bar_leg_lost_pose": 137,
-  "hip_leg_lost_pose": 137,
+  "bar_leg_lost_worst_reach": 273,
+  "bar_leg_lost_pose": 138,
+  "hip_leg_lost_pose": 138,
   "hip_if_W4_on_any_foot": 177,
   "hip_worst_leg": {
    "reach_m": 1.52,
    "below_hip_m": 1.67,
-   "load_kN": 280
+   "load_kN": 283
   },
   "yaw": [
    -7.6,
@@ -1814,24 +1814,24 @@
   "fails": []
  },
  "W 20 m/s, crewed, 10.5 deg, pairs sideways": {
-  "standing": 2.22,
-  "leg_lost": 0.55,
+  "standing": 2.19,
+  "leg_lost": 0.526,
   "leg_lost_case": [
    "(210,)",
    "(3.0, 'L2+R3 up', 'then lose L1')"
   ],
-  "controller_lost": 0.55,
+  "controller_lost": 0.53,
   "foot_walking_kN": 202,
-  "foot_leg_lost_kN": 302,
+  "foot_leg_lost_kN": 307,
   "bar_walking": 195,
-  "bar_leg_lost_worst_reach": 254,
-  "bar_leg_lost_pose": 132,
-  "hip_leg_lost_pose": 132,
+  "bar_leg_lost_worst_reach": 258,
+  "bar_leg_lost_pose": 133,
+  "hip_leg_lost_pose": 133,
   "hip_if_W4_on_any_foot": 186,
   "hip_worst_leg": {
    "reach_m": 1.76,
-   "below_hip_m": 1.65,
-   "load_kN": 236
+   "below_hip_m": 1.86,
+   "load_kN": 248
   },
   "yaw": [
    7.6,
@@ -1844,24 +1844,24 @@
   "fails": []
  },
  "W 20 m/s, crewed, 10.5 deg, pairs turning": {
-  "standing": 2.23,
-  "leg_lost": 0.52,
+  "standing": 2.2,
+  "leg_lost": 0.497,
   "leg_lost_case": [
    "(150,)",
    "(5, 'L4+R1 up', 'then lose R2')"
   ],
-  "controller_lost": 0.52,
+  "controller_lost": 0.5,
   "foot_walking_kN": 197,
-  "foot_leg_lost_kN": 286,
+  "foot_leg_lost_kN": 291,
   "bar_walking": 190,
-  "bar_leg_lost_worst_reach": 240,
-  "bar_leg_lost_pose": 131,
-  "hip_leg_lost_pose": 131,
+  "bar_leg_lost_worst_reach": 245,
+  "bar_leg_lost_pose": 133,
+  "hip_leg_lost_pose": 133,
   "hip_if_W4_on_any_foot": 179,
   "hip_worst_leg": {
    "reach_m": 1.67,
-   "below_hip_m": 1.79,
-   "load_kN": 252
+   "below_hip_m": 1.83,
+   "load_kN": 257
   },
   "yaw": [
    4.1,
@@ -1874,24 +1874,24 @@
   "fails": []
  },
  "W 20 m/s, along a 0.5 m step, stride 0.8": {
-  "standing": 1.68,
-  "leg_lost": 0.136,
+  "standing": 1.65,
+  "leg_lost": 0.108,
   "leg_lost_case": [
    "(225, 0, -1)",
    "(4.0, 'L1 up', 'then lose L2')"
   ],
-  "controller_lost": 0.14,
+  "controller_lost": 0.11,
   "foot_walking_kN": 250,
-  "foot_leg_lost_kN": 362,
+  "foot_leg_lost_kN": 366,
   "bar_walking": 254,
-  "bar_leg_lost_worst_reach": 304,
-  "bar_leg_lost_pose": 176,
-  "hip_leg_lost_pose": 143,
+  "bar_leg_lost_worst_reach": 308,
+  "bar_leg_lost_pose": 178,
+  "hip_leg_lost_pose": 144,
   "hip_if_W4_on_any_foot": 173,
   "hip_worst_leg": {
    "reach_m": 1.36,
    "below_hip_m": 1.67,
-   "load_kN": 300
+   "load_kN": 303
   },
   "yaw": [
    -3.0,
@@ -1903,22 +1903,22 @@
   ],
   "fails": []
  },
- "wind 25": {
-  "kN": 24.4,
-  "margin_lost_mm": 82
+ "wind 22": {
+  "kN": 21.6,
+  "margin_lost_mm": 90
  },
- "W 25 m/s, ahead, stride 1.0": {
-  "standing": 1.61,
-  "leg_lost": 0.106,
+ "W 22 m/s, ahead, stride 1.0": {
+  "standing": 1.6,
+  "leg_lost": 0.097,
   "leg_lost_case": [
    "(225,)",
    "(4.0, 'L1 up', 'then lose L2')"
   ],
-  "controller_lost": 0.11,
+  "controller_lost": 0.1,
   "foot_walking_kN": 251,
-  "foot_leg_lost_kN": 370,
+  "foot_leg_lost_kN": 372,
   "bar_walking": 245,
-  "bar_leg_lost_worst_reach": 311,
+  "bar_leg_lost_worst_reach": 313,
   "bar_leg_lost_pose": 227,
   "hip_leg_lost_pose": 155,
   "hip_if_W4_on_any_foot": 184,
@@ -1937,25 +1937,271 @@
   ],
   "fails": []
  },
- "W 25 m/s, crewed, 10.5 deg, pairs ahead": {
-  "standing": 2.0,
-  "leg_lost": 0.406,
+ "W 22 m/s, sideways left, stride 0.5": {
+  "standing": 1.54,
+  "leg_lost": 0.138,
+  "leg_lost_case": [
+   "(135,)",
+   "(18, 'R2 up', 'then lose R1')"
+  ],
+  "controller_lost": 0.14,
+  "foot_walking_kN": 247,
+  "foot_leg_lost_kN": 364,
+  "bar_walking": 240,
+  "bar_leg_lost_worst_reach": 306,
+  "bar_leg_lost_pose": 229,
+  "hip_leg_lost_pose": 152,
+  "hip_if_W4_on_any_foot": 195,
+  "hip_worst_leg": {
+   "reach_m": 1.41,
+   "below_hip_m": 1.72,
+   "load_kN": 290
+  },
+  "yaw": [
+   3.0,
+   19.3
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.68
+  ],
+  "fails": []
+ },
+ "W 22 m/s, curve right, stride 0.6": {
+  "standing": 1.6,
+  "leg_lost": 0.125,
+  "leg_lost_case": [
+   "(135,)",
+   "(16.0, 'R1 up', 'then lose R2')"
+  ],
+  "controller_lost": 0.12,
+  "foot_walking_kN": 249,
+  "foot_leg_lost_kN": 365,
+  "bar_walking": 243,
+  "bar_leg_lost_worst_reach": 307,
+  "bar_leg_lost_pose": 233,
+  "hip_leg_lost_pose": 157,
+  "hip_if_W4_on_any_foot": 186,
+  "hip_worst_leg": {
+   "reach_m": 1.43,
+   "below_hip_m": 1.87,
+   "load_kN": 296
+  },
+  "yaw": [
+   -8.0,
+   27.6
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.67
+  ],
+  "fails": []
+ },
+ "W 22 m/s, crewed, 10.5 deg, pairs ahead": {
+  "standing": 1.99,
+  "leg_lost": 0.397,
   "leg_lost_case": [
    "(240,)",
    "(3.0, 'L2+R3 up', 'then lose L1')"
   ],
-  "controller_lost": 0.41,
+  "controller_lost": 0.4,
   "foot_walking_kN": 209,
-  "foot_leg_lost_kN": 326,
+  "foot_leg_lost_kN": 328,
   "bar_walking": 196,
-  "bar_leg_lost_worst_reach": 274,
+  "bar_leg_lost_worst_reach": 276,
   "bar_leg_lost_pose": 139,
   "hip_leg_lost_pose": 139,
   "hip_if_W4_on_any_foot": 177,
   "hip_worst_leg": {
    "reach_m": 1.52,
    "below_hip_m": 1.67,
-   "load_kN": 284
+   "load_kN": 285
+  },
+  "yaw": [
+   -7.6,
+   24.8
+  ],
+  "belly_ballast_m": [
+   0.67,
+   0.74
+  ],
+  "fails": []
+ },
+ "W 22 m/s, crewed, 10.5 deg, pairs astern": {
+  "standing": 1.99,
+  "leg_lost": 0.397,
+  "leg_lost_case": [
+   "(240,)",
+   "(9, 'L2+R3 up', 'then lose L1')"
+  ],
+  "controller_lost": 0.4,
+  "foot_walking_kN": 209,
+  "foot_leg_lost_kN": 328,
+  "bar_walking": 196,
+  "bar_leg_lost_worst_reach": 276,
+  "bar_leg_lost_pose": 139,
+  "hip_leg_lost_pose": 139,
+  "hip_if_W4_on_any_foot": 177,
+  "hip_worst_leg": {
+   "reach_m": 1.52,
+   "below_hip_m": 1.67,
+   "load_kN": 285
+  },
+  "yaw": [
+   -7.6,
+   24.8
+  ],
+  "belly_ballast_m": [
+   0.67,
+   0.74
+  ],
+  "fails": []
+ },
+ "W 22 m/s, crewed, 10.5 deg, pairs sideways": {
+  "standing": 2.17,
+  "leg_lost": 0.509,
+  "leg_lost_case": [
+   "(210,)",
+   "(3.0, 'L2+R3 up', 'then lose L1')"
+  ],
+  "controller_lost": 0.51,
+  "foot_walking_kN": 202,
+  "foot_leg_lost_kN": 310,
+  "bar_walking": 195,
+  "bar_leg_lost_worst_reach": 261,
+  "bar_leg_lost_pose": 134,
+  "hip_leg_lost_pose": 134,
+  "hip_if_W4_on_any_foot": 186,
+  "hip_worst_leg": {
+   "reach_m": 1.76,
+   "below_hip_m": 1.86,
+   "load_kN": 250
+  },
+  "yaw": [
+   7.6,
+   11.5
+  ],
+  "belly_ballast_m": [
+   0.69,
+   0.78
+  ],
+  "fails": []
+ },
+ "W 22 m/s, crewed, 10.5 deg, pairs turning": {
+  "standing": 2.18,
+  "leg_lost": 0.48,
+  "leg_lost_case": [
+   "(150,)",
+   "(5, 'L4+R1 up', 'then lose R2')"
+  ],
+  "controller_lost": 0.48,
+  "foot_walking_kN": 197,
+  "foot_leg_lost_kN": 294,
+  "bar_walking": 190,
+  "bar_leg_lost_worst_reach": 247,
+  "bar_leg_lost_pose": 134,
+  "hip_leg_lost_pose": 134,
+  "hip_if_W4_on_any_foot": 179,
+  "hip_worst_leg": {
+   "reach_m": 1.67,
+   "below_hip_m": 1.83,
+   "load_kN": 259
+  },
+  "yaw": [
+   4.1,
+   15.0
+  ],
+  "belly_ballast_m": [
+   0.69,
+   0.78
+  ],
+  "fails": []
+ },
+ "W 22 m/s, along a 0.5 m step, stride 0.8": {
+  "standing": 1.62,
+  "leg_lost": 0.088,
+  "leg_lost_case": [
+   "(225, 0, -1)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.09,
+  "foot_walking_kN": 250,
+  "foot_leg_lost_kN": 369,
+  "bar_walking": 254,
+  "bar_leg_lost_worst_reach": 310,
+  "bar_leg_lost_pose": 179,
+  "hip_leg_lost_pose": 145,
+  "hip_if_W4_on_any_foot": 173,
+  "hip_worst_leg": {
+   "reach_m": 1.36,
+   "below_hip_m": 1.67,
+   "load_kN": 304
+  },
+  "yaw": [
+   -3.0,
+   30.8
+  ],
+  "belly_ballast_m": [
+   0.48,
+   0.6
+  ],
+  "fails": []
+ },
+ "wind 25": {
+  "kN": 27.9,
+  "margin_lost_mm": 116
+ },
+ "W 25 m/s, ahead, stride 1.0": {
+  "standing": 1.55,
+  "leg_lost": 0.065,
+  "leg_lost_case": [
+   "(225,)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.07,
+  "foot_walking_kN": 251,
+  "foot_leg_lost_kN": 376,
+  "bar_walking": 245,
+  "bar_leg_lost_worst_reach": 316,
+  "bar_leg_lost_pose": 230,
+  "hip_leg_lost_pose": 156,
+  "hip_if_W4_on_any_foot": 184,
+  "hip_worst_leg": {
+   "reach_m": 1.41,
+   "below_hip_m": 1.91,
+   "load_kN": 300
+  },
+  "yaw": [
+   -12.0,
+   29.5
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.67
+  ],
+  "fails": [
+   "foot load"
+  ]
+ },
+ "W 25 m/s, crewed, 10.5 deg, pairs ahead": {
+  "standing": 1.96,
+  "leg_lost": 0.369,
+  "leg_lost_case": [
+   "(240,)",
+   "(3.0, 'L2+R3 up', 'then lose L1')"
+  ],
+  "controller_lost": 0.37,
+  "foot_walking_kN": 209,
+  "foot_leg_lost_kN": 334,
+  "bar_walking": 196,
+  "bar_leg_lost_worst_reach": 281,
+  "bar_leg_lost_pose": 141,
+  "hip_leg_lost_pose": 141,
+  "hip_if_W4_on_any_foot": 177,
+  "hip_worst_leg": {
+   "reach_m": 1.52,
+   "below_hip_m": 1.67,
+   "load_kN": 289
   },
   "yaw": [
    -7.6,
@@ -1968,24 +2214,24 @@
   "fails": []
  },
  "W 25 m/s, crewed, 10.5 deg, pairs astern": {
-  "standing": 2.0,
-  "leg_lost": 0.406,
+  "standing": 1.96,
+  "leg_lost": 0.369,
   "leg_lost_case": [
    "(240,)",
    "(9, 'L2+R3 up', 'then lose L1')"
   ],
-  "controller_lost": 0.41,
+  "controller_lost": 0.37,
   "foot_walking_kN": 209,
-  "foot_leg_lost_kN": 326,
+  "foot_leg_lost_kN": 334,
   "bar_walking": 196,
-  "bar_leg_lost_worst_reach": 274,
-  "bar_leg_lost_pose": 139,
-  "hip_leg_lost_pose": 139,
+  "bar_leg_lost_worst_reach": 281,
+  "bar_leg_lost_pose": 141,
+  "hip_leg_lost_pose": 141,
   "hip_if_W4_on_any_foot": 177,
   "hip_worst_leg": {
    "reach_m": 1.52,
    "below_hip_m": 1.67,
-   "load_kN": 284
+   "load_kN": 289
   },
   "yaw": [
    -7.6,
@@ -1998,24 +2244,24 @@
   "fails": []
  },
  "W 25 m/s, crewed, 10.5 deg, pairs sideways": {
-  "standing": 2.18,
-  "leg_lost": 0.517,
+  "standing": 2.14,
+  "leg_lost": 0.481,
   "leg_lost_case": [
    "(210,)",
    "(3.0, 'L2+R3 up', 'then lose L1')"
   ],
-  "controller_lost": 0.52,
+  "controller_lost": 0.48,
   "foot_walking_kN": 202,
-  "foot_leg_lost_kN": 309,
+  "foot_leg_lost_kN": 316,
   "bar_walking": 195,
-  "bar_leg_lost_worst_reach": 260,
-  "bar_leg_lost_pose": 133,
-  "hip_leg_lost_pose": 133,
+  "bar_leg_lost_worst_reach": 266,
+  "bar_leg_lost_pose": 135,
+  "hip_leg_lost_pose": 135,
   "hip_if_W4_on_any_foot": 186,
   "hip_worst_leg": {
    "reach_m": 1.76,
    "below_hip_m": 1.86,
-   "load_kN": 249
+   "load_kN": 253
   },
   "yaw": [
    7.6,
@@ -2028,24 +2274,24 @@
   "fails": []
  },
  "W 25 m/s, crewed, 10.5 deg, pairs turning": {
-  "standing": 2.19,
-  "leg_lost": 0.488,
+  "standing": 2.15,
+  "leg_lost": 0.452,
   "leg_lost_case": [
    "(150,)",
    "(5, 'L4+R1 up', 'then lose R2')"
   ],
-  "controller_lost": 0.49,
+  "controller_lost": 0.45,
   "foot_walking_kN": 197,
-  "foot_leg_lost_kN": 292,
+  "foot_leg_lost_kN": 300,
   "bar_walking": 190,
-  "bar_leg_lost_worst_reach": 245,
-  "bar_leg_lost_pose": 134,
-  "hip_leg_lost_pose": 134,
+  "bar_leg_lost_worst_reach": 252,
+  "bar_leg_lost_pose": 136,
+  "hip_leg_lost_pose": 136,
   "hip_if_W4_on_any_foot": 179,
   "hip_worst_leg": {
    "reach_m": 1.67,
    "below_hip_m": 1.83,
-   "load_kN": 258
+   "load_kN": 263
   },
   "yaw": [
    4.1,
@@ -2058,24 +2304,24 @@
   "fails": []
  },
  "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0": {
-  "standing": 1.64,
-  "leg_lost": 0.124,
+  "standing": 1.63,
+  "leg_lost": 0.109,
   "leg_lost_case": [
    "(225,)",
    "(4.0, 'L1 up', 'then lose L2')"
   ],
-  "controller_lost": 0.12,
+  "controller_lost": 0.11,
   "foot_walking_kN": 255,
-  "foot_leg_lost_kN": 371,
+  "foot_leg_lost_kN": 373,
   "bar_walking": 244,
-  "bar_leg_lost_worst_reach": 315,
-  "bar_leg_lost_pose": 233,
-  "hip_leg_lost_pose": 158,
+  "bar_leg_lost_worst_reach": 317,
+  "bar_leg_lost_pose": 234,
+  "hip_leg_lost_pose": 159,
   "hip_if_W4_on_any_foot": 187,
   "hip_worst_leg": {
    "reach_m": 1.4,
    "below_hip_m": 1.78,
-   "load_kN": 290
+   "load_kN": 291
   },
   "yaw": [
    -11.1,
@@ -2087,8 +2333,751 @@
   ],
   "fails": []
  },
+ "80 t, 5.3 t frame, shift as now, ahead, stride 1.0": {
+  "standing": 1.58,
+  "leg_lost": 0.062,
+  "leg_lost_case": [
+   "(225,)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.06,
+  "foot_walking_kN": 275,
+  "foot_leg_lost_kN": 409,
+  "bar_walking": 267,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 236,
+  "hip_leg_lost_pose": 160,
+  "hip_if_W4_on_any_foot": 184,
+  "hip_worst_leg": {
+   "reach_m": 1.37,
+   "below_hip_m": 1.8,
+   "load_kN": 299
+  },
+  "yaw": [
+   -12.0,
+   29.5
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift as now, astern, stride 1.0": {
+  "standing": 1.58,
+  "leg_lost": 0.062,
+  "leg_lost_case": [
+   "(225,)",
+   "(20, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.06,
+  "foot_walking_kN": 275,
+  "foot_leg_lost_kN": 409,
+  "bar_walking": 267,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 236,
+  "hip_leg_lost_pose": 160,
+  "hip_if_W4_on_any_foot": 184,
+  "hip_worst_leg": {
+   "reach_m": 1.37,
+   "below_hip_m": 1.8,
+   "load_kN": 299
+  },
+  "yaw": [
+   -12.0,
+   29.5
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift as now, sideways left, stride 0.5": {
+  "standing": 1.53,
+  "leg_lost": 0.103,
+  "leg_lost_case": [
+   "(135,)",
+   "(18, 'R2 up', 'then lose R1')"
+  ],
+  "controller_lost": 0.1,
+  "foot_walking_kN": 270,
+  "foot_leg_lost_kN": 397,
+  "bar_walking": 262,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 236,
+  "hip_leg_lost_pose": 156,
+  "hip_if_W4_on_any_foot": 195,
+  "hip_worst_leg": {
+   "reach_m": 1.41,
+   "below_hip_m": 1.72,
+   "load_kN": 298
+  },
+  "yaw": [
+   3.0,
+   19.3
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.68
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift as now, curve right, stride 0.6": {
+  "standing": 1.58,
+  "leg_lost": 0.092,
+  "leg_lost_case": [
+   "(135,)",
+   "(16.0, 'R1 up', 'then lose R2')"
+  ],
+  "controller_lost": 0.09,
+  "foot_walking_kN": 272,
+  "foot_leg_lost_kN": 401,
+  "bar_walking": 265,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 241,
+  "hip_leg_lost_pose": 162,
+  "hip_if_W4_on_any_foot": 186,
+  "hip_worst_leg": {
+   "reach_m": 1.43,
+   "below_hip_m": 1.87,
+   "load_kN": 305
+  },
+  "yaw": [
+   -8.0,
+   27.6
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift as now, steady walk ahead, uphill shift 0.16": {
+  "standing": 1.78,
+  "leg_lost": 0.162,
+  "leg_lost_case": [
+   "(135,)",
+   "(8.0, 'R1 up', 'then lose R2')"
+  ],
+  "controller_lost": 0.16,
+  "foot_walking_kN": 266,
+  "foot_leg_lost_kN": 385,
+  "bar_walking": 266,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 225,
+  "hip_leg_lost_pose": 148,
+  "hip_if_W4_on_any_foot": 184,
+  "hip_worst_leg": {
+   "reach_m": 1.33,
+   "below_hip_m": 1.68,
+   "load_kN": 301
+  },
+  "yaw": [
+   -12.0,
+   29.5
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.68
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift as now, steady walk ahead, uphill shift 0.20": {
+  "standing": 1.82,
+  "leg_lost": 0.202,
+  "leg_lost_case": [
+   "(135,)",
+   "(8.0, 'R1 up', 'then lose R2')"
+  ],
+  "controller_lost": 0.2,
+  "foot_walking_kN": 263,
+  "foot_leg_lost_kN": 376,
+  "bar_walking": 267,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 221,
+  "hip_leg_lost_pose": 143,
+  "hip_if_W4_on_any_foot": 181,
+  "hip_worst_leg": {
+   "reach_m": 1.3,
+   "below_hip_m": 1.67,
+   "load_kN": 296
+  },
+  "yaw": [
+   -13.1,
+   30.5
+  ],
+  "belly_ballast_m": [
+   0.56,
+   0.66
+  ],
+  "fails": [
+   "foot load"
+  ]
+ },
+ "80 t, 5.3 t frame, shift as now, astern, stride 1.0, wind 20 m/s": {
+  "standing": 1.47,
+  "leg_lost": -0.026,
+  "leg_lost_case": [
+   "(225,)",
+   "(20, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": -0.03,
+  "foot_walking_kN": 275,
+  "foot_leg_lost_kN": 436,
+  "bar_walking": 267,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 244,
+  "hip_leg_lost_pose": 164,
+  "hip_if_W4_on_any_foot": 184,
+  "hip_worst_leg": {
+   "reach_m": 1.41,
+   "below_hip_m": 1.91,
+   "load_kN": 315
+  },
+  "yaw": [
+   -12.0,
+   29.5
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.67
+  ],
+  "fails": [
+   "leg lost",
+   "controller lost",
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift as now, crewed, 10 deg, pairs ahead": {
+  "standing": 2.02,
+  "leg_lost": 0.423,
+  "leg_lost_case": [
+   "(225,)",
+   "(3.0, 'L2+R3 up', 'then lose L1')"
+  ],
+  "controller_lost": 0.42,
+  "foot_walking_kN": 225,
+  "foot_leg_lost_kN": 336,
+  "bar_walking": 211,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 145,
+  "hip_leg_lost_pose": 145,
+  "hip_if_W4_on_any_foot": 176,
+  "hip_worst_leg": {
+   "reach_m": 1.52,
+   "below_hip_m": 1.78,
+   "load_kN": 305
+  },
+  "yaw": [
+   -7.5,
+   24.7
+  ],
+  "belly_ballast_m": [
+   0.65,
+   0.74
+  ],
+  "fails": []
+ },
+ "80 t, 5.3 t frame, shift corrected, ahead, stride 1.0": {
+  "standing": 1.64,
+  "leg_lost": 0.108,
+  "leg_lost_case": [
+   "(225,)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.11,
+  "foot_walking_kN": 270,
+  "foot_leg_lost_kN": 394,
+  "bar_walking": 265,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 245,
+  "hip_leg_lost_pose": 166,
+  "hip_if_W4_on_any_foot": 187,
+  "hip_worst_leg": {
+   "reach_m": 1.42,
+   "below_hip_m": 1.91,
+   "load_kN": 314
+  },
+  "yaw": [
+   -9.9,
+   31.1
+  ],
+  "belly_ballast_m": [
+   0.56,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift corrected, astern, stride 1.0": {
+  "standing": 1.64,
+  "leg_lost": 0.108,
+  "leg_lost_case": [
+   "(225,)",
+   "(20, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.11,
+  "foot_walking_kN": 270,
+  "foot_leg_lost_kN": 394,
+  "bar_walking": 265,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 245,
+  "hip_leg_lost_pose": 166,
+  "hip_if_W4_on_any_foot": 187,
+  "hip_worst_leg": {
+   "reach_m": 1.42,
+   "below_hip_m": 1.91,
+   "load_kN": 314
+  },
+  "yaw": [
+   -9.9,
+   31.1
+  ],
+  "belly_ballast_m": [
+   0.56,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift corrected, sideways left, stride 0.5": {
+  "standing": 1.58,
+  "leg_lost": 0.147,
+  "leg_lost_case": [
+   "(135,)",
+   "(18, 'R2 up', 'then lose R1')"
+  ],
+  "controller_lost": 0.15,
+  "foot_walking_kN": 265,
+  "foot_leg_lost_kN": 387,
+  "bar_walking": 260,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 246,
+  "hip_leg_lost_pose": 162,
+  "hip_if_W4_on_any_foot": 196,
+  "hip_worst_leg": {
+   "reach_m": 1.42,
+   "below_hip_m": 1.72,
+   "load_kN": 306
+  },
+  "yaw": [
+   4.9,
+   21.5
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift corrected, curve right, stride 0.6": {
+  "standing": 1.64,
+  "leg_lost": 0.137,
+  "leg_lost_case": [
+   "(135,)",
+   "(16.0, 'R1 up', 'then lose R2')"
+  ],
+  "controller_lost": 0.14,
+  "foot_walking_kN": 268,
+  "foot_leg_lost_kN": 387,
+  "bar_walking": 264,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 250,
+  "hip_leg_lost_pose": 169,
+  "hip_if_W4_on_any_foot": 188,
+  "hip_worst_leg": {
+   "reach_m": 1.44,
+   "below_hip_m": 1.87,
+   "load_kN": 313
+  },
+  "yaw": [
+   -5.8,
+   29.3
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift corrected, uphill shift 0.30 (trip 0.26), ahead, stride 1.0": {
+  "standing": 1.74,
+  "leg_lost": 0.208,
+  "leg_lost_case": [
+   "(225,)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.21,
+  "foot_walking_kN": 261,
+  "foot_leg_lost_kN": 372,
+  "bar_walking": 268,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 231,
+  "hip_leg_lost_pose": 151,
+  "hip_if_W4_on_any_foot": 178,
+  "hip_worst_leg": {
+   "reach_m": 1.36,
+   "below_hip_m": 1.87,
+   "load_kN": 299
+  },
+  "yaw": [
+   -12.7,
+   33.7
+  ],
+  "belly_ballast_m": [
+   0.52,
+   0.62
+  ],
+  "fails": []
+ },
+ "80 t, 5.3 t frame, shift corrected, uphill shift 0.30 (trip 0.26), sideways left, stride 0.5": {
+  "standing": 1.68,
+  "leg_lost": 0.246,
+  "leg_lost_case": [
+   "(135,)",
+   "(18, 'R2 up', 'then lose R1')"
+  ],
+  "controller_lost": 0.25,
+  "foot_walking_kN": 257,
+  "foot_leg_lost_kN": 363,
+  "bar_walking": 260,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 232,
+  "hip_leg_lost_pose": 147,
+  "hip_if_W4_on_any_foot": 187,
+  "hip_worst_leg": {
+   "reach_m": 1.35,
+   "below_hip_m": 1.69,
+   "load_kN": 292
+  },
+  "yaw": [
+   2.6,
+   24.7
+  ],
+  "belly_ballast_m": [
+   0.52,
+   0.63
+  ],
+  "fails": []
+ },
+ "80 t, 5.3 t frame, shift corrected, uphill shift 0.30 (trip 0.26), curve right, stride 0.6": {
+  "standing": 1.74,
+  "leg_lost": 0.237,
+  "leg_lost_case": [
+   "(135,)",
+   "(16.0, 'R1 up', 'then lose R2')"
+  ],
+  "controller_lost": 0.24,
+  "foot_walking_kN": 260,
+  "foot_leg_lost_kN": 364,
+  "bar_walking": 266,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 237,
+  "hip_leg_lost_pose": 153,
+  "hip_if_W4_on_any_foot": 179,
+  "hip_worst_leg": {
+   "reach_m": 1.38,
+   "below_hip_m": 1.84,
+   "load_kN": 299
+  },
+  "yaw": [
+   -8.7,
+   32.1
+  ],
+  "belly_ballast_m": [
+   0.52,
+   0.62
+  ],
+  "fails": []
+ },
+ "80 t, 5.3 t frame, shift corrected, uphill shift 0.30 (trip 0.26), ahead, stride 1.0, wind 20 m/s": {
+  "standing": 1.63,
+  "leg_lost": 0.119,
+  "leg_lost_case": [
+   "(225,)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.12,
+  "foot_walking_kN": 261,
+  "foot_leg_lost_kN": 386,
+  "bar_walking": 268,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 240,
+  "hip_leg_lost_pose": 156,
+  "hip_if_W4_on_any_foot": 178,
+  "hip_worst_leg": {
+   "reach_m": 1.36,
+   "below_hip_m": 1.87,
+   "load_kN": 308
+  },
+  "yaw": [
+   -12.7,
+   33.7
+  ],
+  "belly_ballast_m": [
+   0.52,
+   0.62
+  ],
+  "fails": [
+   "foot load"
+  ]
+ },
+ "80 t, 5.3 t frame, shift corrected, uphill shift 0.30 (trip 0.26), ahead, stride 1.0, wind 10 m/s": {
+  "standing": 1.71,
+  "leg_lost": 0.185,
+  "leg_lost_case": [
+   "(225,)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.19,
+  "foot_walking_kN": 261,
+  "foot_leg_lost_kN": 375,
+  "bar_walking": 268,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 234,
+  "hip_leg_lost_pose": 152,
+  "hip_if_W4_on_any_foot": 178,
+  "hip_worst_leg": {
+   "reach_m": 1.36,
+   "below_hip_m": 1.87,
+   "load_kN": 302
+  },
+  "yaw": [
+   -12.7,
+   33.7
+  ],
+  "belly_ballast_m": [
+   0.52,
+   0.62
+  ],
+  "fails": [
+   "foot load"
+  ]
+ },
+ "80 t, 5.3 t frame, shift corrected, astern, stride 1.0, wind 20 m/s": {
+  "standing": 1.53,
+  "leg_lost": 0.019,
+  "leg_lost_case": [
+   "(225,)",
+   "(20, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.02,
+  "foot_walking_kN": 270,
+  "foot_leg_lost_kN": 420,
+  "bar_walking": 265,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 254,
+  "hip_leg_lost_pose": 171,
+  "hip_if_W4_on_any_foot": 187,
+  "hip_worst_leg": {
+   "reach_m": 1.42,
+   "below_hip_m": 1.91,
+   "load_kN": 323
+  },
+  "yaw": [
+   -9.9,
+   31.1
+  ],
+  "belly_ballast_m": [
+   0.56,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 5.3 t frame, shift corrected, crewed, 10 deg, pairs ahead": {
+  "standing": 2.08,
+  "leg_lost": 0.469,
+  "leg_lost_case": [
+   "(225,)",
+   "(3.0, 'L2+R3 up', 'then lose L1')"
+  ],
+  "controller_lost": 0.47,
+  "foot_walking_kN": 220,
+  "foot_leg_lost_kN": 326,
+  "bar_walking": 207,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 141,
+  "hip_leg_lost_pose": 142,
+  "hip_if_W4_on_any_foot": 179,
+  "hip_worst_leg": {
+   "reach_m": 1.72,
+   "below_hip_m": 1.76,
+   "load_kN": 269
+  },
+  "yaw": [
+   -5.6,
+   26.4
+  ],
+  "belly_ballast_m": [
+   0.65,
+   0.73
+  ],
+  "fails": []
+ },
+ "80 t, 4.2 t frame, shift as now, ahead, stride 1.0": {
+  "standing": 1.57,
+  "leg_lost": 0.053,
+  "leg_lost_case": [
+   "(225,)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.05,
+  "foot_walking_kN": 276,
+  "foot_leg_lost_kN": 411,
+  "bar_walking": 268,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 238,
+  "hip_leg_lost_pose": 156,
+  "hip_if_W4_on_any_foot": 184,
+  "hip_worst_leg": {
+   "reach_m": 1.41,
+   "below_hip_m": 1.91,
+   "load_kN": 299
+  },
+  "yaw": [
+   -12.0,
+   29.5
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 4.2 t frame, shift as now, astern, stride 1.0": {
+  "standing": 1.57,
+  "leg_lost": 0.053,
+  "leg_lost_case": [
+   "(225,)",
+   "(20, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.05,
+  "foot_walking_kN": 276,
+  "foot_leg_lost_kN": 411,
+  "bar_walking": 268,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 238,
+  "hip_leg_lost_pose": 156,
+  "hip_if_W4_on_any_foot": 184,
+  "hip_worst_leg": {
+   "reach_m": 1.41,
+   "below_hip_m": 1.91,
+   "load_kN": 299
+  },
+  "yaw": [
+   -12.0,
+   29.5
+  ],
+  "belly_ballast_m": [
+   0.57,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 4.2 t frame, shift corrected, ahead, stride 1.0": {
+  "standing": 1.65,
+  "leg_lost": 0.123,
+  "leg_lost_case": [
+   "(225,)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.12,
+  "foot_walking_kN": 268,
+  "foot_leg_lost_kN": 391,
+  "bar_walking": 266,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 245,
+  "hip_leg_lost_pose": 167,
+  "hip_if_W4_on_any_foot": 188,
+  "hip_worst_leg": {
+   "reach_m": 1.43,
+   "below_hip_m": 1.91,
+   "load_kN": 312
+  },
+  "yaw": [
+   -8.8,
+   31.9
+  ],
+  "belly_ballast_m": [
+   0.56,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
+ "80 t, 4.2 t frame, shift corrected, astern, stride 1.0": {
+  "standing": 1.65,
+  "leg_lost": 0.123,
+  "leg_lost_case": [
+   "(225,)",
+   "(20, 'L1 up', 'then lose L2')"
+  ],
+  "controller_lost": 0.12,
+  "foot_walking_kN": 268,
+  "foot_leg_lost_kN": 391,
+  "bar_walking": 266,
+  "bar_leg_lost_worst_reach": 0,
+  "bar_leg_lost_pose": 245,
+  "hip_leg_lost_pose": 167,
+  "hip_if_W4_on_any_foot": 188,
+  "hip_worst_leg": {
+   "reach_m": 1.43,
+   "below_hip_m": 1.91,
+   "load_kN": 312
+  },
+  "yaw": [
+   -8.8,
+   31.9
+  ],
+  "belly_ballast_m": [
+   0.56,
+   0.67
+  ],
+  "fails": [
+   "foot load",
+   "walking foot load over 263"
+  ]
+ },
  "_": {
-  "params": "P2-0.9",
+  "params": "P2-1.0",
   "foot_limit_kN": 373.0,
   "uphill_shift_and_trip_m": [
    0.2,
