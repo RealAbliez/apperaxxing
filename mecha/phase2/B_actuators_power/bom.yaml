@@ -1,4 +1,4 @@
-# Package B bill of materials, params P2-1.0, INTERFACES P2-3.1, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package B bill of materials, params P2-1.0, INTERFACES P2-3.2, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
 - id: B-AC-01
   name: Accumulator 32 l, swing rail, precharge 160 bar
@@ -737,15 +737,15 @@ items:
   source: A
   status: mass is an estimate
 - id: B-LV-30
-  name: Limiter block, hip and knee, per leg, with V3 cavity
+  name: Limiter block, hip and knee, per leg, with cavities for V3 and its two caps
   assembly: LG
   qty: 8
   make_or_buy: make
   maker: machined steel, own drawing
   model: none
-  unit_mass_kg: 5.65
+  unit_mass_kg: 7.45
   unit_cost_gbp:
-    value: 1100
+    value: 1150
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 12
@@ -787,6 +787,23 @@ items:
   supplier: Bosch Rexroth
   source: S-B19
   status: 'specified; TO VERIFY: full type code. Replaces C-HY-01 in package C: count once'
+- id: B-LV-33
+  name: Flow cap of the hip bypass V3, pressure-compensated, reverse free flow, bench-set to 72 l/min +/-5 %, two side by side per leg
+  assembly: LG
+  qty: 16
+  make_or_buy: buy
+  maker: Danfoss
+  model: FAR1-16 cartridge, cavity SDC16-2
+  unit_mass_kg: 0.67
+  unit_cost_gbp:
+    value: 180
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Danfoss Power Solutions distributor
+  source: S-B45
+  status: 'specified; TO VERIFY: +/-5 % after bench setting (sheet +/-10 %), stuck behaviour'
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW

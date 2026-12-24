@@ -438,9 +438,9 @@
   144
  ],
  "arm_kg": {
-  "lift": 342,
-  "stick": 592,
-  "tilt": 281,
+  "lift": 310,
+  "stick": 484,
+  "tilt": 269,
   "slew": 130
  },
  "feed_supply": {
