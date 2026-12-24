@@ -8,6 +8,7 @@ import { K, MAT, PALETTE, PAINTS, PLASTERS, TARPS, THREE, V3, bar, clamp, conc, 
 import * as P from './parts';
 import { later } from './cull';
 import { braid, hung, rope, straps } from './braid';
+import { wound } from './wound';
 import { smoothstep } from '../core/rng';
 
 export const R = 35, LAY = 13, PITCH = 520, D2R = Math.PI / 180;
@@ -19,12 +20,13 @@ export const W = (s: number, x: number, y: number): V3 => { const f = fr(s); ret
 export const skinR = (s: number, deg: number) => { const ph = (deg / 360 + s / PITCH) * LAY, f = ph - Math.floor(ph), lobe = Math.pow(Math.sin(Math.PI * clamp(f, 0, 1)), 0.42); return R - 1.5 + 1.75 * lobe - 1.3 * smoothstep(0.62, 0.8, noise2(s / 46, deg / 38, 5)) + (noise2(s / 13, deg / 21, 8) - 0.5) * 0.5; };
 const skinP = (s: number, deg: number, lift = 0): V3 => { const r = skinR(s, deg) + lift; return W(s, Math.cos(deg * D2R) * r, Math.sin(deg * D2R) * r); };
 /** wound outline in (s, deg). It runs with the lay of the strands, pinches and gapes, and ends in rips. q 0..1 round it */
-const E = 0.78, SHEAR = 0.5, wob = (seed: number, a: number) => { const c = Math.cos(a), n = Math.sin(a), f = (k: number, o: number) => noise2(c * k + 20 + o, n * k + 20, seed) - 0.5; return 1 + f(1.5, 0) * 0.75 + f(4, 3) * 0.34 + f(11, 7) * 0.2 + 0.16 * Math.pow(Math.abs(c), 14); };
-const outline = (t: Tear, q: number, grow = 0): [number, number] => { const a = q * Math.PI * 2, c = Math.cos(a), n = Math.sin(a), L = (t.s1 - t.s0) / 2, H = (t.a1 - t.a0) / 2, k = wob(t.seed, a), dd = Math.sign(n) * Math.pow(Math.abs(n), E) * (H * k + grow / R / D2R); return [(t.s0 + t.s1) / 2 + Math.sign(c) * Math.pow(Math.abs(c), E) * (L * k + grow) - dd * SHEAR, (t.a0 + t.a1) / 2 + dd]; };
+export const SHEAR = 0.5;
+const E = 0.78, wob = (seed: number, a: number) => { const c = Math.cos(a), n = Math.sin(a), f = (k: number, o: number) => noise2(c * k + 20 + o, n * k + 20, seed) - 0.5; if (seed >= 1000) return 1.04 + f(1.5, 0) * 0.3 + f(4, 3) * 0.16 + 0.1 * Math.pow(Math.abs(c), 14); return 1 + f(1.5, 0) * 0.75 + f(4, 3) * 0.34 + f(11, 7) * 0.2 + 0.16 * Math.pow(Math.abs(c), 14); }; // seeds from 1000: a wide clean gape, for the lens of shot 5
+export const outline = (t: Tear, q: number, grow = 0): [number, number] => { const a = q * Math.PI * 2, c = Math.cos(a), n = Math.sin(a), L = (t.s1 - t.s0) / 2, H = (t.a1 - t.a0) / 2, k = wob(t.seed, a), dd = Math.sign(n) * Math.pow(Math.abs(n), E) * (H * k + grow / R / D2R); return [(t.s0 + t.s1) / 2 + Math.sign(c) * Math.pow(Math.abs(c), E) * (L * k + grow) - dd * SHEAR, (t.a0 + t.a1) / 2 + dd]; };
 export const inTear = (t: Tear, s: number, d: number, m = 0) => { const L = (t.s1 - t.s0) / 2, H = (t.a1 - t.a0) / 2; let dd = d - (t.a0 + t.a1) / 2; dd -= 360 * Math.round(dd / 360); const u = (s - (t.s0 + t.s1) / 2 + dd * SHEAR) / (L + m), v = dd / (H + m / R / D2R); if (Math.abs(u) > 1.7 || Math.abs(v) > 1.7) return false; const a = Math.atan2(Math.sign(v) * Math.pow(Math.abs(v), 1 / E), Math.sign(u) * Math.pow(Math.abs(u), 1 / E)), c = Math.cos(a), n = Math.sin(a), rr = Math.abs(c) > Math.abs(n) ? Math.abs(u) / Math.pow(Math.abs(c), E) : Math.abs(v) / Math.pow(Math.abs(n), E); return rr < wob(t.seed, a); };
 
-function skin(k: K, s0: number, s1: number, near: boolean) {
-  const { b } = k, seg = LAY * 6, st = near ? 3 : 5, n = Math.max(1, Math.round((s1 - s0) / st)), T = TETHER_TEARS.filter(t => t.s1 > s0 - 12 && t.s0 < s1 + 12), scar = (s: number, d: number) => noise2(s / 9 + 50, d / 14, 31) > 0.86;
+function skin(k: K, s0: number, s1: number, near: boolean, all = TETHER_TEARS) {
+  const { b } = k, seg = LAY * 6, st = near ? 3 : 5, n = Math.max(1, Math.round((s1 - s0) / st)), T = all.filter(t => t.s1 > s0 - 12 && t.s0 < s1 + 12), scar = (s: number, d: number) => noise2(s / 9 + 50, d / 14, 31) > 0.86;
   if (near) { braid(k, s0, s1); straps(k, s0, s1); hung(k, s0, s1); }
   else b.with(skinMat(0.55, '#565b5f'), () => { // follow the lay, so the valleys are vertices and stay sharp
     const dg = (s: number, i: number) => (i / seg - s / PITCH) * 360; const id: number[][] = [], [u0, v0] = b.uvOff();
@@ -134,13 +136,19 @@ function brokenEnd(k: K, s: number, dir: 1 | -1, spread: number, len: number) {
 const ALIVE: Record<number, number> = { 8: 1.9, 6: 2.8, 17: 2.1, 20: 0.8, 12: 0.16, 2: 0.4, 4: 0.3, 9: 0.12, 14: 0.2, 27: 0.5 }; // in frame: 8 high on the steep part, 6 in the middle, 17 before the hump, 20 a small one past it
 const alive = (i: number, fine: boolean) => fine ? 1 : ALIVE[i] ?? 0.05;
 
+/** the same wounds for shot 5. The three great ones gape wider there, turned toward the lens: at two metres to the pixel a narrow slit shows nothing of who lives inside */
+const GAPE: Record<number, Partial<Tear>> = { 6: { s0: 1506, s1: 1608, a0: -44, a1: 64, seed: 1006 }, 8: { s0: 514, s1: 616, a0: -12, a1: 84, seed: 1008 }, 17: { s0: 2264, s1: 2396, a0: -26, a1: 34, seed: 1017 } };
+const TEARS5: Tear[] = TETHER_TEARS.map((t, i) => ({ ...t, ...GAPE[i], glow: t.glow * alive(i, false) }));
+
 export async function buildTether(ctx: CityContext) {
   const has = (s: ShotId) => ctx.shots.includes(s); if (![1, 3, 4, 5].some(s => has(s as ShotId))) { await train(ctx); return; }
   const near = (s: number) => s > S_DROP - 310 && s < S_DROP + 140, SH = (s: number): ShotId[] => ([1, 3, 4, 5] as ShotId[]).filter(q => has(q) && (q !== 3 || s > S_DROP - 900 && s < S_DROP + 420) && (q !== 1 || s > S_DROP - 700) && (q !== 4 || s < S_DROP + 300));
   const CH = 150, add = (k: K, name: string, shots: ShotId[]) => later(k, name, shots);
   // the stretch over the Drop is built twice: fine for the lenses under it, coarse for the wide shot 1.7 km away
-  for (let s0 = 0; s0 < TETHER_LENGTH - 1; s0 += CH) { const s1 = Math.min(TETHER_LENGTH, s0 + CH), all = SH((s0 + s1) / 2), m = (s0 + s1) / 2, up = (q: ShotId) => q !== 5 && (near(m) || q === 4 && m > S_DROP - 310); for (const [shots, fine] of [[all.filter(up), true], [all.filter(q => !up(q)), false]] as [ShotId[], boolean][]) { if (!shots.length) continue; const tag = s0 + (fine ? 'n' : ''), k = mk(ctx, 'teth' + s0, shots, 1, fine ? 2 : 0); skin(k, s0, s1, fine); back(k, s0, s1, fine); for (let s = s0 + k.r.range(10, 40); s < s1; s += k.r.range(48, 96)) if (!TETHER_TEARS.some(t => t.s0 < s + 5 && t.s1 > s - 5)) collar(k, s, k.r.range(2.5, 5), k.r.chance(0.28)); add(k, 'tether/' + tag, shots); await ctx.yield('tether');
+  for (let s0 = 0; s0 < TETHER_LENGTH - 1; s0 += CH) { const s1 = Math.min(TETHER_LENGTH, s0 + CH), all = SH((s0 + s1) / 2), m = (s0 + s1) / 2, up = (q: ShotId) => q !== 5 && (near(m) || q === 4 && m > S_DROP - 310); for (const [shots, fine] of [[all.filter(up), true], [all.filter(q => !up(q) && q !== 5), false], [all.filter(q => q === 5), false]] as [ShotId[], boolean][]) { if (!shots.length) continue; const wide = shots[0] === 5, T = wide ? TEARS5 : TETHER_TEARS, tag = s0 + (fine ? 'n' : wide ? 'w' : ''), k = mk(ctx, 'teth' + s0, shots, 1, fine ? 2 : 0); skin(k, s0, s1, fine, T); back(k, s0, s1, fine); for (let s = s0 + k.r.range(10, 40); s < s1; s += k.r.range(48, 96)) if (!T.some(t => t.s0 < s + 5 && t.s1 > s - 5)) collar(k, s, k.r.range(2.5, 5), k.r.chance(0.28)); add(k, 'tether/' + tag, shots); await ctx.yield('tether');
       // the wounds once for shot 3, which looks up into them, and once for the lenses that pass at a distance
+      // and for shot 5, three kilometres off, a version of its own drawn in pixels: wound.ts
+      if (wide) { const w = mk(ctx, 'wound' + s0, shots, 1); for (const [i, t] of TEARS5.entries()) if ((t.s0 + t.s1) / 2 >= s0 && (t.s0 + t.s1) / 2 < s1) wound(w, t, i); add(w, 'wounds/' + s0, shots); await ctx.yield('tether'); continue; }
       for (const S of fine ? [shots.filter(q => q === 3), shots.filter(q => q !== 3)].filter(q => q.length) : [shots]) { const q = mk(ctx, 'tear' + s0, S, 1, fine ? 2 : 0); for (const [i, t] of TETHER_TEARS.entries()) if ((t.s0 + t.s1) / 2 >= s0 && (t.s0 + t.s1) / 2 < s1) { tear(q, { ...t, glow: t.glow * alive(i, fine) }, fine); await ctx.yield('tether'); } add(q, 'tears/' + tag + '-' + S[0], S); } } }
   for (let i = 0; i < TETHER_PIERS.length; i++) { const shots = SH(TETHER_PIERS[i].s); if (!shots.length) continue; const k = mk(ctx, 'pier' + i, shots, 1), close = shots.filter(s => s !== 5), kd = Math.abs(TETHER_PIERS[i].s - S_DROP) < 330 && close.length ? mk(ctx, 'dress' + i, close, 1, 2) : null; pier(k, i, kd); add(k, 'tpier/' + i, shots); if (kd) add(kd, 'tpier/d' + i, close); await ctx.yield('tether'); }
   { const k = mk(ctx, 'tend', ([1, 5] as ShotId[]).filter(has), 1); if (k.shots.length) { brokenEnd(k, TETHER_LENGTH - 2, 1, 0.55, 62); brokenEnd(k, 3, -1, 0.35, 46); add(k, 'tether/ends', k.shots); } }
