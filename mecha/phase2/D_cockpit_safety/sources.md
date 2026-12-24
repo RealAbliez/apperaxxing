@@ -47,7 +47,7 @@ ISO 2631-1 weighting Wd in `vibration.py` is from general knowledge, TO VERIFY.
 | S-D27 | Cattron Safe-E-Stop pages (excerpts) | SIL 3 to IEC 61508, 100 m range, five units; IP67 and IP30 both quoted; no response time found | B |
 | S-D28 | ASABE seat guidance and US patent excerpts | 0.8 Hz practical lower limit for a seat suspension | B |
 | S-D29 | Pilz and TUV SUD pages on ISO 13849-1:2023 (excerpts) | Low probability of the hazardous event may lower the required level by one, if justified and documented. Annex A itself not read | B |
-| S-D24 | Package A, B and C reports and package E report (P2-0.6, freeze) as found on 24 Dec 2026, `INTERFACES.md` P2-1.5, `loads.json` P2-0.6 | Limiter and relief forces, series-valve and controller failure rates, ladder clearance, oil and fuel volumes, flash point, burst losses, valve-fault claim, slew relief | project |
+| S-D24 | Package A (rev 4), B, C and E (P2-0.8) reports, `INTERFACES.md` P2-1.9, `loads.json` and `light_mass_results.txt` P2-0.8, independent reviews A and C, all as found on 24 Dec 2026 | Limiter and relief forces, series-valve and controller failure rates, ladder clearance, oil and fuel volumes, flash point, burst losses, valve-fault claim, slew relief | project |
 | - | Tata Steel, Trelleborg, KAB Seating, GRAMMER, Sy-Klone | Named as likely suppliers from general knowledge; **no page read** | TO VERIFY |
 
 ## Hosts that were blocked, refused access or had no document

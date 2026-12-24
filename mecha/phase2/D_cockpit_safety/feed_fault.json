@@ -1,0 +1,23 @@
+{
+ "1 jam, 25 mm/s, force limiter only": 126,
+ "1 jam, 25 mm/s, force limiter only, 81 ms (second channel on the arm holding valves)": 132,
+ "1 jam, 30 mm/s, force limiter only, 81 ms (second channel on the arm holding valves)": 136,
+ "1 jammed fully open, caps for 30 mm/s (30 mm/s), force limiter only": 131,
+ "1 jammed fully open, caps for 30 mm/s (30 mm/s), spool check 46 ms": 114,
+ "2 jammed fully open, caps for 30 mm/s (59 mm/s), force limiter only": 145,
+ "2 jammed fully open, caps for 30 mm/s (59 mm/s), spool check 46 ms": 134,
+ "3 jammed fully open, caps for 30 mm/s (80 mm/s), force limiter only": 164,
+ "3 jammed fully open, caps for 30 mm/s (80 mm/s), spool check 46 ms": 152,
+ "1 jam at 30 mm/s, spool check and force limiter both fail, stop after 1 s": 176,
+ "rates, shared cause 0.02": {
+  "one": 2.2831050228310503e-06,
+  "two_independent": 4.343807121063642e-14,
+  "shared": 1.5220700152207e-08
+ },
+ "rates, shared cause 0.1": {
+  "one": 2.2831050228310503e-06,
+  "two_independent": 4.343807121063642e-14,
+  "shared": 7.6103500761035e-08
+ },
+ "one jam in cutting life": 0.006849315068493151
+}

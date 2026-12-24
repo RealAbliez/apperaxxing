@@ -46,10 +46,10 @@ if __name__=='__main__':
         print(f'  {nm}: worst share of cylinder limits',f'{x[0]:.2f}' if x[0]<9 else 'none, no balance possible',f'; {bad*100:.0f} % of cases cannot be held; worst at phase, end, direction, heading {x[1]}, legs {x[2]}',flush=True); return x[0]
     ONE=[(i,) for i in D.IDS]; SIDE=[('L1','L2','L3','L4'),('R1','R2','R3','R4')]; P20=PS_(20)
     h0=run('lean 20, all hold',P20,[()],MU); run('lean 20, one yaw free',P20,ONE,MU); run('lean 20, one corner pair yaw free',P20,D.CORNER,MU); run('lean 20, four legs of one side yaw free',P20[::2],SIDE,MU); run('lean 20, all eight yaw free',P20[::2],[tuple(D.IDS)],MU); run('lean 20, one leg lost',P20,ONE,MU,True)
-    run('lean 20, friction 0.6, one yaw free',P20,ONE,.6); run('lean 22.8, one yaw free',PS_(22.8),ONE,MU)
-    run('lean 22.8, shift 0.074, one leg lost',PS_(22.8,.074),ONE,MU,True)
+    run('lean 20, friction 0.6, one yaw free',P20,ONE,.6); run('lean 21.8, one yaw free',PS_(21.8),ONE,MU)
+    run('lean 21.8, shift 0.134, one leg lost',PS_(21.8,.134),ONE,MU,True)
     print(f'  yaw driven at full pressure ({top:.0f} bar): torque {Tx:.0f} kNm at most. A neighbour it strikes resists with its yaw cylinders {Tm:.0f} x (1 - {h0:.2f} already used) + grip of a 124 kN foot {124*MU*R0:.0f} = {Tm*(1-h0)+124*MU*R0:.0f} kNm (static)'); O['strike']=[round(Tx),round(Tm*(1-h0)+124*MU*R0)]
     PBc=D.PB; O['bars']={}
-    for lean,up in ((21,.074),(21.8,.074),(22,.074),(22.8,.074)):
+    for lean,up in ((21,.2),(21,.16),(21.8,.16),(21.8,.134)):
         r=D.case(25,lean,up=up,load=True,az=range(0,360,30)); O['bars'][f'{lean}/{up}']=[round(r[0],2),round(r[2]*PBc)]; print(f'  one leg lost, lean {lean}, shift {up}: margin {r[0]:.2f} m, hip {r[2]*PBc:.0f} bar at worst reach, own model (lowest relief 332)',flush=True)
     json.dump(O,open(D.H/'yaw_free.json','w'),indent=1)

@@ -1,0 +1,61 @@
+{
+ "wind 12": [
+  4.7,
+  16
+ ],
+ "wind 15": [
+  7.3,
+  25
+ ],
+ "wind 16": [
+  8.3,
+  28
+ ],
+ "wind 19": [
+  11.7,
+  40
+ ],
+ "wind 20": [
+  13.0,
+  44
+ ],
+ "wind 25": [
+  20.3,
+  69
+ ],
+ "wind 30": [
+  29.2,
+  99
+ ],
+ "wind 40": [
+  52.0,
+  176
+ ],
+ "side area m2": 39.8,
+ "seven legs, still": [
+  1.74,
+  161,
+  135
+ ],
+ "seven legs, 20 m/s wind": [
+  1.7,
+  163,
+  137
+ ],
+ "seven legs, 30 m/s wind": [
+  1.64,
+  167,
+  140
+ ],
+ "second leg lost, not a neighbour": [
+  0.59,
+  278,
+  234
+ ],
+ "second leg lost, neighbour": [
+  0.2,
+  341,
+  286
+ ],
+ "holding rope kN": 0
+}

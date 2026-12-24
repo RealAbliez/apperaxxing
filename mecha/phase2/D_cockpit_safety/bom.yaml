@@ -373,7 +373,8 @@ items:
     basis: engineering estimate, no quotation
   supplier: fabricator
   source: calc.py section 11
-  status: mirror of A-HF-03, which is the right-hand set and is in package A; mass taken equal to it; from the access and guards line
+  status: mirror of A-HF-03, which is the right-hand set and is in package A; mass taken equal to it; same alarm latch and damper as A (CR-A9); from the access and
+    guards line
 - id: D-23
   name: 'Fixed fire suppression: linear heat detection, optical detector, agent tanks, nozzles, panel'
   assembly: Fire
