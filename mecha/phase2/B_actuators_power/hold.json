@@ -67,7 +67,7 @@
   ]
  },
  "sf02_all": 5.3e-07,
- "yaw_left": 15,
+ "yaw_left": 10,
  "pf": {
   "NG32": [
    40,
@@ -92,19 +92,19 @@
  },
  "swing_start": {
   "level": [
-   0.485,
-   0.53,
-   0.61
-  ],
-  "25 deg up": [
-   0.526,
-   0.53,
-   0.65
-  ],
-  "25 deg down": [
-   0.533,
+   0.403,
    0.53,
    0.63
+  ],
+  "25 deg up": [
+   0.492,
+   0.53,
+   0.67
+  ],
+  "25 deg down": [
+   0.5,
+   0.53,
+   0.65
   ]
  },
  "faults": [
@@ -142,16 +142,16 @@
   ]
  },
  "yaw_stuck": [
-  242,
-  406
+  253,
+  424
  ],
  "arm": {
   "+5 %": [
-   222,
+   260,
    510
   ],
   "+5 % and +4 bar flow rise at 130 l/min": [
-   238,
+   265,
    534
   ],
   "no relief, 320 bar supply": [
@@ -172,16 +172,16 @@
   ],
   "tilt pull": [
    34,
-   48,
-   1.42
+   71,
+   2.08
   ]
  },
  "holds_M1": {
   "cutting down, drum pushes down and back": 91,
   "straight down": 101,
   "crest sump, down and into the face": 82,
-  "straight into the face": 26,
-  "up": 14,
+  "straight into the face": 46,
+  "up": 33,
   "edge": 86
  },
  "arm_back": [
@@ -193,7 +193,7 @@
   [
    "tilt",
    "pull",
-   8.5
+   22.0
   ]
  ],
  "e12": {

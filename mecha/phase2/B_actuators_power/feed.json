@@ -61,21 +61,14 @@
    6.3,
    218,
    267
-  ],
-  "no small feed valve: big spool on 130 l/min (package C)": [
-   525,
-   24.2,
-   663,
-   610
   ]
  },
  "two_ch": {
-  "normal feed, 20 mm/s, trip 87": 136,
-  "normal feed, 20 mm/s, trip 94": 141,
-  "one spool jammed, 25 mm/s, trip 87": 137,
-  "one spool jammed, 25 mm/s, trip 94": 143,
-  "package C, not yet agreed: 90 kN on a 100 ms mean, 13 mm/s": 131,
-  "its 98 kN on a 100 ms mean, one spool jammed, 25 mm/s": 153
+  "soft rock, 13 mm/s, 89 kN, pins right": 134.3,
+  "same, pins 7 kN low": 139.9,
+  "hard rock, 10 mm/s, 96 kN, pins 7 kN low": 139.5,
+  "one jammed spool, 25 mm/s, 89 kN, force trip only, pins 7 kN low": 153.8,
+  "three jammed, shared cap, 33 mm/s, 89 kN, force trip only, pins 7 kN low": 167.0
  },
  "feed_block_kg": 77.1,
  "feed_block_gbp": 23000,

@@ -1,39 +1,39 @@
-# Package B bill of materials, params P2-1.0. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package B bill of materials, params P2-1.0, INTERFACES P2-2.8, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
 - id: B-AC-01
-  name: Accumulator 32 l, swing rail
+  name: Accumulator 32 l, swing rail, precharge 160 bar
   assembly: PW
   qty: 2
   make_or_buy: buy
-  maker: HYDAC
-  model: SB330 32 l
-  unit_mass_kg: 102
+  maker: Bosch Rexroth
+  model: HAB32-330 (RE 50171)
+  unit_mass_kg: 85
   unit_cost_gbp:
-    value: 2200
+    value: 2300
     basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: 10
+    value: 12
     basis: engineering estimate, no quotation
-  supplier: HYDAC UK
-  source: S-B11
-  status: 'TO VERIFY: 908 l/min limit from the US catalogue page, 505 used'
+  supplier: Bosch Rexroth
+  source: S-B35
+  status: 'TO VERIFY: data sheet; listings give 77 or 85 kg and 900 l/min; 462 used'
 - id: B-AC-02
-  name: Accumulator 20 l, stance rail
+  name: Accumulator 20 l, stance rail, precharge 150 bar
   assembly: PW
   qty: 1
   make_or_buy: buy
-  maker: HYDAC
-  model: SB330 20 l
-  unit_mass_kg: 63
+  maker: Bosch Rexroth
+  model: HAB20-330 (RE 50171)
+  unit_mass_kg: 53
   unit_cost_gbp:
     value: 2000
     basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: 10
+    value: 12
     basis: engineering estimate, no quotation
-  supplier: HYDAC UK
-  source: S-B11
-  status: specified
+  supplier: Bosch Rexroth
+  source: S-B35
+  status: 'TO VERIFY: data sheet'
 - id: B-AC-03
   name: Low-pressure accumulator 50 l, prefill rail, one per corner
   assembly: PW
@@ -51,16 +51,33 @@ items:
   supplier: HYDAC UK
   source: S-B11
   status: mass TO VERIFY
+- id: B-AC-04
+  name: 'Slew damper: diaphragm accumulator 1.4 l, 210 bar, 30 bar precharge, 2.5 mm lockable orifice, shut-off and bleed block, one per slew line (CR-C16)'
+  assembly: PW
+  qty: 2
+  make_or_buy: buy
+  maker: HYDAC
+  model: SBO210-1.4; block to own drawing
+  unit_mass_kg: 9.4
+  unit_cost_gbp:
+    value: 1200
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: HYDAC UK
+  source: S-B38
+  status: accumulator 5.4 kg from a listing, block 4 kg an estimate; TO VERIFY. Replaces C-HY-03
 - id: B-CO-01
-  name: Combined cooler 493 kW (oil 288 at 65 C tank and 35 C air in its own air stream, coolant 142, charge air 63), reversible hydraulic fans
+  name: Combined cooler 558 kW (oil 316 at 65 C tank and 35 C air in its own air stream, coolant 168, charge air 75), 4.1 m2 of core, reversible hydraulic fans
   assembly: PW
   qty: 1
   make_or_buy: make to specification
   maker: KTR
   model: project-specific (KTR MMC class)
-  unit_mass_kg: 1077
+  unit_mass_kg: 1203
   unit_cost_gbp:
-    value: 60000
+    value: 68000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 24
@@ -171,56 +188,73 @@ items:
   source: S-B5
   status: mass is an estimate; carried in the A slew-set budget
 - id: B-EN-01
-  name: Diesel engine 315 kW at 1 700 rpm, Stage V, with its own alternator
+  name: Diesel engine 373 kW at 1 800 rpm, run at 1 750 rpm, Stage V, with alternator
   assembly: PW
   qty: 1
   make_or_buy: buy
-  maker: Volvo Penta
-  model: TAD1183VE
-  unit_mass_kg: 1057
+  maker: Cummins
+  model: X12 Stage V, 500 hp rating
+  unit_mass_kg: 930
   unit_cost_gbp:
-    value: 75000
+    value: 85000
     basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: 26
+    value: 30
     basis: engineering estimate, no quotation
-  supplier: Volvo Penta dealer
-  source: S-B9
-  status: rating read at source; heat rejection and derating TO VERIFY
+  supplier: Cummins UK
+  source: S-B34
+  status: 'TO VERIFY: 1 979 Nm held at 1 750 rpm, heat rejection, derating at 35 C, 862 or 930 kg dry, HVO approval'
 - id: B-EN-02
-  name: Aftertreatment, exhaust, intake, mounts, coupling
+  name: Aftertreatment 180 kg with mounts and shield (maker lists 87 for the unit), exhaust, intake, engine mounts 190 kg
   assembly: PW
   qty: 1
   make_or_buy: buy
-  maker: Volvo Penta
-  model: matched Stage V kit for TAD1183VE
+  maker: Cummins
+  model: matched Stage V aftertreatment for X12
   unit_mass_kg: 370
   unit_cost_gbp:
-    value: 35000
+    value: 38000
     basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: 26
+    value: 30
     basis: engineering estimate, no quotation
-  supplier: Volvo Penta dealer
-  source: A
-  status: 'TO VERIFY: kit content and mass, estimate'
-- id: B-GB-01
-  name: Pump splitter gearbox, 2 drives, 385 kW, SAE 1
+  supplier: Cummins UK
+  source: S-B34
+  status: 'TO VERIFY: kit content and mass'
+- id: B-EN-03
+  name: Engine oil and coolant fill
   assembly: PW
   qty: 1
   make_or_buy: buy
-  maker: Liebherr
-  model: PVG 350 B
-  unit_mass_kg: 160
+  maker: to be chosen
+  model: none
+  unit_mass_kg: 60
   unit_cost_gbp:
-    value: 15000
+    value: 400
     basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: 24
+    value: 2
     basis: engineering estimate, no quotation
-  supplier: Liebherr Components
-  source: S-B8
-  status: specified
+  supplier: oil supplier
+  source: A
+  status: mass is an estimate
+- id: B-FI-01
+  name: Pressure filter without bypass, 3 micron, element to 210 bar collapse, electric clogging switch, arm feed supply (CR-C16), with steel and pipes 3 kg
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: HYDAC
+  model: DF 60 with BH4HC element
+  unit_mass_kg: 9
+  unit_cost_gbp:
+    value: 1400
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: HYDAC UK
+  source: S-B38
+  status: 'TO VERIFY: type code, size, loss at 12 l/min and 200 mm2/s; mass is an estimate. Replaces C-HY-02'
 - id: B-GD-01
   name: Walk-on cover over the valves on the rear crossing, 2.10 x 0.60 m, two hinged halves, aluminium
   assembly: AC
@@ -262,7 +296,7 @@ items:
   make_or_buy: buy
   maker: Parker
   model: 787TC GlobalCore -16 to -32, 350 bar; steel pipe EN 10305-4; prefill ring 76 mm bore; suction candidate Parker 881
-  unit_mass_kg: 429
+  unit_mass_kg: 396
   unit_cost_gbp:
     value: 35000
     basis: engineering estimate, no quotation
@@ -381,7 +415,7 @@ items:
   make_or_buy: make
   maker: machined steel, own drawing
   model: none
-  unit_mass_kg: 6
+  unit_mass_kg: 6.7
   unit_cost_gbp:
     value: 1400
     basis: engineering estimate, no quotation
@@ -390,7 +424,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: UK machinist
   source: A
-  status: design in Phase 3
+  status: design in Phase 3; mass is an estimate
 - id: B-LV-10
   name: Pilot seat valve 3/2, SE1, SE2, WE1, WE2, coils without rectifier
   assembly: PW
@@ -513,7 +547,7 @@ items:
   status: 'TO VERIFY: measured closing time, 39 ms calculated against 55; cover code; cover and block mass 21.5 kg are estimates'
 - id: B-LV-19
   name: 'Cutting feed valve block: 3 proportional valves with monitored spools, 6 flow controls with rectifier plates (one per cylinder line), two independent pairs
-    of spring-shut seat valves (CR-E17), reducing valve 160 bar, cutter interlock valve, steel block'
+    of spring-shut seat valves (CR-E17), reducing valve 185 bar, cutter interlock valve, steel block'
   assembly: PW
   qty: 1
   make_or_buy: make to specification
@@ -598,9 +632,9 @@ items:
   source: S-B14
   status: 'TO VERIFY: cover code; mass inside B-CV-02'
 - id: B-LV-24
-  name: 'Flow limiter cartridge with reverse check, bench-set to +/-5 %: hip and knee, on the coxa, 6 per leg'
+  name: 'Flow limiter cartridge with reverse check, bench-set to +/-5 %: hip and knee, on the coxa, 7 per leg'
   assembly: LG
-  qty: 48
+  qty: 56
   make_or_buy: buy
   maker: Sun Hydraulics
   model: candidate FCDB, 45 l/min, cavity T-5A
@@ -632,9 +666,9 @@ items:
   source: S-B28
   status: 'TO VERIFY: as B-LV-24'
 - id: B-LV-26
-  name: Level switch check, pilot to open, 5 per leg
+  name: Level switch check, pilot to open, yaw bores, 4 per leg
   assembly: PW
-  qty: 40
+  qty: 32
   make_or_buy: buy
   maker: Danfoss
   model: 4CK120 cartridge
@@ -647,7 +681,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: Danfoss Power Solutions distributor
   source: S-B4
-  status: 8 of the 40 sit on the coxa
+  status: specified
 - id: B-LV-27
   name: Hip limiter bypass V3
   assembly: LG
@@ -706,9 +740,9 @@ items:
   make_or_buy: make
   maker: machined steel, own drawing
   model: none
-  unit_mass_kg: 4.5
+  unit_mass_kg: 5.65
   unit_cost_gbp:
-    value: 1000
+    value: 1100
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 12
@@ -716,6 +750,40 @@ items:
   supplier: UK machinist
   source: A
   status: mass is an estimate
+- id: B-LV-31
+  name: 'Switch check, pilot to open, on the coxa: knee bore level set, knee rod landing limiter'
+  assembly: LG
+  qty: 16
+  make_or_buy: buy
+  maker: Danfoss
+  model: 4CK120 cartridge
+  unit_mass_kg: 0.28
+  unit_cost_gbp:
+    value: 120
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Danfoss Power Solutions distributor
+  source: S-B4
+  status: specified
+- id: B-LV-32
+  name: Shared flow cap of the arm feed supply, 12 l/min +/-0.32, ahead of all three feed spools (CR-C16)
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: 2FRM 6 B, 16Q (RE 28163)
+  unit_mass_kg: 1.3
+  unit_cost_gbp:
+    value: 600
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B19
+  status: 'specified; TO VERIFY: full type code. Replaces C-HY-01 in package C: count once'
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW
@@ -734,7 +802,8 @@ items:
   source: S-B12
   status: specified
 - id: B-PU-01
-  name: Pump, 280 cm3, 350 bar nominal, with charge impeller, electric pressure and flow control, power limit
+  name: Pump, 280 cm3, 350 bar nominal, with charge impeller, electric pressure and flow control, power limit; P1 with through drive for P2, P2 with through drive
+    for P3
   assembly: PW
   qty: 2
   make_or_buy: buy
@@ -742,14 +811,14 @@ items:
   model: A15VLO280 (RD 92802-01-B)
   unit_mass_kg: 148
   unit_cost_gbp:
-    value: 19000
+    value: 20500
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 26
     basis: engineering estimate, no quotation
   supplier: Bosch Rexroth
-  source: S-B23
-  status: 'P1 stance and arms; P2 swing or cutter. TO VERIFY: speed at full stroke, through drive for P3'
+  source: S-B23,S-B37
+  status: 'P1 stance and arms; P2 swing or cutter; in line on the engine. TO VERIFY: 1 750 rpm at full stroke, through-drive torque 1 600 Nm, 40 Nm for P3'
 - id: B-PU-02
   name: Fan, pilot and make-up pumps
   assembly: PW
@@ -768,39 +837,56 @@ items:
   source: S-B17
   status: 'TO VERIFY: size, code and mass'
 - id: B-PU-03
-  name: Prefill pump P3, fixed vane, 122 cm3, 177 l/min at 1 500 rpm
+  name: Prefill pump P3, fixed vane, 154 cm3, 223 l/min at 1 500 rpm
   assembly: PW
   qty: 1
   make_or_buy: buy
   maker: Bosch Rexroth
-  model: PVV4-1X/122 (RE 10335)
-  unit_mass_kg: 23
+  model: PVV5-1X/154 (RE 10335)
+  unit_mass_kg: 34
   unit_cost_gbp:
-    value: 1600
+    value: 2100
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 14
     basis: engineering estimate, no quotation
   supplier: Bosch Rexroth
   source: S-B24
-  status: 'specified; TO VERIFY: drive off the splitter box or P1 through drive'
+  status: 'specified; TO VERIFY: flange and hub on the through drive of P2'
 - id: B-PU-04
-  name: Pump brackets, couplings and flanges
+  name: Bell housing SAE 1, torsional coupling, rear support of the pump line
   assembly: PW
   qty: 1
   make_or_buy: make
   maker: fabrication; coupling KTR or equal
   model: none
-  unit_mass_kg: 68
+  unit_mass_kg: 75
   unit_cost_gbp:
-    value: 3500
+    value: 4500
     basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: 10
+    value: 14
     basis: engineering estimate, no quotation
   supplier: UK fabricator
   source: A
-  status: mass is an estimate
+  status: mass is an estimate; torsional vibration check with the engine maker
+- id: B-PU-05
+  name: Through-drive hubs and adapters, P1 to P2 and P2 to P3
+  assembly: PW
+  qty: 2
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: A15VLO280 through-drive parts, code TO VERIFY
+  unit_mass_kg: 10
+  unit_cost_gbp:
+    value: 1200
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 26
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B37
+  status: TO VERIFY; mass is an estimate
 - id: B-SN-01
   name: 'Pressure transmitter, SIL 2: 7 cylinder ports per leg'
   assembly: LG
@@ -818,6 +904,23 @@ items:
   supplier: Danfoss
   source: S-E4
   status: the 16 pilot-line sensors and 18 pressure switches are in package E (E-06, E-26); mass is an estimate
+- id: B-SN-02
+  name: Sensor cables, plugs, brackets and conduits on the leg
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: harness maker to be chosen
+  model: none
+  unit_mass_kg: 8.6
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: to be chosen
+  source: A
+  status: mass is an estimate
 - id: B-TK-01
   name: Oil reservoir 480 l with return filters, breather, level and temperature sensors, heater
   assembly: PW
@@ -836,22 +939,22 @@ items:
   source: S-B17
   status: 'TO VERIFY: filter codes and flow; DF 660 listings give 660 and 960 l/min'
 - id: B-TK-02
-  name: Fuel tank 550 l and DEF tank 40 l
+  name: Fuel tank 470 l and DEF tank 40 l
   assembly: PW
   qty: 1
   make_or_buy: make
   maker: fabrication
   model: none
-  unit_mass_kg: 145
+  unit_mass_kg: 124
   unit_cost_gbp:
-    value: 6000
+    value: 5500
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 10
     basis: engineering estimate, no quotation
   supplier: UK fabricator
   source: A
-  status: contents 506 kg extra
+  status: contents 439 kg extra
 - id: B-TK-03
   name: 'Remote spring-shut shut-off valve with position switch: 5 oil outlets, 2 fuel lines'
   assembly: PW

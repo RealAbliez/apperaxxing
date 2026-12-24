@@ -1,4 +1,4 @@
-# Interface document, revision P2-2.8 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-2.9 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -101,3 +101,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Operator inside while walking (client decision, D-31):** outer roll frame on the hip frame, designed by D with mounts by A; clear of legs, arm slew, ladders, valve banks and escape routes. Lean and slope functions PL e, wind PL d (E). Radio walking stays for slopes above 10 deg, trials and recovery.
 - **Level gait (B, E):** stride 1.1 m, swing 0.80 s, transfer 0.53 s; press-down of the landed leg at 170 l/min.
 - **Roll frame (D, A, H, E), D-33:** two hoops and front pads, bolt-off, 8.4 m wide, 5.3 t. The boom is a needed roll stop. Torso locked at zero slew with crew aboard while walking. Loads and positions in `phase2/D_cockpit_safety/report.md`.
+- **Hydraulics after repair 4 (B, E, A), D-36, D-37, provisional until review C:** knee rod gets 49 l/min during press-down; next leg ready 0.40 s level, 0.50 s on slopes, inside the 0.53 s transfer. Limiter standstill test takes 67 s and is done while the body is levelled, before levelling back. Levelling takes 35 s each way. Feed supply 185 bar; slew damper needs both lines at 70 bar. Engine Cummins X12, pumps in line, cooler 4.1 m2: package A checks space.

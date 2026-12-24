@@ -12,7 +12,7 @@ Grade A: read at source (maker's document). B: search excerpt or product listing
 | S-B5 | Liebherr 380 bar series cylinders brochure, liebherr.com | Closed length minus stroke: 160/110 622 mm, 190/125 750, 190/140 720, 220/150 800. No 190/130 and no rod above 150. No masses | A |
 | S-B6 | Interfluid Hydraulics listing, yourguides.net | UK made-to-order cylinders, bore 25-250 mm, 350 bar | C |
 | S-B7 | Rexroth RE 22058 (M-SEW 6), 2013-06 | 420/630 bar, 25 l/min, 1.5 kg, on 25-40 ms, off 10-15 ms without rectifier | A |
-| S-B8 | Liebherr splitter boxes, liebherr.com | PVG 350 B: 2 drives, 385 kW, 2 000 rpm, 160 kg, SAE 1 | B |
+| S-B8 | Liebherr splitter boxes, liebherr.com page and brochure, read directly | PVG 350 B: 2 drives, 385 kW, 2 000 rpm, 160 kg, SAE 1. PVG 400 C: 3 drives, 450 kW, 250 kg. PVG 450 D: 4 drives, 500 kW, 2 200 rpm, 288 kg, SAE 1. No torque rating is given. Not used now: pumps in line | A |
 | S-B9 | volvopenta.com D11 Stage V page | TAD1183VE 315 kW at 1 700 rpm, 1 949 Nm at 1 400 rpm, diesel or HVO; TAD1182VE 285 kW at 1 800 | A |
 | S-B9b | Volvo Penta leaflet excerpts; lectura-specs | Older leaflet says 1 938 Nm; engine 1 057 kg. The leaflet on pubs.volvopenta.com could not be opened (incomplete certificate chain), so heat rejection and derating at 35 deg C stay TO VERIFY | B, mass C |
 | S-B10 | KTR MMC and HYDAC mobile cooler pages | Combined coolers are project-specific | B |
@@ -38,9 +38,12 @@ Grade A: read at source (maker's document). B: search excerpt or product listing
 | S-B30 | Rexroth RE 21045 (LCT), 2022-11, boschrexroth.com | Size 40, version B40 opens at 2.89 bar | A |
 | S-B31 | Heater mats, trade listings, search excerpts | 24 V silicone mats of 60 W, 200 x 300 mm are listed; a 150 W listing gives two different voltages. No 24 V, 300 W mat found | C |
 | S-B32 | Package E `report.md` section 3 and `sf02b.py`, CR-E23 and CR-E24 (read only; a copy was run in scratch) | Flow limits, trip values, foot load after one computer fault, seat test time | - |
-| S-B33 | Volvo Penta D13 Stage V ratings, search excerpts of leaflet 47711513 and a LECTURA listing (maker pages could not be opened) | TAD1385VE: 405 kW at 1 710 rpm, 2 650 Nm, 1 215 kg. TAD1384VE 375 kW and TAD1383VE 345 kW at 1 900 rpm. **Rating, mass, heat: TO VERIFY** | C |
-| S-B34 | Cummins X12 Stage V, search excerpts of maker pages and brochure 0063474 (the site refused direct reading) | 383 kW at 1 900 rpm, 2 299 Nm at 1 400 rpm; 862 kg on the web page, 930 kg dry in the brochure, aftertreatment 78-87 kg. **Power at 1 700 rpm, mass, heat: TO VERIFY** | B |
+| S-B33 | Volvo Penta D13 Stage V, search excerpts of leaflet 47711513 and a LECTURA listing (maker pages could not be opened) | TAD1385VE: 405 kW at 1 710 rpm, 2 650 Nm at 1 200 rpm; 1 215 kg dry, 1 267 kg wet, engine only. Aftertreatment mass not published. **Rating, mass, heat: TO VERIFY** | C |
+| S-B34 | Cummins X12 Stage V, search excerpts of the maker's rating table and brochure 0063474 (the site refused direct reading) | 373 kW (500 hp) at 1 800 rpm; 383 kW at 1 900 rpm; 2 299 Nm at 1 400 rpm; 862 kg on the web page, 930 kg dry in the brochure; aftertreatment 87 kg. **Power at 1 750 rpm, heat, derating: TO VERIFY** | B |
 | S-B35 | Rexroth HAB bladder accumulators (RE 50171), listings and search excerpts | HAB32-330: 900 l/min, 77 or 85 kg in two listings; HAB20-330: 53 kg. Data sheet not opened: TO VERIFY | C |
 | S-B36 | Package E `report.md` of 14:39 and `sf02b.py`, CR-E27 to CR-E29; package C `limiter.py` of 15:24 (read only; a copy of the first was run in scratch) | Agreed limiter set, 170 l/min, fault loads; feed trip | - |
+| S-B37 | Rexroth A15VLO280, search excerpts of RE 92801 (series 11) and RA 92800, third-party copies | 2 150 rpm at full stroke with charge pump, 1 560 Nm at 350 bar; input shaft up to 5 780 Nm; through drive 2 225 Nm (series 11), 1 950 (series 10), 1 915 in one copy. **TO VERIFY with the maker** | C |
+| S-B38 | HYDAC DF filter data sheet and SBO210 diaphragm accumulator listings, search excerpts | DF: 420 bar, no bypass, BH4HC element 3 micron, 210 bar collapse; mass of size 60 not found. SBO210: 210 bar, ratio 8 to 1, 0.75 l 2.8 kg and 95 l/min, 1.4 l 5.4 kg | B / C |
+| S-B39 | Package C `report.md` section 6 and 11 (repair 1), `slew.py`, `feed_caps.py`, `limiter.py`, `arm.py` (read only) | CR-C16, CR-C17, slewing model, jam speeds, trip pairs | - |
 | S-E4, S-E9 | Package E register | Danfoss DST P92S; ISO 13849 method | see E |
 | S1, reviews C and D | Register in `sources/SOURCES.md` and Phase 1 reviews | Earlier swing figures | - |

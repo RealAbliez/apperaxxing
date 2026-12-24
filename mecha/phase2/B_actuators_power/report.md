@@ -1,261 +1,198 @@
 # Package B: actuators and power
-Repair 3. Params P2-1.0, INTERFACES P2-2.6. Run `python calc.py` (seven parts one after another, each under 60 s on a free machine), then `python make_figures.py`. Tags refer to `circuit.svg` and `components.yaml`; sources (S-B#) are in `sources.md`. **Results are quasi-static with leg inertia, except the lost-leg, slide and jammed-spool time models. Nothing has been built or tested, and no assessor has seen the safety figures.**
+Repair 4. Params P2-1.0, INTERFACES P2-2.8. Run `python calc.py` (eight parts one after another, each under 60 s of processor time), then `python make_figures.py`. Tags refer to `circuit.svg` and `components.yaml`; sources (S-B#) are in `sources.md`. **Results are quasi-static with leg inertia, except the lost-leg, slide, slewing and jammed-spool models. Nothing has been built or tested, and no assessor has seen the safety figures. All costs are estimates.**
 
 ## 1. Decisions
 
-- **R07 is met at 76.5 t on soft ground: 0.260 m/s level (4 %), 0.110 up (10 %), 0.109 down 25 deg (9 %).** Transfer 0.53 s, level stride 1.1 m.
-- **The landed leg is pressed down at 170 l/min, not 200.** Speed does not change. The seat test takes 0.02 s longer.
-- **One limiter stuck open plus a computer fault still fails: 401 kN against 373** (package E). The test for it now runs at standstill, before anyone walks: 49 s for all eight legs.
-- **At 80 t the present parts still meet R07, with 3 % on the level.** Two load limits must rise. A 10 % margin needs a larger engine, a larger prefill pump and about 50 to 400 kg (section 8).
-- **Mass: 1 246 kg a leg (limit 1 250), power 7 082 kg (limit 7 100).** 165 kg can come out without loss, and up to 407 more if makers and tests allow it (section 9).
+- **The power group is now sized for 80 t: 0.275 m/s level, 0.112 up and 0.112 down 25 deg. That is 10 / 12 / 12 % above R07, on soft ground.** The level 10 % has no reserve: engine 93 %, limiters 99 %, 2 bar left on the swing rail, and it needs my foot path. With an even path it is 0.259 (4 %); the reviewer gets 0.264.
+- **Engine advised: Cummins X12, 373 kW at 1 800 rpm, run at 1 750.** The Volvo TAD1385VE has more torque but puts the power group at 7 248 kg, over the limit.
+- **Pumps in line on the engine, no splitter box.** This saves 160 kg and 3 % of the power. The through-drive data come from copies of Rexroth's sheets: **TO VERIFY.**
+- **Mass: power 6 884 kg (limit 7 100), leg 1 248 kg (limit 1 250).** Package C's additions, 29 kg, are included.
+- **R1 closed by calculation:** the limiter test can now be read at every port, even if all sensor errors add up. 67 s for eight legs.
+- **R2 closed by calculation:** a second knee rod limiter opens while the foot is pressed down. Next leg ready after 0.40 s level and 0.50 s on slopes, of 0.53.
+- **CR-C16 and CR-C17 fit the circuit** with three changes (section 7).
 
 ## 2. Leg circuit
 ![Circuit](circuit.png)
 
-Main parts: Danfoss CMA200 metering valves, Danfoss 4CK300 and 4CK120 pilot-to-open checks (17 and 8 per leg), Rexroth ZSF 40 prefill valves, M-3SEW 6 pilots, 14 flow limiters per leg.
+Main parts: Danfoss CMA200 metering valves, 4CK300 and 4CK120 pilot-to-open checks, Rexroth ZSF 40 prefill valves, M-3SEW 6 pilots, 15 flow limiters per leg.
 
-### Flow limiters (CR-E23, agreed with package E)
-| Port, l/min, both ways unless noted | Slope, always active | Level under 10 deg | Used at 0.25 level / 0.10 up / 0.10 down |
+| Flow limiters, l/min (CR-E23) | Slope, always active | Level under 10 deg | Used at 0.25 level / 0.10 up / 0.10 down |
 |---|---|---|---|
 | Hip bore pair | 38 | 38 | 19 / 16 / 9 |
 | Knee bore, in; out | 38; 38 | 38; **66** | 14; 57 / 15; 13 / 0; 32 |
-| Knee rod, out | 19 | 19 | 7 / 7 / 0 |
+| Knee rod, out | 19 (**49 while a leg swings or lands**) | same | 7 / 7 / 0 |
 | Each yaw bore | 26.5 (22 mm/s) | **71 (59 mm/s)** | 49 / 20 / 20 |
 
-- **Walking stays inside the limits:** at most 90 % of the lowest limiter (-5 %) on the level, 79 % up, 88 % down. Heat is 9 kW level and 4-5 kW on slopes. It is in the engine and cooler figures.
-- **Body levelling** is slower. Package E's 15 mm/s is there for 96 % of a level stance at 0.25 m/s, all of it uphill and 77 % downhill. In the worst instant 10 mm/s is left on the level and 7 downhill.
-- **Level setting:** a second set of limiters in parallel. LV1 and LV2 in series, one per safety set, must both open it. **They are opened one at a time at every change to level walking** (0.4 s): each must show, on its own switch, that the other still shuts.
-- **Knee pressure sensors:** first output to safety set A, second output to safety set B.
-- **Fast pressing down, 170 l/min:** V2 and V3 of a leg open together on one output (LE). Safety set 1 gives the supply and set 2 the return. Both work out whose turn it is, and a pressure switch on each pilot line shuts all if two diagonal pairs are open.
-- **Part:** the best match is Sun FCDB, 45 l/min, with a reverse check. Two in series limit both ways. It regulates from 14 bar, not 10. **TO VERIFY** (section 11).
+- Two valves in series (LV1, LV2), one per safety set, open the level setting. Each is tested alone at every change to level walking.
+- **LE opens three things for the leg whose turn it is:** V2, the hip bypass V3 (170 l/min) and, new, the +30 l/min knee rod limiter. Safety set 1 gives the supply and set 2 the return. Two diagonal pairs open at once shuts all.
+- **Why a second limiter and not the wide knee checks:** the flow stays capped if a computer fails. Package E must rerun its fault cases with 49 l/min on the landing leg (CR-B28).
+- **Part:** best match Sun FCDB, 45 l/min, two in series for both ways, regulates from 14 bar. **TO VERIFY.**
 
 | Fault | Effect |
 |---|---|
-| **One limiter, or V3, stuck open, then a computer fault** | **401 kN settled on the level: fails 373** (peak 418 of 463). On slopes 364 / 407. Found by the standstill test below |
-| One limiter stuck shut | The leg stops following the body and E's trip locks the machine. The relief stays on the cylinder side; bores still fill from the prefill ring; the leg can still be lifted |
-| LV1 or LV2 stuck open | The other still shuts. Its pressure switch reports it |
-| **Both stuck open, then a computer fault on 25 deg** | **382 kN settled (package E), 397 in my samples: fails 373.** Two valve faults first; each is found at the next change |
+| **One limiter, or V3, stuck open, then a computer fault** | **401 kN settled on the level at 76.5 t: fails 373.** Found by the standstill test |
+| Limiter stuck shut, level | Knee: the foot is pushed sideways at 86 mm/s until it slips at about 77 kN (reviewer 105 mm/s, 88 kN). Hip: +22 kN per 0.1 s (reviewer 27). E's trip locks the machine; the relief still works |
+| **LV1 and LV2 both stuck open, then a computer fault on 25 deg** | **382 kN settled (package E): fails 373.** Each is found at the next change |
 | Level branch stuck shut | Level speed 0.13 m/s |
 
-Package E's worst cases with all limiters working are 357 / 383 kN, and 366 / 384 with one leg's load signals frozen: pass.
+### Standstill limiter test (R1)
+One leg is lifted 0.1 m; the other seven stay locked behind two shut seats. **Inflow:** SE off, WE and V1 on, P1 at 300 bar, one bore spool **part open** so that the right flow costs 80 bar in it (90 for the level setting). The reading is rail pressure less port pressure. **Outflow:** SE and V1 on, WE off; the reading is the turn of the joint.
 
-### Limiter test at standstill, before the first step of every walk
-Yes, it can be done. The machine stands square, one leg is lifted 0.1 m and the other seven stay locked. Their spools are centred and SE1, SE2, WE1, WE2 and LE are off, so every loaded port has two shut seats. A computer fault can then move only the leg in the air: **the test leaves no step uncovered.**
+| Port | Spool open | Good | Stuck open | Stuck shut | Error of the good reading: 1 % sensors / 2.5 % / all add up |
+|---|---|---|---|---|---|
+| **In, bar:** hip pair (also proves V3 shut) | 8 % | 80 | 244 | 0 | 12 / 23 / 38 |
+| Knee bore | 8 % | 80 | 244 | 0 | 12 / 23 / 38 |
+| Yaw bore 1, yaw bore 2 | 6 % | 80 | 244 | 0 | 12 / 23 / 38 |
+| Yaw bores, level setting | 15 % | 90 | 207 | 13 | 12 / 23 / 39 |
+| **Out, deg:** hip pair, 0.40 s | - | 0.43 | 0.96 | 0 | 0.14 |
+| Knee bore, 0.40 s | - | 0.74 | 2.29 | 0 | 0.14 |
+| Knee rod, 0.60 s | - | 1.17 | 1.57 | 0 | 0.14 |
+| Yaw bores, each, 0.40 s | - | 1.58 | 5.21 | 0 | 0.14 |
+| Knee bore, level, 0.25 s | - | 0.80 | 1.51 | 0.46 | 0.14 |
+| Yaw bores, level, each, 0.25 s | - | 2.64 | 4.91 | 0.98 | 0.14 |
+| Knee rod with LE on, 0.50 s | - | 2.52 | 2.85 | 0.98 | 0.14 |
 
-| Step | Valves | Port tested, spool fully open | Time |
-|---|---|---|---|
-| 1 | Unload, lift | - | 0.55 s |
-| 2 | SE1, SE2, LE off; WE1, WE2, V1 on. Bores open to the prefill ring, shut rod sides hold the leg still | **In:** hip pair, knee bore, yaw 1, yaw 2. Stuck open shows 92-131 l/min, not 26-38. Also proves V3 shut | 1.0 |
-| 3 | As 2, with LV1 and LV2 on | **In, level:** yaw 1, yaw 2 | 0.5 |
-| 4 | WE1, WE2 off; SE1, SE2, V1 on. Rods driven, or the ring pushes the knee bore | **Out:** hip pair, knee bore, knee rod, yaw 1, yaw 2. Stuck open is 1.3 to 2.5 times too fast | 1.65 |
-| 5 | As 4, with LV1 and LV2 on | **Out, level:** knee bore, yaw 1, yaw 2 | 0.9 |
-| 6 | Change pilots, decide, go back, land with the full seat test | - | 1.45 |
-
-- **6 s a leg, 49 s for eight.** The port times are assumed: 0.10 s to settle, 0.15 to 0.25 s to read. The foot moves 90 mm at most.
-- Every limiter has 25 to 167 bar across it and needs 14, so each one regulates and can be judged.
-- **Standing on seven:** margin 2.41 m level, 1.95 on 25 deg. If one more leg is lost: 0.77 and 0.31 m, 255 and 349 kN of 373.
-- A leg that fails stays down and nobody walks. **Still open:** a limiter that sticks during the walk itself. Package E must count that.
+- **Pass band 36 to 120 bar (45 to 120 for the level setting).** With all errors added, 7 to 93 bar still separate good from bad. The tightest joint reading is the knee rod with LE on: 0.33 deg apart, 0.28 of error. The spool opening is assumed right to 5 % of itself: TO VERIFY.
+- **8.2 s a leg, 67 s for all eight.** 0.10 s to settle and 0.20 s to read a pressure are assumed.
+- **Limit of the test:** a limiter jammed half open can still pass. In a fault it could let 69 l/min through, not 38 (wide open: 149). One that sticks during the walk is not found either. Package E must count both.
+- Standing on seven at 80 t: margin 2.41 m level, 1.95 on 25 deg; with one more leg lost 0.77 and 0.31 m, 267 and 365 kN of 373.
 
 ### Every chamber in every state
-10 chambers x 7 states were checked: **none is without a way out, a way in and a relief.** "Held" means shut on purpose; the relief is then the only way out.
+10 chambers x 7 states: **none is without a way out, a way in and a relief.** "Held" means shut on purpose.
 
-| Chamber (relief) | Moving stance | Swing | Landing, loading | Landing hold, locked, power off |
+| Chamber (relief) | Moving stance, out / in | Swing | Landing, loading | Hold, locked, power off |
 |---|---|---|---|---|
 | Hip, knee, yaw bores (RV5) | Spool and limiter / same, prefill | Prefill, spool / same | Spool and limiter / spool, V3 for the hip | Held / prefill |
-| Hip rod 1 (RV5) | Spool / spool | Spool / spool | **Spool to tank** / spool | Held / check from ring |
-| **Hip rod 2 (RV6)** | Ring / ring | Ring / ring | Ring / ring | Ring / ring |
-| Knee rod (RV5) | Spool and limiter / spool | Spool, wide checks / spool | **Spool to tank** / spool | Held / check from ring |
-| Yaw rods 1, 2 (RV8) | Spool / spool | Spool / spool | **Spool to tank** / spool | Held / check from ring |
+| Hip rod 1 (RV5) | Spool / spool | Spool / spool | Spool to tank / spool | Held / check from ring |
+| Hip rod 2 (RV6) | Ring / ring | Ring / ring | Ring / ring | Ring / ring |
+| **Knee rod (RV5), corrected** | Spool through the 19 l/min limiter / spool | Spool, both limiters, wide checks / spool | **Spool through both limiters, 49 l/min** / spool | Held / check from ring |
+| Yaw rods 1, 2 (RV8) | Spool / spool | Spool / spool | Spool to tank / spool | Held / check from ring |
 
-The recovery pack state is as swing. Hip rod 2 costs 3.6 bar in each hip bore. RC1 (3 bar) keeps the tank gallery full, so a shortening cylinder fills its rod side from its own bore.
+### Landing with the knee counted (R2)
+The knee must lengthen 0.19 to 0.30 mm per mm of foot travel. Two fixes: the knee rod limiter above, and the swing pilots go off 0.05 s before the planned contact, so the prefill valves have 0.02 s left to seat. If the foot meets ground early, add 0.05 s.
 
-### Landing test, corrected
-1. Swing pilots off; prefill valves seat.
-2. SE1, SE2, V1 and LE on. All rod spools open to tank. Pump the bores to 1.1 x the coming load.
-3. Centre the spools; SE1, SE2 and LE off together. Every loaded port is now shut twice.
-4. Hold 0.05 s: no movement of pressure or foot beyond the limit.
-5. SE1 and SE2 on for stance. On test steps one comes on later, which proves the other stage alone.
+| Ground gives | Old circuit, level / slope | **New, level / slope** (reviewer's loads: 103 / 130 kN) | What sets the time |
+|---|---|---|---|
+| 0 mm | 0.35 / 0.35 s | **0.27 / 0.30** | Hip bores |
+| 12 mm | 0.53 / 0.49 | **0.35 / 0.38** | Hip bores 0.15-0.18, knee rod 0.09-0.11 |
+| 27 mm | 0.76 / 0.69 | **0.44 / 0.47** | Hip bores 0.25-0.28, knee rod 0.17-0.20 |
 
-**At 170 l/min this takes 0.34 / 0.43 / 0.55 s where the ground gives 0 / 12 / 27 mm.** At 12 mm the next leg can lift after 0.48 s on the level and 0.53 s on slopes, of 0.53: **no time to spare on slopes.** At 27 mm the machine waits a moment longer. The speeds still hold up to 0.61 / 0.65 / 0.63 s.
+- **At 12 mm the next leg is ready after 0.40 s level, 0.49 up, 0.50 down, of 0.53.** The speeds hold up to 0.63 / 0.67 / 0.65 s.
+- Sequence: pilots off early; SE1, SE2, V1, LE on and rod spools to tank, pump to 1.1 x the coming load; all off together; hold 0.05 s; SE on. **Load from pressure:** p_net = p_hip bore - 0.266 x (p_hip rod 1 + p_corner). The constants 0.47 and 0.50 bar per kN hold **only at 1.6 m reach** (0.41 to 0.55 from 1.4 to 1.86 m, reviewer), so package E must use the joint angles. The ankle gauges stay the main measure.
+- **V1 and V2 are open together while a leg lands (R3):** about 48 l/min crosses from the swing rail to the stance rail on the level (scaled from the reviewer's 31). It costs 0.6 bar and is harmless.
+- **The stance rail margin is 20 bar, not 30** as in the first issue (30 costs 5 kW and 0.002 m/s). Two landing feet pull that rail down 11 to 14 bar in 0.15 s, so P1 must react within that time. AC1 is precharged to 150 bar.
 
-**Load from pressure, for package E:** p_net = p_hip bore - 0.266 x (p_hip rod 1 + p_corner). Hip torque = 2A x p_net x dL/dtheta. Knee torque = (A x p_bore - A_rod x p_rod) x dL/dkn. Take off the leg's own weight. The two torques and the joint angles give load N and outward push H.
-
-- At 1.6 m reach the hip shows 0.47 bar per kN of N and 0.50 per kN of H; the knee 0.20 and -0.89. **One pressure alone misleads:** 15 kN of side push reads like 16 kN of load. Error with both is about 8 kN at 100 kN (assumed sensor and seal friction).
-- **The ankle gauges stay the main measure.** Pressure adds three things: leaks during the hold, a trapped rod side (rod 1 above 15 bar), and a check by another principle that the gauges are alive (refuse at 30 kN difference).
-
-### Flow, power and speed
+## 3. Flow, power and speed at 80 t
 ![Flows](gait_flows.png)
 
 | | Level 0.25 | Up 25 deg, 0.10 | Down 25 deg, 0.10 |
 |---|---|---|---|
-| Stride / swing / transfer / cycle, s | 1.1 m / 0.76 / 0.53 / 5.16 | 1.0 m / 0.82 / 0.53 / 10.8 | as up |
-| Swing rail, mean / peak l/min | 382 / 1 328 | 189 / 720 | 145 / 558 |
-| P2 incl. leakage and make-up, of 452 l/min | 406 | 199 | 260 |
-| Swing pressure: needed / held, bar | 134 / 174 | 140 / 180 | 122 / 182 |
-| Prefill ring at the corners, bar | 12.5-14.6 | 12.8-14.8 | 9.8-12.5 |
-| Stance rail, l/min incl. preload | 281 at 180 bar | 341 at 191 | 220 at 219 |
-| **Engine, incl. 35 kW auxiliaries** | **286 kW** | **243 kW** | **232 kW** |
-| **Speed limit, m/s (margin)** | **0.260 (4 %)** | **0.110 (10 %)** | **0.109 (9 %)** |
+| Swing / transfer / cycle, s | 0.76 / 0.53 / 5.16 | 0.82 / 0.53 / 10.8 | as up |
+| P2 of 466 l/min; swing rail needed / held, bar | 403; 134 / 192 | 199; 140 / 199 | 202; 122 / 201 |
+| Prefill ring at the corners, bar (limit 16) | 12.6-14.8 | 12.9-14.9 | 10.6-13.5 |
+| Stance rail, l/min incl. preload | 281 at 186 bar | 342 at 199 | 222 at 200 |
+| **Engine, incl. 35 kW auxiliaries, of 345 (95 %)** | **297 kW** | **251 kW** | **207 kW** |
+| **Speed limit, m/s (margin)** | **0.275 (10 %)** | **0.112 (12 %)** | **0.112 (12 %)** |
 
-- **Assumed:** the foot rises in the first 42 % of the swing and sinks 12 mm at landing.
-- **The level margin is thin and engine load sets it** (299 kW, 95 %). It falls to 0.253 if the limiters need 20 bar, 0.252 if every foot sinks 27 mm, 0.258 at 170 l/min per spool, 0.247 with a 1.0 m stride. Firm ground gives 0.272.
-- **If a part fails:** without P3 0.235 level, 0.066 downhill. With one swing accumulator 0.236.
-- **0.65 m lift (0.5 m steps):** 0.150 m/s level, 0.072 up. **Sidestep on 25 deg:** 0.046 m/s. P3 is a Rexroth PVV4-1X/122, 195 l/min, 7 kW. A prefill valve sees 15.5 bar at most, of 16. Each swing accumulator gives 461 l/min of 908.
+- **What lowers the level limit:** even foot path 0.259; 170 l/min per spool, not 200: 0.260; 1.0 m stride 0.254; limiters that need 20 bar 0.273; feet sink 27 mm 0.273.
+- **If a part fails:** without P3 0.242 level but **0.066 downhill**; with one swing accumulator 0.235 level.
+- **+/-20 % at 0.25 m/s:** mass 314 kW, foot lift 313, ground resistance 311, uneven load sharing 329: all stay above 0.25. Ground resistance doubled: 0.225. Line losses +20 % leave 3 bar for lowering downhill; a poor prefill installation 1.
+- 0.65 m lift: 0.157 level, 0.070 up. Sidestep on 25 deg 0.046 m/s.
 
-## 3. Pressures and the port reliefs
-| Case, bar | Hip | Knee | Yaw |
+## 4. Larger engine package (client approved)
+| Part | Choice | Mass, kg | Cost, GBP |
 |---|---|---|---|
-| 25 deg, every gait pose, 1.3 factor | 200 | 186 | 266 |
-| W1 / W4 at the 21 deg trip (`loads.json`) | 248 / 269 | 298 / 247 | 278 / - |
-| 25 deg, one more leg lost | 233 | 164 | 265 |
+| **Engine** | **Cummins X12 Stage V.** Torque only has to stay flat below 1 800 rpm: 363 kW at 1 750. Need: 297 kW at 0.25, 336 at 0.275 | 930 dry (862 on the maker's page) + 60 fluids | 85 000 |
+| Aftertreatment; exhaust, intake, mounts | Maker lists 87 kg for the unit; 180 allowed | 180 + 190 | 38 000 |
+| Pump line, no splitter box | 2 x A15VLO280 and P3 in line. P1's through drive carries 1 596 Nm of 1 915-2 225, the input 3 156 of 5 780 | 296 + 20 + 75 | 47 900 |
+| P3 | Rexroth PVV5-1X/154, 252 l/min, on P2 | 34 | 2 100 |
+| Rail and accumulators | Swing rail 210 bar, precharge 160; Rexroth HAB 2 x 32 l and 20 l | 170 + 53 | 6 600 |
+| Cooler | 316 kW oil, 558 kW in all, 4.1 m2 | 1 203 | 68 000 |
+| Fuel | 470 l tank: 1.19 shifts on HVO, 1.26 on diesel | 563 with DEF | 5 500 |
 
-**RV5 is 341 bar, proved to open between 332 and 350:** 24 % above W4 and never above the 350 bar part rating. Rexroth DBDS 4 K1X, bench-set and sealed; the maker prints no tolerance. Yaw rods use DBDS 20 K1X at 320 bar.
-
-**A stance leg lost at once on 25 deg (`calc_loss.py`),** 463 kN peak and 356 settled, 576 cases, scaled up from my own 386 and 308:
-
-| Relief at its lowest, 332 bar; shuts at 315 | Peak, bar | Foot sinks | Settles at | Result |
-|---|---|---|---|---|
-| **Hip, steepest pose the 280 bar rule allows** | 334 | 0.3 mm | 267 bar | **Holds, 18 % below shutting** |
-| **Knee, any reach** | 359 | 1.0 mm | 286 | **Holds, 10 %** |
-| Knee, relief shuts only at 88 % | 359 | 2.3 mm | 282 | Holds, 4 % |
-
-- **Rule 1 (package E):** no foothold where 387 kN would pass 280 bar, 0.724 bar per kN. **Rule 2 (bench):** every relief must shut again at 90 % of its opening pressure or higher.
-- Reliefs cannot clip the peak. Parts rated 350 bar see 359 for a moment, 375 at 485 kN; makers must accept that.
-
-## 4. Load holding
-| State | Protection against one fault |
-|---|---|
-| Locked, landing hold, power off | Two shut seat valves in every loaded port, two different controllers. **No single valve, pilot, controller or drain fault releases neighbouring legs** (87 faults, 3 741 pairs) |
-| **Moving stance** | **Both stages are open by command.** Flow limiters bound the speed; package E's trip (CR-E24) shuts both stages in 74 ms |
-| Any state | A prefill valve broken after landing loses that one leg. Its seat is proved at each landing |
-
-| Computer opens every spool on moving legs | Old restrictors | **Limiters** |
+| Option, mass of the power group (limit 7 100) | kg | |
 |---|---|---|
-| Sink speed, opposite side at 0 / 216 / 300 bar, mm/s | 210 / 312 / 344 | **85 slope, 108 level, at any pressure** |
-| Sink with E's trip and 84 ms, mm | 24 / 33 / 35 | **16** |
-| Slide on 25 deg until shut / in all, mm | 55 / 110 | **59 / 89 (93 if feet slip at friction 0.7)** |
-| Same, valves 0.15 s late | 204 / 624 | **80 / 114** |
+| **X12, pumps in line: chosen** | **6 884** | Pass |
+| X12 with splitter Liebherr PVG 450 D (4 drives, 500 kW, 288 kg) | 7 142; 0.273 m/s | **Fails** by 42 |
+| Volvo TAD1385VE, 405 kW, pumps in line | 7 248 | **Fails** |
+| Volvo with splitter | 7 506 | **Fails** |
 
-- **The slide is still a weakness.** The limiter caps it at 0.14 m/s, but holding all of it needs friction 0.92, so the feet may slip a little. The rig must show sink and slide.
+- **Why not the Volvo:** it is no faster, because the limiters set 0.275, and weighs 364 kg more. It is the fallback if Cummins cannot hold 1 979 Nm at 1 750 rpm.
+- The old PVG 350 B has no drive for P3. If Rexroth refuses the through drive, the PVG 450 D is the fallback and 42 kg must come out: the 862 kg engine alone would cover it.
+- **Your 165 kg savings are used:** fuel 88, accumulators 44, pipe fittings 33. The splitter gives 160 more. Added: cooler 126, P3 11, drive parts 27, package C 29; the engine set is 67 lighter. Old 7 082, **now 6 884.** Up to 236 kg more could go (68 engine, 53 aftertreatment, 115 oil tank).
+- **Heat:** tank 60 deg C at 0.25 and 64 at 0.275 m/s with 35 deg C air. With a cooler 10 % short 63 and 67 (warn 65, stop 68).
+- **Cold start at -10 deg C** needs a block heater and warm oil: 7.7 kW available, 5.5 needed; **without heat it fails** (11.2).
 
-**One valve fault on a stopped leg:** 85 ms to shut, up to 112 on the lightest legs; the 40 ms seat time is assumed. Load kept after 85 / 100 / 200 ms: heavy leg (197 kN) 87 / 85 / 70 %, on bare rock 71 / 66 / 32 %; light leg (124 kN) 80 / 76 / 52 %, on bare rock 54 / 46 / 0 %. The leg drops 3-4 mm.
+**Untraced mass, closed.** Leg, 12 kg: sensor cables and brackets 8.6, holding block steel 3.5, limiter steel 0.2; all now in the parts list, which gives 1 248 kg like the calculation. Power, 112 kg: mainly pump brackets (68) and pilot valves counted on the legs (48); both ways now give 6 884 within 3 kg.
 
-**Performance level (SF02):** one leg 6.6e-8 per hour, **PL e by numbers**; eight legs together 5.3e-7, **PL d**. One leg with valve class 300 years or 95 % coverage: PL d. Whether it counts per leg or per machine is for the assessor. Danfoss has not confirmed the valve life. Yaw is PL d (D-20); no shared part frees one whole side of a **locked** machine.
+## 5. Pressures, holding, cylinders at 80 t
+| Check | Result | Limit | |
+|---|---|---|---|
+| Hip / knee / yaw, W1 or W4 | 281 / 312 / 291 bar | Relief 332 / 332 / 304 | Pass, 18 / 7 / 5 % |
+| Lost leg, settled; legs hold (relief shuts at 90 %) | 372 kN; 14 / 7 % below shutting | 373 | Pass, nothing to spare |
+| **Lost leg, peak** | **484 kN** | 463 | **Fails** |
+| **280 bar foothold rule** | 0.692 bar per kN; the straight gait needs 0.722 | - | **Fails** |
+| Computer fault, limiters working | About 365 kN | 373 | Pass, 2 % |
+| **Same, one leg's load signals frozen** | **374-379 kN (reviewer 383)** | 373 | **Fails** |
+| **Same, one limiter stuck open** | **409-419 kN** | 373 | **Fails** |
 
-**Upkeep:** vent each stage every fourth step (338 000 movements a year, 32 % under the class limit). Replace holding, pilot and prefill valves at 800 000 movements or 5 years. A swinging leg runs on 165 mm after power loss.
+- The last three are scaled from package E's figures; E must rerun them. **Load fix, no new hydraulic parts:** legs and ground at 485 kN peak and 385 settled, foothold rule 293 bar (CR-B26).
+- **RV5 341 bar, proved to open at 332-350** and to shut at 90 %. Parts rated 350 bar see 375 for a moment; makers must accept that.
+- **Locked, hold, power off:** two shut seats in every loaded port. 87 faults and 3 741 pairs: no valve, pilot or controller fault releases neighbours. **Moving stance:** both stages are open by command; limiters cap the sink at 85-108 mm/s and package E's trip shuts in 74 ms: 16 mm sink, 89 mm slide on 25 deg (needs friction 0.92; some slip is likely).
+- **SF02:** one leg 6.6e-8 per hour, PL e by numbers; eight legs 5.3e-7, **PL d.** Per leg or per machine is for the assessor. No maker gives closing time or life.
+- **Upkeep:** vent each stage every fourth step; replace holding, pilot and prefill valves at 800 000 movements or 5 years.
 
-## 5. Cylinders
 | | Hip (2) | Knee (1) | Yaw (2) | Slew (2 per machine) |
 |---|---|---|---|---|
 | Bore/rod x stroke, mm | 190/130 x 590 | 220/160 x 640 | 160/110 x 420 | 140/90 x 870 |
-| Peak service push, kN | 691 | 751 | 559 | 237 |
-| Dead length available / reviewer's build-up / Liebherr series, m | 0.55 / 0.54 / 0.72 | 0.654 / 0.62 / 0.80 | 0.47 / - / 0.62 | - |
+| Dead length available / Liebherr series, m | 0.55 / 0.72 | 0.654 / 0.80 | 0.47 / 0.62 | - |
 
-- **Stroke is enough with CR-B17 adopted:** 5 470 poses with 0.15 m of rough ground, 0.05 m of placing error and 0.25 m of lift leave 10 / 8 mm at the hip and 11 / 11 mm at the knee. No foothold is barred for stroke.
-- **No maker has confirmed the short builds (minor 4).** Prototypes come first. Seal plan, assumed: yaw every 2 500 h, hip and knee every 5 000 h.
+Stroke left with rough ground, placing error and lift: hip 10 / 8 mm, knee 11 / 11. **No maker has confirmed the short builds.**
 
-## 6. Slew, cutter and arm
+## 6. Slew, cutter and feed
 
-- **Slew relief 140 bar +/-10 %:** holds 147 kNm against 100 needed (118 at M2); opens by 245 kNm.
-- **Cutter relief 324 bar at the pump and the hitch, cut-off 306 (D-24):** highest 342 bar = 72 kN. 65 / 55 / 45 rpm need 405 / 343 / 280 l/min and give 150 / 127 / 104 kW.
-- **Cutting feed: two independent shut-offs (CR-E17),** SV1+SV2 and SV3+SV4; 46 ms calculated, 60 guaranteed. **Force trip at 87 kN (D-29):** peak 136 kN in normal feed, 137 with one jammed spool, limit 141. **With load pins 7 kN low it is 141 and 143 (fails),** so the 3 kN zero check must hold. C's new trip on a 100 ms mean gives **153 with one jam: fails** unless the spool check acts. C's model (24 December, 15:24) is still changing; its final figures count.
-- Output with the line caps at 50 / 75 / 100 MPa: 30.3 / 21.3 / 10.8 t/h against 30 / 20 / 10. Package C must confirm the tool pitch path.
-- **Arm reliefs (RV9)** 130/58/130 push, 122/99/51 pull: at most 222 kN into rock, 510 pulling back. Valve cover (CR-D10): 45 kg.
+- **Slew relief 140 bar +/-10 %:** holds 147 kNm. **Cutter relief 324 bar:** at most 342 bar = 72 kN. 65 / 55 / 45 rpm need 405 / 343 / 280 l/min.
+- **Feed stop:** two independent pairs, 46 ms calculated, 60 guaranteed.
+- **Package C's new trip** (0.1 s mean, 89 kN at 13 mm/s or 96 at 10 mm/s) repeats in my runs: 139.9 and 139.5 kN of 141 with pins 7 kN low. Jammed spools, force trip only: 154 kN (one) and 167 (three) of 200 in my few cases; C's larger set gives 168 and 187 and counts. CR-B27 is withdrawn. Params still say 87 kN (D-29).
+- **R11 is package C's: 25.8 / 16.9 / 9.1 t/h against 30 / 20 / 10, a fail.** My earlier pass is withdrawn.
 
-## 7. Engine, fuel, cooling, oil
-
-- **Engine: Volvo Penta TAD1183VE, 315 kW at 1 700 rpm.** Level walking 286 kW (91 %), cutting 276. **Fuel:** 377 l HVO a shift; the 550 l tank lasts 1.38 shifts.
-- **Heat:** 251 kW into the oil on the level, limiters included. Oil cooler 288 kW at 65 deg C in the tank and 35 deg C air; the tank runs at 61. All cores 493 kW, 3.7 m2, fans 28 kW. Warn at 65, stop walking at 68 (prefill valves and P3 are rated to 70).
-- **Cold:** no leg moves until the tank is at 10 deg C and every leg block at 0 or more: at least 35 min with 300 W a leg, 86 A in all. Engine start at -10 deg C needs a block heater and warm oil: 7.7 kW available against 4.1, but 8.6 without heat.
-
-## 8. Separate check at 80 t
-`calc_80t.py`: weight x 1.046, same centre of mass, legs and gait (assumed).
-
-| Present design at 80 t | Result | Limit | |
+## 7. Package C's requests CR-C16 and CR-C17 (`calc_arm_level.py`)
+| Request | Check against the circuit | Part | kg |
 |---|---|---|---|
-| Level / up / down | 0.258 / 0.110 / 0.109 m/s | 0.25 / 0.10 / 0.10 | Pass, **3** / 10 / 9 % |
-| Engine / P1 / P2 / limiter use | 290 kW / 359 / 406 l/min / 90 % | 299 / 452 / 452 / 100 % | Pass, 3 % at the engine |
-| Hip / knee / yaw pressure, W1 or W4 | 281 / 312 / 291 bar | Relief 332 / 332 / 304 | Pass, 18 / 7 / 5 % below |
-| Oil heat, tank | 255 kW, 61 deg C | 289, 65 | Pass |
-| Lost leg, settled | 372 kN | 373 | Pass, nothing to spare |
-| **Lost leg, peak** | **484 kN** | 463 | **Fails** |
-| Same: do the legs hold? | Settle 14 % (hip), 7 % (knee) below relief shutting | Hold | Pass. Knee has 0 % if the relief shuts at 88 % |
-| **280 bar foothold rule** | 405 kN allows 0.692 bar per kN; the straight gait needs 0.722 | - | **Fails** |
-| Computer fault, limiters working | About 365 kN | 373 | Pass, 2 % |
-| **Same, one leg's load signals frozen** | **374 to 379 kN** | 373 | **Fails** |
-| **Same, one limiter stuck open** | **409 to 419 kN** | 373 | **Fails** |
+| Shared 12 l/min cap | Two or three jams give 33 mm/s, not 49-66: confirmed. **Conflict: the feed supply was 160 bar and now needs 180, so it is set to 185** (plates allow 210) | Rexroth 2FRM 6 B, 16Q, +/-0.32 l/min | 1.3 |
+| 3 micron filter, no bypass | Goes after the cap, before SV1. Stops cutting when clogged | HYDAC DF 60, BH4HC, **TO VERIFY** | 9 with pipes |
+| Slew damper | At 30 % swing 111 kNm, at 50 % 127, relief shuts to 147. **Works fully only if both slew lines are trapped at 70 bar before cutting;** without that 127 and 153. Without levelling the relief opens at 30 % (167) | 2 x HYDAC SBO210-1.4, 30 bar, 2.5 mm orifice, **TO VERIFY** | 18.8 |
+| Tilt pull relief 51 to 75 bar | Same cartridge, new spring and seal. Tilt now stalls at 22 bar return, not 8.5. **Static push into rock rises from 222 to 260 kN, above the accidental 200, if both trips are dead** | Rexroth DB 20 K | 0 |
+| Level the body, up to 5 deg | Feet move up to 0.51 m; 43 l at 130 l/min, 60 kW, **35 s** each way at 15 mm/s; stroke left 64 mm or more, limiter test included | No new part | 0 |
 
-The last three add the rise in my scratch copy of `sf02b.py` to package E's figures; package E must rerun them.
+- **Conflict with R1:** levelling opens both holding stages. The limiter test must therefore come **before the body is levelled back** at the end of a station, not after. No extra time.
+- **Time for package C:** 71 s of levelling and 67 s of testing a station, inside or on top of its 7.1 minutes. Its three items (33 kg) must leave its list.
 
-**Load fixes, no new hydraulic parts:** raise the leg and ground limits to 485 kN peak and at least 385 settled (packages A and E must agree), set the foothold rule to 293 bar, and hold every relief to rule 2.
-
-**Package for 10 % at 80 t: 0.275 / 0.112 / 0.112 m/s.** It needs 345 kW at the engine (363 rated), the swing rail at 210 bar with 160 bar precharge, and P3 at 154 cm3 (PVV5, 246 l/min). P2 and the yaw limiters are then used to 100 and 99 %: **10 % is met with nothing to spare.** The swing rail alone gives 0.257, with the engine 0.272.
-
-| Change | Candidate | Mass, kg | Cost, estimate GBP |
+## 8. Requirements
+| ID | Value | Limit | Status |
 |---|---|---|---|
-| Engine | Volvo Penta TAD1385VE, 405 kW at 1 710 rpm | +158 | +20 000 |
-| or engine | Cummins X12, 383 kW at 1 900 rpm; must give 2 041 Nm at 1 700 | -127 to -195 | +10 000 |
-| P3 | Rexroth PVV5-1X/154 | +11 | +500 |
-| Cooler for 0.275 all day | As now, 357 kW oil | +229 | +14 000 |
+| R07 level / up / down, 80 t | 0.275 / 0.112 / 0.112 m/s | 0.25 / 0.10 / 0.10 | Pass by calculation, 10 / 12 / 12 % |
+| **10 % speed margin with an even foot path** | 0.259 level | 0.275 | **Not met** |
+| R07 if CMA200 is rated per section | 0.275 / 0.112 / 0.104 | same | Pass, 4 % down |
+| R08, moving legs, one computer fault | 16 mm; about 365 kN at 80 t | 30 mm; 373 | Pass in the model; **rig test needed** |
+| **Same, one limiter or the level setting already stuck** | 401 / 382 kN (76.5 t) | 373 | **Fails**; found by the tests |
+| SF02 hip and knee | PL e per leg, PL d for eight | PL e | **Not proven** |
+| Normal feed peak, pins 7 kN low | 139.9 kN | 141 | Pass, 1 % |
+| R15 / R16 | 1.19 shifts HVO / 60-64 deg C | 1 / 70 | Pass; engine heat data unread |
+| Power / leg mass | 6 884 / 1 248 kg | 7 100 / 1 250 | Pass, 3 / 0.2 % |
 
-- With the Volvo engine the power group is 7 481 kg, with the Cummins 7 128 to 7 196. **Both fail 7 100** unless section 9 takes mass out.
-- **Present cooler:** the tank reaches 67 deg C at 0.275: a warning at 65, a stop at 68.
-
-## 9. Mass
-| | kg |
+## 9. TO VERIFY and requests
+| Item | Exact question for the maker |
 |---|---|
-| **Leg** (limit 1 250) | **1 246** |
-| Engine / fuel / oil and tank / cooling / pumps / central valves, rails, accumulators | 1 427 / 651 / 1 359 / 1 077 / 607 / 1 962 |
-| **Power total** (limit 7 100) | **7 082** |
+| Cummins X12 | 1 979 Nm continuous at 1 750 rpm on HVO? Heat, derating at 35 deg C, dry mass, aftertreatment mass, load from a 1.45 m pump line at the flywheel? |
+| A15VLO280 | 1 750 rpm at full stroke with 0 bar inlet? 1 600 Nm through P1, 40 Nm for P3? |
+| Flow limiters, Sun FCDB | Lowest pressure drop for +/-5 % at 38, 30, 26.5 and 19 l/min? Which way does it fail? Flow at 400 mm2/s? |
+| V2, V3 (Rexroth LC 25, LC 16) | Which cover gives a check a pilot can shut, and a two-way stop? Closing time? |
+| Others | CMA200 flow per spool and accuracy at 5 % opening; HAB sheets; short cylinders; closing time and life of checks and prefill valves; heater mats |
 
-| What could come out | kg | Condition |
-|---|---|---|
-| Fuel 550 to 470 l, smaller tank | 88 | None: 1.2 shifts on HVO |
-| Rexroth HAB accumulators, 2 x 32 l and 20 l | 44 | Data sheet |
-| Lighter pipe fittings | 33 | Detail drawings |
-| P1 and P2 in tandem, no splitter gearbox | 150 | Rexroth through-drive torque; saves about 3 % power |
-| Cummins X12 engine | 127 | Maker's data |
-| Oil tank 100 l smaller | 115 | Air release test |
-| **Not advised:** one swing accumulator; yaw limiters; cooler margin | 102; 78; 109 | Level drops to 0.236; the fault fails; hot days |
+- **CR-B24 (E):** landing with early pilots, part-open limiter test, test before levelling back. **CR-B28 (E):** rerun faults with the knee rod at 49 l/min on the landing leg and at 80 t.
+- **CR-B25 (lead):** INTERFACES: X12, pumps in line, 297 kW level, power 6 884 kg, swing rail 210 bar. **CR-B26 (lead, A, E):** 485 / 385 kN and 293 bar for 80 t.
+- **CR-B21 (A):** 4.1 m2 of cooler, and room for an engine and pump line about 1.45 m longer than the engine. **CR-B29 (C, H):** static 260 kN with the new tilt relief; take C-HY-01 to 03 off the list.
+- **Assumed:** pump efficiency 0.90, oil stiffness 1.2 GPa, level resistance 0.15, leakage 5 %, 80 t with the same centre of mass, legs and gait. Hardware about GBP 1.28 M, tests 0.74 M.
 
-165 kg is free of loss, 407 kg needs proof (15 of it an aluminium feed block): **7 082 could become 6 917, at best 6 510.** Hardware is about GBP 1.25 M plus 0.74 M of tests. All costs are estimates, not quotes.
-
-## 10. Requirements
-| ID | Value | Limit | Margin | Status |
-|---|---|---|---|---|
-| R07 level / up / down, soft ground | 0.260 / 0.110 / 0.109 m/s | 0.25 / 0.10 / 0.10 | 4 / 10 / 9 % | Pass by calculation; **level under 5 %** |
-| R07 if CMA200 is rated per section | 0.260 / 0.110 / 0.102 | same | 4 / 10 / 2 % | Pass, thin |
-| Leg lost, 463 kN | Settles 18 / 10 % below relief shutting | Leg holds | - | Pass with rule 1 |
-| R08, locked legs | Two shut seats per loaded port | - | - | Pass by design; rig test needed |
-| R08, moving legs, one computer fault | 16 mm sink; 357 / 383 kN | 30 mm (D); 373 / 463 | 4 % on load | Pass in E's model; **rig test needed** |
-| **Same, one limiter already stuck open** | 401 kN | 373 | -8 % | **Fails;** found before each walk |
-| **Same, level setting already stuck open on 25 deg** | 382 kN | 373 | -2 % | **Fails;** found at each change |
-| SF02 hip and knee | PL e per leg, PL d for eight | PL e | - | **Not proven** |
-| Feed stop, one jam, 87 kN trip | 137 kN | 141 | 3 % | Pass; **143 fails** if pins read 7 kN low |
-| R11 at 50 / 75 / 100 MPa | 30.3 / 21.3 / 10.8 t/h | 30 / 20 / 10 | 1 / 6 / 8 % | Pass, thin |
-| R15 | 1.38 shifts (HVO) | 1 | 38 % | Pass |
-| R16 heat / cold | 61-65 deg C / rule above | 70 / 500 mm2/s | 5 K | Pass; engine heat data unread |
-
-**+/-20 % at 0.25 m/s level (base 286 kW, line 299):** mass +20 % 303 kW, foot lift 302, ground resistance 300, pump efficiency 0.85 300. **Each of these alone lowers the level limit to 0.246-0.248 m/s, just under R07.** Transfer another 20 % longer: 0.244. Slopes stay under 267 kW. Line losses +20 % leave 2 bar for lowering downhill; a poor prefill installation 0.
-
-## 11. TO VERIFY and requests
-| Item | Best candidate | Exact question for the maker |
-|---|---|---|
-| Flow limiters | Sun FCDB, T-5A, 45 l/min | At 350 bar: lowest pressure drop for +/-5 % at 38, 26.5 and 19 l/min after bench setting? Loss of the reverse check at 45? Mass? Which way does it fail, open or shut? Flow at 400 mm2/s? |
-| A15VLO280 | Rexroth RD 92802 | Is 1 700 rpm allowed continuously at full stroke at 0 bar inlet, and may the through drive carry 40 Nm for a PVV4? |
-| P3 drive | Through drive of P1, or a three-pad splitter box | As above; or a 385 kW box with a third pad for 7 kW? None confirmed |
-| Make-up valve PR1 | Rexroth DR 30, 400 l/min, 8 kg (RE 26892) | Stable at 13 bar out from 190 bar in, 0 to 300 l/min? |
-| V2, V3 | Rexroth LC 25 and LC 16 (RE 21004-01) | Which cover gives a check that a pilot can shut (V2) and a two-way stop (V3)? Closing time? |
-| Short cylinders | Liebherr, Rexroth, Interfluid | Can you build closed pin lengths of 1.143, 1.294 and 0.89 m for strokes 0.59, 0.64 and 0.42 m at 350 bar with position sensor? |
-
-Also open: outdoor heater mats (24 V, 300 W a leg); return check RC1 loss; closing time and life of the Danfoss checks and prefill valves; CMA200 flow per spool; SB330 flow; DBDS 4 opening window; TAD1183VE heat and derating. **Assumed:** pump efficiency 0.90, gearbox 0.97, oil stiffness 1.2 GPa, level resistance 0.15, leakage 5 %, 2 000 h a year.
-
-**Change requests**
-
-- **CR-B24 (E):** landing sequence at 170 l/min, standstill limiter test in place of the first-cycle test, LV1 and LV2 opened singly, second knee outputs to set B.
-- **CR-B25 (lead):** INTERFACES: 286 kW level; 10 kg of yaw limiter block at each bank.
-- **CR-B26 (lead, A, E):** if 80 t is chosen: 485 / 385 kN, 293 bar foothold rule, power group mass, and a rerun of the fault cases.
-- **CR-B27 (C):** keep the trip without averaging, or prove the slower one with a jammed spool at 25 mm/s.
-- CR-B14 (C, tool pitch), CR-B16 (A, D, valve cover) and CR-B21 (A, cooler space, 3.7 m2) stay open.
-
-**Next step:** get the limiter answers from the maker, then build one leg and prove limiters, landing test, trip and relief window before ordering eight.
+**Next step:** get the Rexroth through-drive and Cummins torque answers first; they decide the mass. Then build one leg and prove limiters, landing, trip and reliefs before ordering eight.

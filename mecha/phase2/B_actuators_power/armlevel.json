@@ -1,0 +1,167 @@
+{
+ "feed_supply_bar": 185.0,
+ "jam": {
+  "six line caps only": [
+   25,
+   49,
+   66
+  ],
+  "with the shared cap, +5 %": [
+   25,
+   33,
+   33
+  ],
+  "with 2FRM 6 as shared cap, +/-0.32 l/min": [
+   25,
+   33,
+   33
+  ]
+ },
+ "slew": {
+  "none, body as the bench": [
+   165,
+   205,
+   259
+  ],
+  "none, body levelled 5 deg": [
+   130,
+   171,
+   224
+  ],
+  "damper 1.4 l, 30 bar precharge, 2.5 mm orifice, both lines trapped at 70 bar": [
+   101,
+   111,
+   123,
+   127
+  ],
+  "same, body not levelled": [
+   146,
+   167,
+   188,
+   196
+  ],
+  "same, lines NOT preloaded: the unloaded line has no gas spring": [
+   108,
+   127,
+   146,
+   153
+  ],
+  "same, precharge lost in both": [
+   130,
+   171,
+   211,
+   224
+  ],
+  "same, orifice 40 % larger": [
+   104,
+   114,
+   124,
+   127
+  ],
+  "same, orifice 30 % smaller": [
+   101,
+   116,
+   133,
+   139
+  ]
+ },
+ "damper": {
+  "litres": 1.4,
+  "precharge": 30.0,
+  "orifice_mm": 2.5
+ },
+ "slew_need": "both lines at 70 bar with the slew spools shut",
+ "relief": {
+  "51": [
+   202,
+   408
+  ],
+  "75": [
+   224,
+   408
+  ]
+ },
+ "level": {
+  "2": {
+   "seconds": 15.0,
+   "flow_l_min": 130,
+   "oil_l": 17.1,
+   "tank_change_l": 0.1,
+   "foot_travel_m": 0.2,
+   "spare_mm": [
+    188,
+    177,
+    154,
+    283
+   ],
+   "spare_lifted_mm": [
+    157,
+    206,
+    134,
+    312
+   ]
+  },
+  "3": {
+   "seconds": 21.8,
+   "flow_l_min": 130,
+   "oil_l": 25.6,
+   "tank_change_l": 0.2,
+   "foot_travel_m": 0.3,
+   "spare_mm": [
+    157,
+    148,
+    133,
+    253
+   ],
+   "spare_lifted_mm": [
+    126,
+    177,
+    114,
+    283
+   ]
+  },
+  "4": {
+   "seconds": 28.5,
+   "flow_l_min": 130,
+   "oil_l": 34.1,
+   "tank_change_l": 0.4,
+   "foot_travel_m": 0.41,
+   "spare_mm": [
+    126,
+    119,
+    113,
+    222
+   ],
+   "spare_lifted_mm": [
+    95,
+    148,
+    95,
+    253
+   ]
+  },
+  "5": {
+   "seconds": 35.3,
+   "flow_l_min": 130,
+   "oil_l": 42.7,
+   "tank_change_l": 0.6,
+   "foot_travel_m": 0.51,
+   "spare_mm": [
+    94,
+    90,
+    94,
+    191
+   ],
+   "spare_lifted_mm": [
+    64,
+    118,
+    78,
+    223
+   ]
+  }
+ },
+ "level_time_station": 71,
+ "kg": 29.1,
+ "gbp": 4400,
+ "feed_kg": 10.3,
+ "slew_kg": 18.8
+}

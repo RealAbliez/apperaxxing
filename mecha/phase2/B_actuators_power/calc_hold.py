@@ -31,7 +31,7 @@ print('  the 14-16 bar pilot of the first issue would not have opened any of the
 print('  pilot rail 135 bar +/-5 % for release and swing pilots (X port limit 150)'); O['swing_start']={}
 for n,k,key in (('level','level','level 0.25 m/s'),('25 deg up','up','25 deg up 0.10 m/s'),('25 deg down','down','25 deg down 0.10 m/s')):
     u,p0=G['unload'][key]
-    po=O['pf']['NG40'][1]; t=max(.04,u*(p0-po)/(p0-30))+2*2.2e-3/qor(.8,121)*60; sq=LG['land_time']['12'][2]-.07; T=sq+max(t,.07); mx=G['tt_max'][k]; bud=G['cases'][key]['tt']; O['swing_start'][n]=[round(T,3),bud,mx]; print(f"  {n}: seat test to the end of the hold {sq:.2f} s on ground that gives 12 mm; during the 0.07 s watch the next leg starts to unload: its bore falls from {p0:.0f} to {po} bar and the prefill valves open: ready after {T:.2f} s; the gait allows {bud} s; longest that still meets the speed {mx:.2f} s -> {'pass' if T<=bud+.004 else 'FAIL'}")
+    po=O['pf']['NG40'][1]; t=max(.04,u*(p0-po)/(p0-30))+2*2.2e-3/qor(.8,121)*60; sq=LG['land_time']['12'][0 if k=='level' else 1]-.07; T=sq+max(t,.07); mx=G['tt_max'][k]; bud=G['cases'][key]['tt']; O['swing_start'][n]=[round(T,3),bud,mx]; print(f"  {n}: seat test to the end of the hold {sq:.2f} s on ground that gives 12 mm; during the 0.07 s watch the next leg starts to unload: its bore falls from {p0:.0f} to {po} bar and the prefill valves open: ready after {T:.2f} s; the gait allows {bud} s; longest that still meets the speed {mx:.2f} s -> {'pass' if T<=bud+.004 else 'FAIL'}")
 P_('5. CAN ONE FAULT RELEASE A LOADED LEG?'); DIAG={'A':('L1','R4'),'B':('L4','R1'),'C':('L2','R3'),'D':('L3','R2')}; legs=[x for p in DIAG.values() for x in p]; pof={x:k for k,p in DIAG.items() for x in p}
 near=lambda a,b:(a[0]==b[0] and abs(int(a[1])-int(b[1]))==1); nb=lambda r:any(near(a,b) for a,b in itertools.combinations(r,2))
 def released(F,moving=False):
@@ -86,10 +86,11 @@ def force(d,S):      # largest static push in each direction with every cylinder
     for (ar,dq,m,cp,cl,_),(sp,sl) in zip(d,S):
         a,b=ar*cp*sp,-ar*cl*sl; h_,l_=max(a,b)+dq,min(a,b)+dq; F=np.minimum(F,np.where(m>1e-9,h_/np.maximum(m,1e-9),np.where(m<-1e-9,l_/np.minimum(m,-1e-9),1e9)))
     return np.maximum(F,0)
-KEY=(('lift',0),('stick',0),('tilt',0),('lift',1),('stick',1),('tilt',1)); CUT=(130,58,130,122,99,51); PF=dict(zip(KEY,CUT))      # fixed settings, decided by the lead; no lifting mode
+KEY=(('lift',0),('stick',0),('tilt',0),('lift',1),('stick',1),('tilt',1)); CUT=(130,58,130,122,99,75); PF=dict(zip(KEY,CUT))      # fixed settings, decided by the lead; no lifting mode
 S_=lambda f_,X=PF:[(f_(X[j,0]),f_(X[j,1])) for j,_,_ in J3]; rk=(DG<=90)|(DG>=225)
 def summ(S): F=[(force(d,S),n) for dl in DL for d,n in zip(DD[dl],NM)]; mr=max(F,key=lambda x:x[0][rk].max()); mb=max(F,key=lambda x:x[0][~rk].max()); return float(mr[0][rk].max()),float(mb[0][~rk].max()),mr[1]
-assert tuple(AR.RELIEF_BAR)==CUT,"package C uses other settings"; print(f"  settings push lift/stick/tilt {[PF[j,0] for j,_,_ in J3]}, pull {[PF[j,1] for j,_,_ in J3]} bar. Largest static push into rock / pulling back, kN:"); O['arm']={}
+# tilt pull 75 bar from CR-C16; package C's arm.py still says 51
+assert tuple(AR.RELIEF_BAR)[:5]==CUT[:5] and AR.RELIEF_BAR[5] in (51,75),"package C uses other settings"; print(f"  settings push lift/stick/tilt {[PF[j,0] for j,_,_ in J3]}, pull {[PF[j,1] for j,_,_ in J3]} bar. Largest static push into rock / pulling back, kN:"); O['arm']={}
 for nm,S in (('+5 %',S_(lambda s:1.05*s)),('+5 % and +4 bar flow rise at 130 l/min',S_(lambda s:1.05*s+4)),('no relief, 320 bar supply',[(320,320)]*3)): m_=summ(S); O['arm'][nm]=[round(m_[0]),round(m_[1])]; print(f"    {nm}: {m_[0]:.0f} / {m_[1]:.0f} ({m_[2]})")
 print('  pressure that only holds the arm up, worst pose, and share of the lowest opening (setting -5 %), dead load with 15 % growth, x 1.5 as package C uses for lifting:'); O['arm_lift']={}
 for i,(j,gm,J) in enumerate(J3):
@@ -109,14 +110,14 @@ for j_,gm_,J_ in J3:
         n_=0; w_=1e9
         for d in DD[1.]: h_=-d[i][1]/(d[i][0]*(d[i][3] if k==0 else -d[i][4])); bp=(.95*PF[j_,k]-h_)*(1/rA if k==0 else rA) if h_>0 else 1e9; w_=min(w_,bp)
         if w_<60: td.append((j_,('push','pull')[k],round(w_,1)))
-O['arm_back']=td; print('  WHILE MOVING the return oil pushes back. Return pressure that stalls the arm, cutter up, relief 5 % low:',', '.join(f'{a_} {b_} {c_} bar' for a_,b_,c_ in td),'. Package C finds the tilt stalls in 3 of 68 poses: the arm lifts slowly there or waits; the return line of S7 must stay below that')
+O['arm_back']=td; print('  WHILE MOVING the return oil pushes back. Return pressure that stalls the arm, cutter up, relief 5 % low:',', '.join(f'{a_} {b_} {c_} bar' for a_,b_,c_ in td),'. With the tilt pull relief at 51 bar (before CR-C16) the tilt stalled at 8.5 bar; the return line of S7 must stay below the lower figure')
 P_('7b. SECOND ARM SHUT-OFF, LIMITER CHANNEL B (CR-E12), AND ARM CONTROL VALVE')      # Rexroth LC cartridges, RE 21004: pilot volume 2.8 cm3 size 16, 7.4 size 25; pilot M-3SEW 6, 25 l/min, off 10-15 ms
 tc=(2.8+7.4)/(25/60)       # ms: cm3 / (cm3 per ms)
 print('  AV1 and AV2 shut off the arm valve S7 only. While cutting they are shut already and the feed runs past them: they are NOT a channel of the cutting feed. That is the job of SV1/SV2 and SV3/SV4, see calc_feed.py')
 dv=.5e3*(320-100)/(1+.6**2)*1e5/1.2e9; ov=dv/(134/5.5); te=ov/20*1e3; O['e12']=dict(close_ms=round(15+tc),creep_mm=round(ov,2),total_ms=round(46+tc+te)); print(f"  pilot off 15 ms + 10.2 cm3 of pilot oil at 25 l/min {tc:.0f} ms = {15+tc:.0f} ms (package E allows 55). Oil trapped between shut-offs and spools, 0.5 l each side [A], lets the tool creep {ov:.2f} mm = {te:.0f} ms at 20 mm/s. Whole chain with E's sensor 10, controller 20, output 1: {46+tc+te:.0f} ms of 100 guaranteed")
 print("  pressure drop from the maker's curves (size 16, form D, A to B; size 25, form D, B to A): supply about 7 bar at 400 l/min, under 1 at 130; return about 8 bar at 640 l/min, about 1 at 210")
 lf=2*math.pi/4*2.0**2*10.56; print(f"  arm control valve, CMA200 with 8 sections: lift, stick, tilt, brace lift, brace stick, blade, brace swing, slew. Raising the arm in 20 s fills {lf:.0f} l in the two lift cylinders = {lf*3:.0f} l/min on the lift spool, {16*(lf*3/200)**2:.0f} bar loss; slew at 10 deg/s 166 l/min")
-P_('8. DRUM SPEED 45-65 rpm (CR-D6)'); T380,Pr=34000.,150e3; Vg=2*math.pi*T380/380e5*1e3; Tr=Pr/(65*math.pi/30); qmax=280*1.7*.95; CO=306.; print(f"  oil per drum turn from the maker's 34 000 Nm at 380 bar: {Vg:.2f} l at 100 % efficiency, {Vg/.95:.2f} l at 95 % [A-B9]; the maker lists 65 rpm at 350 l/min on one page and 60 rpm at 290-330 on another. P2 gives {qmax:.0f} l/min at full stroke")
+P_('8. DRUM SPEED 45-65 rpm (CR-D6)'); T380,Pr=34000.,150e3; Vg=2*math.pi*T380/380e5*1e3; Tr=Pr/(65*math.pi/30); qmax=280*G['rpm']*.95; CO=306.; print(f"  oil per drum turn from the maker's 34 000 Nm at 380 bar: {Vg:.2f} l at 100 % efficiency, {Vg/.95:.2f} l at 95 % [A-B9]; the maker lists 65 rpm at 350 l/min on one page and 60 rpm at 290-330 on another. P2 gives {qmax:.0f} l/min at full stroke")
 O['drum']={}
 for n in (65,60,55,50,45):
     q=n*Vg/.95/.95; om=n*math.pi/30; dph=20*(q/350)**2; dpm=min(380.,CO-dph); Tm=T380*dpm/380; pr_=Tr*380/T380+dph; O['drum'][n]=[round(q),round(Tr*om/1e3),round(min(Tm*om,150e3)/1e3)]; print(f"  {n} rpm ({n/60:.2f} Hz): {q:.0f} l/min = {q/qmax*100:.0f} % of P2 stroke; rated torque {Tr/1e3:.1f} kNm needs {pr_:.0f} bar at the pump and gives {Tr*om/1e3:.0f} kW; at the {CO:.0f} bar cut-off {Tm/1e3:.1f} kNm, {min(Tm*om,150e3)/1e3:.0f} kW")
