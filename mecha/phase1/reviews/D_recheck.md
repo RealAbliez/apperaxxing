@@ -68,3 +68,18 @@ C1 meets R09 only by exception. C4b loses points for D3, D6 and a cab leaning 20
 
 ## Not checked
 Finite elements, fatigue, slew relief, boom and coxa strength, ROPS, cooling, accumulators, turning after a leg loss, prices, part data, sources. C2 and C3 beyond the exclusion reasons. My dynamic model has three degrees of freedom, assumed stiffness and inertia, and no 0.05 g; my flow model is coarser than C1's own.
+
+## Verification of final C4b
+Own code; feet only, no spades, 72.8 t, 10 deg slope in all directions, yaw included. Force is 1.25 x 1.414 x F (feed plus tangential, as in the calculator). Friction 0.60.
+| Case | Mine | Lead | Limit | Result |
+|---|---|---|---|---|
+| LC1 locked axis; LC2 locked axis (tipping, sliding) | 3.17, 1.90; 2.05, 1.50 | 3.16, 1.88; 2.05, 1.49 | 1.5, 1.3; 1.1, 1.0 | Pass |
+| LC1 **every direction in space** | **2.90, 1.53** | 3.11, 1.70 | 1.5, 1.3 | Pass |
+| LC2 **every direction in space** | **1.88, 1.09** | 2.01, 1.24 | 1.1, 1.0 | Pass, 9 % in hand (1.05 at 6.2 m reach, 6 m high) |
+| Leg lost, 25 deg, 480 instants; with 0.05 m mass error | 0.243 m; 0.192 m | 0.249 m; not given | > 0 | Pass |
+| Smallest worst-leg load after the loss | 351.9 kN | 350.9 kN | - | Agrees; hip 251 bar on recorded arms (213 on C4's pin geometry) of 350 |
+| LC1 with a leg lost: locked axis; every direction | 2.20, 1.87; 2.06, 1.44 (worst legs) | not given | 1.5, 1.3 | Pass for all eight legs |
+
+- **V1 MAJOR: `any` does not cover every direction.** It tests 24 directions on a 45 deg cone, always with full push away from the face. It omits up-and-sideways, pulling and pure side force; the worst sliding case is up and sideways. On the same cone I get 1.71 and 1.26, so the arithmetic is right. Sweep the whole sphere and republish.
+- **V2 MAJOR: under "any direction" C4b also needs a force cap.** At its full 80 kN LC1 sliding is 1.09 (1.24 on the cone) against 1.3; it needs a relief near 64 kN. "Cutter used at full rating" and "at least 1.24x every minimum" (I get 1.09x) in `comparison.py` need correcting. **C1 then fails R14 (sliding 0.92)**, and R13 at its 74 kN cap (1.48, 0.99). Friction 20 % low: C4b 1.22 and 0.87.
+- **Scores:** entered correctly; 50.9 and 45.9 recompute. C1 is below my 47.5 only because its 74 kN cap lowers output. With C1's leg loss repaired the two now tie at 50.9. The linkage record holds minimum arms, not pin positions, so pose-by-pose pressure cannot be rerun from it.

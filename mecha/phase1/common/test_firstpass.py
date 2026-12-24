@@ -48,6 +48,10 @@ def test_heading():
 def test_capped_rating():
     t={'ucs_limit_MPa':140,'max_cutting_force_kN':147.5}; assert f.capped_rating(t)==(140,140)
     lo,hi=f.capped_rating({**t,'force_cap_kN':99}); assert abs(lo-93.97)<.05 and abs(hi-114.3)<.2
+def test_any_direction_covers_sphere():
+    o=f.tool_forces({'type':'chain'},np.array([-1.,0,0]),1.0,1.0,'any'); u=np.array([F for _,F in o])
+    assert np.allclose(np.linalg.norm(u,axis=1),math.sqrt(2)); r=np.random.default_rng(0).normal(size=(500,3)); r/=np.linalg.norm(r,axis=1)[:,None]
+    assert np.degrees(np.arccos(np.clip((r@u.T/math.sqrt(2)).max(1),-1,1))).max()<11
 def test_minmax_load():
     assert abs(f.minmax_load([[1,1],[-1,1],[-1,-1],[1,-1]],np.array([0,0]),400)-100)<1e-6
 def test_ik_closure():

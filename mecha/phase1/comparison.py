@@ -12,12 +12,12 @@ def lin(x,pts):
 COMMON=30.3; CONT=0.30
 SPEC={'C1':0+4.3+1.0,'C4':0.72+4.3+1.6,'C4b':0.72+4.3+1.6}   # joint-count engineering delta + hardware + spares, from the reports
 JUDGED={
- 'stability':{'C1':(2.5,'review D: good cutting margins, but R09 only by exception; needs active sway and 23.5 deg levelling, margin 0.007-0.03 m between checked instants'),
+ 'stability':{'C1':(2.5,'review D: stall sliding 0.91 fails R14 for force in any direction; R09 only by exception; needs active sway and 23.5 deg levelling, margin 0.007-0.03 m between checked instants'),
    'C4':(3.0,'meets all minima; stall sliding 1.03 needs spades; stands after losing a leg without active help, 0.24 m'),
-   'C4b':(4.0,'review D: at least 1.24x every cutting minimum in any force direction with no spades; stands after losing a leg with no per-step balance control, but needs its 5 deg levelling')},
+   'C4b':(4.0,'review D: meets every cutting minimum with force in any direction and no spades, stall sliding only 1.04; stands after losing a leg with no per-step balance control, but needs its 5 deg levelling')},
  'tech_risk':{'C1':(2.5,'all parts exist, but a safety-critical balance controller, 1 819 l/min and accumulator power are needed'),
    'C4':(2.0,'24 joints, unproven swing circuit, and a force cap that may defeat the cutter'),
-   'C4b':(2.5,'24 joints and unproven swing circuit; cutter used at full rating')},
+   'C4b':(2.5,'24 joints and unproven swing circuit; cutter at full rating; relief near 64 kN needed if 1.3 is wanted at full chain force')},
  'operator_site':{'C1':(3.0,'normal cutter noise and dust; cab near level on slopes'),'C4':(2.0,'cab leans 20 deg on a 25 deg slope'),'C4b':(2.0,'review D: cab leans 20 deg on a 25 deg slope')}}
 MAINT={'C1':-0.75,'C4':-1.0,'C4b':-1.0}
 def rows(which):
@@ -34,6 +34,7 @@ tot=lambda s,w: round(sum(s[k]*w[k] for k in w)/sum(w.values())*20,1)
 rank=lambda R,w=W:sorted(((tot(r['s'],w),c) for c,r in R.items()),reverse=True)
 if __name__=='__main__':
     for c,t in OUT.items(): print(c,t)
+    print('C1 and C4 FAIL R14 with force in any direction (sliding 0.91 and 0.62; needs 1.0); C4 also fails R13 (0.92; needs 1.3). Scored for information.')
     R=rows('mid')
     for c,r in R.items(): print(c,r)
     for k in ('low','mid','high'): print('BASE, output at 100 MPa taken as',k,rank(rows(k)))

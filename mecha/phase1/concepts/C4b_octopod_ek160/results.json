@@ -39,6 +39,7 @@
   "stall_force_kN": 80.0,
   "slew_deg": {
    "high": 0.0,
+   "high_reach": 0.0,
    "low": 0.0,
    "reach": 0.0,
    "side_L": 31.9,
@@ -49,9 +50,9 @@
   "heading_basis": "derived from arm geometry",
   "LC1_working": {
    "axis_horizontal": {
-    "tipping_fos": 3.16,
+    "tipping_fos": 3.052,
     "tip_case": [
-     "high",
+     "high_reach",
      [
       15,
       1,
@@ -70,24 +71,30 @@
     ]
    },
    "any": {
-    "tipping_fos": 3.105,
+    "tipping_fos": 2.9,
     "tip_case": [
      "high_side_L",
-     225
+     [
+      270,
+      45
+     ]
     ],
-    "sliding_fos": 1.698,
+    "sliding_fos": 1.489,
     "slide_case": [
-     "side_R",
-     330,
-     110
+     "high_reach",
+     [
+      270,
+      15
+     ],
+     295
     ]
    }
   },
   "LC1w_worn_picks": {
    "axis_horizontal": {
-    "tipping_fos": 2.482,
+    "tipping_fos": 2.394,
     "tip_case": [
-     "high",
+     "high_reach",
      [
       30,
       1,
@@ -106,24 +113,30 @@
     ]
    },
    "any": {
-    "tipping_fos": 2.677,
+    "tipping_fos": 2.275,
     "tip_case": [
      "high_side_L",
-     225
+     [
+      270,
+      45
+     ]
     ],
-    "sliding_fos": 1.518,
+    "sliding_fos": 1.24,
     "slide_case": [
-     "side_R",
-     330,
-     115
+     "high_reach",
+     [
+      270,
+      30
+     ],
+     290
     ]
    }
   },
   "LC2_stall": {
    "axis_horizontal": {
-    "tipping_fos": 2.048,
+    "tipping_fos": 1.978,
     "tip_case": [
-     "high",
+     "high_reach",
      [
       15,
       1,
@@ -142,16 +155,22 @@
     ]
    },
    "any": {
-    "tipping_fos": 2.012,
+    "tipping_fos": 1.88,
     "tip_case": [
      "high_side_L",
-     225
+     [
+      270,
+      45
+     ]
     ],
-    "sliding_fos": 1.244,
+    "sliding_fos": 1.042,
     "slide_case": [
-     "high_side_L",
-     210,
-     295
+     "high_reach",
+     [
+      270,
+      30
+     ],
+     290
     ]
    }
   },

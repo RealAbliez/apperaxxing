@@ -51,13 +51,14 @@ def minmax_load(pts,q,W):
         A_eq=np.hstack([np.vstack([np.ones(n),p.T]),np.zeros((3,1))]),b_eq=W*np.array([1,q[0],q[1]]),bounds=[(0,None)]*(n+1),method='highs')
     return r.x[-1] if r.success else float('inf')
 def tool_forces(t,face,Ft,rn,mode):
-    """reaction on the machine. mode 'any': tangential swept 360 deg about the face normal.
+    """reaction on the machine. mode 'any': the full resultant Ft*sqrt(1+rn^2) in every direction in space (15 deg azimuth/elevation grid; fixed after review D).
     mode 'axis_horizontal': drum/chain axis locked horizontal and parallel to the face: feed swept in the vertical
     plane from cutting up to cutting down, tangential perpendicular to feed, both rotation senses; drums also feed sideways."""
     z=np.array([0,0,1.]); e1=np.cross(face,z)
     if t['type']=='breaker': return [(a,(face*math.cos(math.radians(a))+e1*math.sin(math.radians(a)))*Ft) for a in range(-90,91,15)]+[(999,z*Ft)]
     if mode=='any':
-        e2=np.cross(face,e1); return [(a,(math.cos(math.radians(a))*e1+math.sin(math.radians(a))*e2)*Ft+face*Ft*rn) for a in range(0,360,15)]
+        R=Ft*math.sqrt(1+rn*rn); rd=math.radians
+        return [((az,el),R*np.array([math.cos(rd(el))*math.cos(rd(az)),math.cos(rd(el))*math.sin(rd(az)),math.sin(rd(el))])) for el in range(-90,91,15) for az in (range(0,360,15) if abs(el)<90 else (0,))]
     o=[]
     for a in range(-90,91,15):
         c_,s_=math.cos(math.radians(a)),math.sin(math.radians(a)); N=c_*face+s_*z; T=-s_*face+c_*z
@@ -182,9 +183,14 @@ def mining(c):
                         v=np.cross(tt,r); mg=W*(math.sin(th)*math.hypot(v[0],v[1])-math.cos(th)*v[2]); mf=np.cross(p-A3,F)@tt
                         fos=99 if mf<=0 else -mg/mf
                         if fos<tip[0]: tip=(fos,[cn,a])
+                    if mode=='any' and t['type']!='breaker' and (a[0]%30 or a[1]%30): continue    # sliding: 30 deg grid first, refined below
                     al+=[(slide(cn,F,math.radians(k)),cn,a,k,F) for k in range(0,360,45)]
             al.sort(key=lambda x:x[0]); best=al[0]
-            for _,cn,a,k,F in al[:12]:
+            top=al[:12]
+            if mode=='any' and t['type']!='breaker':                       # refine force direction to 15 deg around the worst cases
+                fd=dict(tool_forces(t,face,Ft,rn,mode)); ex=[(slide(cn,fd[b],math.radians(k)),cn,b,k,fd[b]) for _,cn,a,k,_F in top for i in (-15,0,15) for j in (-15,0,15) for b in [((a[0]+i)%360,a[1]+j)] if b in fd]
+                top=sorted(top+ex,key=lambda x:x[0])[:12]; best=top[0]
+            for _,cn,a,k,F in top:
                 for d in (-30,-20,-10,10,20,30):
                     v=slide(cn,F,math.radians(k+d)); best=min(best,(v,cn,a,(k+d)%360,F),key=lambda x:x[0])
             o[mode]={'tipping_fos':round(float(tip[0]),3),'tip_case':tip[1],'sliding_fos':round(float(best[0]),3),'slide_case':list(best[1:4])}

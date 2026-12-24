@@ -37,5 +37,5 @@ Requirements derived by the lead rather than given by the client are marked (D) 
 ## Interpretations the client should challenge
 1. **Mining stance.** The 25 deg slope applies to walking. Mining is done standing on a bench floor of 10 deg or less.
 2. **Two mining load cases.** Rated-power cutting must be stable on the feet alone. Tool stall may use the brace arm and stabilisers, because the relief valve caps stall force passively.
-3. **Force directions (original wording restored in P1-0.5).** In P1-0.2 I narrowed R13/R14 to the directions a horizontal-axis cutter can produce, which turned three concepts from fail to pass. The recommended machine passes with force in any direction and no stabilisers, so the narrowing is withdrawn and no concession is needed.
+3. **Force directions (original wording restored in P1-0.5).** In P1-0.2 I narrowed R13/R14 to the directions a horizontal-axis cutter can produce, which turned three concepts from fail to pass. The recommended machine passes with force in every direction in space and no stabilisers (stall sliding is thin at 1.04), so the narrowing is withdrawn and no concession is needed. C1 and C4 fail R14 on this wording.
 4. **ISO 3471 does not list legged machines or excavators.** The cab is designed to its heaviest applicable row as a stand-in.

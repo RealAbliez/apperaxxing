@@ -162,6 +162,7 @@ tool:
   rpm: 65
   cut_points:
     high: [5.7, 0, 6.0]
+    high_reach: [6.2, 0, 6.0]     # added after review D: worst point found for stall
     low: [5.4, 0, 0.5]
     reach: [6.2, 0, 3.0]
     side_L: [5.5, 2.8, 3.0]
