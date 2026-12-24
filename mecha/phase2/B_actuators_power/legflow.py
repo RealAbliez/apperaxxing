@@ -12,13 +12,13 @@ LINK=dict(coxa=(461+235+34+CK['hip']+2*CK['yaw']*.5+80,.20),femur=(564+160+CK['h
 def clen(which,ang):   # pin-to-pin length; hip ang = femur angle th, knee ang = fold kn
     k=K[which]; a,b=k['base_arm_m'],k['lug_arm_m']; ph=(math.pi/2-ang if which=='hip' else math.pi-ang)+math.radians(k['offset_deg']); return np.sqrt(a*a+b*b-2*a*b*np.cos(ph))
 def darm(which,ang,e=1e-5): return (clen(which,ang+e)-clen(which,ang-e))/2/e        # dL/dangle, m
-def trap(u,r=1/3):     # 0..1 profile with constant-acceleration ramps of length r: peak 1/(1-r), acceleration 1/(r(1-r))
-    u=np.clip(u,0,1); v=1/(1-r); return np.where(u<r,v*u*u/2/r,np.where(u<1-r,v*(u-r/2),1-v*(1-u)**2/2/r))
-def leg_cycle(v,npairs,ta,lift,xoff=0.,tilt=0.,stride=None,n=2000,xlag=.03,up=.40,shift=None,rx=1/3,rz=1/3,side=None):
+def trap(u,r=1/3,r2=None):     # 0..1 profile: speeds up over the share r, slows down over r2 (= r if not given); peak speed 1/(1-(r+r2)/2)
+    r2=r if r2 is None else r2; u=np.clip(u,0,1); v=1/(1-(r+r2)/2); return np.where(u<r,v*u*u/2/r,np.where(u<1-r2,v*(u-r/2),1-v*(1-u)**2/2/r2))
+def leg_cycle(v,npairs,ta,lift,xoff=0.,tilt=0.,stride=None,n=2000,xlag=.03,up=.40,shift=None,rx=1/3,rz=1/3,side=None,rx2=None):
     """one leg over one cycle. contact time = stride/v; Tc = N(ta+tt), contact = Tc-ta. xoff = foot x from machine centre (for tilt), tilt = body pitch to ground.
-    foot path: rises for the first `up` of the swing and lowers for the rest; moves forward except for the first and last `xlag`; rx, rz = share of each move spent accelerating"""
+    foot path: rises for the first `up` of the swing and lowers for the rest; moves forward except for the first and last `xlag`; rx, rz = share of each move spent speeding up and slowing down, rx2 = share spent slowing down if not the same as rx"""
     SH=SHIFT if shift is None else shift; S=stride or c['gait']['stride_m']; tc=S/v; Tc=tc+ta; t=np.arange(n)*Tc/n; sw=t<ta; u=t/ta
-    x=np.where(sw,-S/2-v*t+(S+v*ta)*trap((u-xlag)/(1-2*xlag),rx),S/2-v*(t-ta))+SH
+    x=np.where(sw,-S/2-v*t+(S+v*ta)*trap((u-xlag)/(1-2*xlag),rx,rx2),S/2-v*(t-ta))+SH
     z=np.where(sw,lift*np.where(u<up,trap(u/up,rz),trap((1-u)/(1-up),rz)),0.)
     if side: Y,x=Y0+side[0]+side[1]*(x-SH),np.full_like(x,SH)      # sidestep: foot moves outward or inward, body held side[0] off centre
     else: Y=Y0

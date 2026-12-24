@@ -1,8 +1,19 @@
 {
- "OR": {
-  "hip_pair": 100.0,
-  "knee_bore": 250.0,
-  "knee_rod": 100.0
+ "LIM": {
+  "slope": {
+   "hip": 38.0,
+   "knee_in": 38.0,
+   "knee_out": 38.0,
+   "knee_rod": 19.0,
+   "yaw": 26.54017473752657
+  },
+  "level": {
+   "hip": 38.0,
+   "knee_in": 38.0,
+   "knee_out": 66.0,
+   "knee_rod": 19.0,
+   "yaw": 71.17592315973035
+  }
  },
  "rod2_level": 11.9,
  "rod2_25 deg up": 30.8,
@@ -12,7 +23,7 @@
   "hip bore 1": {
    "stance, moving": [
     [
-     "spool through OR"
+     "spool through its limiter"
     ],
     [
      "spool, holding checks open freely inward",
@@ -22,7 +33,7 @@
    ],
    "swing": [
     [
-     "spool through OR",
+     "spool through its limiter",
      "prefill valve"
     ],
     [
@@ -31,12 +42,21 @@
     ],
     "RV5"
    ],
-   "landing test": [
+   "landing, loading": [
+    [
+     "spool through its limiter"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "landing, hold": [
     [
      "held on purpose; RV5"
     ],
     [
-     "spool, holding checks open freely inward",
      "prefill valve opens by itself"
     ],
     "RV5"
@@ -61,7 +81,7 @@
    ],
    "recovery (service pack)": [
     [
-     "spool through OR",
+     "spool through its limiter",
      "prefill valve"
     ],
     [
@@ -74,7 +94,7 @@
   "hip bore 2": {
    "stance, moving": [
     [
-     "spool through OR"
+     "spool through its limiter"
     ],
     [
      "spool, holding checks open freely inward",
@@ -84,7 +104,7 @@
    ],
    "swing": [
     [
-     "spool through OR",
+     "spool through its limiter",
      "prefill valve"
     ],
     [
@@ -93,12 +113,21 @@
     ],
     "RV5"
    ],
-   "landing test": [
+   "landing, loading": [
+    [
+     "spool through its limiter"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "landing, hold": [
     [
      "held on purpose; RV5"
     ],
     [
-     "spool, holding checks open freely inward",
      "prefill valve opens by itself"
     ],
     "RV5"
@@ -123,7 +152,7 @@
    ],
    "recovery (service pack)": [
     [
-     "spool through OR",
+     "spool through its limiter",
      "prefill valve"
     ],
     [
@@ -154,12 +183,21 @@
     ],
     "RV5"
    ],
-   "landing test": [
+   "landing, loading": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "landing, hold": [
     [
      "held on purpose; RV5"
     ],
     [
-     "spool, holding checks open freely inward",
      "CV from the rail, checks open freely inward"
     ],
     "RV5"
@@ -212,7 +250,16 @@
     ],
     "RV6"
    ],
-   "landing test": [
+   "landing, loading": [
+    [
+     "rail, always open"
+    ],
+    [
+     "rail, always open"
+    ],
+    "RV6"
+   ],
+   "landing, hold": [
     [
      "rail, always open"
     ],
@@ -252,7 +299,7 @@
   "knee bore": {
    "stance, moving": [
     [
-     "spool through OR"
+     "spool through its limiter"
     ],
     [
      "spool, holding checks open freely inward",
@@ -262,7 +309,7 @@
    ],
    "swing": [
     [
-     "spool through OR",
+     "spool through its limiter",
      "prefill valve"
     ],
     [
@@ -271,12 +318,21 @@
     ],
     "RV5"
    ],
-   "landing test": [
+   "landing, loading": [
+    [
+     "spool through its limiter"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "landing, hold": [
     [
      "held on purpose; RV5"
     ],
     [
-     "spool, holding checks open freely inward",
      "prefill valve opens by itself"
     ],
     "RV5"
@@ -301,7 +357,7 @@
    ],
    "recovery (service pack)": [
     [
-     "spool through OR",
+     "spool through its limiter",
      "prefill valve"
     ],
     [
@@ -314,7 +370,7 @@
   "knee rod": {
    "stance, moving": [
     [
-     "spool through OR"
+     "spool through its limiter"
     ],
     [
      "spool, holding checks open freely inward",
@@ -324,7 +380,7 @@
    ],
    "swing": [
     [
-     "spool through OR",
+     "spool through its limiter",
      "spool through 2nd stage B valves"
     ],
     [
@@ -333,12 +389,21 @@
     ],
     "RV5"
    ],
-   "landing test": [
+   "landing, loading": [
+    [
+     "spool through its limiter"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "landing, hold": [
     [
      "held on purpose; RV5"
     ],
     [
-     "spool, holding checks open freely inward",
      "CV from the rail, checks open freely inward"
     ],
     "RV5"
@@ -363,7 +428,7 @@
    ],
    "recovery (service pack)": [
     [
-     "spool through OR",
+     "spool through its limiter",
      "spool through 2nd stage B valves"
     ],
     [
@@ -376,7 +441,7 @@
   "yaw bore 1": {
    "stance, moving": [
     [
-     "spool"
+     "spool through its limiter"
     ],
     [
      "spool, holding checks open freely inward",
@@ -386,7 +451,7 @@
    ],
    "swing": [
     [
-     "spool",
+     "spool through its limiter",
      "prefill valve"
     ],
     [
@@ -395,12 +460,21 @@
     ],
     "RV5"
    ],
-   "landing test": [
+   "landing, loading": [
+    [
+     "spool through its limiter"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "landing, hold": [
     [
      "held on purpose; RV5"
     ],
     [
-     "spool, holding checks open freely inward",
      "prefill valve opens by itself"
     ],
     "RV5"
@@ -425,7 +499,7 @@
    ],
    "recovery (service pack)": [
     [
-     "spool",
+     "spool through its limiter",
      "prefill valve"
     ],
     [
@@ -438,7 +512,7 @@
   "yaw bore 2": {
    "stance, moving": [
     [
-     "spool"
+     "spool through its limiter"
     ],
     [
      "spool, holding checks open freely inward",
@@ -448,7 +522,7 @@
    ],
    "swing": [
     [
-     "spool",
+     "spool through its limiter",
      "prefill valve"
     ],
     [
@@ -457,12 +531,21 @@
     ],
     "RV5"
    ],
-   "landing test": [
+   "landing, loading": [
+    [
+     "spool through its limiter"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "landing, hold": [
     [
      "held on purpose; RV5"
     ],
     [
-     "spool, holding checks open freely inward",
      "prefill valve opens by itself"
     ],
     "RV5"
@@ -487,7 +570,7 @@
    ],
    "recovery (service pack)": [
     [
-     "spool",
+     "spool through its limiter",
      "prefill valve"
     ],
     [
@@ -518,12 +601,21 @@
     ],
     "RV8"
    ],
-   "landing test": [
+   "landing, loading": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "landing, hold": [
     [
      "held on purpose; RV8"
     ],
     [
-     "spool, holding checks open freely inward",
      "CV from the rail, checks open freely inward"
     ],
     "RV8"
@@ -578,12 +670,21 @@
     ],
     "RV8"
    ],
-   "landing test": [
+   "landing, loading": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "landing, hold": [
     [
      "held on purpose; RV8"
     ],
     [
-     "spool, holding checks open freely inward",
      "CV from the rail, checks open freely inward"
     ],
     "RV8"
@@ -618,97 +719,208 @@
    ]
   }
  },
+ "land": {
+  "0": [
+   133,
+   91,
+   57
+  ],
+  "10": [
+   313,
+   139,
+   57
+  ],
+  "20": [
+   341,
+   146,
+   57
+  ],
+  "50": [
+   341,
+   146,
+   57
+  ]
+ },
+ "pnet_k": 0.266,
+ "p_per_kN": [
+  [
+   0.472,
+   0.501
+  ],
+  [
+   0.202,
+   -0.888
+  ]
+ ],
+ "p_inv": [
+  [
+   1.707,
+   0.964
+  ],
+  [
+   0.388,
+   -0.907
+  ]
+ ],
+ "p_err": 8,
+ "land_time": {
+  "0": [
+   0.25,
+   0.08,
+   0.32
+  ],
+  "12": [
+   0.51,
+   0.16,
+   0.4
+  ],
+  "27": [
+   0.82,
+   0.26,
+   0.51
+  ]
+ },
  "stroke": {
   "hip": [
    1.153,
    1.721
   ],
   "knee": [
-   1.247,
-   1.865
-  ],
-  "knee_E": [
-   1.29,
-   1.809
-  ]
- },
- "knee_new": {
-  "base_arm_m": 1.66,
-  "stroke_m": 0.64,
-  "need": [
    1.305,
    1.923
   ],
-  "pins": [
+  "knee_E": [
+   1.348,
+   1.867
+  ],
+  "spare": [
+   10,
+   8,
+   11,
+   11
+  ],
+  "knee_pins": [
    1.294,
    1.934
   ],
-  "spare_mm": 11,
-  "dead": 0.654,
-  "kg": 17.3,
-  "dp_pct": -0.5
+  "knee_dead": 0.654
  },
- "barred": [
-  [
-   0.77,
-   1.4,
-   2.02
-  ],
-  [
-   0.92,
-   1.31,
-   2.02
-  ],
-  [
-   1.02,
-   1.23,
-   2.02
-  ],
-  [
-   1.12,
-   1.14,
-   2.02
-  ],
-  [
-   2.42,
-   0.95,
-   2.02
-  ],
-  [
-   2.52,
-   0.95,
-   2.0
-  ],
-  [
-   2.63,
-   0.95,
-   1.86
-  ]
- ],
- "barred_now": 0,
  "sink": {
-  "rate_before": 3650,
-  "rate": 208,
-  "p95": 166,
-  "mm": 20.5,
-  "mm_p95": 17.0,
-  "stop_kN": 78,
-  "lean": 0.17
+  "old 0": [
+   210,
+   20.6,
+   24.3
+  ],
+  "old 216": [
+   312,
+   29.2,
+   32.6
+  ],
+  "old 300": [
+   344,
+   31.9,
+   35.3
+  ],
+  "slope 0": [
+   85,
+   10.1,
+   16.4
+  ],
+  "slope 216": [
+   85,
+   10.1,
+   15.0
+  ],
+  "slope 300": [
+   85,
+   10.1,
+   15.0
+  ],
+  "level 0": [
+   108,
+   12.1,
+   16.4
+  ],
+  "level 216": [
+   108,
+   12.1,
+   16.4
+  ],
+  "level 300": [
+   108,
+   12.1,
+   16.4
+  ],
+  "mm": 16.4,
+  "rate": 108,
+  "stop_kN": 41,
+  "lean": 0.14
+ },
+ "push": [
+  397,
+  56
+ ],
+ "level": {
+  "level 0.25 m/s": [
+   17,
+   10,
+   96
+  ],
+  "level 0.26 m/s": [
+   16,
+   6,
+   93
+  ],
+  "25 deg up 0.10": [
+   20,
+   38,
+   100
+  ],
+  "25 deg down 0.10": [
+   38,
+   7,
+   77
+  ]
  },
  "slip": {
-  "10": [
-   9.85,
-   55.18,
-   95.41,
-   0.38,
-   0.82
-  ],
-  "25": [
+  "filed": [
    18.22,
    124.69,
    224.08,
-   0.9,
-   2.1
+   1.0
+  ],
+  "nolim": [
+   55.38,
+   109.75,
+   374.78,
+   1.67
+  ],
+  "new": [
+   58.61,
+   88.81,
+   208.04,
+   0.92
+  ],
+  "new_mu": [
+   58.61,
+   93.38,
+   157.47,
+   0.7
+  ],
+  "late": [
+   79.73,
+   114.49,
+   157.47,
+   0.7
+  ],
+  "late_nolim": [
+   203.67,
+   624.43,
+   157.47,
+   0.7
   ]
+ },
+ "stuck": {
+  "level_lost": 0.13
  }
 }

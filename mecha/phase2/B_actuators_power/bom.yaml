@@ -1,4 +1,4 @@
-# Package B bill of materials, params P2-0.8. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package B bill of materials, params P2-0.9. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
 - id: B-AC-01
   name: Accumulator 32 l, swing rail
@@ -52,13 +52,13 @@ items:
   source: S-B11
   status: mass TO VERIFY
 - id: B-CO-01
-  name: Combined cooler 485 kW (oil 280 at 65 C tank and 35 C air in its own air stream, coolant 142, charge air 63), reversible hydraulic fans
+  name: Combined cooler 493 kW (oil 288 at 65 C tank and 35 C air in its own air stream, coolant 142, charge air 63), reversible hydraulic fans
   assembly: PW
   qty: 1
   make_or_buy: make to specification
   maker: KTR
   model: project-specific (KTR MMC class)
-  unit_mass_kg: 1058
+  unit_mass_kg: 1077
   unit_cost_gbp:
     value: 60000
     basis: engineering estimate, no quotation
@@ -120,13 +120,13 @@ items:
   source: S-B5,S-B6
   status: 'TO VERIFY: a maker must confirm the short build; mass from the project rule'
 - id: B-CY-02
-  name: Knee cylinder 220/160, stroke 0.58 m, 350 bar, cushioned, spherical eyes, short build
+  name: Knee cylinder 220/160, stroke 0.64 m, 350 bar, cushioned, spherical eyes, short build
   assembly: LG
   qty: 8
   make_or_buy: make to specification
   maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
-  model: 'custom: closed dead length 0.69 m (0.65 m with stroke 0.64 m, CR-B17: +17 kg); Liebherr series needs 0.80 m and stops at a 150 mm rod'
-  unit_mass_kg: 322
+  model: 'custom: closed dead length 0.654 m; Liebherr series needs 0.80 m and stops at a 150 mm rod'
+  unit_mass_kg: 339
   unit_cost_gbp:
     value: 13000
     basis: engineering estimate, no quotation
@@ -273,12 +273,12 @@ items:
   source: S-B17
   status: 'TO VERIFY: lengths, end codes, suction hose'
 - id: B-HT-01
-  name: Heater mat set 300 W, 24 V, with insulation and temperature sensor, per leg block
+  name: 'Heater mats 300 W a leg, 24 V: five of 60 W, insulation, temperature sensor'
   assembly: LG
   qty: 8
   make_or_buy: buy
   maker: to be chosen
-  model: none named
+  model: 'class: 24 V silicone mat 200 x 300 mm, 60 W; maker not confirmed'
   unit_mass_kg: 1.5
   unit_cost_gbp:
     value: 350
@@ -287,8 +287,8 @@ items:
     value: 8
     basis: engineering estimate, no quotation
   supplier: to be chosen
-  source: A
-  status: 'TO VERIFY: no model chosen; mass is an estimate'
+  source: S-B31
+  status: 'TO VERIFY: 24 V, 60 W mat for outdoor use and vibration; mass is an estimate'
 - id: B-LV-01
   name: Leg metering bank, 6 sections, independent port metering, CAN
   assembly: PW
@@ -393,7 +393,7 @@ items:
   status: design in Phase 3
 - id: B-LV-10
   name: Pilot seat valve 3/2, SE1, SE2, WE1, WE2, coils without rectifier
-  assembly: LG
+  assembly: PW
   qty: 32
   make_or_buy: buy
   maker: Bosch Rexroth
@@ -547,29 +547,29 @@ items:
   source: S-B13
   status: 'TO VERIFY: full type code; mass is an estimate'
 - id: B-LV-21
-  name: Prefill make-up reducing valve PR1, opens below 12 bar, 300 l/min at 190 bar drop
+  name: Prefill make-up reducing valve PR1, set 13 bar, 400 l/min most
   assembly: PW
   qty: 1
   make_or_buy: buy
-  maker: to be chosen
-  model: none named
-  unit_mass_kg: 6
+  maker: Bosch Rexroth
+  model: DR 30, setting range 50 bar, subplate (RE 26892)
+  unit_mass_kg: 8
   unit_cost_gbp:
     value: 900
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 12
     basis: engineering estimate, no quotation
-  supplier: to be chosen
-  source: A
-  status: 'TO VERIFY: no model chosen; mass is an estimate'
+  supplier: Bosch Rexroth
+  source: S-B29
+  status: 'specified; TO VERIFY: full type code, 190 to 13 bar drop'
 - id: B-LV-22
-  name: Return main check RC1, 3 bar, DN65, 620 l/min
+  name: Return main check RC1, 2.9 bar, 620 l/min, with housing
   assembly: PW
   qty: 1
   make_or_buy: buy
-  maker: to be chosen
-  model: none named
+  maker: Bosch Rexroth
+  model: LCT size 40, version B40 (RE 21045)
   unit_mass_kg: 7
   unit_cost_gbp:
     value: 500
@@ -577,30 +577,149 @@ items:
   lead_time_weeks:
     value: 10
     basis: engineering estimate, no quotation
-  supplier: to be chosen
-  source: A
-  status: 'TO VERIFY: no model chosen; mass is an estimate'
+  supplier: Bosch Rexroth
+  source: S-B30
+  status: 'TO VERIFY: pressure loss at 620 l/min; housing mass is an estimate'
 - id: B-LV-23
-  name: Swing rail check V2, one per leg
+  name: Swing rail valve V2, check that a pilot can shut, one per leg
   assembly: PW
   qty: 8
   make_or_buy: buy
-  maker: to be chosen
-  model: cartridge check, 720 l/min, 350 bar, in the bank inlet block
+  maker: Bosch Rexroth
+  model: LC 25 A..E cartridge (RE 21004-01) with control cover
   unit_mass_kg: null
   unit_cost_gbp:
-    value: 250
+    value: 400
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 10
     basis: engineering estimate, no quotation
-  supplier: to be chosen
+  supplier: Bosch Rexroth
+  source: S-B14
+  status: 'TO VERIFY: cover code; mass inside B-CV-02'
+- id: B-LV-24
+  name: 'Flow limiter cartridge with reverse check, bench-set to +/-5 %: hip and knee, on the coxa, 6 per leg'
+  assembly: LG
+  qty: 48
+  make_or_buy: buy
+  maker: Sun Hydraulics
+  model: candidate FCDB, 45 l/min, cavity T-5A
+  unit_mass_kg: 0.3
+  unit_cost_gbp:
+    value: 150
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Sun Hydraulics distributor
+  source: S-B28
+  status: 'TO VERIFY: type, pressure rating, lowest working pressure, mass (estimate)'
+- id: B-LV-25
+  name: 'Flow limiter cartridge, same type: yaw bores, 8 per leg'
+  assembly: PW
+  qty: 64
+  make_or_buy: buy
+  maker: Sun Hydraulics
+  model: candidate FCDB, 45 l/min, cavity T-5A
+  unit_mass_kg: 0.3
+  unit_cost_gbp:
+    value: 150
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Sun Hydraulics distributor
+  source: S-B28
+  status: 'TO VERIFY: as B-LV-24'
+- id: B-LV-26
+  name: Level switch check, pilot to open, 5 per leg
+  assembly: PW
+  qty: 40
+  make_or_buy: buy
+  maker: Danfoss
+  model: 4CK120 cartridge
+  unit_mass_kg: 0.28
+  unit_cost_gbp:
+    value: 120
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Danfoss Power Solutions distributor
+  source: S-B4
+  status: 8 of the 40 sit on the coxa
+- id: B-LV-27
+  name: Hip limiter bypass V3
+  assembly: LG
+  qty: 8
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: LC 16 cartridge (RE 21004-01) with control cover
+  unit_mass_kg: 0.25
+  unit_cost_gbp:
+    value: 350
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B14
+  status: 'TO VERIFY: cover that blocks both ways'
+- id: B-LV-28
+  name: 'Pilot valve: LE, 8, and central level pair LV1, LV2'
+  assembly: PW
+  qty: 10
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: M-3SEW 6 (RE 22058)
+  unit_mass_kg: 1.5
+  unit_cost_gbp:
+    value: 350
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B7
+  status: specified
+- id: B-LV-29
+  name: Limiter block, yaw bores, per leg
+  assembly: PW
+  qty: 8
+  make_or_buy: make
+  maker: machined steel, own drawing
+  model: none
+  unit_mass_kg: 6.3
+  unit_cost_gbp:
+    value: 1100
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: UK machinist
   source: A
-  status: 'TO VERIFY: no model chosen; mass inside B-CV-02'
+  status: mass is an estimate
+- id: B-LV-30
+  name: Limiter block, hip and knee, per leg, with V3 cavity
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: machined steel, own drawing
+  model: none
+  unit_mass_kg: 4.5
+  unit_cost_gbp:
+    value: 1000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: UK machinist
+  source: A
+  status: mass is an estimate
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW
-  qty: 1120
+  qty: 1136
   make_or_buy: buy
   maker: Cepsa or equal
   model: Hidrosic HVLP 46
@@ -665,6 +784,23 @@ items:
   supplier: Bosch Rexroth
   source: S-B24
   status: 'specified; TO VERIFY: drive off the splitter box or P1 through drive'
+- id: B-PU-04
+  name: Pump brackets, couplings and flanges
+  assembly: PW
+  qty: 1
+  make_or_buy: make
+  maker: fabrication; coupling KTR or equal
+  model: none
+  unit_mass_kg: 68
+  unit_cost_gbp:
+    value: 3500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: UK fabricator
+  source: A
+  status: mass is an estimate
 - id: B-SN-01
   name: 'Pressure transmitter, SIL 2: 7 cylinder ports per leg'
   assembly: LG

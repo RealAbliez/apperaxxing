@@ -33,5 +33,10 @@ Grade A: read at source (maker's document). B: search excerpt or product listing
 | S-B25 | HYDAC accumulator listings, search excerpts | SB330N up to 25 l/s and SB330H up to 30 l/s for 10-50 l; US catalogue page of the 32 l SB330: 240 US gpm, 908 l/min. European sheet not opened | B |
 | S-B26 | Package E `gait_check.py`, `gait_starts.py` (run once, read only); stored in `poses_E.json` | 5 470 stance poses of 21 released manoeuvres | - |
 | S-B27 | Review C, `reviews/review_C/REVIEW.md` | Faults C1 to M9 and the minor list closed in this issue | - |
+| S-B28 | Sun Hydraulics FCDB, FCAB, FCEB and FCBB data, search excerpts and distributor listings (maker pages could not be opened) | FCDB: pressure-compensated flow control with reverse check, 0.4-45 l/min, cavity T-5A, 5 000 psi, regulates from 200 psi (14 bar). Factory setting within 10 %. FCAB is only 3.3 l/min and FCEB 95 l/min in cavity T-16A. **No mass, stuck-valve behaviour or reverse flow figure found: TO VERIFY** | B |
+| S-B29 | Rexroth RE 26892 (DR 10 to 32), 2019-09, boschrexroth.com | DR 30: 350 bar in, 50 bar setting range, 400 l/min, 8.0 kg for subplate. Outlet falls from 15 to 10.2 bar between 0 and 300 l/min, read from the curve | A |
+| S-B30 | Rexroth RE 21045 (LCT), 2022-11, boschrexroth.com | Size 40, version B40 opens at 2.89 bar | A |
+| S-B31 | Heater mats, trade listings, search excerpts | 24 V silicone mats of 60 W, 200 x 300 mm are listed; a 150 W listing gives two different voltages. No 24 V, 300 W mat found | C |
+| S-B32 | Package E `report.md` section 3 and `sf02b.py`, CR-E23 and CR-E24 (read only; a copy was run in scratch) | Flow limits, trip values, foot load after one computer fault, seat test time | - |
 | S-E4, S-E9 | Package E register | Danfoss DST P92S; ISO 13849 method | see E |
 | S1, reviews C and D | Register in `sources/SOURCES.md` and Phase 1 reviews | Earlier swing figures | - |

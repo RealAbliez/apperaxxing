@@ -70,10 +70,10 @@
   ]
  },
  "two_ch": {
+  "normal feed, 20 mm/s, trip 90": 130,
   "normal feed, 20 mm/s, trip 80": 121,
-  "normal feed, 20 mm/s, trip 75": 118,
-  "one spool jammed, 25 mm/s, trip 80": 126,
-  "one spool jammed, 25 mm/s, trip 75": 122
+  "one spool jammed, 25 mm/s, trip 90": 134,
+  "one spool jammed, 25 mm/s, trip 80": 126
  },
  "feed_block_kg": 77.1,
  "feed_block_gbp": 23000,

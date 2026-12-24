@@ -1,8 +1,8 @@
-"""Package B, part 6: every chamber of the leg in every state (outlet, inlet, relief), hip rod 2, cylinder stroke in the poses package E releases, sink when the gait computer opens every spool.
+"""Package B, part 6: every chamber of the leg in every state (outlet, inlet, relief), hip rod 2, the landing test and what pressure says about foot load, cylinder stroke in the poses package E releases, sink and slide when the gait computer opens every spool, limiters stuck open or shut.
 Reads poses_E.json. Writes leg.json. About 10 s."""
 import json,math,time,numpy as np; from legflow import *
 t0=time.time(); O={}; P_=lambda s:print('\n== '+s); LD=json.load(open(HERE.parent/'loads/loads.json')); PO={k:np.array(v) for k,v in json.load(open(HERE/'poses_E.json'))['poses'].items()}; ALL=np.concatenate(list(PO.values()))
-OR=dict(hip_pair=100.,knee_bore=250.,knee_rod=100.); O['OR']=OR      # l/min at 320 bar, outflow only
+OR=dict(hip_pair=100.,knee_bore=250.,knee_rod=100.); YL=A['yaw']*6e4; LIM=dict(slope=dict(hip=38.,knee_in=38.,knee_out=38.,knee_rod=19.,yaw=22e-3*YL),level=dict(hip=38.,knee_in=38.,knee_out=66.,knee_rod=19.,yaw=59e-3*YL)); LAND=200.; TOL=.05; O['LIM']=LIM      # OR: the old fixed restrictors, l/min at 320 bar, for comparison. LIM: flow limiters of calc_gait.py (CR-E23), l/min
 P_('1. HIP ROD 2 (review C, C1)')
 def stance(sh,up,n=201):
     x=np.linspace(sh+.5,sh-.5,n); r=np.hypot(x,Y0)-l['coxa_m']; z=H0-up*(x-sh)*math.tan(math.radians(5)); th,kn,_,_=torques(l,r,z,0,0); return clen('hip',th),clen('knee',kn)
@@ -10,14 +10,14 @@ for nm,sh,u in (('level',SHIFT,0),('25 deg up',SHIFT-UPS,1),('25 deg up, other e
     h_,_=stance(sh,u); big=max(float((h_[i:]-h_[i]).max()) for i in range(len(h_))); O[f'rod2_{nm}']=round(big*1e3,1); print(f"  {nm}: hip lengthens up to {big*1e3:.1f} mm during one stance = {big*AN['hip']*1e3:.2f} l out of rod 2")
 print(f"  old circuit: no way out, two bores at 206 bar could force it to {206*2*A['hip']/AN['hip']:.0f} bar. New circuit: no valve at all between rod 2 and its corner of the prefill rail, 12-15 bar in every state; the relief RV6 of the corner is always open to it")
 back=13.5*AN['hip']/(2*A['hip']); O['rod2_bar']=round(back,1); W4=LD['joints']['pressure_bar_W4']['hip']; W1=LD['joints']['pressure_bar_W1']['hip']; print(f"  price: rod 2 at 13.5 bar pushes back, so both hip bores carry {back:.1f} bar more: W1 {W1:.0f} -> {W1+back:.0f}, W4 {W4:.0f} -> {W4+back:.0f} bar (relief 332 or more, {(332/(W4+back)-1)*100:.0f} % above). Metering stays with rod 1 and the bores: both hip rods are tied to one femur")
-P_('2. EVERY CHAMBER, EVERY STATE'); ST_=['stance, moving','swing','landing test','square stop, locked','power off','recovery (service pack)']
+P_('2. EVERY CHAMBER, EVERY STATE'); ST_=['stance, moving','swing','landing, loading','landing, hold','square stop, locked','power off','recovery (service pack)']
 CH={'hip bore 1':'b','hip bore 2':'b','hip rod 1':'r1','hip rod 2':'r2','knee bore':'b','knee rod':'r','yaw bore 1':'b','yaw bore 2':'b','yaw rod 1':'y','yaw rod 2':'y'}
 # valve states: S spool open, A and B holding stages piloted open, W prefill valves piloted open and second stage B valves of the rods open, R prefill rail charged
-VS=dict(zip(ST_,(dict(S=1,A=1,B=1,W=0,R=1),dict(S=1,A=1,B=1,W=1,R=1),dict(S=1,A=1,B=0,W=0,R=1),dict(S=0,A=0,B=0,W=0,R=1),dict(S=0,A=0,B=0,W=0,R=1),dict(S=1,A=1,B=1,W=1,R=1))))
+VS=dict(zip(ST_,(dict(S=1,A=1,B=1,W=0,R=1),dict(S=1,A=1,B=1,W=1,R=1),dict(S=1,A=1,B=1,W=0,R=1),dict(S=0,A=0,B=0,W=0,R=1),dict(S=0,A=0,B=0,W=0,R=1),dict(S=0,A=0,B=0,W=0,R=1),dict(S=1,A=1,B=1,W=1,R=1))))
 def paths(kind,v,ch):
     if kind=='r2': return ['rail, always open'],['rail, always open'],'RV6'
     out=[]; inn=[]
-    if v['S'] and v['B'] and (v['A'] or kind=='r1'): out.append('spool' if kind=='r1' or 'yaw' in ch else 'spool through OR')
+    if v['S'] and v['B'] and (v['A'] or kind=='r1'): out.append('spool' if kind in ('r1','y') else 'spool through its limiter')
     if v['W']: out+=['prefill valve'] if kind=='b' else ['spool through 2nd stage B valves'] if kind=='r' and v['S'] and v['A'] else []
     if v['S']: inn.append('spool, holding checks open freely inward')
     if v['R']: inn.append('prefill valve opens by itself' if kind=='b' else 'CV from the rail, checks open freely inward')
@@ -25,13 +25,24 @@ def paths(kind,v,ch):
 bad=[]; O['table']={}
 for ch,k in CH.items():
     for s_,v in VS.items():
-        o,i,rv=paths(k,v,ch); O['table'].setdefault(ch,{})[s_]=[o,i,rv]; locked=s_ in ST_[2:5]
+        o,i,rv=paths(k,v,ch); O['table'].setdefault(ch,{})[s_]=[o,i,rv]; locked=s_ in ST_[3:6]
         if not i or not rv or (not o and not locked): bad.append((ch,s_))
         if locked and not o: O['table'][ch][s_][0]=['held on purpose; '+rv]
 print(f"  {len(CH)} chambers x {len(ST_)} states = {len(CH)*len(ST_)}: {len(bad)} without an outlet, inlet or relief {bad}. A held chamber has its relief as only outlet, on purpose")
 for ch in ('hip bore 1','hip rod 1','hip rod 2','knee rod','yaw rod 1'): print(f"  {ch}:"); [print(f"     {s_}: out {', '.join(x[0])} | in {', '.join(x[1])} | relief {x[2]}") for s_,x in O['table'][ch].items()]
 vm=json.load(open(HERE/'gait.json'))['vpk']; dT=30; print(f"  oil that warms {dT} K in a shut chamber grows {.0007*dT*100:.1f} %: {.0007*dT*(2*A['hip']*.3)*1e3:.2f} l from both hip bores, through RV5; oil shut in between the two holding stages or between spool and stage B passes the next check into the cylinder")
 print('  filling: a cylinder that shortens gets its rod oil from its own bore, which gives more (area ratio '+', '.join(f"{k} {AN[k]/A[k]:.2f}" for k in A)+'), through the tank gallery of its bank; check RC1, 3 bar in the return main, keeps that gallery full. A bore that opens against its load fills from the prefill rail. P1 fills only chambers that push')
+P_('2b. LANDING TEST: ROD SIDES OPEN WHILE THE FOOT IS LOADED (review C, recheck 1)'); rr_,An,A2=1.6,AN['hip'],2*A['hip']; th_,kn_=[np.asarray(x_) for x_ in torques(l,np.array([rr_]),np.array([H0]),0,0)[:2]]; fz=lambda N,h=0.:[float(x_[0]) for x_ in (lambda q_:(q_['hip'],q_['knee']))(stance_bar(th_,kn_,N,h,rr_,H0))]; h0_,k0_=fz(100.); lv=abs(rr_/float(darm('hip',th_)[0])); O['land']={}; N_=110.
+print(f"  the finding is right: with stage B shut, hip rod 1 has no way out while the bores are pumped. Reach {rr_} m, foot load {N_:.0f} kN needs {N_*h0_/100:.0f} bar in the bores before rod back pressure")
+for g_ in (0.,.010,.020,.050):
+    dx=(N_*1e3/14.8e6+g_)/lv; pr=min(341.,1.2e9*An*dx/(An*.21+.0006)/1e5); O['land'][f'{g_*1e3:.0f}']=[round(pr),round(N_*h0_/100+(pr+13.5)*An/A2),round(N_*h0_/100+(6.5+13.5)*An/A2)]; print(f"    ground gives {g_*1e3:.0f} mm: rod 1 shut would hold {pr:.0f} bar and the bores would need {N_*h0_/100+(pr+13.5)*An/A2:.0f}; with rod 1 open to tank it stays at 5-8 bar and the bores need {N_*h0_/100+(6.5+13.5)*An/A2:.0f}")
+print('  NEW ORDER: 1. WE pilots off, prefill valves seat. 2. SE1 and SE2 on; every rod spool of the leg (hip rod 1, knee rod, yaw rods) open to tank; V1 and the landing bypass V3 on; bores pumped to 1.1 x the coming load. 3. Spools centred, SE1, SE2, V3 off together: every loaded port is now shut twice. 4. 0.05 s hold: no pressure or foot movement beyond the limit. 5. SE1 and SE2 on for stance; one of them later than the other on alternate landings (the vent test)')
+print(f"  LOAD FROM PRESSURE, for package E. Net hip pressure p_net = p_bore - {An/A2:.3f} x (p_rod1 + p_corner): both rods push back, rod 1 by its own sensor, rod 2 by the corner of the prefill rail"); O['pnet_k']=round(An/A2,3)
+print('  then T_hip = 2 A p_net dL/dtheta and T_knee = (A p_bore - A_rod p_rod) dL/dkn, each less the torque of the leg weight in that pose; both together give the load N and the outward push H from the joint angles (legmodel.torques). One pressure alone cannot')
+a1,b1=fz(101.); a2,b2=fz(100.,1.); M_=np.array([[a1-h0_,a2-h0_],[b1-k0_,b2-k0_]]); Mi=np.linalg.inv(M_); O['p_per_kN']=M_.round(3).tolist(); O['p_inv']=Mi.round(3).tolist(); print(f"    at reach {rr_} m, level: hip {M_[0,0]:.3f} bar per kN of N and {M_[0,1]:+.3f} per kN of H; knee {M_[1,0]:.3f} and {M_[1,1]:+.3f}. So N = {Mi[0,0]:.2f} p_net,hip {Mi[0,1]:+.2f} p_net,knee. 15 kN of outward push moves the hip reading like {15*M_[0,1]/M_[0,0]:.0f} kN of load")
+sg_=[math.hypot(2.,3+.02*abs(x_)) for x_ in (h0_,k0_)]; e_=math.hypot(Mi[0,0]*sg_[0],Mi[0,1]*sg_[1]); O['p_err']=round(e_); print(f"    error of N at 100 kN: about {e_:.0f} kN [A: sensors +/-2 bar, seal friction 3 bar + 2 %]. The ankle gauges (package A) stay the main measure of foot load")
+print('    pressure adds three things the ankle sensor cannot show: (1) whether the shut ports leak during the hold; (2) whether a rod side is trapped: rod 1 above 15 bar while loading fails the test; (3) a check by another kind of sensor that the ankle gauges are alive: refuse the foothold if the two differ by more than 30 kN'); O['land_time']={}
+for g_ in (0,12,27): V_=.236*N_/103+g_/1e3/lv*A2*1e3; tl=V_/(LAND*(1-TOL))*60; T_=.07+tl+.055+.05+.07; O['land_time'][g_]=[round(V_,2),round(tl,2),round(T_,2)]; print(f"    ground gives {g_} mm: {V_:.2f} l at {LAND*(1-TOL):.0f} l/min = {tl:.2f} s; prefill seat 0.07, shutting both stages 0.055 (the extra closure), hold 0.05, watch 0.07: {T_:.2f} s of 0.53")
 P_('3. STROKE IN THE POSES PACKAGE E RELEASES'); f_=lambda r,z,q=None:torques(l,r,np.clip(z,.77,2.63),0,0)[:2]
 def need(base=None,stroke=None):
     kk=K['knee']; o=(kk['base_arm_m'],kk['stroke_m'])
@@ -39,47 +50,55 @@ def need(base=None,stroke=None):
     H=[];N=[]
     for r,z in [(ALL[:,0]+a,ALL[:,1]+b) for a in (-.05,.05) for b in (-.15,.15)]+[(ALL[:,0],ALL[:,1]-.25)]: th,kn=f_(r,z); a_,b_=clen('hip',th),clen('knee',kn); H+=[np.nanmin(a_),np.nanmax(a_)]; N+=[np.nanmin(b_),np.nanmax(b_)]
     kk['base_arm_m'],kk['stroke_m']=o; return min(H),max(H),min(N),max(N)
-th,kn=f_(ALL[:,0],ALL[:,1]); e=[clen('hip',th),clen('knee',kn)]; PN=dict(hip=(1.143,1.729),knee=(1.275,1.855)); h0,h1,k0,k1=need()
-print(f"  {len(ALL)} stance poses from {len(PO)} manoeuvres, starts and stops included. Hip {e[0].min():.3f}-{e[0].max():.3f} m, knee {e[1].min():.3f}-{e[1].max():.3f} m"); print(f"  with 0.15 m rough ground, 0.05 m placing error and 0.25 m lift, inside the released height 0.77-2.63 m: hip {h0:.3f}-{h1:.3f} (cylinder {PN['hip'][0]}-{PN['hip'][1]}: {(h0-PN['hip'][0])*1e3:.0f} and {(PN['hip'][1]-h1)*1e3:.0f} mm to spare); knee {k0:.3f}-{k1:.3f} (cylinder {PN['knee'][0]}-{PN['knee'][1]}: {(k0-PN['knee'][0])*1e3:.0f} and {(PN['knee'][1]-k1)*1e3:.0f} mm)")
-O['stroke']=dict(hip=[round(float(x),3) for x in (h0,h1)],knee=[round(float(x),3) for x in (k0,k1)],knee_E=[round(float(e[1].min()),3),round(float(e[1].max()),3)]); BN,SN=1.66,.64; _,_,n0,n1=need(BN); mid=(n0+n1)/2; lo,hi=mid-SN/2,mid+SN/2; O['knee_new']=dict(base_arm_m=BN,stroke_m=SN,need=[round(float(n0),3),round(float(n1),3)],pins=[round(float(lo),3),round(float(hi),3)],spare_mm=round(float((SN-(n1-n0))/2*1e3)),dead=round(float(lo-SN),3)); old=K['knee']['base_arm_m']
-print(f"  CHANGE ASKED FOR: knee base pin {BN} m from the knee pin (now {old}), 0.34 m from the hip pin, and stroke {SN} m (now {K['knee']['stroke_m']}): needs {n0:.3f}-{n1:.3f}, cylinder {lo:.3f}-{hi:.3f} m, {O['knee_new']['spare_mm']} mm to spare at each end; closed dead length {lo-SN:.3f} m (now {PN['knee'][0]-K['knee']['stroke_m']:.3f}; reviewer's build-up needs 0.62). A longer stroke on the old pins would leave {k0-.01-(k1-k0+.02):.3f} m: too short")
-print(f"  mass +{cyl_mass(220,SN)-cyl_mass(220,K['knee']['stroke_m']):.1f} kg a leg by the project rule"); O['knee_new']['kg']=round(float(cyl_mass(220,SN)-cyl_mass(220,K['knee']['stroke_m'])),1)
-r_,d_,sg=[x.ravel() for x in np.meshgrid(np.linspace(1.3,1.87,7),np.linspace(1.02,2.38,17),[-1,0,1],indexing='ij')]; pq=[]
-for b in (old,BN): K['knee']['base_arm_m']=b; t_,k_,_,_=torques(l,r_,d_,0,0); pq.append(float(np.nanmax(np.abs(stance_bar(t_,k_,250.5,sg*117.8,r_,d_)['knee']))))
-K['knee']['base_arm_m']=old; O['knee_new']['dp_pct']=round((pq[1]/pq[0]-1)*100,1); print(f"  knee pressure over the W1 envelope changes by {(pq[1]/pq[0]-1)*100:+.1f} %")
-G_=lambda r,z:[float(x[0]) for x in (lambda q:(clen('hip',q[0]),clen('knee',q[1])))(f_(np.array([r]),np.array([z])))]
-print('  UNTIL THEN the software must refuse every foothold whose knee length, with the foot 0.15 m higher or lower, leaves 1.280-1.850 m. Shut corners:'); bar=[]
-for z in (.77,.92,1.02,1.12,2.42,2.52,2.63):
-    rr=np.arange(.95,2.03,.01); kk=np.array([G_(x,z)[1] for x in rr]); okk=rr[(kk>=1.280)&(kk<=1.850)]; bar.append((z,round(float(okk.min()),2),round(float(okk.max()),2))); print(f"    ankle {z:.2f} m below the hip pin: reach {okk.min():.2f}-{okk.max():.2f} m allowed")
-O['barred']=bar; nb={k:float(((lambda q:(clen('knee',q[1])<1.280)|(clen('knee',q[1])>1.850))(f_(v[:,0],v[:,1]))).mean()) for k,v in PO.items()}; O['barred_now']=sum(x>0 for x in nb.values()); print(f"    manoeuvres with a planned pose already inside a shut corner: {O['barred_now']} of {len(nb)}")
+th,kn=f_(ALL[:,0],ALL[:,1]); e=[clen('hip',th),clen('knee',kn)]; h0,h1,k0,k1=need(); SN,BN=K['knee']['stroke_m'],K['knee']['base_arm_m']; mid=(k0+k1)/2; PN=dict(hip=(1.143,1.729),knee=(mid-SN/2,mid+SN/2)); sp=[(h0-PN['hip'][0])*1e3,(PN['hip'][1]-h1)*1e3,(k0-PN['knee'][0])*1e3,(PN['knee'][1]-k1)*1e3]
+print(f"  {len(ALL)} stance poses from {len(PO)} manoeuvres, starts and stops included. Hip {e[0].min():.3f}-{e[0].max():.3f} m, knee {e[1].min():.3f}-{e[1].max():.3f} m"); print(f"  with 0.15 m rough ground, 0.05 m placing error and 0.25 m lift, inside the released height 0.77-2.63 m: hip {h0:.3f}-{h1:.3f} (cylinder {PN['hip'][0]}-{PN['hip'][1]}: {sp[0]:.0f} and {sp[1]:.0f} mm to spare); knee {k0:.3f}-{k1:.3f} (cylinder {PN['knee'][0]:.3f}-{PN['knee'][1]:.3f}: {sp[2]:.0f} and {sp[3]:.0f} mm)")
+print(f"  CR-B17 is adopted in params: knee base pin {BN} m, stroke {SN} m. Closed dead length {PN['knee'][0]-SN:.3f} m (reviewer's build-up needs 0.62). No foothold has to be barred for stroke any more"); O['stroke']=dict(hip=[round(float(x),3) for x in (h0,h1)],knee=[round(float(x),3) for x in (k0,k1)],knee_E=[round(float(e[1].min()),3),round(float(e[1].max()),3)],spare=[round(float(x)) for x in sp],knee_pins=[round(float(x),3) for x in PN['knee']],knee_dead=round(float(PN['knee'][0]-SN),3))
 P_('4. SINK IF THE GAIT COMPUTER OPENS EVERY SPOOL IN A MOVING STANCE (review C, M3)')
-print('  in a moving stance leg both holding stages are open by command, so nothing but the trip stops this fault. Oil leaves through the restrictors; sink rate by power balance: load x speed = sum of pressure x flow')
-Qf=lambda p,q:q*np.sqrt(np.maximum(p,0)/320)/6e4; O['sink']={}; X=ALL; th,kn=f_(X[:,0],X[:,1]); shut=.074; samp=.010
-def vz(rod,kb=OR['knee_bore']):
+print('  in a moving stance leg both holding stages are open by command. Worst case as the reviewer sets it: the bores that carry the load open to tank AND the opposite chambers joined to the stance rail. Sink rate by virtual work: sum of (pressure per kN of load) x flow. E trip: 6 mm gathered above 20 mm/s, then 84 ms (74 and the angle signal)')
+Qf=lambda p,q:q*np.sqrt(np.maximum(p,0)/320)/6e4; Qc=lambda p,q:(1+TOL)*q*np.minimum(1.,np.sqrt(np.maximum(p,0)/14))/6e4; O['sink']={}; X=ALL; th,kn=f_(X[:,0],X[:,1]); CH_=.084
+def vz(q,law,rail):
     w=np.zeros(len(X))
     for s_ in np.linspace(-1,1,5):
-        s=stance_bar(th,kn,X[:,2],s_*.36*X[:,2],X[:,0],X[:,1]); qr=Qf(-s['knee'],rod) if rod else .8/60*np.sqrt(np.maximum(-s['knee'],0)/16); w=np.maximum(w,(np.maximum(s['hip'],0)*Qf(s['hip'],OR['hip_pair'])+np.maximum(s['knee'],0)*Qf(s['knee'],kb)+np.maximum(-s['knee'],0)*qr)*1e5/X[:,2]/1e3)
+        s=stance_bar(th,kn,X[:,2],s_*.36*X[:,2],X[:,0],X[:,1]); h_,k_=np.maximum(s['hip'],0),s['knee']; kb_,kr_=np.maximum(k_,0),np.maximum(-k_,0)
+        w=np.maximum(w,(h_*law(h_+rail*AN['hip']/2/A['hip'],q[0])+kb_*law(kb_+rail*AN['knee']/A['knee'],q[1])+kr_*law(kr_+rail*A['knee']/AN['knee'],q[2]))*1e5/X[:,2]/1e3)
     return w
-a=vz(None); b=vz(OR['knee_rod']); O['sink']['rate_before']=round(float(a.max()*1e3)); O['sink']['rate']=round(float(b.max()*1e3)); O['sink']['p95']=round(float(np.percentile(b,95)*1e3))
-print(f"  FOUND ON THE WAY: the knee rod had no restrictor. When the foot is pushed inward the knee hangs on its rod side, and four open spools would let the leg down at up to {a.max()*1e3:.0f} mm/s. The knee rod now has one: in stance its oil passes one stage B check with a restrictor; the two wide checks beside it open only with the swing pilot")
-trip=3.; ts=trip/1e3/b.max(); sk=trip+b*(shut+samp)*1e3; O['sink']['mm']=round(float(sk.max()),1); O['sink']['mm_p95']=round(float(np.percentile(sk,95)),1); print(f"  now at most {b.max()*1e3:.0f} mm/s (95 % of poses under {np.percentile(b,95)*1e3:.0f}), hip and knee together, foot shear up to 0.36 of the load any way in the leg plane")
-print(f"  motion trip at {trip:.0f} mm: seen after {ts*1e3:.0f} ms, angle signal {samp*1e3:.0f}, then package E's 74 ms: the body sinks {sk.max():.0f} mm at most, {np.percentile(sk,95):.0f} in 95 % of poses, on all legs opened"); 
-v_=b.max(); dF=v_*math.sqrt(14.8e6*76500/8)/1e3; O['sink']['stop_kN']=round(dF); O['sink']['lean']=round(math.degrees(math.atan(sk.max()/1e3/6.8)),2); print(f"  catching the machine from {v_*1e3:.0f} mm/s adds about {dF:.0f} kN a leg (14.8 MN/m); if only one side sinks the machine leans {O['sink']['lean']} deg")
-qs=.112; print(f"  if only a pressure trip worked, at package E's slowest {qs*1e3:.0f} ms: {b.max()*qs*1e3:.0f} mm. If all legs sink together the leg loads hardly change, so a pressure trip alone may never see it: the motion trip is needed")
+tL=LIM['slope']; tV=LIM['level']
+for key,nm,a_,law in (('old','old restrictors',(OR['hip_pair'],OR['knee_bore'],OR['knee_rod']),Qf),('slope','limiters, slope setting +5 %',(tL['hip'],tL['knee_out'],tL['knee_rod']),Qc),('level','limiters, level setting +5 %',(tV['hip'],tV['knee_out'],tV['knee_rod']),Qc)):
+    for rl in (0.,216.,300.):
+        v=vz(a_,law,rl); m1=float((3+v*CH_*1e3).max()); u_=v[v>.03]; m2=float((6*u_/(u_-.02)+u_*CH_*1e3).max()); O['sink'][f'{key} {rl:.0f}']=[round(float(v.max()*1e3)),round(m1,1),round(m2,1)]; print(f"  {nm}, opposite side at {rl:.0f} bar: at most {v.max()*1e3:.0f} mm/s; sink {m1:.0f} mm with a 3 mm trip, {m2:.0f} mm with package E's present trip")
+O['sink']['mm']=max(O['sink'][k_][2] for k_ in ('slope 300','level 300')); O['sink']['rate']=max(O['sink'][k_][0] for k_ in ('slope 300','level 300'))
+print('  AGREED with the reviewer (28-30 mm): 20 mm was only the tank-only case. A fixed orifice passes more when the rail pushes; a pressure-compensated limiter does not, so the sink rate no longer depends on the rail or on the load')
+s=stance_bar(th,kn,X[:,2],0*X[:,2],X[:,0],X[:,1]); lh,lk=np.maximum(s['hip'],0)*1e5/X[:,2]/1e3,np.maximum(s['knee'],0)*1e5/X[:,2]/1e3; vo=np.maximum(lh,lk)*400/6e4; vp=(lh*tL['hip']+lk*tL['knee_in'])*(1+TOL)/6e4; O['push']=[round(float(vo.max()*1e3)),round(float(vp.max()*1e3))]
+print(f"  THE OTHER WAY, legs pushed down by the rail: without inlet limits one leg could take 400 l/min or more and push at {vo.max()*1e3:.0f} mm/s; now {vp.max()*1e3:.0f} mm/s")
+v_=O['sink']['rate']/1e3; dF=v_*math.sqrt(14.8e6*76500/8)/1e3; O['sink']['stop_kN']=round(dF); O['sink']['lean']=round(math.degrees(math.atan(O['sink']['mm']/1e3/6.8)),2); print(f"  catching the machine from {v_*1e3:.0f} mm/s adds about {dF:.0f} kN a leg (14.8 MN/m); if only one side sinks the machine leans {O['sink']['lean']} deg")
+P_('4b. BODY LEVEL CONTROL INSIDE THE LIMITERS'); from calc_gait import gait; O['level']={}
+for nm,kd,v,sg in (('level 0.25 m/s','level',.25,1),('level 0.26 m/s','level',.26,1),('25 deg up 0.10','slope',.10,1),('25 deg down 0.10','slope',.10,-1)):
+    Gt=gait(kd,v,sgn=sg); C=Gt['L']['L1']['C']; k5=int(.05/Gt['dt']); near=np.convolve(np.r_[C['sw'][-k5:],C['sw'],C['sw'][:k5]],np.ones(2*k5+1),'same')[k5:-k5]>0; m_=~near; L_=LIM['level' if kd=='level' else 'slope']; e_=.005; hp=lambda z,w:clen(w,torques(l,C['r'],z,0,0)[0 if w=='hip' else 1]); vh,vk=C['V']['hip'],C['V']['knee']; dh,dk=[(hp(C['h']+e_,w)-hp(C['h']-e_,w))/2/e_ for w in ('hip','knee')]; T_=1-TOL
+    hi=lambda v0,d,up,lo:np.where(d>0,(up-v0)/np.maximum(d,1e-6),(lo-v0)/np.minimum(d,-1e-6)); hL=L_['hip']*T_/6e4/2/A['hip']; kU,kD=L_['knee_in']*T_/6e4/A['knee'],-L_['knee_out']*T_/6e4/A['knee']
+    raise_=np.minimum(hi(vh,dh,hL,-hL),hi(vk,dk,kU,kD))[m_]; lower=np.minimum(hi(vh,-dh,hL,-hL),hi(vk,-dk,kU,kD))[m_]; w_=np.minimum(raise_,lower); O['level'][nm]=[round(float(raise_.min()*1e3)),round(float(lower.min()*1e3)),round(float((w_>=.015).mean()*100))]; print(f"  {nm}: besides the walking movement each leg can still raise the body at {raise_.min()*1e3:.0f} and lower it at {lower.min()*1e3:.0f} mm/s in the worst instant; package E's 15 mm/s both ways is there {(w_>=.015).mean()*100:.0f} % of the stance")
 P_('5. THE SAME FAULT SIDEWAYS: ALL YAW SPOOLS OPEN ON 25 DEG'); lev_=l['nominal_reach_m']+l['coxa_m']; ar_=K['yaw']['arm_m']/lev_; AY=A['yaw']+AN['yaw']; mm_=c_m=LD['machine']['weight_kN']*1e3/9.81; kt=json.load(open(HERE/'gait.json'))['kyaw']/lev_**2
-def slip(ang,n=6,trip_v=.04,trip_x=.003,dly=.084,pr=304.,qr=250.):
-    F=mm_*9.81*math.sin(math.radians(ang)); v=x=el=t=pk=0.; tr=xs=None; dt=1e-4; Fr=pr*1e5*AY*ar_
-    while t<2:
-        if tr is None and (v>trip_v or x>trip_x): tr=t
+kb_=1.2e9*A['yaw']**2/(A['yaw']*.21+.0012)*K['yaw']['arm_m']**2/lev_**2; vc=(1+TOL)*22e-3/ar_
+def slip(ang,k,mu=9.,cap=1e9,n=6,dly=.084,old=False):
+    F=mm_*9.81*math.sin(math.radians(ang)); lim_=mu*mm_*9.81*math.cos(math.radians(ang)); v=x=el=t=pk=cu=0.; tr=xs=None; dt=1e-4
+    while t<3:
+        cu=max(0.,cu+(v-.125)*dt)
+        if tr is None and ((v>.04 or x>.003) if old else (cu>.005 or x>.175)): tr=t
         R=0.
         if tr is not None and t>tr+dly:
-            xs=x if xs is None else xs; el+=v*dt; p=kt*el/(AY*ar_)/1e5
-            if p>pr: el=max(el-min(qr,(p-pr)/(pr*.12)*qr)/6e4/AY/ar_*dt,Fr/kt)
-            R=n*kt*el+.1*math.sqrt(n*kt*mm_)*v; pk=max(pk,kt*el)
+            xs=x if xs is None else xs; el=min(el+v*dt,lim_/n/k); R=min(lim_,n*k*el+.1*math.sqrt(n*k*mm_)*v); pk=max(pk,k*el)
             if v<0: break
-        v+=(F-R)/mm_*dt; x+=v*dt; t+=dt
-    return xs*1e3,x*1e3,pk/(AY*ar_)/1e5,n*pk/(mm_*9.81)
-O['slip']={}
-for a_ in (10,25): s_=slip(a_); O['slip'][a_]=[round(float(v),2) for v in s_]; arm_=s_[3]*2.11/math.cos(math.radians(a_)); O['slip'][a_].append(round(arm_,2)); print(f"  {a_} deg, six feet down, no resistance at all: trip at 40 mm/s, all yaw stages shut 84 ms later; the body has slipped {s_[0]:.0f} mm, then swings on the oil springs to {s_[1]:.0f} mm; peak {s_[2]:.0f} bar (mean of the legs, relief 304 or more), force along the slope {s_[3]:.2f} x weight, which needs {arm_:.2f} m of support downhill")
-print('  a rigid mass on six oil springs; feet may slide first if friction is below that force over the weight on the slope. Restrictors do not help: the machine is still speeding up when the valves shut, and on the level they would cost 70 kW or more of engine power (calc_gait.py section 11). So the yaw ports have none')
+        v=v+(F-R)/mm_*dt; v=min(v,cap) if R==0. else v; x+=v*dt; t+=dt
+    return xs*1e3,x*1e3,pk/(AY*ar_)/1e5,n*pk/(mm_*9.81*math.cos(math.radians(ang)))
+O['slip']={}; print(f"  the yaw limiters (22 mm/s at the cylinder) hold the slide to {vc:.2f} m/s at the foot. Trip of package E: 5 mm gathered above 0.125 m/s, then 84 ms. Six feet down, 25 deg")
+for key,nm,k_,mu_,cp,d_,o_ in (('filed','as filed: no limiter, B trip, one rod side holds',kt,9.,1e9,.084,True),('nolim','no limiter, E trip, both yaw cylinders hold',kt+kb_,9.,1e9,.084,False),('new','LIMITERS, E trip, both yaw cylinders hold',kt+kb_,9.,vc,.084,False),('new_mu','same, feet slip at friction 0.7',kt+kb_,.7,vc,.084,False),('late','limiters, valves shut 0.15 s late',kt+kb_,.7,vc,.234,False),('late_nolim','no limiter, valves shut 0.15 s late',kt+kb_,.7,1e9,.234,False)):
+    s_=slip(25,k_,mu_,cp,dly=d_,old=o_); O['slip'][key]=[round(float(v),2) for v in s_]; print(f"  {nm}: {s_[0]:.0f} mm until the valves shut, {s_[1]:.0f} mm in all; peak {s_[2]:.0f} bar, needs friction {s_[3]:.2f}")
+print('  the friction number of the reviewer (1.1) is right for the filed case: the feet would have slipped. With the limiter it is 0.9, so feet at 0.7 still slip a little; the travel hardly changes')
+P_('6. ONE LIMITER STUCK, AND THE VALVES THAT SWITCH THEM'); hs=lambda q:q/6e4/A2*lv*1e3; O['stuck']={}
+print(f"  STUCK OPEN, hip outflow: harmless until the gait computer also fails. Then this one leg sinks at up to {hs(38*math.sqrt(160/14)):.0f} mm/s [A: it then passes like an open orifice, 38 l/min at 14 bar, 128 at 160], the trip acts in the first 6 mm and the other legs take its load: the lost-leg case of calc_loss.py bounds it. Found by a test: once a shift every leg in the air is asked for 1.5 x each limit and must not go faster than the limit")
+sp_=dict(yaw=LIM['slope']['yaw']/49.5*.25,knee=38*.95/56.5*.25); O['stuck']['level_lost']=round(min(22/ (49.5/YL*1e3)*.95*.25,sp_['knee']),2)
+print('  the yaw limiters sit between the bank and the holding valves in the bore lines; swing oil for the bores goes through the prefill valves, so 446 l/min in swing never passes a limiter. The knee rod limiter replaces the old restrictor in the branch of SE1; the two wide checks beside it carry the swing flow')
+print(f"  STUCK SHUT or blocked: the port cannot let oil out by the spool; its relief RV5 stays on the cylinder side of the limiter and passes 19 l/min, and bores still fill from the prefill rail. The leg stops following the body, its load leaves the statics, package E's load trip stops the machine locked. The leg can still be lifted: swing uses the prefill valves and the rod lines, not the limiters")
+print(f"  CENTRAL LEVEL PAIR LV1 + LV2 in series, one per safety set, both needed to open the level setting. Either stuck open: the other still shuts; a pressure switch after each finds it at the next slope change. Pair or one leg's branch stuck shut: level speed falls to {O['stuck']['level_lost']:.2f} m/s, nothing else")
+print('  LANDING PATH: V2 (swing rail to leg) and V3 (bypass around both hip limiters, 200 l/min) of a leg share one electrical output LE. The four pair controllers each own one diagonal pair; the coil supply comes from safety set 1 and its return is switched by safety set 2, both working out whose turn it is. A pressure switch on each leg pilot line goes to both sets: more than one diagonal pair above 20 bar shuts all. So one fault can open at most one diagonal pair. V3 stuck open: that leg alone has no hip limit, found by the same test in the air as a limiter stuck open. V3 stuck shut: the leg loads at 38 l/min, the landing test runs out of time and the machine stops standing. V2 stuck open: a stance leg can draw from the swing rail, still through its limiters. V2 stuck shut: the leg does not lift')
+print('  FOUND ON THE WAY: V2 was a plain check. On the level the swing rail (173-190 bar) is above what stance needs, so stance legs would have drawn from P2 through it. V2 is now piloted: check when LE is on, shut when it is off')
 json.dump(O,open(HERE/'leg.json','w'),indent=1,default=float); print(f'\nrun time {time.time()-t0:.0f} s')
