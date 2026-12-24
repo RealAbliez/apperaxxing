@@ -53,23 +53,29 @@
   "CHOSEN, six line caps": [
    25,
    1.2,
-   112,
-   133
+   107,
+   143
   ],
   "one common device, 32 l/min": [
    137,
    6.3,
-   218,
-   264
+   217,
+   274
   ],
   "no small feed valve: big spool on 130 l/min (package C)": [
    525,
    24.2,
-   655,
-   605
+   653,
+   608
   ]
  },
- "feed_block_kg": 63.4,
- "feed_block_gbp": 20800,
+ "two_ch": {
+  "normal feed, 20 mm/s, trip 80": 121,
+  "normal feed, 20 mm/s, trip 75": 118,
+  "one spool jammed, 25 mm/s, trip 80": 126,
+  "one spool jammed, 25 mm/s, trip 75": 122
+ },
+ "feed_block_kg": 77.1,
+ "feed_block_gbp": 23000,
  "cover_kg": 45.2
 }

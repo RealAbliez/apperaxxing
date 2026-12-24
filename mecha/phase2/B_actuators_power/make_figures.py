@@ -1,5 +1,5 @@
 """Figures: circuit.svg/png (one leg and the supply) and gait_flows.png (computed by calc_gait.py). Run: python make_figures.py"""
-import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from matplotlib.patches import Rectangle,Circle,Polygon; import numpy as np
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from matplotlib.patches import Rectangle,Circle,Polygon; import numpy as np,pathlib; HERE=pathlib.Path(__file__).resolve().parent
 plt.rcParams.update({'svg.fonttype':'none','font.size':7.5,'font.family':'DejaVu Sans'})
 BL,OR,AQ,GY,INK='#257de0','#f47230','#00b894','#8a8a8a','#191919'
 def circuit():
@@ -11,19 +11,19 @@ def circuit():
     def pocv(x,y,tag,c=INK,s=.13):   # seat valve: triangle on seat, free flow downward to the cylinder
         ax.add_patch(Rectangle((x-.24,y-.24),.48,.48,fc='white',ec=INK,lw=1,zorder=3)); ax.add_patch(Circle((x,y+.03),.09,fc='white',ec=INK,lw=1,zorder=4)); ax.plot([x-.12,x,x+.12],[y+.13,y-.09+.05,y+.13],c=INK,lw=1,zorder=3); T(x+.29,y+.02,tag,ha='left',fontsize=6.8)
     ht,sw,tk,pr=10.2,9.75,9.3,.75
-    for y,c,n in ((ht,OR,'STANCE RAIL  300 bar walking, 320 bar cutting'),(sw,BL,'SWING RAIL  179-215 bar'),(tk,GY,'TANK LINE')): L([(3.9,y),(16.8,y)],c,2.4); T(16.75,y+.13,n,ha='right',color=INK,fontsize=7.5)
-    L([(3.9,pr),(16.8,pr)],AQ,2.4); T(16.75,pr-.17,'PREFILL RAIL  12-16 bar',ha='right')
+    for y,c,n in ((ht,OR,'STANCE RAIL  300 bar walking, 320 bar cutting'),(sw,BL,'SWING RAIL  186-205 bar'),(tk,GY,'TANK LINE')): L([(3.9,y),(16.8,y)],c,2.4); T(16.75,y+.13,n,ha='right',color=INK,fontsize=7.5)
+    L([(3.9,pr),(16.8,pr)],AQ,2.4); T(16.75,pr-.17,'PREFILL RING  12-15 bar, always charged by P3',ha='right')
     # supply
     B(.15,9.3,.95,.8,'M1 diesel\nTAD1183VE\n315 kW',fontsize=6.5); B(1.3,9.0,.4,1.4,'G1',fontsize=7); L([(1.1,9.7),(1.3,9.7)],INK,2)
-    for y,n in ((10.1,'P1 stance\nA11VLO260'),(8.75,'P2 swing or\ncutter A11VLO260')):
+    for y,n in ((10.1,'P1 stance\nA15VLO280'),(8.75,'P2 swing or\ncutter A15VLO280')):
         ax.add_patch(Circle((2.15,y),.25,fc='white',ec=INK,lw=1.1,zorder=3)); ax.add_patch(Polygon([(2.15,y+.25),(2.05,y+.1),(2.25,y+.1)],fc=INK,zorder=4)); ax.annotate('',(2.42,y+.27),(1.88,y-.27),arrowprops=dict(arrowstyle='->',lw=.8),zorder=5); L([(1.7,9.3 if y<9 else 10.1),(1.8,9.3 if y<9 else 10.1),(1.8,y),(1.9,y)],INK,2); T(2.15,y-.42,n,fontsize=6.3)
     L([(2.15,10.35),(2.15,10.75),(3.55,10.75),(3.55,ht),(3.9,ht)],OR,2); L([(2.15,9.0),(2.15,9.25),(2.75,9.25)],BL,2); B(2.75,8.95,.6,.55,'MV',fontsize=7); L([(3.35,9.35),(3.55,9.35),(3.55,sw),(3.9,sw)],BL,2); L([(3.05,8.95),(3.05,8.1)],BL,2)
-    B(2.55,7.35,1.0,.75,'CUTTER\nEK 160\n45-65 rpm\nRV3 345  RV4 350',fontsize=6)
-    for x,y,n in ((4.35,10.75,'RV1 350'),(5.35,10.75,'AC1 20 l'),(6.35,10.75,'RV2 230'),(7.35,10.75,'AC2 32 l')):
+    B(2.55,7.35,1.0,.75,'CUTTER\nEK 160\n45-65 rpm\nRV3, RV4 324',fontsize=6)
+    for x,y,n in ((4.35,10.75,'RV1 350'),(5.35,10.75,'AC1 20 l'),(6.35,10.75,'RV2 230'),(7.35,10.75,'AC2 2x32 l')):
         ax.add_patch(Rectangle((x-.35,y-.16),.7,.32,fc='white',ec=INK,lw=1,zorder=3)); T(x,y,n,fontsize=6.3); L([(x,y-.16),(x,ht if x<6 else sw)],OR if x<6 else BL,1.1); dot(x,ht if x<6 else sw,OR if x<6 else BL)
     # arm supply
     L([(9.0,ht),(9.0,10.8),(9.3,10.8)],OR,1.5); dot(9.0,ht,OR); B(9.3,10.6,1.0,.4,'AV1 supply',fontsize=6.3); L([(10.3,10.8),(10.7,10.8)],OR,1.5); B(10.7,10.55,1.9,.9,'S7 arm valve\nCMA200, 8 sections',fontsize=6.5); B(9.3,11.05,1.0,.36,'AV2 return',fontsize=6.3); L([(10.3,11.23),(10.7,11.23)],GY,1.5); L([(9.3,11.23),(8.75,11.23)],GY,1.5); T(8.7,11.23,'tank',ha='right',fontsize=6.3); L([(12.6,11.0),(14.0,11.0)]); B(14.0,10.7,1.05,.6,'RV9, six arm\nports, to tank',fontsize=6); L([(15.05,11.0),(15.25,11.0)]); B(15.25,10.7,1.5,.6,'holding valves,\narm cylinders (C)',fontsize=6)
-    L([(9.0,10.8),(9.0,12.05),(9.3,12.05)],OR,1.5); dot(9.0,10.8,OR); B(9.3,11.87,1.0,.36,'SV1 supply',fontsize=6.3); B(9.3,12.32,1.0,.36,'SV2 return',fontsize=6.3); L([(9.3,12.5),(8.75,12.5)],GY,1.5); T(8.7,12.5,'tank',ha='right',fontsize=6.3); L([(10.3,12.05),(10.7,12.05)],OR,1.5); L([(10.3,12.5),(10.7,12.5)],GY,1.5); B(10.7,11.82,1.9,.9,'FV cutting feed valves\n3 monitored spools, 160 bar',fontsize=6.3); L([(12.6,12.27),(12.85,12.27)]); B(12.85,11.97,.85,.6,'FC, six\nline caps',fontsize=6); L([(13.7,12.27),(13.85,12.27),(13.85,11.0)]); dot(13.85,11.0); T(14.0,12.3,'cutter running: only this path, AV1 and AV2 held shut',ha='left',fontsize=6.2)
+    T(9.8,12.8,'two independent pairs in series',fontsize=5.8); L([(9.0,10.8),(9.0,12.05),(9.3,12.05)],OR,1.5); dot(9.0,10.8,OR); B(9.3,11.87,1.0,.36,'SV1+SV3 supply',fontsize=6.3); B(9.3,12.32,1.0,.36,'SV2+SV4 return',fontsize=6.3); L([(9.3,12.5),(8.75,12.5)],GY,1.5); T(8.7,12.5,'tank',ha='right',fontsize=6.3); L([(10.3,12.05),(10.7,12.05)],OR,1.5); L([(10.3,12.5),(10.7,12.5)],GY,1.5); B(10.7,11.82,1.9,.9,'FV cutting feed valves\n3 monitored spools, 160 bar',fontsize=6.3); L([(12.6,12.27),(12.85,12.27)]); B(12.85,11.97,.85,.6,'FC, six\nline caps',fontsize=6); L([(13.7,12.27),(13.85,12.27),(13.85,11.0)]); dot(13.85,11.0); T(14.0,12.3,'cutter running: only this path, AV1 and AV2 held shut',ha='left',fontsize=6.2)
     # pilot block
     B(.15,4.3,2.75,2.55,''); T(1.52,6.7,'PILOT BLOCK, one per leg, 135 bar',fontsize=7,weight='bold')
     for y,n,t in ((6.2,'SE1','coil: gait computer, supply cut by safety'),(5.55,'SE2','coil: safety controller of the diagonal pair')): B(.35,y-.18,.6,.36,n,fontsize=7); L([(.0,y),(.35,y)],INK,1); L([(.95,y),(2.9,y)],INK,1); ax.add_patch(Circle((2.35,y),.11,fc='white',ec=INK,lw=1,zorder=4)); T(2.35,y,'p',fontsize=6); T(1.55,y-.29,t,fontsize=5.6)
@@ -52,22 +52,24 @@ def circuit():
         L([(x,from_y),(x,2.65)]); pocv(x,2.4,tag); L([(x,2.16),(x,pr)],AQ,1.5); dot(x,pr,AQ); L([(x-.24,2.3),(x-.24,WE)],INK,.7,'--'); dot(x-.24,WE)
     # hip two cylinders
     cylh(4.4,CY,'hip 1  190/130'); cylh(6.95,CY,'hip 2  190/130')
-    port(5.3,4.65,'HV1',orf=True); port(6.3,5.85,'HV3',two=False); port(5.3,7.15,'HV2',orf=True,ty=7.14); pre(4.65,'PF1'); pre(7.15,'PF2'); pre(8.35,'PF3')
-    cylh(9.45,CY,'knee  220/160',1.7); port(9.75,9.7,'HV4',orf=True); port(10.85,10.85,'2xHV5'); pre(9.7,'PF4 x2')
-    cylh(11.95,CY,'yaw 1  160/110'); port(12.2,12.2,'HV6',orf=True); port(13.3,13.3,'2xHV7',rv='RV8'); pre(12.2,'PF5')
-    cylh(14.4,CY,'yaw 2  160/110'); port(14.65,14.65,'HV8',orf=True); port(15.75,15.75,'2xHV9',rv='RV8'); pre(14.65,'PF6')
-    B(3.95,.12,1.3,.34,'AC3 50 l, one per corner',fontsize=5.8); L([(4.2,.46),(4.2,pr)],AQ); dot(4.2,pr,AQ); B(5.7,.12,.9,.34,'RV6 16 bar',fontsize=6); L([(6.1,.46),(6.1,pr)],AQ); dot(6.1,pr,AQ); B(7.1,.12,1.6,.34,'PR1 make-up from swing rail',fontsize=5.8); L([(7.9,.46),(7.9,pr)],AQ); dot(7.9,pr,AQ)
-    T(.1,3.95,'SWING: all pilots on, V1 shut. Bores and hip rod 2 float\non the prefill rail; the swing rail drives hip rod 1,\nknee rod and yaw rods only.\nSTANCE: WE off, PF seated by the load, V1 open. S1-S6\nmeter through both holding stages.\nPOWER LOSS: all pilots and V1 drop out. Every loaded\nport has two shut seat valves; either holds the leg.\nPAIRS: L1+R4, L4+R1, L2+R3, L3+R2 each have their\nown controller and SE2/WE2 supply filter.\nEach leg has two pilot drains, one per stage.\nVent test at each landing: A one step, B the next.\nOR: hip pair 100 l/min at 320 bar, free inflow.\nRV5 341 bar (332-350) behind a 1.5 mm orifice.\nRV8 320 bar +/-5 %, 250 l/min. Taps p on each pilot line.',ha='left',va='top',fontsize=6.2,linespacing=1.38)
+    port(5.3,4.65,'HV1',orf=True); port(6.3,5.85,'HV3',two=False); port(5.3,7.15,'HV2',orf=True,ty=7.14); pre(4.65,'PF1'); pre(7.15,'PF2'); L([(8.35,CY),(8.35,pr)],AQ,1.5); dot(8.35,pr,AQ); T(8.45,2.55,'hip rod 2:\nno valve, open\nto ring, RV6',ha='left',fontsize=6)
+    cylh(9.45,CY,'knee  220/160',1.7); port(9.75,9.7,'HV4',orf=True); port(10.85,10.85,'3xHV5'); T(11.13,HB-.36,'one with OR (SE1)\ntwo wide (WE)',ha='left',fontsize=5.2); pre(9.7,'PF4 x2')
+    cylh(11.95,CY,'yaw 1  160/110'); port(12.2,12.2,'HV6'); port(13.3,13.3,'2xHV7',rv='RV8'); pre(12.2,'PF5')
+    cylh(14.4,CY,'yaw 2  160/110'); port(14.65,14.65,'HV8'); port(15.75,15.75,'2xHV9',rv='RV8'); pre(14.65,'PF6')
+    B(3.95,.12,1.3,.34,'AC3 50 l, one per corner',fontsize=5.8); L([(4.2,.46),(4.2,pr)],AQ); dot(4.2,pr,AQ); B(5.7,.12,.9,.34,'RV6 13.5 x4',fontsize=6); L([(6.1,.46),(6.1,pr)],AQ); dot(6.1,pr,AQ); B(7.1,.12,1.6,.34,'PR1 make-up below 12 bar',fontsize=5.8); L([(7.9,.46),(7.9,pr)],AQ); dot(7.9,pr,AQ)
+    ax.add_patch(Circle((9.7,.29),.17,fc='white',ec=INK,lw=1.1,zorder=3)); ax.add_patch(Polygon([(9.7,.46),(9.63,.36),(9.77,.36)],fc=INK,zorder=4)); L([(9.7,.46),(9.7,pr)],AQ); dot(9.7,pr,AQ); T(9.95,.29,'P3 PVV4-122, 195 l/min, cooled tank oil',ha='left',fontsize=5.8)
+    B(16.0,tk-.42,.75,.3,'RC1 3 bar',fontsize=5.8); L([(16.4,tk),(16.4,tk-.12)],GY)
+    T(.1,3.95,'SWING: all pilots on, V1 shut. Bores float on the prefill\nring; the swing rail drives hip rod 1, knee rod, yaw rods.\nHIP ROD 2: joined to the ring in every state.\nMOVING STANCE: V1 open. S1-S6 meter through both\nholding stages, which are OPEN by command. Protection is\nthe motion trip of the pair controller, not two seats.\nLOCKED, LANDING TEST, POWER OFF: every loaded port\nhas two shut seat valves; either holds the leg.\nPAIRS: L1+R4, L4+R1, L2+R3, L3+R2, own controller\nand SE2/WE2 filter; two pilot drains per leg.\nVent test: each stage every fourth step.\nOR at 320 bar, free inflow: hip pair 100 l/min,\nknee bore 250, knee rod 100.\nRV5 341 bar (332-350) behind a 1.5 mm orifice.\nRV8 320 bar +/-5 %, 250 l/min.',ha='left',va='top',fontsize=6.2,linespacing=1.38)
     B(2.45,2.0-1.75,1.3,.52,'T1 tank 480 l\nspring-shut remote\nshut-offs, all outlets',fontsize=5.4)
     T(.1,12.55,'One leg of eight, common supply and arm supply. Tags match components.yaml',ha='left',fontsize=9,weight='bold')
-    fg.savefig('circuit.svg',bbox_inches='tight'); fg.savefig('circuit.png',dpi=130,bbox_inches='tight'); plt.close(fg)
+    fg.savefig(HERE/'circuit.svg',bbox_inches='tight'); fg.savefig(HERE/'circuit.png',dpi=130,bbox_inches='tight'); plt.close(fg)
 def flows():
     from calc_gait import balance,B
     fg,ax=plt.subplots(2,2,figsize=(10,5),sharey='row',gridspec_kw=dict(hspace=.28,wspace=.08))
     for j,(n,r) in enumerate((('Level, 0.25 m/s, two legs swinging',balance('level',.25)),('25 deg up-slope, 0.10 m/s, one leg swinging',balance('slope',.10)))):
-        t=np.linspace(0,r['Tc'],len(r['Q'])); a=ax[0,j]; a.plot(t,r['Q'],c=BL,lw=1.8); ts=np.linspace(0,r['Tc'],len(r['HPn'])); a.plot(ts,r['HPn'],c=OR,lw=1.8); a.axhline(r['q_swing_mean']*1.05,c=BL,lw=1,ls=(0,(4,3))); a.set_title(n,loc='left',fontsize=9.5,color=INK); a.set_ylim(0,1500)
-        a.text(r['Tc']*(.25 if j else .245),720 if j else 700,'dashed: swing pump, %.0f l/min'%(r['q_swing_mean']*1.05),ha='right' if False else 'left',va='bottom',fontsize=8,bbox=dict(fc='white',ec='none',pad=1)); b=ax[1,j]; b.plot(t,np.where(r['need_t']>0,r['need_t'],np.nan),c=BL,lw=1.8); b.axhspan(179,215,color=BL,alpha=.13,lw=0); b.text(r['Tc']*.99,218,'rail band with accumulator',ha='right',va='bottom',fontsize=8); b.set_ylim(0,245); b.set_xlabel('time in one gait cycle, s',fontsize=8.5)
+        t=np.linspace(0,r['Tc'],len(r['Q'])); a=ax[0,j]; a.plot(t,r['Q'],c=BL,lw=1.8); ts=np.linspace(0,r['Tc'],len(r['HPn'])); a.plot(ts,r['HPn'],c=OR,lw=1.8); a.axhline(r['q_p2'],c=BL,lw=1,ls=(0,(4,3))); a.set_title(n,loc='left',fontsize=9.5,color=INK); a.set_ylim(0,1500)
+        a.text(r['Tc']*(.25 if j else .245),720 if j else 700,'dashed: swing pump, %.0f l/min'%r['q_p2'],ha='right' if False else 'left',va='bottom',fontsize=8,bbox=dict(fc='white',ec='none',pad=1)); b=ax[1,j]; b.plot(t,np.where(r['need_t']>0,r['need_t'],np.nan),c=BL,lw=1.8); b.axhspan(186,205,color=BL,alpha=.13,lw=0); b.text(r['Tc']*.99,208,'rail band with accumulator',ha='right',va='bottom',fontsize=8); b.set_ylim(0,245); b.set_xlabel('time in one gait cycle, s',fontsize=8.5)
         for x in (a,b): x.grid(axis='y',color='#e4e4e4',lw=.7); x.set_axisbelow(True); [x.spines[s].set_visible(False) for s in ('top','right')]; x.set_xlim(0,r['Tc']); x.tick_params(labelsize=8)
     ax[0,0].set_ylabel('flow, l/min',fontsize=8.5); ax[1,0].set_ylabel('swing-rail pressure needed, bar',fontsize=8.5); from matplotlib.lines import Line2D
-    ax[0,1].legend(handles=[Line2D([],[],c=BL,lw=2,label='swing cylinders demand'),Line2D([],[],c=OR,lw=2,label='stance cylinders demand')],frameon=False,fontsize=8,loc='upper right'); fg.savefig('gait_flows.png',dpi=140,bbox_inches='tight')
+    ax[0,1].legend(handles=[Line2D([],[],c=BL,lw=2,label='swing cylinders demand'),Line2D([],[],c=OR,lw=2,label='stance cylinders demand')],frameon=False,fontsize=8,loc='upper right'); fg.savefig(HERE/'gait_flows.png',dpi=140,bbox_inches='tight')
 if __name__=='__main__': circuit(); flows()

@@ -1,4 +1,4 @@
-# Interface document, revision P2-2.1 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-2.2 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -17,7 +17,7 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 | TS torso frame; cab; slew set | 4 757; 2 400; 1 612 | A; D; A | slew ring, slew cylinders (B sizes them), lock pin, hose loop |
 | AC cutter; hitch; stick; boom | 3 650; 400; 2 700; 3 500 | C | |
 | AB rake arm (bracing has no stability value, D-13) | 2 658 | C | |
-| PW power | 6 600 | B | engine set 1 450, cooling 885, pumps 575, fuel and DEF 650, oil and tank 1 350, central valves 1 690 |
+| PW power | 6 600 (limit now 7 000, CR-B20) | B | engine set 1 450, cooling 885, pumps 575, fuel and DEF 650, oil and tank 1 350, central valves 1 690 |
 | CS electrics and controls | 580 | E | |
 
 **Positions, m.** Feet x = +4.50, +1.33, -1.83, -5.00; y = +/-3.40. Yaw axis (vertical) y = +/-1.45. Hip pitch pin y = +/-1.90, z = 1.70 in the nominal stance. Femur 2.00, tibia 1.80 (knee pin to foot ankle at ground level; foot height inside this length). Waist axis x = 1.00, y = 0; slew ring plane z about 2.15; range +/-40 deg. Cab centre (0.9, 1.15, 3.9). Cut points: params `tool.cut_points`.
@@ -36,8 +36,8 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 | W4 one leg lost on 25 deg at the 21 deg lean trip, 0.05 g included, static | 315 kN vertical; 0.38 x that horizontal (package A sized for 373 static; W4D sudden loss 485, accidental) |
 | W5 one more foot not bearing, static | 333 kN |
 | Hip / knee / yaw torque (W1) | 778 / 371 / 273 kNm |
-| Hip cylinder, each; knee cylinder | +691 / +14 kN; +747 / -536 kN (push +). Pressures: W1 hip 244, knee 299, yaw 278 bar; W4 hip 265, knee 246 |
-| Hip pin; knee pin; moment on kingpin set | 1 658 kN; 1 024 kN; 891 kNm |
+| Hip cylinder, each; knee cylinder | +691 / +14 kN; +751 / -533 kN (push +). Pressures: W1 hip 244, knee 298, yaw 278 bar; W4 hip 265, knee 247 |
+| Hip pin; knee pin; moment on kingpin set | 1 658 kN; 1 028 kN; 891 kNm |
 | M1 cutting, 1.25 factor included | 91.7 kN resultant at the tool, any direction; foot 184 kN with 49 kN shear |
 | M2 stall, 1.25 factor included | 141.4 kN resultant at the tool, any direction; foot 212 kN with 66 kN shear |
 | Slew ring: tool overturning; dead load | M2 909 kNm; 381 kNm from 23 075 kg |
@@ -49,7 +49,7 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design, 350 bar relief). Fatigue is to be checked separately, not assumed.
 
 ## 5. Power and fluid
-- One diesel, HVO-capable, Stage V. Volvo Penta TAD1183VE, 315 kW (CR-B3); 243 kW needed when cutting, 231 kW walking level (B).
+- One diesel, HVO-capable, Stage V. Volvo Penta TAD1183VE, 315 kW (CR-B3); 276 kW needed when cutting, 279 kW walking level (B, repair 1).
 - Leg circuit 320 bar design, 350 relief. Passive load-holding valve on every leg cylinder port. Cutter circuit separate: 150 kW, 330-350 l/min, 380 bar maximum (S2b). Oil HVLP 46.
 - Low-voltage supply 24 V DC. Power take-off for the cab: 24 V, up to 6 kW including air conditioning compressor drive if electric (D confirms).
 
@@ -94,3 +94,5 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Leg-loss case for hydraulics (B, E):** settled 356 kN, peak 463 kN, at poses allowed by the 280 bar rule. The structure stays sized for 373 and 485.
 - **Feed-force limiter (C, E):** trips at 90 kN push at once, or 75 kN as a 1.0 s mean; feed stopped in 60 ms; PL e (D-29).
 - **Leg plates, yaw brackets and bulkheads behind them, ankle neck: package G** (`phase2/G_leg_structure`). Package A keeps the frame, slew ring, torso, ballast, pins and bushes.
+- **Knee cylinder (B, G, E):** stroke 0.64 m, pin length 1.305-1.945 m, base pin 1.66 m from the knee (CR-B17).
+- **Space for package B's larger cooler (3.6 m2), 76 mm prefill ring and second 32 l accumulator (A):** CR-B21.

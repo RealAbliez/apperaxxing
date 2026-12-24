@@ -1,9 +1,9 @@
-# Package B bill of materials, params P2-0.7. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package B bill of materials, params P2-0.8. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
 - id: B-AC-01
   name: Accumulator 32 l, swing rail
   assembly: PW
-  qty: 1
+  qty: 2
   make_or_buy: buy
   maker: HYDAC
   model: SB330 32 l
@@ -16,7 +16,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: HYDAC UK
   source: S-B11
-  status: specified
+  status: 'TO VERIFY: 908 l/min limit from the US catalogue page, 505 used'
 - id: B-AC-02
   name: Accumulator 20 l, stance rail
   assembly: PW
@@ -52,15 +52,15 @@ items:
   source: S-B11
   status: mass TO VERIFY
 - id: B-CO-01
-  name: Combined cooler 461 kW (oil 257, coolant 142, charge air 63), reversible hydraulic fans
+  name: Combined cooler 485 kW (oil 280 at 65 C tank and 35 C air in its own air stream, coolant 142, charge air 63), reversible hydraulic fans
   assembly: PW
   qty: 1
   make_or_buy: make to specification
   maker: KTR
   model: project-specific (KTR MMC class)
-  unit_mass_kg: 844
+  unit_mass_kg: 1058
   unit_cost_gbp:
-    value: 48000
+    value: 60000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 24
@@ -125,7 +125,7 @@ items:
   qty: 8
   make_or_buy: make to specification
   maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
-  model: 'custom: closed dead length 0.70 m; Liebherr series needs 0.80 m and stops at a 150 mm rod'
+  model: 'custom: closed dead length 0.69 m (0.65 m with stroke 0.64 m, CR-B17: +17 kg); Liebherr series needs 0.80 m and stops at a 150 mm rod'
   unit_mass_kg: 322
   unit_cost_gbp:
     value: 13000
@@ -239,15 +239,15 @@ items:
   source: A
   status: 'CR-D10; mass on the access line. TO VERIFY: ISO 2867 loads, clash with package A'
 - id: B-HO-01
-  name: Leg hose, pipe and guard set
+  name: Leg hose, pipe and guard set, with three DN65 prefill hoses
   assembly: LG
   qty: 8
   make_or_buy: buy
   maker: Parker
-  model: 787TC GlobalCore -16 to -24, 350 bar; low-pressure DN50 candidate Parker 881
-  unit_mass_kg: 50
+  model: 787TC GlobalCore -16 to -24, 350 bar; low-pressure DN65 candidate Parker 881
+  unit_mass_kg: 54
   unit_cost_gbp:
-    value: 6500
+    value: 7000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 8
@@ -261,8 +261,8 @@ items:
   qty: 1
   make_or_buy: buy
   maker: Parker
-  model: 787TC GlobalCore -16 to -32, 350 bar; steel pipe EN 10305-4; suction candidate Parker 881
-  unit_mass_kg: 406
+  model: 787TC GlobalCore -16 to -32, 350 bar; steel pipe EN 10305-4; prefill ring 76 mm bore; suction candidate Parker 881
+  unit_mass_kg: 429
   unit_cost_gbp:
     value: 35000
     basis: engineering estimate, no quotation
@@ -272,6 +272,23 @@ items:
   supplier: Parker UK
   source: S-B17
   status: 'TO VERIFY: lengths, end codes, suction hose'
+- id: B-HT-01
+  name: Heater mat set 300 W, 24 V, with insulation and temperature sensor, per leg block
+  assembly: LG
+  qty: 8
+  make_or_buy: buy
+  maker: to be chosen
+  model: none named
+  unit_mass_kg: 1.5
+  unit_cost_gbp:
+    value: 350
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: to be chosen
+  source: A
+  status: 'TO VERIFY: no model chosen; mass is an estimate'
 - id: B-LV-01
   name: Leg metering bank, 6 sections, independent port metering, CAN
   assembly: PW
@@ -279,7 +296,7 @@ items:
   make_or_buy: buy
   maker: Danfoss (formerly Eaton)
   model: CMA200, 6 work sections, fed at both ends
-  unit_mass_kg: 62
+  unit_mass_kg: 62.3
   unit_cost_gbp:
     value: 17000
     basis: engineering estimate, no quotation
@@ -306,27 +323,10 @@ items:
   supplier: Bosch Rexroth
   source: S-B3
   status: 'TO VERIFY: closing time, life at 0.68 million cycles'
-- id: B-LV-04
-  name: 'Prefill valve NG32: hip rod 2'
-  assembly: LG
-  qty: 8
-  make_or_buy: buy
-  maker: Bosch Rexroth
-  model: ZSF 32 (RE 20478)
-  unit_mass_kg: 3.5
-  unit_cost_gbp:
-    value: 900
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 16
-    basis: engineering estimate, no quotation
-  supplier: Bosch Rexroth
-  source: S-B3
-  status: as B-LV-02
 - id: B-LV-05
   name: Holding check, pilot to open, 350 bar, 300 l/min, stages A and B, knee and rod ports
   assembly: LG
-  qty: 120
+  qty: 136
   make_or_buy: buy
   maker: Danfoss
   model: 4CK300 cartridge, cavity A6935
@@ -494,8 +494,8 @@ items:
   source: S-B2
   status: 'replaces package F placeholder F-01; TO VERIFY: flow per spool'
 - id: B-LV-18
-  name: 'Second arm shut-off on supply and return, limiter channel B (CR-E12): cartridges size 16 and 25, covers with position switch, seat pilot, shuttle valve,
-    block'
+  name: 'Second arm shut-off for the arm valve S7, supply and return (CR-E12), not a channel of the cutting feed: cartridges size 16 and 25, covers with position
+    switch, seat pilot, shuttle valve, block'
   assembly: PW
   qty: 1
   make_or_buy: make to specification
@@ -512,16 +512,16 @@ items:
   source: S-B14,S-B7,S-B18
   status: 'TO VERIFY: measured closing time, 39 ms calculated against 55; cover code; cover and block mass 21.5 kg are estimates'
 - id: B-LV-19
-  name: 'Cutting feed valve block: 3 proportional valves with monitored spools, 6 flow controls with rectifier plates (one per cylinder line), 2 spring-shut seat
-    valves, reducing valve 160 bar, cutter interlock valve, steel block'
+  name: 'Cutting feed valve block: 3 proportional valves with monitored spools, 6 flow controls with rectifier plates (one per cylinder line), two independent pairs
+    of spring-shut seat valves (CR-E17), reducing valve 160 bar, cutter interlock valve, steel block'
   assembly: PW
   qty: 1
   make_or_buy: make to specification
   maker: Bosch Rexroth
   model: 4WREEM 6, 32 l/min (RE 29064); 2FRM 6 B76-3X, 10Q/16Q/25Q, with Z4S 6 plates (RE 28163); M-3SEW 10; reducing valve ZDR 6
-  unit_mass_kg: 63.4
+  unit_mass_kg: 76.6
   unit_cost_gbp:
-    value: 20800
+    value: 23000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 20
@@ -529,6 +529,74 @@ items:
   supplier: Bosch Rexroth
   source: S-B19,S-B20,S-B21
   status: 'TO VERIFY: 4WREEM 6 mass, switch logic and delivery; seat valve size 10 and reducing valve data; start-up jump of the flow controls. Block mass is an estimate'
+- id: B-LV-20
+  name: Corner prefill relief RV6, 13.5 bar, low-pressure range
+  assembly: PW
+  qty: 4
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: DB 32 (RE 25802)
+  unit_mass_kg: 4
+  unit_cost_gbp:
+    value: 450
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B13
+  status: 'TO VERIFY: full type code; mass is an estimate'
+- id: B-LV-21
+  name: Prefill make-up reducing valve PR1, opens below 12 bar, 300 l/min at 190 bar drop
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: to be chosen
+  model: none named
+  unit_mass_kg: 6
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: to be chosen
+  source: A
+  status: 'TO VERIFY: no model chosen; mass is an estimate'
+- id: B-LV-22
+  name: Return main check RC1, 3 bar, DN65, 620 l/min
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: to be chosen
+  model: none named
+  unit_mass_kg: 7
+  unit_cost_gbp:
+    value: 500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: to be chosen
+  source: A
+  status: 'TO VERIFY: no model chosen; mass is an estimate'
+- id: B-LV-23
+  name: Swing rail check V2, one per leg
+  assembly: PW
+  qty: 8
+  make_or_buy: buy
+  maker: to be chosen
+  model: cartridge check, 720 l/min, 350 bar, in the bank inlet block
+  unit_mass_kg: null
+  unit_cost_gbp:
+    value: 250
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: to be chosen
+  source: A
+  status: 'TO VERIFY: no model chosen; mass inside B-CV-02'
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW
@@ -547,22 +615,22 @@ items:
   source: S-B12
   status: specified
 - id: B-PU-01
-  name: Pump, 260 cm3, 350 bar nominal, 400 bar peak, with charge impeller, electric pressure and flow control, power limit
+  name: Pump, 280 cm3, 350 bar nominal, with charge impeller, electric pressure and flow control, power limit
   assembly: PW
   qty: 2
   make_or_buy: buy
   maker: Bosch Rexroth
-  model: A11VLO260
-  unit_mass_kg: 138
+  model: A15VLO280 (RD 92802-01-B)
+  unit_mass_kg: 148
   unit_cost_gbp:
-    value: 16000
+    value: 19000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 26
     basis: engineering estimate, no quotation
   supplier: Bosch Rexroth
-  source: S-B1
-  status: 'P1 stance and arms; P2 swing or cutter; TO VERIFY: speed at full stroke; series 41 is now sold as A15VLO'
+  source: S-B23
+  status: 'P1 stance and arms; P2 swing or cutter. TO VERIFY: speed at full stroke, through drive for P3'
 - id: B-PU-02
   name: Fan, pilot and make-up pumps
   assembly: PW
@@ -580,6 +648,23 @@ items:
   supplier: Bosch Rexroth
   source: S-B17
   status: 'TO VERIFY: size, code and mass'
+- id: B-PU-03
+  name: Prefill pump P3, fixed vane, 122 cm3, 177 l/min at 1 500 rpm
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: PVV4-1X/122 (RE 10335)
+  unit_mass_kg: 23
+  unit_cost_gbp:
+    value: 1600
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 14
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B24
+  status: 'specified; TO VERIFY: drive off the splitter box or P1 through drive'
 - id: B-SN-01
   name: 'Pressure transmitter, SIL 2: 7 cylinder ports per leg'
   assembly: LG
@@ -632,13 +717,13 @@ items:
   source: A
   status: contents 506 kg extra
 - id: B-TK-03
-  name: 'Remote spring-shut shut-off valve with position switch: 4 oil outlets, 2 fuel lines'
+  name: 'Remote spring-shut shut-off valve with position switch: 5 oil outlets, 2 fuel lines'
   assembly: PW
-  qty: 6
+  qty: 7
   make_or_buy: buy
   maker: KSB (suction lines); HYDAC (small lines)
   model: 'candidates: DANAIS 150 butterfly, fire-safe to API 607, DN100 up, with spring-shut actuator; KHB ball valves for the small lines'
-  unit_mass_kg: 6.7
+  unit_mass_kg: 5.7
   unit_cost_gbp:
     value: 900
     basis: engineering estimate, no quotation

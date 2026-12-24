@@ -1,6 +1,6 @@
 # MASTER PARAMETER FILE. Owner: lead engineer only. Sub-agents: read only; send change requests.
 # Every value: value, unit, basis (S = source id in sources/SOURCES.md, A = assumption, D = decision, C = calculated).
-meta: {project: Legged mining mecha, revision: P2-0.8, status: Phase 2 in work, units: "SI (t, kN, kW, MPa, m, deg where named)"}
+meta: {project: Legged mining mecha, revision: P2-0.9, status: Phase 2 in work, units: "SI (t, kN, kW, MPa, m, deg where named)"}
 
 client_decisions:   # answers given before Phase 1
   output_target: none fixed; lead maximises within budget and stability, proposes figure at Phase 1 gate
@@ -95,7 +95,7 @@ machine:
     femur_joint_height_m: 1.7
   leg_linkage:                # D-9, fixed. base_arm: joint pin to cylinder base pin; lug_arm: joint pin to cylinder lug; offset: added to the angle between them
     hip:  {n: 2, bore: 190, rod: 130, base_arm_m: 0.60, lug_arm_m: 1.60, offset_deg: -25, stroke_m: 0.59, sign: 1}    # base on coxa, above the hip pin; lug on top of femur; pushes femur down
-    knee: {n: 1, bore: 220, rod: 160, base_arm_m: 1.60, lug_arm_m: 0.52, offset_deg: -5, stroke_m: 0.58, sign: -1}   # base on femur 1.40 m from the knee pin; lug on tibia
+    knee: {n: 1, bore: 220, rod: 160, base_arm_m: 1.66, lug_arm_m: 0.52, offset_deg: -5, stroke_m: 0.64, sign: -1}   # base on femur, 1.66 m from the knee pin (CR-B17); lug on tibia
     yaw:  {n: 2, bore: 160, rod: 110, arm_m: 0.32, stroke_m: 0.42}
   max_mass_kg: 76500            # D-22 ceiling; loads are taken here, whatever the item list adds up to. Lightest cutting mass is checked by phase2/loads/light_mass.py
   lean_trip_deg: 21             # package D/E limit; W4 and W5 loads are taken at this lean
@@ -301,6 +301,7 @@ decisions:
   D-5: no rear spades; R13 and R14 must pass on the feet alone, for force in any direction
   D-6: body levelling and gait interlocked; C4b needs its 5 deg levelling to survive a lost leg on 25 deg
 change_log:
+  P2-0.9: knee cylinder base pin 1.66 m from the knee and stroke 0.64 m (CR-B17); D-29. Power budget 7 000 kg and leg services 1 240 kg agreed, masses entered with the leg redesign
   P2-0.8 (in work): D-21 withdrawn, D-22 mass band after independent review A
   P2-0.7: CR-D8 lean trip 22 to 21 deg; D-19 to D-21
   P2-0.6a (note only, no engineering value changed): D-18 budget limit relaxed by the client

@@ -1,0 +1,714 @@
+{
+ "OR": {
+  "hip_pair": 100.0,
+  "knee_bore": 250.0,
+  "knee_rod": 100.0
+ },
+ "rod2_level": 11.9,
+ "rod2_25 deg up": 30.8,
+ "rod2_25 deg up, other end": 0.0,
+ "rod2_bar": 3.6,
+ "table": {
+  "hip bore 1": {
+   "stance, moving": [
+    [
+     "spool through OR"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "swing": [
+    [
+     "spool through OR",
+     "prefill valve"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "landing test": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "square stop, locked": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "power off": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "recovery (service pack)": [
+    [
+     "spool through OR",
+     "prefill valve"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ]
+  },
+  "hip bore 2": {
+   "stance, moving": [
+    [
+     "spool through OR"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "swing": [
+    [
+     "spool through OR",
+     "prefill valve"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "landing test": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "square stop, locked": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "power off": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "recovery (service pack)": [
+    [
+     "spool through OR",
+     "prefill valve"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ]
+  },
+  "hip rod 1": {
+   "stance, moving": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "swing": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "landing test": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "square stop, locked": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "power off": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "recovery (service pack)": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ]
+  },
+  "hip rod 2": {
+   "stance, moving": [
+    [
+     "rail, always open"
+    ],
+    [
+     "rail, always open"
+    ],
+    "RV6"
+   ],
+   "swing": [
+    [
+     "rail, always open"
+    ],
+    [
+     "rail, always open"
+    ],
+    "RV6"
+   ],
+   "landing test": [
+    [
+     "rail, always open"
+    ],
+    [
+     "rail, always open"
+    ],
+    "RV6"
+   ],
+   "square stop, locked": [
+    [
+     "rail, always open"
+    ],
+    [
+     "rail, always open"
+    ],
+    "RV6"
+   ],
+   "power off": [
+    [
+     "rail, always open"
+    ],
+    [
+     "rail, always open"
+    ],
+    "RV6"
+   ],
+   "recovery (service pack)": [
+    [
+     "rail, always open"
+    ],
+    [
+     "rail, always open"
+    ],
+    "RV6"
+   ]
+  },
+  "knee bore": {
+   "stance, moving": [
+    [
+     "spool through OR"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "swing": [
+    [
+     "spool through OR",
+     "prefill valve"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "landing test": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "square stop, locked": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "power off": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "recovery (service pack)": [
+    [
+     "spool through OR",
+     "prefill valve"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ]
+  },
+  "knee rod": {
+   "stance, moving": [
+    [
+     "spool through OR"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "swing": [
+    [
+     "spool through OR",
+     "spool through 2nd stage B valves"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "landing test": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "square stop, locked": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "power off": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ],
+   "recovery (service pack)": [
+    [
+     "spool through OR",
+     "spool through 2nd stage B valves"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV5"
+   ]
+  },
+  "yaw bore 1": {
+   "stance, moving": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "swing": [
+    [
+     "spool",
+     "prefill valve"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "landing test": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "square stop, locked": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "power off": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "recovery (service pack)": [
+    [
+     "spool",
+     "prefill valve"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ]
+  },
+  "yaw bore 2": {
+   "stance, moving": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "swing": [
+    [
+     "spool",
+     "prefill valve"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "landing test": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "square stop, locked": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "power off": [
+    [
+     "held on purpose; RV5"
+    ],
+    [
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ],
+   "recovery (service pack)": [
+    [
+     "spool",
+     "prefill valve"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "prefill valve opens by itself"
+    ],
+    "RV5"
+   ]
+  },
+  "yaw rod 1": {
+   "stance, moving": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "swing": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "landing test": [
+    [
+     "held on purpose; RV8"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "square stop, locked": [
+    [
+     "held on purpose; RV8"
+    ],
+    [
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "power off": [
+    [
+     "held on purpose; RV8"
+    ],
+    [
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "recovery (service pack)": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ]
+  },
+  "yaw rod 2": {
+   "stance, moving": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "swing": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "landing test": [
+    [
+     "held on purpose; RV8"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "square stop, locked": [
+    [
+     "held on purpose; RV8"
+    ],
+    [
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "power off": [
+    [
+     "held on purpose; RV8"
+    ],
+    [
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ],
+   "recovery (service pack)": [
+    [
+     "spool"
+    ],
+    [
+     "spool, holding checks open freely inward",
+     "CV from the rail, checks open freely inward"
+    ],
+    "RV8"
+   ]
+  }
+ },
+ "stroke": {
+  "hip": [
+   1.153,
+   1.721
+  ],
+  "knee": [
+   1.247,
+   1.865
+  ],
+  "knee_E": [
+   1.29,
+   1.809
+  ]
+ },
+ "knee_new": {
+  "base_arm_m": 1.66,
+  "stroke_m": 0.64,
+  "need": [
+   1.305,
+   1.923
+  ],
+  "pins": [
+   1.294,
+   1.934
+  ],
+  "spare_mm": 11,
+  "dead": 0.654,
+  "kg": 17.3,
+  "dp_pct": -0.5
+ },
+ "barred": [
+  [
+   0.77,
+   1.4,
+   2.02
+  ],
+  [
+   0.92,
+   1.31,
+   2.02
+  ],
+  [
+   1.02,
+   1.23,
+   2.02
+  ],
+  [
+   1.12,
+   1.14,
+   2.02
+  ],
+  [
+   2.42,
+   0.95,
+   2.02
+  ],
+  [
+   2.52,
+   0.95,
+   2.0
+  ],
+  [
+   2.63,
+   0.95,
+   1.86
+  ]
+ ],
+ "barred_now": 0,
+ "sink": {
+  "rate_before": 3650,
+  "rate": 208,
+  "p95": 166,
+  "mm": 20.5,
+  "mm_p95": 17.0,
+  "stop_kN": 78,
+  "lean": 0.17
+ },
+ "slip": {
+  "10": [
+   9.85,
+   55.18,
+   95.41,
+   0.38,
+   0.82
+  ],
+  "25": [
+   18.22,
+   124.69,
+   224.08,
+   0.9,
+   2.1
+  ]
+ }
+}

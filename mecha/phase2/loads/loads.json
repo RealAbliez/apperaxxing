@@ -1,5 +1,5 @@
 {
- "params_revision": "P2-0.8",
+ "params_revision": "P2-0.9",
  "machine": {
   "mass_kg": 76500,
   "weight_kN": 750.5,
@@ -40,18 +40,18 @@
    14
   ],
   "knee_cyl_force_push_pull": [
-   747,
-   -536
+   751,
+   -533
   ],
   "hip_pin_resultant_max": 1658,
-  "knee_pin_resultant_max": 1024,
+  "knee_pin_resultant_max": 1028,
   "pressure_bar_W1": {
    "hip": 244,
-   "knee": 299
+   "knee": 298
   },
   "pressure_bar_W4": {
    "hip": 265,
-   "knee": 246
+   "knee": 247
   },
   "yaw_pressure_bar_W1": 278
  },
@@ -61,8 +61,8 @@
    1.725
   ],
   "knee": [
-   1.259,
-   1.852
+   1.316,
+   1.91
   ]
  },
  "clearance": {
