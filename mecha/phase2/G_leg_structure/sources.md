@@ -12,6 +12,7 @@ Grade A = read at the maker's or standard body's own page. B = seen only in a se
 | S-G7 | EN 1993-1-5 plate slenderness and reduction | `buckling.py` | Knowledge, TO VERIFY |
 | S-G8 | Stress at pin eyes: K = 1.9 + 0.6 x hole / width on the net section | `eyes.py` | Knowledge (Peterson type curve), TO VERIFY |
 | S-G9 | gmsh and CalculiX 2.21 (S8R, S6, C3D10, B32 elements) | All finite element runs | Checked here against hand formulas, `fe_verify.py` |
+| S-G11 | Package H report (load-step fault in CalculiX) and package I report section 3 (half-shell tibia) | `fe_steps.py`, `lighten.py` | Internal |
 | S-G10 | Packages A, B, E: design.py, legforce.py, spectrum.py, poses.py, results_frame_fe.json; report, components and BOM; pose_envelope.csv, pose_envelope_poses.csv, envelope.py | Loads, poses, masses, interfaces | Internal |
 
 Nothing about the project was sent to any site. No site refused access that I then tried to pass.

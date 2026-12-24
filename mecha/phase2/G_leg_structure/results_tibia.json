@@ -828,7 +828,7 @@
     },
     "lower inner flange": {
      "mid": 177.1,
-     "face": 179.7,
+     "face": 179.6,
      "at": [
       1072,
       -170,
@@ -3382,7 +3382,7 @@
     "plate": "lower web 1",
     "to": "cheek 1+diaphragm at the fold",
     "damage": 0.018,
-    "life_h": 280066,
+    "life_h": 280078,
     "range_top": 79,
     "at": [
      1040,

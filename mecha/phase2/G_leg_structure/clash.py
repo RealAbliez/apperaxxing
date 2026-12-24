@@ -47,10 +47,10 @@ def bodies(sz=60):
     e=A.EH; hw=A.EYE/2; hb,hl=A.EYR['hb'],A.EYR['hl']; g['hip barrel']={'hip barrels':merge([tube((0,s*e,hb+.06),(0,s*e,HB_),R_['hip']) for s in (1,-1)]),'hip base eyes':merge([tube((0,s*e-hw,0),(0,s*e+hw,0),hb) for s in (1,-1)]+[tube((0,s*e,0),(0,s*e,hb+.07),.055) for s in (1,-1)])}
     g['hip rod']={'hip rods':merge([tube((0,s*e,-.60),(0,s*e,0),LK['hip']['rod']/2e3) for s in (1,-1)]),'hip rod eyes':merge([tube((0,s*e-hw,0),(0,s*e+hw,0),hl) for s in (1,-1)])}
     kb,kl=A.EYR['kb'],A.EYR['kl']; hk=A.EYEK/2; g['knee barrel']={'knee barrel':tube((0,0,kb+.02),(0,0,KB_),R_['knee']),'knee base eye':tube((0,-hk,0),(0,hk,0),kb)}; g['knee rod']={'knee rod':tube((0,0,-.65),(0,0,0),LK['knee']['rod']/2e3),'knee rod eye':tube((0,-hk,0),(0,hk,0),kl)}
-    N=plates_mesh(bay_plates(),sz,bs); fr=lambda vf:(np.stack([vf[0][:,1]-A_Y,-vf[0][:,0],vf[0][:,2]],1),vf[1]); g['frame']={'yaw brackets':fr(merge([v for k,v in N.items() if k.startswith('bracket')])),'frame side web':fr(N['side web']),'frame decks':fr(merge([v for k,v in N.items() if 'deck' in k and not k.startswith('bracket')])),'bulkheads and continuation plates':fr(merge([v for k,v in N.items() if 'bulkhead' in k or k.startswith('contin')])),'yaw tray':fr(merge([v for k,v in N.items() if k.startswith('yaw tray')])),
+    N=plates_mesh(bay_plates(BAYK),sz,bs); fr=lambda vf:(np.stack([vf[0][:,1]-A_Y,-vf[0][:,0],vf[0][:,2]],1),vf[1]); g['frame']={'yaw brackets':fr(merge([v for k,v in N.items() if k.startswith('bracket')])),'frame side web':fr(N['side web']),'frame decks':fr(merge([v for k,v in N.items() if 'deck' in k and not k.startswith('bracket')])),'bulkheads and continuation plates':fr(merge([v for k,v in N.items() if 'bulkhead' in k or k.startswith('contin')])),'yaw tray':fr(merge([v for k,v in N.items() if k.startswith('yaw tray')])),
         'kingpins':merge([tube((C['kr'],0,s*.24),(C['kr'],0,s*.45),A.PIN['king']['D']/2) for s in (1,-1)])}
     return g
-A_Y=1.90; STK={'hip':sum((.108,.017,.090,.110))+LK['hip']['stroke_m']+.06,'knee':sum((.140,.017,.110,.130))+LK['knee']['stroke_m']+.02}; HB_,KB_=STK['hip'],STK['knee']      # pin to outer face of the gland: end-fitting stack assumed by package A (calc_linkage.py)
+BAYK=next((k for k in ('L1','L2') if k in sys.argv),'std'); A_Y=1.90; STK={'hip':sum((.108,.017,.090,.110))+LK['hip']['stroke_m']+.06,'knee':sum((.140,.017,.110,.130))+LK['knee']['stroke_m']+.02}; HB_,KB_=STK['hip'],STK['knee']      # pin to outer face of the gland: end-fitting stack assumed by package A (calc_linkage.py)
 def rot(e,o):      # frame whose z axis is e and y axis is t
     e=np.array(e,float)/np.linalg.norm(e); y=np.array([0,1.,0]); return np.stack([np.cross(y,e),y,e],1),np.array(o,float)
 def place(p,i=0):
@@ -85,7 +85,7 @@ def run(quick=False):
                     k=(a,b)
                     if near.get(k,0)>.25 and i%5: continue      # far apart pairs: every fifth pose
                     near[k]=test(a,X[ga][a],b,X[gb][b],st)
-    # against the frame: the whole leg turns about the yaw axis
+    # against the frame: the whole leg turns about the yaw axis. L1, L2: python clash.py quick L1 checks the two other bay variants
     k0=np.array([CO['kr'],0,0]); E=np.argsort(p['foot'][:,0]); sel=sorted(set([int(i) for v in (p['th'],-p['th'],p['foot'][:,0],-p['foot'][:,0],p['Lh'],-p['Lh'],p['Lk'],-p['Lk']) for i in (v.argmax(),)]+list(range(0,len(Q),12))))
     FR={k:fcl.CollisionObject(m,fcl.Transform()) for k,m in O['frame'].items()}
     for psi in np.radians((-35,-28,-20,-10,0,10,20,28,35)):
@@ -107,4 +107,6 @@ def run(quick=False):
 if __name__=='__main__':
     import time; t0=time.time(); Q,W=run('quick' in sys.argv); L=sorted((round(d*1e3,1),a,b,st) for (a,b),(d,st) in W.items()); bad=[x for x in L if x[0]<10]; print(f'{len(Q)} poses, {len(L)} pairs within 120 mm, {len(set(FAR)-set(W))} pairs always further apart, {time.time()-t0:.0f} s; {len(bad)} pairs under 10 mm')
     for x in L[:40]: print('  ',*x)
-    if 'quick' not in sys.argv: json.dump(dict(poses=len(Q),yaw_deg=[-35,35],pairs_within_120=len(L),pairs_further=len(set(FAR)-set(W)),need_mm=10,under=[list(x) for x in bad],closest=[list(x) for x in L[:80]],pinned_by_intent={' / '.join(sorted(k)):r for k,r in JOINT.items()}),open(HERE/'results_clash.json','w'),indent=1)
+    if BAYK!='std':
+        f=HERE/'results_clash_bays.json'; J=json.load(open(f)) if f.exists() else {}; J[BAYK]=dict(poses=len(Q),under_10=[list(x) for x in bad],closest_to_frame=[list(x) for x in L if any(k in x[1]+x[2] for k in ('yaw tray','bulkhead','frame','yaw bracket'))][:15]); json.dump(J,open(f,'w'),indent=1)
+    if 'quick' not in sys.argv and BAYK=='std': json.dump(dict(poses=len(Q),yaw_deg=[-35,35],pairs_within_120=len(L),pairs_further=len(set(FAR)-set(W)),need_mm=10,under=[list(x) for x in bad],closest=[list(x) for x in L[:80]],pinned_by_intent={' / '.join(sorted(k)):r for k,r in JOINT.items()}),open(HERE/'results_clash.json','w'),indent=1)

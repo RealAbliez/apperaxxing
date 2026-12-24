@@ -1,0 +1,947 @@
+{
+ "tibia": {
+  "mesh_mm": 45.0,
+  "present": {
+   "round": 0,
+   "plates_kg": 474.6,
+   "passes": true,
+   "W1": 133.6,
+   "W4": 174.3,
+   "at": [
+    "cheek 1",
+    [
+     451.0,
+     -229.0,
+     242.0
+    ]
+   ],
+   "W4D": 218.5,
+   "life_h": 20686,
+   "fatigue_at": [
+    "cheek 1",
+    [
+     -0.0,
+     200.0,
+     242.0
+    ]
+   ]
+  },
+  "best": {
+   "round": 7,
+   "plates_kg": 363.3,
+   "passes": true,
+   "W1": 144.4,
+   "W4": 177.9,
+   "at": [
+    "cheek 1",
+    [
+     308.0,
+     -179.0,
+     242.0
+    ]
+   ],
+   "W4D": 222.8,
+   "life_h": 5705,
+   "fatigue_at": [
+    "cheek 1",
+    [
+     95.0,
+     147.0,
+     242.0
+    ]
+   ]
+  },
+  "history": [
+   {
+    "round": 0,
+    "plates_kg": 474.6,
+    "passes": true,
+    "W1": 133.6,
+    "W4": 174.3,
+    "at": [
+     "cheek 1",
+     [
+      451.0,
+      -229.0,
+      242.0
+     ]
+    ],
+    "W4D": 218.5,
+    "life_h": 20686,
+    "fatigue_at": [
+     "cheek 1",
+     [
+      -0.0,
+      200.0,
+      242.0
+     ]
+    ]
+   },
+   {
+    "round": 1,
+    "plates_kg": 398.3,
+    "passes": false,
+    "W1": 153.3,
+    "W4": 197.7,
+    "at": [
+     "cheek 1",
+     [
+      451.0,
+      -229.0,
+      242.0
+     ]
+    ],
+    "W4D": 248.4,
+    "life_h": 4262,
+    "fatigue_at": [
+     "cheek -1",
+     [
+      17.0,
+      185.0,
+      -242.0
+     ]
+    ]
+   },
+   {
+    "round": 2,
+    "plates_kg": 366.4,
+    "passes": false,
+    "W1": 161.7,
+    "W4": 202.6,
+    "at": [
+     "cheek 1",
+     [
+      451.0,
+      -229.0,
+      242.0
+     ]
+    ],
+    "W4D": 254.6,
+    "life_h": 5186,
+    "fatigue_at": [
+     "cheek -1",
+     [
+      17.0,
+      185.0,
+      -242.0
+     ]
+    ]
+   },
+   {
+    "round": 3,
+    "plates_kg": 360.4,
+    "passes": false,
+    "W1": 165.0,
+    "W4": 198.1,
+    "at": [
+     "horn 1",
+     [
+      640.0,
+      -227.0,
+      192.0
+     ]
+    ],
+    "W4D": 252.0,
+    "life_h": 5183,
+    "fatigue_at": [
+     "cheek 1",
+     [
+      95.0,
+      147.0,
+      242.0
+     ]
+    ]
+   },
+   {
+    "round": 4,
+    "plates_kg": 359.1,
+    "passes": false,
+    "W1": 162.0,
+    "W4": 194.3,
+    "at": [
+     "horn 1",
+     [
+      640.0,
+      -227.0,
+      192.0
+     ]
+    ],
+    "W4D": 247.3,
+    "life_h": 5156,
+    "fatigue_at": [
+     "cheek 1",
+     [
+      95.0,
+      147.0,
+      242.0
+     ]
+    ]
+   },
+   {
+    "round": 5,
+    "plates_kg": 361.8,
+    "passes": false,
+    "W1": 149.8,
+    "W4": 185.4,
+    "at": [
+     "horn -1",
+     [
+      913.0,
+      -191.0,
+      -152.0
+     ]
+    ],
+    "W4D": 236.7,
+    "life_h": 5499,
+    "fatigue_at": [
+     "cheek 1",
+     [
+      95.0,
+      147.0,
+      242.0
+     ]
+    ]
+   },
+   {
+    "round": 6,
+    "plates_kg": 362.8,
+    "passes": false,
+    "W1": 144.8,
+    "W4": 182.0,
+    "at": [
+     "cheek 1",
+     [
+      360.0,
+      -211.0,
+      242.0
+     ]
+    ],
+    "W4D": 229.0,
+    "life_h": 5642,
+    "fatigue_at": [
+     "cheek 1",
+     [
+      95.0,
+      147.0,
+      242.0
+     ]
+    ]
+   },
+   {
+    "round": 7,
+    "plates_kg": 363.3,
+    "passes": true,
+    "W1": 144.4,
+    "W4": 177.9,
+    "at": [
+     "cheek 1",
+     [
+      308.0,
+      -179.0,
+      242.0
+     ]
+    ],
+    "W4D": 222.8,
+    "life_h": 5705,
+    "fatigue_at": [
+     "cheek 1",
+     [
+      95.0,
+      147.0,
+      242.0
+     ]
+    ]
+   }
+  ]
+ },
+ "femur": {
+  "mesh_mm": 50.0,
+  "present": {
+   "round": 0,
+   "plates_kg": 539.9,
+   "passes": true,
+   "W1": 145.9,
+   "W4": 174.7,
+   "at": [
+    "web 1",
+    [
+     1801.0,
+     189.0,
+     -21.0
+    ]
+   ],
+   "W4D": 223.9,
+   "life_h": 56619,
+   "fatigue_at": [
+    "web 1",
+    [
+     650.0,
+     188.0,
+     -209.0
+    ]
+   ]
+  },
+  "best": {
+   "round": 6,
+   "plates_kg": 405.4,
+   "passes": true,
+   "W1": 153.9,
+   "W4": 179.8,
+   "at": [
+    "web -1",
+    [
+     669.0,
+     -189.0,
+     -65.0
+    ]
+   ],
+   "W4D": 233.5,
+   "life_h": 11518,
+   "fatigue_at": [
+    "bottom flange s 0.6",
+    [
+     627.0,
+     157.0,
+     -179.0
+    ]
+   ]
+  },
+  "history": [
+   {
+    "round": 0,
+    "plates_kg": 539.9,
+    "passes": true,
+    "W1": 145.9,
+    "W4": 174.7,
+    "at": [
+     "web 1",
+     [
+      1801.0,
+      189.0,
+      -21.0
+     ]
+    ],
+    "W4D": 223.9,
+    "life_h": 56619,
+    "fatigue_at": [
+     "web 1",
+     [
+      650.0,
+      188.0,
+      -209.0
+     ]
+    ]
+   },
+   {
+    "round": 1,
+    "plates_kg": 446.7,
+    "passes": false,
+    "W1": 176.8,
+    "W4": 204.7,
+    "at": [
+     "web 1",
+     [
+      1878.0,
+      189.0,
+      -71.0
+     ]
+    ],
+    "W4D": 268.9,
+    "life_h": 28559,
+    "fatigue_at": [
+     "web 1",
+     [
+      135.0,
+      189.0,
+      43.0
+     ]
+    ]
+   },
+   {
+    "round": 2,
+    "plates_kg": 412.8,
+    "passes": false,
+    "W1": 181.1,
+    "W4": 226.8,
+    "at": [
+     "web -1",
+     [
+      1862.0,
+      -189.0,
+      24.0
+     ]
+    ],
+    "W4D": 286.9,
+    "life_h": 18381,
+    "fatigue_at": [
+     "web 1",
+     [
+      121.0,
+      189.0,
+      -44.0
+     ]
+    ]
+   },
+   {
+    "round": 3,
+    "plates_kg": 403.1,
+    "passes": false,
+    "W1": 193.4,
+    "W4": 240.6,
+    "at": [
+     "web 1",
+     [
+      1509.0,
+      189.0,
+      -116.0
+     ]
+    ],
+    "W4D": 307.8,
+    "life_h": 12926,
+    "fatigue_at": [
+     "bottom flange s 0.6",
+     [
+      627.0,
+      157.0,
+      -179.0
+     ]
+    ]
+   },
+   {
+    "round": 4,
+    "plates_kg": 400.2,
+    "passes": false,
+    "W1": 215.6,
+    "W4": 257.2,
+    "at": [
+     "web -1",
+     [
+      1862.0,
+      -189.0,
+      -23.0
+     ]
+    ],
+    "W4D": 335.4,
+    "life_h": 10300,
+    "fatigue_at": [
+     "bottom flange s 0.6",
+     [
+      627.0,
+      157.0,
+      -179.0
+     ]
+    ]
+   },
+   {
+    "round": 5,
+    "plates_kg": 404.5,
+    "passes": false,
+    "W1": 166.9,
+    "W4": 196.0,
+    "at": [
+     "web 1",
+     [
+      301.0,
+      189.0,
+      118.0
+     ]
+    ],
+    "W4D": 252.1,
+    "life_h": 11210,
+    "fatigue_at": [
+     "bottom flange s 0.6",
+     [
+      627.0,
+      157.0,
+      -179.0
+     ]
+    ]
+   },
+   {
+    "round": 6,
+    "plates_kg": 405.4,
+    "passes": true,
+    "W1": 153.9,
+    "W4": 179.8,
+    "at": [
+     "web -1",
+     [
+      669.0,
+      -189.0,
+      -65.0
+     ]
+    ],
+    "W4D": 233.5,
+    "life_h": 11518,
+    "fatigue_at": [
+     "bottom flange s 0.6",
+     [
+      627.0,
+      157.0,
+      -179.0
+     ]
+    ]
+   }
+  ]
+ },
+ "coxa": {
+  "mesh_mm": 50.0,
+  "present": {
+   "round": 0,
+   "plates_kg": 707.3,
+   "passes": true,
+   "W1": 149.9,
+   "W4": 176.7,
+   "at": [
+    "top deck",
+    [
+     -251.0,
+     147.0,
+     263.0
+    ]
+   ],
+   "W4D": 232.7,
+   "life_h": 8936,
+   "fatigue_at": [
+    "outer web -1",
+    [
+     226.0,
+     -408.0,
+     410.0
+    ]
+   ]
+  },
+  "best": {
+   "round": 6,
+   "plates_kg": 582.5,
+   "passes": true,
+   "W1": 169.9,
+   "W4": 176.6,
+   "at": [
+    "cheek -1",
+    [
+     -110.0,
+     -229.0,
+     -185.0
+    ]
+   ],
+   "W4D": 262.2,
+   "life_h": 5368,
+   "fatigue_at": [
+    "outer web 1",
+    [
+     212.0,
+     408.0,
+     393.0
+    ]
+   ]
+  },
+  "history": [
+   {
+    "round": 0,
+    "plates_kg": 707.3,
+    "passes": true,
+    "W1": 149.9,
+    "W4": 176.7,
+    "at": [
+     "top deck",
+     [
+      -251.0,
+      147.0,
+      263.0
+     ]
+    ],
+    "W4D": 232.7,
+    "life_h": 8936,
+    "fatigue_at": [
+     "outer web -1",
+     [
+      226.0,
+      -408.0,
+      410.0
+     ]
+    ]
+   },
+   {
+    "round": 1,
+    "plates_kg": 611.5,
+    "passes": false,
+    "W1": 221.2,
+    "W4": 225.0,
+    "at": [
+     "front flange c 1",
+     [
+      250.0,
+      274.0,
+      398.0
+     ]
+    ],
+    "W4D": 341.5,
+    "life_h": 4274,
+    "fatigue_at": [
+     "outer web -1",
+     [
+      226.0,
+      -408.0,
+      410.0
+     ]
+    ]
+   },
+   {
+    "round": 2,
+    "plates_kg": 576.0,
+    "passes": false,
+    "W1": 205.4,
+    "W4": 234.5,
+    "at": [
+     "bottom deck",
+     [
+      0.0,
+      -183.0,
+      -263.0
+     ]
+    ],
+    "W4D": 321.6,
+    "life_h": 2979,
+    "fatigue_at": [
+     "outer web -1",
+     [
+      -174.0,
+      -408.0,
+      243.0
+     ]
+    ]
+   },
+   {
+    "round": 3,
+    "plates_kg": 563.6,
+    "passes": false,
+    "W1": 205.1,
+    "W4": 219.1,
+    "at": [
+     "yaw arm plate 1",
+     [
+      -585.0,
+      -259.0,
+      80.0
+     ]
+    ],
+    "W4D": 315.9,
+    "life_h": 1883,
+    "fatigue_at": [
+     "outer web 1",
+     [
+      -174.0,
+      408.0,
+      243.0
+     ]
+    ]
+   },
+   {
+    "round": 4,
+    "plates_kg": 578.4,
+    "passes": false,
+    "W1": 170.6,
+    "W4": 179.6,
+    "at": [
+     "rear flange",
+     [
+      -116.0,
+      -278.0,
+      349.0
+     ]
+    ],
+    "W4D": 263.2,
+    "life_h": 4234,
+    "fatigue_at": [
+     "outer web -1",
+     [
+      226.0,
+      -408.0,
+      410.0
+     ]
+    ]
+   },
+   {
+    "round": 5,
+    "plates_kg": 581.7,
+    "passes": false,
+    "W1": 170.5,
+    "W4": 183.9,
+    "at": [
+     "front flange c 1",
+     [
+      245.0,
+      341.0,
+      352.0
+     ]
+    ],
+    "W4D": 263.0,
+    "life_h": 5237,
+    "fatigue_at": [
+     "outer web 1",
+     [
+      212.0,
+      408.0,
+      393.0
+     ]
+    ]
+   },
+   {
+    "round": 6,
+    "plates_kg": 582.5,
+    "passes": true,
+    "W1": 169.9,
+    "W4": 176.6,
+    "at": [
+     "cheek -1",
+     [
+      -110.0,
+      -229.0,
+      -185.0
+     ]
+    ],
+    "W4D": 262.2,
+    "life_h": 5368,
+    "fatigue_at": [
+     "outer web 1",
+     [
+      212.0,
+      408.0,
+      393.0
+     ]
+    ]
+   }
+  ]
+ },
+ "bay std": {
+  "mesh_mm": 80.0,
+  "present": {
+   "round": 0,
+   "plates_kg": 1518.9,
+   "passes": false,
+   "W1": 146.2,
+   "W4": 181.4,
+   "at": [
+    "lower deck",
+    [
+     -583.0,
+     872.0,
+     -425.0
+    ]
+   ],
+   "W4D": 243.0,
+   "life_h": 46466,
+   "fatigue_at": [
+    "bracket inner plate upper",
+    [
+     -160.0,
+     1068.0,
+     306.0
+    ]
+   ]
+  },
+  "best": {
+   "round": 6,
+   "plates_kg": 1292.3,
+   "passes": true,
+   "W1": 151.1,
+   "W4": 177.2,
+   "at": [
+    "side web",
+    [
+     -171.0,
+     1045.0,
+     365.0
+    ]
+   ],
+   "W4D": 242.9,
+   "life_h": 17194,
+   "fatigue_at": [
+    "bracket inner plate upper",
+    [
+     -160.0,
+     1068.0,
+     306.0
+    ]
+   ]
+  },
+  "history": [
+   {
+    "round": 0,
+    "plates_kg": 1518.9,
+    "passes": false,
+    "W1": 146.2,
+    "W4": 181.4,
+    "at": [
+     "lower deck",
+     [
+      -583.0,
+      872.0,
+      -425.0
+     ]
+    ],
+    "W4D": 243.0,
+    "life_h": 46466,
+    "fatigue_at": [
+     "bracket inner plate upper",
+     [
+      -160.0,
+      1068.0,
+      306.0
+     ]
+    ]
+   },
+   {
+    "round": 1,
+    "plates_kg": 1344.2,
+    "passes": false,
+    "W1": 267.4,
+    "W4": 346.8,
+    "at": [
+     "bracket inner plate upper",
+     [
+      336.0,
+      1078.0,
+      306.0
+     ]
+    ],
+    "W4D": 446.6,
+    "life_h": 18139,
+    "fatigue_at": [
+     "bracket inner plate upper",
+     [
+      -160.0,
+      1068.0,
+      306.0
+     ]
+    ]
+   },
+   {
+    "round": 2,
+    "plates_kg": 1282.4,
+    "passes": false,
+    "W1": 241.7,
+    "W4": 297.3,
+    "at": [
+     "bracket inner plate upper",
+     [
+      336.0,
+      1078.0,
+      306.0
+     ]
+    ],
+    "W4D": 399.6,
+    "life_h": 15642,
+    "fatigue_at": [
+     "bracket inner plate upper",
+     [
+      -160.0,
+      1068.0,
+      306.0
+     ]
+    ]
+   },
+   {
+    "round": 3,
+    "plates_kg": 1258.7,
+    "passes": false,
+    "W1": 239.2,
+    "W4": 294.4,
+    "at": [
+     "bracket deck-level plate lower",
+     [
+      392.0,
+      1112.0,
+      -425.0
+     ]
+    ],
+    "W4D": 394.8,
+    "life_h": 16200,
+    "fatigue_at": [
+     "side web",
+     [
+      -432.0,
+      1045.0,
+      70.0
+     ]
+    ]
+   },
+   {
+    "round": 4,
+    "plates_kg": 1288.4,
+    "passes": false,
+    "W1": 187.9,
+    "W4": 214.7,
+    "at": [
+     "continuation plate lower",
+     [
+      130.0,
+      800.0,
+      -306.0
+     ]
+    ],
+    "W4D": 310.3,
+    "life_h": 17328,
+    "fatigue_at": [
+     "bracket inner plate upper",
+     [
+      -160.0,
+      1068.0,
+      306.0
+     ]
+    ]
+   },
+   {
+    "round": 5,
+    "plates_kg": 1291.2,
+    "passes": false,
+    "W1": 155.7,
+    "W4": 192.3,
+    "at": [
+     "bracket inner plate lower",
+     [
+      -263.0,
+      1112.0,
+      -306.0
+     ]
+    ],
+    "W4D": 254.6,
+    "life_h": 17298,
+    "fatigue_at": [
+     "bracket inner plate upper",
+     [
+      -160.0,
+      1068.0,
+      306.0
+     ]
+    ]
+   },
+   {
+    "round": 6,
+    "plates_kg": 1292.3,
+    "passes": true,
+    "W1": 151.1,
+    "W4": 177.2,
+    "at": [
+     "side web",
+     [
+      -171.0,
+      1045.0,
+      365.0
+     ]
+    ],
+    "W4D": 242.9,
+    "life_h": 17194,
+    "fatigue_at": [
+     "bracket inner plate upper",
+     [
+      -160.0,
+      1068.0,
+      306.0
+     ]
+    ]
+   }
+  ]
+ }
+}

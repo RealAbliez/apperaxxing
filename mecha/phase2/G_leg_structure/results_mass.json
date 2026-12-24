@@ -107,11 +107,18 @@
   "bracket inner plate lower": 53.7,
   "continuation plate lower": 15.9,
   "bracket rib lower": 16.4,
-  "side web": 281.1,
+  "side web": 284.3,
   "bulkhead": 152.6,
   "outer bulkhead": 99.1,
   "yaw tray": 60.0
  },
- "bay_extra": 892.2,
- "bay_limit": 930
+ "bay_extra": 895.3,
+ "bay_limit": 930,
+ "bays_by_station": {
+  "L1": 972.6,
+  "L2": 968.9,
+  "L3": 895.3,
+  "L4": 895.3
+ },
+ "all_eight_bays": 7464
 }

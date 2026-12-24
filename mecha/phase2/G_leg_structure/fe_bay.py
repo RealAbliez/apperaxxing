@@ -6,7 +6,7 @@ KIND=next((k for k in ('L1','L2') if k in sys.argv),'std'); FRAME='frame' in sys
 U=1e5; ZK=CO['zking']; B=BY
 def plates_of(kind):
     """this package's plates plus package A's plates that stand round stations L1 and L2, all from A's design.py. L1: end plate with the window for the yaw cylinder. L2: slew ring seat, drum (as flat facets), side gussets, bottom frame and A's 18 mm bulkheads under the ring.
-    The catcher, the deck inside the ring and the deck stiffeners are left out (cautious)"""
+    The catcher wall and lip, the deck inside the ring and the deck stiffeners are left out (cautious)"""
     P=bay_plates(kind); D=A; L=1e3*B['L']; h=1e3*B['zd']; yw=1e3*B['yw']; V=lambda x,y0,y1,z0,z1:[(x,y0,z0),(x,y1,z0),(x,y1,z1),(x,y0,z1)]; H0=1e3*lo.Hh
     if kind=='L1':
         X=1e3*B['L1']['front']; c=1e3*(B['slotc']-B['slotr']); r=1e3*B['slotr']
@@ -22,7 +22,10 @@ def plates_of(kind):
                 p['t']=1e3*D.STR; p['cuts']=p.get('cuts',[])+[c_(873.)]; p['zones']=[(q(720.,700.),1e3*B['L2']['edgu']),(q(560.,700.),1e3*B['L2']['insu']),(c_(980.),50.)]
         g=[(s+RD*math.cos(math.pi*i/n),RD*math.sin(math.pi*i/n)) for i in range(n+1)]; w=1e3*D.DWZ-H0
         for i in range(n): (x0,y0),(x1,y1)=g[i],g[i+1]; P.append(dict(name=f'ring drum (A) {i}',t=DT,pts=[(x0,max(y0,0),DZ),(x1,max(y1,0),DZ),(x1,max(y1,0),h),(x0,max(y0,0),h)],cuts=[]))
-        zp=1e3*(D.CAT['zs']-D.CAT['ts']/2)-H0
+        zp=1e3*(D.CAT['zs']-D.CAT['ts']/2)-H0; c2_=lambda r,z:[(s+r*math.cos(math.pi*(i-1)/16),r*math.sin(math.pi*(i-1)/16),z) for i in range(19)]
+        P.append(dict(name='ring plate (A)',t=1e3*D.CAT['ts'],pts=c2_(873.,zp),cuts=[c2_(1e3*D.CAT['bi'],zp)]))      # frame ring forging: seat 50 mm, step 100 mm, 45 mm ring plate one step lower
+        for i in range(n):
+            (x0,y0),(x1,y1)=[(s+873*math.cos(math.pi*k/n),max(0.,873*math.sin(math.pi*k/n))) for k in (i,i+1)]; P.append(dict(name=f'seat step (A) {i}',t=100.,pts=[(x0,y0,zp),(x1,y1,zp),(x1,y1,h),(x0,y0,h)],cuts=[]))
         for x in D.GUX: q=1e3*x-1330; P.append(dict(name=f'ring gusset (A) {x}',t=1e3*D.GUT,pts=V(q,1e3*D.GUY,yw,-h,h),cuts=[]))
         for x in (.15,1.85):
             q=1e3*x-1330; a_,b_,c_=[1e3*v for v in D.BHC]; cu=[V(q,-99,a_,b_-H0,c_-H0),V(q,-99,math.sqrt(873**2-(q-s)**2),zp,h+10)]

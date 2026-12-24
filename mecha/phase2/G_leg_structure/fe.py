@@ -3,7 +3,7 @@ Units N, mm, MPa. Scratch files go to $G_SCRATCH. At most two threads.
 A plate is dict(name, t, pts=[3D outline], holes=[(centre, radius)], cuts=[outlines], disks=[(centre, radius)] added, rings=[(centre, radius, t)] thicker discs, zones=[(outline, t)])."""
 import gmsh,numpy as np,subprocess,os,pathlib,math
 from scipy.spatial import cKDTree
-SCR=pathlib.Path(os.environ.get('G_SCRATCH','/tmp/claude-0/s/358939643665/scratchpad/G/fe')); SCR.mkdir(parents=True,exist_ok=True); NT=os.environ.get('G_THREADS','2')
+import tempfile; SCR=pathlib.Path(os.environ.get('G_SCRATCH',tempfile.gettempdir()+'/package_G/fe')); SCR.mkdir(parents=True,exist_ok=True); NT=os.environ.get('G_THREADS','2')
 MULTI=True      # several load steps in one CalculiX job. fe_steps.py ran every step alone as well: stresses are identical, only some displacements of plate edges differ, and no result here uses displacements of a later step
 WLEG=.5          # weld leg on the plate face as a share of the thinner plate (full penetration with reinforcing fillet)
 def frame(pts):

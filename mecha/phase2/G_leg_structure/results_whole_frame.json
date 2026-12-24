@@ -1,0 +1,745 @@
+{
+ "note": "package A's whole-frame shell model, 110 mm mesh, with this package's pose loads at each station; largest mid-plate von Mises of each plate, weld toes and pin eyes NOT left out. before = standard bay everywhere, after = L1 and L2 variants. Run on a scratch copy of package A's scripts with three lines changed to accept the new plates",
+ "W1": {
+  "L1": {
+   "bay bulkhead 0": {
+    "before": 130,
+    "after": 130
+   },
+   "bay deck zone": {
+    "before": 240,
+    "after": 262
+   },
+   "bay web": {
+    "before": 542,
+    "after": 179
+   },
+   "bottom deck": {
+    "before": 146,
+    "after": 144
+   },
+   "bottom strip": {
+    "before": 175,
+    "after": 179
+   },
+   "bracket lower 0": {
+    "before": 301,
+    "after": 197
+   },
+   "bracket rib 0": {
+    "before": 212,
+    "after": 207
+   },
+   "bracket upper 0": {
+    "before": 220,
+    "after": 192
+   },
+   "bulkhead 4.85": {
+    "before": 174,
+    "after": 164
+   },
+   "continuation 0": {
+    "before": 207,
+    "after": 146
+   },
+   "deck strip": {
+    "before": 179,
+    "after": 184
+   },
+   "side web": {
+    "before": 167,
+    "after": 164
+   },
+   "top deck": {
+    "before": 133,
+    "after": 134
+   },
+   "yaw tray 0": {
+    "before": 328,
+    "after": 157
+   }
+  },
+  "L2": {
+   "bay bulkhead 1": {
+    "before": 531,
+    "after": 142
+   },
+   "bay deck zone": {
+    "before": 213,
+    "after": 239
+   },
+   "bay web": {
+    "before": 142,
+    "after": 130
+   },
+   "bottom deck": {
+    "before": 129,
+    "after": 118
+   },
+   "bottom frame": {
+    "before": 165,
+    "after": 149
+   },
+   "bottom strip": {
+    "before": 130,
+    "after": 119
+   },
+   "bracket lower 1": {
+    "before": 308,
+    "after": 251
+   },
+   "bracket rib 1": {
+    "before": 194,
+    "after": 186
+   },
+   "bracket upper 1": {
+    "before": 208,
+    "after": 269
+   },
+   "bulkhead 0.87": {
+    "before": null,
+    "after": 248
+   },
+   "continuation 1": {
+    "before": 152,
+    "after": 162
+   },
+   "ring drum": {
+    "before": 113,
+    "after": 169
+   },
+   "side web": {
+    "before": 153,
+    "after": 159
+   },
+   "yaw tray 1": {
+    "before": 380,
+    "after": 132
+   }
+  },
+  "L3": {
+   "bay bulkhead 2": {
+    "before": 122,
+    "after": 122
+   },
+   "bay deck zone": {
+    "before": 216,
+    "after": 216
+   },
+   "bracket lower 2": {
+    "before": 202,
+    "after": 202
+   },
+   "bracket rib 2": {
+    "before": 221,
+    "after": 221
+   },
+   "bracket upper 2": {
+    "before": 184,
+    "after": 178
+   },
+   "continuation 2": {
+    "before": 151,
+    "after": 151
+   },
+   "deck strip": {
+    "before": 131,
+    "after": 131
+   },
+   "side web": {
+    "before": 154,
+    "after": 154
+   },
+   "yaw tray 2": {
+    "before": 135,
+    "after": 135
+   }
+  },
+  "L4": {
+   "bay bulkhead 3": {
+    "before": 128,
+    "after": 128
+   },
+   "bay deck zone": {
+    "before": 250,
+    "after": 250
+   },
+   "bay web": {
+    "before": 125,
+    "after": 125
+   },
+   "bottom deck": {
+    "before": 136,
+    "after": 137
+   },
+   "bottom strip": {
+    "before": 134,
+    "after": 134
+   },
+   "bracket lower 3": {
+    "before": 205,
+    "after": 204
+   },
+   "bracket rib 3": {
+    "before": 216,
+    "after": 216
+   },
+   "bracket upper 3": {
+    "before": 180,
+    "after": 180
+   },
+   "bulkhead -5.55": {
+    "before": 130,
+    "after": 131
+   },
+   "continuation 3": {
+    "before": 164,
+    "after": 164
+   },
+   "deck strip": {
+    "before": 134,
+    "after": 134
+   },
+   "side web": {
+    "before": 142,
+    "after": 142
+   },
+   "top deck": {
+    "before": 128,
+    "after": 128
+   },
+   "yaw tray 3": {
+    "before": 174,
+    "after": 180
+   }
+  }
+ },
+ "W4": {
+  "L1": {
+   "bay bulkhead 0": {
+    "before": 178,
+    "after": 178
+   },
+   "bay deck zone": {
+    "before": 298,
+    "after": 325
+   },
+   "bay web": {
+    "before": 654,
+    "after": 216
+   },
+   "bottom deck": {
+    "before": 182,
+    "after": 181
+   },
+   "bottom strip": {
+    "before": 204,
+    "after": 209
+   },
+   "bracket lower 0": {
+    "before": 365,
+    "after": 239
+   },
+   "bracket rib 0": {
+    "before": 300,
+    "after": 292
+   },
+   "bracket upper 0": {
+    "before": 282,
+    "after": 242
+   },
+   "bulkhead 4.04": {
+    "before": 121,
+    "after": 118
+   },
+   "bulkhead 4.85": {
+    "before": 210,
+    "after": 201
+   },
+   "continuation 0": {
+    "before": 249,
+    "after": 191
+   },
+   "deck strip": {
+    "before": 216,
+    "after": 223
+   },
+   "side web": {
+    "before": 212,
+    "after": 207
+   },
+   "top deck": {
+    "before": 168,
+    "after": 170
+   },
+   "yaw tray 0": {
+    "before": 378,
+    "after": 183
+   }
+  },
+  "L2": {
+   "bay bulkhead 1": {
+    "before": 622,
+    "after": 192
+   },
+   "bay deck zone": {
+    "before": 269,
+    "after": 307
+   },
+   "bay web": {
+    "before": 164,
+    "after": 167
+   },
+   "bottom deck": {
+    "before": 167,
+    "after": 149
+   },
+   "bottom frame": {
+    "before": 204,
+    "after": 182
+   },
+   "bottom strip": {
+    "before": 154,
+    "after": 141
+   },
+   "bracket lower 1": {
+    "before": 375,
+    "after": 305
+   },
+   "bracket rib 1": {
+    "before": 269,
+    "after": 257
+   },
+   "bracket upper 1": {
+    "before": 278,
+    "after": 338
+   },
+   "bulkhead 0.87": {
+    "before": null,
+    "after": 319
+   },
+   "continuation 1": {
+    "before": 174,
+    "after": 196
+   },
+   "deck strip": {
+    "before": 144,
+    "after": 150
+   },
+   "ring drum": {
+    "before": 145,
+    "after": 202
+   },
+   "ring gusset": {
+    "before": 97,
+    "after": 143
+   },
+   "seat ring": {
+    "before": 121,
+    "after": 140
+   },
+   "side web": {
+    "before": 159,
+    "after": 164
+   },
+   "yaw tray 1": {
+    "before": 446,
+    "after": 155
+   }
+  },
+  "L3": {
+   "bay bulkhead 2": {
+    "before": 170,
+    "after": 170
+   },
+   "bay deck zone": {
+    "before": 266,
+    "after": 267
+   },
+   "bay web": {
+    "before": 149,
+    "after": 148
+   },
+   "bottom deck": {
+    "before": 155,
+    "after": 155
+   },
+   "bottom strip": {
+    "before": 152,
+    "after": 152
+   },
+   "bracket lower 2": {
+    "before": 247,
+    "after": 247
+   },
+   "bracket rib 2": {
+    "before": 313,
+    "after": 313
+   },
+   "bracket upper 2": {
+    "before": 236,
+    "after": 233
+   },
+   "continuation 2": {
+    "before": 186,
+    "after": 185
+   },
+   "deck strip": {
+    "before": 171,
+    "after": 171
+   },
+   "side web": {
+    "before": 223,
+    "after": 223
+   },
+   "top deck": {
+    "before": 150,
+    "after": 150
+   },
+   "yaw tray 2": {
+    "before": 157,
+    "after": 157
+   }
+  },
+  "L4": {
+   "bay bulkhead 3": {
+    "before": 168,
+    "after": 167
+   },
+   "bay deck zone": {
+    "before": 308,
+    "after": 309
+   },
+   "bay web": {
+    "before": 157,
+    "after": 157
+   },
+   "bottom deck": {
+    "before": 165,
+    "after": 165
+   },
+   "bottom strip": {
+    "before": 157,
+    "after": 157
+   },
+   "bracket lower 3": {
+    "before": 251,
+    "after": 249
+   },
+   "bracket rib 3": {
+    "before": 303,
+    "after": 303
+   },
+   "bracket upper 3": {
+    "before": 230,
+    "after": 230
+   },
+   "bulkhead -5.55": {
+    "before": 162,
+    "after": 161
+   },
+   "continuation 3": {
+    "before": 193,
+    "after": 193
+   },
+   "deck strip": {
+    "before": 171,
+    "after": 171
+   },
+   "side web": {
+    "before": 179,
+    "after": 179
+   },
+   "top deck": {
+    "before": 156,
+    "after": 156
+   },
+   "yaw tray 3": {
+    "before": 205,
+    "after": 210
+   }
+  }
+ },
+ "W4D": {
+  "L1": {
+   "bay bulkhead 0": {
+    "before": 227,
+    "after": 226
+   },
+   "bay deck zone": {
+    "before": 392,
+    "after": 426
+   },
+   "bay web": {
+    "before": 878,
+    "after": 290
+   },
+   "bay web ring": {
+    "before": 152,
+    "after": 152
+   },
+   "bottom deck": {
+    "before": 246,
+    "after": 245
+   },
+   "bottom strip": {
+    "before": 281,
+    "after": 289
+   },
+   "bracket lower 0": {
+    "before": 489,
+    "after": 321
+   },
+   "bracket rib 0": {
+    "before": 389,
+    "after": 379
+   },
+   "bracket upper 0": {
+    "before": 359,
+    "after": 318
+   },
+   "bulkhead 4.04": {
+    "before": 159,
+    "after": 155
+   },
+   "bulkhead 4.85": {
+    "before": 282,
+    "after": 271
+   },
+   "continuation 0": {
+    "before": 334,
+    "after": 242
+   },
+   "deck strip": {
+    "before": 294,
+    "after": 302
+   },
+   "side web": {
+    "before": 276,
+    "after": 270
+   },
+   "top deck": {
+    "before": 228,
+    "after": 230
+   },
+   "yaw tray 0": {
+    "before": 493,
+    "after": 238
+   }
+  },
+  "L2": {
+   "bay bulkhead 1": {
+    "before": 816,
+    "after": 246
+   },
+   "bay deck zone": {
+    "before": 359,
+    "after": 407
+   },
+   "bay web": {
+    "before": 215,
+    "after": 214
+   },
+   "bay web ring": {
+    "before": 128,
+    "after": 157
+   },
+   "bottom deck": {
+    "before": 228,
+    "after": 204
+   },
+   "bottom frame": {
+    "before": 269,
+    "after": 244
+   },
+   "bottom strip": {
+    "before": 212,
+    "after": 202
+   },
+   "bracket lower 1": {
+    "before": 495,
+    "after": 408
+   },
+   "bracket rib 1": {
+    "before": 349,
+    "after": 334
+   },
+   "bracket upper 1": {
+    "before": 352,
+    "after": 448
+   },
+   "bulkhead 0.87": {
+    "before": null,
+    "after": 421
+   },
+   "continuation 1": {
+    "before": 254,
+    "after": 269
+   },
+   "deck inside the ring": {
+    "before": 128,
+    "after": 131
+   },
+   "deck strip": {
+    "before": 200,
+    "after": 208
+   },
+   "ring drum": {
+    "before": 186,
+    "after": 258
+   },
+   "ring gusset": {
+    "before": 127,
+    "after": 190
+   },
+   "seat ring": {
+    "before": 162,
+    "after": 187
+   },
+   "side web": {
+    "before": 205,
+    "after": 214
+   },
+   "stiffener": {
+    "before": 155,
+    "after": 97
+   },
+   "yaw tray 1": {
+    "before": 581,
+    "after": 202
+   }
+  },
+  "L3": {
+   "bay bulkhead 2": {
+    "before": 218,
+    "after": 218
+   },
+   "bay deck zone": {
+    "before": 355,
+    "after": 356
+   },
+   "bay web": {
+    "before": 196,
+    "after": 192
+   },
+   "bay web ring": {
+    "before": 140,
+    "after": 140
+   },
+   "bottom deck": {
+    "before": 213,
+    "after": 213
+   },
+   "bottom strip": {
+    "before": 213,
+    "after": 213
+   },
+   "bracket lower 2": {
+    "before": 330,
+    "after": 330
+   },
+   "bracket rib 2": {
+    "before": 406,
+    "after": 406
+   },
+   "bracket upper 2": {
+    "before": 300,
+    "after": 297
+   },
+   "bulkhead -1.37": {
+    "before": 149,
+    "after": 149
+   },
+   "bulkhead -2.29": {
+    "before": 150,
+    "after": 151
+   },
+   "continuation 2": {
+    "before": 251,
+    "after": 251
+   },
+   "deck strip": {
+    "before": 229,
+    "after": 229
+   },
+   "side web": {
+    "before": 295,
+    "after": 296
+   },
+   "top deck": {
+    "before": 209,
+    "after": 209
+   },
+   "yaw tray 2": {
+    "before": 205,
+    "after": 205
+   }
+  },
+  "L4": {
+   "bay bulkhead 3": {
+    "before": 214,
+    "after": 214
+   },
+   "bay deck zone": {
+    "before": 406,
+    "after": 407
+   },
+   "bay web": {
+    "before": 203,
+    "after": 203
+   },
+   "bay web ring": {
+    "before": 128,
+    "after": 128
+   },
+   "bottom deck": {
+    "before": 228,
+    "after": 228
+   },
+   "bottom strip": {
+    "before": 225,
+    "after": 225
+   },
+   "bracket lower 3": {
+    "before": 332,
+    "after": 330
+   },
+   "bracket rib 3": {
+    "before": 393,
+    "after": 393
+   },
+   "bracket upper 3": {
+    "before": 295,
+    "after": 295
+   },
+   "bulkhead -4.54": {
+    "before": 144,
+    "after": 144
+   },
+   "bulkhead -5.55": {
+    "before": 214,
+    "after": 214
+   },
+   "continuation 3": {
+    "before": 272,
+    "after": 272
+   },
+   "deck strip": {
+    "before": 230,
+    "after": 230
+   },
+   "side web": {
+    "before": 235,
+    "after": 235
+   },
+   "top deck": {
+    "before": 212,
+    "after": 212
+   },
+   "yaw tray 3": {
+    "before": 267,
+    "after": 274
+   }
+  }
+ }
+}

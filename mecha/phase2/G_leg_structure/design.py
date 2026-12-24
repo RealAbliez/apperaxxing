@@ -77,8 +77,8 @@ BY=dict(L=1.35, yw=A.FW/2-A.FTW_/2, zd=A.FD/2-A.FTD/2, deckt=A.FTD, webt=A.FTW_,
 BY.update(ins_x=.560, ins_y=.790, ins=.022, insw=.030, inswu=.028, insu=.020, insw_y=.880, blkt=.018, blkt_y=.740, edge_x=.720, edge_y=.680, chf=.080, slotc=.296, slotr=.136, slotring=(.225,.040),     # deck-level bracket plate runs on into the frame as a thick deck insert (half width, inner edge); bulkheads thicker beside the web; round hole in the web for the yaw cylinder with a thick rim
  blk_x=.100, blk=.008, blk2_x=.4625, blk2=.007, man=(.200,.200), rim=.060, rimt=.012,      # two full bulkheads in line with the bracket ribs; outer bulkheads (package A's lines) with the same central opening |y|, |z| < 0.20 and a flat rim
  tray_z=.065, tray=.016, tray_y=(.180,.420), tray_x=.165, lugr=.080, lugt=.034)                          # yaw tray: two horizontal plates that carry the vertical base pins of the yaw cylinders, between the bulkheads and out to the side web
-BY.update(L1=dict(front=.350, tray_y0=.040, wrf=.350, tray=.026, mid=.017, edget=.020, bi=.021, endt=.030, endz=(.620,.300)),      # station L1, R1: the end plate of the frame stands 0.35 m ahead; the inner bracket plates and the yaw trays are welded to it, the trays over 0.24 m instead of 0.10 m
- L2=dict(top=.080, blk=.014, tongue_x=.170, tongue_y=.900, tongue=.020, tray=.020, man=(.150,-.230,-.030), blk2=.014, insu=.036, edgu=.030, bdu=.046, bi=.023, blkt=.030, web=.030, wru=.340, lowmid=.012, flange=(-.545,-.435,.020)))      # station L2, R2, under the slew ring: bulkheads end at z +0.08 inboard of y 0.82; the upper yaw tray runs on between the kingpin bulkheads as their top flange; smaller opening (half width, z from, z to); half-height rear outer bulkhead that carries the rear tray ends
+BY.update(L1=dict(front=.350, tray_y0=.040, wrf=.300, tray=.026, mid=.017, lowmid=.022, edget=.020, bi=.021, endt=.028, endz=(.620,.440)),      # station L1, R1: the end plate of the frame stands 0.35 m ahead; the inner bracket plates stop 50 mm behind it (they ended 6 mm from it before); the yaw trays are welded to it over 0.24 m instead of 0.10 m; the end plate is thicker round the cylinder window
+ L2=dict(top=.080, blk=.012, tongue_x=.170, tongue_y=.900, tongue=.020, tray=.020, man=(.150,-.230,-.030), blk2=.010, insu=.030, edgu=.022, bdu=.038, bi=.020, blkt=.031, web=.031, wru=.340, lowmid=.012, lowedge=.019, flange=(-.545,-.435,.020)))      # station L2, R2, under the slew ring: bulkheads end at z +0.08 inboard of y 0.82; the upper yaw tray runs on between the kingpin bulkheads as their top flange; smaller opening (half width, z from, z to); half-height rear outer bulkhead that carries the rear tray ends
 def bay_plates(kind='std'):
     """left half (y > 0) of the spine round one leg station; the right half is its mirror. kind std: L3, L4; L1: at the front end plate; L2: under the slew ring, bulkheads stop below the slew crank. Package A adds the end plate, ring, drum, gussets and its own bulkheads"""
     B=BY; P=[]; yw,zd,zi,L=B['yw'],B['zd'],B['zi'],B['L']; ry=B['yaw']-math.sqrt(B['eye']**2-B['rib_x']**2); S=B['strip']; c2=B['blk2_x']; m0,m1=B['man']; ty0,ty1=B['tray_y']
@@ -102,7 +102,7 @@ def bay_plates(kind='std'):
         for p in P:
             n=p['name']
             if n.startswith(('bracket inner','continuation')): p['pts']=[(1e3*q['wrf'] if v[0]>1e3*B['we']+1 else v[0],v[1],v[2]) for v in p['pts']]
-            if n.endswith('deck'): p['zones']=[(z,1e3*q['mid'] if t==1e3*B['mid'] else 1e3*q['edget'] if t==1e3*B['edget'] else t) for z,t in p['zones']]
+            if n.endswith('deck'): p['zones']=[(z,1e3*q['mid' if n[0]=='u' else 'lowmid'] if t==1e3*B['mid'] else 1e3*q['edget'] if t==1e3*B['edget'] else t) for z,t in p['zones']]
             if n.startswith('bracket inner'): p['t']=1e3*q['bi']
             if n.startswith('yaw tray'): p['t']=1e3*q['tray']; p['pts']=[(min(v[0],X),v[1],v[2]) for v in p['pts']]
         for z in (1,-1): add(f'yaw tray foot {z}',q['tray'],R(z*B['tray_z'],B['blk_x'],q['front'],q['tray_y0'],B['tray_y'][0]),holes=[],rings=[])
@@ -118,7 +118,7 @@ def bay_plates(kind='std'):
             if n.startswith('yaw tray'): p['t']=1e3*q['tray']
             if n.startswith('bracket inner'): p['t']=1e3*q['bi']
             if n=='bracket deck-level plate upper': p['t']=1e3*q['bdu']; p['pts']=[(math.copysign(1e3*q['wru'],v[0]) if abs(v[0])>1e3*B['we']+1 else v[0],v[1],v[2]) for v in p['pts']]
-            if n.endswith('deck'): p['zones']=[(z,{1e3*B['mid']:1e3*q['lowmid']}.get(t,t) if n[0]=='l' else {1e3*B['edget']:1e3*q['edgu'],1e3*B['insu']:1e3*q['insu'],1e3*B['inswu']:1e3*q['insu']}.get(t,t)) for z,t in p['zones']]
+            if n.endswith('deck'): p['zones']=[(z,{1e3*B['mid']:1e3*q['lowmid'],1e3*B['edget']:1e3*q['lowedge']}.get(t,t) if n[0]=='l' else {1e3*B['edget']:1e3*q['edgu'],1e3*B['insu']:1e3*q['insu'],1e3*B['inswu']:1e3*q['insu']}.get(t,t)) for z,t in p['zones']]
             if n=='side web': p['zones']=[(z,{1e3*B['web']:1e3*q['web']}.get(t,t)) for z,t in p['zones']]
             o.append(p)
         P=o; add('yaw tray tongue',q['tongue'],R(B['tray_z'],-q['tongue_x'],q['tongue_x'],0.,q['tongue_y']),holes=[],rings=[]); P.insert(0,P.pop()); add('yaw tray rear flange',q['flange'][2],R(B['tray_z'],*q['flange'][:2],0.,yw),holes=[],rings=[]); P.insert(0,P.pop())      # one plate with the upper tray; flange on top of the half-height rear bulkhead

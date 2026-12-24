@@ -25,8 +25,21 @@ def leg():
      pins={'package A sizes':sum(A_['pins'].values())},bearings={'package A':34.}); return q
 def bay(kind='std'):
     t=table(bay_plates(kind)); B=BY; bare=2*(plate(dict(t=1e3*B['deckt'],pts=mm([(-B['L'],0,0),(B['L'],0,0),(B['L'],B['yw'],0),(-B['L'],B['yw'],0)]))))+plate(dict(t=1e3*B['webt'],pts=mm([(-B['L'],0,-B['zd']),(B['L'],0,-B['zd']),(B['L'],0,B['zd']),(-B['L'],0,B['zd'])]))); return t,sum(t.values())-bare,bare
+def bays():
+    """steel over package A's bare spine at each station, one leg side, kg. L1: the spine ends 0.35 m ahead of the station; thicker end plate counted. L2: nothing counted inside the seat ring (radius 0.98 m, package A's forging), package A's upper deck is 14 mm there"""
+    B=BY; o={'L3':bay()[1],'L4':bay()[1]}; L,yw,zd=B['L'],B['yw'],B['zd']; X=B['L1']['front']; P=bay_plates('L1'); r=B['slotr']; c=B['slotc']-r
+    for p in P:
+        if p['name'].endswith('deck') or p['name']=='side web': p['pts']=[(min(q[0],1e3*X),q[1],q[2]) for q in p['pts']]; p['zones']=[([(min(q[0],1e3*X),q[1],q[2]) for q in z],t) for z,t in p['zones']]
+        if p['name']=='side web': p['holes']=p['holes'][1:]; p['rings']=p['rings'][1:]; p['cuts']=[mm([(c,yw,-r),(X,yw,-r),(X,yw,r),(c,yw,r)])]
+    w0,w1=A.FEW[0],A.FEW[1]; ey,ez=B['L1']['endz']; ez=min(ez,zd); end=2*ez*ey-(ey-w0)*(A.FEW[3]-A.FEW[2]); rect=lambda a,b,t:a*b*t*RHO
+    o['L1']=sum(table(P).values())+end*(B['L1']['endt']-A.FBE)*RHO-2*rect(L+X,yw,B['deckt'])-rect(L+X,2*zd,B['webt'])
+    P=bay_plates('L2'); s_=-330.; ring=dict(t=0.,pts=mm([(-L,0,zd),(L,0,zd),(L,yw,zd),(-L,yw,zd)]),holes=[]); base=dict(ring,t=1e3*A.STR,rings=[((s_,0.,1e3*zd),980.,0.)])
+    for p in P:
+        if p['name']=='upper deck': p['t']=1e3*A.STR; p['rings']=[((s_,0.,1e3*zd),980.,0.)]; p['zones']=[(z,max(t,1e3*A.STR)) for z,t in p['zones']]
+        if p['name'].startswith('yaw tray') and 'tongue' not in p['name'] and 'flange' not in p['name']: p['pts']=[(520. if q[0]>400 else q[0],q[1],q[2]) for q in p['pts']]
+    o['L2']=sum(table(P).values())-plate(base)-rect(2*L,yw,B['deckt'])-rect(2*L,2*zd,B['webt']); return dict(sorted(o.items()))
 if __name__=='__main__':
     q=leg(); T={k:sum(v.values()) for k,v in q.items()}; print('per leg, kg:',{k:round(v) for k,v in T.items()},'total',round(sum(T.values())),'working allowance 2800'); [print(' ',k,{a:round(b) for a,b in v.items()}) for k,v in q.items()]
     for n,P in (('tibia',tibia_plates()),('coxa',coxa_plates()),('femur',femur_plates())): print(n,{k:round(v) for k,v in table(P).items()})
-    t,x,b=bay(); print('frame bay, one leg side, kg:',{k:round(v) for k,v in t.items()}); print(f'steel over the bare {1e3*BY["deckt"]:.0f} mm spine {x:.0f} kg (package A had 562 in the same place: brackets 345, front extra 23, strips 94, anchors 22, station bulkheads 78; working allowance 930)')
-    json.dump(dict(leg={k:{a:round(b,1) for a,b in v.items()} for k,v in q.items()},leg_total=round(sum(T.values()),1),leg_limit=2800,plates={n:{k:round(v,1) for k,v in table(P).items()} for n,P in (('tibia',tibia_plates()),('coxa',coxa_plates()),('femur',femur_plates()))},bay={k:round(v,1) for k,v in t.items()},bay_extra=round(x,1),bay_limit=930),open(HERE/'results_mass.json','w'),indent=1)
+    t,x,b=bay(); Y=bays(); print('steel over the spine at each station, one side:',{k:round(v) for k,v in Y.items()},'all eight bays',round(2*sum(Y.values())),'kg, average',round(sum(Y.values())/4)); print('frame bay, one leg side, kg:',{k:round(v) for k,v in t.items()}); print(f'steel over the bare {1e3*BY["deckt"]:.0f} mm spine {x:.0f} kg (package A had 562 in the same place: brackets 345, front extra 23, strips 94, anchors 22, station bulkheads 78; working allowance 930)')
+    json.dump(dict(leg={k:{a:round(b,1) for a,b in v.items()} for k,v in q.items()},leg_total=round(sum(T.values()),1),leg_limit=2800,plates={n:{k:round(v,1) for k,v in table(P).items()} for n,P in (('tibia',tibia_plates()),('coxa',coxa_plates()),('femur',femur_plates()))},bay={k:round(v,1) for k,v in t.items()},bay_extra=round(x,1),bay_limit=930,bays_by_station={k:round(v,1) for k,v in Y.items()},all_eight_bays=round(2*sum(Y.values()))),open(HERE/'results_mass.json','w'),indent=1)

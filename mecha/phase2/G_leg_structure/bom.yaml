@@ -84,15 +84,15 @@
   source: masses.py, design.py
   status: cup, ribs and sole by solid finite elements; retaining ring, cleats, boot and springs as package A, resized by proportion
 - id: G-FR-01
-  name: 'Frame bay steel at one leg: kingpin brackets, deck inserts, web insert, bulkheads, yaw tray; mass above the bare spine plate (replaces A brackets, anchors, station strips and station bulkheads)'
+  name: 'Frame bay steel at one leg, L3, R3, L4, R4: kingpin brackets, deck inserts, web insert, bulkheads, yaw tray; mass above the bare 10 mm spine plate'
   assembly: FR
-  qty: 8
+  qty: 4
   make_or_buy: make
   maker: to be tendered
   model: drawing, not yet made
-  unit_mass_kg: 892.2
+  unit_mass_kg: 895.3
   unit_cost_gbp:
-    value: 17840.0
+    value: 17910.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 26
@@ -100,6 +100,40 @@
   supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
   source: masses.py, design.py
   status: designed with shell finite elements; weld procedure, HFMI and NDT plan TO VERIFY
+- id: G-FR-03
+  name: 'Frame bay steel at one leg, L1, R1, at the end plate: kingpin brackets, deck inserts, web insert, bulkheads, yaw tray; mass above the bare 10 mm spine plate; includes the thicker end plate'
+  assembly: FR
+  qty: 2
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing, not yet made
+  unit_mass_kg: 972.6
+  unit_cost_gbp:
+    value: 19450.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement, as package A'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: masses.py, design.py
+  status: designed with shell finite elements; weld procedure, HFMI and NDT plan TO VERIFY; 43 kg over the 930 kg allowance, awaiting the lead
+- id: G-FR-04
+  name: 'Frame bay steel at one leg, L2, R2, under the slew ring: kingpin brackets, deck inserts, web insert, bulkheads, yaw tray; mass above the bare 10 mm spine plate'
+  assembly: FR
+  qty: 2
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing, not yet made
+  unit_mass_kg: 968.9
+  unit_cost_gbp:
+    value: 19380.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement, as package A'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: masses.py, design.py
+  status: designed with shell finite elements; weld procedure, HFMI and NDT plan TO VERIFY; 39 kg over the 930 kg allowance, awaiting the lead
 - id: G-LG-06
   name: Bracket for the hip and knee limiter block on the coxa
   assembly: LG

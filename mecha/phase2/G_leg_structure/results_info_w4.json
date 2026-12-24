@@ -42,41 +42,41 @@
  "femur": {
   "mesh_mm": 50.0,
   "mass_now_kg": 666.2,
-  "mass_info_kg": 614.6,
+  "mass_info_kg": 628.0,
   "highest_mid_plate_MPa": {
    "W1": [
-    206.0,
+    166.0,
     "web"
    ],
    "W4": [
-    267.8,
+    217.4,
     "web"
    ],
    "W4D": [
-    343.5,
+    277.4,
     "web"
    ]
   },
-  "shortest_life_h": 12682
+  "shortest_life_h": 13229
  },
  "bay": {
-  "mesh_mm": 75.0,
+  "mesh_mm": 60.0,
   "mass_now_kg": 895.3,
-  "mass_info_kg": 809.2,
+  "mass_info_kg": 839.2,
   "highest_mid_plate_MPa": {
    "W1": [
-    247.7,
-    "bracket inner plate lower"
+    158.8,
+    "bracket deck-level plate lower"
    ],
    "W4": [
-    298.7,
-    "bracket inner plate lower"
+    196.4,
+    "bracket deck-level plate lower"
    ],
    "W4D": [
-    400.9,
-    "bracket inner plate lower"
+    262.7,
+    "side web"
    ]
   },
-  "shortest_life_h": 4664
+  "shortest_life_h": 5542
  }
 }

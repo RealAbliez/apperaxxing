@@ -3,11 +3,11 @@ import sys,json,importlib; import fe; from fe import np; from design import HERE
 part,sz=sys.argv[1],float(sys.argv[2]); sys.argv=['x']; o={}; res=[]; fe.Model._post0=fe.Model._post; log=[]
 def post(s,X,EL): log.append((s.ST.copy(),s.U.copy())); s._post0(X,EL)
 fe.Model._post=post
-if part=='stud':
+if part in ('stud','socket'):
     import fe_ankle as M; real=M.solid      # same mesh both ways
     def both(*a):
         fe.MULTI=True; r=real(*a); log.append((r[2],r[2]*0)); fe.MULTI=False; r=real(*a); log.append((r[2],r[2]*0)); return r
-    M.solid=both; M.stud(sz)
+    M.solid=both; getattr(M,part)(sz)
 else:
     M=importlib.import_module('fe_'+part); solve=fe.Model.solve
     def both(s,*a,**k): fe.MULTI=True; solve(s,*a,**k); fe.MULTI=False; return solve(s,*a,**k)
