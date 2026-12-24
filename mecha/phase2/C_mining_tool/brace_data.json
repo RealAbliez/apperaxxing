@@ -75,70 +75,289 @@
  },
  "rake_nom": 0.98,
  "rake_low": 0.54,
+ "boom_sections_mm": [
+  [
+   318,
+   213,
+   8,
+   8
+  ],
+  [
+   286,
+   427,
+   8,
+   6
+  ],
+  [
+   260,
+   220,
+   8,
+   6
+  ]
+ ],
+ "stick_sections_mm": [
+  [
+   294,
+   220,
+   8,
+   6
+  ],
+  [
+   318,
+   415,
+   8,
+   6
+  ],
+  [
+   200,
+   200,
+   10,
+   6
+  ]
+ ],
+ "old_boom_MPa": 84,
+ "old_stick_MPa": 126,
+ "pins": {
+  "foot": {
+   "d": 80,
+   "shear": 93,
+   "bending": 187,
+   "force_kN": 938
+  },
+  "elbow": {
+   "d": 80,
+   "shear": 64,
+   "bending": 128,
+   "force_kN": 645
+  },
+  "wrist": {
+   "d": 65,
+   "shear": 68,
+   "bending": 167,
+   "force_kN": 450
+  },
+  "lift": {
+   "d": 70,
+   "shear": 30,
+   "bending": 85,
+   "force_kN": 230
+  },
+  "stick": {
+   "d": 70,
+   "shear": 38,
+   "bending": 107,
+   "force_kN": 289
+  },
+  "blade": {
+   "d": 50,
+   "shear": 17,
+   "bending": 62,
+   "force_kN": 68
+  },
+  "swing": {
+   "d": 60,
+   "shear": 30,
+   "bending": 91,
+   "force_kN": 172
+  }
+ },
+ "lugs": {
+  "boom foot, web 6 + doubler 10": [
+   115,
+   0.4
+  ],
+  "lift lug on the boom": [
+   73,
+   0.1
+  ],
+  "stick cylinder base lug": [
+   61,
+   0.06
+  ],
+  "stick tail lug": [
+   74,
+   0.1
+  ],
+  "elbow cheek": [
+   79,
+   0.13
+  ],
+  "wrist cheek": [
+   87,
+   0.17
+  ]
+ },
+ "work_deg": {
+  "right foothold near": {
+   "boom": 9.7,
+   "stick": -68.4,
+   "swing": -19
+  },
+  "right foothold far": {
+   "boom": 5.8,
+   "stick": -59.1,
+   "swing": -22
+  },
+  "toe right": {
+   "boom": 13.3,
+   "stick": -84.0,
+   "swing": -25
+  },
+  "toe centre": {
+   "boom": 13.6,
+   "stick": -90.1,
+   "swing": -22
+  },
+  "toe centre far": {
+   "boom": 12.5,
+   "stick": -78.9,
+   "swing": -23
+  },
+  "toe left": {
+   "boom": 12.8,
+   "stick": -80.7,
+   "swing": -7
+  },
+  "left foothold near": {
+   "boom": 6.3,
+   "stick": -60.1,
+   "swing": 10
+  },
+  "left foothold far": {
+   "boom": 1.5,
+   "stick": -51.0,
+   "swing": 5
+  }
+ },
  "cylinders": {
   "lift": {
    "n": 2,
    "bore": 125,
    "rod": 80,
-   "bar": 189,
-   "stroke": 0.56,
+   "bar": 317,
+   "stroke": 0.62,
    "pins": [
-    1.41,
-    1.94
+    1.47,
+    2.06
    ],
-   "kg_each": 86
+   "buckling": 6.0,
+   "push_kN": 325,
+   "pull_kN": 459,
+   "kg_solid": 90.8,
+   "kg_each": 80.4,
+   "rod_MPa": 65
   },
   "stick": {
    "n": 1,
-   "bore": 160,
-   "rod": 100,
-   "bar": 215,
-   "stroke": 0.79,
+   "bore": 140,
+   "rod": 90,
+   "bar": 320,
+   "stroke": 0.83,
    "pins": [
-    1.32,
-    2.08
+    1.68,
+    2.48
    ],
-   "kg_each": 176
+   "buckling": 3.9,
+   "push_kN": 280,
+   "pull_kN": 289,
+   "kg_solid": 139.3,
+   "kg_each": 123.0,
+   "rod_MPa": 65
   },
   "blade": {
    "n": 1,
-   "bore": 100,
-   "rod": 70,
-   "bar": 243,
-   "stroke": 0.45,
-   "kg_each": 51
+   "bore": 80,
+   "rod": 50,
+   "bar": 224,
+   "stroke": 0.24,
+   "push_kN": 68,
+   "pull_kN": 68,
+   "kg_solid": 21.2,
+   "kg_each": 18.9,
+   "rod_MPa": 50
   },
   "swing": {
    "n": 1,
-   "bore": 125,
-   "rod": 80,
-   "bar": 251,
-   "stroke": 0.4,
-   "kg_each": 72
+   "bore": 110,
+   "rod": 70,
+   "bar": 305,
+   "stroke": 0.34,
+   "push_kN": 172,
+   "pull_kN": 172,
+   "kg_solid": 50.0,
+   "kg_each": 44.6,
+   "rod_MPa": 64
   }
  },
+ "mounts": {
+  "lift": [
+   0.05,
+   0.66,
+   2.1,
+   0.31
+  ],
+  "stick": [
+   1.15,
+   0.28,
+   -0.65,
+   0.01
+  ]
+ },
  "stress": {
-  "boom foot": 154,
-  "stick at elbow": 132
+  "boom": 177,
+  "stick": 176,
+  "blade": 141,
+  "post": 148
+ },
+ "life": {
+  "boom": {
+   "damage": 0.43,
+   "cycles": 166228,
+   "raking_h": 1154,
+   "machine_h": 11544
+  },
+  "stick": {
+   "damage": 0.57,
+   "cycles": 126916,
+   "raking_h": 881,
+   "machine_h": 8814
+  }
  },
  "mass_kg": {
-  "boom": 701,
-  "stick": 526,
-  "blade_and_link": 430,
-  "swing_post": 300,
-  "cylinders": 471,
-  "hoses_pins": 230
+  "boom": 415,
+  "stick": 346,
+  "blade": 280,
+  "swing_post": 289,
+  "cylinders": 347,
+  "pins_and_bushes": 121,
+  "holding_valves": 30,
+  "hoses_with_oil": 74,
+  "guards": 25,
+  "not_drawn_8pc": 154
  },
- "total_kg": 2658,
+ "total_kg": 2081,
+ "solid_rods_kg": 45,
  "post": {
   "xy": [
    2.1,
    -1.15
   ],
   "z": 2.7,
-  "moment_kNm": 312,
-  "bearing_kN": 521,
-  "design_force_kN": 45.0
+  "moment_kNm": 303,
+  "bearing_kN": 506,
+  "design_force_kN": 45.0,
+  "lift_base_z": 3.36
  },
- "park": "swing 20 deg outwards, blade at z about 3.2 while cutting"
+ "park": {
+  "boom_deg": 70.0,
+  "stick_deg": -60.0,
+  "swing_deg": -20.0,
+  "blade_tilt_deg": 0.0
+ },
+ "flow_l_min": {
+  "lift": 177,
+  "stick": 111,
+  "blade": 36,
+  "swing": 68
+ }
 }

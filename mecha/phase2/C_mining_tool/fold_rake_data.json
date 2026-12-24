@@ -1,0 +1,169 @@
+{
+ "1.9": {
+  "right foothold near": [
+   -9
+  ],
+  "right foothold far": [
+   -9
+  ],
+  "toe right": [
+   -9
+  ],
+  "toe centre": [
+   -0.24,
+   0,
+   -3,
+   -48
+  ],
+  "toe centre far": [
+   -9
+  ],
+  "toe left": [
+   -9
+  ],
+  "left foothold near": [
+   -9
+  ],
+  "left foothold far": [
+   -9
+  ]
+ },
+ "2.3": {
+  "right foothold near": [
+   -9
+  ],
+  "right foothold far": [
+   -9
+  ],
+  "toe right": [
+   0.13,
+   -21,
+   0,
+   -33
+  ],
+  "toe centre": [
+   0.09,
+   0,
+   0,
+   -33
+  ],
+  "toe centre far": [
+   0.04,
+   0,
+   -3,
+   -28
+  ],
+  "toe left": [
+   0.13,
+   21,
+   0,
+   -33
+  ],
+  "left foothold near": [
+   -9
+  ],
+  "left foothold far": [
+   -9
+  ]
+ },
+ "2.8": {
+  "right foothold near": [
+   0.1,
+   -30,
+   3,
+   -26
+  ],
+  "right foothold far": [
+   -0.15,
+   -39,
+   -3,
+   -28
+  ],
+  "toe right": [
+   0.46,
+   -21,
+   6,
+   -19
+  ],
+  "toe centre": [
+   0.38,
+   0,
+   6,
+   -19
+  ],
+  "toe centre far": [
+   0.47,
+   3,
+   6,
+   -23
+  ],
+  "toe left": [
+   0.46,
+   21,
+   6,
+   -19
+  ],
+  "left foothold near": [
+   0.1,
+   30,
+   3,
+   -26
+  ],
+  "left foothold far": [
+   -0.15,
+   39,
+   -3,
+   -28
+  ]
+ },
+ "3.3": {
+  "right foothold near": [
+   0.4,
+   -30,
+   12,
+   -17
+  ],
+  "right foothold far": [
+   0.36,
+   -28,
+   9,
+   -24
+  ],
+  "toe right": [
+   0.47,
+   -21,
+   12,
+   -13
+  ],
+  "toe centre": [
+   0.37,
+   0,
+   12,
+   -13
+  ],
+  "toe centre far": [
+   0.47,
+   7,
+   15,
+   -18
+  ],
+  "toe left": [
+   0.47,
+   21,
+   12,
+   -13
+  ],
+  "left foothold near": [
+   0.4,
+   30,
+   12,
+   -17
+  ],
+  "left foothold far": [
+   0.36,
+   30,
+   9,
+   -24
+  ]
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "parked upright: boom 70, stick -60 deg, swing 20 deg outwards": {
+  "H arm, all 192 poses": 0.18,
+  "cab": 1.43,
+  "roll frame 4 t": 1.02,
+  "roll frame 5 t": 1.02,
+  "roll frame 6": 0.52,
+  "legs standing, slew +/-40": 0.24,
+  "legs walking, any pose, slew 0": 0.12,
+  "hip frame": 0.36,
+  "rock face at x 5.825, slew +/-30": 0.52,
+  "top z": 6.49,
+  "outermost y": -2.92,
+  "where": {
+   "roll frame 4 t": [
+    "pMR-fR",
+    -40
+   ],
+   "roll frame 5 t": [
+    "pMR-fR",
+    -40
+   ],
+   "roll frame 6": [
+    "pMR-fR",
+    -40
+   ]
+  }
+ },
+ "parked as filed before: boom 45, stick -59 deg, swing 20 deg outwards": {
+  "H arm, all 192 poses": 0.18,
+  "cab": 1.43,
+  "roll frame 4 t": 1.01,
+  "roll frame 5 t": 1.0,
+  "roll frame 6": 0.48,
+  "legs standing, slew +/-40": -0.13,
+  "legs walking, any pose, slew 0": -0.36,
+  "hip frame": 0.36,
+  "rock face at x 5.825, slew +/-30": -0.67,
+  "top z": 5.74,
+  "outermost y": -3.34,
+  "where": {
+   "roll frame 4 t": [
+    "pMR-fR",
+    -40
+   ],
+   "roll frame 5 t": [
+    "pMR-fR",
+    -40
+   ],
+   "roll frame 6": [
+    "pMR-fR",
+    -40
+   ]
+  }
+ },
+ "raking": {
+  "cutting_arm_deg": [
+   77,
+   -4,
+   -28
+  ],
+  "gap": 0.31,
+  "way": {
+   "right foothold near": [
+    0.14,
+    "stick, then boom and swing"
+   ],
+   "right foothold far": [
+    0.27,
+    "stick, then boom and swing"
+   ],
+   "toe right": [
+    0.31,
+    "stick, then boom and swing"
+   ],
+   "toe centre": [
+    0.36,
+    "stick, then boom and swing"
+   ],
+   "toe centre far": [
+    0.36,
+    "stick, then boom and swing"
+   ],
+   "toe left": [
+    0.33,
+    "stick, then boom and swing"
+   ],
+   "left foothold near": [
+    0.09,
+    "stick, then boom and swing"
+   ],
+   "left foothold far": [
+    0.26,
+    "stick, then boom and swing"
+   ]
+  }
+ }
+}

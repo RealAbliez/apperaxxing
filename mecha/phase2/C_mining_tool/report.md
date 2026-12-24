@@ -134,8 +134,24 @@ Raising from toe to crest takes 20 s at 400 l/min, only with the cutter stopped.
 
 Run with my last arm masses, 6 327 kg without the cutter. H's draft adds up to about the same; rerun when H is final.
 
-## 7. Brace arm, dust and rockfall
-- **Brace and rake arm, unchanged:** swing post at x 2.10, y -1.15 m, bearings 0.60 m apart, 312 kNm to the torso; boom 3.20 m, stick 3.00 m, blade 1.80 x 0.65 m; design force 45 kN and 15 kN sideways. The blade reaches the ground from y -3.4 to +3.4 m. **Bracing is worth nothing:** do not lean on it while cutting.
+## 7. Rake arm, dust and rockfall
+**Slimmed rake arm (`brace.py`, `brace_park.py`): 2 081 kg instead of 2 658**, within the 2 120 asked for. Same 45 kN (15 kN sideways), same reach, same blade and rake rate; limits unchanged. 1 927 kg is itemised and 154 kg is an 8 % reserve. It needs bored cylinder rods; solid rods add 45 kg. I would plan with 2 120 and expect 1 930 to 2 250 until drawings and finite elements exist.
+
+| Part | Now | Was, kg | New, kg | Highest stress (limit 180 MPa) |
+|---|---|---|---|---|
+| Boom, S690QL, tapered | 320 x 210 at the foot, 290 x 440 at the lift lug, 260 x 220 mm at the elbow; flange 8, web 8 then 6 mm | 701 | 415 | 177 |
+| Stick, S690QL, tapered | 320 x 415 to 200 x 200 mm; flange 8 to 10, web 6 mm | 526 | 346 | 176 |
+| Blade 1.80 x 0.65 m | Closed wedge box, 8 and 6 mm skins, bolted edge, no link | 430 | 280 | 141 |
+| Swing post | Bearings at z 2.46 and 3.06 m, lift base at 3.36 m | 300 | 289 | 148 |
+| Cylinders | Lift 2 x 125/80, stick 140/90, blade 80/50, swing 110/70, at 317 / 320 / 224 / 305 bar (limit 320) | 471 | 347 | - |
+| Pins, valves, hoses, guards | Pins 50 to 80 mm | 230 | 250 | Shear 93 (150), bending 187 (350) |
+
+- **Checked harder than before:** every 0.1 m along both beams, with the full force at a blade corner too. **Life 8 814 machine hours** (need 5 000), at 10 % clearing time: 881 hours of raking. An independent solution of the statics agrees.
+- **Load on the torso:** 303 kNm (was 312), 506 kN at each bearing.
+- **Fault in my earlier design, corrected:** the lift cylinder base hung below the boom foot at about z 2.1 m, in the frame deck and the R2 leg tops. It now sits above the boom foot.
+- **The filed parked position fails:** it reaches 0.67 m into the rock face at 30 deg slew and touches the front legs. **New: parked upright,** boom 70 deg, stick folded back to -60 deg, swing 20 deg outwards. Smallest gaps: H's arm in all 192 poses 0.18 m, D's roll frame 1.02 m (0.52 with the forward pads of set 6), standing legs 0.24, walking legs 0.12, rock 0.52, cab 1.43. All eight raking spots can be reached from there with the cutting arm raised (boom 77 deg); tightest gap 0.09 m.
+- **Open:** the parked arm stands 6.49 m high, above the roll frame pads at 5.9 m, and D's roll runs have it low. D must rerun. Finite elements, 6 mm webs under rock impact and shaking while cutting are not checked. **Bracing is worth nothing:** do not lean on it while cutting.
+- **Information only: a folding rake on the cutter flange** cannot clear the footholds at the 1.9 m length assumed. It needs about 3.3 m from the wrist to reach all eight spots past the front legs (`fold_rake.py`). With that length and the same 1.8 m blade R20 is possible on paper, only between cuts. Its mass would be nearer 900 kg than 650 (my estimate), and where the 2.45 m long cutter goes meanwhile is not solved.
 - **Dust:** four full-cone nozzles, 0.8 l/min each at 5-6 bar, 691 l of the 700 l tank per shift. Unproven until the trial. **Rockfall:** bolted 12 mm S690 covers.
 
 ## 8. Requirement results
@@ -154,7 +170,9 @@ Run with my last arm masses, 6 327 kg without the cutter. H's draft adds up to a
 | Slew relief shut | To 45 % swing with damper and levelling | - | Pass once fitted |
 | **M1 held, down and back / crest sump** | 76 / 83 kN | 92 | **Fail on peaks** |
 | **Raising near the crest, 15 bar return** | 0.75; 1.11 with 75 bar | 1.0 | **Fail until the relief is changed** |
-| Brace arm stress | 154 MPa | 180 | Pass |
+| Rake arm stress; life | 177 MPa; 8 814 h | 180; 5 000 | Pass |
+| Rake arm mass | 2 081 kg with 8 % reserve | 2 120 | Pass, 2 % |
+| Rake arm parked in a roll | Stands 0.6 m above the roll frame pads | - | **Open, D** |
 
 ## 9. Better if money allows
 | Part | What it improves | Cost, GBP (rough estimate) |
@@ -174,4 +192,5 @@ Run with my last arm masses, 6 327 kg without the cutter. H's draft adds up to a
 - **CR-C16 (B):** shared 12 l/min cap and non-bypass 3 micron filter; slew damper; tilt pull relief 51 to 75 bar.
 - **CR-C17 (E, B):** level the body by up to 5 deg before each station.
 - **CR-C18 (lead):** record R11 as "calculated, not proven", middle estimate below target.
+- **CR-C20 (A):** rake post bearings z 2.46 and 3.06 m, post top about 3.5 m, 303 kNm. **CR-C21 (D):** rerun the roll with the rake parked upright: centre of mass x 3.0, y -1.5, z 3.8 m, top at 6.49 m; check the view to the right. **CR-C22 (B):** rake cylinders above, bored rods.
 - **CR-C19 (H):** cab gap 59 mm; keep the LB40 hole pattern.

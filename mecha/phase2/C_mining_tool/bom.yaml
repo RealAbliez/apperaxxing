@@ -344,13 +344,13 @@ items:
   mass_basis: allowance, not a maker figure
   status: nozzle maker and part number TO VERIFY
 - id: C-BR-01
-  name: Brace boom box 400 x 500, 10 mm, S690QL, 3.20 m
+  name: 'Rake arm boom, tapered S690QL box 320 x 210 to 290 x 440 to 260 x 220 mm, flange 8, web 8 and 6 mm, 3.20 m'
   assembly: AB
   qty: 1
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 701
+  unit_mass_kg: 415
   unit_cost_gbp:
     value: 10000
     basis: engineering estimate, no quotation
@@ -359,15 +359,15 @@ items:
     basis: engineering estimate, no quotation
   supplier: UK heavy fabricator, welding to EN 1090-2 EXC3 or ISO 5817 B; not selected
   source: brace.py
-  status: FEA open
+  status: 'slimmed for D-40; FEA open'
 - id: C-BR-02
-  name: Brace stick box 340 x 420, flange 10, web 8 mm, S690QL, 3.00 m
+  name: 'Rake arm stick, tapered S690QL box 320 x 415 to 200 x 200 mm, flange 8 and 10, web 6 mm, 3.00 m, tail 0.65 m'
   assembly: AB
   qty: 1
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 526
+  unit_mass_kg: 346
   unit_cost_gbp:
     value: 8000
     basis: engineering estimate, no quotation
@@ -376,15 +376,15 @@ items:
     basis: engineering estimate, no quotation
   supplier: UK heavy fabricator, welding to EN 1090-2 EXC3 or ISO 5817 B; not selected
   source: brace.py
-  status: FEA open
+  status: 'slimmed for D-40; FEA open'
 - id: C-BR-03
-  name: Rake blade 1.80 x 0.65 m with bolt-on wear edge and tilt link
+  name: 'Rake blade 1.80 x 0.65 m, closed wedge box, skins 8 and 6 mm, bolted wear edge 150 x 25 mm'
   assembly: AB
   qty: 1
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 430
+  unit_mass_kg: 280
   unit_cost_gbp:
     value: 5000
     basis: engineering estimate, no quotation
@@ -393,15 +393,15 @@ items:
     basis: engineering estimate, no quotation
   supplier: UK heavy fabricator, welding to EN 1090-2 EXC3 or ISO 5817 B; not selected
   source: brace.py
-  status: estimated mass
+  status: 'calculated by hand; wear steel grade TO VERIFY'
 - id: C-BR-04
-  name: Swing post casting or weldment with bearings 0.60 m apart
+  name: 'Swing post, S690QL weldment, bearings 0.60 m apart, lift cylinder base above the boom foot'
   assembly: AB
   qty: 1
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 300
+  unit_mass_kg: 289
   unit_cost_gbp:
     value: 8000
     basis: engineering estimate, no quotation
@@ -410,15 +410,15 @@ items:
     basis: engineering estimate, no quotation
   supplier: UK heavy fabricator, welding to EN 1090-2 EXC3 or ISO 5817 B; not selected
   source: brace.py
-  status: estimated mass; A to confirm the seat
+  status: 'calculated by hand; A to confirm the seat (CR-C20)'
 - id: C-CY-04
-  name: Brace lift cylinder 125/80, stroke 0.56 m
+  name: 'Rake lift cylinder 125/80, stroke 0.62 m, bored rod'
   assembly: AB
   qty: 2
   make_or_buy: make to specification
   maker: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   model: no standard part number
-  unit_mass_kg: 86
+  unit_mass_kg: 80.4
   unit_cost_gbp:
     value: 3500
     basis: engineering estimate, no quotation
@@ -427,15 +427,15 @@ items:
     basis: engineering estimate, no quotation
   supplier: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   source: brace.py
-  status: TO VERIFY
+  status: 'bored rod and closed length TO VERIFY with the maker'
 - id: C-CY-05
-  name: Brace stick cylinder 160/100, stroke 0.79 m
+  name: 'Rake stick cylinder 140/90, stroke 0.83 m, bored rod'
   assembly: AB
   qty: 1
   make_or_buy: make to specification
   maker: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   model: no standard part number
-  unit_mass_kg: 176
+  unit_mass_kg: 123.0
   unit_cost_gbp:
     value: 5500
     basis: engineering estimate, no quotation
@@ -444,15 +444,15 @@ items:
     basis: engineering estimate, no quotation
   supplier: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   source: brace.py
-  status: TO VERIFY
+  status: 'bored rod and closed length TO VERIFY with the maker'
 - id: C-CY-06
-  name: Blade cylinder 100/70, stroke 0.45 m
+  name: 'Blade cylinder 80/50, stroke 0.24 m, bored rod'
   assembly: AB
   qty: 1
   make_or_buy: make to specification
   maker: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   model: no standard part number
-  unit_mass_kg: 51
+  unit_mass_kg: 18.9
   unit_cost_gbp:
     value: 2500
     basis: engineering estimate, no quotation
@@ -461,15 +461,15 @@ items:
     basis: engineering estimate, no quotation
   supplier: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   source: brace.py
-  status: TO VERIFY
+  status: 'bored rod and closed length TO VERIFY with the maker'
 - id: C-CY-07
-  name: Swing cylinder 125/80, stroke 0.40 m
+  name: 'Swing cylinder 110/70, stroke 0.34 m, bored rod'
   assembly: AB
   qty: 1
   make_or_buy: make to specification
   maker: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   model: no standard part number
-  unit_mass_kg: 72
+  unit_mass_kg: 44.6
   unit_cost_gbp:
     value: 3000
     basis: engineering estimate, no quotation
@@ -478,15 +478,15 @@ items:
     basis: engineering estimate, no quotation
   supplier: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   source: brace.py
-  status: TO VERIFY
+  status: 'bored rod and closed length TO VERIFY with the maker'
 - id: C-HO-02
-  name: Brace arm hoses, pins, bushes and guards
+  name: 'Rake arm hoses with oil, pins, bushes and guards'
   assembly: AB
   qty: 1
   make_or_buy: buy
   maker: not selected
   model: null
-  unit_mass_kg: 230
+  unit_mass_kg: 220
   unit_cost_gbp:
     value: 7000
     basis: engineering estimate, no quotation
