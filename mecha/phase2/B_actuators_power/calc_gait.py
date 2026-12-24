@@ -3,12 +3,12 @@ import json,time; from legflow import *
 t0=time.time(); az_given=None; W=f.masses(c,'walk')[0]*g/1e3; CG=f.masses(c,'walk')[1]; FEET={x['id']:np.array(x['foot'],float) for x in c['legs']}; out={}
 def P_(s): print('\n== '+s)
 # ---------------------------------------------------------------- design settings of this package
-GL=c['gait_level']; B=dict(rail_pre=14.,pre_V0=50.,pre_p0=9.,rail_sw=200.,hp_margin=30.,hp_max=300.,dp_sec=16.,q_sec=200.,nsp=dict(hip=1,knee=3,yaw=1),dp_hose=3.,q_line=dict(hip=250.,knee=640.,yaw=200.),dp_hv=10.,q_hv=300.,hv={'hip':(1,1),'knee':(2,2),'yaw':(1,2)},p_ret=3.,dp_pre=1.35,K_oil=1.2e9,q_rv=20.,foot_k=14.8e6,eta_pump=.90,eta_gear=.97,f_level=.15,tt_level=GL['transfer_s'],tt_slope=GL['transfer_s'],lift=GL['lift_m'],Q_or=100.,p_sw=180.,reg=dict(level=280.,slope=200.))
-# rail_pre: prefill rail bar gauge at start of swing, pre_V0 corner accumulator l, pre_p0 its precharge bar gauge; dp_sec at q_sec: CMA200 rating per spool (S-B2), nsp spools in parallel; dp_hose at q_line: hose and fittings, knee rod DN38, others DN25-32 [A-B4]; dp_pre at 1 000 l/min: three DN50 prefill hoses per leg [A-B4]; dp_hv at q_hv: one Danfoss 4CK300 piloted open, 10 bar at 300 l/min read from its curve (S-B4), hv: (valves in parallel, stages in series) on each driven rod line; p_ret: tank line; eta_pump: overall [A-B3]; foot_k: leg + ground stiffness N/m, package E; f_level: propulsive force / weight on level rubble incl. 0.05 g [A-B2]; p_sw: mean swing-rail pressure; hp_max: stance rail when walking; reg: yaw runs in half-flow (regenerative) mode below this pressure; Q_or: stance outflow restrictor, l/min per hip pair at 320 bar
+GL=c['gait_level']; B=dict(rail_pre=14.,pre_V0=50.,pre_p0=9.,rail_sw=215.,hp_margin=30.,hp_max=300.,dp_sec=16.,q_sec=200.,nsp=dict(hip=2,knee=4,yaw=1),dp_hose=3.,q_line=dict(hip=250.,knee=640.,yaw=200.),dp_hv=10.,q_hv=300.,hv={'hip':(1,1),'knee':(2,2),'yaw':(2,2)},p_ret=3.,dp_pre=1.85,K_oil=1.2e9,q_rv=20.,foot_k=14.8e6,eta_pump=.90,eta_gear=.97,f_level=.15,tt_level=GL['transfer_s'],tt_slope=GL['transfer_s'],lift=GL['lift_m'],Q_or=100.,dp_in=5.,n_in=2,p_sw=198.,reg=dict(level=280.,slope=200.))
+# rail_pre: prefill rail bar gauge at start of swing, pre_V0 corner accumulator l, pre_p0 its precharge bar gauge; dp_sec at q_sec: CMA200 rating per spool (S-B2), nsp spools in parallel; dp_hose at q_line: hose and fittings, knee rod DN38, others DN25-32 [A-B4]; dp_pre at 1 000 l/min: three DN50 prefill hoses per leg and NG40 prefill valves (0.3 bar at 300 l/min in the maker's best installation) [A-B4]; dp_hv at q_hv: one Danfoss 4CK300 piloted open, 10 bar at 300 l/min read from its curve (S-B4), hv: (valves in parallel, stages in series) on each driven rod line; dp_in: loss of one bank inlet at its 400 l/min rating [A-B10], n_in inlets per bank (fed at both ends); p_ret: tank line; eta_pump: overall [A-B3]; foot_k: leg + ground stiffness N/m, package E; f_level: propulsive force / weight on level rubble incl. 0.05 g [A-B2]; p_sw: mean swing-rail pressure; hp_max: stance rail when walking; reg: yaw runs in half-flow (regenerative) mode below this pressure; Q_or: stance outflow restrictor, l/min per hip pair at 320 bar
 SEQ={'level':GL['pairs'],'slope':c['gait']['phases']}; SHF=lambda kind,sgn:SHIFT-(0 if kind=='level' else sgn*UPS)      # foot offset ahead of the leg; the body is held UPS uphill on slopes (D-10)
 def dps(Q,k): Q=np.abs(Q); np_,ns=B['hv'][k]; return B['dp_sec']*(Q/B['q_sec']/B['nsp'][k])**2+B['dp_hose']*(Q/B['q_line'][k])**2+ns*B['dp_hv']*(Q/np_/B['q_hv'])**2
 G4=[g*math.sin(math.radians(20)),0,-g*math.cos(math.radians(20))]
-PATH=dict(xlag=0.,up=.40,rx=1/3,rz=.20)      # foot path: rise in the first 40 % of the swing, lower slowly in the other 60 %
+PATH=dict(xlag=0.,up=.46,rx=1/3,rz=.15)      # foot path: rise in the first 46 % of the swing, lower slowly in the other 54 %
 def gait(kind,v,ta=None,lift=None,stride=None,n=1600,sgn=1,**path):
     """all legs over a cycle. returns time series on one grid"""
     lift=B['lift'] if lift is None else lift; ph=SEQ[kind]; N=len(ph); S=stride or c['gait']['stride_m']; tt=B['tt_level' if kind=='level' else 'tt_slope']
@@ -43,7 +43,7 @@ def swing_need(Gt,rail_out=None):
         s=C['sw']; need=lambda p,q,k:np.where(s&(q>2),p+dps(q,k),0); marg=lambda p,q,k:np.where(s&(q<-2),p-dps(q,k)-B['p_ret'],99)
         o=dict(q=np.where(s,np.clip(qh,0,None)+np.clip(qk,0,None)+np.abs(qy),0),need=np.max([need(ph,qh,'hip'),need(pk,qk,'knee'),np.where(s&(np.abs(qy)>2),py+dps(qy,'yaw'),0)],0),pmin=min(marg(ph,qh,'hip').min(),marg(pk,qk,'knee').min()),pre=np.where(s,qp*6e4,0),railmin=float(rail[s].min()),railmax=float(rail[s].max()),bmin=float(pb[s].min()),
                pk=dict(hip=float(np.abs(qh[s]).max()),knee=float(np.abs(qk[s]).max()),yaw=float(np.abs(qy[s]).max())),pp=dict(hip=float(ph[s].max()),knee=float(pk[s].max()),yaw=float(py[s].max())),bore=dict(hip=float(np.abs(V['hip'][s]).max()*A['hip']*6e4),knee=float(np.abs(V['knee'][s]).max()*A['knee']*6e4),yaw=float(np.abs(V['yaw'][s]).max()*A['yaw']*6e4)))
-        res[i]=o
+        o['qin']=float(o['q'].max()); o['need']=np.where(o['need']>0,o['need']+B['dp_in']*(o['q']/B['n_in']/400)**2,0); res[i]=o
     return res
 def leg_dV(N,k=None,r=1.6):
     """oil (l) to take up load N kN on one leg at reach r: compression of the hip bores at their real pressure + leg and ground deflection. returns volume, bore pressure, foot/cylinder speed ratio"""
@@ -65,10 +65,10 @@ def balance(kind,v,lift=None,stride=None,sgn=1,n=1600,**path):
     Gt=gait(kind,v,None,lift,stride,n,sgn,**path)
     if Gt is None: return None
     sw=swing_need(Gt); q=sum(Gt['R'](i,o['q']) for i,o in sw.items()); pre=sum(Gt['R'](i,o['pre']) for i,o in sw.items()); need=max(o['need'].max() for o in sw.values()); Q,p,lead,Qtr=stance_hp(Gt)
-    php=min(max(p.max()+B['hp_margin'],150),B['hp_max']); qs=q.mean(); psw=max(need+15,B['p_sw']); leak=20.                                                     # l/min leakage and pilot make-up [A]
+    php=min(max(p.max()+B['hp_margin'],150),B['hp_max']); qs=q.mean(); psw=max(need+20,B['p_sw']); leak=20.                                                     # l/min leakage and pilot make-up [A]
     kw=dict(swing=qs*psw/600,stance=(Q.mean()+Qtr)*php/600,make=leak*30/600); hyd=sum(kw.values()); shaft=hyd/B['eta_pump']/B['eta_gear']+c['drive']['aux_kW']
     r=dict(v=v,ta=Gt['ta'],tt=Gt['tt'],Tc=Gt['Tc'],q_swing_mean=float(qs),q_swing_peak=float(q.max()),rail_need=float(need),pmin=float(min(o['pmin'] for o in sw.values())),rail_pre=(min(o['railmin'] for o in sw.values()),max(o['railmax'] for o in sw.values())),bore_min=min(o['bmin'] for o in sw.values()),need_t=np.max([Gt['R'](i,o['need']) for i,o in sw.items()],0),pre_peak_leg=max(float(np.abs(o['pre']).max()) for o in sw.values()),pre_vol_leg=max(float(np.clip(o['pre'],0,None).sum()*Gt['dt']/60) for o in sw.values()),
-      sec=dict((k,max(o['pk'][k] for o in sw.values())) for k in ('hip','knee','yaw')),bore=dict((k,max(o['bore'][k] for o in sw.values())) for k in ('hip','knee','yaw')),ann_p=dict((k,max(o['pp'][k] for o in sw.values())) for k in ('hip','knee','yaw')),q_stance_mean=float(Q.mean()),q_stance_peak=float(Q.max()),q_preload=Qtr,p_stance=float(p.max()),hp_rail=php,kw_swing=kw['swing'],kw_stance=kw['stance'],shaft=shaft,Q=q,Gt=Gt,HP=Q+Qtr,HPn=Q)
+      sec=dict((k,max(o['pk'][k] for o in sw.values())) for k in ('hip','knee','yaw')),qin_leg=max(o['qin'] for o in sw.values()),bore=dict((k,max(o['bore'][k] for o in sw.values())) for k in ('hip','knee','yaw')),ann_p=dict((k,max(o['pp'][k] for o in sw.values())) for k in ('hip','knee','yaw')),q_stance_mean=float(Q.mean()),q_stance_peak=float(Q.max()),q_preload=Qtr,p_stance=float(p.max()),hp_rail=php,kw_swing=kw['swing'],kw_stance=kw['stance'],shaft=shaft,Q=q,Gt=Gt,HP=Q+Qtr,HPn=Q)
     return r
 def show(n,r): print(f"  {n}: swing {r['ta']:.2f} s, transfer {r['tt']:.2f} s, cycle {r['Tc']:.2f} s | swing rail mean {r['q_swing_mean']:.0f}, peak {r['q_swing_peak']:.0f} l/min, needs {r['rail_need']:.0f} bar | stance {r['q_stance_mean']:.0f} + preload {r['q_preload']:.0f} (peak {r['q_stance_peak']:.0f}) l/min at {r['hp_rail']:.0f} bar | section peaks {', '.join(k+' '+format(x,'.0f') for k,x in r['sec'].items())} | prefill {r['pre_peak_leg']:.0f} l/min per leg, {r['pre_vol_leg']:.1f} l | hydraulic {r['kw_swing']:.0f}+{r['kw_stance']:.0f} kW, engine {r['shaft']:.0f} kW")
 def accu(q,dt,qp,V0,p0,pmax,n=1.3):
@@ -77,12 +77,12 @@ def accu(q,dt,qp,V0,p0,pmax,n=1.3):
     for _ in range(3):
         for x in q: Vg=max(Vg+(x-qp)*dt/60,lo); pm=min(pm,(p0+1)*(V0/min(Vg,V0*.999))**n-1)
     return pm
-RAIL_LO=165.                     # lowest swing-rail pressure to count on, section 3
+RAIL_LO=178.                     # lowest swing-rail pressure to count on, section 3
 SPOOL_MAX=1.5                    # peak spool flow allowed as a multiple of the 200 l/min rating (pressure drop 36 bar) [A-B5]
-def ok(r,eng): return r is not None and r['pmin']>=0 and r['rail_need']<=RAIL_LO and max(r['q_swing_mean'],r['q_stance_mean']+r['q_preload'])<=.95*260*1.7 and max(r['sec']['hip'],r['sec']['knee']/2,r['sec']['yaw'])<=SPOOL_MAX*200 and r['shaft']<=.95*eng
+def ok(r,eng): return r is not None and r['pmin']>=0 and r['rail_need']<=RAIL_LO and max(r['q_swing_mean'],r['q_stance_mean']+r['q_preload'])<=.95*260*1.7 and max(r['sec'][k_]/B['nsp'][k_] for k_ in r['sec'])<=SPOOL_MAX*B['q_sec'] and r['shaft']<=.95*eng
 def vmax(kind,eng=315.,**k):
     b=0
-    for v in np.arange(.02,.45,.005):
+    for v in np.arange(.12 if kind=='level' else .04,.45,.005):
         if ok(balance(kind,v,**k),eng): b=v
         elif b: break
     return round(float(b),3)
@@ -143,14 +143,16 @@ def main():
     P_('3. RAIL ACCUMULATORS')
     for nm in list(R)[:3]:
         r=R[nm]; q=r['q_swing_mean']*1.05
-        for V0 in (32,50): lo=accu(r['Q'],r['Gt']['dt'],q,V0,135,B['rail_sw']); r[f'rail_lo{V0}']=float(lo); print(f"  {nm}: {V0} l at 135 bar precharge, pump {q:.0f} l/min: rail {lo:.0f}-{B['rail_sw']:.0f} bar (needs {r['rail_need']:.0f} at its worst instant)")
+        for V0 in (32,50): lo=accu(r['Q'],r['Gt']['dt'],q,V0,145,B['rail_sw']); r[f'rail_lo{V0}']=float(lo); print(f"  {nm}: {V0} l at 145 bar precharge, pump {q:.0f} l/min: rail {lo:.0f}-{B['rail_sw']:.0f} bar (needs {r['rail_need']:.0f} at its worst instant)")
     P_('4. SPEED LIMITS (stride 1.0 m, transfer 0.44 s)'); lim={}
     for nm,k,kw in (('level','level',{}),('up','slope',{}),('down','slope',dict(sgn=-1)),('level, 0.65 m lift','level',dict(lift=.65)),('up, 0.65 m lift','slope',dict(lift=.65))): lim[nm]=vmax(k,**kw); print(f"  {nm}: {lim[nm]:.3f} m/s with a 315 kW engine at 95 % load")
+    for nm,a in (('level 0.2625 m/s',('level',.2625,1)),('up 0.105 m/s',('slope',.105,1)),('down 0.105 m/s',('slope',.105,-1))): x=balance(a[0],a[1],sgn=a[2]); lo=accu(x['Q'],x['Gt']['dt'],x['q_swing_mean']*1.05,32,145,B['rail_sw']); out[nm]=[float(x['rail_need']),float(lo),float(x['pmin']),float(x['shaft']),x['sec'],float(x['qin_leg'])]; print(f"  5 % faster, {nm}: ok {ok(x,315)}, rail needs {x['rail_need']:.0f}, 32 l holds {lo:.0f} bar, spare {x['pmin']:.1f} bar, spool peaks {', '.join(k+' '+format(q/B['nsp'][k],'.0f') for k,q in x['sec'].items())} l/min (300 allowed), engine {x['shaft']:.0f} kW, bank inflow {x['qin_leg']:.0f} l/min, P2 {x['q_swing_mean']*1.05:.0f} l/min of 420")
+    st_=[max(float(np.abs(d['C']['V'][k][~d['C']['sw']]).max())*A[k]*6e4 for x in (balance('level',.2625),balance('slope',.105),balance('slope',.105,sgn=-1)) for d in x['Gt']['L'].values()) for k in ('hip','knee','yaw')]; pl_=leg_dV(W/6)[0]/.1*60/2; out['bore_check_flow']=st_+[pl_]; print(f"  flow through the bore checks in stance, one cylinder, l/min: hip {st_[0]:.0f}, knee {st_[1]:.0f}, yaw {st_[2]:.0f}; hip while preloading in 0.10 s {pl_:.0f} (4CK120 rated 120: used on hip and yaw bores)")
     P_('5. PRESSURE AT EVERY GAIT POSE'); pp={}
     for nm,a in (('level, 1.3 factor',('level',1.3)),('25 deg, 1.3 factor',('slope',1.3)),('25 deg, static',('slope',1.0)),('25 deg, one more leg lost, static',('slope',1.0,True))): b=pp[nm]=pose_pressures(*a); print(f"  {nm}: hip {b['hip']:.0f}, knee {b['knee']:.0f}, yaw {b['yaw']:.0f} bar; leg load {b['N']:.0f} kN; {b['over']} of {b['cases']} above 332 bar (lowest relief opening); reach {b['r'][0]:.2f}-{b['r'][1]:.2f} m")
     P_('6. SINGLE VALVE FAULTS ON A LOADED LEG'); fl=faults()
     for o in fl: print(f"  {o['k']}, {o['N']:.0f} kN, up to {o['p']:.0f} bar: spool stuck open to tank or hose burst, load kept {o['spool'][0]:.0f} / {o['spool'][1]:.0f} / {o['spool'][2]:.0f} % with valves shut after 85 / 100 / 200 ms (drop {o['drop_mm'][0]:.0f} / {o['drop_mm'][1]:.0f} / {o['drop_mm'][2]:.0f} mm); relief stuck open empties the leg in {o['relief_s']:.1f} s without make-up; rod side wrongly at {B['hp_max']:.0f} bar keeps {o['rod']:.0f} %, bore {o['bore_max']:.0f} bar")
-    for nm in list(R)[:3]: u=unload(R[nm]['Gt']); print(f"  unloading before lift, {nm}: {u[1]} {u[2]:.0f} kN, {u[3]:.0f} to 30 bar in {u[0]:.2f} s (proof-load phase 0.17 s)")
+    for nm in list(R)[:3]: u=unload(R[nm]['Gt']); out.setdefault('unload',{})[nm]=[float(u[0]),float(u[3])]; print(f"  unloading before lift, {nm}: {u[1]} {u[2]:.0f} kN, {u[3]:.0f} to 30 bar in {u[0]:.2f} s (proof-load phase 0.17 s)")
     tail={}
     for nm,a in (('level',('level',.25,1)),('up',('slope',.10,1)),('down',('slope',.10,-1))):
         o_=B['tt_level'],B['tt_slope']; tt=o_[0]
@@ -170,7 +172,7 @@ def main():
         if 'link' in kw: k_=kw.pop('link'); [LINK.__setitem__(a,(m*k_,d)) for a,(m,d) in list(LINK.items())]
         else: k_=1
         B.update(kw); a,b,d=balance('level',.25),balance('slope',.10),balance('slope',.10,sgn=-1); print(f"  {nm}: engine {a['shaft']:.0f} / {b['shaft']:.0f} kW level / up; swing rail needs {max(a['rail_need'],b['rail_need']):.0f} bar; spare on lowering {min(a['pmin'],b['pmin'],d['pmin']):.0f} bar"); W=w0; B.clear(); B.update(old); [LINK.__setitem__(a,(m/k_,d)) for a,(m,d) in list(LINK.items())]
-    var('base'); var('mass +20 %',W=1.2,link=1.2); var('mass -20 %',W=.8,link=.8); var('valve and line losses +20 %',dp_sec=19.2,dp_hose=3.6,dp_hv=12.,dp_pre=1.62); var('foot lift +20 %',lift=.30); var('level resistance +20 %',f_level=.18); var('level resistance doubled',f_level=.30); var('transfer time +20 %',tt_level=.528,tt_slope=.528); var('stance rail 60 bar higher (uneven load sharing)',hp_margin=90.); var('pump efficiency 0.85',eta_pump=.85)
+    var('base'); var('mass +20 %',W=1.2,link=1.2); var('mass -20 %',W=.8,link=.8); var('valve and line losses +20 %',dp_sec=19.2,dp_hose=3.6,dp_hv=12.,dp_pre=2.22); var('prefill valves in a poor installation (150 l/min at 0.3 bar)',dp_pre=3.35); var('foot lift +20 %',lift=.30); var('level resistance +20 %',f_level=.18); var('level resistance doubled',f_level=.30); var('transfer time +20 %',tt_level=.528,tt_slope=.528); var('stance rail 60 bar higher (uneven load sharing)',hp_margin=90.); var('pump efficiency 0.85',eta_pump=.85)
     tr={k:float(np.abs(np.diff(clen(k,C['th'] if k=='hip' else C['kn']))).sum()) for k in ('hip','knee')}; tr['yaw']=float(np.abs(np.diff(C['q'])).sum())*K['yaw']['arm_m']; st=5000*P['duty']['time_split']['repositioning_walking']*3600*.25/c['gait']['stride_m']
     P_('9. CYLINDER TRAVEL IN 5 000 h'); print('  ',{k:f"{x:.2f} m per step, {x*st/1e3:.0f} km" for k,x in tr.items()},f"{st/1e6:.2f} million steps")
     P_('10. LEVEL GAIT ORDER, STABILITY WITH TWO LEGS IN THE AIR (0.05 g any direction)'); mm=ml=9; Gt=R['level 0.25 m/s']['Gt']
@@ -181,11 +183,16 @@ def main():
             q=CG[:2]+np.array([-Gt['sh'],0])+CG[2]*.05*np.array([math.cos(az),math.sin(az)]); mm=min(mm,f.margin(p_,q)); ml=min(ml,min(f.margin(p_[:k]+p_[k+1:],q) for k in range(6)))
     print('  order','; '.join('+'.join(x) for x in SEQ['level']),f": margin {mm:.2f} m; {ml:.2f} m with a third leg lost")
     P_('11. VARIANTS'); a0=AN['knee']; AN['knee']=A['knee']-math.pi/4*.15**2
-    x,y=balance('level',.25),balance('slope',.10,sgn=-1); print(f"  knee rod 150 instead of 160 mm: spare on lowering {min(x['pmin'],y['pmin']):.0f} bar; knee pull pressure in W1 {540e3/AN['knee']/1e5:.0f} bar"); AN['knee']=a0
-    B['nsp']['knee']=2; x,y=balance('level',.25),balance('slope',.10,sgn=-1); print(f"  two knee-rod spools instead of three: spare {x['pmin']:.0f} level, {y['pmin']:.0f} downhill"); B['nsp']['knee']=3
+    x,y=balance('level',.25),balance('slope',.10,sgn=-1); print(f"  knee rod 150 instead of 160 mm: spare on lowering {min(x['pmin'],y['pmin']):.0f} bar; knee pull pressure in W1 {562e3/AN['knee']/1e5:.0f} bar"); AN['knee']=a0
+    B['nsp'].update(hip=1.5,knee=2.5); x,y=balance('level',.25),balance('slope',.10,sgn=-1); vs_=[vmax('level'),vmax('slope'),vmax('slope',sgn=-1)]; out['cma_section']=[float(x['pmin']),float(y['pmin'])]+vs_; print(f"  if CMA200 passes 200 l/min per section and not per spool (hip rod counts as 1.5, knee rod as 2.5): spare {x['pmin']:.1f} level, {y['pmin']:.1f} downhill; speeds {vs_} m/s"); B['nsp'].update(hip=1,knee=3); print(f"  five sections per leg as before (hip rod 1 spool, knee rod 3): speeds {vmax('level')}, {vmax('slope')}, {vmax('slope',sgn=-1)} m/s"); B['nsp'].update(hip=2,knee=4)
+    for q_ in (170.,): x,y,z=[(B.__setitem__('q_sec',q_),vmax(*k_[0],**k_[1]))[1] for k_ in ((('level',),{}),(('slope',),{}),(('slope',),dict(sgn=-1)))]; print(f"  spool passes {q_:.0f} instead of 200 l/min at 16 bar: speeds {x}, {y}, {z} m/s")
+    B['q_sec']=200.
+    for m_,nm_ in ((1,'one feed end per bank'),): B['n_in']=m_; x=balance('level',.25); print(f"  {nm_}: swing rail needs {x['rail_need']:.0f} bar, limit {vmax('level')} m/s"); B['n_in']=2
+    B['hv']['yaw']=(2,1); x=balance('level',.25); y=balance('level',.2625); out['yaw_one_stage']=[float(x['rail_need']),float(y['rail_need']),vmax('level')]; print(f"  one yaw holding stage instead of two: swing rail needs {x['rail_need']:.1f} at 0.25 and {y['rail_need']:.1f} bar at 0.2625 m/s, limit {out['yaw_one_stage'][2]} m/s"); B['hv']['yaw']=(2,2)
+    B['hv']['yaw']=(1,2); print(f"  single yaw rod checks per stage: limit {vmax('level')} m/s level"); B['hv']['yaw']=(2,2)
     x=balance('level',.25,xlag=.05,up=.5,rx=1/3,rz=1/3); y=balance('slope',.10,sgn=-1,xlag=.05,up=.5,rx=1/3,rz=1/3); print(f"  old symmetrical foot path with three spools: spare {x['pmin']:.0f} level, {y['pmin']:.0f} downhill; swing rail {x['rail_need']:.0f} bar")
-    B['hv']['knee']=(2,1); B['hv']['yaw']=(1,1); x,y=balance('level',.25),balance('slope',.10,sgn=-1); B['hv']['knee']=(2,2); B['hv']['yaw']=(1,2); print(f"  one holding stage instead of two: spare {x['pmin']:.1f} level, {y['pmin']:.1f} downhill, engine {x['shaft']:.0f} kW"); B['hv']['knee']=(1,2); x,y=balance('level',.25),balance('slope',.10,sgn=-1); B['hv']['knee']=(2,2); print(f"  second stage without the parallel pair on the knee rod: spare {x['pmin']:.1f} level, {y['pmin']:.1f} downhill")
+    B['hv']['knee']=(2,1); B['hv']['yaw']=(2,1); x,y=balance('level',.25),balance('slope',.10,sgn=-1); B['hv']['knee']=(2,2); B['hv']['yaw']=(2,2); print(f"  one holding stage instead of two: spare {x['pmin']:.1f} level, {y['pmin']:.1f} downhill, engine {x['shaft']:.0f} kW"); B['hv']['knee']=(1,2); x,y=balance('level',.25),balance('slope',.10,sgn=-1); B['hv']['knee']=(2,2); print(f"  second stage without the parallel pair on the knee rod: spare {x['pmin']:.1f} level, {y['pmin']:.1f} downhill")
     ta,vs=sidestep(); print(f"  sidestep on 25 deg, stride 0.5 m, body 0.15 m uphill: swing {ta:.2f} s, {vs:.3f} m/s")
-    keep=lambda r:{k:v for k,v in r.items() if isinstance(v,(int,float,dict,tuple)) and k!='Gt'}
-    json.dump(dict(Iy=out['Iy'],tt_max=out['tt_max'],cases={k:keep(r) for k,r in R.items()},vmax=lim,poses=pp,travel_km={k:x*st/1e3 for k,x in tr.items()},vpk={k:float(np.abs(C['V'][k]).max()) for k in ('hip','knee','yaw')}),open(HERE/'gait.json','w'),indent=1,default=float); print(f'\nrun time {time.time()-t0:.0f} s'); return R
+    fast={k:v for k,v in out.items() if '0.' in k}; keep=lambda r:{k:v for k,v in r.items() if isinstance(v,(int,float,dict,tuple)) and k!='Gt'}
+    json.dump(dict(Iy=out['Iy'],yaw_one_stage=out['yaw_one_stage'],fast=fast,tt_max=out['tt_max'],unload=out['unload'],cma_section=out['cma_section'],cases={k:keep(r) for k,r in R.items()},vmax=lim,poses=pp,travel_km={k:x*st/1e3 for k,x in tr.items()},vpk={k:float(np.abs(C['V'][k]).max()) for k in ('hip','knee','yaw')}),open(HERE/'gait.json','w'),indent=1,default=float); print(f'\nrun time {time.time()-t0:.0f} s'); return R
 if __name__=='__main__': main()
