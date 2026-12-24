@@ -72,7 +72,7 @@ decisions:
 change_log:
   P1-0.5 (after recheck D):
     - decisions D-4 to D-6; R13/R14 original any-direction wording restored; R29 added
-    - `any` mode now sweeps every direction in space (review D, V1); no change to any other calculation input
+    - any-direction mode now sweeps every direction in space (review D, V1), with no change to any other calculation input
   P1-0.4 (after independent reviews A, B, C):
     - A1 tool heading and slewed centre of mass derived from arm geometry; slope directions every 10 deg around the worst case
     - A6 10 % side force added; A2 smallest possible worst-leg load after losing a leg now reported
