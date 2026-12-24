@@ -78,3 +78,7 @@ Critic and judge differ on the Tether openings (restrained / too dark): three la
 
 # To do in shot 4 (step 5)
 The nearer drone carries an unlit black crate, about (1690,215) at t = 20.5: give it a lamp or a readable shape. Re-check the falls and the whale's new edges at full size.
+
+# Blind judge (fresh), shot 5 round 3 against round 4: round 3 wins, "slight"
+Lost on the whale: fins clump into one shaggy mass, tail frays. Won on the Wall: soft falloff under HOLD THE SEA, visible outlet of the main fall, one heavier fall at gate 6. Next: round 3's fins and flukes (dissolving only at the tips) on round 4's city. Both: right-hand towers (1290,450) look most like CG, clean faces, uniform window glow.
+Shot 2: the veil over the canyon was measured layer by layer; one plume (seed 7) beside the figure caused all of it. Measure before changing.
