@@ -4,7 +4,7 @@ import type { Look, PostParams } from '../core/types';
 import { F16, fsMaterial, Gpu, target, Uni } from './fsq';
 import { assemble } from './glslutil';
 const H = 'precision highp float;precision highp int;precision highp sampler2D;\nout vec4 o;\n';
-const RESOLVE = `${H}uniform sampler2D uSum;void main(){vec4 s=texelFetch(uSum,ivec2(gl_FragCoord.xy),0);o=vec4(min(s.rgb/max(s.a,1e-6),vec3(6e4)),1.);}`;
+const RESOLVE = `${H}uniform sampler2D uSum;void main(){vec4 s=texelFetch(uSum,ivec2(gl_FragCoord.xy),0);vec3 c=s.rgb/max(s.a,1e-6);if(!(dot(c,vec3(1.))<1e9))c=vec3(0.);o=vec4(min(c,vec3(6e4)),1.);}`;
 /* 13-tap partial-average downsample: no pulsing, no blocks */
 const DOWN = `${H}uniform sampler2D uSrc;uniform vec2 uT;vec3 s(vec2 q){return texture(uSrc,(gl_FragCoord.xy*2.+q)*uT).rgb;}
 void main(){vec3 c=.125*s(vec2(0))+.03125*(s(vec2(-2,-2))+s(vec2(2,-2))+s(vec2(-2,2))+s(vec2(2,2)))+.0625*(s(vec2(0,-2))+s(vec2(0,2))+s(vec2(-2,0))+s(vec2(2,0)))+.125*(s(vec2(-1,-1))+s(vec2(1,-1))+s(vec2(-1,1))+s(vec2(1,1)));o=vec4(c,1.);}`;

@@ -127,7 +127,7 @@ void main(){
   #ifdef SECONDARY
   em=clampL(em,uEmCap);if(uEnvOn>.5){vec3 R=reflect(-V,N);spc+=textureLod(uEnv,R,rough*7.).rgb*(F0*ab.x+ab.y);}
   #endif
-  oLit=vec4(uView==1?dif/PI_+spc:uView==2?sky/PI_:em+clampL(dif*A.rgb*kd/PI_+spc,500.)/* white is near 15. A point a hand's breadth from a lamp that visits few passes reached 1e5 in one pass, and bloom made a one-frame flash of it */,contact);}
+  oLit=vec4(uView==1?dif/PI_+spc:uView==2?sky/PI_:em+dif*A.rgb*kd/PI_+spc,contact);if(!(dot(oLit.rgb,vec3(1.))<1e9))oLit.rgb=vec3(0.);/* also true for NaN: a normal of length zero now and then. Stopped here, before blur spreads it */}
 }`);
 
 /* ---------- reflections: planar mirror, screen space, environment ---------- */
@@ -214,7 +214,7 @@ void main(){
     if(uCoc.w>0.){vec2 f=(gl_FragCoord.xy*uField.xy+uField.zw);w=1.-smoothstep(.94,1.06,length(uLensP+f*uCoc.w));w=max(w,.02);}
   }else{vec4 s=texelFetch(uSrc,px,0);
     if(uMode==1)c=s.rgb;else if(uMode==2)c=s.rgb*.5+.5;else if(uMode==3)c=s.aaa;else if(uMode==4)c=vec3(s.r>1e5?1.:log2(1.+s.r)/12.);else c=s.rgb;}
-  if(!(c.r>=0.&&c.g>=0.&&c.b>=0.&&c.r<1e6))c=max(vec3(0.),mix(c,vec3(0.),vec3(isnan(c.r)||isinf(c.r),isnan(c.g)||isinf(c.g),isnan(c.b)||isinf(c.b))));
+  if(!(c.r>=0.&&c.g>=0.&&c.b>=0.&&c.r<1e6))c=vec3(c.r>0.&&c.r<1e9?c.r:0.,c.g>0.&&c.g<1e9?c.g:0.,c.b>0.&&c.b<1e9?c.b:0.);/* choose, never mix(): NaN * 0 is still NaN, and one such pixel made a white flash */
   o=vec4(c*w,w);
   #ifdef PINGPONG
   o+=texelFetch(uPrev,px,0);
