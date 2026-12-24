@@ -100,3 +100,6 @@ Shot 5, round 5: small checkered mark (518,672) and ragged teal mist share one d
 
 # Fog integral cured (commit 3671967), lighting retuned to it
 Ragged teal mist, checkered mark and speckle in shot 5 came from one density sample per march cell; averaged over up to 8 now. Frame to frame, blurred: mean 0.115, max 1.0 of 255 beside the title. The truer density dimmed distant glows; Agent 6 brought the amber back in shot 5 (red share beside the title 12.4 % in round 4, 5.0 after the fix, 10.5 now). Shots 1 to 4 hold.
+
+# Blind judge (fresh), shot 5 round 3 against round 5: round 5 wins, "slight, confident of the direction"
+Better: soft slogan glow, towers broken up by finer structure, visible outlet of the main fall, calmer haze. Bring back: darker ground behind the title (330,600), a little warm haze at right (1650,480), slightly cleaner flipper and tail tips. Faults: red ring of the pipe (1028,268) looks stuck on; both: orange mist at gate 6 (1850,530) ends in an abrupt flat lower edge.
