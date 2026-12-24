@@ -1,4 +1,4 @@
-# Interface document, revision P2-1.6 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-1.7 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -85,5 +85,6 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - Four HIMatrix F35 units with paired sensors carry SF01, SF03 and the limiter (E). Series holding valves carry SF02 (B). Separate WE1 and WE2 supplies and a pilot drain per leg (CR-E8).
 - Walking on seven legs is limited to 10 deg; above that the machine locks and is recovered (CR-E9).
 - Uphill-shift monitor trips at 0.10 m; body shift along a 0.5 m step is 0.51 m (E). A second independent shut-off in the arm supply completes the limiter's second channel (CR-E12, B).
-- Yaw holding is PL d; no shared part may serve all legs of one side (B, E). Cutting feed is capped by a fixed flow device in cutting mode, so the feed-speed trip can be PL d (B, D, E).
+- Yaw holding is PL d; no shared part may serve all legs of one side (B, E). The feed-speed trip and arm spool position checks are PL e (C, E, B); the fixed flow device is a second layer only.
 - Escape: rear door is the main route, with a step, valve cover and self-dropping ladders (CR-D10; A, B). The left door counts only from -5 to 0 deg slew.
+- **Mass band (D-22):** 72 t minimum when cutting (empty water, 30 % fuel), 76.5 t maximum ready to work. Removable ballast up to 6.5 t, low and rearward on the hip frame (A).
