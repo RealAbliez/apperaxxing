@@ -20,7 +20,9 @@ def scene(pose,direct=True):
     e,h={'walk':((3.09,0,5.37),(4.1,0,4.82)),'high':((2.62,0,5.55),(3.68,0,6.0)),'low':((3.5,0,4.4),(4.4,0,1.8))}[pose]
     t={'walk':(4.2,0,2.8),'high':c['tool']['cut_points']['high'],'low':c['tool']['cut_points']['low']}[pose]
     o+=[cap((1.9,0,3.0),e,.32,True,'boom'),cap(e,h,.27,True,'stick'),cap(h,t,.25,True,'tool'),cap((t[0],-.2,t[2]),(t[0],.2,t[2]),.42,True,'drum')]
-    o+=[cap((1.8,-1.15,2.7),(3.2,-1.15,3.0),.22,True,'brace'),cap((3.2,-1.15,3.0),(4.2,-1.15,1.2),.18,True,'brace')]
+    # package C's rake arm: 'walk' hanging ahead of the frame nose (boom 36, stick -68, swing 4 deg inwards), otherwise parked upright (70, -60, -20); shapes as in its brace_park.py
+    q1,q2,sw=[math.radians(v) for v in ((36,-68,4) if pose=='walk' else (70,-60,-20))]; e_=np.array([math.cos(sw),math.sin(sw),0]); m_=np.array([-e_[1],e_[0],0]); z_=np.array([0,0,1.]); u_=lambda a:math.cos(a)*e_+math.sin(a)*z_
+    E_=np.array([2.10,-1.15,2.70])+3.2*u_(q1); W_=E_+3.0*u_(q2); o+=[cap((2.10,-1.15,2.70),E_,.18,True,'brace'),cap(E_-.65*u_(q2),W_,.15,True,'brace')]+[cap(W_-v*z_-.83*m_,W_-v*z_+.83*m_,.07,True,'brace') for v in np.linspace(-.2,.38,6)]
     X,Y,Z=CAB['x'],CAB['y'],CAB['z']
     if direct:                                         # own cab: 4 posts 120 x 200, roof and floor ring, solid door/rear lower panels to 0.45 m above floor
         for x0 in (X[0],X[1]-.15):
@@ -58,7 +60,7 @@ for s,n in ((1,'L'),(-1,'R')):
     for x,k in ((2.9,'12'),(-.25,'23'),(-3.4,'34')): CAMS.append((n+k,(x,s*1.42,1.75),(0,s*.85,-.5),92,False))
     CAMS+=[(n+'F',(5.25,s*1.3,1.85),(-.1,s*.8,-.55),92,False),(n+'B',(-5.75,s*1.3,1.85),(.1,s*.8,-.55),92,False),(n+' high rear',(-4.2,s*1.08,3.3),(-.2,s*.8,-.6),92,False)]
 CAMS+=[('L high',(.3,1.95,4.75),(0,.8,-.6),92,True),('R high',(.8,-1.2,3.75),(0,-.8,-.6),92,True),('rear',(-5.15,0,1.95),(-1,0,-.35),92,False),
-       ('front low L',(4.75,.75,1.85),(1,-.1,-.45),92,False),('front low R',(4.75,-.75,1.85),(1,.1,-.45),92,False),('tool right',(2.2,-.75,3.7),(.93,.18,.33),60,True),('tool left',(1.85,.42,4.95),(.97,-.1,.2),60,True)]
+       ('front low L',(4.75,.75,1.85),(1,-.1,-.45),92,False),('front low R',(5.10,-.75,1.25),(1,0,-.35),92,False),('tool right',(2.2,-.75,3.7),(.93,.18,.33),60,True),('tool left',(1.85,.42,4.95),(.97,-.1,.2),60,True)]
 def seen_by(cam,P,pose,slew,skip=()):
     n,p,d,hf,sl=cam; p=np.array(p,float); d=np.array(d,float); d/=np.linalg.norm(d)
     if sl: p=rot(p,slew); d=rot(np.r_[d[:2]+AX,d[2]],slew); d[:2]-=AX

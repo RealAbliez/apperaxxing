@@ -17,9 +17,21 @@ LEV[97]=dict(LEV[4],front=(150,8.8),fstrut=(200,12.5),frail=(150,8.8),stay=(150,
 _b=lambda t,**k:dict(LEV[t],**k)                                                                  # names ending in M or R: tubes of the mid or rear hoop only
 LEV[63]=_b(4,postM=(200,12.5),footM=(200,16),strutM=(160,8),crossM=(150,7.1),front=(140,8),fstrut=(180,10),frail=(140,7.1),stay=(150,8))      # S690, strength moved to the mid posts, which buckle first when a front pad is pushed
 LEV[98]=_b(3,postM=(200,10),footM=(200,16),strutM=(150,7.1),crossM=(140,6),tieM=(140,7.1),braceM=(120,6),front=(140,7.1),fstrut=(180,10),frail=(140,7.1),stay=(140,7.1))   # the same in S960, lighter rear hoop
+_mid=dict(footM=(200,16),postM=(200,12.5),strutM=(160,8),tieM=(150,8.8),crossM=(150,7.1),braceM=(130,7.1)); _pad={'_pad':(2.80,6.20)}
+LEV[64]=_b(4,**_mid,**_pad,front=(150,8.8),fstrut=(200,12.5),frail=(160,10),stay=(160,10))         # S690
+LEV[99]=_b(3,**dict(_mid,postM=(200,10),strutM=(150,7.1),tieM=(140,7.1),crossM=(140,6),braceM=(120,6)),**_pad,front=(150,8.8),fstrut=(200,12.5),frail=(160,10),stay=(150,8.8))   # S960
+LEV[65]=dict(LEV[63],**_pad,plan=(140,7.1))                                                        # S690: the plan bracing was what let go under a sideways push at the front
+LEV[100]=dict(LEV[98],**_pad,plan=(130,6.3),crossM=(150,6.3))                                     # S960
+LEV[66]=dict(LEV[65],braceR=(100,5),brace=(160,10),front=(160,8),stay=(160,8.8))                   # S690: stronger fore-and-aft diagonals (gB-pM), the first to yield with the machine on its back
+LEV[102]=dict(LEV[100],braceR=(100,5),brace=(150,8.8),front=(160,8),stay=(150,8))                 # S960
+LEV[103]=dict(LEV[102],postM=(180,10),strutM=(140,7.1),tieM=(130,6.3),crossM=(140,6.3),braceM=(110,5),post=(130,6.3),strut=(120,6.3),tie=(110,5),cross=(110,5),rail=(110,5),fstrut=(180,8.8),frail=(130,6.3),front=(150,8),plan=(120,6.3),brace=(140,8),stay=(140,8),foot=(150,10),footM=(180,16))   # S960, trimmed
+LEV[104]=dict(LEV[103],postM=(170,8.8),strutM=(130,6.3),tieM=(120,6),crossM=(130,6),post=(120,6),strut=(110,5),tie=(100,5),cross=(100,5),rail=(100,5),fstrut=(160,8),frail=(120,6),front=(140,7.1),plan=(110,6),brace=(130,7.1),stay=(130,7.1),foot=(140,10),footM=(170,14.2))   # S960, trimmed further
+LEV[105]=dict(LEV[102],strut=(120,6.3),tieM=(130,6.3),tie=(110,5),post=(130,6.3),braceM=(110,5),braceR=(90,5),rail=(110,5),fstrut=(180,8.8),frail=(130,6.3),front=(150,8),stay=(150,8.8),_pad=(2.90,6.30))   # S960, only what does not carry the front trimmed
+LEV[106]=dict(LEV[105],postM=(180,10),strutM=(140,7.1),tieM=(120,6),strut=(110,6),tie=(100,5),post=(120,6),foot=(150,10),rail=(100,5),fstrut=(160,8),frail=(120,6),front=(140,8),plan=(120,6),brace=(140,8),stay=(150,8),_pad=(3.00,6.40))   # S960, trimmed further
+LEV[107]=dict(LEV[105],front=(160,8),stay=(160,8.8),fstrut=(180,10),frail=(140,6.3),brace=(160,8.8),crossM=(150,7.1),cross=(130,5),_pad=(3.10,6.40))   # S960, front 10 % stronger and further out, against the last touches between the 15 deg steps
 STEEL={'S690':(690.,830.,.08),'S960':(960*.9,1060*.9,.06)}; steel=lambda t:'S960' if t>90 else 'S690'   # S960 cut to 90 % at the joints for the soft zone beside welds (A), as package I did
-front=lambda sec:(XF2,ZF2) if 'fstrut' in sec else (XF,ZT)                                       # x and z of the front pad for a set of tube sizes
-CHOSEN=4; SEC=LEV[CHOSEN]; FIT=1.18                      # FIT: pads, base plates, flanges, gussets and bolts over bare tube (A)
+front=lambda sec:sec['_pad'] if '_pad' in sec else (XF2,ZF2) if 'fstrut' in sec else (XF,ZT)                                       # x and z of the front pad for a set of tube sizes
+CHOSEN=107; SEC=LEV[CHOSEN]; FIT=1.18                      # FIT: pads, base plates, flanges, gussets and bolts over bare tube (A)
 def model(sec=SEC):
     N={}; M=[]; fx,fz=front(sec); new='fstrut' in sec
     for s,k in ((1,'L'),(-1,'R')):

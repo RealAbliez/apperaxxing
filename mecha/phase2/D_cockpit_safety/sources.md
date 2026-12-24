@@ -4,7 +4,7 @@ Grades: A read at source, B search excerpt only, C trade press. Read on 24 Dec 2
 ## Standards
 | ID | Source | Used for | Grade |
 |---|---|---|---|
-| S1 | ISO 3471:2008, law.resource.org/pub/us/cfr/ibr/004/iso.3471.2008.pdf | ROPS loads and energy, order of loading, scope, side to load, material Charpy values, bolt classes, 270 x 330 mm head size | A |
+| S1 | ISO 3471:2008, law.resource.org/pub/us/cfr/ibr/004/iso.3471.2008.pdf | ROPS loads and energy, order of loading, scope, side to load, material Charpy values, bolt classes, 270 x 330 mm head size; ROPS definition (3.13), test on the frame it is mounted to (5.4.1), no break-away for 8 h | A |
 | S-D1 | ISO 3164 (deflection-limiting volume), excerpts | 15 deg sideways tilt of the volume; other dimensions are my assumption | B |
 | S-D2 | ISO 12117-2:2008 and Amd 1:2016, iso.org and webstore.ansi.org excerpts | Scope: excavators over 6 t to under 50 t, not barred above 50 t. **Load equations not read**; the figures in `calc.py` are the commonly quoted form | B, TO VERIFY |
 | S-D3 | ISO 3449 excerpts | Level II 11 600 J, 227 kg object | B |
@@ -54,8 +54,9 @@ ISO 2631-1 weighting Wd in `vibration.py` is from general knowledge, TO VERIFY.
 | S-D34 | NSW Resources Regulator safety alert SA23-04 (search excerpt) | An unidentified misfired charge went off while an excavator dug blasted rock; fragments hit the cab | B |
 | S-D35 | Package C `arm.py`, drum water sources S-C6 and S-C7 | Arm geometry and strokes; 40 to 50 % less dust with drum water | project |
 | S-D24 | Package A (rev 4), B, C and E (P2-0.8) reports, `INTERFACES.md` P2-1.9 to P2-2.7, params P2-1.0 (decision D-31), package E report P2-0.9, `loads.json` and `light_mass_results.txt` P2-0.8, independent reviews A, B and C, all as found on 24 Dec 2026 | Limiter and relief forces, series-valve and controller failure rates, ladder clearance, oil and fuel volumes, flash point, burst losses, valve-fault claim, slew relief | project |
-| S-D36 | Own calculation: `roll3d.py`, `roll_frame_fe.py` (CalculiX), `frame_study.py`, `roll_frame_fit.py` | Roll-over cases, frame strength, clearances, wind area. Strength of S690 (690/830 MPa) and S960 (960/1 040 MPa) are nominal values from general knowledge, TO VERIFY with the mill certificate | project |
-| - | Seat-belt anchorage test level for heavy machines (ISO 6683 or equal) | **Not read.** The 25 kN in the report comes from my own accelerations, not from a standard | TO VERIFY |
+| S-D36 | Own calculation: `roll3d.py`, `roll_frame_fe.py` (CalculiX), `frame_study.py`, `roll_frame_fit.py` | Roll-over cases, frame strength, clearances, wind area. Strength of S690 (690/830 MPa) and S960 (960/1 040 MPa) are nominal values from general knowledge, TO VERIFY with the mill certificate. S960 is taken at 90 % for the weld zone (A) | project |
+| S-D37 | Package H `design.py`, `poses.json`, `limits.json` and report; package I `report.md` section 3 and `roll_s960.py`; package C `report.md` section 7, `brace_park.py` and `INTERFACES.md` P2-3.3, as found on 24 Dec 2026 | Real holding forces and travel of the parked arm; S960 frame proposal of 4.2 t; walking park, mass and give-way force of the rake arm | project |
+| - | Seat-belt anchorage test level for heavy machines (ISO 6683 or equal) | **Not read.** The 27 kN in the report comes from my own accelerations, not from a standard | TO VERIFY |
 | - | Tata Steel, Trelleborg, KAB Seating, GRAMMER, Sy-Klone | Named as likely suppliers from general knowledge; **no page read** | TO VERIFY |
 
 ## Hosts that were blocked, refused access or had no document

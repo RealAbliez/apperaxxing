@@ -30,7 +30,7 @@ def legpt(reach=None,zh=None):
     d,z=reach or g['nominal_reach_m'],zh or g['femur_joint_height_m']; L=math.hypot(d,z); a=math.atan2(-z,d)+math.acos((g['femur_m']**2+L*L-g['tibia_m']**2)/(2*g['femur_m']*L)); return HIPY+g['femur_m']*math.cos(a),z+g['femur_m']*math.sin(a),HIPY+d
 KY,KZ,FY=legpt()
 NAMES=['feet','knees','coxae','hip frame','machinery','torso','cab','arm','rake','roll frame']; ID={n:i for i,n in enumerate(NAMES)}
-def points(frame=(),psi=0.,kneecap=5e5,armcap=8e5,rakecap=2e5,fcap=1.2e6,fk=2e7,gone=(),q=None):
+def points(frame=(),psi=0.,kneecap=5e5,armcap=8e5,rakecap=2e5,fcap=1.2e6,fk=2e7,gone=(),q=None,rakepts=None):
     """rows x,y,z, crush force N, stiffness N/m, group, leg index (-1: none; arm bodies: -2 boom, -3 stick, -4 hitch and cutter). frame: list of (x,y,z[,cap])"""
     P=[]
     def a(n,x,y,z,cap,k=1.5e7,leg=-1): P.append((x,y,z,cap,k,ID[n],leg))
@@ -64,6 +64,7 @@ def points(frame=(),psi=0.,kneecap=5e5,armcap=8e5,rakecap=2e5,fcap=1.2e6,fk=2e7,
                     for sg in (1,-1): 
                         v=p[r*L+j]+sg*hd*nn+np.array([0,(-.1 if r==0 else .1),0]); S.append(('arm',*v,armcap/3,bd))
     for x,z in ((1.8,2.95),(3.2,3.25),(4.2,1.1)): S.append(('rake',x,-1.37,z,rakecap))
+    if rakepts is not None: S=[e for e in S if e[0]!='rake']+[('rake',*v,rakecap) for v in rakepts]
     for n,x,y,z,cap,*bd in S:
         if cap: v=slewp([x,y,z],psi); a(n,*v,cap,leg=bd[0] if bd else -1)
     for fr in frame: a('roll frame',fr[0],fr[1],fr[2],fr[3] if len(fr)>3 else fcap,fk)
@@ -89,7 +90,7 @@ def run(P,CD,m,cg,J,sx,sz,dx,dy,th0,w0,T,dt,mu,weak,sip,tau,v0,AM):
     """dx,dy: tipping direction (unit, also downhill); sx,sz: gravity along downhill and down; th0 start tilt; w0 start rate; weak[leg]: tilt (rad) beyond which that leg carries nothing (-1 from the start, 9 never)
     returns histories: group peak force, group work, frame snapshot, max seat acceleration, final state"""
     # AM: real resistance of the cutting arm, see armdata(); row 0: on/off, largest total force on the boom, on stick-hitch-cutter, free travel of the boom to its upper stop (rad), moment at the stop; rows 1-3: shoulder, elbow, wrist: x, z, moment that lifts the outer part, moment that lowers it
-    n=P.shape[0]; jr=np.zeros(3); real=AM[0,0]>0; tv=np.zeros((n,3)); fs=np.zeros(n); amx=np.zeros(6); sup=AM[4,0]>0; rc=np.array([AM[4,1]-cg[0],AM[4,2]-cg[1],AM[4,3]-cg[2]]); ro=np.array([AM[5,0]-cg[0],AM[5,1]-cg[1],AM[5,2]-cg[2]]); jf=np.zeros(6); jpk=np.zeros(9); ax=np.array([-dy,dx,0.]); K=np.array([[0.,-ax[2],ax[1]],[ax[2],0.,-ax[0]],[-ax[1],ax[0],0.]]); R=np.eye(3)+math.sin(th0)*K+(1-math.cos(th0))*(K@K)
+    n=P.shape[0]; jr=np.zeros(3); real=AM[0,0]>0; tv=np.zeros((n,3)); fs=np.zeros(n); amx=np.zeros(6); sup=AM[4,0]>0; rc=np.array([AM[4,1]-cg[0],AM[4,2]-cg[1],AM[4,3]-cg[2]]); ro=np.array([AM[5,0]-cg[0],AM[5,1]-cg[1],AM[5,2]-cg[2]]); jf=np.zeros(6); jb=np.zeros(2); jpk=np.zeros(9); ax=np.array([-dy,dx,0.]); K=np.array([[0.,-ax[2],ax[1]],[ax[2],0.,-ax[0]],[-ax[1],ax[0],0.]]); R=np.eye(3)+math.sin(th0)*K+(1-math.cos(th0))*(K@K)
     r=np.empty((n,3)); 
     for i in range(n):
         for a in range(3): r[i,a]=P[i,a]-cg[a]
@@ -173,7 +174,7 @@ def run(P,CD,m,cg,J,sx,sz,dx,dy,th0,w0,T,dt,mu,weak,sip,tau,v0,AM):
                     f0=R[0,0]*fr[i,0]+R[1,0]*fr[i,1]+R[2,0]*fr[i,2]; f1=R[0,1]*fr[i,0]+R[1,1]*fr[i,1]+R[2,1]*fr[i,2]; f2=R[0,2]*fr[i,0]+R[1,2]*fr[i,1]+R[2,2]*fr[i,2]; a0=r[i,0]-ro[0]; a1=r[i,1]-ro[1]; a2=r[i,2]-ro[2]
                     h[0]-=f0; h[1]-=f1; h[2]-=f2; h[3]-=a1*f2-a2*f1; h[4]-=a2*f0-a0*f2; h[5]-=a0*f1-a1*f0
             jf+=q*(h-jf); a0=math.sqrt(jf[0]**2+jf[1]**2); a1=math.sqrt(jf[3]**2+jf[4]**2)
-            jpk[0]=max(jpk[0],a0); jpk[1]=max(jpk[1],abs(jf[0])); jpk[2]=max(jpk[2],abs(jf[1])); jpk[3]=max(jpk[3],jf[2]); jpk[4]=max(jpk[4],-jf[2]); jpk[5]=max(jpk[5],a1); jpk[6]=max(jpk[6],abs(jf[5])); jpk[7]=max(jpk[7],math.sqrt(b[0]**2+b[1]**2))
+            jpk[0]=max(jpk[0],a0); jpk[1]=max(jpk[1],abs(jf[0])); jpk[2]=max(jpk[2],abs(jf[1])); jpk[3]=max(jpk[3],jf[2]); jpk[4]=max(jpk[4],-jf[2]); jpk[5]=max(jpk[5],a1); jpk[6]=max(jpk[6],abs(jf[5])); jb+=q*(b[:2]-jb); jpk[7]=max(jpk[7],math.sqrt(jb[0]**2+jb[1]**2))
         amag=math.sqrt(asv[0]**2+asv[1]**2+asv[2]**2)
         if amag>amax: amax=amag; on=asv.copy()
         v+=dt*ac; w+=dt*al; x+=dt*v
