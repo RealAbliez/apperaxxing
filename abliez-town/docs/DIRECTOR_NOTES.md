@@ -51,3 +51,7 @@ The pair was not truly blind: the critic had seen round 1. From round 3 a fresh 
 
 # Critic, shot 2, round 1: 7/10
 Rain chains, clay-doll coats, stair-stepped fine metal, floating gold railing, flat lilac haze; the forty storeys do not register. Keep: figure against amber steam, boat hull as bar, wet reflections right.
+
+# After the usage limit (24 Dec)
+Shot 5 round 3 waits only for the Tether interiors (src/arch-low/wound.ts). Falls, ribs, floor-lit towers, winch houses and the blown lamp are in.
+Shot 2 round 2 frame: out/critic/s2_r2.png. A fresh judge compares it blind with round 1; the critic only critiques.
