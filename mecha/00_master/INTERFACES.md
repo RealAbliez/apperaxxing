@@ -32,19 +32,19 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 ## 4. Loads (phase2/loads/loads.json; quasi-static, Phase 4 will confirm dynamics)
 | Case | Load |
 |---|---|
-| W1 worst leg walking, 1.3 dynamic factor included | 255 kN vertical with 120 kN horizontal in any direction |
-| W4 one leg lost on 25 deg at the 22 deg lean trip, 0.05 g included, static | 368 kN vertical; 0.40 x that horizontal |
-| W5 one more foot not bearing, static | 355 kN |
-| Hip / knee / yaw torque (W1) | 796 / 361 / 280 kNm |
-| Hip cylinder, each; knee cylinder | +706 / +33 kN; +710 / -554 kN (push +). Pressures: W1 hip 249, knee 310, yaw 285 bar; W4 hip 316, knee 309 |
-| Hip pin; knee pin; moment on kingpin set | 1 695 kN; 992 kN; 911 kNm |
+| W1 worst leg walking, 1.3 dynamic factor included | 259 kN vertical with 122 kN horizontal in any direction |
+| W4 one leg lost on 25 deg at the 22 deg lean trip, 0.05 g included, static | 380 kN vertical; 0.40 x that horizontal |
+| W5 one more foot not bearing, static | 362 kN |
+| Hip / knee / yaw torque (W1) | 806 / 366 / 283 kNm |
+| Hip cylinder, each; knee cylinder | +715 / +33 kN; +719 / -562 kN (push +). Pressures: W1 hip 252, knee 314, yaw 288 bar; W4 hip 326, knee 319 |
+| Hip pin; knee pin; moment on kingpin set | 1 717 kN; 1 005 kN; 922 kNm |
 | M1 cutting, 1.25 factor included | 91.7 kN resultant at the tool, any direction; foot 190 kN with 51 kN shear |
 | M2 stall, 1.25 factor included | 141.4 kN resultant at the tool, any direction; foot 221 kN with 70 kN shear |
-| Slew ring: tool overturning; dead load | M2 909 kNm; 359 kNm from 21 958 kg |
+| Slew ring: tool overturning; dead load | M2 909 kNm; 368 kNm from 22 434 kg |
 | Slew torque if locked: M1; M2 | 486; 749 kNm (passive relief must open first; B sets it) |
-| ROPS (ISO 3471 crawler row above 59.5 t) | lateral 757 kN and 154 kJ; vertical 1 485 kN; longitudinal 606 kN |
+| ROPS (ISO 3471 crawler row above 59.5 t) | lateral 765 kN and 155 kJ; vertical 1 500 kN; longitudinal 612 kN |
 | Design life (A-LIFE-1) | 5 000 h: 0.68 million steps per leg, 3 000 h cutting |
-| Lifting / recovery pull | 1.5 factor / 784 kN |
+| Lifting / recovery pull | 1.5 factor / 793 kN |
 
 Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design, 350 bar relief). Fatigue is to be checked separately, not assumed.
 

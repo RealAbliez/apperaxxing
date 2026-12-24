@@ -8,21 +8,21 @@
    -0.0,
    2.17
   ],
-  "margin_25deg_m": 1.996,
-  "margin_leg_lost_25deg_m": 0.33,
+  "margin_25deg_m": 1.968,
+  "margin_leg_lost_25deg_m": 0.308,
   "slip_factor": 1.5,
-  "foot_pressure_kPa": 429.0
+  "foot_pressure_kPa": 431.0
  },
  "foot": {
-  "W1_walking_vertical_incl_1.3": 257.3,
-  "W1_horizontal_any_direction": 120.9,
-  "W4_leg_lost_static_vertical": 372.2,
+  "W1_walking_vertical_incl_1.3": 258.6,
+  "W1_horizontal_any_direction": 121.6,
+  "W4_leg_lost_static_vertical": 379.6,
   "W4_W5_lean_deg": 22,
-  "W5_one_more_foot_not_bearing_static": 358.6,
+  "W5_one_more_foot_not_bearing_static": 362.0,
   "pose_range": {
    "reach_from_hip_m": [
     1.38,
-    1.9
+    1.88
    ],
    "height_below_hip_m": [
     0.77,
@@ -31,29 +31,29 @@
   }
  },
  "joints": {
-  "hip_torque": 807,
-  "knee_torque": 364,
-  "yaw_torque": 284,
-  "coxa_kingpin_moment": 923,
+  "hip_torque": 806,
+  "knee_torque": 366,
+  "yaw_torque": 283,
+  "coxa_kingpin_moment": 922,
   "hip_cyl_force_each_push_pull": [
-   716,
+   715,
    33
   ],
   "knee_cyl_force_push_pull": [
-   715,
-   -575
+   719,
+   -562
   ],
   "hip_pin_resultant_max": 1717,
-  "knee_pin_resultant_max": 999,
+  "knee_pin_resultant_max": 1005,
   "pressure_bar_W1": {
-   "hip": 253,
-   "knee": 321
+   "hip": 252,
+   "knee": 314
   },
   "pressure_bar_W4": {
-   "hip": 322,
-   "knee": 323
+   "hip": 326,
+   "knee": 319
   },
-  "yaw_pressure_bar_W1": 289
+  "yaw_pressure_bar_W1": 288
  },
  "cylinder_pin_length_range_m": {
   "hip": [
@@ -62,7 +62,7 @@
   ],
   "knee": [
    1.276,
-   1.86
+   1.855
   ]
  },
  "clearance": {

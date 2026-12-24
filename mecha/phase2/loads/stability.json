@@ -2,14 +2,14 @@
  "name": "mecha",
  "walking": {
   "level": {
-   "min_margin_m": 2.924,
-   "min_margin_after_losing_a_stance_leg_m": 1.099,
-   "worst_leg_static_kN_after_loss": 208.7
+   "min_margin_m": 2.897,
+   "min_margin_after_losing_a_stance_leg_m": 1.077,
+   "worst_leg_static_kN_after_loss": 212.1
   },
   "slope25": {
-   "min_margin_m": 1.996,
-   "min_margin_after_losing_a_stance_leg_m": 0.33,
-   "worst_leg_static_kN_after_loss": 335.4
+   "min_margin_m": 1.968,
+   "min_margin_after_losing_a_stance_leg_m": 0.308,
+   "worst_leg_static_kN_after_loss": 342.8
   },
   "mass_kg": 76507,
   "weight_kN": 750.5,
@@ -18,19 +18,19 @@
    -0.0,
    2.17
   ],
-  "worst_leg_vertical_kN": 257.3,
-  "worst_foot_pressure_kPa": 429.0,
+  "worst_leg_vertical_kN": 258.6,
+  "worst_foot_pressure_kPa": 431.0,
   "static_all_feet_pressure_kPa": 156.0,
   "slip_fos_25deg": 1.5
  },
  "joints": {
   "hip_pitch_kNm": 727,
-  "knee_kNm": 338,
-  "hip_yaw_kNm": 270,
+  "knee_kNm": 339,
+  "hip_yaw_kNm": 269,
   "infeasible_poses": [],
   "stance_reach_range_m": [
    1.5,
-   1.78
+   1.76
   ],
   "levelling_foot_height_range_m": 1.06
  },
