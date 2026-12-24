@@ -1,0 +1,55 @@
+{
+ "arm positions inside the strokes": 6216,
+ "boom angle range deg": [
+  -3,
+  78
+ ],
+ "share of positions above ground that touch the cab": 0.0,
+ "smallest cab gap m": 0.15,
+ "front feet nominal: share of positions touching a front leg / the hip frame at slew 0-40 deg": {
+  "0": [
+   0.0,
+   0.145
+  ],
+  "10": [
+   0.0,
+   0.178
+  ],
+  "20": [
+   0.135,
+   0.217
+  ],
+  "30": [
+   0.218,
+   0.218
+  ],
+  "40": [
+   0.242,
+   0.09
+  ]
+ },
+ "front feet 0.4 m back: share of positions touching a front leg / the hip frame at slew 0-40 deg": {
+  "0": [
+   0.0,
+   0.145
+  ],
+  "10": [
+   0.0,
+   0.178
+  ],
+  "20": [
+   0.135,
+   0.217
+  ],
+  "30": [
+   0.2,
+   0.218
+  ],
+  "40": [
+   0.227,
+   0.09
+  ]
+ },
+ "drum speed at 400 l/min fast raise, m/s": 0.8,
+ "time over the 0.15 m cab gap, s": 0.19
+}

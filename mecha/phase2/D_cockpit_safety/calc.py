@@ -11,21 +11,21 @@ r1=lambda x,n=1: round(float(x),n) if n else int(round(float(x)))
 print('params',P['meta']['revision'],'mass',m,'kg')
 # ------------------------------------------------------------------ 1. cab envelope
 h('1 Cab envelope and operator fit')
-X,Y,Z=(.05,1.75),(.45,1.85),(3.05,4.80); SIP=(.80,1.15,3.57); post=(.12,.20); head=(.135,.165,1.01); torso=(.25,.65)  # DLV half sizes and heights above SIP (A); only the 270 x 330 head is confirmed (ISO 3471)
+X,Y,Z=(.05,1.75),(.45,1.85),(3.05,4.80); SIP=(.80,1.15,3.57); post=(.15,.20); head=(.135,.165,1.01); torso=(.25,.65)  # DLV half sizes and heights above SIP (A); only the 270 x 330 head is confirmed (ISO 3471)
 inw=Y[1]-Y[0]-2*post[1]; sh('outside length x width x height',f'{X[1]-X[0]:.2f} x {Y[1]-Y[0]:.2f} x {Z[1]-Z[0]:.2f}','m'); sh('clear width between posts',r1(inw,2),'m'); sh('floor to roof plate',r1(Z[1]-.01-Z[0]-.09,2),'m')
 sh('head of DLV below roof plate',r1((Z[1]-.01-SIP[2]-head[2])*1e3,0),'mm'); sh('eye height above ground, 0.68 m above SIP (ISO 5006); small slumped operator 0.585',f'{SIP[2]+.68:.2f}; {SIP[2]+.585:.2f}','m')
 ax=c['slew']['axis'][0]; sh('radius swept by cab corners about the slew axis',r1(max(math.hypot(x-ax,Y[1]) for x in X),2),'m')
 # ------------------------------------------------------------------ 2. ROPS by hand
 h('2 ROPS, plastic hinge calculation (ISO 3471:2008, crawler row above 59.5 t)')
 Fl,Ul,Fv,Fx=R['lateral_kN'],R['lateral_energy_kJ'],R['vertical_kN'],R['longitudinal_kN']; assert abs(10*m/1e3-Fl)<1 and abs(2.03*m/1e3-Ul)<1
-hh,bb,t,fy=200.,120.,12.5,355.
+hh,bb,t,fy=200.,150.,12.5,355.
 def Wp(a,b,t): return (b*a*a-(b-2*t)*(a-2*t)**2)/4e3        # cm3
 def I(a,b,t): return (b*a**3-(b-2*t)*(a-2*t)**3)/12e4       # cm4
-A=hh*bb-(hh-2*t)*(bb-2*t); My,Mz=Wp(hh,bb,t)*fy/1e3,Wp(bb,hh,t)*fy/1e3; h0=1.45  # hinge to hinge: between the 1.55 m centre-line height and the 1.35 m clear height
+A=hh*bb-(hh-2*t)*(bb-2*t); My,Mz=Wp(hh,bb,t)*fy/1e3,Wp(bb,hh,t)*fy/1e3; h0=1.55  # hinge to hinge: full centre-line height, the low side (review B)
 sh('post and ring section',f'RHS {hh:.0f} x {bb:.0f} x {t}, S355NH, area {A:.0f} mm2, {A*7.85e-3:.1f} kg/m'); sh('flat width / thickness (class 1 limit)',r1((hh-3*t)/t),'', r1(33*math.sqrt(235/fy)),(hh-3*t)/t<33*math.sqrt(235/fy))
 sh('plastic moment strong / weak',f'{My:.0f} / {Mz:.0f}','kNm')
-Fp,Fpx=8*My/h0,8*Mz/h0; k=54e3; de=Fp/k; Dl=Ul/Fp+de/2   # 54 kN/mm initial stiffness from the FE model
-sh('lateral plastic load, 8 hinges',r1(Fp,0),'kN',Fl,Fp>Fl); sh('longitudinal plastic load, no hardening',r1(Fpx,0),'kN',Fx,Fpx>Fx); sh('deflection needed for the lateral energy',r1(Dl*1e3,0),'mm')
+Fp,Fpx=8*My/h0,8*Mz/h0; k=62e3; de=Fp/k; Dl=Ul/Fp+de/2   # 62 kN/mm initial stiffness from the FE model
+sh('lateral plastic load, 8 hinges',r1(Fp,0),'kN',Fl,Fp>Fl); sh('longitudinal plastic load, no hardening',r1(Fpx,0),'kN',Fx,Fpx>Fx); sh('  in hand over the required load',r1(100*(Fpx/Fx-1),0),'%',15,Fpx/Fx>=1.15); sh('deflection needed for the lateral energy',r1(Dl*1e3,0),'mm')
 frac=lambda z:(z-Z[0]-.1)/1.55; Da=min((inw/2-head[1])/frac(SIP[2]+head[2]),(inw/2-torso[0])/frac(SIP[2]+torso[1])); sh('roof deflection at which a post reaches the DLV (upright, no sideways tilt credited)',r1(Da*1e3,0),'mm')
 sh('hand energy capacity at that deflection',r1(Fp*(Da-de/2),0),'kJ',Ul,Fp*(Da-de/2)>Ul)
 sh('vertical: squash load of 4 posts',r1(4*A*fy/1e3,0),'kN',Fv,4*A*fy/1e3>Fv); sh('second-order sway under the vertical load, share of lateral plastic load',r1(Fv*Dl/1.55/Fp,2))
@@ -49,9 +49,9 @@ for i in c['masses']:
     p=i.get('pos_walk',i['pos']); b=next((v for k0,v in own.items() if i['name'].startswith(k0)),(1.2,1.2)); J+=i['kg']*1.15*((p[1]-cy)**2+(p[2]-cz)**2+(b[0]**2+b[1]**2)/12)
 g=c['leg_geometry']; dd,zz=g['nominal_reach_m'],g['femur_joint_height_m']; Lr=math.hypot(dd,zz); th=math.atan2(-zz,dd)+math.acos((g['femur_m']**2+Lr*Lr-g['tibia_m']**2)/(2*g['femur_m']*Lr)); foy=abs(c['legs'][0]['foot'][1]); ky,kz=foy-dd+g['femur_m']*math.cos(th),zz+g['femur_m']*math.sin(th)
 Rf=math.sqrt(c['foot_area_m2']/math.pi); fy_=foy+Rf; sh('knee pin (y, z)',f'{ky:.2f}, {kz:.2f}','m'); sh('roll inertia about centre of mass',r1(J/1e3,0),'t m2'); sh('static lean at which it tips over the downhill foot edge',r1(math.degrees(math.atan2(fy_-cy,cz))),'deg')
-def roll(s,al=25.,w0=.05,ex=(),ks=1.):                                                   # ex: extra outline points; ks: scale on mass and inertia
+def roll(s,al=25.,w0=.05,ex=(),ks=1.,kn=True):                                                   # ex: extra outline points; ks: scale on mass and inertia
     J,Mt=J0*ks,Mt0*ks; al=math.radians(al); up=list(ex)+[('cab outer edge',1.85,4.80),('boom',.30,5.75),('boom',-.30,5.75),('brace',-1.37,3.0)]
-    q=sorted({('feet uphill',-fy_,0.),('feet',fy_,0.),('knees',ky+.27,kz),('knees uphill',-ky-.27,kz)}|{(n,s*y,z) for n,y,z in up},key=lambda v:v[1:]); lo=[];hi=[]
+    q=sorted({('feet uphill',-fy_,0.),('feet',fy_,0.),*([('knees',ky+.27,kz)] if kn else []),('knees uphill',-ky-.27,kz)}|{(n,s*y,z) for n,y,z in up},key=lambda v:v[1:]); lo=[];hi=[]
     X0=lambda o,a,b:(a[1]-o[1])*(b[2]-o[2])-(a[2]-o[2])*(b[1]-o[1])
     for A_,seq in ((lo,q),(hi,q[::-1])):
         for p in seq:
@@ -73,27 +73,35 @@ def roll(s,al=25.,w0=.05,ex=(),ks=1.):                                          
     return out
 J0,Mt0=J,Mt; RO={}
 for s,nm in ((1,'cab side downhill'),(-1,'cab side uphill')):
-    for al in (25.,15.):
+    for al in (25.,15.,10.,.01):
         o=roll(s,al); RO[nm,al]=o; print(f'  {nm}, slope {al:.0f}:')
         for q in o: print('   ',q[0],q[1],'' if q[0]!='hits' else f'after {q[2]:.0f} deg of roll; kinetic energy {q[3]:.0f} kJ, edge speed {q[4]:.1f} m/s, energy lost in this impact {q[5]:.0f} kJ')
 for nm in ('cab side downhill','cab side uphill'):
     hits=[q for q in RO[nm,25.] if q[0]=='hits' and 'cab' in q[1]]
-    if hits: sh(f'{nm}: impact on the cab edge, against ROPS {Ucap:.0f} kJ to DLV contact and 153 kJ in the standard',r1(hits[0][5],0),'kJ'); sh('  cut in cab energy needed with 1.25 in hand',r1(max(0,1-Ucap/1.25/hits[0][5]),2)); sh('  share the ground, boom and legs must absorb',r1(max(0,1-Ucap/hits[0][5]),2))
+    if hits: sh(f'{nm}, 25 deg: impact on the cab edge, against ROPS {Ucap:.0f} kJ to DLV contact and 153 kJ in the standard',r1(hits[0][5],0),'kJ'); sh('  cut in cab energy needed with 1.25 in hand',r1(max(0,1-Ucap/1.25/hits[0][5]),2)); sh('  share the ground, boom and legs must absorb',r1(max(0,1-Ucap/hits[0][5]),2))
 # ------------------------------------------------------------------ 4b. stronger or energy-absorbing cab, money no limit, NOT in the frozen design
 h('4b What a stronger or energy-absorbing structure would need (study only)')
 Ec=max(q[5] for q in RO['cab side downhill',25.] if 'cab' in q[1]); rho=7.85e-3
 def frame(F,hgt,L_,fy_,tie):                                                              # two portals, 8 hinges, RHS with b = 0.65 h and t = h/14; 30 % extra for joints and gussets (A)
     M=F*hgt/8; h_=next(x for x in range(150,700,5) if Wp(x,.65*x,x/14)*fy_/1e3>=M); a_=h_*.65*h_-(h_-h_/7)*(.65*h_-h_/7); return h_,a_*rho,a_*rho*(2*(2*hgt+L_)+tie)*1.3
 print('  force needed = energy x 1.25 / crush distance; mean deceleration = force / machine mass')
-print(f'  A. same cab outline, only the {Da*1e3:.0f} mm before a post reaches the operator:'); F1=Ec*1.25/Da
-for ys in (355.,690.): hq,kgm,mq=frame(F1,h0,1.28,ys,4*1.6); print(f'     lateral strength {F1:.0f} kN ({F1/Fmax:.1f} x now), {F1*1e3/m/G:.1f} g; yield {ys:.0f}: posts {hq} x {.65*hq:.0f} mm, frame {mq:.0f} kg against {975} now; pull per mount {F1*ov*lev/2.4:.0f} kN against {T:.0f}')
-print(f'  B. crushable block outside the present cab, cab not strengthened: block depth needed at {Fmax:.0f} kN and 70 % usable crush: {(Ec*1.25-Ucap)/Fmax/.7:.1f} m')
-print('  C. separate roll frame on the torso around the cab, crush distance = 0.9 of the gap from its edge to the cab edge:')
-for ey,ez in ((2.15,5.10),(2.30,5.30),(2.60,5.60)):
-    cr=.9*math.hypot(ey-1.85,ez-4.80)
-    for it in range(3):
-        ks=1. if it==0 else 1+dm/m; o=roll(1,25.,.05,(('roll frame',ey,ez),),ks); Eh=max(q[5] for q in o if q[0]=='hits' and q[1]=='roll frame'); F3=Eh*1.25/cr; hq,kgm,mf=frame(F3,ez-2.95,2*(ey-.40)*.8,690.,4*2.2); dm=mf*1.5                 # +50 % for mounts, torso and slew ring strengthening (A)
-    print(f'     frame edge at y {ey}, z {ez}, crush {cr:.2f} m: first impact {Eh:.0f} kJ, force {F3:.0f} kN, {F3*1e3/(m*ks)/G:.1f} g; S690 posts {hq} mm, frame {mf:.0f} kg, with torso reinforcement about {dm:.0f} kg; all impacts:',[(q[1],round(q[5])) for q in o if q[0]=='hits'],o[-1][:2] if o[-1][0]!='hits' else '')
+E10=max(q[5] for q in RO['cab side downhill',10.] if 'cab' in q[1])
+for nm_,Eo in (('10 deg',E10),('25 deg',Ec)):
+    F1=Eo*1.25/Da; hq,kgm,mq=frame(F1,h0,1.28,690.,4*1.6); print(f'  Option 3, stronger cab for {nm_}, {Eo:.0f} kJ: lateral strength {F1:.0f} kN, S690 posts {hq} mm, frame {mq:.0f} kg against {(4*1.75+4*1.46+4*1.0)*A*7.85e-3:.0f}; slew ring reaches its limit near 1 054 kN (review B), so ring and torso must carry {F1/1054:.1f} times that')
+print('  Option 2, roll frame fixed to the hip frame, not the torso: bar on each side; does the machine stop on it?')
+for ey,ez in ((4.4,4.5),(5.0,4.5)):
+    r_={}
+    for al in (.01,10.,15.,25.):
+        o=[roll(1,al,w_,(('bar',ey,ez),('bar2',-ey,ez)),1.,k_) for w_ in (.05,.3,.6) for k_ in (True,False)]; ok=[not any(q[0]=='hits' and (q[1] in('bar2','boom') or 'cab' in q[1]) for q in x) and x[-1][0]!='hits' for x in o]; eb=[max(q[5] for q in x if q[0]=='hits' and q[1]=='bar') for x in o]; r_[al]=(sum(ok),round(max(eb))); print(f'    bar at y {ey}, z {ez}, slope {al:.0f} deg: stops in {sum(ok)} of 6 runs (start 0.05, 0.3, 0.6 rad/s; downhill knees standing or gone); energy into the bar up to {max(eb):.0f} kJ')
+    if ey==5.0: RF=r_
+E2=RF[10.][1]*1.25; cr=.4; F2_=E2/cr; e_=np.array([ey-fy_,ez]); n_=np.array([ez,-(ey-fy_)])/np.hypot(*e_); M2_=F2_*abs((ey-1.3)*n_[1]-(ez-2.0)*n_[0]); d_=1.2; N_=.65*M2_/d_; Lc=4.4
+a2=next(b for b in range(120,400,10) if N_*1e3<=(4*b*b/14*.93)*min(690.,.7*math.pi**2*210e3*(b*.39)**2/(Lc*500)**2)/1.0); mf2=1.25*2*(2*(2*Lc+3.0)*4*a2*a2/14*.93*7.85e-3+4.0*60); print(f'    10 deg: {E2:.0f} kJ with 1.25 in hand over {cr} m of crush in replaceable tubes: {F2_:.0f} kN; moment at the hip frame {M2_:.0f} kNm; one of two trusses takes 65 % (A): chord force {N_:.0f} kN, S690 box {a2} mm; both sides {mf2:.0f} kg, with hip frame reinforcement and crush tubes about {mf2*1.35:.0f} kg (A: +35 %)')
+mR=mf2*1.35; print(f'    ready mass 73 740 + {mR:.0f} = {73740+mR:.0f} kg against 76 500; if it replaces {max(0,73740+mR-76500):.0f} kg of ballast (z 1.19, frame about 3.3): centre of mass up about {(mR*(3.3-cg[2])+max(0,73740+mR-76500)*(cg[2]-1.19))/76500*1e3:.0f} mm, margin lost at 21 deg {math.sin(math.radians(21))*(mR*(3.3-cg[2])+max(0,73740+mR-76500)*(cg[2]-1.19))/76500*1e3:.0f} mm')
+print('  Set-back from a crest below the machine: width lying on its side + ground that can break away')
+wl=5.0
+for H_ in (6.,10.,15.):
+    z_=[H_*(1/math.tan(math.radians(b))-1/math.tan(math.radians(80))) for b in (60,50)]; print(f'    bench {H_:.0f} m high, face 80 deg, break-back at 60 / 50 deg (A): {z_[0]:.1f} / {z_[1]:.1f} m; crewed set-back {wl+z_[0]:.1f} / {wl+z_[1]:.1f} m; falling over that bench: {m*G*H_/1e6:.1f} MJ')
+for sb in (10,15): print(f'    bench width with a face in front and {sb} m behind: 1.19 to the face + {2*Rf+9.5:.1f} over the feet + {sb} = {1.19+2*Rf+9.5+sb:.0f} m')
 W5r=json.load(open(H/'lean_w4.json')); print(f'  mass the frozen legs can still take before a lost leg opens the lowest relief, centre of mass unchanged: {m*(332/W5r["21"][1]-1)/1e3:.1f} t at 21 deg, {m*(332/W5r["21.8"][1]-1)/1e3:.1f} t at 21 deg with the sensor 0.8 deg low')
 # ------------------------------------------------------------------ 5. lean limit
 h('5 Lean limit (stability_d.py, own code, 0.05 g and 0.05 m mass-centre error included)'); lim=P['structure_common']['cylinder_relief_bar']; ST=json.load(open(H/'stability_d.json')); LE={int(k):v for k,v in ST['lean'].items()}
@@ -147,13 +155,21 @@ for k0,v in VI.items():
     if isinstance(v,dict): print('  ',k0,{a:b for a,b in v.items() if not a.endswith('_operator')})
 sh('cameras',len(VI['cameras']))
 # ------------------------------------------------------------------ 7. dust
-h('7 Dust'); Qf,Qr,eta,etar=60.,400.,.9995*.98,.99; src=.002*60   # m3/h; H13 at 99.95 % and 2 % seat bypass (A); dust brought in on boots 2 ug/m3 x 60 m3/h (A)
-def cin(Co,lk=0.): return (Co*(Qf*(1-eta)+lk)+src)/(Qf+lk+Qr*etar)
-for Co,q in ((5,.05),(20,.10),(50,.20)): Ci=cin(Co); print(f'  outside respirable {Co} mg/m3, {q*100:.0f} % quartz (A): inside {Ci*1e3:.1f} ug/m3 dust, {Ci*q*1e3:.2f} ug/m3 RCS (limit 100); protection factor {Co/Ci:.0f}')
-for Co,q in ((20,.10),(50,.20)): x=cin(Co,60)*q*1e3; sh(f'door seal failed, 60 m3/h unfiltered in, {Co} mg/m3 at {q*100:.0f} % quartz: RCS',r1(x,0),'ug/m3',100,x<100)
-dp=50.; Al=Qf/3600/(.61*math.sqrt(2*dp/1.2)); sh(f'leak area allowed for {dp:.0f} Pa at {Qf:.0f} m3/h',r1(Al*1e4,0),'cm2'); sh('pressure left if the leak area doubles',r1(dp/4,0),'Pa'); sh('wind pressure at 10 m/s',60,'Pa'); Qb=180.
-for k0 in (1,2,3,4): p_=.6*(Qb/3600/.61/(Al*k0))**2; print(f'  boost blower {Qb:.0f} m3/h, leak area {k0} x allowed: {p_:.0f} Pa','PASS' if p_>=20 else 'FAIL')
-for k0 in (1.5,5.5): print(f'  alarm and cutter stop {k0} min after the seal and boost both fail: adds {cin(50,60)*.2*1e3*k0/480:.0f} ug/m3 to the 8 h average (limit 100)')
+h('7 Dust (three-filter layout and equation 5.1 of NIOSH 2021-119)'); Qf,Qr=100.,400.; src=.002*60   # m3/h; dust brought in on boots mg/h (A)
+def cin(Co,lk=0.,ei=.95,li=.05,er=.95,ef=.99): return (Co*(Qf*(1-ei+li*ei)*(1-ef)+lk)+src)/(Qf+Qr+lk-Qr*(1-er)*(1-ef))
+def pfN(qi,qr,ei,er,ef,li=.05): return (qi+qr-qr*(1-er)*(1-ef))/(qi*(1-ei+li*ei)*(1-ef))
+for a_ in ((50,200,.95,.75,.95,1015),(50,200,.95,0,.95,985),(50,100,.95,.75,.95,610),(50,200,.95,.75,0,41)): assert abs(pfN(*a_[:5])/a_[5]-1)<.02
+print('  my form of the equation gives all four table 5.4 values within 2 %')
+print(f'  design, clean air 100 m3/h, recirculation 400, filters 95 / 95 / 99 %, 5 % leak round the first: calculated protection factor {50/cin(50):.0f}. NOT USED as proof: field studies read 2.5 to 89, and "greater than 100" for a three-filter cab')
+RAW,SP,DU=50*.20*1e3,.60,4.8/8                                                                       # ug/m3 silica outside, dusty case (A); share left after drum water (40 % cut, NIOSH); cutting hours / 8
+print(f'  outside silica in the dusty case (A) {RAW:.0f} ug/m3, with drum sprays {RAW*SP:.0f}; protection needed for 100 ug/m3 over the shift {RAW*SP*DU/100:.0f} with sprays, {RAW*DU/100:.0f} without; for 50 ug/m3 {RAW*SP*DU/50:.0f}')
+for nm_,pf_ in (('poor drill cab',17.8),('dozer, best',45),('drill, best',89.3),('three-filter cab, proven lower bound',100)): a_=RAW/pf_; sh(f'cab factor {pf_} ({nm_}): in cab while cutting without / with sprays; 8 h average with sprays',f'{a_:.0f} / {a_*SP:.0f}; {a_*SP*DU:.0f}','ug/m3',100,a_*SP*DU<=100)
+Al=Qf/3600/(.61*math.sqrt(2*139/1.2)); pr=lambda q_,k0=1: .6*(q_/3600/.61/(Al*k0))**2; vw=lambda p_: math.sqrt(p_/.6)
+sh('allowed leak area, tested at 139 Pa',r1(Al*1e4,0),'cm2'); 
+for q_,k0 in ((100,1),(135,1),(180,1),(180,2),(180,3)): print(f'  {q_} m3/h, leak {k0} x allowed: {pr(q_,k0):.0f} Pa, keeps out wind of {vw(pr(q_,k0)):.0f} m/s')
+Co=50*SP
+for lk in (60.,): x=cin(Co,lk)*.2*1e3; sh('door seal failed, 60 m3/h unfiltered in, with sprays',r1(x,0),'ug/m3',100,x<100); sh('  same with a respirator of factor 20 (FFP3) / 40 (TH3 powered hood)',f'{x/20:.0f} / {x/40:.0f}','ug/m3',100,x/20<100)
+sh('alarm and cutter stop 1.5 min after the seal fails: added to the 8 h average',r1(cin(Co,60)*.2*1e3*1.5/480,0),'ug/m3'); sh('monitor stop: running 8 h silica at 50 ug/m3 = respirable dust in the cab at 20 % quartz over 4.8 h',r1(50/.2/DU,0),'ug/m3')
 sh('cab CO2, 0.02 m3/h breathed out (A)',r1(420+.02/Qf*1e6,0),'ppm')
 # ------------------------------------------------------------------ 8. noise
 h('8 Noise at the ear'); add=lambda *x:10*math.log10(sum(10**(v/10) for v in x)); r_=math.dist((5.7,0,6.0),(.9,1.15,4.2)); base=73+11*math.log10(max(315,361)/361)   # not credited for the smaller engine
@@ -168,7 +184,7 @@ h('9 Whole-body vibration (vibration.py)'); VB=json.load(open(H/'vibration.json'
 for k0,v in VB.items(): print('  ',k0,v)
 sh('two operators sharing the shift: cutting value each may take',r1(math.sqrt((.25*8-.49**2*1)/2.4),2),'m/s2')
 # ------------------------------------------------------------------ 10. climate
-h('10 Climate and cab electrical load'); UA=4.5*5.0+7.5*1.5; dT=35-23; Q=UA*dT+4.5*600*.45*.45+Qf/3600*1.15*(1006*dT+2.45e6*.004)+120+500; sh('cooling load at 35 deg C',r1(Q/1e3),'kW'); Qh=UA*30+Qf/3600*1.3*1006*30; sh('same with the boost blower on',r1((Q+120/3600*1.15*(1006*dT+2.45e6*.004))/1e3),'kW',4.5,True); sh('heating load at -10 deg C',r1(Qh/1e3),'kW')
+h('10 Climate and cab electrical load'); UA=4.5*5.0+7.5*1.5; dT=35-23; Q=UA*dT+4.5*600*.45*.45+Qf/3600*1.15*(1006*dT+2.45e6*.004)+120+500; sh('cooling load at 35 deg C',r1(Q/1e3),'kW'); Qh=UA*30+Qf/3600*1.3*1006*30; sh('same with the boost blower on',r1((Q+80/3600*1.15*(1006*dT+2.45e6*.004))/1e3),'kW',4.5,True); sh('heating load at -10 deg C',r1(Qh/1e3),'kW')
 el={'air conditioning, 107 A at 24 V (B)':107*24/1e3,'fans and filter blower':.45,'cameras, displays, radio':.45,'work lights':1.0,'wipers, screen heat, seat':.55,'seat levelling, peak':.3}; sh('24 V supply for the cab',r1(sum(el.values())),'kW',6,sum(el.values())<6)
 # ------------------------------------------------------------------ 11. escape and fire
 h('11 Escape and fire (step times estimated)')
@@ -215,6 +231,7 @@ sh('tool force that slides / tips the machine, 10 deg bench',f"{m2*sm['sliding_f
 LT={'ready':1.,'72 t':72/76.5}; mfs=1.022*m2; print(f'  lightest cutting mass, 72.7 t, 80 kN chain: slides at {mfs:.0f} kN (loads/light_mass.py), tips at about {tp_*72/76.5:.0f} kN (scaled with mass)')
 FF=json.load(open(H/'feed_fault.json')); print('  own runs of package C time model (feed_fault.py):'); [print('   ',k,v,'' if isinstance(v,dict) or 'cutting' in k else 'kN') for k,v in FF.items()]
 for nm,Fq in (('limiter working, 20 mm/s, 80 kN level, 60 ms (E)',130),('one spool jammed, 25 mm/s, limiter only (E)',130),('same, spool check acts',112),('two jammed, limiter only / check (E)',144),('three jammed, spool check (E)',145),('three jammed, limiter only (E)',155),('three opened by command, speed trip (E)',140),('limiter dead, reliefs act into rock (B)',220),('package C design peak',180),('fixed reliefs, pulling back (B)',509),('big arm spool with AV1 and AV2 open (E)',609)): print(f'  {nm}: {Fq} kN;','below' if Fq<mfs else 'ABOVE',f'{mfs:.0f} kN to slide the lightest machine,','below' if Fq<tp_*72/76.5 else 'ABOVE',f'{tp_*72/76.5:.0f} kN to tip it')
+AS=json.load(open(H/'arm_strike.json')); print('  own arm against the machine (arm_strike.py):'); [print('   ',k,v) for k,v in AS.items()]
 SL=json.load(open(H/'site_limits.json')); PK=json.load(open(H/'picks.json'))
 h('12c Worn picks, wind and a dead leg on the slope (picks.py, site_limits.py)')
 for k,v in PK['picks'].items(): print(f'  push / chain force {k}: sliding factor {v[0]:.2f}, wind that uses up the rest above 1.30: {v[3]} m/s')
@@ -228,9 +245,9 @@ for mu in (.7,.6,.5,.4,.3,.15): print(f'  friction {mu}: walking slope limit at 
 SB=json.load(open(H.parent/'loads/stability.json'))['mining']; mu0=P['site']['mu_mine']['value']; print(f"  bench friction needed, force in any direction: cutting {mu0*1.3/SB['LC1_working']['any']['sliding_fos']:.2f}, stall {mu0/SB['LC2_stall']['any']['sliding_fos']:.2f}")
 for sl in (0,10,25): print(f'  dead machine dragged up {sl} deg at friction 0.7: {W*(math.sin(math.radians(sl))+.7*math.cos(math.radians(sl))):.0f} kN')
 # ------------------------------------------------------------------ 14. masses
-h('14 Cab mass'); wm=A*7.85e-3; tube=4*1.75+4*1.46+4*1.0; MB={'ROPS tube':tube*wm,'roof plate 10 mm and hatch frame':141,'floor plate 6 mm':112,'corner mounts, gussets, captive pins':100,'left door with second seal':97,'rear door 0.6 x 1.3 m, net of the window and panel it replaces':8,'front and roof grille':110,'glazing 4.5 m2 at 29 kg/m2':130,'lining and acoustic trim':90,'seat with harness':50,'seat levelling module':120,'consoles and controls':60,'air conditioning, heater, filter unit with boost blower':118,'displays and cab electronics':30,'wipers, washers, lights, mirrors':30,'hatch, rear exit fittings, escape gear, extinguisher':46,'cab isolators':40,'cab wiring':40,'operator':100}
+h('14 Cab mass'); wm=A*7.85e-3; tube=4*1.75+4*1.46+4*1.0; MB={'ROPS tube':tube*wm,'roof plate 10 mm and hatch frame':141,'floor plate 6 mm':112,'corner mounts, gussets, captive pins':100,'left door with second seal':97,'rear door 0.6 x 1.3 m, net of the window and panel it replaces':8,'front and roof grille':110,'glazing 4.5 m2 at 29 kg/m2':130,'lining and acoustic trim':90,'seat with harness':50,'seat levelling module':120,'consoles and controls':60,'air conditioning, heater, filter unit with three stages and boost blower':126,'displays, dust and pressure monitors, cab electronics':33,'wipers, washers, lights, mirrors':30,'hatch, rear exit fittings, escape gear, extinguisher':46,'cab isolators':40,'cab wiring':40,'operator':100}
 for k0,v in MB.items(): print(f'  {k0}: {v:.0f} kg')
-bud=next(i['kg'] for i in c['masses'] if i['name'].startswith('cab')); sh('total',r1(sum(MB.values()),0),'kg',bud,sum(MB.values())<=bud)
+bud=2600; old=next(i['kg'] for i in c['masses'] if i['name'].startswith('cab')); print(f'  budget raised by the lead to 2 600 kg; params still carries {old}'); sh('total',r1(sum(MB.values()),0),'kg',bud,sum(MB.values())<=bud)
 # ------------------------------------------------------------------ 15. safety functions and registers
 h('15 Safety functions: ISO 13849-1 risk graph'); RG={'S1F1P1':'a','S1F1P2':'b','S1F2P1':'b','S1F2P2':'c','S2F1P1':'c','S2F1P2':'d','S2F2P1':'d','S2F2P2':'e'}
 for q in csv.DictReader(open(H/'safety_functions.csv')):

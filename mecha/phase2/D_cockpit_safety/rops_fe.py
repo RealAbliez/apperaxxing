@@ -3,11 +3,11 @@ Follows the ISO 3471:2008 order: lateral, vertical, longitudinal, one specimen, 
 Centre-line model, so plastic hinges form at joint centres (longer lever than the real clear height: conservative).
 Usage: python rops_fe.py [base|plus20|t10]   Scratch files go to the scratchpad."""
 import re,sys,subprocess,os,json,pathlib,numpy as np
-SCR=pathlib.Path(os.environ.get('MECHA_SCRATCH','/tmp/claude-0/s/358939643665/scratchpad/D_cockpit_safety'))/'fe'
+SCR=pathlib.Path(os.environ.get('MECHA_SCRATCH') or __import__('tempfile').gettempdir())/'fe'
 CAL=0.875                                      # ccx box beam overstates plastic bending by 10-14 % against theory (own cantilever test), so yield is cut by 1/1.14
 E=210e3                                        # N, mm, MPa
-LX,LY,LZ=1580.,1200.,1550.                     # centre-line length (x), width (y), height (z)
-H,B=200.,120.                                  # section; 200 deep in y for posts, 200 deep in z for roof and floor beams
+LX,LY,LZ=1550.,1200.,1550.                     # centre-line length (x), width (y), height (z)
+H,B=200.,150.                                  # section (was 200 x 120); 200 deep in y for posts, 200 deep in z for roof and floor beams
 def frac(n):
     '''end elements 4 % of the member length, so the plastic hinge forms close to the joint'''
     v=np.r_[0,.04,np.linspace(.12,.88,n-3),.96,1]; w=np.zeros(2*n+1); w[::2]=v; w[1::2]=(v[1:]+v[:-1])/2; return w

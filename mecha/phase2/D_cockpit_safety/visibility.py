@@ -23,10 +23,10 @@ def scene(pose,direct=True):
     o+=[cap((1.8,-1.15,2.7),(3.2,-1.15,3.0),.22,True,'brace'),cap((3.2,-1.15,3.0),(4.2,-1.15,1.2),.18,True,'brace')]
     X,Y,Z=CAB['x'],CAB['y'],CAB['z']
     if direct:                                         # own cab: 4 posts 120 x 200, roof and floor ring, solid door/rear lower panels to 0.45 m above floor
-        for x0 in (X[0],X[1]-.12):
-            for y0 in (Y[0],Y[1]-.2): o.append(box(x0,x0+.12,y0,y0+.2,Z[0],Z[1],True,'post'))
-        o+=[box(X[0],X[1],Y[0],Y[1],Z[1]-.20,Z[1],True,'roof'),box(X[0],X[1],Y[0],Y[1],Z[0],Z[0]+.09,True,'floor'),box(X[1]-.12,X[1],Y[0],Y[1],Z[0],Z[0]+.2,True,'sill'),
-            box(X[0],X[0]+.12,Y[0],Y[1],Z[0],Z[0]+.65,True,'rear panel'),box(X[0],X[1],Y[1]-.12,Y[1],Z[0],Z[0]+.2,True,'side sill'),box(X[0],X[1],Y[0],Y[0]+.12,Z[0],Z[0]+.2,True,'side sill')]
+        for x0 in (X[0],X[1]-.15):
+            for y0 in (Y[0],Y[1]-.2): o.append(box(x0,x0+.15,y0,y0+.2,Z[0],Z[1],True,'post'))
+        o+=[box(X[0],X[1],Y[0],Y[1],Z[1]-.20,Z[1],True,'roof'),box(X[0],X[1],Y[0],Y[1],Z[0],Z[0]+.09,True,'floor'),box(X[1]-.15,X[1],Y[0],Y[1],Z[0],Z[0]+.2,True,'sill'),
+            box(X[0],X[0]+.15,Y[0],Y[1],Z[0],Z[0]+.65,True,'rear panel'),box(X[0],X[1],Y[1]-.15,Y[1],Z[0],Z[0]+.2,True,'side sill'),box(X[0],X[1],Y[0],Y[0]+.15,Z[0],Z[0]+.2,True,'side sill')]
     else: o.append(box(X[0],X[1],Y[0],Y[1],Z[0],Z[1],True,'cab'))
     return o
 def rot(p,a):

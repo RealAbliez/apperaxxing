@@ -1,51 +1,57 @@
 # Package D: cockpit and safety
-Params P2-0.8, INTERFACES P2-1.9. Loads at the 76.5 t ceiling; sliding also at the lightest cutting mass, 72.7 t. Run every other `*.py` here first (each 1-70 s; `rops_fe.py` takes `base`, `plus20` or `t10`), then `calc.py` (1 s). Sources (S-D#) are in `sources.md`. **Everything here is calculated. Nothing has been built, tested or agreed with an engineer, assessor or approved body.**
+Params P2-0.8, INTERFACES P2-2.0, with repairs after independent review B. Loads at the 76.5 t ceiling; sliding also at the lightest cutting mass, 72.7 t. Run every other `*.py` here first (each 1-70 s; `rops_fe.py` takes `base`, `plus20` or `t10`), then `calc.py` (1 s). Sources (S-D#) are in `sources.md`. **Everything here is calculated. Nothing has been built, tested or agreed with an engineer, assessor or approved body.**
 
 ## 1. Decisions
-- **OPEN RISK FOR THE CLIENT: nobody can be shown to survive a roll down a 25 deg slope with the cab downhill.** The cab edge would take up to 1 580 kJ and the frame can absorb 362 kJ. Until section 2's conditions are met, **no one rides on slopes above 10 deg**. Money does not change this.
-- **NEW OPEN ITEM: one gait computer fault can lower several standing legs at once.** The trip that catches it must be **PL e and must not take its reference from the gait computer.** Today it does.
-- **Load holding is PL e per leg, and also PL e per machine for two neighbouring legs.** Losing any one leg needs only PL d per machine.
-- **One arm feed spool jamming while moving: PL d is right,** with the second supply shut-off you have accepted.
-- **280 bar reach limit: PL d. Wind limit: PL c, not met yet,** because there is only one sensor and it only warns.
+- **OPEN RISK FOR THE CLIENT: nobody can be shown to survive a roll, at any slope.** With the cab downhill its edge takes 1 580 kJ on 25 deg, **970 kJ on 10 deg** and 593 kJ on the level. The frame can absorb 422 kJ. My earlier rule, no crew above 10 deg, did not cover a failing bench edge.
+- **My recommendation: nobody aboard while the machine walks.** The operator drives from outside. For cutting with crew, the machine stands at least 10 m from a crest up to 6 m high, and 15 m from one up to 15 m (section 2).
+- **Dust in the cab is now OPEN,** not a pass, until measured. To meet 100 ug/m3 over a shift the cab needs a protection factor of 36 with drum sprays and 60 without. My old figure of 27 ug/m3 needed 370 and is withdrawn.
+- **Lean and slope trips need PL e if crew walk.** They reach d. This is one more reason to walk uncrewed.
+- **Several legs lowered by one gait computer fault: PL e, not shown (SF02b). Wind stop: PL d with crew, c without; one sensor only (SF20).** Both open.
+- **New hazards added:** the machine's own arm, and unexploded charges in the face.
 - **Seven legs on 25 deg: the machine stays put by calculation. Its recovery is not demonstrated.** Nobody is to be on board there.
-- **Change the picks when the push reaches 1.2 times the chain force.**
 - **People:** a fenced zone with trapped keys and a radio stop is enough for the trial area. It is **not** enough for normal quarry work.
-- **The cab meets the ISO 3471 and FOPS level II loads by calculation,** at 2 397 kg against 2 400.
+- **The cab meets ISO 3471 and FOPS level II loads by calculation,** now with 32 % in hand lengthways (was 4), at 2 507 kg against the new 2 600.
 
 ## 2. Protective structure (R17) and roll-over
-Frame: RHS 200 x 120 x 12.5 in S355NH, four posts with roof and floor rings, and a 10 mm roof plate. Loads are the crawler row above 59.5 t at 76.5 t.
+Frame: RHS 200 x **150** x 12.5 in S355NH (was 200 x 120), four posts, two rings and a 10 mm roof plate. Hinges are now taken at the full 1.55 m, the low side.
 
-| Load, in order | Required | Hand calculation | Finite element |
-|---|---|---|---|
-| Lateral force | 765 kN | 926 kN plastic load | 1 054 kN reached |
-| Lateral energy | 155 kJ | met at 176 mm | met at 168 mm |
-| Vertical | 1 500 kN | 10 472 kN squash | held |
-| Longitudinal | 612 kN | 637 kN, only 4 % spare | held at 23 mm |
+| Load, in order | Required | Hand calculation | Finite element | Same, 10 mm wall |
+|---|---|---|---|---|
+| Lateral force | 765 kN | 995 kN | 1 209 kN | 1 023 kN |
+| Lateral energy | 155 kJ | met at 164 mm | met at 147 mm | 174 mm |
+| Vertical | 1 500 kN | 11 538 kN squash | held | held |
+| Longitudinal | 612 kN | **809 kN, 32 % spare** | held at 14 mm | held at 17 mm |
 
 - **Operator space.** A post reaches the operator's protected volume at 362 mm of roof movement. Most of that volume's dimensions are assumed; only the 270 x 330 mm head size was read.
 - **Model limits.** Beam posts, shell roof, pinned at four corners; yield cut to 0.875 to correct the element. Welds, mounts and floor plate are not modelled.
 - **Roof, 11.6 kJ.** It dents 35 mm with 210 mm available. That equals 985 kg falling 1.2 m, but only 118 kg falling 10 m.
-- **Mounts.** 870 kN pull and 316 kN shear per corner; four M30 class 10.9 bolts are used to 0.74.
+- **Mounts.** 997 kN pull and 363 kN shear per corner; four M30 class 10.9 bolts are used to 0.84. **The stronger cab passes more load to the slew ring,** which review B already finds short at 1 054 kN (CR-D17).
 
-### What happens in a roll
-Rigid body, hard ground; legs and boom do not crush (A). On 25 deg with the cab downhill, its edge hits at 6.7 m/s with up to 1 580 kJ; on 15 deg, 1 169 kJ. With the cab uphill the boom lands first and the cab takes 232 kJ. With all feet holding, the machine tips only at 61 deg of lean. A roll therefore needs lost ground or two lost legs on one side or end.
+### Roll-over: what covers a bench edge
+Rigid body, hard ground, legs and boom do not crush (A). Review B rebuilt it and got 1 607 and 987 kJ. With the cab uphill on 25 deg the cab takes 232 kJ. Falling over a 6 m bench is 4.5 MJ, and **no structure covers that. Only distance does.**
 
-### Operating controls until the risk is closed
-1. **No crew above 10 deg.** Slope trials are uncrewed, by pendant from outside the zone with the cab locked empty (EX5, PL d, in E's design).
-2. **Crewed walking on 10 deg or less, and only after SF02b (section 3) is shown on the rig.** If a corner pair fails there, the frame corner lands at about 25 deg of lean. That is a hard drop, not a roll (static geometry only).
-3. **Cab on the uphill side** when crossing a slope; face up or down it where possible. Lean trip (section 3), a slope limit from measured friction, and no walking without the full landing test.
-4. **Edge line** set by the geotechnical engineer, nobody below the machine, and a four-point belt interlocked with walking and cutting.
-5. **Seven-leg walking** only up to 10 deg, crew off, to reach a safe place (section 6).
+**Set-back = 5 m (width of the machine on its side) + the ground that can break away.** For an 80 deg face breaking back at 50 deg (A) that is 9.0 m on a 6 m bench and 14.9 m on 15 m.
+- **Crewed:** nearest foot at least **10 m** from a crest up to 6 m high, **15 m** up to 15 m. Benches must then be 22 or 27 m wide. The geotechnical engineer may only increase this.
+- **Inside that line: nobody aboard,** and the feet still stay outside the ground that can break away.
+- **Ground check:** written release of each stand, crack and water check every shift and after rain, survey prisms on the crest, full landing test. Movement or a new crack means everybody off.
+- **Sensors:** satellite position and foot sinking warn only. I found no position system with a proven safety level, so surveyed marks and a spotter carry the rule.
 
-### What would have to be true for a chartered engineer to accept it
-- **Prevention:** no single fault can cost two legs on one side or end; SF01-03 reach PL e with an assessor's report; the one-leg-lost test is passed on 25 deg, uncrewed, with the machine moving.
-- **Ground:** each route is surveyed and proof-loaded, so losing two feet at once is not credible.
-- **Protection:** a roll simulation with crushing legs, checked by a test, puts no more than 290 kJ into the cab. That is **82 % less** than the rigid result. Otherwise a stronger roll bar on the torso must land first.
-- **Standards:** the ROPS case is agreed and one frame has passed a physical test. ISO 3471 excludes excavators and does not mention legged machines. ISO 12117-2 stops at 50 t; its commonly quoted form gives 402 kN and 165 kJ at our mass (not read, TO VERIFY). Proposal: apply the higher of both.
-- **Client:** the remaining risk is accepted in writing. Without all five, no crewed walking on 25 deg.
+| Option | Energy into the cab | Mass | Rough cost | What it does not cover |
+|---|---|---|---|---|
+| **1. Operator outside while walking,** later also for cutting | **0 for the person** | 50 kg | 0.3-0.6 M walking; 1-2 M full remote station | Damage to the machine |
+| **2. Roll frame on the hip frame,** bars 5.0 m out and 4.5 m up each side | 0 on paper; the bar takes 361 kJ on 10 deg, 437 on 15 | 3.2 t by hand, allow 3-5 t | 1-2 M with a full-size roll test | 25 deg (fails in all runs), pitching, a fall over a bench; machine becomes 10 m wide |
+| **3. Stronger cab only** | 970 kJ needs 3 350 kN | cab frame 1.9 t, plus torso and ring | 1-2 M | Slew ring must carry 3.2 times its limit; 4.5 g on the machine |
+
+Costs and masses are my estimates. **Take option 1.** It is the only one that works on every slope and over a bench, and it is established practice: Caterpillar offers remote control to 400 m on 374 and 395 excavators (S-D33). E's uncrewed mode (EX5) already exists in the design. **Add option 2 only if the client wants crew aboard on slopes up to 10 deg.** It stopped the roll in all six 10 deg runs (three start speeds, downhill knees standing or gone), and it bypasses the slew ring. It needs 0.4 t of ballast swapped and costs about 20 mm of margin. **Do not take option 3.** As a second stage, cutting from outside also removes rockfall, dust, vibration and explosives risk.
+
+**Other controls:** four-point belt interlocked with cutting; cab on the uphill side; seven-leg walking only up to 10 deg (section 6). Crew may walk again only if SF02b, SF04 and SF12 reach PL e, option 2 has passed its test, the leg-loss test is passed uncrewed, and the client accepts the rest in writing.
+
+**ROPS case.** ISO 3471 excludes excavators and does not mention legged machines. ISO 12117-2 stops at 50 t; its commonly quoted form gives 402 kN and 165 kJ at our mass (not read, TO VERIFY). Proposal: apply the higher of both and test one frame.
 
 ## 3. Lean limit and required levels
-**Lean limit: closed.** The trip is 21 deg and the uphill shift 0.20 m, with a trip at 0.16. With both sensors wrong at once (true lean 21.8 deg, shift 0.134 m) and one leg lost, the worst hip reaches 305 bar in package E's model and 301 in mine. Reliefs open at 332 or more. Margin left is 0.15 m (E) or 0.28 m (mine).
+**Lean limit.** Trip 21 deg, uphill shift 0.20 m, trip at 0.16. With both sensors wrong at once and one leg lost, the worst hip reaches 305 bar (E) or 301 (mine). Reliefs open at 332 or more. 0.15 m of margin is left (E).
+
+**Correction:** I had used "seldom exposed" for lean, belt, slope, wind and fire. The operator sits in the cab all shift, so it is F2. The levels are restated below.
 
 An assessor must confirm every line below.
 
@@ -58,42 +64,27 @@ An assessor must confirm every line below.
 | **3. One feed spool jams while moving (EX6a)** | S2 F2 P1 | **d** | 2.3e-7 | Pass |
 | Force limiter (EX4); speed trip and check before a cut (EX6) | S2 F2 P2 | e | 4.1e-8; up to 6.5e-8 | Pass |
 | **4. 280 bar reach limit (SF19)** | S2 F2 P2, one lower | **d** | 5.6e-7 | Pass |
-| **5. Wind limit (SF20)** | S2 F1 P1 | **c** | one sensor, alarm only | **Not met** |
+| **5. Wind limit (SF20), crew aboard** | S2 F2 P1 | **d** (c uncrewed) | one sensor, alarm only | **Not met** |
 | One leg loses sideways hold (SF02a) | S2 F2 P1 | d | 3.7e-8 | Pass |
+| **6. Lean (SF04), slope (SF12), crew aboard** | S2 F2 P2 | **e** | 3.4 to 3.7e-7, d | **Not met;** d is enough uncrewed |
+| Uphill shift (SF04a); belt and doors (SF07) | S2 F2 P2, one lower | d | 6.3e-7 (shift) | Pass |
+| **7. Own arm on legs or frame (SF21)** | S2 F2 P1 | **d** | new for E | **Open** |
 
-**1. Several legs lowered by one fault.** While a standing leg moves, both of its holding stages are open by command. A wrong gait computer can then sink several legs, neighbours included, by 18 to 30 mm before the valves shut in 85-112 ms (my estimate, high side). Two sunk neighbours carry nothing until the body leans up to 1.5 deg more. If the valves shut, the legs catch it; I have not calculated that impact. If they do not, the machine falls. The gait computer is an ordinary computer, so I allow no reduction.
-- **The trip must run in both supervisor sets on their own data:** joint angles, tilt and foot loads, against limits stored there. It checks sinking speed, lean speed and whether the distance between standing feet changes. A value the gait computer sent may only be a second check.
-- **It must cover yaw too.** With one side's yaw free, 53 % of positions have no balance. The claim that no shared part can do this holds only for locked legs.
-- **No crew walks at any slope until this is shown on the rig,** because a corner pair also tips the machine on the level (-0.21 m).
+**1. Several legs lowered by one fault.** Both holding stages of a moving standing leg are open by command. A wrong gait computer can sink several legs by 18 to 30 mm before the valves shut (my estimate, high side), and without the trip the machine falls. The trip must run in both supervisor sets on their own angles, tilt and foot loads, and cover yaw too.
 
-**2. Per leg or per machine? Both.** The hazard is the machine falling, so the count is for the machine. It is designed to stand without any one leg (0.35 m left at the trip), but not without two neighbours (-0.74 m). So "any one leg" may be PL d, while "two neighbours" must be PL e. This credit fails if the foot stands beyond the reach limit, so SF19 is part of it. I do not use it to lower the level of a single leg.
+**2. Per leg or per machine? Both.** The machine is designed to stand without any one leg (0.35 m left at the trip), but not without two neighbours (-0.74 m). So "any one leg" may be PL d per machine, and "two neighbours" must be PL e. **This holds only if package G's leg is shown to carry the load,** and with the reach limit SF19.
 
-**3. Jammed feed spool.** If the check misses the jam, B's caps hold 25 mm/s and the PL e force limiter still holds 130 kN (E) or 126 (my run). The lightest machine slides from 145 kN and tips from about 264. So the crew stays protected, which is why P1 applies.
-- **Is the second shut-off needed? Yes, but for the force limiter, not for the jam.** AV1 and AV2 are already shut while cutting, so today only one channel stops the feed quickly. At 81 ms my run gives 132 kN, and review C finds up to 144 in the stiffest pose. Each channel needs its own *supply* valve and coil supply.
-- **Three spools at once is a credible single cause** (dirty oil, or a shared supply), at about 1.5e-8 to 8e-8 per hour (A). But dirt holds spools where they are, so the feed normally stays near 20 mm/s. All three fully open needs a wrong command, which the PL e speed trip holds to 140 kN. The jam case, 145 to 155 kN, can slide the machine but not tip it. Keep the check before each cut, fine filters with a dirt alarm that stops cutting, and separate coil supplies.
-- **Do not raise the caps to 30 mm/s (C's request) without a new check:** one jam gives 131 kN, but three give 152 to 164.
+**3. Jammed feed spool.** If the check misses it, the caps hold 25 mm/s and the PL e force limiter 130 kN (E); the lightest machine slides from 145 kN and tips from about 264. The second supply shut-off is needed for the limiter, not for the jam. Three spools at once is credible from dirty oil: 145 to 155 kN slides the machine but does not tip it.
 
-**4. Reach limit.** The graph alone gives e. The limit matters only if a leg is also lost, so I lower it one level (S-D29). Both together come to about 5e-10 per hour with a yearly test. Conditions: planned footholds stay below 243 bar anyway, reach is checked against pressure, and no crew above 10 deg.
+**4. Reach limit.** Lowered one level (S-D29), like shift and belt, because it matters only if another protected failure also happens. With a lost leg that is about 5e-10 per hour. Planned footholds stay below 243 bar anyway.
 
-**5. Wind.** Two sensors of different type, one on a mast above the cab and one at the rear, read as a 3 s gust. Losing one, or a lasting 3 m/s difference, stops work.
+**5. Wind.** Two sensors of different type on different mounts, read as a 3 s gust; losing one stops work. Walking: warn at 16 m/s, stop at 20 and lock. Cutting: stop at 19 m/s with sharp picks, 13 at the change limit. Restart after 10 minutes below 80 %.
 
-| Work | Warn | Stop | What happens |
-|---|---|---|---|
-| Walking | 16 m/s | 20 m/s | Finish the step, square stop, lock; lock at once at 25 |
-| Cutting, sharp picks / picks at the change limit | 15 / 10 m/s | 19 / 13 m/s | Chain stops, arm backs off |
+**7. Own arm.** I scanned all 6 216 arm positions the cylinder strokes allow. **None reaches the cab:** the boom passes 0.15 m beside it. So the end stops are safety parts. But at 40 deg of slew 24 % of positions touch a front leg, and up to 22 % the hip frame. **Package E must prevent this at PL d,** in both supervisor sets, from the arm, waist and leg angles: slow at 0.5 m, stop at 0.2 m, arm locked while walking.
 
-Restart after 10 minutes below the warning level. No slope walk starts if gusts over 16 m/s are forecast; in storms, park square on a level bench. My count of the side area, 39.8 m2, confirms E's 40.
+**Picks.** Lightest machine, limit 1.3 (R13): sliding factor 1.47 at a push/chain force ratio of 1.0, **1.37 at 1.2,** 1.29 at 1.35, 1.22 at 1.5. Change the set at 1.2; cutting stops at 1.3. Wear length from KEMROC (TO VERIFY).
 
-**Pick-change rule.** Sliding factor in any direction, lightest machine, limit 1.3 (R13):
-
-| Push / chain force | 1.0 (sharp) | 1.2 | 1.35 | 1.5 (worn) |
-|---|---|---|---|---|
-| Sliding factor | 1.47 | **1.37** | 1.29 | **1.22, fails** |
-| Wind that uses up the rest | 19 m/s | 13 | 0 | 0 |
-
-Both forces are already measured. **At 1.2 (62 kN push at 52 kN chain force, 10 minute mean) finish the pass and change the set. At 1.3 cutting stops.** If the pins read 6 kN low, 1.2 is really 1.32, still under the 1.34 limit. Also gauge the picks each shift and replace any broken or missing pick at once. The wear length in mm must come from KEMROC (TO VERIFY).
-
-**A leg lost suddenly, 485 kN.** The structure reaches 88 % of an accidental limit (A; its factors are TO VERIFY). In gait poses the next leg sinks 1 mm (B) or 2.8 mm (review C) and holds. At the worst reach it may keep sinking, so the reach limit is essential. Reliefs must shut again at 95 % of opening. Parts rated 350 bar see up to 394. Afterwards: stop, and crack-test the parts A lists before walking.
+**A leg lost suddenly, 485 kN: not shown.** Review B finds yield in the coxa deck, yaw bracket and bulkhead, and the ankle neck at 95 %. Package G is redesigning the leg, so I give the old 180 MPa design no credit: leg failure (F07) goes back to 180. In the hydraulics, gait poses hold; the worst reach does not, so the reach limit is essential.
 
 ## 4. Operator space and view (R01)
 - **Fit.** 1.70 x 1.40 x 1.75 m outside, 1.00 m clear width, 1.65 m floor to roof. The 5th-95th percentile fit needs a mock-up. Seat and controls roll +/-12 deg, so the felt lean falls from 20 to 8 deg. Four-point belt with one-hand release.
@@ -103,25 +94,38 @@ Both forces are already measured. **At 1.2 (62 kN push at 52 kN chain force, 10 
 
 | Share visible, walking | Operator alone | With 19 cameras |
 |---|---|---|
-| Ground on the 12 m circle | 50 % | 100 % at 1.0 m height |
+| Ground on the 12 m circle | 49 % | 100 % at 1.0 m height |
 | Ground 1 m from the machine | 26 % | 100 %; 99 % with one camera lost |
-| Right-hand / left-hand feet | 0 % / 8-41 % | 93-97 % / 94-99 % |
+| Right-hand / left-hand feet | 0 % / 8-38 % | 93-97 % / 94-99 % |
 | 6 m cut: lower rear / upper edge of drum | 100 % / 0 % | 100 % / 47 % |
 | 0.5 m cut: lower rear / upper edge | 0 % / 0 % | 27 % / 67 % |
 
-The widest blind strip is 4.5-5.6 m against HSE's 0.2 m target, so cameras are essential. E's drum position display must cover the hidden cut edges.
+The widest blind strip is 4.5-5.9 m against HSE's 0.2 m target, so cameras are essential. E's drum position display must cover the hidden cut edges.
 
 ## 5. Health (R16 cab, R18)
 | Item | Result | Limit | Status |
 |---|---|---|---|
 | Daily noise, cutter 118-124 dB(A) sound power (A) | 74-79 dB(A) | 80 | Pass if assumptions hold |
-| Silica in cab, 50 mg/m3 outside at 20 % quartz (A) | 27 ug/m3 | 100 | Pass |
+| Silica in cab, dusty case with drum sprays, 8 h average | 36 to 202 ug/m3 | 100 | **Open until measured** |
 | Vibration A(8) | held at 0.5 m/s2 or less | 0.5 | **Pass by restriction** |
 | Cooling (R16 cab) / 24 V supply | 2.8 / 5.3 kW | 4.5 / 6 kW | Pass |
 
 **Vibration.** The machine rocks at about 1.4-3.5 Hz, and the drum turns at 1.08 Hz with harmonics in that band. If the cutting force swings by 25 % (A), all 4.8 h of cutting are allowed. At 50 % it is 1.2 h at a fixed 65 rpm, or **3.6 h** at the best speed between 45 and 65 rpm. **Restriction:** a seat meter stops cutting at the daily dose: 0.56 m/s2 allows 4.8 h, 0.7 allows 3.1, 0.9 allows 1.9.
 
-**Failed door seal: fixed by design.** A second seal and a boost blower hold 28 Pa at four times the allowed leak. Below 20 Pa the cutter stops within 1.5 min. Without them silica could reach 1 187 ug/m3.
+**Dust: what is really shown.** Dusty case: 50 mg/m3 outside at 20 % quartz (A), or 10 000 ug/m3 of silica.
+
+| Cab protection factor | Seen in the field (NIOSH, S-D31) | Shift average with sprays |
+|---|---|---|
+| 17.8 | Poor drill cab | **202 ug/m3, fails** |
+| 45 / 89 | Best dozer / best drill cab | 80 / 40 |
+| over 100 | Cabs with three filters | under 36 |
+| 5 003 | My design, calculated only; not used | - |
+
+- **At the drum:** full-cone sprays cut dust by 40 % or more (NIOSH). A hose from a bowser is better than the 700 l tank.
+- **Filters:** intake 95 %, recirculation 95 %, final H13; 100 m3/h fresh and 400 recirculated.
+- **Pressure:** 139 Pa keeps out 15 m/s of wind. The boost gives 250 Pa for 21 m/s, above the 19 m/s cutting limit. Two door seals; leak test each month.
+- **Monitoring:** a live dust monitor and two pressure sensors stop the cutter. The stop is at a running 8 h silica dose of 50 ug/m3. It reads dust, so weekly samples set the quartz share.
+- **Backup only:** FFP3 (factor 20) or powered hood (40). A failed seal gives 644 ug/m3, or 32 with FFP3.
 
 ## 6. Escape, fire, rockfall, recovery, ice
 **Escape (R19, R27).** The left door reaches the walkway only near slew 0, and the left ladder head is under the cab at positive slew. A **rear cab door** (0.6 x 1.3 m) is therefore the main route.
@@ -143,7 +147,7 @@ The widest blind strip is 4.5-5.6 m against HSE's 0.2 m target, so cameras are e
 **Rockfall (R24).** At the 6 m cut the cab is 4.38 m from the face: outside the cut zone but inside the 5.7 m catch width. Inspect each shift, cut from the top down, leave no undercut, and refuse loose slabs taller than 4.7 m.
 
 **Recovery (R26).** Walking on seven legs at 25 deg fails (354 bar), and a second loss would tip it. **Standing still is safe by static calculation:** 1.74 m margin and 161 kN on the worst foot with seven feet down and sharing load, 1.64 m in a 30 m/s wind. If a neighbour fails too, 0.20 m and 341 kN remain. If a foot was in the air, only 0.39 m is left until it is put down, so that comes first.
-- **Crew:** none on board above 10 deg. If someone is, stay belted until the display shows all legs locked, unless there is fire. Leave by the rear door and the open ladder, or the hatch line, in a harness. Walk uphill or sideways, never below. Slow steps take 33-36 s, so the 30 s escape is not shown on a slope.
+- **Crew:** none on board. If someone is, stay belted until the display shows all legs locked, unless there is fire. Leave by the rear door and the open ladder, or the hatch line, in a harness. Walk uphill or sideways, never below. Slow steps take 33-36 s, so the 30 s escape is not shown on a slope.
 - **Machine:** close the zone. Lower the raised foot with the hand pump. Fix an uphill rope (202 kN static; one winch study recorded 296 kN peaks, S-D26). Repair or swap the failed part in place, one leg at a time with trapped key and stands on levelled pads. Then walk off on eight legs, uncrewed.
 - **Dragging is the last resort:** 793 kN up at friction 0.7. Below friction 0.47 the locked machine slides down by itself, so the rope must be on first.
 - **Status: a method, not a proven recovery.** Drill it on the trial slope before the first 25 deg walk.
@@ -159,55 +163,58 @@ The widest blind strip is 4.5-5.6 m against HSE's 0.2 m target, so cameras are e
 
 | PL | Functions (`safety_functions.csv`) |
 |---|---|
-| **e** | SF01 leg release; SF02 load holding; **SF02b unplanned leg movement (open)**; SF03 landing proof; EX4 feed force; EX6 feed speed |
-| **d** | SF02a yaw hold; SF04 lean and shift; SF05 start; SF06 emergency stop; SF07 operator belted; SF08 cutter stop; SF09 empty zone; SF10 slew; SF11 slip; SF12 slope; SF13 arm holding; SF14 fire; SF15 dead-leg release; **SF19 reach limit**; EX1 maintenance key; EX2 exclusion key; EX3 radio stop; EX5 uncrewed trial mode; **EX6a jammed spool in motion** |
-| **c / b** | SF16 foot cameras, SF17 seat levelling, **SF20 wind** / SF18 cab air |
+| **e** | SF01 leg release; SF02 load holding; **SF02b unplanned leg movement (open)**; SF03 landing proof; **SF04 lean and SF12 slope, if crew walk (not met)**; EX4 feed force; EX6 feed speed |
+| **d** | SF02a yaw hold; SF04 and SF12 uncrewed; SF04a shift; SF05 start; SF06 emergency stop; SF07 operator belted; SF08 cutter stop; SF09 empty zone; SF10 slew; SF11 slip; SF13 arm holding; SF14 fire; SF15 dead-leg release; **SF19 reach limit; SF20 wind (open); SF21 arm keep-out (open)**; EX1 maintenance key; EX2 exclusion key; EX3 radio stop; EX5 uncrewed mode; **EX6a jammed spool in motion** |
+| **c / b** | SF16 foot cameras, SF17 seat levelling / SF18 cab air |
 
 ## 8. Risk results and law
-`fmea.csv` has 52 failure modes and `risk_register.csv` 49 hazards. Scores are my judgement and need a team review. **Still high (FMEA score of 1 000):** roll with the cab downhill 160, ground collapse 120, bench edge 100, rock over 11.6 kJ 100, foot slip 96, recovery on 25 deg 96. Thirteen rows stay at 80 or more. Early relief opening is closed. New: sudden leg loss, several legs lowered at once, both safety sets wrong together.
+`fmea.csv` has 54 failure modes and `risk_register.csv` 51 hazards. Scores are my judgement and need a team review. **Still high (FMEA score of 1 000):** leg breaks 180, sudden leg loss 180, roll with the cab downhill 160, ground collapse 120, slew ring 120, rock over 11.6 kJ 100.
+
+**Unexploded charges.** The drum works 5 m in front of the cab, and the guard is not made for a blast. Rule: no cutting or raking in ground that was drilled or blasted until the explosives supervisor releases it in writing from the shot records. Misfires get a marked no-go zone. If anything is found: stop, withdraw, call the supervisor. New benches should be formed by cutting, not blasting.
 
 | Law | What it means here |
 |---|---|
 | Supply of Machinery (Safety) Regs 2008/1597, regs 2, 3, 7 | Apply on first use, even self-built. The research exclusion covers temporary laboratory use, not a quarry |
 | Regs 10-12, Annex IV | ROPS, FOPS, person detection and safety logic units are listed and need an approved body without a designated standard. Annex I 3.4.3-3.4.4 ask for tests of each structure type. Parts built into our own machine: TO VERIFY |
 | SI 2026/867, from 20 January 2027 | Great Britain also accepts the EU route under Regulation 2023/1230 |
-| Quarries Regs 1999/2024 regs 12-15, 18, 22, 30-34; PUWER 1998/2306; LOLER 1998/2307 | User duties, lifting, faces, benches, rescue, permits, danger areas, geotechnical assessment |
+| **Quarries Regs 1999/2024 regs 24-29** | **Explosives: written rules, specification and records (25); shotfirer duties (27); misfires: 5 or 30 min wait, cause, record (28)** |
+| Same, regs 12-15, 18, 22, 30-34; PUWER 1998/2306; LOLER 1998/2307 | User duties, lifting, faces, benches, rescue, permits, danger areas, geotechnical assessment |
 | Noise 2005/1643, Vibration 2005/1093, COSHH 2002/2677, Pressure Systems 2000/128 reg 8 | Section 5 limits; accumulator examination scheme probably needed (TO VERIFY) |
 
 ## 9. Requirements
 | ID | Value | Limit | Margin | Status |
 |---|---|---|---|---|
-| R17 ROPS / FOPS | 168 mm / 35 mm | 362 / 210 mm | 54 / 83 % | Pass by calculation; **real roll not survivable, open** |
-| R18 noise, dust | 74-79 dB(A), 27 ug/m3 | 80, 100 | 1-6 dB, 73 % | Pass if assumptions hold |
+| R17 ROPS / FOPS | 147 mm / 35 mm; lengthways 809 kN | 362 / 210 mm; 612 kN | 59 / 83 / 32 % | Pass by calculation; **real roll not survivable, open** |
+| R18 noise | 74-79 dB(A) | 80 | 1-6 dB | Pass if assumptions hold |
+| **R18 silica** | 36-202 ug/m3 | 100 | +64 to -102 % | **Open until measured** |
 | R18 vibration | 0.5 m/s2 by cut-off | 0.5 | 0 | Pass by restriction; may cost cutting hours |
 | R19 / R27 | 22-24 s; 27-29 slow | 30 s | 4-11 % slow | Pass by estimate, nearest open ladder; drill needed |
 | R24 | 4.38 m from the face | outside cut zone | - | Pass with the face rule |
 | EX4 / EX6 / EX6a feed safety | e / e / d by numbers | e / e / d | 35-77 % | Pass on paper, second supply valve fitted |
 | **SF02b several legs lowered** | trip uses the wrong reference | e | - | **Not met** |
-| **SF20 wind stop** | one sensor, alarm only | c | - | **Not met** |
+| **SF04, SF12 with crew walking** | d | e | - | **Not met;** uncrewed only |
+| **SF20 wind stop** | one sensor, alarm only | d; c uncrewed | - | **Not met** |
 | Lean trip, both sensor errors | 305 bar | 332 bar | 8 % | Pass |
 | R13 sliding, worn picks | 1.37 at the change limit; 1.22 worn | 1.3 | 5 %; -6 % | Pass with the pick rule |
 | R26 on 25 deg | stands; recovery is a method only | recovered | - | **Not demonstrated** |
 | R01 / R28 | Methods defined | - | - | Mock-up, friction test needed |
-| Mass | 2 397 kg | 2 400 | 0.1 % | Pass, no growth left |
+| Mass | 2 507 kg | 2 600 | 4 % | Pass; params still say 2 400 |
 
 ## 10. +/-20 %
-ROPS loads: finite element 197 mm, passes; the hand method is 15 % over lengthways. FOPS energy: 39 mm, passes. Escape steps pass, but **+50 % fails** (33-37 s). Cab mass: 2 876 kg, **over budget**.
+ROPS loads: finite element 172 mm, hand method 10 % spare lengthways; both pass. FOPS energy: 39 mm, passes. Escape steps pass, but **+50 % fails** (33-37 s). Cab mass: 3 008 kg, **over budget**.
 
 ## 11. Better if money allows
-Costs (GBP) and masses are judgement. None is in the frozen design, and **none of it removes a safety condition.**
-- **Buy first: more testing** (2-4 M): three frames broken, a full-size roll test, leg and valve rigs, a cab mock-up on a motion table. Only testing can close most open items.
-- **Buy second: a remote cab for slopes** (1-2 M, about 50 kg). It takes the person out of the roll-over risk.
-- **Then:** active seat platform (150-300 k, 150-300 kg); second camera set with radar and thermal (100-200 k, 40 kg); second fire system and fire wall (80-150 k, 250 kg); worn tags plus radar (300-500 k, 60 kg).
-- **Roll frame 0.45-0.75 m outside the cab** (1-2 M, 4.2-5.4 t). On paper it could take the first 1 580 kJ impact at 1 510-2 850 kN. It is not proof of survival: three more impacts follow, the last above 3 100 kJ. It also does not fit, with only 2.8 t left between ready mass and the 76.5 t ceiling.
+Beyond the options in section 2, costs in GBP (estimates). None removes a safety condition.
+- **More testing** (2-4 M): frames broken, a full-size roll test, leg and valve rigs, a cab on a motion table.
+- Active seat platform (150-300 k, 150-300 kg); second camera set with radar and thermal (100-200 k, 40 kg); second fire system and fire wall (80-150 k, 250 kg); worn tags plus radar (300-500 k, 60 kg).
 
 ## 12. Change requests, assumptions, next step
 CR-D5 to D10 are applied. New:
-- **CR-D11 (E, B):** unplanned-movement trip SF02b at PL e, own reference, yaw included; recalculate and show it on the rig.
-- **CR-D12 (B, E):** second *supply* valve for the feed with its own coil supply. Review C estimates 12 kg, which puts the central valves 9 kg over budget (lead).
-- **CR-D13 (E):** second wind sensor of another type, with automatic stop at PL c; wind limit tied to pick wear.
-- **CR-D14 (C, E):** pick rule in the controls, with its stop; wear gauge from KEMROC.
-- **CR-D15 (A, C):** check the hitch and arm once at 155 kN. **CR-D16 (B):** makers to accept 394 bar peaks; reliefs to shut at 95 %.
+- **CR-D11, D13 (E):** SF02b at PL e with its own reference; second wind sensor with automatic stop.
+- **CR-D16 (B):** makers to accept 394 bar peaks; reliefs to shut at 95 %.
+- **CR-D17 (A):** slew ring and torso for a cab that resists 1 209 kN; ask the ring maker.
+- **CR-D18 (E):** arm keep-out SF21; dust monitor input; walking from outside as the normal mode. **CR-D19 (C, B):** arm end stops as safety parts; bowser hose.
+- **CR-D20 (lead):** cab mass 2 507 kg in params; set-back and bench widths in the site rules.
 - **From A:** my left ladder gets the same alarm latch and damper (in `bom.yaml`). Between -15 and -35 deg slew the new step hangs over up to 18 % of the left ladder landing, so the drills must include that.
 
 **Assumed (main ones):** protected-volume size, rigid roll, cutter noise and dust, force swing, step times, shared-cause share, failure rates, wind shape factor. **TO VERIFY first:** ISO 13849-1, 12117-2, 3164; cutter force spectrum; key-lock ratings; approved-body view.
