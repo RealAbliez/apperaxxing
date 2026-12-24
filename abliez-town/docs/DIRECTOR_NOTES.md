@@ -62,3 +62,9 @@ Also: far windows verge on confetti (1270,200); menu faint on the right; HIGH WA
 
 # Critic, shot 2, round 2: 8/10 ("passes as a film frame at normal viewing size")
 Major: canyon height, windows float in fog like confetti. Minor: shell-like awning trims, pointed elbows, drawn-on umbrella specks and seams, jagged table and bowls, floating glitter lines (1025,155), stray post (818,400), scrap (430,400), dry manhole and grating. Keep: silhouette against amber steam, rain, lanterns, wet reflections.
+
+# Check frames after the lighting, falls and tower work (960 px, 16 passes; t = 3, 14.5, 20)
+Shot 1: whole, moody, silhouette reads. Fine speckle in the glow of the canyon mouth (640,100 at 960). A little too dark in the middle distance.
+Shot 3: whole, but still too brown overall and the headlight at the bottom burns out. Needs the cold half of the palette and one clear focal point.
+Shot 4: strongest of the three; whale, floor-lit towers and Wall read at once. Dark tower at the left edge is still plain.
+To do after the approval.
