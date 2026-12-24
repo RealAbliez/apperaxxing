@@ -68,3 +68,6 @@ Shot 1: whole, moody, silhouette reads. Fine speckle in the glow of the canyon m
 Shot 3: whole, but still too brown overall and the headlight at the bottom burns out. Needs the cold half of the palette and one clear focal point.
 Shot 4: strongest of the three; whale, floor-lit towers and Wall read at once. Dark tower at the left edge is still plain.
 To do after the approval.
+
+# Blind judge (fresh), shot 5 round 2 against round 3: round 3 wins, "slight, leaning clear"
+Better: falls that read as water, no blown lamp, lit gatehouses, winch wheels, floor bands. Bring back: the glowing Tether openings, now too dark (815,500), (1150,705), (1570,745): between round 2 and round 3. Hero fall (1040,390) a little quieter against the whale. Gate numbers 8 and 6 faint. The amber glow under HOLD THE SEA ends in a hard lower edge (880,378).
