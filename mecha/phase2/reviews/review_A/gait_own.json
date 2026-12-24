@@ -1,0 +1,519 @@
+{
+ "level pairs, ahead": {
+  "standing": 2.395,
+  "at": [
+   0,
+   0,
+   1,
+   "L1+R4 up"
+  ],
+  "lost": 0.78,
+  "lost_at": [
+   0,
+   1,
+   1,
+   "L4+R1 up, lose R2"
+  ],
+  "static_foot": 148,
+  "foot_after_loss": 258,
+  "bar_after_loss": [
+   126,
+   63,
+   0
+  ],
+  "theirs": [
+   2.39,
+   0.74
+  ]
+ },
+ "level pairs, astern": {
+  "standing": 2.392,
+  "at": [
+   0,
+   1,
+   0,
+   "L4+R1 up"
+  ],
+  "lost": 0.78,
+  "lost_at": [
+   0,
+   3,
+   0,
+   "L3+R2 up, lose R1"
+  ],
+  "static_foot": 148,
+  "foot_after_loss": 258,
+  "bar_after_loss": [
+   126,
+   63,
+   0
+  ],
+  "theirs": [
+   2.39,
+   0.74
+  ]
+ },
+ "10 deg pairs, ahead": {
+  "standing": 2.141,
+  "at": [
+   195,
+   0,
+   1,
+   "L1+R4 up"
+  ],
+  "lost": 0.566,
+  "lost_at": [
+   135,
+   1,
+   1,
+   "L4+R1 up, lose R2"
+  ],
+  "static_foot": 165,
+  "foot_after_loss": 289,
+  "bar_after_loss": [
+   135,
+   84,
+   50
+  ],
+  "theirs": [
+   2.14,
+   0.57
+  ]
+ },
+ "10 deg pairs astern, reversed": {
+  "standing": 2.141,
+  "at": [
+   195,
+   3,
+   0,
+   "L1+R4 up"
+  ],
+  "lost": 0.566,
+  "lost_at": [
+   135,
+   2,
+   0,
+   "L4+R1 up, lose R2"
+  ],
+  "static_foot": 165,
+  "foot_after_loss": 289,
+  "bar_after_loss": [
+   135,
+   84,
+   50
+  ],
+  "theirs": [
+   2.14,
+   0.57
+  ]
+ },
+ "25 ahead": {
+  "standing": 1.894,
+  "at": [
+   150,
+   7,
+   1,
+   "R1 up"
+  ],
+  "lost": 0.27,
+  "lost_at": [
+   135,
+   7,
+   1,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 196,
+  "foot_after_loss": 347,
+  "bar_after_loss": [
+   153,
+   146,
+   206
+  ],
+  "theirs": [
+   1.79,
+   0.27
+  ]
+ },
+ "25 ahead, trip": {
+  "standing": 1.808,
+  "at": [
+   150,
+   7,
+   1,
+   "R1 up"
+  ],
+  "lost": 0.183,
+  "lost_at": [
+   135,
+   7,
+   1,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 201,
+  "foot_after_loss": 365,
+  "bar_after_loss": [
+   162,
+   165,
+   238
+  ],
+  "theirs": [
+   1.71,
+   0.18
+  ]
+ },
+ "25 astern": {
+  "standing": 1.894,
+  "at": [
+   150,
+   0,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.27,
+  "lost_at": [
+   135,
+   0,
+   0,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 196,
+  "foot_after_loss": 347,
+  "bar_after_loss": [
+   153,
+   146,
+   206
+  ],
+  "theirs": [
+   1.68,
+   0.18
+  ]
+ },
+ "25 astern, trip": {
+  "standing": 1.808,
+  "at": [
+   150,
+   0,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.183,
+  "lost_at": [
+   135,
+   0,
+   0,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 201,
+  "foot_after_loss": 365,
+  "bar_after_loss": [
+   162,
+   165,
+   238
+  ],
+  "theirs": [
+   1.59,
+   0.09
+  ]
+ },
+ "25 sideways left": {
+  "standing": 1.675,
+  "at": [
+   150,
+   7,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.248,
+  "lost_at": [
+   135,
+   6,
+   0,
+   "R2 up, lose R1"
+  ],
+  "static_foot": 194,
+  "foot_after_loss": 348,
+  "bar_after_loss": [
+   142,
+   158,
+   214
+  ],
+  "theirs": [
+   1.68,
+   0.25
+  ]
+ },
+ "25 sideways left, trip": {
+  "standing": 1.56,
+  "at": [
+   150,
+   7,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.129,
+  "lost_at": [
+   135,
+   6,
+   0,
+   "R2 up, lose R1"
+  ],
+  "static_foot": 204,
+  "foot_after_loss": 374,
+  "bar_after_loss": [
+   156,
+   186,
+   252
+  ],
+  "theirs": [
+   1.56,
+   0.13
+  ]
+ },
+ "25 turn left 6 deg": {
+  "standing": 1.809,
+  "at": [
+   210,
+   0,
+   1,
+   "L1 up"
+  ],
+  "lost": 0.329,
+  "lost_at": [
+   135,
+   7,
+   0,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 192,
+  "foot_after_loss": 325,
+  "bar_after_loss": [
+   139,
+   138,
+   204
+  ],
+  "theirs": [
+   1.76,
+   0.29
+  ]
+ },
+ "25 turn left, trip": {
+  "standing": 1.723,
+  "at": [
+   210,
+   0,
+   1,
+   "L1 up"
+  ],
+  "lost": 0.243,
+  "lost_at": [
+   135,
+   7,
+   0,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 197,
+  "foot_after_loss": 344,
+  "bar_after_loss": [
+   148,
+   158,
+   236
+  ],
+  "theirs": [
+   1.68,
+   0.2
+  ]
+ },
+ "25 curve, trip": {
+  "standing": 1.701,
+  "at": [
+   150,
+   7,
+   1,
+   "R1 up"
+  ],
+  "lost": 0.13,
+  "lost_at": [
+   135,
+   7,
+   1,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 205,
+  "foot_after_loss": 374,
+  "bar_after_loss": [
+   166,
+   178,
+   248
+  ],
+  "theirs": [
+   1.7,
+   0.13
+  ]
+ },
+ "25 start from square": {
+  "standing": 1.724,
+  "at": [
+   210,
+   3,
+   1,
+   "L1 up"
+  ],
+  "lost": 0.178,
+  "lost_at": [
+   225,
+   3,
+   1,
+   "L1 up, lose L2"
+  ],
+  "static_foot": 200,
+  "foot_after_loss": 362,
+  "bar_after_loss": [
+   156,
+   157,
+   222
+  ],
+  "theirs": [
+   1.72,
+   0.18
+  ]
+ },
+ "25 start from square, trip": {
+  "standing": 1.638,
+  "at": [
+   210,
+   3,
+   1,
+   "L1 up"
+  ],
+  "lost": 0.091,
+  "lost_at": [
+   225,
+   3,
+   1,
+   "L1 up, lose L2"
+  ],
+  "static_foot": 208,
+  "foot_after_loss": 383,
+  "bar_after_loss": [
+   166,
+   179,
+   257
+  ],
+  "theirs": [
+   1.64,
+   0.09
+  ]
+ },
+ "25 start from square, trip, shift 0.08": {
+  "standing": 1.618,
+  "at": [
+   210,
+   3,
+   1,
+   "L1 up"
+  ],
+  "lost": 0.071,
+  "lost_at": [
+   225,
+   3,
+   1,
+   "L1 up, lose L2"
+  ],
+  "static_foot": 210,
+  "foot_after_loss": 392,
+  "bar_after_loss": [
+   169,
+   186,
+   260
+  ],
+  "theirs": null
+ },
+ "25 astern, trip lean, shift 0.08": {
+  "standing": 1.789,
+  "at": [
+   150,
+   0,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.163,
+  "lost_at": [
+   135,
+   0,
+   0,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 203,
+  "foot_after_loss": 370,
+  "bar_after_loss": [
+   165,
+   170,
+   241
+  ],
+  "theirs": null
+ },
+ "CONTROLLER 10 deg pairs": {
+  "standing": 2.139,
+  "at": [
+   200,
+   0,
+   1,
+   "L1+R4 up"
+  ],
+  "lost": 0.566,
+  "lost_at": [
+   135,
+   1,
+   1,
+   "L4+R1 up, lose L3+R2"
+  ]
+ },
+ "CONTROLLER 25 astern trip": {
+  "standing": 1.804,
+  "at": [
+   155,
+   0,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.183,
+  "lost_at": [
+   135,
+   0,
+   0,
+   "R1 up, lose L3+R2"
+  ]
+ },
+ "CONTROLLER 25 start, trip": {
+  "standing": 1.633,
+  "at": [
+   205,
+   3,
+   1,
+   "L1 up"
+  ],
+  "lost": 0.091,
+  "lost_at": [
+   225,
+   3,
+   1,
+   "L1 up, lose L2+R3"
+  ]
+ },
+ "CONTROLLER 25 ahead": {
+  "standing": 1.89,
+  "at": [
+   155,
+   7,
+   1,
+   "R1 up"
+  ],
+  "lost": 0.27,
+  "lost_at": [
+   135,
+   7,
+   1,
+   "R1 up, lose L3+R2"
+  ]
+ }
+}

@@ -1,0 +1,140 @@
+{
+ "forces kN rated, LC1, LC2": [
+  51.9,
+  91.7,
+  141.4
+ ],
+ "tipping LC1 theirs 3.073": [
+  3.072,
+  [
+   "high_side_L",
+   "R4-R1"
+  ]
+ ],
+ "tipping LC2 theirs 1.992": [
+  1.991,
+  [
+   "high_side_L",
+   "R4-R1"
+  ]
+ ],
+ "tipping LC1 leg lost, theirs 2.18": [
+  [
+   2.165,
+   [
+    "high_side_L",
+    "R1-L2"
+   ]
+  ],
+  "L1"
+ ],
+ "tipping LC2 leg lost": [
+  [
+   1.403,
+   [
+    "high_side_L",
+    "R1-L2"
+   ]
+  ],
+  "L1"
+ ],
+ "sliding, their worst cases: LC1 (1.542), LC2 (1.094)": [
+  1.568,
+  1.113
+ ],
+ "sliding LC1 searched": [
+  1.557,
+  "high_reach",
+  277,
+  19,
+  294
+ ],
+ "sliding LC2 searched": [
+  1.108,
+  "high_reach",
+  274,
+  26,
+  291
+ ],
+ "base mass 66 528 kg, no growth: tipping LC1 LC2": [
+  [
+   2.672,
+   [
+    "high_side_L",
+    "R4-R1"
+   ]
+  ],
+  [
+   1.732,
+   [
+    "high_side_L",
+    "R4-R1"
+   ]
+  ]
+ ],
+ "base mass, sliding LC1": [
+  1.41,
+  "high_reach",
+  277,
+  21,
+  293
+ ],
+ "base mass, sliding LC2": [
+  0.969,
+  "high_reach",
+  272,
+  28,
+  290
+ ],
+ "base mass, water tank empty, fuel 30 %: weight kN, sliding LC2": [
+  641.3,
+  [
+   0.954,
+   "high_reach",
+   272,
+   29,
+   290
+  ]
+ ],
+ "growth 1.1: sliding LC2": [
+  1.064,
+  "high_reach",
+  273,
+  26,
+  291
+ ],
+ "growth 1.05: sliding LC2": [
+  1.017,
+  "high_reach",
+  273,
+  27,
+  291
+ ],
+ "LC1 leg lost, sliding": [
+  [
+   1.473,
+   "high_reach",
+   287,
+   13,
+   317
+  ],
+  "R1"
+ ],
+ "LC2 leg lost, sliding": [
+  [
+   1.007,
+   "high_reach",
+   285,
+   17,
+   313
+  ],
+  "R1"
+ ],
+ "worn picks (normal ratio 1.5) LC1, sliding, theirs 1.294": [
+  1.303,
+  "high_reach",
+  276,
+  23,
+  293
+ ]
+}

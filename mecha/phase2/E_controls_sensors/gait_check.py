@@ -4,7 +4,9 @@ off every margin in the worst direction. Ankle point contact (foot width ignored
 Limits: stance >= 0.30 m in every manoeuvre (R03, R25; covers R08 because the same feet stay down with joints locked); one more leg lost >= 0 (R09).
 After a leg loss the foot loads also carry the 0.05 g push (downhill; on the level the worst of four directions), as package D does. Also checks the loss of
 both legs of one safety controller: diagonal pairs as wired, and neighbours for comparison (CR-D5).
-Every slope manoeuvre is run again ('T' rows) at the 22 deg lean trip with the uphill shift down at its own trip, 0.10 m. Leg-loss pressure limit 332 bar: the lowest
+Every slope manoeuvre is run again ('T' rows) at the 21 deg lean trip (params) with the uphill shift down at its own trip, 0.10 m, and the
+worst ones ('H' rows) with sensor errors hiding both: lean 0.8 deg (present sensor over temperature) or 0.2 deg (with correction), true shift 0.074 m;
+21.6 is the unfiltered second trip at 21.4 plus 0.2 deg. Leg-loss pressure limit 332 bar: the lowest
 opening of the 341 bar hip reliefs (INTERFACES section 9). It is checked in the pose, and as the loads.json W4 pressure (worst reach) scaled by foot load.
 Usage: python gait_check.py            prints the table, writes gait_check_results.json"""
 import sys,json,math,pathlib,time; import numpy as np; from numba import njit; from scipy.optimize import linprog
@@ -19,7 +21,12 @@ LD=json.load(open(HERE.parent/'loads/loads.json')); assert LD['params_revision']
 _lim=lambda j: tuple(round(sum(LD['cylinder_pin_length_range_m'][j])/2+x*K[j]['stroke_m']/2,3) for x in (-1,1))        # used range in loads.json, centred in the params stroke: gives INTERFACES s3 pin-to-pin lengths
 LIM=dict(yaw=(-35,35),hip=_lim('hip'),knee=_lim('knee'),depth=tuple(LD['foot']['pose_range']['height_below_hip_m']),belly=.10)      # cannot go stale: read at run time
 P_DES,P_REL=ST['cylinder_design_pressure_bar'],332.      # 332: INTERFACES section 9, reliefs open 332-350 bar
-W4B=[LD['joints']['pressure_bar_W4'][j]/LD['foot']['W4_leg_lost_static_vertical'] for j in ('hip','knee')]; SHT=.10      # SHT: uphill shift at which walking stops
+TRIP=c['lean_trip_deg']; HID=.074; F4=LD['foot']['W4_leg_lost_static_vertical']
+def w4bar(lean):
+    """hip and knee bar per kN of foot load at the worst reach and height, load leaning by `lean`: same envelope as loads.py"""
+    r_,d_,sg=[x.ravel() for x in np.meshgrid(np.linspace(*LD['foot']['pose_range']['reach_from_hip_m'],7),np.unique(np.r_[np.linspace(-.93,.93,17),-.68,.68]),[-1,0,1],indexing='ij')]; k=abs(d_)<=.68+1e-9; th,kn,Th,Tk=torques(l,r_[k],ZF+d_[k],F4,sg[k]*math.tan(math.radians(lean))*F4)
+    return [float(np.nanmax(bar(CYL[j],th,kn,T)))/F4 for j,T in (('hip',Th),('knee',Tk))]
+W4B=w4bar(TRIP); assert all(abs(W4B[i]*F4-LD['joints']['pressure_bar_W4'][j])<2 for i,j in enumerate(('hip','knee'))),(W4B[0]*F4,W4B[1]*F4); SHT=.10      # SHT: uphill shift at which walking stops
 STR=c['gait']['stride_m']; SWU=c['gait'].get('uphill_shift_m',0.)
 CTRL_PAIR=[('L1','R4'),('L4','R1'),('L2','R3'),('L3','R2')]; NEIGHB=[('L1','L2'),('L3','L4'),('R1','R2'),('R3','R4')]     # legs on one safety controller: as wired, and the rejected corner layout
 S1=lambda s:[[x] for x in s.split()]
@@ -168,12 +175,12 @@ def cross(az,h,s,st=1.0567,off=0.,deg=25,order=WAVE,shift=.55,**k):
 def trans(kind,h,d,deg=25,**k):
     psi=rd(h)+(math.pi if d<0 else 0); n=int(14/.114/max(math.cos(rd(h)),.3)); return Sim(Terr((math.tan(rd(deg)),0),kind=kind),walk(.8,8,0,psi,(-7*d,0)),WAVE,**k).run(n,(0,1.))
 RES={}
-def show(name,rows,lim=.30,geo=True,second=True):
+def show(name,rows,lim=.30,geo=True,second=True,wb=None):
     m=min(rows,key=lambda r:r[1]['m']); k=min(rows,key=lambda r:r[1]['l']); g=lambda n,j: max((r[1][n][j] for r in rows if r[1].get(n)),default=None)
     mm=lambda x: [round(float(min(r[1][x][0] for r in rows)),2),round(float(max(r[1][x][1] for r in rows)),2)]
     r=dict(margin=round(float(m[1]['m']),2),margin_case=[str(m[0]),str(m[1]['wm'])],leg_lost=round(float(k[1]['l']),2),leg_lost_case=[str(k[0]),str(k[1]['wl'])],tilt=round(max(x[1]['tilt'] for x in rows),1),legs_pm=round(max(x[1]['half'] for x in rows),2),reach=mm('reach'),depth=mm('dep'),yaw=mm('yaw'),femur=mm('fem'),closing=round(max(float(x[1]['close']) for x in rows),1),
       belly=round(float(min(x[1]['belly'] for x in rows)),2),bar_1p3=[g('p',j) for j in ('hip','knee','yaw')],bar_with_0p47=[g('p',j) for j in ('hip47','knee47','yaw47')],torque_kNm=[max((x[1]['p']['T'][i] for x in rows if x[1].get('p')),default=None) for i in range(3)],kingpin_kNm=g('p','king'),bar_leg_lost=[g('pl',j) for j in ('hip','knee','yaw')],foot_kN=[g('p','N'),g('pl','N')],controller_lost=round(float(min(x[1]['pr'] for x in rows)),2),controller_lost_case=str(min(rows,key=lambda x:x[1]['pr'])[1]['wpr']),neighbours_lost=round(float(min(x[1]['nb'] for x in rows)),2),bar_controller_lost=[g('pp',j) for j in ('hip','knee','yaw')],foot_controller_lost_kN=g('pp','N'),poses=sum(x[1]['n'] for x in rows),lightest_foot_kN=round(min(x[1]['light'] for x in rows)),share_of_W1=round(max(x[1]['use'] for x in rows),2) if all('use' in x[1] for x in rows) else None)
-    f_=max(r['foot_kN'][1] or 0,r['foot_controller_lost_kN'] or 0); r['bar_leg_lost_worst_reach']=[round(x*f_) for x in W4B]
+    f_=max(r['foot_kN'][1] or 0,r['foot_controller_lost_kN'] or 0); r['bar_leg_lost_worst_reach']=[round(x*f_) for x in (wb or W4B)]
     cy={j:[round(min(x[1]['cyl'][j][0] for x in rows if 'cyl' in x[1]),2),round(max(x[1]['cyl'][j][1] for x in rows if 'cyl' in x[1]),2)] for j in CYL} if any('cyl' in x[1] for x in rows) else None; r['cyl']=cy; bad=[]
     if r['margin']<lim: bad.append('margin')
     if second and r['leg_lost']<0: bad.append('leg lost')
@@ -216,7 +223,12 @@ if __name__=='__main__':
         show(tg+'14 along a 0.5 m step under the body, 25 deg',[((a,y0,s),Sim(Terr(slope(a),s*STEP,(0,1),y0),walk(.8,8),WAVE,up=.1,sway=sw,shift=.51).run(8,F2)) for a in range(0,360,30) for y0 in (0,1.5) for s in (1,-1)])
     slopes('',SW,.15)
     show('12 0.5 m step, level, stop-and-step',[((h,s),cross(None,h,s,up=.1)) for h in (-5,0,5) for s in (1,-1)])
-    print('\n-- the same slope manoeuvres at the trip: 22 deg lean and 0.10 m shift'); LEV0=LEV; LEV=rd(3); slopes('T ',SHT,SHT,False); LEV=LEV0
+    print('\n-- the same slope manoeuvres at the trip: 21 deg lean and 0.10 m shift'); LEV0=LEV; LEV=rd(25-TRIP); slopes('T ',SHT,SHT,False)
+    print('\n-- worst ones with sensor errors hiding lean and shift')
+    for e_,sw_ in ((.8,SHT),(.8,HID),(.2,HID),(.6,HID)):
+        LEV=rd(25-TRIP-e_); wb=w4bar(TRIP+e_); n_=f'H lean {TRIP+e_:.1f}, shift {sw_:.3f}, '
+        show(n_+'astern',P(walk(STR,8,math.pi),AFT,sway=sw_),wb=wb); show(n_+'start from square',P(walk(.8,8,ramp=8),WAVE,sway=sw_,start=True,n=16),wb=wb); show(n_+'sideways',P(walk(.5,8,rd(90)),CRAB_L,sway=sw_),wb=wb)
+    LEV=LEV0
     print('\n-- recovery on seven legs (stance margin only; a second lost leg is outside R09 and would tip it)')
     R7=lambda dg,sw_,st_,**k: [((x,a),Sim(Terr(slope(a,dg)),walk(st_,7),[p for p in WAVE if p!=[x]],sway=sw_,dead=x,**k).run(7,F2)) for x in IDS for a in range(0,360,30 if dg<11 else 45)]
     show('15 seven legs, 25 deg, equal sharing',R7(25,.3,.5),second=False)
@@ -227,8 +239,8 @@ if __name__=='__main__':
     show('L along a 0.5 m step, 25 deg',[((a,s),Sim(Terr(slope(a),s*STEP,(0,1),0),walk(.8,8),WAVE,up=.1,sway=SW,shift=.51,steered='floor').run(8,F2)) for a in range(0,360,45) for s in (1,-1)])
     print('\n-- sensitivity, case 3 unless named'); B3=lambda path=walk(STR,8),deg=25,**k:P(path,WAVE,deg,range(0,360,15),**{'sway':SW,'press':False,**k})
     for x in (3,0): LEV=rd(x); show(f'S levelling only {x} deg',B3(press=True),geo=False)
-    LEV=rd(3)
-    for x in (0.,.08,SW): show(f'S lean 22 deg, uphill shift {x:.2f}, astern',P(walk(STR,8,math.pi),AFT,sway=x),geo=False)
+    LEV=rd(25-TRIP)
+    for x in (0.,.08,SW): show(f'S lean at trip, uphill shift {x:.2f}, astern',P(walk(STR,8,math.pi),AFT,sway=x),geo=False)
     LEV=rd(0)
     show('S levelling 0 and no sway',B3(sway=0.),geo=False); LEV=LEV0; show('S no sway',B3(sway=0.),geo=False)
     show('S slope 30 deg (+20 %)',B3(deg=30),geo=False); show('S centre of mass 0.41 m higher (+20 %)',B3(cgz=.2*CG[2]),geo=False)

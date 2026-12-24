@@ -38,8 +38,8 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 | Hip / knee / yaw torque (W1) | 806 / 366 / 283 kNm |
 | Hip cylinder, each; knee cylinder | +715 / +33 kN; +719 / -562 kN (push +). Pressures: W1 hip 252, knee 314, yaw 288 bar; W4 hip 305, knee 287 |
 | Hip pin; knee pin; moment on kingpin set | 1 717 kN; 1 005 kN; 922 kNm |
-| M1 cutting, 1.25 factor included | 91.7 kN resultant at the tool, any direction; foot 190 kN with 51 kN shear |
-| M2 stall, 1.25 factor included | 141.4 kN resultant at the tool, any direction; foot 221 kN with 70 kN shear |
+| M1 cutting, 1.25 factor included | 91.7 kN resultant at the tool, any direction; foot 193 kN with 51 kN shear |
+| M2 stall, 1.25 factor included | 141.4 kN resultant at the tool, any direction; foot 224 kN with 70 kN shear |
 | Slew ring: tool overturning; dead load | M2 909 kNm; 368 kNm from 22 434 kg |
 | Slew torque if locked: M1; M2 | 486; 749 kNm (passive relief must open first; B sets it) |
 | ROPS (ISO 3471 crawler row above 59.5 t) | lateral 765 kN and 155 kJ; vertical 1 500 kN; longitudinal 612 kN |

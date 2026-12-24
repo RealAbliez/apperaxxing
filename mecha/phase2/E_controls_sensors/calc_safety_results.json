@@ -872,9 +872,9 @@
   },
   {
    "part": "Pilot drain line",
-   "legs it serves": "SE2 and WE2: one diagonal pair. SE1 and WE1: all eight",
+   "legs it serves": "one leg, one stage",
    "effect": "a blocked drain disables one stage only; the other stage holds; found by the vent test",
-   "status": "closed by B"
+   "status": "closed by B: two drains per leg"
   },
   {
    "part": "Prefill accumulator",
@@ -1020,8 +1020,8 @@
  "stopped_W": 485,
  "hold_h": 5.3,
  "signals": [
-  367,
-  246
+  369,
+  248
  ],
  "counts": {
   "P92S": 89,
@@ -1034,7 +1034,7 @@
   "same_in_steel_kg": 29.3,
   "contents_allowance_kg": 21
  },
- "mass_kg": 498,
- "cost_gbp": 308760,
+ "mass_kg": 500,
+ "cost_gbp": 322560,
  "staff_py": 49.5
 }

@@ -61,10 +61,40 @@ nk=max((Kv for Kv in np.arange(.1,14,.1) if yaw(Kv,0,.015)>=.35),default=0); out
 print('--- 2b lean limit'); G=json.load(open(HERE/'gait_check_results.json'))
 W4=(LD['joints']['pressure_bar_W4']['hip'],LD['foot']['W4_leg_lost_static_vertical'])
 hp=lambda k_: G[k_]['bar_leg_lost_worst_reach'][0]; brief=lambda k_: {'worst surviving foot kN':G[k_]['foot_kN'][1],'hip bar at worst reach (W4 scaled by foot load)':hp(k_),'pressures in the pose, hip knee yaw':G[k_]['bar_leg_lost'],'margin after losing a leg m':G[k_]['leg_lost'],'at or below 332':bool(hp(k_)<=P_REL)}
-for nm,kk in (('normal, 20 deg lean','4 25 deg astern, stride 1.0'),('trip, 22 deg and 0.10 m','T 4 25 deg astern, stride 1.0'),('trip, start from square','T 8 25 deg start from square stance, stride 0.8'),('no levelling','S levelling only 0 deg')): out('lean_'+nm,brief(kk),nm)
+for nm,kk in (('normal, 20 deg lean','4 25 deg astern, stride 1.0'),('trip, 21 deg and 0.10 m','T 4 25 deg astern, stride 1.0'),('trip, start from square','T 8 25 deg start from square stance, stride 0.8'),('no levelling','S levelling only 0 deg')): out('lean_'+nm,brief(kk),nm)
 rel=[k_ for k_ in G if k_[0] in '123456789T' and not k_.startswith('15')]; wl=max(rel,key=hp); ww=max(rel,key=lambda k_:max(G[k_]['bar_with_0p47'])); out('released_all',{'manoeuvres and trip repeats':len(rel),'any fail':[k_ for k_ in rel if G[k_]['fails']],'highest walking bar':[ww,max(G[ww]['bar_with_0p47'])],'highest after a leg loss, worst reach':[wl,hp(wl)],'highest after a leg loss, in the pose':max(max(G[k_]['bar_leg_lost']) for k_ in rel),'lowest margins':[min(G[k_]['margin'] for k_ in rel),min(G[k_]['leg_lost'] for k_ in rel)],'highest foot after a leg loss kN':max(G[k_]['foot_kN'][1] for k_ in rel),'W4 kN':W4[1]},'released manoeuvres, normal and at the trip')
-out('imu_window_deg',{'single unit at 25 C':.3,'single unit over full temperature':.8,'22 deg limit minus 20 normal':2.0},'lean accuracy against the trip window')
-SHF={x:hp(f'S lean 22 deg, uphill shift {x}, astern') for x in ('0.00','0.08','0.12')}; SHF['0.10']=hp('T 4 25 deg astern, stride 1.0'); sl=(SHF['0.08']-SHF['0.10'])/.02; out('shift_monitor',{'hip bar astern at 22 deg after a leg loss, by shift':SHF,'lowest relief opening':P_REL,'smallest shift that stays at 332 bar, m':round(.10-(P_REL-SHF['0.10'])/sl,3),'shift error 1 sd mm (joint angles and tilt, section 3)':13,'trip below, measured m':SHT,'true shift at trip, 2 sd low, m':SHT-.026,'hip bar there':round(SHF['0.10']+.026*sl)},'uphill shift check')
+SHF={x:hp(f'S lean at trip, uphill shift {x}, astern') for x in ('0.00','0.08','0.12')}; SHF['0.10']=hp('T 4 25 deg astern, stride 1.0'); out('shift_monitor',{'hip bar astern at 21 deg after a leg loss, by shift':SHF,'lowest relief opening':P_REL,'shift error 1 sd mm (joint angles and tilt, section 3)':13,'trip below, measured m':SHT,'true shift at trip, 2 sd low, m':HID},'uphill shift check')
+HR={}
+for k_ in G:
+    if k_[0]=='H': a_=k_[2:k_.rindex(',')]; HR.setdefault(a_,{})[k_[k_.rindex(',')+2:]]=[hp(k_),max(G[k_]['bar_leg_lost']),G[k_]['leg_lost'],max(G[k_]['bar_with_0p47'])]
+out('hidden_errors',HR,'sensor errors at the trip: hip bar at worst reach, highest in the pose, lost-leg margin m, walking bar')
+print('--- 2c false trips at 21 deg. The body is levelled to 20 deg on the mean of the front and rear unit, so a shared offset shifts the true lean, not the reading; a difference between them shows as half')
+def tilt(drop,T=3.):
+    """measured body tilt (deg, roll and pitch combined) after foot L2 settles; sharing and body loops on"""
+    dt=.001; H_=[]; kk=k*(1+.5*np.array([1,-1,1,-1,-1,1,-1,1])); I=np.array([MASS/1e3,MASS*(6.8**2+4)/12e3,Iyy/1e3]); Bq=np.c_[np.ones(8),FT[:,1]*1.,X[:,0]]; Pn=np.eye(8)-Bq@np.linalg.inv(Bq.T@Bq)@Bq.T; G_=np.array([W,0,0]); x=np.linalg.solve(np.diag(kk),np.full(8,Fm)); q=np.zeros(3); qd=np.zeros(3); v=np.zeros(8); vd=np.zeros(8); cd=.06*2*np.sqrt(kk*MASS/8e3); s_=np.zeros(8); n=35; buf=[]; Kf=2*math.pi*bw['35 ms']/k
+    for i in range(int(T/dt)):
+        so=s_.copy(); s_[1]=drop*min(1,max(0,(i*dt-.2)/.1)); F=np.maximum(0,kk*(x-Bq@q-s_)+cd*(v-Bq@qd-(s_-so)/dt)); buf.append((F.copy(),q.copy())); Fd,qq=buf[max(0,i-n)]
+        u=-Kf*(Pn@Fd)+Bq@(2*math.pi*fb/8*(-qq)); vd+=dt*(wv*wv*(u-v)-2*zv*wv*vd); v=v+dt*vd; x=x+dt*v; qd=qd+dt*(Bq.T@F-G_)/I; q=q+dt*qd; H_.append(math.degrees(math.hypot(q[1],q[2])))
+    return np.array(H_)
+AV=lambda h,w_: h if w_==0 else np.convolve(h,np.ones(int(w_*1e3))/int(w_*1e3),'valid')
+DR=(0,.01,.02,.03,.05); TL={d_:tilt(d_) for d_ in DR[1:]}; PK={w_:[0]+[float(AV(TL[d_],w_).max()) for d_ in DR[1:]] for w_ in (0,.5,1.)}; out('tilt_after_settling_deg',{f'{int(d_*1e3)} mm':[round(PK[w_][i+1],2) for w_ in PK] for i,d_ in enumerate(DR[1:])},'peak body tilt when one foot settles in 0.1 s: raw, 0.5 s mean, 1 s mean')
+LH=3600/(1/7/.10); rg=np.random.default_rng(3); NS=400; out('landings_per_hour_25deg',round(LH),'')
+def false(e_,sd_,w_,trip,tw=.1,acc=.10,one=False):
+    """A-E8 false trips per hour, median and 95 % over random sensor pairs. e_: +/- error of each unit (uniform). sd_: settlement 1 sd, capped at the 50 mm the landing test allows. acc: 1 sd tilt error from body acceleration, falls with averaging over 0.5 s. tw: frame twist between units, 1 sd. All ASSUMED"""
+    o_=[]
+    for _ in range(NS):
+        a_,b_=rg.uniform(-e_,e_,2); t_=rg.normal(0,tw); off=(abs(a_-b_)+abs(t_))/(1 if one else 2); n_=int(LH); d_=np.minimum(abs(rg.normal(0,sd_,n_)),.05); m_=np.interp(d_,DR,PK[w_])*rg.uniform(-1,1,n_)+rg.normal(0,acc/math.sqrt(1+w_/.5),n_); o_.append(int((off+m_>trip-20).sum()))
+    return [round(float(np.median(o_)),1),round(float(np.quantile(o_,.95)),1),round(100*float(np.mean(np.array(o_)>0)))]
+FT_={}
+for nm,e_ in (('present sensors, +/-0.8 over temperature',.8),('present sensors at 25 C, +/-0.3',.3),('corrected, +/-0.2',.2)):
+    for ac_,an in ((.1,'calm, 0.1 deg'),(.3,'rough, 0.3 deg')):
+        for w_,tr in ((0,21.),(.5,21.),(0,21.4)): FT_[f'{nm}; motion error {an}; mean {w_} s; trip {tr}']=false(e_,.03,w_,tr,acc=ac_)
+FT_['present sensors, +/-0.8, levelled on one unit only; calm; mean 0.5 s; trip 21']=false(.8,.03,.5,21.,one=True)
+print('  false trips an hour on rubble (30 mm settlement, 1 sd): median, 95 % worst sensor pair, % of sensor pairs that trip within an hour')
+for k_,v_ in FT_.items(): print('   ',k_,v_)
+R['false_trips_per_hour_median_95pct_shareofmachines']=FT_
+rate_=.17/6.8*180/math.pi; out('runaway_lean',{'fastest body rotation deg/s':round(rate_,1),'gained in a 0.5 s mean, half the window, deg':round(rate_*.25,2)},'one side driven at 0.17 m/s across the 6.8 m track (ASSUMED worst): why an unfiltered second trip at 21.4 deg is kept')
+print('--- 2d ankle load sensor'); dN=.0028*17*197; out('ankle_sensor_need',{'load change to see in 17 ms, kN':round(dN,1),'proof load, highest static share x 1.1 kN':209,'axial reading / true vertical at 10 and 33 deg leg tilt, 0.47 side load':[[round(math.cos(rd(a_))+x_*KH*math.sin(rd(a_)),2) for x_ in (-1,1)] for a_ in (10,33)]},'ankle load sensor')
 print('--- 3 centre-of-mass and margin error (Monte Carlo, worst case of gait_check case 3)')
 S3=Sim(Terr(slope(315)),walk(1.,8),WAVE,sway=SWU,press=False); ids=[0,1,4,5,6,7]; F0=np.array([S3.foot(i,((0-1-S3.sw[i])//8)*8+S3.sw[i]+1) for i in ids]); q,psi,g=S3.at(0); Rb=basis(g*math.tan(rd(20))/math.tan(rd(25)),psi)
 v=F0@Rb[:,2]; Q3=np.array([*(q+SWU*g/np.linalg.norm(g)),0]); Q3[2]=((F0-Q3)@Rb[:,2]).mean()/Rb[2,2]; gc=Q3+Rb@(CG-np.array([XR,0,0])); m0=mrg(F0,gc,ACC); print('margin before error',round(float(m0),3))

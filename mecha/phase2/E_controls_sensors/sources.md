@@ -26,9 +26,10 @@ Grade A read at source, B search excerpt, C trade press or distributor. Three do
 | S-E21 | Pilz PSSuniversal PSSu H PLC1 FS SN SD-R (315070), PNOZ m B1, PNOZ m EF 4AI (772160), pilz.com and farnell.com | Alternatives. PSSu -R: PL e, -40 to 70 C, EN 50155. PNOZ m B1: PL e, Category 4, PFHd 4.19e-10, but 0-60 C and 1 g vibration | B |
 | S-E22 | Magtrol LE series load measuring pins, magtrol.com product page and sheet | Dual-channel LE 6xx: Category 4, PL e, SIL 3; dual 4-20 mA; special models on request. No two-axis version, PFHd, size or sealing seen. The site could not be reached from this session | B |
 | S-E23 | Inxpect 200 series, automate.org, fortop.co.uk, powermation.com catalogue 2.8; SICK safeRS3, sick.com | Safety radar: PL d, Category 3, SIL 2, IP67, up to 9 m, not disturbed by dust or rain. Use on a walking machine not confirmed. Listed as an upgrade only | B |
+| S-E24 | Baumer GIM600R inclinometer, baumer.com product overview | Up to +/-0.1 deg, "stable precision over temperature", redundant versions, CANopen, up to PL d to ISO 13849-1:2023, IP69K. Static type, so it is only the slow reference. Mass and error over temperature not seen | B |
 | - | ISO 13849-1, own two-channel PFHd formula | Checked in `calc_safety.py` against eleven worked examples of S-E9: 1 to 16 % high, one at low coverage 40 % high. It errs on the safe side | checked |
 | - | ISO 13766 (machine electromagnetic compatibility), ISO 7637-2, ISO 16750-2, EN 61000-6-2 | Named as test targets | memory, TO VERIFY |
-| project | Params P2-0.6, INTERFACES P2-1.5, `loads.json` P2-0.6; package A and B reports, B `hold.json` and `components.yaml`; C `limiter.py`, `arm.py`, `limiter_data.json` (24 December, 08:03); D `report.md` and `safety_functions.csv` | Geometry, loads, circuit, hydraulic SF02 numbers, arm response, required levels, lean limit | project |
+| project | Params P2-0.7, INTERFACES (24 December, 08:40), `loads.json` P2-0.7; package A and B reports, B `hold.json` and `components.yaml`; C `limiter.py`, `arm.py`, `limiter_data.json` (24 December, 08:03); D `report.md` and `safety_functions.csv` | Geometry, loads, circuit, hydraulic SF02 numbers, arm response, required levels, lean limit | project |
 
 ## Hosts that refused access
 - **Refused after being allowed:** `siko-global.com` (bot check) and `www.danfoss.com` (403). Neither was worked around.

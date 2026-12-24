@@ -1,0 +1,139 @@
+{
+ "force that slides the machine, kN, full growth / base mass": [
+  157.6,
+  137.0
+ ],
+ "least mass that passes LC2 sliding, kg about": 69189,
+ "reaction, heavy leg 197 kN, reach 1.86": {
+  "hip_bar": 108,
+  "detect_ms": 33,
+  "total_ms": 102
+ },
+ "reaction, light leg 124 kN, reach 1.5": {
+  "hip_bar": 55,
+  "detect_ms": 65,
+  "total_ms": 134
+ },
+ "reaction, mean leg 94 kN, reach 1.5": {
+  "hip_bar": 41,
+  "detect_ms": 86,
+  "total_ms": 155
+ },
+ "25 deg stride 1.0: phase, swing, left, speed with 0.44 s test": [
+  1.429,
+  0.991,
+  0.438,
+  0.0999
+ ],
+ "25 deg sideways stride 0.5, same swing rule: speed m/s": 0.078,
+ "level stride 1.0": [
+  1.333,
+  0.533,
+  0.269
+ ],
+ "ISO SF01": {
+  "channels": [
+   37.5,
+   114.9
+  ],
+  "PFHd": "8.55e-08",
+  "common_cause_share": 0.47,
+  "theirs": "8.5e-8"
+ },
+ "ISO SF01, all eight feet counted": {
+  "channels": [
+   11.5,
+   67.5
+  ],
+  "PFHd": "1.84e-07",
+  "common_cause_share": 0.63,
+  "theirs": "1.8e-7 in results file, not in report"
+ },
+ "ISO SF01, eight feet, pins 300 y": {
+  "channels": [
+   30.0,
+   67.5
+  ],
+  "PFHd": "1.06e-07",
+  "common_cause_share": 0.52,
+  "theirs": null
+ },
+ "ISO SF01 with an output stage 200 y": {
+  "channels": [
+   31.6,
+   73.0
+  ],
+  "PFHd": "1.01e-07",
+  "common_cause_share": 0.51,
+  "theirs": "1.0e-7 d in results file, not in report"
+ },
+ "ISO SF02 a leg": {
+  "channels": [
+   37.5,
+   56.5
+  ],
+  "PFHd": "8.10e-08",
+  "common_cause_share": 0.63,
+  "theirs": "8.1e-8"
+ },
+ "ISO SF02 a leg, 300 y valves": {
+  "channels": [
+   26.1,
+   34.1
+  ],
+  "PFHd": "1.22e-07",
+  "common_cause_share": 0.63,
+  "theirs": "1.2e-7"
+ },
+ "ISO SF03": {
+  "channels": [
+   60.0,
+   130.1
+  ],
+  "PFHd": "7.06e-08",
+  "common_cause_share": 0.39,
+  "theirs": "7.1e-8"
+ },
+ "ISO EX4": {
+  "channels": [
+   38.7,
+   44.4
+  ],
+  "PFHd": "8.79e-08",
+  "common_cause_share": 0.63,
+  "theirs": "8.8e-8"
+ },
+ "ISO EX4 with an output stage 200 y": {
+  "channels": [
+   32.4,
+   36.4
+  ],
+  "PFHd": "1.05e-07",
+  "common_cause_share": 0.63,
+  "theirs": "1.1e-7 d in results file, not in report"
+ },
+ "SF04 with maker MTTFd 75 y for IMS365R: channels": [
+  40,
+  33
+ ],
+ "valve movements a year, 300 h walking: package E rule 2 a step / package B rule 1.5 a step": [
+  540000,
+  405000
+ ],
+ "wind 20 m/s on 10 x 4 m side, shape factor 1.2 [assumed]: kN, g, margin lost m": [
+  12.0,
+  0.016,
+  0.035
+ ],
+ "package E mass from bom, kg": 498.4,
+ "signals: rows, in, out": [
+  367,
+  242,
+  121,
+  [
+   "in",
+   "in/out",
+   "out"
+  ]
+ ]
+}

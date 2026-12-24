@@ -15,7 +15,7 @@ L1_p_yaw_bore1,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 L1_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual output; zeroed at each swing; twin bores and valve port pressures compared,SC-1,"analogue pair, wired",5,SF02 SF11,IP67; 500 g; 20 g
 L1_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-1,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L1_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-1,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
-L1_foot_pin,in,Magtrol LE 600 dual-channel class,ankle pin,2,0..400 kN,independent of cylinder pressure,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
+L1_foot_load,in,"ankle load sensor, dual channel, form open","ankle ball joint, place by package A",2,0..450 kN,independent of cylinder pressure; zeroed at each swing,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
 L1_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
 L1_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
 L1_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
@@ -47,7 +47,7 @@ L2_p_yaw_bore1,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 L2_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual output; zeroed at each swing; twin bores and valve port pressures compared,SC-3,"analogue pair, wired",5,SF02 SF11,IP67; 500 g; 20 g
 L2_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-3,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L2_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-3,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
-L2_foot_pin,in,Magtrol LE 600 dual-channel class,ankle pin,2,0..400 kN,independent of cylinder pressure,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
+L2_foot_load,in,"ankle load sensor, dual channel, form open","ankle ball joint, place by package A",2,0..450 kN,independent of cylinder pressure; zeroed at each swing,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
 L2_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
 L2_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
 L2_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
@@ -79,7 +79,7 @@ L3_p_yaw_bore1,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 L3_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual output; zeroed at each swing; twin bores and valve port pressures compared,SC-4,"analogue pair, wired",5,SF02 SF11,IP67; 500 g; 20 g
 L3_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-4,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L3_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-4,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
-L3_foot_pin,in,Magtrol LE 600 dual-channel class,ankle pin,2,0..400 kN,independent of cylinder pressure,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
+L3_foot_load,in,"ankle load sensor, dual channel, form open","ankle ball joint, place by package A",2,0..450 kN,independent of cylinder pressure; zeroed at each swing,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
 L3_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
 L3_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
 L3_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
@@ -111,7 +111,7 @@ L4_p_yaw_bore1,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 L4_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual output; zeroed at each swing; twin bores and valve port pressures compared,SC-2,"analogue pair, wired",5,SF02 SF11,IP67; 500 g; 20 g
 L4_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-2,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 L4_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-2,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
-L4_foot_pin,in,Magtrol LE 600 dual-channel class,ankle pin,2,0..400 kN,independent of cylinder pressure,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
+L4_foot_load,in,"ankle load sensor, dual channel, form open","ankle ball joint, place by package A",2,0..450 kN,independent of cylinder pressure; zeroed at each swing,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
 L4_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
 L4_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
 L4_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
@@ -143,7 +143,7 @@ R1_p_yaw_bore1,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 R1_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual output; zeroed at each swing; twin bores and valve port pressures compared,SC-2,"analogue pair, wired",5,SF02 SF11,IP67; 500 g; 20 g
 R1_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-2,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R1_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-2,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
-R1_foot_pin,in,Magtrol LE 600 dual-channel class,ankle pin,2,0..400 kN,independent of cylinder pressure,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
+R1_foot_load,in,"ankle load sensor, dual channel, form open","ankle ball joint, place by package A",2,0..450 kN,independent of cylinder pressure; zeroed at each swing,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
 R1_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
 R1_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 2,20,SF02 channel 2,maker data TO VERIFY
 R1_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 2,10,- (supply cut: SF02),maker data TO VERIFY
@@ -175,7 +175,7 @@ R2_p_yaw_bore1,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 R2_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual output; zeroed at each swing; twin bores and valve port pressures compared,SC-4,"analogue pair, wired",5,SF02 SF11,IP67; 500 g; 20 g
 R2_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-4,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R2_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-4,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
-R2_foot_pin,in,Magtrol LE 600 dual-channel class,ankle pin,2,0..400 kN,independent of cylinder pressure,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
+R2_foot_load,in,"ankle load sensor, dual channel, form open","ankle ball joint, place by package A",2,0..450 kN,independent of cylinder pressure; zeroed at each swing,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
 R2_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
 R2_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 4,20,SF02 channel 2,maker data TO VERIFY
 R2_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 4,10,- (supply cut: SF02),maker data TO VERIFY
@@ -207,7 +207,7 @@ R3_p_yaw_bore1,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 R3_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual output; zeroed at each swing; twin bores and valve port pressures compared,SC-3,"analogue pair, wired",5,SF02 SF11,IP67; 500 g; 20 g
 R3_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-3,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R3_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-3,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
-R3_foot_pin,in,Magtrol LE 600 dual-channel class,ankle pin,2,0..400 kN,independent of cylinder pressure,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
+R3_foot_load,in,"ankle load sensor, dual channel, form open","ankle ball joint, place by package A",2,0..450 kN,independent of cylinder pressure; zeroed at each swing,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
 R3_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
 R3_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 3,20,SF02 channel 2,maker data TO VERIFY
 R3_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 3,10,- (supply cut: SF02),maker data TO VERIFY
@@ -239,7 +239,7 @@ R4_p_yaw_bore1,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual outp
 R4_p_yaw_bore2,in,Danfoss DST P92S,cylinder holding block,2,0..600 bar,dual output; zeroed at each swing; twin bores and valve port pressures compared,SC-1,"analogue pair, wired",5,SF02 SF11,IP67; 500 g; 20 g
 R4_p_SE1_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-1,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
 R4_p_SE2_line,in,Danfoss DST P92S,leg valve bank,1,pilot range TO VERIFY,proves each pilot valve by itself,SC-1,"analogue, wired",5,SF01 SF02 test,IP67; 500 g; 20 g
-R4_foot_pin,in,Magtrol LE 600 dual-channel class,ankle pin,2,0..400 kN,independent of cylinder pressure,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
+R4_foot_load,in,"ankle load sensor, dual channel, form open","ankle ball joint, place by package A",2,0..450 kN,independent of cylinder pressure; zeroed at each swing,SV (one output) and SC-M (other output),"4-20 mA, two wires pairs past the corner controller",5,SF01 SF02 SF03 channel A; SF11,TO VERIFY
 R4_S1_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
 R4_S1_status,in,Danfoss CMA200,leg valve bank,1,"2 positions, 2 pressures",compared with holding-block pressures,GC,CAN valve 1,20,SF02 channel 2,maker data TO VERIFY
 R4_S2_cmd,out,Danfoss CMA200,leg valve bank,1,2 spools,spool position and 2 port pressures returned,GC,CAN valve 1,10,- (supply cut: SF02),maker data TO VERIFY
@@ -271,6 +271,8 @@ C_p_pilot_16bar,in,Danfoss DST P92S,central manifold,1,0..600 bar,-,SC-M,analogu
 IMU1,in,SIKO IMS365R,hip frame front,1,"2 tilts, 3 rates",two units compared,SC-M and GC,CANopen Safety backbone B,10,SF04 SF11 SF12,IP65/67; 490 m/s2
 IMU2,in,SIKO IMS365R,hip frame rear,1,"2 tilts, 3 rates",two units compared,SC-M and GC,CANopen Safety backbone B,10,SF04 SF11 SF12,IP65/67; 490 m/s2
 IMU3,in,SIKO IMS365R,torso,1,2 tilts,waist angle check,SC-M,CANopen Safety backbone B,10,SF10,IP65/67
+INCL1,in,"Baumer GIM600R, redundant",hip frame front,2,2 tilts,slow reference that corrects the drift of IMU1,SC-M,CANopen Safety backbone B,100,SF04 SF12,IP69K
+INCL2,in,"Baumer GIM600R, redundant",hip frame rear,2,2 tilts,slow reference that corrects the drift of IMU2,SC-M,CANopen Safety backbone B,100,SF04 SF12,IP69K
 slew_pin_in_1,in,"switch, model TO VERIFY",see tag,1,on/off,pair,SC-M,wired,10,SF08,"IP67 switches; radio receiver IP30, in sealed box"
 slew_pin_in_2,in,"switch, model TO VERIFY",see tag,1,on/off,pair,SC-M,wired,10,SF08,"IP67 switches; radio receiver IP30, in sealed box"
 mode_valve_pos,in,"switch, model TO VERIFY",see tag,1,on/off,valve pressure compared,SC-M,wired,10,SF08,"IP67 switches; radio receiver IP30, in sealed box"

@@ -68,8 +68,8 @@
   "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   319,
-   313
+   314,
+   296
   ],
   "cyl": {
    "hip": [
@@ -152,8 +152,8 @@
   "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   352,
-   345
+   346,
+   326
   ],
   "cyl": {
    "hip": [
@@ -240,8 +240,8 @@
   "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   375,
-   367
+   369,
+   348
   ],
   "cyl": {
    "hip": [
@@ -328,8 +328,8 @@
   "lightest_foot_kN": 51,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   347,
-   340
+   341,
+   321
   ],
   "cyl": {
    "hip": [
@@ -414,8 +414,8 @@
   "lightest_foot_kN": 12,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   285,
-   279
+   280,
+   264
   ],
   "cyl": {
    "hip": [
@@ -501,8 +501,8 @@
   "lightest_foot_kN": 109,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   220,
-   215
+   216,
+   204
   ],
   "cyl": {
    "hip": [
@@ -585,8 +585,8 @@
   "lightest_foot_kN": 94,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   256,
-   250
+   251,
+   237
   ],
   "cyl": {
    "hip": [
@@ -669,8 +669,8 @@
   "lightest_foot_kN": 8,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   298,
-   292
+   293,
+   276
   ],
   "cyl": {
    "hip": [
@@ -753,8 +753,8 @@
   "lightest_foot_kN": 1,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   306,
-   299
+   300,
+   283
   ],
   "cyl": {
    "hip": [
@@ -837,8 +837,8 @@
   "lightest_foot_kN": 6,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   298,
-   292
+   293,
+   276
   ],
   "cyl": {
    "hip": [
@@ -921,8 +921,8 @@
   "lightest_foot_kN": 10,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   284,
-   278
+   279,
+   263
   ],
   "cyl": {
    "hip": [
@@ -1005,8 +1005,8 @@
   "lightest_foot_kN": 6,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   305,
-   298
+   299,
+   282
   ],
   "cyl": {
    "hip": [
@@ -1089,8 +1089,8 @@
   "lightest_foot_kN": 4,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   310,
-   303
+   305,
+   287
   ],
   "cyl": {
    "hip": [
@@ -1173,8 +1173,8 @@
   "lightest_foot_kN": 19,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   254,
-   249
+   250,
+   235
   ],
   "cyl": {
    "hip": [
@@ -1257,8 +1257,8 @@
   "lightest_foot_kN": 12,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   269,
-   263
+   264,
+   249
   ],
   "cyl": {
    "hip": [
@@ -1341,8 +1341,8 @@
   "lightest_foot_kN": 26,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   274,
-   268
+   269,
+   254
   ],
   "cyl": {
    "hip": [
@@ -1425,8 +1425,8 @@
   "lightest_foot_kN": 10,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   282,
-   276
+   277,
+   261
   ],
   "cyl": {
    "hip": [
@@ -1509,8 +1509,8 @@
   "lightest_foot_kN": 7,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   304,
-   297
+   299,
+   282
   ],
   "cyl": {
    "hip": [
@@ -1593,8 +1593,8 @@
   "lightest_foot_kN": 47,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   209,
-   204
+   205,
+   193
   ],
   "cyl": {
    "hip": [
@@ -1609,40 +1609,964 @@
   "fails": []
  },
  "T 3 25 deg ahead, stride 1.0": {
-  "margin": 1.71,
+  "margin": 1.74,
   "margin_case": [
    "('uphill at 330 deg',)",
    "(0, 'L4 up')"
   ],
-  "leg_lost": 0.18,
+  "leg_lost": 0.22,
   "leg_lost_case": [
    "('uphill at 135 deg',)",
    "(8.0, 'R1 up', 'then lose R2')"
   ],
-  "tilt": 22.0,
-  "legs_pm": 0.3,
+  "tilt": 21.0,
+  "legs_pm": 0.4,
   "reach": [
-   1.37,
-   1.88
+   1.35,
+   1.89
   ],
   "depth": [
-   1.36,
-   1.96
+   1.26,
+   2.07
   ],
   "yaw": [
-   -3.05,
-   32.86
+   -3.37,
+   33.35
   ],
   "femur": [
-   -5.99,
-   12.51
+   -8.78,
+   15.5
   ],
-  "closing": 0.3,
-  "belly": 0.71,
+  "closing": 0.4,
+  "belly": 0.57,
   "bar_1p3": [
    124,
+   120,
+   191
+  ],
+  "bar_with_0p47": [
+   191,
+   190,
+   256
+  ],
+  "torque_kNm": [
+   649,
+   278,
+   251
+  ],
+  "kingpin_kNm": 754,
+  "bar_leg_lost": [
+   161,
+   162,
+   241
+  ],
+  "foot_kN": [
+   252,
+   358
+  ],
+  "controller_lost": 0.22,
+  "controller_lost_case": "(8.0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -0.93,
+  "bar_controller_lost": [
+   161,
+   162,
+   241
+  ],
+  "foot_controller_lost_kN": 358,
+  "poses": 576,
+  "lightest_foot_kN": 4,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   302,
+   285
+  ],
+  "cyl": {
+   "hip": [
+    1.29,
+    1.54
+   ],
+   "knee": [
+    1.38,
+    1.68
+   ]
+  },
+  "fails": []
+ },
+ "T 4 25 deg astern, stride 1.0": {
+  "margin": 1.63,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(0, 'R1 up')"
+  ],
+  "leg_lost": 0.13,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(0, 'R1 up', 'then lose R2')"
+  ],
+  "tilt": 21.0,
+  "legs_pm": 0.4,
+  "reach": [
+   1.35,
+   1.89
+  ],
+  "depth": [
+   1.26,
+   2.07
+  ],
+  "yaw": [
+   -3.37,
+   33.35
+  ],
+  "femur": [
+   -8.74,
+   15.5
+  ],
+  "closing": 0.6,
+  "belly": 0.59,
+  "bar_1p3": [
+   122,
+   120,
+   189
+  ],
+  "bar_with_0p47": [
+   191,
+   190,
+   255
+  ],
+  "torque_kNm": [
+   648,
+   278,
+   251
+  ],
+  "kingpin_kNm": 753,
+  "bar_leg_lost": [
+   152,
+   174,
+   226
+  ],
+  "foot_kN": [
+   257,
+   368
+  ],
+  "controller_lost": 0.13,
+  "controller_lost_case": "(0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -1.03,
+  "bar_controller_lost": [
+   152,
+   174,
+   226
+  ],
+  "foot_controller_lost_kN": 368,
+  "poses": 576,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   310,
+   293
+  ],
+  "cyl": {
+   "hip": [
+    1.29,
+    1.54
+   ],
+   "knee": [
+    1.38,
+    1.68
+   ]
+  },
+  "fails": []
+ },
+ "T 5 25 deg sideways, stride 0.5, shift 0.15": {
+  "margin": 1.59,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(7, 'R1 up')"
+  ],
+  "leg_lost": 0.16,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(6, 'R2 up', 'then lose R1')"
+  ],
+  "tilt": 21.0,
+  "legs_pm": 0.41,
+  "reach": [
+   1.12,
+   1.97
+  ],
+  "depth": [
+   1.25,
+   2.08
+  ],
+  "yaw": [
+   10.67,
+   24.91
+  ],
+  "femur": [
+   -10.06,
+   15.93
+  ],
+  "closing": 3.5,
+  "belly": 0.58,
+  "bar_1p3": [
+   113,
+   144,
+   183
+  ],
+  "bar_with_0p47": [
+   187,
+   203,
+   248
+  ],
+  "torque_kNm": [
+   633,
+   320,
+   244
+  ],
+  "kingpin_kNm": 730,
+  "bar_leg_lost": [
+   146,
+   183,
+   236
+  ],
+  "foot_kN": [
+   252,
+   366
+  ],
+  "controller_lost": 0.16,
+  "controller_lost_case": "(6, 'R2 up', 'then lose L4+R1')",
+  "neighbours_lost": -0.89,
+  "bar_controller_lost": [
+   146,
+   183,
+   236
+  ],
+  "foot_controller_lost_kN": 366,
+  "poses": 576,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   309,
+   291
+  ],
+  "cyl": {
+   "hip": [
+    1.29,
+    1.56
+   ],
+   "knee": [
+    1.34,
+    1.7
+   ]
+  },
+  "fails": []
+ },
+ "T 6 25 deg turn on the spot, 6 deg/cycle": {
+  "margin": 1.71,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(1.0, 'R1 up')"
+  ],
+  "leg_lost": 0.23,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(1.0, 'R1 up', 'then lose R2')"
+  ],
+  "tilt": 21.0,
+  "legs_pm": 0.41,
+  "reach": [
+   1.13,
+   1.96
+  ],
+  "depth": [
+   1.26,
+   2.07
+  ],
+  "yaw": [
+   6.79,
+   27.91
+  ],
+  "femur": [
+   -10.16,
+   15.72
+  ],
+  "closing": 0.5,
+  "belly": 0.59,
+  "bar_1p3": [
+   113,
+   121,
+   184
+  ],
+  "bar_with_0p47": [
+   180,
+   193,
+   239
+  ],
+  "torque_kNm": [
+   611,
+   292,
+   234
+  ],
+  "kingpin_kNm": 711,
+  "bar_leg_lost": [
+   139,
+   162,
+   221
+  ],
+  "foot_kN": [
+   248,
+   343
+  ],
+  "controller_lost": 0.23,
+  "controller_lost_case": "(1.0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -0.86,
+  "bar_controller_lost": [
+   139,
+   162,
+   221
+  ],
+  "foot_controller_lost_kN": 343,
+  "poses": 1152,
+  "lightest_foot_kN": 6,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   289,
+   273
+  ],
+  "cyl": {
+   "hip": [
+    1.29,
+    1.56
+   ],
+   "knee": [
+    1.35,
+    1.7
+   ]
+  },
+  "fails": []
+ },
+ "T 7 25 deg curve, 3 deg/cycle, stride 0.6": {
+  "margin": 1.73,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(8.0, 'R1 up')"
+  ],
+  "leg_lost": 0.16,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(8.0, 'R1 up', 'then lose R2')"
+  ],
+  "tilt": 21.0,
+  "legs_pm": 0.4,
+  "reach": [
+   1.23,
+   1.93
+  ],
+  "depth": [
+   1.26,
+   2.07
+  ],
+  "yaw": [
+   1.25,
+   31.83
+  ],
+  "femur": [
+   -9.26,
+   15.61
+  ],
+  "closing": 0.5,
+  "belly": 0.58,
+  "bar_1p3": [
+   121,
+   123,
+   192
+  ],
+  "bar_with_0p47": [
+   189,
+   192,
+   252
+  ],
+  "torque_kNm": [
+   643,
+   279,
+   248
+  ],
+  "kingpin_kNm": 751,
+  "bar_leg_lost": [
+   157,
+   173,
+   241
+  ],
+  "foot_kN": [
+   255,
+   366
+  ],
+  "controller_lost": 0.16,
+  "controller_lost_case": "(8.0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -0.94,
+  "bar_controller_lost": [
+   157,
+   173,
+   241
+  ],
+  "foot_controller_lost_kN": 366,
+  "poses": 1152,
+  "lightest_foot_kN": 3,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   309,
+   291
+  ],
+  "cyl": {
+   "hip": [
+    1.29,
+    1.55
+   ],
+   "knee": [
+    1.36,
+    1.69
+   ]
+  },
+  "fails": []
+ },
+ "T 8 25 deg start from square stance, stride 0.8": {
+  "margin": 1.67,
+  "margin_case": [
+   "('uphill at 210 deg',)",
+   "(4.0, 'L1 up')"
+  ],
+  "leg_lost": 0.12,
+  "leg_lost_case": [
+   "('uphill at 225 deg',)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "tilt": 21.0,
+  "legs_pm": 0.4,
+  "reach": [
+   1.35,
+   1.84
+  ],
+  "depth": [
+   1.26,
+   2.07
+  ],
+  "yaw": [
+   -0.33,
+   30.94
+  ],
+  "femur": [
+   -8.74,
+   15.41
+  ],
+  "closing": 0.5,
+  "belly": 0.58,
+  "bar_1p3": [
+   118,
+   119,
+   186
+  ],
+  "bar_with_0p47": [
+   189,
+   177,
+   252
+  ],
+  "torque_kNm": [
+   642,
+   278,
+   248
+  ],
+  "kingpin_kNm": 748,
+  "bar_leg_lost": [
+   156,
+   174,
+   240
+  ],
+  "foot_kN": [
+   257,
+   373
+  ],
+  "controller_lost": 0.12,
+  "controller_lost_case": "(4.0, 'L1 up', 'then lose L2+R3')",
+  "neighbours_lost": -0.92,
+  "bar_controller_lost": [
+   156,
+   174,
+   240
+  ],
+  "foot_controller_lost_kN": 373,
+  "poses": 1152,
+  "lightest_foot_kN": 1,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   315,
+   297
+  ],
+  "cyl": {
+   "hip": [
+    1.29,
+    1.54
+   ],
+   "knee": [
+    1.38,
+    1.67
+   ]
+  },
+  "fails": []
+ },
+ "T 9 level to 25 deg (toe), nose uphill, within 15 deg": {
+  "margin": 1.92,
+  "margin_case": [
+   "(15,)",
+   "(120, 'L4 up')"
+  ],
+  "leg_lost": 0.39,
+  "leg_lost_case": [
+   "(15,)",
+   "(120, 'L4 up', 'then lose L3')"
+  ],
+  "tilt": 21.0,
+  "legs_pm": 0.78,
+  "reach": [
+   1.43,
+   1.76
+  ],
+  "depth": [
+   1.0,
+   2.57
+  ],
+  "yaw": [
+   -4.03,
+   26.38
+  ],
+  "femur": [
+   -23.6,
+   23.27
+  ],
+  "closing": 4.9,
+  "belly": 0.39,
+  "bar_1p3": [
+   118,
+   65,
+   174
+  ],
+  "bar_with_0p47": [
+   176,
+   162,
+   216
+  ],
+  "torque_kNm": [
+   579,
+   276,
+   212
+  ],
+  "kingpin_kNm": 676,
+  "bar_leg_lost": [
+   145,
+   84,
+   220
+  ],
+  "foot_kN": [
+   235,
+   305
+  ],
+  "controller_lost": 0.39,
+  "controller_lost_case": "(120, 'L4 up', 'then lose L3+R2')",
+  "neighbours_lost": -0.76,
+  "bar_controller_lost": [
+   145,
+   84,
+   220
+  ],
+  "foot_controller_lost_kN": 305,
+  "poses": 498,
+  "lightest_foot_kN": 15,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   257,
+   243
+  ],
+  "cyl": {
+   "hip": [
+    1.22,
+    1.7
+   ],
+   "knee": [
+    1.35,
+    1.78
+   ]
+  },
+  "fails": []
+ },
+ "T 10 25 deg to level (crest), within 15 deg": {
+  "margin": 1.76,
+  "margin_case": [
+   "(15, 1)",
+   "(0, 'L4 up')"
+  ],
+  "leg_lost": 0.29,
+  "leg_lost_case": [
+   "(15, -1)",
+   "(120.0, 'R1 up', 'then lose R2')"
+  ],
+  "tilt": 21.0,
+  "legs_pm": 0.78,
+  "reach": [
+   1.43,
+   1.85
+  ],
+  "depth": [
+   1.0,
+   2.57
+  ],
+  "yaw": [
+   -3.68,
+   32.46
+  ],
+  "femur": [
+   -23.17,
+   23.16
+  ],
+  "closing": 5.1,
+  "belly": 0.21,
+  "bar_1p3": [
+   119,
+   76,
+   177
+  ],
+  "bar_with_0p47": [
+   181,
+   172,
+   241
+  ],
+  "torque_kNm": [
+   615,
+   276,
+   237
+  ],
+  "kingpin_kNm": 716,
+  "bar_leg_lost": [
+   151,
+   108,
+   230
+  ],
+  "foot_kN": [
+   241,
+   322
+  ],
+  "controller_lost": 0.29,
+  "controller_lost_case": "(120.0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -0.87,
+  "bar_controller_lost": [
+   151,
+   108,
+   230
+  ],
+  "foot_controller_lost_kN": 322,
+  "poses": 996,
+  "lightest_foot_kN": 8,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   272,
+   256
+  ],
+  "cyl": {
+   "hip": [
+    1.22,
+    1.69
+   ],
+   "knee": [
+    1.34,
+    1.82
+   ]
+  },
+  "fails": []
+ },
+ "T 11 along a toe or crest, stride 0.8": {
+  "margin": 2.19,
+  "margin_case": [
+   "('crest', -3, -1)",
+   "(2.0, 'L3 up')"
+  ],
+  "leg_lost": 0.47,
+  "leg_lost_case": [
+   "('crest', -3, -1)",
+   "(8.0, 'R1 up', 'then lose R2')"
+  ],
+  "tilt": 20.7,
+  "legs_pm": 0.24,
+  "reach": [
+   1.37,
+   1.83
+  ],
+  "depth": [
+   1.53,
+   2.03
+  ],
+  "yaw": [
+   4.14,
+   27.69
+  ],
+  "femur": [
+   -7.8,
+   6.59
+  ],
+  "closing": 0.0,
+  "belly": 0.4,
+  "bar_1p3": [
+   101,
+   114,
+   81
+  ],
+  "bar_with_0p47": [
+   181,
+   168,
+   241
+  ],
+  "torque_kNm": [
+   615,
+   277,
+   237
+  ],
+  "kingpin_kNm": 716,
+  "bar_leg_lost": [
+   130,
+   148,
+   103
+  ],
+  "foot_kN": [
+   241,
+   329
+  ],
+  "controller_lost": 0.47,
+  "controller_lost_case": "(8.0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -0.64,
+  "bar_controller_lost": [
+   130,
+   148,
+   103
+  ],
+  "foot_controller_lost_kN": 329,
+  "poses": 320,
+  "lightest_foot_kN": 24,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   278,
+   262
+  ],
+  "cyl": {
+   "hip": [
+    1.38,
+    1.53
+   ],
+   "knee": [
+    1.41,
+    1.65
+   ]
+  },
+  "fails": []
+ },
+ "T 13 0.5 m step on 25 deg, stop-and-step": {
+  "margin": 1.75,
+  "margin_case": [
+   "(180, 0, -1, 0)",
+   "(9, 'L1 up')"
+  ],
+  "leg_lost": 0.31,
+  "leg_lost_case": [
+   "(180, 0, -1, 0)",
+   "(11, 'L2 up', 'then lose L1')"
+  ],
+  "tilt": 21.0,
+  "legs_pm": 0.56,
+  "reach": [
+   1.18,
+   1.93
+  ],
+  "depth": [
+   1.2,
+   2.33
+  ],
+  "yaw": [
+   -10.15,
+   33.56
+  ],
+  "femur": [
+   -16.77,
+   17.29
+  ],
+  "closing": 5.5,
+  "belly": 0.27,
+  "bar_1p3": [
+   122,
+   123,
+   168
+  ],
+  "bar_with_0p47": [
+   201,
+   220,
+   257
+  ],
+  "torque_kNm": [
+   674,
+   286,
+   253
+  ],
+  "kingpin_kNm": 776,
+  "bar_leg_lost": [
+   153,
+   159,
+   219
+  ],
+  "foot_kN": [
+   242,
+   332
+  ],
+  "controller_lost": 0.31,
+  "controller_lost_case": "(11, 'L2 up', 'then lose L1+R4')",
+  "neighbours_lost": -0.88,
+  "bar_controller_lost": [
+   153,
+   159,
+   219
+  ],
+  "foot_controller_lost_kN": 332,
+  "poses": 1360,
+  "lightest_foot_kN": 8,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   280,
+   264
+  ],
+  "cyl": {
+   "hip": [
+    1.28,
+    1.63
+   ],
+   "knee": [
+    1.37,
+    1.75
+   ]
+  },
+  "fails": []
+ },
+ "T 14 along a 0.5 m step under the body, 25 deg": {
+  "margin": 1.76,
+  "margin_case": [
+   "(150, 0, 1)",
+   "(8.0, 'R1 up')"
+  ],
+  "leg_lost": 0.19,
+  "leg_lost_case": [
+   "(150, 0, 1)",
+   "(8.0, 'R1 up', 'then lose R2')"
+  ],
+  "tilt": 21.0,
+  "legs_pm": 0.64,
+  "reach": [
+   1.25,
+   1.94
+  ],
+  "depth": [
+   1.13,
+   2.4
+  ],
+  "yaw": [
+   -5.96,
+   33.87
+  ],
+  "femur": [
+   -17.94,
+   19.45
+  ],
+  "closing": 0.4,
+  "belly": 0.43,
+  "bar_1p3": [
+   117,
    124,
-   201
+   184
+  ],
+  "bar_with_0p47": [
+   213,
+   243,
+   266
+  ],
+  "torque_kNm": [
+   710,
+   287,
+   262
+  ],
+  "kingpin_kNm": 817,
+  "bar_leg_lost": [
+   155,
+   179,
+   236
+  ],
+  "foot_kN": [
+   254,
+   365
+  ],
+  "controller_lost": 0.19,
+  "controller_lost_case": "(8.0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -0.93,
+  "bar_controller_lost": [
+   155,
+   179,
+   236
+  ],
+  "foot_controller_lost_kN": 365,
+  "poses": 768,
+  "lightest_foot_kN": 3,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   308,
+   290
+  ],
+  "cyl": {
+   "hip": [
+    1.26,
+    1.64
+   ],
+   "knee": [
+    1.37,
+    1.78
+   ]
+  },
+  "fails": []
+ },
+ "H lean 21.8, shift 0.100, astern": {
+  "margin": 1.6,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(0, 'R1 up')"
+  ],
+  "leg_lost": 0.1,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(0, 'R1 up', 'then lose R2')"
+  ],
+  "tilt": 21.8,
+  "legs_pm": 0.32,
+  "reach": [
+   1.36,
+   1.89
+  ],
+  "depth": [
+   1.34,
+   1.99
+  ],
+  "yaw": [
+   -3.1,
+   32.96
+  ],
+  "femur": [
+   -6.52,
+   13.11
+  ],
+  "closing": 0.5,
+  "belly": 0.69,
+  "bar_1p3": [
+   122,
+   124,
+   196
   ],
   "bar_with_0p47": [
    188,
@@ -1650,40 +2574,124 @@
    256
   ],
   "torque_kNm": [
-   640,
+   641,
    280,
-   252
+   251
   ],
   "kingpin_kNm": 746,
   "bar_leg_lost": [
-   166,
-   169,
-   257
+   156,
+   183,
+   237
   ],
   "foot_kN": [
-   255,
-   365
+   260,
+   379
   ],
-  "controller_lost": 0.18,
-  "controller_lost_case": "(8.0, 'R1 up', 'then lose L3+R2')",
-  "neighbours_lost": -0.96,
+  "controller_lost": 0.1,
+  "controller_lost_case": "(0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -1.06,
   "bar_controller_lost": [
-   166,
-   169,
-   257
+   156,
+   183,
+   237
   ],
-  "foot_controller_lost_kN": 365,
+  "foot_controller_lost_kN": 379,
   "poses": 576,
-  "lightest_foot_kN": 2,
+  "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   313,
-   307
+   324,
+   315
   ],
   "cyl": {
    "hip": [
     1.32,
-    1.51
+    1.52
+   ],
+   "knee": [
+    1.4,
+    1.65
+   ]
+  },
+  "fails": []
+ },
+ "H lean 21.8, shift 0.100, start from square": {
+  "margin": 1.64,
+  "margin_case": [
+   "('uphill at 210 deg',)",
+   "(4.0, 'L1 up')"
+  ],
+  "leg_lost": 0.1,
+  "leg_lost_case": [
+   "('uphill at 225 deg',)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "tilt": 21.8,
+  "legs_pm": 0.32,
+  "reach": [
+   1.37,
+   1.84
+  ],
+  "depth": [
+   1.34,
+   1.99
+  ],
+  "yaw": [
+   0.01,
+   30.56
+  ],
+  "femur": [
+   -6.5,
+   12.99
+  ],
+  "closing": 0.4,
+  "belly": 0.69,
+  "bar_1p3": [
+   118,
+   122,
+   193
+  ],
+  "bar_with_0p47": [
+   187,
+   174,
+   253
+  ],
+  "torque_kNm": [
+   636,
+   280,
+   249
+  ],
+  "kingpin_kNm": 744,
+  "bar_leg_lost": [
+   160,
+   181,
+   253
+  ],
+  "foot_kN": [
+   260,
+   380
+  ],
+  "controller_lost": 0.1,
+  "controller_lost_case": "(4.0, 'L1 up', 'then lose L2+R3')",
+  "neighbours_lost": -0.95,
+  "bar_controller_lost": [
+   160,
+   181,
+   253
+  ],
+  "foot_controller_lost_kN": 380,
+  "poses": 1152,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   325,
+   316
+  ],
+  "cyl": {
+   "hip": [
+    1.32,
+    1.52
    ],
    "knee": [
     1.4,
@@ -1692,7 +2700,347 @@
   },
   "fails": []
  },
- "T 4 25 deg astern, stride 1.0": {
+ "H lean 21.8, shift 0.100, sideways": {
+  "margin": 1.57,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(7, 'R1 up')"
+  ],
+  "leg_lost": 0.14,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(6, 'R2 up', 'then lose R1')"
+  ],
+  "tilt": 21.8,
+  "legs_pm": 0.33,
+  "reach": [
+   1.14,
+   1.96
+  ],
+  "depth": [
+   1.33,
+   1.99
+  ],
+  "yaw": [
+   11.2,
+   24.32
+  ],
+  "femur": [
+   -8.15,
+   13.47
+  ],
+  "closing": 3.5,
+  "belly": 0.69,
+  "bar_1p3": [
+   113,
+   148,
+   191
+  ],
+  "bar_with_0p47": [
+   184,
+   197,
+   249
+  ],
+  "torque_kNm": [
+   626,
+   323,
+   244
+  ],
+  "kingpin_kNm": 723,
+  "bar_leg_lost": [
+   150,
+   188,
+   249
+  ],
+  "foot_kN": [
+   254,
+   372
+  ],
+  "controller_lost": 0.14,
+  "controller_lost_case": "(6, 'R2 up', 'then lose L4+R1')",
+  "neighbours_lost": -0.91,
+  "bar_controller_lost": [
+   150,
+   188,
+   249
+  ],
+  "foot_controller_lost_kN": 372,
+  "poses": 576,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   318,
+   309
+  ],
+  "cyl": {
+   "hip": [
+    1.31,
+    1.54
+   ],
+   "knee": [
+    1.35,
+    1.68
+   ]
+  },
+  "fails": []
+ },
+ "H lean 21.8, shift 0.074, astern": {
+  "margin": 1.58,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(0, 'R1 up')"
+  ],
+  "leg_lost": 0.07,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(0, 'R1 up', 'then lose R2')"
+  ],
+  "tilt": 21.8,
+  "legs_pm": 0.32,
+  "reach": [
+   1.38,
+   1.86
+  ],
+  "depth": [
+   1.35,
+   1.99
+  ],
+  "yaw": [
+   -2.43,
+   32.34
+  ],
+  "femur": [
+   -6.87,
+   12.83
+  ],
+  "closing": 0.5,
+  "belly": 0.7,
+  "bar_1p3": [
+   124,
+   127,
+   198
+  ],
+  "bar_with_0p47": [
+   189,
+   182,
+   255
+  ],
+  "torque_kNm": [
+   642,
+   284,
+   251
+  ],
+  "kingpin_kNm": 748,
+  "bar_leg_lost": [
+   160,
+   192,
+   240
+  ],
+  "foot_kN": [
+   264,
+   391
+  ],
+  "controller_lost": 0.07,
+  "controller_lost_case": "(0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -1.09,
+  "bar_controller_lost": [
+   160,
+   192,
+   240
+  ],
+  "foot_controller_lost_kN": 391,
+  "poses": 576,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   334,
+   325
+  ],
+  "cyl": {
+   "hip": [
+    1.32,
+    1.52
+   ],
+   "knee": [
+    1.41,
+    1.65
+   ]
+  },
+  "fails": [
+   "pressure at worst reach, leg lost"
+  ]
+ },
+ "H lean 21.8, shift 0.074, start from square": {
+  "margin": 1.62,
+  "margin_case": [
+   "('uphill at 210 deg',)",
+   "(4.0, 'L1 up')"
+  ],
+  "leg_lost": 0.07,
+  "leg_lost_case": [
+   "('uphill at 225 deg',)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "tilt": 21.8,
+  "legs_pm": 0.32,
+  "reach": [
+   1.39,
+   1.82
+  ],
+  "depth": [
+   1.35,
+   2.0
+  ],
+  "yaw": [
+   0.63,
+   29.92
+  ],
+  "femur": [
+   -6.86,
+   12.72
+  ],
+  "closing": 0.4,
+  "belly": 0.7,
+  "bar_1p3": [
+   120,
+   125,
+   195
+  ],
+  "bar_with_0p47": [
+   188,
+   169,
+   252
+  ],
+  "torque_kNm": [
+   639,
+   283,
+   248
+  ],
+  "kingpin_kNm": 749,
+  "bar_leg_lost": [
+   164,
+   190,
+   257
+  ],
+  "foot_kN": [
+   263,
+   391
+  ],
+  "controller_lost": 0.07,
+  "controller_lost_case": "(4.0, 'L1 up', 'then lose L2+R3')",
+  "neighbours_lost": -0.98,
+  "bar_controller_lost": [
+   164,
+   190,
+   257
+  ],
+  "foot_controller_lost_kN": 391,
+  "poses": 1152,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   334,
+   325
+  ],
+  "cyl": {
+   "hip": [
+    1.32,
+    1.52
+   ],
+   "knee": [
+    1.4,
+    1.64
+   ]
+  },
+  "fails": [
+   "pressure at worst reach, leg lost"
+  ]
+ },
+ "H lean 21.8, shift 0.074, sideways": {
+  "margin": 1.54,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(7, 'R1 up')"
+  ],
+  "leg_lost": 0.11,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(6, 'R2 up', 'then lose R1')"
+  ],
+  "tilt": 21.8,
+  "legs_pm": 0.33,
+  "reach": [
+   1.17,
+   1.94
+  ],
+  "depth": [
+   1.34,
+   2.0
+  ],
+  "yaw": [
+   11.71,
+   23.55
+  ],
+  "femur": [
+   -8.24,
+   13.2
+  ],
+  "closing": 3.4,
+  "belly": 0.7,
+  "bar_1p3": [
+   115,
+   152,
+   192
+  ],
+  "bar_with_0p47": [
+   185,
+   193,
+   249
+  ],
+  "torque_kNm": [
+   628,
+   331,
+   245
+  ],
+  "kingpin_kNm": 726,
+  "bar_leg_lost": [
+   154,
+   196,
+   253
+  ],
+  "foot_kN": [
+   257,
+   381
+  ],
+  "controller_lost": 0.11,
+  "controller_lost_case": "(6, 'R2 up', 'then lose L4+R1')",
+  "neighbours_lost": -0.94,
+  "bar_controller_lost": [
+   154,
+   196,
+   253
+  ],
+  "foot_controller_lost_kN": 381,
+  "poses": 576,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   326,
+   316
+  ],
+  "cyl": {
+   "hip": [
+    1.32,
+    1.54
+   ],
+   "knee": [
+    1.36,
+    1.67
+   ]
+  },
+  "fails": []
+ },
+ "H lean 21.2, shift 0.074, astern": {
   "margin": 1.59,
   "margin_case": [
    "('uphill at 150 deg',)",
@@ -1703,46 +3051,46 @@
    "('uphill at 135 deg',)",
    "(0, 'R1 up', 'then lose R2')"
   ],
-  "tilt": 22.0,
-  "legs_pm": 0.3,
+  "tilt": 21.2,
+  "legs_pm": 0.38,
   "reach": [
    1.37,
-   1.88
+   1.87
   ],
   "depth": [
-   1.36,
-   1.96
+   1.29,
+   2.06
   ],
   "yaw": [
-   -3.05,
-   32.86
+   -2.65,
+   32.62
   ],
   "femur": [
-   -5.96,
-   12.51
+   -8.52,
+   14.62
   ],
-  "closing": 0.4,
-  "belly": 0.72,
+  "closing": 0.5,
+  "belly": 0.63,
   "bar_1p3": [
-   122,
-   125,
-   198
+   124,
+   124,
+   192
   ],
   "bar_with_0p47": [
-   188,
-   185,
-   256
+   190,
+   184,
+   255
   ],
   "torque_kNm": [
-   639,
-   280,
-   251
+   647,
+   281,
+   250
   ],
-  "kingpin_kNm": 745,
+  "kingpin_kNm": 753,
   "bar_leg_lost": [
    157,
    185,
-   240
+   231
   ],
   "foot_kN": [
    261,
@@ -1754,281 +3102,29 @@
   "bar_controller_lost": [
    157,
    185,
-   240
+   231
   ],
   "foot_controller_lost_kN": 382,
   "poses": 576,
   "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   328,
-   321
+   323,
+   307
   ],
   "cyl": {
    "hip": [
-    1.32,
-    1.51
+    1.3,
+    1.54
    ],
    "knee": [
-    1.4,
-    1.64
-   ]
-  },
-  "fails": []
- },
- "T 5 25 deg sideways, stride 0.5, shift 0.15": {
-  "margin": 1.56,
-  "margin_case": [
-   "('uphill at 150 deg',)",
-   "(7, 'R1 up')"
-  ],
-  "leg_lost": 0.13,
-  "leg_lost_case": [
-   "('uphill at 135 deg',)",
-   "(6, 'R2 up', 'then lose R1')"
-  ],
-  "tilt": 22.0,
-  "legs_pm": 0.31,
-  "reach": [
-   1.15,
-   1.96
-  ],
-  "depth": [
-   1.35,
-   1.97
-  ],
-  "yaw": [
-   11.34,
-   24.16
-  ],
-  "femur": [
-   -7.69,
-   12.86
-  ],
-  "closing": 3.5,
-  "belly": 0.72,
-  "bar_1p3": [
-   114,
-   149,
-   192
-  ],
-  "bar_with_0p47": [
-   184,
-   196,
-   249
-  ],
-  "torque_kNm": [
-   624,
-   324,
-   245
-  ],
-  "kingpin_kNm": 722,
-  "bar_leg_lost": [
-   151,
-   190,
-   252
-  ],
-  "foot_kN": [
-   255,
-   374
-  ],
-  "controller_lost": 0.13,
-  "controller_lost_case": "(6, 'R2 up', 'then lose L4+R1')",
-  "neighbours_lost": -0.92,
-  "bar_controller_lost": [
-   151,
-   190,
-   252
-  ],
-  "foot_controller_lost_kN": 374,
-  "poses": 576,
-  "lightest_foot_kN": 0,
-  "share_of_W1": null,
-  "bar_leg_lost_worst_reach": [
-   321,
-   314
-  ],
-  "cyl": {
-   "hip": [
-    1.32,
-    1.53
-   ],
-   "knee": [
-    1.36,
+    1.39,
     1.67
    ]
   },
   "fails": []
  },
- "T 6 25 deg turn on the spot, 6 deg/cycle": {
-  "margin": 1.68,
-  "margin_case": [
-   "('uphill at 150 deg',)",
-   "(1.0, 'R1 up')"
-  ],
-  "leg_lost": 0.2,
-  "leg_lost_case": [
-   "('uphill at 135 deg',)",
-   "(1.0, 'R1 up', 'then lose R2')"
-  ],
-  "tilt": 22.0,
-  "legs_pm": 0.31,
-  "reach": [
-   1.15,
-   1.95
-  ],
-  "depth": [
-   1.36,
-   1.97
-  ],
-  "yaw": [
-   7.27,
-   27.18
-  ],
-  "femur": [
-   -7.52,
-   12.71
-  ],
-  "closing": 0.4,
-  "belly": 0.72,
-  "bar_1p3": [
-   113,
-   125,
-   194
-  ],
-  "bar_with_0p47": [
-   177,
-   185,
-   239
-  ],
-  "torque_kNm": [
-   602,
-   294,
-   235
-  ],
-  "kingpin_kNm": 705,
-  "bar_leg_lost": [
-   143,
-   169,
-   236
-  ],
-  "foot_kN": [
-   251,
-   350
-  ],
-  "controller_lost": 0.2,
-  "controller_lost_case": "(1.0, 'R1 up', 'then lose L3+R2')",
-  "neighbours_lost": -0.89,
-  "bar_controller_lost": [
-   143,
-   169,
-   236
-  ],
-  "foot_controller_lost_kN": 350,
-  "poses": 1152,
-  "lightest_foot_kN": 4,
-  "share_of_W1": null,
-  "bar_leg_lost_worst_reach": [
-   301,
-   294
-  ],
-  "cyl": {
-   "hip": [
-    1.32,
-    1.53
-   ],
-   "knee": [
-    1.37,
-    1.66
-   ]
-  },
-  "fails": []
- },
- "T 7 25 deg curve, 3 deg/cycle, stride 0.6": {
-  "margin": 1.7,
-  "margin_case": [
-   "('uphill at 150 deg',)",
-   "(8.0, 'R1 up')"
-  ],
-  "leg_lost": 0.13,
-  "leg_lost_case": [
-   "('uphill at 135 deg',)",
-   "(8.0, 'R1 up', 'then lose R2')"
-  ],
-  "tilt": 22.0,
-  "legs_pm": 0.3,
-  "reach": [
-   1.25,
-   1.92
-  ],
-  "depth": [
-   1.36,
-   1.97
-  ],
-  "yaw": [
-   1.49,
-   31.34
-  ],
-  "femur": [
-   -6.5,
-   12.62
-  ],
-  "closing": 0.4,
-  "belly": 0.71,
-  "bar_1p3": [
-   122,
-   128,
-   202
-  ],
-  "bar_with_0p47": [
-   187,
-   184,
-   253
-  ],
-  "torque_kNm": [
-   636,
-   283,
-   249
-  ],
-  "kingpin_kNm": 743,
-  "bar_leg_lost": [
-   162,
-   181,
-   257
-  ],
-  "foot_kN": [
-   258,
-   374
-  ],
-  "controller_lost": 0.13,
-  "controller_lost_case": "(8.0, 'R1 up', 'then lose L3+R2')",
-  "neighbours_lost": -0.97,
-  "bar_controller_lost": [
-   162,
-   181,
-   257
-  ],
-  "foot_controller_lost_kN": 374,
-  "poses": 1152,
-  "lightest_foot_kN": 0,
-  "share_of_W1": null,
-  "bar_leg_lost_worst_reach": [
-   321,
-   314
-  ],
-  "cyl": {
-   "hip": [
-    1.32,
-    1.52
-   ],
-   "knee": [
-    1.38,
-    1.66
-   ]
-  },
-  "fails": []
- },
- "T 8 25 deg start from square stance, stride 0.8": {
+ "H lean 21.2, shift 0.074, start from square": {
   "margin": 1.64,
   "margin_case": [
    "('uphill at 210 deg',)",
@@ -2039,49 +3135,49 @@
    "('uphill at 225 deg',)",
    "(4.0, 'L1 up', 'then lose L2')"
   ],
-  "tilt": 22.0,
-  "legs_pm": 0.3,
+  "tilt": 21.2,
+  "legs_pm": 0.38,
   "reach": [
-   1.37,
-   1.84
+   1.38,
+   1.83
   ],
   "depth": [
-   1.36,
-   1.97
+   1.29,
+   2.06
   ],
   "yaw": [
-   0.08,
-   30.46
+   0.38,
+   30.21
   ],
   "femur": [
-   -5.94,
-   12.4
+   -8.53,
+   14.54
   ],
-  "closing": 0.3,
-  "belly": 0.71,
+  "closing": 0.4,
+  "belly": 0.62,
   "bar_1p3": [
-   118,
+   120,
    123,
-   195
+   189
   ],
   "bar_with_0p47": [
-   186,
-   173,
-   253
+   189,
+   172,
+   252
   ],
   "torque_kNm": [
-   634,
-   280,
-   249
+   642,
+   281,
+   247
   ],
-  "kingpin_kNm": 743,
+  "kingpin_kNm": 751,
   "bar_leg_lost": [
    161,
    183,
-   256
+   247
   ],
   "foot_kN": [
-   261,
+   260,
    383
   ],
   "controller_lost": 0.09,
@@ -2090,444 +3186,360 @@
   "bar_controller_lost": [
    161,
    183,
-   256
+   247
   ],
   "foot_controller_lost_kN": 383,
   "poses": 1152,
   "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   329,
-   322
-  ],
-  "cyl": {
-   "hip": [
-    1.32,
-    1.51
-   ],
-   "knee": [
-    1.4,
-    1.63
-   ]
-  },
-  "fails": []
- },
- "T 9 level to 25 deg (toe), nose uphill, within 15 deg": {
-  "margin": 1.89,
-  "margin_case": [
-   "(15,)",
-   "(120, 'L4 up')"
-  ],
-  "leg_lost": 0.36,
-  "leg_lost_case": [
-   "(15,)",
-   "(120, 'L4 up', 'then lose L3')"
-  ],
-  "tilt": 22.0,
-  "legs_pm": 0.77,
-  "reach": [
-   1.43,
-   1.76
-  ],
-  "depth": [
-   1.01,
-   2.56
-  ],
-  "yaw": [
-   -4.02,
-   26.59
-  ],
-  "femur": [
-   -22.94,
-   22.89
-  ],
-  "closing": 5.3,
-  "belly": 0.45,
-  "bar_1p3": [
-   117,
-   67,
-   183
-  ],
-  "bar_with_0p47": [
-   172,
-   154,
-   216
-  ],
-  "torque_kNm": [
-   573,
-   277,
-   212
-  ],
-  "kingpin_kNm": 671,
-  "bar_leg_lost": [
-   147,
-   86,
-   234
-  ],
-  "foot_kN": [
-   237,
-   311
-  ],
-  "controller_lost": 0.36,
-  "controller_lost_case": "(120, 'L4 up', 'then lose L3+R2')",
-  "neighbours_lost": -0.8,
-  "bar_controller_lost": [
-   147,
-   86,
-   234
-  ],
-  "foot_controller_lost_kN": 311,
-  "poses": 498,
-  "lightest_foot_kN": 13,
-  "share_of_W1": null,
-  "bar_leg_lost_worst_reach": [
-   267,
-   261
-  ],
-  "cyl": {
-   "hip": [
-    1.22,
-    1.69
-   ],
-   "knee": [
-    1.36,
-    1.77
-   ]
-  },
-  "fails": []
- },
- "T 10 25 deg to level (crest), within 15 deg": {
-  "margin": 1.73,
-  "margin_case": [
-   "(15, 1)",
-   "(0, 'L4 up')"
-  ],
-  "leg_lost": 0.26,
-  "leg_lost_case": [
-   "(15, -1)",
-   "(112.0, 'R1 up', 'then lose R2')"
-  ],
-  "tilt": 22.0,
-  "legs_pm": 0.77,
-  "reach": [
-   1.44,
-   1.86
-  ],
-  "depth": [
-   1.01,
-   2.56
-  ],
-  "yaw": [
-   -3.94,
-   32.73
-  ],
-  "femur": [
-   -22.75,
-   22.49
-  ],
-  "closing": 5.6,
-  "belly": 0.26,
-  "bar_1p3": [
-   119,
-   79,
-   186
-  ],
-  "bar_with_0p47": [
-   180,
-   171,
-   241
-  ],
-  "torque_kNm": [
-   611,
-   277,
-   237
-  ],
-  "kingpin_kNm": 711,
-  "bar_leg_lost": [
-   153,
-   112,
-   245
-  ],
-  "foot_kN": [
-   243,
-   327
-  ],
-  "controller_lost": 0.26,
-  "controller_lost_case": "(112.0, 'R1 up', 'then lose L3+R2')",
-  "neighbours_lost": -0.91,
-  "bar_controller_lost": [
-   153,
-   112,
-   245
-  ],
-  "foot_controller_lost_kN": 327,
-  "poses": 996,
-  "lightest_foot_kN": 6,
-  "share_of_W1": null,
-  "bar_leg_lost_worst_reach": [
-   281,
-   275
-  ],
-  "cyl": {
-   "hip": [
-    1.23,
-    1.69
-   ],
-   "knee": [
-    1.35,
-    1.82
-   ]
-  },
-  "fails": []
- },
- "T 11 along a toe or crest, stride 0.8": {
-  "margin": 2.16,
-  "margin_case": [
-   "('crest', -3, -1)",
-   "(2.0, 'L3 up')"
-  ],
-  "leg_lost": 0.44,
-  "leg_lost_case": [
-   "('crest', -3, -1)",
-   "(8.0, 'R1 up', 'then lose R2')"
-  ],
-  "tilt": 21.7,
-  "legs_pm": 0.18,
-  "reach": [
-   1.37,
-   1.84
-  ],
-  "depth": [
-   1.58,
-   1.97
-  ],
-  "yaw": [
-   4.13,
-   27.66
-  ],
-  "femur": [
-   -6.06,
-   4.91
-  ],
-  "closing": 0.0,
-  "belly": 0.4,
-  "bar_1p3": [
-   101,
-   118,
-   85
-  ],
-  "bar_with_0p47": [
-   180,
-   167,
-   242
-  ],
-  "torque_kNm": [
-   611,
-   277,
-   238
-  ],
-  "kingpin_kNm": 713,
-  "bar_leg_lost": [
-   133,
-   155,
-   110
-  ],
-  "foot_kN": [
-   243,
-   335
-  ],
-  "controller_lost": 0.44,
-  "controller_lost_case": "(8.0, 'R1 up', 'then lose L3+R2')",
-  "neighbours_lost": -0.66,
-  "bar_controller_lost": [
-   133,
-   155,
-   110
-  ],
-  "foot_controller_lost_kN": 335,
-  "poses": 320,
-  "lightest_foot_kN": 22,
-  "share_of_W1": null,
-  "bar_leg_lost_worst_reach": [
-   288,
-   282
-  ],
-  "cyl": {
-   "hip": [
-    1.4,
-    1.52
-   ],
-   "knee": [
-    1.43,
-    1.63
-   ]
-  },
-  "fails": []
- },
- "T 13 0.5 m step on 25 deg, stop-and-step": {
-  "margin": 1.71,
-  "margin_case": [
-   "(180, 0, -1, 0)",
-   "(7, 'L1 up')"
-  ],
-  "leg_lost": 0.29,
-  "leg_lost_case": [
-   "(180, 0, -1, 0)",
-   "(10, 'L2 up', 'then lose L1')"
-  ],
-  "tilt": 22.0,
-  "legs_pm": 0.48,
-  "reach": [
-   1.2,
-   1.94
-  ],
-  "depth": [
-   1.28,
-   2.24
-  ],
-  "yaw": [
-   -10.35,
-   33.68
-  ],
-  "femur": [
-   -14.37,
-   14.75
-  ],
-  "closing": 5.6,
-  "belly": 0.39,
-  "bar_1p3": [
-   123,
-   127,
-   177
-  ],
-  "bar_with_0p47": [
-   199,
-   216,
-   259
-  ],
-  "torque_kNm": [
-   670,
-   287,
-   254
-  ],
-  "kingpin_kNm": 772,
-  "bar_leg_lost": [
-   156,
-   165,
-   232
-  ],
-  "foot_kN": [
-   244,
-   337
-  ],
-  "controller_lost": 0.29,
-  "controller_lost_case": "(10, 'L2 up', 'then lose L1+R4')",
-  "neighbours_lost": -0.91,
-  "bar_controller_lost": [
-   156,
-   165,
-   232
-  ],
-  "foot_controller_lost_kN": 337,
-  "poses": 1360,
-  "lightest_foot_kN": 6,
-  "share_of_W1": null,
-  "bar_leg_lost_worst_reach": [
-   289,
-   283
+   324,
+   308
   ],
   "cyl": {
    "hip": [
     1.3,
-    1.6
+    1.54
    ],
    "knee": [
     1.39,
-    1.72
+    1.66
    ]
   },
   "fails": []
  },
- "T 14 along a 0.5 m step under the body, 25 deg": {
-  "margin": 1.73,
+ "H lean 21.2, shift 0.074, sideways": {
+  "margin": 1.56,
   "margin_case": [
-   "(150, 0, 1)",
-   "(8.0, 'R1 up')"
+   "('uphill at 150 deg',)",
+   "(7, 'R1 up')"
   ],
-  "leg_lost": 0.16,
+  "leg_lost": 0.13,
   "leg_lost_case": [
-   "(150, 0, 1)",
-   "(8.0, 'R1 up', 'then lose R2')"
+   "('uphill at 135 deg',)",
+   "(6, 'R2 up', 'then lose R1')"
   ],
-  "tilt": 22.0,
-  "legs_pm": 0.53,
+  "tilt": 21.2,
+  "legs_pm": 0.39,
   "reach": [
-   1.26,
-   1.95
+   1.15,
+   1.94
   ],
   "depth": [
-   1.23,
-   2.3
+   1.28,
+   2.07
   ],
   "yaw": [
-   -5.6,
-   33.51
+   11.32,
+   23.99
   ],
   "femur": [
-   -15.02,
-   16.34
+   -9.87,
+   15.05
   ],
-  "closing": 0.3,
-  "belly": 0.56,
+  "closing": 3.4,
+  "belly": 0.62,
   "bar_1p3": [
-   118,
-   128,
-   193
+   115,
+   148,
+   187
   ],
   "bar_with_0p47": [
-   210,
-   233,
-   268
+   187,
+   198,
+   249
   ],
   "torque_kNm": [
-   704,
-   289,
-   263
+   634,
+   327,
+   244
   ],
-  "kingpin_kNm": 811,
+  "kingpin_kNm": 732,
   "bar_leg_lost": [
-   159,
-   186,
-   252
+   151,
+   190,
+   243
   ],
   "foot_kN": [
-   257,
+   255,
    373
   ],
-  "controller_lost": 0.16,
-  "controller_lost_case": "(8.0, 'R1 up', 'then lose L3+R2')",
-  "neighbours_lost": -0.96,
+  "controller_lost": 0.13,
+  "controller_lost_case": "(6, 'R2 up', 'then lose L4+R1')",
+  "neighbours_lost": -0.92,
   "bar_controller_lost": [
-   159,
-   186,
-   252
+   151,
+   190,
+   243
   ],
   "foot_controller_lost_kN": 373,
-  "poses": 768,
-  "lightest_foot_kN": 1,
+  "poses": 576,
+  "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   320,
-   313
+   316,
+   300
   ],
   "cyl": {
    "hip": [
-    1.29,
-    1.61
+    1.3,
+    1.56
    ],
    "knee": [
-    1.38,
-    1.75
+    1.35,
+    1.69
+   ]
+  },
+  "fails": []
+ },
+ "H lean 21.6, shift 0.074, astern": {
+  "margin": 1.58,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(0, 'R1 up')"
+  ],
+  "leg_lost": 0.08,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(0, 'R1 up', 'then lose R2')"
+  ],
+  "tilt": 21.6,
+  "legs_pm": 0.34,
+  "reach": [
+   1.38,
+   1.87
+  ],
+  "depth": [
+   1.33,
+   2.02
+  ],
+  "yaw": [
+   -2.5,
+   32.43
+  ],
+  "femur": [
+   -7.42,
+   13.43
+  ],
+  "closing": 0.5,
+  "belly": 0.68,
+  "bar_1p3": [
+   124,
+   126,
+   196
+  ],
+  "bar_with_0p47": [
+   189,
+   183,
+   255
+  ],
+  "torque_kNm": [
+   643,
+   283,
+   251
+  ],
+  "kingpin_kNm": 750,
+  "bar_leg_lost": [
+   159,
+   189,
+   237
+  ],
+  "foot_kN": [
+   263,
+   388
+  ],
+  "controller_lost": 0.08,
+  "controller_lost_case": "(0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -1.08,
+  "bar_controller_lost": [
+   159,
+   189,
+   237
+  ],
+  "foot_controller_lost_kN": 388,
+  "poses": 576,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   331,
+   319
+  ],
+  "cyl": {
+   "hip": [
+    1.31,
+    1.53
+   ],
+   "knee": [
+    1.4,
+    1.66
+   ]
+  },
+  "fails": []
+ },
+ "H lean 21.6, shift 0.074, start from square": {
+  "margin": 1.63,
+  "margin_case": [
+   "('uphill at 210 deg',)",
+   "(4.0, 'L1 up')"
+  ],
+  "leg_lost": 0.08,
+  "leg_lost_case": [
+   "('uphill at 225 deg',)",
+   "(4.0, 'L1 up', 'then lose L2')"
+  ],
+  "tilt": 21.6,
+  "legs_pm": 0.34,
+  "reach": [
+   1.38,
+   1.82
+  ],
+  "depth": [
+   1.33,
+   2.02
+  ],
+  "yaw": [
+   0.55,
+   30.02
+  ],
+  "femur": [
+   -7.42,
+   13.32
+  ],
+  "closing": 0.4,
+  "belly": 0.67,
+  "bar_1p3": [
+   120,
+   124,
+   193
+  ],
+  "bar_with_0p47": [
+   188,
+   170,
+   252
+  ],
+  "torque_kNm": [
+   640,
+   282,
+   248
+  ],
+  "kingpin_kNm": 750,
+  "bar_leg_lost": [
+   163,
+   187,
+   254
+  ],
+  "foot_kN": [
+   262,
+   388
+  ],
+  "controller_lost": 0.08,
+  "controller_lost_case": "(4.0, 'L1 up', 'then lose L2+R3')",
+  "neighbours_lost": -0.97,
+  "bar_controller_lost": [
+   163,
+   187,
+   254
+  ],
+  "foot_controller_lost_kN": 388,
+  "poses": 1152,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   331,
+   319
+  ],
+  "cyl": {
+   "hip": [
+    1.32,
+    1.53
+   ],
+   "knee": [
+    1.4,
+    1.65
+   ]
+  },
+  "fails": []
+ },
+ "H lean 21.6, shift 0.074, sideways": {
+  "margin": 1.55,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(7, 'R1 up')"
+  ],
+  "leg_lost": 0.12,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(6, 'R2 up', 'then lose R1')"
+  ],
+  "tilt": 21.6,
+  "legs_pm": 0.35,
+  "reach": [
+   1.16,
+   1.94
+  ],
+  "depth": [
+   1.32,
+   2.03
+  ],
+  "yaw": [
+   11.58,
+   23.7
+  ],
+  "femur": [
+   -8.78,
+   13.81
+  ],
+  "closing": 3.4,
+  "belly": 0.68,
+  "bar_1p3": [
+   115,
+   151,
+   190
+  ],
+  "bar_with_0p47": [
+   185,
+   194,
+   249
+  ],
+  "torque_kNm": [
+   630,
+   329,
+   245
+  ],
+  "kingpin_kNm": 728,
+  "bar_leg_lost": [
+   153,
+   194,
+   249
+  ],
+  "foot_kN": [
+   257,
+   378
+  ],
+  "controller_lost": 0.12,
+  "controller_lost_case": "(6, 'R2 up', 'then lose L4+R1')",
+  "neighbours_lost": -0.93,
+  "bar_controller_lost": [
+   153,
+   194,
+   249
+  ],
+  "foot_controller_lost_kN": 378,
+  "poses": 576,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   322,
+   311
+  ],
+  "cyl": {
+   "hip": [
+    1.31,
+    1.54
+   ],
+   "knee": [
+    1.36,
+    1.68
    ]
   },
   "fails": []
@@ -2601,8 +3613,8 @@
   "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   377,
-   369
+   370,
+   349
   ],
   "cyl": {
    "hip": [
@@ -2687,8 +3699,8 @@
   "lightest_foot_kN": 0,
   "share_of_W1": 1.36,
   "bar_leg_lost_worst_reach": [
-   377,
-   369
+   370,
+   349
   ],
   "cyl": {
    "hip": [
@@ -2773,8 +3785,8 @@
   "lightest_foot_kN": 0,
   "share_of_W1": 1.03,
   "bar_leg_lost_worst_reach": [
-   341,
-   334
+   335,
+   316
   ],
   "cyl": {
    "hip": [
@@ -2857,8 +3869,8 @@
   "lightest_foot_kN": 0,
   "share_of_W1": 0.99,
   "bar_leg_lost_worst_reach": [
-   331,
-   324
+   326,
+   307
   ],
   "cyl": {
    "hip": [
@@ -2941,8 +3953,8 @@
   "lightest_foot_kN": 105,
   "share_of_W1": 0.68,
   "bar_leg_lost_worst_reach": [
-   218,
-   213
+   214,
+   202
   ],
   "cyl": {
    "hip": [
@@ -3025,8 +4037,8 @@
   "lightest_foot_kN": 73,
   "share_of_W1": 0.72,
   "bar_leg_lost_worst_reach": [
-   248,
-   243
+   244,
+   230
   ],
   "cyl": {
    "hip": [
@@ -3109,8 +4121,8 @@
   "lightest_foot_kN": 30,
   "share_of_W1": 0.86,
   "bar_leg_lost_worst_reach": [
-   298,
-   292
+   293,
+   276
   ],
   "cyl": {
    "hip": [
@@ -3193,8 +4205,8 @@
   "lightest_foot_kN": 30,
   "share_of_W1": 0.9,
   "bar_leg_lost_worst_reach": [
-   306,
-   299
+   300,
+   283
   ],
   "cyl": {
    "hip": [
@@ -3277,8 +4289,8 @@
   "lightest_foot_kN": 30,
   "share_of_W1": 0.88,
   "bar_leg_lost_worst_reach": [
-   298,
-   292
+   293,
+   276
   ],
   "cyl": {
    "hip": [
@@ -3361,8 +4373,8 @@
   "lightest_foot_kN": 30,
   "share_of_W1": 0.86,
   "bar_leg_lost_worst_reach": [
-   283,
-   276
+   278,
+   262
   ],
   "cyl": {
    "hip": [
@@ -3445,8 +4457,8 @@
   "lightest_foot_kN": 30,
   "share_of_W1": 0.83,
   "bar_leg_lost_worst_reach": [
-   258,
-   253
+   254,
+   239
   ],
   "cyl": {
    "hip": [
@@ -3529,8 +4541,8 @@
   "lightest_foot_kN": 30,
   "share_of_W1": 0.89,
   "bar_leg_lost_worst_reach": [
-   301,
-   295
+   296,
+   279
   ],
   "cyl": {
    "hip": [
@@ -3613,8 +4625,8 @@
   "lightest_foot_kN": 3,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   310,
-   303
+   305,
+   287
   ],
   "cyl": {
    "hip": [
@@ -3697,8 +4709,8 @@
   "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   334,
-   327
+   328,
+   309
   ],
   "cyl": {
    "hip": [
@@ -3710,185 +4722,95 @@
     1.57
    ]
   },
-  "fails": [
-   "pressure at worst reach, leg lost"
-  ]
+  "fails": []
  },
- "S lean 22 deg, uphill shift 0.00, astern": {
-  "margin": 1.49,
+ "S lean at trip, uphill shift 0.00, astern": {
+  "margin": 1.53,
   "margin_case": [
    "('uphill at 150 deg',)",
    "(0, 'R1 up')"
   ],
-  "leg_lost": -0.01,
+  "leg_lost": 0.03,
   "leg_lost_case": [
    "('uphill at 135 deg',)",
    "(0, 'R1 up', 'then lose R2')"
   ],
-  "tilt": 22.0,
-  "legs_pm": 0.3,
+  "tilt": 21.0,
+  "legs_pm": 0.4,
   "reach": [
-   1.44,
-   1.84
+   1.42,
+   1.86
   ],
   "depth": [
-   1.4,
-   2.0
+   1.3,
+   2.1
   ],
   "yaw": [
-   -0.58,
-   30.48
+   -0.95,
+   30.93
   ],
   "femur": [
-   -7.32,
-   11.44
+   -10.03,
+   14.45
   ],
-  "closing": 0.4,
-  "belly": 0.76,
+  "closing": 0.6,
+  "belly": 0.63,
   "bar_1p3": [
    130,
-   138,
-   205
+   133,
+   195
   ],
   "bar_with_0p47": [
-   190,
-   169,
-   254
+   192,
+   179,
+   253
   ],
   "torque_kNm": [
-   646,
-   307,
-   250
+   651,
+   302,
+   249
   ],
-  "kingpin_kNm": 756,
+  "kingpin_kNm": 760,
   "bar_leg_lost": [
-   172,
-   221,
-   251
+   167,
+   209,
+   237
   ],
   "foot_kN": [
-   273,
-   427
+   269,
+   412
   ],
-  "controller_lost": -0.01,
+  "controller_lost": 0.03,
   "controller_lost_case": "(0, 'R1 up', 'then lose L3+R2')",
-  "neighbours_lost": -1.17,
+  "neighbours_lost": -1.13,
   "bar_controller_lost": [
-   172,
-   221,
-   251
+   167,
+   209,
+   237
   ],
-  "foot_controller_lost_kN": 427,
+  "foot_controller_lost_kN": 412,
   "poses": 576,
   "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   367,
-   359
+   348,
+   328
   ],
   "cyl": {
    "hip": [
-    1.33,
-    1.53
+    1.3,
+    1.56
    ],
    "knee": [
-    1.42,
-    1.65
-   ]
-  },
-  "fails": [
-   "leg lost",
-   "controller lost",
-   "pressure at worst reach, leg lost"
-  ]
- },
- "S lean 22 deg, uphill shift 0.08, astern": {
-  "margin": 1.57,
-  "margin_case": [
-   "('uphill at 150 deg',)",
-   "(0, 'R1 up')"
-  ],
-  "leg_lost": 0.07,
-  "leg_lost_case": [
-   "('uphill at 135 deg',)",
-   "(0, 'R1 up', 'then lose R2')"
-  ],
-  "tilt": 22.0,
-  "legs_pm": 0.3,
-  "reach": [
-   1.38,
-   1.87
-  ],
-  "depth": [
-   1.37,
-   1.97
-  ],
-  "yaw": [
-   -2.53,
-   32.38
-  ],
-  "femur": [
-   -6.23,
-   12.29
-  ],
-  "closing": 0.4,
-  "belly": 0.73,
-  "bar_1p3": [
-   124,
-   127,
-   199
-  ],
-  "bar_with_0p47": [
-   188,
-   182,
-   255
-  ],
-  "torque_kNm": [
-   640,
-   284,
-   251
-  ],
-  "kingpin_kNm": 746,
-  "bar_leg_lost": [
-   160,
-   192,
-   242
-  ],
-  "foot_kN": [
-   264,
-   391
-  ],
-  "controller_lost": 0.07,
-  "controller_lost_case": "(0, 'R1 up', 'then lose L3+R2')",
-  "neighbours_lost": -1.09,
-  "bar_controller_lost": [
-   160,
-   192,
-   242
-  ],
-  "foot_controller_lost_kN": 391,
-  "poses": 576,
-  "lightest_foot_kN": 0,
-  "share_of_W1": null,
-  "bar_leg_lost_worst_reach": [
-   336,
-   329
-  ],
-  "cyl": {
-   "hip": [
-    1.33,
-    1.52
-   ],
-   "knee": [
-    1.41,
-    1.65
+    1.4,
+    1.68
    ]
   },
   "fails": [
    "pressure at worst reach, leg lost"
   ]
  },
- "S lean 22 deg, uphill shift 0.12, astern": {
+ "S lean at trip, uphill shift 0.08, astern": {
   "margin": 1.61,
   "margin_case": [
    "('uphill at 150 deg',)",
@@ -3899,75 +4821,159 @@
    "('uphill at 135 deg',)",
    "(0, 'R1 up', 'then lose R2')"
   ],
-  "tilt": 22.0,
-  "legs_pm": 0.3,
+  "tilt": 21.0,
+  "legs_pm": 0.4,
   "reach": [
-   1.35,
-   1.9
+   1.37,
+   1.88
   ],
   "depth": [
-   1.35,
-   1.96
+   1.27,
+   2.07
   ],
   "yaw": [
-   -3.57,
-   33.34
+   -2.88,
+   32.86
   ],
   "femur": [
-   -5.69,
-   12.73
+   -8.99,
+   15.29
   ],
-  "closing": 0.4,
-  "belly": 0.71,
+  "closing": 0.6,
+  "belly": 0.6,
   "bar_1p3": [
-   121,
-   122,
-   197
+   123,
+   123,
+   190
   ],
   "bar_with_0p47": [
-   188,
-   189,
-   256
+   191,
+   186,
+   255
   ],
   "torque_kNm": [
-   639,
-   278,
-   252
+   648,
+   280,
+   250
   ],
-  "kingpin_kNm": 744,
+  "kingpin_kNm": 754,
   "bar_leg_lost": [
-   154,
-   178,
-   238
+   155,
+   180,
+   228
   ],
   "foot_kN": [
    259,
-   373
+   376
   ],
   "controller_lost": 0.11,
   "controller_lost_case": "(0, 'R1 up', 'then lose L3+R2')",
   "neighbours_lost": -1.05,
   "bar_controller_lost": [
-   154,
-   178,
-   238
+   155,
+   180,
+   228
   ],
-  "foot_controller_lost_kN": 373,
+  "foot_controller_lost_kN": 376,
   "poses": 576,
   "lightest_foot_kN": 0,
   "share_of_W1": null,
   "bar_leg_lost_worst_reach": [
-   320,
-   313
+   317,
+   299
   ],
   "cyl": {
    "hip": [
-    1.32,
-    1.51
+    1.3,
+    1.55
    ],
    "knee": [
-    1.4,
-    1.64
+    1.39,
+    1.68
+   ]
+  },
+  "fails": []
+ },
+ "S lean at trip, uphill shift 0.12, astern": {
+  "margin": 1.65,
+  "margin_case": [
+   "('uphill at 150 deg',)",
+   "(0, 'R1 up')"
+  ],
+  "leg_lost": 0.15,
+  "leg_lost_case": [
+   "('uphill at 135 deg',)",
+   "(0, 'R1 up', 'then lose R2')"
+  ],
+  "tilt": 21.0,
+  "legs_pm": 0.4,
+  "reach": [
+   1.33,
+   1.91
+  ],
+  "depth": [
+   1.25,
+   2.06
+  ],
+  "yaw": [
+   -3.87,
+   33.83
+  ],
+  "femur": [
+   -8.48,
+   15.71
+  ],
+  "closing": 0.6,
+  "belly": 0.58,
+  "bar_1p3": [
+   120,
+   118,
+   187
+  ],
+  "bar_with_0p47": [
+   190,
+   193,
+   256
+  ],
+  "torque_kNm": [
+   647,
+   276,
+   251
+  ],
+  "kingpin_kNm": 752,
+  "bar_leg_lost": [
+   150,
+   169,
+   224
+  ],
+  "foot_kN": [
+   255,
+   364
+  ],
+  "controller_lost": 0.15,
+  "controller_lost_case": "(0, 'R1 up', 'then lose L3+R2')",
+  "neighbours_lost": -1.01,
+  "bar_controller_lost": [
+   150,
+   169,
+   224
+  ],
+  "foot_controller_lost_kN": 364,
+  "poses": 576,
+  "lightest_foot_kN": 0,
+  "share_of_W1": null,
+  "bar_leg_lost_worst_reach": [
+   307,
+   290
+  ],
+  "cyl": {
+   "hip": [
+    1.29,
+    1.54
+   ],
+   "knee": [
+    1.38,
+    1.68
    ]
   },
   "fails": []
@@ -4426,7 +5432,7 @@
   "fails": []
  },
  "_": {
-  "params": "P2-0.6",
+  "params": "P2-0.7",
   "mass_kg": 76507.2,
   "cog": [
    0.367,

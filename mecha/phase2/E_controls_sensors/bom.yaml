@@ -205,7 +205,8 @@ items:
     basis: engineering estimate, no quotation
   supplier: Danfoss
   source: S-E4
-  status: 'maker guide: nominal ranges from 0-10 to 0-1200 bar; 0-600 bar seen as 078G1006; low-range codes TO VERIFY. Proof test or replace every 7.5 years'
+  status: 'maker guide: nominal ranges from 0-10 to 0-1200 bar; 0-600 bar seen as 078G1006; low-range codes TO VERIFY. The 16 pilot-line units are counted only here: package B-SN-01 is now 56 cylinder-port
+    units. Proof test or replace every 7.5 years'
 - id: E-07
   name: Inertial unit, safety rated
   assembly: CS
@@ -224,22 +225,39 @@ items:
   source: S-E6
   status: certificate TO VERIFY (sources disagree)
 - id: E-08
-  name: Ankle load pin, two separate channels, made to measure (extra mass over a plain pin)
+  name: Ankle load sensor, two separate channels, built into package A ball joint or its stud (extra mass)
   assembly: CS
   qty: 8
   make_or_buy: buy
-  maker: Magtrol
-  model: LE 600 dual-channel class, special
+  maker: TO VERIFY
+  model: special, needs in report section 7
   unit_mass_kg: 1.5
   unit_cost_gbp:
-    value: 4500
+    value: 6000
     basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: 20
+    value: 26
     basis: engineering estimate, no quotation
-  supplier: Magtrol
-  source: S-E22
-  status: 'excerpt: LE 6xx dual channel is Category 4, PL e, SIL 3; replaces a PL c pin. Size, sealing, range, response and PFHd TO VERIFY'
+  supplier: load-cell maker
+  source: report section 7
+  status: package A ball joint has no pin; place and type open; PL e data needed from the maker
+- id: E-30
+  name: Precise inclinometer, redundant, reference for the frame inertial units, with bracket and cable
+  assembly: CS
+  qty: 2
+  make_or_buy: buy
+  maker: Baumer
+  model: GIM600R
+  unit_mass_kg: 0.6
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Baumer
+  source: S-E24
+  status: 'excerpt: up to +/-0.1 deg, stable over temperature, redundant version, up to PL d, IP69K. Mass, error over temperature TO VERIFY'
 - id: E-23
   name: Hitch load pins, wrist and tilt link, two axes, two separate channels each (extra mass over the plain pins in package C pin set)
   assembly: CS

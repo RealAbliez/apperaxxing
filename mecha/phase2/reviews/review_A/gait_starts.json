@@ -1,0 +1,232 @@
+{
+ "ahead, stride 1.0, normal": {
+  "standing": 1.728,
+  "at": [
+   210,
+   3,
+   1,
+   "L1 up"
+  ],
+  "lost": 0.171,
+  "lost_at": [
+   225,
+   3,
+   1,
+   "L1 up, lose L2"
+  ],
+  "static_foot": 201,
+  "foot_after_loss": 363,
+  "bar_after_loss": [
+   157,
+   156,
+   222
+  ]
+ },
+ "ahead, stride 1.0, trip": {
+  "standing": 1.643,
+  "at": [
+   210,
+   3,
+   1,
+   "L1 up"
+  ],
+  "lost": 0.084,
+  "lost_at": [
+   225,
+   3,
+   1,
+   "L1 up, lose L2"
+  ],
+  "static_foot": 209,
+  "foot_after_loss": 386,
+  "bar_after_loss": [
+   166,
+   179,
+   257
+  ]
+ },
+ "astern, stride 0.8, normal": {
+  "standing": 1.701,
+  "at": [
+   150,
+   0,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.198,
+  "lost_at": [
+   135,
+   0,
+   0,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 198,
+  "foot_after_loss": 356,
+  "bar_after_loss": [
+   166,
+   158,
+   224
+  ]
+ },
+ "astern, stride 0.8, trip": {
+  "standing": 1.615,
+  "at": [
+   150,
+   0,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.112,
+  "lost_at": [
+   135,
+   0,
+   0,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 206,
+  "foot_after_loss": 376,
+  "bar_after_loss": [
+   176,
+   179,
+   258
+  ]
+ },
+ "astern, stride 1.0, normal": {
+  "standing": 1.701,
+  "at": [
+   150,
+   0,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.198,
+  "lost_at": [
+   135,
+   0,
+   0,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 198,
+  "foot_after_loss": 356,
+  "bar_after_loss": [
+   170,
+   158,
+   224
+  ]
+ },
+ "astern, stride 1.0, trip": {
+  "standing": 1.615,
+  "at": [
+   150,
+   0,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.112,
+  "lost_at": [
+   135,
+   0,
+   0,
+   "R1 up, lose R2"
+  ],
+  "static_foot": 206,
+  "foot_after_loss": 376,
+  "bar_after_loss": [
+   179,
+   179,
+   258
+  ]
+ },
+ "sideways, stride 0.5, normal": {
+  "standing": 1.645,
+  "at": [
+   150,
+   7,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.159,
+  "lost_at": [
+   225,
+   1,
+   1,
+   "L2 up, lose L1"
+  ],
+  "static_foot": 200,
+  "foot_after_loss": 368,
+  "bar_after_loss": [
+   156,
+   178,
+   221
+  ]
+ },
+ "sideways, stride 0.5, trip": {
+  "standing": 1.559,
+  "at": [
+   150,
+   7,
+   0,
+   "R1 up"
+  ],
+  "lost": 0.071,
+  "lost_at": [
+   225,
+   1,
+   1,
+   "L2 up, lose L1"
+  ],
+  "static_foot": 208,
+  "foot_after_loss": 401,
+  "bar_after_loss": [
+   160,
+   206,
+   257
+  ]
+ },
+ "turn 6 deg, normal": {
+  "standing": 1.704,
+  "at": [
+   210,
+   0,
+   1,
+   "L1 up"
+  ],
+  "lost": 0.204,
+  "lost_at": [
+   225,
+   0,
+   1,
+   "L1 up, lose L2"
+  ],
+  "static_foot": 198,
+  "foot_after_loss": 355,
+  "bar_after_loss": [
+   152,
+   158,
+   214
+  ]
+ },
+ "turn 6 deg, trip": {
+  "standing": 1.618,
+  "at": [
+   210,
+   0,
+   1,
+   "L1 up"
+  ],
+  "lost": 0.117,
+  "lost_at": [
+   225,
+   0,
+   1,
+   "L1 up, lose L2"
+  ],
+  "static_foot": 206,
+  "foot_after_loss": 375,
+  "bar_after_loss": [
+   160,
+   179,
+   245
+  ]
+ }
+}

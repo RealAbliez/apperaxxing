@@ -1,0 +1,122 @@
+{
+ "start from square, trip, L1 up, lose L2; 16.3 MN/m; load gone in 0.0 s": [
+  458,
+  [
+   140,
+   200,
+   177
+  ],
+  0.41,
+  362
+ ],
+ "start from square, trip, L1 up, lose L2; 16.3 MN/m; load gone in 0.36 s": [
+  414,
+  [
+   157,
+   181,
+   199
+  ],
+  0.4,
+  362
+ ],
+ "start from square, trip, L1 up, lose L2; 10.7 MN/m; load gone in 0.0 s": [
+  460,
+  [
+   140,
+   201,
+   178
+  ],
+  0.63,
+  365
+ ],
+ "start from square, trip, L1 up, lose L2; 10.7 MN/m; load gone in 0.36 s": [
+  419,
+  [
+   157,
+   183,
+   199
+  ],
+  0.62,
+  362
+ ],
+ "ahead, trip, R1 up, lose R2; 16.3 MN/m; load gone in 0.0 s": [
+  432,
+  [
+   135,
+   184,
+   184
+  ],
+  0.35,
+  347
+ ],
+ "ahead, trip, R1 up, lose R2; 16.3 MN/m; load gone in 0.36 s": [
+  393,
+  [
+   156,
+   167,
+   212
+  ],
+  0.35,
+  346
+ ],
+ "ahead, trip, R1 up, lose R2; 10.7 MN/m; load gone in 0.0 s": [
+  434,
+  [
+   135,
+   184,
+   183
+  ],
+  0.54,
+  348
+ ],
+ "ahead, trip, R1 up, lose R2; 10.7 MN/m; load gone in 0.36 s": [
+  398,
+  [
+   156,
+   169,
+   213
+  ],
+  0.54,
+  348
+ ],
+ "ahead, normal lean, R1 up, lose R2; 16.3 MN/m; load gone in 0.0 s": [
+  403,
+  [
+   136,
+   157,
+   170
+  ],
+  0.3,
+  327
+ ],
+ "ahead, normal lean, R1 up, lose R2; 16.3 MN/m; load gone in 0.36 s": [
+  367,
+  [
+   149,
+   143,
+   187
+  ],
+  0.3,
+  328
+ ],
+ "ahead, normal lean, R1 up, lose R2; 10.7 MN/m; load gone in 0.0 s": [
+  405,
+  [
+   135,
+   158,
+   170
+  ],
+  0.47,
+  329
+ ],
+ "ahead, normal lean, R1 up, lose R2; 10.7 MN/m; load gone in 0.36 s": [
+  372,
+  [
+   151,
+   145,
+   188
+  ],
+  0.47,
+  329
+ ]
+}

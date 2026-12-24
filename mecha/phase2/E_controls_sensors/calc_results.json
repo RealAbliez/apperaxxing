@@ -94,7 +94,7 @@
  },
  "lean_normal, 20 deg lean": {
   "worst surviving foot kN": 356,
-  "hip bar at worst reach (W4 scaled by foot load)": 306,
+  "hip bar at worst reach (W4 scaled by foot load)": 300,
   "pressures in the pose, hip knee yaw": [
    146,
    162,
@@ -103,76 +103,289 @@
   "margin after losing a leg m": 0.18,
   "at or below 332": true
  },
- "lean_trip, 22 deg and 0.10 m": {
-  "worst surviving foot kN": 382,
-  "hip bar at worst reach (W4 scaled by foot load)": 328,
+ "lean_trip, 21 deg and 0.10 m": {
+  "worst surviving foot kN": 368,
+  "hip bar at worst reach (W4 scaled by foot load)": 310,
   "pressures in the pose, hip knee yaw": [
-   157,
-   185,
-   240
+   152,
+   174,
+   226
   ],
-  "margin after losing a leg m": 0.09,
+  "margin after losing a leg m": 0.13,
   "at or below 332": true
  },
  "lean_trip, start from square": {
-  "worst surviving foot kN": 383,
-  "hip bar at worst reach (W4 scaled by foot load)": 329,
+  "worst surviving foot kN": 373,
+  "hip bar at worst reach (W4 scaled by foot load)": 315,
   "pressures in the pose, hip knee yaw": [
-   161,
-   183,
-   256
+   156,
+   174,
+   240
   ],
-  "margin after losing a leg m": 0.09,
+  "margin after losing a leg m": 0.12,
   "at or below 332": true
  },
  "lean_no levelling": {
   "worst surviving foot kN": 389,
-  "hip bar at worst reach (W4 scaled by foot load)": 334,
+  "hip bar at worst reach (W4 scaled by foot load)": 328,
   "pressures in the pose, hip knee yaw": [
    176,
    189,
    303
   ],
   "margin after losing a leg m": 0.11,
-  "at or below 332": false
+  "at or below 332": true
  },
  "released_all": {
   "manoeuvres and trip repeats": 25,
   "any fail": [],
   "highest walking bar": [
    "T 14 along a 0.5 m step under the body, 25 deg",
-   268
+   266
   ],
   "highest after a leg loss, worst reach": [
    "T 8 25 deg start from square stance, stride 0.8",
-   329
+   315
   ],
-  "highest after a leg loss, in the pose": 257,
+  "highest after a leg loss, in the pose": 241,
   "lowest margins": [
-   1.56,
-   0.09
+   1.59,
+   0.12
   ],
-  "highest foot after a leg loss kN": 383,
-  "W4 kN": 379.6
- },
- "imu_window_deg": {
-  "single unit at 25 C": 0.3,
-  "single unit over full temperature": 0.8,
-  "22 deg limit minus 20 normal": 2.0
+  "highest foot after a leg loss kN": 373,
+  "W4 kN": 361.1
  },
  "shift_monitor": {
-  "hip bar astern at 22 deg after a leg loss, by shift": {
-   "0.00": 367,
-   "0.08": 336,
-   "0.12": 320,
-   "0.10": 328
+  "hip bar astern at 21 deg after a leg loss, by shift": {
+   "0.00": 348,
+   "0.08": 317,
+   "0.12": 307,
+   "0.10": 310
   },
   "lowest relief opening": 332.0,
-  "smallest shift that stays at 332 bar, m": 0.09,
   "shift error 1 sd mm (joint angles and tilt, section 3)": 13,
   "trip below, measured m": 0.1,
-  "true shift at trip, 2 sd low, m": 0.07400000000000001,
-  "hip bar there": 338
+  "true shift at trip, 2 sd low, m": 0.074
+ },
+ "hidden_errors": {
+  "lean 21.8, shift 0.100": {
+   "astern": [
+    324,
+    237,
+    0.1,
+    256
+   ],
+   "start from square": [
+    325,
+    253,
+    0.1,
+    253
+   ],
+   "sideways": [
+    318,
+    249,
+    0.14,
+    249
+   ]
+  },
+  "lean 21.8, shift 0.074": {
+   "astern": [
+    334,
+    240,
+    0.07,
+    255
+   ],
+   "start from square": [
+    334,
+    257,
+    0.07,
+    252
+   ],
+   "sideways": [
+    326,
+    253,
+    0.11,
+    249
+   ]
+  },
+  "lean 21.2, shift 0.074": {
+   "astern": [
+    323,
+    231,
+    0.09,
+    255
+   ],
+   "start from square": [
+    324,
+    247,
+    0.09,
+    252
+   ],
+   "sideways": [
+    316,
+    243,
+    0.13,
+    249
+   ]
+  },
+  "lean 21.6, shift 0.074": {
+   "astern": [
+    331,
+    237,
+    0.08,
+    255
+   ],
+   "start from square": [
+    331,
+    254,
+    0.08,
+    252
+   ],
+   "sideways": [
+    322,
+    249,
+    0.12,
+    249
+   ]
+  }
+ },
+ "tilt_after_settling_deg": {
+  "10 mm": [
+   0.01,
+   0.01,
+   0.0
+  ],
+  "20 mm": [
+   0.03,
+   0.02,
+   0.01
+  ],
+  "30 mm": [
+   0.03,
+   0.02,
+   0.01
+  ],
+  "50 mm": [
+   0.04,
+   0.03,
+   0.02
+  ]
+ },
+ "landings_per_hour_25deg": 2520,
+ "false_trips_per_hour_median_95pct_shareofmachines": {
+  "present sensors, +/-0.8 over temperature; motion error calm, 0.1 deg; mean 0 s; trip 21.0": [
+   0.0,
+   1.0,
+   6
+  ],
+  "present sensors, +/-0.8 over temperature; motion error calm, 0.1 deg; mean 0.5 s; trip 21.0": [
+   0.0,
+   0.0,
+   2
+  ],
+  "present sensors, +/-0.8 over temperature; motion error calm, 0.1 deg; mean 0 s; trip 21.4": [
+   0.0,
+   0.0,
+   0
+  ],
+  "present sensors, +/-0.8 over temperature; motion error rough, 0.3 deg; mean 0 s; trip 21.0": [
+   20.5,
+   345.7,
+   98
+  ],
+  "present sensors, +/-0.8 over temperature; motion error rough, 0.3 deg; mean 0.5 s; trip 21.0": [
+   1.0,
+   165.4,
+   56
+  ],
+  "present sensors, +/-0.8 over temperature; motion error rough, 0.3 deg; mean 0 s; trip 21.4": [
+   0.0,
+   23.0,
+   38
+  ],
+  "present sensors at 25 C, +/-0.3; motion error calm, 0.1 deg; mean 0 s; trip 21.0": [
+   0.0,
+   0.0,
+   0
+  ],
+  "present sensors at 25 C, +/-0.3; motion error calm, 0.1 deg; mean 0.5 s; trip 21.0": [
+   0.0,
+   0.0,
+   0
+  ],
+  "present sensors at 25 C, +/-0.3; motion error calm, 0.1 deg; mean 0 s; trip 21.4": [
+   0.0,
+   0.0,
+   0
+  ],
+  "present sensors at 25 C, +/-0.3; motion error rough, 0.3 deg; mean 0 s; trip 21.0": [
+   5.0,
+   22.0,
+   96
+  ],
+  "present sensors at 25 C, +/-0.3; motion error rough, 0.3 deg; mean 0.5 s; trip 21.0": [
+   0.0,
+   1.0,
+   16
+  ],
+  "present sensors at 25 C, +/-0.3; motion error rough, 0.3 deg; mean 0 s; trip 21.4": [
+   0.0,
+   1.0,
+   5
+  ],
+  "corrected, +/-0.2; motion error calm, 0.1 deg; mean 0 s; trip 21.0": [
+   0.0,
+   0.0,
+   0
+  ],
+  "corrected, +/-0.2; motion error calm, 0.1 deg; mean 0.5 s; trip 21.0": [
+   0.0,
+   0.0,
+   0
+  ],
+  "corrected, +/-0.2; motion error calm, 0.1 deg; mean 0 s; trip 21.4": [
+   0.0,
+   0.0,
+   0
+  ],
+  "corrected, +/-0.2; motion error rough, 0.3 deg; mean 0 s; trip 21.0": [
+   4.0,
+   11.0,
+   93
+  ],
+  "corrected, +/-0.2; motion error rough, 0.3 deg; mean 0.5 s; trip 21.0": [
+   0.0,
+   1.0,
+   6
+  ],
+  "corrected, +/-0.2; motion error rough, 0.3 deg; mean 0 s; trip 21.4": [
+   0.0,
+   0.0,
+   3
+  ],
+  "present sensors, +/-0.8, levelled on one unit only; calm; mean 0.5 s; trip 21": [
+   0.0,
+   2520.0,
+   35
+  ]
+ },
+ "runaway_lean": {
+  "fastest body rotation deg/s": 1.4,
+  "gained in a 0.5 s mean, half the window, deg": 0.36
+ },
+ "ankle_sensor_need": {
+  "load change to see in 17 ms, kN": 9.4,
+  "proof load, highest static share x 1.1 kN": 209,
+  "axial reading / true vertical at 10 and 33 deg leg tilt, 0.47 side load": [
+   [
+    0.9,
+    1.07
+   ],
+   [
+    0.58,
+    1.09
+   ]
+  ]
  },
  "margin_error_joint angles": {
   "1 sd mm": 9,

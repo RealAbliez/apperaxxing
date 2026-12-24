@@ -157,7 +157,7 @@ machine:
   - name: engine with aftertreatment, mounts, coupling
     kg: 1450
     pos: [-2.90, 0.00, 2.30]
-    basis: 'TAD1385VE 1 215 kg (C) + aftertreatment, mounts, gearbox 535 kg [A]'
+    basis: 'TAD1183VE with aftertreatment and mounts, package B'
   - name: cooling pack and fans
     kg: 885
     pos: [-3.80, 0.00, 2.40]
@@ -165,7 +165,7 @@ machine:
   - name: pumps and pump gearbox
     kg: 800
     pos: [-2.10, 0.00, 2.20]
-    basis: '3 x A11VLO260 at 138 kg (B) + splitter gearbox 380 kg [A]'
+    basis: '2 x A11VLO260 and gearbox, package B'
   - name: fuel, DEF and tank
     kg: 650
     pos: [-1.40, 0.00, 2.00]
