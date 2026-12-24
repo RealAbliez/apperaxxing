@@ -1,4 +1,4 @@
-# Package B bill of materials, params P2-1.0, INTERFACES P2-3.2, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package B bill of materials, params P2-1.0, INTERFACES P2-3.3, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
 - id: B-AC-01
   name: Accumulator 32 l, swing rail, precharge 160 bar
@@ -703,9 +703,9 @@ items:
   source: S-B14
   status: 'TO VERIFY: cover that blocks both ways'
 - id: B-LV-28
-  name: 'Pilot valve: LE, 8, and central level pair LV1, LV2'
+  name: 'Pilot valve: LE, 8, central level pair LV1, LV2, and LV3'
   assembly: PW
-  qty: 10
+  qty: 11
   make_or_buy: buy
   maker: Bosch Rexroth
   model: M-3SEW 6 (RE 22058)
@@ -737,15 +737,15 @@ items:
   source: A
   status: mass is an estimate
 - id: B-LV-30
-  name: Limiter block, hip and knee, per leg, with cavities for V3, its two caps and its check
+  name: Limiter block, hip and knee, per leg, with cavities for V3, its two cap stages, their switches and its check
   assembly: LG
   qty: 8
   make_or_buy: make
   maker: machined steel, own drawing
   model: none
-  unit_mass_kg: 9.03
+  unit_mass_kg: 11.43
   unit_cost_gbp:
-    value: 1200
+    value: 1350
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 12
@@ -754,9 +754,9 @@ items:
   source: A
   status: mass is an estimate
 - id: B-LV-31
-  name: 'Switch check, pilot to open, on the coxa: knee bore level set, knee rod landing limiter'
+  name: 'Switch check, pilot to open, on the coxa: knee bore level set, knee rod landing limiter, two level caps of V3'
   assembly: LG
-  qty: 16
+  qty: 32
   make_or_buy: buy
   maker: Danfoss
   model: 4CK120 cartridge
@@ -771,7 +771,7 @@ items:
   source: S-B4
   status: specified
 - id: B-LV-32
-  name: Shared flow cap of the arm feed supply, 10 l/min +/-0.32, ahead of all three feed spools (CR-C16)
+  name: Shared flow cap of the arm feed supply, 12 l/min (D-46) +/-0.32, ahead of all three feed spools (CR-C16)
   assembly: PW
   qty: 1
   make_or_buy: buy
@@ -788,7 +788,7 @@ items:
   source: S-B19
   status: 'specified; TO VERIFY: full type code. Replaces C-HY-01 in package C: count once'
 - id: B-LV-33
-  name: Flow cap of the hip bypass V3, pressure-compensated, reverse free flow, bench-set to 72 l/min +/-5 %, two side by side per leg
+  name: Flow cap of the hip bypass V3, pressure-compensated, reverse free flow, bench-set to 88 l/min +/-5 %, two in series per leg
   assembly: LG
   qty: 16
   make_or_buy: buy
@@ -821,6 +821,40 @@ items:
   supplier: Danfoss Power Solutions distributor
   source: S-B4
   status: specified
+- id: B-LV-35
+  name: Level cap of the hip bypass V3, bench-set to 56 l/min +/-5 %, one beside each 88 l/min cap
+  assembly: LG
+  qty: 16
+  make_or_buy: buy
+  maker: Danfoss
+  model: 2CFRC60, range code 6 (6-60 l/min), cavity A7447
+  unit_mass_kg: 0.29
+  unit_cost_gbp:
+    value: 150
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Danfoss Power Solutions distributor
+  source: S-B44
+  status: 'specified; TO VERIFY: accuracy, stuck behaviour'
+- id: B-LV-36
+  name: Block for LV3 and second pilot line to the eight legs
+  assembly: PW
+  qty: 1
+  make_or_buy: make
+  maker: machined steel, 8 x 1 mm pipe
+  model: none
+  unit_mass_kg: 5.0
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: UK machinist
+  source: A
+  status: mass is an estimate
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW

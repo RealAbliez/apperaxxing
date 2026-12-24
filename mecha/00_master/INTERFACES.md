@@ -1,4 +1,4 @@
-# Interface document, revision P2-3.3 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-3.4 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -106,3 +106,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Mass plan (all), D-40:** live total 88.6 t. Limits: frame and torso with hook ring and roll frame mounts 22 300 kg together (A, G); roll frame about 4 200 kg in S960 (D); rake arm 2 120 (C); leg cylinders with bored rods 1 240 kg less (B); no strength limit is relaxed for this.
 - **Cylinders and tanks (B, C, H, A, D), D-42, provisional:** bored rods; shared feed cap 10 l/min; feed supply 194 bar (186 to 202); holding valve relief 380 bar; stainless tanks 2.5 mm with two suction wells. Replaces the 185 bar and 12 l/min above.
 - **Feed cap and rake arm (B, C, E, H, D), D-46:** shared feed cap 12 l/min again, replacing 10. Rake arm 2 097 kg; walking park: boom 36, stick -68, swing 4 deg inwards, top 5.41 m, front x 5.99; interlocked by package E before walking. Upright park only for cutting.
+- **Landing on slopes (B, E, A), D-47, provisional:** press-down 114 l/min over 10 deg, 170 below; slope transfer 0.60 s; LV1, LV3 and pressure switches proven before walking on a slope.

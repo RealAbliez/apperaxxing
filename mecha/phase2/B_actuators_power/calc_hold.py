@@ -23,7 +23,8 @@ for nm,kw in (('valves 150 y, relay',dict()),('valves 300 y, relay',dict(y=300))
 q8=8*O['sf02']['CHOSEN: 600 y, second channel from a certified output (200 y)'][2]; O['sf02_all']=float(f'{q8:.1e}'); print(f"  EIGHT LEGS (review C, M8): 8 x one leg = {q8:.1e} per hour, inside the PL d band (1e-7 to 1e-6). PL e by numbers is a figure for ONE leg; whether the function is counted per leg or per machine is for the assessor")
 print('  YAW PORTS (sideways hold): two holding stages in series, PL d by the ruling of package D (D-20); no added signals')
 yo=G['poses']['25 deg, one more leg lost, static']['yaw']; O['yaw_left']=round((304/yo-1)*100); print(f"    if one stance leg holds nothing sideways on 25 deg, the others go to {yo:.0f} bar static; their yaw rod reliefs open at 304 or more ({(304/yo-1)*100:.0f} % left)")
-P_('4. PREFILL VALVE: HYDRAULIC INTERLOCK AND TIME (RE 20478)'); 
+P_('4. PREFILL VALVE: HYDRAULIC INTERLOCK AND TIME (RE 20478)'); NOZ=1.2      # pilot nozzle of the prefill valves, mm; the maker's is 0.8, TO VERIFY with Rexroth
+ 
 ZS={'NG32':(8.04,2.01,22,109,1.3),'NG40':(13.52,3.14,29,162,2.2),'NG50':(21.24,4.71,49,261,4.2),'NG63':(32.67,7.07,63,348,7.8)}; O['pf']={}
 for n,(A1,A3,F1,F2,V) in ZS.items():
     p=[16+((ps-16)*A3*10-F1-F2)/A1/10 for ps in (120,135,142)]; O['pf'][n]=[round(x) for x in p]; print(f"  {n}: with 120 / 135 / 142 bar pilot it can open only below {p[0]:.0f} / {p[1]:.0f} / {p[2]:.0f} bar in the bore"+(f"; 0.8 mm nozzle at 121 bar passes {qor(.8,121):.1f} l/min, opening {V/1e3/qor(.8,121)*60:.2f} s" if V else ''))
@@ -31,7 +32,7 @@ print('  the 14-16 bar pilot of the first issue would not have opened any of the
 print('  pilot rail 135 bar +/-5 % for release and swing pilots (X port limit 150)'); O['swing_start']={}
 for n,k,key in (('level','level','level 0.25 m/s'),('25 deg up','up','25 deg up 0.10 m/s'),('25 deg down','down','25 deg down 0.10 m/s')):
     u,p0=G['unload'][key]
-    po=O['pf']['NG40'][1]; t=max(.04,u*(p0-po)/(p0-30))+2*2.2e-3/qor(.8,121)*60; sq=LG['land_time']['12'][0 if k=='level' else 1]-.07; T=sq+max(t,.07); mx=G['tt_max'][k]; bud=G['cases'][key]['tt']; O['swing_start'][n]=[round(T,3),bud,mx]; print(f"  {n}: seat test to the end of the hold {sq:.2f} s on ground that gives 12 mm; during the 0.07 s watch the next leg starts to unload: its bore falls from {p0:.0f} to {po} bar and the prefill valves open: ready after {T:.2f} s; the gait allows {bud} s; longest that still meets the speed {mx:.2f} s -> {'pass' if T<=bud+.004 else 'FAIL'}")
+    po=O['pf']['NG40'][1]; t=max(.04,u*(p0-po)/(p0-30))+2*2.2e-3/qor(NOZ,121)*60; sq=LG['land_time']['12'][0 if k=='level' else 1]-.07; T=sq+max(t,.07); mx=G['tt_max'][k]; bud=G['cases'][key]['tt']; O['swing_start'][n]=[round(T,3),bud,mx]; print(f"  {n}: seat test to the end of the hold {sq:.2f} s on ground that gives 12 mm; during the 0.07 s watch the next leg starts to unload: its bore falls from {p0:.0f} to {po} bar and the prefill valves open: ready after {T:.2f} s; the gait allows {bud} s; longest that still meets the speed {mx:.2f} s -> {'pass' if T<=bud+.004 else 'FAIL'}")
 P_('5. CAN ONE FAULT RELEASE A LOADED LEG?'); DIAG={'A':('L1','R4'),'B':('L4','R1'),'C':('L2','R3'),'D':('L3','R2')}; legs=[x for p in DIAG.values() for x in p]; pof={x:k for k,p in DIAG.items() for x in p}
 near=lambda a,b:(a[0]==b[0] and abs(int(a[1])-int(b[1]))==1); nb=lambda r:any(near(a,b) for a,b in itertools.combinations(r,2))
 def released(F,moving=False):

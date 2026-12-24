@@ -3,8 +3,8 @@
   "DESIGN: X12, tandem pumps, 80 t": {
    "vmax": [
     0.275,
-    0.112,
-    0.112
+    0.107,
+    0.104
    ],
    "kw275": 336,
    "need": 188,
@@ -95,11 +95,11 @@
  "settled foot load after a lost leg": 372,
  "peak": 484,
  "pack": {
-  "DESIGN: Cummins X12 930 kg dry, tandem pumps": 6767,
-  "X12 and Liebherr PVG 450 D splitter, 288 kg, four drives, 500 kW": 7025,
-  "X12 at the maker's lower figure, 862 kg": 6699,
-  "Volvo TAD1385VE 1 267 kg wet, aftertreatment scaled to 405 kW [A], tandem pumps": 7131,
-  "Volvo and splitter PVG 450 D": 7389
+  "DESIGN: Cummins X12 930 kg dry, tandem pumps": 6773,
+  "X12 and Liebherr PVG 450 D splitter, 288 kg, four drives, 500 kW": 7031,
+  "X12 at the maker's lower figure, 862 kg": 6705,
+  "Volvo TAD1385VE 1 267 kg wet, aftertreatment scaled to 405 kW [A], tandem pumps": 7137,
+  "Volvo and splitter PVG 450 D": 7395
  },
  "tandem": [
   1596,
