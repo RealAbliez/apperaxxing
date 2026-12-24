@@ -1,0 +1,115 @@
+{
+ "params_revision": "P2-0.2",
+ "machine": {
+  "mass_kg": 75590,
+  "weight_kN": 741.5,
+  "cog_walk": [
+   0.36,
+   -0.02,
+   2.04
+  ],
+  "margin_25deg_m": 1.889,
+  "margin_leg_lost_25deg_m": 0.243,
+  "slip_factor": 1.5,
+  "foot_pressure_kPa": 438.0
+ },
+ "foot": {
+  "W1_walking_vertical_incl_1.3": 263.0,
+  "W1_horizontal_any_direction": 123.6,
+  "W4_leg_lost_static_vertical": 365.5,
+  "W5_one_more_foot_not_bearing_static": 350.7,
+  "pose_range": {
+   "reach_from_hip_m": [
+    1.5,
+    1.74
+   ],
+   "height_below_hip_m": [
+    0.77,
+    2.63
+   ]
+  }
+ },
+ "joints": {
+  "hip_torque": 783,
+  "knee_torque": 345,
+  "yaw_torque": 271,
+  "coxa_kingpin_moment": 901,
+  "hip_cyl_force_each_push_pull": [
+   763,
+   68
+  ],
+  "knee_cyl_force_push_pull": [
+   788,
+   -553
+  ],
+  "hip_pin_resultant_max": 1816,
+  "knee_pin_resultant_max": 1078,
+  "pressure_bar_W1": {
+   "hip": 300,
+   "knee": 309
+  },
+  "pressure_bar_W4": {
+   "hip": 343,
+   "knee": 246
+  },
+  "yaw_pressure_bar_W1": 276
+ },
+ "cylinder_pin_length_range_m": {
+  "hip": [
+   0.993,
+   1.507
+  ],
+  "knee": [
+   1.11,
+   1.558
+  ]
+ },
+ "clearance": {
+  "knee_above_foot_min_m": 1.73,
+  "knee_outboard_of_foot_max_m": 0.5,
+  "femur_angle_deg": [
+   -25,
+   31
+  ]
+ },
+ "M1_LC1": {
+  "tool_force_resultant_incl_1.25": 91.7,
+  "foot_vertical_max": 190.1,
+  "foot_shear_share_max": 50.8,
+  "slew_overturning_moment_from_tool": 589,
+  "slew_torque_if_slew_locked": 486,
+  "slew_radial": 91.7,
+  "slew_axial_from_tool": 91.7
+ },
+ "M2_LC2": {
+  "tool_force_resultant_incl_1.25": 141.4,
+  "foot_vertical_max": 221.2,
+  "foot_shear_share_max": 69.6,
+  "slew_overturning_moment_from_tool": 909,
+  "slew_torque_if_slew_locked": 749,
+  "slew_radial": 141.4,
+  "slew_axial_from_tool": 141.4
+ },
+ "slew_dead_load": {
+  "mass_kg": 23345,
+  "cog_x_from_axis_mining_m": 1.47,
+  "moment_kNm": 336
+ },
+ "cab_ROPS_ISO3471_crawler_row_over_59.5t": {
+  "lateral_kN": 756,
+  "lateral_energy_kJ": 153,
+  "vertical_kN": 1482,
+  "longitudinal_kN": 605
+ },
+ "fatigue": {
+  "design_life_h (A-LIFE-1)": 5000,
+  "leg_steps_per_leg": 843750,
+  "cutting_h": 3000.0,
+  "chain_pick_impacts": "high cycle: use endurance limit",
+  "note": "A-LIFE-1 assumes level walking distance at 0.25 m/s for the whole walking share, conservative"
+ },
+ "handling": {
+  "lift_factor": 1.5,
+  "tow_or_recovery_pull_kN": 784
+ }
+}

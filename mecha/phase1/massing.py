@@ -3,7 +3,7 @@ import yaml,math,pathlib,sys; import matplotlib; matplotlib.use('Agg'); import m
 H=pathlib.Path(__file__).resolve().parent; c=yaml.safe_load(open(H/'concepts'/'C4b_octopod_ek160'/'concept.yaml'))
 g=c['leg_geometry']; m={i['name']:i for i in c['masses']}; P=lambda k:[i for n,i in m.items() if k in n][0]
 def leg(f):
-    s=1 if f[1]>0 else -1; y0=f[1]-s*g['nominal_reach_m']; h=(f[0],y0+s*g['coxa_m'],g['femur_joint_height_m']); d=g['nominal_reach_m']-g['coxa_m']; z=h[2]
+    s=1 if f[1]>0 else -1; y0=f[1]-s*(g['nominal_reach_m']+g['coxa_m']); h=(f[0],y0+s*g['coxa_m'],g['femur_joint_height_m']); d=g['nominal_reach_m']; z=h[2]
     L=math.hypot(d,z); a=math.atan2(-z,d)+math.acos((g['femur_m']**2+L*L-g['tibia_m']**2)/(2*g['femur_m']*L))
     return [(f[0],y0,z),h,(f[0],h[1]+s*g['femur_m']*math.cos(a),z+g['femur_m']*math.sin(a)),(f[0],f[1],0)]
 BOX={'hip frame':(9.6,2.6,.6,'#6b7280'),'torso frame':(3.0,2.4,1.1,'#d97706'),'cab with':(1.7,1.3,1.8,'#2563eb'),'engine with':(2.2,1.3,1.3,'#9a6b2f'),'cooling pack':(.6,2.0,1.5,'#9a6b2f'),'slew ring':(1.8,1.8,.35,'#374151')}
