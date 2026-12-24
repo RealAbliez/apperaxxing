@@ -9,8 +9,12 @@ const canvas = $<HTMLCanvasElement>('view'), hud = $('hud'), note = (id: string,
 let mode = 'preview' as 'preview' | 'still' | 'render', frame = 0, playing = false, ready = false; let city: City, film: FilmRendererAPI, gl: THREE.WebGLRenderer, exporter: FilmExporter | null = null;
 let audio: { ctx: AudioContext; buf: AudioBuffer; src?: AudioBufferSourceNode; gain: GainNode } | null = null, soundOn = true, job: AbortController | null = null, busy: Promise<void> = Promise.resolve(), pngReady = false, mp4: Blob | null = null;
 const hm = (s: number) => { s = Math.max(0, Math.round(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60); return h ? `${h} h ${m} min` : m ? `${m} min ${s % 60} s` : `${s} s`; };
-/** only one user of the GPU at a time: cancel the current job and wait until it has really stopped */
-async function own<T>(fn: (signal: AbortSignal) => Promise<T>): Promise<T | undefined> { job?.abort(); await busy; const c = job = new AbortController(); let done!: () => void; busy = new Promise(r => done = r); try { return await fn(c.signal); } catch (e) { if (!c.signal.aborted) { console.error(e); hud.textContent = 'Something went wrong: ' + ((e as Error)?.message ?? e); } } finally { if (job === c) job = null; done(); } }
+/** one user of the GPU at a time, strictly in turn: a new job cancels the current one and starts only when that has really stopped. A job that was overtaken while it waited never starts */
+function own<T>(fn: (signal: AbortSignal) => Promise<T>): Promise<T | undefined> {
+  job?.abort(); const c = job = new AbortController();
+  const run = busy.then(async () => { if (c.signal.aborted) return undefined; try { return await fn(c.signal); } catch (e) { if (!c.signal.aborted) { console.error(e); hud.textContent = 'Something went wrong: ' + ((e as Error)?.message ?? e); } return undefined; } finally { if (job === c) job = null; } });
+  busy = run.then(() => { }); return run;
+}
 
 // ---------- timeline ----------
 $('shots').append(...SHOTS.map(s => { const b = document.createElement('button'); b.style.flex = String(s.end - s.start); b.tabIndex = -1; b.dataset.id = String(s.id); b.textContent = s.name[0] + s.name.slice(1).toLowerCase(); const t = document.createElement('span'); t.textContent = `${s.start}–${s.end} s`; b.append(t); return b; }));
