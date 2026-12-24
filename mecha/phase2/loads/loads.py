@@ -3,7 +3,7 @@ Foot/joint loads are envelopes. kN, kNm, m."""
 import sys,json,math,pathlib,numpy as np; HERE=pathlib.Path(__file__).resolve().parent; sys.path.insert(0,str(HERE.parents[0]/'common')); sys.path.insert(0,str(HERE))
 from machine import f,P,ST,M; from legmodel import *; from leg_trade import sized
 c=M(); l=c['leg_geometry']; S=f.S; O={'params_revision':P['meta']['revision']}
-w,fv=f.walking(c); mass=w['mass_kg']; W=mass*9.81/1e3; fl=w['slope25']['worst_leg_static_kN_after_loss']; far=f.joints(c,fv)['stance_reach_range_m']
+w,fv=f.walking(c); mass=w['mass_kg']; W=mass*9.81/1e3; fl=w['slope25']['worst_leg_static_kN_after_loss']; u=c['gait'].get('uphill_shift_m',0); far=[f.joints(c,fv)['stance_reach_range_m'][0]-u,f.joints(c,fv)['stance_reach_range_m'][1]+u]
 O['machine']={'mass_kg':mass,'weight_kN':round(W,1),'cog_walk':w['cog_walk'],'margin_25deg_m':w['slope25']['min_margin_m'],'margin_leg_lost_25deg_m':w['slope25']['min_margin_after_losing_a_stance_leg_m'],'slip_factor':w['slip_fos_25deg'],'foot_pressure_kPa':w['worst_foot_pressure_kPa']}
 K=c['leg_linkage']; dz=.53+.15+.25     # levelling + rough ground + half a 0.5 m step
 s={k:dict(which=k,n=K[k]['n'],bore=K[k]['bore'],rod=K[k]['rod'],stroke=K[k]['stroke_m'],a=K[k]['base_arm_m'],b=K[k]['lug_arm_m'],g=math.radians(K[k]['offset_deg']),sign=K[k]['sign']) for k in ('hip','knee')}
@@ -27,7 +27,7 @@ def env(r,z,N,h):
     for nm,d,T in (('hip',s['hip'],Th),('knee',s['knee'],Tk)):
         ph=phi(nm,th,kn)+d['g']; L=np.sqrt(d['a']**2+d['b']**2-2*d['a']*d['b']*np.cos(ph)); F=d['sign']*T*L/(d['a']*d['b']*np.sin(ph))/d['n']; out[nm]=(F,L,bar(d,th,kn,T))
     return Th,Tk,out
-G=np.meshgrid(np.linspace(*far,7),np.linspace(-dz,dz,17),[-1,0,1],indexing='ij'); r,d_,sg=[x.ravel() for x in G]; H=l['femur_joint_height_m']
+G=np.meshgrid(np.linspace(*far,7),np.unique(np.r_[np.linspace(-dz,dz,17),-.68,.68]),[-1,0,1],indexing='ij'); r,d_,sg=[x.ravel() for x in G]; H=l['femur_joint_height_m']
 Th,Tk,o=env(r,H+d_,fv,sg*KH*fv); m2=abs(d_)<=.68+1e-9; Th4,Tk4,o4=env(r[m2],H+d_[m2],fl,sg[m2]*math.tan(math.radians(20))*fl)
 O['joints']={'hip_torque':round(float(abs(Th).max())),'knee_torque':round(float(abs(Tk).max())),'yaw_torque':round(KH*fv*(far[1]+l['coxa_m'])),
  'coxa_kingpin_moment':round(float((fv*(r+l['coxa_m'])+sg*KH*fv*(H+d_)).max())),

@@ -1,0 +1,344 @@
+package: E_controls_sensors
+note: 'All prices and lead times are engineering estimates, not quotations. Carried in other bills, model chosen here: joysticks (Gessmann V28 class), displays, emergency stops, trapped keys (Rockwell 440T
+  Prosafe), work lights, foot cameras in D; 56 leg pressure transmitters (Danfoss DST P92S) in B.'
+items:
+- id: E-01
+  name: Safety controller (4 corner, 1 main)
+  assembly: CS
+  qty: 5
+  make_or_buy: buy
+  maker: TTControl / HYDAC
+  model: HY-TTC 580
+  unit_mass_kg: 1.5
+  unit_cost_gbp:
+    value: 2200
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: HYDAC
+  source: S-E1
+  status: 'TO VERIFY: analogue inputs per unit (33 needed), 5 ms task, mass'
+- id: E-02
+  name: Gait computer, prototype
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: dSPACE
+  model: MicroAutoBox III
+  unit_mass_kg: 6
+  unit_cost_gbp:
+    value: 45000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: dSPACE
+  source: S-E8
+  status: 'TO VERIFY: IP rating (goes in sealed box), mass; series unit chosen later'
+- id: E-03
+  name: Perception computer
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: Advantech
+  model: REX-52N
+  unit_mass_kg: 5
+  unit_cost_gbp:
+    value: 5000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: Advantech
+  source: S-E12
+  status: 'TO VERIFY: supply voltage, mass'
+- id: E-04
+  name: Joint angle encoder, redundant
+  assembly: CS
+  qty: 30
+  make_or_buy: buy
+  maker: SIKO
+  model: WV58MR
+  unit_mass_kg: 0.35
+  unit_cost_gbp:
+    value: 650
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: SIKO
+  source: S-E5
+  status: PL d per maker; MTTFd and shock on the leg TO VERIFY
+- id: E-05
+  name: Encoder guard, shaft coupling and bracket
+  assembly: CS
+  qty: 30
+  make_or_buy: make
+  maker: '-'
+  model: '-'
+  unit_mass_kg: 1.0
+  unit_cost_gbp:
+    value: 150
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: machine shop
+  source: '-'
+  status: screws to the sensor pads A provides on the pin ends
+- id: E-06
+  name: 'Pressure transmitter, SIL 2: 16 pilot lines, 13 central, 4 arm. The 56 leg units are in package B bill; use this model there'
+  assembly: CS
+  qty: 33
+  make_or_buy: buy
+  maker: Danfoss
+  model: DST P92S
+  unit_mass_kg: 0.15
+  unit_cost_gbp:
+    value: 240
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Danfoss
+  source: S-E4
+  status: 500 bar range and 16 bar range TO VERIFY
+- id: E-07
+  name: Inertial unit, safety rated
+  assembly: CS
+  qty: 3
+  make_or_buy: buy
+  maker: SIKO
+  model: IMS365R
+  unit_mass_kg: 0.5
+  unit_cost_gbp:
+    value: 1100
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: SIKO
+  source: S-E6
+  status: certificate TO VERIFY (sources disagree)
+- id: E-08
+  name: Ankle load pin, redundant, made to measure (extra mass over a plain pin)
+  assembly: CS
+  qty: 8
+  make_or_buy: buy
+  maker: BROSA
+  model: 0201 family, special
+  unit_mass_kg: 1.5
+  unit_cost_gbp:
+    value: 2800
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 20
+    basis: engineering estimate, no quotation
+  supplier: BROSA
+  source: S-E10
+  status: PL c only; used for diagnosis
+- id: E-23
+  name: Hitch load pin for the feed-force limiter, made to measure
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: BROSA
+  model: 0201 family, special
+  unit_mass_kg: 4
+  unit_cost_gbp:
+    value: 3500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 20
+    basis: engineering estimate, no quotation
+  supplier: BROSA
+  source: S-E10
+  status: needed by package C CR-C3; two-axis version TO VERIFY
+- id: E-09
+  name: Lidar for footholds
+  assembly: CS
+  qty: 4
+  make_or_buy: buy
+  maker: Ouster
+  model: OS0
+  unit_mass_kg: 0.45
+  unit_cost_gbp:
+    value: 7000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Ouster
+  source: S-E7
+  status: current shock data TO VERIFY
+- id: E-10
+  name: People-detection camera set
+  assembly: CS
+  qty: 6
+  make_or_buy: buy
+  maker: Arcure
+  model: Blaxtair AI camera
+  unit_mass_kg: 1.2
+  unit_cost_gbp:
+    value: 2200
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Blaxtair
+  source: S-E13
+  status: no performance level claimed; range TO VERIFY
+- id: E-11
+  name: Lidar bracket with wash and air nozzle
+  assembly: CS
+  qty: 4
+  make_or_buy: make
+  maker: '-'
+  model: '-'
+  unit_mass_kg: 2.0
+  unit_cost_gbp:
+    value: 350
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: machine shop
+  source: '-'
+  status: to design
+- id: E-13
+  name: 'Radio emergency stop: receiver and 5 worn units'
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: Cattron
+  model: Safe-E-Stop
+  unit_mass_kg: 3
+  unit_cost_gbp:
+    value: 9000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: Cattron
+  source: S-E11
+  status: UK 433 MHz version and PL TO VERIFY
+- id: E-15
+  name: Slew pin, mode valve and leg-prop switches
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: various
+  model: TO VERIFY
+  unit_mass_kg: 3
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 6
+    basis: engineering estimate, no quotation
+  supplier: distributor
+  source: '-'
+  status: model open
+- id: E-16
+  name: 'Leg harness: screened, hose-loop routed, sealed connectors'
+  assembly: CS
+  qty: 8
+  make_or_buy: make
+  maker: igus cable
+  model: chainflex CF9 / CF77.UL.D
+  unit_mass_kg: 11
+  unit_cost_gbp:
+    value: 3200
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: harness shop
+  source: S-E16
+  status: flex life at leg radius TO VERIFY
+- id: E-17
+  name: Hip frame, waist and torso harness
+  assembly: CS
+  qty: 1
+  make_or_buy: make
+  maker: '-'
+  model: '-'
+  unit_mass_kg: 85
+  unit_cost_gbp:
+    value: 24000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: harness shop
+  source: '-'
+  status: to design
+- id: E-18
+  name: Corner bracket, guard and moulded M12 junctions (controller itself is IP67, no box)
+  assembly: CS
+  qty: 4
+  make_or_buy: make
+  maker: '-'
+  model: '-'
+  unit_mass_kg: 6
+  unit_cost_gbp:
+    value: 1100
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: panel shop
+  source: '-'
+  status: to design
+- id: E-19
+  name: Main electrics box, fuses, relays, 24 V distribution
+  assembly: CS
+  qty: 1
+  make_or_buy: make
+  maker: '-'
+  model: '-'
+  unit_mass_kg: 45
+  unit_cost_gbp:
+    value: 11000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: panel shop
+  source: '-'
+  status: to design
+- id: E-20
+  name: Network switches, terminators, service port
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: various
+  model: TO VERIFY
+  unit_mass_kg: 4
+  unit_cost_gbp:
+    value: 2500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: distributor
+  source: '-'
+  status: model open
+- id: E-22
+  name: Batteries 12 V 225 Ah, isolators, second alternator (mass only)
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: various
+  model: per package B
+  unit_mass_kg: 145
+  unit_cost_gbp:
+    value: null
+    basis: costed by package B
+  lead_time_weeks:
+    value: null
+    basis: unknown
+  supplier: package B
+  source: package B bom
+  status: mass here as B asked; B bill also lists the set, at 60 kg, which looks low

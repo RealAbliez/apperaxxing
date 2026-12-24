@@ -1,0 +1,461 @@
+# Package D bill of materials. All prices and lead times are engineering estimates, not quotations. TO VERIFY = not confirmed with the maker.
+items:
+- id: D-01
+  name: Post and ring tube RHS 200 x 120 x 12.5, S355NH to EN 10210, Charpy tested at -20 deg C
+  assembly: ROPS
+  qty: 17
+  make_or_buy: buy
+  maker: Tata Steel or equal EN 10210 mill
+  model: size and Charpy certificate TO VERIFY
+  unit_mass_kg: 57.9
+  unit_cost_gbp:
+    value: 180
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: steel stockholder
+  source: calc.py section 2
+  status: unit is 1 m; TO VERIFY that the mill rolls this size in S355NH
+- id: D-02
+  name: Roof plate 10 mm S355 with hatch frame
+  assembly: ROPS
+  qty: 1
+  make_or_buy: make
+  maker: UK fabricator to EN 1090 or equal
+  model: drawing
+  unit_mass_kg: 141
+  unit_cost_gbp:
+    value: 1500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: fabricator
+  source: calc.py section 3
+  status: own design
+- id: D-03
+  name: Floor plate 6 mm with stiffeners
+  assembly: ROPS
+  qty: 1
+  make_or_buy: make
+  maker: UK fabricator
+  model: drawing
+  unit_mass_kg: 112
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: fabricator
+  source: calc.py section 14
+  status: own design
+- id: D-04
+  name: ROPS frame welding, machining, inspection and one spare frame for test
+  assembly: ROPS
+  qty: 1
+  make_or_buy: make
+  maker: UK fabricator
+  model: labour
+  unit_mass_kg: null
+  unit_cost_gbp:
+    value: 45000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: fabricator
+  source: '-'
+  status: one frame is destroyed in the ISO 3471 test
+- id: D-05
+  name: Corner mounts, gussets, captive stops, 16 bolts M30 class 10.9
+  assembly: ROPS
+  qty: 1
+  make_or_buy: make
+  maker: UK fabricator
+  model: drawing; no part number
+  unit_mass_kg: 100
+  unit_cost_gbp:
+    value: 3500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: fabricator
+  source: calc.py section 2
+  status: bolt classes 8.8, 9.8 or 10.9 only (ISO 3471)
+- id: D-06
+  name: Viscous cab isolators, set of 4
+  assembly: Cab
+  qty: 1
+  make_or_buy: buy
+  maker: Trelleborg, or equal
+  model: model TO VERIFY
+  unit_mass_kg: 40
+  unit_cost_gbp:
+    value: 1200
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: Trelleborg
+  source: TO VERIFY
+  status: must be bypassed by captive stops at ROPS load
+- id: D-07
+  name: Cab door with frame, seals, inside and outside release
+  assembly: Cab
+  qty: 1
+  make_or_buy: make
+  maker: UK cab builder
+  model: drawing
+  unit_mass_kg: 95
+  unit_cost_gbp:
+    value: 6000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 14
+    basis: engineering estimate, no quotation
+  supplier: cab builder
+  source: '-'
+  status: own design
+- id: D-08
+  name: Front guard and roof grille, ISO 10262 level II
+  assembly: Cab
+  qty: 1
+  make_or_buy: make
+  maker: UK cab builder
+  model: drawing
+  unit_mass_kg: 110
+  unit_cost_gbp:
+    value: 5000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 14
+    basis: engineering estimate, no quotation
+  supplier: cab builder
+  source: S-D9
+  status: impact test needed
+- id: D-09
+  name: Polycarbonate glazing, hard-coated, 12 mm class, 4.5 m2, with one push-out rear window
+  assembly: Cab
+  qty: 1
+  make_or_buy: buy
+  maker: cab glazing supplier
+  model: grade and thickness TO VERIFY
+  unit_mass_kg: 130
+  unit_cost_gbp:
+    value: 6000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: S-D21
+  status: scratch life in quartz dust TO VERIFY
+- id: D-10
+  name: Lining, acoustic and thermal trim
+  assembly: Cab
+  qty: 1
+  make_or_buy: buy
+  maker: acoustic trim supplier
+  model: material TO VERIFY
+  unit_mass_kg: 90
+  unit_cost_gbp:
+    value: 4000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: calc.py section 8
+  status: must give 27 dB cab reduction, fire-tested foam
+- id: D-11
+  name: Seat, suspended, 4-point belt with buckle switch
+  assembly: Seat
+  qty: 1
+  make_or_buy: buy
+  maker: KAB Seating or GRAMMER
+  model: model TO VERIFY
+  unit_mass_kg: 50
+  unit_cost_gbp:
+    value: 3500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: KAB Seating or GRAMMER
+  source: TO VERIFY
+  status: belt anchorages to ISO 6683
+- id: D-12
+  name: Seat and console roll-levelling cradle, +/-12 deg, 5 deg/s, with spring-applied brake
+  assembly: Seat
+  qty: 1
+  make_or_buy: make
+  maker: machine builder
+  model: drawing
+  unit_mass_kg: 120
+  unit_cost_gbp:
+    value: 18000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 20
+    basis: engineering estimate, no quotation
+  supplier: machine builder
+  source: calc.py section 5
+  status: own design; mock-up first
+- id: D-13
+  name: Consoles, joysticks, pedals, enable levers
+  assembly: Seat
+  qty: 1
+  make_or_buy: buy
+  maker: package E selects
+  model: model by E
+  unit_mass_kg: 60
+  unit_cost_gbp:
+    value: 9000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: '-'
+  status: E owns the electrical design
+- id: D-14
+  name: 24 V electric air conditioning and heater, 4.5 kW cooling
+  assembly: Climate
+  qty: 1
+  make_or_buy: buy
+  maker: mobile air-conditioning supplier
+  model: model TO VERIFY
+  unit_mass_kg: 70
+  unit_cost_gbp:
+    value: 6500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 14
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: calc.py section 10
+  status: 107 A at 24 V assumed by B
+- id: D-15
+  name: Pressuriser and filter unit, 60 m3/h, pre-cleaner, H13 to EN 1822, pressure sensor
+  assembly: Climate
+  qty: 1
+  make_or_buy: buy
+  maker: Sy-Klone or equal
+  model: model and flow TO VERIFY
+  unit_mass_kg: 40
+  unit_cost_gbp:
+    value: 5500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: Sy-Klone or equal
+  source: S-D14
+  status: category claim to EN 15695-1 or ISO 23875 TO VERIFY
+- id: D-16
+  name: Displays and cab electronics
+  assembly: Vision
+  qty: 1
+  make_or_buy: buy
+  maker: Brigade Electronics or package E choice
+  model: BE-970WFM monitor is one candidate
+  unit_mass_kg: 30
+  unit_cost_gbp:
+    value: 4000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Brigade Electronics
+  source: S-D22
+  status: number of screens set by E
+- id: D-17
+  name: Rugged wide-angle camera, IP69K, 184 deg or 120 deg
+  assembly: Vision
+  qty: 19
+  make_or_buy: buy
+  maker: Brigade Electronics or Orlaco
+  model: BN360-300 set or IP-7101C are candidates
+  unit_mass_kg: 1.0
+  unit_cost_gbp:
+    value: 450
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Brigade Electronics, Orlaco
+  source: S-D22
+  status: field of view, delay and heartbeat TO VERIFY
+- id: D-18
+  name: Camera wash and air-blast nozzles
+  assembly: Vision
+  qty: 19
+  make_or_buy: buy
+  maker: TO VERIFY
+  model: TO VERIFY
+  unit_mass_kg: 0.5
+  unit_cost_gbp:
+    value: 120
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: '-'
+  status: needed in dust
+- id: D-19
+  name: Wipers, washers, work lights, mirrors, CO alarm
+  assembly: Cab
+  qty: 1
+  make_or_buy: buy
+  maker: TO VERIFY
+  model: TO VERIFY
+  unit_mass_kg: 30
+  unit_cost_gbp:
+    value: 3500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: '-'
+  status: catalogue items
+- id: D-20
+  name: Roof hatch, descent device, hammer, two extinguishers
+  assembly: Escape
+  qty: 1
+  make_or_buy: buy
+  maker: TO VERIFY
+  model: TO VERIFY
+  unit_mass_kg: 40
+  unit_cost_gbp:
+    value: 3000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: calc.py section 11
+  status: descent device model TO VERIFY
+- id: D-21
+  name: Cab wiring
+  assembly: Cab
+  qty: 1
+  make_or_buy: make
+  maker: machine builder
+  model: drawing
+  unit_mass_kg: 40
+  unit_cost_gbp:
+    value: 3000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: machine builder
+  source: '-'
+  status: E schematic
+- id: D-22
+  name: Side walkway, ladder with heated treads, rails, gate
+  assembly: Escape
+  qty: 1
+  make_or_buy: make
+  maker: UK fabricator
+  model: drawing
+  unit_mass_kg: 160
+  unit_cost_gbp:
+    value: 9000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: fabricator
+  source: calc.py section 11
+  status: route to ground between L2 and L3; mass from the access and guards line
+- id: D-23
+  name: 'Fixed fire suppression: linear heat detection, optical detector, agent tanks, nozzles, panel'
+  assembly: Fire
+  qty: 1
+  make_or_buy: buy
+  maker: Dafo Vehicle Fire Protection
+  model: Forrex system, 5 to 25 l tanks
+  unit_mass_kg: 120
+  unit_cost_gbp:
+    value: 18000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: Dafo Vehicle or UK agent
+  source: S-D23
+  status: 'sizing, PL and approval TO VERIFY; two zones: engine and valves'
+- id: D-24
+  name: Fire-safe shut-off valve on each oil and fuel tank outlet, remote and hand operated
+  assembly: Fire
+  qty: 4
+  make_or_buy: buy
+  maker: TO VERIFY
+  model: TO VERIFY
+  unit_mass_kg: 8
+  unit_cost_gbp:
+    value: 1500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 14
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: S-D24
+  status: package B to include in its circuit
+- id: D-25
+  name: Hot-surface lagging and spray shields
+  assembly: Fire
+  qty: 1
+  make_or_buy: make
+  maker: lagging supplier
+  model: drawing
+  unit_mass_kg: 60
+  unit_cost_gbp:
+    value: 6000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: '-'
+  status: to follow the final exhaust layout
+- id: D-26
+  name: Emergency stop buttons, trapped-key set, sounder and beacon
+  assembly: Safety
+  qty: 1
+  make_or_buy: buy
+  maker: package E selects
+  model: model by E
+  unit_mass_kg: 15
+  unit_cost_gbp:
+    value: 4000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: safety_functions.csv
+  status: '-'
+- id: D-27
+  name: Static cab dust, noise and vibration logger
+  assembly: Safety
+  qty: 1
+  make_or_buy: buy
+  maker: TO VERIFY
+  model: TO VERIFY
+  unit_mass_kg: 5
+  unit_cost_gbp:
+    value: 8000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: '-'
+  status: for commissioning proof of R18

@@ -1,6 +1,6 @@
 # MASTER PARAMETER FILE. Owner: lead engineer only. Sub-agents: read only; send change requests.
 # Every value: value, unit, basis (S = source id in sources/SOURCES.md, A = assumption, D = decision, C = calculated).
-meta: {project: Legged mining mecha, revision: P2-0.3, status: Phase 2 in work, units: "SI (t, kN, kW, MPa, m, deg where named)"}
+meta: {project: Legged mining mecha, revision: P2-0.4, status: Phase 2 in work, units: "SI (t, kN, kW, MPa, m, deg where named)"}
 
 client_decisions:   # answers given before Phase 1
   output_target: none fixed; lead maximises within budget and stability, proposes figure at Phase 1 gate
@@ -94,137 +94,138 @@ machine:
     nominal_reach_m: 1.5
     femur_joint_height_m: 1.7
   leg_linkage:                # D-9, fixed. base_arm: joint pin to cylinder base pin; lug_arm: joint pin to cylinder lug; offset: added to the angle between them
-    hip:  {n: 2, bore: 180, rod: 125, base_arm_m: 0.55, lug_arm_m: 1.40, offset_deg: -25, stroke_m: 0.54, sign: 1}    # base on coxa, above the hip pin; lug on top of femur; pushes femur down
-    knee: {n: 1, bore: 220, rod: 160, base_arm_m: 1.40, lug_arm_m: 0.45, offset_deg: -10, stroke_m: 0.59, sign: -1}   # base on femur 1.40 m from the knee pin; lug on tibia
+    hip:  {n: 2, bore: 190, rod: 130, base_arm_m: 0.55, lug_arm_m: 1.50, offset_deg: -25, stroke_m: 0.54, sign: 1}    # base on coxa, above the hip pin; lug on top of femur; pushes femur down
+    knee: {n: 1, bore: 220, rod: 160, base_arm_m: 1.60, lug_arm_m: 0.52, offset_deg: -5, stroke_m: 0.58, sign: -1}   # base on femur 1.40 m from the knee pin; lug on tibia
     yaw:  {n: 2, bore: 160, rod: 110, arm_m: 0.32, stroke_m: 0.42}
   body_level_capability_deg: 5
   gait:
-    stride_m: 0.8
+    stride_m: 1.0
     phases: [[L4], [L3], [L2], [L1], [R4], [R3], [R2], [R1]]
-    body_shift_xy_per_phase: [[-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0], [-0.6, 0]]
+    body_shift_xy_per_phase: [[-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0], [-0.55, 0.0]]
+    uphill_shift_m: 0.10          # D-10, slopes only, held for the whole crossing
   masses:
   - name: cutting tool
     kg: 3650
-    pos: [4.8, 0.0, 3.0]
-    pos_walk: [3.8, 0.0, 1.8]
-    pos_mine: [4.95, 0.0, 6.0]
+    pos: [5.45, 0.00, 5.97]
+    pos_walk: [4.13, 0.00, 3.55]
+    pos_mine: [5.45, 0.00, 5.97]
     slews: true
-    basis: S2b catalogue mass; CoG 0.75 m behind drum centre [A]
+    basis: 'S2b; positions from package C'
   - name: tool adapter, quick-hitch and pins
-    kg: 350
-    pos: [3.7, 0.0, 3.2]
-    pos_walk: [3.2, 0.0, 2.9]
-    pos_mine: [3.8, 0.0, 6.0]
+    kg: 340
+    pos: [4.30, 0.00, 5.92]
+    pos_walk: [4.03, 0.00, 4.70]
+    pos_mine: [4.30, 0.00, 5.92]
     slews: true
-    basis: 'A: scaled from 50 t class hitch'
+    basis: 'package C'
   - name: stick with stick and tilt cylinders
-    kg: 2300
-    pos: [3.6, 0.0, 3.8]
-    pos_walk: [3.2, 0.0, 3.8]
-    pos_mine: [3.1, 0.0, 5.2]
+    kg: 2242
+    pos: [3.14, 0.00, 5.28]
+    pos_walk: [3.11, 0.00, 5.03]
+    pos_mine: [3.14, 0.00, 5.28]
     slews: true
-    basis: steel 1.7 m x 700 kg/m, cylinders 840 kg, linkage 270 kg (extra_calcs 2)
+    basis: 'package C'
   - name: boom with two lift cylinders, hoses
-    kg: 3400
-    pos: [2.6, 0.0, 3.7]
-    pos_walk: [2.4, 0.0, 3.9]
-    pos_mine: [2.1, 0.0, 4.2]
+    kg: 3044
+    pos: [2.65, 0.00, 4.09]
+    pos_walk: [2.57, 0.00, 4.14]
+    pos_mine: [2.65, 0.00, 4.09]
     slews: true
-    basis: steel 2.6 m x 890 kg/m (Cat 374 boom, review C), cylinders 830 kg, hoses 250 kg
+    basis: 'package C'
   - name: brace and rake arm with blade
-    kg: 3200
-    pos: [2.9, -1.15, 2.3]
-    pos_walk: [2.6, -1.15, 2.6]
-    pos_mine: [3.2, -1.15, 2.2]
+    kg: 2658
+    pos: [2.90, -1.15, 2.30]
+    pos_walk: [2.60, -1.15, 2.60]
+    pos_mine: [3.20, -1.15, 2.20]
     slews: true
-    basis: 'A: 14-16 t class excavator front scaled for 100 kN tip load'
+    basis: 'package C'
   - name: torso frame and arm mounts
-    kg: 5000
-    pos: [0.8, 0.0, 2.9]
+    kg: 4760
+    pos: [0.80, 0.00, 2.90]
     slews: true
-    basis: 2.6 x 2.2 x 1.3 m box, mean 22 mm plate plus arm bosses; between first estimate (3 900) and Cat 374 swing frame (6 450, review C)
+    basis: 'package A'
   - name: cab with ROPS/FOPS, seat, filters, HVAC
     kg: 2400
-    pos: [0.9, 1.1, 3.9]
+    pos: [0.90, 1.15, 3.90]
     slews: true
     basis: 'A: 50 t class cab about 1.0 t plus 1.4 t guard for ROPS loads in extra_calcs 10'
   - name: slew ring, two slew cylinders, lock pin, hose loop
     kg: 1450
-    pos: [1.0, 0.0, 2.15]
-    basis: ring 762 kg Liebherr KUD01800-050VJ15 (B) + cylinders, bolts, stops, travel lock 690 kg
+    pos: [1.00, 0.00, 2.15]
+    basis: 'ring 762 kg Liebherr KUD01800-050VJ15 (B) + cylinders, bolts, stops, travel lock 690 kg'
   - name: engine with aftertreatment, mounts, coupling
     kg: 1750
-    pos: [-2.9, 0.0, 2.3]
-    basis: TAD1385VE 1 215 kg (C) + aftertreatment, mounts, gearbox 535 kg [A]
+    pos: [-2.90, 0.00, 2.30]
+    basis: 'TAD1385VE 1 215 kg (C) + aftertreatment, mounts, gearbox 535 kg [A]'
   - name: cooling pack and fans
     kg: 930
-    pos: [-3.8, 0.0, 2.4]
+    pos: [-3.80, 0.00, 2.40]
     basis: 'A: 1.7 kg per kW rejected at 0.25 m/s walking, 35 deg C'
   - name: pumps and pump gearbox
     kg: 800
-    pos: [-2.1, 0.0, 2.2]
-    basis: 3 x A11VLO260 at 138 kg (B) + splitter gearbox 380 kg [A]
+    pos: [-2.10, 0.00, 2.20]
+    basis: '3 x A11VLO260 at 138 kg (B) + splitter gearbox 380 kg [A]'
   - name: fuel, DEF and tank
     kg: 650
-    pos: [-1.4, 0.0, 2.0]
-    basis: 550 l x 0.84 + 40 l DEF + tank 145 kg
+    pos: [-1.40, 0.00, 2.00]
+    basis: '550 l x 0.84 + 40 l DEF + tank 145 kg'
   - name: hydraulic oil and reservoir
     kg: 1350
-    pos: [-0.9, 0.0, 2.0]
-    basis: 1 100 l oil in tank, lines, cylinders x 0.87 + tank 400 kg
+    pos: [-0.90, 0.00, 2.00]
+    basis: '1 100 l oil in tank, lines, cylinders x 0.87 + tank 400 kg'
   - name: central valves, accumulators, hoses, swivel loop
-    kg: 1500
-    pos: [-0.3, 0.0, 2.0]
-    basis: 'A: main blocks 600, hoses 550, accumulators 350'
+    kg: 1120
+    pos: [-0.30, 0.00, 2.00]
+    basis: 'package B, 380 kg released'
   - name: hip frame
-    kg: 10200
-    pos: [-0.2, 0.0, 1.6]
-    basis: geometry x density at 180 MPa with leg yaw torque (extra_calcs 2)
+    kg: 10050
+    pos: [-0.20, 0.00, 1.60]
+    basis: 'package A'
   - name: electrics, controls, batteries
     kg: 500
-    pos: [-0.5, 0.0, 2.3]
-    basis: A
+    pos: [-0.50, 0.00, 2.30]
+    basis: 'A'
   - name: access, guards, fire suppression, water tank
     kg: 1500
-    pos: [-1.0, 0.0, 2.3]
+    pos: [-1.00, 0.00, 2.30]
     basis: 'A: 700 l water for dust sprays at shift start + 800 kg guards and fixed fire suppression'
   - name: leg L1
-    kg: 3100
-    pos: [4.5, 2.50, 1.35]
-    basis: phase2/loads/leg_trade.py first sizing plus margin
+    kg: 3330
+    pos: [4.50, 2.50, 1.35]
+    basis: 'package A 2 115 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg L2
-    kg: 3100
+    kg: 3330
     pos: [1.33, 2.50, 1.35]
-    basis: phase2/loads/leg_trade.py first sizing plus margin
+    basis: 'package A 2 115 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg L3
-    kg: 3100
+    kg: 3330
     pos: [-1.83, 2.50, 1.35]
-    basis: phase2/loads/leg_trade.py first sizing plus margin
+    basis: 'package A 2 115 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg L4
-    kg: 3100
-    pos: [-5.0, 2.50, 1.35]
-    basis: phase2/loads/leg_trade.py first sizing plus margin
+    kg: 3330
+    pos: [-5.00, 2.50, 1.35]
+    basis: 'package A 2 115 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg R1
-    kg: 3100
-    pos: [4.5, -2.50, 1.35]
-    basis: phase2/loads/leg_trade.py first sizing plus margin
+    kg: 3330
+    pos: [4.50, -2.50, 1.35]
+    basis: 'package A 2 115 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg R2
-    kg: 3100
+    kg: 3330
     pos: [1.33, -2.50, 1.35]
-    basis: phase2/loads/leg_trade.py first sizing plus margin
+    basis: 'package A 2 115 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg R3
-    kg: 3100
+    kg: 3330
     pos: [-1.83, -2.50, 1.35]
-    basis: phase2/loads/leg_trade.py first sizing plus margin
+    basis: 'package A 2 115 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   - name: leg R4
-    kg: 3100
-    pos: [-5.0, -2.50, 1.35]
-    basis: phase2/loads/leg_trade.py first sizing plus margin
+    kg: 3330
+    pos: [-5.00, -2.50, 1.35]
+    basis: 'package A 2 115 kg structure + package B 1 175 kg + 40 kg for 190 mm hip cylinders'
   gait_level:                 # CR-B2; the `gait` block above is the slope gait
-    stride_m: 0.8
+    stride_m: 1.0
     pairs: [[L1, R4], [L4, R1], [L2, R3], [L3, R2]]
     swing_s: 0.80
-    transfer_s: 0.20
+    transfer_s: 0.44            # CR-E1, full landing test each step
     lift_m: 0.25
   power_unit:                 # CR-B3; maker data mostly search excerpts, TO VERIFY
     engine: Volvo Penta TAD1183VE, 315 kW, Stage V
@@ -267,9 +268,19 @@ decisions:
   D-7: output target R11 is at least 30 / 20 / 10 t/h net at 50 / 75 / 100 MPa (client approved)
   D-8: cutting trial and foot-grip rig come before the main spending (client approved)
   D-9: leg cylinder linkage fixed as in machine.leg_linkage; changes only by request to the lead
+  D-10: on slopes the body is held 0.10 m uphill (CR-E2); no sway during the gait
+  D-14: slope leg orders - ahead as `gait.phases`, astern reversed, sideways left L1 L2 R3 R4 L4 L3 R2 R1, turn left L1 L2 L3 L4 R4 R3 R2 R1; pairs only up to 10 deg; stop-and-step gait for 0.5 m steps (CR-E2)
+  D-15: full landing test, including holding-valve vent test, at every step (CR-E1, E4)
+  D-11: neighbouring legs interlocked at 50 deg closing yaw angle (CR-A4)
+  D-12: dust water refilled once per shift, tank stays 700 l (CR-C4)
+  D-13: the second arm is a rake only; bracing has no stability value (CR-C5)
   D-5: no rear spades; R13 and R14 must pass on the feet alone, for force in any direction
   D-6: body levelling and gait interlocked; C4b needs its 5 deg levelling to survive a lost leg on 25 deg
 change_log:
+  P2-0.4 (packages A, C, D):
+    - CR-A1, C2 package masses and arm positions; CR-A2, D1 hip cylinder 190 mm bore on a 1.50 m lug; CR-A3 knee linkage moved (base 1.60, lug 0.52, stroke 0.58) for pressure and fit
+    - CR-E1 stride 1.0 m, transfer 0.44 s; CR-E2 uphill shift and leg orders; CR-E3 reach 1.07-2.03 m for the released manoeuvres
+    - CR-D2 cab centre y 1.15 m; decisions D-10 to D-15
   P2-0.3 (package B requests):
     - CR-B1 hip cylinder stroke 0.57 to 0.54 m
     - CR-B2 level gait recorded; CR-B3 engine and pumps recorded; no mass or load change

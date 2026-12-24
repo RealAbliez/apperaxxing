@@ -1,0 +1,528 @@
+{
+ "walk_slew+0": {
+  "circle_12m_direct_visible_0m": 0.492,
+  "circle_12m_direct_visible_1.5m": 0.817,
+  "circle_widest_masking_m": 6.28,
+  "circle_12m_direct_or_camera_1.0m": 1.0,
+  "circle_12m_worst_with_one_camera_lost": 1.0,
+  "perimeter_1m_direct_visible_0m": 0.262,
+  "perimeter_1m_direct_visible_1.5m": 0.504,
+  "perimeter_1m_direct_or_camera_1.0m": 1.0,
+  "perimeter_1m_worst_with_one_camera_lost": 0.991,
+  "foot_ring_direct": {
+   "L1": 0.41,
+   "L2": 0.08,
+   "L3": 0.18,
+   "L4": 0.23,
+   "R1": 0.0,
+   "R2": 0.0,
+   "R3": 0.0,
+   "R4": 0.0
+  },
+  "foot_ring_direct_small_operator": {
+   "L1": 0.25,
+   "L2": 0.04,
+   "L3": 0.09,
+   "L4": 0.0,
+   "R1": 0.0,
+   "R2": 0.0,
+   "R3": 0.0,
+   "R4": 0.0
+  },
+  "foot_ring_best_camera": {
+   "L1": 0.81,
+   "L2": 0.71,
+   "L3": 0.78,
+   "L4": 0.81,
+   "R1": 0.78,
+   "R2": 0.71,
+   "R3": 0.8,
+   "R4": 0.73
+  },
+  "foot_ring_second_camera": {
+   "L1": 0.73,
+   "L2": 0.71,
+   "L3": 0.72,
+   "L4": 0.73,
+   "R1": 0.73,
+   "R2": 0.71,
+   "R3": 0.72,
+   "R4": 0.71
+  },
+  "foot_ring_all_cameras": {
+   "L1": 0.99,
+   "L2": 0.94,
+   "L3": 0.97,
+   "L4": 0.99,
+   "R1": 0.97,
+   "R2": 0.93,
+   "R3": 0.97,
+   "R4": 0.97
+  }
+ },
+ "high_slew+0": {
+  "circle_12m_direct_visible_0m": 0.522,
+  "circle_12m_direct_visible_1.5m": 0.831,
+  "circle_widest_masking_m": 5.24,
+  "circle_12m_direct_or_camera_1.0m": 1.0,
+  "circle_12m_worst_with_one_camera_lost": 1.0,
+  "perimeter_1m_direct_visible_0m": 0.262,
+  "perimeter_1m_direct_visible_1.5m": 0.533,
+  "perimeter_1m_direct_or_camera_1.0m": 1.0,
+  "perimeter_1m_worst_with_one_camera_lost": 0.991,
+  "foot_ring_direct": {
+   "L1": 0.41,
+   "L2": 0.08,
+   "L3": 0.18,
+   "L4": 0.23,
+   "R1": 0.0,
+   "R2": 0.0,
+   "R3": 0.0,
+   "R4": 0.0
+  },
+  "foot_ring_direct_small_operator": {
+   "L1": 0.25,
+   "L2": 0.04,
+   "L3": 0.09,
+   "L4": 0.0,
+   "R1": 0.0,
+   "R2": 0.0,
+   "R3": 0.0,
+   "R4": 0.0
+  },
+  "foot_ring_best_camera": {
+   "L1": 0.81,
+   "L2": 0.71,
+   "L3": 0.78,
+   "L4": 0.81,
+   "R1": 0.78,
+   "R2": 0.71,
+   "R3": 0.8,
+   "R4": 0.73
+  },
+  "foot_ring_second_camera": {
+   "L1": 0.73,
+   "L2": 0.71,
+   "L3": 0.72,
+   "L4": 0.73,
+   "R1": 0.73,
+   "R2": 0.71,
+   "R3": 0.72,
+   "R4": 0.71
+  },
+  "foot_ring_all_cameras": {
+   "L1": 0.99,
+   "L2": 0.94,
+   "L3": 0.97,
+   "L4": 0.99,
+   "R1": 0.97,
+   "R2": 0.93,
+   "R3": 0.97,
+   "R4": 0.97
+  }
+ },
+ "high_slew+37": {
+  "circle_12m_direct_visible_0m": 0.524,
+  "circle_12m_direct_visible_1.5m": 0.828,
+  "circle_widest_masking_m": 5.55,
+  "circle_12m_direct_or_camera_1.0m": 1.0,
+  "circle_12m_worst_with_one_camera_lost": 1.0,
+  "perimeter_1m_direct_visible_0m": 0.308,
+  "perimeter_1m_direct_visible_1.5m": 0.524,
+  "perimeter_1m_direct_or_camera_1.0m": 1.0,
+  "perimeter_1m_worst_with_one_camera_lost": 0.991,
+  "foot_ring_direct": {
+   "L1": 0.78,
+   "L2": 0.0,
+   "L3": 0.72,
+   "L4": 0.64,
+   "R1": 0.0,
+   "R2": 0.0,
+   "R3": 0.0,
+   "R4": 0.33
+  },
+  "foot_ring_direct_small_operator": {
+   "L1": 0.78,
+   "L2": 0.0,
+   "L3": 0.55,
+   "L4": 0.59,
+   "R1": 0.0,
+   "R2": 0.0,
+   "R3": 0.0,
+   "R4": 0.1
+  },
+  "foot_ring_best_camera": {
+   "L1": 0.73,
+   "L2": 0.74,
+   "L3": 0.72,
+   "L4": 0.8,
+   "R1": 0.76,
+   "R2": 0.71,
+   "R3": 0.72,
+   "R4": 0.73
+  },
+  "foot_ring_second_camera": {
+   "L1": 0.71,
+   "L2": 0.71,
+   "L3": 0.71,
+   "L4": 0.73,
+   "R1": 0.73,
+   "R2": 0.71,
+   "R3": 0.71,
+   "R4": 0.71
+  },
+  "foot_ring_all_cameras": {
+   "L1": 0.93,
+   "L2": 0.96,
+   "L3": 0.95,
+   "L4": 0.98,
+   "R1": 0.97,
+   "R2": 0.93,
+   "R3": 0.97,
+   "R4": 0.93
+  }
+ },
+ "high_slew-37": {
+  "circle_12m_direct_visible_0m": 0.578,
+  "circle_12m_direct_visible_1.5m": 0.85,
+  "circle_widest_masking_m": 5.24,
+  "circle_12m_direct_or_camera_1.0m": 1.0,
+  "circle_12m_worst_with_one_camera_lost": 1.0,
+  "perimeter_1m_direct_visible_0m": 0.194,
+  "perimeter_1m_direct_visible_1.5m": 0.568,
+  "perimeter_1m_direct_or_camera_1.0m": 1.0,
+  "perimeter_1m_worst_with_one_camera_lost": 0.991,
+  "foot_ring_direct": {
+   "L1": 0.8,
+   "L2": 0.0,
+   "L3": 0.0,
+   "L4": 0.19,
+   "R1": 0.41,
+   "R2": 0.0,
+   "R3": 0.0,
+   "R4": 0.0
+  },
+  "foot_ring_direct_small_operator": {
+   "L1": 0.8,
+   "L2": 0.0,
+   "L3": 0.0,
+   "L4": 0.16,
+   "R1": 0.36,
+   "R2": 0.0,
+   "R3": 0.0,
+   "R4": 0.0
+  },
+  "foot_ring_best_camera": {
+   "L1": 0.85,
+   "L2": 0.71,
+   "L3": 0.72,
+   "L4": 0.73,
+   "R1": 0.73,
+   "R2": 0.71,
+   "R3": 0.78,
+   "R4": 0.73
+  },
+  "foot_ring_second_camera": {
+   "L1": 0.73,
+   "L2": 0.71,
+   "L3": 0.71,
+   "L4": 0.71,
+   "R1": 0.71,
+   "R2": 0.71,
+   "R3": 0.72,
+   "R4": 0.71
+  },
+  "foot_ring_all_cameras": {
+   "L1": 0.98,
+   "L2": 0.94,
+   "L3": 0.99,
+   "L4": 0.98,
+   "R1": 0.93,
+   "R2": 0.94,
+   "R3": 0.95,
+   "R4": 0.96
+  }
+ },
+ "cut_high": {
+  "rear_lower_quadrant_direct": 1.0,
+  "rear_lower_quadrant_with_cameras": 1.0,
+  "upper_edge_direct": 0.0,
+  "upper_edge_with_cameras": 0.47,
+  "sight_line_up_deg": 19.7
+ },
+ "cut_low": {
+  "rear_lower_quadrant_direct": 0.0,
+  "rear_lower_quadrant_with_cameras": 0.27,
+  "upper_edge_direct": 0.0,
+  "upper_edge_with_cameras": 0.67,
+  "sight_line_up_deg": -39.2
+ },
+ "cameras": [
+  [
+   "L12",
+   [
+    2.9,
+    1.42,
+    1.75
+   ],
+   [
+    0,
+    0.85,
+    -0.5
+   ],
+   184
+  ],
+  [
+   "L23",
+   [
+    -0.25,
+    1.42,
+    1.75
+   ],
+   [
+    0,
+    0.85,
+    -0.5
+   ],
+   184
+  ],
+  [
+   "L34",
+   [
+    -3.4,
+    1.42,
+    1.75
+   ],
+   [
+    0,
+    0.85,
+    -0.5
+   ],
+   184
+  ],
+  [
+   "LF",
+   [
+    5.25,
+    1.3,
+    1.85
+   ],
+   [
+    -0.1,
+    0.8,
+    -0.55
+   ],
+   184
+  ],
+  [
+   "LB",
+   [
+    -5.75,
+    1.3,
+    1.85
+   ],
+   [
+    0.1,
+    0.8,
+    -0.55
+   ],
+   184
+  ],
+  [
+   "L high rear",
+   [
+    -4.2,
+    1.08,
+    3.3
+   ],
+   [
+    -0.2,
+    0.8,
+    -0.6
+   ],
+   184
+  ],
+  [
+   "R12",
+   [
+    2.9,
+    -1.42,
+    1.75
+   ],
+   [
+    0,
+    -0.85,
+    -0.5
+   ],
+   184
+  ],
+  [
+   "R23",
+   [
+    -0.25,
+    -1.42,
+    1.75
+   ],
+   [
+    0,
+    -0.85,
+    -0.5
+   ],
+   184
+  ],
+  [
+   "R34",
+   [
+    -3.4,
+    -1.42,
+    1.75
+   ],
+   [
+    0,
+    -0.85,
+    -0.5
+   ],
+   184
+  ],
+  [
+   "RF",
+   [
+    5.25,
+    -1.3,
+    1.85
+   ],
+   [
+    -0.1,
+    -0.8,
+    -0.55
+   ],
+   184
+  ],
+  [
+   "RB",
+   [
+    -5.75,
+    -1.3,
+    1.85
+   ],
+   [
+    0.1,
+    -0.8,
+    -0.55
+   ],
+   184
+  ],
+  [
+   "R high rear",
+   [
+    -4.2,
+    -1.08,
+    3.3
+   ],
+   [
+    -0.2,
+    -0.8,
+    -0.6
+   ],
+   184
+  ],
+  [
+   "L high",
+   [
+    0.3,
+    1.95,
+    4.75
+   ],
+   [
+    0,
+    0.8,
+    -0.6
+   ],
+   184
+  ],
+  [
+   "R high",
+   [
+    0.8,
+    -1.2,
+    3.75
+   ],
+   [
+    0,
+    -0.8,
+    -0.6
+   ],
+   184
+  ],
+  [
+   "rear",
+   [
+    -5.15,
+    0,
+    1.95
+   ],
+   [
+    -1,
+    0,
+    -0.35
+   ],
+   184
+  ],
+  [
+   "front low L",
+   [
+    4.75,
+    0.75,
+    1.85
+   ],
+   [
+    1,
+    -0.1,
+    -0.45
+   ],
+   184
+  ],
+  [
+   "front low R",
+   [
+    4.75,
+    -0.75,
+    1.85
+   ],
+   [
+    1,
+    0.1,
+    -0.45
+   ],
+   184
+  ],
+  [
+   "tool right",
+   [
+    2.2,
+    -0.75,
+    3.7
+   ],
+   [
+    0.93,
+    0.18,
+    0.33
+   ],
+   120
+  ],
+  [
+   "tool left",
+   [
+    1.85,
+    0.42,
+    4.95
+   ],
+   [
+    0.97,
+    -0.1,
+    0.2
+   ],
+   120
+  ]
+ ]
+}

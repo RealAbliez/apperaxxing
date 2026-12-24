@@ -1,0 +1,110 @@
+{
+ "  static factor": [
+  1.8504417218248486,
+  1.0,
+  "-",
+  "OK"
+ ],
+ "  worst bolt working load / M30-10.9 preload 393 kN": [
+  0.38188168536834594,
+  1.0,
+  "-",
+  "OK"
+ ],
+ "ring life / need: L10 revolutions over 0.24 M equivalent revolutions (20 deg sweeps every 10 s)": [
+  6.672296511494316,
+  1,
+  "-",
+  "OK"
+ ],
+ "bolt fatigue: 25 % of the M1 moment load into the bolt": [
+  17.20601234743175,
+  27.296296296296294,
+  "MPa",
+  "OK"
+ ],
+ " pin shear (34CrNiMo6, yield 800 at 90 mm)": [
+  78.49024024745982,
+  307.92014356780044,
+  "MPa",
+  "OK"
+ ],
+ " pin bending, 60 mm plate between 2 x 35 mm": [
+  235.47072074237948,
+  533.3333333333334,
+  "MPa",
+  "OK"
+ ],
+ " pin bearing on 60 mm plate": [
+  184.9382716049383,
+  360,
+  "MPa",
+  "OK"
+ ],
+ "leg-to-leg gap, both neighbours at 35 deg toward each other": [
+  0.0,
+  0.1,
+  "m",
+  "FAIL"
+ ],
+ "leg-to-leg gap, level gait, pairs; largest closing angle 15 deg": [
+  1.6942079928601321,
+  0.1,
+  "m",
+  "OK"
+ ],
+ "leg-to-leg gap, slope gait, one leg at a time; largest closing angle 21 deg": [
+  1.4733172405314727,
+  0.1,
+  "m",
+  "OK"
+ ],
+ "coxa cylinder arms (above bracket level) to frame bracket, yaw +/-35": [
+  0.09000000000000008,
+  0.02,
+  "m",
+  "OK"
+ ],
+ "coxa body and yaw arms (between brackets) to spine side, yaw +/-35": [
+  0.08587851465608898,
+  0.02,
+  "m",
+  "OK"
+ ],
+ "femur box and hip cylinders to frame bracket, yaw +/-35": [
+  0.4099999999999999,
+  0.05,
+  "m",
+  "OK"
+ ],
+ "femur to coxa top deck, side view, femur -25 to +31 deg": [
+  0.041491943017622546,
+  0.02,
+  "m",
+  "OK"
+ ],
+ "femur to coxa bottom flange, side view": [
+  0.07687180357266302,
+  0.02,
+  "m",
+  "OK"
+ ],
+ "knee cylinder barrel (264 mm assumed) to femur underside": [
+  0.020577826453317904,
+  0.01,
+  "m",
+  "OK"
+ ],
+ "knee cylinder rod to the start of the tibia inner flange": [
+  0.03772456629443137,
+  0.01,
+  "m",
+  "OK"
+ ],
+ "hip cylinder barrel (216 mm assumed) to femur side": [
+  0.02200000000000002,
+  0.01,
+  "m",
+  "OK"
+ ]
+}

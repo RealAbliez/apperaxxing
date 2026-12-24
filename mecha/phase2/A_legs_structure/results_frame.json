@@ -1,0 +1,294 @@
+{
+ "R": {
+  "spine W1 walking on 25 deg, x1.3": [
+   84.4536752628831,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine W4/W5 a further leg lost or not bearing, 25 deg, static": [
+   115.78439998481495,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine level gait, six feet, 10 deg lean, x1.3": [
+   99.49711486609064,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine level gait, a further leg lost (five feet), 10 deg lean, static": [
+   114.58897627492055,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine uneven ground: only L1, L2, R3, R4 bearing (torsion case)": [
+   103.8475975606366,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine uneven ground: only the four corner feet bearing (hogging/sagging)": [
+   85.9420187430008,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine uneven ground: only the middle four feet bearing": [
+   51.08083038281379,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine M1 cutting": [
+   66.123553339675,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine M2 stall": [
+   81.0336982696434,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "top deck 8 mm between stiffeners at 350 mm: 1.5 x stress / critical": [
+   0.4378658046713337,
+   1,
+   "-",
+   "OK"
+  ],
+  "bottom deck 8 mm between stiffeners at 300 mm": [
+   0.32169732588097993,
+   1,
+   "-",
+   "OK"
+  ],
+  "side web 8 mm, 850 deep, shear + bending, one mid stiffener": [
+   0.4723046881848096,
+   1,
+   "-",
+   "OK"
+  ],
+  "femur flange 16 mm x 368, W4": [
+   0.18499662456566876,
+   1,
+   "-",
+   "OK"
+  ],
+  "tibia web 10 mm x 390, W4": [
+   0.48082170339838687,
+   1,
+   "-",
+   "OK"
+  ],
+  "bracket root at spine web, membrane + bending both ways W1": [
+   130.54689756845656,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "bracket eye net section W1": [
+   82.27563723841467,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "station deck strip, membrane W1 (12 mm x 950)": [
+   117.49538370538517,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine side web shear at a station, slotted (0.55 m net height) W1": [
+   29.886363636363633,
+   103.92304845413264,
+   "MPa",
+   "OK"
+  ],
+  "bracket root at spine web, membrane + bending both ways W4": [
+   160.3512351164436,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "bracket eye net section W4": [
+   101.08208358143108,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "station deck strip, membrane W4 (12 mm x 950)": [
+   144.35230883383312,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine side web shear at a station, slotted (0.55 m net height) W4": [
+   41.53409090909091,
+   103.92304845413264,
+   "MPa",
+   "OK"
+  ],
+  "fatigue bracket plate to side web and deck strip, full penetration T/butt, ground": [
+   0.40217425422823344,
+   1,
+   "-",
+   "OK"
+  ],
+  "fatigue station strip to deck butt weld, two-sided": [
+   0.12952279398225341,
+   1,
+   "-",
+   "OK"
+  ],
+  "fatigue bulkhead to deck fillet across the strip": [
+   0.12952279398225341,
+   1,
+   "-",
+   "OK"
+  ],
+  "lifting eye net section, 60 mm plate, 260 wide, 100 hole": [
+   66.8944178556624,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "lifting eye pin bearing": [
+   112.6642827042735,
+   360,
+   "MPa",
+   "OK"
+  ],
+  "spine stress, whole-machine lift x1.5": [
+   67.34759124999646,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "spine axial from 784 kN recovery pull at one end": [
+   16.59891598915989,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "tow eye, one of two, 784 kN on one (60 mm, 260 wide, 100 hole)": [
+   81.66666666666667,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "stand load, four stands, static, worst pair": [
+   204.94835602941174,
+   300,
+   "kN",
+   "OK"
+  ],
+  "main plates in bending, M2 + dead": [
+   83.43915343915343,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "main plate caps, sideways bending from 749 kNm slew torque": [
+   118.11507936507934,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "cab platform box (600 x 300 x 16) under ROPS lateral 756 kN at 1.5 m, yield 650 allowed": [
+   130.10485454902425,
+   650,
+   "MPa",
+   "OK"
+  ],
+  "crank tube shear at 350 bar": [
+   76.77137586805559,
+   103.92304845413264,
+   "MPa",
+   "OK"
+  ],
+  "crank arm root bending at 350 bar (2 plates 25 x 400)": [
+   161.63494202719482,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "station deck strip through the 0.55 m crank hole, with the 45 mm seat ring as edge stiffening, W4, x 1.5 for the hole": [
+   141.863475922905,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "torso main plates ahead of the ring: lift cylinder base pins 2 x 808 kN at 0.45 m (package C)": [
+   49.098412698412695,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "shoulder boss, 160 pin in 25 + 2 x 20 mm cheeks, bearing, M2": [
+   141.25,
+   360,
+   "MPa",
+   "OK"
+  ],
+  "brace arm post box 500 x 400 x 16 on the torso, 312 kNm (package C)": [
+   76.2288814985473,
+   180,
+   "MPa",
+   "OK"
+  ],
+  "hip frame mass": [
+   10045.181519181071,
+   10200,
+   "kg",
+   "OK"
+  ],
+  "torso frame mass": [
+   4754.090542112367,
+   5000,
+   "kg",
+   "OK"
+  ],
+  "hip frame width over yaw brackets": [
+   3.32,
+   3.5,
+   "m",
+   "OK"
+  ]
+ },
+ "frame": {
+  "top deck": 1397.928,
+  "bottom deck": 1397.928,
+  "side webs": 1040.058432,
+  "station strips, extra thickness": 501.14399999999995,
+  "yaw brackets (16)": 2520.1014904355206,
+  "bulkheads 10 x 8 mm, 70 % solid": 775.4543999999999,
+  "longitudinal stiffeners 10 x (100 x 8)": 665.6800000000001,
+  "yaw cylinder anchors": 176,
+  "slew ring seat ring and drum": 470.92285323219613,
+  "lock housing, stops, slew cylinder brackets, drum windows": 95,
+  "power-pack rails and mounts": 300,
+  "lift, tow and jacking points": 256,
+  "inspection covers, steps, brackets": 180,
+  "bushes, thrust rings, seals": 72.0,
+  "weld metal 2 %": 196.96434351335432
+ },
+ "torso": {
+  "base plate 22 mm": 869.30272,
+  "main plates": 720.63,
+  "caps": 376.8,
+  "cross plates 5 x 14 mm": 483.56000000000006,
+  "arm foot bosses, boxes": 380,
+  "brace arm post, right side": 430,
+  "cab platform box, left side": 260,
+  "side beams": 565.7652000000002,
+  "slew crank and lock lug": 274.81516050232017,
+  "decking, brackets, covers": 240,
+  "lifting eyes": 60,
+  "weld metal 2 %": 93.21746161004641
+ },
+ "module_t": 23.724499999999995
+}

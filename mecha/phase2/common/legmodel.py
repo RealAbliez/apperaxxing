@@ -3,7 +3,7 @@ Hip: 2 cylinders; knee: 1; yaw: 2. Cylinder mass rule (common, from review D6): 
 import math,numpy as np
 from machine import f,P,ST
 KH=f.C['horiz_to_vert_leg_load']; RHO=7850; P_DES,P_REL,SIG=ST['cylinder_design_pressure_bar'],ST['cylinder_relief_bar'],ST['weld_design_stress_mpa']*1e6; UPL=1.45
-BORES={125:90,140:100,160:110,180:125,200:140,220:160,250:180,280:200}     # bore:rod mm, usual ISO 6020/6022 pairs; supplier TO VERIFY by actuator package
+BORES={125:90,140:100,160:110,180:125,190:130,200:140,220:160,250:180,280:200}     # bore:rod mm, usual ISO 6020/6022 pairs; supplier TO VERIFY by actuator package
 area=lambda b:math.pi/4*(b/1e3)**2; ann=lambda b:area(b)-area(BORES[b])
 def cyl_mass(b,st): D,d=b/1e3,BORES[b]/1e3; return RHO*math.pi/4*(((1.2*D)**2-D*D)*(st+.12)+d*d*(st+.20))+90*(b/200)**1.8
 def torques(l,r,z,N,h):

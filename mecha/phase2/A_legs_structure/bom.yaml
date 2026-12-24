@@ -1,0 +1,408 @@
+- id: A-LG-01
+  name: Femur weldment, S690QL box 400 wide, 18/16 mm
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 563.8
+  unit_cost_gbp:
+    value: 11300.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: calc_leg.py
+  status: designed at hand-calculation level
+- id: A-LG-02
+  name: Tibia weldment with forged S690QL ankle stud
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 357.0
+  unit_cost_gbp:
+    value: 7100.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: calc_leg.py
+  status: designed at hand-calculation level
+- id: A-LG-03
+  name: Coxa weldment with hip cylinder arms and yaw arms
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 460.6
+  unit_cost_gbp:
+    value: 9200.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: calc_leg.py
+  status: designed at hand-calculation level
+- id: A-LG-04
+  name: Foot, 450 HB sole, 8 ribs, bolt-on cleats, ball socket
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 226.1
+  unit_cost_gbp:
+    value: 4500.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: calc_leg.py
+  status: designed at hand-calculation level
+- id: A-LG-10
+  name: Hip pin 160/70 x 570, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 72.7
+  unit_cost_gbp:
+    value: 2300.0
+    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: machinist with induction hardening
+  source: calc_leg.py
+  status: bush-side finish and size tolerance TO VERIFY with bush maker
+- id: A-LG-11
+  name: Knee pin 130/50 x 560, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 49.7
+  unit_cost_gbp:
+    value: 1610.0
+    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: machinist with induction hardening
+  source: calc_leg.py
+  status: bush-side finish and size tolerance TO VERIFY with bush maker
+- id: A-LG-12
+  name: Hip cylinder lug pin 160/90 x 810, through the femur, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 87.4
+  unit_cost_gbp:
+    value: 2740.0
+    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: machinist with induction hardening
+  source: calc_leg.py
+  status: bush-side finish and size tolerance TO VERIFY with bush maker
+- id: A-LG-13
+  name: Hip cylinder base pin 110/30 x 240, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  assembly: LG
+  qty: 16
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 16.6
+  unit_cost_gbp:
+    value: 620.0
+    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: machinist with induction hardening
+  source: calc_leg.py
+  status: bush-side finish and size tolerance TO VERIFY with bush maker
+- id: A-LG-14
+  name: Knee cylinder base pin 140/60 x 480, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 47.4
+  unit_cost_gbp:
+    value: 1540.0
+    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: machinist with induction hardening
+  source: calc_leg.py
+  status: bush-side finish and size tolerance TO VERIFY with bush maker
+- id: A-LG-15
+  name: Knee cylinder lug pin 150/60 x 540, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 62.9
+  unit_cost_gbp:
+    value: 2010.0
+    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: machinist with induction hardening
+  source: calc_leg.py
+  status: bush-side finish and size tolerance TO VERIFY with bush maker
+- id: A-LG-16
+  name: Yaw kingpin 180/90 x 240, bolted flange, hollow for hoses, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  assembly: LG
+  qty: 16
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 36.0
+  unit_cost_gbp:
+    value: 1200.0
+    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: machinist with induction hardening
+  source: calc_leg.py
+  status: bush-side finish and size tolerance TO VERIFY with bush maker
+- id: A-LG-17
+  name: Yaw cylinder pin 90 x 200, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  assembly: LG
+  qty: 16
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 10.0
+  unit_cost_gbp:
+    value: 420.0
+    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: machinist with induction hardening
+  source: calc_leg.py
+  status: bush-side finish and size tolerance TO VERIFY with bush maker
+- id: A-LG-18
+  name: Pin retainer plates, bolts, kingpin flanges, set per leg
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 26
+  unit_cost_gbp:
+    value: 400
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 6
+    basis: 'estimate: engineering judgement'
+  supplier: fastener stockist
+  source: calc_leg.py
+  status: designed
+- id: A-LG-20
+  name: Filament-wound composite bushes for hip (2 x 160 x 105), knee (2 x 130 x 100), kingpins (2 x 180 x 105), set per leg
+  assembly: LG
+  qty: 8
+  make_or_buy: buy
+  maker: GGB
+  model: GAR-MAX (210 static / 140 dynamic MPa) or HSG (415 static); part numbers and these bores TO VERIFY
+  unit_mass_kg: 14
+  unit_cost_gbp:
+    value: 1500
+    basis: 'estimate: about GBP 250 per bush'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: GGB
+  source: S-A5, S-A6
+  status: 'TO VERIFY: sizes, wear life in grit'
+- id: A-LG-21
+  name: Dust and grease seals for pins, two per bush, set per leg
+  assembly: LG
+  qty: 8
+  make_or_buy: buy
+  maker: SKF, Trelleborg or Freudenberg
+  model: pin joint lip seals, part not selected
+  unit_mass_kg: 3
+  unit_cost_gbp:
+    value: 500
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 8
+    basis: 'estimate: engineering judgement'
+  supplier: SKF, Trelleborg
+  source: S-A9
+  status: 'TO VERIFY: 130, 160 and 180 mm sizes'
+- id: A-LG-22
+  name: Ankle ball liner, thrust rings and boot, set per leg
+  assembly: LG
+  qty: 8
+  make_or_buy: buy
+  maker: to be selected
+  model: composite spherical liner 180 mm
+  unit_mass_kg: 17
+  unit_cost_gbp:
+    value: 1800
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 16
+    basis: 'estimate: engineering judgement'
+  supplier: bush maker
+  source: calc_leg.py
+  status: 'TO VERIFY: supplier for a 180 mm spherical liner'
+- id: A-HF-01
+  name: Hip frame weldment, box spine 2.10 x 0.86 x 10.6 m, 16 yaw brackets, seat ring, stops
+  assembly: HF
+  qty: 1
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 9973.2
+  unit_cost_gbp:
+    value: 199000.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 36
+    basis: 'estimate: engineering judgement'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: calc_frame.py
+  status: designed at hand-calculation level
+- id: A-HF-02
+  name: Bushes and thrust rings at the frame end of the kingpins, set for machine
+  assembly: HF
+  qty: 1
+  make_or_buy: buy
+  maker: GGB
+  model: as A-LG-20
+  unit_mass_kg: 72
+  unit_cost_gbp:
+    value: 3500
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: GGB
+  source: S-A5
+  status: TO VERIFY
+- id: A-HF-03
+  name: Fold-up access ladder, steps and handrails, left side between L2 and L3
+  assembly: HF
+  qty: 1
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 65
+  unit_cost_gbp:
+    value: 3000
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 8
+    basis: 'estimate: engineering judgement'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: report.md section 7
+  status: mass is inside the 1 500 kg access budget; layout with D
+- id: A-TS-01
+  name: Torso frame weldment with slew crank
+  assembly: TS
+  qty: 1
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 4754.1
+  unit_cost_gbp:
+    value: 95000.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 30
+    basis: 'estimate: engineering judgement'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: calc_frame.py
+  status: designed at hand-calculation level
+- id: A-TS-02
+  name: Slew ring, four-point ball, raceway 1 800 mm, height 109 mm
+  assembly: TS
+  qty: 1
+  make_or_buy: buy
+  maker: Liebherr
+  model: KUD01800-050VJ15-900-000
+  unit_mass_kg: 762
+  unit_cost_gbp:
+    value: 14000
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 30
+    basis: 'estimate: engineering judgement'
+  supplier: Liebherr Components
+  source: S-A1
+  status: limiting-load curve TO VERIFY
+- id: A-TS-03
+  name: Ring bolts M30, 10.9, with hardened washers, both rings
+  assembly: TS
+  qty: 72
+  make_or_buy: buy
+  maker: to be selected
+  model: M30 x about 180, EN 14399-4 or ISO 4014 class 10.9
+  unit_mass_kg: 1.5
+  unit_cost_gbp:
+    value: 14
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 4
+    basis: 'estimate: engineering judgement'
+  supplier: fastener stockist
+  source: S-A1
+  status: length TO VERIFY
+- id: A-TS-04
+  name: Slew travel lock, 90 mm pin, spring in, hydraulic out, two position switches
+  assembly: TS
+  qty: 1
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 45
+  unit_cost_gbp:
+    value: 4000
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 14
+    basis: 'estimate: engineering judgement'
+  supplier: machinist
+  source: calc_slew_clash.py
+  status: designed
+- id: A-SV-01
+  name: 'Service kit, not carried: 16 hip rod collars 190/130, 4 frame stands rated 30 t, 8 leg tie bars'
+  assembly: service
+  qty: 1
+  make_or_buy: buy
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: null
+  unit_cost_gbp:
+    value: 24000
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 12
+    basis: 'estimate: engineering judgement'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: calc_leg.py, calc_frame.py
+  status: 'stands: rated proprietary trestles, model not selected'

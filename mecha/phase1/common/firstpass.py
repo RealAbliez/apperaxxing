@@ -92,7 +92,7 @@ def walking(c):
     th=math.radians(S['slope_walk_deg']['value']); lev=math.radians(c['body_level_capability_deg'])
     lean=max(0,th-lev); acc=C['walk_accel_g']; worst=(9,None); worstlf=(9,None); fmax=0; perleg={}
     shift=np.array(c['gait'].get('body_shift_xy_per_phase') or [[0,0]]*len(c['gait']['phases']),float)
-    for name,off,cosk in (('level',cg[2]*acc,1.0),('slope25',cg[2]*(math.tan(lean)+acc),math.cos(th))):
+    for name,off,cosk in (('level',cg[2]*acc,1.0),('slope25',cg[2]*(math.tan(lean)+acc)-c['gait'].get('uphill_shift_m',0),math.cos(th))):
         mm=9; ml=9; lost=0.
         for ph in range(len(c['gait']['phases'])):
             for fr in (0,1):

@@ -1,0 +1,144 @@
+{
+ "reach": {
+  "right foothold near": {
+   "xy": [
+    5.6,
+    -3.4
+   ],
+   "gap": 0.16,
+   "torso_slew": -10,
+   "swing": -19
+  },
+  "right foothold far": {
+   "xy": [
+    6.2,
+    -3.4
+   ],
+   "gap": 0.44,
+   "torso_slew": -5,
+   "swing": -22
+  },
+  "toe right": {
+   "xy": [
+    5.6,
+    -1.8
+   ],
+   "gap": 0.22,
+   "torso_slew": 10,
+   "swing": -25
+  },
+  "toe centre": {
+   "xy": [
+    5.6,
+    0
+   ],
+   "gap": 0.38,
+   "torso_slew": 30,
+   "swing": -22
+  },
+  "toe centre far": {
+   "xy": [
+    6.2,
+    0
+   ],
+   "gap": 0.6,
+   "torso_slew": 30,
+   "swing": -23
+  },
+  "toe left": {
+   "xy": [
+    5.6,
+    1.8
+   ],
+   "gap": 0.16,
+   "torso_slew": 40,
+   "swing": -7
+  },
+  "left foothold near": {
+   "xy": [
+    5.6,
+    3.4
+   ],
+   "gap": 0.12,
+   "torso_slew": 40,
+   "swing": 10
+  },
+  "left foothold far": {
+   "xy": [
+    6.2,
+    3.4
+   ],
+   "gap": 0.28,
+   "torso_slew": 40,
+   "swing": 5
+  }
+ },
+ "rake_nom": 0.98,
+ "rake_low": 0.54,
+ "cylinders": {
+  "lift": {
+   "n": 2,
+   "bore": 125,
+   "rod": 80,
+   "bar": 189,
+   "stroke": 0.56,
+   "pins": [
+    1.41,
+    1.94
+   ],
+   "kg_each": 86
+  },
+  "stick": {
+   "n": 1,
+   "bore": 160,
+   "rod": 100,
+   "bar": 215,
+   "stroke": 0.79,
+   "pins": [
+    1.32,
+    2.08
+   ],
+   "kg_each": 176
+  },
+  "blade": {
+   "n": 1,
+   "bore": 100,
+   "rod": 70,
+   "bar": 243,
+   "stroke": 0.45,
+   "kg_each": 51
+  },
+  "swing": {
+   "n": 1,
+   "bore": 125,
+   "rod": 80,
+   "bar": 251,
+   "stroke": 0.4,
+   "kg_each": 72
+  }
+ },
+ "stress": {
+  "boom foot": 154,
+  "stick at elbow": 132
+ },
+ "mass_kg": {
+  "boom": 701,
+  "stick": 526,
+  "blade_and_link": 430,
+  "swing_post": 300,
+  "cylinders": 471,
+  "hoses_pins": 230
+ },
+ "total_kg": 2658,
+ "post": {
+  "xy": [
+   2.1,
+   -1.15
+  ],
+  "z": 2.7,
+  "moment_kNm": 312,
+  "bearing_kN": 521,
+  "design_force_kN": 45.0
+ },
+ "park": "swing 20 deg outwards, blade at z about 3.2 while cutting"
+}

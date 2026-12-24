@@ -1,0 +1,255 @@
+{
+ "leg_stiffness_MN_m": {
+  "cylinders only": 23.9,
+  "bench floor": 14.8,
+  "loose rubble": 10.1
+ },
+ "kN_per_10mm_at_that_foot": [
+  78,
+  107,
+  107,
+  78
+ ],
+ "mm_low_until_foot_unloads": 9,
+ "mm_high_until_202kN": 10,
+ "no_sharing_bench floor": {
+  "height sd mm": 10.0,
+  "rms error kN": 82,
+  "rms % of mean": 88,
+  "worst foot, median and 95 % kN": [
+   224,
+   318
+  ],
+  "median feet carrying load": 6.0
+ },
+ "no_sharing_loose rubble": {
+  "height sd mm": 30.0,
+  "rms error kN": 108,
+  "rms % of mean": 116,
+  "worst foot, median and 95 % kN": [
+   281,
+   371
+  ],
+  "median feet carrying load": 5.0
+ },
+ "hip_bar_mean_load": 50,
+ "sensor_drift_estimate_kN": {
+  "5 % of reading": 1.7,
+  "5 % of 500 bar span": 17.6
+ },
+ "sensor_drift_real_load": {
+  "5 % of reading": {
+   "kN": 1.3,
+   "% of mean": 1.4,
+   "worst neighbour kN": 0.6
+  },
+  "5 % of span": {
+   "kN": 12.7,
+   "% of mean": 13.7,
+   "worst neighbour kN": 5.7
+  }
+ },
+ "foot_load_sd_kN": 3.1,
+ "weight_check_kN": 26.2,
+ "sharing_bandwidth_Hz": {
+  "15 ms": 3.0,
+  "35 ms": 1.7
+ },
+ "body_modes_Hz": {
+  "bounce": 6.3,
+  "pitch": 7.9,
+  "body loop at a quarter": 1.6
+ },
+ "settle_30mm_sharing_on": {
+  "lowest_kN": 0,
+  "back_within_20pct_s": 0.4,
+  "ripple_kN": 0.0
+ },
+ "settle_30mm_sharing_off": {
+  "lowest_kN": 0,
+  "back_within_20pct_s": 2.8,
+  "ripple_kN": 0.0
+ },
+ "sharing_gain_margin": 2.75,
+ "yaw_no_pressure_feedback": {
+  "damping at gain 2/s": 0.01,
+  "highest gain for damping 0.35": 0.0
+ },
+ "yaw_with_pressure_feedback": {
+  "10 ms": {
+   "position gain 1/s": 10.5,
+   "damping": 0.37,
+   "pressure gain": 0.052
+  },
+  "15 ms": {
+   "position gain 1/s": 11.0,
+   "damping": 0.35,
+   "pressure gain": 0.048
+  },
+  "35 ms": {
+   "position gain 1/s": null,
+   "damping": 0.29,
+   "pressure gain": 0.028
+  }
+ },
+ "lean_no sway, 5 deg levelling": {
+  "worst surviving foot kN": 336,
+  "hip bar by the D scaling (343 bar at 366 kN)": 315,
+  "margin after losing a leg m": 0.18,
+  "below 350 bar relief": true
+ },
+ "lean_sway 0.10, 5 deg": {
+  "worst surviving foot kN": 314,
+  "hip bar by the D scaling (343 bar at 366 kN)": 294,
+  "margin after losing a leg m": 0.27,
+  "below 350 bar relief": true
+ },
+ "lean_sway 0.10, 3 deg": {
+  "worst surviving foot kN": 328,
+  "hip bar by the D scaling (343 bar at 366 kN)": 307,
+  "margin after losing a leg m": 0.21,
+  "below 350 bar relief": true
+ },
+ "lean_sway 0.10, none": {
+  "worst surviving foot kN": 348,
+  "hip bar by the D scaling (343 bar at 366 kN)": 326,
+  "margin after losing a leg m": 0.12,
+  "below 350 bar relief": true
+ },
+ "imu_window_deg": {
+  "single unit at 25 C": 0.3,
+  "single unit over full temperature": 0.8,
+  "limit minus nominal, package D": 0.4,
+  "proposed (22 deg)": 2.0
+ },
+ "margin_error_joint angles": {
+  "1 sd mm": 9,
+  "mean mm": 0,
+  "1 in 740 mm": -24
+ },
+ "margin_error_body tilt": {
+  "1 sd mm": 9,
+  "mean mm": 0,
+  "1 in 740 mm": -28
+ },
+ "margin_error_mass model": {
+  "1 sd mm": 18,
+  "mean mm": 0,
+  "1 in 740 mm": -52
+ },
+ "margin_error_fluids and mud": {
+  "1 sd mm": 12,
+  "mean mm": 0,
+  "1 in 740 mm": -34
+ },
+ "margin_error_all": {
+  "1 sd mm": 25,
+  "mean mm": 0,
+  "1 in 740 mm": -79
+ },
+ "rock_500kg_mm": 35,
+ "cop_check_mm": [
+  42,
+  40
+ ],
+ "cut_all_feet": [
+  3.0,
+  1.95
+ ],
+ "cut_leg_lost": {
+  "L1": 2.18,
+  "L2": 3.0,
+  "L3": 3.0,
+  "L4": 2.33,
+  "R1": 2.18,
+  "R2": 3.0,
+  "R3": 3.0,
+  "R4": 2.32
+ },
+ "proof_load": {
+  "highest static share in the coming stance kN": [
+   100,
+   185
+  ],
+  "load that can be applied kN": [
+   237,
+   385
+  ],
+  "ratio min / median": [
+   1.77,
+   2.02
+  ],
+  "share of landings that reach 1.1": 1.0
+ },
+ "vent_test_s": 0.058,
+ "phase, level pairs, stride 0.8": {
+  "phase s": 1.07,
+  "swing s": 0.77,
+  "left for transfer s": 0.3,
+  "seat test fits": true,
+  "full test fits": false,
+  "speed with full test m/s": 0.22
+ },
+ "phase, level pairs, stride 1.0": {
+  "phase s": 1.33,
+  "swing s": 0.86,
+  "left for transfer s": 0.48,
+  "seat test fits": true,
+  "full test fits": true,
+  "speed with full test m/s": 0.257
+ },
+ "phase, 25 deg wave, stride 0.8": {
+  "phase s": 1.14,
+  "swing s": 0.89,
+  "left for transfer s": 0.25,
+  "seat test fits": false,
+  "full test fits": false,
+  "speed with full test m/s": 0.086
+ },
+ "phase, 25 deg wave, stride 1.0": {
+  "phase s": 1.43,
+  "swing s": 0.99,
+  "left for transfer s": 0.44,
+  "seat test fits": true,
+  "full test fits": true,
+  "speed with full test m/s": 0.1
+ },
+ "react, pressure wired to the corner safety controller, 5 ms task": {
+  "fault to shut ms": 85,
+  "after detection ms": 69,
+  "load kept %, foot stiffness 10 MN/m": 76,
+  "same, 14.8 MN/m on hard floor": 65
+ },
+ "react, same, 10 ms task": {
+  "fault to shut ms": 95,
+  "after detection ms": 79,
+  "load kept %, foot stiffness 10 MN/m": 74,
+  "same, 14.8 MN/m on hard floor": 61
+ },
+ "react, same, 10 ms task, pilot 30 ms": {
+  "fault to shut ms": 110,
+  "after detection ms": 94,
+  "load kept %, foot stiffness 10 MN/m": 69,
+  "same, 14.8 MN/m on hard floor": 55
+ },
+ "react, pressure over CAN to one central controller, 10 ms": {
+  "fault to shut ms": 126,
+  "after detection ms": 110,
+  "load kept %, foot stiffness 10 MN/m": 65,
+  "same, 14.8 MN/m on hard floor": 48
+ },
+ "react, 5 mm cylinder movement on CAN encoders": {
+  "fault to shut ms": 211,
+  "after detection ms": 91,
+  "load kept %, foot stiffness 10 MN/m": 41,
+  "same, 14.8 MN/m on hard floor": 12
+ },
+ "react_plus20": {
+  "5 ms task, valves 20 % slower ms": 96,
+  "10 ms task, pilot 30 ms, valves 20 % slower ms": 124
+ },
+ "gait_stop_mm": {
+  "body": 28,
+  "swing foot": 256
+ }
+}

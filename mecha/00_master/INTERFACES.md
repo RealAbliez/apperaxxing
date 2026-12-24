@@ -1,4 +1,4 @@
-# Interface document, revision P2-1.1 (lead-owned; change requests to the lead)
+# Interface document, revision P2-1.2 (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -9,41 +9,41 @@ Positive rotation is right-handed about the joint axis; pitch joints positive ab
 HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm and tool | AB brace arm | PW power and fluid | CS control and sensors.
 
 ## 3. Machine data (params.yaml `machine` governs if anything here differs)
-**Mass budget, kg.** "Base" is what a package may use; the lead holds 15 % growth on top (75 590 kg total).
+**Mass budget, kg.** "Base" is what a package may use; the lead holds 15 % growth on top (75 709 kg total, 65 834 base).
 | Assembly | Base | Owner | Contents |
 |---|---|---|---|
-| LG eight legs | 24 800 (3 100 each) | A structure 1 910, B cylinders and services 1 190 per leg | coxa, femur, tibia, foot, pins; cylinders, valve block, hoses, sensors |
-| HF hip frame, access, guards, water | 11 700 | A | frame 10 200; the rest 1 500 (fire kit and guards per D) |
-| TS torso frame; cab; slew set | 5 000; 2 400; 1 450 | A; D; A | slew ring, slew cylinders (B sizes them), lock pin, hose loop |
-| AC cutter; hitch; stick; boom | 3 650; 350; 2 300; 3 400 | C | |
-| AB brace and rake arm | 3 200 | C | |
-| PW power | 6 980 | B | engine set 1 750, cooling 930, pumps 800, fuel and DEF 650, oil and tank 1 350, central valves 1 500 |
+| LG eight legs | 26 640 (3 330 each) | A structure 2 115, B cylinders and services 1 215 per leg | coxa, femur, tibia, foot, pins; cylinders, valve block, hoses, sensors |
+| HF hip frame, access, guards, water | 11 550 | A | frame 10 050; the rest 1 500 (fire kit and guards per D) |
+| TS torso frame; cab; slew set | 4 760; 2 400; 1 450 | A; D; A | slew ring, slew cylinders (B sizes them), lock pin, hose loop |
+| AC cutter; hitch; stick; boom | 3 650; 340; 2 242; 3 044 | C | |
+| AB rake arm (bracing has no stability value, D-13) | 2 658 | C | |
+| PW power | 6 600 | B | engine set 1 750, cooling 930, pumps 800, fuel and DEF 650, oil and tank 1 350, central valves 1 120 |
 | CS electrics and controls | 500 | E | |
 
 **Positions, m.** Feet x = +4.50, +1.33, -1.83, -5.00; y = +/-3.40. Yaw axis (vertical) y = +/-1.45. Hip pitch pin y = +/-1.90, z = 1.70 in the nominal stance. Femur 2.00, tibia 1.80 (knee pin to foot ankle at ground level; foot height inside this length). Waist axis x = 1.00, y = 0; slew ring plane z about 2.15; range +/-40 deg. Cab centre (0.9, 1.1, 3.9). Cut points: params `tool.cut_points`.
 
 **Leg cylinder linkage (D-9, fixed).** Angles in the leg plane, 0 = outward horizontal, femur angle = th.
-- Hip (2 off, side by side): base pin on the coxa 0.55 m from the hip pin, at 65 deg above horizontal: 0.23 m outboard, 0.50 m up. Lug on the femur axis line 1.40 m from the hip pin. Pin-to-pin 0.99-1.51 m.
-- Knee (1 off): base pin 1.40 m from the knee pin toward the hip, lug 0.45 m from the knee pin on the tibia, with a combined offset of -10 deg between them. Pin-to-pin 1.11-1.56 m.
+- Hip (2 off, side by side): base pin on the coxa 0.55 m from the hip pin, at 65 deg above horizontal: 0.23 m outboard, 0.50 m up. Lug on the femur axis line 1.50 m from the hip pin. Bore 190, rod 130, stroke 0.54 m; pin-to-pin 1.08-1.62 m.
+- Knee (1 off): base pin 1.60 m from the knee pin toward the hip, lug 0.52 m from the knee pin on the tibia, with a combined offset of -5 deg between them. Bore 220, rod 160, stroke 0.58 m; pin-to-pin 1.275-1.855 m.
 - Yaw (2 off): 0.32 m effective arm, +/-35 deg.
 
-**Leg pose envelope.** Reach 1.50-1.74 m from hip pin to ankle, ankle 0.77-2.63 m below the hip pin; swing foot lift 0.65 m; yaw +/-35 deg; femur -25 to +31 deg.
+**Leg pose envelope.** Reach 1.40-1.86 m from hip pin to ankle at full W1 load, 1.07-2.03 m in the other released manoeuvres (E checks their pressures); ankle 0.77-2.63 m below the hip pin; swing foot lift 0.65 m; yaw +/-35 deg; femur -26 to +31 deg. Neighbouring legs interlocked at 50 deg closing yaw angle (D-11). Body held 0.10 m uphill on slopes (D-10). Stride 1.0 m.
 
 ## 4. Loads (phase2/loads/loads.json; quasi-static, Phase 4 will confirm dynamics)
 | Case | Load |
 |---|---|
-| W1 worst leg walking, 1.3 dynamic factor included | 263 kN vertical with 124 kN horizontal in any direction |
-| W4 one leg lost on 25 deg, static | 366 kN vertical; 0.36 x that horizontal |
-| W5 one more foot not bearing, static | 351 kN |
-| Hip / knee / yaw torque (W1) | 783 / 345 / 271 kNm |
-| Hip cylinder, each; knee cylinder | +763 / +68 kN; +788 / -553 kN (push +) |
-| Hip pin; knee pin; moment on kingpin set | 1 816 kN; 1 078 kN; 901 kNm |
+| W1 worst leg walking, 1.3 dynamic factor included | 256 kN vertical with 120 kN horizontal in any direction |
+| W4 one leg lost on 25 deg, static | 340 kN vertical; 0.36 x that horizontal |
+| W5 one more foot not bearing, static | 361 kN |
+| Hip / knee / yaw torque (W1) | 792 / 358 / 278 kNm |
+| Hip cylinder, each; knee cylinder | +765 / +41 kN; +700 / -540 kN (push +). Pressures: W1 hip 270, knee 301, yaw 283 bar; W4 hip 304, knee 248 |
+| Hip pin; knee pin; moment on kingpin set | 1 814 kN; 983 kN; 908 kNm |
 | M1 cutting, 1.25 factor included | 91.7 kN resultant at the tool, any direction; foot 190 kN with 51 kN shear |
 | M2 stall, 1.25 factor included | 141.4 kN resultant at the tool, any direction; foot 221 kN with 70 kN shear |
-| Slew ring: tool overturning; dead load | M2 909 kNm; 336 kNm from 23 345 kg |
+| Slew ring: tool overturning; dead load | M2 909 kNm; 359 kNm from 21 958 kg |
 | Slew torque if locked: M1; M2 | 486; 749 kNm (passive relief must open first; B sets it) |
-| ROPS (ISO 3471 crawler row above 59.5 t) | lateral 756 kN and 153 kJ; vertical 1 482 kN; longitudinal 605 kN |
-| Design life (A-LIFE-1) | 5 000 h: 0.84 million steps per leg, 3 000 h cutting |
+| ROPS (ISO 3471 crawler row above 59.5 t) | lateral 757 kN and 154 kJ; vertical 1 485 kN; longitudinal 606 kN |
+| Design life (A-LIFE-1) | 5 000 h: 0.68 million steps per leg, 3 000 h cutting |
 | Lifting / recovery pull | 1.5 factor / 784 kN |
 
 Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design, 350 bar relief). Fatigue is to be checked separately, not assumed.
@@ -64,3 +64,12 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - Arm supply 320 bar with 350 bar port reliefs: 400 l/min with the cutter off, 130 l/min while cutting. A holding valve on every arm cylinder (C).
 - 1 095 l HVLP 46 in total, 480 l in the tank; 550 l fuel. Accumulators dump on stop (D).
 - Per leg: 5 CAN valve sections, pilots SE1/WE1 from the gait computer, SE2/WE2/V1 from the safety controller. A landing test must pass before the next leg lifts; safety reaction 0.10 s (E).
+
+## 8. Agreed between packages (P2-1.2)
+- **Frame and torso (A):** recess the torso spine front to x = 4.85 m for |y| < 1.05 m (CR-C1). Torso deck steps down to z = 2.95 m for y > 0.40 m; cab centre (0.9, 1.15, 3.9) (CR-D2). Walkway and ladder between L2 and L3; each cab corner mount carries 869 kN pull and 316 kN shear (CR-D3).
+- **Arm loads on the torso (C):** shoulder pin 1 469 kN per side at (1.90, z 3.00) with 141 kN sideways; lift cylinder bases 814 kN each at (2.44, +/-0.44, 2.41); rake post at (2.10, -1.15), 312 kNm. Walking pose: drum at x 4.20, z 2.80.
+- **Feed force (B, C, E):** a pose-dependent limiter on the arm cylinders keeps the tool within M2 (CR-C3). Its response must be shown.
+- **Tanks (B, D):** remote shut-off valves on every oil and fuel outlet (CR-D4).
+- **Safety reaction (B, E):** wired pressure sensors to corner safety controllers, 85 ms calculated; trigger is a 10 bar pressure mismatch, not cylinder movement; pilot coils without freewheel diodes; pressure tap on each SE and WE pilot line; yaw damping in the valve or corner node (CR-E4).
+- **Dust water:** 700 l tank, one refill per shift (D-12).
+- **Batteries and second alternator** are in E's mass and cost, not B's (CR-E6).

@@ -1,0 +1,517 @@
+{
+ "ccf": 80,
+ "sf": [
+  {
+   "id": "SF01",
+   "name": "Leg release inhibit",
+   "required": "e",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    19,
+    18
+   ],
+   "MTTFd_used": 19,
+   "DCavg": 90,
+   "PL_table": "d",
+   "PFHd": 9.4e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": false
+  },
+  {
+   "id": "SF02",
+   "name": "Load holding, valve fault or power loss (per leg)",
+   "required": "e",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    22,
+    16
+   ],
+   "MTTFd_used": 19,
+   "DCavg": 93,
+   "PL_table": "d",
+   "PFHd": 7.5e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": false
+  },
+  {
+   "id": "SF02",
+   "name": "Load holding, hose burst (one port, one valve)",
+   "required": "e",
+   "provisional": false,
+   "category": "2",
+   "MTTFd": [
+    35
+   ],
+   "MTTFd_used": 35,
+   "DCavg": 92,
+   "PL_table": "d",
+   "PFHd": 4.7e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": false
+  },
+  {
+   "id": "SF03",
+   "name": "Landing proof",
+   "required": "e",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    46,
+    38
+   ],
+   "MTTFd_used": 42,
+   "DCavg": 91,
+   "PL_table": "d",
+   "PFHd": 3.7e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": false
+  },
+  {
+   "id": "SF04",
+   "name": "Lean limit and levelling",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    60,
+    46
+   ],
+   "MTTFd_used": 53,
+   "DCavg": 94,
+   "PL_table": "d",
+   "PFHd": 3e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF05",
+   "name": "No unexpected start",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    46,
+    38
+   ],
+   "MTTFd_used": 42,
+   "DCavg": 91,
+   "PL_table": "d",
+   "PFHd": 3.7e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF06",
+   "name": "Emergency stop, legs (cutter as SF08)",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    18,
+    19
+   ],
+   "MTTFd_used": 18,
+   "DCavg": 95,
+   "PL_table": "d",
+   "PFHd": 6.6e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF06",
+   "name": "Emergency stop, engine",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    23,
+    50
+   ],
+   "MTTFd_used": 38,
+   "DCavg": 77,
+   "PL_table": "d",
+   "PFHd": 7.1e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF07",
+   "name": "Operator present, belted, door shut",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    24,
+    21
+   ],
+   "MTTFd_used": 23,
+   "DCavg": 91,
+   "PL_table": "d",
+   "PFHd": 7.1e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF08",
+   "name": "Cutter stop; no cutting while walking",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    46,
+    38
+   ],
+   "MTTFd_used": 42,
+   "DCavg": 92,
+   "PL_table": "d",
+   "PFHd": 3.5e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF10",
+   "name": "Slew speed and angle",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    46,
+    38
+   ],
+   "MTTFd_used": 42,
+   "DCavg": 92,
+   "PL_table": "d",
+   "PFHd": 3.5e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF11",
+   "name": "Stop cutting on slip, unloading or lean",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    19,
+    32
+   ],
+   "MTTFd_used": 26,
+   "DCavg": 91,
+   "PL_table": "d",
+   "PFHd": 6.2e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF12",
+   "name": "Slope and friction limit",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    60,
+    46
+   ],
+   "MTTFd_used": 53,
+   "DCavg": 94,
+   "PL_table": "d",
+   "PFHd": 3e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF16",
+   "name": "Foot-camera integrity",
+   "required": "c",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    10,
+    10
+   ],
+   "MTTFd_used": 10,
+   "DCavg": 90,
+   "PL_table": "d",
+   "PFHd": 2.6e-06,
+   "PL_formula": "c",
+   "PL": "c",
+   "ok": true
+  },
+  {
+   "id": "EX1",
+   "name": "Maintenance key: pumps isolated, accumulators dumped",
+   "required": "d",
+   "provisional": true,
+   "category": "3",
+   "MTTFd": [
+    60,
+    60
+   ],
+   "MTTFd_used": 60,
+   "DCavg": 92,
+   "PL_table": "d",
+   "PFHd": 2.9e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "EX2",
+   "name": "Exclusion-zone key: no walking, slewing, cutting",
+   "required": "d",
+   "provisional": true,
+   "category": "3",
+   "MTTFd": [
+    46,
+    38
+   ],
+   "MTTFd_used": 42,
+   "DCavg": 91,
+   "PL_table": "d",
+   "PFHd": 3.7e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "EX4",
+   "name": "Feed-force limiter on the arm (package C)",
+   "required": "d",
+   "provisional": true,
+   "category": "3",
+   "MTTFd": [
+    16,
+    38
+   ],
+   "MTTFd_used": 28,
+   "DCavg": 91,
+   "PL_table": "d",
+   "PFHd": 6.4e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "EX3",
+   "name": "Radio stop on ground staff (does SF06)",
+   "required": "d",
+   "provisional": true,
+   "category": "3",
+   "MTTFd": [
+    46,
+    38
+   ],
+   "MTTFd_used": 42,
+   "DCavg": 95,
+   "PL_table": "d",
+   "PFHd": 3.2e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  }
+ ],
+ "PLe": [
+  [
+   "SF01",
+   19,
+   18,
+   2e-07,
+   "d"
+  ],
+  [
+   "SF02",
+   22,
+   16,
+   2e-07,
+   "d"
+  ],
+  [
+   "SF03",
+   46,
+   38,
+   7.8e-08,
+   "e"
+  ]
+ ],
+ "enc24": 1.0742188140364045e-06,
+ "minus20": [
+  [
+   "SF01",
+   "Leg release inhibit",
+   "c",
+   1.3e-06
+  ],
+  [
+   "SF02",
+   "Load holding, valve fault or power loss (per leg)",
+   "c",
+   1e-06
+  ],
+  [
+   "SF02",
+   "Load holding, hose burst (one port, one valve)",
+   "c",
+   5.4e-07
+  ],
+  [
+   "SF16",
+   "Foot-camera integrity",
+   "b",
+   3.9e-06
+  ]
+ ],
+ "sf02_no_vent_test": [
+  65,
+  "c"
+ ],
+ "bus safety bus per corner": 26,
+ "bus valve bus per corner": 54,
+ "bus safety backbone A": 54,
+ "bus safety backbone B": 54,
+ "margin_ops_k": 34,
+ "load24": [
+  [
+   "safety controllers",
+   5,
+   12,
+   1,
+   60
+  ],
+  [
+   "gait computer",
+   1,
+   80,
+   1,
+   80
+  ],
+  [
+   "perception computer",
+   1,
+   100,
+   1,
+   100
+  ],
+  [
+   "joint encoders",
+   24,
+   1.2,
+   1,
+   29
+  ],
+  [
+   "pressure transmitters",
+   89,
+   0.5,
+   1,
+   44
+  ],
+  [
+   "ankle pins, inertial units, switches",
+   1,
+   30,
+   1,
+   30
+  ],
+  [
+   "lidars",
+   4,
+   20,
+   1,
+   80
+  ],
+  [
+   "people-detection cameras",
+   6,
+   5,
+   1,
+   30
+  ],
+  [
+   "displays, joysticks, radio stop",
+   1,
+   75,
+   1,
+   75
+  ],
+  [
+   "40 CMA sections",
+   40,
+   9,
+   0.6,
+   216
+  ],
+  [
+   "pilot coils SE1 WE1 SE2 WE2 V1",
+   40,
+   30,
+   0.55,
+   660
+  ],
+  [
+   "other coils: mode, dump, pumps, slew pin",
+   8,
+   30,
+   0.6,
+   144
+  ],
+  [
+   "work lights",
+   10,
+   50,
+   1,
+   500
+  ],
+  [
+   "beacons, horns, exclusion signs",
+   1,
+   60,
+   1,
+   60
+  ],
+  [
+   "engine ECU, aftertreatment, sensors",
+   1,
+   250,
+   0.8,
+   200
+  ],
+  [
+   "fans, wipers, washers, grease, fire panel",
+   1,
+   350,
+   0.6,
+   210
+  ]
+ ],
+ "run_W": 2518,
+ "conn_W": 3488,
+ "stopped_W": 405,
+ "hold_h": 8.0,
+ "signals": [
+  311,
+  216
+ ],
+ "counts": {
+  "P92S": 89,
+  "WV58MR": 30,
+  "IMS365R": 3
+ },
+ "mass_kg": 495,
+ "cost_gbp": 242120,
+ "staff_py": 48.0
+}
