@@ -55,3 +55,7 @@ Rain chains, clay-doll coats, stair-stepped fine metal, floating gold railing, f
 # After the usage limit (24 Dec)
 Shot 5 round 3 waits only for the Tether interiors (src/arch-low/wound.ts). Falls, ribs, floor-lit towers, winch houses and the blown lamp are in.
 Shot 2 round 2 frame: out/critic/s2_r2.png. A fresh judge compares it blind with round 1; the critic only critiques.
+
+# Blind judge (fresh, saw neither before), shot 2 round 1 against round 2: round 2 wins, "clear"
+Bring back from round 1: cooler, bluer gap for warm/cold separation (slate blue, still not turquoise); umbrella rim clear of the lantern at (1010,270); pointed awning fringe at (1700,285), the new one looks like hanging gloves.
+Also: far windows verge on confetti (1270,200); menu faint on the right; HIGH WATER cut off and ghosted.
