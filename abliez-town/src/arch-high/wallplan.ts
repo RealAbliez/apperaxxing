@@ -47,7 +47,7 @@ function plan() {
   butts.forEach((B, i) => { const h = (k: number) => hash2(B.seed % 9973, k); if (B.kind === 'major') { if (!B.slim) B.w *= lerp(0.72, 1.55, h(1) ** 1.4); return; } const west = B.s < 300; /* the marching row left of the Spindle keeps its beat */ if (bays[i].type === 'letters' || (!west && h(2) < 0.2)) { B.top = 0; return; } B.s += (h(3) - 0.5) * (west ? 12 : 30); B.w *= Math.exp(west ? lerp(-0.22, 0.34, h(4)) : lerp(-0.45, 0.5, h(4))); B.d *= lerp(0.9, 1.6, h(5)); if (h(6) < (west ? 0.1 : 0.28)) { B.broken = true; B.top = lerp(260, 640, h(7)); } });
   // the breaks one can see over the whale and between the towers in shot 5, one to a rib, never two alike side by side
   for (const [i, kind, y0, y1] of [[10, 'spall', 640, 742], [11, 'gap', 668, 726], [13, 'spall', 742, 872], [18, 'gap', 560, 622], [21, 'spall', 430, 540], [32, 'spall', 690, 800], [35, 'gap', 690, 752], [39, 'spall', 540, 640]] as const) { const B = butts[i]; if (B && B.top > 0) { B.hurt = { kind, y0, y1 }; B.broken = false; if (B.top < y1 + 60) B.top = 955; } }
-  for (const [i, k] of [[9, 0.8], [12, 0.85], [16, 0.8], [22, 0.6]] as const) if (butts[i]) butts[i].dim = k; // some of the marching row stand in the shade of their neighbours
+  for (const [i, k] of [[9, 0.8], [11, 0.3], [12, 0.85], [16, 0.8], [22, 0.6]] as const) if (butts[i]) butts[i].dim = k; // some of the marching row stand in the shade of their neighbours
   // a gate's section must not have terraces across the leaf
   for (const b of bays) if (b.type === 'gate' || b.type === 'letters' || b.type === 'plug') sections[b.sec].terraces = sections[b.sec].terraces.filter(t => t.y < 330 || t.y > 850);
   const secAt = (q: number) => { for (const x of sections) if (q >= x.s0 && q < x.s1) return x; return sections[q < 0 ? 0 : sections.length - 1]; };
@@ -71,9 +71,9 @@ function plan() {
 }
 export const PLAN = plan();
 /** what the water comes out of. s, y = the lip */
-export interface Source { s: number; y: number; w: number; kind: 'crack' | 'pipe' | 'plug' | 'sluice'; seed: number }
+export interface Source { s: number; y: number; w: number; kind: 'burst' | 'crack' | 'pipe' | 'plug' | 'sluice'; seed: number }
 /** every fall that is not a gate or the old plug needs a wound to come from. The first is the great fall of shot 5, whose place is fixed in atmos/reveal.ts (HERO) */
-export const SOURCES: Source[] = [{ s: 886, y: 784, w: 19, kind: 'crack', seed: 3 }, ...PLAN.leaks.filter(l => l.kind === 'crack' || l.kind === 'sluice').filter(l => !PLAN.bays.some(b => b.type === 'plug' && l.a * R > b.s0 && l.a * R < b.s1)).map((l, i): Source => ({ s: l.a * R, y: l.pos[1], w: Math.max(l.width, 6), kind: l.kind === 'sluice' ? 'sluice' : (['pipe', 'crack', 'plug'] as const)[i % 3], seed: 10 + i }))];
+export const SOURCES: Source[] = [{ s: 886, y: 784, w: 19, kind: 'burst', seed: 3 }, ...PLAN.leaks.filter(l => l.kind === 'crack' || l.kind === 'sluice').filter(l => !PLAN.bays.some(b => b.type === 'plug' && l.a * R > b.s0 && l.a * R < b.s1)).map((l, i): Source => ({ s: l.a * R, y: l.pos[1], w: Math.max(l.width, 6), kind: l.kind === 'sluice' ? 'sluice' : (['crack', 'plug'] as const)[i % 2], seed: 10 + i }))];
 for (const q of SOURCES) { if (Math.abs(q.s + 718) < 12) q.kind = 'pipe'; if (Math.abs(q.s - 3638) < 12) q.kind = 'plug'; }
 const wounds = new Map<number, Source[]>(); for (const q of SOURCES) for (let i = Math.floor((q.s - 130) / 60); i <= Math.floor((q.s + 130) / 60); i++) wounds.set(i, [...(wounds.get(i) ?? []), q]);
 /** the wet round a wound: a black halo, then a stain that widens as it runs down. 1 = dry */
