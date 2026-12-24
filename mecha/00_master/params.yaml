@@ -291,7 +291,7 @@ decisions:
   D-20: leg yaw holding stays at PL d (package D ruling); no shared part may serve all legs of one side
   D-21: withdrawn as a safety measure (package C - no fixed device can cap the feed). Feed-speed trip and spool position checks are PL e (CR-C11)
   D-23: one flow cap on each of the six arm feed lines, with monitored spools; a jammed spool then gives at most 25 mm/s and 112 kN (package B)
-  D-24: cutter relief 324 bar, so chain force is at most 72 kN. Extra margin only: R14 is judged at the maker's 80 kN and passes there (sliding 1.022 at the lightest cutting mass)
+  D-24: cutter relief 324 bar, so chain force is at most 72 kN. Extra margin only - R14 is judged at the maker's 80 kN and passes there (sliding 1.022 at the lightest cutting mass)
   D-22: mass band. The machine must weigh at least 72 t when cutting with empty water and 30 % fuel, and at most 76.5 t ready to work. Removable steel ballast low and rearward on the hip frame makes up the minimum and comes off as real parts use the growth allowance. Growth is never counted as ballast in any stability check
   D-5: no rear spades; R13 and R14 must pass on the feet alone, for force in any direction
   D-6: body levelling and gait interlocked; C4b needs its 5 deg levelling to survive a lost leg on 25 deg
