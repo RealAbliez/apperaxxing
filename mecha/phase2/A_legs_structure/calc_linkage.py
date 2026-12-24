@@ -32,12 +32,12 @@ def parts(r,d):
     o['tibia cheeks']=[('tibia cheek',circ(kn,.15),ti,tb)]+[('tibia cheek',np.array([T(a,-HT(a)/2),T(b,-HT(b)/2),T(b,HT(b)/2),T(a,HT(a)/2)]),ti,tb) for a,b in zip(xs[:3],xs[1:4])]
     sg=1. if (w@(c('lugk')-kn-XL*v))>0 else -1.      # outboard side of the tibia (the knee lug is offset outboard)
     o['tibia box']=[('tibia box below the opening',np.array([T(a,-HT(a)/2),T(b,-HT(b)/2),T(b,HT(b)/2),T(a,HT(a)/2)]),0,ti) for a,b in zip(xs[3:],xs[4:])]
-    o['tibia outer flange']=[('tibia outer flange',np.array([T(a,sg*HT(a)/2),T(b,sg*HT(b)/2),T(b,sg*(HT(b)/2-TTF1)),T(a,sg*(HT(a)/2-TTF1))]),0,ti) for a,b in ((.25,XH),(XH,TZ))]
+    o['tibia outer flange']=[('tibia outer flange',np.array([T(a,sg*HT(a)/2),T(b,sg*HT(b)/2),T(b,sg*(HT(b)/2-TTF1)),T(a,sg*(HT(a)/2-TTF1))]),0,ti) for a,b in ((XFL,.25),(.25,XH),(XH,TZ))]
     o['knee pin']=[('knee pin and keeper',circ(kn,.085),tb,.29)]; o['kneelug']=[('knee lug boss and pin',circ(c('lugk'),.115),ti-.03,.27)]
     ch=CBW/2; o['coxa cheeks']=[('coxa cheek eye',circ(np.zeros(2),.165),ch-.055,ch+.005),('coxa cheek',np.array([[-.20,-CH/2],[.02,-CH/2],[.165,-.06],[.165,.06],[.02,CH/2],[-.20,CH/2]]),ch-CTW,ch)]
     o['coxa box']=[('coxa box',np.array([[-.61,-CH/2],[-.20,-CH/2],[-.20,CH/2],[-.61,CH/2]]),0,ch),('coxa decks',np.array([[-.2,CH/2-CTT],[.0,CH/2-CTT],[.0,CH/2],[-.2,CH/2]]),0,ch),('coxa bottom flange',np.array([[-.2,-CH/2],[-.03,-CH/2],[-.03,-CH/2+CTB],[-.2,-CH/2+CTB]]),0,ch)]
     o['yaw bracket']=[('lower yaw bracket',np.array([[-.85,-.44],[-.24,-.44],[-.24,-.28],[-.85,-.28]]),0,.45),('upper yaw bracket',np.array([[-.85,.28],[-.24,.28],[-.24,.44],[-.85,.44]]),0,.45)]
-    A=BASE_H[[0,2]]; o['coxa arms']=[('coxa cylinder arm',bar_(np.array([.02,.30]),A,ARM[0]/2,.11),.252,.27),('coxa cylinder arm',bar_(np.array([.02,.30]),A,ARM[0]/2,.11),.392,.41)]
+    A=BASE_H[[0,2]]; o['coxa arms']=[('coxa cylinder arm',bar_(np.array([ARMR,.30]),A,ARM[0]/2,.11),.252,.27),('coxa cylinder arm',bar_(np.array([ARMR,.30]),A,ARM[0]/2,.11),.392,.41)]
     return o,p
 PAIRS=[('kneecyl',k) for k in ('femur','hiplug','hipcyl','coxa cheeks','coxa box','yaw bracket','tibia box','tibia outer flange','knee pin','coxa arms')]+[('hipcyl',k) for k in ('coxa arms','femur','bracket','tibia cheeks','tibia box','knee pin','kneelug','coxa cheeks','coxa box','yaw bracket')]+[('bracket',k) for k in ('coxa cheeks','coxa box','yaw bracket','tibia cheeks','coxa arms')]+[('hiplug',k) for k in ('tibia cheeks','coxa arms','kneelug')]+[('femur',k) for k in ('coxa box','tibia box','yaw bracket','tibia outer flange','coxa arms')]+[('tibia cheeks',k) for k in ('coxa cheeks','coxa box','yaw bracket')]
 SKIP={('hip cylinder base eye','coxa cylinder arm'),('hip cylinder rod eye','hip lug boss'),('hip cylinder rod eye','hip lug pin')}

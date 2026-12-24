@@ -1,102 +1,102 @@
 {
- "  static safety S0 with K_rep 1.8 M2 stall + dead load": [
-  2.08451896482906,
+ "  static safety S0, K_rep 1.8, f1 1.4 M2 stall + dead load": [
+  2.626019757600226,
   1.0,
   "-",
   "OK"
  ],
  "  moment / limiting-load curve M2 stall + dead load": [
-  0.4711061709225369,
+  0.3833984254490183,
   1,
   "-",
   "OK"
  ],
- "  worst bolt working load / M30-10.9 preload 393 kN M2 stall + dead load": [
-  0.18759667979047642,
+ "  worst bolt working load / M27-10.9 preload 342 kN M2 stall + dead load": [
+  0.13871302320226125,
   0.8,
   "-",
   "OK"
  ],
- "  static safety S0 with K_rep 1.8 M1 cutting + dead load": [
-  2.7673426712141596,
+ "  static safety S0, K_rep 1.8, f1 1.4 M1 cutting + dead load": [
+  3.4854465937176218,
   1.0,
   "-",
   "OK"
  ],
  "  moment / limiting-load curve M1 cutting + dead load": [
-  0.35613544144934717,
+  0.28948342384792336,
   1,
   "-",
   "OK"
  ],
- "  worst bolt working load / M30-10.9 preload 393 kN M1 cutting + dead load": [
-  0.13769555072051165,
+ "  worst bolt working load / M27-10.9 preload 342 kN M1 cutting + dead load": [
+  0.10165450904766386,
   0.8,
   "-",
   "OK"
  ],
- "  static safety S0 with K_rep 1.8 M2 with the travel lock left in (749 kNm on one pin)": [
-  1.3404324849153102,
+ "  static safety S0, K_rep 1.8, f1 1.4 M2 with the travel lock left in (749 kNm on one pin)": [
+  1.6627538173009033,
   1.0,
   "-",
   "OK"
  ],
  "  moment / limiting-load curve M2 with the travel lock left in (749 kNm on one pin)": [
-  0.4711061709225369,
+  0.3833984254490183,
   1,
   "-",
   "OK"
  ],
- "  worst bolt working load / M30-10.9 preload 393 kN M2 with the travel lock left in (749 kNm on one pin)": [
-  0.18759667979047642,
+ "  worst bolt working load / M27-10.9 preload 342 kN M2 with the travel lock left in (749 kNm on one pin)": [
+  0.13871302320226125,
   0.8,
   "-",
   "OK"
  ],
- "  static safety S0 with K_rep 1.8 walking, 22 deg lean, x1.3": [
-  3.7464068869712803,
+ "  static safety S0, K_rep 1.8, f1 1.4 walking, 21 deg lean, x1.3": [
+  4.771619555655369,
   1.0,
   "-",
   "OK"
  ],
- "  moment / limiting-load curve walking, 22 deg lean, x1.3": [
-  0.23933273095616106,
+ "  moment / limiting-load curve walking, 21 deg lean, x1.3": [
+  0.19196588409447304,
   1,
   "-",
   "OK"
  ],
- "  worst bolt working load / M30-10.9 preload 393 kN walking, 22 deg lean, x1.3": [
-  0.08663415482158705,
+ "  worst bolt working load / M27-10.9 preload 342 kN walking, 21 deg lean, x1.3": [
+  0.06264154964690397,
   0.8,
   "-",
   "OK"
  ],
- "  static safety S0 with K_rep 1.8 ROPS lateral 765 kN at z = 4.9 m + dead load": [
-  1.016355493101698,
-  1.0,
+ "  static safety S0, K_rep 1.8, f1 1.4 ROPS lateral 765 kN at z = 4.9 m + dead load": [
+  1.2832479827012533,
+  1.25,
   "-",
   "OK"
  ],
  "  moment / limiting-load curve ROPS lateral 765 kN at z = 4.9 m + dead load": [
-  0.9233170635109744,
+  0.743647597786084,
   1,
   "-",
   "OK"
  ],
- "  worst bolt working load / M30-10.9 preload 393 kN ROPS lateral 765 kN at z = 4.9 m + dead load": [
-  0.3919268609556393,
+ "  worst bolt working load / M27-10.9 preload 342 kN ROPS lateral 765 kN at z = 4.9 m + dead load": [
+  0.2895525175852073,
   1.0,
   "-",
   "OK"
  ],
  "ring life / need: L10 revolutions over 0.24 M equivalent revolutions (20 deg sweeps every 10 s)": [
-  1.988912634615045,
+  5.096696264654526,
   1,
   "-",
   "OK"
  ],
  "bolt fatigue: 25 % of the M1 moment load into the bolt": [
-  17.20601234743175,
+  13.664115351301852,
   27.296296296296294,
   "MPa",
   "OK"
@@ -138,7 +138,7 @@
   "OK"
  ],
  "coxa cylinder arms (above bracket level) to frame bracket, yaw +/-35": [
-  0.09000000000000008,
+  0.05499999999999994,
   0.02,
   "m",
   "OK"
@@ -162,7 +162,7 @@
   "OK"
  ],
  "femur to coxa bottom flange, side view": [
-  0.06652557931916167,
+  0.06452557931916167,
   0.02,
   "m",
   "OK"
@@ -230,6 +230,48 @@
  "rake arm, any swing within +/-25 deg, to right walkway and ladder, slew +/-40": [
   0.6233458117024473,
   0.5,
+  "m",
+  "OK"
+ ],
+ "rear step underside over package B valve cover (top 2.40)": [
+  0.1900000000000004,
+  0.05,
+  "m",
+  "OK"
+ ],
+ "torso parts below z 2.45 (inside their radius) to the valve cover, any slew": [
+  0.18700832941227952,
+  0.05,
+  "m",
+  "OK"
+ ],
+ "torso parts above z 2.45 over the valve cover": [
+  0.050000000000000266,
+  0.05,
+  "m",
+  "OK"
+ ],
+ "valve cover to the walkways and ladder heads in plan": [
+  0.020000000000000018,
+  0.0,
+  "m",
+  "OK"
+ ],
+ "rear step corner inside the walkway edge (y 1.72), slew +/-40": [
+  0.0658485178126238,
+  0.05,
+  "m",
+  "OK"
+ ],
+ "rear step to legs L2, L3, R2, R3 in plan, slew +/-40, yaw +/-27": [
+  0.3188649618786079,
+  0.02,
+  "m",
+  "OK"
+ ],
+ "slew cylinder lugs (0.65 m radius, 0.10 m eye) to the ring bore": [
+  0.123,
+  0.05,
   "m",
   "OK"
  ]

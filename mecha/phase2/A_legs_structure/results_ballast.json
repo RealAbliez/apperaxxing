@@ -1,0 +1,165 @@
+{
+ "one block": [
+  461.8879530590381,
+  500,
+  "kg",
+  "OK"
+ ],
+ "full set": [
+  6466.431342826534,
+  6500,
+  "kg",
+  "OK"
+ ],
+ "centre": [
+  -2.9899999999999998,
+  0.0,
+  1.19
+ ],
+ "part sets, rows/kg/x": [
+  [
+   7,
+   6466.431342826534,
+   -2.9899999999999998
+  ],
+  [
+   6,
+   5542.655436708457,
+   -3.27
+  ],
+  [
+   5,
+   4618.879530590381,
+   -3.55
+  ],
+  [
+   4,
+   3695.103624472305,
+   -3.8300000000000005
+  ],
+  [
+   3,
+   2771.3277183542286,
+   -4.11
+  ],
+  [
+   2,
+   1847.5518122361525,
+   -4.390000000000001
+  ],
+  [
+   1,
+   923.7759061180763,
+   -4.67
+  ]
+ ],
+ "package A share of the growth allowance": [
+  1510.6262399299967,
+  3500,
+  "kg",
+  "OK"
+ ],
+ "ballast needed for 72 t, at today's estimates": [
+  3950.293760069995,
+  6466.431342826534,
+  "kg",
+  "OK"
+ ],
+ "needed": 3950.293760069995,
+ "blocks today": 10,
+ "ready to work with those blocks": [
+  73.72250577052039,
+  76.5,
+  "t",
+  "OK"
+ ],
+ "cog x": [
+  0.3726851851851852,
+  0.4015607315184369,
+  0.14724031106716864
+ ],
+ "underside of the ballast at nominal stance (E assumes 1.05 m)": [
+  1.12,
+  1.05,
+  "m",
+  "OK"
+ ],
+ "ballast edge inside the spine side, each side": [
+  0.25,
+  0.1,
+  "m",
+  "OK"
+ ],
+ "bolt tension / preload, walking 1.3": [
+  0.008939382434280524,
+  0.8,
+  "-",
+  "OK"
+ ],
+ "bolt tension / preload, W4D, 1.3 x 1.3 on the block": [
+  0.011621197164564681,
+  0.8,
+  "-",
+  "OK"
+ ],
+ "bolt tension / tension resistance, roll-over at 10 g (assumed)": [
+  0.066854355811927,
+  1,
+  "-",
+  "OK"
+ ],
+ "sideways 10 g by bolt shear alone (threads in the plane, friction ignored)": [
+  0.1203378404614686,
+  1,
+  "-",
+  "OK"
+ ],
+ "one block hung on two diagonal bolts (two lost), 1.69 g / resistance": [
+  0.02259677226443132,
+  1,
+  "-",
+  "OK"
+ ],
+ "deck bending between stiffeners from one bolt at 10 g, 100 mm nut plate": [
+  254.87554609739047,
+  650,
+  "MPa",
+  "OK"
+ ],
+ "block on a rock point carrying a quarter of the machine: pressure on the deck over one block": [
+  0.44259554140127383,
+  null,
+  "MPa",
+  ""
+ ],
+ "   web and bulkhead shear for that load, 8 mm plates, one block perimeter half supported": [
+  17.69964622641509,
+  310.14683882087337,
+  "MPa",
+  "OK"
+ ],
+ "spine stress, worst case, without ballast": [
+  116.68424290573049,
+  180,
+  "MPa",
+  "OK"
+ ],
+ "spine stress, worst case, with 6.5 t ballast at the same 76.5 t": [
+  115.57811743696169,
+  180,
+  "MPa",
+  "OK"
+ ],
+ "fatigue at the bolt holes, category 90, two full ranges a gait cycle, 5 000 h, damage": [
+  0.5245529102063894,
+  1,
+  "-",
+  "OK"
+ ],
+ "deck bending between stiffeners under that rock load, block bearing on full-face packers": [
+  311.19999004777065,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ]
+}

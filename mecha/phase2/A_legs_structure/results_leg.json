@@ -1,36 +1,36 @@
 {
  "hip cylinder pressure W1": [
-  252.30522862065536,
+  256.5981250086325,
   320,
   "bar",
   "OK"
  ],
  "knee cylinder pressure W1": [
-  313.5707601023003,
+  318.90607079236264,
   320,
   "bar",
   "OK"
  ],
  "hip cylinder pressure W4": [
-  325.73833313122196,
+  314.6696838134728,
   350,
   "bar",
   "OK"
  ],
  "knee cylinder pressure W4": [
-  318.673174448694,
+  296.7406948177803,
   350,
   "bar",
   "OK"
  ],
  "hip cylinder pressure W5": [
-  310.63560746444244,
+  307.9207361713608,
   350,
   "bar",
   "OK"
  ],
  "knee cylinder pressure W5": [
-  303.8980219979642,
+  290.3762831326804,
   350,
   "bar",
   "OK"
@@ -48,32 +48,32 @@
   "OK"
  ],
  "femur box W1": [
-  141.69799461718938,
-  180,
+  133.94494598602753,
+  165.0,
   "MPa",
   "OK"
  ],
  "femur box W4": [
-  174.3134477716548,
-  180,
+  152.47726133222093,
+  165.0,
   "MPa",
   "OK"
  ],
  "femur box W5": [
-  166.2314754829796,
-  180,
+  149.2069715449347,
+  165.0,
   "MPa",
   "OK"
  ],
  "femur box M1": [
-  72.68520629858938,
-  180,
+  65.57023462845657,
+  180.0,
   "MPa",
   "OK"
  ],
  "femur box M2": [
-  89.27582975527105,
-  180,
+  80.56631711779828,
+  180.0,
   "MPa",
   "OK"
  ],
@@ -83,26 +83,26 @@
   "MPa",
   "OK"
  ],
- "hip lug boss to web weld, full penetration 16 mm, peak 4/pi x mean shear, W4": [
-  93.57637289958899,
-  103.92304845413264,
+ "hip lug boss to web weld, full penetration, peak 4/pi x mean shear, W4": [
+  80.35256026154731,
+  95.26279441628826,
   "MPa",
   "OK"
  ],
  "hip lug boss to web weld at cylinder relief (rare)": [
-  100.54613529830488,
+  89.37434248738212,
   103.92304845413264,
   "MPa",
   "OK"
  ],
  "femur at the hip lug, W4, boss not counted as section (hole fully deducted)": [
-  173.52292908285233,
-  180,
+  148.82982933857852,
+  165.0,
   "MPa",
   "OK"
  ],
  "web between hip lug boss and knee hub, shear on the full web depth + torsion, W4": [
-  89.13899838781408,
+  75.96035389479916,
   103.92304845413264,
   "MPa",
   "OK"
@@ -114,163 +114,163 @@
   "OK"
  ],
  "knee-cylinder bracket net section, W4": [
-  126.1812639664642,
+  120.66101028188186,
   180,
   "MPa",
   "OK"
  ],
  "tibia W1": [
-  130.0296289352788,
-  180,
+  117.82506692700626,
+  165.0,
   "MPa",
   "OK"
  ],
  "tibia W4": [
-  175.32695859846072,
-  180,
+  149.31584179275083,
+  165.0,
   "MPa",
   "OK"
  ],
  "tibia W5": [
-  167.19799529147207,
-  180,
+  146.11335725027894,
+  165.0,
   "MPa",
   "OK"
  ],
  "tibia M1": [
-  74.1011387853359,
-  180,
+  64.6989705558851,
+  180.0,
   "MPa",
   "OK"
  ],
  "tibia M2": [
-  91.83594646573604,
-  180,
+  81.05965491241888,
+  180.0,
   "MPa",
   "OK"
  ],
  "coxa centre body at r=-0.21 m W1": [
-  133.11469617093283,
-  180,
+  122.50839862147883,
+  165.0,
   "MPa",
   "OK"
  ],
  "coxa centre body at r=-0.21 m W4": [
-  176.6484728834709,
-  180,
+  154.38487125345642,
+  165.0,
   "MPa",
   "OK"
  ],
  "coxa centre body at r=-0.21 m W5": [
-  168.45823810278307,
-  180,
+  151.07366758046004,
+  165.0,
   "MPa",
   "OK"
  ],
  "coxa centre body at r=-0.21 m M1": [
-  75.78534590789248,
-  180,
+  69.46829531187402,
+  180.0,
   "MPa",
   "OK"
  ],
  "coxa centre body at r=-0.21 m M2": [
-  93.66262342941316,
-  180,
+  85.5975998492137,
+  180.0,
   "MPa",
   "OK"
  ],
- "coxa cylinder bracket arm W1": [
-  139.39080370043627,
-  180,
+ "coxa cylinder bracket arm at the deck W1": [
+  121.77111342148082,
+  165.0,
   "MPa",
   "OK"
  ],
- "coxa cylinder bracket arm W4": [
-  177.8708514668585,
-  180,
+ "coxa cylinder bracket arm at the deck W4": [
+  148.54643803791535,
+  165.0,
   "MPa",
   "OK"
  ],
- "coxa cylinder bracket arm W5": [
-  169.62394159905895,
-  180,
+ "coxa cylinder bracket arm at the deck W5": [
+  145.36045545265176,
+  165.0,
   "MPa",
   "OK"
  ],
  "kingpin bending + shear W1": [
-  273.70160519539843,
+  296.24767375738253,
   400.0,
   "MPa",
   "OK"
  ],
  "kingpin bush pressure W1": [
-  72.5180513555269,
+  73.75192384572146,
   140,
   "MPa",
   "OK"
  ],
  "kingpin bending + shear W4": [
-  369.3799222801215,
+  379.6688326012332,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "kingpin bush pressure W4": [
-  97.86830499034548,
+  94.51992136664781,
   210,
   "MPa",
   "OK"
  ],
  "kingpin bending + shear W5": [
-  352.25377203741823,
+  371.5258013390083,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "kingpin bush pressure W5": [
-  93.33068073368034,
+  92.49268444725588,
   210,
   "MPa",
   "OK"
  ],
  "kingpin thrust washer 310/215 mm W4": [
-  9.690661276821409,
+  9.52217243481134,
   140,
   "MPa",
   "OK"
  ],
  "hip pin von Mises W1": [
-  322.1984217733019,
+  327.6805294910224,
   400.0,
   "MPa",
   "OK"
  ],
  "hip bush pressure W1": [
-  102.35127791736474,
+  104.09275364372363,
   140,
   "MPa",
   "OK"
  ],
  "hip pin von Mises W4": [
-  401.45347154928504,
+  381.1867340002595,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "hip bush pressure W4": [
-  125.37645960908809,
+  118.44301541808564,
   210,
   "MPa",
   "OK"
  ],
  "hip pin von Mises W5": [
-  382.84024420664167,
+  373.0111472120503,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "hip bush pressure W5": [
-  119.56343092331373,
+  115.90268264772453,
   210,
   "MPa",
   "OK"
@@ -288,49 +288,49 @@
   "OK"
  ],
  "hip cheek eye net section W4 (55 mm at eye)": [
-  160.58592106397197,
+  152.47899723114992,
   180,
   "MPa",
   "OK"
  ],
  "hip cheek eye pin bearing W4": [
-  170.6225411304702,
+  162.00893455809677,
   360.0,
   "MPa",
   "OK"
  ],
  "knee pin von Mises W1": [
-  307.4074180872255,
+  312.6378613957475,
   400.0,
   "MPa",
   "OK"
  ],
  "knee bush pressure W1": [
-  73.69914891528025,
+  74.95311741963924,
   140,
   "MPa",
   "OK"
  ],
  "knee pin von Mises W4": [
-  405.97943858589804,
+  385.59814690491805,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "knee bush pressure W4": [
-  96.05227374664818,
+  90.79835395300726,
   210,
   "MPa",
   "OK"
  ],
  "knee pin von Mises W5": [
-  387.15636661774255,
+  377.32794536272144,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "knee bush pressure W5": [
-  91.59884904185098,
+  88.85093617385427,
   210,
   "MPa",
   "OK"
@@ -348,31 +348,31 @@
   "OK"
  ],
  "knee cheek eye net section W4 (45 mm at eye)": [
-  126.74656295238321,
+  120.38353462244567,
   180,
   "MPa",
   "OK"
  ],
  "knee cheek eye pin bearing W4": [
-  155.99576978754854,
+  148.1643503045485,
   360.0,
   "MPa",
   "OK"
  ],
  "hiplug pin von Mises W1": [
-  310.81008255907585,
+  316.0984211641027,
   400.0,
   "MPa",
   "OK"
  ],
  "hiplug pin von Mises W4": [
-  401.2709477590369,
+  387.6356861076046,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "hiplug pin von Mises W5": [
-  382.66618305788035,
+  379.32178399269617,
   533.3333333333334,
   "MPa",
   "OK"
@@ -384,97 +384,97 @@
   "OK"
  ],
  "hipbase pin von Mises W1": [
-  157.80184915308533,
+  195.26840709308246,
   400.0,
   "MPa",
   "OK"
  ],
  "hipbase pin von Mises W4": [
-  203.72986952812772,
+  239.4602373523719,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "hipbase pin von Mises W5": [
-  194.28401677866765,
+  234.32436094803145,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "hipbase pin von Mises relief": [
-  218.90409289384945,
+  266.3462271218062,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "kneebase pin von Mises W1": [
-  237.01409320226878,
+  275.1441807311706,
   400.0,
   "MPa",
   "OK"
  ],
  "kneebase pin von Mises W4": [
-  319.4668847934691,
+  348.7039477667197,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "kneebase pin von Mises W5": [
-  304.6549322846043,
+  341.2250427207846,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "kneebase pin von Mises relief": [
-  438.6044571693083,
+  500.647410488712,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "kneelug pin von Mises W1": [
-  237.872290312496,
+  284.46941661937467,
   400.0,
   "MPa",
   "OK"
  ],
  "kneelug pin von Mises W4": [
-  320.6236327051177,
+  360.52228446361596,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "kneelug pin von Mises W5": [
-  305.75804804861076,
+  352.78990302739896,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "kneelug pin von Mises relief": [
-  440.1925866876413,
+  517.615442257435,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  "yaw arm pin von Mises W4 (double shear)": [
-  269.4368212281054,
+  272.6181817609388,
   466.6666666666667,
   "MPa",
   "OK"
  ],
  "ball neck bending W4 (95 mm at 85 mm from ball centre)": [
-  277.4302944304682,
+  287.54101436509285,
   393.3333333333333,
   "MPa",
   "OK"
  ],
- "stud root bending W4 (145 mm at 190 mm)": [
-  174.40356863134082,
-  180,
+ "stud root bending W4 (at 190 mm)": [
+  138.1228293437721,
+  165.0,
   "MPa",
   "OK"
  ],
  "ball liner pressure on projected area W4": [
-  20.11108329360681,
+  19.626019027327253,
   140,
   "MPa",
   "OK"
@@ -486,7 +486,7 @@
   "OK"
  ],
  "worst foot pressure walking (R06)": [
-  431.00000000000006,
+  438.33333333333337,
   500,
   "kPa",
   "OK"
@@ -504,31 +504,43 @@
   "OK"
  ],
  "foot on two opposite rock ridges at 0.30 m radius W1": [
-  71.35102606220715,
+  72.56504197355173,
   180,
   "MPa",
   "OK"
  ],
  "foot on three points W1": [
-  82.70845422247946,
+  84.11571330437779,
   180,
   "MPa",
   "OK"
  ],
  "foot on two opposite rock ridges at 0.30 m radius W4": [
-  104.73646362418341,
+  102.91543975716652,
   180,
   "MPa",
   "OK"
  ],
  "foot on three points W4": [
-  121.40807897468368,
+  119.29719035183616,
   180,
   "MPa",
   "OK"
  ],
+ "socket forging, torsion where a rib joins it, two opposite ridges, W4 (sole ignored)": [
+  190.54808827536107,
+  227.09110588125282,
+  "MPa",
+  "OK"
+ ],
+ "socket forging with sole, bending across the hub, two opposite ridges, W4": [
+  91.5624982777049,
+  165.0,
+  "MPa",
+  "OK"
+ ],
  "sole between ribs, W4 uniform": [
-  35.490417300000004,
+  34.87335525000001,
   180,
   "MPa",
   "OK"
@@ -539,26 +551,26 @@
   "MPa",
   "OK"
  ],
- "corner weld, full penetration in the 16 mm web": [
-  88.87106027982806,
+ "corner weld, full penetration in the thinner web": [
+  75.53973061758532,
   103.92304845413264,
   "MPa",
   "OK"
  ],
  "corner weld shear fatigue damage, category 80, m = 5": [
-  0.0016508521084376956,
+  0.0009515670969806899,
   1,
   "-",
   "OK"
  ],
  "hip bush pressure x speed in stance": [
-  0.0074428076134919925,
+  0.0074252364352728065,
   1.05,
   "MPa.m/s",
   "OK"
  ],
  "kingpin bush pressure x speed in stance": [
-  0.23389585194887236,
+  0.2333436643991267,
   1.05,
   "MPa.m/s",
   "OK"
@@ -570,28 +582,28 @@
   "OK"
  ],
  "leg mass, package A share": [
-  2148.6189908404986,
-  2150,
+  2242.309624904816,
+  null,
   "kg",
-  "OK"
+  ""
  ],
  "mass": {
-  "femur": 598.8707103493441,
-  "tibia": 379.0893452877799,
-  "coxa": 485.2903296970544,
-  "foot": 226.0773039580734,
-  "pins": 425.29130154824657,
+  "femur": 651.314520748872,
+  "tibia": 405.57832553608364,
+  "coxa": 530.1367473008654,
+  "foot": 232.749781682418,
+  "pins": 388.53024963657685,
   "bearings": 34
  },
  "pins": {
   "hip": 72.74526649992296,
   "knee": 45.91971733972594,
   "hiplug": 77.90568586261773,
-  "hipbase": 25.154732377293474,
-  "kneebase": 39.06381969179693,
-  "kneelug": 56.18198499708009,
-  "king": 66.29011826486749,
-  "yawarm": 16.029976514941918,
+  "hipbase": 19.16198731093826,
+  "kneebase": 31.295446457632767,
+  "kneelug": 41.61628518302228,
+  "king": 60.075419677536175,
+  "yawarm": 13.81044130518073,
   "retainer plates, bolts, kingpin flanges": 26
  }
 }

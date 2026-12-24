@@ -3,19 +3,18 @@ from legforce import *; from design import *
 K=float(sys.argv[1]) if len(sys.argv)>1 else 1.; MPa=1e6; R={}
 def say(n,v,lim=None,u='MPa',hi=True):
     ok='' if lim is None else ('OK' if (v<=lim if hi else v>=lim) else 'FAIL'); R[n]=(float(v),lim,u,ok); print(f"{n:78s} {v:9.2f} {u:4s}"+(f" limit {'max' if hi else 'min'} {lim:g}  {ok}" if lim is not None else ''))
-# Liebherr KUD01800-050VJ15-900-000, read at source: metric catalogue p. 91 table and limiting-load curve, method pp. 60-65, K_rep p. 32 (S-A1)
-C0,CD,DP,NB,PCI,PCE=13028e3,1168e3,1.800,36,1.695,1.905; D0=LD['slew_dead_load']; Wd=D0['mass_kg']*9.81; Md=D0['moment_kNm']*1e3
-print('== slew ring Liebherr KUD01800-050VJ15 (raceway 1 800 mm, static rating 13 028 kN). Maker method: P0 = K_rep (Fa + 1.93 Fr + 4 M/D), S0 = Cstat/P0 > 1, K_rep 1.8 for hydraulic excavators; load point below the limiting-load curve; radial load above 0.25 Fa goes to Liebherr for a separate check')
-# curve points read off the plot, about +/-50 kNm
-KREP=1.8; S0=lambda Fa,Mo,Fr: C0/KREP/(Fa+4*Mo/DP+1.93*Fr); CUR=((0,3580,13028),(2540,4230,0)); lim=lambda Fa: np.interp(Fa/1e3,*CUR)*1e3; m2,m1=LD['M2_LC2'],LD['M1_LC1']; RL=LD['cab_ROPS_ISO3471_crawler_row_over_59.5t']
+# Ring read at source: Liebherr metric catalogue p. 124 table and curve, method pp. 60-65, K_rep p. 32 (S-A1). The catalogue gives f1 = 1.4 for "double-row" rings without saying whether this four-point type counts, so the worse reading is tested and the other printed
+C0,CD,DP,NB,PCI,PCE=[RING[k] for k in ('C0','CD','DP','n','Li','La')]; F1=1.4; D0=LD['slew_dead_load']; Wd=D0['mass_kg']*9.81; Md=D0['moment_kNm']*1e3
+print(f"== slew ring {RING['name']} ({RING['kg']} kg, raceway {DP*1e3:.0f} mm, static rating {C0/1e3:.0f} kN). Maker method: P0 = K_rep f1 (Fa + 1.93 Fr + 4 M/D), S0 = Cstat/P0 > 1, K_rep 1.8 for hydraulic excavators; load point below the limiting-load curve; radial load above 0.25 Fa goes to Liebherr")
+KREP=1.8; S0=lambda Fa,Mo,Fr: C0/KREP/F1/(Fa+4*Mo/DP+1.93*Fr); CUR=((0,7500,22017),(3150,6900,0)); lim=lambda Fa: np.interp(Fa/1e3,*CUR)*1e3; m2,m1=LD['M2_LC2'],LD['M1_LC1']; RL=LD['cab_ROPS_ISO3471_crawler_row_over_59.5t']
 cs={'M2 stall + dead load':(Wd+m2['slew_axial_from_tool']*1e3,Md+m2['slew_overturning_moment_from_tool']*1e3,m2['slew_radial']*1e3),'M1 cutting + dead load':(Wd+m1['slew_axial_from_tool']*1e3,Md+m1['slew_overturning_moment_from_tool']*1e3,m1['slew_radial']*1e3)}
 cs['M2 with the travel lock left in (749 kNm on one pin)']=(cs['M2 stall + dead load'][0],cs['M2 stall + dead load'][1],m2['slew_torque_if_slew_locked']*1e3/.75+m2['slew_radial']*1e3)
-cs['walking, 22 deg lean, x1.3']=(Wd*1.3,1.3*(Md+Wd*math.tan(math.radians(LEAN))*1.4),1.3*Wd*math.tan(math.radians(LEAN)))
-ropsM=RL['lateral_kN']*1e3*(4.9-2.19); cs[f'ROPS lateral {RL["lateral_kN"]} kN at z = 4.9 m + dead load']=(Wd,Md+ropsM,RL['lateral_kN']*1e3)
-As30=561e-6; pre=.7*1000e6*As30
+cs[f'walking, {LEAN:.0f} deg lean, x1.3']=(Wd*1.3,1.3*(Md+Wd*math.tan(math.radians(LEAN))*1.4),1.3*Wd*math.tan(math.radians(LEAN)))
+ropsM=RL['lateral_kN']*1e3*(4.9-2.212); cs[f'ROPS lateral {RL["lateral_kN"]} kN at z = 4.9 m + dead load']=(Wd,Md+ropsM,RL['lateral_kN']*1e3)
+As30=RING['As']; pre=RING['pre']
 for k,(Fa,Mo,Fr) in cs.items():
     Fa,Mo,Fr=[x*K for x in (Fa,Mo,Fr)]; T=4*Mo/(PCI*NB)-Fa/NB
-    print(f' {k}: axial {Fa/1e3:.0f} kN, moment {Mo/1e3:.0f} kNm, radial {Fr/1e3:.0f} kN'); say('  static safety S0 with K_rep 1.8 '+k,S0(Fa,Mo,Fr),1.0,'-',False); say('  moment / limiting-load curve '+k,Mo/lim(Fa),1,'-'); print(f'     curve use with K_rep applied to the loads as well: {KREP*Mo/lim(KREP*Fa):.2f}; radial/axial {Fr/Fa:.2f}'+(' > 0.25: SEPARATE CHECK BY LIEBHERR NEEDED' if Fr>.25*Fa else '')); say('  worst bolt working load / M30-10.9 preload 393 kN '+k,T/pre,.8 if 'ROPS' not in k else 1.0,'-')
+    print(f' {k}: axial {Fa/1e3:.0f} kN, moment {Mo/1e3:.0f} kNm, radial {Fr/1e3:.0f} kN'); say('  static safety S0, K_rep 1.8, f1 1.4 '+k,S0(Fa,Mo,Fr),1.25 if 'ROPS' in k else 1.0,'-',False); print(f'     with f1 1.0: {S0(Fa,Mo,Fr)*F1:.2f}'); say('  moment / limiting-load curve '+k,Mo/lim(Fa),1,'-'); print(f'     curve use with K_rep applied to the loads as well: {KREP*Mo/lim(KREP*Fa):.2f}; radial/axial {Fr/Fa:.2f}'+(' > 0.25: SEPARATE CHECK BY LIEBHERR NEEDED' if Fr>.25*Fa else '')); say('  worst bolt working load / M27-10.9 preload 342 kN '+k,T/pre,.8 if 'ROPS' not in k else 1.0,'-')
 fa,mo,fr=cs['M1 cutting + dead load']; P_=KREP**.66*(.63*fr+Wd+2*(Md+.5*(mo-Md))/DP); rev=LD['fatigue']['cutting_h']*360*4*20/360; say('ring life / need: L10 revolutions over 0.24 M equivalent revolutions (20 deg sweeps every 10 s)',(CD/P_)**3*1e6/rev,1,'-',False)
 Lr=.028; dF=4*(m1['slew_overturning_moment_from_tool']*1e3)/(PCI*NB)*.25*K; say('bolt fatigue: 25 % of the M1 moment load into the bolt',dF/As30/MPa,.737*50/1.35)
 print('\n== slew travel lock: one 90 mm pin at 0.75 m radius, double shear, spring-in, hydraulic out')
@@ -37,7 +36,7 @@ def dist(A,B):     # convex polygons: separating-axis test, then vertex-edge dis
     else: return 0.
     return min([seg(p,a,b) for p in A for a,b in zip(B,np.roll(B,-1,0))]+[seg(p,a,b) for p in B for a,b in zip(A,np.roll(A,-1,0))])
 def place(Q,yaw,x,y=1.45): c,s=math.cos(yaw),math.sin(yaw); return np.stack([x+Q[:,0]*s+Q[:,1]*c,y+Q[:,0]*c-Q[:,1]*s],1)
-def leg(r,th): kn=CX+A_*math.cos(th); return [rect(.30,.80,.405),rect(.60,CX+HL*math.cos(th)+.125,.445),rect(CX,kn,.20),rect(min(CX+r,kn)-.13,kn+.18,.25),disc(CX+r,math.sqrt(FA/PI))]
+def leg(r,th): kn=CX+A_*math.cos(th); return [rect(CX+ARMR-ARM[0]/2,.80,.405),rect(.60,CX+HL*math.cos(th)+.125,.445),rect(CX,kn,.20),rect(min(CX+r,kn)-.13,kn+.18,.25),disc(CX+r,math.sqrt(FA/PI))]
 def poseth(r,d=0.): z=Hh+d; D_=math.hypot(r,z); return math.atan2(-z,r)+math.acos((A_**2+D_**2-B_**2)/(2*A_*D_))
 rd=math.radians; pitch=min(abs(a-b) for a,b in ((4.5,1.33),(1.33,-1.83),(-1.83,-5.0))); print(f'\n== clash, plan view (all parts projected, so height differences are ignored: conservative). Smallest leg pitch {pitch:.2f} m')
 def ll(y1,y2,r1,r2,d1=0.,d2=0.): A=[place(q,y1,0.) for q in leg(r1,poseth(r1,d1))]; B=[place(q,y2,pitch) for q in leg(r2,poseth(r2,d2))]; return min(dist(a,b) for a in A for b in B)
@@ -55,14 +54,14 @@ for sel,nm in ((0,'level gait, pairs'),(10,'slope gait, one leg at a time')):
                 for (y2,r2,d2) in B1: cmax=max(cmax,y1-y2); g=min(g,ll(rd(y1),rd(y2),max(1.5,r1),max(1.5,r2),d1,d2))
     say(f'leg-to-leg gap, {nm}; largest closing angle {cmax:.0f} deg',g,.10,'m',False)
 br_=np.array([[-LUG_WR/2,LUG_Y],[LUG_WR/2,LUG_Y],[LUG_W/2,1.45],[.15,1.60],[0,1.66],[-.15,1.60],[-LUG_W/2,1.45]]); sp=np.array([[-3,-1],[3,-1],[3,LUG_Y+.02],[-3,LUG_Y+.02]]); y35=[rd(v) for v in range(-35,36,5)]
-say('coxa cylinder arms (above bracket level) to frame bracket, yaw +/-35',min(dist(place(rect(.30,.80,.405),y,0),br_) for y in y35),.02,'m',False); say('coxa body and yaw arms (between brackets) to spine side, yaw +/-35',min(min(dist(place(rect(-.17,.30,.27),y,0),sp),dist(place(rect(-.07,.07,.39),y,0),sp)) for y in y35),.02,'m',False)
+say('coxa cylinder arms (above bracket level) to frame bracket, yaw +/-35',min(dist(place(rect(CX+ARMR-ARM[0]/2,.80,.405),y,0),br_) for y in y35),.02,'m',False); say('coxa body and yaw arms (between brackets) to spine side, yaw +/-35',min(min(dist(place(rect(-.17,.30,.27),y,0),sp),dist(place(rect(-.07,.07,.39),y,0),sp)) for y in y35),.02,'m',False)
 say('femur box and hip cylinders to frame bracket, yaw +/-35',min(dist(place(rect(.62,2.08,.445),y,0),br_) for y in y35),.05,'m',False)
-rT=min(np.linalg.norm(q-np.array([1.0-1.33,0.])) for y in y35 for e in [place(rect(.30,.80,.405),y,0.)] for a,b in zip(e,np.roll(e,-1,0)) for t in np.linspace(0,1,9) for q in [a+t*(b-a)]); print(f' torso parts below z = 2.45 m must stay within {rT-.08:.2f} m of the slew axis (0.08 m gap to the coxa arms of L2/R2); the 2.6 x 2.2 m base plate corner is at {math.hypot(1.5,1.1):.2f} m, so its corners are cut back')
+rT=min(np.linalg.norm(q-np.array([1.0-1.33,0.])) for y in y35 for e in [place(rect(CX+ARMR-ARM[0]/2,.80,.405),y,0.)] for a,b in zip(e,np.roll(e,-1,0)) for t in np.linspace(0,1,9) for q in [a+t*(b-a)]); print(f' torso parts below z = 2.45 m must stay within {rT-.08:.2f} m of the slew axis (0.08 m gap to the coxa arms of L2/R2); the 2.6 x 2.2 m base plate corner is at {math.hypot(1.5,1.1):.2f} m, so its corners are cut back')
 # ------------------------------------------------ side view
 ft=lambda s:np.interp(s,*FTOP); fb=lambda s:np.interp(s,*FBOT); s=np.linspace(.10,.8,60); gt=gb=9
 for th in np.radians(np.linspace(-25,31,29)):
     c,q=math.cos(th),math.sin(th); r,z=s*c-ft(s)*q,s*q+ft(s)*c; m=r<.03; gt=min(gt,(CH/2-CTT-z[m]).min() if m.any() else 9); r,z=s*c-fb(s)*q,s*q+fb(s)*c; m=r<.03; gb=min(gb,(z[m]+CH/2-CTB).min() if m.any() else 9)
-hub=CH/2-CTT-.18; say('femur to coxa top deck, side view, femur -25 to +31 deg',min(gt,hub),.02,'m',False); say('femur to coxa bottom flange, side view',min(gb,hub),.02,'m',False)
+hub=CH/2-CTT-.18; print(f' femur to coxa decks, side view: top {gt*1e3:.1f} mm, bottom {gb*1e3:.1f} mm'); say('femur to coxa top deck, side view, femur -25 to +31 deg',min(gt,hub),.02,'m',False); say('femur to coxa bottom flange, side view',min(gb,hub),.02,'m',False)
 print(' cylinder, lug and barrel clearances over the pose envelope: calc_linkage.py')
 print('\n== walkway, ladder, cab corners and rake post')
 bx=lambda x0,x1,y0,y1: np.array([[x0,y0],[x1,y0],[x1,y1],[x0,y1]]); wk=bx(*WK); X2,X3=1.33,-1.83; RS=np.linspace(*RR,4)
@@ -106,5 +105,12 @@ def arm_(psi,sw): h_=rd(psi+sw); e=np.array([math.cos(h_),math.sin(h_)]); m=np.a
 pg=min(min(dist(disc_(rot(PV,a),.35),q) for q in (lr,wr)) for a in range(-40,41,5)); ag=min((min(dist(arm_(a,s_),q) for q in (lr,wr)),a,s_) for a in range(-40,41,5) for s_ in range(-25,26,5))
 print(f' worst arm case: slew {ag[1]} deg, arm swing {ag[2]} deg'); say('rake post housing (0.35 m radius) to right walkway and ladder, slew +/-40',pg,.50,'m',False); say('rake arm, any swing within +/-25 deg, to right walkway and ladder, slew +/-40',ag[0],.50,'m',False)
 tq=np.array([[-.30,-.70],[.10,-1.10],[2.30,-1.10],[2.30,1.10],[-.30,1.10]]); tg={a:round(float(dist(rot(tq,a),lr)),2) for a in range(-40,41,10)}; print(' torso outline (2.6 x 2.2 m, right rear corner cut back 0.40 m at all levels) to the right ladder head in plan, against slew:',tg); print(' right ladder head clear of the torso and cab above it for slew (deg):',[a for a in range(-40,41,2) if dist(rot(tq,a),lr)>0 and dist(rot(bx(.0,1.8,.4,1.85),a),lr)>0])
+# CR-D10: rear step on the torso (z 2.54), swept over the frame, walkway and legs
+sq=bx(*STEP[:4]); rot_=lambda q,a: (q-AX)@np.array([[math.cos(rd(a)),math.sin(rd(a))],[-math.sin(rd(a)),math.cos(rd(a))]])+AX; sw=[rot_(sq,a) for a in range(-40,41,5)]; print(f'\n== rear step (CR-D10) x {STEP[0]} to {STEP[1]}, y {STEP[2]} to {STEP[3]}, z {STEP[4]}: levels 2.95, 2.68, cover 2.40, deck 2.13 m: rises 0.27-0.28 m')
+und=STEP[4]-.03-.06; say('rear step underside over package B valve cover (top 2.40)',und-COV[3],.05,'m',False); cv=bx(COV[0],COV[1],-COV[2],COV[2]); rq=min(np.linalg.norm(np.array([COV[1],y_])-AX) for y_ in np.linspace(-COV[2],COV[2],43)); say('torso parts below z 2.45 (inside their radius) to the valve cover, any slew',rq-(rT-.08),.05,'m',False); say('torso parts above z 2.45 over the valve cover',2.45-COV[3],.05,'m',False)
+for s_,hd_ in ((1,'left'),(-1,'right')): lh=bx(LAD[0],LAD[1],1.10,1.72)*np.array([1,s_]); print(f'   step over the {hd_} ladder landing in plan at slew',[a for a in range(-40,41,5) if dist(rot_(sq,a),lh)<=0])
+say('valve cover to the walkways and ladder heads in plan',WK[2]-COV[2],.0,'m',False)
+say('rear step corner inside the walkway edge (y 1.72), slew +/-40',1.72-max(abs(q[:,1]).max() for q in sw),.05,'m',False); say('rear step to legs L2, L3, R2, R3 in plan, slew +/-40, yaw +/-27',min(gl(np.stack([q[:,0],s_*q[:,1]],1),x,y27) for q in sw[::2] for s_ in (1,-1) for x in (X2,X3)),.02,'m',False)
+say('slew cylinder lugs (0.65 m radius, 0.10 m eye) to the ring bore',RING['Di']/2-.75,.05,'m',False)
 print(' headroom where the torso overhangs the walkway: torso underside at least z 2.45 against walkway z 2.13')
 json.dump(R,open(H/'results_slew.json','w'),indent=1); print('\nFAILS:',[k for k,v in R.items() if v[3]=='FAIL'])

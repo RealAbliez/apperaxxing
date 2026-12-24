@@ -8,7 +8,7 @@ def util(p,static=False):
     """per pose: use of each limit (1 = at the limit). static: lost-leg limits for pins, bushes and pressure"""
     o={}; y=1.5 if static else 2.; bl=(210 if static else 140)*1e6; one=lambda q,V,M_: np.sqrt((M_/(PI/32*(q['D']**4-q['d']**4)/q['D']))**2+3*(V/(PI/4*(q['D']**2-q['d']**2)))**2)
     o['femur']=np.max([stress([abs(x) for x in femur(p,s,(ft(s)+fb(s))/2)],ft(s)-fb(s),FB,*fz(s))[1] for s in SS],0)/SIG; o['tibia']=np.max([tib(p,x) for x in XS],0)/SIG; o['coxa']=stress([abs(x) for x in coxa(p,-.21)],CH,CBW,CTT,CTW)[1]/SIG
-    F=-(p['Fh']/2)[:,None]*p['eh']; X=np.array([.02,0,.34]); A,Wp,*_=box(*ARM); o['coxa cylinder arm']=(np.linalg.norm(F,axis=1)/A+abs(np.cross(BASE_H-X,F)[:,1])/Wp)/SIG
+    F=-(p['Fh']/2)[:,None]*p['eh']; X=np.array([ARMR,0,ARMZ]); A,Wp,*_=box(*ARM); o['coxa cylinder arm']=(np.linalg.norm(F,axis=1)/A+abs(np.cross(BASE_H-X,F)[:,1])/Wp)/SIG
     u,Ty,Fz=king(p); q=PIN['king']; o['kingpin']=one(q,u,u*.09)/(q['fy']*1e6/y); o['kingpin bush']=u/q['D']/q['Lb']/bl
     for nm in ('hip','knee'):
         q=PIN[nm]; F,m=vec(p,nm); b=np.maximum(*[np.linalg.norm(F/2+s*m/q['sp'],axis=1) for s in (1,-1)]); c=np.maximum(*[np.linalg.norm(F/2+s*m/q['cheek'],axis=1) for s in (1,-1)]); o[nm+' pin']=one(q,c,c*(q['cheek']-q['sp'])/2)/(q['fy']*1e6/y); o[nm+' bush']=b/q['D']/q['Lb']/bl; o[nm+' cylinder']=cylbar(nm,p['F'+nm[0]])/(350 if static else 320)

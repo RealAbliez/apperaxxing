@@ -11,7 +11,10 @@ OFB=float(os.environ.get('OFB',12.5)); OFL=OFB+KK['offset_deg']                 
 SK,NK=A_-KB*math.cos(math.radians(OFB)),-KB*math.sin(math.radians(OFB)); XL=KL*math.cos(math.radians(OFL))      # knee cylinder base pin on the femur (s, n); lug along the tibia
 AR=lambda d: math.pi/4*d*d; ROD={'hip':KH_['rod']/1e3,'knee':KK['rod']/1e3}; BO={'hip':KH_['bore']/1e3,'knee':KK['bore']/1e3}
 def cylbar(which,F): n=LK[which]['n']; return np.where(F>0,F/AR(BO[which]),-F/(AR(BO[which])-AR(ROD[which])))/n/1e5
-N1=LD['foot']['W1_walking_vertical_incl_1.3']*1e3; KH=P['calc']['horiz_to_vert_leg_load']; N4=LD['foot']['W4_leg_lost_static_vertical']*1e3; N5=LD['foot']['W5_one_more_foot_not_bearing_static']*1e3
+# Sizing loads of the lead's round 4: W1 263 kN at 0.47 sideways, W4 373 kN at 0.38, W5 in the ratio of loads.json. loads.json governs if it is higher.
+# W4D is accidental: 1.3 x 373 = 485 kN, once in the machine's life (calc_accidental.py)
+NL=lambda k,v:max(LD['foot'][k],v)*1e3; KH=P['calc']['horiz_to_vert_leg_load']
+N1,N4,N5=NL('W1_walking_vertical_incl_1.3',263.),NL('W4_leg_lost_static_vertical',373.),NL('W5_one_more_foot_not_bearing_static',365.); N4D=485e3
 LEAN=LD['foot']['W4_W5_lean_deg']; T20=math.tan(math.radians(LEAN)); RR=LD['foot']['pose_range']['reach_from_hip_m']
 def rows(*a): return np.stack([np.asarray(x,float) for x in np.broadcast_arrays(*a)],-1)
 def pose(r,d,N,h,q):
