@@ -10,8 +10,8 @@ print('== slew ring Liebherr KUD01800-050VJ15 (raceway 1 800 mm, static rating 1
 KREP=1.8; S0=lambda Fa,Mo,Fr: C0/KREP/(Fa+4*Mo/DP+1.93*Fr); CUR=((0,3580,13028),(2540,4230,0)); lim=lambda Fa: np.interp(Fa/1e3,*CUR)*1e3; m2,m1=LD['M2_LC2'],LD['M1_LC1']; RL=LD['cab_ROPS_ISO3471_crawler_row_over_59.5t']
 cs={'M2 stall + dead load':(Wd+m2['slew_axial_from_tool']*1e3,Md+m2['slew_overturning_moment_from_tool']*1e3,m2['slew_radial']*1e3),'M1 cutting + dead load':(Wd+m1['slew_axial_from_tool']*1e3,Md+m1['slew_overturning_moment_from_tool']*1e3,m1['slew_radial']*1e3)}
 cs['M2 with the travel lock left in (749 kNm on one pin)']=(cs['M2 stall + dead load'][0],cs['M2 stall + dead load'][1],m2['slew_torque_if_slew_locked']*1e3/.75+m2['slew_radial']*1e3)
-cs['walking, 20 deg lean, x1.3']=(Wd*1.3,1.3*(Md+Wd*math.tan(math.radians(20))*1.4),1.3*Wd*math.tan(math.radians(20)))
-ropsM=RL['lateral_kN']*1e3*(4.9-2.19); cs['ROPS lateral 757 kN at z = 4.9 m + dead load']=(Wd,Md+ropsM,RL['lateral_kN']*1e3)
+cs['walking, 22 deg lean, x1.3']=(Wd*1.3,1.3*(Md+Wd*math.tan(math.radians(LEAN))*1.4),1.3*Wd*math.tan(math.radians(LEAN)))
+ropsM=RL['lateral_kN']*1e3*(4.9-2.19); cs[f'ROPS lateral {RL["lateral_kN"]} kN at z = 4.9 m + dead load']=(Wd,Md+ropsM,RL['lateral_kN']*1e3)
 As30=561e-6; pre=.7*1000e6*As30
 for k,(Fa,Mo,Fr) in cs.items():
     Fa,Mo,Fr=[x*K for x in (Fa,Mo,Fr)]; T=4*Mo/(PCI*NB)-Fa/NB
@@ -20,8 +20,8 @@ fa,mo,fr=cs['M1 cutting + dead load']; P_=KREP**.66*(.63*fr+Wd+2*(Md+.5*(mo-Md))
 Lr=.028; dF=4*(m1['slew_overturning_moment_from_tool']*1e3)/(PCI*NB)*.25*K; say('bolt fatigue: 25 % of the M1 moment load into the bolt',dF/As30/MPa,.737*50/1.35)
 print('\n== slew travel lock: one 90 mm pin at 0.75 m radius, double shear, spring-in, hydraulic out')
 sl=[i for i in C['masses'] if i.get('slews')]; ms=sum(i['kg'] for i in sl); xs=sum(i['kg']*i.get('pos_walk',i['pos'])[0] for i in sl)/ms-C['slew']['axis'][0]; ys=sum(i['kg']*i.get('pos_walk',i['pos'])[1] for i in sl)/ms
-Tw=ms*1.15*9.81*(math.sin(math.radians(20))+.05)*math.hypot(xs,ys)*1.3; print(f' holding torque walking on 25 deg with 1.3 factor: {Tw/1e3:.0f} kNm; design torque: M2 locked by mistake {m2["slew_torque_if_slew_locked"]} kNm')
-V=m2['slew_torque_if_slew_locked']*1e3*K/.75; A=PI/4*.09**2; say(' pin shear (34CrNiMo6, yield 800 at 90 mm)',V/2/A/MPa,800/math.sqrt(3)/1.5); say(' pin bending, 60 mm plate between 2 x 35 mm',V/4*(.035+.065/2)/(PI/32*.09**3)/MPa,800/1.5); say(' pin bearing on 60 mm plate',V/.09/.06/MPa,360)
+Tw=ms*1.15*9.81*(math.sin(math.radians(LEAN))+.05)*math.hypot(xs,ys)*1.3; print(f' holding torque walking on 25 deg with 1.3 factor: {Tw/1e3:.0f} kNm; design torque: M2 locked by mistake {m2["slew_torque_if_slew_locked"]} kNm')
+V=m2['slew_torque_if_slew_locked']*1e3*K/.75; A=PI/4*.09**2; say(' pin shear (yield 800 at 90 mm)',V/2/A/MPa,800/math.sqrt(3)/1.5); say(' pin bending, 60 mm plate between 2 x 35 mm',V/4*(.035+.065/2)/(PI/32*.09**3)/MPa,800/1.5); say(' pin bearing on 60 mm plate',V/.09/.06/MPa,360)
 # ------------------------------------------------ plan clash
 def rect(x0,x1,h): return np.array([[x0,-h],[x1,-h],[x1,h],[x0,h]])
 def disc(x,r,n=16): a=np.arange(n)*2*PI/n; return np.stack([x+r/math.cos(PI/n)*np.cos(a),r/math.cos(PI/n)*np.sin(a)],1)

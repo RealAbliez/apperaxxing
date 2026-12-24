@@ -12,7 +12,7 @@ SK,NK=A_-KB*math.cos(math.radians(OFB)),-KB*math.sin(math.radians(OFB)); XL=KL*m
 AR=lambda d: math.pi/4*d*d; ROD={'hip':KH_['rod']/1e3,'knee':KK['rod']/1e3}; BO={'hip':KH_['bore']/1e3,'knee':KK['bore']/1e3}
 def cylbar(which,F): n=LK[which]['n']; return np.where(F>0,F/AR(BO[which]),-F/(AR(BO[which])-AR(ROD[which])))/n/1e5
 N1=LD['foot']['W1_walking_vertical_incl_1.3']*1e3; KH=P['calc']['horiz_to_vert_leg_load']; N4=LD['foot']['W4_leg_lost_static_vertical']*1e3; N5=LD['foot']['W5_one_more_foot_not_bearing_static']*1e3
-T20=math.tan(math.radians(20)); RR=LD['foot']['pose_range']['reach_from_hip_m']
+LEAN=LD['foot']['W4_W5_lean_deg']; T20=math.tan(math.radians(LEAN)); RR=LD['foot']['pose_range']['reach_from_hip_m']
 def rows(*a): return np.stack([np.asarray(x,float) for x in np.broadcast_arrays(*a)],-1)
 def pose(r,d,N,h,q):
     """arrays: reach r, foot drop d relative to nominal, foot force (h outboard, q sideways, N up). Returns dict of geometry and forces."""

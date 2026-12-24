@@ -16,7 +16,7 @@ def draw(r,d,al,lab):
         for q,t,o in ((P2(np.zeros(3)),'hip pin 160',(-.75,-.75)),(P2(p['knee'][0]),'knee pin 130',(.12,.22)),(B,'hip lug pin 160',(-.2,.5)),(C1,'knee cyl. base 140',(-.55,-.62)),(D,'knee lug 150',(-.95,-.2)),(A,'hip cyl. base 110',(-.2,.28)),(g,'ankle ball 180',(-1.2,.1))): a.add_patch(Circle(q,.045,fc='w',ec='k',zorder=8)); a.annotate(t,q,q+np.array(o),fontsize=8,arrowprops=dict(arrowstyle='-',lw=.6),zorder=9)
 poly(np.array([[0,FZB],[1.05,FZB],[1.05,FZT],[0,FZT]]),a,'#dddddd'); 
 for z in (2.06,1.34): poly(np.array([[1.05,z-.08],[1.66,z-.08],[1.66,z+.08],[1.05,z+.08]]),a,'#bbbbbb')
-poly(np.array([[1.29,1.42],[1.75,1.39],[2.07,1.45],[2.07,1.95],[1.95,2.01],[2.24,2.18],[2.20,2.30],[2.02,2.30],[1.70,2.01],[1.29,1.98]]),a,'#d9a6a0',.8,2); a.plot([1.45]*2,[1.15,2.35],'k-.',lw=.8); a.text(1.47,1.12,'yaw axis',fontsize=8)
+poly(np.array([[1.29,1.42],[1.75,1.39],[2.07,1.45],[2.07,1.95],[1.95,2.01],[2.26,2.22],[2.22,2.35],[2.04,2.35],[1.70,2.01],[1.29,1.98]]),a,'#d9a6a0',.8,2); a.plot([1.45]*2,[1.15,2.35],'k-.',lw=.8); a.text(1.47,1.12,'yaw axis',fontsize=8)
 draw(1.5,0.,.95,True); a.axhline(0,color='#8b7355',lw=2); a.set_xlim(-.05,4.6); a.set_ylim(-.25,3.1); a.set_aspect('equal'); a.set_title('Leg at nominal stance, view along x',fontsize=10); a.set_xlabel('y, m'); a.set_ylabel('z, m')
 b=ax[1]; pl=lambda Q,yaw,x: np.stack([x+Q[:,0]*math.sin(yaw)+Q[:,1]*math.cos(yaw),1.45+Q[:,0]*math.cos(yaw)-Q[:,1]*math.sin(yaw)],1); R4=lambda x0,x1,h:np.array([[x0,-h],[x1,-h],[x1,h],[x0,h]])
 poly(np.array([[-3.2,0],[3.2,0],[3.2,1.05],[-3.2,1.05]]),b,'#dddddd'); b.add_patch(Circle((1.,0),.9855,fc='none',ec='#b03030',lw=2,zorder=6)); b.text(.55,.35,'slew ring',fontsize=8,color='#b03030',zorder=7)

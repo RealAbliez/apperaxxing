@@ -17,7 +17,7 @@ TT=.012; TF=lambda s:np.interp(s,*FTOP); BF=lambda s:np.interp(s,*FBOT); HT=lamb
 RB={'hip':BO['hip']*.6,'knee':BO['knee']*.6}; STK={'hip':(.108,.017,.090,.110,.025,.125),'knee':(.140,.017,.110,.130,.025,.140)}      # assumed end-fitting stack: base eye radius, end wall, piston, gland, weld, rod eye radius
 BEND={k:sum(STK[k][:4])+LK[k]['stroke_m']+{'hip':.06,'knee':.02}[k] for k in STK}      # base pin to the outer face of the gland
 NECK={'hip':.06,'knee':.02}      # solid neck between base eye and barrel, so the barrel clears the arm plates
-LMIN={'hip':1.08,'knee':1.275}; EY={'hip':(EYR['hb'],EYR['hl']),'knee':(EYR['kb'],EYR['kl'])}      # barrel radius = 1.2 x bore / 2; eye radii
+LMIN={'hip':1.143,'knee':1.275}; EY={'hip':(EYR['hb'],EYR['hl']),'knee':(EYR['kb'],EYR['kl'])}      # barrel radius = 1.2 x bore / 2; eye radii
 def cyl_(a,b,wh,t0,t1,te,nm):
     L=np.linalg.norm(b-a); e=(b-a)/L; r0,r1=EY[wh]; end=BEND[wh]; rr=ROD[wh]/2
     return [(nm+' barrel',bar_(a+e*(r0+NECK[wh]),a+e*end,RB[wh]),t0,t1),(nm+' rod',bar_(a+e*end,b,rr),(t0+t1)/2-rr if t0>0 else 0,(t0+t1)/2+rr if t0>0 else rr),(nm+' base eye',circ(a,r0),*te),(nm+' rod eye',circ(b,r1),*te)]
@@ -25,7 +25,7 @@ def parts(r,d):
     p=pose(r,d,1,0,0); c=lambda k:p[k][0][[0,2]]; u,n,v=c('u'),c('n'),c('v'); w=np.array([-v[1],v[0]]); kn=c('knee'); F=lambda s,m:s*u+m*n; T=lambda x,m:kn+x*v+m*w; hb=FB/2; tb=TB[1][0]/2; o={}
     ss=[.0,.10,.25,.45,.60,1.0,1.40,1.85]; o['femur']=[('femur',np.array([F(a,BF(a)),F(b,BF(b)),F(b,TF(b)),F(a,TF(a))]),0,hb) for a,b in zip(ss,ss[1:])]+[('femur knee hub',circ(kn,.1075),0,.21),('femur hip hub',circ(np.zeros(2),.1125),0,.21)]
     o['bracket']=[('knee-cylinder bracket',np.array([F(SK-.20,BF(.3)),F(SK-KBR,NK),F(SK-.05,NK-KBR),F(SK+.05,NK-KBR),F(SK+KBR,NK),F(SK+.26,BF(.7))]),KBT[0],KBT[1]),('knee-cylinder base pin end',circ(F(SK,NK),.075),0,PIN['kneebase']['L']/2)]
-    o['hiplug']=[('hip lug boss',circ(F(HL,0),.115),hb,HBS),('hip lug pin',circ(F(HL,0),.085),hb,PIN['hiplug']['L']/2)]
+    o['hiplug']=[('hip lug boss',circ(F(HL,0),.125),hb,HBS),('hip lug pin',circ(F(HL,0),.085),hb,PIN['hiplug']['L']/2)]
     o['hipcyl']=cyl_(BASE_H[[0,2]],c('lugh'),'hip',EH-RB['hip'],EH+RB['hip'],(EH-EYE/2,EH+EYE/2),'hip cylinder')
     o['kneecyl']=cyl_(c('basek'),c('lugk'),'knee',0,RB['knee'],(0,EYEK/2),'knee cylinder')
     xs=[0,.15,XH,TZ,1.25,1.5]; ti=tb-TTW1
@@ -37,7 +37,7 @@ def parts(r,d):
     ch=CBW/2; o['coxa cheeks']=[('coxa cheek eye',circ(np.zeros(2),.165),ch-.055,ch+.005),('coxa cheek',np.array([[-.20,-CH/2],[.02,-CH/2],[.165,-.06],[.165,.06],[.02,CH/2],[-.20,CH/2]]),ch-CTW,ch)]
     o['coxa box']=[('coxa box',np.array([[-.61,-CH/2],[-.20,-CH/2],[-.20,CH/2],[-.61,CH/2]]),0,ch),('coxa decks',np.array([[-.2,CH/2-CTT],[.0,CH/2-CTT],[.0,CH/2],[-.2,CH/2]]),0,ch),('coxa bottom flange',np.array([[-.2,-CH/2],[-.03,-CH/2],[-.03,-CH/2+CTB],[-.2,-CH/2+CTB]]),0,ch)]
     o['yaw bracket']=[('lower yaw bracket',np.array([[-.85,-.44],[-.24,-.44],[-.24,-.28],[-.85,-.28]]),0,.45),('upper yaw bracket',np.array([[-.85,.28],[-.24,.28],[-.24,.44],[-.85,.44]]),0,.45)]
-    A=BASE_H[[0,2]]; o['coxa arms']=[('coxa cylinder arm',bar_(np.array([.02,.30]),A,.19,.11),.252,.27),('coxa cylinder arm',bar_(np.array([.02,.30]),A,.19,.11),.392,.41)]
+    A=BASE_H[[0,2]]; o['coxa arms']=[('coxa cylinder arm',bar_(np.array([.02,.30]),A,ARM[0]/2,.11),.252,.27),('coxa cylinder arm',bar_(np.array([.02,.30]),A,ARM[0]/2,.11),.392,.41)]
     return o,p
 PAIRS=[('kneecyl',k) for k in ('femur','hiplug','hipcyl','coxa cheeks','coxa box','yaw bracket','tibia box','tibia outer flange','knee pin','coxa arms')]+[('hipcyl',k) for k in ('coxa arms','femur','bracket','tibia cheeks','tibia box','knee pin','kneelug','coxa cheeks','coxa box','yaw bracket')]+[('bracket',k) for k in ('coxa cheeks','coxa box','yaw bracket','tibia cheeks','coxa arms')]+[('hiplug',k) for k in ('tibia cheeks','coxa arms','kneelug')]+[('femur',k) for k in ('coxa box','tibia box','yaw bracket','tibia outer flange','coxa arms')]+[('tibia cheeks',k) for k in ('coxa cheeks','coxa box','yaw bracket')]
 SKIP={('hip cylinder base eye','coxa cylinder arm'),('hip cylinder rod eye','hip lug boss'),('hip cylinder rod eye','hip lug pin')}
@@ -69,7 +69,7 @@ if __name__=='__main__':
     t=(EH-RB['hip'])-RB['knee']; print(f' hip barrel to knee barrel, sideways: {t:.3f} m; hip barrel to femur side {EH-RB["hip"]-FB/2:.3f} m; hip rod eye to tibia cheek, sideways {EH-EYE/2-TB[1][0]/2:.3f} m'); R['hip barrel to femur side']=(EH-RB['hip']-FB/2,.010,'m','OK' if EH-RB['hip']-FB/2>=.010 else 'FAIL')
     b=(SK,NK); print(f' knee-cylinder base pin at {SK:.3f} m along the femur, {-NK:.3f} m below its line; {math.hypot(*b):.3f} m from the hip pin; hip lug pin to knee pin {A_-HL:.2f} m, hip lug to knee-cylinder lug at least '+f"{min(np.linalg.norm(p_['lugh']-p_['lugk'],axis=1).min() for p_ in [pose(np.linspace(1.07,2.03,25)[:,None].repeat(25,1).ravel(),np.tile(np.linspace(-.6,.93,25),25),1,0,0)]):.2f} m")
     for nm,r,d in (('swing foot 0.65 m up, reach 1.3-1.65',(1.3,1.5,1.65),-.65),('transport fold, reach 1.00, ankle 0.60 below the hip',(1.0,),.6-Hh),('transport fold, reach 1.15, ankle 0.70 below the hip',(1.15,),.7-Hh)):
-        p=pose(np.array(r),d,1,0,0); ok=p['Lh'].min()>=1.08-1e-3 and p['Lk'].min()>=1.275-1e-3; print(f" {nm}: hip {p['Lh'].min():.3f}-{p['Lh'].max():.3f}, knee {p['Lk'].min():.3f}-{p['Lk'].max():.3f} m  {'inside the strokes' if ok else 'OUTSIDE the strokes'}")
+        p=pose(np.array(r),d,1,0,0); ok=p['Lh'].min()>=LMIN['hip']-1e-3 and p['Lk'].min()>=1.275-1e-3; print(f" {nm}: hip {p['Lh'].min():.3f}-{p['Lh'].max():.3f}, knee {p['Lk'].min():.3f}-{p['Lk'].max():.3f} m  {'inside the strokes' if ok else 'OUTSIDE the strokes'}")
     # where the full wide rectangle leaves the stroke
-    m=[(r,min([d for d in np.linspace(-.93,.93,94) if LMIN['knee']-1e-3<=pose(r,d,1,0,0)['Lk'][0]<=LMIN['knee']+LK['knee']['stroke_m']+1e-3 and 1.079<=pose(r,d,1,0,0)['Lh'][0]<=1.621]),max([d for d in np.linspace(-.93,.93,94) if LMIN['knee']-1e-3<=pose(r,d,1,0,0)['Lk'][0]<=LMIN['knee']+LK['knee']['stroke_m']+1e-3 and 1.079<=pose(r,d,1,0,0)['Lh'][0]<=1.621])) for r in (1.07,1.2,1.3,1.4,1.86,1.95,2.03)]; print(' ankle depth below the hip that the strokes allow, m:',', '.join(f'reach {r}: {Hh+a:.2f}-{Hh+b:.2f}' for r,a,b in m))
+    m=[(r,min([d for d in np.linspace(-.93,.93,94) if LMIN['knee']-1e-3<=pose(r,d,1,0,0)['Lk'][0]<=LMIN['knee']+LK['knee']['stroke_m']+1e-3 and LMIN['hip']-1e-3<=pose(r,d,1,0,0)['Lh'][0]<=LMIN['hip']+LK['hip']['stroke_m']+1e-3]),max([d for d in np.linspace(-.93,.93,94) if LMIN['knee']-1e-3<=pose(r,d,1,0,0)['Lk'][0]<=LMIN['knee']+LK['knee']['stroke_m']+1e-3 and LMIN['hip']-1e-3<=pose(r,d,1,0,0)['Lh'][0]<=LMIN['hip']+LK['hip']['stroke_m']+1e-3])) for r in (1.07,1.2,1.3,1.4,1.86,1.95,2.03)]; print(' ankle depth below the hip that the strokes allow, m:',', '.join(f'reach {r}: {Hh+a:.2f}-{Hh+b:.2f}' for r,a,b in m))
     json.dump(R,open(H/'results_linkage.json','w'),indent=1); print('\nFAILS:',[k for k,v in R.items() if v[3]=='FAIL'])

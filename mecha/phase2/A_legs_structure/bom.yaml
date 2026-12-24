@@ -1,13 +1,13 @@
 - id: A-LG-01
-  name: Femur weldment, S690QL box 400 wide, 18/16 mm
+  name: Femur weldment, S690QL box 400 wide, 20/16 mm
   assembly: LG
   qty: 8
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 563.8
+  unit_mass_kg: 598.9
   unit_cost_gbp:
-    value: 11300.0
+    value: 12000.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 26
@@ -22,9 +22,9 @@
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 368.8
+  unit_mass_kg: 379.1
   unit_cost_gbp:
-    value: 7400.0
+    value: 7600.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 26
@@ -39,9 +39,9 @@
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 460.6
+  unit_mass_kg: 485.3
   unit_cost_gbp:
-    value: 9200.0
+    value: 9700.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 26
@@ -67,7 +67,7 @@
   source: calc_leg.py
   status: designed at hand-calculation level
 - id: A-LG-10
-  name: Hip pin 160/70 x 570, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  name: Hip pin 160/70 x 570, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
   qty: 8
   make_or_buy: make
@@ -75,8 +75,8 @@
   model: drawing
   unit_mass_kg: 72.7
   unit_cost_gbp:
-    value: 2300.0
-    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+    value: 3390.0
+    basis: 'estimate: GBP 45/kg plus GBP 120 set-up, judgement'
   lead_time_weeks:
     value: 14
     basis: 'estimate: engineering judgement'
@@ -84,16 +84,16 @@
   source: calc_leg.py
   status: bush-side finish and size tolerance TO VERIFY with bush maker
 - id: A-LG-11
-  name: Knee pin 130/50 x 560, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  name: Knee pin 130/60 x 560, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
   qty: 8
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 49.7
+  unit_mass_kg: 45.9
   unit_cost_gbp:
-    value: 1610.0
-    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+    value: 2190.0
+    basis: 'estimate: GBP 45/kg plus GBP 120 set-up, judgement'
   lead_time_weeks:
     value: 14
     basis: 'estimate: engineering judgement'
@@ -101,16 +101,16 @@
   source: calc_leg.py
   status: bush-side finish and size tolerance TO VERIFY with bush maker
 - id: A-LG-12
-  name: Hip cylinder lug pin 160/90 x 810, through the femur, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  name: Hip cylinder lug pin 160/100 x 810, through the femur, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
   qty: 8
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 87.4
+  unit_mass_kg: 77.9
   unit_cost_gbp:
-    value: 2740.0
-    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+    value: 3630.0
+    basis: 'estimate: GBP 45/kg plus GBP 120 set-up, judgement'
   lead_time_weeks:
     value: 14
     basis: 'estimate: engineering judgement'
@@ -118,16 +118,16 @@
   source: calc_leg.py
   status: bush-side finish and size tolerance TO VERIFY with bush maker
 - id: A-LG-13
-  name: Hip cylinder base pin 110/30 x 240, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  name: Hip cylinder base pin 110/60 x 240, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
   qty: 16
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 16.6
+  unit_mass_kg: 12.6
   unit_cost_gbp:
-    value: 620.0
-    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+    value: 690.0
+    basis: 'estimate: GBP 45/kg plus GBP 120 set-up, judgement'
   lead_time_weeks:
     value: 14
     basis: 'estimate: engineering judgement'
@@ -135,16 +135,16 @@
   source: calc_leg.py
   status: bush-side finish and size tolerance TO VERIFY with bush maker
 - id: A-LG-14
-  name: Knee cylinder base pin 140/70 x 480, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  name: Knee cylinder base pin 140/80 x 480, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
   qty: 8
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 43.5
+  unit_mass_kg: 39.1
   unit_cost_gbp:
-    value: 1430.0
-    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+    value: 1880.0
+    basis: 'estimate: GBP 45/kg plus GBP 120 set-up, judgement'
   lead_time_weeks:
     value: 14
     basis: 'estimate: engineering judgement'
@@ -152,7 +152,7 @@
   source: calc_leg.py
   status: bush-side finish and size tolerance TO VERIFY with bush maker
 - id: A-LG-15
-  name: Knee cylinder lug pin 150/75 x 540, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  name: Knee cylinder lug pin 150/75 x 540, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
   qty: 8
   make_or_buy: make
@@ -160,8 +160,8 @@
   model: drawing
   unit_mass_kg: 56.2
   unit_cost_gbp:
-    value: 1810.0
-    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+    value: 2650.0
+    basis: 'estimate: GBP 45/kg plus GBP 120 set-up, judgement'
   lead_time_weeks:
     value: 14
     basis: 'estimate: engineering judgement'
@@ -169,16 +169,16 @@
   source: calc_leg.py
   status: bush-side finish and size tolerance TO VERIFY with bush maker
 - id: A-LG-16
-  name: Yaw kingpin 180/90 x 240, bolted flange, hollow for hoses, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  name: Yaw kingpin 180/100 x 240, bolted flange, hollow for hoses, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
   qty: 16
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 36.0
+  unit_mass_kg: 33.1
   unit_cost_gbp:
-    value: 1200.0
-    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+    value: 1610.0
+    basis: 'estimate: GBP 45/kg plus GBP 120 set-up, judgement'
   lead_time_weeks:
     value: 14
     basis: 'estimate: engineering judgement'
@@ -186,16 +186,16 @@
   source: calc_leg.py
   status: bush-side finish and size tolerance TO VERIFY with bush maker
 - id: A-LG-17
-  name: Yaw cylinder pin 90 x 200, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  name: Yaw cylinder pin 90/40 x 200, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
   qty: 16
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 10.0
+  unit_mass_kg: 8.0
   unit_cost_gbp:
-    value: 420.0
-    basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
+    value: 480.0
+    basis: 'estimate: GBP 45/kg plus GBP 120 set-up, judgement'
   lead_time_weeks:
     value: 14
     basis: 'estimate: engineering judgement'
@@ -278,7 +278,7 @@
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 9877.2
+  unit_mass_kg: 9875.0
   unit_cost_gbp:
     value: 198000.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
@@ -323,7 +323,7 @@
   source: calc_frame.py, calc_slew_clash.py
   status: inside the hip frame budget. The left-hand walkway and ladder are package D item D-22, which should now drop its right-hand share
 - id: A-TS-01
-  name: Torso frame weldment with slew crank, cab mount beams and rake arm post box
+  name: Torso frame weldment with slew crank, S960QL cab mount beams and rake arm post box
   assembly: TS
   qty: 1
   make_or_buy: make
@@ -407,3 +407,20 @@
   supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
   source: calc_leg.py, calc_frame.py
   status: 'stands: rated proprietary trestles, model not selected'
+- id: A-PR-01
+  name: 'High-frequency peening of reachable outside weld toes: hip-lug bosses, coxa roots, yaw brackets, foot ribs'
+  assembly: PR
+  qty: 1
+  make_or_buy: buy
+  maker: to be tendered
+  model: process, no part
+  unit_mass_kg: 0
+  unit_cost_gbp:
+    value: 75000
+    basis: 'estimate: judgement, whole machine, no quotation'
+  lead_time_weeks:
+    value: 4
+    basis: 'estimate: engineering judgement'
+  supplier: weld treatment contractor
+  source: report.md section 11
+  status: specified; no strength credit taken in the calculations

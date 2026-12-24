@@ -12,9 +12,11 @@ Grade A = read at the maker's own page or document. B = seen only in a search ex
 | S-A5 | GGB filament-wound comparison table, hosted by prema.com.pl | GAR-MAX 210 MPa static, 140 dynamic, 0.13 m/s dry; HSG 415 static, 140 dynamic | B (distributor copy) |
 | S-A6 | GGB HSG page and Motion listing | Pressure x speed 1.05 MPa.m/s, 0.13 m/s; 415 MPa | B. **www.ggbearings.com refused automated access (403); not pursued** |
 | S-A7 | Swiss Steel datasheet 1.6582 (34CrNiMo6 +QT to EN 10083-3) | Yield 700 MPa for 100-160 mm, 600 MPa for 160-250 mm; 800 MPa for 40-100 mm is knowledge | B |
+| S-A7b | 36NiCrMo16 (1.6773) +QT to EN 10083-3: Lucefin datasheet (lucefin.com), copy of the standard on scribd.com, trader listing | Yield 800 MPa, strength 1 000-1 200 MPa for 160-250 mm; trader listing gives 800 for 100-160 mm too. Now used for all pins | B, search excerpts; confirm on the mill certificate |
+| S-A3b | SSAB Strenx 960 E/F product page, www.ssab.com | Yield 960 MPa for 4-53 mm; E: 40 J at -40 deg C, meets S960QL. Used for the cab mount beams | B, search excerpt |
 | S-A8 | EPFL paper by Nussbaumer (excerpt) | EN 1993-1-9:2005 Table 3.1 factors 1.00/1.15 damage tolerant, 1.15/1.35 safe life. A 2025 edition exists; the 2005 one is withdrawn in 2028; national annexes differ (Danish up to 1.88) | B |
 | S-A9 | SKF PWM filament-wound bushing pages, www.skf.com | 140 MPa dynamic, 200 static, 0.5 m/s; sizes seen to 110 mm bore. The pages build their tables by script, so I could not read them directly. Pin seals: no size matched | B |
-| S-A10 | IIW/HFMI papers, link.springer.com s40194-020-00914-2 | As-welded fatigue strength does not depend on yield strength; peening gains do | B |
+| S-A10 | IIW/HFMI papers, link.springer.com s40194-020-00914-2 | As-welded fatigue strength does not depend on yield strength; peening gains do, and shrink as stress ratio rises (none claimed above 0.4 without tests) | B |
 | S-A11 | EN 1993-1-9 detail categories 71, 80, 90, 100, 125, 160 and curve shape (m = 3, 5; cut-off at 1e8) | Fatigue | Knowledge, TO VERIFY |
 | S-A12 | EN 1993-1-10 thickness limits for S690QL; EN 1090-2 EXC3; ISO 5817 B; ISO 17640, 17638, 12944 | Toughness, workmanship, tests, paint | Knowledge, TO VERIFY |
 | S-A13 | ISO 2867 excerpts (withdrawn editions) | First step at most 700 mm, 400 mm preferred | B; buy the 2011 edition |
@@ -23,4 +25,4 @@ Grade A = read at the maker's own page or document. B = seen only in a search ex
 | S-A15 | Package B, C, D and E reports; C arm_data.json and brace_data.json; E gait model | Loads, poses, interfaces | Internal |
 
 **Refused or blocked:** www.ggbearings.com (403, stopped). www-assets.liebherr.com is outside the session's network settings; the same catalogue was on www.liebherr.com.
-**Still wanted:** bush sizes and wear in grit (GGB or SKF), a mobile-cylinder maker's length table, 34CrNiMo6 datasheet at source.
+**Still wanted:** bush sizes and wear in grit (GGB or SKF), a mobile-cylinder maker's length table, 36NiCrMo16 datasheet at source.

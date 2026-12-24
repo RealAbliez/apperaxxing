@@ -1,73 +1,73 @@
 {
  "R": {
-  "spine W1 walking on 25 deg, x1.3": [
-   83.81609721654978,
+  "spine W1 walking on 25 deg at the 22 deg lean trip, x1.3": [
+   88.15680884740145,
    180,
    "MPa",
    "OK"
   ],
-  "spine W4/W5 a further leg lost or not bearing, 25 deg, static": [
-   117.00760598136814,
+  "spine W4/W5 a further leg lost or not bearing, 22 deg lean, static": [
+   121.85717255957566,
    180,
    "MPa",
    "OK"
   ],
   "spine level gait, six feet, 10 deg lean, x1.3": [
-   100.85817064007183,
+   103.84191881645961,
    180,
    "MPa",
    "OK"
   ],
   "spine level gait, a further leg lost (five feet), 10 deg lean, static": [
-   117.72033440894408,
+   121.12022818822271,
    180,
    "MPa",
    "OK"
   ],
   "spine uneven ground: only L1, L2, R3, R4 bearing (torsion case)": [
-   105.34215668405301,
+   108.11341830511641,
    180,
    "MPa",
    "OK"
   ],
   "spine uneven ground: only the four corner feet bearing (hogging/sagging)": [
-   85.38486524512838,
+   87.47760421360695,
    180,
    "MPa",
    "OK"
   ],
   "spine uneven ground: only the middle four feet bearing": [
-   55.50038081777821,
+   57.174090923703105,
    180,
    "MPa",
    "OK"
   ],
   "spine M1 cutting": [
-   65.23939171618898,
+   66.82269353093905,
    180,
    "MPa",
    "OK"
   ],
   "spine M2 stall": [
-   85.63477391368987,
+   86.65282133978359,
    180,
    "MPa",
    "OK"
   ],
   "top deck 8 mm between stiffeners at 350 mm: 1.5 x stress / critical": [
-   0.4451869937479572,
+   0.46083141532684807,
    1,
    "-",
    "OK"
   ],
   "bottom deck 8 mm between stiffeners at 300 mm": [
-   0.32707615867196865,
+   0.3385700194238068,
    1,
    "-",
    "OK"
   ],
   "side web 7 mm, 850 deep, shear + bending, one mid stiffener": [
-   0.6272022218728389,
+   0.649242883689098,
    1,
    "-",
    "OK"
@@ -84,212 +84,218 @@
    "-",
    "OK"
   ],
+  "deck stiffener 90 x 8 with 240 mm of deck as a strut, 1.2 m between bulkheads: 1.5 x stress / critical": [
+   0.192322384330214,
+   1,
+   "-",
+   "OK"
+  ],
   "bracket root at spine web, membrane + bending both ways W1": [
-   128.94416614494713,
+   131.8745964602171,
    180,
    "MPa",
    "OK"
   ],
   "front bracket root (L1, R1), recessed spine W1": [
-   136.9980588468874,
+   129.82941730356754,
    180,
    "MPa",
    "OK"
   ],
   "front deck strip (L1, R1) W1": [
-   136.28620618590642,
+   121.42956862505726,
    180,
    "MPa",
    "OK"
   ],
   "bracket eye net section W1": [
-   82.87674700494303,
+   85.03053331238652,
    180,
    "MPa",
    "OK"
   ],
   "station deck strip, membrane W1 (12 mm x 950)": [
-   118.35381063512916,
+   121.42956862505726,
    180,
    "MPa",
    "OK"
   ],
   "spine side web shear at a station, slotted (0.55 m net height) W1": [
-   33.246753246753244,
+   33.92025974025974,
    103.92304845413264,
    "MPa",
    "OK"
   ],
   "bracket root at spine web, membrane + bending both ways W4": [
-   151.30554486403457,
+   177.62035038620738,
    180,
    "MPa",
    "OK"
   ],
   "front bracket root (L1, R1), recessed spine W4": [
-   161.00072269160296,
+   175.20363278671005,
    180,
    "MPa",
    "OK"
   ],
   "front deck strip (L1, R1) W4": [
-   160.46565493366774,
+   163.8779012246232,
    180,
    "MPa",
    "OK"
   ],
   "bracket eye net section W4": [
-   97.58046583804112,
+   114.754795697832,
    180,
    "MPa",
    "OK"
   ],
   "station deck strip, membrane W4 (12 mm x 950)": [
-   139.35175296871134,
+   163.8779012246232,
    180,
    "MPa",
    "OK"
   ],
   "spine side web shear at a station, slotted (0.55 m net height) W4": [
-   44.1038961038961,
+   49.791688311688304,
    103.92304845413264,
    "MPa",
    "OK"
   ],
   "bracket root at spine web, membrane + bending both ways W5": [
-   160.75100290619454,
+   169.3850548993864,
    180,
    "MPa",
    "OK"
   ],
   "front bracket root (L1, R1), recessed spine W5": [
-   171.0514156275923,
+   167.0803874309511,
    180,
    "MPa",
    "OK"
   ],
   "front deck strip (L1, R1) W5": [
-   170.48294552434433,
+   156.27976881800208,
    180,
    "MPa",
    "OK"
   ],
   "bracket eye net section W5": [
-   103.67206146750661,
+   109.43423615019803,
    180,
    "MPa",
    "OK"
   ],
   "station deck strip, membrane W5 (12 mm x 950)": [
-   148.05097900798313,
+   156.27976881800208,
    180,
    "MPa",
    "OK"
   ],
   "spine side web shear at a station, slotted (0.55 m net height) W5": [
-   46.857142857142854,
+   47.48311688311688,
    103.92304845413264,
    "MPa",
    "OK"
   ],
   "fatigue bracket plate to side web and deck strip, full penetration T/butt, ground": [
-   0.32153953503221233,
+   0.354309725593701,
    1,
    "-",
    "OK"
   ],
   "fatigue front bracket L1/R1 to side web, recessed spine": [
-   0.3889565654803494,
+   0.3412701142481873,
    1,
    "-",
    "OK"
   ],
   "fatigue station strip to deck butt weld, two-sided": [
-   0.10513920060777425,
+   0.1095521494757112,
    1,
    "-",
    "OK"
   ],
   "fatigue bulkhead to deck fillet across the strip": [
-   0.10513920060777425,
+   0.1095521494757112,
    1,
    "-",
    "OK"
   ],
   "lifting eye net section, 60 mm plate, 260 wide, 100 hole": [
-   67.00026023291768,
+   68.38362010364405,
    180,
    "MPa",
    "OK"
   ],
   "lifting eye pin bearing": [
-   112.84254355017714,
+   115.17241280613732,
    360,
    "MPa",
    "OK"
   ],
   "spine stress, whole-machine lift x1.5": [
-   66.26171544417214,
+   67.76800196544038,
    180,
    "MPa",
    "OK"
   ],
   "spine axial from 784 kN recovery pull at one end": [
-   17.242136707081354,
+   17.41785274995607,
    180,
    "MPa",
    "OK"
   ],
   "tow eye, one of two, 784 kN on one (60 mm, 260 wide, 100 hole)": [
-   81.77083333333334,
+   82.60416666666667,
    180,
    "MPa",
    "OK"
   ],
   "stand load, four stands, static, worst pair": [
-   204.25719825000002,
+   209.94377270757352,
    300,
    "kN",
    "OK"
   ],
   "main plates in bending, M2 + dead": [
-   84.98059964726632,
+   86.43961199294533,
    180,
    "MPa",
    "OK"
   ],
   "main plate caps, sideways bending from 749 kNm slew torque": [
-   119.65652557319223,
+   121.46229717813051,
    180,
    "MPa",
    "OK"
   ],
   "cab mount beam, corner loads at 1.2 overstrength": [
-   562.0821322412527,
-   650,
+   567.7029535636652,
+   860,
    "MPa",
    "OK"
   ],
   "cab mount beam web buckling, bending, at yield case": [
-   0.5002005949704829,
+   0.5052026009201876,
    1,
    "-",
    "OK"
   ],
   "main plate web under the beam couple (over the ring at x 0.11 and 1.69), shear on 0.9 m": [
-   95.97037037037038,
+   96.93007407407407,
    375.27767497325675,
    "MPa",
    "OK"
   ],
   "beam to main plate weld, 2 x 600 mm x 8 mm full penetration webs": [
-   234.30266203703704,
+   236.64568865740742,
    375.27767497325675,
    "MPa",
    "OK"
   ],
   "mount pad: 4 x M30-10.9 tapped into 45 mm pad, thread shear": [
-   85.3738552758377,
+   86.22759382859608,
    375.27767497325675,
    "MPa",
    "OK"
@@ -307,61 +313,61 @@
    "OK"
   ],
   "station deck strip through the 0.55 m crank hole, with the 45 mm seat ring as edge stiffening, W4, x 1.5 for the hole": [
-   136.94913653821635,
+   161.05242016902628,
    180,
    "MPa",
    "OK"
   ],
   "main plate ahead of the ring, lift base load square to the plate, 0.47 m arm": [
-   64.11717270383937,
+   64.83751111111111,
    180,
    "MPa",
    "OK"
   ],
   "main plate shear between shoulder pin and lift base, 1.0 m of plate": [
-   54.2,
+   54.742,
    103.92304845413264,
    "MPa",
    "OK"
   ],
   "shoulder boss, 160 pin in 25 + 2 x 20 mm cheeks, bearing, M2": [
-   141.6346153846154,
+   143.2451923076923,
    360,
    "MPa",
    "OK"
   ],
   "shoulder boss net section, 360 mm wide boss": [
-   113.30769230769232,
+   114.59615384615385,
    180,
    "MPa",
    "OK"
   ],
   "lift base cross tube 250 x 250 x 12.5, pins 0.14 m outside the main plates": [
-   127.87345158476306,
+   129.31007385867989,
    180,
    "MPa",
    "OK"
   ],
   "shoulder sideways 141 kN: transverse plate 600 x 12 between the main plates, 0.78 m high, bending": [
-   29.564516129032253,
+   29.860161290322576,
    180,
    "MPa",
    "OK"
   ],
   "rake post cantilever box 500 x 400 x 16, 312 kNm in bending": [
-   86.29972280233984,
+   87.16272003036325,
    180,
    "MPa",
    "OK"
   ],
   "rake post cantilever box, 312 kNm as torsion": [
-   52.45996900826446,
+   52.984568698347104,
    103.92304845413264,
    "MPa",
    "OK"
   ],
   "rake post box root at the main plate, couple over 0.6 m into 25 mm plate, shear on 0.4 m": [
-   51.99999999999999,
+   52.519999999999996,
    103.92304845413264,
    "MPa",
    "OK"
@@ -379,7 +385,7 @@
    ""
   ],
   "hip frame mass": [
-   10034.70848558107,
+   10032.575420781071,
    10050,
    "kg",
    "OK"
@@ -402,11 +408,11 @@
   "bottom deck": 1371.552,
   "side webs": 892.880352,
   "front end plate, extra over a bulkhead": 39.69588,
-  "front brackets, extra thickness": 93.47152,
-  "station strips, extra thickness": 484.6589999999999,
+  "front brackets, extra thickness": 140.20728000000005,
+  "station strips, extra thickness": 501.14399999999995,
   "yaw brackets (16)": 2520.1014904355206,
   "bulkheads 10 x 8 mm, 70 % solid": 775.4543999999999,
-  "longitudinal stiffeners 10 x (100 x 8)": 653.12,
+  "longitudinal stiffeners 10 x (90 x 8)": 587.8079999999999,
   "yaw cylinder anchors": 176,
   "slew ring seat ring and drum": 470.92285323219613,
   "lock housing, stops, slew cylinder brackets, drum windows": 95,
@@ -415,7 +421,7 @@
   "inspection covers, steps, brackets": 180,
   "right-hand escape walkway and ladder (CR-D7)": 85.53999999999999,
   "bushes, thrust rings, seals": 72.0,
-  "weld metal 2 %": 196.75898991335436
+  "weld metal 2 %": 196.71716511335433
  },
  "torso": {
   "base plate 22 mm": 869.30272,

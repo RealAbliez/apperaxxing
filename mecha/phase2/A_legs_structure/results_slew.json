@@ -1,96 +1,96 @@
 {
  "  static safety S0 with K_rep 1.8 M2 stall + dead load": [
-  2.099435382025313,
+  2.08451896482906,
   1.0,
   "-",
   "OK"
  ],
  "  moment / limiting-load curve M2 stall + dead load": [
-  0.468166645855505,
+  0.4711061709225369,
   1,
   "-",
   "OK"
  ],
  "  worst bolt working load / M30-10.9 preload 393 kN M2 stall + dead load": [
-  0.18642463878850307,
+  0.18759667979047642,
   0.8,
   "-",
   "OK"
  ],
  "  static safety S0 with K_rep 1.8 M1 cutting + dead load": [
-  2.79369371908543,
+  2.7673426712141596,
   1.0,
   "-",
   "OK"
  ],
  "  moment / limiting-load curve M1 cutting + dead load": [
-  0.3530758402264252,
+  0.35613544144934717,
   1,
   "-",
   "OK"
  ],
  "  worst bolt working load / M30-10.9 preload 393 kN M1 cutting + dead load": [
-  0.13652350971853836,
+  0.13769555072051165,
   0.8,
   "-",
   "OK"
  ],
  "  static safety S0 with K_rep 1.8 M2 with the travel lock left in (749 kNm on one pin)": [
-  1.3465847465145235,
+  1.3404324849153102,
   1.0,
   "-",
   "OK"
  ],
  "  moment / limiting-load curve M2 with the travel lock left in (749 kNm on one pin)": [
-  0.468166645855505,
+  0.4711061709225369,
   1,
   "-",
   "OK"
  ],
  "  worst bolt working load / M30-10.9 preload 393 kN M2 with the travel lock left in (749 kNm on one pin)": [
-  0.18642463878850307,
+  0.18759667979047642,
   0.8,
   "-",
   "OK"
  ],
- "  static safety S0 with K_rep 1.8 walking, 20 deg lean, x1.3": [
-  3.9530279757916347,
+ "  static safety S0 with K_rep 1.8 walking, 22 deg lean, x1.3": [
+  3.7464068869712803,
   1.0,
   "-",
   "OK"
  ],
- "  moment / limiting-load curve walking, 20 deg lean, x1.3": [
-  0.22804931536847076,
+ "  moment / limiting-load curve walking, 22 deg lean, x1.3": [
+  0.23933273095616106,
   1,
   "-",
   "OK"
  ],
- "  worst bolt working load / M30-10.9 preload 393 kN walking, 20 deg lean, x1.3": [
-  0.0819159657479758,
+ "  worst bolt working load / M30-10.9 preload 393 kN walking, 22 deg lean, x1.3": [
+  0.08663415482158705,
   0.8,
   "-",
   "OK"
  ],
- "  static safety S0 with K_rep 1.8 ROPS lateral 757 kN at z = 4.9 m + dead load": [
-  1.0291140728432742,
+ "  static safety S0 with K_rep 1.8 ROPS lateral 765 kN at z = 4.9 m + dead load": [
+  1.016355493101698,
   1.0,
   "-",
   "OK"
  ],
- "  moment / limiting-load curve ROPS lateral 757 kN at z = 4.9 m + dead load": [
-  0.9124737311127774,
+ "  moment / limiting-load curve ROPS lateral 765 kN at z = 4.9 m + dead load": [
+  0.9233170635109744,
   1,
   "-",
   "OK"
  ],
- "  worst bolt working load / M30-10.9 preload 393 kN ROPS lateral 757 kN at z = 4.9 m + dead load": [
-  0.387135840107027,
+ "  worst bolt working load / M30-10.9 preload 393 kN ROPS lateral 765 kN at z = 4.9 m + dead load": [
+  0.3919268609556393,
   1.0,
   "-",
   "OK"
  ],
  "ring life / need: L10 revolutions over 0.24 M equivalent revolutions (20 deg sweeps every 10 s)": [
-  2.0777963714960195,
+  1.988912634615045,
   1,
   "-",
   "OK"
@@ -101,7 +101,7 @@
   "MPa",
   "OK"
  ],
- " pin shear (34CrNiMo6, yield 800 at 90 mm)": [
+ " pin shear (yield 800 at 90 mm)": [
   78.49024024745982,
   307.92014356780044,
   "MPa",
@@ -120,19 +120,19 @@
   "OK"
  ],
  "leg-to-leg gap at the 50 deg interlock limit (D-11)": [
-  0.31718964388711,
+  0.3002849134174823,
   0.1,
   "m",
   "OK"
  ],
  "leg-to-leg gap, level gait, pairs; largest closing angle 19 deg": [
-  1.557848552521748,
+  1.5578485525217476,
   0.1,
   "m",
   "OK"
  ],
  "leg-to-leg gap, slope gait, one leg at a time; largest closing angle 18 deg": [
-  1.5318727302466446,
+  1.5260734946625265,
   0.1,
   "m",
   "OK"
@@ -156,13 +156,13 @@
   "OK"
  ],
  "femur to coxa top deck, side view, femur -25 to +31 deg": [
-  0.041491943017622546,
+  0.02074173616935343,
   0.02,
   "m",
   "OK"
  ],
  "femur to coxa bottom flange, side view": [
-  0.07687180357266302,
+  0.06652557931916167,
   0.02,
   "m",
   "OK"
@@ -192,13 +192,13 @@
   "OK"
  ],
  "cab mount beam underside to leg L2 tops, slew 0, any stance or swing pose": [
-  0.17653071712984225,
+  0.13121532777801015,
   0.05,
   "m",
   "OK"
  ],
  "cab mount beam to L2 tops, slew +/-40, feet within +/-0.68 m, yaw +/-27": [
-  0.1608105877027537,
+  0.11668968440236727,
   0.05,
   "m",
   "OK"

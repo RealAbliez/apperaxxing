@@ -54,17 +54,17 @@ if __name__=='__main__':
         u,el,res=solve(P_); s=boxs(el); T=max(abs(q[3]) for q in el); B=max(max(abs(q[4]),abs(q[10])) for q in el); tw=[u[6*i+3] for i in range(n)]
         if s>out.get(name,(0,))[0]: out[name]=(s,T,B,max(tw)-min(tw),res/W)
     sh=np.array(C['gait']['body_shift_xy_per_phase'],float); S=[]
-    lean=math.radians(20)
+    lean=math.radians(LEAN)
     for ph in range(8):
         for fr in (0,1):
             ft=f.gait_feet(C,ph,fr); ids=list(ft)
             for az in range(0,360,45):
                 uu=np.array([math.cos(math.radians(az)),math.sin(math.radians(az))]); g=np.array([(math.tan(lean)+.05)*uu[0],(math.tan(lean)+.05)*uu[1],-1.]); q=cgw[:2]+sh[ph]+cgw[2]*(math.tan(lean)+.05)*uu
                 b=[ft[i]-sh[ph]+C['gait']['uphill_shift_m']*uu for i in ids]; qb=q-sh[ph]      # body frame
-                L=f.loads(b,qb,W); case('W1 walking on 25 deg, x1.3',b,L*1.3,g,1.3)
+                L=f.loads(b,qb,W); case('W1 walking on 25 deg at the 22 deg lean trip, x1.3',b,L*1.3,g,1.3)
                 for x in range(len(ids)):
                     bb=[b[j] for j in range(len(ids)) if j!=x]
-                    if f.margin(bb,qb)>0: case('W4/W5 a further leg lost or not bearing, 25 deg, static',bb,f.loads(bb,qb,W),g)
+                    if f.margin(bb,qb)>0: case('W4/W5 a further leg lost or not bearing, 22 deg lean, static',bb,f.loads(bb,qb,W),g)
     NT_=[0,0]; CL_=dict(C); CL_['gait']=dict(C['gait'],phases=C['gait_level']['pairs'],body_shift_xy_per_phase=C['gait']['body_shift_xy_per_phase'][:4]); shl=np.array(CL_['gait']['body_shift_xy_per_phase'],float)      # level gait: two legs swing, six stand; checked with a 10 deg lean
     for ph in range(len(shl)):
         for fr in (0,1):
@@ -100,12 +100,13 @@ if __name__=='__main__':
     print(f' leg steel bending deflection at the foot, W1 vertical, nominal stance: {d*1e3:.1f} mm (plus oil compression, package B)')
     # plate buckling
     kb=lambda t,b,k=4.: k*math.pi**2*E_/12/(1-.09)*(t/b)**2/MPa; print('\n== plate buckling (elastic, simply supported)'); say('top deck 8 mm between stiffeners at 350 mm: 1.5 x stress / critical',1.5*max(v[0] for v in out.values())/kb(FTD,.35),1,'-'); say('bottom deck 8 mm between stiffeners at 300 mm',1.5*max(v[0] for v in out.values())/kb(FTBW,.30),1,'-'); say('side web 7 mm, 850 deep, shear + bending, one mid stiffener',1.5*max(v[0] for v in out.values())/kb(FTW_,.42,5.34),1,'-'); say('femur flange 16 mm x 368, W4',1.5*177/kb(.016,.368),1,'-'); say('tibia web 10 mm x 390, W4',1.5*160/kb(.010,.39),1,'-')
+    As1,Ap=STFH*.008,.24*FTD; y1=As1*(STFH+FTD)/2/(As1+Ap); I1=.008*STFH**3/12+As1*((STFH+FTD)/2-y1)**2+Ap*y1**2; say('deck stiffener 90 x 8 with 240 mm of deck as a strut, 1.2 m between bulkheads: 1.5 x stress / critical',1.5*max(v[0] for v in out.values())/(math.pi**2*E_*I1/(As1+Ap)/1.2**2/MPa),1,'-')
     # yaw brackets
     print('\n== yaw brackets on the frame (two per leg, boxed)'); CS=cases(); Al=2*LUG_T*(LUG_W+.02); Ab=2*LUG_T*LUG_WR
     def br(p,WR=LUG_WR,ecc=0.,LT=LUG_T):     # radial membrane, sideways bending of the bracket in plan, vertical thrust bending; four corners, signed
         F=p['F']*K; M_=np.cross(p['foot']+[CX,0,0],F); h=M_[:,1]/KSP+F[:,0]/2; Ab_,An_=.16**2,.16**2-.11**2; t_=abs(M_[:,0]/KSP)+(abs(F[:,1])+abs(M_[:,2])/LK['yaw']['arm_m']*(Ab_-An_)/(Ab_+An_))/2
         Ab=2*LT*WR; I=Ab*((LUG_H-LT)/2)**2; v=F[:,2]*(1.45-LUG_Y)*(LUG_H/2)/I; s=(t_*(1.45-LUG_Y)+abs(h)*ecc)/(2*LT*WR**2/6); return np.stack([h/Ab+a*v+b*s for a in(1,-1) for b in (1,-1)])
-    WF=FX[1]-(4.5-LUG_WR/2); EF=4.5-(FX[1]+4.5-LUG_WR/2)/2; brf=lambda p: br(p,WF,EF,LUG_TF); STF=FX[1]-(4.5-STL/2); print(f' front brackets (L1, R1): root cut to {WF:.2f} m to end with the recessed spine, {EF*1e3:.0f} mm off centre, plates {LUG_TF*1e3:.0f} mm; deck strip there {STF:.2f} m wide, 12 mm')
+    WF=FX[1]-(4.5-LUG_WR/2); EF=4.5-(FX[1]+4.5-LUG_WR/2)/2; brf=lambda p: br(p,WF,EF,LUG_TF); STF=FSTL; print(f' front brackets (L1, R1): root cut to {WF:.2f} m to end with the recessed spine, {EF*1e3:.0f} mm off centre, plates {LUG_TF*1e3:.0f} mm; deck strip there {STF:.2f} m wide, 12 mm')
     for k in ('W1','W4','W5'):
         u,Ty,Fz=king(CS[k][0]); H_=u.max(); V=Fz.max(); I=2*LUG_T*LUG_WR*((LUG_H-LUG_T)/2)**2; Mv=V*(1.45-LUG_Y)
         say(f'bracket root at spine web, membrane + bending both ways {k}',abs(br(CS[k][0])).max()/MPa,180); say(f'front bracket root (L1, R1), recessed spine {k}',abs(brf(CS[k][0])).max()/MPa,180); say(f'front deck strip (L1, R1) {k}',H_/(STF*STT)/MPa,180); An=(LUG_W-.27)*2*LUG_T+(.27-.202)*LUG_H; say(f'bracket eye net section {k}',H_/An/MPa,180); say(f'station deck strip, membrane {k} (12 mm x 950)',H_/(STL*STT)/MPa,180); say(f'spine side web shear at a station, slotted (0.55 m net height) {k}',V/(2*.55*FTW_)/MPa,180/math.sqrt(3))
@@ -129,14 +130,14 @@ if __name__=='__main__':
     # torso frame
     print('\n== torso frame: base plate 22, two main plates 25 x 900 with 200 x 25 caps, at y = +/-0.30'); Md=(LD['M2_LC2']['slew_overturning_moment_from_tool']+LD['slew_dead_load']['moment_kNm'])*1e3*K
     hm=.90; Iw=2*(.025*hm**3/12)+2*2*.20*.025*(hm/2)**2; Wm=Iw/(hm/2+.025); say('main plates in bending, M2 + dead',Md/Wm/MPa,180); Mz=LD['M2_LC2']['slew_torque_if_slew_locked']*1e3*K; Wz=2*.20*.025*2*.30*.9; say('main plate caps, sideways bending from 749 kNm slew torque',Mz/2/(Wz)/2/MPa+Md/Wm/MPa,180)
-    # cab mount beams: D's corner loads at 1.2 overstrength, so the limit is yield (650 MPa, S690QL). Lateral shear acts 0.10 m above the beam
+    # cab mount beams: D's corner loads at 1.2 overstrength, so the limit is yield: S960QL, 960 MPa to 53 mm, taken as 860 beside the welds (assumption). Welds and pads stay at 650. Lateral shear acts 0.10 m above the beam
     Tc,Vc,Vx=869e3*K,316e3*K,LD['cab_ROPS_ISO3471_crawler_row_over_59.5t']['longitudinal_kN']*1e3*1.2/4*K
     print(f' cab mount beams at x = {CBX}, corners at y = {CBY}, top z = {CBZ}; one end pulls 869 kN while the other pushes 869 kN, 316 kN sideways per corner')
     def cbm(y): h_=np.interp(y,(.30,.60,.92),(CBD[0],CBD[0],CBD[1])); return Tc*max(CBY[1]-y,0)-Tc*max(CBY[0]-y,0)+Vc*(2 if y<CBY[0] else 1)*(.10+h_/2),h_
     w_=[]
     for y in (.325,.45,.60,.92,1.2,1.5):
         M_,h_=cbm(y); A,Wp,Ws,A2=box(h_,CBB,CBT,CBW_); sg=M_/Wp+Vc*2/A; tau=Tc/(2*(h_-2*CBT)*CBW_); w_.append(math.sqrt(sg**2+3*tau**2)/MPa)
-    print('   von Mises along the beam',[round(float(x)) for x in w_]); say('cab mount beam, corner loads at 1.2 overstrength',max(w_),650); say('cab mount beam web buckling, bending, at yield case',cbm(.6)[0]/box(CBD[0],CBB,CBT,CBW_)[1]/(23.9*math.pi**2*E_/12/.91*(CBW_/(CBD[0]-2*CBT))**2),1,'-')
+    print('   von Mises along the beam',[round(float(x)) for x in w_]); say('cab mount beam, corner loads at 1.2 overstrength',max(w_),860); say('cab mount beam web buckling, bending, at yield case',cbm(.6)[0]/box(CBD[0],CBB,CBT,CBW_)[1]/(23.9*math.pi**2*E_/12/.91*(CBW_/(CBD[0]-2*CBT))**2),1,'-')
     F2=cbm(.30)[0]/.60; say('main plate web under the beam couple (over the ring at x 0.11 and 1.69), shear on 0.9 m',F2/(.025*.9)/MPa,650/math.sqrt(3)); say('beam to main plate weld, 2 x 600 mm x 8 mm full penetration webs',(F2)/(2*.576*CBW_)/MPa,650/math.sqrt(3))
     say('mount pad: 4 x M30-10.9 tapped into 45 mm pad, thread shear',Tc/4/(PI*.030*.036*.75)/MPa,650/math.sqrt(3))
     # slew crank through the ring, cylinders of package B inside the frame
@@ -152,8 +153,8 @@ if __name__=='__main__':
     bx8=box(.08,.08,.005,.005)[0]*RHO; aw=(WKR-WK[0])*(WK[3]-WK[2]); RW={'two arms 80 x 80 x 5 box with braces, 1.05 m each':2*1.05*bx8,'grating 25 kg/m2 on 0.85 x 0.65 m':25*aw,'edge frame 50 x 5 angle, 3.0 m at 3.8 kg/m':11,'ladder 1.75 m, 0.45 wide, 5 treads, folding':20,'rail, gate, hinges, latch':16}; RW['total']=sum(RW.values()); R['right walkway and ladder']=(RW['total'],None,'kg','')
     print(' right-hand walkway and ladder:',{k:round(v) for k,v in RW.items()})
     print('\n== mass, kg'); Lx=FX[1]-FX[0]; stn=4
-    fr={'top deck':pl(Lx,FW,FTD),'bottom deck':pl(Lx,FW,FTBW),'side webs':2*pl(Lx,FD-.02,FTW_)*.93,'front end plate, extra over a bulkhead':pl(FW,FD,FBE-.008)*.7,'front brackets, extra thickness':4*2*pl(.61,(LUG_W+.80)/2,LUG_TF-LUG_T),'station strips, extra thickness':(stn-1)*(pl(STL,FW,STT-FTD)+pl(STL,FW,STT-FTBW))+2*pl(FX[1]-4.025,FW,STT-FTD),'yaw brackets (16)':16*(2*pl(.61,(LUG_W+LUG_WR)/2,LUG_T)+2*pl(.62,LUG_H-.036,.010)+cyl(.27,LUG_H,.202)),
-     'bulkheads 10 x 8 mm, 70 % solid':10*pl(FW,FD-.02,.008)*.7,'longitudinal stiffeners 10 x (100 x 8)':10*pl(Lx,.10,.008),'yaw cylinder anchors':16*11,'slew ring seat ring and drum':cyl(2.0,.045,1.72)+PI*1.8*.22*.014*RHO+16*pl(.18,.20,.010),'lock housing, stops, slew cylinder brackets, drum windows':95,'power-pack rails and mounts':300,'lift, tow and jacking points':8*22+80,'inspection covers, steps, brackets':180,'right-hand escape walkway and ladder (CR-D7)':RW['total'],'bushes, thrust rings, seals':16*4.5}
+    fr={'top deck':pl(Lx,FW,FTD),'bottom deck':pl(Lx,FW,FTBW),'side webs':2*pl(Lx,FD-.02,FTW_)*.93,'front end plate, extra over a bulkhead':pl(FW,FD,FBE-.008)*.7,'front brackets, extra thickness':4*2*pl(.61,(LUG_W+.80)/2,LUG_TF-LUG_T),'station strips, extra thickness':(stn-1)*(pl(STL,FW,STT-FTD)+pl(STL,FW,STT-FTBW))+2*pl(FSTL,FW,STT-FTD),'yaw brackets (16)':16*(2*pl(.61,(LUG_W+LUG_WR)/2,LUG_T)+2*pl(.62,LUG_H-.036,.010)+cyl(.27,LUG_H,.202)),
+     'bulkheads 10 x 8 mm, 70 % solid':10*pl(FW,FD-.02,.008)*.7,'longitudinal stiffeners 10 x (90 x 8)':10*pl(Lx,STFH,.008),'yaw cylinder anchors':16*11,'slew ring seat ring and drum':cyl(2.0,.045,1.72)+PI*1.8*.22*.014*RHO+16*pl(.18,.20,.010),'lock housing, stops, slew cylinder brackets, drum windows':95,'power-pack rails and mounts':300,'lift, tow and jacking points':8*22+80,'inspection covers, steps, brackets':180,'right-hand escape walkway and ladder (CR-D7)':RW['total'],'bushes, thrust rings, seals':16*4.5}
     fr['weld metal 2 %']=.02*sum(fr.values()); mfr=sum(fr.values()); print(' hip frame '+', '.join(f'{k} {v:.0f}' for k,v in fr.items())); say('hip frame mass',mfr,10050,'kg')
     to={'base plate 22 mm':pl(2.6,2.2,.022)*.88,'main plates':2*pl(2.4,hm,.025)*.85,'caps':4*pl(2.4,.20,.025),'cross plates 3 x 12 mm':3*pl(2.0,.55,.012)*.8,'lift base cross tube':box(.25,.25,.0125,.0125)[0]*.88*RHO,'arm foot bosses, boxes':380,'brace arm post, right side':430,'cab mount beams':2*sum(box(h_,CBB,CBT,CBW_)[0]*L_*RHO for h_,L_ in ((CBD[0],.90),(.525,.32),(CBD[1],.96))),'cab mount pads and diaphragms':4*(pl(.28,.28,.045)+pl(.28,.42,.010)),'left edge beam, deck plate at z 2.95':2*pl(1.45,.20,.008)+pl(1.45,1.35,.005)*.5,'side beam, right':pl(2.6,.9,.012)*.55*2,'slew crank and lock lug':cyl(.50,.38,.46)+2*pl(1.50,.40,.025)*.70+20,'decking, brackets, covers':240,'lifting eyes':60}
     to['weld metal 2 %']=.02*sum(to.values()); mto=sum(to.values()); print(' torso frame '+', '.join(f'{k} {v:.0f}' for k,v in to.items())); say('torso frame mass',mto,4760,'kg'); say('hip frame width over yaw brackets',2*(1.45+LUG_W/2),3.5,'m')
