@@ -1,0 +1,83 @@
+{
+ "title": "Ball pried up at 2 kg",
+ "format": "2.127",
+ "target": 2,
+ "body": "collar",
+ "dependsOn": [],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "djwg0ar2975714114:wnfnc",
+  "ranOn": "djwg0ar2975714114z 820967878 4099137154 [0,0,1] 2070210285 39"
+ },
+ "partBox": [
+  [-24.9,-24.69,-5.7],
+  [22.6,24.69,7.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 5,
+ "clamps": [
+  {
+   "name": "Lug 1",
+   "faces": [
+    "body freeform [0.7,-0.13,0.7] from [20.04,-4.66,-5.27] to [22.5,4.68,-1.65] 0t7z-0ezj-76-ow4r-j5f5"
+   ],
+   "between": {
+    "x": [21,22.5],
+    "y": [-4.6,4.6],
+    "z": [-4.6,-2.6]
+   }
+  },
+  {
+   "name": "Lug 2",
+   "faces": [
+    "body freeform [-0.24,0.67,0.7] from [-15.06,15.23,-5.27] to [-6.33,21.33,-1.66] 0t7z-7zh4-48-1y0m-3jzh"
+   ],
+   "between": {
+    "x": [-15,-6.33],
+    "y": [17,21.33],
+    "z": [-4.6,-2.6]
+   }
+  },
+  {
+   "name": "Lug 3",
+   "faces": [
+    "body freeform [-0.46,-0.54,0.7] from [-15.01,-21.4,-5.27] to [-6.33,-15.23,-1.65] 0t7z-6htr-48-ws2a-er8k"
+   ],
+   "between": {
+    "y": [-21.4,-17],
+    "z": [-4.6,-2.6]
+   }
+  }
+ ],
+ "forces": [
+  {
+   "name": "Ball at tip 1",
+   "faces": [
+    "body freeform [0,0,0.34] from [-22.41,-22.6,-5.7] to [22.6,22.6,7.5] 0t7z-fvov-97-ycrl-0jjv"
+   ],
+   "spot": [7.9,13.68,6],
+   "newtons": [8.8,15.24,6.7],
+   "supports": false
+  },
+  {
+   "name": "Ball at tip 2",
+   "faces": [
+    "body freeform [0,0,0.34] from [-22.41,-22.6,-5.7] to [22.6,22.6,7.5] 0t7z-fvov-97-ycrl-0jjv"
+   ],
+   "spot": [-15.8,0,6],
+   "newtons": [-17.6,0,6.7],
+   "supports": false
+  },
+  {
+   "name": "Ball at tip 3",
+   "faces": [
+    "body freeform [0,0,0.34] from [-22.41,-22.6,-5.7] to [22.6,22.6,7.5] 0t7z-fvov-97-ycrl-0jjv"
+   ],
+   "spot": [7.9,-13.68,6],
+   "newtons": [8.8,-15.24,6.7],
+   "supports": false
+  }
+ ]
+}

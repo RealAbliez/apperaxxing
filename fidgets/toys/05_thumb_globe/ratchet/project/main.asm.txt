@@ -1,0 +1,7 @@
+partdown 2
+assembly "Thumb globe, ratchet lock" {
+  use pod = part("pod_new.part")
+  use collar = part("collar.part")
+  // Turned to the third click.
+  joint lock = fixed(pod.home, collar.third_click, same_way: true)
+}

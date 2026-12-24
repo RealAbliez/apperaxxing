@@ -1,5 +1,7 @@
 # Easy-turn collar for the PLA thumb globe
 
+**This collar did not clip in when printed. Use `../ratchet` instead.**
+
 `thumb-globe-easy-collar.3mf` replaces the collar only. It fits the pod from `../pla`, unchanged.
 
 Why: a printed first version was nearly impossible to twist in and hard to grip. In the model that collar jams once every face prints 0.1 mm oversized.

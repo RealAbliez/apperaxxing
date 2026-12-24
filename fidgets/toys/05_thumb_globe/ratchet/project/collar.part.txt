@@ -1,0 +1,12 @@
+partdown 2
+part "Ratchet collar" {
+  material "PLA"
+  color "#f3e3cf"
+  made by print(walls: 4, infill: 40)
+
+  // Made by ../lock.py from the plain shapes in ../base.
+  body = import("collar.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame third_click = place(origin: [0, 0, 0], z: [0, 0, 1], x: [cos(10 deg), -sin(10 deg), 0])
+}

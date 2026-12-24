@@ -1,0 +1,6 @@
+partdown 2
+assembly "Blanks" {
+  use pod = part("pod.part")
+  use crown = part("crown.part")
+  joint still = fixed(pod.centre, crown.centre, same_way: true)
+}

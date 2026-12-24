@@ -1,0 +1,11 @@
+partdown 2
+part "Ratchet pod" {
+  material "PLA"
+  color "#2a9d8f"
+  made by print(walls: 3, infill: 25)
+
+  // Made by ../lock.py from the plain shapes in ../base.
+  body = import("pod_new.stl")
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}
