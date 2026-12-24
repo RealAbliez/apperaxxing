@@ -134,3 +134,6 @@ With all five shots built the sign texture grew to 2048 x 16384; the limit here 
 Last small jobs: drain reads as a wooden ladder (judge says so too), manhole like clay, umbrella arm without cuff, sparkling edges on lantern (1607,200) and hood (1825,330), sandy boot shadow (975,750), bright strip by the pole (1570,338). Later: bar stools near twins, yellow bucket too clean, rain on the red jacket like threads.
 Checked after the fix (960 px, 4 passes, whole against single): signs match; shot 3 the same (max 7 of 255); shots 2 and 5 a few dozen pixels; shots 1 and 4 light other windows on some far buildings, because the pattern depends on build order. Harmless, but final stills and clips are rendered with --whole from now on, so that they are the film.
 Critic on lamps: fixed in test (cable lamps uneven); Crown traffic now in convoys.
+
+# Final stills for the approval stop (whole film loaded, 1920x804, 128 passes)
+Shot 2 at 9.0 s: 2260 s. Shot 5 at 29.5 s: 1433 s (two renders at once, no graphics card). Files: public/stills. Visitor test of the built page: all passed.
