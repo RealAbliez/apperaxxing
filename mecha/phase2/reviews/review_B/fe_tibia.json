@@ -1,0 +1,1211 @@
+{
+ "60 mm": {
+  "mesh_mm": 60.0,
+  "nodes": 4686,
+  "elements": 2317,
+  "eyes": "held against tilt",
+  "W1": {
+   "free inner edge of the cheek, x 165-300": [
+    289,
+    200,
+    [
+     203,
+     -181,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    282,
+    209,
+    [
+     414,
+     -227,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    280,
+    201,
+    [
+     634,
+     -235,
+     225
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    383,
+    297,
+    [
+     878,
+     -203,
+     -203
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    155,
+    112,
+    [
+     168,
+     141,
+     233
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    485,
+    438,
+    [
+     949,
+     -158,
+     -193
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    262,
+    254,
+    [
+     992,
+     -187,
+     182
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    119,
+    86,
+    [
+     520,
+     244,
+     134
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    332,
+    224,
+    [
+     140,
+     -104,
+     -244
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    267,
+    180,
+    [
+     546,
+     -79,
+     230
+    ]
+   ]
+  },
+  "W4": {
+   "free inner edge of the cheek, x 165-300": [
+    364,
+    252,
+    [
+     203,
+     -181,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    359,
+    266,
+    [
+     414,
+     -227,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    355,
+    255,
+    [
+     634,
+     -235,
+     225
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    487,
+    376,
+    [
+     878,
+     -203,
+     -203
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    190,
+    123,
+    [
+     201,
+     127,
+     -244
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    617,
+    554,
+    [
+     949,
+     -158,
+     -193
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    330,
+    319,
+    [
+     992,
+     -187,
+     182
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    151,
+    110,
+    [
+     520,
+     244,
+     134
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    416,
+    281,
+    [
+     140,
+     -104,
+     -244
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    339,
+    229,
+    [
+     546,
+     -79,
+     230
+    ]
+   ]
+  },
+  "W4D": {
+   "free inner edge of the cheek, x 165-300": [
+    473,
+    328,
+    [
+     203,
+     -181,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    467,
+    346,
+    [
+     414,
+     -227,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    461,
+    332,
+    [
+     634,
+     -235,
+     225
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    633,
+    489,
+    [
+     878,
+     -203,
+     -203
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    247,
+    160,
+    [
+     201,
+     127,
+     -244
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    802,
+    721,
+    [
+     949,
+     -158,
+     -193
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    429,
+    415,
+    [
+     992,
+     -187,
+     182
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    197,
+    143,
+    [
+     520,
+     244,
+     134
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    541,
+    366,
+    [
+     140,
+     -104,
+     -244
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    441,
+    297,
+    [
+     546,
+     -79,
+     230
+    ]
+   ]
+  }
+ },
+ "40 mm": {
+  "mesh_mm": 40.0,
+  "nodes": 9043,
+  "elements": 4486,
+  "eyes": "held against tilt",
+  "W1": {
+   "free inner edge of the cheek, x 165-300": [
+    305,
+    211,
+    [
+     187,
+     -178,
+     -238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    292,
+    222,
+    [
+     418,
+     -228,
+     233
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    283,
+    206,
+    [
+     629,
+     -236,
+     -226
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    302,
+    251,
+    [
+     857,
+     -205,
+     -206
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    154,
+    110,
+    [
+     250,
+     133,
+     -244
+    ]
+   ],
+   "cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900)": [
+    405,
+    318,
+    [
+     893,
+     -201,
+     -201
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    593,
+    437,
+    [
+     939,
+     -167,
+     -194
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    300,
+    261,
+    [
+     984,
+     -181,
+     -189
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    122,
+    85,
+    [
+     520,
+     239,
+     -159
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    359,
+    238,
+    [
+     143,
+     -101,
+     -244
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    273,
+    183,
+    [
+     549,
+     -55,
+     229
+    ]
+   ]
+  },
+  "W4": {
+   "free inner edge of the cheek, x 165-300": [
+    383,
+    266,
+    [
+     187,
+     -178,
+     -238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    372,
+    283,
+    [
+     418,
+     -228,
+     233
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    359,
+    262,
+    [
+     629,
+     -236,
+     -226
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    383,
+    318,
+    [
+     857,
+     -205,
+     -206
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    193,
+    120,
+    [
+     250,
+     133,
+     -244
+    ]
+   ],
+   "cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900)": [
+    515,
+    403,
+    [
+     893,
+     -201,
+     -201
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    755,
+    555,
+    [
+     939,
+     -167,
+     -194
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    378,
+    329,
+    [
+     984,
+     -181,
+     -189
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    155,
+    108,
+    [
+     520,
+     239,
+     -159
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    450,
+    298,
+    [
+     143,
+     -101,
+     -244
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    346,
+    232,
+    [
+     549,
+     -55,
+     229
+    ]
+   ]
+  },
+  "W4D": {
+   "free inner edge of the cheek, x 165-300": [
+    498,
+    346,
+    [
+     187,
+     -178,
+     -238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    483,
+    368,
+    [
+     418,
+     -228,
+     233
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    466,
+    340,
+    [
+     629,
+     -236,
+     -226
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    499,
+    413,
+    [
+     857,
+     -205,
+     -206
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    251,
+    156,
+    [
+     250,
+     133,
+     -244
+    ]
+   ],
+   "cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900)": [
+    669,
+    523,
+    [
+     893,
+     -201,
+     -201
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    982,
+    721,
+    [
+     939,
+     -167,
+     -194
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    492,
+    428,
+    [
+     984,
+     -181,
+     -189
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    202,
+    141,
+    [
+     520,
+     239,
+     -159
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    586,
+    388,
+    [
+     143,
+     -101,
+     -244
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    450,
+    301,
+    [
+     549,
+     -55,
+     229
+    ]
+   ]
+  }
+ },
+ "40 mm eyes free": {
+  "mesh_mm": 40.0,
+  "nodes": 9043,
+  "elements": 4486,
+  "eyes": "free to tilt",
+  "W1": {
+   "free inner edge of the cheek, x 165-300": [
+    288,
+    229,
+    [
+     298,
+     -202,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    357,
+    258,
+    [
+     418,
+     -228,
+     233
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    311,
+    222,
+    [
+     629,
+     -236,
+     -226
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    342,
+    275,
+    [
+     857,
+     -205,
+     -206
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    536,
+    283,
+    [
+     166,
+     120,
+     233
+    ]
+   ],
+   "cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900)": [
+    460,
+    349,
+    [
+     893,
+     -201,
+     -201
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    681,
+    487,
+    [
+     939,
+     -167,
+     -194
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    321,
+    277,
+    [
+     984,
+     -181,
+     -189
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    157,
+    107,
+    [
+     520,
+     239,
+     -159
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    758,
+    419,
+    [
+     101,
+     147,
+     233
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    303,
+    198,
+    [
+     549,
+     -55,
+     229
+    ]
+   ]
+  },
+  "W4": {
+   "free inner edge of the cheek, x 165-300": [
+    359,
+    286,
+    [
+     298,
+     -202,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    449,
+    325,
+    [
+     418,
+     -228,
+     233
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    392,
+    281,
+    [
+     629,
+     -236,
+     -226
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    436,
+    349,
+    [
+     857,
+     -205,
+     -206
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    633,
+    331,
+    [
+     166,
+     120,
+     233
+    ]
+   ],
+   "cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900)": [
+    586,
+    442,
+    [
+     893,
+     -201,
+     -201
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    870,
+    620,
+    [
+     939,
+     -167,
+     -194
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    406,
+    349,
+    [
+     984,
+     -181,
+     -189
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    201,
+    137,
+    [
+     520,
+     239,
+     -159
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    901,
+    498,
+    [
+     101,
+     147,
+     233
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    384,
+    251,
+    [
+     549,
+     -55,
+     229
+    ]
+   ]
+  },
+  "W4D": {
+   "free inner edge of the cheek, x 165-300": [
+    467,
+    372,
+    [
+     298,
+     -202,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    583,
+    422,
+    [
+     418,
+     -228,
+     233
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    510,
+    365,
+    [
+     629,
+     -236,
+     -226
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    567,
+    454,
+    [
+     857,
+     -205,
+     -206
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    824,
+    430,
+    [
+     166,
+     120,
+     233
+    ]
+   ],
+   "cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900)": [
+    762,
+    575,
+    [
+     893,
+     -201,
+     -201
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    1131,
+    806,
+    [
+     939,
+     -167,
+     -194
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    528,
+    454,
+    [
+     984,
+     -181,
+     -189
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    261,
+    178,
+    [
+     520,
+     239,
+     -159
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    1172,
+    647,
+    [
+     101,
+     147,
+     233
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    499,
+    326,
+    [
+     549,
+     -55,
+     229
+    ]
+   ]
+  }
+ },
+ "25 mm": {
+  "mesh_mm": 25.0,
+  "nodes": 19841,
+  "elements": 9860,
+  "eyes": "held against tilt",
+  "W1": {
+   "free inner edge of the cheek, x 165-300": [
+    320,
+    222,
+    [
+     173,
+     -175,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    282,
+    221,
+    [
+     410,
+     -226,
+     233
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    276,
+    209,
+    [
+     638,
+     -234,
+     225
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    343,
+    281,
+    [
+     879,
+     -202,
+     -203
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    157,
+    113,
+    [
+     169,
+     141,
+     233
+    ]
+   ],
+   "cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900)": [
+    390,
+    255,
+    [
+     896,
+     -200,
+     -195
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    709,
+    532,
+    [
+     933,
+     -174,
+     -194
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    286,
+    272,
+    [
+     989,
+     -175,
+     -188
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    122,
+    89,
+    [
+     520,
+     244,
+     -161
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    389,
+    253,
+    [
+     151,
+     -68,
+     238
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    276,
+    186,
+    [
+     539,
+     -59,
+     -236
+    ]
+   ]
+  },
+  "W4": {
+   "free inner edge of the cheek, x 165-300": [
+    402,
+    280,
+    [
+     173,
+     -175,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    359,
+    280,
+    [
+     410,
+     -226,
+     233
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    350,
+    265,
+    [
+     638,
+     -234,
+     225
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    436,
+    356,
+    [
+     879,
+     -202,
+     -203
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    194,
+    125,
+    [
+     228,
+     129,
+     -244
+    ]
+   ],
+   "cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900)": [
+    496,
+    319,
+    [
+     896,
+     -200,
+     -195
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    904,
+    675,
+    [
+     933,
+     -174,
+     -194
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    361,
+    342,
+    [
+     989,
+     -175,
+     -188
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    155,
+    113,
+    [
+     520,
+     244,
+     -161
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    487,
+    317,
+    [
+     151,
+     -68,
+     238
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    350,
+    236,
+    [
+     539,
+     -59,
+     -236
+    ]
+   ]
+  },
+  "W4D": {
+   "free inner edge of the cheek, x 165-300": [
+    523,
+    365,
+    [
+     173,
+     -175,
+     238
+    ]
+   ],
+   "free inner edge of the cheek, x 300-420": [
+    467,
+    365,
+    [
+     410,
+     -226,
+     233
+    ]
+   ],
+   "free inner edge of the cheek, x 620-760": [
+    456,
+    344,
+    [
+     638,
+     -234,
+     225
+    ]
+   ],
+   "free inner edge of the cheek, x 760-880": [
+    567,
+    463,
+    [
+     879,
+     -202,
+     -203
+    ]
+   ],
+   "cheek beside the outer flange weld, 23 mm off the flange, x 165-420 and 620-880": [
+    252,
+    162,
+    [
+     228,
+     129,
+     -244
+    ]
+   ],
+   "cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900)": [
+    645,
+    415,
+    [
+     896,
+     -200,
+     -195
+    ]
+   ],
+   "12 mm web, inner side, 12-30 mm past the butt weld": [
+    1175,
+    878,
+    [
+     933,
+     -174,
+     -194
+    ]
+   ],
+   "12 mm web, inner side, x 980-1150": [
+    469,
+    445,
+    [
+     989,
+     -175,
+     -188
+    ]
+   ],
+   "outer flange, x 165-880, 23 mm clear of the cheeks": [
+    202,
+    147,
+    [
+     520,
+     244,
+     -161
+    ]
+   ],
+   "cheek at the knee eye boss toe, 23 mm off": [
+    634,
+    413,
+    [
+     151,
+     -68,
+     238
+    ]
+   ],
+   "cheek at the cylinder boss toe, 23 mm off": [
+    455,
+    306,
+    [
+     539,
+     -59,
+     -236
+    ]
+   ]
+  }
+ }
+}

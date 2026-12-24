@@ -1,0 +1,97 @@
+{
+ "femur at the hip lug, beam theory, cat 71 (A: damage 0.13 to 0.14)": [
+  146,
+  0.16,
+  30634
+ ],
+ "same, cat 56 (attachment longer than 100 mm along the stress)": [
+  146,
+  0.35,
+  14228
+ ],
+ "ankle neck, cat 125, stress factor 1.0": [
+  453,
+  0.43,
+  11556
+ ],
+ "ankle neck, cat 125, stress factor 1.48": [
+  671,
+  1.41,
+  3538
+ ],
+ "ankle neck, cat 125, stress factor 1.7": [
+  770,
+  2.14,
+  2334
+ ],
+ "ankle neck, cat 160, stress factor 1.0": [
+  453,
+  0.2,
+  25368
+ ],
+ "ankle neck, cat 160, stress factor 1.48": [
+  671,
+  0.67,
+  7427
+ ],
+ "ankle neck, cat 160, stress factor 1.7": [
+  770,
+  1.02,
+  4897
+ ],
+ "hip lug pin, cat 125": [
+  463,
+  0.55,
+  9134
+ ],
+ "tibia FE, free inner edge of the cheek, x 165-300, mid, cat 125": [
+  327,
+  0.06,
+  78059
+ ],
+ "tibia FE, free inner edge of the cheek, x 165-300, face, cat 125": [
+  477,
+  0.29,
+  17019
+ ],
+ "tibia FE, free inner edge of the cheek, x 300-420, mid, cat 125": [
+  360,
+  0.1,
+  48004
+ ],
+ "tibia FE, free inner edge of the cheek, x 300-420, face, cat 125": [
+  479,
+  0.34,
+  14541
+ ],
+ "tibia FE, free inner edge of the cheek, x 620-760, mid, cat 125": [
+  344,
+  0.09,
+  54074
+ ],
+ "tibia FE, free inner edge of the cheek, x 620-760, face, cat 125": [
+  475,
+  0.35,
+  14300
+ ],
+ "tibia FE, free inner edge of the cheek, x 760-880, mid, cat 125": [
+  415,
+  0.17,
+  29375
+ ],
+ "tibia FE, free inner edge of the cheek, x 760-880, face, cat 125": [
+  487,
+  0.33,
+  15033
+ ],
+ "tibia FE, cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900), mid, cat 90": [
+  542,
+  0.96,
+  5223
+ ],
+ "tibia FE, cheek, inner edge, 23 mm before the 23/12 butt weld and inner flange start (x 890-900), face, cat 90": [
+  676,
+  2.06,
+  2429
+ ]
+}

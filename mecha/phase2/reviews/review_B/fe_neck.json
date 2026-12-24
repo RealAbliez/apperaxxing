@@ -1,0 +1,54 @@
+{
+ "r 5 mm, mesh 2 mm": {
+  "r": 5.0,
+  "h": 2.0,
+  "nodes": 13693,
+  "bending: peak principal / nominal at the same height": 1.84,
+  "bending: peak / A nominal at 85 mm": 1.7,
+  "height of the peak, mm": 78.3,
+  "axial: peak / nominal": 2.46,
+  "_": [
+   1.8567002447811327,
+   0.4805176850523927
+  ]
+ },
+ "r 9 mm, mesh 3 mm": {
+  "r": 9.0,
+  "h": 3.0,
+  "nodes": 7879,
+  "bending: peak principal / nominal at the same height": 1.55,
+  "bending: peak / A nominal at 85 mm": 1.46,
+  "height of the peak, mm": 80.0,
+  "axial: peak / nominal": 2.03,
+  "_": [
+   1.5949029236575272,
+   0.39679874202279797
+  ]
+ },
+ "r 9 mm, mesh 2 mm": {
+  "r": 9.0,
+  "h": 2.0,
+  "nodes": 13475,
+  "bending: peak principal / nominal at the same height": 1.56,
+  "bending: peak / A nominal at 85 mm": 1.48,
+  "height of the peak, mm": 80.3,
+  "axial: peak / nominal": 2.02,
+  "_": [
+   1.61571532582224,
+   0.39407978653563946
+  ]
+ },
+ "r 14 mm, mesh 3 mm": {
+  "r": 14.0,
+  "h": 3.0,
+  "nodes": 7413,
+  "bending: peak principal / nominal at the same height": 1.26,
+  "bending: peak / A nominal at 85 mm": 1.48,
+  "height of the peak, mm": 99.8,
+  "axial: peak / nominal": 1.78,
+  "_": [
+   1.615804556999063,
+   0.3467785333385507
+  ]
+ }
+}

@@ -1,0 +1,270 @@
+{
+ "reach 1.38-1.88 (A report)": {
+  "W1": {
+   "hip cylinder each, kN": 727.5,
+   "knee cylinder push / pull, kN": [
+    731.2,
+    -571.1
+   ],
+   "hip bar": 256.6,
+   "knee bar": 318.9,
+   "hip pin, knee pin resultant, kN": [
+    1460.3,
+    752.8
+   ],
+   "femur box, MPa": 133.9,
+   "tibia beam theory, MPa": 131.3,
+   "tibia by x": {
+    "0.1": 92.0,
+    "0.12": 95.0,
+    "0.2": 128.0,
+    "0.4": 130.0,
+    "0.6": 119.0,
+    "0.8": 127.0,
+    "0.92": 100.0,
+    "1.2": 106.0,
+    "1.49": 109.0
+   },
+   "coxa body r -0.21, MPa": 122.5,
+   "coxa body r -0.31 (kingpin bore edge), gross section": 126.3,
+   "moment on kingpin set, kNm": 937.9,
+   "kingpin radial, kN": 1393.9,
+   "kingpin, MPa": 296.2,
+   "yaw torque, kNm": 288.0,
+   "hip pin, MPa": 327.7,
+   "hip bush, MPa": 104.1,
+   "knee pin, MPa": 312.6,
+   "knee bush, MPa": 75.0,
+   "hip lug pin, MPa": 316.1,
+   "radial per yaw bracket, kN": 1393.9,
+   "ankle neck bending only, MPa": 226.0,
+   "ankle neck bending + axial, von Mises, MPa": 274.9,
+   "stud root bending + axial at 190 mm, MPa": 120.7,
+   "bore surface at the gauge, 105 mm: bending, MPa": 146.9,
+   "coxa cylinder arm root, in-plane, MPa": 121.8,
+   "coxa arm: sideways lever 0.33-0.239 m, moment carried into each cheek, kNm": 66.2
+  },
+  "W4": {
+   "hip cylinder each, kN": 892.3,
+   "knee cylinder push / pull, kN": [
+    926.8,
+    -531.6
+   ],
+   "hip bar": 314.7,
+   "knee bar": 296.9,
+   "hip pin, knee pin resultant, kN": [
+    1814.7,
+    961.5
+   ],
+   "femur box, MPa": 152.5,
+   "tibia beam theory, MPa": 169.2,
+   "tibia by x": {
+    "0.1": 117.0,
+    "0.12": 121.0,
+    "0.2": 164.0,
+    "0.4": 167.0,
+    "0.6": 153.0,
+    "0.8": 163.0,
+    "0.92": 127.0,
+    "1.2": 136.0,
+    "1.49": 140.0
+   },
+   "coxa body r -0.21, MPa": 154.4,
+   "coxa body r -0.31 (kingpin bore edge), gross section": 159.6,
+   "moment on kingpin set, kNm": 1210.0,
+   "kingpin radial, kN": 1786.6,
+   "kingpin, MPa": 379.7,
+   "yaw torque, kNm": 333.7,
+   "hip pin, MPa": 381.3,
+   "hip bush, MPa": 118.5,
+   "knee pin, MPa": 385.7,
+   "knee bush, MPa": 90.8,
+   "hip lug pin, MPa": 387.7,
+   "radial per yaw bracket, kN": 1786.6,
+   "ankle neck bending only, MPa": 287.6,
+   "ankle neck bending + axial, von Mises, MPa": 357.5,
+   "stud root bending + axial at 190 mm, MPa": 155.9,
+   "bore surface at the gauge, 105 mm: bending, MPa": 187.0,
+   "coxa cylinder arm root, in-plane, MPa": 148.6,
+   "coxa arm: sideways lever 0.33-0.239 m, moment carried into each cheek, kNm": 81.2
+  },
+  "W4D": {
+   "hip cylinder each, kN": 1160.2,
+   "knee cylinder push / pull, kN": [
+    1205.2,
+    -691.2
+   ],
+   "hip bar": 409.2,
+   "knee bar": 386.0,
+   "hip pin, knee pin resultant, kN": [
+    2359.6,
+    1250.3
+   ],
+   "femur box, MPa": 198.3,
+   "tibia beam theory, MPa": 220.0,
+   "tibia by x": {
+    "0.1": 152.0,
+    "0.12": 158.0,
+    "0.2": 213.0,
+    "0.4": 217.0,
+    "0.6": 199.0,
+    "0.8": 212.0,
+    "0.92": 164.0,
+    "1.2": 177.0,
+    "1.49": 183.0
+   },
+   "coxa body r -0.21, MPa": 200.8,
+   "coxa body r -0.31 (kingpin bore edge), gross section": 207.5,
+   "moment on kingpin set, kNm": 1573.3,
+   "kingpin radial, kN": 2323.1,
+   "kingpin, MPa": 493.7,
+   "yaw torque, kNm": 433.9,
+   "hip pin, MPa": 495.8,
+   "hip bush, MPa": 154.0,
+   "knee pin, MPa": 501.5,
+   "knee bush, MPa": 118.1,
+   "hip lug pin, MPa": 504.1,
+   "radial per yaw bracket, kN": 2323.1,
+   "ankle neck bending only, MPa": 373.9,
+   "ankle neck bending + axial, von Mises, MPa": 464.9,
+   "stud root bending + axial at 190 mm, MPa": 202.8,
+   "bore surface at the gauge, 105 mm: bending, MPa": 243.1,
+   "coxa cylinder arm root, in-plane, MPa": 193.2,
+   "coxa arm: sideways lever 0.33-0.239 m, moment carried into each cheek, kNm": 105.6
+  }
+ },
+ "reach 1.38-1.79 (loads.json P2-0.8)": {
+  "W1": {
+   "hip cylinder each, kN": 706.4,
+   "knee cylinder push / pull, kN": [
+    731.2,
+    -499.1
+   ],
+   "hip bar": 249.2,
+   "knee bar": 278.7,
+   "hip pin, knee pin resultant, kN": [
+    1415.4,
+    752.8
+   ],
+   "femur box, MPa": 131.1,
+   "tibia beam theory, MPa": 131.3,
+   "tibia by x": {
+    "0.1": 92.0,
+    "0.12": 95.0,
+    "0.2": 128.0,
+    "0.4": 130.0,
+    "0.6": 119.0,
+    "0.8": 127.0,
+    "0.92": 100.0,
+    "1.2": 106.0,
+    "1.49": 109.0
+   },
+   "coxa body r -0.21, MPa": 119.1,
+   "coxa body r -0.31 (kingpin bore edge), gross section": 122.9,
+   "moment on kingpin set, kNm": 914.2,
+   "kingpin radial, kN": 1358.9,
+   "kingpin, MPa": 288.8,
+   "yaw torque, kNm": 276.9,
+   "hip pin, MPa": 317.9,
+   "hip bush, MPa": 101.4,
+   "knee pin, MPa": 312.6,
+   "knee bush, MPa": 75.0,
+   "hip lug pin, MPa": 306.9,
+   "radial per yaw bracket, kN": 1358.9,
+   "ankle neck bending only, MPa": 226.0,
+   "ankle neck bending + axial, von Mises, MPa": 274.9,
+   "stud root bending + axial at 190 mm, MPa": 120.7,
+   "bore surface at the gauge, 105 mm: bending, MPa": 146.9,
+   "coxa cylinder arm root, in-plane, MPa": 118.2,
+   "coxa arm: sideways lever 0.33-0.239 m, moment carried into each cheek, kNm": 64.3
+  },
+  "W4": {
+   "hip cylinder each, kN": 863.9,
+   "knee cylinder push / pull, kN": [
+    926.8,
+    -466.9
+   ],
+   "hip bar": 304.7,
+   "knee bar": 260.7,
+   "hip pin, knee pin resultant, kN": [
+    1752.0,
+    961.5
+   ],
+   "femur box, MPa": 148.7,
+   "tibia beam theory, MPa": 169.2,
+   "tibia by x": {
+    "0.1": 117.0,
+    "0.12": 121.0,
+    "0.2": 164.0,
+    "0.4": 167.0,
+    "0.6": 153.0,
+    "0.8": 163.0,
+    "0.92": 127.0,
+    "1.2": 136.0,
+    "1.49": 140.0
+   },
+   "coxa body r -0.21, MPa": 149.8,
+   "coxa body r -0.31 (kingpin bore edge), gross section": 154.9,
+   "moment on kingpin set, kNm": 1176.4,
+   "kingpin radial, kN": 1737.4,
+   "kingpin, MPa": 369.2,
+   "yaw torque, kNm": 320.8,
+   "hip pin, MPa": 368.4,
+   "hip bush, MPa": 115.0,
+   "knee pin, MPa": 385.7,
+   "knee bush, MPa": 90.8,
+   "hip lug pin, MPa": 375.4,
+   "radial per yaw bracket, kN": 1737.4,
+   "ankle neck bending only, MPa": 287.6,
+   "ankle neck bending + axial, von Mises, MPa": 357.5,
+   "stud root bending + axial at 190 mm, MPa": 155.9,
+   "bore surface at the gauge, 105 mm: bending, MPa": 187.0,
+   "coxa cylinder arm root, in-plane, MPa": 143.9,
+   "coxa arm: sideways lever 0.33-0.239 m, moment carried into each cheek, kNm": 78.6
+  },
+  "W4D": {
+   "hip cylinder each, kN": 1123.3,
+   "knee cylinder push / pull, kN": [
+    1205.2,
+    -607.1
+   ],
+   "hip bar": 396.2,
+   "knee bar": 339.0,
+   "hip pin, knee pin resultant, kN": [
+    2278.0,
+    1250.3
+   ],
+   "femur box, MPa": 193.4,
+   "tibia beam theory, MPa": 220.0,
+   "tibia by x": {
+    "0.1": 152.0,
+    "0.12": 158.0,
+    "0.2": 213.0,
+    "0.4": 217.0,
+    "0.6": 199.0,
+    "0.8": 212.0,
+    "0.92": 164.0,
+    "1.2": 177.0,
+    "1.49": 183.0
+   },
+   "coxa body r -0.21, MPa": 194.8,
+   "coxa body r -0.31 (kingpin bore edge), gross section": 201.4,
+   "moment on kingpin set, kNm": 1529.7,
+   "kingpin radial, kN": 2259.1,
+   "kingpin, MPa": 480.1,
+   "yaw torque, kNm": 417.2,
+   "hip pin, MPa": 479.0,
+   "hip bush, MPa": 149.5,
+   "knee pin, MPa": 501.5,
+   "knee bush, MPa": 118.1,
+   "hip lug pin, MPa": 488.1,
+   "radial per yaw bracket, kN": 2259.1,
+   "ankle neck bending only, MPa": 373.9,
+   "ankle neck bending + axial, von Mises, MPa": 464.9,
+   "stud root bending + axial at 190 mm, MPa": 202.8,
+   "bore surface at the gauge, 105 mm: bending, MPa": 243.1,
+   "coxa cylinder arm root, in-plane, MPa": 187.1,
+   "coxa arm: sideways lever 0.33-0.239 m, moment carried into each cheek, kNm": 102.2
+  }
+ }
+}

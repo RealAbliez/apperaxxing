@@ -1,0 +1,325 @@
+{
+ "mass, cg, inertia about the centre (roll, pitch, yaw), t m2": [
+  76500,
+  [
+   0.133,
+   -0.004,
+   2.115
+  ],
+  [
+   307,
+   807,
+   928
+  ]
+ ],
+ "ROPS plastic load, 8 hinges 1.45 m apart: lateral, longitudinal kN; displacement for 155 kJ, mm": [
+  926,
+  637,
+  176
+ ],
+ "ROPS plastic load, 8 hinges 1.55 m apart: lateral, longitudinal kN; displacement for 155 kJ, mm": [
+  866,
+  596,
+  187
+ ],
+ "squash load of four posts, kN": 10472,
+ "required: lateral, energy, vertical, longitudinal": [
+  765,
+  155.3,
+  1500,
+  612
+ ],
+ "D FE curve: last point mm, kN, kJ; energy by own trapezoid": [
+  350.0,
+  1210.5,
+  361.6,
+  361.6
+ ],
+ "energy at 362 mm, extrapolated, kJ": 376.1,
+ "roll 25 deg, cab downhill: corner, kinetic energy, energy lost in the impact kJ, speed m/s": [
+  [
+   "knee",
+   884,
+   117,
+   1.8
+  ],
+  [
+   "cab",
+   2523,
+   1607,
+   6.7
+  ],
+  [
+   "boom",
+   1188,
+   226,
+   2.6
+  ],
+  [
+   "boom2",
+   1322,
+   27,
+   0.8
+  ],
+  [
+   "knee up",
+   2767,
+   2657,
+   11.4
+  ],
+  [
+   "rests on",
+   "knee up"
+  ]
+ ],
+ "roll 15 deg, cab downhill: corner, kinetic energy, energy lost in the impact kJ, speed m/s": [
+  [
+   "knee",
+   531,
+   70,
+   1.4
+  ],
+  [
+   "cab",
+   1867,
+   1190,
+   5.8
+  ],
+  [
+   "boom",
+   795,
+   151,
+   2.2
+  ],
+  [
+   "boom2",
+   748,
+   15,
+   0.6
+  ],
+  [
+   "knee up",
+   1912,
+   1836,
+   9.5
+  ],
+  [
+   "rests on",
+   "knee up"
+  ]
+ ],
+ "roll 10 deg, cab downhill: corner, kinetic energy, energy lost in the impact kJ, speed m/s": [
+  [
+   "knee",
+   386,
+   51,
+   1.2
+  ],
+  [
+   "cab",
+   1549,
+   987,
+   5.3
+  ],
+  [
+   "boom",
+   600,
+   114,
+   1.9
+  ],
+  [
+   "boom2",
+   461,
+   10,
+   0.5
+  ],
+  [
+   "knee up",
+   1470,
+   1412,
+   8.3
+  ],
+  [
+   "rests on",
+   "knee up"
+  ]
+ ],
+ "roll 25 deg, cab uphill": [
+  [
+   "knee",
+   884,
+   117,
+   1.8
+  ],
+  [
+   "boom",
+   2873,
+   2759,
+   10.4
+  ],
+  [
+   "boom2",
+   360,
+   7,
+   0.4
+  ],
+  [
+   "cab",
+   1226,
+   233,
+   2.5
+  ],
+  [
+   "knee up",
+   1483,
+   945,
+   6.3
+  ],
+  [
+   "foot up",
+   834,
+   110,
+   1.8
+  ],
+  [
+   "foot",
+   3769,
+   3769,
+   15.8
+  ],
+  [
+   "rests on",
+   "foot"
+  ]
+ ],
+ "corner pair lost, slope 0, body levelled 0 deg, third leg of that side in the air": [
+  [
+   [
+    "L1",
+    "L2"
+   ],
+   0,
+   {
+    "stable": false,
+    "turn": 17.1,
+    "lean": 17.1,
+    "K": 118,
+    "left": 33,
+    "barrier": 617,
+    "ratio": 0.05,
+    "corner_speed": 2.3,
+    "margin": 1.97
+   }
+  ],
+  "momentum carries it over in 0 of 144 cases, tips onto the frame in 72"
+ ],
+ "corner pair lost, slope 5, body levelled 5 deg, third leg of that side in the air": [
+  [
+   [
+    "L1",
+    "L2"
+   ],
+   30,
+   {
+    "stable": false,
+    "turn": 22.7,
+    "lean": 22.7,
+    "K": 186,
+    "left": 50,
+    "barrier": 525,
+    "ratio": 0.1,
+    "corner_speed": 2.9,
+    "margin": 1.94
+   }
+  ],
+  "momentum carries it over in 0 of 144 cases, tips onto the frame in 72"
+ ],
+ "corner pair lost, slope 10, body levelled 5 deg, third leg of that side in the air": [
+  [
+   [
+    "R1",
+    "R2"
+   ],
+   300,
+   {
+    "stable": false,
+    "turn": 21.6,
+    "lean": 26.6,
+    "K": 222,
+    "left": 63,
+    "barrier": 400,
+    "ratio": 0.16,
+    "corner_speed": 3.2,
+    "margin": 1.98
+   }
+  ],
+  "momentum carries it over in 0 of 144 cases, tips onto the frame in 72"
+ ],
+ "corner pair lost, slope 10, body levelled 0 deg, third leg of that side in the air": [
+  [
+   [
+    "L1",
+    "L2"
+   ],
+   60,
+   {
+    "stable": false,
+    "turn": 17.1,
+    "lean": 27.0,
+    "K": 196,
+    "left": 54,
+    "barrier": 395,
+    "ratio": 0.14,
+    "corner_speed": 3.0,
+    "margin": 1.97
+   }
+  ],
+  "momentum carries it over in 0 of 144 cases, tips onto the frame in 72"
+ ],
+ "corner pair lost, slope 0, body levelled 0 deg, third leg of that side down": [
+  "stands",
+  "momentum carries it over in 0 of 144 cases, tips onto the frame in 0"
+ ],
+ "corner pair lost, slope 5, body levelled 5 deg, third leg of that side down": [
+  "stands",
+  "momentum carries it over in 0 of 144 cases, tips onto the frame in 0"
+ ],
+ "corner pair lost, slope 10, body levelled 5 deg, third leg of that side down": [
+  "stands",
+  "momentum carries it over in 0 of 144 cases, tips onto the frame in 0"
+ ],
+ "corner pair lost, slope 10, body levelled 0 deg, third leg of that side down": [
+  "stands",
+  "momentum carries it over in 0 of 144 cases, tips onto the frame in 0"
+ ],
+ "ring in roll-over, ISO 3471 minimum 765 kN: moment, Fr/Fa, S0 with f1 1.4, with 1.0; share of the curve; with Krep on the curve": [
+  2437,
+  3.4,
+  1.28,
+  1.79,
+  0.75,
+  1.31
+ ],
+ "ring in roll-over, force the cab really reaches in D FE, 1 054 kN: moment, Fr/Fa, S0 with f1 1.4, with 1.0; share of the curve; with Krep on the curve": [
+  3214,
+  4.7,
+  0.97,
+  1.35,
+  0.98,
+  1.73
+ ],
+ "ring in roll-over, x 1.2 as used for D cab mounts: moment, Fr/Fa, S0 with f1 1.4, with 1.0; share of the curve; with Krep on the curve": [
+  3781,
+  5.6,
+  0.82,
+  1.15,
+  1.16,
+  2.03
+ ],
+ "ring, M2: S0 f1 1.4, 1.0, Fr/Fa": [
+  2.6,
+  3.64,
+  0.38
+ ],
+ "ring, walking at 21 deg lean + 0.05 g: Fr/Fa": 0.43
+}

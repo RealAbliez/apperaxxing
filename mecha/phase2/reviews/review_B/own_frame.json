@@ -1,0 +1,80 @@
+{
+ "frame box, seven feet, 21 deg lean, x 1.3: MPa, feet, x, worst foot kN, torsion, bending kNm": [
+  68.80488060678218,
+  [
+   0,
+   1,
+   2,
+   3,
+   4,
+   6,
+   7
+  ],
+  -0.3,
+  172,
+  326,
+  -427
+ ],
+ "frame box, six feet, 21 deg lean: MPa, feet, x, worst foot kN, torsion, bending kNm": [
+  87.9041580393206,
+  [
+   0,
+   1,
+   2,
+   3,
+   6,
+   7
+  ],
+  -1.0,
+  199,
+  914,
+  -147
+ ],
+ "frame box, five feet, 21 deg lean: MPa, feet, x, worst foot kN, torsion, bending kNm": [
+  113.94932334096214,
+  [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  4.5,
+  351,
+  -1162,
+  226
+ ],
+ "half height free between the two yaw brackets, m": 0.27999999999999997,
+ "coxa half height, m": 0.31,
+ "overlap each side, mm, before any thrust washer": 30,
+ "coxa beam stress W1 at r -0.25: 0.62 m deep / 0.536 m deep (12 mm washers)": [
+  124,
+  147
+ ],
+ "coxa beam stress W1 at r -0.31: 0.62 m deep / 0.536 m deep (12 mm washers)": [
+  126,
+  150
+ ],
+ "coxa beam stress W4 at r -0.25: 0.62 m deep / 0.536 m deep (12 mm washers)": [
+  156,
+  186
+ ],
+ "coxa beam stress W4 at r -0.31: 0.62 m deep / 0.536 m deep (12 mm washers)": [
+  160,
+  190
+ ],
+ "rear step outer corner, largest |y| in +/-40 deg slew, m (walkway edge 1.72)": 1.654,
+ "ballast underside, m": 1.12,
+ "valve cover to torso parts of 1.36 m radius, m": 0.19,
+ "step underside over cover, m": 0.1900000000000004,
+ "roof plate: collapse load kN by yield circle, dent mm if membrane action is ignored for 11.6 kJ (210 available)": [
+  112,
+  104
+ ],
+ "hip lug pin and keeper to tibia cheek, mm (A 14); reach, drop": [
+  18,
+  1.21,
+  1.01
+ ],
+ "knee rod eye 140 radius to inside of the 22 mm outer flange, mm (A 14)": 15
+}
