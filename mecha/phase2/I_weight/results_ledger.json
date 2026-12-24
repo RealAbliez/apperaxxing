@@ -1,0 +1,258 @@
+{
+ "rows": [
+  {
+   "name": "Bored piston rods, 40 leg cylinders",
+   "group": "legs",
+   "low": 1056,
+   "likely": 1242,
+   "high": 1242,
+   "basis": "calculated"
+  },
+  {
+   "name": "Carbon-wound barrels, 40 leg cylinders, less 120 kg of guards",
+   "group": "legs",
+   "low": 633,
+   "likely": 1010,
+   "high": 1386,
+   "basis": "calculated on a maker figure (excerpt)"
+  },
+  {
+   "name": "Tibia: two machined half shells",
+   "group": "legs",
+   "low": 86,
+   "likely": 173,
+   "high": 320,
+   "basis": "finite elements"
+  },
+  {
+   "name": "Femur and coxa by the same method",
+   "group": "legs",
+   "low": 0,
+   "likely": 249,
+   "high": 499,
+   "basis": "scaled from the tibia, not modelled"
+  },
+  {
+   "name": "Titanium cylinder pins (not the bearing pins)",
+   "group": "legs",
+   "low": 0,
+   "likely": 641,
+   "high": 1264,
+   "basis": "calculated; needs a fatigue test"
+  },
+  {
+   "name": "Foot sole 16 mm, 500 HB, instead of 20 mm",
+   "group": "legs",
+   "low": 0,
+   "likely": 151,
+   "high": 151,
+   "basis": "calculated; wear life open"
+  },
+  {
+   "name": "Same cylinder methods on arm and slew",
+   "group": "arm",
+   "low": 150,
+   "likely": 316,
+   "high": 404,
+   "basis": "scaled"
+  },
+  {
+   "name": "Roll frame in S960, 4.2 t",
+   "group": "roll frame",
+   "low": 500,
+   "likely": 1091,
+   "high": 1091,
+   "basis": "finite elements and 288 rolls"
+  },
+  {
+   "name": "Spine decks and webs 8 mm between the bays instead of 10",
+   "group": "frame",
+   "low": 0,
+   "likely": 416,
+   "high": 555,
+   "basis": "hand check; A must rerun"
+  },
+  {
+   "name": "Slew catcher hook in four segments, lip cut to match",
+   "group": "frame",
+   "low": 0,
+   "likely": 240,
+   "high": 400,
+   "basis": "estimate"
+  },
+  {
+   "name": "Frame covers, steps, power rails in 6082-T6",
+   "group": "frame",
+   "low": 60,
+   "likely": 150,
+   "high": 240,
+   "basis": "estimate, half of 480 kg at best"
+  },
+  {
+   "name": "Cab frame wall 10 mm instead of 12.5",
+   "group": "cab",
+   "low": 200,
+   "likely": 203,
+   "high": 203,
+   "basis": "package D's own run"
+  },
+  {
+   "name": "Weaker cab frame: 15 % less force into cab beams and catcher",
+   "group": "torso",
+   "low": 0,
+   "likely": 200,
+   "high": 300,
+   "basis": "estimate"
+  },
+  {
+   "name": "Tanks in 5083 aluminium, oil tank 100 l smaller",
+   "group": "power",
+   "low": 150,
+   "likely": 260,
+   "high": 300,
+   "basis": "estimate; air-release test"
+  },
+  {
+   "name": "Guards, walkways, gates in 6082 and composite",
+   "group": "access",
+   "low": 80,
+   "likely": 160,
+   "high": 250,
+   "basis": "estimate"
+  },
+  {
+   "name": "Dust water 350 l, filled twice a shift",
+   "group": "access",
+   "low": 0,
+   "likely": 350,
+   "high": 350,
+   "basis": "exact; changes D-12"
+  },
+  {
+   "name": "Rake arm slimmed: tapered S690 boxes, lighter blade",
+   "group": "rake arm",
+   "low": 350,
+   "likely": 537,
+   "high": 650,
+   "basis": "estimate"
+  },
+  {
+   "name": "Rake arm removed; folding rake of 650 kg on the cutter flange",
+   "group": "rake arm",
+   "low": 1800,
+   "likely": 2436,
+   "high": 2436,
+   "basis": "estimate; replaces the line above; client decision"
+  }
+ ],
+ "saved_two_arms": [
+  3265,
+  7389,
+  9604
+ ],
+ "saved_folding_rake": [
+  4715,
+  9288,
+  11390
+ ],
+ "totals_t": {
+  "live package files": {
+   "before": 88.6,
+   "two arms (low, likely, high saving)": [
+    85.4,
+    81.2,
+    79.0
+   ],
+   "folding rake": [
+    83.9,
+    79.3,
+    77.2
+   ]
+  },
+  "lead's 84 t list": {
+   "before": 83.8,
+   "two arms (low, likely, high saving)": [
+    80.5,
+    76.4,
+    74.2
+   ],
+   "folding rake": [
+    79.1,
+    74.5,
+    72.4
+   ]
+  }
+ },
+ "states": {
+  "today, live files": {
+   "legs": 32280,
+   "frame": 17042,
+   "torso": 7812,
+   "power": 6884,
+   "cutter": 3650,
+   "arm": 6302,
+   "slew": 1612,
+   "cab": 2600,
+   "access": 1500,
+   "electrics": 580,
+   "fasteners": 445,
+   "water": 700,
+   "fuel_l": 470,
+   "rake arm": 2658,
+   "roll frame": 5272
+  },
+  "folding rake, likely, on the lead's list": {
+   "legs": 28814.079999999998,
+   "frame": 12756.837808755823,
+   "torso": 4129,
+   "power": 6624,
+   "cutter": 3650,
+   "arm": 7311.38,
+   "slew": 1612,
+   "cab": 2397,
+   "access": 990,
+   "electrics": 580,
+   "fasteners": 445,
+   "water": 350,
+   "fuel_l": 470,
+   "rake arm": 0,
+   "roll frame": 4181,
+   "fold rake": 650
+  },
+  "package, two arms, likely": {
+   "legs": 28814.079999999998,
+   "frame": 16235.837808755823,
+   "torso": 7612,
+   "power": 6624,
+   "cutter": 3650,
+   "arm": 5986.38,
+   "slew": 1612,
+   "cab": 2397,
+   "access": 990,
+   "electrics": 580,
+   "fasteners": 445,
+   "water": 350,
+   "fuel_l": 470,
+   "rake arm": 2121,
+   "roll frame": 4181
+  },
+  "package, folding rake, likely": {
+   "legs": 28814.079999999998,
+   "frame": 16235.837808755823,
+   "torso": 7184,
+   "power": 6624,
+   "cutter": 3650,
+   "arm": 5986.38,
+   "slew": 1612,
+   "cab": 2397,
+   "access": 990,
+   "electrics": 580,
+   "fasteners": 445,
+   "water": 350,
+   "fuel_l": 470,
+   "rake arm": 0,
+   "roll frame": 4181,
+   "fold rake": 650
+  }
+ }
+}

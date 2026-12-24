@@ -1,0 +1,49 @@
+{
+ "hip cylinder on the yaw axis": {
+  "present_use": 0.7992512823598729,
+  "best_three": [
+   {
+    "use_of_limit_with_190_mm_bore": 0.98,
+    "height_m": 1.0,
+    "lug_arm_m": 1.6,
+    "stroke_m": 0.76,
+    "closed_m": 1.83,
+    "bore_needed_mm": 189
+   },
+   {
+    "use_of_limit_with_190_mm_bore": 1.01,
+    "height_m": 1.0,
+    "lug_arm_m": 1.5,
+    "stroke_m": 0.74,
+    "closed_m": 1.75,
+    "bore_needed_mm": 191
+   },
+   {
+    "use_of_limit_with_190_mm_bore": 1.04,
+    "height_m": 0.95,
+    "lug_arm_m": 1.6,
+    "stroke_m": 0.73,
+    "closed_m": 1.83,
+    "bore_needed_mm": 194
+   }
+  ]
+ },
+ "truss spine": {
+  "section_forces": {
+   "Fx": 125.0,
+   "Fy": 99.0,
+   "Fz": 289.0,
+   "Mx": 1318.0,
+   "My": 631.0,
+   "Mz": 554.0
+  },
+  "chord_cm2": 28,
+  "ideal_kg_per_m": 460,
+  "with_nodes_x1_35": 621,
+  "box_now_kg_per_m": 396,
+  "clear_length_between_bays_m": 2.7,
+  "closing_plate_kg_per_m": 186
+ },
+ "box spine, corner stress at 10 mm plate, MPa": 91,
+ "box spine, corner stress at 8 mm plate, MPa": 114
+}

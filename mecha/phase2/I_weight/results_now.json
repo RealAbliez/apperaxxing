@@ -1,0 +1,63 @@
+{
+ "time": "2026-12-24 17:16",
+ "items": {
+  "eight legs, structure (G)": [
+   22298,
+   22400
+  ],
+  "eight legs, cylinders and services (B)": [
+   9982,
+   10000
+  ],
+  "hip frame with bays (A, live file)": [
+   17042,
+   13563
+  ],
+  "torso frame (A, live file)": [
+   7812,
+   4757
+  ],
+  "roll frame (D, D-33)": [
+   5272,
+   5300
+  ],
+  "power group (B)": [
+   6884,
+   7100
+  ],
+  "cutter": [
+   3650,
+   3650
+  ],
+  "arm without cutter (H bill of materials)": [
+   6302,
+   7627
+  ],
+  "rake arm": [
+   2658,
+   2658
+  ],
+  "slew ring set": [
+   1612,
+   1612
+  ],
+  "cab with mounts (D)": [
+   2600,
+   2600
+  ],
+  "access, guards, fire kit, 700 kg water": [
+   1500,
+   1500
+  ],
+  "electrics": [
+   580,
+   580
+  ],
+  "fasteners, paint, markings": [
+   445,
+   445
+  ]
+ },
+ "live": 88637,
+ "brief": 83792
+}

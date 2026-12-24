@@ -1,4 +1,4 @@
-# Interface document, revision P2-3.0 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-3.1 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -103,3 +103,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Roll frame (D, A, H, E), D-33:** two hoops and front pads, bolt-off, 8.4 m wide, 5.3 t. The boom is a needed roll stop. Torso locked at zero slew with crew aboard while walking. Loads and positions in `phase2/D_cockpit_safety/report.md`.
 - **Hydraulics after repair 4 (B, E, A), D-36, D-37, provisional until review C:** knee rod gets 49 l/min during press-down; next leg ready 0.40 s level, 0.50 s on slopes, inside the 0.53 s transfer. Limiter standstill test takes 67 s and is done while the body is levelled, before levelling back. Levelling takes 35 s each way. Feed supply 185 bar; slew damper needs both lines at 70 bar. Engine Cummins X12, pumps in line, cooler 4.1 m2: package A checks space.
 - **New arm (H, A, B, D, E), D-38, provisional until review D:** one stick cylinder 260/180, tilt cylinder 240/140, wrist and tilt load pins 140 mm, arm to cab 100 mm with no tolerance left. Shoulder pin 1 565 kN a side at M2, 2 119 kN at the accidental 200 kN. Geometry and forces in `phase2/H_arm_structure`. In a roll the parked boom resists only 99 kN backwards (0.54 m free travel) and 207 kN downwards square to its length: the roll frame proof must be rerun with this.
+- **Mass plan (all), D-40:** live total 88.6 t. Limits: frame and torso with hook ring and roll frame mounts 22 300 kg together (A, G); roll frame about 4 200 kg in S960 (D); rake arm 2 120 (C); leg cylinders with bored rods 1 240 kg less (B); no strength limit is relaxed for this.

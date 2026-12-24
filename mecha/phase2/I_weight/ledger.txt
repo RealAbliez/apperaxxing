@@ -1,0 +1,51 @@
+Bored piston rods, 40 leg cylinders                                    1056   1242   1242  calculated
+Carbon-wound barrels, 40 leg cylinders, less 120 kg of guards           633   1010   1386  calculated on a maker figure (excerpt)
+Tibia: two machined half shells                                          86    173    320  finite elements
+Femur and coxa by the same method                                         0    249    499  scaled from the tibia, not modelled
+Titanium cylinder pins (not the bearing pins)                             0    641   1264  calculated; needs a fatigue test
+Foot sole 16 mm, 500 HB, instead of 20 mm                                 0    151    151  calculated; wear life open
+Same cylinder methods on arm and slew                                   150    316    404  scaled
+Roll frame in S960, 4.2 t                                               500   1091   1091  finite elements and 288 rolls
+Spine decks and webs 8 mm between the bays instead of 10                  0    416    555  hand check; A must rerun
+Slew catcher hook in four segments, lip cut to match                      0    240    400  estimate
+Frame covers, steps, power rails in 6082-T6                              60    150    240  estimate, half of 480 kg at best
+Cab frame wall 10 mm instead of 12.5                                    200    203    203  package D's own run
+Weaker cab frame: 15 % less force into cab beams and catcher              0    200    300  estimate
+Tanks in 5083 aluminium, oil tank 100 l smaller                         150    260    300  estimate; air-release test
+Guards, walkways, gates in 6082 and composite                            80    160    250  estimate
+Dust water 350 l, filled twice a shift                                    0    350    350  exact; changes D-12
+Rake arm slimmed: tapered S690 boxes, lighter blade                     350    537    650  estimate
+Rake arm removed; folding rake of 650 kg on the cutter flange          1800   2436   2436  estimate; replaces the line above; client decision
+saved [3265, 7389, 9604] [4715, 9288, 11390]
+{
+ "live package files": {
+  "before": 88.6,
+  "two arms (low, likely, high saving)": [
+   85.4,
+   81.2,
+   79.0
+  ],
+  "folding rake": [
+   83.9,
+   79.3,
+   77.2
+  ]
+ },
+ "lead's 84 t list": {
+  "before": 83.8,
+  "two arms (low, likely, high saving)": [
+   80.5,
+   76.4,
+   74.2
+  ],
+  "folding rake": [
+   79.1,
+   74.5,
+   72.4
+  ]
+ }
+}
+today, live files 88637
+folding rake, likely, on the lead's list 74140
+package, two arms, likely 81248
+package, folding rake, likely 79349

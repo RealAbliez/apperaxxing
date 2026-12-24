@@ -1,0 +1,145 @@
+{
+ "today, live files": {
+  "ready_t": 88.64,
+  "cog_walk": [
+   0.14,
+   -0.0,
+   2.27
+  ],
+  "lost leg": {
+   "25 deg margin m": 0.28,
+   "25 deg worst foot kN, best share": 384,
+   "least-norm share": 409,
+   "10 deg margin m": 1.0,
+   "10 deg worst foot kN": 247
+  },
+  "lightest cutting t": 87.7,
+  "sliding, tipping factor": {
+   "LC1_working, any": [
+    1.661,
+    3.434
+   ],
+   "LC1w_worn_picks, any": [
+    1.412,
+    2.694
+   ],
+   "LC2_stall, any": [
+    1.214,
+    2.226
+   ]
+  },
+  "energy to start a roll kJ": {
+   "0 deg": 1902,
+   "10 deg": 1352
+  }
+ },
+ "folding rake, likely, on the lead's list": {
+  "ready_t": 74.14,
+  "cog_walk": [
+   0.18,
+   0.04,
+   2.31
+  ],
+  "lost leg": {
+   "25 deg margin m": 0.22,
+   "25 deg worst foot kN, best share": 348,
+   "least-norm share": 356,
+   "10 deg margin m": 0.94,
+   "10 deg worst foot kN": 215
+  },
+  "lightest cutting t": 73.5,
+  "sliding, tipping factor": {
+   "LC1_working, any": [
+    1.479,
+    2.876
+   ],
+   "LC1w_worn_picks, any": [
+    1.229,
+    2.256
+   ],
+   "LC2_stall, any": [
+    1.031,
+    1.864
+   ]
+  },
+  "energy to start a roll kJ": {
+   "0 deg": 1554,
+   "10 deg": 1100
+  }
+ },
+ "package, two arms, likely": {
+  "ready_t": 81.25,
+  "cog_walk": [
+   0.18,
+   0.0,
+   2.27
+  ],
+  "lost leg": {
+   "25 deg margin m": 0.26,
+   "25 deg worst foot kN, best share": 361,
+   "least-norm share": 380,
+   "10 deg margin m": 0.97,
+   "10 deg worst foot kN": 231
+  },
+  "lightest cutting t": 80.6,
+  "sliding, tipping factor": {
+   "LC1_working, any": [
+    1.578,
+    3.162
+   ],
+   "LC1w_worn_picks, any": [
+    1.329,
+    2.48
+   ],
+   "LC2_stall, any": [
+    1.129,
+    2.049
+   ]
+  },
+  "energy to start a roll kJ": {
+   "0 deg": 1743,
+   "10 deg": 1240
+  }
+ },
+ "package, folding rake, likely": {
+  "ready_t": 79.35,
+  "cog_walk": [
+   0.14,
+   0.03,
+   2.26
+  ],
+  "lost leg": {
+   "25 deg margin m": 0.26,
+   "25 deg worst foot kN, best share": 354,
+   "least-norm share": 372,
+   "10 deg margin m": 0.98,
+   "10 deg worst foot kN": 225
+  },
+  "lost leg, body 0.3 m lower": {
+   "25 deg margin m": 0.38,
+   "25 deg worst foot kN, best share": 314,
+   "least-norm share": 345,
+   "10 deg margin m": 1.02,
+   "10 deg worst foot kN": 218
+  },
+  "lightest cutting t": 78.7,
+  "sliding, tipping factor": {
+   "LC1_working, any": [
+    1.547,
+    3.051
+   ],
+   "LC1w_worn_picks, any": [
+    1.298,
+    2.393
+   ],
+   "LC2_stall, any": [
+    1.097,
+    1.977
+   ]
+  },
+  "energy to start a roll kJ": {
+   "0 deg": 1682,
+   "10 deg": 1195
+  }
+ }
+}

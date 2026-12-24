@@ -1,0 +1,357 @@
+{
+ "A, package G": {
+  "kg": 458.9,
+  "nodes": 4431,
+  "W4_mid": 187.1,
+  "shortest_life_h": 8696,
+  "foot_end_mm_per_100kN": 13.31
+ },
+ "B, two machined halves": {
+  "best": null,
+  "history_kg_ok_damage_use": [
+   [
+    459,
+    false,
+    2.28,
+    1.25
+   ],
+   [
+    407,
+    false,
+    1.07,
+    0.96
+   ],
+   [
+    376,
+    false,
+    1.1,
+    0.99
+   ],
+   [
+    375,
+    false,
+    0.99,
+    1.01
+   ],
+   [
+    379,
+    false,
+    0.94,
+    1.01
+   ],
+   [
+    382,
+    false,
+    0.88,
+    1.01
+   ],
+   [
+    385,
+    false,
+    0.82,
+    1.01
+   ]
+  ]
+ },
+ "B fixed design": {
+  "56 mm": {
+   "nodes": 4456,
+   "kg": 431.3,
+   "max_use": 0.858,
+   "damage": 0.429,
+   "life_h": 11659,
+   "seam_W4_MPa": 121,
+   "foot_mm_100kN": 12.33,
+   "zones": {
+    "cheek": {
+     "strength": 0.793,
+     "damage": 0.234,
+     "W4_mid": 231,
+     "W4_face": 264,
+     "W4D_face": 331,
+     "seam_mid_W4": null
+    },
+    "cheeko": {
+     "strength": 0.613,
+     "damage": 0.096,
+     "W4_mid": 170,
+     "W4_face": 204,
+     "W4D_face": 255,
+     "seam_mid_W4": null
+    },
+    "node": {
+     "strength": 0.615,
+     "damage": 0.261,
+     "W4_mid": 162,
+     "W4_face": 205,
+     "W4D_face": 256,
+     "seam_mid_W4": null
+    },
+    "hornt": {
+     "strength": 0.858,
+     "damage": 0.133,
+     "W4_mid": 274,
+     "W4_face": 286,
+     "W4D_face": 360,
+     "seam_mid_W4": null
+    },
+    "outer": {
+     "strength": 0.591,
+     "damage": 0.024,
+     "W4_mid": 137,
+     "W4_face": 197,
+     "W4D_face": 246,
+     "seam_mid_W4": 70
+    },
+    "ramp": {
+     "strength": 0.588,
+     "damage": 0.007,
+     "W4_mid": 120,
+     "W4_face": 144,
+     "W4D_face": 178,
+     "seam_mid_W4": 106
+    },
+    "ramp1": {
+     "strength": 0.674,
+     "damage": 0.429,
+     "W4_mid": 115,
+     "W4_face": 225,
+     "W4D_face": 293,
+     "seam_mid_W4": 25
+    },
+    "low": {
+     "strength": 0.652,
+     "damage": 0.076,
+     "W4_mid": 208,
+     "W4_face": 217,
+     "W4D_face": 274,
+     "seam_mid_W4": null
+    },
+    "lowf": {
+     "strength": 0.696,
+     "damage": 0.117,
+     "W4_mid": 214,
+     "W4_face": 232,
+     "W4D_face": 293,
+     "seam_mid_W4": 121
+    },
+    "top": {
+     "strength": 0.633,
+     "damage": 0.265,
+     "W4_mid": 116,
+     "W4_face": 211,
+     "W4D_face": 273,
+     "seam_mid_W4": 12
+    },
+    "dia": {
+     "strength": 0.402,
+     "damage": 0.0,
+     "W4_mid": 72,
+     "W4_face": 89,
+     "W4D_face": 114,
+     "seam_mid_W4": 72
+    }
+   },
+   "buckling": {
+    "outer flange, one middle rib": {
+     "b_over_t": 26.2,
+     "use_W4D": 0.36
+    },
+    "ramp, one middle rib": {
+     "b_over_t": 29.5,
+     "use_W4D": 0.34
+    },
+    "cheek, thin zone": {
+     "b_over_t": 22.2,
+     "use_W4D": 0.41
+    },
+    "cheek, free inner edge": {
+     "b_over_t": 12.1,
+     "use_W4D": 0.75
+    },
+    "lower web": {
+     "b_over_t": 20.0,
+     "use_W4D": 0.5
+    },
+    "lower flanges, one middle rib": {
+     "b_over_t": 26.2,
+     "use_W4D": 0.57
+    }
+   }
+  },
+  "42 mm": {
+   "nodes": 7382,
+   "kg": 431.3,
+   "max_use": 0.895,
+   "damage": 0.567,
+   "life_h": 8813,
+   "seam_W4_MPa": 119,
+   "foot_mm_100kN": 12.32,
+   "zones": {
+    "cheek": {
+     "strength": 0.895,
+     "damage": 0.413,
+     "W4_mid": 237,
+     "W4_face": 298,
+     "W4D_face": 375,
+     "seam_mid_W4": null
+    },
+    "cheeko": {
+     "strength": 0.609,
+     "damage": 0.089,
+     "W4_mid": 173,
+     "W4_face": 203,
+     "W4D_face": 253,
+     "seam_mid_W4": null
+    },
+    "node": {
+     "strength": 0.612,
+     "damage": 0.261,
+     "W4_mid": 164,
+     "W4_face": 204,
+     "W4D_face": 255,
+     "seam_mid_W4": null
+    },
+    "hornt": {
+     "strength": 0.844,
+     "damage": 0.135,
+     "W4_mid": 275,
+     "W4_face": 281,
+     "W4D_face": 356,
+     "seam_mid_W4": null
+    },
+    "outer": {
+     "strength": 0.618,
+     "damage": 0.032,
+     "W4_mid": 141,
+     "W4_face": 206,
+     "W4D_face": 257,
+     "seam_mid_W4": 69
+    },
+    "ramp": {
+     "strength": 0.589,
+     "damage": 0.013,
+     "W4_mid": 117,
+     "W4_face": 149,
+     "W4D_face": 185,
+     "seam_mid_W4": 106
+    },
+    "ramp1": {
+     "strength": 0.717,
+     "damage": 0.567,
+     "W4_mid": 123,
+     "W4_face": 239,
+     "W4D_face": 312,
+     "seam_mid_W4": 24
+    },
+    "low": {
+     "strength": 0.67,
+     "damage": 0.075,
+     "W4_mid": 212,
+     "W4_face": 223,
+     "W4D_face": 283,
+     "seam_mid_W4": null
+    },
+    "lowf": {
+     "strength": 0.715,
+     "damage": 0.143,
+     "W4_mid": 216,
+     "W4_face": 238,
+     "W4D_face": 303,
+     "seam_mid_W4": 119
+    },
+    "top": {
+     "strength": 0.681,
+     "damage": 0.348,
+     "W4_mid": 129,
+     "W4_face": 227,
+     "W4D_face": 294,
+     "seam_mid_W4": 13
+    },
+    "dia": {
+     "strength": 0.421,
+     "damage": 0.0,
+     "W4_mid": 76,
+     "W4_face": 95,
+     "W4D_face": 122,
+     "seam_mid_W4": 76
+    }
+   },
+   "buckling": {
+    "outer flange, one middle rib": {
+     "b_over_t": 26.2,
+     "use_W4D": 0.37
+    },
+    "ramp, one middle rib": {
+     "b_over_t": 29.5,
+     "use_W4D": 0.33
+    },
+    "cheek, thin zone": {
+     "b_over_t": 22.2,
+     "use_W4D": 0.42
+    },
+    "cheek, free inner edge": {
+     "b_over_t": 12.1,
+     "use_W4D": 0.77
+    },
+    "lower web": {
+     "b_over_t": 20.0,
+     "use_W4D": 0.51
+    },
+    "lower flanges, one middle rib": {
+     "b_over_t": 26.2,
+     "use_W4D": 0.57
+    }
+   }
+  },
+  "t_mm": {
+   "cheek": 14.0,
+   "cheeko": 9.0,
+   "node": 42.0,
+   "hornt": 18.0,
+   "outer": 9.0,
+   "ramp": 8.0,
+   "ramp1": 45.0,
+   "low": 10.0,
+   "lowf": 9.0,
+   "top": 32.0,
+   "dia": 7.0
+  }
+ },
+ "A same rules": {
+  "56 mm": {
+   "kg": 458.9,
+   "life_h": 8694,
+   "foot_mm_100kN": 13.31
+  },
+  "42 mm": {
+   "kg": 458.9,
+   "life_h": 8001,
+   "foot_mm_100kN": 13.3
+  }
+ },
+ "earlier runs": {
+  "source": "console output of tibia_check.py and tibia_fe.py on 24 December 2026",
+  "half shells, mm: cheek 14, cheeko 9, node 37, hornt 18, outer 9, ramp 8, ramp1 40, low 10, lowf 9, top 28, dia 7": {
+   "56 mm": {
+    "kg": 413.5,
+    "max_use": 0.87,
+    "damage": 0.812,
+    "life_h": 6160,
+    "foot_mm_100kN": 12.52
+   },
+   "42 mm": {
+    "kg": 413.5,
+    "max_use": 0.906,
+    "damage": 1.036,
+    "life_h": 4827,
+    "seam_W4_MPa": 118,
+    "foot_mm_100kN": 12.52
+   }
+  },
+  "cast shell, third round, 12 mm smallest wall, class 100, stricter strength limits 250/360 MPa": {
+   "kg": 509,
+   "damage": 1.1
+  }
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "hip": {
+  "n": 16,
+  "kg_now": 233.9,
+  "barrel": 69.5,
+  "rod": 82.3,
+  "ends": 82.1,
+  "hollow_saves": 32.5,
+  "rod_stress_at_relief_MPa": 144,
+  "buckling_factor": 7.5,
+  "wall_mm": 20.000000000000004,
+  "wound_saves": [
+   20.9,
+   31.3,
+   41.7
+  ],
+  "share_of_cylinder": [
+   0.09,
+   0.13,
+   0.18
+  ]
+ },
+ "knee": {
+  "n": 8,
+  "kg_now": 339.2,
+  "barrel": 99.8,
+  "rod": 132.6,
+  "ends": 106.8,
+  "hollow_saves": 57.1,
+  "rod_stress_at_relief_MPa": 137,
+  "buckling_factor": 11.0,
+  "wall_mm": 22.5,
+  "wound_saves": [
+   29.9,
+   44.9,
+   59.9
+  ],
+  "share_of_cylinder": [
+   0.09,
+   0.13,
+   0.18
+  ]
+ },
+ "yaw": {
+  "n": 16,
+  "kg_now": 144.0,
+  "barrel": 37.5,
+  "rod": 46.3,
+  "ends": 60.2,
+  "hollow_saves": 16.6,
+  "rod_stress_at_relief_MPa": 138,
+  "buckling_factor": 8.6,
+  "wall_mm": 17.5,
+  "wound_saves": [
+   11.3,
+   16.9,
+   22.5
+  ],
+  "share_of_cylinder": [
+   0.08,
+   0.12,
+   0.16
+  ]
+ },
+ "total": {
+  "now": 8760,
+  "hollow": 1242,
+  "wound": [
+   753,
+   1130,
+   1506
+  ]
+ },
+ "arm and slew": {
+  "now": 2041,
+  "saves": 367
+ },
+ "pins": {
+  "per_leg_steel": 362.5,
+  "cylinder_pins": 183.8,
+  "titanium_saves_all_8_legs": 1264,
+  "titanium_saves_cylinder_pins_only": 641
+ }
+}
