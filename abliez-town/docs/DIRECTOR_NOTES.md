@@ -107,3 +107,6 @@ Better: soft slogan glow, towers broken up by finer structure, visible outlet of
 # Critic, shot 5, round 5: 8.5/10, only minor problems, none near the focal point
 1 flat lower edge of the orange mist at gate 6 (1860,525), 2 red ring of the burst pipe like a lifebuoy (1027,268), 3 tower lights too dense, 4 plain black slabs (832,620), (1755,780), 5 whale rims a touch too even. Also pale cut-out building (905,560), red streak (1800,592), empty plain lower right. Keep: separate flippers, smoky amber and teal city behind the title, falls, moonlit sea.
 Five full-size rounds done; one polish pass, then the final still.
+
+# Blind judge (fresh), shot 2 round 3 against round 4: round 4 wins, "only slightly"
+Better: crowd as clean silhouettes in blue haze, haze carried into the wet ground, dark stools, clean grating, cloth awning. Bring back from round 3: calm umbrella panels with rain beads (round 4's chalky blue-white streaks are its worst flaw, right on the focal point), clearer tower windows (now vague streaks), dark top-left awning (45,110). Both: hard straight edges between wet and lit paving (650,730). Beige figure (1668,430) checked enlarged: seen from behind, no face.
