@@ -1,4 +1,4 @@
-# Interface document, revision P2-2.4 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-2.5 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -98,3 +98,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Space for package B's larger cooler (3.6 m2), 76 mm prefill ring and second 32 l accumulator (A):** CR-B21.
 - **Leg port flow limits (B, E):** hip pair 38, knee bore 38, knee rod 19 l/min, yaw 22 mm/s; opened to knee 57 and yaw 52 mm/s under 10 deg by two valves, one per safety set. Only the leg whose turn it is gets fast flow (D-30).
 - **Cutting arm structure: package H** (`phase2/H_arm_structure`): boom, stick, hitch, horn, lugs, pins, welds, hose routes. Package C keeps cutting loads, output, limiter and arm hydraulics.
+- **Operator inside while walking (client decision, D-31):** outer roll frame on the hip frame, designed by D with mounts by A; clear of legs, arm slew, ladders, valve banks and escape routes. Lean and slope functions PL e, wind PL d (E). Radio walking stays for slopes above 10 deg, trials and recovery.
