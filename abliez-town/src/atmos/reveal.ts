@@ -26,7 +26,7 @@ const FALLS: Fall[] = [HERO, ...LEAKS.map((l): Fall => {
   if (gate === 2) return main ? branch(-10, 6, 322, { width: 15, strength: 0.9, lean: 0, cut: 0.85 }) : branch(13, 24, 337, { width: 4.5, strength: 0.38, lean: 66, cut: 0.4, gain: 0.9 });
   if (main) return { ...f, width: l.width * 0.8, strength: 0.85, lean: 36, cut: 0.8, gain: 0.9 };
   if (gate >= 0) return { ...f, width: l.width * 0.7, strength: 0.32, lean: 24, cut: 0.6, gain: 0.8 };
-  if (l.kind === 'plug' && l.fall > 600) return { ...f, width: 13, strength: 0.8, lean: 46, cut: 0.75, gain: 0.85, cloud: 0.8 };
+  if (l.kind === 'plug' && l.fall > 600) { const at = outside(l.a * R, l.pos[1], 0), jet = 205; return { ...f, width: 15, strength: 0.8, lean: 4, cut: 0.6, gain: 0.85, cloud: 0.8, rag: 9, jet, clear: y => at(y) + jet * (1 - Math.exp((y - l.pos[1]) / 170)) /* clear of the buttress west of it, whose edge used to cut the veil like a ruler */ }; }
   if (l.kind === 'crack' && l.pos[1] > 480 && l.strength > 0.4) return { ...f, fall: l.pos[1] /* all the way down, past the ledges */, width: 9, strength: l.a > 0.05 && l.a < 0.1 ? 0.4 : 0.65, lean: l.a < 0 ? 34 : 12, cut: l.a < 0 ? 0.7 : 0.6, gain: 0.8, cloud: 0.8, rag: l.a < 0 ? 7 : 12 /* a burst main, and a plug that let go: arch-high/wall.ts */ };
   return { ...f, strength: l.strength * 0.5, lean: 10, cut: 0.6, gain: 0.7 };
 }), { ...STEM, width: 14, strength: 0.85, fall: STEM.pos[1] - SNAG_Y + 4, cut: 4, gain: 0.95, z0: STEM_Z, clear: outside(STEM.a * R, STEM.pos[1], 0.13), cloud: 0 }]; // last in the list, so the others keep their seeds
