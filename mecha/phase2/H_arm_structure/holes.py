@@ -3,7 +3,7 @@ import sys,json; from dyn import *; from design import *
 b,k,h=B,K,Hh; NET=dict(boom=dict(E=('elbow boss',b['el_R'],b['el_hole'],b['el_y']),S=('shoulder boss',b['sh_R']-15,b['sh_hole'],b['sh_y']),ST=('cylinder base boss',b['st_R']-10,b['st_hole'],b['st_y']),LF=('lift cross tube',b['lf_R'],b['tube'][1],(0,((b['tube'][0]-b['tube'][1])*130+2*(b['lf_R']-b['tube'][0]/2)*b['lf_t'])/1.31/(2*b['lf_R']-b['tube'][1])))),   # stub pin: outer reaction 1.31 F over half the seat, wall and collar together
  stick=dict(TL=('tail boss',k['tail_R'],k['tail_hole'],k['tail_y']),TB=('tilt base boss',k['tb_R'],k['tb_hole'],k['tb_y'])),hitch=dict(W=('wrist boss',h['wr_R'],h['wr_hole'],h['wr_y']),TR=('tilt boss',h['ti_R'],h['ti_hole'],h['ti_y'])))
 def run(name,var='nominal'):
-    R=C.Res(name); v=VAR[var]; hx=v.get('hx',HX); rng=np.random.default_rng(3); fi=np.nonzero(FQ<12.5)[0]; ix={n:i for i,n in enumerate(R.names)}; o={}; reps=3000*3600/TT/len(WORK); acc={}
+    R=C.Res(name); v=VAR[var]; hx=v.get('hx',HX); rng=np.random.default_rng(3); fi=np.nonzero(FQ<FCUT)[0]; ix={n:i for i,n in enumerate(R.names)}; o={}; reps=3000*3600/TT/len(WORK); acc={}
     for p in WORK:
         q=POSES[p]; d=Dyn(q,**v); Fi=d.force(FQ[fi]); um={s:unitmap(R,q,d,dict(S=float(s),W=float(s),E=0.)) for s in (1,-1)}
         for j,(e,sh,_) in enumerate(dirset(q[2])):

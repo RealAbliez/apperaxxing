@@ -1,0 +1,154 @@
+{
+ "W1, reach 1.5, ankle 1.70 m below hip pin": {
+  "hip_pin_total_kN": 1070,
+  "knee_pin_total_kN": 577,
+  "hip_cylinder_each_kN": 505,
+  "knee_cylinder_kN": 665,
+  "kingpin_kN": 1066,
+  "hip_bar": 178,
+  "knee_bar": 175,
+  "hip_length_m": 1.443,
+  "knee_length_m": 1.543
+ },
+ "W1, reach 1.5, ankle 1.55 m below hip pin": {
+  "hip_pin_total_kN": 1070,
+  "knee_pin_total_kN": 602,
+  "hip_cylinder_each_kN": 494,
+  "knee_cylinder_kN": 667,
+  "kingpin_kN": 1040,
+  "hip_bar": 174,
+  "knee_bar": 175,
+  "hip_length_m": 1.398,
+  "knee_length_m": 1.506
+ },
+ "W1, reach 1.5, ankle 1.53 m below hip pin": {
+  "hip_pin_total_kN": 1071,
+  "knee_pin_total_kN": 605,
+  "hip_cylinder_each_kN": 493,
+  "knee_cylinder_kN": 667,
+  "kingpin_kN": 1037,
+  "hip_bar": 174,
+  "knee_bar": 175,
+  "hip_length_m": 1.392,
+  "knee_length_m": 1.501
+ },
+ "W4, reach 1.5, ankle 1.70 m below hip pin": {
+  "hip_pin_total_kN": 1399,
+  "knee_pin_total_kN": 753,
+  "hip_cylinder_each_kN": 671,
+  "knee_cylinder_kN": 836,
+  "kingpin_kN": 1420,
+  "hip_bar": 237,
+  "knee_bar": 220,
+  "hip_length_m": 1.443,
+  "knee_length_m": 1.543
+ },
+ "W4, reach 1.5, ankle 1.55 m below hip pin": {
+  "hip_pin_total_kN": 1405,
+  "knee_pin_total_kN": 786,
+  "hip_cylinder_each_kN": 658,
+  "knee_cylinder_kN": 838,
+  "kingpin_kN": 1390,
+  "hip_bar": 232,
+  "knee_bar": 220,
+  "hip_length_m": 1.398,
+  "knee_length_m": 1.506
+ },
+ "W4, reach 1.5, ankle 1.53 m below hip pin": {
+  "hip_pin_total_kN": 1407,
+  "knee_pin_total_kN": 790,
+  "hip_cylinder_each_kN": 657,
+  "knee_cylinder_kN": 838,
+  "kingpin_kN": 1386,
+  "hip_bar": 232,
+  "knee_bar": 220,
+  "hip_length_m": 1.392,
+  "knee_length_m": 1.501
+ },
+ "W1, reach 1.67, ankle 1.70 m below hip pin": {
+  "hip_pin_total_kN": 1150,
+  "knee_pin_total_kN": 514,
+  "hip_cylinder_each_kN": 543,
+  "knee_cylinder_kN": 587,
+  "kingpin_kN": 1128,
+  "hip_bar": 192,
+  "knee_bar": 154,
+  "hip_length_m": 1.431,
+  "knee_length_m": 1.583
+ },
+ "W1, reach 1.67, ankle 1.55 m below hip pin": {
+  "hip_pin_total_kN": 1152,
+  "knee_pin_total_kN": 532,
+  "hip_cylinder_each_kN": 533,
+  "knee_cylinder_kN": 583,
+  "kingpin_kN": 1102,
+  "hip_bar": 188,
+  "knee_bar": 153,
+  "hip_length_m": 1.386,
+  "knee_length_m": 1.547
+ },
+ "W1, reach 1.67, ankle 1.53 m below hip pin": {
+  "hip_pin_total_kN": 1153,
+  "knee_pin_total_kN": 535,
+  "hip_cylinder_each_kN": 532,
+  "knee_cylinder_kN": 582,
+  "kingpin_kN": 1099,
+  "hip_bar": 188,
+  "knee_bar": 153,
+  "hip_length_m": 1.38,
+  "knee_length_m": 1.542
+ },
+ "W4, reach 1.67, ankle 1.70 m below hip pin": {
+  "hip_pin_total_kN": 1511,
+  "knee_pin_total_kN": 664,
+  "hip_cylinder_each_kN": 725,
+  "knee_cylinder_kN": 723,
+  "kingpin_kN": 1508,
+  "hip_bar": 256,
+  "knee_bar": 190,
+  "hip_length_m": 1.431,
+  "knee_length_m": 1.583
+ },
+ "W4, reach 1.67, ankle 1.55 m below hip pin": {
+  "hip_pin_total_kN": 1521,
+  "knee_pin_total_kN": 689,
+  "hip_cylinder_each_kN": 714,
+  "knee_cylinder_kN": 717,
+  "kingpin_kN": 1478,
+  "hip_bar": 252,
+  "knee_bar": 189,
+  "hip_length_m": 1.386,
+  "knee_length_m": 1.547
+ },
+ "W4, reach 1.67, ankle 1.53 m below hip pin": {
+  "hip_pin_total_kN": 1523,
+  "knee_pin_total_kN": 692,
+  "hip_cylinder_each_kN": 713,
+  "knee_cylinder_kN": 716,
+  "kingpin_kN": 1474,
+  "hip_bar": 252,
+  "knee_bar": 188,
+  "hip_length_m": 1.38,
+  "knee_length_m": 1.542
+ },
+ "W4 released set, all feet 0.00 m nearer the hip": {
+  "hip_pin_total_kN": 1732,
+  "knee_pin_total_kN": 1007,
+  "hip_cylinder_each_kN": 767,
+  "knee_cylinder_kN": 1024,
+  "kingpin_kN": 1538,
+  "hip_bar": 271,
+  "knee_bar": 269,
+  "share_reachable": 1.0
+ },
+ "W4 released set, all feet 0.15 m nearer the hip": {
+  "hip_pin_total_kN": 1840,
+  "knee_pin_total_kN": 1052,
+  "hip_cylinder_each_kN": 796,
+  "knee_cylinder_kN": 1040,
+  "kingpin_kN": 1509,
+  "hip_bar": 281,
+  "knee_bar": 278,
+  "share_reachable": 1.0
+ }
+}

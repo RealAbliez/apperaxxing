@@ -13,3 +13,4 @@ def factors(p):
 def eyes(m): x,y,z=m.xyz.T; w=np.char.startswith(m.name_of.astype(str),'web'); return w&(np.hypot(x-1e3*SK,z-1e3*NK)<1e3*FE['eye'])
 if __name__=='__main__':
     lo_cases=lo.cases(); sz=float(sys.argv[1]) if len(sys.argv)>1 else 45.; t0=time.time(); m=build(sz,f'femur{sz:g}'); t1=time.time(); r=evaluate(m,factors,'femur',sz,skip=eyes,save='nosave' not in sys.argv); print(f'{sz:g} mm, {len(m.N)} nodes, solve {t1-t0:.0f} s, plates {mass(m):.0f} kg'); show(r,14); [print('  tube welds',c,m.tube_hot(factors(lo_cases[c]))) for c in ('W1','W4')]; o=fatigue(m,factors); showf(o)
+    if 'MAP' in sys.argv: grid_map(m,factors,'web 1',[0,2],cell=100); [print(k,round(v)) for k,v in masses(m).items()]

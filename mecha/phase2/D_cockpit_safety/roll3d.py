@@ -30,8 +30,8 @@ def legpt(reach=None,zh=None):
     d,z=reach or g['nominal_reach_m'],zh or g['femur_joint_height_m']; L=math.hypot(d,z); a=math.atan2(-z,d)+math.acos((g['femur_m']**2+L*L-g['tibia_m']**2)/(2*g['femur_m']*L)); return HIPY+g['femur_m']*math.cos(a),z+g['femur_m']*math.sin(a),HIPY+d
 KY,KZ,FY=legpt()
 NAMES=['feet','knees','coxae','hip frame','machinery','torso','cab','arm','rake','roll frame']; ID={n:i for i,n in enumerate(NAMES)}
-def points(frame=(),psi=0.,kneecap=5e5,armcap=8e5,fcap=1.2e6,fk=2e7,gone=(),q=None):
-    """rows x,y,z, crush force N, stiffness N/m, group, leg index (-1: none). frame: list of (x,y,z[,cap])"""
+def points(frame=(),psi=0.,kneecap=5e5,armcap=8e5,rakecap=2e5,fcap=1.2e6,fk=2e7,gone=(),q=None):
+    """rows x,y,z, crush force N, stiffness N/m, group, leg index (-1: none; arm bodies: -2 boom, -3 stick, -4 hitch and cutter). frame: list of (x,y,z[,cap])"""
     P=[]
     def a(n,x,y,z,cap,k=1.5e7,leg=-1): P.append((x,y,z,cap,k,ID[n],leg))
     for i,l in enumerate(C['legs']):
@@ -55,26 +55,41 @@ def points(frame=(),psi=0.,kneecap=5e5,armcap=8e5,fcap=1.2e6,fk=2e7,gone=(),q=No
     q=AR.ik(3.2,2.8,-90+0.) if q is None else q
     qq=(AR.ik(3.2,2.8) if q is None else q); B=AR.body3(qq,0.)
     for n,(p,hd) in B.items():
-        if n=='drum': S+=[('arm',*p[j],armcap/3) for j in range(0,len(p),4)]
+        bd={'boom':-2,'stick':-3}.get(n,-4)
+        if n=='drum': S+=[('arm',*p[j],armcap/3,bd) for j in range(0,len(p),4)]
         else:
             L=len(p)//3; ax=p[2*L-1]-p[L]; ax/=np.linalg.norm(ax); nn=np.array([-ax[2],0,ax[0]])
             for j in (0,L//2,L-1):
                 for r in (0,2):
                     for sg in (1,-1): 
-                        v=p[r*L+j]+sg*hd*nn+np.array([0,(-.1 if r==0 else .1),0]); S.append(('arm',*v,armcap/3))
-    for x,z in ((1.8,2.95),(3.2,3.25),(4.2,1.1)): S.append(('rake',x,-1.37,z,2e5))
-    for n,x,y,z,cap in S: v=slewp([x,y,z],psi); a(n,*v,cap)
+                        v=p[r*L+j]+sg*hd*nn+np.array([0,(-.1 if r==0 else .1),0]); S.append(('arm',*v,armcap/3,bd))
+    for x,z in ((1.8,2.95),(3.2,3.25),(4.2,1.1)): S.append(('rake',x,-1.37,z,rakecap))
+    for n,x,y,z,cap,*bd in S:
+        if cap: v=slewp([x,y,z],psi); a(n,*v,cap,leg=bd[0] if bd else -1)
     for fr in frame: a('roll frame',fr[0],fr[1],fr[2],fr[3] if len(fr)>3 else fcap,fk)
     Q=np.array(P,float); CD=np.zeros((len(Q),3)); j=len(Q)-len(frame)
     for i,fr in enumerate(frame):
         if len(fr)>4: CD[j+i]=fr[4]
     return (Q,CD) if len(frame) and len(frame[0])>4 else Q
+def armdata(pose='parked'):
+    """what package H's arm really resists (its report section 6, design.py and poses.json, read only). pose: 'parked' (H's walking pose) or 'stop' (whole arm turned back until the boom meets its upper stop)
+    returns joint angles for points(q=...) and the matrix AM for run()"""
+    h=H.parent/'H_arm_structure'; sys.path.insert(0,str(h)); import design as D; q=tuple(json.load(open(h/'poses.json'))['walking']); top=math.radians(json.load(open(h/'limits.json'))['joint_deg']['boom'][1]); free=top-q[0]
+    if pose=='stop': q=tuple(x+free for x in q); free=0.
+    g_=D.geo(q); A=np.zeros((4,5)); A[0]=(1,1.6e6,2.6e5,free,1.6e6*D.L1)     # 1.6 MN any direction on the boom; 260 kN any direction at the cutter: nothing yields (over260.py)
+    rel={'lift':None,'stick':(D.RELIEF['push']['stick'],D.RELIEF['pull']['stick']),'tilt':(D.RELIEF['push']['tilt'],75)}      # bar; tilt pull 75 by D-37
+    for j,(c,J_) in enumerate(D.ORDER):
+        if c=='lift': up,dn=99e3*D.L1,207e3*D.L1
+        else: l,_=D.lever(g_,c,J_); fp=rel[c][0]*1e5*D.AB(c)*D.CYL[c]['n']; fl=rel[c][1]*1e5*D.AR(c)*D.CYL[c]['n']; up,dn=(fl*abs(l),fp*abs(l)) if l>0 else (fp*abs(l),fl*abs(l))
+        A[1+j,:4]=(D.AX+g_[J_][0],g_[J_][1],up,dn)
+    return q,A
 # -------------------------------------------------------- integrator
 @njit(cache=True)
-def run(P,CD,m,cg,J,sx,sz,dx,dy,th0,w0,T,dt,mu,weak,sip,tau,v0):
+def run(P,CD,m,cg,J,sx,sz,dx,dy,th0,w0,T,dt,mu,weak,sip,tau,v0,AM):
     """dx,dy: tipping direction (unit, also downhill); sx,sz: gravity along downhill and down; th0 start tilt; w0 start rate; weak[leg]: tilt (rad) beyond which that leg carries nothing (-1 from the start, 9 never)
     returns histories: group peak force, group work, frame snapshot, max seat acceleration, final state"""
-    n=P.shape[0]; ax=np.array([-dy,dx,0.]); K=np.array([[0.,-ax[2],ax[1]],[ax[2],0.,-ax[0]],[-ax[1],ax[0],0.]]); R=np.eye(3)+math.sin(th0)*K+(1-math.cos(th0))*(K@K)
+    # AM: real resistance of the cutting arm, see armdata(); row 0: on/off, largest total force on the boom, on stick-hitch-cutter, free travel of the boom to its upper stop (rad), moment at the stop; rows 1-3: shoulder, elbow, wrist: x, z, moment that lifts the outer part, moment that lowers it
+    n=P.shape[0]; jr=np.zeros(3); real=AM[0,0]>0; tv=np.zeros((n,3)); fs=np.zeros(n); amx=np.zeros(6); sup=AM[4,0]>0; rc=np.array([AM[4,1]-cg[0],AM[4,2]-cg[1],AM[4,3]-cg[2]]); ro=np.array([AM[5,0]-cg[0],AM[5,1]-cg[1],AM[5,2]-cg[2]]); jf=np.zeros(6); jpk=np.zeros(9); ax=np.array([-dy,dx,0.]); K=np.array([[0.,-ax[2],ax[1]],[ax[2],0.,-ax[0]],[-ax[1],ax[0],0.]]); R=np.eye(3)+math.sin(th0)*K+(1-math.cos(th0))*(K@K)
     r=np.empty((n,3)); 
     for i in range(n):
         for a in range(3): r[i,a]=P[i,a]-cg[a]
@@ -89,16 +104,54 @@ def run(P,CD,m,cg,J,sx,sz,dx,dy,th0,w0,T,dt,mu,weak,sip,tau,v0):
             if lg>=0 and tilt>weak[lg]: ps[i]=0.; fr[i]=0.; continue
             a0=R[0,0]*r[i,0]+R[0,1]*r[i,1]+R[0,2]*r[i,2]; a1=R[1,0]*r[i,0]+R[1,1]*r[i,1]+R[1,2]*r[i,2]; a2=R[2,0]*r[i,0]+R[2,1]*r[i,1]+R[2,2]*r[i,2]
             pen=-(x[2]+a2)
+            fs[i]=0.
             if pen<=ps[i]: fr[i]=0.; continue
             k=P[i,4]; fn=k*(pen-ps[i]); cp=P[i,3]
             if CD[i,0]>0:                                                    # crush force depends on the direction of the ground in body axes
                 cp=1/math.sqrt((R[2,0]/CD[i,0])**2+(R[2,1]/CD[i,1])**2+(R[2,2]/CD[i,2])**2)
             vx=v[0]+w[1]*a2-w[2]*a1; vy=v[1]+w[2]*a0-w[0]*a2; vz=v[2]+w[0]*a1-w[1]*a0
-            if fn>cp: 
+            if fn>cp and not (real and P[i,6]<-1): 
                 d=max(0.,pen-cp/k-ps[i]); wk[i]+=cp*d; ps[i]+=d; fn=cp
             vt=math.sqrt(vx*vx+vy*vy); c=mu*fn/max(vt,.03); f0,f1=-c*vx,-c*vy
+            if real and P[i,6]<-1:                                           # cutting arm: elastic trial force now, limits below
+                fn=k*(pen-ps[i]); c=mu/max(vt,.03); fs[i]=fn
+                for a in range(3): tv[i,a]=R[2,a]-c*vx*R[0,a]-c*vy*R[1,a]    # force per unit normal force, body axes
+                continue
             fr[i,0]=f0; fr[i,1]=f1; fr[i,2]=fn; F[0]+=f0; F[1]+=f1; F[2]+=fn; Tq[0]+=a1*fn-a2*f1; Tq[1]+=a2*f0-a0*fn; Tq[2]+=a0*f1-a1*f0
             gi=int(P[i,5]); gt[gi]+=fn; fpk[i]=max(fpk[i],fn)
+        if real:
+            for g_ in range(2):                                              # parts: total force on the boom, and on stick, hitch and cutter
+                t0=t1=t2=0.
+                for i in range(n):
+                    if fs[i]>0 and (P[i,6]==-2)==(g_==0): t0+=fs[i]*tv[i,0]; t1+=fs[i]*tv[i,1]; t2+=fs[i]*tv[i,2]
+                tt=math.sqrt(t0*t0+t1*t1+t2*t2); lam=AM[0,1+g_]/max(tt,1.)
+                if lam<1:
+                    for i in range(n):
+                        if fs[i]>0 and (P[i,6]==-2)==(g_==0): d=(1-lam)*fs[i]/P[i,4]; ps[i]+=d; wk[i]+=lam*fs[i]*d; fs[i]*=lam
+                amx[g_]=max(amx[g_],min(tt,AM[0,1+g_]))
+            for j in (2,1,0):                                                # (0.09: 0.3 m squared, keeps the turn finite when the ground pushes almost through the joint) joints from the outside in: wrist, elbow, shoulder give way at the relief pressure
+                M_=0.
+                for i in range(n):
+                    if fs[i]>0 and P[i,6]<=-2-j: M_+=fs[i]*((P[i,0]-AM[1+j,0])*tv[i,2]-(P[i,2]-AM[1+j,1])*tv[i,0])
+                cp=AM[1+j,2] if M_>0 else AM[1+j,3]
+                if j==0 and M_>0 and jr[0]>=AM[0,3]: cp=AM[0,4]
+                amx[2+j]=max(amx[2+j],min(abs(M_),cp)); lam=cp/max(abs(M_),1.)
+                if lam<1:
+                    a0=a1=0.
+                    for i in range(n):
+                        if fs[i]>0 and P[i,6]<=-2-j: h_=(P[i,0]-AM[1+j,0])*R[2,2]-(P[i,2]-AM[1+j,1])*R[2,0]; a0+=(1-lam)*fs[i]/P[i,4]*h_; a1+=h_*h_+.09
+                    dq=a0/max(a1,1e-6); jr[j]+=dq
+                    for i in range(n):                                       # the whole outer part turns, also what is not in contact
+                        if P[i,6]<=-2-j:
+                            h_=(P[i,0]-AM[1+j,0])*R[2,2]-(P[i,2]-AM[1+j,1])*R[2,0]; ps[i]+=dq*h_
+                            if fs[i]>0: fs[i]*=lam; wk[i]+=fs[i]*max(0.,dq*h_)
+            ta=0.; t0=t1=t2=0.
+            for i in range(n):
+                if P[i,6]<-1:
+                    if fs[i]<=0: fr[i]=0.; continue
+                    a0=R[0,0]*r[i,0]+R[0,1]*r[i,1]+R[0,2]*r[i,2]; a1=R[1,0]*r[i,0]+R[1,1]*r[i,1]+R[1,2]*r[i,2]; a2=R[2,0]*r[i,0]+R[2,1]*r[i,1]+R[2,2]*r[i,2]
+                    f0=fs[i]*(R[0,0]*tv[i,0]+R[0,1]*tv[i,1]+R[0,2]*tv[i,2]); f1=fs[i]*(R[1,0]*tv[i,0]+R[1,1]*tv[i,1]+R[1,2]*tv[i,2]); fn=fs[i]
+                    fr[i,0]=f0; fr[i,1]=f1; fr[i,2]=fn; F[0]+=f0; F[1]+=f1; F[2]+=fn; Tq[0]+=a1*fn-a2*f1; Tq[1]+=a2*f0-a0*fn; Tq[2]+=a0*f1-a1*f0; gt[7]+=fn; fpk[i]=max(fpk[i],fn)
         for q in range(10): gf[q]=max(gf[q],gt[q])
         if gt[6]>0 and tcab<0: tcab=s*dt
         if gt[9]>best:
@@ -111,6 +164,16 @@ def run(P,CD,m,cg,J,sx,sz,dx,dy,th0,w0,T,dt,mu,weak,sip,tau,v0):
         at=np.array([ac[0]-sx*dx+al[1]*ps_[2]-al[2]*ps_[1]+w[1]*c1[2]-w[2]*c1[1],ac[1]-sx*dy+al[2]*ps_[0]-al[0]*ps_[2]+w[2]*c1[0]-w[0]*c1[2],ac[2]+sz+al[0]*ps_[1]-al[1]*ps_[0]+w[0]*c1[1]-w[1]*c1[0]])
         b=R.T@at; q=dt/tau
         for a in range(3): asv[a]+=q*(b[a]-asv[a])
+        if sup:                                                              # what the slew joint must pass on to the slewing part: its mass times (acceleration + gravity) less the ground forces on it; body axes, same filter as the seat
+            ps_=R@rc; c1=np.array([w[1]*ps_[2]-w[2]*ps_[1],w[2]*ps_[0]-w[0]*ps_[2],w[0]*ps_[1]-w[1]*ps_[0]])
+            b=R.T@np.array([ac[0]-sx*dx+al[1]*ps_[2]-al[2]*ps_[1]+w[1]*c1[2]-w[2]*c1[1],ac[1]-sx*dy+al[2]*ps_[0]-al[0]*ps_[2]+w[2]*c1[0]-w[0]*c1[2],ac[2]+sz+al[0]*ps_[1]-al[1]*ps_[0]+w[0]*c1[1]-w[1]*c1[0]])*AM[4,0]
+            h=np.empty(6); d3=rc-ro; h[0]=b[0]; h[1]=b[1]; h[2]=b[2]; h[3]=d3[1]*b[2]-d3[2]*b[1]; h[4]=d3[2]*b[0]-d3[0]*b[2]; h[5]=d3[0]*b[1]-d3[1]*b[0]
+            for i in range(n):
+                if 5<=P[i,5]<=8 and fr[i,2]>0:
+                    f0=R[0,0]*fr[i,0]+R[1,0]*fr[i,1]+R[2,0]*fr[i,2]; f1=R[0,1]*fr[i,0]+R[1,1]*fr[i,1]+R[2,1]*fr[i,2]; f2=R[0,2]*fr[i,0]+R[1,2]*fr[i,1]+R[2,2]*fr[i,2]; a0=r[i,0]-ro[0]; a1=r[i,1]-ro[1]; a2=r[i,2]-ro[2]
+                    h[0]-=f0; h[1]-=f1; h[2]-=f2; h[3]-=a1*f2-a2*f1; h[4]-=a2*f0-a0*f2; h[5]-=a0*f1-a1*f0
+            jf+=q*(h-jf); a0=math.sqrt(jf[0]**2+jf[1]**2); a1=math.sqrt(jf[3]**2+jf[4]**2)
+            jpk[0]=max(jpk[0],a0); jpk[1]=max(jpk[1],abs(jf[0])); jpk[2]=max(jpk[2],abs(jf[1])); jpk[3]=max(jpk[3],jf[2]); jpk[4]=max(jpk[4],-jf[2]); jpk[5]=max(jpk[5],a1); jpk[6]=max(jpk[6],abs(jf[5])); jpk[7]=max(jpk[7],math.sqrt(b[0]**2+b[1]**2))
         amag=math.sqrt(asv[0]**2+asv[1]**2+asv[2]**2)
         if amag>amax: amax=amag; on=asv.copy()
         v+=dt*ac; w+=dt*al; x+=dt*v
@@ -123,18 +186,18 @@ def run(P,CD,m,cg,J,sx,sz,dx,dy,th0,w0,T,dt,mu,weak,sip,tau,v0):
             j=s//every; tr[j,0]=s*dt; tr[j,1]=tilt; tr[j,2]=x[2]; tr[j,3]=gt[9]; tr[j,4]=gt[6]; tr[j,5]=math.sqrt((w*w).sum()); tr[j,6]=gt[1]; tr[j,7]=math.sqrt((v*v).sum())
     for i in range(n): gw[int(P[i,5])]+=wk[i]
     e=.5*m*(v@v)+.5*(w@(R@(J@(R.T@w))))
-    return gf,gw,fpk,wk,snap,snapu,amax,on,tcab,umax,sr,e,tr,R,ps
+    return gf,gw,fpk,wk,snap,snapu,amax,on,tcab,umax,sr,e,tr,R,ps,amx,jr,jpk
 def balance(P,cg,d,al):
     """smallest tilt about the horizontal axis square to d at which the weight passes the lowest point; feet of removed legs are already out of P"""
     for th in np.radians(np.arange(0,120,.05)):
         c,s=math.cos(th),math.sin(th); r=P[:,:3]-cg; rd=r[:,0]*d[0]+r[:,1]*d[1]; z=-rd*s+r[:,2]*c; h=rd*c+r[:,2]*s; lo=z<z.min()+1e-3; px=h[lo].max(); pz=z.min()
         if -pz*math.sin(al)-px*math.cos(al)>0: return th
     return None
-def go(PP,mcj,phi,al,w0=.05,T=6.,dt=4e-4,mu=.7,weak=None,th0=None,tau=.01,sip=SIP,v0=0.):
+def go(PP,mcj,phi,al,w0=.05,T=6.,dt=4e-4,mu=.7,weak=None,th0=None,tau=.01,sip=SIP,v0=0.,arm=None,joint=None):
     P,CD=(PP if isinstance(PP,tuple) else (PP,np.zeros((len(PP),3)))); m,cg,J=mcj; d=(math.cos(phi),math.sin(phi)); wk=np.full(8,9.) if weak is None else np.array(weak,float)
     if th0 is None: th0=balance(P,cg,d,al)+1e-3
-    o=run(P,CD,m,np.array(cg),J,G*math.sin(al),G*math.cos(al),d[0],d[1],th0,w0,T,dt,mu,wk,np.array(sip,float),tau,v0)
-    R=o[13]; return dict(force={n:o[0][i]/1e3 for n,i in ID.items()},work={n:o[1][i]/1e3 for n,i in ID.items()},pk=o[2]/1e3,wk=o[3]/1e3,crush=o[14]*1e3,snap=o[4]/1e3,up=o[5],acc=o[6]/G,accv=o[7]/G,tcab=o[8],tilt=math.degrees(o[9]),turn=math.degrees(o[10]),Ekin=o[11]/1e3,tr=o[12],R=R,th0=math.degrees(th0),P=P)
+    o=run(P,CD,m,np.array(cg),J,G*math.sin(al),G*math.cos(al),d[0],d[1],th0,w0,T,dt,mu,wk,np.array(sip,float),tau,v0,np.vstack([np.zeros((4,5)) if arm is None else np.array(arm,float),np.array([[*joint,0.],[1.,0.,2.29,0.,0.]] if joint is not None else np.zeros((2,5)))]))
+    R=o[13]; return dict(force={n:o[0][i]/1e3 for n,i in ID.items()},work={n:o[1][i]/1e3 for n,i in ID.items()},pk=o[2]/1e3,wk=o[3]/1e3,crush=o[14]*1e3,snap=o[4]/1e3,up=o[5],acc=o[6]/G,accv=o[7]/G,tcab=o[8],tilt=math.degrees(o[9]),turn=math.degrees(o[10]),Ekin=o[11]/1e3,tr=o[12],R=R,th0=math.degrees(th0),P=P,armpk=o[15]/1e3,jointturn=np.degrees(o[16]),slew=o[17]/1e3)
 if __name__=='__main__':
     mcj=mass(); print(f'mass {mcj[0]:.0f} kg, centre {np.round(mcj[1],2)}, inertia roll/pitch/yaw {np.round(np.diag(mcj[2])/1e3)} t m2; knee {KY:.2f}, {KZ:.2f}')
     # check 1: a block that tips about an edge and lands flat: speed from energy, and lost energy, closed form

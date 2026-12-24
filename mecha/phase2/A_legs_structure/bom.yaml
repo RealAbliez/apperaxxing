@@ -14,7 +14,7 @@
     basis: 'estimate: engineering judgement'
   supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
   source: calc_leg.py
-  status: designed at hand-calculation level
+  status: femur, foot and pins designed at hand-calculation level; tibia and coxa are being replaced by package G
 - id: A-LG-02
   name: Tibia weldment with forged S690QL ankle stud, 50 mm gauge bore
   assembly: LG
@@ -31,7 +31,7 @@
     basis: 'estimate: engineering judgement'
   supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
   source: calc_leg.py
-  status: designed at hand-calculation level
+  status: femur, foot and pins designed at hand-calculation level; tibia and coxa are being replaced by package G
 - id: A-LG-03
   name: Coxa weldment with hip cylinder arms and yaw arms
   assembly: LG
@@ -48,7 +48,7 @@
     basis: 'estimate: engineering judgement'
   supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
   source: calc_leg.py
-  status: designed at hand-calculation level
+  status: femur, foot and pins designed at hand-calculation level; tibia and coxa are being replaced by package G
 - id: A-LG-04
   name: Foot, 450 HB sole, 8 ribs, bolt-on cleats, ball socket
   assembly: LG
@@ -65,7 +65,7 @@
     basis: 'estimate: engineering judgement'
   supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
   source: calc_leg.py
-  status: designed at hand-calculation level
+  status: femur, foot and pins designed at hand-calculation level; tibia and coxa are being replaced by package G
 - id: A-LG-10
   name: Hip pin 160/70 x 570, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
@@ -272,22 +272,23 @@
   source: calc_leg.py
   status: 'TO VERIFY: supplier for a 180 mm spherical liner'
 - id: A-HF-01
-  name: Hip frame weldment, box spine 2.10 x 0.86 x 10.4 m, front recessed to x 4.85, 16 yaw brackets, seat ring, stops, holes and nut plates for ballast
+  name: Hip frame weldment, box spine 2.10 x 0.86 x 10.4 m, front recessed to x 4.85, 16 yaw brackets, slew ring seat with ring plate, stop blocks, holes
+    and nut plates for ballast
   assembly: HF
   qty: 1
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 10497.3
+  unit_mass_kg: 15019.6
   unit_cost_gbp:
-    value: 210000.0
+    value: 300000.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 36
     basis: 'estimate: engineering judgement'
   supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
-  source: calc_frame.py
-  status: designed at hand-calculation level
+  source: frame_mesh.py, calc_frame_fe.py
+  status: shell model run; leg bays belong to package G
 - id: A-HF-02
   name: Bushes and thrust rings at the frame end of the kingpins, set for machine
   assembly: HF
@@ -329,16 +330,16 @@
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 4757.3
+  unit_mass_kg: 7835.4
   unit_cost_gbp:
-    value: 95000.0
+    value: 157000.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 30
     basis: 'estimate: engineering judgement'
   supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
-  source: calc_frame.py
-  status: designed at hand-calculation level
+  source: calc_torso_fe.py
+  status: shell model run; welds not designed in detail
 - id: A-TS-02
   name: Slew ring, double-row four-point ball, raceway 1 897 mm, height 154 mm
   assembly: TS
@@ -373,16 +374,50 @@
   supplier: fastener stockist
   source: S-A1
   status: length TO VERIFY
-- id: A-TS-04
-  name: Slew travel lock, 90 mm pin, spring in, hydraulic out, two position switches
+- id: A-TS-05
+  name: Slew catcher lip ring, two halves, S690QL over 100 mm, machined all over
   assembly: TS
   qty: 1
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 45
+  unit_mass_kg: 678.5
   unit_cost_gbp:
-    value: 4000
+    value: 24000
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement'
+  supplier: forge or profiler with a 2 m vertical lathe
+  source: calc_catcher.py
+  status: solid finite elements run. The hook ring is part of the torso weldment
+- id: A-TS-06
+  name: Catcher ring bolts M36 x about 110, 10.9 socket head, with locking
+  assembly: TS
+  qty: 84
+  make_or_buy: buy
+  maker: to be selected
+  model: M36 10.9
+  unit_mass_kg: 1.8
+  unit_cost_gbp:
+    value: 22
+    basis: 'estimate: judgement'
+  lead_time_weeks:
+    value: 6
+    basis: 'estimate: engineering judgement'
+  supplier: fastener stockist
+  source: calc_catcher.py
+  status: grade and coating TO VERIFY; needs access holes in package G plates
+- id: A-TS-04
+  name: Slew travel lock, 90 mm pin, spring in, hydraulic out, two position switches
+  assembly: TS
+  qty: 2
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing
+  unit_mass_kg: 32
+  unit_cost_gbp:
+    value: 3000
     basis: 'estimate: judgement'
   lead_time_weeks:
     value: 14
@@ -509,7 +544,7 @@
     basis: 'estimate: engineering judgement'
   supplier: plate profiler
   source: calc_ballast.py
-  status: 14 positions; fit 10 blocks at today's masses, rear rows first
+  status: 14 positions; fit 0 blocks at today's masses, rear rows first
 - id: A-BL-02
   name: Ballast bolts M24 x about 170, 10.9, loose nut plate 100 x 100 x 30, washers, full-face packers, set per block
   assembly: BL

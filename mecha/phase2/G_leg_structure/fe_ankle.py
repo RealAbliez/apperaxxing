@@ -13,8 +13,10 @@ def solid(name,N,E,rigid,bc,steps):
     o+=['*ELEMENT,TYPE=C3D10,ELSET=A']+[f'{k+1},'+','.join(map(str,e)) for k,e in enumerate(E)]+['*MATERIAL,NAME=S','*ELASTIC','210000,0.3','*SOLID SECTION,ELSET=A,MATERIAL=S']
     for k,(ns,_) in enumerate(rigid): o+=[f'*NSET,NSET=RB{k}']+[f'{n},' for n in ns]+[f'*RIGID BODY,NSET=RB{k},REF NODE={900001+k},ROT NODE={950001+k}']
     o+=['*BOUNDARY']+bc
-    for st in steps: o+=['*STEP','*STATIC','*CLOAD,OP=NEW']+[f'{(900001 if t=="T" else 950001 if t=="R" else 0)+k},{d},{v}' for k,t,d,v in st]+['*NODE FILE','U','*EL FILE','S','*END STEP']
-    name=f'{name}_{os.getpid()}'; run(name,o); X,_,S,_=read_frd(name); ids=np.array(sorted(Model.idx,key=Model.idx.get)); [q.unlink() for q in SCR.glob(name+'.*') if q.suffix!='.inp']; return ids,X[:,:3],S
+    import fe; step=lambda st:['*STEP','*STATIC','*CLOAD,OP=NEW']+[f'{(900001 if t=="T" else 950001 if t=="R" else 0)+k},{d},{v}' for k,t,d,v in st]+['*NODE FILE','U','*EL FILE','S','*END STEP']
+    name=f'{name}_{os.getpid()}'; S=[]
+    for g_ in ([steps] if fe.MULTI else [[st] for st in steps]): run(name,o+[l for st in g_ for l in step(st)]); X,_,a_,_=read_frd(name); S.append(a_)
+    S=np.concatenate(S); ids=np.array(sorted(Model.idx,key=Model.idx.get)); [q.unlink() for q in SCR.glob(name+'.*') if q.suffix!='.inp']; return ids,X[:,:3],S
 def stud(h):
     gmsh.initialize(); gmsh.option.setNumber('General.Terminal',0); gmsh.option.setNumber('General.NumThreads',1); o=gmsh.model.occ; R,a,b,r=[MM*q for q in (D['ball']/2,D['neck']/2,D['bore']/2,D['fillet'])]; xc=a+r; zc=math.sqrt((R+r)**2-xc**2); ts=(xc*R/(R+r),zc*R/(R+r)); z1,z2,zf,ft,bl,rs=[MM*D[k] for k in ('z_neck','z_stud','z_flange','flange_t','blend')]+[MM*D['stud']/2]
     p=lambda x,z:o.addPoint(x,0,z); P=[p(0,-R),p(R,0),p(*ts),p(a,zc),p(a,z1),p(rs,z2),p(rs,zf-bl),p(rs+bl,zf),p(150.,zf),p(150.,zf+ft),p(b,zf+ft),p(b,60.),p(0,60.)]; c0,cf,cb=p(0,0),p(xc,zc),p(rs+bl,zf-bl)

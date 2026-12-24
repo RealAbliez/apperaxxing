@@ -1,0 +1,1428 @@
+{
+ "R": {
+  "W1 walking, 25 deg slope at 21 deg lean, x 1.3: mid-plane, worst in bulkhead 4.85": [
+   135.42629302010096,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "W1 walking, 25 deg slope at 21 deg lean, x 1.3: plate face (membrane + bending), worst in bulkhead 4.85": [
+   140.05177436592388,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "W4 one more leg lost, 21 deg lean, static: mid-plane, worst in stiffener": [
+   199.11601469576306,
+   180.0,
+   "MPa",
+   "FAIL"
+  ],
+  "W4 one more leg lost, 21 deg lean, static: plate face (membrane + bending), worst in stiffener": [
+   199.40265283646306,
+   180.0,
+   "MPa",
+   "FAIL"
+  ],
+  "W4D sudden loss, 1.3 x the static case, once: mid-plane, worst in stiffener": [
+   258.90417324949516,
+   537.1900826446281,
+   "MPa",
+   "OK"
+  ],
+  "W4D sudden loss, 1.3 x the static case, once: plate face (membrane + bending), worst in stiffener": [
+   259.27687837978186,
+   537.1900826446281,
+   "MPa",
+   "OK"
+  ],
+  "level gait, six feet, 10 deg lean, x 1.3: mid-plane, worst in side web": [
+   114.06535473689702,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "level gait, six feet, 10 deg lean, x 1.3: plate face (membrane + bending), worst in side web": [
+   115.83640163752227,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "level gait, five feet, 10 deg lean, static: mid-plane, worst in side web": [
+   175.50394638060823,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "level gait, five feet, 10 deg lean, static: plate face (membrane + bending), worst in side web": [
+   177.02388149526732,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "level gait, six feet, level ground, x 1.3: mid-plane, worst in side web": [
+   100.70435386203968,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "level gait, six feet, level ground, x 1.3: plate face (membrane + bending), worst in side web": [
+   101.74976527359755,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "uneven ground: L1, L2, R3, R4 only: mid-plane, worst in side web": [
+   147.44309846607206,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "uneven ground: L1, L2, R3, R4 only: plate face (membrane + bending), worst in side web": [
+   148.88673078130208,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "uneven ground: four corner feet only: mid-plane, worst in bottom deck": [
+   68.4028525698054,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "uneven ground: four corner feet only: plate face (membrane + bending), worst in bottom deck": [
+   70.77141122551448,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "uneven ground: middle four feet only: mid-plane, worst in deck inside the ring": [
+   74.21769825292752,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "uneven ground: middle four feet only: plate face (membrane + bending), worst in deck inside the ring": [
+   75.57707450306076,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "M2 stall: mid-plane, worst in bulkhead 0.15": [
+   202.06179814209247,
+   180.0,
+   "MPa",
+   "FAIL"
+  ],
+  "M2 stall: plate face (membrane + bending), worst in bulkhead 0.15": [
+   209.16240062830968,
+   180.0,
+   "MPa",
+   "FAIL"
+  ],
+  "accidental tool force 200 kN: mid-plane, worst in bulkhead 0.15": [
+   275.41476377413096,
+   537.1900826446281,
+   "MPa",
+   "OK"
+  ],
+  "accidental tool force 200 kN: plate face (membrane + bending), worst in bulkhead 0.15": [
+   281.3933018046359,
+   537.1900826446281,
+   "MPa",
+   "OK"
+  ],
+  "lifting on four eyes, x 1.5: mid-plane, worst in side web": [
+   71.08503500462827,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "lifting on four eyes, x 1.5: plate face (membrane + bending), worst in side web": [
+   99.99283106087924,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways: mid-plane, worst in ring gusset": [
+   481.85921711149905,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways: plate face (membrane + bending), worst in ring gusset": [
+   581.3463801231846,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways, other side: mid-plane, worst in ring gusset": [
+   481.85921711149905,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways, other side: plate face (membrane + bending), worst in ring gusset": [
+   581.3463801231846,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, lengthways: mid-plane, worst in bulkhead 0.15": [
+   505.26891003147585,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, lengthways: plate face (membrane + bending), worst in bulkhead 1.85": [
+   539.7546684935813,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "twist between the end leg stations in the torsion case": [
+   0.2698096244352834,
+   null,
+   "deg",
+   ""
+  ],
+  "seat flatness mm": {
+   "W1 walking, 25 deg slope at 21 deg lean, x 1.3": 0.2803542624422468,
+   "W4 one more leg lost, 21 deg lean, static": 0.5063964217511396,
+   "level gait, six feet, 10 deg lean, x 1.3": 0.3109604157566004,
+   "level gait, six feet, level ground, x 1.3": 0.2780738030328793,
+   "M2 stall": 0.2594303834365328
+  },
+  "fatigue on the plate face, category 90, 5 000 h, damage, worst in bottom deck": [
+   1.6590778603324885,
+   1.0,
+   "-",
+   "FAIL"
+  ],
+  "roll frame of package D": {
+   "side, mid pad | 4 t": {
+    "frame": [
+     531.6331525878678,
+     "side web",
+     [
+      -824.0,
+      1045.0,
+      2070.0
+     ]
+    ],
+    "bracket zone": [
+     804.4122210751293,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side, mid pad | 3 t": {
+    "frame": [
+     358.91310668882755,
+     "side web",
+     [
+      -829.0,
+      1045.0,
+      1854.0
+     ]
+    ],
+    "bracket zone": [
+     550.6566403725471,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side, mid pad | 2 t": {
+    "frame": [
+     213.41931889696897,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1647.0
+     ]
+    ],
+    "bracket zone": [
+     327.44669625636453,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side, rear pad | 3 t": {
+    "frame": [
+     523.1204853372845,
+     "side web",
+     [
+      -4439.0,
+      1045.0,
+      1652.0
+     ]
+    ],
+    "bracket zone": [
+     551.1165927457438,
+     "side web",
+     [
+      -4441.0,
+      1045.0,
+      1738.0
+     ]
+    ]
+   },
+   "side, rear pad | 2 t": {
+    "frame": [
+     305.45872181161184,
+     "side web",
+     [
+      -4439.0,
+      1045.0,
+      1652.0
+     ]
+    ],
+    "bracket zone": [
+     321.14770567977496,
+     "side web",
+     [
+      -4441.0,
+      1045.0,
+      1738.0
+     ]
+    ]
+   },
+   "side, front pad | 3 t": {
+    "frame": [
+     347.70988791320724,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1647.0
+     ]
+    ],
+    "bracket zone": [
+     541.0448655571317,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side, front pad | 2 t": {
+    "frame": [
+     209.18370187325598,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1647.0
+     ]
+    ],
+    "bracket zone": [
+     309.0782195592567,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side with friction, mid pad | 3 t": {
+    "frame": [
+     366.88006691429484,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     509.5234056319961,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side with friction, mid pad | 2 t": {
+    "frame": [
+     206.97118286795947,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1647.0
+     ]
+    ],
+    "bracket zone": [
+     299.31011477732227,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side, mid pad | 5 t": {
+    "frame": [
+     697.1255424368953,
+     "side web",
+     [
+      -824.0,
+      1045.0,
+      2070.0
+     ]
+    ],
+    "bracket zone": [
+     1043.969762018229,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side, rear pad | 5 t": {
+    "frame": [
+     1029.3675393640071,
+     "side web",
+     [
+      -4439.0,
+      1045.0,
+      1652.0
+     ]
+    ],
+    "bracket zone": [
+     1088.9222759957813,
+     "side web",
+     [
+      -4441.0,
+      1045.0,
+      1738.0
+     ]
+    ]
+   },
+   "45 deg down, mid pad | 3 t": {
+    "frame": [
+     630.8547379124706,
+     "side web",
+     [
+      -1205.0,
+      1045.0,
+      1631.0
+     ]
+    ],
+    "bracket zone": [
+     1069.0593581176229,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1966.0
+     ]
+    ]
+   },
+   "45 deg down, mid pad | 2 t": {
+    "frame": [
+     313.94985942816874,
+     "side web",
+     [
+      -1205.0,
+      1045.0,
+      1631.0
+     ]
+    ],
+    "bracket zone": [
+     534.1930200862159,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1966.0
+     ]
+    ]
+   },
+   "side, front pad | 5 t": {
+    "frame": [
+     639.4023276287838,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1647.0
+     ]
+    ],
+    "bracket zone": [
+     1044.2562840725284,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side with friction, mid pad | 5 t": {
+    "frame": [
+     899.1313211247208,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     1044.4268077725847,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "45 deg down, rear pad | 3 t": {
+    "frame": [
+     321.85048431090854,
+     "side web",
+     [
+      -4225.0,
+      1045.0,
+      1965.0
+     ]
+    ],
+    "bracket zone": [
+     573.6350752824565,
+     "side web",
+     [
+      -4398.0,
+      1045.0,
+      2086.0
+     ]
+    ]
+   },
+   "45 deg down, rear pad | 2 t": {
+    "frame": [
+     205.42107963089555,
+     "side web",
+     [
+      -4225.0,
+      1045.0,
+      1965.0
+     ]
+    ],
+    "bracket zone": [
+     366.67139215321504,
+     "side web",
+     [
+      -4398.0,
+      1045.0,
+      2086.0
+     ]
+    ]
+   },
+   "on its back, front pads | 3 t": {
+    "frame": [
+     93.26817931044631,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     104.42438128851099,
+     "bulkhead -4.54",
+     [
+      -4537.0,
+      780.0,
+      1770.0
+     ]
+    ]
+   },
+   "45 deg down, mid pad | 5 t": {
+    "frame": [
+     1033.2295961679038,
+     "side web",
+     [
+      -1205.0,
+      1045.0,
+      1631.0
+     ]
+    ],
+    "bracket zone": [
+     1746.3804263726036,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1966.0
+     ]
+    ]
+   },
+   "on its back, front pads | 2 t": {
+    "frame": [
+     51.44368047996453,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     57.66223213205052,
+     "bulkhead -4.54",
+     [
+      -4537.0,
+      780.0,
+      1770.0
+     ]
+    ]
+   },
+   "pitch back, rear pads | 3 t": {
+    "frame": [
+     444.296675114518,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     485.63918058704473,
+     "bulkhead -4.54",
+     [
+      -4537.0,
+      780.0,
+      1770.0
+     ]
+    ]
+   },
+   "pitch back, rear pads | 2 t": {
+    "frame": [
+     256.42977818093755,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     280.3088669315655,
+     "bulkhead -4.54",
+     [
+      -4537.0,
+      780.0,
+      1770.0
+     ]
+    ]
+   },
+   "45 deg down, rear pad | 5 t": {
+    "frame": [
+     514.3003723307637,
+     "side web",
+     [
+      -4225.0,
+      1045.0,
+      1965.0
+     ]
+    ],
+    "bracket zone": [
+     915.720883837897,
+     "side web",
+     [
+      -4398.0,
+      1045.0,
+      2086.0
+     ]
+    ]
+   },
+   "on its back, front pads | 5 t": {
+    "frame": [
+     191.65623369672952,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     214.5772809201018,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      992.0,
+      1768.0
+     ]
+    ]
+   },
+   "pitch forward, front pad | 3 t": {
+    "frame": [
+     127.21979260522173,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1647.0
+     ]
+    ],
+    "bracket zone": [
+     140.70767527649295,
+     "side web",
+     [
+      -4441.0,
+      1045.0,
+      1738.0
+     ]
+    ]
+   },
+   "pitch forward, front pad | 2 t": {
+    "frame": [
+     68.193828656402,
+     "side web",
+     [
+      -4439.0,
+      1045.0,
+      1652.0
+     ]
+    ],
+    "bracket zone": [
+     76.33651250847787,
+     "side web",
+     [
+      -4441.0,
+      1045.0,
+      1738.0
+     ]
+    ]
+   },
+   "pitch back, rear pads | 5 t": {
+    "frame": [
+     941.7409852410045,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     1029.5754401407746,
+     "bulkhead -4.54",
+     [
+      -4537.0,
+      780.0,
+      1770.0
+     ]
+    ]
+   },
+   "side, mid pad | mesh 5 | 3 t": {
+    "frame": [
+     330.96722898603656,
+     "side web",
+     [
+      -824.0,
+      1045.0,
+      2070.0
+     ]
+    ],
+    "bracket zone": [
+     503.16024320721573,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "pitch forward, front pad | 5 t": {
+    "frame": [
+     282.5685106748514,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1647.0
+     ]
+    ],
+    "bracket zone": [
+     314.54980922576686,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side, rear pad | 4 t": {
+    "frame": [
+     782.4296495306907,
+     "side web",
+     [
+      -4439.0,
+      1045.0,
+      1652.0
+     ]
+    ],
+    "bracket zone": [
+     825.8064806688719,
+     "side web",
+     [
+      -4441.0,
+      1045.0,
+      1738.0
+     ]
+    ]
+   },
+   "side, front pad | 4 t": {
+    "frame": [
+     504.04816590462707,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1647.0
+     ]
+    ],
+    "bracket zone": [
+     791.0922404518979,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side, mid pad | mesh 8 | 3 t": {
+    "frame": [
+     331.4035597983074,
+     "side web",
+     [
+      -829.0,
+      1045.0,
+      1854.0
+     ]
+    ],
+    "bracket zone": [
+     510.0766423175517,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "45 deg down, rear pad | mesh 5 | 3 t": {
+    "frame": [
+     308.10113279077876,
+     "side web",
+     [
+      -4225.0,
+      1045.0,
+      1965.0
+     ]
+    ],
+    "bracket zone": [
+     549.0118916030401,
+     "side web",
+     [
+      -4398.0,
+      1045.0,
+      2086.0
+     ]
+    ]
+   },
+   "side with friction, mid pad | 4 t": {
+    "frame": [
+     649.2764486631468,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     794.2836918629528,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "side, mid pad | bow 1/250 | 3 t": {
+    "frame": [
+     355.87530608057557,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1647.0
+     ]
+    ],
+    "bracket zone": [
+     534.2494906576799,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   },
+   "45 deg down, mid pad | 4 t": {
+    "frame": [
+     849.3080781158773,
+     "side web",
+     [
+      -1205.0,
+      1045.0,
+      1631.0
+     ]
+    ],
+    "bracket zone": [
+     1437.091621234884,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1966.0
+     ]
+    ]
+   },
+   "45 deg down, rear pad | bow 1/250 | 3 t": {
+    "frame": [
+     276.2516416380539,
+     "side web",
+     [
+      -4225.0,
+      1045.0,
+      1965.0
+     ]
+    ],
+    "bracket zone": [
+     493.0768786871246,
+     "side web",
+     [
+      -4398.0,
+      1045.0,
+      2086.0
+     ]
+    ]
+   },
+   "45 deg down, rear pad | 4 t": {
+    "frame": [
+     431.89432644751946,
+     "side web",
+     [
+      -4225.0,
+      1045.0,
+      1965.0
+     ]
+    ],
+    "bracket zone": [
+     768.9708493383646,
+     "side web",
+     [
+      -4398.0,
+      1045.0,
+      2086.0
+     ]
+    ]
+   },
+   "on its back, front pads | 4 t": {
+    "frame": [
+     143.45403292258945,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     160.51799469088255,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      992.0,
+      1768.0
+     ]
+    ]
+   },
+   "pitch back, rear pads | 4 t": {
+    "frame": [
+     679.436164497359,
+     "bulkhead -4.54",
+     [
+      -4538.0,
+      990.0,
+      1629.0
+     ]
+    ],
+    "bracket zone": [
+     742.6367911051617,
+     "bulkhead -4.54",
+     [
+      -4537.0,
+      780.0,
+      1770.0
+     ]
+    ]
+   },
+   "pitch forward, front pad | 4 t": {
+    "frame": [
+     206.95372881990437,
+     "side web",
+     [
+      -1135.0,
+      1045.0,
+      1647.0
+     ]
+    ],
+    "bracket zone": [
+     227.3086533047455,
+     "side web",
+     [
+      -940.0,
+      1045.0,
+      1963.0
+     ]
+    ]
+   }
+  }
+ },
+ "bays": {
+  "W1 walking, 25 deg slope at 21 deg lean, x 1.3": {
+   "L1": {
+    "upper_kN": 647.0050845256887,
+    "lower_kN": 697.4996887011604,
+    "pull_out_kN": 694.7088238154572,
+    "push_in_kN": 638.9511675302671,
+    "vertical_kN": 223.9946853137031,
+    "yaw_kNm": 202.0902161671072
+   },
+   "L2": {
+    "upper_kN": 667.6321128762638,
+    "lower_kN": 685.6322802344495,
+    "pull_out_kN": 681.4834851004882,
+    "push_in_kN": 658.1321752239268,
+    "vertical_kN": 244.30369941098328,
+    "yaw_kNm": 209.01519298663905
+   },
+   "L3": {
+    "upper_kN": 653.5401651401647,
+    "lower_kN": 677.8706703997794,
+    "pull_out_kN": 660.3413328723645,
+    "push_in_kN": 641.1527990467922,
+    "vertical_kN": 237.9299028152598,
+    "yaw_kNm": 203.62273882308253
+   },
+   "L4": {
+    "upper_kN": 725.9880343290768,
+    "lower_kN": 778.3732130884405,
+    "pull_out_kN": 663.0283340462488,
+    "push_in_kN": 610.8325582719375,
+    "vertical_kN": 216.5345452750379,
+    "yaw_kNm": 212.9353835578576
+   }
+  },
+  "W4 one more leg lost, 21 deg lean, static": {
+   "L1": {
+    "upper_kN": 941.3064519822899,
+    "lower_kN": 1034.2838415854073,
+    "pull_out_kN": 1029.6872897164928,
+    "push_in_kN": 941.2638905005431,
+    "vertical_kN": 289.2322718798531,
+    "yaw_kNm": 261.1861619107976
+   },
+   "L2": {
+    "upper_kN": 838.0124218792981,
+    "lower_kN": 860.5792940696299,
+    "pull_out_kN": 850.3106502855057,
+    "push_in_kN": 823.5074655593357,
+    "vertical_kN": 338.938100287962,
+    "yaw_kNm": 261.536479041032
+   },
+   "L3": {
+    "upper_kN": 871.2953359718389,
+    "lower_kN": 930.5971331385863,
+    "pull_out_kN": 827.5854838880111,
+    "push_in_kN": 854.4813705130041,
+    "vertical_kN": 356.0884728517559,
+    "yaw_kNm": 261.63698427288404
+   },
+   "L4": {
+    "upper_kN": 933.2797997068683,
+    "lower_kN": 1039.2325198834233,
+    "pull_out_kN": 972.7143950498486,
+    "push_in_kN": 889.4634843836126,
+    "vertical_kN": 272.08189931575333,
+    "yaw_kNm": 246.67634871704826
+   }
+  },
+  "level gait, six feet, 10 deg lean, x 1.3": {
+   "L1": {
+    "upper_kN": 664.05692377134,
+    "lower_kN": 691.352000944554,
+    "pull_out_kN": 688.5903383919608,
+    "push_in_kN": 657.5420775462607,
+    "vertical_kN": 211.83829741164857,
+    "yaw_kNm": 104.67190779098571
+   },
+   "L2": {
+    "upper_kN": 616.9177565226191,
+    "lower_kN": 622.6439948348078,
+    "pull_out_kN": 614.6279120717128,
+    "push_in_kN": 614.6279120717128,
+    "vertical_kN": 226.4042801435413,
+    "yaw_kNm": 101.82623586598388
+   },
+   "L3": {
+    "upper_kN": 642.5679415282638,
+    "lower_kN": 662.0850632547983,
+    "pull_out_kN": 583.9009482076291,
+    "push_in_kN": 583.9009482076291,
+    "vertical_kN": 214.86985063148524,
+    "yaw_kNm": 96.73565828495015
+   },
+   "L4": {
+    "upper_kN": 679.4584279572292,
+    "lower_kN": 703.6936220428315,
+    "pull_out_kN": 648.9843299578911,
+    "push_in_kN": 619.923325398139,
+    "vertical_kN": 199.07628372602275,
+    "yaw_kNm": 99.03955114179158
+   }
+  },
+  "level gait, five feet, 10 deg lean, static": {
+   "L1": {
+    "upper_kN": 978.1919248143611,
+    "lower_kN": 1021.722953220087,
+    "pull_out_kN": 1018.5128801732579,
+    "push_in_kN": 969.5245702866183,
+    "vertical_kN": 306.26822999987814,
+    "yaw_kNm": 140.95292715423545
+   },
+   "L2": {
+    "upper_kN": 906.0528711018079,
+    "lower_kN": 924.5993494721827,
+    "pull_out_kN": 921.927474735427,
+    "push_in_kN": 903.0557661966664,
+    "vertical_kN": 330.84606533259705,
+    "yaw_kNm": 149.61046781886841
+   },
+   "L3": {
+    "upper_kN": 929.3519422192734,
+    "lower_kN": 963.8573069373849,
+    "pull_out_kN": 860.7763939525139,
+    "push_in_kN": 873.5867769406244,
+    "vertical_kN": 351.619887402968,
+    "yaw_kNm": 141.188100516703
+   },
+   "L4": {
+    "upper_kN": 922.9794519038963,
+    "lower_kN": 976.7991923838041,
+    "pull_out_kN": 953.9364632028426,
+    "push_in_kN": 908.2206529212193,
+    "vertical_kN": 285.4944079289141,
+    "yaw_kNm": 131.78465812115016
+   }
+  },
+  "level gait, six feet, level ground, x 1.3": {
+   "L1": {
+    "upper_kN": 552.2702509652596,
+    "lower_kN": 556.6761714017047,
+    "pull_out_kN": 541.4970689786161,
+    "push_in_kN": 535.4847992995938,
+    "vertical_kN": 174.12630779859413,
+    "yaw_kNm": 19.44712646752319
+   },
+   "L2": {
+    "upper_kN": 524.509688043154,
+    "lower_kN": 524.1433184170132,
+    "pull_out_kN": 523.8291580014059,
+    "push_in_kN": 523.8291580014059,
+    "vertical_kN": 175.94836542891684,
+    "yaw_kNm": 19.172147182851475
+   },
+   "L3": {
+    "upper_kN": 519.1355114774921,
+    "lower_kN": 521.6887116173352,
+    "pull_out_kN": 493.1021941373222,
+    "push_in_kN": 493.1021941373222,
+    "vertical_kN": 164.4139359168609,
+    "yaw_kNm": 18.047540305425972
+   },
+   "L4": {
+    "upper_kN": 550.7078896049824,
+    "lower_kN": 555.8085408238471,
+    "pull_out_kN": 506.26080013786367,
+    "push_in_kN": 500.68755374270444,
+    "vertical_kN": 161.3642941129683,
+    "yaw_kNm": 18.646547027832153
+   }
+  },
+  "uneven ground: L1, L2, R3, R4 only": {
+   "L1": {
+    "upper_kN": 684.8640986703244,
+    "lower_kN": 684.8640986703244,
+    "pull_out_kN": 684.8640986703244,
+    "push_in_kN": 684.8640986703244,
+    "vertical_kN": 237.60175430038453,
+    "yaw_kNm": 2.6475503940149962e-14
+   },
+   "L2": {
+    "upper_kN": 392.1100335751682,
+    "lower_kN": 392.1100335751682,
+    "pull_out_kN": 392.1100335751682,
+    "push_in_kN": 392.1100335751682,
+    "vertical_kN": 127.70638217235664,
+    "yaw_kNm": 2.6475503940149962e-14
+   },
+   "L3": {
+    "upper_kN": 686.2836160666814,
+    "lower_kN": 686.2836160666814,
+    "pull_out_kN": 686.2836160666814,
+    "push_in_kN": 686.2836160666814,
+    "vertical_kN": 238.1346192922477,
+    "yaw_kNm": 2.6475503940149962e-14
+   },
+   "L4": {
+    "upper_kN": 393.52955097152494,
+    "lower_kN": 393.52955097152494,
+    "pull_out_kN": 393.52955097152494,
+    "push_in_kN": 393.52955097152494,
+    "vertical_kN": 128.2392471642198,
+    "yaw_kNm": 2.6475503940149962e-14
+   }
+  },
+  "uneven ground: four corner feet only": {
+   "L1": {
+    "upper_kN": 588.2773646366157,
+    "lower_kN": 588.2773646366157,
+    "pull_out_kN": 588.2773646366157,
+    "push_in_kN": 588.2773646366157,
+    "vertical_kN": 201.34458029388463,
+    "yaw_kNm": 2.9547612951386223e-16
+   },
+   "L2": {
+    "upper_kN": 60.5600399331724,
+    "lower_kN": 60.5600399331724,
+    "pull_out_kN": 60.5600399331724,
+    "push_in_kN": 60.5600399331724,
+    "vertical_kN": 42.21899926769731,
+    "yaw_kNm": 0
+   },
+   "L3": {
+    "upper_kN": 60.5600399331724,
+    "lower_kN": 60.5600399331724,
+    "pull_out_kN": 60.5600399331724,
+    "push_in_kN": 60.5600399331724,
+    "vertical_kN": 42.21899926769731,
+    "yaw_kNm": 0
+   },
+   "L4": {
+    "upper_kN": 491.5358024015938,
+    "lower_kN": 491.5358024015938,
+    "pull_out_kN": 491.5358024015938,
+    "push_in_kN": 491.5358024015938,
+    "vertical_kN": 165.0292861625841,
+    "yaw_kNm": 2.9547612951386223e-16
+   }
+  },
+  "uneven ground: middle four feet only": {
+   "L1": {
+    "upper_kN": 60.5600399331724,
+    "lower_kN": 60.5600399331724,
+    "pull_out_kN": 60.5600399331724,
+    "push_in_kN": 60.5600399331724,
+    "vertical_kN": 42.21899926769731,
+    "yaw_kNm": 0
+   },
+   "L2": {
+    "upper_kN": 685.3250710559258,
+    "lower_kN": 685.3250710559258,
+    "pull_out_kN": 685.3250710559258,
+    "push_in_kN": 685.3250710559258,
+    "vertical_kN": 237.77479624205637,
+    "yaw_kNm": 6.629183994645193e-16
+   },
+   "L3": {
+    "upper_kN": 394.4880959822834,
+    "lower_kN": 394.4880959822834,
+    "pull_out_kN": 394.4880959822834,
+    "push_in_kN": 394.4880959822834,
+    "vertical_kN": 128.59907021441222,
+    "yaw_kNm": 6.629183994645193e-16
+   },
+   "L4": {
+    "upper_kN": 60.5600399331724,
+    "lower_kN": 60.5600399331724,
+    "pull_out_kN": 60.5600399331724,
+    "push_in_kN": 60.5600399331724,
+    "vertical_kN": 42.21899926769731,
+    "yaw_kNm": 0
+   }
+  },
+  "M2 stall": {
+   "L1": {
+    "upper_kN": 666.2862128316368,
+    "lower_kN": 683.0775149535709,
+    "pull_out_kN": 670.6254262088443,
+    "push_in_kN": 660.4444086025585,
+    "vertical_kN": 238.705903215821,
+    "yaw_kNm": 128.05207567518812
+   },
+   "L2": {
+    "upper_kN": 479.93128503163837,
+    "lower_kN": 482.6495439767313,
+    "pull_out_kN": 479.93128503163837,
+    "push_in_kN": 479.93128503163837,
+    "vertical_kN": 176.03461269163225,
+    "yaw_kNm": 98.71677106899924
+   },
+   "L3": {
+    "upper_kN": 396.8607681168454,
+    "lower_kN": 389.1610815171264,
+    "pull_out_kN": 378.03722984784264,
+    "push_in_kN": 392.35239833463424,
+    "vertical_kN": 137.5904056417459,
+    "yaw_kNm": 103.64980671273312
+   },
+   "L4": {
+    "upper_kN": 449.47231042135286,
+    "lower_kN": 472.8999718813083,
+    "pull_out_kN": 444.69741018803103,
+    "push_in_kN": 437.22586684014897,
+    "vertical_kN": 149.107409345859,
+    "yaw_kNm": 111.50202731151356
+   }
+  },
+  "accidental tool force 200 kN": {
+   "L1": {
+    "upper_kN": 853.6938763715195,
+    "lower_kN": 881.5122213610124,
+    "pull_out_kN": 853.5655820391432,
+    "push_in_kN": 841.7701779813849,
+    "vertical_kN": 313.36821718775514,
+    "yaw_kNm": 204.8815702153718
+   },
+   "L2": {
+    "upper_kN": 564.3293864010457,
+    "lower_kN": 579.6652154078024,
+    "pull_out_kN": 564.3293864010457,
+    "push_in_kN": 564.3293864010457,
+    "vertical_kN": 218.886799908626,
+    "yaw_kNm": 147.53178809356655
+   },
+   "L3": {
+    "upper_kN": 454.87641221222685,
+    "lower_kN": 444.2862746987684,
+    "pull_out_kN": 423.713099508393,
+    "push_in_kN": 446.6177665226996,
+    "vertical_kN": 163.83688797475548,
+    "yaw_kNm": 158.2479065303842
+   },
+   "L4": {
+    "upper_kN": 600.7262819128683,
+    "lower_kN": 626.7425814358742,
+    "pull_out_kN": 576.7461569220543,
+    "push_in_kN": 577.0099324086583,
+    "vertical_kN": 220.7683039722606,
+    "yaw_kNm": 178.82893842693264
+   }
+  }
+ },
+ "plates_kg": {
+  "bay bulkhead 0": 305.1799912000001,
+  "bay bulkhead 1": 220.1808529061859,
+  "bay bulkhead 2": 305.1799912000001,
+  "bay bulkhead 3": 305.1799912000001,
+  "bay deck zone": 1267.626774454212,
+  "bay web": 677.4738254127532,
+  "bay web ring": 449.9751690038444,
+  "bottom deck": 1014.8009000000001,
+  "bottom frame": 32.813,
+  "bottom strip": 392.34299999999996,
+  "bracket lower 0": 328.26560837984863,
+  "bracket lower 1": 328.2656083798484,
+  "bracket lower 2": 328.26560837984846,
+  "bracket lower 3": 328.26560837984846,
+  "bracket rib 0": 65.76886811143837,
+  "bracket rib 1": 65.76886811143837,
+  "bracket rib 2": 65.76886811143837,
+  "bracket rib 3": 65.76886811143837,
+  "bracket upper 0": 304.43784725519254,
+  "bracket upper 1": 303.3642056806633,
+  "bracket upper 2": 304.4378472551925,
+  "bracket upper 3": 304.43784725519254,
+  "bulkhead -1.16": 92.83724000000002,
+  "bulkhead -1.37": 83.94887340000002,
+  "bulkhead -1.37 rim": 15.148867199999998,
+  "bulkhead -2.29": 83.94887340000002,
+  "bulkhead -2.29 rim": 15.148867199999998,
+  "bulkhead -3.40": 92.83724000000004,
+  "bulkhead -4.54": 83.94887340000002,
+  "bulkhead -4.54 rim": 15.148867199999998,
+  "bulkhead -5.55": 111.5642,
+  "bulkhead 0.15": 207.28807652109643,
+  "bulkhead 1.85": 229.66999652109646,
+  "bulkhead 3.40": 92.83724000000002,
+  "bulkhead 4.04": 83.94887340000002,
+  "bulkhead 4.04 rim": 15.148867199999998,
+  "bulkhead 4.85": 131.31480000000002,
+  "catcher lip": 129.05862646183556,
+  "catcher ring plate": 369.85234230131294,
+  "catcher wall": 369.48392045532034,
+  "continuation 0": 63.513408000000055,
+  "continuation 1": 63.513408000000055,
+  "continuation 2": 63.513408000000055,
+  "continuation 3": 63.513408000000055,
+  "deck inside the ring": 120.04086393063224,
+  "deck strip": 404.8552158154685,
+  "ring drum": 137.78725163299623,
+  "ring gusset": 98.75300000000011,
+  "seat ring": 244.75508138377984,
+  "seat step": 247.4737079986484,
+  "side web": 921.8146082945116,
+  "stiffener": 542.5821041264829,
+  "top deck": 837.7991000000002,
+  "yaw tray 0": 107.81527849933812,
+  "yaw tray 1": 127.70816906717994,
+  "yaw tray 2": 120.67067285836757,
+  "yaw tray 3": 131.27951502257042
+ },
+ "mesh": 110,
+ "K": 1.2
+}

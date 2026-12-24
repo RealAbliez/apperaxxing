@@ -24,7 +24,10 @@ Grade A = read at the maker's own page or document. B = seen only in a search ex
 | S-A14b | Liebherr cylinder brochure and 260 bar page | Mobile ranges: 380 bar, bore 100-220; 260 bar, bore 90-230. No lengths are published there | **A** |
 | S-A16 | Magtrol LE 600 load-measuring pins; Flintec CN3 and Telematic ring cells | Two-channel pins to 1 250 kN with Cat 4 / PL e electronics, special models on request; ring cells of 50 t are about 370 mm wide. Both maker sites could not be reached | B, search excerpts |
 | S-A17 | EN 13001 (load combination C, factors 1.1 and 1.1); EN 1993-1-12 (net section 0.9 fu / 1.25); EN 1993-1-5 plate slenderness | Accidental limits for W4D | Knowledge, NOT read at source, TO VERIFY before use |
-| S-A15 | Package B, C, D and E reports; C arm_data.json and brace_data.json; E gait model | Loads, poses, interfaces | Internal |
+| S-A15 | Package B, C, D, E, G and H reports and scripts; C arm_data.json and brace_data.json; E gait model; G design.py (bay plates, read live); D roll_frame_fe.json (roll frame foot loads) | Loads, poses, interfaces | Internal |
+| S-A18 | EN 1993-1-8 bolt tension, shear and prying (0.9 fu As / 1.25; M36 and M27 class 10.9) | Catcher and ring bolts | Knowledge, TO VERIFY |
+| S-A19 | CalculiX 2.21 and gmsh, open programs installed here | Shell and solid finite elements. CalculiX gave wrong joint displacements and stresses up to 2.2 MPa off from the second step of a job on; one load case per job is used | Run here |
+| S-A20 | ISO 3471 minimum side force 765 kN | One catcher case | Taken from package D, clause not read by A |
 
 **Refused or blocked:** www.ggbearings.com (403, stopped). www-assets.liebherr.com is outside the session's network settings; the same catalogue was on www.liebherr.com.
 **Still wanted:** bush sizes and wear in grit (GGB or SKF), a mobile-cylinder maker's length table, 36NiCrMo16 datasheet at source.

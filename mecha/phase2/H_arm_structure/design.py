@@ -45,7 +45,7 @@ SY=210.; K=dict(node_t=43.,web_t=24.,flange_t=25.,x_node=330.,el_tube=(270.,175.
  rear=[(-90,268),(-190,-178)],close_t=20.,dia=(560.,),bot=[(-640,115),(-190,-178),(1010,-178)],top=[(-90,268),(560,262),(1040,140)],
  ledge=60.,scoop=170.,x_cheek=900.,cheek_t=36.,tip_t=35.,tip_ledge=100.)
 # ------------------------------------------------------------------ hitch, mm (tool frame at the wrist pin)
-HY=261.; Hh=dict(side_t=46.,wr_hole=140.,wr_R=152.,wr_y=(238.,304.),ti_hole=140.,ti_R=115.,ti_y=(208.,294.),flange=(700.,45.,340.),top_t=20.,low_t=52.,low_ledge_t=62.,top=[(255,439),(-300,408)],scoop=(130.,35.),ledge=90.,pocket=[(-215,378),(-240,270),(-60,195),(160,195),(160,405),(-150,388)],pocket_t=28.,pin_bore=60.,low=[(262,-226),(124,-150)],stub=205.)
+HY=261.; Hh=dict(side_t=46.,wr_hole=140.,wr_R=152.,wr_y=(238.,304.),ti_hole=140.,ti_R=115.,ti_y=(208.,294.),flange=(700.,45.,340.),top_t=20.,low_t=54.,low_ledge_t=54.,top=[(255,439),(-300,408)],rf=20.,scoop_top=170.,scoop_low=115.,scoop_m=4.,wr_act=268.,pocket_r=50.,ledge=90.,pocket=[(-215,378),(-240,270),(-60,195),(160,195),(160,405),(-150,388)],pocket_t=28.,pin_bore=60.,low=[(262,-226),(45,-226)],stub=205.)
 PIN_BORE=60.                                   # every pin of the arm is bored through: grease passage, extraction thread, weight
 PIN=dict(elbow=150.,wrist=140.,tail=150.,tiltbase=140.,tiltrod=140.,stickbase=160.,lift=140.,shoulder=160.)
 EYE=dict(lift=dict(w=110.,R=130.),stick=dict(w=150.,R=150.),tilt=dict(w=140.,R=130.))           # rod and base eyes: width, radius; maker to confirm

@@ -384,50 +384,50 @@
    "-",
    "OK"
   ],
-  "frame lip root, ring broken, tool force 170 kN": [
-   160.5865387148478,
+  "frame lip root, ring broken, tool force 200 kN": [
+   174.5847163497705,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "frame wall foot, ring broken, tool force 170 kN": [
-   162.5612081261873,
+  "frame wall foot, ring broken, tool force 200 kN": [
+   175.96008658556931,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook foot root, ring broken, tool force 170 kN": [
-   126.16713751142724,
+  "hook foot root, ring broken, tool force 200 kN": [
+   136.86940182650247,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook flange root, ring broken, tool force 170 kN": [
-   175.84338249363498,
+  "hook flange root, ring broken, tool force 200 kN": [
+   190.64082095397234,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook body, ring broken, tool force 170 kN": [
-   108.00592745912228,
+  "hook body, ring broken, tool force 200 kN": [
+   118.24507540785004,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "contact pressure on the lip, ring broken, tool force 170 kN": [
-   79.13101557346833,
+  "contact pressure on the lip, ring broken, tool force 200 kN": [
+   85.57016829603586,
    859.090909090909,
    "MPa",
    "OK"
   ],
-  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, ring broken, tool force 170 kN": [
-   0.24074418219190835,
+  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, ring broken, tool force 200 kN": [
+   0.2690537239225716,
    1,
    "-",
    "OK"
   ],
-  "bolt shear / resistance, friction ignored, ring broken, tool force 170 kN": [
-   0.01238561520079268,
+  "bolt shear / resistance, friction ignored, ring broken, tool force 200 kN": [
+   0.014571312000932563,
    1,
    "-",
    "OK"
@@ -1220,7 +1220,7 @@
    ],
    "lean_mrad": 2.3953219353237447
   },
-  "ring broken, tool force 170 kN": {
+  "ring broken, tool force 200 kN": {
    "theta": [
     0.07853981633974483,
     0.23561944901923448,
@@ -1262,12 +1262,12 @@
     0.0,
     0.0,
     0.0,
-    120925.15771564891,
-    260340.88405381923
+    155692.1541333206,
+    281341.3692872439
    ],
    "down": [
-    395213.9589238962,
-    184234.95784557206,
+    427373.82722785807,
+    222842.5711927068,
     0.0,
     0.0,
     0.0,
@@ -1288,7 +1288,7 @@
     0.0
    ],
    "side": [
-    85262.83687104029,
+    100309.21984828268,
     0.0,
     0.0,
     0.0,
@@ -1310,11 +1310,11 @@
     0.0
    ],
    "load": [
-    -396365.75,
-    170000.0,
-    1473857.142857143
+    -426365.75,
+    200000.0,
+    1666714.2857142857
    ],
-   "lean_mrad": 2.409043661895585
+   "lean_mrad": 2.4234370813766444
   }
  },
  "rc": 0.7755000000000001

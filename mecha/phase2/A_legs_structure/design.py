@@ -19,9 +19,10 @@ EH=.33; EYE=.11; EYEK=.15                                # hip cylinder plane fr
 # --- FOOT
 STUD=.155; FA=.60; BALL=.180; NECK=.095; HANK=.15; SOLE=.020; RIBT,RIBH,NRIB=.018,.17,8; SBORE=.050; HUB=.285   # gauge bore in the ankle stud and neck (foot load, SF03); outside diameter of the socket forging
 # --- HIP FRAME: closed box spine with eight boxed yaw brackets. z from the ground at nominal stance
-FW,FD,FTD,FTBW,FTW_=2.10,.86,.008,.008,.008            # spine width, depth; top deck, bottom deck and side web thickness
+FW,FD,FTD,FTBW,FTW_=2.10,.86,.010,.010,.010            # spine width, depth; top deck, bottom deck and side web thickness
 FX=(-5.55,4.85); FZT,FZB=2.13,1.27                    # spine ends (front recessed to 4.85 m, CR-C1); deck levels
-STL,STT=.95,.014                                      # deck strip length (x) and thickness at each leg station
+STR,FTWR=.014,.012                                  # deck and side web plates right round the slew ring, x -0.10 to 2.10
+STL,STT=.95,.010                                      # deck strip length (x) and thickness at each leg station
 LUG_T,LUG_H,LUG_W,LUG_WR,LUG_Y=.020,.16,.42,.925,1.05   # yaw bracket: top/bottom plate, depth, width at the kingpin, width at the web, y of the web
 EYR=dict(hb=.108,hl=.125,kb=.140,kl=.140)              # cylinder eye outer radii, assumed (B to confirm)
 KBR,KBT=.115,(.150,.200)                               # knee-cylinder bracket: eye radius, plate band in t
@@ -38,17 +39,18 @@ WKR=.05                                               # right-hand walkway (CR-D
 # --- SLEW CATCHER (P2-0.8, review B M2): hook ring welded under the torso; C-shaped lip ring in two halves, slipped over the hook before the torso is lowered, then bolted down from inside the frame. Bolts through the torso base plate were tried first and failed at 1.48: the plates standing on it leave too few places. Full circle, so it works at any slew angle
 CAT=dict(rb=.670,rw=.751,rf=.796,zb=2.143,zf=2.193,zc=2.244,zt=2.289, ri=.755,rl=.800,ro=.860,z0=2.135,l0=2.196,l1=2.240, bi=.655,zs=2.090,ts=.045,seat=(.655,.980), fy=630.,Mb=36,Ab=817e-6,rows=((.700,42),(.800,42)))      # radii and levels; lip ri-rl, wall rl-ro, base bi-ro between zs and z0 on a 45 mm (ts) frame ring plate. Running gaps 3 mm up, 4 mm down, 4 mm sideways. S690QL plate over 100 mm: yield 630 MPa (EN 10025-6 from knowledge, TO VERIFY)
 # --- FRAME INSIDE (P2-0.9 shell model). Bulkheads x, m. The first model, with bulkheads at the leg station edges 0.8675 and 1.7925 and an 86 cm deep box between them, gave 864 MPa at M2 beside the ring drum: nothing stood under the front and rear of the slew ring. The two are now at 0.15 and 1.85, right under it, 12 mm thick, and side gussets hold the drum between
-BHX=(-5.55,-4.5375,-3.40,-2.2925,-1.3675,.15,1.85,3.40,4.0375,4.85); BHT=.010; BHR=.016; BHO=(.45,1.455,1.945); BHC=(.20,1.455,1.80); STFY=(-.70,-.35,0.,.35,.70); DRUM=(.95,1.90,.014)      # opening half width, z0, z1 in ordinary bulkheads and in the two under the ring; deck stiffener lines; ring drum radius, lower edge, plate
+BHX=(-5.55,-4.5375,-3.40,-2.2925,-1.3675,-1.16,.15,1.85,3.40,4.0375,4.85); BHT=.008; BHR=.018; BHO=(.35,1.48,1.92); BHC=(.20,1.455,1.80); BHF=.07; LFE=(3.40,1.046); RFX=(-1.16,-4.5375); RFY=1.10      # feet of package D's roll frame (roll_frame_fe.py): x of the two hoops, |y|; bulkhead -1.16 is there for the front hoop
+STFY=(-.70,-.35,0.,.35,.70); DRUM=(.95,1.90,.014)      # opening half width, z0, z1 in ordinary bulkheads and in the two under the ring; deck stiffener lines; ring drum radius, lower edge, plate
 SCW=(.41,.77,1.755,1.975); FEW=(.28,1.06,1.575,1.825); GUX=(.57,.8675); GUY=.86; GUT=.020; BTF=(1.00,.20,.010)      # slew cylinder windows in bulkhead x 0.15: |y| from-to, z from-to; FEW: windows in the front end plate, |y| and z, for the forward yaw cylinders of L1 and R1, which stand 65 mm through it; side gussets under the drum: x, inner edge |y|, thickness; bottom transverse frame: x, depth, thickness
 # --- TORSO (P2-0.9 shell model). Package C's boom bosses are 162 mm thick at y 0.229-0.391, exactly where the main plates (y 0.30) stood. Each main plate now ends behind the boss, and two cheeks lap 0.41 m over it and carry the pin in double shear.
 # The first version with cheeks only 0.38 m long gave 1 071 MPa at M2 where they met the main plate; the cheeks now run back past the front cab beam. The lift cylinder pins sit in plates of their own that run back to the same beam
-TO=dict(yb=.30,tb=.025,ts0=.045,td=.045,tm=.025,x0=-.20,mx=1.63,cap=(.20,.025), chi=.1945,cho=.4255,tc=.045,cx=(1.25,1.72,2.290),pin=(1.90,3.00),rc=.215,shelf=2.74,ts=.025,tr=.030,rx=2.11, xc=(.2175,1.00,1.3725),tx=.020,te=.025,twc=.025,hx=.55, bx=((-.075,.225),(1.365,1.665)),pad=.045,td2=.016,
- lift=(2.44,2.41,.44,.35,.53),tl=.035,tw=.020,tf=.030, rake=(1.650,2.30,2.40,2.74,-1.35),trk=.020, boss=(.229,.391,.200))      # boom boss: inner, outer |y|, radius. bx: cab beam boxes in x, front one stops 35 mm short of the boom bosses. lift: pin x, z, cylinder y, inner and outer lug plate y
+TO=dict(yb=.30,tb=.025,ts0=.045,td=.045,tm=.025,x0=-.20,mx=1.63,cap=(.20,.014), chi=.1945,cho=.4255,tc=.045,cx=(1.25,1.72,2.290),pin=(1.90,3.00),rc=.215,shelf=2.74,ts=.025,tr=.030,rx=2.11, xc=(.2175,1.00,1.3725),tx=.032,te=.028,twc=.025,hx=.55, bx=((-.075,.225),(1.365,1.665)),pad=.045,td2=.016,
+ lift=(2.44,2.41,.44,.35,.53),tl=.050,tw=.030,tf=.050, rake=(1.650,2.30,2.40,2.74,-1.35),trk=.025, boss=(.229,.391,.200))      # boom boss: inner, outer |y|, radius. bx: cab beam boxes in x, front one stops 35 mm short of the boom bosses. lift: pin x, z, cylinder y, inner and outer lug plate y
 SCZ=1.865                                             # level of the slew cylinders and crank lugs (85 mm lower than before: leaves 95 mm of plate over the cylinder windows in bulkhead x 0.15 and clears the lip ring bolts)
 DWZ=1.975                                             # top of the drum windows for the slew cylinders
 # slew end stops: two lugs under the torso base plate (front and rear) meet two of four blocks on the frame deck; a pure couple, so nothing goes sideways into the slew ring
 STOP=dict(r=(1.08,1.26),lug=.18,z=(2.159,2.259),deg=42.,blk=.14,pin=.090)      # travel lock: one 90 mm pin through each lug from below the deck. radii, lug width, contact height, angle past the +/-40 deg range, block length
-BBA,BBB,BNP=(.14,.35),(.105,.60),.070                  # ballast bolts within a block: x, y offsets; nut plate size. Moved clear of the frame's inner plates
+BBA,BBB,BNP=(.14,.35),(.105,.54),.070                  # ballast bolts within a block: x, y offsets; nut plate size. Moved clear of the frame's inner plates
 def hook_bolts():
     """(radius, angle deg) of the M36 socket-head bolts that hold the lip ring down on the frame, put in from below. Needs 60 mm access holes in package G's upper continuation plates of legs L2 and R2 (request CR-A10): with those bolts left out the rest are loaded to 3.5 times their strength"""
     return [(r,360/n*(j+.5*k)) for k,(r,n) in enumerate(CAT['rows']) for j in range(n)]

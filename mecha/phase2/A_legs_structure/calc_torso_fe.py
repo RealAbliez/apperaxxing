@@ -1,4 +1,4 @@
-"""Torso as a shell model in CalculiX: M2 stall, the accidental 170 kN tool force, and the cab's over-strength roll-over loads through the catcher (no slew ring). Lead's items 1, 2 and 5.
+"""Torso as a shell model in CalculiX: M2 stall, the accidental 200 kN tool force, and the cab's over-strength roll-over loads through the catcher (no slew ring). Lead's items 1, 2 and 5.
 Run: python calc_torso_fe.py [mesh mm] [solve]. 'solve' runs CalculiX (about 10 min, two threads); without it the stored unit results in the scratch folder are combined (seconds)."""
 import sys,time; argv=sys.argv[1:]; sys.argv=sys.argv[:1]; from legforce import *; from design import *; import fe; from fe import vm
 SZ=float(argv[0]) if argv and argv[0]!='solve' else 60.; MM=1e3; T=TO; AX=1000.; zb=ZB*MM+T['tb']*500; ZT_=ZB*MM+T['tb']*MM+HM*MM; R={}
@@ -18,7 +18,7 @@ def plates():
             add('lift lug plate',T['tl'],Y(s*(yi if yy==ci else yo),b3,w1,z0,zl),holes=[(1e3*lx,s*1e3*(yi if yy==ci else yo),1e3*lz,50.,(0,1,0))])
         add('shoulder shelf',T['ts'],Z(T['shelf'],b3,xr,*sorted((s*ci,s*co)))); add('cheek rear rib',T['tr'],X(xb,*sorted((s*ci,s*co)),z0,zf_))
         for x in T['xc']:
-            if s>0 and x!=1.0: add('cross plate',T['tx'],[(x,yb,z0),(x,1.02,z0),(x,1.02,z2_),(x,.92,z2_),(x,.60,z1_),(x,yb,z1_)])
+            if s>0 and x!=1.0: add('cross plate',T['tx'],[(x,yb,z0),(x,1.08,z0),(x,1.29,z2_-.10),(x,1.29,z2_),(x,.92,z2_),(x,.60,z1_),(x,yb,z1_)])
             else: add('cross plate',T['tx'],[(x,s*yb,z0),(x,s*1.02,z0),(x,s*1.02,z0+.20),(x,s*.60,z0+T['hx']),(x,s*yb,z0+T['hx'])])
     for x,z in ((T['xc'][0],z1_),(b2,z1_)): add('cross plate',T['tx'],X(x,-yb,yb,z0,z))      # none between the main plates at x 1.0: the hose loop comes up there
     add('shoulder rib',T['tr'],[(b3,-yo,z0),(b3,yo,z0),(b3,yo,zl),(b3,yb,zl),(b3,yb,z1_),(b3,-yb,z1_),(b3,-yb,zl),(b3,-yo,zl)] if z1_>zl else [(b3,-yo,z0),(b3,yo,z0),(b3,yo,z1_),(b3,-yo,z1_)])
@@ -33,8 +33,28 @@ def plates():
     tw=T['tw']; add('lift base tube',tw,X(w0,-yo,yo,z0,zl)); add('lift base tube',tw,X(w1,-yi,yi,z0,zl)); add('lift base tube',tw,Z(zl,w0,w1,-yi,yi)); v=[(1+1.30*math.cos(a),1.30*math.sin(a)) for a in (0,PI/12,PI/6)]; xe=v[1][0]+(yo-v[1][1])/(v[2][1]-v[1][1])*(v[2][0]-v[1][0]); add('base plate, front',T['tf'],[(xe,yo,z0),(v[1][0],v[1][1],z0),(v[0][0],0,z0),(v[1][0],-v[1][1],z0),(xe,-yo,z0),(w1,-yo,z0),(w1,yo,z0)],cuts=[[(1e3*a,q*1e3*b,1e3*z0) for a,b in ((w0+.004,yi+.012),(w1-.02,yi+.012),(w1-.02,yo-.012),(w0+.004,yo-.012))] for q in (1,-1)])      # pockets for the cylinder eyes
     x0,x1,za,zc,ye=T['rake']; x0,x1=b3,x1-.010; tk=T['trk']; zs=zl
     for x in (x0,x1): add('rake post box',tk,[(x,ye,za),(x,-yo,za),(x,-yo,zs),(x,-co,zs),(x,-co,zc),(x,ye,zc)])
-    add('rake post box',tk,Z(za,x0,x1,ye,-ci)); add('rake post box, top',.030,Z(zc,x0,x1,ye,-co)); add('shoulder shelf',T['ts'],Z(2595.,xr,x1,-co,-ci)); add('rake post box',tk,Z(zs,x0,x1,-yo,-co)); add('rake post box',tk,Y(-co,xr,x1,zs,zc)); [add('rake post box',tk,X(0,0,0,0,0) if False else [(x0,y,za),(x1,y,za),(x1,y,zc),(x0,y,zc)]) for y in (ye,-.95)]
+    add('rake post box',tk,Z(za,x0,x1,ye,-ci)); add('rake post box, top',.030,Z(zc,x0,x1,ye,-co)); add('shoulder shelf',T['ts'],Z(2.595,xr,x1,-co,-ci)); add('rake post box',tk,Z(zs,x0,x1,-yo,-co)); add('rake post box',tk,Y(-co,xr,x1,zs,zc)); [add('rake post box',tk,X(0,0,0,0,0) if False else [(x0,y,za),(x1,y,za),(x1,y,zc),(x0,y,zc)]) for y in (ye,-.95)]
     return P
+def arches(P,w=90.,h=90.,ph0=None):
+    """the 52 M27 studs of the slew ring stand up through the torso base plate on radius 0.9925 m. Where a plate stands over one, an arch 90 x 90 mm is cut at its foot so that the nut can be reached from the side. The ring's hole pattern is turned to the angle that needs the fewest arches. Returns the plates with arches and the count"""
+    seg=[]
+    for k,p in enumerate(P):
+        if 'pts' not in p or p['name'].startswith('base'): continue
+        Q=np.array(p['pts'],float)
+        if np.ptp(Q[:,2])<1 or Q[:,2].min()>2310: continue
+        d=Q[:,:2]-Q[0,:2]; i=np.argmax(np.linalg.norm(d,axis=1)); u=d[i]/np.linalg.norm(d[i]); s_=d@u; seg.append((k,Q[0,:2]+u*s_.min(),u,np.ptp(s_),p['t']/2,Q[:,2].min()))
+    best=None
+    for ph in np.linspace(0,360/52,40,endpoint=False) if ph0 is None else (ph0,):
+        a=np.radians(ph+np.arange(52)*360/52); B=np.c_[AX+992.5*np.cos(a),992.5*np.sin(a)]; bad=[]
+        for k,o,u,L,t,z in seg:
+            for b in B:
+                x=(b-o)@u; q=np.clip(x,0,L)
+                if np.linalg.norm(b-o-q*u)-t<28: bad.append((k,o,u,float(q),L,z,tuple(b)))
+        n=len({q[-1] for q in bad})
+        if best is None or n<best[0]: best=(n,ph,bad)
+    O=[dict(p) for p in P]
+    for k,o,u,x,L,z,_ in best[2]: a,b=x-w/2,x+w/2; O[k]['cuts']=O[k].get('cuts',[])+[[(*(o+a*u),z-5),(*(o+b*u),z-5),(*(o+b*u),z+h*.6),(*(o+(b-w*.3)*u),z+h),(*(o+(a+w*.3)*u),z+h),(*(o+a*u),z+h*.6)]]
+    return O,best[0],best[1]
 def arm_state(name,th,F,p):
     """pin forces on the torso, kN: tool force F (on the tool) at p, boom angle th; arm weights from params; lift cylinders along their true line. Returns shoulder (left, right) xz, sideways y, lift each xz"""
     sh=np.array([T['pin'][0],0,T['pin'][1]]); W=[(i['kg']*9.81e-3,np.array(i['pos_mine'],float)) for i in C['masses'] if i['name'].startswith(('cutting tool','tool adapter','stick','boom'))]
@@ -51,11 +71,11 @@ def arm_cases(F0):
         for el in range(-90,91,45):
             for az in (range(0,360,45) if abs(el)<90 else (0,)): u=np.array([math.cos(math.radians(el))*math.cos(math.radians(az)),math.cos(math.radians(el))*math.sin(math.radians(az)),math.sin(math.radians(el))]); A.append((cn,el,az,arm_state(cn,th,F0*u,p)))
     t2,t8=AD['torso_loads_kN']['M2'],1820.      # package C also covers poses between the cut points: every set is raised so that its largest pin force equals C's (1 481 kN at M2, 1 820 at 180 kN)
-    cs=np.interp(F0,(141.4,180.),(t2['shoulder_pin'][0],t8)); k=max(1.,cs/max(max(np.hypot(*a[3]['L']),np.hypot(*a[3]['R'])) for a in A)); print(f'   load sets raised by {k:.3f} to meet package C: {cs:.0f} kN a side')
+    cs=t2['shoulder_pin'][0]+(F0-141.4)/38.6*(t8-t2['shoulder_pin'][0]); k=max(1.,cs/max(max(np.hypot(*a[3]['L']),np.hypot(*a[3]['R'])) for a in A)); print(f'   load sets raised by {k:.3f} to meet package C: {cs:.0f} kN a side')
     for a in A: a[3].update({q:a[3][q]*k for q in ('L','R','y','lift')})
     return A
 def solve():
-    t0=time.time(); m=fe.Model(plates(),SZ); print(f'{len(m.E)} elements, {len(m.used)} nodes, shell mass {m.mass:.0f} kg',round(time.time()-t0),'s',flush=True); e=np.eye(3)*1e5; own=6800*9.81
+    t0=time.time(); P_,na,ph_=arches(plates()); print(f'slew ring studs under a plate: {na} of 52 at the best hole angle {ph_:.2f} deg; arches 90 x 90 mm cut there'); m=fe.Model(P_,SZ); print(f'{len(m.E)} elements, {len(m.used)} nodes, shell mass {m.mass:.0f} kg',round(time.time()-t0),'s',flush=True); e=np.eye(3)*1e5; own=6800*9.81
     def exact(ns,f,p0,F,M): q=m.X[ns]-np.array(p0,float); dF=np.array(F,float)-f.sum(0); dM=np.array(M,float)-np.cross(q,f).sum(0); return ns,f+m.spread(ns,p0,dF,dM)[1]
     rb=m.on('base plate, ring seat'); ph=np.arctan2(m.X[rb,1],m.X[rb,0]-AX)
     def ring(F,M): w=np.ones(len(rb))/len(rb); f=np.stack([F[0]*w-M[2]*w/990*np.sin(ph),F[1]*w+M[2]*w/990*np.cos(ph),F[2]*w+(M[0]*np.sin(ph)-M[1]*np.cos(ph))*2*w/990],1); return [exact(rb,f,(AX,0,2135.),F,M)]
@@ -116,7 +136,7 @@ def report():
                 if sr==1: break
         rr=np.array(rr); print('   ring sees, per case extremes: axial',np.round([rr[:,2].min()/1e3,rr[:,2].max()/1e3]),'kN, radial',round(np.hypot(rr[:,0],rr[:,1]).max()/1e3),'kN, tilting',round(np.hypot(rr[:,3],rr[:,4]).max()/1e6),'kNm, slewing',round(abs(rr[:,5]).max()/1e6),'kNm'); return o,rr
     o,_=armset(LD['M2_LC2']['tool_force_resultant_incl_1.25']); worst(o,'M2',lambda g:180.,lambda g:180.)
-    o,rr=armset(170.); worst(o,'170 kN once',lambda g:fyb(g)/1.21,lambda g:fyb(g)/1.21); R['170 kN ring loads']=[float(np.hypot(rr[:,3],rr[:,4]).max()/1e6),float(np.hypot(rr[:,0],rr[:,1]).max()/1e3),float(abs(rr[:,5]).max()/1e6),float(rr[:,2].min()/1e3),float(rr[:,2].max()/1e3)]
+    o,rr=armset(200.); worst(o,'200 kN once',lambda g:fyb(g)/1.21,lambda g:fyb(g)/1.21); R['200 kN ring loads']=[float(np.hypot(rr[:,3],rr[:,4]).max()/1e6),float(np.hypot(rr[:,0],rr[:,1]).max()/1e3),float(abs(rr[:,5]).max()/1e6),float(rr[:,2].min()/1e3),float(rr[:,2].max()/1e3)]
     o=[combo({**w0,f'rake M{q}':3.12*s,'rake z':-2658*9.81e-5})[0] for q in 'xyz' for s in (1,-1)]; worst([(f'rake post 312 kNm {i}',v) for i,v in enumerate(o)],'rake post',lambda g:180.,lambda g:180.)
     for n in [q for q in nm if q.startswith(('roll-over','vertical'))]:      # lengthways the cab frame itself gives way at 809 kN (package D); the unit run is at the sideways figure
         lw=n.endswith('x'); v=np.zeros(len(nm)); v[ix[n]]=809/FL if lw else 1.; worst([(n,v)],n+f', cab at {809 if lw else FL:.0f} kN x 1.2' if n.startswith('roll') else n,lambda g:fyb(g),lambda g:fyb(g))

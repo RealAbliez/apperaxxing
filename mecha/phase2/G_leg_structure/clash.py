@@ -22,17 +22,19 @@ def bodies(sz=60):
     C=CO; ch=C['cheek_t']; w=C['web_t']; b=BASE_H
     def cs(n,t,x):      # which face stays flush where a plate is thicker: cheeks and outer webs keep their inner face, decks their outer face
         s=np.sign(x[1]); f=np.sign(nr[n]@[0,1,0]) or 1
-        if n.startswith('cheek') and t>1e3*C['cheek']+1: return s*f*(t-1e3*C['cheek'])/2
+        if n.startswith('cheek'): return s*f*(t-1e3*C['cheek'])/2
         if n.startswith('outer web') and t>1e3*C['web']+1: return s*f*(t-1e3*C['web'])/2
+        if n.startswith('yaw arm') and t>1e3*C['yarm']+1: return np.sign(x[2])*np.sign(nr[n][2])*(t-1e3*C['yarm'])/2
         for d,z,k in (('top deck',1,'deck'),('bottom deck',-1,'bot')):
             if n==d and t>1e3*C[k]+1: return -z*np.sign(nr[n][2])*(t-1e3*C[k])/2
         return 0.
-    fs=lambda n,t,x: -np.sign(x[1])*np.sign(nr[n][1])*(t-1e3*A.FTW)/2 if n.startswith('web') and t>1e3*A.FTW+1 else 0.      # femur: rings grow inward
+    fs=lambda n,t,x: -np.sign(x[1])*np.sign(nr[n][1])*(t-1e3*FE['web'])/2 if n.startswith('web') else 0.      # femur: outer faces of the webs are flush, so thicker parts grow inward
     bs=lambda n,t,x: np.sign(x[2])*np.sign(nr[n][2])*(t-1e3*BY['bi'])/2 if n.startswith('bracket inner') and t>1e3*BY['bi']+1 else 0.      # bracket housing rings grow away from the coxa
     P=coxa_plates(); nr={p['name']:frame(p['pts'])[3] for p in [*P,*femur_plates(),*bay_plates()]}; M=plates_mesh(P,sz,cs); B=A.PIN['hipbase']; yk=C['yarm_z']
     c={'coxa cheeks':merge([v for k,v in M.items() if k.startswith('cheek')]),'coxa outer webs and flanges':merge([v for k,v in M.items() if k.startswith(('outer web','front','side box'))]),'coxa decks and rear flange':merge([v for k,v in M.items() if k.startswith(('top deck','bottom deck','rear flange'))]),'coxa rear and closing plates':merge([v for k,v in M.items() if k.startswith(('rear plate','closing','rod recess'))]),'coxa yaw arm plates':merge([v for k,v in M.items() if k.startswith('yaw arm')])}
     c['king tube']=tube((C['kr'],0,-.395),(C['kr'],0,.395),C['king_od']/2); c['hip pin']=tube((0,-.285,0),(0,.285,0),A.PIN['hip']['D']/2); c['hip-cylinder base pins']=both(b[0],b[2],B['D']/2,.211,.450)
     for s in (1,-1): c[f'yaw arm pin {s}']=tube((C['kr'],s*LKY,-.10),(C['kr'],s*LKY,.10),A.PIN['yawarm']['D']/2)
+    bx=lambda a,b,e:(np.array(list(itertools.product(a,b,e))),np.array([(0,1,3),(0,3,2),(4,6,7),(4,7,5),(0,4,5),(0,5,1),(2,3,7),(2,7,6),(0,2,6),(0,6,4),(1,5,7),(1,7,3)])); q_=SV['box']; c['limiter block with bracket']=merge([bx(q_[0],tuple(sorted((s*q_[1][0],s*q_[1][1]))),q_[2]) for s in (1,-1)])      # drawn on both sides, fitted on one
     g['coxa']=c; F=plates_mesh(femur_plates(),sz,fs); y=A.FB/2; f={'femur webs with bracket':merge([v for k,v in F.items() if k.startswith('web')]),'femur flanges':merge([v for k,v in F.items() if 'flange' in k])}
     f['femur hip hub']=tube((0,-y,0),(0,y,0),FE['hub'][0]/2); f['femur knee hub']=tube((A_,-y,0),(A_,y,0),FE['knee'][0]/2); f['hip-lug bosses']=both(HL,0,FE['lug'][0]/2,y-.02,A.HBS); f['hip-lug pin']=tube((HL,-.405,0),(HL,.405,0),A.PIN['hiplug']['D']/2); f['knee-cylinder base pin']=tube((SK,-.24,NK),(SK,.24,NK),A.PIN['kneebase']['D']/2+.005); g['femur']=f
     P=tibia_plates(); nr.update({p['name']:frame(p['pts'])[3] for p in P}); T=TI

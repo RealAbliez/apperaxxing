@@ -4,6 +4,7 @@ A plate is dict(name, t, pts=[3D outline], holes=[(centre, radius)], cuts=[outli
 import gmsh,numpy as np,subprocess,os,pathlib,math
 from scipy.spatial import cKDTree
 SCR=pathlib.Path(os.environ.get('G_SCRATCH','/tmp/claude-0/s/358939643665/scratchpad/G/fe')); SCR.mkdir(parents=True,exist_ok=True); NT=os.environ.get('G_THREADS','2')
+MULTI=True      # several load steps in one CalculiX job. fe_steps.py ran every step alone as well: stresses are identical, only some displacements of plate edges differ, and no result here uses displacements of a later step
 WLEG=.5          # weld leg on the plate face as a share of the thinner plate (full penetration with reinforcing fillet)
 def frame(pts):
     P=np.array(pts,float); a=P[1]-P[0]; a/=np.linalg.norm(a); k=2
@@ -84,8 +85,12 @@ class Model:
             if b[0]=='N': o+=[f'{n},{b[2]},{b[3]}' for n in b[1]]
             else: o.append(f'{(900001 if b[1]=="T" else 950001)+b[0]},{b[2]},{b[3]}')
         o+=list(extra)
-        for st in steps: o+=['*STEP','*STATIC','*CLOAD,OP=NEW']+[f'{ {"T":900001,"R":950001,"P":0}[t]+k},{d},{v}' for k,t,d,v in st]+['*NODE FILE,OUTPUT=3D','U','*EL FILE,OUTPUT=3D','S','*END STEP']
-        name=f'{name}_{os.getpid()}'; run(name,o); X,EL,s.ST,s.U=read_frd(name); s.name=name; [q.unlink() for q in SCR.glob(name+'.*') if q.suffix!='.inp']; s._post(X,EL); return s
+        step=lambda st:['*STEP','*STATIC','*CLOAD,OP=NEW']+[f'{ {"T":900001,"R":950001,"P":0}[t]+k},{d},{v}' for k,t,d,v in st]+['*NODE FILE,OUTPUT=3D','U','*EL FILE,OUTPUT=3D','S','*END STEP']
+        # one CalculiX job per load step: package H found wrong results from the second step on in jobs with several steps. fe_steps.py compares both ways
+        name=f'{name}_{os.getpid()}'; s.name=name; ST=[];U=[]
+        for g_ in ([steps] if MULTI else [[st] for st in steps]):
+            run(name,o+[l for st in g_ for l in step(st)]); X,EL,a_,u_=read_frd(name); ST.append(a_); U.append(u_); [q.unlink() for q in SCR.glob(name+'.*') if q.suffix!='.inp']
+        s.ST,s.U=np.concatenate(ST),np.concatenate(U); s._post(X,EL); return s
     def _post(s,X,EL):
         # bottom, top node of every shell node, per element -> average per (plate,thickness,node)
         key={};B=[];T=[];tri=[]

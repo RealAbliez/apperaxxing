@@ -2,7 +2,7 @@
 import sys,json,math,numpy as np
 from design import *; import statics as ST; from statics import solve,dead_loads,MASS,GROW; import fe; from fe import vm
 rot=lambda v,a:np.array([v[0]*math.cos(a)+v[-1]*math.sin(a),-v[0]*math.sin(a)+v[-1]*math.cos(a)])      # (r,z) -> (s,n)
-ZB_={('boom','E'):BY/1e3,('boom','S'):BY/1e3,('stick','E'):(150+K['el_y'])/2e3,('stick','W'):(120+K['wr_y'])/2e3,('hitch','W'):HY/1e3}      # where the pin force of one side acts, m
+ZB_={('boom','E'):BY/1e3,('boom','S'):BY/1e3,('stick','E'):(150+K['el_y'])/2e3,('stick','W'):(120+K['wr_y'])/2e3,('hitch','W'):Hh['wr_act']/1e3}      # where the pin force of one side acts, m
 XF=.300-Hh['flange'][1]/2000
 def partload(part,q,loads,own=np.zeros(3),g=None,o=None,share=dict(S=1.,W=1.,E=0.)):
     """{unit step: factor} for the left half (z > 0) with the side force of each joint on the left boss (share 1) or on both alike (share 0). loads: external loads for statics.solve; own: force (r,y,z) spread over the part itself (also contained in loads)"""

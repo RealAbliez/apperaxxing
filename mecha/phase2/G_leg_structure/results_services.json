@@ -1,0 +1,57 @@
+{
+ "checks": {
+  "coxa bracket: force on the block": {
+   "value": 1.18,
+   "limit": 50,
+   "unit": "kN",
+   "ok": true
+  },
+  "coxa bracket: plate bending at the pads": {
+   "value": 24.37,
+   "limit": 150,
+   "unit": "MPa",
+   "ok": true
+  },
+  "coxa bracket: bolt tension M12-10.9, two bolts, pre-load share not counted": {
+   "value": 7.51,
+   "limit": 500,
+   "unit": "MPa",
+   "ok": true
+  },
+  "coxa outer web, local plate bending at the pads (strip between cheek-side box walls)": {
+   "value": 3.65,
+   "limit": 60,
+   "unit": "MPa",
+   "ok": true
+  },
+  "coxa pads: weld shear, 5 mm throat 3.5": {
+   "value": 1.05,
+   "limit": 80,
+   "unit": "MPa",
+   "ok": true
+  },
+  "bank shelf: force": {
+   "value": 4.71,
+   "limit": 50,
+   "unit": "kN",
+   "ok": true
+  },
+  "bank shelf: two ribs in bending at the bulkhead": {
+   "value": 7.85,
+   "limit": 150,
+   "unit": "MPa",
+   "ok": true
+  },
+  "bank shelf: rib weld, bending and shear": {
+   "value": 5.68,
+   "limit": 80,
+   "unit": "MPa",
+   "ok": true
+  }
+ },
+ "mass_kg": {
+  "coxa": 4.4,
+  "bank": 17.0
+ },
+ "note": "beam formulas; 5 g shock and design masses are assumptions, TO VERIFY by package B"
+}

@@ -1,56 +1,56 @@
 {
  "legs: femur": [
-  0.394,
+  0.382,
   "bBL-gBL",
   "L4 reach 1.0, height 1.4, yaw 35"
  ],
  "legs: tibia": [
-  0.975,
+  0.969,
   "bMR-qMR",
   "R3 reach 1.5, height 0.77, yaw 35"
  ],
  "legs: knee": [
-  0.83,
+  0.824,
   "bML-qML",
   "L3 reach 2.0, height 0.77, yaw 35"
  ],
  "legs: hip cylinders": [
-  0.073,
+  0.067,
   "bBL-qBL",
   "L4 reach 1.0, height 1.4, yaw 35"
  ],
  "legs: coxa": [
-  0.164,
+  0.152,
   "bBL-gBL",
   "L4 reach 1.0, height 1.4, yaw -35"
  ],
  "cab, slew +/-40": [
-  0.121,
+  0.115,
   "gML-cM",
   "slew 40"
  ],
  "torso, slew +/-40": [
-  0.439,
+  0.433,
   "gMR-cM",
   "slew -25"
  ],
  "rear step": [
-  0.51,
+  0.498,
   "bML-gML",
   "slew 0"
  ],
  "rear cab door leaf, any opening": [
-  0.135,
+  0.129,
   "gMR-cM",
   "slew 35"
  ],
  "person on the ledge, 0.55 x 1.9 m tall": [
-  0.176,
+  0.17,
   "gML-cM",
   "slew 35"
  ],
  "rake arm (raised or lowered)": [
-  1.68,
+  1.674,
   "bMR-qMR",
   "slew -40"
  ],
@@ -60,243 +60,73 @@
   "slew -40"
  ],
  "cooler": [
-  0.028,
+  0.022,
   "gBL-pML",
   ""
  ],
  "engine": [
-  0.572,
+  0.566,
   "gBL-pML",
   ""
  ],
  "aftertreatment": [
-  0.496,
-  "gBL-pML",
+  0.463,
+  "qML-gBL",
   ""
  ],
  "pumps": [
-  0.724,
+  0.718,
   "gML-cM",
   ""
  ],
  "fuel and oil tanks (front face moved from x -1.18 to -1.31)": [
-  0.066,
+  0.06,
   "gML-cM",
   ""
  ],
  "valve cover (rear edge moved from x -1.15 to -1.01)": [
-  0.05,
+  0.038,
   "bML-gML",
   ""
  ],
  "accumulators at the rear": [
-  0.022,
+  0.01,
   "bBL-gBL",
   ""
  ],
  "left walkway": [
-  0.252,
+  0.24,
   "bML-gML",
   ""
  ],
  "right walkway": [
-  0.252,
+  0.24,
   "bMR-gMR",
   ""
  ],
  "person on the left walkway, 0.67 x 1.9 m tall": [
-  0.252,
+  0.24,
   "bML-gML",
   ""
  ],
  "person on the right walkway": [
-  0.252,
+  0.24,
   "bMR-gMR",
   ""
  ],
  "person on the left ladder, 0.75 m deep": [
-  0.396,
+  0.317,
   "qML-fL",
   ""
  ],
  "person on the right ladder": [
-  0.396,
+  0.317,
   "qMR-fR",
   ""
  ],
  "way from the rear step to the walkways, 1.9 m tall": [
-  0.041,
+  0.029,
   "bML-gML",
   ""
- ],
- "view": {
-  "walk_slew+0/circle_12m_direct_visible_0m": [
-   0.49,
-   0.463
-  ],
-  "walk_slew+0/circle_12m_direct_visible_1.5m": [
-   0.826,
-   0.789
-  ],
-  "walk_slew+0/circle_widest_masking_m": [
-   4.5,
-   5.03
-  ],
-  "walk_slew+0/circle_12m_worst_with_one_camera_lost": [
-   1.0,
-   0.993
-  ],
-  "walk_slew+0/perimeter_1m_direct_visible_1.5m": [
-   0.48,
-   0.448
-  ],
-  "walk_slew+0/perimeter_1m_worst_with_one_camera_lost": [
-   0.991,
-   0.967
-  ],
-  "walk_slew+0/foot_ring_direct/L4": [
-   0.23,
-   0.16
-  ],
-  "walk_slew+0/foot_ring_best_camera/L4": [
-   0.81,
-   0.73
-  ],
-  "walk_slew+0/foot_ring_second_camera/L3": [
-   0.72,
-   0.71
-  ],
-  "walk_slew+0/foot_ring_second_camera/L4": [
-   0.73,
-   0.71
-  ],
-  "walk_slew+0/foot_ring_second_camera/R3": [
-   0.72,
-   0.71
-  ],
-  "high_slew+0/circle_12m_direct_visible_0m": [
-   0.524,
-   0.496
-  ],
-  "high_slew+0/circle_12m_direct_visible_1.5m": [
-   0.84,
-   0.803
-  ],
-  "high_slew+0/circle_widest_masking_m": [
-   4.5,
-   5.03
-  ],
-  "high_slew+0/circle_12m_worst_with_one_camera_lost": [
-   1.0,
-   0.993
-  ],
-  "high_slew+0/perimeter_1m_direct_visible_1.5m": [
-   0.522,
-   0.489
-  ],
-  "high_slew+0/perimeter_1m_worst_with_one_camera_lost": [
-   0.991,
-   0.967
-  ],
-  "high_slew+0/foot_ring_direct/L4": [
-   0.23,
-   0.16
-  ],
-  "high_slew+0/foot_ring_best_camera/L4": [
-   0.81,
-   0.73
-  ],
-  "high_slew+0/foot_ring_second_camera/L3": [
-   0.72,
-   0.71
-  ],
-  "high_slew+0/foot_ring_second_camera/L4": [
-   0.73,
-   0.71
-  ],
-  "high_slew+0/foot_ring_second_camera/R3": [
-   0.72,
-   0.71
-  ],
-  "high_slew+37/circle_12m_direct_visible_0m": [
-   0.528,
-   0.514
-  ],
-  "high_slew+37/circle_12m_direct_visible_1.5m": [
-   0.838,
-   0.801
-  ],
-  "high_slew+37/circle_widest_masking_m": [
-   5.86,
-   7.33
-  ],
-  "high_slew+37/circle_12m_worst_with_one_camera_lost": [
-   1.0,
-   0.99
-  ],
-  "high_slew+37/perimeter_1m_direct_visible_0m": [
-   0.306,
-   0.282
-  ],
-  "high_slew+37/perimeter_1m_direct_visible_1.5m": [
-   0.522,
-   0.504
-  ],
-  "high_slew+37/perimeter_1m_worst_with_one_camera_lost": [
-   0.991,
-   0.967
-  ],
-  "high_slew+37/foot_ring_direct_small_operator/L4": [
-   0.59,
-   0.53
-  ],
-  "high_slew+37/foot_ring_best_camera/L3": [
-   0.72,
-   0.71
-  ],
-  "high_slew+37/foot_ring_best_camera/R3": [
-   0.72,
-   0.71
-  ],
-  "high_slew-37/circle_12m_direct_visible_0m": [
-   0.581,
-   0.574
-  ],
-  "high_slew-37/circle_12m_direct_visible_1.5m": [
-   0.863,
-   0.831
-  ],
-  "high_slew-37/circle_widest_masking_m": [
-   4.19,
-   4.82
-  ],
-  "high_slew-37/circle_12m_worst_with_one_camera_lost": [
-   1.0,
-   0.99
-  ],
-  "high_slew-37/perimeter_1m_direct_visible_0m": [
-   0.194,
-   0.188
-  ],
-  "high_slew-37/perimeter_1m_direct_visible_1.5m": [
-   0.566,
-   0.559
-  ],
-  "high_slew-37/perimeter_1m_worst_with_one_camera_lost": [
-   0.991,
-   0.967
-  ],
-  "high_slew-37/foot_ring_best_camera/L3": [
-   0.72,
-   0.71
-  ],
-  "high_slew-37/foot_ring_second_camera/R3": [
-   0.72,
-   0.71
-  ],
-  "high_slew-37/foot_ring_all_cameras/R4": [
-   0.96,
-   0.93
-  ]
- }
+ ]
 }

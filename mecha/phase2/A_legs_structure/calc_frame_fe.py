@@ -5,7 +5,7 @@ SZ=int(sys.argv[1]) if len(sys.argv)>1 else 110; K=float(sys.argv[2]) if len(sys
 cen=z[0]['cen']; pn=z[0]['pn'][z[0]['pl']]; res=[q['res'] for q in z]; ST4=[l['foot'][0] for l in C['legs'][:4]]; ZK=(2.066,1.334); hK=(ZK[0]-ZK[1])/2; Wt=C['max_mass_kg']*9.81; Mm,cg=f.masses(C,'walk'); lean=math.radians(LEAN)
 bay=np.zeros(len(cen),bool)
 for s in ST4: bay|=(abs(cen[:,0]/1e3-s)<.55)&(cen[:,1]>500)
-bay|=np.array([str(n).startswith(('bracket','continuation','bay')) for n in pn]); mine=~bay&~np.char.startswith(pn.astype(str),'catcher wall')&~np.char.startswith(pn.astype(str),'catcher lip')      # the lip ring itself is judged by the solid model in calc_catcher.py
+bay|=np.array([str(n).startswith(('bracket','continuation','bay','yaw tray')) for n in pn]); mine=~bay&~np.char.startswith(pn.astype(str),'catcher wall')&~np.char.startswith(pn.astype(str),'catcher lip')      # the lip ring itself is judged by the solid model in calc_catcher.py
 def say(n,v,lim=None,u='MPa',hi=True,g=False):
     ok='' if lim is None else 'G' if g else ('OK' if (v<=lim if hi else v>=lim) else 'FAIL'); R[n]=(float(v),lim,u,ok); print(f"{n:104s} {v:8.1f} {u:4s}"+(f" limit {lim:g}  {ok}" if lim is not None else ''))
 FEET=np.array([[*l['foot'],0.] for l in C['legs']],float); LM=next(i['kg'] for i in C['masses'] if i['name']=='leg L1')*KM; LC_=np.array([i['pos'] for i in C['masses'] if i['name'].startswith('leg')],float)
@@ -22,6 +22,7 @@ def vec(kp,ringF,ringM,g,al=(0,0,0),extra=()):
     for q,n,v in extra: a[q][ix[q][n]]+=v
     return a
 def total(a): s,t=2*a[0]@res[0],2*a[1]@res[1]; return np.array([s[0],t[1],s[2],t[3]/1e3,s[4]/1e3,t[5]/1e3])      # about the origin on the ground, N and N m
+YWF=(FW-FTW_)/2*1e3
 KP=np.array([[l['foot'][0],math.copysign(1.45,l['foot'][1]),1.70] for l in C['legs']])
 def legw(a0,al): return np.array([(lambda F,r: np.r_[F,np.cross(r,F)])(LM*(np.array(a0)+np.cross(al,LC_[i]-[0,0,1.7])),LC_[i]-KP[i]) for i in range(8)])
 def relief(a,torso=None):
@@ -86,7 +87,7 @@ if __name__=='__main__':
     for lab,ids in (('uneven ground: L1, L2, R3, R4 only',('L1','L2','R3','R4')),('uneven ground: four corner feet only',('L1','L4','R1','R4')),('uneven ground: middle four feet only',('L2','L3','R2','R3'))):
         b={I[i]:FEET[I[i]] for i in ids}; p=[v[:2] for v in b.values()]; case(lab,b,np.linalg.lstsq(np.array([[1]*4,[q[0] for q in p],[q[1] for q in p]]),Wt*np.array([1,cg[0],cg[1]]),rcond=None)[0],(0,0,-1.))
     t=C['tool']; FA_=[q[:2] for q in FEET]
-    for lab,F0 in (('M2 stall',LD['M2_LC2']['tool_force_resultant_incl_1.25']),('accidental tool force 170 kN',170.)):
+    for lab,F0 in (('M2 stall',LD['M2_LC2']['tool_force_resultant_incl_1.25']),('accidental tool force 200 kN',200.)):
         for cn,p in t['cut_points'].items():
             p=np.array(p,float); psi=f.heading(C,p); cs=f.cog_slewed(C,psi)
             for k,Fv in f.tool_forces(t,np.array([-1.,0,0]),F0*1e3,1.,'any'):
@@ -108,7 +109,7 @@ if __name__=='__main__':
         if lab.startswith('W4'): s_=N4D/N4; cw=[(a*s_,b*s_,c) for a,b,c in cs]; show("W4D sudden loss, 1.3 x the static case, once",cw,650/1.21,650/1.21)
     # stiffness: twist between end stations in the torsion case; seat flatness under dead load
     U=[q['U'] for q in z]; a=CASE['uneven ground: L1, L2, R3, R4 only'][0]; X=z[0]['X']; used=np.unique(z[0]['E']); u=np.tensordot(a[0],U[0],1)+np.tensordot(a[1],U[1],1); ua=np.tensordot(a[1],U[1],1); e=lambda x: used[(abs(X[used,0]-x*1e3)<60)&(X[used,2]>2100)&(X[used,1]>1000)&(X[used,1]<1100)]; tw=(ua[e(4.5),2].mean()-ua[e(-5.0),2].mean())/1046; say('twist between the end leg stations in the torsion case',math.degrees(abs(tw)),None,'deg')
-    r=used[(abs(np.hypot(X[used,0]-1000,X[used,1])-905)<40)&(abs(X[used,2]-(FZT*1e3-4))<2)]
+    r=used[(abs(np.hypot(X[used,0]-1000,X[used,1])-905)<40)&(abs(X[used,2]-(FZT*1e3-FTD*500))<2)]
     def flat(a):
         o=[]
         for sg in (1,-1): v=np.tensordot(a[0],U[0],1)+sg*np.tensordot(a[1],U[1],1); o.append(np.c_[X[r,0]-1000,sg*X[r,1],v[r,2]])
@@ -125,5 +126,21 @@ if __name__=='__main__':
                 s=np.array([a[0] for a in c],np.float32)@US[0].reshape(ns[0],-1)+sg*np.array([a[1] for a in c],np.float32)@US[1].reshape(ns[1],-1); d=np.ptp(s,0).reshape(len(cen),4,3,6)[:,:,[0,2]]; best=np.maximum(best,(np.maximum(d[...,0],d[...,1])/2+np.sqrt((abs(d[...,0]-d[...,1])/2)**2+d[...,3]**2)).max((1,2)))
         D+=LD['fatigue']['leg_steps_per_leg']*sh_*2*(best*1.35/90)**3/2e6; rg[lab]=best
     e=np.nonzero(mine)[0]; i=e[D[e].argmax()]; say(f'fatigue on the plate face, category 90, 5 000 h, damage, worst in {pn[i]}',D[i],1.,'-'); print(f'     at {np.round(cen[i]).astype(int).tolist()}, range {[round(float(v[i])) for v in rg.values()]} MPa; next:',' | '.join(f'{pn[j]} {D[j]:.2f}' for j in e[np.argsort(-D[e])][1:8]))
+    # plates by group, both halves, and what the roll frame of package D may put into the frame at each mount
+    PK={}; [PK.__setitem__(str(n),2*float((z[0]['A'][pn==n]*z[0]['t'][z[0]['pl']][pn==n]).sum()*7.85e-6)) for n in sorted(set(map(str,pn)))]; print('\n shell plates, kg, both halves:',{n:round(v) for n,v in PK.items()},'total',round(sum(PK.values())))
+    if any(n.startswith('foot') for n in NM[0]):      # package D's roll frame: foot forces at its peak load, from its own model
+        RD=json.load(open(H.parent/'D_cockpit_safety/roll_frame_fe.json')); tm=(sum(i['kg'] for i in C['masses'] if i.get('slews'))*KM,[1.6,0,3.6]); O_={}; print('\n outer roll frame of package D, its foot loads at peak, the machine held by its own inertia; limit 650 MPa, once. "bracket zone" is the 0.6 x 0.45 m of side web and bulkhead the foot bracket sits on')
+        for cn,q in RD.items():
+            B_=q.get('base_at_peak_kN',{}) if isinstance(q,dict) else {}
+            if 'bML' not in B_: continue
+            ex=[]
+            for h_,x_ in zip('MB',RFX):
+                L_,R_=np.array(B_[f'b{h_}L'],float),np.array(B_[f'b{h_}R'],float)*[1,-1,1]
+                for k,ax_ in enumerate('xyz'): ex+=[(0,f'foot {x_} {ax_}',(L_[k]+R_[k])/200),(1,f'foot {x_} {ax_}',(L_[k]-R_[k])/200)]
+            a=relief(vec(np.zeros((8,6)),(0,0,0),(0,0,0),(0,0,0),extra=ex),tm)[0]; u=np.tensordot(a[0],US[0],1); w=np.tensordot(a[1],US[1],1); v=np.maximum(vm(u+w).max((1,2)),vm(u-w).max((1,2)))
+            near=np.zeros(len(v),bool)
+            for x_ in RFX: near|=(abs(cen[:,0]-x_*1e3)<300)&(cen[:,1]>YWF-300)&(cen[:,2]>FZT*1e3-460)
+            t_=[(z_,int(np.where(m_,v,0).argmax())) for z_,m_ in (('frame',~near),('bracket zone',near))]; O_[cn]={z_:(float(v[i]),str(pn[i]),np.round(cen[i]).tolist()) for z_,i in t_}; print(f"   {cn:36s} push {q['peak_kN']:.0f} kN: "+'; '.join(f'{z_} {v[i]:.0f} MPa in {pn[i]} at {np.round(cen[i]).astype(int).tolist()}' for z_,i in t_))
+        R['roll frame of package D']=O_
     print('\n bay loads for package G, kN and kNm, largest at any leg:'); [print('  ',k,{q:{a:round(b) for a,b in v.items()} for q,v in o.items()}) for k,o in BAYS.items() if k.startswith(('W1','W4','M2'))]
-    json.dump({'R':R,'bays':BAYS,'mesh':SZ,'K':K},open(H/f"results_frame_fe{'' if K==1 else '_x'+str(K)}{'' if SZ==110 else '_mesh'+str(SZ)}.json",'w'),indent=1); print('\nFAILS:',[k for k,v in R.items() if isinstance(v,tuple) and v[3]=='FAIL'])
+    json.dump({'R':R,'bays':BAYS,'plates_kg':PK,'mesh':SZ,'K':K},open(H/f"results_frame_fe{'' if K==1 else '_x'+str(K)}{'' if SZ==110 else '_mesh'+str(SZ)}.json",'w'),indent=1); print('\nFAILS:',[k for k,v in R.items() if isinstance(v,tuple) and v[3]=='FAIL'])

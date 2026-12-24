@@ -53,31 +53,43 @@
    -4.67
   ]
  ],
- "package A share of the growth allowance": [
-  1510.6262399299967,
-  3500,
-  "kg",
-  "OK"
- ],
- "ballast needed for 72 t, at today's estimates": [
-  3950.293760069995,
+ "ballast needed for 72 t at the lightest cutting state, today's estimates": [
+  -9360.322047629918,
   6466.431342826534,
   "kg",
   "OK"
  ],
- "needed": 3950.293760069995,
- "blocks today": 10,
- "ready to work with those blocks": [
-  73.72250577052039,
+ "needed": -9360.322047629918,
+ "blocks today": 0,
+ "lightest cutting weight without ballast": 81360.32204762992,
+ "ready to work with those blocks, tanks full": [
+  82.38372204762992,
   76.5,
   "t",
-  "OK"
+  "FAIL"
  ],
- "cog x": [
-  0.3726851851851852,
-  0.4015607315184369,
-  0.14724031106716864
+ "list as it stands with ten blocks, tanks full": [
+  87.0026015782203,
+  76.5,
+  "t",
+  "FAIL"
  ],
+ "all 14 blocks would be over the ceiling by": [
+  12.350153390456443,
+  null,
+  "t",
+  ""
+ ],
+ "cog": {
+  "0": [
+   0.3055496050104476,
+   2.1187188348374075
+  ],
+  "10": [
+   0.10086240225194278,
+   2.069414097529666
+  ]
+ },
  "underside of the ballast at nominal stance (E assumes 1.05 m)": [
   1.12,
   1.05,
@@ -121,7 +133,7 @@
   "OK"
  ],
  "deck bending between stiffeners from one bolt at 10 g, 100 mm nut plate": [
-  254.87554609739047,
+  163.12034950232987,
   650,
   "MPa",
   "OK"
@@ -138,26 +150,26 @@
   "MPa",
   "OK"
  ],
- "spine stress, worst case, without ballast": [
-  116.68424290573049,
+ "spine stress, worst case, with the master list of ten blocks": [
+  91.02341593016756,
   180,
   "MPa",
   "OK"
  ],
- "spine stress, worst case, with 6.5 t ballast at the same 76.5 t": [
-  115.57811743696169,
+ "spine stress, worst case, with all 14 blocks at the same 76.5 t": [
+  91.46124337493826,
   180,
   "MPa",
   "OK"
  ],
  "fatigue at the bolt holes, category 90, two full ranges a gait cycle, 5 000 h, damage": [
-  0.5245529102063894,
+  0.2688837076221154,
   1,
   "-",
   "OK"
  ],
  "deck bending between stiffeners under that rock load, block bearing on full-face packers": [
-  311.19999004777065,
+  199.16799363057322,
   537.1900826446281,
   "MPa",
   "OK"

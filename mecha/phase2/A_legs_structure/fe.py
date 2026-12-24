@@ -11,6 +11,7 @@ class Model:
         for p in plates:
             if 'pts' in p: d=[(2,poly(p['pts']))]
             elif 'cyl' in p: x,y,z0,z1,r=p['cyl']; c=occ.addCircle(x,y,z0,r); d=[q for q in occ.extrude([(1,c)],0,0,z1-z0) if q[0]==2]
+            elif 'ringy' in p: x,y,z,ro,ri=p['ringy']; k_=dict(zAxis=(0,1,0),xAxis=(1,0,0)); d=occ.cut([(2,occ.addDisk(x,y,z,ro,ro,**k_))],[(2,occ.addDisk(x,y,z,ri,ri,**k_))])[0]
             else: x,y,z,ro,ri=p['ring']; d=occ.cut([(2,occ.addDisk(x,y,z,ro,ro))],[(2,occ.addDisk(x,y,z,ri,ri))])[0]
             for c in p.get('cuts',[]): d=occ.cut(d,[(2,poly(c))])[0]
             for x0,x1,y0,y1,z0,z1 in p.get('boxcuts',[]): d=occ.cut(d,[(3,occ.addBox(x0,y0,z0,x1-x0,y1-y0,z1-z0))])[0]
@@ -43,6 +44,7 @@ class Model:
         for c in s.E: q=X[c[:len(c)//2]]; A.append(.5*np.linalg.norm(sum(np.cross(q[i]-q[0],q[i+1]-q[0]) for i in range(1,len(q)-1))))
         s.A=np.array(A); s.mass=(s.A*s.t[s.pl]).sum()*7.85e-6; s.nm=np.zeros(len(X)); [np.add.at(s.nm,c[len(c)//2:],a*s.t[i]*7.85e-6/(len(c)//2)) for c,a,i in zip(s.E,s.A,s.pl)]
         s.steps=[]; s.sname=[]
+        import scipy.sparse as sp; n=len(X); r=np.concatenate([np.full(len(c)-1,c[0]) for c in s.E]); q=np.concatenate([c[1:] for c in s.E]); lab=sp.csgraph.connected_components(sp.coo_matrix((np.ones(len(r)),(r,q)),(n,n)),False)[1]; main=np.bincount(lab[s.used]).argmax(); loose=sorted({s.names[i] for c,i in zip(s.E,s.pl) if lab[c[0]]!=main}); assert not loose,('plates not joined to the rest',loose)
     def on(s,names,box=None,fn=None):
         """nodes of the named plates inside a box (x0,x1,y0,y1,z0,z1)"""
         k=[i for i,n in enumerate(s.names) if any(re.fullmatch(q,n) for q in ([names] if isinstance(names,str) else names))]; ns=np.unique(np.concatenate([s.E[e] for e in np.nonzero(np.isin(s.pl,k))[0]])); x=s.X[ns]
@@ -70,10 +72,14 @@ class Model:
         for i in range(len(s.names)):
             if (s.pl==i).any(): o+=[f'*SHELL SECTION,ELSET=P{i},MATERIAL=ST',f'{s.t[i]}']
         o+=['*BOUNDARY']+[f'{n},{d},{d}' for n,d in (bc or s.supports())]
+        # one job per load case: from the second step of a job on, CalculiX 2.21 printed wrong displacements at some joints and shifted stresses by about 1 % (found by package H, confirmed here)
+        out=open(SCR/f'{name}.dat','w'); env={**os.environ,'OMP_NUM_THREADS':str(NT),'CCX_NPROC_EQUATION_SOLVER':str(NT),'CCX_NPROC_STIFFNESS':str(NT),'CCX_NPROC_RESULTS':str(NT)}; job=f'{name}_step'
         for V in s.steps:
-            i,j=np.nonzero(abs(V)>1e-9); o+=['*STEP','*STATIC','*CLOAD,OP=NEW']+[f'{a},{b+1},{V[a,b]:.6g}' for a,b in zip(i,j)]+['*EL PRINT,ELSET=ALLQ','S']+(['*EL PRINT,ELSET=ALLT','S'] if (~s.ele).any() else [])+['*NODE PRINT,NSET=NALL','U','*END STEP']
-        (SCR/f'{name}.inp').write_text('\n'.join(o)+'\n'); r=subprocess.run(['ccx','-i',name],cwd=SCR,capture_output=True,text=True,env={**os.environ,'OMP_NUM_THREADS':str(NT),'CCX_NPROC_EQUATION_SOLVER':str(NT),'CCX_NPROC_STIFFNESS':str(NT),'CCX_NPROC_RESULTS':str(NT)})
-        if 'Job finished' not in r.stdout: print(r.stdout[-2500:],r.stderr[-500:]); raise SystemExit('ccx failed')
+            i,j=np.nonzero(abs(V)>1e-9); q=['*STEP','*STATIC','*CLOAD,OP=NEW']+[f'{a},{b+1},{V[a,b]:.6g}' for a,b in zip(i,j)]+['*EL PRINT,ELSET=ALLQ','S']+(['*EL PRINT,ELSET=ALLT','S'] if (~s.ele).any() else [])+['*NODE PRINT,NSET=NALL','U','*END STEP']
+            (SCR/f'{job}.inp').write_text('\n'.join(o+q)+'\n'); r=subprocess.run(['ccx','-i',job],cwd=SCR,capture_output=True,text=True,env=env)
+            if 'Job finished' not in r.stdout: print(r.stdout[-2500:],r.stderr[-500:]); raise SystemExit('ccx failed')
+            out.write((SCR/f'{job}.dat').read_text()); out.flush()
+        out.close()
         return s.read(name)
     def read(s,name):
         """S[step, element, in-plane point (4), layer (bottom, mid, top), 6]; triangles repeat their third point. U[step,node,3]"""

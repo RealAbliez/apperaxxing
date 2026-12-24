@@ -56,7 +56,7 @@ def hitch_model():
     P.append(dict(name='side plate',t=h['side_t'],pts=P3(ring(sh.intersection(box(-3000,-3000,up,3000))),y),holes=ho,cuts=[P3(c,y) for c in h.get('win',[])])); P[-1]['cuts'].append(P3(h['pocket'],y)); P.append(dict(name='side pocket',t=h['pocket_t'],pts=P3(h['pocket'],y))); P.append(dict(name='flange upstand',t=h['side_t'],pts=P3(ring(sh.intersection(box(up,-3000,3000,3000))),y),holes=ho))
     P.append(dict(name='cutter flange',t=t,pts=[(xf,e-a/2,0),(xf,e+a/2,0),(xf,e+a/2,a/2),(xf,e-a/2,a/2)],cuts=[[(xf,e+hol/2*math.cos(q),max(-1.,hol/2*math.sin(q))) for q in np.linspace(-.02,math.pi+.02,25)]]))
     P+=scoop(strips('top plate',h['top_t'],[(xf,hi_)]+h['top'][1:],y),h['scoop'][0],h['ledge'])+[{**p,'name':'low ledge','t':h['low_ledge_t']} if p['name']=='ledge' else p for p in scoop(strips('lower plate',h['low_t'],[(xf,lo)]+h['low'][1:],y),h['scoop'][1],h['ledge'])]
-    load=dict(W=('wrist boss',(0,0),h['wr_hole']/2,y),TR=('tilt boss',TR_,h['ti_hole']/2,sum(h['ti_y'])/2),FL=('cutter flange',None,None,None)); return P,load
+    load=dict(W=('wrist boss',(0,0),h['wr_hole']/2,h['wr_act']),TR=('tilt boss',TR_,h['ti_hole']/2,sum(h['ti_y'])/2),FL=('cutter flange',None,None,None)); return P,load
 def simplify(o,tol=.4):
     o=list(o); k=0
     while k<len(o):

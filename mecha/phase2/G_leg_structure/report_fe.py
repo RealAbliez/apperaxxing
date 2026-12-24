@@ -4,7 +4,7 @@ from fe import vm; import loads as lo
 HERE=pathlib.Path(__file__).resolve().parent; CASES=None; PH=np.radians(np.arange(-60,61,20))
 def mass(m): X=m.xyz; T=np.array([(a,b,c,i) for i,_,a,b,c in m.tri]); a,b,c=X[T[:,0]],X[T[:,1]],X[T[:,2]]; ar=np.linalg.norm(np.cross(b-a,c-a),axis=1)/2; th=np.array([t for _,t,*_ in m.tri]); return float((ar*th).sum()*7.85e-6)
 def clear(m,f=1.): return m.dw>f*m.th      # at least one plate thickness from every weld toe
-def evaluate(m,factors,part,sz,cases=('W1','W4','W4D','M2','REL','LOST'),skip=lambda m:np.zeros(len(m.key),bool),save=True,extra={}):
+def evaluate(m,factors,part,sz,cases=('W1','W4','W4D','M2','ACC','REL','LOST'),skip=lambda m:np.zeros(len(m.key),bool),save=True,extra={}):
     global CASES; CASES=CASES or lo.cases(); ok=clear(m)&~skip(m); mx=np.max([m.th],0); R=dict(mesh_mm=sz,nodes=len(m.N),plates_kg=round(mass(m)),zones={},hot={}); names=[p['name'] for p in m.p]
     for c in cases:
         p=CASES[c]; Af=factors(p); h=lo.hull(Af); Af=Af[:,h]; ix,mid,face,arg=m.scan(Af,ok); z=R['zones'][c]={}

@@ -5,7 +5,7 @@ import sys,math,json,csv,io,contextlib,pathlib,numpy as np; sys.dont_write_bytec
 import roll_frame_fe as F
 with contextlib.redirect_stdout(io.StringIO()): import arm as AR
 from machine import M; C=M(); AX=np.array(C['slew']['axis']); rd=math.radians; O={}
-N,MB=F.model(); T=[(a+'-'+b,np.array(N[a],float),np.array(N[b],float),F.SEC[g][0]/2e3*1.2) for a,b,g in MB]      # tube as a round bar 1.2 x half width (corners need 1.41 only on the diagonal)
+LV_=next((int(a[2:]) for a in sys.argv if a.startswith('t=')),F.CHOSEN); SEC=F.LEV[LV_]; N,MB=F.model(SEC); T=[(a+'-'+b,np.array(N[a],float),np.array(N[b],float),SEC[g][0]/2e3*1.2) for a,b,g in MB]      # tube as a round bar 1.2 x half width (corners need 1.41 only on the diagonal)
 SM=[(n,a+np.linspace(0,1,max(2,int(np.linalg.norm(b-a)/.05)))[:,None]*(b-a),r) for n,a,b,r in T]; PT=np.vstack([p for _,p,_ in SM]); PR=np.concatenate([np.full(len(p),r) for _,p,r in SM]); PN=np.concatenate([[n]*len(p) for n,p,_ in SM])
 def dbox(p,lo,hi): return np.linalg.norm(np.maximum(np.maximum(np.array(lo)-p,p-np.array(hi)),0),axis=1)
 def dseg(p,a,b): d=b-a; t=np.clip(((p-a)@d)/(d@d),0,1); return np.linalg.norm(p-a-t[:,None]*d,axis=1)

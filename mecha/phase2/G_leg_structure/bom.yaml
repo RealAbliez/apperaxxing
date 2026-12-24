@@ -1,0 +1,136 @@
+- id: G-LG-01
+  name: Femur weldment, S690QL, bracket in one piece with the webs (replaces A-LG-01)
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing, not yet made
+  unit_mass_kg: 666.2
+  unit_cost_gbp:
+    value: 13320.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement, as package A'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: masses.py, design.py
+  status: designed with shell finite elements; weld procedure, HFMI and NDT plan TO VERIFY
+- id: G-LG-02
+  name: Tibia weldment, S690QL, closed box with forged knee nodes, without the ankle forging (replaces A-LG-02)
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing, not yet made
+  unit_mass_kg: 464.9
+  unit_cost_gbp:
+    value: 9300.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement, as package A'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: masses.py, design.py
+  status: designed with shell finite elements; weld procedure, HFMI and NDT plan TO VERIFY
+- id: G-LG-03
+  name: 'Ankle forging: 200 mm ball, 110 mm neck, stud and flange, S690QL or equal, 50 mm gauge bore'
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing, not yet made
+  unit_mass_kg: 84.1
+  unit_cost_gbp:
+    value: 2940.0
+    basis: 'estimate: GBP 35/kg for a machined forging, engineering judgement, no quotation'
+  lead_time_weeks:
+    value: 30
+    basis: 'estimate: engineering judgement, as package A'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: masses.py, design.py
+  status: designed with solid finite elements; forging grade and its yield at this thickness TO VERIFY
+- id: G-LG-04
+  name: Coxa weldment with king tube, hip-cylinder lugs and yaw arm plates (replaces A-LG-03)
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing, not yet made
+  unit_mass_kg: 878.0
+  unit_cost_gbp:
+    value: 17560.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement, as package A'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: masses.py, design.py
+  status: designed with shell finite elements; weld procedure, HFMI and NDT plan TO VERIFY
+- id: G-LG-05
+  name: 'Foot: sole, eight ribs, socket cup 320 mm, retaining ring (replaces the package A foot)'
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing, not yet made
+  unit_mass_kg: 271.7
+  unit_cost_gbp:
+    value: 5430.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement, as package A'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: masses.py, design.py
+  status: cup, ribs and sole by solid finite elements; retaining ring, cleats, boot and springs as package A, resized by proportion
+- id: G-FR-01
+  name: 'Frame bay steel at one leg: kingpin brackets, deck inserts, web insert, bulkheads, yaw tray; mass above the bare spine plate (replaces A brackets, anchors, station strips and station bulkheads)'
+  assembly: FR
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing, not yet made
+  unit_mass_kg: 892.2
+  unit_cost_gbp:
+    value: 17840.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 26
+    basis: 'estimate: engineering judgement, as package A'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: masses.py, design.py
+  status: designed with shell finite elements; weld procedure, HFMI and NDT plan TO VERIFY
+- id: G-LG-06
+  name: Bracket for the hip and knee limiter block on the coxa
+  assembly: LG
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing, not yet made
+  unit_mass_kg: 4.4
+  unit_cost_gbp:
+    value: 90.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 8
+    basis: 'estimate: engineering judgement, as package A'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: services.py
+  status: designed by formula; block outline and hole pattern TO VERIFY by package B
+- id: G-FR-02
+  name: Shelf pair for the valve bank and yaw limiter block, at the outer bulkhead
+  assembly: FR
+  qty: 8
+  make_or_buy: make
+  maker: to be tendered
+  model: drawing, not yet made
+  unit_mass_kg: 17.0
+  unit_cost_gbp:
+    value: 340.0
+    basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
+  lead_time_weeks:
+    value: 8
+    basis: 'estimate: engineering judgement, as package A'
+  supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
+  source: services.py
+  status: designed by formula; bank outline TO VERIFY by package B; at L2/R2 it sits on a package A bulkhead

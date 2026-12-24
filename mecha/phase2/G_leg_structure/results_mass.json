@@ -1,0 +1,117 @@
+{
+ "leg": {
+  "femur": {
+   "plates": 539.6,
+   "hip and knee hub tubes": 94.5,
+   "hip-cylinder boss": 20.1,
+   "stops, hose clips, weld": 12
+  },
+  "tibia": {
+   "plates and forged nodes": 458.9,
+   "ankle forging: ball, neck, stud, flange": 84.1,
+   "weld, clips": 6
+  },
+  "coxa": {
+   "plates and forged nodes": 706.6,
+   "king tube, bored out between the pins": 159.3,
+   "weld, stops": 12
+  },
+  "foot": {
+   "sole, 450 HB": 94.2,
+   "ribs": 34.9,
+   "cup forging": 76.2,
+   "upper ring and skirt": 20.2,
+   "retaining ring, bolts": 17.3,
+   "cleats": 20.8,
+   "centring springs, boot": 8
+  },
+  "pins": {
+   "package A sizes": 388.5
+  },
+  "bearings": {
+   "package A": 34.0
+  }
+ },
+ "leg_total": 2787.3,
+ "leg_limit": 2800,
+ "plates": {
+  "tibia": {
+   "cheek": 239.2,
+   "lower web": 38.6,
+   "horn": 14.2,
+   "outer flange x 0.05": 8.0,
+   "outer flange x 0.25": 12.1,
+   "outer flange x 0.6": 15.3,
+   "lower outer flange": 21.2,
+   "lower inner flange": 19.2,
+   "ramp x 0.05": 17.3,
+   "ramp x 0.3": 5.3,
+   "ramp x 0.45": 6.5,
+   "ramp x 0.64": 19.9,
+   "top plate": 6.1,
+   "diaphragm x 0.45": 4.7,
+   "diaphragm x 0.75": 8.0,
+   "diaphragm at the fold": 15.6,
+   "lower diaphragm": 8.0,
+   "stud plate": 15.5
+  },
+  "coxa": {
+   "cheek": 226.6,
+   "outer web": 127.5,
+   "rod recess plate": 5.3,
+   "side box rear wall": 11.8,
+   "front flange a": 11.3,
+   "front flange b": 6.7,
+   "front flange c": 23.9,
+   "rear flange": 43.8,
+   "top deck": 77.6,
+   "bottom deck": 67.9,
+   "side box bottom": 10.4,
+   "rear plate": 14.2,
+   "closing plate": 32.1,
+   "yaw arm plate": 47.4
+  },
+  "femur": {
+   "web": 307.0,
+   "top flange s 0.03": 4.1,
+   "top flange s 0.1": 6.7,
+   "top flange s 0.25": 9.3,
+   "top flange s 0.45": 6.3,
+   "top flange s 0.6": 2.1,
+   "top flange s 0.65": 23.1,
+   "top flange s 1.3": 3.6,
+   "top flange s 1.4": 16.7,
+   "top flange s 1.85": 5.5,
+   "bottom flange s 0.03": 6.5,
+   "bottom flange s 0.1": 9.8,
+   "bottom flange s 0.25": 13.0,
+   "bottom flange s 0.45": 9.8,
+   "bottom flange s 0.6": 3.3,
+   "bottom flange s 0.65": 38.5,
+   "bottom flange s 1.3": 5.9,
+   "bottom flange s 1.4": 26.7,
+   "bottom flange s 1.85": 7.8,
+   "diaphragm s 0.16": 9.0,
+   "diaphragm s 0.6": 12.7,
+   "diaphragm s 1.1": 12.4
+  }
+ },
+ "bay": {
+  "upper deck": 270.2,
+  "bracket deck-level plate upper": 97.0,
+  "bracket inner plate upper": 53.7,
+  "continuation plate upper": 15.9,
+  "bracket rib upper": 16.4,
+  "lower deck": 274.4,
+  "bracket deck-level plate lower": 108.8,
+  "bracket inner plate lower": 53.7,
+  "continuation plate lower": 15.9,
+  "bracket rib lower": 16.4,
+  "side web": 281.1,
+  "bulkhead": 152.6,
+  "outer bulkhead": 99.1,
+  "yaw tray": 60.0
+ },
+ "bay_extra": 892.2,
+ "bay_limit": 930
+}

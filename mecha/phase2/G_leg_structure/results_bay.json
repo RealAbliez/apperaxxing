@@ -1,0 +1,5660 @@
+{
+ "60 mm": {
+  "mesh_mm": 60.0,
+  "nodes": 8256,
+  "plates_kg": 1519,
+  "zones": {
+   "W1": {
+    "upper deck": {
+     "mid": 139.2,
+     "face": 139.3,
+     "at": [
+      -391,
+      643,
+      425
+     ],
+     "face_at": [
+      -391,
+      643,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 125.5,
+     "face": 165.7,
+     "at": [
+      378,
+      1145,
+      425
+     ],
+     "face_at": [
+      378,
+      1145,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 111.0,
+     "face": 129.3,
+     "at": [
+      -55,
+      1240,
+      306
+     ],
+     "face_at": [
+      -51,
+      1082,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 87.6,
+     "face": 90.7,
+     "at": [
+      -133,
+      995,
+      306
+     ],
+     "face_at": [
+      -149,
+      853,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 141.8,
+     "face": 144.3,
+     "at": [
+      -582,
+      858,
+      -425
+     ],
+     "face_at": [
+      -582,
+      858,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 144.5,
+     "face": 149.3,
+     "at": [
+      389,
+      1120,
+      -425
+     ],
+     "face_at": [
+      389,
+      1120,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 125.1,
+     "face": 127.2,
+     "at": [
+      -59,
+      1218,
+      -306
+     ],
+     "face_at": [
+      -59,
+      1218,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 76.5,
+     "face": 85.9,
+     "at": [
+      149,
+      848,
+      -306
+     ],
+     "face_at": [
+      149,
+      848,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 136.9,
+     "face": 161.3,
+     "at": [
+      -548,
+      1045,
+      -17
+     ],
+     "face_at": [
+      -318,
+      1045,
+      249
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 118.4,
+     "face": 126.5,
+     "at": [
+      -100,
+      967,
+      365
+     ],
+     "face_at": [
+      -100,
+      993,
+      365
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 126.4,
+     "face": 149.9,
+     "at": [
+      -462,
+      341,
+      93
+     ],
+     "face_at": [
+      -462,
+      341,
+      93
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 143.5,
+     "face": 164.6,
+     "at": [
+      -365,
+      420,
+      65
+     ],
+     "face_at": [
+      -365,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "W4": {
+    "upper deck": {
+     "mid": 164.7,
+     "face": 164.9,
+     "at": [
+      -391,
+      643,
+      425
+     ],
+     "face_at": [
+      -391,
+      643,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 157.3,
+     "face": 214.6,
+     "at": [
+      378,
+      1145,
+      425
+     ],
+     "face_at": [
+      378,
+      1145,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 142.3,
+     "face": 171.6,
+     "at": [
+      -55,
+      1240,
+      306
+     ],
+     "face_at": [
+      -51,
+      1082,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 115.7,
+     "face": 119.8,
+     "at": [
+      -133,
+      995,
+      306
+     ],
+     "face_at": [
+      -149,
+      853,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 178.4,
+     "face": 181.3,
+     "at": [
+      -582,
+      858,
+      -425
+     ],
+     "face_at": [
+      -582,
+      858,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 178.6,
+     "face": 183.0,
+     "at": [
+      389,
+      1120,
+      -425
+     ],
+     "face_at": [
+      389,
+      1120,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 151.9,
+     "face": 154.9,
+     "at": [
+      -59,
+      1218,
+      -306
+     ],
+     "face_at": [
+      -59,
+      1218,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 88.2,
+     "face": 98.8,
+     "at": [
+      -133,
+      995,
+      -306
+     ],
+     "face_at": [
+      149,
+      848,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 177.3,
+     "face": 213.3,
+     "at": [
+      -318,
+      1045,
+      249
+     ],
+     "face_at": [
+      -318,
+      1045,
+      249
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 162.6,
+     "face": 173.0,
+     "at": [
+      -100,
+      967,
+      365
+     ],
+     "face_at": [
+      -100,
+      993,
+      365
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 142.7,
+     "face": 168.7,
+     "at": [
+      -462,
+      120,
+      200
+     ],
+     "face_at": [
+      -462,
+      341,
+      93
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 167.7,
+     "face": 190.4,
+     "at": [
+      -365,
+      420,
+      65
+     ],
+     "face_at": [
+      -365,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "W4D": {
+    "upper deck": {
+     "mid": 225.6,
+     "face": 225.6,
+     "at": [
+      -391,
+      643,
+      425
+     ],
+     "face_at": [
+      -391,
+      643,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 212.1,
+     "face": 284.2,
+     "at": [
+      378,
+      1145,
+      425
+     ],
+     "face_at": [
+      378,
+      1145,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 183.3,
+     "face": 219.6,
+     "at": [
+      -55,
+      1240,
+      306
+     ],
+     "face_at": [
+      -51,
+      1082,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 148.7,
+     "face": 152.2,
+     "at": [
+      -133,
+      995,
+      306
+     ],
+     "face_at": [
+      -149,
+      853,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 239.9,
+     "face": 243.8,
+     "at": [
+      -582,
+      858,
+      -425
+     ],
+     "face_at": [
+      -582,
+      858,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 237.7,
+     "face": 244.9,
+     "at": [
+      389,
+      1120,
+      -425
+     ],
+     "face_at": [
+      389,
+      1120,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 206.8,
+     "face": 210.2,
+     "at": [
+      -59,
+      1218,
+      -306
+     ],
+     "face_at": [
+      -59,
+      1218,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 127.6,
+     "face": 142.8,
+     "at": [
+      149,
+      848,
+      -306
+     ],
+     "face_at": [
+      149,
+      848,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 236.3,
+     "face": 277.2,
+     "at": [
+      -548,
+      1045,
+      -17
+     ],
+     "face_at": [
+      -318,
+      1045,
+      249
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 210.0,
+     "face": 222.9,
+     "at": [
+      -100,
+      967,
+      365
+     ],
+     "face_at": [
+      -100,
+      993,
+      365
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 187.6,
+     "face": 221.7,
+     "at": [
+      -462,
+      120,
+      200
+     ],
+     "face_at": [
+      -462,
+      341,
+      93
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 218.9,
+     "face": 249.1,
+     "at": [
+      -365,
+      420,
+      65
+     ],
+     "face_at": [
+      -365,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "leg W4": {
+    "upper deck": {
+     "mid": 148.7,
+     "face": 153.3,
+     "at": [
+      -391,
+      643,
+      425
+     ],
+     "face_at": [
+      -406,
+      963,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 155.2,
+     "face": 210.1,
+     "at": [
+      378,
+      1145,
+      425
+     ],
+     "face_at": [
+      378,
+      1145,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 138.6,
+     "face": 169.4,
+     "at": [
+      -55,
+      1240,
+      306
+     ],
+     "face_at": [
+      -51,
+      1082,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 114.0,
+     "face": 116.5,
+     "at": [
+      -133,
+      995,
+      306
+     ],
+     "face_at": [
+      -133,
+      995,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 158.6,
+     "face": 161.2,
+     "at": [
+      -582,
+      858,
+      -425
+     ],
+     "face_at": [
+      -582,
+      858,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 175.5,
+     "face": 181.3,
+     "at": [
+      389,
+      1120,
+      -425
+     ],
+     "face_at": [
+      389,
+      1120,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 148.4,
+     "face": 150.7,
+     "at": [
+      -59,
+      1218,
+      -306
+     ],
+     "face_at": [
+      -59,
+      1218,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 85.1,
+     "face": 94.5,
+     "at": [
+      149,
+      848,
+      -306
+     ],
+     "face_at": [
+      149,
+      848,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 154.9,
+     "face": 192.2,
+     "at": [
+      -318,
+      1045,
+      249
+     ],
+     "face_at": [
+      -318,
+      1045,
+      249
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 160.5,
+     "face": 169.7,
+     "at": [
+      -100,
+      967,
+      365
+     ],
+     "face_at": [
+      -100,
+      993,
+      365
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 138.7,
+     "face": 164.9,
+     "at": [
+      -462,
+      341,
+      -94
+     ],
+     "face_at": [
+      -462,
+      341,
+      -94
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 166.3,
+     "face": 189.4,
+     "at": [
+      -365,
+      420,
+      65
+     ],
+     "face_at": [
+      -365,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   }
+  },
+  "hot": {
+   "W1": [
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 203.7,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 199.9,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 197.5,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 173.4,
+     "at": [
+      320,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 170.6,
+     "at": [
+      -320,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 164.3,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 156.6,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "continuation plate upper",
+     "to": "bulkhead",
+     "hot": 152.8,
+     "at": [
+      100,
+      800,
+      306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "side web+upper deck",
+     "hot": 150.9,
+     "at": [
+      388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "continuation plate lower",
+     "to": "bulkhead",
+     "hot": 144.6,
+     "at": [
+      100,
+      800,
+      -306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 144.1,
+     "at": [
+      -475,
+      1045,
+      -368
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "thickness step",
+     "hot": 142.1,
+     "at": [
+      100,
+      740,
+      -304
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "outer bulkhead",
+     "hot": 138.7,
+     "at": [
+      -462,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "side web",
+     "hot": 136.8,
+     "at": [
+      -420,
+      1045,
+      -425
+     ]
+    }
+   ],
+   "W4": [
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 260.6,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 246.2,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 230.7,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 227.3,
+     "at": [
+      -124,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 216.9,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 210.6,
+     "at": [
+      -320,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "continuation plate upper",
+     "to": "bulkhead",
+     "hot": 201.6,
+     "at": [
+      100,
+      800,
+      306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "side web+upper deck",
+     "hot": 188.5,
+     "at": [
+      388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 175.9,
+     "at": [
+      -462,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "continuation plate lower",
+     "to": "bulkhead",
+     "hot": 167.2,
+     "at": [
+      100,
+      800,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 166.1,
+     "at": [
+      -388,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "side web",
+     "hot": 165.7,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 165.3,
+     "at": [
+      -475,
+      1045,
+      -311
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "thickness step",
+     "hot": 165.0,
+     "at": [
+      -488,
+      871,
+      -425
+     ]
+    }
+   ],
+   "W4D": [
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 340.4,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 336.9,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 300.7,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 297.0,
+     "at": [
+      -124,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 284.1,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 280.9,
+     "at": [
+      -320,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "continuation plate upper",
+     "to": "bulkhead",
+     "hot": 255.2,
+     "at": [
+      100,
+      800,
+      306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "side web+upper deck",
+     "hot": 252.3,
+     "at": [
+      388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "continuation plate lower",
+     "to": "bulkhead",
+     "hot": 240.5,
+     "at": [
+      100,
+      800,
+      -306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 235.9,
+     "at": [
+      -462,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "thickness step",
+     "hot": 233.5,
+     "at": [
+      100,
+      740,
+      -304
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "thickness step",
+     "hot": 222.2,
+     "at": [
+      -475,
+      862,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 219.9,
+     "at": [
+      -388,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 219.6,
+     "at": [
+      -475,
+      1045,
+      -311
+     ]
+    }
+   ],
+   "leg W4": [
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 258.1,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 240.7,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 224.5,
+     "at": [
+      -124,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 217.5,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 213.7,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "continuation plate upper",
+     "to": "bulkhead",
+     "hot": 199.0,
+     "at": [
+      -100,
+      800,
+      306
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 194.5,
+     "at": [
+      -320,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "side web+upper deck",
+     "hot": 183.8,
+     "at": [
+      388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 164.2,
+     "at": [
+      -462,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "continuation plate lower",
+     "to": "bulkhead",
+     "hot": 163.7,
+     "at": [
+      100,
+      800,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 163.5,
+     "at": [
+      -388,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "side web",
+     "hot": 163.2,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "side web",
+     "hot": 160.2,
+     "at": [
+      -420,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "bracket rib upper+side web",
+     "hot": 156.2,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    }
+   ]
+  },
+  "fatigue": [
+   {
+    "plate": "bracket rib upper -1",
+    "to": "bulkhead -1+side web",
+    "damage": 0.722,
+    "life_h": 6928,
+    "range_top": 123,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bracket inner plate upper",
+    "to": "bracket rib upper -1",
+    "damage": 0.655,
+    "life_h": 7633,
+    "range_top": 134,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bracket inner plate upper",
+    "to": "continuation plate upper+side web",
+    "damage": 0.413,
+    "life_h": 12119,
+    "range_top": 114,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "side web",
+    "to": "bracket inner plate upper+continuation plate upper",
+    "damage": 0.39,
+    "life_h": 12830,
+    "range_top": 103,
+    "at": [
+     -124,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bulkhead -1",
+    "to": "continuation plate upper",
+    "damage": 0.202,
+    "life_h": 24746,
+    "range_top": 92,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bulkhead -1",
+    "to": "bracket rib upper -1+side web",
+    "damage": 0.148,
+    "life_h": 33720,
+    "range_top": 68,
+    "at": [
+     -100,
+     1045,
+     425
+    ]
+   },
+   {
+    "plate": "bracket rib upper -1",
+    "to": "bracket inner plate upper",
+    "damage": 0.124,
+    "life_h": 40454,
+    "range_top": 74,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "side web",
+    "to": "bracket inner plate lower+continuation plate lower",
+    "damage": 0.089,
+    "life_h": 56078,
+    "range_top": 104,
+    "at": [
+     -344,
+     1045,
+     -306
+    ]
+   },
+   {
+    "plate": "bulkhead -1",
+    "to": "side web",
+    "damage": 0.069,
+    "life_h": 72445,
+    "range_top": 70,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bracket rib lower -1",
+    "to": "bulkhead -1+side web",
+    "damage": 0.053,
+    "life_h": 95052,
+    "range_top": 65,
+    "at": [
+     -100,
+     1045,
+     -306
+    ]
+   },
+   {
+    "plate": "upper deck",
+    "to": "bracket deck-level plate upper+side web",
+    "damage": 0.045,
+    "life_h": 111370,
+    "range_top": 50,
+    "at": [
+     -100,
+     1045,
+     425
+    ]
+   },
+   {
+    "plate": "bracket deck-level plate upper",
+    "to": "side web+upper deck",
+    "damage": 0.041,
+    "life_h": 121263,
+    "range_top": 45,
+    "at": [
+     -50,
+     1045,
+     425
+    ]
+   }
+  ]
+ },
+ "75 mm": {
+  "mesh_mm": 75.0,
+  "nodes": 5877,
+  "plates_kg": 1519,
+  "zones": {
+   "W1": {
+    "upper deck": {
+     "mid": 132.7,
+     "face": 136.8,
+     "at": [
+      -362,
+      633,
+      425
+     ],
+     "face_at": [
+      -397,
+      962,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 148.6,
+     "face": 203.1,
+     "at": [
+      392,
+      1112,
+      425
+     ],
+     "face_at": [
+      392,
+      1112,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 105.1,
+     "face": 114.4,
+     "at": [
+      -40,
+      1233,
+      306
+     ],
+     "face_at": [
+      33,
+      1097,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 88.2,
+     "face": 101.7,
+     "at": [
+      130,
+      800,
+      306
+     ],
+     "face_at": [
+      130,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 147.7,
+     "face": 151.0,
+     "at": [
+      -582,
+      873,
+      -425
+     ],
+     "face_at": [
+      -582,
+      873,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 132.8,
+     "face": 136.2,
+     "at": [
+      378,
+      1145,
+      -425
+     ],
+     "face_at": [
+      378,
+      1145,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 119.0,
+     "face": 121.9,
+     "at": [
+      -45,
+      1208,
+      -306
+     ],
+     "face_at": [
+      -45,
+      1208,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 96.7,
+     "face": 103.9,
+     "at": [
+      130,
+      800,
+      -306
+     ],
+     "face_at": [
+      130,
+      800,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 136.7,
+     "face": 145.1,
+     "at": [
+      -548,
+      1045,
+      -7
+     ],
+     "face_at": [
+      -395,
+      1045,
+      349
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 120.2,
+     "face": 128.7,
+     "at": [
+      -100,
+      975,
+      366
+     ],
+     "face_at": [
+      -100,
+      975,
+      366
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 124.8,
+     "face": 134.1,
+     "at": [
+      -462,
+      120,
+      200
+     ],
+     "face_at": [
+      -462,
+      340,
+      -96
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 141.3,
+     "face": 156.4,
+     "at": [
+      -365,
+      420,
+      65
+     ],
+     "face_at": [
+      -365,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "W4": {
+    "upper deck": {
+     "mid": 157.9,
+     "face": 172.2,
+     "at": [
+      -582,
+      873,
+      425
+     ],
+     "face_at": [
+      -397,
+      962,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 185.3,
+     "face": 263.1,
+     "at": [
+      392,
+      1112,
+      425
+     ],
+     "face_at": [
+      392,
+      1112,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 134.5,
+     "face": 152.6,
+     "at": [
+      -40,
+      1233,
+      306
+     ],
+     "face_at": [
+      33,
+      1097,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 116.3,
+     "face": 135.1,
+     "at": [
+      130,
+      800,
+      306
+     ],
+     "face_at": [
+      130,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 183.4,
+     "face": 187.2,
+     "at": [
+      -582,
+      873,
+      -425
+     ],
+     "face_at": [
+      -582,
+      873,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 164.0,
+     "face": 167.6,
+     "at": [
+      378,
+      1145,
+      -425
+     ],
+     "face_at": [
+      378,
+      1145,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 143.7,
+     "face": 147.7,
+     "at": [
+      -45,
+      1208,
+      -306
+     ],
+     "face_at": [
+      -45,
+      1208,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 111.3,
+     "face": 124.4,
+     "at": [
+      130,
+      800,
+      -306
+     ],
+     "face_at": [
+      -344,
+      1014,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 173.4,
+     "face": 191.3,
+     "at": [
+      -548,
+      1045,
+      -7
+     ],
+     "face_at": [
+      -410,
+      1045,
+      75
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 164.8,
+     "face": 176.3,
+     "at": [
+      100,
+      975,
+      366
+     ],
+     "face_at": [
+      -100,
+      975,
+      366
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 142.0,
+     "face": 161.8,
+     "at": [
+      -462,
+      120,
+      200
+     ],
+     "face_at": [
+      -462,
+      340,
+      -96
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 164.7,
+     "face": 180.9,
+     "at": [
+      -365,
+      420,
+      65
+     ],
+     "face_at": [
+      -365,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "W4D": {
+    "upper deck": {
+     "mid": 218.9,
+     "face": 232.0,
+     "at": [
+      -558,
+      635,
+      425
+     ],
+     "face_at": [
+      -397,
+      962,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 249.7,
+     "face": 347.8,
+     "at": [
+      392,
+      1112,
+      425
+     ],
+     "face_at": [
+      392,
+      1112,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 172.6,
+     "face": 193.8,
+     "at": [
+      -40,
+      1233,
+      306
+     ],
+     "face_at": [
+      33,
+      1097,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 147.2,
+     "face": 170.7,
+     "at": [
+      130,
+      800,
+      306
+     ],
+     "face_at": [
+      130,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 245.6,
+     "face": 250.7,
+     "at": [
+      -582,
+      873,
+      -425
+     ],
+     "face_at": [
+      -582,
+      873,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 218.4,
+     "face": 224.3,
+     "at": [
+      378,
+      1145,
+      -425
+     ],
+     "face_at": [
+      378,
+      1145,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 197.1,
+     "face": 201.7,
+     "at": [
+      -45,
+      1208,
+      -306
+     ],
+     "face_at": [
+      -45,
+      1208,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 160.5,
+     "face": 171.9,
+     "at": [
+      130,
+      800,
+      -306
+     ],
+     "face_at": [
+      130,
+      800,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 236.4,
+     "face": 252.0,
+     "at": [
+      -548,
+      1045,
+      -7
+     ],
+     "face_at": [
+      -410,
+      1045,
+      75
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 213.7,
+     "face": 227.5,
+     "at": [
+      100,
+      975,
+      366
+     ],
+     "face_at": [
+      -100,
+      975,
+      366
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 186.7,
+     "face": 211.1,
+     "at": [
+      -462,
+      120,
+      200
+     ],
+     "face_at": [
+      -462,
+      340,
+      -96
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 215.1,
+     "face": 236.6,
+     "at": [
+      -365,
+      420,
+      65
+     ],
+     "face_at": [
+      -365,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "leg W4": {
+    "upper deck": {
+     "mid": 141.5,
+     "face": 163.7,
+     "at": [
+      -401,
+      851,
+      425
+     ],
+     "face_at": [
+      -397,
+      962,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 184.1,
+     "face": 256.4,
+     "at": [
+      392,
+      1112,
+      425
+     ],
+     "face_at": [
+      392,
+      1112,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 131.1,
+     "face": 147.0,
+     "at": [
+      -40,
+      1233,
+      306
+     ],
+     "face_at": [
+      33,
+      1097,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 109.8,
+     "face": 132.9,
+     "at": [
+      130,
+      800,
+      306
+     ],
+     "face_at": [
+      -67,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 162.5,
+     "face": 165.9,
+     "at": [
+      -582,
+      873,
+      -425
+     ],
+     "face_at": [
+      -582,
+      873,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 161.6,
+     "face": 166.1,
+     "at": [
+      378,
+      1145,
+      -425
+     ],
+     "face_at": [
+      378,
+      1145,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 139.9,
+     "face": 144.1,
+     "at": [
+      -45,
+      1208,
+      -306
+     ],
+     "face_at": [
+      -45,
+      1208,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 107.2,
+     "face": 115.7,
+     "at": [
+      130,
+      800,
+      -306
+     ],
+     "face_at": [
+      130,
+      800,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 141.2,
+     "face": 175.6,
+     "at": [
+      -410,
+      1045,
+      75
+     ],
+     "face_at": [
+      -395,
+      1045,
+      349
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 162.5,
+     "face": 173.2,
+     "at": [
+      -100,
+      975,
+      366
+     ],
+     "face_at": [
+      -100,
+      975,
+      366
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 135.3,
+     "face": 160.5,
+     "at": [
+      -462,
+      340,
+      -96
+     ],
+     "face_at": [
+      -462,
+      340,
+      -96
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 163.5,
+     "face": 180.1,
+     "at": [
+      -365,
+      420,
+      65
+     ],
+     "face_at": [
+      -365,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   }
+  },
+  "hot": {
+   "W1": [
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 217.9,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 202.4,
+     "at": [
+      344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 198.8,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 195.3,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 167.1,
+     "at": [
+      -314,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 163.6,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 159.7,
+     "at": [
+      388,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 153.9,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 149.1,
+     "at": [
+      -475,
+      1045,
+      -353
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "thickness step",
+     "hot": 133.5,
+     "at": [
+      100,
+      740,
+      -284
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "thickness step",
+     "hot": 133.3,
+     "at": [
+      -475,
+      862,
+      -425
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 129.3,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "outer bulkhead",
+     "hot": 127.8,
+     "at": [
+      -462,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "continuation plate upper",
+     "to": "bulkhead",
+     "hot": 127.6,
+     "at": [
+      100,
+      800,
+      306
+     ]
+    }
+   ],
+   "W4": [
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 263.1,
+     "at": [
+      344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 262.6,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 252.0,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 235.9,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 215.9,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 206.2,
+     "at": [
+      -314,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 193.4,
+     "at": [
+      388,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 171.4,
+     "at": [
+      -475,
+      1045,
+      -353
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 170.6,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "continuation plate upper",
+     "to": "bulkhead",
+     "hot": 167.7,
+     "at": [
+      100,
+      800,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "thickness step",
+     "hot": 163.1,
+     "at": [
+      -475,
+      862,
+      -425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "side web",
+     "hot": 159.7,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 158.3,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "thickness step",
+     "hot": 156.4,
+     "at": [
+      -128,
+      1303,
+      425
+     ]
+    }
+   ],
+   "W4D": [
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 343.4,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 337.2,
+     "at": [
+      344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 328.5,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 323.2,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 282.8,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 275.0,
+     "at": [
+      -314,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 257.4,
+     "at": [
+      388,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 226.9,
+     "at": [
+      -475,
+      1045,
+      -353
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 221.9,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "thickness step",
+     "hot": 219.8,
+     "at": [
+      100,
+      740,
+      -284
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "thickness step",
+     "hot": 219.7,
+     "at": [
+      -475,
+      862,
+      -425
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 213.3,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "continuation plate upper",
+     "to": "bulkhead",
+     "hot": 212.0,
+     "at": [
+      100,
+      800,
+      306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "thickness step",
+     "hot": 209.9,
+     "at": [
+      -128,
+      1303,
+      425
+     ]
+    }
+   ],
+   "leg W4": [
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 258.7,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 245.2,
+     "at": [
+      344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 238.0,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 231.5,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 212.7,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 190.2,
+     "at": [
+      -314,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 186.7,
+     "at": [
+      388,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "continuation plate upper",
+     "to": "bulkhead",
+     "hot": 164.5,
+     "at": [
+      -100,
+      800,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 160.5,
+     "at": [
+      -475,
+      1045,
+      -353
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 158.6,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "side web",
+     "hot": 157.3,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 155.5,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "thickness step",
+     "hot": 154.3,
+     "at": [
+      -128,
+      1303,
+      425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "bracket rib upper+side web",
+     "hot": 151.1,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    }
+   ]
+  },
+  "fatigue": [
+   {
+    "plate": "bracket rib upper -1",
+    "to": "bulkhead -1+side web",
+    "damage": 0.746,
+    "life_h": 6707,
+    "range_top": 125,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bracket inner plate upper",
+    "to": "bracket rib upper -1",
+    "damage": 0.582,
+    "life_h": 8597,
+    "range_top": 129,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bracket inner plate upper",
+    "to": "continuation plate upper+side web",
+    "damage": 0.423,
+    "life_h": 11816,
+    "range_top": 114,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "side web",
+    "to": "bracket inner plate upper+continuation plate upper",
+    "damage": 0.199,
+    "life_h": 25071,
+    "range_top": 83,
+    "at": [
+     67,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bracket rib upper -1",
+    "to": "bracket inner plate upper",
+    "damage": 0.171,
+    "life_h": 29218,
+    "range_top": 80,
+    "at": [
+     -100,
+     1075,
+     306
+    ]
+   },
+   {
+    "plate": "bulkhead -1",
+    "to": "continuation plate upper",
+    "damage": 0.163,
+    "life_h": 30585,
+    "range_top": 87,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bulkhead -1",
+    "to": "bracket rib upper -1+side web",
+    "damage": 0.135,
+    "life_h": 37022,
+    "range_top": 67,
+    "at": [
+     -100,
+     1045,
+     425
+    ]
+   },
+   {
+    "plate": "side web",
+    "to": "bracket inner plate lower+continuation plate lower",
+    "damage": 0.072,
+    "life_h": 69689,
+    "range_top": 103,
+    "at": [
+     -344,
+     1045,
+     -306
+    ]
+   },
+   {
+    "plate": "bulkhead -1",
+    "to": "side web",
+    "damage": 0.058,
+    "life_h": 86693,
+    "range_top": 68,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bracket rib lower -1",
+    "to": "bulkhead -1+side web",
+    "damage": 0.058,
+    "life_h": 86878,
+    "range_top": 67,
+    "at": [
+     -100,
+     1045,
+     -306
+    ]
+   },
+   {
+    "plate": "lower deck",
+    "to": "outer bulkhead -1",
+    "damage": 0.053,
+    "life_h": 94821,
+    "range_top": 110,
+    "at": [
+     -462,
+     1045,
+     -425
+    ]
+   },
+   {
+    "plate": "upper deck",
+    "to": "side web",
+    "damage": 0.033,
+    "life_h": 152058,
+    "range_top": 72,
+    "at": [
+     -420,
+     1045,
+     425
+    ]
+   }
+  ]
+ },
+ "92 mm": {
+  "mesh_mm": 92.0,
+  "nodes": 4181,
+  "plates_kg": 1519,
+  "zones": {
+   "W1": {
+    "upper deck": {
+     "mid": 127.4,
+     "face": 142.2,
+     "at": [
+      -336,
+      626,
+      425
+     ],
+     "face_at": [
+      -398,
+      973,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 134.3,
+     "face": 186.2,
+     "at": [
+      386,
+      1125,
+      425
+     ],
+     "face_at": [
+      386,
+      1125,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 196.6,
+     "face": 232.0,
+     "at": [
+      335,
+      1085,
+      306
+     ],
+     "face_at": [
+      335,
+      1085,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 73.7,
+     "face": 87.7,
+     "at": [
+      34,
+      1004,
+      306
+     ],
+     "face_at": [
+      141,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 147.4,
+     "face": 151.3,
+     "at": [
+      -585,
+      895,
+      -425
+     ],
+     "face_at": [
+      -585,
+      895,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 137.3,
+     "face": 147.2,
+     "at": [
+      -386,
+      1125,
+      -425
+     ],
+     "face_at": [
+      -386,
+      1125,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 204.0,
+     "face": 248.5,
+     "at": [
+      335,
+      1085,
+      -306
+     ],
+     "face_at": [
+      335,
+      1085,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 81.2,
+     "face": 88.0,
+     "at": [
+      141,
+      800,
+      -306
+     ],
+     "face_at": [
+      -344,
+      1004,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 130.7,
+     "face": 147.3,
+     "at": [
+      -385,
+      1045,
+      103
+     ],
+     "face_at": [
+      -383,
+      1045,
+      -356
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 118.1,
+     "face": 124.2,
+     "at": [
+      100,
+      970,
+      371
+     ],
+     "face_at": [
+      -100,
+      970,
+      371
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 140.8,
+     "face": 141.9,
+     "at": [
+      -462,
+      120,
+      200
+     ],
+     "face_at": [
+      -462,
+      120,
+      200
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 135.9,
+     "face": 184.3,
+     "at": [
+      -398,
+      420,
+      65
+     ],
+     "face_at": [
+      -398,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "W4": {
+    "upper deck": {
+     "mid": 156.3,
+     "face": 180.2,
+     "at": [
+      -585,
+      895,
+      425
+     ],
+     "face_at": [
+      -398,
+      973,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 167.6,
+     "face": 241.9,
+     "at": [
+      386,
+      1125,
+      425
+     ],
+     "face_at": [
+      386,
+      1125,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 255.4,
+     "face": 300.9,
+     "at": [
+      335,
+      1085,
+      306
+     ],
+     "face_at": [
+      335,
+      1085,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 96.8,
+     "face": 116.3,
+     "at": [
+      141,
+      800,
+      306
+     ],
+     "face_at": [
+      141,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 180.4,
+     "face": 184.8,
+     "at": [
+      -585,
+      895,
+      -425
+     ],
+     "face_at": [
+      -585,
+      895,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 168.9,
+     "face": 182.1,
+     "at": [
+      -386,
+      1125,
+      -425
+     ],
+     "face_at": [
+      -386,
+      1125,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 246.6,
+     "face": 298.6,
+     "at": [
+      335,
+      1085,
+      -306
+     ],
+     "face_at": [
+      335,
+      1085,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 94.0,
+     "face": 115.8,
+     "at": [
+      141,
+      800,
+      -306
+     ],
+     "face_at": [
+      -344,
+      1004,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 172.2,
+     "face": 188.5,
+     "at": [
+      -385,
+      1045,
+      103
+     ],
+     "face_at": [
+      -368,
+      1045,
+      368
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 162.4,
+     "face": 171.3,
+     "at": [
+      100,
+      970,
+      371
+     ],
+     "face_at": [
+      100,
+      970,
+      371
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 160.8,
+     "face": 161.7,
+     "at": [
+      -462,
+      120,
+      200
+     ],
+     "face_at": [
+      -462,
+      120,
+      200
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 158.5,
+     "face": 214.0,
+     "at": [
+      -398,
+      420,
+      65
+     ],
+     "face_at": [
+      -398,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "W4D": {
+    "upper deck": {
+     "mid": 214.2,
+     "face": 242.0,
+     "at": [
+      -585,
+      895,
+      425
+     ],
+     "face_at": [
+      -398,
+      973,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 226.0,
+     "face": 319.7,
+     "at": [
+      386,
+      1125,
+      425
+     ],
+     "face_at": [
+      386,
+      1125,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 328.8,
+     "face": 386.7,
+     "at": [
+      335,
+      1085,
+      306
+     ],
+     "face_at": [
+      335,
+      1085,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 123.7,
+     "face": 147.0,
+     "at": [
+      34,
+      1004,
+      306
+     ],
+     "face_at": [
+      141,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 240.4,
+     "face": 246.2,
+     "at": [
+      -585,
+      895,
+      -425
+     ],
+     "face_at": [
+      -585,
+      895,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 225.9,
+     "face": 241.8,
+     "at": [
+      -386,
+      1125,
+      -425
+     ],
+     "face_at": [
+      -386,
+      1125,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 331.0,
+     "face": 401.9,
+     "at": [
+      335,
+      1085,
+      -306
+     ],
+     "face_at": [
+      335,
+      1085,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 134.7,
+     "face": 154.3,
+     "at": [
+      141,
+      800,
+      -306
+     ],
+     "face_at": [
+      -344,
+      1004,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 229.9,
+     "face": 253.5,
+     "at": [
+      -385,
+      1045,
+      103
+     ],
+     "face_at": [
+      -383,
+      1045,
+      -356
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 210.7,
+     "face": 221.4,
+     "at": [
+      100,
+      970,
+      371
+     ],
+     "face_at": [
+      100,
+      970,
+      371
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 211.3,
+     "face": 212.6,
+     "at": [
+      -462,
+      120,
+      200
+     ],
+     "face_at": [
+      -462,
+      120,
+      200
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 206.9,
+     "face": 279.7,
+     "at": [
+      -398,
+      420,
+      65
+     ],
+     "face_at": [
+      -398,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "leg W4": {
+    "upper deck": {
+     "mid": 143.6,
+     "face": 171.6,
+     "at": [
+      -398,
+      973,
+      425
+     ],
+     "face_at": [
+      -398,
+      973,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 166.2,
+     "face": 235.7,
+     "at": [
+      386,
+      1125,
+      425
+     ],
+     "face_at": [
+      -386,
+      1125,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 232.8,
+     "face": 274.1,
+     "at": [
+      335,
+      1085,
+      306
+     ],
+     "face_at": [
+      335,
+      1085,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 94.7,
+     "face": 113.0,
+     "at": [
+      34,
+      1004,
+      306
+     ],
+     "face_at": [
+      -67,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 159.2,
+     "face": 163.1,
+     "at": [
+      -585,
+      895,
+      -425
+     ],
+     "face_at": [
+      -585,
+      895,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 168.2,
+     "face": 180.6,
+     "at": [
+      -386,
+      1125,
+      -425
+     ],
+     "face_at": [
+      -386,
+      1125,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 238.0,
+     "face": 286.0,
+     "at": [
+      335,
+      1085,
+      -306
+     ],
+     "face_at": [
+      335,
+      1085,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 90.3,
+     "face": 96.9,
+     "at": [
+      141,
+      800,
+      -306
+     ],
+     "face_at": [
+      141,
+      800,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 142.2,
+     "face": 174.0,
+     "at": [
+      -385,
+      1045,
+      103
+     ],
+     "face_at": [
+      -368,
+      1045,
+      368
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 159.9,
+     "face": 168.3,
+     "at": [
+      -100,
+      970,
+      371
+     ],
+     "face_at": [
+      -100,
+      970,
+      371
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 139.9,
+     "face": 140.7,
+     "at": [
+      -462,
+      120,
+      -200
+     ],
+     "face_at": [
+      -462,
+      120,
+      -200
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 157.3,
+     "face": 212.7,
+     "at": [
+      -398,
+      420,
+      65
+     ],
+     "face_at": [
+      -398,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   }
+  },
+  "hot": {
+   "W1": [
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 205.8,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 203.9,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 192.3,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 177.8,
+     "at": [
+      -344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 151.8,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 148.5,
+     "at": [
+      380,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 147.7,
+     "at": [
+      -303,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 145.3,
+     "at": [
+      -475,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "side web",
+     "hot": 145.3,
+     "at": [
+      -420,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "thickness step",
+     "hot": 137.8,
+     "at": [
+      100,
+      740,
+      -331
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "thickness step",
+     "hot": 136.4,
+     "at": [
+      -475,
+      862,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 134.3,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "outer bulkhead",
+     "hot": 132.1,
+     "at": [
+      -462,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 131.3,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    }
+   ],
+   "W4": [
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 269.5,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 249.3,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 229.4,
+     "at": [
+      -344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 215.3,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 182.3,
+     "at": [
+      -303,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 180.5,
+     "at": [
+      380,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 178.6,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "side web",
+     "hot": 174.1,
+     "at": [
+      -420,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 168.2,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "thickness step",
+     "hot": 166.9,
+     "at": [
+      -475,
+      862,
+      -425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "side web",
+     "hot": 166.0,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 165.9,
+     "at": [
+      -475,
+      1045,
+      -330
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "bracket rib upper+side web",
+     "hot": 160.9,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 160.6,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    }
+   ],
+   "W4D": [
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 352.7,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 341.0,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 295.4,
+     "at": [
+      -344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 279.9,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 243.2,
+     "at": [
+      -303,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 239.7,
+     "at": [
+      380,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "side web",
+     "hot": 231.2,
+     "at": [
+      -420,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 230.8,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "thickness step",
+     "hot": 227.6,
+     "at": [
+      100,
+      740,
+      -331
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "thickness step",
+     "hot": 224.7,
+     "at": [
+      -475,
+      862,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 220.3,
+     "at": [
+      -475,
+      1045,
+      -330
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 218.2,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 216.5,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "side web",
+     "hot": 216.3,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    }
+   ],
+   "leg W4": [
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 266.1,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 243.9,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 223.3,
+     "at": [
+      -344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 199.7,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 174.6,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 173.0,
+     "at": [
+      380,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "side web",
+     "hot": 170.8,
+     "at": [
+      -420,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket inner plate lower",
+     "to": "continuation plate lower+side web",
+     "hot": 168.1,
+     "at": [
+      -303,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "side web",
+     "hot": 163.8,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "bracket rib upper+side web",
+     "hot": 158.7,
+     "at": [
+      -100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 157.7,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 155.9,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "thickness step",
+     "hot": 154.8,
+     "at": [
+      -139,
+      1314,
+      425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 154.3,
+     "at": [
+      -475,
+      1045,
+      -330
+     ]
+    }
+   ]
+  },
+  "fatigue": [
+   {
+    "plate": "bracket inner plate upper",
+    "to": "continuation plate upper+side web",
+    "damage": 0.48,
+    "life_h": 10411,
+    "range_top": 118,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bracket inner plate upper",
+    "to": "bracket rib upper -1",
+    "damage": 0.468,
+    "life_h": 10681,
+    "range_top": 120,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bracket rib upper -1",
+    "to": "bulkhead -1+side web",
+    "damage": 0.216,
+    "life_h": 23114,
+    "range_top": 85,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "side web",
+    "to": "bracket inner plate upper+continuation plate upper",
+    "damage": 0.198,
+    "life_h": 25189,
+    "range_top": 81,
+    "at": [
+     100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bulkhead -1",
+    "to": "bracket rib upper -1+side web",
+    "damage": 0.153,
+    "life_h": 32586,
+    "range_top": 69,
+    "at": [
+     -100,
+     1045,
+     425
+    ]
+   },
+   {
+    "plate": "bulkhead -1",
+    "to": "continuation plate upper",
+    "damage": 0.146,
+    "life_h": 34144,
+    "range_top": 85,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bulkhead -1",
+    "to": "side web",
+    "damage": 0.068,
+    "life_h": 73417,
+    "range_top": 70,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "bracket rib upper -1",
+    "to": "bracket inner plate upper",
+    "damage": 0.065,
+    "life_h": 76688,
+    "range_top": 59,
+    "at": [
+     -100,
+     1045,
+     306
+    ]
+   },
+   {
+    "plate": "side web",
+    "to": "bracket inner plate lower+continuation plate lower",
+    "damage": 0.065,
+    "life_h": 76905,
+    "range_top": 97,
+    "at": [
+     -344,
+     1045,
+     -306
+    ]
+   },
+   {
+    "plate": "bracket inner plate lower",
+    "to": "continuation plate lower+side web",
+    "damage": 0.052,
+    "life_h": 96302,
+    "range_top": 61,
+    "at": [
+     100,
+     1045,
+     -306
+    ]
+   },
+   {
+    "plate": "yaw tray 1",
+    "to": "thickness step",
+    "damage": 0.036,
+    "life_h": 140695,
+    "range_top": 103,
+    "at": [
+     350,
+     408,
+     65
+    ]
+   },
+   {
+    "plate": "upper deck",
+    "to": "side web",
+    "damage": 0.035,
+    "life_h": 143309,
+    "range_top": 74,
+    "at": [
+     -420,
+     1045,
+     425
+    ]
+   }
+  ]
+ },
+ "75 mm L2": {
+  "mesh_mm": 75.0,
+  "nodes": 5266,
+  "plates_kg": 1508,
+  "zones": {
+   "W1": {
+    "upper deck": {
+     "mid": 237.8,
+     "face": 248.8,
+     "at": [
+      -356,
+      873,
+      425
+     ],
+     "face_at": [
+      -318,
+      873,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 251.0,
+     "face": 315.8,
+     "at": [
+      -392,
+      1112,
+      425
+     ],
+     "face_at": [
+      -392,
+      1112,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 106.5,
+     "face": 126.4,
+     "at": [
+      -36,
+      1231,
+      306
+     ],
+     "face_at": [
+      -328,
+      1112,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 91.8,
+     "face": 103.3,
+     "at": [
+      -344,
+      1014,
+      306
+     ],
+     "face_at": [
+      153,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 163.5,
+     "face": 167.8,
+     "at": [
+      -582,
+      873,
+      -425
+     ],
+     "face_at": [
+      -582,
+      873,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 141.4,
+     "face": 142.9,
+     "at": [
+      378,
+      1145,
+      -425
+     ],
+     "face_at": [
+      378,
+      1145,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 119.6,
+     "face": 123.0,
+     "at": [
+      -45,
+      1208,
+      -306
+     ],
+     "face_at": [
+      -45,
+      1208,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 98.5,
+     "face": 115.4,
+     "at": [
+      130,
+      800,
+      -306
+     ],
+     "face_at": [
+      -344,
+      1014,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 170.3,
+     "face": 183.0,
+     "at": [
+      -558,
+      1045,
+      385
+     ],
+     "face_at": [
+      -350,
+      1045,
+      360
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 279.6,
+     "face": 289.0,
+     "at": [
+      -100,
+      820,
+      80
+     ],
+     "face_at": [
+      -100,
+      820,
+      80
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 362.3,
+     "face": 419.7,
+     "at": [
+      -462,
+      120,
+      -200
+     ],
+     "face_at": [
+      -462,
+      998,
+      80
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 206.0,
+     "face": 210.1,
+     "at": [
+      217,
+      420,
+      65
+     ],
+     "face_at": [
+      217,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "W4": {
+    "upper deck": {
+     "mid": 307.3,
+     "face": 326.2,
+     "at": [
+      -356,
+      873,
+      425
+     ],
+     "face_at": [
+      -318,
+      873,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 283.3,
+     "face": 370.0,
+     "at": [
+      -392,
+      1112,
+      425
+     ],
+     "face_at": [
+      -392,
+      1112,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 136.1,
+     "face": 172.7,
+     "at": [
+      -36,
+      1231,
+      306
+     ],
+     "face_at": [
+      328,
+      1112,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 100.6,
+     "face": 139.2,
+     "at": [
+      33,
+      998,
+      306
+     ],
+     "face_at": [
+      153,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 201.4,
+     "face": 206.8,
+     "at": [
+      -582,
+      873,
+      -425
+     ],
+     "face_at": [
+      -582,
+      873,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 174.1,
+     "face": 176.2,
+     "at": [
+      378,
+      1145,
+      -425
+     ],
+     "face_at": [
+      378,
+      1145,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 143.5,
+     "face": 148.0,
+     "at": [
+      -45,
+      1208,
+      -306
+     ],
+     "face_at": [
+      -45,
+      1208,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 114.9,
+     "face": 148.1,
+     "at": [
+      130,
+      800,
+      -306
+     ],
+     "face_at": [
+      -344,
+      1014,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 197.3,
+     "face": 257.6,
+     "at": [
+      -558,
+      1045,
+      385
+     ],
+     "face_at": [
+      -406,
+      1045,
+      80
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 345.4,
+     "face": 351.5,
+     "at": [
+      -100,
+      820,
+      80
+     ],
+     "face_at": [
+      -100,
+      820,
+      80
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 444.2,
+     "face": 451.8,
+     "at": [
+      -462,
+      120,
+      -200
+     ],
+     "face_at": [
+      -462,
+      120,
+      -200
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 237.3,
+     "face": 239.5,
+     "at": [
+      217,
+      420,
+      65
+     ],
+     "face_at": [
+      217,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "W4D": {
+    "upper deck": {
+     "mid": 438.9,
+     "face": 463.7,
+     "at": [
+      -356,
+      873,
+      425
+     ],
+     "face_at": [
+      -318,
+      873,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 409.6,
+     "face": 521.6,
+     "at": [
+      -392,
+      1112,
+      425
+     ],
+     "face_at": [
+      -392,
+      1112,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 174.5,
+     "face": 221.7,
+     "at": [
+      -36,
+      1231,
+      306
+     ],
+     "face_at": [
+      328,
+      1112,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 132.6,
+     "face": 177.8,
+     "at": [
+      -344,
+      1014,
+      306
+     ],
+     "face_at": [
+      153,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 270.9,
+     "face": 278.2,
+     "at": [
+      -582,
+      873,
+      -425
+     ],
+     "face_at": [
+      -582,
+      873,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 232.7,
+     "face": 237.1,
+     "at": [
+      378,
+      1145,
+      -425
+     ],
+     "face_at": [
+      378,
+      1145,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 197.7,
+     "face": 203.1,
+     "at": [
+      -45,
+      1208,
+      -306
+     ],
+     "face_at": [
+      -45,
+      1208,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 165.4,
+     "face": 194.7,
+     "at": [
+      130,
+      800,
+      -306
+     ],
+     "face_at": [
+      -344,
+      1014,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 281.2,
+     "face": 338.8,
+     "at": [
+      -558,
+      1045,
+      385
+     ],
+     "face_at": [
+      -406,
+      1045,
+      80
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 477.6,
+     "face": 496.0,
+     "at": [
+      -100,
+      820,
+      80
+     ],
+     "face_at": [
+      -100,
+      820,
+      80
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 581.4,
+     "face": 591.4,
+     "at": [
+      -462,
+      120,
+      -200
+     ],
+     "face_at": [
+      -462,
+      120,
+      -200
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 310.1,
+     "face": 312.6,
+     "at": [
+      217,
+      420,
+      65
+     ],
+     "face_at": [
+      217,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   },
+   "leg W4": {
+    "upper deck": {
+     "mid": 225.5,
+     "face": 255.5,
+     "at": [
+      -475,
+      861,
+      425
+     ],
+     "face_at": [
+      -592,
+      833,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate upper": {
+     "mid": 271.7,
+     "face": 355.1,
+     "at": [
+      -392,
+      1112,
+      425
+     ],
+     "face_at": [
+      -392,
+      1112,
+      425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate upper": {
+     "mid": 132.2,
+     "face": 149.2,
+     "at": [
+      -36,
+      1231,
+      306
+     ],
+     "face_at": [
+      25,
+      1084,
+      306
+     ],
+     "pose": ""
+    },
+    "continuation plate upper": {
+     "mid": 99.6,
+     "face": 131.4,
+     "at": [
+      33,
+      998,
+      306
+     ],
+     "face_at": [
+      153,
+      800,
+      306
+     ],
+     "pose": ""
+    },
+    "lower deck": {
+     "mid": 180.3,
+     "face": 185.3,
+     "at": [
+      -582,
+      873,
+      -425
+     ],
+     "face_at": [
+      -582,
+      873,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket deck-level plate lower": {
+     "mid": 170.0,
+     "face": 173.8,
+     "at": [
+      378,
+      1145,
+      -425
+     ],
+     "face_at": [
+      378,
+      1145,
+      -425
+     ],
+     "pose": ""
+    },
+    "bracket inner plate lower": {
+     "mid": 138.6,
+     "face": 143.2,
+     "at": [
+      -45,
+      1208,
+      -306
+     ],
+     "face_at": [
+      -45,
+      1208,
+      -306
+     ],
+     "pose": ""
+    },
+    "continuation plate lower": {
+     "mid": 110.6,
+     "face": 118.7,
+     "at": [
+      130,
+      800,
+      -306
+     ],
+     "face_at": [
+      130,
+      800,
+      -306
+     ],
+     "pose": ""
+    },
+    "side web": {
+     "mid": 177.1,
+     "face": 228.2,
+     "at": [
+      -558,
+      1045,
+      385
+     ],
+     "face_at": [
+      -406,
+      1045,
+      80
+     ],
+     "pose": ""
+    },
+    "bulkhead": {
+     "mid": 343.5,
+     "face": 346.5,
+     "at": [
+      -100,
+      820,
+      80
+     ],
+     "face_at": [
+      -100,
+      820,
+      80
+     ],
+     "pose": ""
+    },
+    "outer bulkhead": {
+     "mid": 318.9,
+     "face": 372.9,
+     "at": [
+      -462,
+      120,
+      -200
+     ],
+     "face_at": [
+      -462,
+      998,
+      80
+     ],
+     "pose": ""
+    },
+    "yaw tray": {
+     "mid": 225.2,
+     "face": 233.3,
+     "at": [
+      217,
+      420,
+      65
+     ],
+     "face_at": [
+      217,
+      420,
+      65
+     ],
+     "pose": ""
+    }
+   }
+  },
+  "hot": {
+   "W1": [
+    {
+     "plate": "outer bulkhead",
+     "to": "side web",
+     "hot": 400.9,
+     "at": [
+      -462,
+      1045,
+      80
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "continuation plate upper",
+     "hot": 267.1,
+     "at": [
+      -100,
+      875,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 263.9,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 250.3,
+     "at": [
+      -475,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 244.4,
+     "at": [
+      -344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "thickness step",
+     "hot": 233.6,
+     "at": [
+      -100,
+      740,
+      80
+     ]
+    },
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 229.8,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "side web+upper deck",
+     "hot": 225.0,
+     "at": [
+      388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 213.9,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "outer bulkhead",
+     "to": "thickness step",
+     "hot": 211.7,
+     "at": [
+      -462,
+      156,
+      -260
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "bracket deck-level plate upper+side web",
+     "hot": 194.4,
+     "at": [
+      -388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 190.7,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 187.6,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 180.3,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    }
+   ],
+   "W4": [
+    {
+     "plate": "outer bulkhead",
+     "to": "side web",
+     "hot": 421.0,
+     "at": [
+      -462,
+      1045,
+      80
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "continuation plate upper",
+     "hot": 375.3,
+     "at": [
+      -100,
+      875,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 320.5,
+     "at": [
+      344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 306.9,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 299.9,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 282.2,
+     "at": [
+      -475,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "side web+upper deck",
+     "hot": 274.9,
+     "at": [
+      388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "outer bulkhead",
+     "to": "thickness step",
+     "hot": 259.0,
+     "at": [
+      -462,
+      156,
+      -260
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "thickness step",
+     "hot": 251.8,
+     "at": [
+      -100,
+      740,
+      80
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 244.8,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 237.0,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 232.6,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 220.1,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "bracket deck-level plate upper+side web",
+     "hot": 216.9,
+     "at": [
+      -388,
+      1045,
+      425
+     ]
+    }
+   ],
+   "W4D": [
+    {
+     "plate": "outer bulkhead",
+     "to": "side web",
+     "hot": 550.4,
+     "at": [
+      -462,
+      1045,
+      80
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "continuation plate upper",
+     "hot": 485.1,
+     "at": [
+      -100,
+      875,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 410.6,
+     "at": [
+      344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 404.5,
+     "at": [
+      -475,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 401.7,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 392.5,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "side web+upper deck",
+     "hot": 374.8,
+     "at": [
+      388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 350.9,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "outer bulkhead",
+     "to": "thickness step",
+     "hot": 338.9,
+     "at": [
+      -462,
+      156,
+      -260
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 321.9,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "thickness step",
+     "hot": 321.6,
+     "at": [
+      -100,
+      740,
+      80
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "bracket deck-level plate upper+side web",
+     "hot": 315.6,
+     "at": [
+      -388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 310.3,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 288.3,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    }
+   ],
+   "leg W4": [
+    {
+     "plate": "bulkhead",
+     "to": "continuation plate upper",
+     "hot": 361.5,
+     "at": [
+      -100,
+      875,
+      306
+     ]
+    },
+    {
+     "plate": "outer bulkhead",
+     "to": "side web",
+     "hot": 357.6,
+     "at": [
+      -462,
+      1045,
+      80
+     ]
+    },
+    {
+     "plate": "lower deck",
+     "to": "outer bulkhead",
+     "hot": 290.3,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "bracket inner plate upper",
+     "to": "continuation plate upper+side web",
+     "hot": 283.5,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate upper+continuation plate upper",
+     "hot": 277.6,
+     "at": [
+      -344,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "thickness step",
+     "hot": 263.8,
+     "at": [
+      -475,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate upper",
+     "to": "side web+upper deck",
+     "hot": 249.7,
+     "at": [
+      388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "side web",
+     "hot": 233.4,
+     "at": [
+      -420,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "bracket rib upper",
+     "to": "bulkhead+side web",
+     "hot": 231.8,
+     "at": [
+      100,
+      1045,
+      306
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "bracket inner plate lower+continuation plate lower",
+     "hot": 225.1,
+     "at": [
+      344,
+      1045,
+      -306
+     ]
+    },
+    {
+     "plate": "bulkhead",
+     "to": "thickness step",
+     "hot": 220.6,
+     "at": [
+      -100,
+      740,
+      80
+     ]
+    },
+    {
+     "plate": "side web",
+     "to": "outer bulkhead",
+     "hot": 206.9,
+     "at": [
+      -462,
+      1045,
+      -425
+     ]
+    },
+    {
+     "plate": "upper deck",
+     "to": "bracket deck-level plate upper+side web",
+     "hot": 205.5,
+     "at": [
+      -388,
+      1045,
+      425
+     ]
+    },
+    {
+     "plate": "bracket deck-level plate lower",
+     "to": "lower deck+side web",
+     "hot": 191.8,
+     "at": [
+      -388,
+      1045,
+      -425
+     ]
+    }
+   ]
+  }
+ }
+}

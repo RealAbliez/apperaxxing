@@ -2,7 +2,7 @@
  "limits": {
   "plate": 537.190082644628,
   "net section": 503.99999999999994,
-  "weld or web, shear": 310.1468388208733,
+  "weld or web, shear": 248.1174710566987,
   "forging": 487.60330578512395,
   "forging, shear": 281.5178998527927,
   "pin": 661.1570247933884,
@@ -20,236 +20,152 @@
    "forging, shear"
   ],
   "slenderness b/t, tibia flange, 16 mm": [
-   0.7766339062309319,
+   0.7961262563384578,
    29.749999999999996,
-   38.306336822685466,
+   37.36844471984398,
    "slenderness"
   ],
-  "slenderness b/t, femur web, 18 mm (uniform, conservative)": [
-   0.76795850908195,
-   29.111111111111114,
-   37.907140511942195,
-   "slenderness"
-  ],
-  "ball neck bending W4 (95 mm at 85 mm from ball centre)": [
-   0.7667716830106546,
-   373.8804074184183,
-   487.60330578512395,
-   "forging"
-  ],
-  "hiplug pin von Mises W4": [
-   0.7623458525209376,
-   504.0303157163223,
+  "knee pin von Mises W4": [
+   0.7897391437295772,
+   522.1415826311254,
    661.1570247933884,
    "pin"
   ],
-  "knee pin von Mises W4": [
-   0.7583387148497024,
-   501.3809684956709,
+  "kneelug pin von Mises W4": [
+   0.767678075382591,
+   507.5557523190684,
+   661.1570247933884,
+   "pin"
+  ],
+  "slenderness b/t, femur web, 18 mm (uniform, conservative)": [
+   0.7668814827397482,
+   29.111111111111114,
+   37.96037818922063,
+   "slenderness"
+  ],
+  "hiplug pin von Mises W4": [
+   0.7596353683749062,
+   502.23826008258254,
    661.1570247933884,
    "pin"
   ],
   "hip pin von Mises W4": [
-   0.7496629854157248,
-   495.64494903518994,
+   0.7468357268714586,
+   493.77568718774114,
    661.1570247933884,
    "pin"
   ],
   "kingpin bending + shear W4": [
-   0.7466777962869763,
-   493.6712702723809,
+   0.7443906727033408,
+   492.1591224484897,
+   661.1570247933884,
+   "pin"
+  ],
+  "kneebase pin von Mises W4": [
+   0.7425127018102053,
+   490.91748880013574,
    661.1570247933884,
    "pin"
   ],
   "hip bush pressure W4": [
-   0.7333698771578135,
-   154.00767420314085,
+   0.7309299720027466,
+   153.49529412057677,
    210.0,
    "bush, static"
   ],
-  "kneelug pin von Mises W4": [
-   0.7090231321631134,
-   468.77562457065346,
-   661.1570247933884,
-   "pin"
-  ],
   "slenderness b/t, coxa cheek, 22 mm (taken as uniform compression)": [
-   0.6901637605318751,
+   0.6890129477163438,
    26.0,
-   37.67221851805589,
+   37.735139936301756,
    "slenderness"
   ],
-  "kneebase pin von Mises W4": [
-   0.6857805353448374,
-   453.4086184098098,
-   661.1570247933884,
-   "pin"
-  ],
   "yaw arm pin von Mises W4 (double shear)": [
-   0.6127383376729489,
-   354.47672427360675,
+   0.6101085593996747,
+   352.9553649419605,
    578.5123966942148,
    "yaw arm pin"
   ],
   "kingpin bush pressure W4": [
-   0.5852439916101645,
-   122.90123823813455,
+   0.5834513504709091,
+   122.52478359889092,
    210.0,
    "bush, static"
   ],
   "knee bush pressure W4": [
-   0.5622009660054706,
-   118.06220286114885,
+   0.5790127551160132,
+   121.59267857436278,
    210.0,
    "bush, static"
   ],
   "slenderness b/t, femur flange, 18 mm": [
-   0.5334673612706675,
+   0.5327191979337182,
    20.222222222222225,
-   37.907140511942195,
+   37.96037818922063,
    "slenderness"
   ],
   "slenderness b/t, coxa deck, 26 mm": [
-   0.504350440388678,
+   0.5035094617927128,
    19.0,
-   37.67221851805589,
+   37.735139936301756,
    "slenderness"
   ],
-  "side web 8 mm, 850 deep, shear + bending, one mid stiffener": [
-   0.4992423718557095,
-   0.6188955023004663,
-   1.2396694214876032,
-   "plate buckling"
-  ],
   "hipbase pin von Mises W4": [
-   0.47093579185737083,
-   311.3625070131377,
+   0.46926140221727886,
+   310.2554725403496,
    661.1570247933884,
    "pin"
   ],
-  "top deck 8 mm between stiffeners at 350 mm: 1.5 x stress / critical": [
-   0.4628392822412305,
-   0.5737677052577237,
-   1.2396694214876032,
-   "plate buckling"
+  "hip lug boss to web weld, full penetration, peak 4/pi x mean shear, W4": [
+   0.4195931748173332,
+   104.10839740832799,
+   248.1174710566987,
+   "weld or web, shear"
+  ],
+  "frame shell model, W4D sudden loss, 1.3 x the static case, once: plate face (membrane + bending), worst in stiffener": [
+   0.402211605152905,
+   216.06408541271756,
+   537.1900826446281,
+   "plate"
   ],
   "hip pin end plate, 4 x M20-10.9, endways push of 0.1 x bush load, kN": [
-   0.40335343243679755,
-   258.73289266127665,
+   0.40201148460151065,
+   257.87209412256897,
    641.4545454545454,
    "bolts"
   ],
-  "hip cheek eye net section W4 (55 mm at eye)": [
-   0.39338011009568347,
-   198.26357548822443,
-   503.99999999999994,
-   "net section"
-  ],
-  "femur at the hip lug, W4, boss not counted as section (hole fully deducted)": [
-   0.3839656327354919,
-   193.51867889868788,
-   503.99999999999994,
-   "net section"
-  ],
-  "coxa centre body at r=-0.21 m W4": [
-   0.37368843759575554,
-   200.7417226754058,
-   537.190082644628,
-   "plate"
-  ],
-  "femur box W4": [
-   0.36907106955171737,
-   198.26131835422828,
-   537.190082644628,
-   "plate"
-  ],
-  "tibia W4": [
-   0.36141885649031075,
-   194.15062538735697,
-   537.190082644628,
-   "plate"
-  ],
-  "yaw bracket, eye edge to spine web, membrane + bending both ways W4": [
-   0.3609042214773892,
-   193.87416856223382,
-   537.190082644628,
-   "plate"
-  ],
-  "coxa cylinder bracket arm at the deck W4": [
-   0.3595565154157585,
-   193.15019423160575,
-   537.190082644628,
-   "plate"
-  ],
-  "station deck strip through the 0.55 m crank hole, with the 45 mm seat ring as edge stiffening, W4, x 1.5 for the hole": [
-   0.356377229577502,
-   191.44231340940186,
-   537.190082644628,
-   "plate"
-  ],
-  "front yaw bracket (L1, R1), recessed spine W4": [
-   0.35167311328152157,
-   188.9153087875942,
-   537.190082644628,
-   "plate"
-  ],
-  "tibia web x 390 deep, W4": [
-   0.35022616502748405,
-   0.434164667389443,
-   1.2396694214876032,
-   "plate buckling"
-  ],
-  "bottom deck 8 mm between stiffeners at 300 mm": [
-   0.3400451869527409,
-   0.42154362018934816,
-   1.2396694214876032,
-   "plate buckling"
-  ],
-  "hip lug boss to web weld, full penetration, peak 4/pi x mean shear, W4": [
-   0.3368722730774351,
-   104.47987058136849,
-   310.1468388208733,
-   "weld or web, shear"
-  ],
-  "stud root bending W4 (at 190 mm)": [
-   0.3343261802449688,
-   179.59670839605758,
-   537.190082644628,
-   "plate"
-  ],
-  "station deck strip, membrane W4": [
-   0.3251160690882475,
-   174.64912802261225,
-   537.190082644628,
-   "plate"
-  ],
-  "front deck strip (L1, R1) W4": [
-   0.3251160690882475,
-   174.64912802261225,
-   537.190082644628,
+  "frame shell model, W4D sudden loss, 1.3 x the static case, once: mid-plane, worst in stiffener": [
+   0.4016334288576732,
+   215.75349484089884,
+   537.1900826446281,
    "plate"
   ],
   "web between hip lug boss and knee hub, shear on the full web depth + torsion, W4": [
-   0.318458266880551,
-   98.76882476937692,
-   310.1468388208733,
+   0.3960822271647369,
+   98.27492053461937,
+   248.1174710566987,
    "weld or web, shear"
   ],
   "corner weld, full penetration in the thinner web": [
-   0.31669483433971996,
-   98.22190174136429,
-   310.1468388208733,
+   0.3959632304095654,
+   98.24539536066226,
+   248.1174710566987,
    "weld or web, shear"
   ],
-  "knee-cylinder bracket net section, W4": [
-   0.3112929804816838,
-   156.89166216276863,
+  "femur at the hip lug, W4, boss not counted as section (hole fully deducted)": [
+   0.38353823880735427,
+   193.30327235890653,
    503.99999999999994,
    "net section"
   ],
-  "knee cheek eye net section W4 (45 mm at eye)": [
-   0.31057712185564357,
-   156.53086941524435,
+  "femur box W4": [
+   0.3680365852086854,
+   197.70560362450036,
+   537.190082644628,
+   "plate"
+  ],
+  "knee-cylinder bracket net section, W4": [
+   0.3370451333614782,
+   169.87074721418497,
    503.99999999999994,
    "net section"
   ],
@@ -259,29 +175,11 @@
    537.190082644628,
    "plate"
   ],
-  "spine level gait, a further leg lost (five feet), 10 deg lean, static": [
-   0.2824341016672631,
-   151.72079841629835,
-   537.190082644628,
-   "plate"
-  ],
-  "spine W4/W5 a further leg lost or not bearing, 21 deg lean, static": [
-   0.28073757353463186,
-   150.80944032852122,
-   537.190082644628,
-   "plate"
-  ],
-  "bracket eye net section W4": [
-   0.2730329640953819,
-   137.60861390407246,
-   503.99999999999994,
-   "net section"
-  ],
-  "hip cheek eye pin bearing W4": [
-   0.2614283171662036,
-   210.65504895623843,
-   805.785123966942,
-   "bearing"
+  "side web 8 mm, 850 deep, shear + bending, one mid stiffener": [
+   0.24924837112808215,
+   0.308985584043077,
+   1.2396694214876032,
+   "plate buckling"
   ],
   "foot on two opposite rock ridges at 0.30 m radius W4": [
    0.24910672642397685,
@@ -289,11 +187,11 @@
    537.190082644628,
    "plate"
   ],
-  "knee cheek eye pin bearing W4": [
-   0.239087781607821,
-   192.6533777418392,
-   805.785123966942,
-   "bearing"
+  "top deck 8 mm between stiffeners at 350 mm: 1.5 x stress / critical": [
+   0.2310740107333261,
+   0.2864553852066026,
+   1.2396694214876032,
+   "plate buckling"
   ],
   "socket forging with sole, bending across the hub, two opposite ridges, W4": [
    0.22162694210876938,
@@ -301,11 +199,17 @@
    537.190082644628,
    "plate"
   ],
-  "deck stiffener 90 x 8 with 240 mm of deck as a strut, 1.2 m between bulkheads: 1.5 x stress / critical": [
-   0.19316034315756064,
-   0.2394549708564801,
-   1.2396694214876032,
-   "plate buckling"
+  "spine level gait, a further leg lost (five feet), 10 deg lean, static": [
+   0.22032209378683787,
+   118.35484376978891,
+   537.190082644628,
+   "plate"
+  ],
+  "spine W4/W5 a further leg lost or not bearing, 21 deg lean, static": [
+   0.21608530798616665,
+   116.07888445537876,
+   537.190082644628,
+   "plate"
   ],
   "ball liner pressure on projected area W4": [
    0.182279188591607,
@@ -314,10 +218,22 @@
    "ball liner"
   ],
   "spine side web shear at a station, slotted (0.55 m net height) W4": [
-   0.17770175112269154,
-   55.11363636363636,
-   310.1468388208733,
+   0.17770175112269151,
+   44.090909090909086,
+   248.1174710566987,
    "weld or web, shear"
+  ],
+  "bottom deck 8 mm between stiffeners at 300 mm": [
+   0.1697686609469335,
+   0.21045701770281008,
+   1.2396694214876032,
+   "plate buckling"
+  ],
+  "deck stiffener 90 x 8 with 240 mm of deck as a strut, 1.2 m between bulkheads: 1.5 x stress / critical": [
+   0.16595294010062941,
+   0.20572678524871413,
+   1.2396694214876032,
+   "plate buckling"
   ],
   "femur flange, W4": [
    0.1500005693473269,
@@ -338,7 +254,7 @@
    "bush, static"
   ]
  },
- "hip bar if locked": 409.154950803041,
- "knee bar if locked": 385.84245840917816,
- "foot load at relief, kN": 414.8794965497417
+ "hip bar if locked": 407.70021998269925,
+ "knee bar if locked": 379.26449011097253,
+ "foot load at relief, kN": 416.35984402265797
 }

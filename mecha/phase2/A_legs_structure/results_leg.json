@@ -42,7 +42,7 @@
   "OK"
  ],
  "knee dead length left, needed at least": [
-  0.6349999999999999,
+  0.6649999999999999,
   0.562,
   "m",
   "OK"
@@ -564,13 +564,13 @@
   "OK"
  ],
  "hip bush pressure x speed in stance": [
-  0.005031552629469705,
+  0.004630809499688932,
   1.05,
   "MPa.m/s",
   "OK"
  ],
  "kingpin bush pressure x speed in stance": [
-  0.23368145040699745,
+  0.21506965347192683,
   1.05,
   "MPa.m/s",
   "OK"

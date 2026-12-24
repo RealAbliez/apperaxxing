@@ -17,7 +17,7 @@ def cylbar(which,F): n=LK[which]['n']; return np.where(F>0,F/AR(BO[which]),-F/(A
 NL=lambda k,v:max(LD['foot'][k],v)*1e3; KH=P['calc']['horiz_to_vert_leg_load']
 N1,N4,N5=NL('W1_walking_vertical_incl_1.3',263.),NL('W4_leg_lost_static_vertical',373.),NL('W5_one_more_foot_not_bearing_static',365.); N4D=485e3
 KM=f.masses(C,'walk')[0]/sum(i['kg'] for i in C['masses'])      # the one mass rule: the list holds real masses, loads are taken at machine.max_mass_kg (D-22), so weights are list x KM. No separate growth factor anywhere
-GOWN=('tibia','coxa','ball neck','stud root','yaw bracket','front yaw bracket','front deck strip','bracket eye','hip cheek eye','knee cheek eye','front bracket','bracket plate')      # parts package G took over in P2-0.8: figures below are first sizing only, no pass is claimed here
+GOWN=('tibia','coxa','ball neck','stud root','yaw bracket','front yaw bracket','front deck strip','station deck strip','station strip','bulkhead to deck fillet across','bracket eye','hip cheek eye','knee cheek eye','front bracket','bracket plate')      # parts package G took over in P2-0.8: figures below are first sizing only, no pass is claimed here
 LEAN=LD['foot']['W4_W5_lean_deg']; T20=math.tan(math.radians(LEAN)); RR=LD['foot']['pose_range']['reach_from_hip_m']
 def rows(*a): return np.stack([np.asarray(x,float) for x in np.broadcast_arrays(*a)],-1)
 def pose(r,d,N,h,q):

@@ -1,16 +1,30 @@
 {
- "W1 envelope, reach 1.40-1.86, foot +/-0.93": [
+ "W1 envelope, reach 1.40-1.86, foot +/-0.93: pairs of A and B parts": [
+  0.027544716066021793,
+  0.01,
+  "m",
+  "OK",
+  "knee cylinder base eye to femur"
+ ],
+ "W1 envelope, reach 1.40-1.86, foot +/-0.93: pairs with a tibia, coxa or bracket (package G)": [
   0.000812331985820427,
   0.01,
   "m",
-  "FAIL",
+  "G",
   "knee cylinder barrel to tibia box below the opening"
  ],
- "wide envelope, reach 1.07-2.03, foot +/-0.93, inside the strokes": [
+ "wide envelope, reach 1.07-2.03, foot +/-0.93, inside the strokes: pairs of A and B parts": [
+  0.02754464492888834,
+  0.01,
+  "m",
+  "OK",
+  "knee cylinder base eye to femur"
+ ],
+ "wide envelope, reach 1.07-2.03, foot +/-0.93, inside the strokes: pairs with a tibia, coxa or bracket (package G)": [
   -0.024379332641297158,
   0.01,
   "m",
-  "FAIL",
+  "G",
   "knee cylinder barrel to tibia box below the opening"
  ],
  "hip barrel to femur side": [

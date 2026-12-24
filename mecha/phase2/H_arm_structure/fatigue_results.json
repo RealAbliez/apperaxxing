@@ -2,20 +2,6 @@
 "hitch28 nominal": [
 {
 "plate": "side plate",
-"to": "low ledge+side plate (one piece)",
-"at": [
-134,
--157,
-261
-],
-"kind": "along",
-"life_h": 3611,
-"need_factor": 0.96,
-"range_MPa": 75,
-"direction": 4
-},
-{
-"plate": "side plate",
 "to": "ledge+side plate (one piece)",
 "at": [
 -287,
@@ -23,23 +9,23 @@
 261
 ],
 "kind": "along",
-"life_h": 4041,
-"need_factor": 0.94,
-"range_MPa": 85,
+"life_h": 1987,
+"need_factor": 1.09,
+"range_MPa": 110,
 "direction": 5
 },
 {
-"plate": "lower plate",
-"to": "low ledge (flush)",
+"plate": "side plate",
+"to": "low ledge+side plate (one piece)",
 "at": [
-156,
--171,
-171
+154,
+-170,
+261
 ],
-"kind": "across",
-"life_h": 5246,
-"need_factor": 0.89,
-"range_MPa": 54,
+"kind": "along",
+"life_h": 2200,
+"need_factor": 1.06,
+"range_MPa": 90,
 "direction": 4
 },
 {
@@ -51,10 +37,24 @@
 261
 ],
 "kind": "across",
-"life_h": 5252,
-"need_factor": 0.89,
-"range_MPa": 71,
+"life_h": 2816,
+"need_factor": 1.01,
+"range_MPa": 88,
 "direction": 5
+},
+{
+"plate": "lower plate",
+"to": "low ledge (flush)",
+"at": [
+156,
+-171,
+171
+],
+"kind": "across",
+"life_h": 2826,
+"need_factor": 1.01,
+"range_MPa": 68,
+"direction": 4
 },
 {
 "plate": "side plate",
@@ -65,9 +65,9 @@
 261
 ],
 "kind": "across",
-"life_h": 6385,
-"need_factor": 0.86,
-"range_MPa": 53,
+"life_h": 3103,
+"need_factor": 0.99,
+"range_MPa": 71,
 "direction": 4
 },
 {
@@ -79,9 +79,9 @@
 261
 ],
 "kind": "across",
-"life_h": 8039,
-"need_factor": 0.82,
-"range_MPa": 74,
+"life_h": 3594,
+"need_factor": 0.96,
+"range_MPa": 97,
 "direction": 5
 },
 {
@@ -93,9 +93,9 @@
 14
 ],
 "kind": "along",
-"life_h": 10566,
-"need_factor": 0.78,
-"range_MPa": 44,
+"life_h": 4326,
+"need_factor": 0.93,
+"range_MPa": 60,
 "direction": 4
 },
 {
@@ -104,12 +104,12 @@
 "at": [
 278,
 -250,
-71
+43
 ],
 "kind": "along",
-"life_h": 13305,
-"need_factor": 0.74,
-"range_MPa": 42,
+"life_h": 5340,
+"need_factor": 0.89,
+"range_MPa": 56,
 "direction": 4
 },
 {
@@ -121,9 +121,9 @@
 261
 ],
 "kind": "across",
-"life_h": 13848,
-"need_factor": 0.74,
-"range_MPa": 60,
+"life_h": 6170,
+"need_factor": 0.87,
+"range_MPa": 75,
 "direction": 5
 },
 {
@@ -135,38 +135,38 @@
 261
 ],
 "kind": "along",
-"life_h": 15245,
-"need_factor": 0.72,
-"range_MPa": 66,
+"life_h": 6271,
+"need_factor": 0.86,
+"range_MPa": 85,
 "direction": 5
 },
 {
-"plate": "low ledge",
-"to": "lower plate (flush)",
+"plate": "side plate",
+"to": "ledge+side plate (one piece)",
 "at": [
-156,
--171,
-171
-],
-"kind": "across",
-"life_h": 18225,
-"need_factor": 0.7,
-"range_MPa": 41,
-"direction": 4
-},
-{
-"plate": "ledge",
-"to": "side plate (one piece)",
-"at": [
--287,
-409,
+-101,
+422,
 261
 ],
 "kind": "along",
-"life_h": 19482,
-"need_factor": 0.69,
-"range_MPa": 62,
+"life_h": 6484,
+"need_factor": 0.86,
+"range_MPa": 79,
 "direction": 5
+},
+{
+"plate": "flange upstand",
+"to": "side plate (flush)",
+"at": [
+205,
+-189,
+261
+],
+"kind": "across",
+"life_h": 7446,
+"need_factor": 0.83,
+"range_MPa": 61,
+"direction": 4
 }
 ],
 "stick34 nominal": [
@@ -341,62 +341,6 @@
 ],
 "boom42 nominal": [
 {
-"plate": "foot plate",
-"to": "foot plate+ledge (one piece)",
-"at": [
-330,
--166,
-283
-],
-"kind": "across",
-"life_h": 5803,
-"need_factor": 0.88,
-"range_MPa": 68,
-"direction": 6
-},
-{
-"plate": "fork plate",
-"to": "lift boss (one piece)",
-"at": [
-2340,
--273,
-283
-],
-"kind": "across",
-"life_h": 7176,
-"need_factor": 0.84,
-"range_MPa": 67,
-"direction": 6
-},
-{
-"plate": "web",
-"to": "bottom flange+web",
-"at": [
-620,
--305,
-283
-],
-"kind": "along",
-"life_h": 7517,
-"need_factor": 0.83,
-"range_MPa": 56,
-"direction": 6
-},
-{
-"plate": "lift tube",
-"to": "bottom flange+lift tube",
-"at": [
-2074,
--338,
-130
-],
-"kind": "along",
-"life_h": 9207,
-"need_factor": 0.8,
-"range_MPa": 51,
-"direction": 6
-},
-{
 "plate": "web",
 "to": "top flange+web",
 "at": [
@@ -405,9 +349,9 @@
 283
 ],
 "kind": "along",
-"life_h": 10143,
-"need_factor": 0.78,
-"range_MPa": 58,
+"life_h": 4522,
+"need_factor": 0.92,
+"range_MPa": 77,
 "direction": 4
 },
 {
@@ -419,10 +363,66 @@
 283
 ],
 "kind": "across",
-"life_h": 10576,
-"need_factor": 0.78,
-"range_MPa": 71,
+"life_h": 4761,
+"need_factor": 0.91,
+"range_MPa": 94,
 "direction": 4
+},
+{
+"plate": "foot plate",
+"to": "foot plate+ledge (one piece)",
+"at": [
+330,
+-166,
+283
+],
+"kind": "across",
+"life_h": 4911,
+"need_factor": 0.91,
+"range_MPa": 77,
+"direction": 6
+},
+{
+"plate": "web",
+"to": "bottom flange+web",
+"at": [
+620,
+-305,
+283
+],
+"kind": "along",
+"life_h": 5323,
+"need_factor": 0.89,
+"range_MPa": 69,
+"direction": 6
+},
+{
+"plate": "lift tube",
+"to": "bottom flange+lift tube",
+"at": [
+2074,
+-338,
+130
+],
+"kind": "along",
+"life_h": 5371,
+"need_factor": 0.89,
+"range_MPa": 60,
+"direction": 6
+},
+{
+"plate": "fork plate",
+"to": "lift boss (one piece)",
+"at": [
+2340,
+-273,
+283
+],
+"kind": "across",
+"life_h": 6282,
+"need_factor": 0.86,
+"range_MPa": 75,
+"direction": 6
 },
 {
 "plate": "web",
@@ -433,9 +433,9 @@
 283
 ],
 "kind": "along",
-"life_h": 11476,
-"need_factor": 0.76,
-"range_MPa": 56,
+"life_h": 7191,
+"need_factor": 0.84,
+"range_MPa": 65,
 "direction": 7
 },
 {
@@ -447,9 +447,9 @@
 283
 ],
 "kind": "along",
-"life_h": 12349,
-"need_factor": 0.75,
-"range_MPa": 63,
+"life_h": 7688,
+"need_factor": 0.83,
+"range_MPa": 70,
 "direction": 5
 },
 {
@@ -461,24 +461,24 @@
 283
 ],
 "kind": "along",
-"life_h": 13477,
-"need_factor": 0.74,
-"range_MPa": 69,
+"life_h": 8198,
+"need_factor": 0.82,
+"range_MPa": 80,
 "direction": 7
 },
 {
-"plate": "lift boss",
-"to": "lift collar (one piece)",
+"plate": "cylinder base boss",
+"to": "foot plate (one piece)",
 "at": [
-2276,
--297,
+360,
+464,
 283
 ],
-"kind": "across",
-"life_h": 15732,
-"need_factor": 0.72,
-"range_MPa": 58,
-"direction": 6
+"kind": "along",
+"life_h": 8348,
+"need_factor": 0.81,
+"range_MPa": 86,
+"direction": 5
 },
 {
 "plate": "web",
@@ -489,23 +489,23 @@
 283
 ],
 "kind": "across",
-"life_h": 16963,
-"need_factor": 0.71,
-"range_MPa": 54,
+"life_h": 11434,
+"need_factor": 0.77,
+"range_MPa": 67,
 "direction": 6
 },
 {
-"plate": "ledge",
-"to": "ledge (one piece)",
+"plate": "bottom flange",
+"to": "web",
 "at": [
-330,
--265,
-268
+738,
+-307,
+283
 ],
 "kind": "along",
-"life_h": 17224,
-"need_factor": 0.71,
-"range_MPa": 57,
+"life_h": 12816,
+"need_factor": 0.75,
+"range_MPa": 58,
 "direction": 6
 }
 ],

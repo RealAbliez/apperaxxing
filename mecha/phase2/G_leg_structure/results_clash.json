@@ -1,0 +1,834 @@
+{
+ "poses": 1034,
+ "yaw_deg": [
+  -35,
+  35
+ ],
+ "pairs_within_120": 217,
+ "pairs_further": 627,
+ "need_mm": 10,
+ "under": [],
+ "closest": [
+  [
+   10.0,
+   "yaw barrel -1",
+   "frame side web",
+   [
+    0,
+    0,
+    -35
+   ]
+  ],
+  [
+   10.5,
+   "hip-lug bosses",
+   "tibia cheeks",
+   [
+    1.17,
+    -0.51,
+    0
+   ]
+  ],
+  [
+   10.5,
+   "yaw barrel 1",
+   "frame side web",
+   [
+    0,
+    0,
+    35
+   ]
+  ],
+  [
+   11.0,
+   "hip-cylinder base pins",
+   "femur webs with bracket",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   11.3,
+   "coxa cheeks",
+   "hip base eyes",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   11.7,
+   "coxa decks and rear flange",
+   "femur flanges",
+   [
+    1.29,
+    0.93,
+    0
+   ]
+  ],
+  [
+   11.7,
+   "hip-lug pin",
+   "tibia cheeks",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   12.0,
+   "femur knee hub",
+   "tibia cheeks",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   12.0,
+   "femur webs with bracket",
+   "tibia cheeks",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   12.2,
+   "yaw barrel -1",
+   "yaw tray",
+   [
+    0,
+    0,
+    -35
+   ]
+  ],
+  [
+   12.2,
+   "yaw barrel 1",
+   "yaw tray",
+   [
+    0,
+    0,
+    35
+   ]
+  ],
+  [
+   13.9,
+   "coxa cheeks",
+   "yaw rod eye -1",
+   [
+    1.02,
+    0.03,
+    -20
+   ]
+  ],
+  [
+   13.9,
+   "coxa cheeks",
+   "yaw rod eye 1",
+   [
+    1.02,
+    0.03,
+    20
+   ]
+  ],
+  [
+   15.2,
+   "coxa rear and closing plates",
+   "yaw rod eye -1",
+   [
+    1.02,
+    0.03,
+    -20
+   ]
+  ],
+  [
+   15.2,
+   "coxa rear and closing plates",
+   "yaw rod eye 1",
+   [
+    1.02,
+    0.03,
+    20
+   ]
+  ],
+  [
+   15.3,
+   "coxa yaw arm plates",
+   "yaw rod -1",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   15.3,
+   "coxa yaw arm plates",
+   "yaw rod 1",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   15.5,
+   "coxa cheeks",
+   "femur hip hub",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   15.5,
+   "coxa cheeks",
+   "femur webs with bracket",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   15.6,
+   "femur webs with bracket",
+   "hip barrels",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   16.5,
+   "coxa decks and rear flange",
+   "hip base eyes",
+   [
+    1.77,
+    -0.57,
+    0
+   ]
+  ],
+  [
+   16.6,
+   "coxa decks and rear flange",
+   "femur webs with bracket",
+   [
+    1.29,
+    0.93,
+    0
+   ]
+  ],
+  [
+   17.0,
+   "coxa decks and rear flange",
+   "yaw brackets",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   17.3,
+   "coxa outer webs and flanges",
+   "hip base eyes",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   17.5,
+   "tibia cheeks",
+   "hip rod eyes",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   20.5,
+   "coxa yaw arm plates",
+   "yaw rod eye -1",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   20.5,
+   "coxa yaw arm plates",
+   "yaw rod eye 1",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   21.2,
+   "coxa rear and closing plates",
+   "yaw rod -1",
+   [
+    1.02,
+    0.03,
+    35
+   ]
+  ],
+  [
+   21.2,
+   "coxa rear and closing plates",
+   "yaw rod 1",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   21.6,
+   "coxa cheeks",
+   "yaw rod -1",
+   [
+    1.02,
+    0.03,
+    35
+   ]
+  ],
+  [
+   21.6,
+   "coxa cheeks",
+   "yaw rod 1",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   22.5,
+   "hip-cylinder base pins",
+   "femur flanges",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   22.6,
+   "tibia box plates",
+   "knee barrel",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   23.5,
+   "femur flanges",
+   "tibia cheeks",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   27.0,
+   "coxa cheeks",
+   "femur flanges",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   27.1,
+   "femur flanges",
+   "hip barrels",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   27.3,
+   "coxa outer webs and flanges",
+   "hip barrels",
+   [
+    1.29,
+    0.93,
+    0
+   ]
+  ],
+  [
+   27.3,
+   "hip pin",
+   "femur flanges",
+   [
+    1.62,
+    0.15,
+    0
+   ]
+  ],
+  [
+   29.0,
+   "coxa outer webs and flanges",
+   "femur webs with bracket",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   29.0,
+   "femur flanges",
+   "knee base eye",
+   [
+    1.87,
+    0.93,
+    0
+   ]
+  ],
+  [
+   30.1,
+   "coxa outer webs and flanges",
+   "yaw brackets",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   32.1,
+   "coxa yaw arm plates",
+   "yaw barrel 1",
+   [
+    1.02,
+    0.03,
+    35
+   ]
+  ],
+  [
+   32.7,
+   "coxa yaw arm plates",
+   "yaw barrel -1",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   34.5,
+   "coxa cheeks",
+   "yaw brackets",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   34.5,
+   "coxa rear and closing plates",
+   "yaw brackets",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   35.0,
+   "femur flanges",
+   "knee pin",
+   [
+    1.62,
+    0.39,
+    0
+   ]
+  ],
+  [
+   37.2,
+   "tibia box plates",
+   "knee rod eye",
+   [
+    1.29,
+    -0.36,
+    0
+   ]
+  ],
+  [
+   40.0,
+   "coxa cheeks",
+   "hip barrels",
+   [
+    1.65,
+    0.93,
+    0
+   ]
+  ],
+  [
+   40.5,
+   "coxa outer webs and flanges",
+   "femur flanges",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   40.6,
+   "femur webs with bracket",
+   "tibia box plates",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   43.1,
+   "femur flanges",
+   "knee barrel",
+   [
+    1.87,
+    0.93,
+    0
+   ]
+  ],
+  [
+   44.8,
+   "femur flanges",
+   "tibia box plates",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   49.8,
+   "femur webs with bracket",
+   "knee barrel",
+   [
+    1.87,
+    0.93,
+    0
+   ]
+  ],
+  [
+   49.8,
+   "hip-lug bosses",
+   "hip rods",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   51.9,
+   "yaw barrel -1",
+   "bulkheads and continuation plates",
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  [
+   51.9,
+   "yaw barrel 1",
+   "bulkheads and continuation plates",
+   [
+    0,
+    0,
+    0
+   ]
+  ],
+  [
+   52.5,
+   "hip-lug bosses",
+   "hip barrels",
+   [
+    1.65,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   53.8,
+   "coxa outer webs and flanges",
+   "yaw rod eye -1",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   53.8,
+   "coxa outer webs and flanges",
+   "yaw rod eye 1",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   59.0,
+   "coxa rear and closing plates",
+   "femur webs with bracket",
+   [
+    1.29,
+    0.48,
+    0
+   ]
+  ],
+  [
+   60.0,
+   "hip-lug bosses",
+   "hip rod eyes",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   64.8,
+   "femur webs with bracket",
+   "hip rods",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   65.2,
+   "coxa rear and closing plates",
+   "kingpins",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   66.1,
+   "femur knee hub",
+   "tibia box plates",
+   [
+    1.35,
+    0.06,
+    0
+   ]
+  ],
+  [
+   68.9,
+   "tibia cheeks",
+   "hip rods",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   71.9,
+   "yaw arm pin -1",
+   "yaw barrel -1",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   71.9,
+   "yaw arm pin 1",
+   "yaw barrel 1",
+   [
+    1.02,
+    0.03,
+    35
+   ]
+  ],
+  [
+   74.8,
+   "femur webs with bracket",
+   "hip base eyes",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   74.8,
+   "tibia box plates",
+   "knee rod",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   75.0,
+   "femur webs with bracket",
+   "hip rod eyes",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   75.0,
+   "femur webs with bracket",
+   "knee base eye",
+   [
+    1.02,
+    0.03,
+    0
+   ]
+  ],
+  [
+   76.3,
+   "king tube",
+   "yaw rod -1",
+   [
+    1.02,
+    0.03,
+    35
+   ]
+  ],
+  [
+   76.3,
+   "king tube",
+   "yaw rod 1",
+   [
+    1.02,
+    0.03,
+    -35
+   ]
+  ],
+  [
+   78.7,
+   "coxa rear and closing plates",
+   "femur hip hub",
+   [
+    1.62,
+    -0.54,
+    0
+   ]
+  ],
+  [
+   83.8,
+   "yaw base eye -1",
+   "bulkheads and continuation plates",
+   [
+    0,
+    0,
+    -35
+   ]
+  ],
+  [
+   83.8,
+   "yaw base eye 1",
+   "bulkheads and continuation plates",
+   [
+    0,
+    0,
+    -35
+   ]
+  ],
+  [
+   84.8,
+   "knee-cylinder base pin",
+   "knee barrel",
+   [
+    1.87,
+    0.93,
+    0
+   ]
+  ],
+  [
+   86.3,
+   "femur flanges",
+   "hip base eyes",
+   [
+    1.29,
+    -0.93,
+    0
+   ]
+  ],
+  [
+   88.9,
+   "coxa outer webs and flanges",
+   "femur hip hub",
+   [
+    1.71,
+    -0.42,
+    0
+   ]
+  ],
+  [
+   90.9,
+   "coxa cheeks",
+   "yaw barrel -1",
+   [
+    1.02,
+    0.03,
+    -28
+   ]
+  ]
+ ],
+ "pinned_by_intent": {
+  "femur hip hub / hip pin": "pin in its bushes",
+  "femur webs with bracket / hip pin": "pin in its bushes",
+  "femur knee hub / knee pin": "pin in its bushes",
+  "femur webs with bracket / knee pin": "pin in its bushes",
+  "hip base eyes / hip-cylinder base pins": "pinned",
+  "hip rod eyes / hip-lug pin": "pinned",
+  "knee base eye / knee-cylinder base pin": "pinned",
+  "knee rod eye / knee-cylinder lug pin": "pinned",
+  "hip rods / hip-lug pin": "pinned",
+  "knee rod / knee-cylinder lug pin": "pinned",
+  "hip barrels / hip rods": "one cylinder",
+  "knee barrel / knee rod": "one cylinder",
+  "hip base eyes / hip rods": "one cylinder",
+  "knee base eye / knee rod": "one cylinder",
+  "hip barrels / hip rod eyes": "one cylinder, stroke end checked by stroke filter",
+  "knee barrel / knee rod eye": "one cylinder, stroke end checked by stroke filter",
+  "king tube / kingpins": "kingpin joint",
+  "coxa decks and rear flange / kingpins": "kingpin joint",
+  "king tube / yaw brackets": "kingpin joint: bush housing over the king tube end"
+ }
+}

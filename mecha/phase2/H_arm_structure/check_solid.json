@@ -1,0 +1,21 @@
+{
+ "bar": {
+  "tip_mm": 3.709,
+  "hand_mm": 3.739,
+  "stress": -46.9,
+  "hand": -46.9
+ },
+ "hole, 100 MPa pull": {
+  "peak": 320,
+  "known": "about 300 to 310 (factor 3.0 on the gross stress for a 0.1 wide hole, a little more at mid thickness)"
+ },
+ "largest error of a unit load, share": {
+  "boom": 0.0,
+  "stick": 0.0,
+  "hitch": 0.0
+ },
+ "hitch against CalculiX": {
+  "largest_move_mm": 2.4649,
+  "largest_difference_mm": 5.2e-07
+ }
+}

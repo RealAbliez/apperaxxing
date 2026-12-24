@@ -102,10 +102,10 @@ def many(H,cat,gam,five):
     o=np.empty(H.shape[0]); 
     for i in range(H.shape[0]): o[i]=damage(H[i],cat[i],gam,five)
     return o
-TT=1200/13; DT=.025; NT_=int(round(TT/DT)); FQ=np.fft.rfftfreq(NT_,DT); WORK=[k for k in POSES if k.startswith('work')]
+TT=1200/13; DT=.0125; FCUT=40.; NT_=int(round(TT/DT)); FQ=np.fft.rfftfreq(NT_,DT); WORK=[k for k in POSES if k.startswith('work')]
 def drive(rng,hx,sw,cov=.2,tau=.0104):
-    """spectrum of the tool force, kN: swing amplitudes at multiples of drum speed (random phase) + pick scatter"""
-    df=FQ[1]; X=np.sqrt(4*tau/(1+(2*math.pi*FQ*tau)**2)*df)*FMEAN*cov*np.sqrt(-np.log(rng.uniform(size=len(FQ))))*np.exp(2j*np.pi*rng.uniform(size=len(FQ))); X[0]=0; X[-1]=0
+    """spectrum of the tool force, kN: swing amplitudes at multiples of drum speed (random phase) + pick scatter. X are peak heights: a one-sided density S gives a mean square S df = X^2/2, so X = sqrt(2 S df)"""
+    df=FQ[1]; X=np.sqrt(2*4*tau/(1+(2*math.pi*FQ*tau)**2)*df)*FMEAN*cov*np.sqrt(-np.log(rng.uniform(size=len(FQ))))*np.exp(2j*np.pi*rng.uniform(size=len(FQ))); X[0]=0; X[-1]=0
     for n,a in hx.items(): X[int(round(n*RPM/60/df))]+=sw*FMEAN*a*np.exp(2j*np.pi*rng.uniform())
     return X
 def dirset(q3,side=.2):
@@ -117,7 +117,7 @@ def screened(R,var='nominal',keep=.2,TS=None,**k):
     S,info=TS or toes(R); _,t=life(R,var,poses=WORK[::6],verbose=False,TS=(S,info),**k); w=t.reshape(-1,2).max(1); q=np.argsort(-w)[:max(60,int(keep*len(w)))]; return life(R,var,TS=(S[np.stack([2*q,2*q+1],1).ravel()],[info[i] for i in q]),**k)
 def life(R,var='nominal',sw=.5,hours=3000.,gam=1.35,poses=None,top=12,verbose=True,TS=None,size=True):
     S,info=TS or toes(R); v=VAR[var]; hx=v.get('hx',HX); poses=poses or WORK; rng=np.random.default_rng(3); n=len(S); D=np.zeros((8,n,3)); th=np.array([i[3] for i in info]).repeat(2); kd=np.array([i[4] for i in info]).repeat(2); one=kd==1; ks=np.where(one,1.,np.minimum(1,(25/th)**.2)) if size else np.ones(n); cats=[np.where(one,CAT['parent'][c],np.where(kd==2,CAT['flush'][c],CAT['weld'][c])) for c in range(3)]; reps=hours*3600/TT/len(poses); mx=np.zeros((n,3))
-    fi=np.nonzero(FQ<12.5)[0]
+    fi=np.nonzero(FQ<FCUT)[0]
     for k in poses:
         q=POSES[k]; d=Dyn(q,**v); Fi=d.force(FQ[fi]); 
         um={s:unitmap(R,q,d,dict(S=float(s),W=float(s),E=0.)) for s in (1,-1)}

@@ -15,6 +15,21 @@ def strip(pts,t,y0,y1,side=0):
     return prism([*(P+m),*(P-m)[::-1]],y0,y1)
 def cyl(p0,p1,r):     # round bar between 3D points
     a,b=np.array(p0,float),np.array(p1,float); L=np.linalg.norm(b-a); return cq.Workplane(cq.Plane(tuple(a),normal=tuple((b-a)/L))).circle(r).extrude(L)
+def flare(p0,p1,t,yf,ye,r,run0=0.,run1=0.,ri=None):
+    """weld ledge machined from the side plate: bar of thickness t along p0-p1, from the plate face |y| = yf inwards to ye, floor radius r on both sides (ri: the side to the right of p0-p1). run0, run1: arc radius of the run-out at that end, tangent to the plate face, 0 for none"""
+    p0,p1=np.array(p0,float),np.array(p1,float); L=np.linalg.norm(p1-p0); d=(p1-p0)/L; H_=yf-ye; ov=3.; ri=r if ri is None else ri
+    # local plane: u along the thickness, v height above the plate face
+    w=cq.Workplane(cq.Plane(origin=(p0[0],yf,p0[1]),xDir=(-d[1],0,d[0]),normal=(d[0],0,d[1])))      # local y then is n x xDir = -Y (inwards)
+    s=1 if w.plane.yDir.y<0 else -1; q=math.sqrt(.5); P=lambda a,b:(a,s*b); k=w.moveTo(*P(-t/2-ri,-ov)).lineTo(*P(-t/2-ri,0)).threePointArc(P(-t/2-ri*(1-q),ri*(1-q)),P(-t/2,ri)).lineTo(*P(-t/2,H_)).lineTo(*P(t/2,H_)).lineTo(*P(t/2,r)).threePointArc(P(t/2+r*(1-q),r*(1-q)),P(t/2+r,0)).lineTo(*P(t/2+r,-ov)).close().extrude(L)
+    for R,o,e in ((run0,p0,d),(run1,p1,-d)):
+        if R:       # cylinder of radius R above the plate face; it dips 0.4 mm into the face, so the run-out ends at a clean line
+            dl=math.sqrt(max(0,2*R*H_-H_*H_)) if H_<R else R; pl=cq.Plane(origin=(o[0],yf,o[1]),xDir=(e[0],0,e[1]),normal=(-e[1],0,e[0])); c=cq.Workplane(pl); sg=1 if pl.yDir.y<0 else -1; a=.25; v=lambda x:R-.4-math.sqrt(R*R-x*x)
+            k=k.cut(c.moveTo(-50,sg*v(0)).lineTo(0,sg*v(0)).threePointArc((dl*.55,sg*v(dl*.55)),(dl,sg*v(dl))).lineTo(dl,sg*(H_+40)).lineTo(-50,sg*(H_+40)).close().extrude(300,both=True))
+    return k
+def scoop(p0,p1,yf,a,m=4.):
+    """tool that hollows the free end of a cross plate and its ledges in one sweep: depth a*sqrt(1-(|y|/yf)^m), nearly flat in the middle and running out into the side plate faces at |y| = yf with radius m a^2/(2 yf). p0: free end, towards p1"""
+    p0,p1=np.array(p0,float),np.array(p1,float); d=(p1-p0)/np.linalg.norm(p1-p0); b=yf+.4; pl=cq.Plane(origin=(p0[0],0,p0[1]),xDir=(d[0],0,d[1]),normal=(-d[1],0,d[0])); th=np.linspace(-math.pi/2,math.pi/2,25); q=[(a*math.cos(k),b*np.sign(math.sin(k))*abs(math.sin(k))**(2/m)) for k in th]; q[0]=(0.,-b); q[-1]=(0.,b)
+    return cq.Workplane(pl).moveTo(-90,-b).lineTo(0,-b).spline(q[1:],includeCurrent=True).lineTo(-90,b).close().extrude(130,both=True)
 def fuse(*w):
     o=w[0]
     for x in w[1:]: o=o.union(x)
@@ -65,13 +80,23 @@ def stick():
     for p,d in ((TL_,k['tail_hole']),(TB_,k['tb_hole']),((0,0),k['el_tube'][1]),(W_,k['wr_tube'][1])): w=w.cut(disc(p,d/2,-400,400))
     return w
 def hitch_outline():
-    h=Hh; return hull([((0,0),h['wr_R']),(TR_,h['ti_R'])],[(255,-250),(255,450),(75,-195)])
+    h=Hh; return hull([((0,0),h['wr_R']),(TR_,h['ti_R'])],[(255,-250),(255,450),(h['low'][1][0],h['low'][1][1]-h['low_t']/2)])
+def rpoly(pts,r):
+    """polygon with rounded corners, as a wire in the XZ plane"""
+    P=[np.array(p,float) for p in pts]; n=len(P); w=None
+    for i in range(n):
+        a,b,c=P[i-1],P[i],P[(i+1)%n]; e,f=(a-b)/np.linalg.norm(a-b),(c-b)/np.linalg.norm(c-b); an=math.acos(np.clip(e@f,-1,1)); l=min(r/math.tan(an/2),.45*np.linalg.norm(a-b),.45*np.linalg.norm(c-b)); rr=l*math.tan(an/2); m=(e+f)/np.linalg.norm(e+f); o=b+m*rr/math.sin(an/2); q=o-m*rr; s,g=b+e*l,b+f*l
+        w=(cq.Workplane('XZ').moveTo(*s) if w is None else w.lineTo(*s)).threePointArc(tuple(q),tuple(g))
+    return w.close()
 def hitch():
-    h=Hh; y=HY; s=h['side_t']/2; side=fuse(prism(hitch_outline(),y-s,y+s),disc((0,0),h['wr_R'],*h['wr_y']),disc(TR_,h['ti_R'],*h['ti_y'])); pk=h['pocket_t']/2; side=side.cut(prism(h['pocket'],y-s-1,y-pk)).cut(prism(h['pocket'],y+pk,y+s+1)); w=both(side)
-    a,t,hol=h['flange']; w=w.union(cq.Workplane('YZ',origin=(300-t,0,EO*1e3)).rect(a,a).circle(hol/2).extrude(t))
-    for pl,tt,dp in ((h['top'],h['top_t'],h['scoop'][0]),(h['low'],h['low_t'],h['scoop'][1])):
-        yy=y-s; x1=pl[-1][0]; P=[(x1-200,-yy),*[(x1+dp*(1-abs(v)**3),v*yy) for v in np.linspace(-1,1,21)],(x1-200,yy)]; w=w.union(strip(pl,tt,-yy,yy).cut(cq.Workplane('XY',origin=(0,0,-300)).polyline(P).close().extrude(900)))
-    yy=y-s; x1=h['low'][-1][0]; lg=strip(h['low'],h['low_ledge_t'],yy-h['ledge'],yy+1); w=w.union(both(lg.cut(cq.Workplane('XY').box(200,900,900).translate((278+100,0,-250)))))       # thicker weld ledges of the lower plate, one piece with the side plates
+    h=Hh; y=HY; s=h['side_t']/2; yf=y-s; yi=yf-h['ledge']; ol=hitch_outline(); side=fuse(prism(ol,yf,y+s),disc((0,0),h['wr_R'],*h['wr_y']),disc(TR_,h['ti_R'],*h['ti_y'])); pk=h['pocket_t']/2
+    for y0,y1 in ((yf-1,y-pk),(y+pk,y+s+1)): side=side.cut(rpoly(h['pocket'],h['pocket_r']).extrude(-(y1-y0)).translate((0,y0,0)))
+    rf=h['rf']; top,low=h['top'],h['low']
+    w=both(side); a,t,hol=h['flange']; cr=None
+    for pl,tt,sc in ((top,h['top_t'],h['scoop_top']),(low,h['low_t'],h['scoop_low'])):
+        if not tt: continue
+        c=both(flare(pl[1],pl[0],tt,yf,yi,rf)).intersect(prism(ol,-y-90,y+90)).union(strip([pl[1],pl[0]],tt,-yi-2,yi+2)); w=w.union(c.cut(scoop(pl[1],pl[0],yf,sc,h['scoop_m'])))
+    w=w.union(cq.Workplane('YZ',origin=(300-t,0,EO*1e3)).rect(a,a).circle(hol/2).extrude(t))
     for p,d in (((0,0),h['wr_hole']),(TR_,h['ti_hole'])): w=w.cut(disc(p,d/2,-400,400))
     return w
 # ------------------------------------------------------------------ cylinders in their own frame: X from base pin to rod pin

@@ -1,0 +1,82 @@
+{
+ "coxa": {
+  "mesh_mm": 50.0,
+  "mass_now_kg": 878.0,
+  "mass_info_kg": 867.8,
+  "highest_mid_plate_MPa": {
+   "W1": [
+    154.0,
+    "outer web"
+   ],
+   "W4": [
+    177.2,
+    "top deck"
+   ],
+   "W4D": [
+    240.1,
+    "cheek"
+   ]
+  },
+  "shortest_life_h": 4907
+ },
+ "tibia": {
+  "mesh_mm": 45.0,
+  "mass_now_kg": 549.0,
+  "mass_info_kg": 506.9,
+  "highest_mid_plate_MPa": {
+   "W1": [
+    147.8,
+    "horn"
+   ],
+   "W4": [
+    187.7,
+    "cheek"
+   ],
+   "W4D": [
+    235.5,
+    "cheek"
+   ]
+  },
+  "shortest_life_h": 7352
+ },
+ "femur": {
+  "mesh_mm": 50.0,
+  "mass_now_kg": 666.2,
+  "mass_info_kg": 614.6,
+  "highest_mid_plate_MPa": {
+   "W1": [
+    206.0,
+    "web"
+   ],
+   "W4": [
+    267.8,
+    "web"
+   ],
+   "W4D": [
+    343.5,
+    "web"
+   ]
+  },
+  "shortest_life_h": 12682
+ },
+ "bay": {
+  "mesh_mm": 75.0,
+  "mass_now_kg": 895.3,
+  "mass_info_kg": 809.2,
+  "highest_mid_plate_MPa": {
+   "W1": [
+    247.7,
+    "bracket inner plate lower"
+   ],
+   "W4": [
+    298.7,
+    "bracket inner plate lower"
+   ],
+   "W4D": [
+    400.9,
+    "bracket inner plate lower"
+   ]
+  },
+  "shortest_life_h": 4664
+ }
+}

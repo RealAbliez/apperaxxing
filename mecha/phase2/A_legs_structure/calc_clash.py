@@ -66,7 +66,9 @@ class Set:
     def moved(s,M,t,c=(0,0,0)): o=Set.__new__(Set); o.n=s.n; M=np.array(M); c=np.array(c,float); o.p=[dict(V=(q['V']-c)@M.T+c+t,N=q['N']@M.T,E=q['E']@M.T) for q in s.p]; o.box(); return o
 RZ=lambda a: np.array([[math.cos(a),-math.sin(a),0],[math.sin(a),math.cos(a),0],[0,0,1.]])
 W={}; MAXD=.30; NT=[0]
+NOTEST='CLASH_NOTEST' in __import__('os').environ      # make_figure.py uses the solids only
 def test(A,B,state,same=False):
+    if NOTEST: return
     for i,j in aabb(A.lo,A.hi,B.lo,B.hi,MAXD):
         if same and (j<=i or A.n[i]==B.n[j]): continue
         k=(A.n[i],B.n[j]) if A.n[i]<=B.n[j] else (B.n[j],A.n[i]); w=W.get(k,(MAXD,))[0]; NT[0]+=1
@@ -75,13 +77,14 @@ def test(A,B,state,same=False):
             if 0<g<.06: g=max(g,exact(A.p[i],B.p[j]))
             if g<w: W[k]=(g,state)
 # ================================================================= bodies
-c_=CAT; ax=tuple(AXS[:2]); F={}; FP=fm.plates(); weld=lambda n: 'yaw bracket' if n.startswith('bracket') else 'bay plates inside the frame (G)' if n.startswith(('contin','bay')) and n!='bay web' else 'frame side web' if n=='bay web' else 'frame bottom deck' if n=='bottom frame' else 'frame bulkheads' if n=='ring gusset' else None if n.startswith('catcher') or n in('seat ring','seat step') else 'frame ring drum' if n in('ring drum',) else 'frame bulkheads' if n.startswith('bulk') else 'frame stiffeners' if n=='stiffener' else 'frame bottom deck' if 'bottom' in n else 'frame deck' if 'deck' in n else 'frame side web'
+c_=CAT; ax=tuple(AXS[:2]); F={}; FP=fm.plates(); weld=lambda n: 'yaw bracket' if n.startswith('bracket') else 'bay plates inside the frame (G)' if n.startswith(('contin','bay','yaw tray')) and n!='bay web' else 'frame side web' if n=='bay web' else 'frame bottom deck' if n=='bottom frame' else 'frame bulkheads' if n=='ring gusset' else None if n.startswith('catcher') or n in('seat ring','seat step') else 'frame ring drum' if n in('ring drum',) else 'frame bulkheads' if n.startswith('bulk') else 'frame stiffeners' if n=='stiffener' else 'frame bottom deck' if 'bottom' in n else 'frame deck' if 'deck' in n else 'frame side web'
 skip_=lambda a: math.cos(a)<0 and .37<.95*abs(math.sin(a))<.78      # drum windows for the slew cylinders
 for p in FP:
     k=weld(p['name'])
-    if k is None: continue
+    if k is None or 'ringy' in p: continue
+    if p['name']=='bay deck zone': d_=(p['t']-(STT if p['pts'][0][2]>1700 else STT)*1e3)/2*(-1 if p['pts'][0][2]>1700 else 1); p=dict(p,pts=[(a,b,c+d_) for a,b,c in p['pts']])      # thicker plates grow into the spine, outside faces flush (request to package G)
     if p['name'].startswith('deck inside'): s=plate(p); F.setdefault(k,[]).extend(s); continue
-    if k=='frame deck':      # decks stop at the seat ring
+    if k=='frame deck' or p['name']=='bay deck zone' and p['holes']:      # decks stop at the seat ring
         q=np.array(p['pts'])/1e3; x0,x1=q[:,0].min(),q[:,0].max(); y1=q[:,1].max(); t=p['t']/2e3; z=q[0,2]
         for sg in (1,-1):
             for a in np.linspace(x0,x1,max(2,int((x1-x0)/.12)+1))[:-1]:
@@ -92,12 +95,12 @@ for p in FP:
     if p['name']=='stiffener' and p['pts'][0][2]>1700:      # deck stiffeners run full height outside the ring drum and stop at it
         q=np.array(p['pts'])/1e3; y=q[0,1]
         for sg in ((1,-1) if y else (1,)):
-            F.setdefault(k,[]).append(box(q[:,0].min(),q[:,0].max(),sg*y-.004,sg*y+.004,FZT-.008-STFH,FZT-.008))
+            F.setdefault(k,[]).append(box(q[:,0].min(),q[:,0].max(),sg*y-.004,sg*y+.004,FZT-FTD-STFH,FZT-FTD))
         continue
     for mir in (False,True): F.setdefault(k,[]).extend(plate(p,mir))
 # things fixed to the frame
 xs=[BL['x0']+BL['pitch']*i for i in range(BL['n'][0])]; zt_=FZB-BL['gap']; F['ballast blocks, all 14']=[box(x,x+BL['lx'],*sorted((s*.015,s*(.015+BL['ly']))),zt_-BL['t'],zt_) for x in xs for s in (1,-1)]
-F['ballast bolts and nut plates']=[box(x+a-BNP/2,x+a+BNP/2,*sorted((s*(b-BNP/2),s*(b+BNP/2))),FZB+.008,FZB+.045) for x in xs for s in (1,-1) for a in BBA for b in BBB]
+F['ballast bolts and nut plates']=[box(x+a-BNP/2,x+a+BNP/2,*sorted((s*(b-BNP/2),s*(b+BNP/2))),FZB+FTBW,FZB+.047) for x in xs for s in (1,-1) for a in BBA for b in BBB]
 F['frame seat ring']=ringp(ax,.866,.980,c_['zs']-c_['ts'],2.135)+ringp(ax,c_['bi'],.866,c_['zs']-c_['ts'],c_['zs']); F['catcher lip ring']=ringp(ax,c_['bi'],c_['ro'],c_['zs'],c_['z0'])+ringp(ax,c_['rl'],c_['ro'],c_['z0'],c_['l0'])+ringp(ax,c_['ri'],c_['ro'],c_['l0'],c_['l1']); F['lip ring bolts, heads']=[tube((1+r*math.cos(rd(a)),r*math.sin(rd(a)),c_['zs']-c_['ts']-.023),(1+r*math.cos(rd(a)),r*math.sin(rd(a)),c_['zs']-c_['ts']),.030,6) for r,a in hook_bolts()]
 F['slew ring, inner']=ringp(ax,RING['Di']/2,.944,ZB-.154,ZB-.004); F['walkway, left']=[box(WK[0],WK[1],WK[2],WK[3],2.10,2.13)]+[box(x-.04,x+.04,1.05,WK[3],2.02,2.10) for x in (-.62,.20)]; F['walkway, right']=[box(WK[0],WKR,-WK[3],-WK[2],2.10,2.13)]+[box(x-.04,x+.04,-WK[3],-1.05,2.02,2.10) for x in (-.62,-.12)]
 for s,n in ((1,'left'),(-1,'right')): F[f'ladder, {n}, dropped']=[box(LAD[0],LAD[1],*sorted((s*WK[3],s*(WK[3]+.08))),.38,2.13)]; F[f'ladder, {n}, slid up']=[box(LAD[0],LAD[1],*sorted((s*WK[3],s*(WK[3]+.14))),1.20,2.13)]
@@ -159,7 +162,7 @@ for x,ids in ((4.5,'1'),(1.33,'2'),(-1.83,'3'),(-5.0,'4')):
             for side in (1,-1):
                 g=leg(r,d,rd(y),x,side); st=f'leg {"L" if side>0 else "R"}{ids}, reach {r}, foot {d:+.2f}, yaw {y}'; test(g,FR,st)
                 if ids in '23': [test(g,t,f'{st}, slew {a}') for a,t in zip(SL,TS)]
-JOINED=[('frame ','frame ','one weldment'),('yaw bracket','frame ','one weldment (package G)'),('bay plates inside the frame (G)','frame ','one weldment (package G)'),('bay plates inside the frame (G)','yaw bracket','one weldment (package G)'),('yaw cylinders','bay plates','pinned'),('yaw cylinders','frame side web','through the slots (package G)'),('yaw cylinders','yaw bracket','package G'),('yaw cylinders','leg: ','pinned to the coxa (package G)'),('catcher lip ring','frame ','one weldment'),('slew ring, inner','frame seat ring','bolted'),('slew ring, outer','torso base plate','bolted'),('slew ring, inner','slew ring, outer','the bearing itself'),('slew ring, inner','frame deck','bolted on the seat'),('catcher hook ring','torso base plate','welded'),('catcher lip ring','lip ring bolts','bolted'),('frame seat ring','lip ring bolts','bolted'),('slew stop lugs','torso base plate','welded'),('slew stop blocks','frame ','welded on the deck'),('slew travel lock housings','slew stop lugs','pin and bush'),('torso ','torso ','one weldment'),('shoulder forks','torso ','one weldment'),('cab mount beams','torso ','one weldment'),('cab mount beams','shoulder forks','one weldment'),('lift base tube','torso ','one weldment'),('lift base tube','shoulder forks','one weldment'),('lift base tube','rake post box','one weldment'),('cab mount beams','lift base tube','one weldment'),('cab mount beams','rake post box','one weldment'),('rake post box','torso ','one weldment'),('rake post box','shoulder forks','one weldment'),('slew crank','torso ','one weldment'),('slew crank','catcher hook ring','one weldment'),
+JOINED=[('slew stop blocks','bay plates','welded on the deck'),('frame ','frame ','one weldment'),('yaw bracket','frame ','one weldment (package G)'),('bay plates inside the frame (G)','frame ','one weldment (package G)'),('bay plates inside the frame (G)','yaw bracket','one weldment (package G)'),('yaw cylinders','bay plates','pinned'),('yaw cylinders','frame side web','through the slots (package G)'),('yaw cylinders','yaw bracket','package G'),('yaw cylinders','leg: ','pinned to the coxa (package G)'),('catcher lip ring','frame ','one weldment'),('slew ring, inner','frame seat ring','bolted'),('slew ring, outer','torso base plate','bolted'),('slew ring, inner','slew ring, outer','the bearing itself'),('slew ring, inner','frame deck','bolted on the seat'),('catcher hook ring','torso base plate','welded'),('catcher lip ring','lip ring bolts','bolted'),('frame seat ring','lip ring bolts','bolted'),('slew stop lugs','torso base plate','welded'),('slew stop blocks','frame ','welded on the deck'),('slew travel lock housings','slew stop lugs','pin and bush'),('torso ','torso ','one weldment'),('shoulder forks','torso ','one weldment'),('cab mount beams','torso ','one weldment'),('cab mount beams','shoulder forks','one weldment'),('lift base tube','torso ','one weldment'),('lift base tube','shoulder forks','one weldment'),('lift base tube','rake post box','one weldment'),('cab mount beams','lift base tube','one weldment'),('cab mount beams','rake post box','one weldment'),('rake post box','torso ','one weldment'),('rake post box','shoulder forks','one weldment'),('slew crank','torso ','one weldment'),('slew crank','catcher hook ring','one weldment'),
  ('ballast bolts and nut plates','frame bottom deck','loose nut plates on the deck'),('ballast bolts and nut plates','ballast blocks','bolted'),('walkway','frame side web','bolted brackets'),('ladder','walkway','hinged'),('ladder, left, dropped','ladder, left, slid up','same ladder'),('ladder, right, dropped','ladder, right, slid up','same ladder'),('slew cylinder base','frame ','welded'),('slew cylinder base','slew cylinders','pinned'),('slew cylinders','slew crank','pinned'),('slew travel lock housing','frame ','welded'),
  ('cab (D)','cab mount beams','bolted mounts, 20 mm pads'),('rake post and swing housing (C)','rake post box','bolted'),('boom shoulder bosses','boom (C)','one weldment'),('boom shoulder bosses','shoulder forks','pinned, 12 mm thrust washers'),('lift cylinders (C)','lift base tube','pinned'),('lift cylinders (C)','boom','pinned'),('rear step (CR-D10)','cab mount beams','bolted'),('leg: coxa','yaw bracket','kingpin joint: package G is resizing coxa and brackets (review B, C2)'),('leg valve banks (8)','frame side web','bolted'),('leg valve banks (8)','frame bulkheads','bolted'),('central valves under the cover','frame deck','mounted')]
 # running gaps and small static gaps that are intended: least clearance in mm that must remain
