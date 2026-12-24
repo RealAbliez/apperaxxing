@@ -113,3 +113,6 @@ Better: crowd as clean silhouettes in blue haze, haze carried into the wet groun
 
 # Critic, shot 2, round 4: 8.5/10, only minor problems
 1 ruled lines across the wet ground (cause: straight edges of the rectangular repair patches in the street shader, puddles stopped at them), 2 umbrella arm like a mannequin (935,445), 3 grating, planks, manhole look dry, 4 stepped edges on the right stall, 5 umbrella streaks like brushed metal. Tower nearer twenty storeys than forty. Rain over the red jacket like scratches, chalkboard W reads as V, milk cans too clean, sparks (1530,718), (993,173). Keep: figure on steam, umbrella crowd, lanterns, amber to blue split.
+
+# Ruled lines on the wet street: cured (commit 8dfe57f)
+Cause: vAux was a flat varying, so the street's wetness was one value per triangle of a 0.3 m grid. My first guess (rectangular repair patches) was wrong; the roughness view showed the triangles at once. `--view rough|albedo|normal|light|reflect|fog` at 4 passes takes about 5 s per view: use it before guessing.
