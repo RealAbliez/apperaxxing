@@ -116,3 +116,7 @@ Better: crowd as clean silhouettes in blue haze, haze carried into the wet groun
 
 # Ruled lines on the wet street: cured (commit 8dfe57f)
 Cause: vAux was a flat varying, so the street's wetness was one value per triangle of a 0.3 m grid. My first guess (rectangular repair patches) was wrong; the roughness view showed the triangles at once. `--view rough|albedo|normal|light|reflect|fog` at 4 passes takes about 5 s per view: use it before guessing.
+
+# Blind judge (fresh), shot 5 round 5 against the polished frame (s5_r6, 64 passes): polished frame wins, "slight"
+Better: paler ragged spray at gate 6, outlet as broken pipework, small lit windows on the near slabs. Both: one featureless black tower (1438,660).
+Render time: 770 s for 64 passes at 1920x804 with another render beside it.
