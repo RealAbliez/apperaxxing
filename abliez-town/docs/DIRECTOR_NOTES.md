@@ -85,3 +85,6 @@ Shot 2: the veil over the canyon was measured layer by layer; one plume (seed 7)
 
 # Critic, shot 5, round 4: 8.5/10, only minor problems
 Ragged teal patches in the mist under the title (345,675) and rings round the lamp beside the final E (645,665): both from 8 fixed glow points per lamp, going to 24. Merged flippers (same as the judge). Pale rib blade (155,310), striped pole (1626,400), faint pipe ring (1027,270), orange spot cut by the right edge (1917,500). Keep: dissolving body, falls, moonlit sea.
+
+# Blind judge (fresh), shot 2 round 2 against round 3: round 3 wins, "slight, leaning clear"
+Better: a real tower with height, clear air between hat and canopy, ink blue and wet black held on the right. Bring back: round 2's clean grating (1145,735) and manhole (1405,740), brighter blue reflections (1270,640), a little mist round the background crowd (1230,420), softer awning edge (fringe now like icicles). Tower windows slightly too grid-like (1260,230).
