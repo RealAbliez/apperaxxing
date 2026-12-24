@@ -78,28 +78,28 @@
   "ok": true
  },
  "today, level and 10 deg, floor": {
-  "runs": 463,
-  "settled_kN": 527,
-  "peak_kN": 1182,
+  "runs": 723,
+  "settled_kN": 556,
+  "peak_kN": 1194,
   "sink_mm": 17,
-  "push_mm": 99,
-  "lean_deg": 1.11,
-  "shift_mm": 81,
-  "lowest_margin_m": 2.35,
-  "margin_lost_mm": 73,
+  "push_mm": 103,
+  "lean_deg": 1.1,
+  "shift_mm": 82,
+  "lowest_margin_m": 2.34,
+  "margin_lost_mm": 74,
   "margin_if_a_leg_is_then_lost_m": 9.0,
   "yaw_bar": 341,
   "fault_to_shut_ms": [
    79,
-   154
+   215
   ],
   "shut_of_worst_ms": 79,
-  "still_running": 19,
-  "share_over_limit": 0.881,
+  "still_running": 26,
+  "share_over_limit": 0.884,
   "worst": [
-   "level pairs, step 4",
-   "SPPSSP",
-   "++-0+-"
+   "10 deg pairs, uphill 180 landing, step 2",
+   "SP-PPSS-",
+   "0-0-+000"
   ],
   "ok": false
  },
@@ -109,16 +109,16 @@
   "peak_kN": 546,
   "sink_mm": 77,
   "push_mm": 241,
-  "lean_deg": 2.24,
+  "lean_deg": 2.25,
   "shift_mm": 292,
   "lowest_margin_m": 1.7,
-  "margin_lost_mm": 197,
+  "margin_lost_mm": 196,
   "margin_if_a_leg_is_then_lost_m": 0.35,
   "yaw_bar": 341,
   "fault_to_shut_ms": null,
   "shut_of_worst_ms": 10000,
   "still_running": 663,
-  "share_over_limit": 0.541,
+  "share_over_limit": 0.54,
   "worst": [
    "25 deg ahead, uphill 90, step 0",
    "SSPSPSS",
@@ -131,7 +131,7 @@
   "settled_kN": 295,
   "peak_kN": 312,
   "sink_mm": 22,
-  "push_mm": 36,
+  "push_mm": 34,
   "lean_deg": 0.21,
   "shift_mm": 28,
   "lowest_margin_m": 1.81,
@@ -139,8 +139,8 @@
   "margin_if_a_leg_is_then_lost_m": 0.3,
   "yaw_bar": 341,
   "fault_to_shut_ms": [
-   205,
-   604
+   200,
+   609
   ],
   "shut_of_worst_ms": 139,
   "still_running": 38,
@@ -156,9 +156,9 @@
   "runs": 1496,
   "settled_kN": 306,
   "peak_kN": 327,
-  "sink_mm": 14,
+  "sink_mm": 15,
   "push_mm": 29,
-  "lean_deg": 0.19,
+  "lean_deg": 0.18,
   "shift_mm": 27,
   "lowest_margin_m": 1.82,
   "margin_lost_mm": 20,
@@ -179,7 +179,7 @@
   "ok": true
  },
  "chosen, 25 deg, bare rock": {
-  "runs": 4458,
+  "runs": 4457,
   "settled_kN": 338,
   "peak_kN": 357,
   "sink_mm": 13,
@@ -205,54 +205,54 @@
   "ok": true
  },
  "chosen, level and 10 deg, floor": {
-  "runs": 878,
-  "settled_kN": 280,
-  "peak_kN": 312,
+  "runs": 1462,
+  "settled_kN": 294,
+  "peak_kN": 339,
   "sink_mm": 14,
   "push_mm": 31,
-  "lean_deg": 0.23,
-  "shift_mm": 46,
-  "lowest_margin_m": 2.23,
-  "margin_lost_mm": 24,
+  "lean_deg": 0.2,
+  "shift_mm": 44,
+  "lowest_margin_m": 2.2,
+  "margin_lost_mm": 38,
   "margin_if_a_leg_is_then_lost_m": 9.0,
   "yaw_bar": 341,
   "fault_to_shut_ms": [
-   139,
-   334
+   129,
+   330
   ],
-  "shut_of_worst_ms": 109,
-  "still_running": 28,
+  "shut_of_worst_ms": 104,
+  "still_running": 40,
   "share_over_limit": 0.0,
   "worst": [
-   "level pairs landing, step 2",
-   "SPPSPSSS",
+   "10 deg pairs, uphill 270 landing, step 1",
+   "SPSSPPS-",
    "00000000"
   ],
   "ok": true
  },
  "chosen, level and 10 deg, bare rock": {
-  "runs": 880,
-  "settled_kN": 311,
-  "peak_kN": 330,
+  "runs": 1456,
+  "settled_kN": 321,
+  "peak_kN": 347,
   "sink_mm": 14,
   "push_mm": 15,
-  "lean_deg": 0.17,
-  "shift_mm": 42,
-  "lowest_margin_m": 2.23,
-  "margin_lost_mm": 27,
+  "lean_deg": 0.2,
+  "shift_mm": 39,
+  "lowest_margin_m": 2.2,
+  "margin_lost_mm": 36,
   "margin_if_a_leg_is_then_lost_m": 9.0,
   "yaw_bar": 341,
   "fault_to_shut_ms": [
    104,
-   334
+   330
   ],
-  "shut_of_worst_ms": 94,
-  "still_running": 28,
+  "shut_of_worst_ms": 89,
+  "still_running": 40,
   "share_over_limit": 0.0,
   "worst": [
-   "level pairs landing, step 2",
-   "SPPSPSPS",
-   "00000000"
+   "10 deg pairs, uphill 270 landing, step 1",
+   "SPSPPPS-",
+   "00-000--"
   ],
   "ok": true
  },
@@ -283,28 +283,28 @@
   "ok": true
  },
  "chosen, yaw only, level and 10 deg, bare rock": {
-  "runs": 275,
-  "settled_kN": 195,
-  "peak_kN": 201,
+  "runs": 475,
+  "settled_kN": 167,
+  "peak_kN": 226,
   "sink_mm": 0,
   "push_mm": 0,
-  "lean_deg": 0.1,
-  "shift_mm": 288,
-  "lowest_margin_m": 2.25,
-  "margin_lost_mm": 269,
+  "lean_deg": 0.03,
+  "shift_mm": 71,
+  "lowest_margin_m": 2.44,
+  "margin_lost_mm": 42,
   "margin_if_a_leg_is_then_lost_m": 9.0,
   "yaw_bar": 341,
   "fault_to_shut_ms": [
-   194,
-   2284
+   180,
+   260
   ],
-  "shut_of_worst_ms": 2284,
-  "still_running": 176,
+  "shut_of_worst_ms": 205,
+  "still_running": 160,
   "share_over_limit": 0.0,
   "worst": [
-   "10 deg pairs, uphill 90, step 2",
+   "10 deg pairs, uphill 0, step 0",
    "------",
-   "--+-+0"
+   "++--00"
   ],
   "ok": true
  },
@@ -335,9 +335,9 @@
   "ok": true
  },
  "chosen, all angles of the leg that would trip first dead, rock": {
-  "runs": 1493,
+  "runs": 1495,
   "settled_kN": 328,
-  "peak_kN": 341,
+  "peak_kN": 340,
   "sink_mm": 35,
   "push_mm": 24,
   "lean_deg": 0.16,
@@ -362,12 +362,12 @@
  },
  "chosen, the load signal of the leg that would trip first dead, rock": {
   "runs": 1482,
-  "settled_kN": 443,
+  "settled_kN": 441,
   "peak_kN": 513,
   "sink_mm": 24,
   "push_mm": 36,
   "lean_deg": 0.21,
-  "shift_mm": 47,
+  "shift_mm": 46,
   "lowest_margin_m": 1.8,
   "margin_lost_mm": 27,
   "margin_if_a_leg_is_then_lost_m": 0.3,
@@ -376,7 +376,7 @@
    194,
    764
   ],
-  "shut_of_worst_ms": 210,
+  "shut_of_worst_ms": 205,
   "still_running": 61,
   "share_over_limit": 0.032,
   "worst": [
@@ -388,7 +388,7 @@
  },
  "chosen, valves 20 % slower (85 ms), bare rock": {
   "runs": 1497,
-  "settled_kN": 342,
+  "settled_kN": 341,
   "peak_kN": 352,
   "sink_mm": 14,
   "push_mm": 17,
@@ -400,7 +400,7 @@
   "yaw_bar": 341,
   "fault_to_shut_ms": [
    116,
-   416
+   421
   ],
   "shut_of_worst_ms": 110,
   "still_running": 38,
@@ -413,20 +413,20 @@
   "ok": true
  },
  "chosen, level limit left open on a slope, bare rock": {
-  "runs": 1507,
-  "settled_kN": 356,
-  "peak_kN": 382,
-  "sink_mm": 14,
+  "runs": 1504,
+  "settled_kN": 365,
+  "peak_kN": 393,
+  "sink_mm": 13,
   "push_mm": 23,
   "lean_deg": 0.13,
-  "shift_mm": 38,
+  "shift_mm": 42,
   "lowest_margin_m": 1.81,
-  "margin_lost_mm": 20,
+  "margin_lost_mm": 21,
   "margin_if_a_leg_is_then_lost_m": 0.3,
   "yaw_bar": 341,
   "fault_to_shut_ms": [
    104,
-   330
+   334
   ],
   "shut_of_worst_ms": 94,
   "still_running": 38,

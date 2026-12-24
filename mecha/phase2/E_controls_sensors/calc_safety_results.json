@@ -111,13 +111,13 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    35,
-    35
+    38,
+    38
    ],
-   "MTTFd_used": 35,
+   "MTTFd_used": 38,
    "DCavg": 99,
    "PL_table": "e",
-   "PFHd": 9.4e-08,
+   "PFHd": 8.3e-08,
    "PL_formula": "e",
    "PL": "e",
    "ok": true
@@ -334,6 +334,42 @@
    "DCavg": 95,
    "PL_table": "d",
    "PFHd": 3.4e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF23",
+   "name": "Crewed walking stops when the ground is over 10 deg",
+   "required": "d",
+   "provisional": true,
+   "category": "4",
+   "MTTFd": [
+    36,
+    36
+   ],
+   "MTTFd_used": 36,
+   "DCavg": 99,
+   "PL_table": "e",
+   "PFHd": 8.9e-08,
+   "PL_formula": "e",
+   "PL": "e",
+   "ok": true
+  },
+  {
+   "id": "EX7",
+   "name": "Radio station works only with nobody in the cab",
+   "required": "d",
+   "provisional": true,
+   "category": "3",
+   "MTTFd": [
+    42,
+    19
+   ],
+   "MTTFd_used": 32,
+   "DCavg": 93,
+   "PL_table": "d",
+   "PFHd": 2.7e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -611,10 +647,10 @@
   [
    "base",
    "SF02b Unplanned movement of standing legs, whole machine",
-   35,
-   35,
+   38,
+   38,
    99,
-   9.4e-08,
+   8.3e-08,
    "e"
   ],
   [
@@ -633,6 +669,15 @@
    38,
    99,
    8.3e-08,
+   "e"
+  ],
+  [
+   "base",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   36,
+   36,
+   99,
+   8.9e-08,
    "e"
   ],
   [
@@ -710,10 +755,10 @@
   [
    "all MTTFd 20 % lower",
    "SF02b Unplanned movement of standing legs, whole machine",
-   28,
-   28,
+   31,
+   31,
    99,
-   1.2e-07,
+   1.1e-07,
    "d"
   ],
   [
@@ -730,6 +775,15 @@
    "SF12 Slope limit, crew aboard",
    31,
    31,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   29,
+   29,
    99,
    1.1e-07,
    "d"
@@ -809,10 +863,10 @@
   [
    "coverage 95 %, not 99",
    "SF02b Unplanned movement of standing legs, whole machine",
-   35,
-   35,
+   38,
+   38,
    95,
-   1.6e-07,
+   1.4e-07,
    "d"
   ],
   [
@@ -831,6 +885,15 @@
    38,
    95,
    1.4e-07,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   36,
+   36,
+   95,
+   1.6e-07,
    "d"
   ],
   [
@@ -908,10 +971,10 @@
   [
    "common cause 5 %, not 2",
    "SF02b Unplanned movement of standing legs, whole machine",
-   35,
-   35,
+   38,
+   38,
    99,
-   1.9e-07,
+   1.7e-07,
    "d"
   ],
   [
@@ -930,6 +993,15 @@
    38,
    99,
    1.7e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   36,
+   36,
+   99,
+   1.8e-07,
    "d"
   ],
   [
@@ -1007,10 +1079,10 @@
   [
    "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
    "SF02b Unplanned movement of standing legs, whole machine",
-   25,
-   25,
+   26,
+   26,
    99,
-   1.4e-07,
+   1.3e-07,
    "d"
   ],
   [
@@ -1027,6 +1099,15 @@
    "SF12 Slope limit, crew aboard",
    26,
    26,
+   99,
+   1.3e-07,
+   "d"
+  ],
+  [
+   "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   25,
+   25,
    99,
    1.3e-07,
    "d"
@@ -1109,7 +1190,7 @@
    16,
    16,
    99,
-   2.4e-07,
+   2.3e-07,
    "d"
   ],
   [
@@ -1133,10 +1214,10 @@
   [
    "inclinometers 75 y, not 300",
    "SF02b Unplanned movement of standing legs, whole machine",
-   26,
-   26,
+   28,
+   28,
    99,
-   1.3e-07,
+   1.2e-07,
    "d"
   ],
   [
@@ -1160,10 +1241,10 @@
   [
    "leg angle sensors 91 y, not 290",
    "SF02b Unplanned movement of standing legs, whole machine",
-   20,
-   20,
+   21,
+   21,
    99,
-   1.9e-07,
+   1.7e-07,
    "d"
   ],
   [
@@ -1214,10 +1295,10 @@
   [
    "valves and sensors replaced every 5 years",
    "SF02b Unplanned movement of standing legs, whole machine",
-   35,
-   35,
+   38,
+   38,
    99,
-   8.1e-08,
+   7.2e-08,
    "e"
   ],
   [
@@ -1236,6 +1317,15 @@
    38,
    99,
    7.2e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 5 years",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   36,
+   36,
+   99,
+   7.6e-08,
    "e"
   ],
   [
@@ -1313,11 +1403,11 @@
   [
    "pressure sensors 100 y, not 981",
    "SF02b Unplanned movement of standing legs, whole machine",
-   22,
-   22,
+   38,
+   38,
    99,
-   1.6e-07,
-   "d"
+   8.3e-08,
+   "e"
   ],
   [
    "hitch pins 100 y a channel, not 300",
@@ -1403,10 +1493,10 @@
   [
    "outputs without line test, 100 y",
    "SF02b Unplanned movement of standing legs, whole machine",
-   21,
-   21,
+   22,
+   22,
    99,
-   1.7e-07,
+   1.6e-07,
    "d"
   ],
   [
@@ -1423,6 +1513,15 @@
    "SF12 Slope limit, crew aboard",
    22,
    22,
+   99,
+   1.6e-07,
+   "d"
+  ],
+  [
+   "outputs without line test, 100 y",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   21,
+   21,
    99,
    1.6e-07,
    "d"
@@ -1502,11 +1601,11 @@
   [
    "two analogue inputs used per signal, if the module needs pairs",
    "SF02b Unplanned movement of standing legs, whole machine",
-   35,
-   35,
+   38,
+   38,
    99,
-   1.1e-07,
-   "d"
+   9.1e-08,
+   "e"
   ],
   [
    "two analogue inputs used per signal, if the module needs pairs",
@@ -1524,6 +1623,15 @@
    38,
    99,
    9.1e-08,
+   "e"
+  ],
+  [
+   "two analogue inputs used per signal, if the module needs pairs",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   36,
+   36,
+   99,
+   9.7e-08,
    "e"
   ],
   [
@@ -1580,19 +1688,29 @@
  "ankle_needed_y": 35,
  "sf02_eight_legs": 2.9e-07,
  "sf02b_counts": {
-  "chosen: sensors, outputs and valves of one leg, one tilt sensor": [
-   35,
-   9.4e-08,
+  "everything of one leg in series, one tilt sensor": [
+   33,
+   1.1e-07,
+   "d"
+  ],
+  "movement half alone (loads dead, sf02b.py sensors)": [
+   38,
+   8.3e-08,
    "e"
   ],
-  "angles not counted (all of one leg may be dead and the trip still works, sf02b.py)": [
-   56,
-   5.4e-08,
+  "load half alone (angles dead, sf02b.py sensors)": [
+   50,
+   6.4e-08,
+   "e"
+  ],
+  "load half with the ankle bridge (100 y) in series too": [
+   33,
+   9.8e-08,
    "e"
   ],
   "valves of two legs in series": [
-   25,
-   1.4e-07,
+   23,
+   1.5e-07,
    "d"
   ],
   "every sensor and valve of all eight legs in series": [
@@ -1952,8 +2070,8 @@
  "stopped_W": 515,
  "hold_h": 5.0,
  "signals": [
-  498,
-  357
+  500,
+  359
  ],
  "counts": {
   "P92S": 94,
@@ -1964,12 +2082,12 @@
   "A": {
    "analogue in": 78,
    "coil outputs": 21,
-   "switch inputs": 16
+   "switch inputs": 18
   },
   "B": {
-   "analogue in": 50,
+   "analogue in": 66,
    "coil outputs": 21,
-   "switch inputs": 19
+   "switch inputs": 22
   }
  },
  "supervisor_modules": {
@@ -1981,9 +2099,9 @@
    "cpu": 1
   },
   "B": {
-   "analogue_4_way": 13,
+   "analogue_4_way": 17,
    "output_3_coils_each": 7,
-   "switch_20_way": 1,
+   "switch_20_way": 2,
    "logic": 1,
    "cpu": 1
   }
@@ -1994,7 +2112,7 @@
   "same_in_steel_kg": 29.3,
   "contents_allowance_kg": 26
  },
- "mass_kg": 548,
- "cost_gbp": 357340,
+ "mass_kg": 549,
+ "cost_gbp": 361440,
  "staff_py": 49.5
 }

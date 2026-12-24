@@ -3,7 +3,7 @@ A manoeuvre may only follow another through such a stop, so no other change need
 First and last cycle: body at half speed. On slopes the body leans 0.20 m uphill before the first leg lifts and until the last one is down. 'T' rows: lean and shift both at their trips
 (21 deg, 0.16 m). 'H': sensor errors hide 0.2 to 0.8 deg and 0.026 m more; 21.6 deg is the second trip at 21.4 plus 0.2. 'W': wind on top, trip values. 'X': rejected starts. Writes gait_starts_results.json. About 50 s"""
 import json,time; import gait_check as G; from gait_check import *
-FOOT=373.; CW,AW,HW=1.3,40.,1.2      # kN allowed after a leg loss (lead). Wind: shape factor, side area m2 (10 x 4 m), height of wind centre / height of centre of mass: ASSUMED
+FOOT=373.; CW,AW,HW=1.3,48.,1.2      # kN allowed after a leg loss (lead). Wind: shape factor, side area m2 (10 x 4 m plus 20 % for the roll frame, D-31, until package D has numbers), height of wind centre / height of centre of mass: ASSUMED
 MIR=lambda o:[[x[0].translate(str.maketrans('LR','RL'))] for x in o]; ROT=lambda o,k:o[k:]+o[:k]; A24=range(0,360,15); LEVN=G.LEV
 def lean_in(hi,lo,n):
     """uphill shift over time: hi in the first and last five phases, lo from phase 8 to n - 8"""
@@ -30,7 +30,7 @@ if __name__=='__main__':
     t0=time.time()
     print('name, standing margin, margin after one more leg lost (limits 0.30 and 0; both after 0.05 g and 0.05 m)')
     for dg in (0,10):
-        for nm,kw,o in (('ahead',dict(stride=1.,N=4),PAIR),('astern',dict(stride=1.,N=4,dirn=math.pi),PAIR[::-1])): rec(f'pairs, {dg} deg, {nm}, stride 1.0',run(kw,o,0.,dg,A24 if dg else (0,),n=12,r=4))
+        for nm,kw,o in (('ahead',dict(stride=G.STRL,N=4),PAIR),('astern',dict(stride=G.STRL,N=4,dirn=math.pi),PAIR[::-1])): rec(f'pairs, {dg} deg, {nm}, stride 1.1',run(kw,o,0.,dg,A24 if dg else (0,),n=12,r=4))
     for dg in (0,10):
         for nm,kw in (('sideways left, stride 0.5',dict(stride=.5,dirn=rd(90),N=4)),('sideways right, stride 0.5',dict(stride=.5,dirn=rd(-90),N=4)),('turn left, 6 deg',dict(stride=0,turn=rd(6),N=4)),('turn right, 6 deg',dict(stride=0,turn=-rd(6),N=4))): rec(f'pairs, {dg} deg, {nm}',run(kw,PAIR,0.,dg,range(0,360,30) if dg else (0,),n=12,r=4))
     for tag,lev,hi,lo in (('',LEVN,SHW[0],SHL[0]),('T ',rd(25-TRIP),SHW[1],SHL[1])):
@@ -47,6 +47,7 @@ if __name__=='__main__':
     for v,ms in ((15,(0,2,6)),(20,(0,2,4,6)),(25,(0,))):
         Fw=.5*1.25*v*v*CW*AW/1e3; G.ACC=acc0+Fw*HW/W; RES_[f'wind {v}']=dict(kN=round(Fw,1),margin_lost_mm=round(Fw*HW/W*CG[2]*1e3)); print(f'{v} m/s: {Fw:.1f} kN, about {Fw*HW/W*CG[2]*1e3:.0f} mm of margin')
         for i_ in ms: nm,kw,o,side=MAN[i_]; rec(f'W {v} m/s, '+nm,run(kw,o,SHW[1] if side else lean_in(SHW[1],SHL[1],24)))
+        for nm,kw,o in (('pairs ahead',dict(stride=G.STRL,N=4),PAIR),('pairs astern',dict(stride=G.STRL,N=4,dirn=math.pi),PAIR[::-1]),('pairs sideways',dict(stride=.5,dirn=rd(90),N=4),PAIR),('pairs turning',dict(stride=0,turn=rd(6),N=4),PAIR)): rec(f'W {v} m/s, crewed, 10.5 deg, {nm}',run(kw,o,0.,10.5,range(0,360,30),n=12,r=4))
         if v<25: astep(f'W {v} m/s, ',SHW[1],SHL[1],(135,225))
     G.LEV=rd(25-TRIP-.6); G.ACC=acc0+.5*1.25*225*CW*AW/1e3*HW/W; nm,kw,o,side=MAN[0]; rec('WH 15 m/s and 21.6 deg true together, '+nm,run(kw,o,lean_in(HI,LO,24)),w4bar(TRIP+.6))
     G.ACC=acc0; G.LEV=LEVN; RES_['_']=dict(params=f.P['meta']['revision'],foot_limit_kN=FOOT,uphill_shift_and_trip_m=SHW); json.dump(RES_,open(HERE/'gait_starts_results.json','w'),indent=1); print('time',round(time.time()-t0,1),'s')

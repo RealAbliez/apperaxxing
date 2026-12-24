@@ -37,15 +37,15 @@ items:
   source: S-E25
   status: 'module mass 0.12 kg with base ASSUMED. TO VERIFY: analogue update time (200 ms with old firmware is far too slow), 15 ms from input to output, temperature and vibration, coil load per output'
 - id: E-24B
-  name: 'PL e supervisor, set B: logic X20cSL8100, 13 analogue modules X20cSA4430, 7 output modules X20cSO4120, 1 switch module X20cSI9100, X20 processor (type open), bases'
+  name: 'PL e supervisor, set B: logic X20cSL8100, 17 analogue modules X20cSA4430, 7 output modules X20cSO4120, 1 switch module X20cSI9100, X20 processor (type open), bases'
   assembly: CS
   qty: 1
   make_or_buy: buy
   maker: B&R
   model: X20 coated safety modules
-  unit_mass_kg: 3.5
+  unit_mass_kg: 4.1
   unit_cost_gbp:
-    value: 19350
+    value: 23450
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 16

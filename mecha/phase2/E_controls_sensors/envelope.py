@@ -19,7 +19,7 @@ def allm():
             [Sim(Terr(slope(a),s_*STEP,(0,1),y0),walk(.8,8,ramp=8,end=24),WAVE,up=.1,sway=lin,start=True,end=24).run(24,(0,1.)) for a in range(0,360,45) for y0 in (0,1.5) for s_ in (1,-1)]))
         take(tag+'0.5 m step on 25 deg',lambda: [cross(a,0,s_,up=.1,sway=SHL[0] if not tag else SHL[1],shift=SH) for a in (0,90,180,270) for s_ in (1,-1)])
     G.LEV=LEV
-    for dg in (0,10): take(f'pairs, {dg} deg',lambda: S.run(dict(stride=1.,N=4),PAIR,0.,dg,range(0,360,30),n=12,r=4)+S.run(dict(stride=1.,N=4,dirn=math.pi),PAIR[::-1],0.,dg,range(0,360,30),n=12,r=4))
+    for dg in (0,10): take(f'pairs, {dg} deg',lambda: sum((S.run(kw_,o_,0.,dg,range(0,360,30),n=12,r=4) for kw_,o_ in ((dict(stride=G.STRL,N=4),PAIR),(dict(stride=G.STRL,N=4,dirn=math.pi),PAIR[::-1]),(dict(stride=.5,dirn=rd(90),N=4),PAIR),(dict(stride=.5,dirn=rd(-90),N=4),PAIR),(dict(stride=0,turn=rd(6),N=4),PAIR),(dict(stride=0,turn=-rd(6),N=4),PAIR))),[]))
     take('0.5 m step, level',lambda: [cross(None,h,s_,up=.1) for h in (-5,0,5) for s_ in (1,-1)])
 allm(); A=np.concatenate([a for _,a in ALLP]); r,h,tl=A.T; L={j:cl(j,r,h) for j in CYL}; hb,kb=pr(r,h,F4_,tl); hk,kk=pr(r,h,FPK,tl); rng=lambda x:[round(float(np.nanmin(x)),3),round(float(np.nanmax(x)),3)]
 def corners(j):

@@ -1,4 +1,4 @@
-# Interface document, revision P2-2.5 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-2.6 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -92,10 +92,11 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Arm feed shut-off (B, E):** two supply valves in series, each with its own coil supply. AV1 and AV2 are on another branch and are not a channel (D-27).
 - **Accidental tool force 200 kN, once (A, C, H):** three feed spools jammed together. The machine slides but does not tip.
 - **Leg-loss case for hydraulics (B, E):** settled 356 kN, peak 463 kN, at poses allowed by the 280 bar rule. The structure stays sized for 373 and 485.
-- **Feed-force limiter (C, E):** trips at 90 kN push at once, or 75 kN as a 1.0 s mean; feed stopped in 60 ms; PL e (D-29).
+- **Feed-force limiter (C, E):** trips at 87 kN push at once, or 75 kN as a 1.0 s mean; feed stopped in 60 ms; PL e (D-29).
 - **Leg plates, yaw brackets and bulkheads behind them, ankle neck: package G** (`phase2/G_leg_structure`). Package A keeps the frame, slew ring, torso, ballast, pins and bushes.
 - **Knee cylinder (B, G, E):** stroke 0.64 m, pin length 1.305-1.945 m, base pin 1.66 m from the knee (CR-B17).
 - **Space for package B's larger cooler (3.6 m2), 76 mm prefill ring and second 32 l accumulator (A):** CR-B21.
-- **Leg port flow limits (B, E):** hip pair 38, knee bore 38, knee rod 19 l/min, yaw 22 mm/s; opened to knee 57 and yaw 52 mm/s under 10 deg by two valves, one per safety set. Only the leg whose turn it is gets fast flow (D-30).
+- **Leg port flow limits (B, E):** hip pair 38, knee bore 38, knee rod 19 l/min, yaw 22 mm/s; opened to knee 66 l/min and yaw 59 mm/s under 10 deg by two valves, one per safety set. Only the leg whose turn it is gets fast flow (D-30).
 - **Cutting arm structure: package H** (`phase2/H_arm_structure`): boom, stick, hitch, horn, lugs, pins, welds, hose routes. Package C keeps cutting loads, output, limiter and arm hydraulics.
 - **Operator inside while walking (client decision, D-31):** outer roll frame on the hip frame, designed by D with mounts by A; clear of legs, arm slew, ladders, valve banks and escape routes. Lean and slope functions PL e, wind PL d (E). Radio walking stays for slopes above 10 deg, trials and recovery.
+- **Level gait (B, E):** stride 1.1 m, swing 0.80 s, transfer 0.53 s; press-down of the landed leg at 170 l/min.
