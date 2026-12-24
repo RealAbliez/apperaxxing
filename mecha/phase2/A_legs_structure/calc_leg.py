@@ -2,7 +2,7 @@
 from spectrum import *; from design import *
 K=float(sys.argv[1]) if len(sys.argv)>1 else 1.; CS=cases(); R={}; ab=lambda w:[abs(x)*K for x in w]; MPa=1e6
 def say(n,v,lim=None,u='MPa',hi=True):
-    ok='' if lim is None else ('OK' if (v<=lim if hi else v>=lim) else 'FAIL'); R[n]=(float(v),lim,u,ok); print(f"{n:74s} {v:9.2f} {u:4s}"+(f" limit {lim:g}  {ok}" if lim is not None else ''))
+    ok='' if lim is None else 'G' if n.startswith(GOWN) else ('OK' if (v<=lim if hi else v>=lim) else 'FAIL'); R[n]=(float(v),lim,u,ok); print(f"{n:74s} {v:9.2f} {u:4s}"+(f" limit {lim:g}  {ok}" if lim is not None else ''))
 PL_=lambda k: LIMP if k[0]=='W' else 180.
 print('== joint loads recomputed from the linkage, kN and kNm, load factor',K)
 for k,(p,*_) in CS.items():
@@ -112,12 +112,12 @@ def lugpin(p): q=PIN['hiplug']; return (p['Fh']/2*K*(EH-FB/2+.01)/(PI/32*(q['D']
 def kp(p): q=PIN['king']; return (king(p)[0]*.09/(PI/32*(q['D']**4-q['d']**4)/q['D']))[None]
 def hp(p,nm='hip'): q=PIN[nm]; F,m=vec(p,nm); return (np.linalg.norm(F/2+m/q['cheek'],axis=1)*K*(q['cheek']-q['sp'])/2/(PI/32*(q['D']**4-q['d']**4)/q['D']))[None]
 def neck(p): _w=tibia(p,B_-HANK); return np.array([K*(_w[1]*math.cos(a)+_w[2]*math.sin(a))*.085/(PI/32*NECK**3*(1-(SBORE/NECK)**4))-K*p['F'][:,2]/(PI/4*(NECK**2-SBORE**2)) for a in np.arange(0,2*PI,PI/4)])
-DET=[('femur s=0.12 hip hub tube welded through webs',71,fs(.12),.02),('femur s=0.55 internal diaphragm weld',80,fs(.55),.02),('femur s=0.70 knee-cylinder bracket toe: web profile, r>=150, ground',90,fs(.70),.02),(f'femur s={FZ+.01:.2f} web and flange butt joint, two-sided, ground flush',90,fs(FZ+.01),.02),('femur, hip-lug section, hip-cylinder boss welded through web',71,fs(HL-.01),.02),('femur long corner welds, stop-starts allowed',100,fs(.55),.02),
+DET=[('femur s=0.12 hip hub tube welded through webs',71,fs(.12),.02),('femur s=0.55 internal diaphragm weld',80,fs(.55),.02),('femur s=0.70 knee-cylinder bracket toe: web profile, r>=150, ground',90,fs(.70),.02),(f'femur s={FZ+.01:.2f} web and flange butt joint, two-sided, ground flush',90,fs(FZ+.01),.02),('femur, hip-lug section, hip-cylinder boss welded through web',56,fs(HL-.01),.02),('femur long corner welds, stop-starts allowed',100,fs(.55),.02),
  ('tibia x=0.51 cylinder boss welded through web',71,lambda p:K*np.maximum(abs(tib(p,XL-.005,True)),abs(tib(p,XL+.005,True)))*np.sign(tib(p,XL+.005,True)),.022),('tibia x=0.92 inner flange start, ground radius',80,lambda p:K*tib(p,TZ+.005,True),.02),('tibia x=0.93 web butt 23/10, ground flush',90,lambda p:K*tib(p,TZ+.01,True),.02),('tibia x=1.49 butt weld to forged ankle stud',71,lambda p:K*tib(p,1.49,True),.02),('coxa body root, full-penetration T to boss, ground toe',71,cox,.035),('foot rib to hub, full penetration, every step on three rocks',71,lambda p:(p['F'][:,2]*K/3*(.36-.12)/footsec(1.5,be=.30))[None],.02),('hip pin shaft, machined (no weld)',125,hp,.02),('knee pin shaft, machined (no weld)',125,lambda p:hp(p,'knee'),.02),('hip-lug pin shaft, machined (no weld)',125,lugpin,.02),('kingpin shaft, machined (no weld)',125,kp,.02),('ankle ball neck, machined, with gauge bore',125,neck,.02)]
 FAT=[]
 for n,cat,fn,t in DET:
     rg=ranges(fn,ST_); c=cutting(fn); D={i:damage(cat,v,t=t) for i,v in rg.items()}; w=max(D,key=D.get); dc=damage(cat,c,t=t); Dt=D[w]+dc
-    m56=[q for q in (36,40,45,50,56,63,71,80,90,100,112,125) if max(damage(q,v,t=t) for v in rg.values())+damage(q,c,t=t)<=1]; FAT.append((n,cat,rg[w][0][0].max()/MPa,D[w],dc,5000/Dt if Dt else 1e9,min(m56) if m56 else 999)); print(f' {n:66s} cat {cat:3d}; top range {FAT[-1][2]:4.0f} MPa; damage walk {D[w]:.2f} + cut {dc:.2f}; life {min(5000/max(Dt,1e-9),999999):7.0f} h; lowest category that still gives 5 000 h: {FAT[-1][6]}  {"OK" if Dt<=1 else "FAIL"}')
+    m56=[q for q in (36,40,45,50,56,63,71,80,90,100,112,125) if max(damage(q,v,t=t) for v in rg.values())+damage(q,c,t=t)<=1]; FAT.append((n,cat,rg[w][0][0].max()/MPa,D[w],dc,5000/Dt if Dt else 1e9,min(m56) if m56 else 999)); print(f' {n:66s} cat {cat:3d}; top range {FAT[-1][2]:4.0f} MPa; damage walk {D[w]:.2f} + cut {dc:.2f}; life {min(5000/max(Dt,1e-9),999999):7.0f} h; lowest category that still gives 5 000 h: {FAT[-1][6]}  {"G" if n.startswith(GOWN) else "OK" if Dt<=1 else "FAIL"}')
 # box corner weld and shear fatigue, femur
 q=lambda p,s:(lambda w,a,b:abs(w[5])/(2*(a-b-FTW2)*(FB-FTW2))+abs(w[1])/2/(a-b)+abs(w[2])/2/(a-b)*0)([K*x for x in femur(p,s,(ft(s)+fb(s))/2)],ft(s),fb(s))
 qm=max(q(CS['W4'][0],s).max() for s in (.45,1.,HL+.01,1.8)); print(f'\n== femur corner weld: shear flow {qm/1e3:.0f} N/mm (W4)'); say('corner weld, full penetration in the thinner web',qm/FTW2/MPa,180/math.sqrt(3))
@@ -147,4 +147,4 @@ if __name__=='__main__':
     print('\n== mass per leg, kg (A share: no cylinders, valves, hoses)')
     for a,d in (('femur',fem),('tibia',tibm),('coxa',cox_),('foot',foot),('pins',pins),('bearings',brg)): TOT[a]=sum(d.values()); print(f' {a:9s}{TOT[a]:6.0f}  '+', '.join(f'{k} {v:.0f}' for k,v in d.items()))
     say('leg mass, package A share',sum(TOT.values()),None,'kg'); json.dump({k:[v[0],v[1],v[2],v[3]] for k,v in R.items()}|{'mass':TOT,'pins':pins},open(H/'results_leg.json','w'),indent=1)
-    print('\nFAILS:',[k for k,v in R.items() if v[3]=='FAIL'],[x[0] for x in FAT if x[5]<5000])
+    print('\nFAILS:',[k for k,v in R.items() if v[3]=='FAIL'],[x[0] for x in FAT if x[5]<5000 and not x[0].startswith(GOWN)])

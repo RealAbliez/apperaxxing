@@ -28,7 +28,7 @@ def w4bar(lean):
 W4B=w4bar(TRIP); assert all(abs(W4B[i]*F4-LD['joints']['pressure_bar_W4'][j])<2 for i,j in enumerate(('hip','knee'))),(W4B[0]*F4,W4B[1]*F4); SHL=SHW=(c['gait']['uphill_shift_m'],.16); HID=.026      # uphill shift used on every slope gait (params), m, and the trip 0.04 m (three standard deviations) below it. HID: trip less two standard deviations of the measurement
 W1MAX=263.      # kN, highest walking foot load incl. 1.3 that the knee allows (lead)
 P_HIP=280.      # bar, static hip pressure in the actual pose of every remaining leg after a leg loss, so the hip reliefs shut again (lead, from package B's sudden leg-loss simulation)
-STR=c['gait']['stride_m']; SWU=c['gait'].get('uphill_shift_m',0.)
+STRL=1.1; STR=c['gait']['stride_m']; SWU=c['gait'].get('uphill_shift_m',0.)
 CTRL_PAIR=[('L1','R4'),('L4','R1'),('L2','R3'),('L3','R2')]; NEIGHB=[('L1','L2'),('L3','L4'),('R1','R2'),('R3','R4')]     # legs on one safety controller: as wired, and the rejected corner layout
 S1=lambda s:[[x] for x in s.split()]
 WAVE=c['gait']['phases']; AFT=WAVE[::-1]; PAIR=c['gait_level']['pairs']

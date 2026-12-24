@@ -1,0 +1,2688 @@
+{
+ "need_mm": 20.0,
+ "solid_pairs": 1805632,
+ "fouls": [],
+ "closest": [
+  [
+   3.0,
+   "catcher hook ring",
+   "catcher lip ring",
+   "slew -40"
+  ],
+  [
+   4.0,
+   "slew ring, inner",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   4.0,
+   "frame seat ring",
+   "slew ring, outer",
+   "slew -40"
+  ],
+  [
+   4.5,
+   "frame bulkheads",
+   "walkway, left",
+   "fixed"
+  ],
+  [
+   6.0,
+   "frame deck",
+   "slew ring, outer",
+   "slew -40"
+  ],
+  [
+   7.0,
+   "ballast blocks, all 14",
+   "frame bottom deck",
+   "fixed"
+  ],
+  [
+   8.0,
+   "bay plates inside the frame (G)",
+   "lip ring bolts, heads",
+   "fixed"
+  ],
+  [
+   9.0,
+   "frame bulkheads",
+   "slew ring, inner",
+   "fixed"
+  ],
+  [
+   9.0,
+   "bay plates inside the frame (G)",
+   "slew ring, inner",
+   "fixed"
+  ],
+  [
+   12.2,
+   "catcher lip ring",
+   "slew ring, inner",
+   "fixed"
+  ],
+  [
+   12.5,
+   "catcher hook ring",
+   "torso main and cross plates",
+   "fixed"
+  ],
+  [
+   12.5,
+   "slew ring, outer",
+   "torso main and cross plates",
+   "fixed"
+  ],
+  [
+   12.5,
+   "catcher hook ring",
+   "shoulder forks",
+   "fixed"
+  ],
+  [
+   12.5,
+   "shoulder forks",
+   "slew ring, outer",
+   "fixed"
+  ],
+  [
+   12.5,
+   "shoulder forks",
+   "slew stop lugs",
+   "fixed"
+  ],
+  [
+   12.5,
+   "catcher hook ring",
+   "lift base tube",
+   "fixed"
+  ],
+  [
+   12.5,
+   "lift base tube",
+   "slew ring, outer",
+   "fixed"
+  ],
+  [
+   13.0,
+   "frame bulkheads",
+   "slew ring, outer",
+   "slew -40"
+  ],
+  [
+   13.0,
+   "bay plates inside the frame (G)",
+   "slew ring, outer",
+   "slew -40"
+  ],
+  [
+   13.4,
+   "frame stiffeners",
+   "slew ring, inner",
+   "fixed"
+  ],
+  [
+   14.0,
+   "ballast blocks, all 14",
+   "frame bulkheads",
+   "fixed"
+  ],
+  [
+   14.0,
+   "ballast blocks, all 14",
+   "frame stiffeners",
+   "fixed"
+  ],
+  [
+   14.0,
+   "ballast blocks, all 14",
+   "bay plates inside the frame (G)",
+   "fixed"
+  ],
+  [
+   14.2,
+   "frame bulkheads",
+   "lip ring bolts, heads",
+   "fixed"
+  ],
+  [
+   16.5,
+   "slew ring, inner",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   16.5,
+   "shoulder forks",
+   "slew ring, inner",
+   "slew -40"
+  ],
+  [
+   16.5,
+   "lift base tube",
+   "slew ring, inner",
+   "slew -40"
+  ],
+  [
+   17.0,
+   "frame stiffeners",
+   "slew ring, outer",
+   "slew -40"
+  ],
+  [
+   18.5,
+   "frame deck",
+   "lip ring bolts, heads",
+   "fixed"
+  ],
+  [
+   19.4,
+   "frame deck",
+   "walkway, right",
+   "fixed"
+  ],
+  [
+   19.4,
+   "frame deck",
+   "walkway, left",
+   "fixed"
+  ],
+  [
+   19.5,
+   "frame side web",
+   "slew ring, outer",
+   "slew -40"
+  ],
+  [
+   20.0,
+   "fuel and DEF tank",
+   "oil tank",
+   "fixed"
+  ],
+  [
+   20.0,
+   "central valves under the cover",
+   "valve cover (B)",
+   "fixed"
+  ],
+  [
+   20.1,
+   "slew cylinders",
+   "yaw cylinders (16)",
+   "slew -40"
+  ],
+  [
+   20.1,
+   "cab (D)",
+   "shoulder forks",
+   "fixed"
+  ],
+  [
+   21.6,
+   "slew crank",
+   "yaw cylinders (16)",
+   "slew -35"
+  ],
+  [
+   22.0,
+   "frame stiffeners",
+   "leg valve banks (8)",
+   "fixed"
+  ],
+  [
+   22.0,
+   "frame bulkheads",
+   "slew cylinders",
+   "slew -40"
+  ],
+  [
+   22.5,
+   "ballast bolts and nut plates",
+   "frame bulkheads",
+   "fixed"
+  ],
+  [
+   22.5,
+   "slew ring, outer",
+   "yaw bracket",
+   "slew -20"
+  ],
+  [
+   22.6,
+   "frame stiffeners",
+   "prefill accumulators, front, 50 l",
+   "fixed"
+  ],
+  [
+   23.6,
+   "lift base tube",
+   "slew stop lugs",
+   "fixed"
+  ],
+  [
+   24.5,
+   "boom shoulder bosses, 162 mm (C)",
+   "rake post box",
+   "boom 7.9 deg"
+  ],
+  [
+   24.7,
+   "frame deck",
+   "slew crank",
+   "slew -40"
+  ],
+  [
+   25.0,
+   "frame bulkheads",
+   "prefill accumulators, front, 50 l",
+   "fixed"
+  ],
+  [
+   25.0,
+   "boom (C)",
+   "shoulder forks",
+   "boom 72 deg"
+  ],
+  [
+   25.0,
+   "lift cylinders (C)",
+   "torso base plate",
+   "boom 7.9 deg"
+  ],
+  [
+   25.1,
+   "leg valve banks (8)",
+   "prefill accumulators, front, 50 l",
+   "fixed"
+  ],
+  [
+   25.7,
+   "bay plates inside the frame (G)",
+   "prefill ring line, 76 mm",
+   "fixed"
+  ],
+  [
+   26.0,
+   "frame deck",
+   "slew stop lugs",
+   "slew -40"
+  ],
+  [
+   27.6,
+   "bay plates inside the frame (G)",
+   "catcher lip ring",
+   "fixed"
+  ],
+  [
+   30.0,
+   "slew stop blocks",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   30.0,
+   "engine",
+   "pumps and gearbox",
+   "fixed"
+  ],
+  [
+   30.0,
+   "fuel and DEF tank",
+   "pumps and gearbox",
+   "fixed"
+  ],
+  [
+   30.0,
+   "oil tank",
+   "pumps and gearbox",
+   "fixed"
+  ],
+  [
+   30.0,
+   "ballast bolts and nut plates",
+   "bay plates inside the frame (G)",
+   "fixed"
+  ],
+  [
+   30.0,
+   "fuel and DEF tank",
+   "valve cover (B)",
+   "fixed"
+  ],
+  [
+   30.0,
+   "oil tank",
+   "valve cover (B)",
+   "fixed"
+  ],
+  [
+   30.9,
+   "lift cylinders (C)",
+   "shoulder forks",
+   "boom 7.9 deg"
+  ],
+  [
+   30.9,
+   "lift cylinders (C)",
+   "rake post box",
+   "boom 7.9 deg"
+  ],
+  [
+   33.0,
+   "frame bulkheads",
+   "slew stop lugs",
+   "slew -40"
+  ],
+  [
+   34.3,
+   "boom shoulder bosses, 162 mm (C)",
+   "torso main and cross plates",
+   "boom 72 deg"
+  ],
+  [
+   34.6,
+   "frame bulkheads",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   37.0,
+   "frame stiffeners",
+   "slew stop lugs",
+   "slew -40"
+  ],
+  [
+   37.3,
+   "boom shoulder bosses, 162 mm (C)",
+   "cab mount beams",
+   "boom 7.9 deg"
+  ],
+  [
+   37.7,
+   "slew stop blocks",
+   "slew stop lugs",
+   "slew -40"
+  ],
+  [
+   38.0,
+   "central valves under the cover",
+   "frame stiffeners",
+   "fixed"
+  ],
+  [
+   38.7,
+   "cab (D)",
+   "torso main and cross plates",
+   "fixed"
+  ],
+  [
+   42.1,
+   "frame deck",
+   "prefill accumulators, rear, 50 l",
+   "fixed"
+  ],
+  [
+   42.5,
+   "slew stop blocks",
+   "torso main and cross plates",
+   "slew -35"
+  ],
+  [
+   42.5,
+   "shoulder forks",
+   "slew stop blocks",
+   "slew -40"
+  ],
+  [
+   42.5,
+   "lift base tube",
+   "slew stop blocks",
+   "slew -35"
+  ],
+  [
+   43.3,
+   "shoulder forks",
+   "slew crank",
+   "fixed"
+  ],
+  [
+   45.0,
+   "leg valve banks (8)",
+   "slew cylinder base pins and brackets",
+   "fixed"
+  ],
+  [
+   45.0,
+   "bay plates inside the frame (G)",
+   "slew crank",
+   "slew -40"
+  ],
+  [
+   46.8,
+   "slew stop blocks",
+   "walkway, left",
+   "fixed"
+  ],
+  [
+   47.0,
+   "engine",
+   "frame deck",
+   "fixed"
+  ],
+  [
+   47.0,
+   "frame deck",
+   "pumps and gearbox",
+   "fixed"
+  ],
+  [
+   47.0,
+   "frame deck",
+   "fuel and DEF tank",
+   "fixed"
+  ],
+  [
+   47.0,
+   "frame deck",
+   "oil tank",
+   "fixed"
+  ],
+  [
+   47.9,
+   "frame deck",
+   "swing accumulators 2 x 32 l",
+   "fixed"
+  ],
+  [
+   47.9,
+   "frame deck",
+   "stance accumulator 20 l",
+   "fixed"
+  ],
+  [
+   49.0,
+   "catcher lip ring",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   49.1,
+   "frame bulkheads",
+   "prefill accumulators, rear, 50 l",
+   "fixed"
+  ],
+  [
+   49.1,
+   "bay plates inside the frame (G)",
+   "prefill accumulators, rear, 50 l",
+   "fixed"
+  ],
+  [
+   50.0,
+   "cooler, 3.6 m2 core",
+   "engine",
+   "fixed"
+  ],
+  [
+   50.0,
+   "engine",
+   "engine aftertreatment",
+   "fixed"
+  ],
+  [
+   50.0,
+   "cooler, 3.6 m2 core",
+   "frame deck",
+   "fixed"
+  ],
+  [
+   50.0,
+   "engine aftertreatment",
+   "frame deck",
+   "fixed"
+  ],
+  [
+   53.0,
+   "catcher hook ring",
+   "frame seat ring",
+   "slew -40"
+  ],
+  [
+   54.0,
+   "engine",
+   "frame bulkheads",
+   "fixed"
+  ],
+  [
+   54.0,
+   "engine aftertreatment",
+   "frame bulkheads",
+   "fixed"
+  ],
+  [
+   54.0,
+   "frame bulkheads",
+   "fuel and DEF tank",
+   "fixed"
+  ],
+  [
+   54.0,
+   "frame bulkheads",
+   "oil tank",
+   "fixed"
+  ],
+  [
+   54.0,
+   "bay plates inside the frame (G)",
+   "pumps and gearbox",
+   "fixed"
+  ],
+  [
+   54.0,
+   "bay plates inside the frame (G)",
+   "fuel and DEF tank",
+   "fixed"
+  ],
+  [
+   54.0,
+   "bay plates inside the frame (G)",
+   "oil tank",
+   "fixed"
+  ],
+  [
+   54.9,
+   "frame bulkheads",
+   "swing accumulators 2 x 32 l",
+   "fixed"
+  ],
+  [
+   54.9,
+   "bay plates inside the frame (G)",
+   "swing accumulators 2 x 32 l",
+   "fixed"
+  ],
+  [
+   54.9,
+   "bay plates inside the frame (G)",
+   "stance accumulator 20 l",
+   "fixed"
+  ],
+  [
+   56.5,
+   "slew ring, outer",
+   "slew stop lugs",
+   "fixed"
+  ],
+  [
+   58.0,
+   "cooler, 3.6 m2 core",
+   "frame stiffeners",
+   "fixed"
+  ],
+  [
+   58.0,
+   "engine",
+   "frame stiffeners",
+   "fixed"
+  ],
+  [
+   58.0,
+   "frame stiffeners",
+   "pumps and gearbox",
+   "fixed"
+  ],
+  [
+   58.0,
+   "frame stiffeners",
+   "fuel and DEF tank",
+   "fixed"
+  ],
+  [
+   58.0,
+   "frame stiffeners",
+   "oil tank",
+   "fixed"
+  ],
+  [
+   58.0,
+   "engine aftertreatment",
+   "frame stiffeners",
+   "fixed"
+  ],
+  [
+   58.9,
+   "frame stiffeners",
+   "stance accumulator 20 l",
+   "fixed"
+  ],
+  [
+   59.0,
+   "boom shoulder bosses, 162 mm (C)",
+   "cab (D)",
+   "boom 7.9 deg"
+  ],
+  [
+   60.3,
+   "oil tank",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   60.3,
+   "fuel and DEF tank",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   61.0,
+   "ballast bolts and nut plates",
+   "frame stiffeners",
+   "fixed"
+  ],
+  [
+   61.2,
+   "slew ring, outer",
+   "slew stop blocks",
+   "slew 30"
+  ],
+  [
+   61.4,
+   "bay plates inside the frame (G)",
+   "slew cylinders",
+   "slew -15"
+  ],
+  [
+   61.5,
+   "catcher lip ring",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   61.5,
+   "catcher lip ring",
+   "shoulder forks",
+   "slew -40"
+  ],
+  [
+   61.5,
+   "catcher lip ring",
+   "lift base tube",
+   "slew -40"
+  ],
+  [
+   62.7,
+   "frame ring drum",
+   "slew cylinders",
+   "slew 40"
+  ],
+  [
+   64.8,
+   "catcher hook ring",
+   "frame bulkheads",
+   "slew 20"
+  ],
+  [
+   66.0,
+   "frame side web",
+   "oil tank",
+   "fixed"
+  ],
+  [
+   66.0,
+   "frame side web",
+   "fuel and DEF tank",
+   "fixed"
+  ],
+  [
+   67.5,
+   "frame bulkheads",
+   "pumps and gearbox",
+   "fixed"
+  ],
+  [
+   68.4,
+   "cooler, 3.6 m2 core",
+   "frame side web",
+   "fixed"
+  ],
+  [
+   68.4,
+   "engine aftertreatment",
+   "frame side web",
+   "fixed"
+  ],
+  [
+   68.5,
+   "catcher hook ring",
+   "frame deck",
+   "slew -40"
+  ],
+  [
+   70.0,
+   "cooler, 3.6 m2 core",
+   "swing accumulators 2 x 32 l",
+   "fixed"
+  ],
+  [
+   70.0,
+   "cooler, 3.6 m2 core",
+   "prefill accumulators, rear, 50 l",
+   "fixed"
+  ],
+  [
+   71.0,
+   "frame bulkheads",
+   "stance accumulator 20 l",
+   "fixed"
+  ],
+  [
+   74.0,
+   "slew ring, outer",
+   "slew travel lock housings",
+   "slew 5"
+  ],
+  [
+   75.7,
+   "frame bulkheads",
+   "prefill ring line, 76 mm",
+   "fixed"
+  ],
+  [
+   76.2,
+   "catcher hook ring",
+   "slew ring, inner",
+   "slew -25"
+  ],
+  [
+   80.0,
+   "central valves under the cover",
+   "fuel and DEF tank",
+   "fixed"
+  ],
+  [
+   80.0,
+   "central valves under the cover",
+   "oil tank",
+   "fixed"
+  ],
+  [
+   81.8,
+   "frame stiffeners",
+   "swing accumulators 2 x 32 l",
+   "fixed"
+  ],
+  [
+   87.3,
+   "bay plates inside the frame (G)",
+   "catcher hook ring",
+   "slew -40"
+  ],
+  [
+   87.7,
+   "leg valve banks (8)",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   88.2,
+   "frame stiffeners",
+   "slew cylinders",
+   "slew 0"
+  ],
+  [
+   89.0,
+   "rake post and swing housing (C)",
+   "torso base plate",
+   "fixed"
+  ],
+  [
+   89.1,
+   "frame stiffeners",
+   "prefill accumulators, rear, 50 l",
+   "fixed"
+  ],
+  [
+   90.0,
+   "lip ring bolts, heads",
+   "slew ring, inner",
+   "fixed"
+  ],
+  [
+   91.0,
+   "frame ring drum",
+   "slew ring, inner",
+   "fixed"
+  ],
+  [
+   91.1,
+   "catcher lip ring",
+   "slew ring, outer",
+   "slew 30"
+  ],
+  [
+   92.0,
+   "frame bulkheads",
+   "walkway, right",
+   "fixed"
+  ],
+  [
+   92.0,
+   "central valves under the cover",
+   "frame side web",
+   "fixed"
+  ],
+  [
+   92.0,
+   "frame seat ring",
+   "slew cylinders",
+   "slew -40"
+  ],
+  [
+   93.1,
+   "frame side web",
+   "slew ring, inner",
+   "fixed"
+  ],
+  [
+   94.8,
+   "lip ring bolts, heads",
+   "slew cylinders",
+   "slew -40"
+  ],
+  [
+   95.0,
+   "frame bottom deck",
+   "prefill accumulators, front, 50 l",
+   "fixed"
+  ],
+  [
+   95.0,
+   "frame ring drum",
+   "slew ring, outer",
+   "slew -40"
+  ],
+  [
+   95.7,
+   "prefill ring line, 76 mm",
+   "slew travel lock housings",
+   "fixed"
+  ],
+  [
+   96.3,
+   "slew stop blocks",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   96.8,
+   "boom (C)",
+   "lift base tube",
+   "boom 7.9 deg"
+  ],
+  [
+   96.8,
+   "boom shoulder bosses, 162 mm (C)",
+   "lift base tube",
+   "boom 7.9 deg"
+  ],
+  [
+   98.0,
+   "catcher hook ring",
+   "lip ring bolts, heads",
+   "slew -40"
+  ],
+  [
+   98.7,
+   "leg: coxa cylinder arm",
+   "rake post and swing housing (C)",
+   "leg R2, reach 1.3, foot -0.65, yaw -35, slew -40"
+  ],
+  [
+   99.1,
+   "frame seat ring",
+   "slew stop lugs",
+   "slew -10"
+  ],
+  [
+   100.0,
+   "cooler, 3.6 m2 core",
+   "engine aftertreatment",
+   "fixed"
+  ],
+  [
+   100.0,
+   "rear step (CR-D10)",
+   "torso main and cross plates",
+   "fixed"
+  ],
+  [
+   100.0,
+   "cab mount beams",
+   "valve cover (B)",
+   "slew 20"
+  ],
+  [
+   100.0,
+   "central valves under the cover",
+   "walkway, left",
+   "fixed"
+  ],
+  [
+   100.0,
+   "central valves under the cover",
+   "walkway, right",
+   "fixed"
+  ],
+  [
+   101.0,
+   "catcher hook ring",
+   "rake post box",
+   "fixed"
+  ],
+  [
+   101.0,
+   "rake post box",
+   "slew ring, outer",
+   "fixed"
+  ],
+  [
+   101.1,
+   "slew ring, inner",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   101.6,
+   "frame ring drum",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   104.5,
+   "rake post box",
+   "slew stop lugs",
+   "fixed"
+  ],
+  [
+   104.7,
+   "leg: hip cylinder base eye",
+   "rake post and swing housing (C)",
+   "leg R2, reach 1.3, foot -0.65, yaw -35, slew -40"
+  ],
+  [
+   105.0,
+   "rake post box",
+   "slew ring, inner",
+   "slew -40"
+  ],
+  [
+   107.9,
+   "frame ring drum",
+   "lip ring bolts, heads",
+   "fixed"
+  ],
+  [
+   108.5,
+   "frame stiffeners",
+   "lip ring bolts, heads",
+   "fixed"
+  ],
+  [
+   108.5,
+   "cab mount beams",
+   "slew crank",
+   "fixed"
+  ],
+  [
+   109.0,
+   "frame deck",
+   "leg valve banks (8)",
+   "fixed"
+  ],
+  [
+   111.0,
+   "cab mount beams",
+   "slew ring, outer",
+   "fixed"
+  ],
+  [
+   111.0,
+   "cab mount beams",
+   "catcher hook ring",
+   "fixed"
+  ],
+  [
+   111.0,
+   "cab mount beams",
+   "slew stop lugs",
+   "fixed"
+  ],
+  [
+   112.0,
+   "lip ring bolts, heads",
+   "slew crank",
+   "slew -40"
+  ],
+  [
+   115.0,
+   "leg valve banks (8)",
+   "walkway, left",
+   "fixed"
+  ],
+  [
+   115.0,
+   "leg valve banks (8)",
+   "walkway, right",
+   "fixed"
+  ],
+  [
+   115.0,
+   "cab mount beams",
+   "slew ring, inner",
+   "slew -40"
+  ],
+  [
+   115.5,
+   "boom (C)",
+   "rake post box",
+   "boom 7.9 deg"
+  ],
+  [
+   115.7,
+   "prefill ring line, 76 mm",
+   "slew crank",
+   "slew -40"
+  ],
+  [
+   116.0,
+   "bay plates inside the frame (G)",
+   "slew stop blocks",
+   "fixed"
+  ],
+  [
+   116.9,
+   "lip ring bolts, heads",
+   "slew ring, outer",
+   "slew -40"
+  ],
+  [
+   117.2,
+   "prefill accumulators, rear, 50 l",
+   "swing accumulators 2 x 32 l",
+   "fixed"
+  ],
+  [
+   120.0,
+   "frame bulkheads",
+   "slew crank",
+   "slew 0"
+  ],
+  [
+   121.5,
+   "frame side web",
+   "leg: coxa box",
+   "leg L1, reach 1.3, foot -0.65, yaw -35"
+  ],
+  [
+   122.1,
+   "frame ring drum",
+   "slew stop lugs",
+   "slew -15"
+  ],
+  [
+   127.6,
+   "frame bottom deck",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   128.0,
+   "lift cylinders (C)",
+   "slew stop blocks",
+   "boom 7.9 deg, slew -40"
+  ],
+  [
+   129.5,
+   "frame deck",
+   "leg: coxa box",
+   "leg L1, reach 1.3, foot -0.65, yaw -35"
+  ],
+  [
+   129.5,
+   "frame bottom deck",
+   "leg: coxa box",
+   "leg L1, reach 1.3, foot -0.65, yaw -35"
+  ],
+  [
+   129.5,
+   "bay plates inside the frame (G)",
+   "leg: coxa box",
+   "leg L1, reach 1.3, foot -0.65, yaw -35"
+  ],
+  [
+   130.0,
+   "engine aftertreatment",
+   "pumps and gearbox",
+   "fixed"
+  ],
+  [
+   130.1,
+   "cab mount beams",
+   "leg: hip cylinder barrel",
+   "leg L2, reach 1.86, foot -0.65, yaw -35, slew -10"
+  ],
+  [
+   131.0,
+   "rake post box",
+   "slew stop blocks",
+   "slew -40"
+  ],
+  [
+   135.0,
+   "frame seat ring",
+   "slew crank",
+   "slew -40"
+  ],
+  [
+   135.1,
+   "slew ring, inner",
+   "slew stop lugs",
+   "slew -5"
+  ],
+  [
+   136.7,
+   "slew ring, inner",
+   "slew stop blocks",
+   "fixed"
+  ],
+  [
+   138.5,
+   "slew travel lock housings",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   139.3,
+   "prefill accumulators, rear, 50 l",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   141.0,
+   "rake post and swing housing (C)",
+   "slew stop blocks",
+   "slew -20"
+  ],
+  [
+   141.0,
+   "cab mount beams",
+   "slew stop blocks",
+   "slew -40"
+  ],
+  [
+   141.1,
+   "catcher hook ring",
+   "frame stiffeners",
+   "slew -30"
+  ],
+  [
+   142.1,
+   "catcher lip ring",
+   "slew cylinders",
+   "slew -40"
+  ],
+  [
+   143.1,
+   "frame side web",
+   "prefill accumulators, front, 50 l",
+   "fixed"
+  ],
+  [
+   144.3,
+   "frame side web",
+   "prefill accumulators, rear, 50 l",
+   "fixed"
+  ],
+  [
+   145.0,
+   "bay plates inside the frame (G)",
+   "slew stop lugs",
+   "slew -40"
+  ],
+  [
+   145.0,
+   "cooler, 3.6 m2 core",
+   "frame bulkheads",
+   "fixed"
+  ],
+  [
+   146.1,
+   "catcher hook ring",
+   "frame ring drum",
+   "slew -30"
+  ],
+  [
+   146.9,
+   "cab mount beams",
+   "leg: hip cylinder base eye",
+   "leg L2, reach 1.3, foot -0.65, yaw -35, slew -20"
+  ],
+  [
+   147.5,
+   "torso base plate",
+   "yaw bracket",
+   "slew -40"
+  ],
+  [
+   148.9,
+   "frame deck",
+   "slew cylinders",
+   "slew -40"
+  ],
+  [
+   150.0,
+   "catcher lip ring",
+   "rake post box",
+   "slew -40"
+  ],
+  [
+   150.0,
+   "cab mount beams",
+   "central valves under the cover",
+   "slew 20"
+  ],
+  [
+   150.0,
+   "boom (C)",
+   "cab (D)",
+   "boom 43 deg"
+  ],
+  [
+   150.0,
+   "central valves under the cover",
+   "leg valve banks (8)",
+   "fixed"
+  ],
+  [
+   151.0,
+   "leg valve banks (8)",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   151.0,
+   "bay plates inside the frame (G)",
+   "leg valve banks (8)",
+   "fixed"
+  ],
+  [
+   151.5,
+   "shoulder forks",
+   "slew travel lock housings",
+   "slew -35"
+  ],
+  [
+   151.5,
+   "lift base tube",
+   "slew travel lock housings",
+   "slew -40"
+  ],
+  [
+   151.5,
+   "slew travel lock housings",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   151.7,
+   "frame bottom deck",
+   "prefill ring line, 76 mm",
+   "fixed"
+  ],
+  [
+   152.5,
+   "slew ring, inner",
+   "slew travel lock housings",
+   "fixed"
+  ],
+  [
+   153.1,
+   "leg: coxa cylinder arm",
+   "torso base plate",
+   "leg R2, reach 1.3, foot -0.65, yaw 35, slew -40"
+  ],
+  [
+   153.5,
+   "frame seat ring",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   155.1,
+   "catcher hook ring",
+   "slew ring, outer",
+   "fixed"
+  ],
+  [
+   155.5,
+   "frame deck",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   157.3,
+   "leg: coxa cylinder arm",
+   "rake post box",
+   "leg R2, reach 1.3, foot -0.65, yaw 35, slew -20"
+  ],
+  [
+   157.9,
+   "frame deck",
+   "lift cylinders (C)",
+   "boom 7.9 deg, slew -30"
+  ],
+  [
+   159.0,
+   "torso base plate",
+   "walkway, left",
+   "slew -40"
+  ],
+  [
+   159.0,
+   "torso base plate",
+   "walkway, right",
+   "slew -15"
+  ],
+  [
+   160.0,
+   "cab mount beams",
+   "catcher lip ring",
+   "slew -40"
+  ],
+  [
+   160.5,
+   "torso main and cross plates",
+   "yaw bracket",
+   "slew -40"
+  ],
+  [
+   160.5,
+   "shoulder forks",
+   "yaw bracket",
+   "slew -40"
+  ],
+  [
+   160.5,
+   "lift base tube",
+   "yaw bracket",
+   "slew -40"
+  ],
+  [
+   162.0,
+   "slew stop blocks",
+   "walkway, right",
+   "fixed"
+  ],
+  [
+   162.5,
+   "frame side web",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   162.5,
+   "frame bulkheads",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   162.5,
+   "bay plates inside the frame (G)",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   162.7,
+   "boom (C)",
+   "torso main and cross plates",
+   "boom 72 deg"
+  ],
+  [
+   162.9,
+   "leg: hip cylinder barrel",
+   "walkway, left",
+   "leg L2, reach 1.3, foot +0.00, yaw -35"
+  ],
+  [
+   163.1,
+   "frame side web",
+   "slew stop lugs",
+   "slew -40"
+  ],
+  [
+   163.7,
+   "leg: coxa cylinder arm",
+   "lift base tube",
+   "leg L2, reach 1.3, foot -0.65, yaw 35, slew 40"
+  ],
+  [
+   164.9,
+   "frame side web",
+   "lift cylinders (C)",
+   "boom 7.9 deg, slew -30"
+  ],
+  [
+   165.1,
+   "leg valve banks (8)",
+   "prefill accumulators, rear, 50 l",
+   "fixed"
+  ],
+  [
+   166.5,
+   "frame stiffeners",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   166.5,
+   "frame seat ring",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   166.5,
+   "frame seat ring",
+   "shoulder forks",
+   "slew -40"
+  ],
+  [
+   166.5,
+   "frame seat ring",
+   "lift base tube",
+   "slew -40"
+  ],
+  [
+   167.3,
+   "cab mount beams",
+   "fuel and DEF tank",
+   "slew 40"
+  ],
+  [
+   168.5,
+   "frame deck",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   168.5,
+   "frame deck",
+   "lift base tube",
+   "slew -40"
+  ],
+  [
+   168.5,
+   "frame deck",
+   "shoulder forks",
+   "slew -40"
+  ],
+  [
+   168.9,
+   "frame stiffeners",
+   "lift cylinders (C)",
+   "boom 7.9 deg, slew -30"
+  ],
+  [
+   170.0,
+   "cooler, 3.6 m2 core",
+   "leg valve banks (8)",
+   "fixed"
+  ],
+  [
+   170.0,
+   "fuel and DEF tank",
+   "leg valve banks (8)",
+   "fixed"
+  ],
+  [
+   170.0,
+   "leg valve banks (8)",
+   "oil tank",
+   "fixed"
+  ],
+  [
+   170.3,
+   "leg: femur",
+   "yaw bracket",
+   "leg L1, reach 1.58, foot -0.65, yaw 0"
+  ],
+  [
+   171.3,
+   "leg: coxa box",
+   "slew ring, outer",
+   "leg R2, reach 1.3, foot -0.65, yaw -35, slew 30"
+  ],
+  [
+   171.4,
+   "prefill accumulators, front, 50 l",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   171.5,
+   "torso main and cross plates",
+   "walkway, left",
+   "slew -20"
+  ],
+  [
+   171.5,
+   "torso main and cross plates",
+   "walkway, right",
+   "slew -5"
+  ],
+  [
+   174.4,
+   "slew stop lugs",
+   "walkway, left",
+   "slew -40"
+  ],
+  [
+   175.5,
+   "frame side web",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   175.5,
+   "frame side web",
+   "shoulder forks",
+   "slew -40"
+  ],
+  [
+   175.5,
+   "frame side web",
+   "lift base tube",
+   "slew -40"
+  ],
+  [
+   175.5,
+   "frame bulkheads",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   175.5,
+   "frame bulkheads",
+   "shoulder forks",
+   "slew -40"
+  ],
+  [
+   175.5,
+   "frame bulkheads",
+   "lift base tube",
+   "slew -40"
+  ],
+  [
+   175.5,
+   "bay plates inside the frame (G)",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   175.5,
+   "bay plates inside the frame (G)",
+   "shoulder forks",
+   "slew -40"
+  ],
+  [
+   175.5,
+   "bay plates inside the frame (G)",
+   "lift base tube",
+   "slew -40"
+  ],
+  [
+   175.5,
+   "fuel and DEF tank",
+   "leg: coxa box",
+   "leg L3, reach 1.3, foot -0.65, yaw 35"
+  ],
+  [
+   175.5,
+   "leg: coxa box",
+   "oil tank",
+   "leg R3, reach 1.3, foot -0.65, yaw 35"
+  ],
+  [
+   176.0,
+   "engine aftertreatment",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   176.0,
+   "bay plates inside the frame (G)",
+   "engine aftertreatment",
+   "fixed"
+  ],
+  [
+   179.5,
+   "frame stiffeners",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   179.5,
+   "frame stiffeners",
+   "shoulder forks",
+   "slew -40"
+  ],
+  [
+   179.5,
+   "frame stiffeners",
+   "lift base tube",
+   "slew -40"
+  ],
+  [
+   180.0,
+   "catcher lip ring",
+   "slew crank",
+   "slew -40"
+  ],
+  [
+   180.1,
+   "cab mount beams",
+   "leg: coxa cylinder arm",
+   "leg L2, reach 1.3, foot -0.65, yaw -35, slew -30"
+  ],
+  [
+   182.0,
+   "slew cylinders",
+   "slew ring, inner",
+   "slew -40"
+  ],
+  [
+   185.2,
+   "catcher lip ring",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   186.0,
+   "slew cylinders",
+   "slew ring, outer",
+   "slew -40"
+  ],
+  [
+   190.0,
+   "rear step (CR-D10)",
+   "valve cover (B)",
+   "slew -25"
+  ],
+  [
+   191.1,
+   "slew stop lugs",
+   "walkway, right",
+   "slew 40"
+  ],
+  [
+   192.7,
+   "leg: hip cylinder base eye",
+   "rake post box",
+   "leg R2, reach 1.3, foot -0.65, yaw 35, slew -20"
+  ],
+  [
+   192.7,
+   "cab mount beams",
+   "leg: femur",
+   "leg L2, reach 1.86, foot -0.65, yaw -35, slew -20"
+  ],
+  [
+   195.7,
+   "frame ring drum",
+   "prefill ring line, 76 mm",
+   "fixed"
+  ],
+  [
+   195.7,
+   "slew ring, outer",
+   "walkway, left",
+   "slew 20"
+  ],
+  [
+   196.9,
+   "leg: coxa cylinder arm",
+   "walkway, left",
+   "leg L2, reach 1.3, foot -0.65, yaw -35"
+  ],
+  [
+   197.5,
+   "slew stop lugs",
+   "torso main and cross plates",
+   "fixed"
+  ],
+  [
+   198.5,
+   "frame stiffeners",
+   "slew crank",
+   "slew -35"
+  ],
+  [
+   198.6,
+   "frame ring drum",
+   "slew crank",
+   "slew -40"
+  ],
+  [
+   199.3,
+   "leg valve banks (8)",
+   "slew stop lugs",
+   "slew -15"
+  ],
+  [
+   203.4,
+   "frame side web",
+   "lip ring bolts, heads",
+   "fixed"
+  ],
+  [
+   203.9,
+   "leg valve banks (8)",
+   "swing accumulators 2 x 32 l",
+   "fixed"
+  ],
+  [
+   204.7,
+   "stance accumulator 20 l",
+   "swing accumulators 2 x 32 l",
+   "fixed"
+  ],
+  [
+   205.0,
+   "central valves under the cover",
+   "slew cylinder base pins and brackets",
+   "fixed"
+  ],
+  [
+   206.0,
+   "slew cylinders",
+   "slew stop lugs",
+   "slew -35"
+  ],
+  [
+   207.0,
+   "central valves under the cover",
+   "slew cylinders",
+   "slew -40"
+  ],
+  [
+   207.1,
+   "slew cylinders",
+   "slew stop blocks",
+   "slew 0"
+  ],
+  [
+   207.6,
+   "lift cylinders (C)",
+   "yaw bracket",
+   "boom 7.9 deg, slew -40"
+  ],
+  [
+   208.0,
+   "frame seat ring",
+   "leg: coxa box",
+   "leg R2, reach 1.3, foot -0.65, yaw -35"
+  ],
+  [
+   208.8,
+   "frame bulkheads",
+   "lift cylinders (C)",
+   "boom 7.9 deg, slew -30"
+  ],
+  [
+   211.4,
+   "lip ring bolts, heads",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   211.4,
+   "frame bulkheads",
+   "leg: coxa box",
+   "leg L1, reach 1.3, foot -0.65, yaw 20"
+  ],
+  [
+   217.1,
+   "catcher hook ring",
+   "slew cylinders",
+   "slew -40"
+  ],
+  [
+   217.5,
+   "rake post and swing housing (C)",
+   "slew ring, outer",
+   "fixed"
+  ],
+  [
+   219.2,
+   "catcher lip ring",
+   "slew stop lugs",
+   "slew -25"
+  ],
+  [
+   219.7,
+   "catcher lip ring",
+   "slew stop blocks",
+   "fixed"
+  ],
+  [
+   220.0,
+   "bay plates inside the frame (G)",
+   "engine",
+   "fixed"
+  ],
+  [
+   221.9,
+   "leg: hip cylinder base eye",
+   "walkway, left",
+   "leg L2, reach 1.3, foot -0.65, yaw -35"
+  ],
+  [
+   223.6,
+   "lip ring bolts, heads",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   223.7,
+   "prefill ring line, 76 mm",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   224.8,
+   "cab (D)",
+   "fuel and DEF tank",
+   "slew 40"
+  ],
+  [
+   225.0,
+   "slew crank",
+   "slew ring, inner",
+   "slew -40"
+  ],
+  [
+   226.0,
+   "prefill accumulators, front, 50 l",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   226.0,
+   "bay plates inside the frame (G)",
+   "prefill accumulators, front, 50 l",
+   "fixed"
+  ],
+  [
+   227.3,
+   "leg: coxa cylinder arm",
+   "torso main and cross plates",
+   "leg L2, reach 1.3, foot -0.65, yaw -35, slew -30"
+  ],
+  [
+   229.0,
+   "slew crank",
+   "slew ring, outer",
+   "fixed"
+  ],
+  [
+   229.4,
+   "frame ring drum",
+   "leg: coxa box",
+   "leg L2, reach 1.3, foot -0.65, yaw -35"
+  ],
+  [
+   233.6,
+   "frame stiffeners",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   236.5,
+   "catcher lip ring",
+   "slew travel lock housings",
+   "fixed"
+  ],
+  [
+   237.0,
+   "frame deck",
+   "valve cover (B)",
+   "fixed"
+  ],
+  [
+   238.0,
+   "ballast blocks, all 14",
+   "frame side web",
+   "fixed"
+  ],
+  [
+   238.2,
+   "frame seat ring",
+   "walkway, left",
+   "fixed"
+  ],
+  [
+   240.0,
+   "central valves under the cover",
+   "rear step (CR-D10)",
+   "slew -25"
+  ],
+  [
+   240.0,
+   "rake post box",
+   "slew travel lock housings",
+   "slew -5"
+  ],
+  [
+   240.0,
+   "valve cover (B)",
+   "walkway, left",
+   "fixed"
+  ],
+  [
+   240.0,
+   "valve cover (B)",
+   "walkway, right",
+   "fixed"
+  ],
+  [
+   240.2,
+   "lift base tube",
+   "rake post and swing housing (C)",
+   "fixed"
+  ],
+  [
+   241.2,
+   "leg: femur",
+   "rake post and swing housing (C)",
+   "leg R2, reach 1.86, foot -0.65, yaw -35, slew -40"
+  ],
+  [
+   241.2,
+   "catcher hook ring",
+   "frame side web",
+   "slew -35"
+  ],
+  [
+   242.4,
+   "leg: coxa box",
+   "slew ring, inner",
+   "leg L2, reach 1.3, foot -0.65, yaw -35"
+  ],
+  [
+   243.5,
+   "lip ring bolts, heads",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   244.0,
+   "frame side web",
+   "valve cover (B)",
+   "fixed"
+  ],
+  [
+   244.0,
+   "frame bulkheads",
+   "valve cover (B)",
+   "fixed"
+  ],
+  [
+   244.5,
+   "frame ring drum",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   244.9,
+   "leg: hip cylinder barrel",
+   "walkway, right",
+   "leg R3, reach 1.58, foot -0.65, yaw 35"
+  ],
+  [
+   245.4,
+   "lip ring bolts, heads",
+   "slew stop lugs",
+   "slew 30"
+  ],
+  [
+   246.0,
+   "ballast blocks, all 14",
+   "yaw bracket",
+   "fixed"
+  ],
+  [
+   246.6,
+   "frame seat ring",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   248.0,
+   "frame stiffeners",
+   "valve cover (B)",
+   "fixed"
+  ],
+  [
+   248.3,
+   "leg valve banks (8)",
+   "slew cylinders",
+   "slew -40"
+  ],
+  [
+   249.0,
+   "rake post box",
+   "yaw bracket",
+   "slew -40"
+  ],
+  [
+   249.2,
+   "catcher hook ring",
+   "yaw bracket",
+   "slew -35"
+  ],
+  [
+   249.3,
+   "lip ring bolts, heads",
+   "slew stop blocks",
+   "fixed"
+  ],
+  [
+   250.0,
+   "torso base plate",
+   "valve cover (B)",
+   "slew -20"
+  ],
+  [
+   250.0,
+   "rake post and swing housing (C)",
+   "slew travel lock housings",
+   "slew 25"
+  ],
+  [
+   250.0,
+   "cab mount beams",
+   "slew travel lock housings",
+   "slew -40"
+  ],
+  [
+   255.0,
+   "frame seat ring",
+   "rake post box",
+   "slew -40"
+  ],
+  [
+   256.5,
+   "lip ring bolts, heads",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   256.5,
+   "lip ring bolts, heads",
+   "shoulder forks",
+   "slew -40"
+  ],
+  [
+   256.5,
+   "lift base tube",
+   "lip ring bolts, heads",
+   "slew -40"
+  ],
+  [
+   256.9,
+   "leg: hip cylinder base eye",
+   "torso base plate",
+   "leg R2, reach 1.3, foot -0.65, yaw 35, slew -40"
+  ],
+  [
+   257.0,
+   "frame deck",
+   "rake post box",
+   "slew -40"
+  ],
+  [
+   257.5,
+   "frame ring drum",
+   "torso main and cross plates",
+   "slew -40"
+  ],
+  [
+   257.5,
+   "frame ring drum",
+   "shoulder forks",
+   "slew -40"
+  ],
+  [
+   257.5,
+   "frame ring drum",
+   "lift base tube",
+   "slew -40"
+  ],
+  [
+   257.7,
+   "rake post and swing housing (C)",
+   "shoulder forks",
+   "fixed"
+  ],
+  [
+   259.0,
+   "rake post and swing housing (C)",
+   "yaw bracket",
+   "slew -40"
+  ],
+  [
+   259.0,
+   "cab mount beams",
+   "yaw bracket",
+   "slew -40"
+  ],
+  [
+   259.2,
+   "lift cylinders (C)",
+   "slew travel lock housings",
+   "boom 7.9 deg, slew -20"
+  ],
+  [
+   261.2,
+   "frame ring drum",
+   "walkway, left",
+   "fixed"
+  ],
+  [
+   262.1,
+   "frame deck",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   262.3,
+   "leg: femur hip hub",
+   "yaw bracket",
+   "leg L1, reach 1.3, foot -0.65, yaw 0"
+  ],
+  [
+   262.5,
+   "central valves under the cover",
+   "frame bulkheads",
+   "fixed"
+  ],
+  [
+   264.0,
+   "frame side web",
+   "rake post box",
+   "slew -40"
+  ],
+  [
+   264.0,
+   "frame bulkheads",
+   "rake post box",
+   "slew -40"
+  ],
+  [
+   264.0,
+   "bay plates inside the frame (G)",
+   "rake post box",
+   "slew -40"
+  ],
+  [
+   265.0,
+   "frame seat ring",
+   "rake post and swing housing (C)",
+   "slew -40"
+  ],
+  [
+   265.0,
+   "cab mount beams",
+   "frame seat ring",
+   "slew -40"
+  ],
+  [
+   267.0,
+   "frame deck",
+   "rake post and swing housing (C)",
+   "slew -40"
+  ],
+  [
+   267.0,
+   "cab mount beams",
+   "frame deck",
+   "slew -40"
+  ],
+  [
+   268.0,
+   "frame stiffeners",
+   "rake post box",
+   "slew -40"
+  ],
+  [
+   270.0,
+   "cab mount beams",
+   "walkway, left",
+   "slew -40"
+  ],
+  [
+   270.0,
+   "cab mount beams",
+   "walkway, right",
+   "slew 25"
+  ],
+  [
+   271.6,
+   "lip ring bolts, heads",
+   "slew travel lock housings",
+   "fixed"
+  ],
+  [
+   273.1,
+   "leg: hip cylinder barrel",
+   "rake post and swing housing (C)",
+   "leg R2, reach 1.86, foot -0.65, yaw -35, slew -40"
+  ],
+  [
+   274.0,
+   "frame side web",
+   "rake post and swing housing (C)",
+   "slew -40"
+  ],
+  [
+   274.0,
+   "frame bulkheads",
+   "rake post and swing housing (C)",
+   "slew -40"
+  ],
+  [
+   274.0,
+   "bay plates inside the frame (G)",
+   "rake post and swing housing (C)",
+   "slew -40"
+  ],
+  [
+   274.0,
+   "cab mount beams",
+   "frame side web",
+   "slew -40"
+  ],
+  [
+   274.0,
+   "cab mount beams",
+   "frame bulkheads",
+   "slew -40"
+  ],
+  [
+   274.0,
+   "bay plates inside the frame (G)",
+   "cab mount beams",
+   "slew -40"
+  ],
+  [
+   274.2,
+   "slew ring, inner",
+   "walkway, left",
+   "fixed"
+  ],
+  [
+   274.2,
+   "frame stiffeners",
+   "prefill ring line, 76 mm",
+   "fixed"
+  ],
+  [
+   276.5,
+   "rear step (CR-D10)",
+   "torso base plate",
+   "fixed"
+  ],
+  [
+   278.0,
+   "frame stiffeners",
+   "rake post and swing housing (C)",
+   "slew -10"
+  ],
+  [
+   278.0,
+   "cab mount beams",
+   "frame stiffeners",
+   "slew -40"
+  ],
+  [
+   278.0,
+   "slew stop lugs",
+   "yaw bracket",
+   "slew -40"
+  ],
+  [
+   278.5,
+   "leg: coxa box",
+   "torso base plate",
+   "leg L2, reach 1.3, foot -0.65, yaw -35, slew -40"
+  ],
+  [
+   278.9,
+   "leg: coxa cylinder arm",
+   "walkway, right",
+   "leg R3, reach 1.3, foot -0.65, yaw 35"
+  ],
+  [
+   279.0,
+   "leg valve banks (8)",
+   "torso base plate",
+   "slew -40"
+  ],
+  [
+   279.0,
+   "leg: coxa decks",
+   "torso base plate",
+   "leg L2, reach 1.3, foot -0.65, yaw 0, slew 40"
+  ],
+  [
+   279.0,
+   "leg: coxa cheek",
+   "torso base plate",
+   "leg L2, reach 1.3, foot -0.65, yaw 20, slew 40"
+  ],
+  [
+   280.9,
+   "leg valve banks (8)",
+   "lift cylinders (C)",
+   "boom 7.9 deg, slew -40"
+  ],
+  [
+   283.2,
+   "catcher hook ring",
+   "slew stop lugs",
+   "fixed"
+  ],
+  [
+   283.7,
+   "catcher hook ring",
+   "slew stop blocks",
+   "slew -20"
+  ],
+  [
+   284.5,
+   "frame side web",
+   "slew cylinders",
+   "slew 0"
+  ],
+  [
+   287.0,
+   "slew stop lugs",
+   "valve cover (B)",
+   "slew -5"
+  ],
+  [
+   287.3,
+   "torso main and cross plates",
+   "valve cover (B)",
+   "slew -40"
+  ],
+  [
+   288.2,
+   "ballast bolts and nut plates",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   290.0,
+   "leg valve banks (8)",
+   "leg: coxa box",
+   "leg L1, reach 1.3, foot -0.65, yaw 0"
+  ],
+  [
+   290.0,
+   "engine aftertreatment",
+   "leg: coxa box",
+   "leg L3, reach 1.3, foot -0.65, yaw 0"
+  ],
+  [
+   290.6,
+   "frame ring drum",
+   "prefill accumulators, front, 50 l",
+   "fixed"
+  ],
+  [
+   291.5,
+   "leg valve banks (8)",
+   "shoulder forks",
+   "slew -40"
+  ],
+  [
+   291.5,
+   "leg valve banks (8)",
+   "lift base tube",
+   "slew -40"
+  ],
+  [
+   291.5,
+   "leg: coxa box",
+   "torso main and cross plates",
+   "leg L2, reach 1.3, foot -0.65, yaw -35, slew -40"
+  ],
+  [
+   291.5,
+   "leg: coxa decks",
+   "torso main and cross plates",
+   "leg L2, reach 1.3, foot -0.65, yaw -35, slew -40"
+  ],
+  [
+   291.5,
+   "leg: coxa box",
+   "shoulder forks",
+   "leg L2, reach 1.3, foot -0.65, yaw -35, slew 40"
+  ],
+  [
+   291.5,
+   "leg: coxa box",
+   "lift base tube",
+   "leg L2, reach 1.3, foot -0.65, yaw -35, slew 40"
+  ],
+  [
+   291.5,
+   "leg: coxa decks",
+   "lift base tube",
+   "leg L2, reach 1.3, foot -0.65, yaw 20, slew 40"
+  ],
+  [
+   291.5,
+   "leg: coxa cheek",
+   "lift base tube",
+   "leg L2, reach 1.3, foot -0.65, yaw 35, slew 40"
+  ],
+  [
+   291.6,
+   "catcher lip ring",
+   "yaw cylinders (16)",
+   "fixed"
+  ],
+  [
+   292.5,
+   "slew cylinders",
+   "yaw bracket",
+   "slew 0"
+  ],
+  [
+   294.3,
+   "frame side web",
+   "slew crank",
+   "slew -5"
+  ],
+  [
+   295.0,
+   "lift cylinders (C)",
+   "slew stop lugs",
+   "boom 7.9 deg"
+  ],
+  [
+   296.1,
+   "rake post and swing housing (C)",
+   "slew ring, inner",
+   "slew 10"
+  ],
+  [
+   300.0,
+   "central valves under the cover",
+   "torso base plate",
+   "slew -20"
+  ]
+ ],
+ "joined": {
+  "bolted": [
+   "rake post and swing housing (C) / rake post box",
+   "slew ring, outer / torso base plate",
+   "frame seat ring / lip ring bolts, heads",
+   "frame seat ring / slew ring, inner",
+   "ballast blocks, all 14 / ballast bolts and nut plates",
+   "frame bulkheads / leg valve banks (8)",
+   "frame side web / leg valve banks (8)",
+   "catcher lip ring / lip ring bolts, heads",
+   "cab mount beams / rear step (CR-D10)"
+  ],
+  "one weldment": [
+   "cab mount beams / shoulder forks",
+   "lift base tube / shoulder forks",
+   "cab mount beams / torso main and cross plates",
+   "shoulder forks / torso main and cross plates",
+   "rake post box / shoulder forks",
+   "lift base tube / rake post box",
+   "frame bulkheads / frame stiffeners",
+   "frame bottom deck / frame stiffeners",
+   "frame bulkheads / frame seat ring",
+   "frame bulkheads / frame ring drum",
+   "frame seat ring / frame stiffeners",
+   "torso base plate / torso main and cross plates",
+   "shoulder forks / torso base plate",
+   "lift base tube / torso base plate",
+   "cab mount beams / lift base tube",
+   "slew crank / torso base plate",
+   "frame ring drum / frame stiffeners",
+   "frame bottom deck / frame side web",
+   "frame bulkheads / frame side web",
+   "frame deck / frame side web",
+   "frame bulkheads / frame deck",
+   "frame bottom deck / frame bulkheads",
+   "frame deck / frame stiffeners",
+   "frame deck / frame seat ring",
+   "catcher lip ring / frame seat ring",
+   "rake post box / torso main and cross plates",
+   "cab mount beams / rake post box",
+   "frame ring drum / frame seat ring",
+   "catcher lip ring / frame bulkheads",
+   "catcher lip ring / frame deck",
+   "lift base tube / torso main and cross plates",
+   "slew crank / torso main and cross plates",
+   "rake post box / torso base plate",
+   "frame seat ring / frame side web",
+   "cab mount beams / torso base plate",
+   "frame deck / frame ring drum",
+   "frame ring drum / frame side web",
+   "catcher lip ring / frame ring drum",
+   "catcher lip ring / frame stiffeners",
+   "catcher lip ring / frame side web",
+   "catcher hook ring / slew crank"
+  ],
+  "pinned": [
+   "bay plates inside the frame (G) / yaw cylinders (16)",
+   "slew crank / slew cylinders",
+   "slew cylinder base pins and brackets / slew cylinders",
+   "lift base tube / lift cylinders (C)"
+  ],
+  "one weldment (package G)": [
+   "bay plates inside the frame (G) / frame stiffeners",
+   "bay plates inside the frame (G) / frame seat ring",
+   "bay plates inside the frame (G) / frame ring drum",
+   "bay plates inside the frame (G) / frame bottom deck",
+   "frame side web / yaw bracket",
+   "bay plates inside the frame (G) / frame side web",
+   "bay plates inside the frame (G) / frame deck",
+   "bay plates inside the frame (G) / frame bulkheads",
+   "frame deck / yaw bracket",
+   "frame bottom deck / yaw bracket",
+   "frame bulkheads / yaw bracket",
+   "bay plates inside the frame (G) / yaw bracket",
+   "frame seat ring / yaw bracket",
+   "frame ring drum / yaw bracket"
+  ],
+  "same ladder": [
+   "ladder, left, dropped / ladder, left, slid up",
+   "ladder, right, dropped / ladder, right, slid up"
+  ],
+  "welded": [
+   "frame stiffeners / slew travel lock housings",
+   "frame deck / slew travel lock housings",
+   "slew stop lugs / torso base plate",
+   "catcher hook ring / torso base plate",
+   "frame stiffeners / slew cylinder base pins and brackets",
+   "frame seat ring / slew travel lock housings",
+   "frame ring drum / slew travel lock housings",
+   "frame deck / slew cylinder base pins and brackets",
+   "frame bulkheads / slew travel lock housings"
+  ],
+  "pinned, 12 mm thrust washers": [
+   "boom shoulder bosses, 162 mm (C) / shoulder forks"
+  ],
+  "kingpin joint: package G is resizing coxa and brackets (review B, C2)": [
+   "leg: coxa box / yaw bracket",
+   "leg: coxa decks / yaw bracket",
+   "leg: coxa bottom flange / yaw bracket",
+   "leg: coxa cheek / yaw bracket",
+   "leg: coxa cylinder arm / yaw bracket",
+   "leg: coxa cheek eye / yaw bracket"
+  ],
+  "through the slots (package G)": [
+   "frame side web / yaw cylinders (16)"
+  ],
+  "welded on the deck": [
+   "frame deck / slew stop blocks",
+   "frame bulkheads / slew stop blocks",
+   "frame side web / slew stop blocks",
+   "frame stiffeners / slew stop blocks",
+   "frame seat ring / slew stop blocks",
+   "frame ring drum / slew stop blocks"
+  ],
+  "loose nut plates on the deck": [
+   "ballast bolts and nut plates / frame bottom deck"
+  ],
+  "bolted brackets": [
+   "frame side web / walkway, left",
+   "frame side web / walkway, right"
+  ],
+  "hinged": [
+   "ladder, left, dropped / walkway, left",
+   "ladder, left, slid up / walkway, left",
+   "ladder, right, dropped / walkway, right",
+   "ladder, right, slid up / walkway, right"
+  ],
+  "the bearing itself": [
+   "slew ring, inner / slew ring, outer"
+  ],
+  "bolted mounts, 20 mm pads": [
+   "cab (D) / cab mount beams"
+  ],
+  "pin and bush": [
+   "slew stop lugs / slew travel lock housings"
+  ],
+  "mounted": [
+   "central valves under the cover / frame deck"
+  ],
+  "bolted on the seat": [
+   "frame deck / slew ring, inner"
+  ],
+  "pinned to the coxa (package G)": [
+   "leg: coxa box / yaw cylinders (16)"
+  ],
+  "package G": [
+   "yaw bracket / yaw cylinders (16)"
+  ]
+ }
+}

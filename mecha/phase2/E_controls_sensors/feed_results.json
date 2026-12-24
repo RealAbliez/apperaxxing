@@ -16,19 +16,14 @@
   "output": 1,
   "seat_valve": 15
  },
- "20 mm/s, fast level 75 kN, stop 60 ms": {
-  "hitch_kN": 120,
-  "arm_kN": 112,
-  "within M2": true
- },
  "20 mm/s, fast level 80 kN, stop 60 ms": {
   "hitch_kN": 126,
   "arm_kN": 115,
   "within M2": true
  },
- "20 mm/s, fast level 85 kN, stop 60 ms": {
-  "hitch_kN": 130,
-  "arm_kN": 119,
+ "20 mm/s, fast level 87 kN, stop 60 ms": {
+  "hitch_kN": 133,
+  "arm_kN": 118,
   "within M2": true
  },
  "20 mm/s, fast level 90 kN, stop 60 ms": {
@@ -41,20 +36,15 @@
   "arm_kN": 125,
   "within M2": false
  },
- "20 mm/s, fast level 75 kN, stop 100 ms": {
-  "hitch_kN": 129,
-  "arm_kN": 116,
-  "within M2": true
- },
  "20 mm/s, fast level 80 kN, stop 100 ms": {
   "hitch_kN": 136,
   "arm_kN": 120,
   "within M2": true
  },
- "20 mm/s, fast level 85 kN, stop 100 ms": {
-  "hitch_kN": 141,
-  "arm_kN": 122,
-  "within M2": true
+ "20 mm/s, fast level 87 kN, stop 100 ms": {
+  "hitch_kN": 144,
+  "arm_kN": 123,
+  "within M2": false
  },
  "20 mm/s, fast level 90 kN, stop 100 ms": {
   "hitch_kN": 149,
@@ -68,40 +58,55 @@
  },
  "highest fast level within M2, kN": {
   "60 ms": 90,
-  "100 ms": 85
+  "100 ms": 80
  },
- "chosen, pins read 7 kN low": {
-  "hitch_kN": 144,
+ "chosen, pins 7 kN low and 72 ms": {
+  "hitch_kN": 145,
   "arm_kN": 123,
   "within M2": false
  },
- "chosen, stop 20 % slower (72 ms)": {
+ "chosen, pins 7 kN low and 24 mm/s": {
+  "hitch_kN": 142,
+  "arm_kN": 126,
+  "within M2": false
+ },
+ "chosen, pins 3 kN low (checked before each cut) and 72 ms": {
   "hitch_kN": 141,
   "arm_kN": 122,
   "within M2": true
  },
+ "chosen, pins read 7 kN low": {
+  "hitch_kN": 141,
+  "arm_kN": 121,
+  "within M2": true
+ },
+ "chosen, stop 20 % slower (72 ms)": {
+  "hitch_kN": 136,
+  "arm_kN": 120,
+  "within M2": true
+ },
  "chosen, feed 24 mm/s": {
-  "hitch_kN": 138,
-  "arm_kN": 125,
+  "hitch_kN": 136,
+  "arm_kN": 122,
   "within M2": true
  },
  "chosen, oil and plates 20 % stiffer": {
-  "hitch_kN": 139,
+  "hitch_kN": 134,
   "arm_kN": 122,
   "within M2": true
  },
  "chosen, rock 300 MPa": {
-  "hitch_kN": 138,
-  "arm_kN": 121,
+  "hitch_kN": 132,
+  "arm_kN": 119,
   "within M2": true
  },
  "chosen, push already 70 kN when it happens": {
-  "hitch_kN": 135,
+  "hitch_kN": 133,
   "arm_kN": 136,
   "within M2": true
  },
  "1 spool jammed, 25 mm/s, force limiter only, 60 ms": {
-  "hitch_kN": 134,
+  "hitch_kN": 131,
   "arm_kN": 113,
   "within M2": true
  },
@@ -111,8 +116,8 @@
   "within M2": true
  },
  "2 spools jammed, 49 mm/s, force limiter only, 60 ms": {
-  "hitch_kN": 147,
-  "arm_kN": 131,
+  "hitch_kN": 145,
+  "arm_kN": 127,
   "within M2": false
  },
  "2 spools jammed, 49 mm/s, spool check, stopped 46 ms after the jam": {
@@ -121,8 +126,8 @@
   "within M2": true
  },
  "3 spools jammed, 67 mm/s, force limiter only, 60 ms": {
-  "hitch_kN": 154,
-  "arm_kN": 131,
+  "hitch_kN": 153,
+  "arm_kN": 128,
   "within M2": false
  },
  "3 spools jammed, 67 mm/s, spool check, stopped 46 ms after the jam": {
@@ -145,11 +150,21 @@
   "arm_kN": 298,
   "within M2": false
  },
+ "swing": {
+  "largest swing without a trip at 87 kN, pins exact": 0.4,
+  "largest swing without a trip at 87 kN, pins 7.8 % high": 0.31,
+  "peak push at 30 % swing, kN, exact / 7.8 % high": [
+   79.8,
+   86.0
+  ]
+ },
  "over_M2": [
   "20 mm/s, fast level 100 kN, stop 60 ms",
+  "20 mm/s, fast level 87 kN, stop 100 ms",
   "20 mm/s, fast level 90 kN, stop 100 ms",
   "20 mm/s, fast level 100 kN, stop 100 ms",
-  "chosen, pins read 7 kN low",
+  "chosen, pins 7 kN low and 72 ms",
+  "chosen, pins 7 kN low and 24 mm/s",
   "2 spools jammed, 49 mm/s, force limiter only, 60 ms",
   "3 spools jammed, 67 mm/s, force limiter only, 60 ms",
   "big arm spool open, 525 mm/s (only if AV1 and AV2 stand open), force limiter 60 ms"

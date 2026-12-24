@@ -9,12 +9,15 @@ KH_,KK=LK['hip'],LK['knee']; HB=KH_['base_arm_m']; HL=KH_['lug_arm_m']; KB,KL=KK
 BASE_H=HB*np.array([math.cos(math.radians(AHB)),0,math.sin(math.radians(AHB))])       # hip cylinder base pin on the coxa
 OFB=float(os.environ.get('OFB',12.5)); OFL=OFB+KK['offset_deg']                       # own choice: split of the fixed knee offset. Base pin OFB deg below the femur line, lug OFL deg outboard of the tibia line
 SK,NK=A_-KB*math.cos(math.radians(OFB)),-KB*math.sin(math.radians(OFB)); XL=KL*math.cos(math.radians(OFL))      # knee cylinder base pin on the femur (s, n); lug along the tibia
+LCL={'hip':1.143,'knee':1.305}; LOP={k:LCL[k]+LK[k]['stroke_m'] for k in LCL}      # closed pin lengths, INTERFACES section 3 (hip) and section 9 (knee, CR-B17); strokes from params
 AR=lambda d: math.pi/4*d*d; ROD={'hip':KH_['rod']/1e3,'knee':KK['rod']/1e3}; BO={'hip':KH_['bore']/1e3,'knee':KK['bore']/1e3}
 def cylbar(which,F): n=LK[which]['n']; return np.where(F>0,F/AR(BO[which]),-F/(AR(BO[which])-AR(ROD[which])))/n/1e5
 # Sizing loads of the lead's round 4: W1 263 kN at 0.47 sideways, W4 373 kN at 0.38, W5 in the ratio of loads.json. loads.json governs if it is higher.
 # W4D is accidental: 1.3 x 373 = 485 kN, once in the machine's life (calc_accidental.py)
 NL=lambda k,v:max(LD['foot'][k],v)*1e3; KH=P['calc']['horiz_to_vert_leg_load']
 N1,N4,N5=NL('W1_walking_vertical_incl_1.3',263.),NL('W4_leg_lost_static_vertical',373.),NL('W5_one_more_foot_not_bearing_static',365.); N4D=485e3
+KM=f.masses(C,'walk')[0]/sum(i['kg'] for i in C['masses'])      # the one mass rule: the list holds real masses, loads are taken at machine.max_mass_kg (D-22), so weights are list x KM. No separate growth factor anywhere
+GOWN=('tibia','coxa','ball neck','stud root','yaw bracket','front yaw bracket','front deck strip','bracket eye','hip cheek eye','knee cheek eye','front bracket','bracket plate')      # parts package G took over in P2-0.8: figures below are first sizing only, no pass is claimed here
 LEAN=LD['foot']['W4_W5_lean_deg']; T20=math.tan(math.radians(LEAN)); RR=LD['foot']['pose_range']['reach_from_hip_m']
 def rows(*a): return np.stack([np.asarray(x,float) for x in np.broadcast_arrays(*a)],-1)
 def pose(r,d,N,h,q):

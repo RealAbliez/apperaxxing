@@ -3,7 +3,7 @@ set of yaw cylinders either way, all at once, while both holding stages are open
 Model: rigid machine, 6 degrees of freedom, on 6 to 8 legs, each a spring in three directions (vertical 10.7 MN/m on rubble, 14.8 on floor, 21.8 on bare rock; radial 12, ASSUMED; yaw from its oil),
 feet lift off at zero load and slip at 0.7 (ASSUMED), 5 % damping (ASSUMED). Cylinder speeds follow the port flow limits, the pressures and the lever arms of each pose; rail 300 bar drives every fault.
 Leg stiffness in one leg direction; the links' change of angle inside the few mm of travel is ignored. All poses are gait_check.py's, at the 21 deg lean trip with the uphill shift at its trip (0.16 m).
-Faults: 25 random sets per pose, then the worst is changed leg by leg twice to make it worse. Limits 373 kN settled, 463 kN peak. Not a proof for every set. Usage: sf02b.py (faults, 60 s), sf02b.py normal (soft yaw oil, landing time, rough ground, 40 s). Writes sf02b_faults_results.json and sf02b_normal_results.json"""
+Faults: 25 random sets per pose, then the worst is changed leg by leg twice to make it worse. Limits 373 kN settled, 463 kN peak. Not a proof for every set. Usage: sf02b.py (faults, 60 s), sf02b.py normal (soft yaw oil, landing time, rough ground, 40 s), sf02b.py sensors (dead signals, 45 s). Writes sf02b_faults_results.json sf02b_normal_results.json and sf02b_sensors_results.json"""
 import sys,time,json,pathlib; t0=time.time(); sys.dont_write_bytecode=True; sys.path.insert(0,str(pathlib.Path(__file__).resolve().parent))
 import gait_check as G; from gait_check import *
 Ab,Ak,arh,ark=area(190),area(220),ann(190),ann(220); AY=area(160)+ann(160); ARMY=.32      # m
@@ -17,10 +17,10 @@ def levers(r,N0):
         d=CYL[q]; ph=phi(q,th,kn)+d['g']; k[:,j]=d['sign']*T*np.sqrt(d['a']**2+d['b']**2-2*d['a']*d['b']*np.cos(ph))/(d['a']*d['b']*np.sin(ph))/d['n']
     return k
 @njit(cache=False)
-def fl(q,dp,comp): return 0. if dp<=0 else q/6e4*(min(1.,math.sqrt(dp/10.)) if comp else math.sqrt(dp/320.))
+def fl(q,dp,comp,stuck=False): return 0. if dp<=0 else q/6e4*((math.sqrt(dp/14.) if stuck else min(1.,math.sqrt(dp/14.))) if comp else math.sqrt(dp/320.))      # limiter regulates from 14 bar (package B); stuck open it passes like a plain orifice
 @njit(cache=False)
-def sim(rf,U,E3,T3,rho,N0,Nex,k,mode,ym,KL,Kr,KT,Q,comp,uy,prail,m,I,T,dt,vb,dd,band,lr,vy,dy,chain,trip_on,pb,travel,blindA,blindL,mu,KC,cc):
-    n=len(N0); q=np.zeros(6); v=np.zeros(6); s=np.zeros((n,3)); F=np.zeros((n,3)); F[:,2]=N0; F0=F.copy(); pk=np.zeros(n); Ns=np.zeros(n); ns=0; tt=-1.; why=0; tj=-1; ts=1e9; tn=0.; cu=np.zeros((n,2)); xl=np.zeros(n); yl=np.zeros(n); cy=np.zeros((n,2)); pyk=0.; vmax=0.; lp=N0.copy();
+def sim(rf,U,E3,T3,rho,N0,Nex,k,mode,ym,KL,Kr,KT,Q,comp,uy,prail,m,I,T,dt,vb,dd,band,lr,vy,dy,chain,trip_on,pb,travel,blindA,blindL,mu,KC,cc,off,sm,chA,oj,op):
+    n=len(N0); q=np.zeros(6); v=np.zeros(6); s=np.zeros((n,3)); F=np.zeros((n,3)); F[:,2]=N0; F0=F.copy(); pk=np.zeros(n); Ns=np.zeros(n); ns=0; tt=-1.; why=0; tj=-1; ts=1e9; tn=0.; cu=np.zeros((n,2)); xl=np.zeros(n); yl=np.zeros(n); cy=np.zeros((n,2)); pyk=0.; vmax=0.; lp=N0.copy(); lS=0.;
     Fr=np.zeros(3); Mr=np.zeros(3); mm=np.array([m,m,m,I[0],I[1],I[2]]); Kt=np.array([5*KL,5*KL,n*KL,KL*(rf[:,1]**2).sum(),KL*(rf[:,0]**2).sum(),.5*KL*((rf[:,:2])**2).sum()]); C=.05*2*np.sqrt(Kt*mm); st=np.zeros(3); W_=N0.sum()
     for i in range(int(T/dt)):
         t=i*dt; S=np.zeros(3); Mo=np.zeros(3)
@@ -49,11 +49,11 @@ def sim(rf,U,E3,T3,rho,N0,Nex,k,mode,ym,KL,Kr,KT,Q,comp,uy,prail,m,I,T,dt,vb,dd,
                     for c_ in range(2):
                         f1=k[j,c_]*F[j,2]*1e3; A=Ab if c_==0 else Ak; Ar=arh if c_==0 else ark; nn=2. if c_==0 else 1.; lev=abs(k[j,c_])*nn; push=k[j,c_]>=0
                         if mode[j]==1:
-                            if push: u=fl(Q[0 if c_==0 else 1],f1/A/1e5+prail*Ar/A*(.5 if c_==0 else 1.),comp)/A/nn
-                            else: u=fl(Q[2],-f1/Ar/1e5+prail*A/Ar,comp)/Ar/nn
+                            if push: u=fl(Q[0 if c_==0 else 1],f1/A/1e5+prail*Ar/A*(.5 if c_==0 else 1.),comp,j==oj and op==c_)/A/nn
+                            else: u=fl(Q[2],-f1/Ar/1e5+prail*A/Ar,comp,j==oj and op==2)/Ar/nn
                             dr-=u*lev
                         else:
-                            if push: u=fl(Q[3]*mu[j] if c_==0 else Q[4],prail-f1/A/1e5,comp)/A/nn
+                            if push: u=fl(Q[3]*mu[j] if c_==0 else Q[4],prail-f1/A/1e5,comp,j==oj and op==3+c_)/A/nn
                             else: u=fl(Q[4],prail+f1/Ar/1e5,comp)/A/nn
                             dr+=u*lev
                     s[j,0]+=dr*dt
@@ -63,18 +63,24 @@ def sim(rf,U,E3,T3,rho,N0,Nex,k,mode,ym,KL,Kr,KT,Q,comp,uy,prail,m,I,T,dt,vb,dd,
         q+=v*dt; vmax=max(vmax,math.hypot(v[0],v[1]))
         if trip_on and tt<0 and t>=tn:
             tn+=.005
+            if sm>0:          # sum of all foot readings against the machine weight; a dead signal keeps its last value, wrong by `off`
+                rS=0.
+                for j in range(n): rS+=(F0[j,2]+off if j==blindL else F[j,2])
+                rS-=W_; lS=lS+(rS-lS)*.5 if t>0 else rS
+                if abs(lS)>sm: tt=t; why=8; tj=max(blindL,0); ts=tt+chain
             for j in range(n):
+                if tt>=0: break
                 tj=j; x=s[j,0]-(F[j,2]-F0[j,2])/KC+(0. if j==blindL else cc*(lp[j]-F0[j,2])); dx=x-xl[j]; xl[j]=x; cu[j,0]=max(0.,cu[j,0]+dx-vb*.005); cu[j,1]=max(0.,cu[j,1]-dx-vb*.005)
                 y=s[j,2]-(F[j]@T3[j]-F0[j,2]*T3[j,2])/KT[j]; dY=y-yl[j]; yl[j]=y; cy[j,0]=max(0.,cy[j,0]+dY-vy*.005); cy[j,1]=max(0.,cy[j,1]-dY-vy*.005)
-                if j!=blindA and max(cu[j,0] if mu[j]<=1. else 0.,cu[j,1])>dd: tt=t; why=1; break
+                if (j!=blindA or chA>0) and max(cu[j,0] if mu[j]<=1. else 0.,cu[j,1])>dd: tt=t; why=1; ts=tt+(chA if j==blindA else chain); break
                 if j!=blindL and F[j,2]>Nex[j]+band: tt=t; why=2; break
                 lp[j]+=(F[j,2]-lp[j])*.25
                 if j!=blindL and F[j,2]+chain*(F[j,2]-lp[j])/.015>Nex[j]+pb: tt=t; why=5; break
-                if j!=blindA and max(cy[j,0],cy[j,1])>dy: tt=t; why=4; break
+                if (j!=blindA or chA>0) and max(cy[j,0],cy[j,1])>dy: tt=t; why=4; ts=tt+(chA if j==blindA else chain); break
             if tt<0 and math.hypot(v[3],v[4])>lr: tt=t; why=3
             if tt<0 and math.hypot(q[3],q[4])>.01745: tt=t; why=6
             if tt<0 and math.hypot(q[0],q[1])>travel: tt=t; why=7
-            if tt>=0: ts=tt+chain
+            if tt>=0 and ts>1e8: ts=tt+chain
         if t>T-.15: Ns+=F[:,2]; ns+=1
     return tt,why,pk,Ns/ns,s,q,pyk,tj
 def cases(nm,S,n,fr,vy=.125,land=True):
@@ -94,26 +100,28 @@ def cases(nm,S,n,fr,vy=.125,land=True):
         p=r
     return o
 Mt=MASS/1e3
-def run(c_,mode,ym,d,KL=14.8e3,T=.9,bA=-1,bL=-1):
+def run(c_,mode,ym,d,KL=14.8e3,T=.9,bA=-1,bL=-1,oj=-1,op=-1):
     h=-c_['rf'][:,2].mean(); I=np.array([Mt*(6.8**2+4)/12,Mt*(9.6**2+4)/12,Mt*(9.6**2+6.8**2)/12])
-    return sim(c_['rf'],c_['U'],c_['E'],c_['T'],c_['rho'],c_['N0'],c_['Nex'],c_['k'],np.array(mode,float),np.array(ym,float),KL,12e3,c_['KT'],np.array(d['Q'],float),d['comp'],d['uy'],300.,Mt,I,T,5e-4,d['vb'],d['dd'],d['band'],d['lr'],c_['vy'],d['dy'],d['chain'],d['trip'],d['pb'],.37 if c_['vy']>.2 else .175,bA,bL,1+c_['mu']*(d['land']-1),12.4e3 if KL<12e3 else 27.9e3,CC)
+    return sim(c_['rf'],c_['U'],c_['E'],c_['T'],c_['rho'],c_['N0'],c_['Nex'],c_['k'],np.array(mode,float),np.array(ym,float),KL,12e3,c_['KT'],np.array(d['Q'],float),d['comp'],d['uy'],300.,Mt,I,T,5e-4,d['vb'],d['dd'],d['band'],d['lr'],c_['vy'],d['dy'],d['chain'],d['trip'],d['pb'],.37 if c_['vy']>.2 else .175,bA,bL,1+c_['mu']*(d['land']-1),12.4e3 if KL<12e3 else 27.9e3,CC,d.get('off',0.),d.get('sm',0.),d.get('chA',0.),oj,op)
 def after(c_,q):
     """lost margin and margin left: centre of mass moved and body leaned, all standing feet still count"""
     gc=c_['gc']; h=-c_['rf'][:,2].mean(); g2=gc+np.array([q[0],q[1],0]); a=mrg(c_['F'],gc,ACC)-ERR; b=mrg(c_['F'],g2,ACC)-ERR; return a,b,min(mrg(np.delete(c_['F'],j,0),g2,ACC) for j in range(len(c_['F'])))-ERR if len(c_['F'])==7 else 9.
 G.LEV=rd(25-TRIP); SL=[]; LV=[]
 for a in range(0,360,45): SL+=cases(f'25 deg ahead, uphill {a}',Sim(Terr(slope(a)),walk(1.,8,ramp=8,end=24),WAVE,sway=.16,start=True,end=24),8,(0.,))+cases(f'25 deg sideways, uphill {a}',Sim(Terr(slope(a)),walk(.5,8,rd(90)),CRAB_L,sway=.16),8,(0.,))
-for a in (0,90): LV+=cases(f'10 deg pairs, uphill {a}',Sim(Terr(slope(a,10)),walk(1.,4),PAIR),4,(0.,.5),.32)
-LV+=cases('level pairs',Sim(Terr(),walk(1.,4),PAIR),4,(0.,.5),.32)
+for a in (0,90,180,270): LV+=cases(f'10 deg pairs, uphill {a}',Sim(Terr(slope(a,10)),walk(G.STRL,4),PAIR),4,(0.,.5),.32)
+LV+=cases('level pairs',Sim(Terr(),walk(G.STRL,4),PAIR),4,(0.,.5),.32)
 # port flows, l/min: hip pair out, knee bore out, knee rod out, hip pair in, knee bore in. uy: yaw cylinder speed, m/s. land: hip inflow of a leg that has just landed, times the stance limit
 TODAY=dict(Q=(100,250,100,1342,1342),comp=0,uy=.124,vb=.02,dd=.006,band=60.,pb=90.,lr=.026,dy=.005,chain=.074,trip=True,land=1.)      # package B's repaired circuit: outflow restrictors at 320 bar, none on yaw; inflow 1.5 x 200 l/min spools at 16 bar
-SLOPE=dict(TODAY,Q=(40,40,20,40,40),comp=1,uy=.0235,land=210/40); LEVEL=dict(SLOPE,Q=(40,60,20,40,40),uy=.055,land=210/40)      # upper tolerance (+5 %) of the new pressure-compensated limits
+HIP=38.; SLOPE=dict(TODAY,Q=(1.05*HIP,40,20,1.05*HIP,40),comp=1,uy=.0235,land=210/(1.05*HIP)); LEVEL=dict(SLOPE,Q=(1.05*HIP,69.3,20,1.05*HIP,40),uy=.062,land=210/(1.05*HIP))      # upper tolerance (+5 %) of the new pressure-compensated limits
 def hunt(nm,CS,d,KL,sub,kind='all',T=.7,nr=25,seed=3,blind=''):
     rg=np.random.default_rng(seed); B=[]
     for c_ in CS[::sub]:
         n=len(c_['N0'])
         def ev(md,y):
             r_=run(c_,md,y,d,KL,T)
-            if blind and r_[0]>=0: r_=run(c_,md,y,d,KL,T,*((r_[7],-1) if blind=='A' else (-1,r_[7])))
+            if blind=='S':      # one limiter stuck open, any port of any moving leg
+                mv_=[j for j in range(n) if md[j]]; r_=max((run(c_,md,y,d,KL,T,-1,-1,j,p) for j in (mv_ if len(B)%4==0 else mv_[len(B)%max(1,len(mv_)):][:1]) for p in ((0,1,2) if md[j]==1 else (3,4))),key=lambda x:x[3].max(),default=r_)
+            elif blind and r_[0]>=0: r_=run(c_,md,y,d,KL,T,*((r_[7],-1) if blind=='A' else (-1,r_[7])))
             tt,why,pk,Ns,s_,q,py,tj=r_; a,b,b1=after(c_,q); st=(md!=1)|(c_['mu']==0); return dict(settled=Ns.max(),peak=pk.max(),sink=max(0,-(s_[:,0]*st).min()*1e3),push=s_[:,0].max()*1e3,lean=math.degrees(math.hypot(q[3],q[4])),shift=math.hypot(q[0],q[1])*1e3,margin=b,lost=a-b,after_leg=b1,yaw_bar=py,shut=(tt+d['chain'])*1e3 if tt>=0 else 1e4,why=why,md=''.join('-SP'[int(x)] for x in md),y=''.join('-0+'[int(x)+1] for x in y),at=f"{c_['nm']}, step {c_['t']:.0f}")
         best=None
         for a in range(nr):
@@ -135,7 +143,7 @@ def hunt(nm,CS,d,KL,sub,kind='all',T=.7,nr=25,seed=3,blind=''):
 @njit(cache=False)
 def rough(rf,N0,m,Ix,Iy,k,T,dt,drop,creep,bias,noise,seed,rate,g,acc,vb,dd,KC,dcg,cc):
     np.random.seed(seed); n=len(N0); q=np.zeros(3); v=np.zeros(3); s=np.zeros(n); gr=np.zeros(n); N=N0.copy(); h=-rf[:,2].mean(); W_=N0.sum(); I=np.array([m,Ix,Iy]); C=.05*2*np.sqrt(np.array([m*k.sum(),Ix*(k*rf[:,1]**2).sum(),Iy*(k*rf[:,0]**2).sum()]))
-    jd=np.random.randint(n); td=1.; ph=np.random.rand()*6.28; az=np.random.rand()*6.28; dm=0.; cu=np.zeros((n,2)); xl=np.zeros(n); cm=0.; lr=0.; al=1-math.exp(-dt/.015); fm=np.zeros(n); lo=1e9; tn=0.; lp=N0.copy(); pm=0.
+    jd=np.random.randint(n); td=1.; ph=np.random.rand()*6.28; az=np.random.rand()*6.28; dm=0.; cu=np.zeros((n,2)); xl=np.zeros(n); cm=0.; lr=0.; al=1-math.exp(-dt/.015); fm=np.zeros(n); lo=1e9; tn=0.; lp=N0.copy(); pm=0.; sS=0.; sP=0.; sM=0.; sF=0.; rf_=N0.copy(); tf_=np.zeros(n); lS=0.; dd2=0.; b2=np.random.randn(n)*.025
     for i in range(int(T/dt)):
         t=i*dt
         for j in range(n):
@@ -149,18 +157,25 @@ def rough(rf,N0,m,Ix,Iy,k,T,dt,drop,creep,bias,noise,seed,rate,g,acc,vb,dd,KC,dc
         S_=fm.sum()/W_
         for j in range(n): s[j]+=max(-rate,min(rate,g*(N0[j]*S_-fm[j])/k.mean()))*dt
         if t>=tn and t>.3:
-            tn=t+.005; lr=max(lr,math.hypot(v[1],v[2]))
+            tn=t+.005; lr=max(lr,math.hypot(v[1],v[2])); rS=-W_
+            fz=False
+            for j in range(n):
+                rd_=N[j]*(1+bias[j])+noise*np.random.randn(); rS+=rd_
+                if abs(rd_-rf_[j])>1.: rf_[j]=rd_; tf_[j]=t
+                elif t-tf_[j]>.03: fz=True
+                dd2=max(dd2,abs(N[j]*(bias[j]-b2[j])+noise*.3*np.random.randn())/(15.+.08*N[j]))
+            lS+=(rS-lS)*.5; sF=max(sF,abs(lS)) if fz else sF; sP+=(rS-sP)*.01; sS=max(sS,abs(lS)); sM=max(sM,abs(sP))
             for j in range(n):
                 r_=fm[j]+noise*np.random.randn(); dm=max(dm,r_-N0[j]-dcg[j]); lp[j]+=(r_-lp[j])*.25; pm=max(pm,r_+.074*(r_-lp[j])/.015-N0[j]-dcg[j]) if t>.4 else 0.; x=s[j]-(N[j]-N0[j])/KC+.0004*np.random.randn()+cc*(lp[j]-N0[j]); dx=x-xl[j]; xl[j]=x; cu[j,0]=max(0.,cu[j,0]+dx-vb*.005); cu[j,1]=max(0.,cu[j,1]-dx-vb*.005); cm=max(cm,cu[j,0],cu[j,1])
                 if t>td: lo=min(lo,N[j])
         elif t<=.3:
             for j in range(n): xl[j]=s[j]-(N[j]-N0[j])/KC+cc*(lp[j]-N0[j])
-    return dm,cm,lr,lo,pm
-def rstudy(drop,kg,n=1000,rate=.015,seed=5,cc=CC):
+    return dm,cm,lr,lo,pm,sS,sM,dd2,sF
+def rstudy(drop,kg,n=1000,rate=.015,seed=5,cc=CC,noise=2.):
     rg=np.random.default_rng(seed); o=[]; P=[c for c in SL+LV if c['mu'].max()==0]
     for a in range(n):
         c_=P[rg.integers(len(P))]; m_=len(c_['N0']); kc=rg.uniform(12.4e3,27.9e3); k=1/(1/kc+1/200e3+1/kg)*(1+.3*rg.uniform(-1,1,m_)); g2=c_['gc'][:2]+.05*np.array([math.cos(x:=rg.random()*6.28),math.sin(x)]); dcg=f.loads(c_['F'][:,:2],g2,W)-c_['Nex']
-        o.append(rough(c_['rf'],c_['N0'],Mt,Mt*(6.8**2+4)/12,Mt*(9.6**2+4)/12,k,4.,1e-3,drop,rg.uniform(0,.005,m_),rg.normal(0,.025,m_),2.,int(rg.integers(1e9)),rate,2*math.pi*1.0,.05,.02,.006,kc,dcg,cc))
+        o.append(rough(c_['rf'],c_['N0'],Mt,Mt*(6.8**2+4)/12,Mt*(9.6**2+4)/12,k,4.,1e-3,drop,rg.uniform(0,.005,m_),rg.normal(0,.025,m_),noise,int(rg.integers(1e9)),rate,2*math.pi*1.0,.05,.02,.006,kc,dcg,cc))
     return np.array(o)
 def press_time(N,q,r=1.6,h=1.7,give=0.):
     """time to press a landed foot to N kN with the hip alone at q l/min: bore oil squeezed (package B's volume), steel and foot 200 MN/m, and ground that gives way by `give` m, s"""
@@ -191,6 +206,29 @@ def slide(ky,cap=None,n=7,ang=25.,vt=.125,dt_=.005,dly=.074,r=1.95):
         if shut and v<0: break
         x+=v*dt; t+=dt
     return [round(xs*1e3),round(x*1e3),round(pk/(AY*g_)/1e5)]
+def dead_signal(cases_,n=4000,seed=4):
+    """a foot load or angle signal freezes at a random moment of normal walking: how long until the checks see it. Load: ankle against pressure, limit 15 kN + 8 % of the load, 0.1 s mean; sum of the feet against the weight,
+    limit 30 kN, 0.5 s mean. Angle: against the other set and the joint encoder, limit 0.6 deg. A load that has not changed by the limit is a hidden error below the limit"""
+    rg=np.random.default_rng(seed); H=[]
+    for S,n_ph,tp in cases_:
+        S.rec=[]; S.press=False; S.run(n_ph,(0.,.5,1.)); r=S.rec; m_=len(r); N=np.zeros((m_,8)); A=np.full((m_,8,3),np.nan)
+        for i,x in enumerate(r): ll=f.loads(x['F'][:,:2],x['gc'][:2],W); N[i,x['ids']]=ll; th,kn,_,_=torques(l,x['re'],x['de'],1.,0.); A[i,x['ids']]=np.degrees(np.c_[th,kn,np.radians(x['ya'])])
+        H.append((np.array([x['t'] for x in r])*tp,N,A,tp*len(S.ph)))
+    o={k:[] for k in ('ankle against pressure','sum of the feet, if both are dead')}; an=[]
+    for _ in range(n):
+        T,N,A,cyc=H[rg.integers(len(H))]; tp=cyc/(8 if cyc>8 else 4); t0_=rg.uniform(T[0],T[0]+cyc); j=rg.integers(8); i=int(np.searchsorted(T,t0_)); N0=np.interp(t0_,T,N[:,j])
+        for k,lim,lag in (('ankle against pressure',lambda x:15+.08*max(x,N0),.1),('sum of the feet, if both are dead',lambda x:30.,.35)):
+            if N[max(i-1,0),j]<=0 or N0<=0: continue
+            h=[q for q in range(i,len(T)) if abs(N[q,j]-N0)>lim(N[q,j])]; o[k].append(((T[h[0]]-t0_+lag) if h else np.inf,tp,cyc))
+        q=rg.integers(3); a=A[:,j,q]
+        if np.isfinite(a[max(i-1,0)]) and np.isfinite(a[min(i,len(T)-1)]) and T[i]>T[i-1]:
+            a0=np.interp(t0_,T[i-1:i+1],a[i-1:i+1]); d_=np.abs(a-a0); b=[q_ for q_ in range(i,len(T)) if not np.isfinite(d_[q_]) or d_[q_]>.6]; q_=b[0] if b else None
+            if q_ is None: an.append((np.inf,tp,cyc))
+            else:
+                p0=max(0.,d_[q_-1]) if q_-1>=i else 0.; ta=T[q_-1] if q_-1>=i else t0_; an.append((ta+(T[q_]-ta)*((.6-p0)/max(d_[q_]-p0,.6)) if np.isfinite(d_[q_]) else T[q_],0,0)[0:1]+(tp,cyc)); an[-1]=(an[-1][0]-t0_+.02,tp,cyc)
+    o['angle against the other set and the encoder']=an; R_={}
+    for k,v in o.items(): v=np.array(v); R_[k]=dict(median_s=round(float(np.median(v[:,0])),2),p95_s=round(float(np.quantile(v[:,0],.95)),2),longest_s=round(float(v[:,0].max()),1),share_within_one_step=round(float((v[:,0]<=v[:,1]).mean()),3),share_within_two_steps=round(float((v[:,0]<=2*v[:,1]).mean()),3),share_within_one_cycle=round(float((v[:,0]<=v[:,2]+.4).mean()),3),runs=len(v))
+    return R_
 if __name__=='__main__':
     O={}; K3=(('rubble',10.7e3),('floor',14.8e3),('bare rock',21.8e3)); part=sys.argv[1] if len(sys.argv)>1 else 'faults'
     if part=='faults':
@@ -204,12 +242,26 @@ if __name__=='__main__':
         hunt('chosen, valves 20 % slower (85 ms), bare rock',SL,dict(SLOPE,chain=.085),21.8e3,9)
         hunt('chosen, level limit left open on a slope, bare rock',SL,LEVEL,21.8e3,9)
         hunt('chosen, slow fault at a quarter of the limits, 2.5 s, bare rock',SL,dict(SLOPE,Q=(10,10,5,10,10),uy=.014),21.8e3,20,T=2.5)
+    elif part=='sensors':
+        print('-- a sensor fault and the computer fault in the same step'); LS_=dict(SLOPE,chA=.084,sm=70.); LL_=dict(LEVEL,chA=.084,sm=70.)
+        for g_,KL in K3:
+            hunt(f'pressure and ankle of one leg frozen in both sets, sum check, 25 deg, {g_}',SL,LS_,KL,8,blind='L')
+            hunt(f'angles of one leg frozen in both sets, encoder through the pair controller, 25 deg, {g_}',SL,LS_,KL,8,blind='A')
+        for x in (29.,-29.): hunt(f'load signals frozen earlier and wrong by {x:+.0f} kN (just unseen), 25 deg, bare rock',SL,dict(LS_,off=x),21.8e3,8,blind='L')
+        hunt('pressure and ankle frozen in both sets, level and 10 deg, bare rock',LV,LL_,21.8e3,3,blind='L'); hunt('angles frozen in both sets, level and 10 deg, bare rock',LV,LL_,21.8e3,3,blind='A')
+        L2=[]; S2=[]
+        for a in (0,90,180,270):
+            L2+=cases(f'10 deg sideways pairs, uphill {a}',Sim(Terr(slope(a,10)),walk(.5,4,rd(90)),PAIR),4,(0.,.5),.32)+cases(f'10 deg turning pairs, uphill {a}',Sim(Terr(slope(a,10)),walk(0,4,turn=rd(6)),PAIR),4,(0.,.5),.32); S2+=cases(f'25 deg turning, uphill {a}',Sim(Terr(slope(a)),walk(0,8,turn=rd(6)),TURN_L,sway=.16),8,(0.,))
+        for t_,b_ in (('computer fault alone',''),('loads frozen','L'),('angles frozen','A')): hunt(f'10 deg, sideways and turning in pairs, {t_}, bare rock',L2,LL_,21.8e3,5,blind=b_); hunt(f'25 deg, turning, {t_}, bare rock',S2,LS_,21.8e3,5,blind=b_)
+        O['not covered']='angles frozen in both sets AND the encoder of the same leg: 35 mm sink; ankle and pressure frozen in both sets AND no sum check: 429 / 498 kN (sf02b.py faults)'
+        rg_=[(Sim(Terr(slope(a)),walk(1.,8),WAVE,sway=.2),24,1/7/.11) for a in range(0,360,45)]+[(Sim(Terr(slope(a)),walk(.5,8,rd(90)),CRAB_L,sway=.2),24,.5/7/.051) for a in range(0,360,90)]+[(Sim(Terr(slope(a,d_)),walk(1.,4),PAIR),12,1/3/.265) for a,d_ in ((0,0),(0,10),(90,10))]; O['detection']=dead_signal(rg_); [print(k_,v_) for k_,v_ in O['detection'].items()]
+        for g_,kg in (('floor',48e3),('rubble',19e3),('bare rock',200e3)): o=rstudy(.005 if kg<1e5 else .003,kg,500); O[f'normal walking, {g_}']=q_=dict(sum_error_fast_kN_limit_70=round(o[:,5].max()),share_over_70=round(float((o[:,5]>70).mean()),4),sum_error_half_s_kN_limit_30=round(o[:,6].max()),ankle_against_pressure_share_of_limit=round(float(o[:,7].max()),2)); print(g_,q_)
     else:
         KY=KYAW; KYAW=4.03e6
         SOFT=[cases(f'25 deg ahead, uphill {a}',Sim(Terr(slope(a)),walk(1.,8,ramp=8,end=24),WAVE,sway=.16,start=True,end=24),8,(0.,))+cases(f'25 deg sideways, uphill {a}',Sim(Terr(slope(a)),walk(.5,8,rd(90)),CRAB_L,sway=.16),8,(0.,)) for a in (0,90,180,270)]; SOFT=sum(SOFT,[]); KYAW=KY
         hunt("yaw only, today's circuit, B's soft yaw oil, floor",SOFT,TODAY,14.8e3,6,'yaw',T=1.2); hunt("yaw only, chosen, B's soft yaw oil, floor",SOFT,SLOPE,14.8e3,6,'yaw',T=1.2)
         O['slide_mm']={n_:slide(*a_) for n_,a_ in (('B: one rod side holds, no yaw limit, six legs, trip at 40 mm/s',(4.03e6,None,6,25.,.04,0.,.084)),('both sides hold, no yaw limit, seven legs, my trip',(KYAW,)),('both sides hold, yaw limit, seven legs, my trip',(KYAW,.0235)),('one rod side holds, yaw limit, seven legs, my trip',(4.03e6,.0235)),('level limit left open, both sides hold',(KYAW,.055)))}; [print(k_,v_) for k_,v_ in O['slide_mm'].items()]
-        print('-- normal walking'); O['landing_time_s']={f'{g_}, hip {q:.0f} l/min':landing(g_,q) for g_ in ('rock','floor','rubble') for q in (38,200,300)}; [print('landing',k_,v_) for k_,v_ in O['landing_time_s'].items()]
+        print('-- normal walking'); O['landing_time_s']={f'{g_}, hip {q:.0f} l/min':landing(g_,q) for g_ in ('rock','floor','rubble') for q in (38,170,200,300)}; [print('landing',k_,v_) for k_,v_ in O['landing_time_s'].items()]
         O['sound_leg_load_change']={f'{dN} kN in {Tt} s':{'moves mm (soft 0.081, stiff 0.036 mm/kN)':[round(dN*.081,1),round(dN*.036,1)],'plain 3 mm trip acts':healthy(dN,Tt,.081e-3,False,mm3=True)>3,'counted, no compensation, soft':healthy(dN,Tt,.081e-3,False),'counted, compensated, soft / stiff':[healthy(dN,Tt,x_,True) for x_ in (.081e-3,.036e-3)]} for dN,Tt in ((84,.19),(84,.11),(84,.05),(110,.11),(110,.05))}; [print('sound leg',k_,v_) for k_,v_ in O['sound_leg_load_change'].items()]
         for g_,kg in (('floor',48e3),('rubble',19e3),('bare rock',200e3)):
             for dr in ((0,.005,.01,.03) if kg<1e5 else (0,.003)):

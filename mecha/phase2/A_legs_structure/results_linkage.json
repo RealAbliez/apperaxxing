@@ -1,17 +1,17 @@
 {
  "W1 envelope, reach 1.40-1.86, foot +/-0.93": [
-  0.013824833324756477,
+  0.000812331985820427,
   0.01,
   "m",
-  "OK",
-  "knee cylinder rod eye to tibia outer flange"
+  "FAIL",
+  "knee cylinder barrel to tibia box below the opening"
  ],
  "wide envelope, reach 1.07-2.03, foot +/-0.93, inside the strokes": [
-  0.01269797125901868,
+  -0.024379332641297158,
   0.01,
   "m",
-  "OK",
-  "hip cylinder barrel to coxa cylinder arm"
+  "FAIL",
+  "knee cylinder barrel to tibia box below the opening"
  ],
  "hip barrel to femur side": [
   0.016000000000000014,

@@ -172,4 +172,17 @@ out('gait_stop_mm',{'body':round(.25*110),'swing foot':round(1.0*4/3/.858*1.5*11
 print('--- 8 feed-force limiter: delay budget. The force response itself is in feed_check.py, on package C model')
 Tf=dict(sensor_and_filter=10,supervisor=15,output=1,seat_valve=15); T0=sum(Tf.values()); out('feed_delay_ms',{'oil supply shut, either channel (seat valves SV, 15 ms)':T0,'arm holding valves shut (pilot 15, seat 40)':T0+40,'arm main shut-off AV1/AV2 (39 ms, package B): stops the big spools only; NOT a channel of the feed limiter, it is already shut while cutting and the feed runs past it (D-27)':T0+24,'guaranteed, either channel alone':60,**Tf},'push over the trip force to feed stopped')
 r5=5.05; lsb=120/4096; ov=[25,49,67]; out('speed_trip',{'encoder step deg (120 deg over 12 bit, ASSUMED)':round(lsb,3),'drum step at 5.05 m, mm':round(rd(lsb)*r5*1e3,1),'time to see it over 24 mm/s, three steps, ms':{f'{v} mm/s':round(3*rd(lsb)*r5*1e3/max(v-20,1)*1e3) for v in ov}},'feed-speed trip from joint angles: slow at small overspeeds')
+print('--- 9 getting about: sideways against turning and walking ahead')
+# cylinder flow at a reference speed (walking poses, all slope directions, hip pair / knee bore, l/min) against the released limits (CR-E23): 38 and 57 l/min below 10 deg, 38 and 38 on slopes
+SP={'10 deg sideways, pairs, m/s':.10*min(38/44,57/60),'10 deg turn, pairs, deg/s':6/(4*1.33)*min(38/43,57/62),'10 deg ahead, pairs, m/s':.265*57/60,'25 deg sideways, m/s':.051,'25 deg turn, deg/s':6/(8*1.3),'25 deg ahead, m/s':.110}; FIX=10.      # s per manoeuvre for lean-in, square stance, mode change: ASSUMED. Half speed in the first and last cycle costs one more cycle
+SP={k:float(math.floor(v*1e3)/1e3) for k,v in SP.items()}; out('speeds within the flow limits',SP,'R07 asks 0.25 m/s level and 0.10 on 25 deg')
+cyc={'10':dict(s=.5/.75/SP['10 deg sideways, pairs, m/s'],t=6/SP['10 deg turn, pairs, deg/s'],a=1/.75/SP['10 deg ahead, pairs, m/s']),'25':dict(s=.5/.875/SP['25 deg sideways, m/s'],t=6/SP['25 deg turn, deg/s'],a=1/.875/SP['25 deg ahead, m/s'])}
+def mv(g,D,back=True):
+    v,w,u=(SP[k] for k in (('10 deg sideways, pairs, m/s','10 deg turn, pairs, deg/s','10 deg ahead, pairs, m/s') if g=='10' else ('25 deg sideways, m/s','25 deg turn, deg/s','25 deg ahead, m/s'))); c_=cyc[g]; return D/v+c_['s']+FIX,(2 if back else 1)*(90/w+c_['t']+FIX)+D/u+c_['a']+FIX
+MV={}
+for g in ('10','25'):
+    for D in (2.2,10,20,50,100): a_,b_=mv(g,D); b1=mv(g,D,False)[1]; MV[f'{g} deg, {D} m']=dict(sideways_min=round(a_/60,1),turn_ahead_turn_back_min=round(b_/60,1),turn_ahead_min=round(b1/60,1)); print(f'  {g} deg, {D} m',MV[f'{g} deg, {D} m'])
+    d_=np.arange(.5,200,.5); MV[f'{g} deg, turning wins beyond, m, with / without turning back']=[float(next(x for x in d_ if mv(g,x,q)[1]<mv(g,x)[0])) for q in (True,False)]; print('  break-even',g,MV[f'{g} deg, turning wins beyond, m, with / without turning back'])
+R['moves']=MV
+lam=1/(100*8760*1.); gc_=1/(10*8760); Tc=8.7/3600; out('both sets lose one leg load and the computer fails unseen, per h',{'independent':2*lam**2*Tc*gc_*Tc*8,'2 % common cause':.02*lam*8*gc_*Tc},'sensor MTTFd 100 years, computer 10 years, unseen 8.7 s (longest in sf02b.py sensors): ASSUMED rates')
 json.dump(R,open(HERE/'calc_results.json','w'),indent=1,default=float); print('time',round(time.time()-t0,1),'s')

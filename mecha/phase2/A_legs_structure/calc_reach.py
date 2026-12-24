@@ -16,7 +16,7 @@ def util(p,static=False):
 out={}
 def line(nm,Q,static):
     p=pose(Q[:,0],Q[:,1]-Hh,Q[:,2]*1e3*K_,Q[:,3]*1e3*K_,Q[:,4]*1e3*K_); u=util(p,static); w=max(u,key=lambda k:u[k].max()); i=int(u[w].argmax()); s={k:u[k].max()*180 for k in ('femur','tibia','coxa')}
-    L=[p['Lh'].min(),p['Lh'].max(),p['Lk'].min(),p['Lk'].max()]; fit=L[0]>=1.143-1e-3 and L[1]<=1.733+1e-3 and L[2]>=1.275-1e-3 and L[3]<=1.855+1e-3; ok='OK' if u[w].max()<=1 and fit else 'FAIL'
+    L=[p['Lh'].min(),p['Lh'].max(),p['Lk'].min(),p['Lk'].max()]; fit=L[0]>=LCL['hip']-1e-3 and L[1]<=LOP['hip']+1e-3 and L[2]>=LCL['knee']-1e-3 and L[3]<=LOP['knee']+1e-3; ok='OK' if u[w].max()<=1 and fit else 'FAIL'
     out[nm]=dict(use=float(u[w].max()),by=w,reach=float(Q[i,0]),depth=float(Q[i,1]),N=float(Q[i,2]),MPa={k:round(float(v)) for k,v in s.items()},bar=[round(float(u[k+' cylinder'].max()*(350 if static else 320))) for k in ('hip','knee','yaw')],lengths=[round(float(x),3) for x in L],ok=ok)
     print(f"{nm:34s} femur {s['femur']:4.0f} tibia {s['tibia']:4.0f} coxa {s['coxa']:4.0f} MPa; hip/knee/yaw {out[nm]['bar']} bar; pins {L[0]:.3f}-{L[1]:.3f}, {L[2]:.3f}-{L[3]:.3f} m; highest use {u[w].max():.2f} ({w}) at reach {Q[i,0]:.2f}, depth {Q[i,1]:.2f}, {Q[i,2]:.0f} kN  {ok}")
 if __name__=='__main__':

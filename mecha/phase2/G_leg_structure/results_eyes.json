@@ -1,0 +1,282 @@
+{
+ "forces_kN": {
+  "W1": {
+   "hip": 1225,
+   "knee": 716,
+   "hipbase": 725,
+   "kneecyl": 789,
+   "king": 1361,
+   "yaw": 587
+  },
+  "W4": {
+   "hip": 1424,
+   "knee": 887,
+   "hipbase": 889,
+   "kneecyl": 1003,
+   "king": 1747,
+   "yaw": 680
+  },
+  "W4D": {
+   "hip": 1851,
+   "knee": 1153,
+   "hipbase": 1156,
+   "kneecyl": 1305,
+   "king": 2271,
+   "yaw": 884
+  }
+ },
+ "checks": {
+  "coxa hip eye": {
+   "radius": 0.165,
+   "bore": 0.16,
+   "thickness": 0.055,
+   "W1": {
+    "net": 131.0,
+    "peak": 287.0,
+    "bearing": 139.2
+   },
+   "W4": {
+    "net": 152.3,
+    "peak": 333.6,
+    "bearing": 161.8
+   },
+   "W4D": {
+    "net": 198.0,
+    "peak": 433.8,
+    "bearing": 210.4
+   },
+   "ok": true,
+   "fatigue_damage": 0.0,
+   "life_h": 1381861
+  },
+  "coxa lug eye of the hip cylinder (cheek side)": {
+   "radius": 0.128,
+   "bore": 0.11,
+   "thickness": 0.05,
+   "W1": {
+    "net": 49.7,
+    "peak": 107.2,
+    "bearing": 65.9
+   },
+   "W4": {
+    "net": 60.9,
+    "peak": 131.4,
+    "bearing": 80.8
+   },
+   "W4D": {
+    "net": 79.2,
+    "peak": 170.8,
+    "bearing": 105.1
+   },
+   "ok": true,
+   "fatigue_damage": 0.0,
+   "life_h": 1246299644
+  },
+  "tibia knee eye": {
+   "radius": 0.145,
+   "bore": 0.13,
+   "thickness": 0.05,
+   "W1": {
+    "net": 89.5,
+    "peak": 194.2,
+    "bearing": 110.2
+   },
+   "W4": {
+    "net": 110.9,
+    "peak": 240.5,
+    "bearing": 136.5
+   },
+   "W4D": {
+    "net": 144.2,
+    "peak": 312.7,
+    "bearing": 177.4
+   },
+   "ok": true,
+   "fatigue_damage": 0.0,
+   "life_h": 3299380
+  },
+  "tibia lug of the knee cylinder": {
+   "radius": 0.115,
+   "bore": 0.15,
+   "thickness": 0.05,
+   "W1": {
+    "net": 98.6,
+    "peak": 226.0,
+    "bearing": 52.6
+   },
+   "W4": {
+    "net": 125.4,
+    "peak": 287.4,
+    "bearing": 66.9
+   },
+   "W4D": {
+    "net": 163.1,
+    "peak": 373.7,
+    "bearing": 87.0
+   },
+   "ok": true,
+   "fatigue_damage": 0.0,
+   "life_h": 3920543
+  },
+  "femur bracket of the knee cylinder": {
+   "radius": 0.12,
+   "bore": 0.14,
+   "thickness": 0.05,
+   "W1": {
+    "net": 78.9,
+    "peak": 177.5,
+    "bearing": 56.4
+   },
+   "W4": {
+    "net": 100.3,
+    "peak": 225.8,
+    "bearing": 71.7
+   },
+   "W4D": {
+    "net": 130.5,
+    "peak": 293.5,
+    "bearing": 93.2
+   },
+   "ok": true,
+   "fatigue_damage": 0.0,
+   "life_h": 10201334
+  },
+  "bracket housings, both plates": {
+   "radius": 0.195,
+   "bore": 0.27,
+   "thickness": 0.1,
+   "W1": {
+    "net": 113.4,
+    "peak": 262.6,
+    "bearing": 50.4
+   },
+   "W4": {
+    "net": 145.6,
+    "peak": 337.0,
+    "bearing": 64.7
+   },
+   "W4D": {
+    "net": 189.3,
+    "peak": 438.2,
+    "bearing": 84.1
+   },
+   "ok": true,
+   "fatigue_damage": 0.0,
+   "life_h": 1154882
+  },
+  "yaw tray lug, one of two": {
+   "radius": 0.08,
+   "bore": 0.09,
+   "thickness": 0.034,
+   "W1": {
+    "net": 123.3,
+    "peak": 275.8,
+    "bearing": 95.9
+   },
+   "W4": {
+    "net": 142.8,
+    "peak": 319.5,
+    "bearing": 111.1
+   },
+   "W4D": {
+    "net": 185.7,
+    "peak": 415.4,
+    "bearing": 144.4
+   },
+   "ok": true,
+   "fatigue_damage": 0.0,
+   "life_h": 2496964
+  },
+  "coxa yaw arm eye, one of two": {
+   "radius": 0.08,
+   "bore": 0.09,
+   "thickness": 0.034,
+   "W1": {
+    "net": 123.3,
+    "peak": 275.8,
+    "bearing": 95.9
+   },
+   "W4": {
+    "net": 142.8,
+    "peak": 319.5,
+    "bearing": 111.1
+   },
+   "W4D": {
+    "net": 185.7,
+    "peak": 415.4,
+    "bearing": 144.4
+   },
+   "ok": true,
+   "fatigue_damage": 0.0,
+   "life_h": 2496964
+  },
+  "hip pin": {
+   "od": 0.16,
+   "id": 0.07,
+   "arm": 0.094,
+   "W1": 325,
+   "W4": 377,
+   "W4D": 491,
+   "ok": true
+  },
+  "knee pin": {
+   "od": 0.13,
+   "id": 0.06,
+   "arm": 0.092,
+   "W1": 341,
+   "W4": 423,
+   "W4D": 550,
+   "ok": true
+  },
+  "hip-cylinder base pin": {
+   "od": 0.11,
+   "id": 0.075,
+   "arm": 0.073,
+   "W1": 286,
+   "W4": 351,
+   "W4D": 457,
+   "ok": true
+  },
+  "knee-cylinder base pin": {
+   "od": 0.14,
+   "id": 0.095,
+   "arm": 0.1375,
+   "W1": 268,
+   "W4": 341,
+   "W4D": 444,
+   "ok": true
+  },
+  "knee-cylinder lug pin": {
+   "od": 0.15,
+   "id": 0.1,
+   "arm": 0.2055,
+   "W1": 313,
+   "W4": 398,
+   "W4D": 517,
+   "ok": true
+  },
+  "yaw arm pin": {
+   "od": 0.09,
+   "id": 0.05,
+   "arm": 0.055,
+   "W1": 275,
+   "W4": 318,
+   "W4D": 414,
+   "ok": true
+  },
+  "kingpin in the king tube": {
+   "od": 0.18,
+   "id": 0.11,
+   "arm": 0.097,
+   "W1": 306,
+   "W4": 393,
+   "W4D": 511,
+   "ok": true
+  },
+  "kingpin bush pressure": {
+   "W1": 72,
+   "W4": 92,
+   "W4D": 120
+  }
+ }
+}

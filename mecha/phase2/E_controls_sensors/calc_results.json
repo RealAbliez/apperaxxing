@@ -735,5 +735,77 @@
    "49 mm/s": 267,
    "67 mm/s": 165
   }
+ },
+ "speeds within the flow limits": {
+  "10 deg sideways, pairs, m/s": 0.086,
+  "10 deg turn, pairs, deg/s": 0.996,
+  "10 deg ahead, pairs, m/s": 0.251,
+  "25 deg sideways, m/s": 0.051,
+  "25 deg turn, deg/s": 0.576,
+  "25 deg ahead, m/s": 0.11
+ },
+ "moves": {
+  "10 deg, 2.2 m": {
+   "sideways_min": 0.7,
+   "turn_ahead_turn_back_min": 3.9,
+   "turn_ahead_min": 2.2
+  },
+  "10 deg, 10 m": {
+   "sideways_min": 2.2,
+   "turn_ahead_turn_back_min": 4.5,
+   "turn_ahead_min": 2.7
+  },
+  "10 deg, 20 m": {
+   "sideways_min": 4.2,
+   "turn_ahead_turn_back_min": 5.1,
+   "turn_ahead_min": 3.4
+  },
+  "10 deg, 50 m": {
+   "sideways_min": 10.0,
+   "turn_ahead_turn_back_min": 7.1,
+   "turn_ahead_min": 5.3
+  },
+  "10 deg, 100 m": {
+   "sideways_min": 19.7,
+   "turn_ahead_turn_back_min": 10.4,
+   "turn_ahead_min": 8.7
+  },
+  "10 deg, turning wins beyond, m, with / without turning back": [
+   28.0,
+   14.0
+  ],
+  "25 deg, 2.2 m": {
+   "sideways_min": 1.1,
+   "turn_ahead_turn_back_min": 6.6,
+   "turn_ahead_min": 3.6
+  },
+  "25 deg, 10 m": {
+   "sideways_min": 3.6,
+   "turn_ahead_turn_back_min": 7.7,
+   "turn_ahead_min": 4.8
+  },
+  "25 deg, 20 m": {
+   "sideways_min": 6.9,
+   "turn_ahead_turn_back_min": 9.3,
+   "turn_ahead_min": 6.3
+  },
+  "25 deg, 50 m": {
+   "sideways_min": 16.7,
+   "turn_ahead_turn_back_min": 13.8,
+   "turn_ahead_min": 10.9
+  },
+  "25 deg, 100 m": {
+   "sideways_min": 33.0,
+   "turn_ahead_turn_back_min": 21.4,
+   "turn_ahead_min": 18.4
+  },
+  "25 deg, turning wins beyond, m, with / without turning back": [
+   34.0,
+   17.0
+  ]
+ },
+ "both sets lose one leg load and the computer fails unseen, per h": {
+  "independent": 1.390084394526074e-21,
+  "2 % common cause": 5.038816260433824e-15
  }
 }

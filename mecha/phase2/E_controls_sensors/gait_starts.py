@@ -31,6 +31,8 @@ if __name__=='__main__':
     print('name, standing margin, margin after one more leg lost (limits 0.30 and 0; both after 0.05 g and 0.05 m)')
     for dg in (0,10):
         for nm,kw,o in (('ahead',dict(stride=1.,N=4),PAIR),('astern',dict(stride=1.,N=4,dirn=math.pi),PAIR[::-1])): rec(f'pairs, {dg} deg, {nm}, stride 1.0',run(kw,o,0.,dg,A24 if dg else (0,),n=12,r=4))
+    for dg in (0,10):
+        for nm,kw in (('sideways left, stride 0.5',dict(stride=.5,dirn=rd(90),N=4)),('sideways right, stride 0.5',dict(stride=.5,dirn=rd(-90),N=4)),('turn left, 6 deg',dict(stride=0,turn=rd(6),N=4)),('turn right, 6 deg',dict(stride=0,turn=-rd(6),N=4))): rec(f'pairs, {dg} deg, {nm}',run(kw,PAIR,0.,dg,range(0,360,30) if dg else (0,),n=12,r=4))
     for tag,lev,hi,lo in (('',LEVN,SHW[0],SHL[0]),('T ',rd(25-TRIP),SHW[1],SHL[1])):
         G.LEV=lev
         for nm,kw,o,side in MAN: rec(tag+nm,run(kw,o,hi if side else lean_in(hi,lo,24)))

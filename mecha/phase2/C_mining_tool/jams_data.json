@@ -1,0 +1,58 @@
+{
+ "normal feed 20 mm/s, 90 kN trip, 60 ms": {
+  "hitch": 139,
+  "arm": 106,
+  "picks": 142,
+  "void_m": 0.0,
+  "rock_MPa": 300.0,
+  "pose": "('r4.75 z0.425', -60)"
+ },
+ "one spool 25 mm/s, 90 kN trip, 60 ms": {
+  "hitch": 140,
+  "arm": 111,
+  "picks": 140,
+  "void_m": 0.0,
+  "rock_MPa": 200.0,
+  "pose": "('r5.05 z0.425', -60)"
+ },
+ "one spool 25 mm/s, stop fails too, reliefs only": {
+  "hitch": 194,
+  "arm": 137,
+  "picks": 194,
+  "void_m": null,
+  "rock_MPa": 300.0,
+  "pose": "('r5.05 z0.425', -60)"
+ },
+ "two spools 49 mm/s, 90 kN trip, 60 ms": {
+  "hitch": 179,
+  "arm": 117,
+  "picks": 220,
+  "void_m": 0.01,
+  "rock_MPa": 300.0,
+  "pose": "('r5.05 z0.425', -60)"
+ },
+ "two spools 49 mm/s, stop fails too, reliefs only": {
+  "hitch": 245,
+  "arm": 161,
+  "picks": 245,
+  "void_m": null,
+  "rock_MPa": 300.0,
+  "pose": "('r5.05 z0.425', -60)"
+ },
+ "three spools 67 mm/s, 90 kN trip, 60 ms": {
+  "hitch": 196,
+  "arm": 125,
+  "picks": 223,
+  "void_m": 0.0175,
+  "rock_MPa": 300.0,
+  "pose": "('r5.05 z0.425', -60)"
+ },
+ "three spools 67 mm/s, stop fails too, reliefs only": {
+  "hitch": 257,
+  "arm": 163,
+  "picks": 257,
+  "void_m": null,
+  "rock_MPa": 300.0,
+  "pose": "('r4.75 z0.425', -60)"
+ }
+}

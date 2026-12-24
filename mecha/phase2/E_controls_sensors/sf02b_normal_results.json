@@ -87,6 +87,14 @@
    "sd": 0.046,
    "refused": 0.0
   },
+  "rock, hip 170 l/min": {
+   "median": 0.29,
+   "p90": 0.31,
+   "p95": 0.32,
+   "p99": 0.33,
+   "sd": 0.016,
+   "refused": 0.0
+  },
   "rock, hip 200 l/min": {
    "median": 0.29,
    "p90": 0.31,
@@ -111,6 +119,14 @@
    "sd": 0.146,
    "refused": 0.0
   },
+  "floor, hip 170 l/min": {
+   "median": 0.32,
+   "p90": 0.36,
+   "p95": 0.39,
+   "p99": 0.45,
+   "sd": 0.035,
+   "refused": 0.0
+  },
   "floor, hip 200 l/min": {
    "median": 0.31,
    "p90": 0.35,
@@ -133,6 +149,14 @@
    "p95": 1.63,
    "p99": 2.08,
    "sd": 0.342,
+   "refused": 0.018
+  },
+  "rubble, hip 170 l/min": {
+   "median": 0.38,
+   "p90": 0.5,
+   "p95": 0.56,
+   "p99": 0.66,
+   "sd": 0.077,
    "refused": 0.018
   },
   "rubble, hip 200 l/min": {
@@ -215,72 +239,72 @@
   }
  },
  "rough floor, drop 0 mm": {
-  "load_over_reference_kN": 23,
-  "predicted_kN": 50,
-  "leg_speed_sum_mm": 2.8,
+  "load_over_reference_kN": 21,
+  "predicted_kN": 54,
+  "leg_speed_sum_mm": 3.1,
   "lean_rate": 0.0027,
   "share_tripped": 0.0
  },
  "rough floor, drop 5 mm": {
-  "load_over_reference_kN": 41,
-  "predicted_kN": 76,
-  "leg_speed_sum_mm": 2.8,
+  "load_over_reference_kN": 39,
+  "predicted_kN": 80,
+  "leg_speed_sum_mm": 3.1,
   "lean_rate": 0.0102,
   "share_tripped": 0.0
  },
  "rough floor, drop 10 mm": {
-  "load_over_reference_kN": 71,
-  "predicted_kN": 132,
-  "leg_speed_sum_mm": 3.8,
+  "load_over_reference_kN": 70,
+  "predicted_kN": 126,
+  "leg_speed_sum_mm": 3.5,
   "lean_rate": 0.0191,
-  "share_tripped": 0.326
+  "share_tripped": 0.324
  },
  "rough floor, drop 30 mm": {
-  "load_over_reference_kN": 213,
-  "predicted_kN": 350,
-  "leg_speed_sum_mm": 9.9,
+  "load_over_reference_kN": 214,
+  "predicted_kN": 362,
+  "leg_speed_sum_mm": 8.6,
   "lean_rate": 0.0528,
-  "share_tripped": 0.978
+  "share_tripped": 0.986
  },
  "rough rubble, drop 0 mm": {
-  "load_over_reference_kN": 22,
-  "predicted_kN": 50,
-  "leg_speed_sum_mm": 2.8,
+  "load_over_reference_kN": 21,
+  "predicted_kN": 54,
+  "leg_speed_sum_mm": 3.1,
   "lean_rate": 0.0036,
   "share_tripped": 0.0
  },
  "rough rubble, drop 5 mm": {
   "load_over_reference_kN": 33,
-  "predicted_kN": 67,
-  "leg_speed_sum_mm": 2.8,
+  "predicted_kN": 66,
+  "leg_speed_sum_mm": 3.1,
   "lean_rate": 0.0102,
   "share_tripped": 0.0
  },
  "rough rubble, drop 10 mm": {
   "load_over_reference_kN": 57,
-  "predicted_kN": 105,
+  "predicted_kN": 99,
   "leg_speed_sum_mm": 3.1,
   "lean_rate": 0.0186,
-  "share_tripped": 0.018
+  "share_tripped": 0.016
  },
  "rough rubble, drop 30 mm": {
-  "load_over_reference_kN": 160,
-  "predicted_kN": 285,
-  "leg_speed_sum_mm": 8.0,
+  "load_over_reference_kN": 159,
+  "predicted_kN": 306,
+  "leg_speed_sum_mm": 7.9,
   "lean_rate": 0.051,
-  "share_tripped": 0.978
+  "share_tripped": 0.976
  },
  "rough bare rock, drop 0 mm": {
-  "load_over_reference_kN": 24,
-  "predicted_kN": 51,
-  "leg_speed_sum_mm": 2.8,
+  "load_over_reference_kN": 22,
+  "predicted_kN": 54,
+  "leg_speed_sum_mm": 3.1,
   "lean_rate": 0.0023,
   "share_tripped": 0.0
  },
  "rough bare rock, drop 3 mm": {
-  "load_over_reference_kN": 33,
-  "predicted_kN": 66,
-  "leg_speed_sum_mm": 2.8,
+  "load_over_reference_kN": 34,
+  "predicted_kN": 70,
+  "leg_speed_sum_mm": 3.1,
   "lean_rate": 0.0066,
   "share_tripped": 0.0
  }

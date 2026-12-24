@@ -1,73 +1,73 @@
 {
  "R": {
   "spine W1 walking on 25 deg at the 21 deg lean trip, x1.3": [
-   82.78092610139065,
+   79.9220739852228,
    180,
    "MPa",
    "OK"
   ],
   "spine W4/W5 a further leg lost or not bearing, 21 deg lean, static": [
-   115.98334276812045,
+   111.2570818337513,
    180,
    "MPa",
    "OK"
   ],
   "spine level gait, six feet, 10 deg lean, x1.3": [
-   99.00879903593756,
+   94.49082564179871,
    180,
    "MPa",
    "OK"
   ],
   "spine level gait, a further leg lost (five feet), 10 deg lean, static": [
-   116.68424290573049,
+   113.43983573176095,
    180,
    "MPa",
    "OK"
   ],
   "spine uneven ground: only L1, L2, R3, R4 bearing (torsion case)": [
-   103.96991094370502,
+   99.938780919026,
    180,
    "MPa",
    "OK"
   ],
   "spine uneven ground: only the four corner feet bearing (hogging/sagging)": [
-   85.02828232021878,
+   83.0535967672655,
    180,
    "MPa",
    "OK"
   ],
   "spine uneven ground: only the middle four feet bearing": [
-   53.507489506290334,
+   48.89214837433075,
    180,
    "MPa",
    "OK"
   ],
   "spine M1 cutting": [
-   63.96615591295413,
+   61.65835706874683,
    180,
    "MPa",
    "OK"
   ],
   "spine M2 stall": [
-   82.43989707029651,
+   81.60587417040054,
    180,
    "MPa",
    "OK"
   ],
   "top deck 8 mm between stiffeners at 350 mm: 1.5 x stress / critical": [
-   0.4412687712600638,
+   0.42899928626814837,
    1,
    "-",
    "OK"
   ],
   "bottom deck 8 mm between stiffeners at 300 mm": [
-   0.32419746459923066,
+   0.31518314909496625,
    1,
    "-",
    "OK"
   ],
   "side web 8 mm, 850 deep, shear + bending, one mid stiffener": [
-   0.4759753038310803,
+   0.4627408031656434,
    1,
    "-",
    "OK"
@@ -82,40 +82,40 @@
    0.3339039606933242,
    1,
    "-",
-   "OK"
+   "G"
   ],
   "deck stiffener 90 x 8 with 240 mm of deck as a strut, 1.2 m between bulkheads: 1.5 x stress / critical": [
-   0.184158152844262,
+   0.17903763256359645,
    1,
    "-",
    "OK"
   ],
   "yaw bracket, eye edge to spine web, membrane + bending both ways W1": [
-   116.35195485587688,
+   116.21274616340443,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "front yaw bracket (L1, R1), recessed spine W1": [
-   112.99790767809964,
+   112.84679917429928,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "front deck strip (L1, R1) W1": [
-   104.80536546497261,
+   104.51269033693968,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "bracket eye net section W1": [
-   82.57768724432084,
+   82.34708421097736,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "station deck strip, membrane W1": [
-   104.80536546497261,
+   104.51269033693968,
    165.0,
    "MPa",
    "OK"
@@ -127,31 +127,31 @@
    "OK"
   ],
   "yaw bracket, eye edge to spine web, membrane + bending both ways W4": [
-   149.1032265437386,
+   148.91631653761132,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "front yaw bracket (L1, R1), recessed spine W4": [
-   145.2895055211807,
+   145.0849376101827,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "front deck strip (L1, R1) W4": [
-   134.31778299471003,
+   133.90635872213025,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "bracket eye net section W4": [
-   105.83095461076087,
+   105.50678738177325,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "station deck strip, membrane W4": [
-   134.31778299471003,
+   133.90635872213025,
    165.0,
    "MPa",
    "OK"
@@ -163,31 +163,31 @@
    "OK"
   ],
   "yaw bracket, eye edge to spine web, membrane + bending both ways W5": [
-   145.90530211384606,
+   145.72240090141588,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "front yaw bracket (L1, R1), recessed spine W5": [
-   142.17337671643682,
+   141.97319632095625,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "front deck strip (L1, R1) W5": [
-   131.43697263557414,
+   131.0343724760792,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "bracket eye net section W5": [
-   103.56112180409573,
+   103.24390722345102,
    165.0,
    "MPa",
-   "OK"
+   "G"
   ],
   "station deck strip, membrane W5": [
-   131.43697263557414,
+   131.0343724760792,
    165.0,
    "MPa",
    "OK"
@@ -199,43 +199,43 @@
    "OK"
   ],
   "fatigue bracket plate to side web and deck strip, full penetration T/butt, ground": [
-   0.22740861483020317,
+   0.2099230032360831,
    1,
    "-",
-   "OK"
+   "G"
   ],
   "fatigue front bracket L1/R1 to side web, recessed spine": [
-   0.21262665088822266,
+   0.19453386028422656,
    1,
    "-",
-   "OK"
+   "G"
   ],
   "fatigue station strip to deck butt weld, two-sided": [
-   0.056013503841924016,
+   0.04615934693035195,
    1,
    "-",
    "OK"
   ],
   "fatigue bulkhead to deck fillet across the strip": [
-   0.056013503841924016,
+   0.04615934693035195,
    1,
    "-",
    "OK"
   ],
   "lifting eye net section, 60 mm plate, 260 wide, 100 hole": [
-   67.70655455806342,
+   67.70018277615509,
    180,
    "MPa",
    "OK"
   ],
   "lifting eye pin bearing": [
-   114.03209188726468,
+   114.02136046510329,
    360,
    "MPa",
    "OK"
   ],
   "spine stress, whole-machine lift x1.5": [
-   65.03735654154997,
+   61.710266872636105,
    180,
    "MPa",
    "OK"
@@ -253,19 +253,19 @@
    "OK"
   ],
   "stand load, four stands, static, worst pair": [
-   208.2010779264706,
+   194.96035503966638,
    300,
    "kN",
    "OK"
   ],
   "main plates in bending, M2 + dead": [
-   92.31593375664656,
+   93.25572008306503,
    180,
    "MPa",
    "OK"
   ],
   "main plate caps, sideways bending from 749 kNm slew torque": [
-   126.99185968257248,
+   127.93164600899095,
    180,
    "MPa",
    "OK"
@@ -313,7 +313,7 @@
    "OK"
   ],
   "station deck strip through the 0.55 m crank hole, with the 45 mm seat ring as edge stiffening, W4, x 1.5 for the hole": [
-   147.23295443650906,
+   146.7819701377197,
    180,
    "MPa",
    "OK"
@@ -379,13 +379,13 @@
    "OK"
   ],
   "torso cross plates, 3 x 12 x 550 with 400 mm of base plate each, roll-over (yield 650)": [
-   231.6966474695727,
+   232.93908098375582,
    650,
    "MPa",
    "OK"
   ],
   "ring drum on the frame, 1.90 m x 14 mm, roll-over, x 2 for the windows": [
-   122.1503796237574,
+   122.80539007415538,
    355,
    "MPa",
    "OK"
@@ -459,5 +459,5 @@
   "seat ring for the slew ring, 42 mm let into the base plate": 61.370148549896804,
   "weld metal 2 %": 93.28097631118142
  },
- "module_t": 23.115
+ "module_t": 21.73932058584215
 }
