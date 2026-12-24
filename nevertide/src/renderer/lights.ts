@@ -34,7 +34,7 @@ export function planLights(lights: CityLight[], views: Probe[], N: number, cfg: 
   const imp = new Map(rest.map(l => [l, Math.max(0, ...views.map(v => importance(l, v)))])); let ranked = rest.map((l, i) => ({ l, i, v: imp.get(l)! })).sort((a, b) => b.v - a.v || a.i - b.i);
   const top = ranked[0]?.v ?? 0, all = ranked.reduce((s, r) => s + r.v, 0); ranked = ranked.filter(r => r.v > top * 2e-5 && r.v > 1e-6);
   const passes: Visit[][] = Array.from({ length: N }, () => []); let sh = 0; keys.forEach((l, id) => { const shadow = !!l.shadow && !l.fill && sh < cfg.maxShadowKeys; if (shadow) sh++; for (let i = 0; i < N; i++) passes[i].push({ l, id, w: 1, c: N, k: i, shadow, key: true }); });
-  if (N < 16) { // preview: the same strongest lights every pass, scaled up a little for the ones left out
+  if (N < 16 && !cfg.allLights) { // preview: the same strongest lights every pass, scaled up a little for the ones left out
     const take = ranked.slice(0, cfg.lightsPerPass), got = take.reduce((s, r) => s + r.v, 0), w = Math.min(1.4, got > 0 ? all / got : 1); for (let i = 0; i < N; i++) take.forEach((r, j) => passes[i].push({ l: r.l, id: keys.length + j, w: r.l.fill ? 1 : w, c: N, k: i, shadow: false, key: false }));
     return { N, passes, keys: keys.length, total: lights.length, dropped: ranked.length - take.length, guests: 0, plain: take.length, lost: 1 - got / (all || 1) };
   }

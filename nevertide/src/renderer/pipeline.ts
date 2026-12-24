@@ -122,7 +122,7 @@ export class FilmRenderer implements FilmRendererAPI {
     // camera of this pass
     const s: CameraState = def.camera(time), [sx, sy] = lens(s.focal, W, H), px = pixelJitter(sample2(i, DIM.pixel)), lu = lensPoint(sample2(i, DIM.lens)), rad = N > 1 ? s.focal / s.fstop / 2000 : 0, lx = lu[0] * rad, ly = lu[1] * rad, e = this.eye.lookAt(s); e.eye = vec.mad(vec.mad(e.eye, e.R, lx), e.U, ly);
     e.persp(sx, sy, sx * lx / s.focus + 2 * px[0] / W, sy * ly / s.focus + 2 * px[1] / H, s.near, s.far); const uncropped = Float64Array.from(e.P); let mv: View | null = null;
-    const fresh = i === 0 || !cfg.reuse; if (j.mir && !fresh) mv = this.mirEye; else if (j.mir) { mv = this.mirEye.mirrorOf(e, def.reflectY!); mv.crop(-j.mir.x, j.mir.x, j.mir.y0, j.mir.y1); mv.clipBelow(def.reflectY! + 0.0005).finish(); }
+    const fresh = i === 0 || !cfg.reuse, mirror = fresh && i % cfg.mirrorEvery === 0; if (j.mir && !mirror) mv = this.mirEye; else if (j.mir) { mv = this.mirEye.mirrorOf(e, def.reflectY!); mv.crop(-j.mir.x, j.mir.x, j.mir.y0, j.mir.y1); mv.clipBelow(def.reflectY! + 0.0005).finish(); }
     e.P.set(uncropped); const [wx, wy, ww, wh] = j.win; e.crop(2 * wx / W - 1, 2 * (wx + ww) / W - 1, 2 * wy / H - 1, 2 * (wy + wh) / H - 1).finish();
     // per-pass numbers
     const a = sample2(i, DIM.noise), b = sample2(i, DIM.misc), c = sample2(i, DIM.ssr), f = sample2(i, DIM.fog), r = sample2(i, DIM.refl); u.uS0.value.set(a[0], a[1], b[0], b[1]); u.uS1.value.set(b[1], c[1], c[0], f[0]); u.uS2.value.set(r[0], r[1], f[1], c[0]); u.uN.value = N;
@@ -132,7 +132,7 @@ export class FilmRenderer implements FilmRendererAPI {
     if (fresh && this.lights.shadowed) this.shadows.local(city, this.lights.list.slice(0, Math.min(MAX_SLOTS, this.lights.shadowed)), cfg, this.seen, this.seenPoints(e, mp)); this.shadows.end(); G.mark('local');
     const dbg = view === 'beauty' || view === 'raw' ? null : VIEWS[view]; u.uView.value = view === 'light' ? 1 : view === 'sky' ? 2 : view === 'reflect' ? 3 : 0; u.uTaps.value = cfg.shadowTaps; u.uEnv.value = this.env!.texture; u.uEnvSize.value = cfg.envSize; u.uFogFar.value = Math.min(s.far, 2e4); u.uPlane.value = def.reflectY ?? 0;
     // planar mirror
-    if (mv && this.mirror && fresh) {
+    if (mv && this.mirror && mirror) {
       const b = this.mirror, keep = u.uView.value; this.drawScene(city, mv, b.g, LAYER.reflect); G.mark('mirror geo'); this.useView(mv, b); u.uWin.value.set(0, 0); u.uContact.value = u.uKeyContact.value = 0; u.uEnvOn.value = 1; u.uEmCap.value = 1e5; u.uView.value = 0; await heavy('mirror light', this.mat('lit2', 1), b.lit); u.uSrc.value = b.lit.textures[0]; G.now(this.mat('copy'), b.hdr); u.uKeyS.value = 1; await heavy('mirror fog', this.mat('fog2', Math.max(4, cfg.fogSteps >> 1)), b.hdr);
       this.drawForward(city, mv, b, LAYER.reflect, time, i, N); G.mipmaps(b.hdr.texture); u.uView.value = keep; const q = mv.rays(b.w, b.h), P = mv.P; u.uMir.value = b.hdr.texture; u.uMirZ.value = b.z; u.uMVP.value.copy(mv.vp); u.uMR0.value.set(...q.r0); u.uMRX.value.set(...q.rx); u.uMRY.value.set(...q.ry); u.uMEye.value.set(...mv.eye); u.uMM3.value.set(P[2], P[6], P[10], P[14]); u.uMRXY0.value.set((P[8] - 1) / P[0], (P[9] - 1) / P[5]); u.uMRXYs.value.set(2 / b.w / P[0], 2 / b.h / P[5]); u.uMirPx.value = 2 / (b.h * P[5]); G.mark('mirror fwd');
     } u.uMirOn.value = mv ? 1 : 0;
