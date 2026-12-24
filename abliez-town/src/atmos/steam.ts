@@ -26,6 +26,7 @@ export interface Plume {
   /** size of the noise tile in metres; default from the radius */ tile?: number;
   /** flat bank instead of a column: half axes in metres, centred on p. H, r0 and k are ignored */ bank?: V3;
   /** velocity of a bank, m/s */ drift?: V3;
+  /** 0..1: how far the underside and the rim of a bank are eaten into wisps, so that it never ends on a level line. default 0 */ torn?: number;
   /** multiplies lamp light / ambient light */ glow?: number; amb?: number;
   /** how much a column snakes, 0..1. default 1 */ snake?: number;
   /** how fast it is gone with height, 0..1. default 0.5. A bank only knows 1: it fades out toward its top */ fade?: number;
@@ -34,7 +35,7 @@ const VERT = /* glsl */`
 in vec4 iA,iB,iC,iD,iE,iF,iG;in vec4 iH;
 flat out vec4 vA,vB,vC,vD,vE,vF,vG,vH;out vec3 vW;
 void main(){vA=iA;vB=iB;vC=iC;vD=iD;vE=iE;vF=iF;vG=iG;vH=iH;vW=iD.xyz+position*2.*iE.xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`;
-/* A: base xyz, H | B: r0,k,v,dens | C: lean xz, wisp, seed | D: box centre, tile | E: box half, fade | F: lamps 0-3 | G: lamps 4-5, glow, amb | H: bank half axes (y > 0 = bank), or x = how much a column snakes; w: light from the sky ; bank drift packed in C.xy */
+/* A: base xyz, H (of a bank: torn) | B: r0,k,v,dens | C: lean xz, wisp, seed | D: box centre, tile | E: box half, fade | F: lamps 0-3 | G: lamps 4-5, glow, amb | H: bank half axes (y > 0 = bank), or x = how much a column snakes; w: light from the sky ; bank drift packed in C.xy */
 export const PLUME_FRAG = (steps: number, city = false) => /* glsl */`
 precision highp float;precision highp int;precision highp sampler3D;
 flat in vec4 vA,vB,vC,vD,vE,vF,vG,vH;in vec3 vW;uniform sampler3D uN3,uCurl;uniform vec3 uMoonL,uMoonI;
@@ -55,7 +56,10 @@ float body(vec3 p){
   w=texture(uCurl,c*1.45+vec3(.3,-.30*ev,.1)).xyz;c+=w*.052;          /* each finer round slips past the one before: this is the curling */
   w=texture(uCurl,c*3.6+vec3(.7,.45*ev,.4)).xyz;c+=w*.010;
   vec4 A=texture(uN3,c),B=texture(uN3,c*2.7+.37);float wi=vC.z,n=mix(A.r,A.b*1.2+.06,wi)+(mix(B.g,B.b*1.15,wi)-.45)*mix(.45,.72,wi);
-  if(vH.y>0.){float top=.35+.65*smoothstep(1.,.0,h),th=mix(.30,.74,h)+.30*e;return vB.w*smoothstep(0.,.22,n-th+.12)*smoothstep(0.,.16,h)*top*(1.-e)*(vE.w>.9?smoothstep(1.,.62,h):1.);}
+  if(vH.y>0.){float top=.35+.65*smoothstep(1.,.0,h),th=mix(.30,.74,h)+.30*e,fl=0.,wd=.22;
+    if(vA.w>0.){ /* the floor hangs at a different height every sixty metres or so, and thins from there up */
+      float g=texture(uN3,vec3(c.x*.55+.2,.31,c.z*.55)).r;fl=vA.w*.40*smoothstep(.30,.68,g);float lo=1.-smoothstep(fl,fl+.36,h);th+=vA.w*(.30*lo*lo+.06*e);wd=mix(.22,.28,vA.w);}
+    return vB.w*smoothstep(0.,wd,n-th+.12)*smoothstep(fl,fl+.16+.12*vA.w,h)*top*(1.-e)*(vE.w>.9?smoothstep(1.,.62,h):1.);}
   /* vapour thins as the column widens; what is left condenses only where it is thick enough, so the edge breaks up instead of blurring */
   float sh=exp(-e*1.35),th=mix(.12,.16+1.05*vE.w,h*h*.45+h*.55),d=sh*(.34+1.35*n)-th-(1.-smoothstep(.30,.64,puff))*.36*smoothstep(0.,.35,h);
   return d<=0.?0.:vB.w*d*(.55+2.2*d)*smoothstep(0.,.03,h)*smoothstep(1.,.55,h)*(.10+.90*vB.x/(vB.x+vB.y*q.y));
@@ -82,7 +86,7 @@ export function makeSteam(list: Plume[], bank: LightBank, eye: V3, steps = 6, mo
     const b = o.bank, R = o.r0 + o.k * o.H, le = o.lean ?? [0, 0], m = R * 2.5; let c: V3, h: V3;
     if (b) { c = o.p; h = b; } else { const x0 = Math.min(0, le[0]) - m, x1 = Math.max(0, le[0]) + m, z0 = Math.min(0, le[1]) - m, z1 = Math.max(0, le[1]) + m; c = [o.p[0] + (x0 + x1) / 2, o.p[1] + o.H / 2, o.p[2] + (z0 + z1) / 2]; h = [(x1 - x0) / 2, o.H / 2, (z1 - z0) / 2]; }
     const at = (u: number): V3 => b ? [o.p[0] + (u - 0.5) * b[0], o.p[1] + (u - 0.5) * b[1], o.p[2]] : [o.p[0] + le[0] * u, o.p[1] + o.H * u, o.p[2] + le[1] * u], lamps = bank.strongest([at(0.1), at(0.35), at(0.65)], 6), s = b ? [o.drift?.[0] ?? 0, o.drift?.[2] ?? 0] : le;
-    A[0].set([...o.p, o.H], i * 4); A[1].set([o.r0, o.k, o.v, o.dens], i * 4); A[2].set([s[0], s[1], o.wisp ?? 0.6, o.seed * 1.37 % 19], i * 4); A[3].set([...c, o.tile ?? 3.4 * (o.r0 + o.k * o.H * 0.45)], i * 4); A[4].set([...h, o.fade ?? 0.5], i * 4); A[5].set(lamps.slice(0, 4), i * 4); A[6].set([lamps[4], lamps[5], o.glow ?? 1, o.amb ?? 1], i * 4); A[7].set(b ? [...b, o.sky ?? 0] : [o.snake ?? 1, 0, 0, o.sky ?? 0], i * 4);
+    A[0].set([...o.p, b ? o.torn ?? 0 : o.H], i * 4); A[1].set([o.r0, o.k, o.v, o.dens], i * 4); A[2].set([s[0], s[1], o.wisp ?? 0.6, o.seed * 1.37 % 19], i * 4); A[3].set([...c, o.tile ?? 3.4 * (o.r0 + o.k * o.H * 0.45)], i * 4); A[4].set([...h, o.fade ?? 0.5], i * 4); A[5].set(lamps.slice(0, 4), i * 4); A[6].set([lamps[4], lamps[5], o.glow ?? 1, o.amb ?? 1], i * 4); A[7].set(b ? [...b, o.sky ?? 0] : [o.snake ?? 1, 0, 0, o.sky ?? 0], i * 4);
   });
   const g = new THREE.InstancedBufferGeometry(), box = new THREE.BoxGeometry(1, 1, 1); g.setAttribute('position', box.getAttribute('position')); g.setIndex(box.getIndex()); 'ABCDEFGH'.split('').forEach((k, i) => g.setAttribute('i' + k, new THREE.InstancedBufferAttribute(A[i], 4))); g.instanceCount = n;
   const N = noiseTextures(), moon = createLook().moon(bank.shot), open = moonlit ? moon.irradiance : [0, 0, 0] as V3, mat = makeForwardMaterial({ vertexShader: VERT, fragmentShader: PLUME_FRAG(steps, moonlit), uniforms: { ...bank.uniforms, uN3: N.noise, uCurl: N.curl, uMoonL: { value: new THREE.Vector3(...moon.dir) }, uMoonI: { value: new THREE.Vector3(...open) } }, side: THREE.BackSide });

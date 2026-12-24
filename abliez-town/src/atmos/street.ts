@@ -31,7 +31,7 @@ export async function buildStreet(ctx: CityContext) {
   const edges = dripEdges(roof, Y + 1.9, 'drips2', 230, -46, -16.5); let set: ((t: number) => void) | null = null;
   late(ctx, 2, bank => {
     const D = dropUniforms(ctx, { ambient: [0.012, 0.011, 0.010], haze: 0.016, grid: bank.grid([-10, Y - 0.5, -92], [10, Y + 13, -12], 1.6) }, bank); set = t => D.set(t, 2, true);
-    const rain = makeRain({ seed: 'rain2', slant: [0.75, 0, 0.55], haze: 0.016, ambient: [0.012, 0.011, 0.010], roof, grid: {}, layers: [{ box: [8, 5, 6], n: 9000, from: 3.4, gain: 9 }, { box: [13, 9, 17], n: 30000, from: 5, gain: 20 }, { box: [18, 15, 36], n: 26000, from: 18, gain: 62 }] }, D.u);
+    const rain = makeRain({ seed: 'rain2', slant: [0.75, 0, 0.55], haze: 0.016, ambient: [0.012, 0.011, 0.010], roof, grid: {}, calm: { z: -27.6, box: [-4.7, -0.25, 13.9, 15.75] } /* the guests at the counter and the woman with the umbrella; the blue gap right of them stays as it is */, layers: [{ box: [8, 5, 6], n: 9000, from: 3.4, gain: 9 }, { box: [13, 9, 17], n: 30000, from: 5, gain: 20 }, { box: [18, 15, 36], n: 26000, from: 18, gain: 62 }] }, D.u);
     const drips = makeDrips(edges, 'drip2', D.u, 14), splash = makeSplashes({ n: 5200, x: [-6.8, 6.8], z: [-38, -16.5], seed: 'splash2', roof, gain: 4, drips: drips.hits }, D.u);
     return [{ obj: makeSteam(streetPlumes(), bank, cam.pos) }, { obj: rain, reflect: false }, { obj: drips.mesh, reflect: false }, { obj: splash, reflect: false }];
   }, t => set?.(t));

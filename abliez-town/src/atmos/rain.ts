@@ -14,7 +14,7 @@ import { BANK_GLSL, PHASE_GLSL, type LightBank } from './lights';
 import { ROOF_GLSL, type Edge, type RoofMap } from './roof';
 
 export interface RainLayer { /** box in metres: across, up, along the view */ box: V3; n: number; /** box starts this far in front of the lens */ from: number; /** visual gain: how many real drops one stands for */ gain: number }
-export interface RainOpts { layers: RainLayer[]; seed: string; /** mean slant m/s */ slant: V3; /** haze per metre used to dim far drops */ haze: number; ambient: V3; umbrella?: boolean; /** lamps by grid cell */ grid: Record<string, THREE.IUniform>; roof: RoofMap | null }
+export interface RainOpts { layers: RainLayer[]; seed: string; /** mean slant m/s */ slant: V3; /** haze per metre used to dim far drops */ haze: number; ambient: V3; umbrella?: boolean; /** lamps by grid cell */ grid: Record<string, THREE.IUniform>; roof: RoofMap | null; /** a window [x0, x1, y0, y1] on the plane z: rain seen through it (in front of dark or red coats) is thinner, half as bright, and every drop has its own slant */ calm?: { z: number; box: [number, number, number, number] } }
 
 /** shared by rain, splashes and drips */
 const HEAD = /* glsl */`
@@ -53,9 +53,9 @@ export function makeRain(o: RainOpts, U: Record<string, THREE.IUniform>): THREE.
   for (const l of o.layers) for (let i = 0; i < l.n; i++, q++) { const d = 0.6 + 1.5 * Math.pow(r.next(), 2.2) + (r.next() < 0.04 ? 0.7 : 0), v = 9.65 - 10.3 * Math.exp(-0.6 * d); /* Atlas: fall speed from diameter in mm */ A.set([r.next(), r.next(), r.next(), d * 0.0005], q * 4); B.set([...l.box, v], q * 4); C.set([l.from, l.gain], q * 2); }
   const g = quad(new THREE.InstancedBufferGeometry()); g.setAttribute('iA', new THREE.InstancedBufferAttribute(A, 4)); g.setAttribute('iB', new THREE.InstancedBufferAttribute(B, 4)); g.setAttribute('iC', new THREE.InstancedBufferAttribute(C, 2)); g.instanceCount = n;
   const m = new THREE.Mesh(g, makeForwardMaterial({
-    uniforms: { ...U, ...(o.roof?.uniforms ?? {}), uSlant: { value: new THREE.Vector3(...o.slant) } }, defines: { ...(o.roof ? { ROOF: 1 } : {}) },
+    uniforms: { ...U, ...(o.roof?.uniforms ?? {}), uSlant: { value: new THREE.Vector3(...o.slant) }, uCalm: { value: new THREE.Vector4(...(o.calm?.box ?? [0, 0, 0, 0])) }, uCalmZ: { value: o.calm?.z ?? 0 } }, defines: { ...(o.roof ? { ROOF: 1 } : {}), ...(o.calm ? { CALM: 1 } : {}) },
     vertexShader: HEAD + (o.roof ? ROOF_GLSL : '') + /* glsl */`
-in vec4 iA,iB;in vec2 iC;uniform vec3 uCamV,uSlant;uniform vec4 uUmb;out vec2 vQ;flat out vec3 vC;
+in vec4 iA,iB;in vec2 iC;uniform vec3 uCamV,uSlant;uniform vec4 uUmb,uCalm;uniform float uCalmZ;out vec2 vQ;flat out vec3 vC;
 void main(){
   gl_Position=vec4(2.,2.,2.,1.);float rad=iA.w,h=fract(iA.x*57.3+iA.z*31.7);vec3 F=normalize(vec3(uFwd.x,uFwd.y*.6,uFwd.z)),R=normalize(cross(F,vec3(0.,1.,0.))),Y=vec3(0.,1.,0.);
   /* wrap in a world-aligned box that rides ahead of the lens */
@@ -66,8 +66,13 @@ void main(){
   if(p.y<roofY(p.xz))return;
   #endif
   vec2 um=p.xz-uUmb.xz;if(p.y<uUmb.y+.05&&dot(um,um)<uUmb.w*uUmb.w)return;
+  float calm=0.;
+  #ifdef CALM
+  {vec2 q=uAnchor.xy+(p-uAnchor).xy*((uCalmZ-uAnchor.z)/(p.z-uAnchor.z)),a=smoothstep(uCalm.xz-.35,uCalm.xz+.1,q),b=smoothstep(uCalm.yw+.35,uCalm.yw-.1,q);calm=a.x*a.y*b.x*b.y;
+  float g=fract(iA.y*83.1+iA.x*19.7),om=6.2832*(.9+.8*g),ph=om*uTime+g*61.;p+=R*(calm*.085*sin(ph));vel+=R*(calm*.085*om*cos(ph));} /* gusts between the stalls: a few centimetres of sway, a few degrees of slant */
+  #endif
   vec3 rel=vel-uCamV;float len=length(rel),hl=len*uPassDt*1.15+rad;/* each pass overlaps its neighbours: the streak is one even line */vec3 ax=rel/len,sd=cross(ax,e/d);float sl=length(sd);if(sl<.05)return;sd/=sl;
-  float w0=rad*.8,w=length(vec2(max(w0,1.0*d/uPxPerRad),blur(d)));p+=unlens(p);float bright=.25+2.25*h*h;/* uneven, mean 1 */float hh=hl+(w-w0);vQ=position.xy;p+=sd*position.x*w+ax*position.y*hh;
+  float w0=rad*.8,px=mix(1.,.72,calm),w=length(vec2(max(w0,px*d/uPxPerRad),blur(d)));p+=unlens(p);float bright=(.25+2.25*h*h)*mix(1.,.5*px,calm);/* uneven, mean 1 */float hh=hl+(w-w0);vQ=position.xy;p+=sd*position.x*w+ax*position.y*hh;
   vC=dropLight(p,-e/d)*(iC.y*3.14159*rad*rad/(4.*w*hh)*1.85*bright*fade*exp(-d*uHaze));gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);
 }`, fragmentShader: FRAG })); m.frustumCulled = false; m.name = 'rain'; return m;
 }

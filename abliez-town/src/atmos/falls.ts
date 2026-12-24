@@ -56,7 +56,7 @@ void main(){
   float ws=6.+w*.85+y*.060,B=smoothstep(-.7,.25,xs/ws)*exp(-max(xs,0.)/ws*1.5)*smoothstep(.36,.80,Q.b*.62+Q2.r*.42+(Q.r-.5)*.5)*smoothstep(5.,60.,y)*(1.-.70*far)*(.26+.62*st);
   /* the veil: nearly all of the water by the last third. It hangs, folds and drifts */
   float wv=lip+5.+y*(.080+.045*st),xv=(X-sw2*y*.075-y*.022)/wv,b2=y/13.-uTime,m=xv*wv;vec4 V=texture(uN3,vec3(m/190.+sd-uTime*.006,b2*.030,sd+uTime*.004)),V2=texture(uN3,vec3(m/70.+sd+V.r*.6,b2*.075,sd*1.3+uTime*.006));
-  float e=max(0.,exp(-2.6*xv*xv*(1.+.9*(V2.r-.5)))-.05),C=e*smoothstep(.22,.82,V.r*.55+V2.r*.34+V2.b*.22)*smoothstep(.02,.24+.40*cut,u)*smoothstep(1.,.86,u)*(.20+.58*st);
+  float e=max(0.,exp(-2.6*xv*xv*(1.+.9*(V2.r-.5)))-.05),C=e*smoothstep(.22,.82,V.r*.55+V2.r*.34+V2.b*.22)*smoothstep(.02,.24+.40*cut,u)*(y<u*400.?smoothstep(1.,.55,u+(V.r-.5)*.4):smoothstep(1.,.86,u))*(.20+.58*st); /* short falls are seen down to the foot: let theirs dissolve */
   float a=1.-(1.-A)*(1.-B)*(1.-C),k=(A*1.+B*.80+C*mix(.62,.84,V2.r))/max(A+B+C,1e-4);
   float soft=clamp((sceneDistance(gl_FragCoord.xy)-length(vW-uCam))*.05+.25,0.,1.),f=fogTransmittance(vW);a*=soft;if(a<.002)discard;
   /* moonlit grey-blue, never white; warm only where lamps stand at the lip */
@@ -67,7 +67,9 @@ void main(){
 /** where the big falls land: a heap of spray thrown up in front of the buttresses, and a wider, thinner skirt round it. Tops stand clear of the even fog layer, lit by the sky and by the lamps near the foot */
 export function sprayPlumes(leaks: Fall[], minStrength: number): Plume[] {
   return leaks.filter(l => l.strength >= minStrength && l.cloud !== 0).flatMap((l, i) => { const s = l.strength * (l.cloud ?? 1), g = l.mist ?? l.gain ?? 1, o = l.pos[1] - l.fall, out = reachOut(l, l.fall), le = l.lean ?? 0, at = (k: number, y: number, side0 = 0, side = side0 - k * 0.42 /* shot 5 looks 25 degrees east: a cloud nearer to the lens has to stand further west to stay under its fall */): V3 => [l.pos[0] + l.out[0] * (out + k) + l.out[2] * (le + side), o + y, l.pos[2] + l.out[2] * (out + k) - l.out[0] * (le + side)], r = 66 + 62 * s + l.width, k0 = l.kind === 'gate' ? 172 : 110;
-    const c = (p: V3, b: V3, dens: number, sky: number, n: number): Plume => ({ p, H: 0, r0: 0, k: 0, v: 0, dens, sky: sky * g, bank: b, drift: [3, 0, 4], seed: 38 + i * 3.1 + n, tile: 170 + r * 1.1, wisp: 0, amb: 1.5, fade: l.soft ? 1 : 0.5 });
-    return [c(at(k0, 122), [r * 1.15, 126, r * 0.8], 0.018 * s, 0.70 * s, 0), c(at(k0 + 60, 98, r * 0.25), [r * 2.2, 92, r], 0.013 * s, 0.32 * s, 1)]; }); // buttresses stand 140 to 165 m proud of the face
+    const c = (p: V3, b: V3, dens: number, sky: number, n: number): Plume => ({ p, H: 0, r0: 0, k: 0, v: 0, dens, sky: sky * g, bank: b, drift: [3, 0, 4], seed: 38 + i * 3.1 + n, tile: 170 + r * 1.1, wisp: 0, amb: 1.5, fade: l.soft ? 1 : 0.5, torn: l.soft ? 0.85 : l.strength > 0.95 ? 0.3 : 0.6 });
+    // what runs out from under the heap, over the roofs and down the streets toward us: low, patchy tongues, thinner the further they get
+    const spill = Array.from({ length: 6 }, (_, j): Plume => { const h = (n: number) => hash2(i * 13 + j, 40 + n), k = k0 + 70 + 88 * j + 60 * h(0), w = 0.86 ** j, ry = 30 + 22 * h(1); return { p: at(k, ry + 6, (h(2) - 0.5) * r * (1.6 + 0.35 * j) + k * 0.1), H: 0, r0: 0, k: 0, v: 0, dens: 0.032 * s * w, sky: 0.28 * s * g * w, bank: [r * (0.45 + 0.5 * h(3)), ry, r * (0.6 + 0.7 * h(4))], drift: [3, 0, 5], seed: 611 + i * 7.3 + j * 2.9, tile: 130 + 90 * h(5), wisp: 0.25, amb: 1.5 * w, torn: 0.35 }; });
+    return [...spill, c(at(k0, 122), [r * 1.15, 126, r * 0.8], 0.018 * s, 0.70 * s, 0), c(at(k0 + 60, 98, r * 0.25), [r * 2.2, 92, r], 0.013 * s, 0.32 * s, 1)]; }); // buttresses stand 140 to 165 m proud of the face
 }
 export { LEAKS };
