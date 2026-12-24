@@ -1,0 +1,9 @@
+{
+ "boom_top_flange_opening_from_m": 2.03,
+ "boom_any_from_m": 1.94,
+ "stick_tilt_cylinder": [
+  -0.7,
+  0.4
+ ],
+ "stick_horn_from": 0.43
+}

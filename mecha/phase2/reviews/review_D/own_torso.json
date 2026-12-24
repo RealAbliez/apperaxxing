@@ -1,0 +1,92 @@
+{
+ "boom box / inner cheeks (y 0.172-0.217)": [
+  -128,
+  "high",
+  30
+ ],
+ "boom box / outer cheeks (y 0.403-0.448)": [
+  103,
+  "high",
+  0
+ ],
+ "boom box / cab side (y 0.45, moved back 50 mm)": [
+  150,
+  "high",
+  0
+ ],
+ "boom shoulder bosses / inner cheeks (y 0.172-0.217)": [
+  12,
+  "high",
+  0
+ ],
+ "boom shoulder bosses / outer cheeks (y 0.403-0.448)": [
+  12,
+  "high",
+  0
+ ],
+ "boom shoulder bosses / cab side (y 0.45, moved back 50 mm)": [
+  59,
+  "high",
+  0
+ ],
+ "stick cylinder lugs on boom / inner cheeks (y 0.172-0.217)": [
+  343,
+  "r4.75 z2.0",
+  0
+ ],
+ "stick cylinder lugs on boom / outer cheeks (y 0.403-0.448)": [
+  343,
+  "r4.75 z2.0",
+  0
+ ],
+ "stick cylinder lugs on boom / cab side (y 0.45, moved back 50 mm)": [
+  82,
+  "high",
+  0
+ ],
+ "stick cylinders / inner cheeks (y 0.172-0.217)": [
+  344,
+  "r5.32 z1.0",
+  0
+ ],
+ "stick cylinders / outer cheeks (y 0.403-0.448)": [
+  344,
+  "r5.32 z4.5",
+  0
+ ],
+ "stick cylinders / cab side (y 0.45, moved back 50 mm)": [
+  80,
+  "high_side_L",
+  0
+ ],
+ "lift cylinders / inner cheeks (y 0.172-0.217)": [
+  223,
+  "r4.4 z4.5",
+  0
+ ],
+ "lift cylinders / outer cheeks (y 0.403-0.448)": [
+  221,
+  "r4.4 z4.5",
+  0
+ ],
+ "lift cylinders / cab side (y 0.45, moved back 50 mm)": [
+  620,
+  "high_side_L",
+  0
+ ],
+ "lift rods / inner cheeks (y 0.172-0.217)": [
+  608,
+  "r4.4 z4.5",
+  0
+ ],
+ "lift rods / outer cheeks (y 0.403-0.448)": [
+  608,
+  "r4.4 z4.5",
+  0
+ ],
+ "lift rods / cab side (y 0.45, moved back 50 mm)": [
+  748,
+  "r4.4 z4.5",
+  0
+ ]
+}

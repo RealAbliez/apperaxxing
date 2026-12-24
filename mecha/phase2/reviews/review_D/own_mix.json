@@ -1,0 +1,146 @@
+{
+ "C and D: 72/16/12 % of energy, damping 0.08, legs 5.0": {
+  "lift hole": 285962,
+  "lift weld root 36": 1117,
+  "stick hole": 149397,
+  "stick weld root 36": 737,
+  "tilt hole": 53030,
+  "tilt weld root 36": 596
+ },
+ "C and D: 72/16/12 % of energy, damping 0.05, legs 1.1": {
+  "lift hole": 59030,
+  "lift weld root 36": 694,
+  "stick hole": 42245,
+  "stick weld root 36": 524,
+  "tilt hole": 27164,
+  "tilt weld root 36": 462
+ },
+ "all at drum speed, damping 0.08, legs 5.0": {
+  "lift hole": 2063392,
+  "lift weld root 36": 2284,
+  "stick hole": 777333,
+  "stick weld root 36": 1143,
+  "tilt hole": 160557,
+  "tilt weld root 36": 849
+ },
+ "all at drum speed, damping 0.05, legs 1.1": {
+  "lift hole": 470189,
+  "lift weld root 36": 1500,
+  "stick hole": 211385,
+  "stick weld root 36": 858,
+  "tilt hole": 69569,
+  "tilt weld root 36": 653
+ },
+ "equal thirds, damping 0.08, legs 5.0": {
+  "lift hole": 73205,
+  "lift weld root 36": 586,
+  "stick hole": 42791,
+  "stick weld root 36": 440,
+  "tilt hole": 26163,
+  "tilt weld root 36": 403
+ },
+ "equal thirds, damping 0.05, legs 1.1": {
+  "lift hole": 15042,
+  "lift weld root 36": 331,
+  "stick hole": 14996,
+  "stick weld root 36": 290,
+  "tilt hole": 15137,
+  "tilt weld root 36": 307
+ },
+ "all at 2x, damping 0.08, legs 5.0": {
+  "lift hole": 297427,
+  "lift weld root 36": 815,
+  "stick hole": 206244,
+  "stick weld root 36": 545,
+  "tilt hole": 87771,
+  "tilt weld root 36": 460
+ },
+ "all at 2x, damping 0.05, legs 1.1": {
+  "lift hole": 231523,
+  "lift weld root 36": 800,
+  "stick hole": 110183,
+  "stick weld root 36": 488,
+  "tilt hole": 50347,
+  "tilt weld root 36": 406
+ },
+ "all at 3x, damping 0.08, legs 5.0": {
+  "lift hole": 44243,
+  "lift weld root 36": 298,
+  "stick hole": 46296,
+  "stick weld root 36": 257,
+  "tilt hole": 33647,
+  "tilt weld root 36": 262
+ },
+ "all at 3x, damping 0.05, legs 1.1": {
+  "lift hole": 3603,
+  "lift weld root 36": 121,
+  "stick hole": 4723,
+  "stick weld root 36": 134,
+  "tilt hole": 8199,
+  "tilt weld root 36": 174
+ },
+ "all at 4x, damping 0.08, legs 5.0": {
+  "lift hole": 335,
+  "lift weld root 36": 20,
+  "stick hole": 1002,
+  "stick weld root 36": 43,
+  "tilt hole": 3790,
+  "tilt weld root 36": 100
+ },
+ "all at 4x, damping 0.05, legs 1.1": {
+  "lift hole": 91,
+  "lift weld root 36": 6,
+  "stick hole": 354,
+  "stick weld root 36": 20,
+  "tilt hole": 1505,
+  "tilt weld root 36": 69
+ },
+ "72/16/8/4 %: 20 % amplitude moved to 4x, damping 0.08, legs 5.0": {
+  "lift hole": 55345,
+  "lift weld toe 92": 72479,
+  "stick hole": 55102,
+  "stick weld toe 92": 68958,
+  "tilt hole": 37555,
+  "tilt weld toe 92": 53672
+ },
+ "72/16/8/4 %: 20 % amplitude moved to 4x, damping 0.05, legs 5.0": {
+  "lift hole": 16267,
+  "lift weld toe 92": 19422,
+  "stick hole": 18923,
+  "stick weld toe 92": 21928,
+  "tilt hole": 20025,
+  "tilt weld toe 92": 26641
+ },
+ "72/16/8/4 %: 20 % amplitude moved to 4x, damping 0.05, legs 1.1": {
+  "lift hole": 11097,
+  "lift weld toe 92": 13052,
+  "stick hole": 19584,
+  "stick weld toe 92": 22590,
+  "tilt hole": 21874,
+  "tilt weld toe 92": 28787
+ },
+ "72/16/0/12 %, damping 0.08, legs 5.0": {
+  "lift hole": 13714,
+  "lift weld toe 92": 16338,
+  "stick hole": 20531,
+  "stick weld toe 92": 23987,
+  "tilt hole": 22435,
+  "tilt weld toe 92": 29325
+ },
+ "72/16/0/12 %, damping 0.05, legs 5.0": {
+  "lift hole": 4312,
+  "lift weld toe 92": 4978,
+  "stick hole": 7422,
+  "stick weld toe 92": 8318,
+  "tilt hole": 11590,
+  "tilt weld toe 92": 14589
+ },
+ "72/16/0/12 %, damping 0.05, legs 1.1": {
+  "lift hole": 3008,
+  "lift weld toe 92": 3423,
+  "stick hole": 8055,
+  "stick weld toe 92": 9071,
+  "tilt hole": 16957,
+  "tilt weld toe 92": 21772
+ }
+}

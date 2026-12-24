@@ -1,0 +1,470 @@
+{
+ "C's own 30 poses, sym": {
+  "boom box / stick tail": [
+   -285,
+   30,
+   30,
+   "r4.75 z6.0"
+  ],
+  "stick box / hitch horn": [
+   -230,
+   30,
+   30,
+   "r4.4 z3.0"
+  ],
+  "boom box / stick box": [
+   -155,
+   12,
+   30,
+   "r4.4 z3.0"
+  ],
+  "stick tail / tilt cylinder": [
+   -121,
+   30,
+   30,
+   "r4.4 z3.0"
+  ],
+  "stick box / tilt cylinder": [
+   -116,
+   30,
+   30,
+   "r4.4 z3.0"
+  ],
+  "stick cylinders / torso main plates": [
+   -82,
+   11,
+   30,
+   "high"
+  ],
+  "boom box / tilt cylinder": [
+   -81,
+   12,
+   30,
+   "high"
+  ],
+  "boom shoulder bosses / torso main plates": [
+   -79,
+   30,
+   30,
+   "high"
+  ],
+  "boom shoulder bosses / torso shoulder bosses": [
+   -71,
+   30,
+   30,
+   "high"
+  ],
+  "boom box / tilt lug on stick": [
+   -55,
+   4,
+   30,
+   "r5.32 z1.0"
+  ],
+  "stick box / tilt rod": [
+   -37,
+   2,
+   30,
+   "r4.4 z3.0"
+  ],
+  "stick box / hitch box": [
+   -37,
+   12,
+   30,
+   "r4.4 z0.425"
+  ],
+  "boom box / torso shoulder bosses": [
+   -32,
+   30,
+   30,
+   "high"
+  ],
+  "stick wrist bosses / hitch box": [
+   -30,
+   30,
+   30,
+   "high"
+  ],
+  "boom elbow cheeks / stick box": [
+   -30,
+   30,
+   30,
+   "high"
+  ],
+  "boom elbow cheeks / stick tail": [
+   -30,
+   30,
+   30,
+   "high"
+  ],
+  "boom box / torso main plates": [
+   -13,
+   30,
+   30,
+   "high"
+  ],
+  "stick cylinder lugs on boom / torso main plates": [
+   -3,
+   0,
+   30,
+   "high"
+  ],
+  "stick wrist bosses / hitch wrist bosses": [
+   0,
+   0,
+   30,
+   "high"
+  ],
+  "stick tail / stick rods": [
+   3,
+   0,
+   30,
+   "r4.4 z3.0"
+  ],
+  "lift lug cheeks / stick box": [
+   7,
+   0,
+   30,
+   "r4.4 z2.0"
+  ],
+  "stick box / hitch wrist bosses": [
+   13,
+   0,
+   30,
+   "r5.32 z4.5"
+  ],
+  "boom box / lift cylinders": [
+   18,
+   0,
+   30,
+   "r5.32 z0.425"
+  ]
+ },
+ "C's own 30 poses, top": {
+  "boom box / stick tail": [
+   -270,
+   30,
+   30,
+   "high"
+  ],
+  "stick box / hitch horn": [
+   -230,
+   30,
+   30,
+   "r4.4 z3.0"
+  ],
+  "stick tail / tilt cylinder": [
+   -228,
+   30,
+   30,
+   "r4.4 z3.0"
+  ],
+  "boom box / stick box": [
+   -155,
+   12,
+   30,
+   "r4.4 z3.0"
+  ],
+  "stick box / tilt cylinder": [
+   -116,
+   30,
+   30,
+   "r4.4 z3.0"
+  ],
+  "stick cylinders / torso main plates": [
+   -82,
+   11,
+   30,
+   "high"
+  ],
+  "boom box / tilt cylinder": [
+   -81,
+   12,
+   30,
+   "high"
+  ],
+  "boom shoulder bosses / torso main plates": [
+   -79,
+   30,
+   30,
+   "high"
+  ],
+  "boom shoulder bosses / torso shoulder bosses": [
+   -71,
+   30,
+   30,
+   "high"
+  ],
+  "boom box / tilt lug on stick": [
+   -55,
+   4,
+   30,
+   "r5.32 z1.0"
+  ],
+  "stick box / tilt rod": [
+   -37,
+   2,
+   30,
+   "r4.4 z3.0"
+  ],
+  "stick box / hitch box": [
+   -37,
+   12,
+   30,
+   "r4.4 z0.425"
+  ],
+  "boom box / torso shoulder bosses": [
+   -32,
+   30,
+   30,
+   "high"
+  ],
+  "stick wrist bosses / hitch box": [
+   -30,
+   30,
+   30,
+   "high"
+  ],
+  "boom elbow cheeks / stick box": [
+   -30,
+   30,
+   30,
+   "high"
+  ],
+  "boom elbow cheeks / stick tail": [
+   -30,
+   30,
+   30,
+   "high"
+  ],
+  "boom box / torso main plates": [
+   -13,
+   30,
+   30,
+   "high"
+  ],
+  "stick cylinder lugs on boom / torso main plates": [
+   -3,
+   0,
+   30,
+   "high"
+  ],
+  "stick wrist bosses / hitch wrist bosses": [
+   0,
+   0,
+   30,
+   "high"
+  ],
+  "lift lug cheeks / stick box": [
+   7,
+   0,
+   30,
+   "r4.4 z2.0"
+  ],
+  "stick box / hitch wrist bosses": [
+   13,
+   0,
+   30,
+   "r5.32 z4.5"
+  ],
+  "boom box / lift cylinders": [
+   18,
+   0,
+   30,
+   "r5.32 z0.425"
+  ],
+  "stick tail / stick rods": [
+   26,
+   0,
+   30,
+   "r4.4 z3.0"
+  ]
+ },
+ "all poses inside the strokes (130), sym": {
+  "boom box / stick tail": [
+   -290,
+   130,
+   130,
+   "15 -10 -40"
+  ],
+  "boom box / tilt cylinder": [
+   -285,
+   30,
+   130,
+   "-3 50 -40"
+  ],
+  "stick box / hitch horn": [
+   -205,
+   130,
+   130,
+   "42 -40 -24"
+  ],
+  "boom box / stick box": [
+   -148,
+   85,
+   130,
+   "-3 -100 -40"
+  ],
+  "boom box / stick cylinders": [
+   -119,
+   2,
+   130,
+   "-3 50 -40"
+  ],
+  "stick tail / tilt cylinder": [
+   -118,
+   130,
+   130,
+   "60 20 -24"
+  ],
+  "stick box / tilt cylinder": [
+   -112,
+   130,
+   130,
+   "24 0 -24"
+  ],
+  "boom box / stick rods": [
+   -102,
+   2,
+   130,
+   "-3 50 -40"
+  ],
+  "boom box / tilt lug on stick": [
+   -86,
+   15,
+   130,
+   "-3 50 -40"
+  ],
+  "stick cylinders / torso main plates": [
+   -82,
+   42,
+   130,
+   "78 20 -40"
+  ],
+  "boom shoulder bosses / torso main plates": [
+   -79,
+   130,
+   130,
+   "-3 -100 -40"
+  ],
+  "boom shoulder bosses / torso shoulder bosses": [
+   -71,
+   130,
+   130,
+   "-3 -100 -40"
+  ],
+  "boom box / stick cylinder lugs on tail": [
+   -65,
+   2,
+   130,
+   "-3 50 -40"
+  ],
+  "stick cylinder lugs on tail / lift cylinders": [
+   -50,
+   2,
+   130,
+   "-3 50 -40"
+  ],
+  "boom box / tilt rod": [
+   -37,
+   2,
+   130,
+   "-3 50 -40"
+  ],
+  "boom box / torso shoulder bosses": [
+   -32,
+   130,
+   130,
+   "-3 -100 -40"
+  ],
+  "stick wrist bosses / hitch box": [
+   -30,
+   130,
+   130,
+   "-3 -100 -40"
+  ],
+  "boom elbow cheeks / stick box": [
+   -30,
+   130,
+   130,
+   "-3 -100 -40"
+  ],
+  "boom elbow cheeks / stick tail": [
+   -30,
+   130,
+   130,
+   "-3 -100 -40"
+  ],
+  "boom box / torso main plates": [
+   -13,
+   130,
+   130,
+   "-3 -100 -40"
+  ],
+  "stick box / tilt rod": [
+   -12,
+   37,
+   130,
+   "33 0 -24"
+  ],
+  "stick box / hitch box": [
+   -11,
+   14,
+   130,
+   "15 -50 -40"
+  ],
+  "stick tail / stick rods": [
+   -7,
+   1,
+   130,
+   "-3 -100 -40"
+  ],
+  "lift cylinders / stick rods": [
+   -4,
+   2,
+   130,
+   "-3 50 -40"
+  ],
+  "stick cylinder lugs on boom / torso main plates": [
+   -3,
+   0,
+   130,
+   "51 -40 -40"
+  ],
+  "stick wrist bosses / hitch wrist bosses": [
+   0,
+   0,
+   130,
+   "-3 -100 -40"
+  ],
+  "stick cylinder lugs on tail / lift rods": [
+   2,
+   0,
+   130,
+   "-3 50 -40"
+  ],
+  "lift lug cheeks / stick box": [
+   7,
+   0,
+   130,
+   "-3 -100 -40"
+  ],
+  "lift lug cheeks / stick tail": [
+   7,
+   0,
+   130,
+   "-3 50 -40"
+  ],
+  "stick box / hitch wrist bosses": [
+   13,
+   0,
+   130,
+   "6 -90 -40"
+  ],
+  "boom box / lift cylinders": [
+   18,
+   0,
+   130,
+   "-3 -100 -40"
+  ]
+ }
+}

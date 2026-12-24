@@ -1,0 +1,58 @@
+{
+ "face of the hitch box M1/1.25 mean": [
+  348,
+  138,
+  "r5.32 z6.0",
+  85
+ ],
+ "face of the hitch box M1": [
+  412,
+  164,
+  "r5.32 z6.0",
+  100
+ ],
+ "face of the hitch box M2": [
+  586,
+  233,
+  "r5.32 z6.0",
+  143
+ ],
+ "face of the hitch box 180": [
+  720,
+  287,
+  "r5.32 z6.0",
+  176
+ ],
+ "face of the hitch box life h, class 125 / 92, no resonance": [
+  19,
+  8
+ ],
+ "edge of the wrist bosses M1/1.25 mean": [
+  414,
+  166,
+  "r5.32 z6.0",
+  101
+ ],
+ "edge of the wrist bosses M1": [
+  490,
+  197,
+  "r5.32 z6.0",
+  120
+ ],
+ "edge of the wrist bosses M2": [
+  698,
+  280,
+  "r5.32 z6.0",
+  170
+ ],
+ "edge of the wrist bosses 180": [
+  858,
+  344,
+  "r5.32 z6.0",
+  209
+ ],
+ "edge of the wrist bosses life h, class 125 / 92, no resonance": [
+  11,
+  4
+ ]
+}

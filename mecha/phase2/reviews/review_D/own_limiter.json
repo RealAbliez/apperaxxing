@@ -1,0 +1,182 @@
+{
+ "90 kN, 60 ms, trip sees the picks (as C)": {
+  "picks": 181,
+  "hitch": 136,
+  "case": [
+   null,
+   "high",
+   30
+  ],
+  "by_gap": [
+   136,
+   105,
+   107,
+   99,
+   85,
+   85,
+   85,
+   85,
+   85
+  ]
+ },
+ "90 kN, 60 ms, trip sees the hitch pins": {
+  "picks": 181,
+  "hitch": 135,
+  "case": [
+   null,
+   "r5.32 z1.0",
+   -30
+  ],
+  "by_gap": [
+   135,
+   105,
+   107,
+   99,
+   85,
+   85,
+   85,
+   85,
+   85
+  ]
+ },
+ "90 kN, 72 ms, hitch pins": {
+  "picks": 181,
+  "hitch": 138,
+  "case": [
+   null,
+   "high",
+   30
+  ],
+  "by_gap": [
+   138,
+   105,
+   107,
+   99,
+   85,
+   85,
+   85,
+   85,
+   85
+  ]
+ },
+ "90 kN, 100 ms, hitch pins": {
+  "picks": 181,
+  "hitch": 146,
+  "case": [
+   null,
+   "r5.32 z1.0",
+   -30
+  ],
+  "by_gap": [
+   146,
+   105,
+   107,
+   99,
+   85,
+   85,
+   85,
+   85,
+   85
+  ]
+ },
+ "80 kN, 60 ms, hitch pins": {
+  "picks": 181,
+  "hitch": 124,
+  "case": [
+   null,
+   "r5.32 z1.0",
+   -30
+  ],
+  "by_gap": [
+   124,
+   105,
+   107,
+   99,
+   85,
+   85,
+   85,
+   85,
+   85
+  ]
+ },
+ "97 kN (pins low), 72 ms, 24 mm/s, hitch pins": {
+  "picks": 183,
+  "hitch": 149,
+  "case": [
+   null,
+   "r5.32 z1.0",
+   -30
+  ],
+  "by_gap": [
+   149,
+   117,
+   108,
+   101,
+   86,
+   86,
+   86,
+   86,
+   86
+  ]
+ },
+ "jam 67 mm/s, three spools, reliefs act": {
+  "picks": 208,
+  "hitch": 193,
+  "case": [
+   0.015,
+   "r5.32 z0.425",
+   -60
+  ],
+  "by_gap": [
+   164,
+   174,
+   166,
+   193,
+   163,
+   103,
+   103,
+   103,
+   103
+  ]
+ },
+ "stop fails, 20 mm/s, reliefs only": {
+  "picks": 181,
+  "hitch": 169,
+  "case": [
+   null,
+   "r5.05 z0.425",
+   -60
+  ],
+  "by_gap": [
+   169,
+   104,
+   107,
+   99,
+   84,
+   84,
+   84,
+   84,
+   84
+  ]
+ },
+ "one jammed spool 25 mm/s, reliefs act": {
+  "picks": 184,
+  "hitch": 134,
+  "case": [
+   null,
+   "r5.05 z0.425",
+   -60
+  ],
+  "by_gap": [
+   134,
+   117,
+   108,
+   102,
+   86,
+   86,
+   86,
+   86,
+   86
+  ]
+ }
+}

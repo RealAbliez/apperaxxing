@@ -1,0 +1,89 @@
+{
+ "50 MPa": {
+  "SE_kWh_m3": 3.9,
+  "model_t_h": 48.1,
+  "low_t_h": 33.2,
+  "high_t_h": 48.1,
+  "low_if_80_limit": 31.9
+ },
+ "75 MPa": {
+  "SE_kWh_m3": 5.85,
+  "model_t_h": 32.0,
+  "low_t_h": 21.3,
+  "high_t_h": 31.1,
+  "low_if_80_limit": 10.9
+ },
+ "100 MPa": {
+  "SE_kWh_m3": 7.8,
+  "model_t_h": 24.0,
+  "low_t_h": 10.8,
+  "high_t_h": 17.7,
+  "low_if_80_limit": 0.0
+ },
+ "chain cutters": [
+  0.69,
+  0.34
+ ],
+ "all nine": [
+  0.97,
+  0.67
+ ],
+ "chance of meeting target, chain cutters only, n=3, limit 120 MPa": {
+  "50": 0.61,
+  "75": 0.57,
+  "100": 0.58
+ },
+ "chance of meeting target, chain cutters only, n=3, limit 80 MPa": {
+  "50": 0.57,
+  "75": 0.06,
+  "100": 0.0
+ },
+ "chance of meeting target, all nine tools, limit 120 MPa": {
+  "50": 0.73,
+  "75": 0.71,
+  "100": 0.72
+ },
+ "chance of meeting target, all nine tools, limit 80 MPa": {
+  "50": 0.71,
+  "75": 0.35,
+  "100": 0.0
+ },
+ "rate per kW in 100 MPa rock x 150 kW, t/h": [
+  9.4,
+  26.3
+ ],
+ "web 0.3": {
+  "feed_mm_s": 16.8,
+  "per_turn_mm": 15.5,
+  "contact_deg": 73,
+  "mean_chip_mm": 8.6
+ },
+ "web 0.4": {
+  "feed_mm_s": 12.6,
+  "per_turn_mm": 11.6,
+  "contact_deg": 87,
+  "mean_chip_mm": 7.2
+ },
+ "chip ratio": 0.84,
+ "low rate if specific energy ~ chip depth^-0.3": [
+  31.5,
+  20.2,
+  10.2
+ ],
+ "low rate if specific energy ~ chip depth^-0.5": [
+  30.4,
+  19.5,
+  9.9
+ ],
+ "rpm at 330 l/min, no leakage": 59,
+ "low rate with 0.95 motor and gearbox efficiency": [
+  31.5,
+  20.2,
+  10.3
+ ],
+ "low rate with 0.9 motor and gearbox efficiency": [
+  29.9,
+  19.2,
+  9.7
+ ]
+}
