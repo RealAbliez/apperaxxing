@@ -1,4 +1,4 @@
-# Package C bill of materials. Prices and lead times are engineering estimates, not quotations. null = unknown. Package H owns boom, stick, hitch, pins, bushes, hoses on the arm and guards: items C-ST-01, C-ST-02, C-HI-01, C-PN-01, C-PN-02, C-HO-01 and C-GD-01 are superseded by H's list and must not be counted twice.
+# Package C bill of materials. Prices and lead times are engineering estimates, not quotations. null = unknown. Package H owns boom, stick, hitch, pins, bushes, hoses on the arm and guards; package H and B own the arm cylinders: items C-ST-01, C-ST-02, C-HI-01, C-PN-01, C-PN-02, C-HO-01, C-GD-01 and the arm cylinders C-CY-01 to 03 are superseded by H's list and must not be counted twice.
 items:
 - id: C-CU-01
   name: Chain cutter 150 kW, 800 mm cutting width
@@ -222,9 +222,9 @@ items:
   source: production.py
   status: hose class and bend radius TO VERIFY
 - id: C-HV-01
-  name: Load-holding valve flanged to each arm cylinder port, seven cylinders
+  name: Load-holding valve flanged to each arm and slew cylinder port, six cylinders, with its own relief on the cylinder side, 380 bar
   assembly: AC
-  qty: 14
+  qty: 12
   make_or_buy: buy
   maker: Sun Hydraulics
   model: size and code to be chosen with package B
@@ -344,13 +344,13 @@ items:
   mass_basis: allowance, not a maker figure
   status: nozzle maker and part number TO VERIFY
 - id: C-BR-01
-  name: 'Rake arm boom, tapered S690QL box 320 x 210 to 290 x 440 to 260 x 220 mm, flange 8, web 8 and 6 mm, 3.20 m'
+  name: 'Rake arm boom, tapered S690QL box 320 x 255 to 320 x 440 to 320 x 220 mm, flange 8, web 6 mm, 3.20 m'
   assembly: AB
   qty: 1
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 415
+  unit_mass_kg: 416
   unit_cost_gbp:
     value: 10000
     basis: engineering estimate, no quotation
@@ -361,7 +361,7 @@ items:
   source: brace.py
   status: 'slimmed for D-40; FEA open'
 - id: C-BR-02
-  name: 'Rake arm stick, tapered S690QL box 320 x 415 to 200 x 200 mm, flange 8 and 10, web 6 mm, 3.00 m, tail 0.65 m'
+  name: 'Rake arm stick, tapered S690QL box 300 x 440 to 200 x 200 mm, flange 8 and 10, web 6 mm, 3.00 m, tail 0.65 m'
   assembly: AB
   qty: 1
   make_or_buy: make
@@ -401,7 +401,7 @@ items:
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 289
+  unit_mass_kg: 294
   unit_cost_gbp:
     value: 8000
     basis: engineering estimate, no quotation
@@ -412,13 +412,13 @@ items:
   source: brace.py
   status: 'calculated by hand; A to confirm the seat (CR-C20)'
 - id: C-CY-04
-  name: 'Rake lift cylinder 125/80, stroke 0.62 m, bored rod'
+  name: 'Rake lift cylinder 125/80, stroke 0.65 m, bored rod'
   assembly: AB
   qty: 2
   make_or_buy: make to specification
   maker: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   model: no standard part number
-  unit_mass_kg: 80.4
+  unit_mass_kg: 82.7
   unit_cost_gbp:
     value: 3500
     basis: engineering estimate, no quotation
@@ -429,13 +429,13 @@ items:
   source: brace.py
   status: 'bored rod and closed length TO VERIFY with the maker'
 - id: C-CY-05
-  name: 'Rake stick cylinder 140/90, stroke 0.83 m, bored rod'
+  name: 'Rake stick cylinder 140/90, stroke 0.87 m, bored rod'
   assembly: AB
   qty: 1
   make_or_buy: make to specification
   maker: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   model: no standard part number
-  unit_mass_kg: 123.0
+  unit_mass_kg: 126.7
   unit_cost_gbp:
     value: 5500
     basis: engineering estimate, no quotation
@@ -463,13 +463,13 @@ items:
   source: brace.py
   status: 'bored rod and closed length TO VERIFY with the maker'
 - id: C-CY-07
-  name: 'Swing cylinder 110/70, stroke 0.34 m, bored rod'
+  name: 'Swing cylinder 110/70, stroke 0.35 m, bored rod'
   assembly: AB
   qty: 1
   make_or_buy: make to specification
   maker: Liebherr Components, or Interfluid Hydraulics (UK) made to order
   model: no standard part number
-  unit_mass_kg: 44.6
+  unit_mass_kg: 45.2
   unit_cost_gbp:
     value: 3000
     basis: engineering estimate, no quotation

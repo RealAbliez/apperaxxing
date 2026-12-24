@@ -9,7 +9,7 @@ push=lambda sw,i: float(np.interp(sw,SWS,[EZ[s][i] for s in SWS]))       # i: 0 
 rpm=lambda q,vol=.97: q*vol/VG
 RAT=json.load(open(A.HERE/'feed_caps_data.json')); km=np.array(RAT['jam_mm_s_per_l_min']); qb,qr,tr=F_.caps(F_.VSEL,km); LOW=((qb-F_.TB)/6e4/F_.Ab,(qr-tr)/6e4/F_.Ar); TB_=F_.table(); GR=np.r_[2.,6.,10.,14.,18.,22.,26.,30.,34.3]; CAPS={}
 for lab,v in (('soft',.013),('hard',.010)):
-    F_.VTOP=v; F_.QS=12*.95/6e4; g=[x for x in GR if x<=v*39.6*.4/.3/.02*1.001]; g=np.r_[g,v*39.6*.4/.3/.02]; CAPS[lab]=(g,[F_.out(TB_,*LOW,float(x))[0] for x in g])
+    F_.VTOP=v; F_.QS=getattr(A,'QCAP',12)*.95/6e4; g=[x for x in GR if x<=v*39.6*.4/.3/.02*1.001]; g=np.r_[g,v*39.6*.4/.3/.02]; CAPS[lab]=(g,[F_.out(TB_,*LOW,float(x))[0] for x in g])
 def capped(R,lab): g,o=CAPS[lab]; return float(np.interp(min(R,g[-1]),np.r_[0.,g],np.r_[0.,o]))
 def rate(u,U,field,q,eta,chip,sw,floor,hi):
     """t/h while cutting; U maker rating MPa; q oil l/min; eta drive efficiency; chip: exponent of specific energy with chip depth (web 0.40 against 0.30 m gives 0.84 of the depth); hi: pins read high"""

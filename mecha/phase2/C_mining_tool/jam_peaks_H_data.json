@@ -1,0 +1,514 @@
+{
+ "soft 13 mm/s, 89 kN, exact pins": {
+  "port reliefs still act after the stop": {
+   "hitch": 134.0,
+   "arm": 120,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 134.0,
+   "arm": 120,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "soft 13 mm/s, 89 kN, pins 7 kN low": {
+  "port reliefs still act after the stop": {
+   "hitch": 139.6,
+   "arm": 125,
+   "at": [
+    "r4.4 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 139.6,
+   "arm": 125,
+   "at": [
+    "r4.4 z0.425",
+    -60
+   ]
+  }
+ },
+ "soft 13 mm/s, 89 kN, pins low, stop 72 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 141.2,
+   "arm": 126,
+   "at": [
+    "r4.4 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 141.2,
+   "arm": 126,
+   "at": [
+    "r4.4 z0.425",
+    -60
+   ]
+  }
+ },
+ "hard 10 mm/s, 96 kN, exact pins": {
+  "port reliefs still act after the stop": {
+   "hitch": 135.3,
+   "arm": 122,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 135.3,
+   "arm": 122,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "hard 10 mm/s, 96 kN, pins 7 kN low": {
+  "port reliefs still act after the stop": {
+   "hitch": 139.3,
+   "arm": 122,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 139.3,
+   "arm": 122,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "hard 10 mm/s, 96 kN, pins low, stop 72 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 140.8,
+   "arm": 123,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 140.8,
+   "arm": 123,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "one jammed, shared cap 10, 25.0 mm/s, force trip only": {
+  "port reliefs still act after the stop": {
+   "hitch": 160.6,
+   "arm": 130,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 160.6,
+   "arm": 130,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "one jammed, shared cap 10, 25.0 mm/s, force trip only, pins low, 72 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 171.4,
+   "arm": 137,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 171.4,
+   "arm": 137,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "one jammed, shared cap 10, 25.0 mm/s, speed trip, 110 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 122.0,
+   "arm": 114,
+   "at": [
+    "r5.32 z1.0",
+    -30
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 124.3,
+   "arm": 114,
+   "at": [
+    "r5.32 z6.0",
+    30
+   ]
+  }
+ },
+ "one jammed, shared cap 10, 25.0 mm/s, no trip, port reliefs only": {
+  "port reliefs still act after the stop": {
+   "hitch": 270.8,
+   "arm": 172,
+   "at": [
+    "r5.05 z0.425",
+    -60
+   ]
+  }
+ },
+ "one jammed, shared cap stuck open, 25.0 mm/s, force trip only": {
+  "port reliefs still act after the stop": {
+   "hitch": 160.6,
+   "arm": 130,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 160.6,
+   "arm": 130,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "one jammed, shared cap stuck open, 25.0 mm/s, force trip only, pins low, 72 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 171.4,
+   "arm": 137,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 171.4,
+   "arm": 137,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "one jammed, shared cap stuck open, 25.0 mm/s, speed trip, 110 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 122.0,
+   "arm": 114,
+   "at": [
+    "r5.32 z1.0",
+    -30
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 124.3,
+   "arm": 114,
+   "at": [
+    "r5.32 z6.0",
+    30
+   ]
+  }
+ },
+ "one jammed, shared cap stuck open, 25.0 mm/s, no trip, port reliefs only": {
+  "port reliefs still act after the stop": {
+   "hitch": 270.8,
+   "arm": 172,
+   "at": [
+    "r5.05 z0.425",
+    -60
+   ]
+  }
+ },
+ "two jammed, shared cap 10, 31.1 mm/s, force trip only": {
+  "port reliefs still act after the stop": {
+   "hitch": 175.9,
+   "arm": 134,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 175.9,
+   "arm": 134,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "two jammed, shared cap 10, 31.1 mm/s, force trip only, pins low, 72 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 182.4,
+   "arm": 140,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 185.8,
+   "arm": 140,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "two jammed, shared cap 10, 31.1 mm/s, speed trip, 110 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 128.4,
+   "arm": 114,
+   "at": [
+    "r5.32 z1.0",
+    -30
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 132.0,
+   "arm": 114,
+   "at": [
+    "r5.32 z6.0",
+    30
+   ]
+  }
+ },
+ "two jammed, shared cap 10, 31.1 mm/s, no trip, port reliefs only": {
+  "port reliefs still act after the stop": {
+   "hitch": 274.3,
+   "arm": 172,
+   "at": [
+    "r5.05 z0.425",
+    -60
+   ]
+  }
+ },
+ "two jammed, shared cap stuck open, 48.3 mm/s, force trip only": {
+  "port reliefs still act after the stop": {
+   "hitch": 198.3,
+   "arm": 142,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 200.9,
+   "arm": 142,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "two jammed, shared cap stuck open, 48.3 mm/s, force trip only, pins low, 72 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 209.3,
+   "arm": 148,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 212.2,
+   "arm": 148,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "two jammed, shared cap stuck open, 48.3 mm/s, speed trip, 110 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 147.1,
+   "arm": 117,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 153.5,
+   "arm": 117,
+   "at": [
+    "r5.32 z6.0",
+    30
+   ]
+  }
+ },
+ "two jammed, shared cap stuck open, 48.3 mm/s, no trip, port reliefs only": {
+  "port reliefs still act after the stop": {
+   "hitch": 289.1,
+   "arm": 174,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "three jammed, shared cap 10, 31.1 mm/s, force trip only": {
+  "port reliefs still act after the stop": {
+   "hitch": 175.9,
+   "arm": 134,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 175.9,
+   "arm": 134,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "three jammed, shared cap 10, 31.1 mm/s, force trip only, pins low, 72 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 182.4,
+   "arm": 140,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 185.8,
+   "arm": 140,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "three jammed, shared cap 10, 31.1 mm/s, speed trip, 110 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 128.4,
+   "arm": 114,
+   "at": [
+    "r5.32 z1.0",
+    -30
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 132.0,
+   "arm": 114,
+   "at": [
+    "r5.32 z6.0",
+    30
+   ]
+  }
+ },
+ "three jammed, shared cap 10, 31.1 mm/s, no trip, port reliefs only": {
+  "port reliefs still act after the stop": {
+   "hitch": 274.3,
+   "arm": 172,
+   "at": [
+    "r5.05 z0.425",
+    -60
+   ]
+  }
+ },
+ "three jammed, shared cap stuck open, 65.7 mm/s, force trip only": {
+  "port reliefs still act after the stop": {
+   "hitch": 223.4,
+   "arm": 152,
+   "at": [
+    "r5.05 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 226.2,
+   "arm": 152,
+   "at": [
+    "r5.05 z0.425",
+    -60
+   ]
+  }
+ },
+ "three jammed, shared cap stuck open, 65.7 mm/s, force trip only, pins low, 72 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 236.1,
+   "arm": 159,
+   "at": [
+    "r5.32 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 236.7,
+   "arm": 159,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "three jammed, shared cap stuck open, 65.7 mm/s, speed trip, 110 ms": {
+  "port reliefs still act after the stop": {
+   "hitch": 172.8,
+   "arm": 120,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  },
+  "holding valves shut, 380 bar": {
+   "hitch": 175.8,
+   "arm": 120,
+   "at": [
+    "r5.32 z6.0",
+    30
+   ]
+  }
+ },
+ "three jammed, shared cap stuck open, 65.7 mm/s, no trip, port reliefs only": {
+  "port reliefs still act after the stop": {
+   "hitch": 301.7,
+   "arm": 176,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "two or three jammed, shared cap 12, 34.3 mm/s, force trip only": {
+  "holding valves shut, 380 bar": {
+   "hitch": 180.8,
+   "arm": 136,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ },
+ "two or three jammed, shared cap 12, 34.3 mm/s, force trip only, pins low, 72 ms": {
+  "holding valves shut, 380 bar": {
+   "hitch": 189.9,
+   "arm": 142,
+   "at": [
+    "r4.75 z0.425",
+    -60
+   ]
+  }
+ }
+}

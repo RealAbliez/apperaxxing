@@ -1,4 +1,90 @@
 {
+ "walking park": {
+  "pose_deg": [
+   36.0,
+   -68.0,
+   4.0,
+   0.0
+  ],
+  "gaps": {
+   "H arm, walking pose": 0.21,
+   "cab": 1.4,
+   "frame, torso, machinery, walkway": 0.14,
+   "roll frame, sets 4 to 6": 2.82,
+   "legs": 0.57
+  },
+  "extent": {
+   "top": 5.41,
+   "lowest": 1.31,
+   "front": 5.99,
+   "outermost_y": -1.83
+  },
+  "gaps, 1 deg off in each joint": {
+   "H arm, walking pose": 0.17,
+   "cab": 1.4,
+   "frame, torso, machinery, walkway": 0.14,
+   "roll frame, sets 4 to 6": 2.82,
+   "legs": 0.45
+  },
+  "way from the upright park, standing still": [
+   0.14,
+   "all together"
+  ],
+  "sight lost": {
+   "walking park": {
+    "ground, all round": 0.017,
+    "ground, front": 0.039,
+    "person, all round": 0.015,
+    "person, front": 0.06
+   },
+   "upright": {
+    "ground, all round": 0.0,
+    "ground, front": 0.0,
+    "person, all round": 0.024,
+    "person, front": 0.002
+   }
+  },
+  "lands first, walking park, roll frame set 4": {
+   "rake_first_deg": [
+    -30,
+    15
+   ],
+   "right_side": 1.24
+  },
+  "lands first, upright, roll frame set 4": {
+   "rake_first_deg": [
+    -10,
+    -10
+   ],
+   "right_side": 1.36
+  },
+  "lands first, walking park, roll frame set 6": {
+   "rake_first_deg": [
+    -30,
+    15
+   ],
+   "right_side": 1.24
+  },
+  "lands first, upright, roll frame set 6": {
+   "rake_first_deg": [
+    -10,
+    -10
+   ],
+   "right_side": 1.36
+  },
+  "centre_of_mass": {
+   "walking": [
+    3.85,
+    -1.03,
+    3.17
+   ],
+   "upright": [
+    3.01,
+    -1.48,
+    3.87
+   ]
+  }
+ },
  "parked upright: boom 70, stick -60 deg, swing 20 deg outwards": {
   "H arm, all 192 poses": 0.18,
   "cab": 1.43,

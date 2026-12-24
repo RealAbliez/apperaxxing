@@ -1,5 +1,6 @@
 """Package C, rake arm: gaps of the parked and the working arm to package H's cutting arm, package D's roll frame, cab, legs, hip frame, torso and rock face. H: every cell its arm touches in 192 poses (H_arm_structure/swept_profile.csv; both arms turn together with the torso).
-D: tubes of roll_frame_fe.py, sets 4, 5 and 6, fixed to the hip frame, torso slewed +/-40 deg. Writes brace_park_data.json. Run: python brace_park.py [search] (1 min)"""
+D: tubes of roll_frame_fe.py, sets 4, 5 and 6, fixed to the hip frame, torso slewed +/-40 deg. 
+The walking park is judged with the torso locked at 0, H's arm in its walking pose, every leg at every pose of package E, the ground, and package D's sight model. Writes brace_park_data.json. Run: python brace_park.py [search | walk] (1 min)"""
 import sys,json,math,csv,io,contextlib,numpy as np
 import arm as A
 sys.path.insert(0,str(A.HERE.parent/'D_cockpit_safety')); rd=math.radians
@@ -35,7 +36,6 @@ def legcaps():
     from machine import M; C=M(); g=C['leg_geometry']; a_,b_=g['femur_m'],g['tibia_m']; P=[(float(q['reach_m']),float(q['ankle_below_hip_m'])) for q in csv.DictReader(open(A.HERE.parent/'E_controls_sensors/pose_envelope_poses.csv'))]; P=sorted({(round(r/.3)*.3,round(h/.3)*.3) for r,h in P})
     for l in C['legs']:
         x,y=l['foot']; s=1 if y>0 else -1
-        if x<0: continue
         for r,h in P:
             D=math.hypot(r,h)
             if D>=a_+b_ or D<=abs(a_-b_): continue
@@ -68,6 +68,58 @@ def report(q1,q2,sw,tilt,full=True,face=5.825):
         if abs(psi)<=30: fx=min(fx,face-float((d[:,0]+r).max()))
     return {**{k:round(v,2) for k,v in {**o,**Z}.items()},'rock face at x 5.825, slew +/-30':round(fx,2),'top z':round(float((p[:,2]+r).max()),2),'outermost y':round(float((p[:,1]-r).min()),2),'where':W}
 def good(o): return min(v for k,v in o.items() if k not in ('where','top z','outermost y'))
+# ---- walking park: torso at 0 deg, H's arm in its walking pose, all eight legs at all of E's poses
+EQ={'cooler':((-4.05,-1,2.18),(-3.55,1,4.0)),'engine':((-3.5,-.5,2.18),(-2.25,.5,3.4)),'tanks':((-1.85,-1,2.18),(-1.31,1,3.28)),'person on right walkway':((-.80,-1.72,2.13),(.05,-1.07,4.03)),'right ladder':((-.65,-2.47,0),(.10,-1.72,4.03)),'cab':((0,.45,2.97),(1.75,1.85,4.80)),'torso':((-.30,-1.1,2.29),(1.75,1.1,2.97)),'torso top':((-.30,-1.1,2.29),(1.75,.40,3.55)),'hip frame':((-5.55,-1.05,1.27),(5.05,1.05,2.13))}
+def arm_walk():
+    b=A.body3(tuple(json.load(open(A.HERE.parent/'H_arm_structure/poses.json'))['walking']),0.); return np.vstack([p for p,h in b.values()]),np.concatenate([np.full(len(p),h if h else .03) for p,h in b.values()])
+def gapw(q1,q2,sw,tl,wa=None,legs=None):
+    p,r=pts(rd(q1),rd(q2),rd(sw),rd(tl)); k=np.ones(len(p),bool); k[-5:]=False; a,ra=wa or arm_walk(); o={'H arm, walking pose':float((np.linalg.norm(p[k][:,None]-a[None],axis=2)-r[k][:,None]-ra[None]).min())}
+    o['cab']=float((dbox(p,*EQ['cab'])-r).min()); o['frame, torso, machinery, walkway']=min(float((dbox(p[k],*v)-r[k]).min()) for n,v in EQ.items() if n!='cab'); o['roll frame, sets 4 to 6']=min(float((A.dseg(p,x,y)-q-r).min()) for t in TUB for x,y,q,_ in TUB[t]); o['legs']=min(float((A.dseg(p[k],x,y)-q-r[k]).min()) for x,y,q in (legs or legcaps()))
+    return o,dict(top=float((p[k,2]+r[k]).max()),lowest=float((p[k,2]-r[k]).min()),front=float((p[:,0]+r).max()),outermost_y=float((p[:,1]-r).min()))
+def sight(cfgs):
+    """share of the ground, and of a person 1.5 m tall, within 12 m that the operator sees without the rake arm and loses with it (package D's visibility.py, its shapes, direct sight only)"""
+    import visibility as V; full=[x for x in V.scene('walk') if x[-1]!='brace']; X,Y=np.meshgrid(np.arange(-12,14.01,.25),np.arange(-12.5,12.51,.25)); g=np.c_[X.ravel(),Y.ravel(),np.zeros(X.size)]; g=g[np.hypot(g[:,0]-1,g[:,1])<=12]; fr=(g[:,0]>4.9)&(abs(g[:,1])<6); si=V.CAB['sip']
+    def seen(c,h):
+        s=list(full)
+        if c:
+            q1,q2,sw,tl=[rd(x) for x in c]; e=np.array([math.cos(sw),math.sin(sw),0]); m=np.array([-e[1],e[0],0]); z=np.array([0,0,1.]); O=np.array([*PV,ZP]); d=lambda a:math.cos(a)*e+math.sin(a)*z; E=O+L1*d(q1); W_=E+L2*d(q2); bl=-math.cos(tl)*z-math.sin(tl)*e
+            s+=[V.cap(O,E,.18,True,'brace'),V.cap(E-.65*d(q2),W_,.15,True,'brace')]+[V.cap(W_+u*bl-.83*m,W_+u*bl+.83*m,.07,True,'brace') for u in np.linspace(-.2,.38,6)]
+        hid=np.ones(len(g),bool)
+        for dx,dy in V.EYES: hid&=V.hidden(np.array([si[0]+dx,si[1]+dy,si[2]+V.EYE_H]),g+[0,0,h],s,0.)
+        return ~hid
+    b={h:seen(None,h) for h in (0.,1.5)}; o={}
+    for n,c in cfgs.items(): o[n]={k:round(float((b[h]&~seen(c,h))[w].sum()/b[h][w].sum()),3) for k,h,w in (('ground, all round',0.,slice(None)),('ground, front',0.,fr),('person, all round',1.5,slice(None)),('person, front',1.5,fr))}
+    return o
+def first(c,t=4):
+    """fall in any direction about the foot edge: what lands first, with the rake arm at c. Legs: feet, knees; roll frame set t. Directions in deg from straight ahead, - to the right"""
+    from machine import M; C=M(); H=[]
+    for l in C['legs']:
+        x,y=l['foot']; s=1 if y>0 else -1; H+=[(x+.36,y,0),(x,y+.36*s,0)]+[(x,s*3.9,2.0),(x,s*4.17,1.73)]
+    H=np.array(H+[(5.05,-1.05,1.27),(5.05,-1.05,2.13),(5.05,1.05,1.27),(5.05,1.05,2.13)]); a,ra=arm_walk(); p,r=pts(*[rd(v) for v in c]); f0=np.array([q for x,y,q,_ in TUB[t] for q in (x,y)]); fr=np.array([q for x,y,q,_ in TUB[t] for _ in 'ab']); o={}
+    for az in range(-180,181,5):
+        d=np.array([math.cos(rd(az)),math.sin(rd(az)),0]); ax=(H[H[:,2]==0]@d).max()
+        for th in range(10,181):
+            f=lambda P,q: float((-(P@d-ax)*math.sin(rd(th))+P[:,2]*math.cos(rd(th))-q).min()); v={'rake':f(p,r),'roll frame':f(f0,fr),'legs or hip frame':f(H[H[:,2]>0],0.),'cutting arm':f(a,ra)}; k=min(v,key=v.get)
+            if v[k]<0: o[az]=(k,th,round(v['rake']-v[k],2)); break
+    return o
+def walk():
+    pw,pc=BD['park_walking'],BD['park']; K=('boom_deg','stick_deg','swing_deg','blade_tilt_deg'); PW,PC=[tuple(x[k] for k in K) for x in (pw,pc)]; wa=arm_walk(); g,e=gapw(*PW,wa); R2=lambda d:{k:round(v,2) for k,v in d.items()}; o=dict(pose_deg=PW,gaps=R2(g),extent=R2(e)); print('WALKING PARK, boom / stick / swing / blade',PW,'\n  gaps',o['gaps'],'\n  extent',o['extent'])
+    sl=[gapw(PW[0]+a,PW[1]+b,PW[2]+c,PW[3],wa)[0] for a in (-1,1) for b in (-1,1) for c in (-1,1)]; o['gaps, 1 deg off in each joint']={k:round(min(x[k] for x in sl),2) for k in g}; print('  1 deg off in each joint',o['gaps, 1 deg off in each joint'])
+    best=None
+    for n,f in (('boom, then stick and swing',(0,1,1)),('stick, then boom and swing',(1,0,1)),('swing, then boom and stick',(1,1,0)),('boom and swing, then stick',(0,1,0)),('stick and swing, then boom',(1,0,0)),('boom and stick, then swing',(0,0,1)),('all together',(2,2,2))):
+        q=[]
+        for t in np.linspace(0,1,21):
+            s=[t if i==2 else (min(1,2*t) if i==0 else max(0,2*t-1)) for i in f]; q1=PC[0]+(PW[0]-PC[0])*s[0]; ph=PC[0]-PC[1]+(PW[0]-PW[1]-PC[0]+PC[1])*s[1]; q.append(min(gapw(q1,q1-ph,PC[2]+(PW[2]-PC[2])*s[2],0.,wa,STD)[0].values()))
+        if best is None or min(q)>best[0]: best=(round(min(q),2),n)
+    o['way from the upright park, standing still']=best; print('  way from the upright park with the cutting arm in its walking pose, machine standing, smallest gap',best)
+    o['sight lost']=sight({'walking park':PW,'upright':PC}); print('  sight lost, share',o['sight lost'])
+    for t in (4,6):
+        for n,c in (('walking park',PW),('upright',PC)):
+            q=first(c,t); r=[a for a,v in q.items() if v[0]=='rake']; m=min((v[2],a) for a,v in q.items() if -120<=a<=-60); o[f'lands first, {n}, roll frame set {t}']=dict(rake_first_deg=[min(r),max(r)] if r else None,right_side=m[0]); print(f'  roll frame set {t}, {n}: rake arm lands first for falls between',(min(r),max(r)) if r else 'none','deg from straight ahead; falling to the right it is still',m[0],'m or more off the ground when the first part lands')
+    M_=BD['mass_kg']; f=1.08*1.0
+    def cg(c):
+        q1,q2,sw,_=[rd(v) for v in c]; e=np.array([math.cos(sw),math.sin(sw),0]); z=np.array([0,0,1.]); O=np.array([*PV,ZP]); d=lambda a:math.cos(a)*e+math.sin(a)*z; E=O+L1*d(q1); W_=E+L2*d(q2); x=[(M_['boom'],O+.45*L1*d(q1)),(M_['stick'],E+.42*L2*d(q2)),(M_['blade'],W_-.1*z),(M_['swing_post'],O),(M_['cylinders'],O+.4*L1*d(q1)),(M_['pins_and_bushes']+M_['hoses_with_oil']+M_['guards']+M_['holding_valves'],O+.7*L1*d(q1))]; return sum(m*p for m,p in x)/sum(m for m,p in x)
+    a,b=cg(PW),cg(PC); o['centre_of_mass']=dict(walking=a.round(2).tolist(),upright=b.round(2).tolist()); print('  centre of mass of the rake arm, walking / upright',a.round(2),b.round(2)); return o
 if __name__=='__main__' and 'search' in sys.argv:
     L=[]
     for q1 in range(25,86,5):
@@ -77,8 +129,9 @@ if __name__=='__main__' and 'search' in sys.argv:
                     o=report(q1,q1-ph,sw,tl); L.append((good(o),q1,ph,sw,tl,o))
     for q1 in range(25,86,5):
         b=max((x for x in L if x[1]==q1),key=lambda x:x[0]); print(b[:5],{k:v for k,v in b[5].items() if k!='where'},flush=True)
+elif __name__=='__main__' and 'walk' in sys.argv: walk()
 elif __name__=='__main__':
-    O={}; pk=BD['park']; PK=(pk['boom_deg'],pk['stick_deg'],pk['swing_deg'],pk['blade_tilt_deg'])
+    O={'walking park':walk()}; pk=BD['park']; PK=(pk['boom_deg'],pk['stick_deg'],pk['swing_deg'],pk['blade_tilt_deg'])
     print('gaps in m; negative: clash'); 
     for n,v in (('parked upright: boom 70, stick -60 deg, swing 20 deg outwards',PK),('parked as filed before: boom 45, stick -59 deg, swing 20 deg outwards',(45,-59,-20,0))): o=report(*v); O[n]=o; print(n+':'); [print(f'   {k}: {x}') for k,x in o.items()]
     # as filed: base pin of the lift cylinder under the boom foot

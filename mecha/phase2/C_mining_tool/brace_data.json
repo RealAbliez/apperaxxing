@@ -77,19 +77,19 @@
  "rake_low": 0.54,
  "boom_sections_mm": [
   [
-   318,
-   213,
-   8,
-   8
-  ],
-  [
-   286,
-   427,
+   320,
+   253,
    8,
    6
   ],
   [
-   260,
+   320,
+   401,
+   8,
+   6
+  ],
+  [
+   320,
    220,
    8,
    6
@@ -97,14 +97,14 @@
  ],
  "stick_sections_mm": [
   [
-   294,
+   278,
    220,
    8,
    6
   ],
   [
-   318,
-   415,
+   298,
+   435,
    8,
    6
   ],
@@ -120,15 +120,15 @@
  "pins": {
   "foot": {
    "d": 80,
-   "shear": 93,
-   "bending": 187,
-   "force_kN": 938
+   "shear": 91,
+   "bending": 182,
+   "force_kN": 917
   },
   "elbow": {
    "d": 80,
-   "shear": 64,
-   "bending": 128,
-   "force_kN": 645
+   "shear": 63,
+   "bending": 125,
+   "force_kN": 630
   },
   "wrist": {
    "d": 65,
@@ -138,15 +138,15 @@
   },
   "lift": {
    "d": 70,
-   "shear": 30,
-   "bending": 85,
-   "force_kN": 230
+   "shear": 29,
+   "bending": 82,
+   "force_kN": 220
   },
   "stick": {
    "d": 70,
-   "shear": 38,
-   "bending": 107,
-   "force_kN": 289
+   "shear": 36,
+   "bending": 102,
+   "force_kN": 275
   },
   "blade": {
    "d": 50,
@@ -158,29 +158,29 @@
    "d": 60,
    "shear": 30,
    "bending": 91,
-   "force_kN": 172
+   "force_kN": 171
   }
  },
  "lugs": {
   "boom foot, web 6 + doubler 10": [
-   115,
-   0.4
+   112,
+   0.37
   ],
   "lift lug on the boom": [
-   73,
-   0.1
+   70,
+   0.09
   ],
   "stick cylinder base lug": [
-   61,
-   0.06
+   58,
+   0.05
   ],
   "stick tail lug": [
-   74,
-   0.1
+   70,
+   0.09
   ],
   "elbow cheek": [
-   79,
-   0.13
+   77,
+   0.12
   ],
   "wrist cheek": [
    87,
@@ -234,35 +234,35 @@
    "n": 2,
    "bore": 125,
    "rod": 80,
-   "bar": 317,
-   "stroke": 0.62,
+   "bar": 303,
+   "stroke": 0.65,
    "pins": [
-    1.47,
+    1.44,
     2.06
    ],
-   "buckling": 6.0,
-   "push_kN": 325,
-   "pull_kN": 459,
-   "kg_solid": 90.8,
-   "kg_each": 80.4,
-   "rod_MPa": 65
+   "buckling": 6.3,
+   "push_kN": 311,
+   "pull_kN": 440,
+   "kg_solid": 93.4,
+   "kg_each": 82.7,
+   "rod_MPa": 63
   },
   "stick": {
    "n": 1,
    "bore": 140,
    "rod": 90,
-   "bar": 320,
-   "stroke": 0.83,
+   "bar": 304,
+   "stroke": 0.87,
    "pins": [
-    1.68,
-    2.48
+    1.79,
+    2.63
    ],
-   "buckling": 3.9,
-   "push_kN": 280,
-   "pull_kN": 289,
-   "kg_solid": 139.3,
-   "kg_each": 123.0,
-   "rod_MPa": 65
+   "buckling": 3.6,
+   "push_kN": 266,
+   "pull_kN": 275,
+   "kg_solid": 143.6,
+   "kg_each": 126.7,
+   "rod_MPa": 62
   },
   "blade": {
    "n": 1,
@@ -280,63 +280,63 @@
    "n": 1,
    "bore": 110,
    "rod": 70,
-   "bar": 305,
-   "stroke": 0.34,
-   "push_kN": 172,
-   "pull_kN": 172,
-   "kg_solid": 50.0,
-   "kg_each": 44.6,
+   "bar": 302,
+   "stroke": 0.35,
+   "push_kN": 171,
+   "pull_kN": 171,
+   "kg_solid": 50.7,
+   "kg_each": 45.2,
    "rod_MPa": 64
   }
  },
  "mounts": {
   "lift": [
    0.05,
-   0.66,
+   0.69,
    2.1,
-   0.31
+   0.33
   ],
   "stick": [
-   1.15,
+   1.02,
    0.28,
-   -0.65,
-   0.01
+   -0.68,
+   -0.0
   ]
  },
  "stress": {
-  "boom": 177,
-  "stick": 176,
+  "boom": 176,
+  "stick": 173,
   "blade": 141,
-  "post": 148
+  "post": 150
  },
  "life": {
   "boom": {
-   "damage": 0.43,
-   "cycles": 166228,
-   "raking_h": 1154,
-   "machine_h": 11544
+   "damage": 0.44,
+   "cycles": 162897,
+   "raking_h": 1131,
+   "machine_h": 11312
   },
   "stick": {
-   "damage": 0.57,
-   "cycles": 126916,
-   "raking_h": 881,
-   "machine_h": 8814
+   "damage": 0.54,
+   "cycles": 133053,
+   "raking_h": 924,
+   "machine_h": 9240
   }
  },
  "mass_kg": {
-  "boom": 415,
+  "boom": 416,
   "stick": 346,
   "blade": 280,
-  "swing_post": 289,
-  "cylinders": 347,
+  "swing_post": 294,
+  "cylinders": 356,
   "pins_and_bushes": 121,
   "holding_valves": 30,
   "hoses_with_oil": 74,
   "guards": 25,
-  "not_drawn_8pc": 154
+  "not_drawn_8pc": 155
  },
- "total_kg": 2081,
- "solid_rods_kg": 45,
+ "total_kg": 2097,
+ "solid_rods_kg": 46,
  "post": {
   "xy": [
    2.1,
@@ -346,12 +346,18 @@
   "moment_kNm": 303,
   "bearing_kN": 506,
   "design_force_kN": 45.0,
-  "lift_base_z": 3.36
+  "lift_base_z": 3.39
  },
  "park": {
   "boom_deg": 70.0,
   "stick_deg": -60.0,
   "swing_deg": -20.0,
+  "blade_tilt_deg": 0.0
+ },
+ "park_walking": {
+  "boom_deg": 36.0,
+  "stick_deg": -68.0,
+  "swing_deg": 4.0,
   "blade_tilt_deg": 0.0
  },
  "flow_l_min": {

@@ -29,10 +29,11 @@ for n,fill,cy in (('nominal',.75,25),('low: fill -33 %, cycle +20 %',.5,30)): q=
 drag=prism*1.6*9.81*1.3*math.tan(math.radians(35)); print(f"force to push the full prism {drag:.0f} kN; design force {FT:.0f} kN")
 import sys
 # ---------------------------------------------------------------- joint range: working poses, raised poses, parked upright
-PARK=(70.,-60.,-20.,0.)        # boom, stick elevation, swing, blade tilt, deg (brace_park.py)
+PARK=(70.,-60.,-20.,0.)        # park while cutting (upright): boom, stick elevation, swing, blade tilt, deg (brace_park.py)
+PARKW=(36.,-68.,4.,0.)       # park while walking (hanging ahead of the frame nose), inside the same joint range
 work=[(v[4],v[5]) for v in S_.values()]+[solve(5.0+a,-2.3,z)[4:6] for a in(0,.8) for z in (.45,1.5,2.4)]; pose=np.array(work); park=(math.radians(PARK[0]),math.radians(PARK[1]))
 R1=(pose[:,0].min(),park[0]); R2=((pose[:,0]-pose[:,1]).min(),max((pose[:,0]-pose[:,1]).max(),park[0]-park[1])); u,nr=A.u,A.nrm; cr=lambda a,b:a[...,0]*b[...,1]-a[...,1]*b[...,0]
-PMAX=320.; SMAX=180.; NCY=5000*P['duty']['time_split']['clearing']*3600/25      # raking cycles in 5 000 machine hours: 10 % clearing, 25 s a cycle
+PMAX=304.; SMAX=180.; NCY=5000*P['duty']['time_split']['clearing']*3600/25      # raking cycles in 5 000 machine hours: 10 % clearing, 25 s a cycle
 # ---------------------------------------------------------------- the design (sizes in m and mm; found with 'size')
 D_=json.load(open(A.HERE/'brace_design.json')) if (A.HERE/'brace_design.json').exists() else {}
 W=dict(boom=440.,stick=370.,blade=300.,cyl2=150.)      # weights used for the dead load, kg; growth allowance on top
@@ -146,7 +147,7 @@ bored=lambda ro,st:B.RHO*math.pi/4*(.55*ro/1e3)**2*(st+.25)      # steel taken o
 print(f'== JOINT RANGE: boom {math.degrees(R1[0]):.0f} to {PARK[0]:.0f} deg, boom to stick {math.degrees(R2[0]):.0f} to {math.degrees(R2[1]):.0f} deg; mounts {mt}\n== CYLINDERS at {FT:.0f} kN at the blade edge, any direction, dead load with 15 % growth, limit {PMAX:.0f} bar')
 for k in ('lift','stick'): C[k]=PC(k,cylinder(mt,k))
 rb=[math.degrees(-math.pi/2-q[1]) for q in pose]+[-90-PARK[3]-PARK[1]]; mid=(max(rb)+min(rb))/2; hf=(max(rb)-min(rb))/2; AB_=.32; lev=AB_*math.cos(math.radians(hf)); fb=(FT*BH+.4)/lev; C['blade']=dict(n=1,bore=80,rod=50,bar=round(fb/(A.area(80)-A.area(50))/100),stroke=round(2*AB_*math.sin(math.radians(hf))+.03,2),push_kN=round(fb),pull_kN=round(fb))
-swr=[v[2] for v in S_.values()]+[-25,-25,PARK[2]]; hs_=(max(swr)-min(swr))/2+2; RS=.47; tsw=FL*max(v[3] for v in S_.values()); fs_=tsw/(RS*math.cos(math.radians(hs_))); C['swing']=dict(n=1,bore=110,rod=70,bar=round(fs_/(A.area(110)-A.area(70))/100),stroke=round(2*RS*math.sin(math.radians(hs_))+.03,2),push_kN=round(fs_),pull_kN=round(fs_))
+swr=[v[2] for v in S_.values()]+[-25,-25,PARK[2]]; hs_=(max(swr)-min(swr))/2+2; RS=.475; tsw=FL*max(v[3] for v in S_.values()); fs_=tsw/(RS*math.cos(math.radians(hs_))); C['swing']=dict(n=1,bore=110,rod=70,bar=round(fs_/(A.area(110)-A.area(70))/100),stroke=round(2*RS*math.sin(math.radians(hs_))+.03,2),push_kN=round(fs_),pull_kN=round(fs_))
 for k,c in C.items(): c['kg_solid']=round(B.cyl_mass(c['bore'],c['rod'],c['stroke']),1); c['kg_each']=round(c['kg_solid']-bored(c['rod'],c['stroke']),1); a=math.pi/4*(c['rod']/1e3)**2*(1-.55**2); c['rod_MPa']=round(max(c['push_kN'],c['pull_kN'])/c['n']/a/1e3); print(' ',k,c)
 print(f"  blade turns {2*hf:.0f} deg on a {AB_} m lug, no link; swing from {min(swr)} to {max(swr)} deg, torque {tsw:.0f} kNm")
 print('== PLATE BOXES (S690QL)'); out={}; dmg={}
@@ -183,6 +184,6 @@ kg.update(blade=mb_,swing_post=mp_,cylinders=sum(c['n']*c['kg_each'] for c in C.
 print('== MASS before growth, kg',kg,'total',tot,f'; {solid} more with solid rods; dead load used',W)
 print(f"== LOADS ON TORSO at the swing post: moment {Mp:.0f} kNm (was 312), bearings {Rb:.0f} kN each, horizontal, {FT:.0f} kN in the arm plane, {FL:.0f} kN sideways, weight {tot*GROW*G:.0f} kN")
 O['work_deg']={k:dict(boom=round(math.degrees(v[4]),1),stick=round(math.degrees(v[5]),1),swing=v[2]) for k,v in S_.items()}
-O.update(cylinders=C,mounts=mt,stress=out,life=dmg,mass_kg=kg,total_kg=tot,solid_rods_kg=solid,post=dict(xy=list(PV),z=ZP,moment_kNm=round(float(Mp)),bearing_kN=round(float(Rb)),design_force_kN=FT,lift_base_z=round(ZP+zl,2)),park=dict(boom_deg=PARK[0],stick_deg=PARK[1],swing_deg=PARK[2],blade_tilt_deg=PARK[3]))
+O.update(cylinders=C,mounts=mt,stress=out,life=dmg,mass_kg=kg,total_kg=tot,solid_rods_kg=solid,post=dict(xy=list(PV),z=ZP,moment_kNm=round(float(Mp)),bearing_kN=round(float(Rb)),design_force_kN=FT,lift_base_z=round(ZP+zl,2)),park=dict(boom_deg=PARK[0],stick_deg=PARK[1],swing_deg=PARK[2],blade_tilt_deg=PARK[3]),park_walking=dict(boom_deg=PARKW[0],stick_deg=PARKW[1],swing_deg=PARKW[2],blade_tilt_deg=PARKW[3]))
 fl=.12; O['flow_l_min']={k:round(v['n']*A.area(v['bore'])*fl*6e4) for k,v in C.items()}; print(f'flow at {fl} m/s rod speed, l/min:',O['flow_l_min'])
 json.dump(O,open(A.HERE/'brace_data.json','w'),indent=1,default=float)

@@ -1,0 +1,540 @@
+{
+ "cut_points": {
+  "high": {
+   "r": 4.7,
+   "z": 6.0,
+   "slew_deg": 0.0,
+   "joint_deg": [
+    68.7,
+    43.7,
+    -7.5
+   ],
+   "gap": {
+    "frame": 0.47,
+    "legs": 2.67,
+    "ground": 2.6,
+    "cab": 0.15
+   }
+  },
+  "high_reach": {
+   "r": 5.2,
+   "z": 6.0,
+   "slew_deg": 0.0,
+   "joint_deg": [
+    60.7,
+    31.5,
+    2.5
+   ],
+   "gap": {
+    "frame": 0.47,
+    "legs": 2.67,
+    "ground": 2.6,
+    "cab": 0.15
+   }
+  },
+  "low": {
+   "r": 4.4,
+   "z": 0.5,
+   "slew_deg": 0.0,
+   "joint_deg": [
+    7.9,
+    -46.8,
+    -87.5
+   ],
+   "gap": {
+    "frame": 0.13,
+    "legs": 1.2,
+    "ground": 0.08,
+    "cab": 0.15
+   }
+  },
+  "reach": {
+   "r": 5.2,
+   "z": 3.0,
+   "slew_deg": 0.0,
+   "joint_deg": [
+    43.1,
+    -10.2,
+    -52.5
+   ],
+   "gap": {
+    "frame": 0.47,
+    "legs": 1.98,
+    "ground": 2.58,
+    "cab": 0.15
+   }
+  },
+  "side_L": {
+   "r": 5.3,
+   "z": 3.0,
+   "slew_deg": 31.9,
+   "joint_deg": [
+    40.3,
+    -5.3,
+    -52.5
+   ],
+   "gap": {
+    "frame": 0.47,
+    "legs": 0.8,
+    "ground": 2.58,
+    "cab": 0.15
+   }
+  },
+  "side_R": {
+   "r": 5.3,
+   "z": 3.0,
+   "slew_deg": -31.9,
+   "joint_deg": [
+    40.3,
+    -5.3,
+    -52.5
+   ],
+   "gap": {
+    "frame": 0.47,
+    "legs": 0.8,
+    "ground": 2.58,
+    "cab": 0.15
+   }
+  },
+  "high_side_L": {
+   "r": 4.616,
+   "z": 6.0,
+   "slew_deg": 37.3,
+   "joint_deg": [
+    71.6,
+    40.7,
+    -7.5
+   ],
+   "gap": {
+    "frame": 0.47,
+    "legs": 2.63,
+    "ground": 2.6,
+    "cab": 0.15
+   }
+  },
+  "high_side_R": {
+   "r": 4.616,
+   "z": 6.0,
+   "slew_deg": -37.3,
+   "joint_deg": [
+    71.6,
+    40.7,
+    -7.5
+   ],
+   "gap": {
+    "frame": 0.47,
+    "legs": 2.63,
+    "ground": 2.6,
+    "cab": 0.15
+   }
+  }
+ },
+ "carry_pose": {
+  "drum_xz": [
+   4.2,
+   2.8
+  ],
+  "tool_deg": -85,
+  "cutter_cog_xz": [
+   4.13,
+   3.55
+  ]
+ },
+ "pattern_gap_m": {
+  "x5.4 y0.0": 0.12,
+  "x5.4 y0.72": -0.02,
+  "x5.6 y0.0": 0.18,
+  "x5.6 y0.72": 0.11,
+  "x5.9 y0.0": 0.23,
+  "x5.9 y0.72": 0.17,
+  "x6.2 y0.0": 0.16,
+  "x6.2 y0.72": 0.11
+ },
+ "low_side_reach_feet_back_0": [
+  [
+   0.425,
+   9,
+   0.81
+  ],
+  [
+   1,
+   28,
+   2.44
+  ],
+  [
+   1.5,
+   30,
+   2.6
+  ],
+  [
+   2,
+   32,
+   2.76
+  ],
+  [
+   2.5,
+   40,
+   3.34
+  ]
+ ],
+ "low_side_reach_feet_back_0.4": [
+  [
+   0.425,
+   9,
+   0.81
+  ],
+  [
+   1,
+   33,
+   2.83
+  ],
+  [
+   1.5,
+   37,
+   3.13
+  ],
+  [
+   2,
+   38,
+   3.2
+  ],
+  [
+   2.5,
+   40,
+   3.34
+  ]
+ ],
+ "mass_kg": {
+  "cutter": 3650,
+  "hitch": 399,
+  "stick_assembly": 2455,
+  "boom_assembly": 3473,
+  "saved_vs_budget": -277,
+  "parts": {
+   "boom": 2473,
+   "stick": 1169,
+   "liftcyl": 620,
+   "stickcyl": 484,
+   "tiltcyl": 269,
+   "hoses": 250,
+   "guards": 60,
+   "cutter": 3650,
+   "hitch": 613
+  }
+ },
+ "pressures_bar": {
+  "M1_lift_push": [
+   198,
+   "r5.32 z0.425"
+  ],
+  "M1_lift_pull": [
+   130,
+   "high_side_R"
+  ],
+  "M1_stick_push": [
+   57,
+   "r4.4 z2.0"
+  ],
+  "M1_stick_pull": [
+   191,
+   "r5.32 z6.0"
+  ],
+  "M1_tilt_push": [
+   73,
+   "r4.4 z2.0"
+  ],
+  "M1_tilt_pull": [
+   167,
+   "r4.4 z3.0"
+  ],
+  "M2_lift_push": [
+   263,
+   "r5.32 z0.425"
+  ],
+  "M2_lift_pull": [
+   245,
+   "high_side_R"
+  ],
+  "M2_stick_push": [
+   97,
+   "r5.32 z0.425"
+  ],
+  "M2_stick_pull": [
+   270,
+   "r5.32 z6.0"
+  ],
+  "M2_tilt_push": [
+   118,
+   "r4.4 z2.0"
+  ],
+  "M2_tilt_pull": [
+   244,
+   "r4.4 z3.0"
+  ]
+ },
+ "feed_limit": {
+  "lift": {
+   "push": {
+    "tool_force_at_320_max": 371,
+    "limit_bar_for_M2": 151,
+    "needed_bar_for_M1": 198,
+    "tool_force_max_if_fixed_limit_set_for_M1": 219
+   },
+   "pull": {
+    "tool_force_at_320_max": 286,
+    "limit_bar_for_M2": 112,
+    "needed_bar_for_M1": 130,
+    "tool_force_max_if_fixed_limit_set_for_M1": 159
+   }
+  },
+  "stick": {
+   "push": {
+    "tool_force_at_320_max": 532,
+    "limit_bar_for_M2": 70,
+    "needed_bar_for_M1": 57,
+    "tool_force_max_if_fixed_limit_set_for_M1": 125
+   },
+   "pull": {
+    "tool_force_at_320_max": 250,
+    "limit_bar_for_M2": 187,
+    "needed_bar_for_M1": 191,
+    "tool_force_max_if_fixed_limit_set_for_M1": 153
+   }
+  },
+  "tilt": {
+   "push": {
+    "tool_force_at_320_max": 506,
+    "limit_bar_for_M2": 77,
+    "needed_bar_for_M1": 73,
+    "tool_force_max_if_fixed_limit_set_for_M1": 141
+   },
+   "pull": {
+    "tool_force_at_320_max": 285,
+    "limit_bar_for_M2": 159,
+    "needed_bar_for_M1": 167,
+    "tool_force_max_if_fixed_limit_set_for_M1": 156
+   }
+  }
+ },
+ "moves": {
+  "raise toe to crest": {
+   "litres": 133.6,
+   "s_at_130": 62,
+   "s_at_400": 20
+  },
+  "cut down crest to toe": {
+   "litres": 109.5,
+   "s_at_130": 51,
+   "s_at_400": 16
+  },
+  "crowd 0.6 m at 3 m": {
+   "litres": 24.8,
+   "s_at_130": 11,
+   "s_at_400": 4
+  }
+ },
+ "cylinders": {
+  "lift": {
+   "n": 2,
+   "bore": 200,
+   "rod": 140,
+   "stroke": 1.039,
+   "pin_min": 1.626,
+   "pin_max": 2.666,
+   "closed_needs": 1.596,
+   "arm": [
+    0.61,
+    0.8
+   ],
+   "kg_each": 378,
+   "euler_kN": 5328
+  },
+  "stick": {
+   "n": 1,
+   "bore": 260,
+   "rod": 180,
+   "stroke": 1.15,
+   "pin_min": 1.779,
+   "pin_max": 2.929,
+   "closed_needs": 1.645,
+   "arm": [
+    0.71,
+    0.93
+   ],
+   "kg_each": 311,
+   "euler_kN": 2192
+  },
+  "tilt": {
+   "n": 1,
+   "bore": 240,
+   "rod": 140,
+   "stroke": 0.4,
+   "pin_min": 1.068,
+   "pin_max": 1.468,
+   "closed_needs": 1.07,
+   "arm": [
+    0.58,
+    0.8
+   ],
+   "kg_each": 285,
+   "euler_kN": 12991
+  }
+ },
+ "cylinder_areas": {
+  "lift": {
+   "area_cm2_push": 628.3,
+   "area_cm2_pull": 320.4
+  },
+  "stick": {
+   "area_cm2_push": 508.9,
+   "area_cm2_pull": 263.5
+  },
+  "tilt": {
+   "area_cm2_push": 380.1,
+   "area_cm2_pull": 226.2
+  }
+ },
+ "stress_MPa": {
+  "boom": {
+   "M1": 59,
+   "M2": 85
+  },
+  "stick": {
+   "M1": 51,
+   "M2": 74
+  },
+  "hitch": {
+   "M1": 30,
+   "M2": 46
+  }
+ },
+ "fatigue_life_h_FAT71": {
+  "boom": 38372,
+  "stick": 14301
+ },
+ "natural_frequency_Hz": [
+  3.1,
+  4.5
+ ],
+ "torso_loads_kN": {
+  "M1": {
+   "shoulder_pin": [
+    1044,
+    "r5.32 z0.425",
+    972,
+    -382
+   ],
+   "shoulder_side_y": 92,
+   "lift_base_each": [
+    621,
+    "r5.32 z0.425",
+    "push"
+   ]
+  },
+  "M2": {
+   "shoulder_pin": [
+    1481,
+    "r5.32 z0.425",
+    1367,
+    -569
+   ],
+   "shoulder_side_y": 141,
+   "lift_base_each": [
+    826,
+    "r5.32 z0.425",
+    "push"
+   ]
+  }
+ },
+ "shoulder_pin_xz": [
+  1.9,
+  3.0
+ ],
+ "lift_base_pin_xz": [
+  2.44,
+  2.41
+ ],
+ "arm_from_eye_deg": {
+  "high": {
+   "E": [
+    -29,
+    27
+   ],
+   "W": [
+    -22,
+    33
+   ],
+   "D": [
+    -13,
+    19
+   ]
+  },
+  "high_reach": {
+   "E": [
+    -26,
+    22
+   ],
+   "W": [
+    -19,
+    25
+   ],
+   "D": [
+    -12,
+    18
+   ]
+  },
+  "low": {
+   "E": [
+    -17,
+    -13
+   ],
+   "W": [
+    -14,
+    -20
+   ],
+   "D": [
+    -14,
+    -38
+   ]
+  },
+  "reach": {
+   "E": [
+    -21,
+    10
+   ],
+   "W": [
+    -15,
+    5
+   ],
+   "D": [
+    -12,
+    -13
+   ]
+  },
+  "carry": {
+   "E": [
+    -27,
+    25
+   ],
+   "W": [
+    -20,
+    9
+   ],
+   "D": [
+    -19,
+    -22
+   ]
+  }
+ },
+ "arm_half_width_m": {
+  "boom": 0.3,
+  "stick": 0.29,
+  "tool": 0.35,
+  "drum": 0.4
+ },
+ "arm_half_depth_m": {
+  "boom": 0.4,
+  "stick": 0.37,
+  "tool": 0.35
+ }
+}

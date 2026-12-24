@@ -37,9 +37,9 @@ print(f"stiffness at the drum along the feed {1/comp.max()/1e6:.1f}-{1/comp.min(
 PK=200e3     # accidental force behind the hitch, N, once (D-29)
 RT=1.05     # fixed arm reliefs taken 5 % high here
 VF=.013      # fastest feed while cutting, m/s
-def runs(v,combos,F0=FN0,delay=.060,trip=90e3,slow=75e3,Tw=1.0,stop=True,relief=None,tv=.010,npk=25,T_=None,dt=4e-4,fixed=False,sense='hitch',mean=.10):
+def runs(v,combos,F0=FN0,delay=.060,trip=90e3,slow=75e3,Tw=1.0,stop=True,relief=None,tv=.010,npk=25,T_=None,dt=4e-4,fixed=False,sense='hitch',mean=.10,lock=None):
     """v m/s feed; combos: list of (gap, rock MPa, free), solved side by side for every pose and direction. gap None = harder rock under the picks, else rock again after gap (m); free: the arm meets the rock unloaded and moving. Fast trip: feed stops 'delay' after the push,
-    averaged over 'mean' seconds, passes 'trip'; slow trip: its mean over Tw seconds passes 'slow'. relief: push (N) held by pose-set relief valves, time constant tv. fixed: the fixed port reliefs of CR-D6 act, RT times nominal. T_: length, by default long enough to cross the void
+    averaged over 'mean' seconds, passes 'trip'; slow trip: its mean over Tw seconds passes 'slow'. relief: push (N) held by pose-set relief valves, time constant tv. fixed: the fixed port reliefs of CR-D6 act, RT times nominal; lock (bar): once the feed is stopped the holding valves shut the port reliefs off and only their own relief is left. T_: length, by default long enough to cross the void
     and then trip, stop and settle (0.45 s was used until this repair: too short below about 20 mm/s and for voids over 9 mm). Returns peak push at the tool and peak load carried by the arm and by the hitch, all as push in N, array (combo, case)"""
     nc=len(combos); tl=lambda x:np.tile(x,(nc,)+(1,)*(x.ndim-1)); Mi_,g_,K_,Jt_,lev_,Jc_,e_,Je_,Cq_,HO_,yd_,th_,GI_=[tl(x) for x in (Mi,g,K,Jt,lev,Jc,e,Je,Cq,HOLD,yd,thc,GI)]; n=nc*N; rp=lambda f:np.repeat(np.array([f(*q) for q in combos],float),N)
     c=rp(lambda g0,u,fr:crush(u,npk)); F0=rp(lambda g0,u,fr:0. if fr else F0); d0=np.where(rp(lambda g0,u,fr:g0 is None),np.sqrt(F0/c),-rp(lambda g0,u,fr:g0 or 0.)); fr=rp(lambda g0,u,fr:fr)[:,None]
@@ -52,7 +52,8 @@ def runs(v,combos,F0=FN0,delay=.060,trip=90e3,slow=75e3,Tw=1.0,stop=True,relief=
         fs=K_*(y-mv(g_,th)); ft=f0+fs; ap=np.maximum(ap,(np.abs(ft)*dg/lev_).max(1))
         rd=F if sense=='hitch' else np.hypot(*mv(GI_,ft).T); lf=lf+(rd-bf[i%nf])/nf; bf[i%nf]=rd; av=av+(rd-buf[i%nw])/nw; buf[i%nw]=rd; tt=np.where(((lf>trip)|(av>slow))&np.isinf(tt),t,tt); go=(t<tt+delay) if stop else np.ones(n,bool); yv=yd_*(v*go)[:,None]
         if relief is not None: ex=np.sign(ft)*np.maximum(np.abs(ft)-fcap,0); yv=yv-ex/K_/tv
-        if fixed: yv=yv-(np.maximum(ft-HI,0)+np.minimum(ft-LO,0))/K_/tv
+        if fixed and lock: sh=(t>=tt+delay)[:,None]; hi=np.where(sh,CU*RT*lock*1e3-HO_,HI); lo=np.where(sh,-CD*RT*lock*1e3-HO_,LO); yv=yv-(np.maximum(ft-hi,0)+np.minimum(ft-lo,0))/K_/tv
+        elif fixed: yv=yv-(np.maximum(ft-HI,0)+np.minimum(ft-LO,0))/K_/tv
         ac=mv(Mi_,mv(gT,fs)-th@KB.T-mv(Cq_,w-(th_*(v*go)[:,None]))-Je_*(F-F0)[:,None]); hp=np.maximum(hp,np.abs(F+CUT*(Jce*ac).sum(1))); w=w+ac*dt; th=th+w*dt; y=y+yv*dt
         if i%50==0 and stop and t>tt.max()+delay+.4: break
     return [q.reshape(nc,N) for q in (pk,ap,hp)]
