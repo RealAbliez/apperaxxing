@@ -45,7 +45,7 @@ export const bustle = (x: number, z: number) => {
 const wake = (l: { x: number; z: number; h: number }, r: Rng) => { const a = bustle(l.x, l.z), q = r.next(); return clamp(a > 0.12 ? 0.06 + 1.05 * a ** 1.2 * (0.35 + 1.1 * q) : q > 0.955 ? 0.22 : q > 0.8 ? 0.03 : 0.004, 0.004, 0.85); };
 
 /** houses that stood in shot 5 as blank cut-outs, by place [x, z]: the two sheared towers beside the Tether, and the pale one behind it */
-const FIX: readonly (readonly [number, number, 'torn' | 'quilt', number])[] = [[-445, -1193, 'torn', 0.09], [439, 479, 'torn', 0.027], [194, -2237, 'quilt', 0.42]];
+const FIX: readonly (readonly [number, number, 'torn' | 'quilt', number])[] = [[-445, -1193, 'torn', 0.09], [439, 479, 'torn', 0.027], [194, -2237, 'quilt', 0.42], [370, 385, 'torn', 0.027], [428, -300, 'torn', 0.055]];
 const fixOf = (l: Lot) => FIX.find(f => Math.hypot(f[0] - l.x, f[1] - l.z) < 4);
 /** the empty flats at the right edge of shot 5: two long low sheds, a water tower, and a crane that works nights. Four lamps, nothing more */
 function yard(b: GeoBuilder, glints: { p: V3; w: number; r: number; c: 'sodium' | 'tungsten' | 'ember'; s: ShotId[] }[]) {

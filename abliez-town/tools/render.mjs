@@ -3,11 +3,12 @@
    --modules layout,archLow   only these modules     --scene hello         a scene from src/app/scenes.ts instead of the city
    --cam '{"pos":[..],"target":[..],"focal":35,"fstop":4,"focus":20,"near":0.2,"far":6000}'   --view albedo|normal|depth|...
    --crop x,y,w,h             that window of the full frame, at full resolution (h defaults to w*804/1920)
+   --whole                    build all five shots together, as the page and the export do (default: only the shot asked for)
    --renderer baseline|film   --jobs file.json       array of option objects: many images from one page load (much faster) */
 import { createRequire } from 'node:module'; const { chromium } = createRequire(import.meta.url)('playwright'); import { createServer } from 'vite'; import fs from 'node:fs'; import path from 'node:path';
 const A = {}; for (let i = 2; i < process.argv.length; i++) { const k = process.argv[i]; if (k.startsWith('--')) A[k.slice(2)] = process.argv[i + 1]?.startsWith('--') || process.argv[i + 1] === undefined ? '1' : process.argv[++i]; }
 const root = path.resolve(import.meta.dirname, '..'); const out = path.join(root, 'out'); fs.mkdirSync(out, { recursive: true });
-const parse = a => { const w = +(a.w ?? 960); const o = { shot: +(a.shot ?? 1), t: +(a.t ?? 0), w, h: +(a.h ?? Math.round(w * 804 / 1920)), passes: +(a.passes ?? 8), renderer: a.renderer ?? process.env.ABLIEZ_RENDERER ?? 'film', view: a.view, scene: a.scene, out: a.out }; if (a.modules) o.modules = Array.isArray(a.modules) ? a.modules : a.modules.split(','); if (a.crop) o.crop = Array.isArray(a.crop) ? a.crop : a.crop.split(',').map(Number); if (a.cam) o.cam = typeof a.cam === 'string' ? JSON.parse(a.cam) : a.cam; return o; };
+const parse = a => { const w = +(a.w ?? 960); const o = { shot: +(a.shot ?? 1), t: +(a.t ?? 0), w, h: +(a.h ?? Math.round(w * 804 / 1920)), passes: +(a.passes ?? 8), renderer: a.renderer ?? process.env.ABLIEZ_RENDERER ?? 'film', view: a.view, scene: a.scene, whole: !!a.whole && a.whole !== '0', out: a.out }; if (a.modules) o.modules = Array.isArray(a.modules) ? a.modules : a.modules.split(','); if (a.crop) o.crop = Array.isArray(a.crop) ? a.crop : a.crop.split(',').map(Number); if (a.cam) o.cam = typeof a.cam === 'string' ? JSON.parse(a.cam) : a.cam; return o; };
 const jobs = A.jobs ? JSON.parse(fs.readFileSync(A.jobs, 'utf8')).map(j => parse({ ...A, ...j })) : [parse(A)];
 // queue: at most SLOTS renders at once on this machine, first come first served
 const SLOTS = +(process.env.ABLIEZ_SLOTS ?? 2), dir = path.join(out, '.slots'); fs.mkdirSync(dir, { recursive: true }); let slot = null;

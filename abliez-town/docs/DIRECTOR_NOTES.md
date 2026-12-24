@@ -123,3 +123,12 @@ Render time: 770 s for 64 passes at 1920x804 with another render beside it.
 
 # Critic, shot 5, polished frame (s5_r6): 8.5/10, only minor problems, ACCEPTED as the final still
 Last small jobs before the final render: straight left edge of the fall under the whale (207,440), pale ships (795,185), (1467,160), drawn rims on flipper and tail, even lamp spacing (1200,500), (870,400), (1610,725), featureless slabs (1438,660), (1680,785), (880,650). Left for later: crown tubes smooth like reeds, wheel houses near twins, flat wall panels (1720,280).
+
+# Blind judge (fresh), shot 2 round 4 against round 5 (s2_r5, 64 passes): round 5 wins, "slight, leaning clear"
+Better: umbrella glows amber instead of grey with streaks, no pale distractions beside the bar, floor reflection falls off smoothly. "No obvious rendering fault." Bring back if cheap: visible floors in the far canyon (1270,60-250), a little more visible rain (620,560). Render time 1158 s for 64 passes with other renders beside it.
+
+# The page showed other pictures than the stills: sign atlas over the texture limit
+With all five shots built the sign texture grew to 2048 x 16384; the limit here (and on many chips) is 8192, so it uploaded as nothing and the noodle bar's sign was blank in the export. Now 4096 wide, at most 8192 tall, grows by 1024. `tools/render.mjs --whole` builds all five shots together, as the page and the export do. Compare whole against single before every release.
+
+# Critic, shot 2, round 5 (s2_r5): 9/10, only minor problems, ACCEPTED as the final still
+Last small jobs: drain reads as a wooden ladder (judge says so too), manhole like clay, umbrella arm without cuff, sparkling edges on lantern (1607,200) and hood (1825,330), sandy boot shadow (975,750), bright strip by the pole (1570,338). Later: bar stools near twins, yellow bucket too clean, rain on the red jacket like threads.

@@ -2,7 +2,8 @@
 import * as THREE from 'three';
 import { FONTS, layoutText, sdGlyph, type FontName, type FontStyle, type Placed, type Shaped } from './font';
 export const SPREAD = 10; // texels of distance on either side of an edge
-export const ATLAS_W = 2048;
+/** wide rather than tall: many graphics chips stop at 8192 texels an edge, and a texture over the limit uploads as nothing, so every sign goes blank */
+export const ATLAS_W = 4096, ATLAS_MAX_H = 8192;
 /** one line of lettering on a face; metres, origin = face bottom-left */
 export interface Line { text: string; font: FontStyle | FontName; x: number; y: number; h: number; ch: 0 | 1 | 2; tide?: boolean; vertical?: boolean; weight?: number; track?: number; grow?: number }
 export interface Bar { x: number; y: number; w: number; h: number; ch: 0 | 1 | 2; /** corner radius */ r?: number; /** >0: outline only, of this stroke width */ line?: number }
@@ -18,8 +19,8 @@ export class SignAtlas {
   constructor(private aniso = 4) { this.tex = this.mk(); this.table = new THREE.DataTexture(this.rows, 5, 1024, THREE.RGBAFormat, THREE.FloatType); this.table.needsUpdate = true; this.uniforms = { uSigns: { value: this.tex }, uFaces: { value: this.table } }; }
   private mk() { const t = new THREE.DataTexture(this.data, ATLAS_W, this.h, THREE.RGBAFormat, THREE.UnsignedByteType); t.minFilter = THREE.LinearMipmapLinearFilter; t.magFilter = THREE.LinearFilter; t.generateMipmaps = true; t.anisotropy = this.aniso; t.needsUpdate = true; return t; }
   private alloc(w: number, h: number): [number, number] {
-    if (this.x + w + 4 > ATLAS_W) { this.x = 4; this.y += this.row + 4; this.row = 0; } let nh = this.h; while (this.y + h + 4 > nh) nh *= 2;
-    if (nh > 16384) throw new Error('sign atlas full'); if (nh !== this.h) { const d = new Uint8Array(ATLAS_W * nh * 4); d.set(this.data); this.data = d; this.h = nh; this.tex.dispose(); this.tex = this.mk(); this.uniforms.uSigns.value = this.tex; }
+    if (this.x + w + 4 > ATLAS_W) { this.x = 4; this.y += this.row + 4; this.row = 0; } let nh = this.h; while (this.y + h + 4 > nh) nh += 1024;
+    if (nh > ATLAS_MAX_H) throw new Error('sign atlas full'); if (nh !== this.h) { const d = new Uint8Array(ATLAS_W * nh * 4); d.set(this.data); this.data = d; this.h = nh; this.tex.dispose(); this.tex = this.mk(); this.uniforms.uSigns.value = this.tex; }
     const r: [number, number] = [this.x, this.y]; this.x += w + 4; this.row = Math.max(this.row, h); return r;
   }
   /** returns the face id used in aAux.w */
