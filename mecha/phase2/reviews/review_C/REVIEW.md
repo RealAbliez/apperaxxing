@@ -159,3 +159,85 @@ Lost-leg peaks above 350 bar on parts rated 350 bar still need the makers' writt
 
 ## 9. My files
 `own_core.py` (geometry, dynamics), `check_gait.py`, `check_cyl_loss.py`, `check_arm.py`, `check_power.py`, `check_extra.py`, `check_round2.py` (stroke, shut-offs), each with its `*_own.json`. Each runs in under a minute with the project's Python environment.
+
+## Recheck 1
+Package B's repair, filed after this review, checked against params P2-0.9 and INTERFACES P2-2.1. My code: `check_repair1.py` (ring, stance flow, engine, speeds) and `check_repair1b.py` (stroke, landing, sink, slide, lost leg). Sections 1-9 above describe the state before the repair.
+
+**Verdict: C1 is closed for hip rod 2, and C2 is closed.** B's repaired figures repeat well. The gate stays shut for other reasons: the trip for a moving stance is not proven, and the landing test as tabled still traps oil. B's scripts run cleanly on P2-0.9; results move by under 1.5 %, apart from the knee rows, which CR-B17 changes on purpose.
+
+### Figures
+| Item | B | Mine | Result |
+|---|---|---|---|
+| Prefill oil needed, level / up / down, mean l/min | 79 / -90 / 300 | 79 / -90 / 300 | Same |
+| Same, peak | 2 338 / 819 / 1 421 | 2 337 / 820 / 1 422 | Same |
+| Corner pressure, level / up / down, bar | 12.6-14.5 / 12.9-14.7 / 10.7-13.1 | 12.7-14.6 / 13.0-14.8 / 10.7-13.1 | Pass, limit 16 |
+| Same, relief set 5 % high and 50 ms slow (my assumption) | not run | 15.4 at most | Pass, 0.6 bar spare |
+| Largest flow in one corner relief, l/min | - | 258 of 650 | Pass |
+| P2, level / up / down, of 452 l/min | 413 / 203 / 260 | 413 / 203 / 260 | Same |
+| Swing pressure needed / held, level, bar | 149 / 186 | 142 / 186 | Pass |
+| Engine, level / up, kW | 279 / 260 | 277 / 260 | Same |
+| Engine, down, kW | 236 | 145 | B cautious: it still feeds the yaw from P1 while the slope drives it |
+| **Speed limit, level / up / down, m/s** | **0.265 / 0.114 / 0.115** | **0.267 / 0.115 / 0.118** | **Confirmed** |
+| Engine, cutting, kW | 276 | 276 (269 + 7 for P3) | Same |
+| Knee spare stroke with CR-B17, each end | 11 mm | 11 mm; dead length 0.654 m | Pass |
+| Leg lost, 463 kN, hip / knee: peak, sink | 334 bar, 0.3 mm / 358 bar, 0.9 mm | 334, 0.6 / 357, 5.6 | Holds |
+| Same, worst reach barred by the 280 bar rule | Holds | Does not hold, 54 mm | Rule stays essential |
+| Sink, all spools opened to tank | 20 mm | 21 mm | Same |
+| Slide on 25 deg | 18 mm, then 125 | 18 mm, then 134 undamped | Same |
+
+The speeds and the engine load rest on an A15VLO280 giving full stroke at 1 700 rpm. That is not confirmed: I did not find the data sheet either.
+
+### C1, chamber by chamber
+- **Hip rod 2: right in all six states.** It has a way in, a way out and a relief, with no valve between. Swing drive force does not change, because hip rod 2 already floated on the rail. The back force is 13.5 bar x 0.266 = 3.6 bar per hip bore, as filed.
+- **Moving stance, swing, locked, power off, recovery: right for all ten chambers.** The table is typed in by rule (`calc_leg.py:16`), not derived from the circuit, so I checked it against the drawing.
+- **Landing test: wrong for the rod sides.** The table has stage B shut (`calc_leg.py:16`) while the bores are pumped to load the foot. Hip rod 1 then has no way out except its 1.5 mm relief orifice. This is the same kind of fault as C1. I missed it in the first review.
+
+| Ground under the new foot | Shut hip rod 1 | Hip bores need, instead of |
+|---|---|---|
+| Hard, level load | 73 bar | 72 bar, 52 |
+| Gives 10 mm | 176 bar | 99 bar, 52 |
+| Gives 20 mm | 280 bar | 127 bar, 52 |
+| Gives 50 mm (package E's limit) | 341 bar, relief opens | 143 bar, 52 |
+
+The bore pressure then no longer shows the foot load, and the seat test relies on it. *Fix:* keep SE1 on and the rod spools open to tank while loading; shut both stages only for the hold. Correct the load signal for rod 1 pressure. Check the time for one more valve closure.
+
+### Findings
+| Finding | State | Evidence |
+|---|---|---|
+| C1 | Closed for hip rod 2; **landing test open** | Above |
+| C2 | Closed | Mean and peak balance repeat |
+| M1 knee stroke | Closed | Adopted in P2-0.9. `bom.yaml` still lists 0.58 m |
+| M2 speed margin | Closed | Leakage and make-up now in `ok()` |
+| M3 moving stance | **Open** | Claim corrected, trip described, nothing proven (N1, N2) |
+| M4 leg lost | Closed for allowed poses | Depends on the 280 bar rule, PL d in package E |
+| M5 oil temperature | Closed | 280 kW at 30 K is 1.46 times the old core; tank at 61 deg C in level walking |
+| M6 cold | Closed on paper | Limits right; heater mats have no model |
+| M7 cutter relief | Closed | 324 / 306 bar everywhere |
+| M8 PL per leg or machine | Partly | Stated openly (5.3e-7 for eight); ruling needed from D |
+| M9 accumulators | Closed | 505 of 908 l/min each; European sheet unread |
+| CR-E17 | Closed | Second pair in series, own coil supply. B's table uses an 80 kN trip; D-29 says 90. Package C's 90 kN figures, 137 and 134 kN, still pass 141 |
+| Minor 1, 2, 3, 5, 6, 8 | Closed | RC1 path, 0.46 s on slopes, travel and seal plan, tilt text, mass table, V2 in parts list |
+| Minor 4 dead lengths | Open | No maker has confirmed |
+| Minor 7 INTERFACES lines 52, 63 | Partly, with the lead | Line 52 now 276 / 279 kW; line 63 still 55 kg per bank, B has 62 |
+| Minor 9 revision marks | Partly | Now P2-0.8; params are P2-0.9 |
+
+### New points from the repair
+**N1 (major). The 3 mm motion trip will act on healthy legs on slopes.** As the load moves between legs, the oil in the hip bores alone lets a sound foot move up to 6.8 mm on 25 deg and 2.6 mm on the level, by my model. Load changes used: 85-169 kN on slopes, 94-134 kN level. The trip must subtract this movement using the measured pressure, or use a higher limit and accept more sink. B does not mention it.
+
+**N2 (major). The filed sink of 20 mm is not the worst case.** It assumes the spools open to tank. If the faulty command also joins the opposite chambers to the stance rail, I get 28 mm at 216 bar and 30 mm at 300 bar; 36 mm if the chain is 20 % slower. D should set its limit against that. The slide on 25 deg needs a friction of about 1.1 to stop on the feet, so the feet will probably slip.
+
+**N3 (sound). Knee rod restrictor.** The fault B found is real. The restrictor costs only 1-2 bar in the straight gaits, where knee rod outflow is 6-7 l/min. The two wide checks beside it open with the WE line, so a stuck WE pilot pair removes the restriction. That takes two faults.
+
+**N4 (sound, with a price). Yaw restrictors removed.** Keeping them would cost 43 kW in my model (B: 70) and bar 0.25 m/s, as engine load would be 320 kW. The price is that nothing slows a yaw fault. The slide rests on the trip alone.
+
+**N5 (major). The landing time matters.** With 0.528 s my level limit is 0.247 m/s, just under R07; at 0.50 s it is 0.254. The slopes still pass at 0.552 s (0.108 m/s). The 0.44 s is package E's budget, not a measurement (`calc.py:154`): 0.07 s for pilot and prefill valves, 0.15 s to load, 0.05 s hold, 0.17 s proof load. The prefill valve maker prints no closing time. So only 0.06 s is spare on the level. Ground that gives about 18 mm uses all of it, at E's 300 l/min. On soft level ground the machine will be slower than 0.25 m/s.
+
+**N6 (minor).** The splitter box has two drives, both taken by P1 and P2, so P3 has no confirmed drive. RC1, PR1 and V2 have no model. The parts list plus fuel gives 6 835 kg against 6 947 reported; I did not trace the 112 kg. The power total has 53 kg spare on estimated masses.
+
+`check_gait.py` and `check_cyl_loss.py` run again when these scripts load them, so `gait_own.json` and `cyl_loss_own.json` now hold values with the new knee pin. Sections 2 to 5 quote the earlier run.
+
+### What still blocks the gate
+1. **SF02b:** several legs lowered or slid by one gait computer fault. Needs a working trip (N1), a limit from D (N2) and the rig test. Decision D-26 already bars crewed walking until then.
+2. **Landing test sequence:** the shut rod sides. A small change, but it affects the seat test signal and SF03.
+3. **Evidence no calculation can give:** valve closing times and life, short cylinders, CMA200 rating, A15VLO280 speed, and the ruling on PL per leg or per machine.
+4. **R07 level** holds only on ground firm enough for a 0.50 s landing. The client should be told.
