@@ -104,7 +104,7 @@ machine:
     stride_m: 1.0
     phases: [[L4], [L3], [L2], [L1], [R4], [R3], [R2], [R1]]
     body_shift_xy_per_phase: [[-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0], [-0.32, 0.0]]
-    uphill_shift_m: 0.12          # D-10, slopes only, held for the whole crossing
+    uphill_shift_m: 0.20          # D-10, slopes only, held for the whole crossing
   masses:
   - name: cutting tool
     kg: 3650
@@ -278,7 +278,7 @@ decisions:
   D-7: output target R11 is at least 30 / 20 / 10 t/h net cutting rate (while cutting) at 50 / 75 / 100 MPa (client approved)
   D-8: cutting trial and foot-grip rig come before the main spending (client approved)
   D-9: leg cylinder linkage fixed as in machine.leg_linkage; changes only by request to the lead
-  D-10: on slopes the body is held 0.12 m uphill (CR-E2); no sway during the gait
+  D-10: on slopes the body is held 0.20 m uphill, trip at 0.16 m (CR-E18); no sway during the gait
   D-14: slope leg orders - ahead as `gait.phases`, astern reversed, sideways left L1 L2 R3 R4 L4 L3 R2 R1, turn left L1 L2 L3 L4 R4 R3 R2 R1; pairs only up to 10 deg; stop-and-step gait for 0.5 m steps (CR-E2)
   D-15: full landing test, including holding-valve vent test, at every step (CR-E1, E4)
   D-11: neighbouring legs interlocked at 50 deg closing yaw angle (CR-A4)
@@ -292,6 +292,7 @@ decisions:
   D-21: withdrawn as a safety measure (package C - no fixed device can cap the feed). Feed-speed trip and spool position checks are PL e (CR-C11)
   D-23: one flow cap on each of the six arm feed lines, with monitored spools; a jammed spool then gives at most 25 mm/s and 112 kN (package B)
   D-24: cutter relief 324 bar, so chain force is at most 72 kN. Extra margin only - R14 is judged at the maker's 80 kN and passes there (sliding 1.022 at the lightest cutting mass)
+  D-25: every change of manoeuvre goes through a square stop on eight feet. Wind limits 20 m/s walking, 19 m/s cutting (with the 72 kN relief), CR-E18
   D-22: mass band. The machine must weigh at least 72 t when cutting with empty water and 30 % fuel, and at most 76.5 t ready to work. Removable steel ballast low and rearward on the hip frame makes up the minimum and comes off as real parts use the growth allowance. Growth is never counted as ballast in any stability check
   D-5: no rear spades; R13 and R14 must pass on the feet alone, for force in any direction
   D-6: body levelling and gait interlocked; C4b needs its 5 deg levelling to survive a lost leg on 25 deg

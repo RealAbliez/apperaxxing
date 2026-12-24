@@ -1,4 +1,4 @@
-# Interface document, revision P2-1.8 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-1.9 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -27,7 +27,7 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 - Knee (1 off): base pin 1.60 m from the knee pin toward the hip, lug 0.52 m from the knee pin on the tibia, with a combined offset of -5 deg between them. Bore 220, rod 160, stroke 0.58 m; pin-to-pin 1.275-1.855 m.
 - Yaw (2 off): 0.32 m effective arm, +/-35 deg.
 
-**Leg pose envelope.** Reach 1.38-1.79 m from hip pin to ankle at full W1 load, 1.07-2.03 m in the other released manoeuvres (E checks their pressures); ankle 0.77-2.63 m below the hip pin; swing foot lift 0.65 m; yaw +/-35 deg; femur -26 to +31 deg. Neighbouring legs interlocked at 50 deg closing yaw angle (D-11). Body held 0.12 m uphill on slopes (D-10). Stride 1.0 m.
+**Leg pose envelope.** Reach 1.38-1.79 m from hip pin to ankle at full W1 load, 0.97-2.01 m in the other released manoeuvres (E checks their pressures); ankle 0.77-2.63 m below the hip pin; swing foot lift 0.65 m; yaw +/-35 deg; femur -26 to +31 deg. Neighbouring legs interlocked at 50 deg closing yaw angle (D-11). Body held 0.20 m uphill on slopes (D-10). Stride 1.0 m.
 
 ## 4. Loads (phase2/loads/loads.json; quasi-static, Phase 4 will confirm dynamics)
 | Case | Load |
@@ -76,15 +76,15 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 
 ## 9. Safety decisions from package D (P2-1.3)
 - **Corner safety controllers serve diagonal leg pairs** L1+R4, L4+R1, L2+R3, L3+R2, so one failure cannot drop neighbouring legs (CR-D5; E, B).
-- Lean limit 21 deg from gravity (CR-D8); the 0.12 m uphill shift is monitored (E). Hip reliefs within 5 % (B).
+- Lean limit 21 deg from gravity (CR-D8); the 0.20 m uphill shift is monitored (E). Hip reliefs within 5 % (B).
 - Leg release, load holding and landing proof stay at PL e. The lost-leg margin is not credited.
-- Feed limiter at 141 kN, feed at most 20 mm/s (CR-E7). Fixed arm reliefs cannot cap the push in every direction (up to 523 kN in some poses, CR-B9), so **the limiter must reach PL e**: two hitch load-pin channels into the HIMatrix pair (E). Drum speed 45-65 rpm (B, C).
+- Feed limiter at 141 kN, feed at most 20 mm/s (CR-E7). Fixed arm reliefs cannot cap the push in every direction (up to 523 kN in some poses, CR-B9), so **the limiter must reach PL e**: three load pins with two channels each into the safety controllers (E). Drum speed 45-65 rpm (B, C).
 - Escape ladders both sides: L2-L3 and R2-R3 (A).
 - **Test-programme rule, needs client agreement at the gate:** nobody on board above 10 deg until D's three conditions in its report are met.
 - Hip reliefs are bench-set at 341 bar and sealed, opening 332-350 bar (B).
-- Four HIMatrix F35 units with paired sensors carry SF01, SF03 and the limiter (E). Series holding valves carry SF02 (B). Separate WE1 and WE2 supplies and a pilot drain per leg (CR-E8).
+- Two B&R X20 safety controller sets with paired sensors carry SF01, SF03 and the limiter (E). Series holding valves carry SF02 (B). Separate WE1 and WE2 supplies and a pilot drain per leg (CR-E8).
 - Walking on seven legs is limited to 10 deg; above that the machine locks and is recovered (CR-E9).
-- Uphill-shift monitor trips at 0.10 m; body shift along a 0.5 m step is 0.51 m (E). A second independent shut-off in the arm supply completes the limiter's second channel (CR-E12, B).
+- Uphill-shift monitor trips at 0.16 m; body shift along a 0.5 m step is 0.51 m (E). A second independent shut-off in the arm supply completes the limiter's second channel (CR-E12, B).
 - Yaw holding is PL d; no shared part may serve all legs of one side (B, E). The feed-speed trip and arm spool position checks are PL e (C, E, B); six line flow caps hold a jammed spool to 25 mm/s and 112 kN (D-23).
 - Escape: rear door is the main route, with a step, valve cover and self-dropping ladders (CR-D10; A, B). The left door counts only from -5 to 0 deg slew.
 - **Mass band (D-22):** 72 t minimum when cutting (empty water, 30 % fuel), 76.5 t maximum ready to work. Removable ballast up to 6.5 t, low and rearward on the hip frame (A).

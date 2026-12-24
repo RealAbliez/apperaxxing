@@ -1,14 +1,14 @@
 {
  "leg_stiffness_MN_m": {
-  "cylinders only": 28.1,
-  "bench floor": 16.3,
+  "cylinders only": 27.9,
+  "bench floor": 16.2,
   "loose rubble": 10.7
  },
  "kN_per_10mm_at_that_foot": [
-  86,
+  85,
   118,
   118,
-  86
+  85
  ],
  "mm_low_until_foot_unloads": 8,
  "mm_high_until_202kN": 9,
@@ -18,7 +18,7 @@
   "rms % of mean": 92,
   "worst foot, median and 95 % kN": [
    234,
-   333
+   332
   ],
   "median feet carrying load": 6.0
  },
@@ -92,162 +92,258 @@
    "pressure gain": 0.028
   }
  },
- "lean_normal, 20 deg lean": {
-  "worst surviving foot kN": 356,
-  "hip bar at worst reach (W4 scaled by foot load)": 300,
-  "pressures in the pose, hip knee yaw": [
-   146,
-   162,
-   210
+ "worst_normal": {
+  "rows": 28,
+  "fails": [],
+  "standing": [
+   1.75,
+   "5 25 deg sideways, stride 0.5"
   ],
-  "margin after losing a leg m": 0.18,
-  "at or below 332": true
+  "lost": [
+   0.276,
+   "along a 0.5 m step, stride 0.8"
+  ],
+  "belly": [
+   0.11,
+   "13 0.5 m step on 25 deg, stop-and-step"
+  ],
+  "ballast": [
+   0.19,
+   "13 0.5 m step on 25 deg, stop-and-step"
+  ],
+  "foot_walk": [
+   245,
+   "ahead, stride 1.0"
+  ],
+  "foot_lost": [
+   340,
+   "ahead, stride 1.0"
+  ],
+  "bar_walk": [
+   256,
+   "14 along a 0.5 m step under the body, 25 deg"
+  ],
+  "bar_reach": [
+   278,
+   "ahead, stride 1.0"
+  ],
+  "bar_pose": [
+   205,
+   "curve right, stride 0.6"
+  ],
+  "hip_pose": [
+   142,
+   "curve right, stride 0.6"
+  ],
+  "hip_any": [
+   215,
+   "5 25 deg sideways, stride 0.5"
+  ],
+  "yaw": [
+   33.35,
+   "13 0.5 m step on 25 deg, stop-and-step"
+  ]
  },
- "lean_trip, 21 deg and 0.10 m": {
-  "worst surviving foot kN": 368,
-  "hip bar at worst reach (W4 scaled by foot load)": 310,
-  "pressures in the pose, hip knee yaw": [
+ "worst_trip": {
+  "rows": 21,
+  "fails": [],
+  "standing": [
+   1.68,
+   "T 5 25 deg sideways, stride 0.5"
+  ],
+  "lost": [
+   0.2,
+   "T ahead, stride 1.0"
+  ],
+  "belly": [
+   0.2,
+   "T 10 25 deg to level (crest), within 15 deg"
+  ],
+  "ballast": [
+   0.31,
+   "T 10 25 deg to level (crest), within 15 deg"
+  ],
+  "foot_walk": [
+   251,
+   "T ahead, stride 1.0"
+  ],
+  "foot_lost": [
+   356,
+   "T ahead, stride 1.0"
+  ],
+  "bar_walk": [
+   257,
+   "T 14 along a 0.5 m step under the body, 25 deg"
+  ],
+  "bar_reach": [
+   291,
+   "T ahead, stride 1.0"
+  ],
+  "bar_pose": [
+   224,
+   "T curve right, stride 0.6"
+  ],
+  "hip_pose": [
    152,
-   174,
-   226
+   "T curve right, stride 0.6"
   ],
-  "margin after losing a leg m": 0.13,
-  "at or below 332": true
+  "hip_any": [
+   218,
+   "T 5 25 deg sideways, stride 0.5"
+  ],
+  "yaw": [
+   31.55,
+   "T 13 0.5 m step on 25 deg, stop-and-step"
+  ]
  },
- "lean_trip, start from square": {
-  "worst surviving foot kN": 373,
-  "hip bar at worst reach (W4 scaled by foot load)": 315,
-  "pressures in the pose, hip knee yaw": [
-   156,
-   174,
-   240
+ "worst_hidden sensor error": {
+  "rows": 9,
+  "fails": [],
+  "standing": [
+   1.63,
+   "H 21.6 deg, sideways left, stride 0.5"
   ],
-  "margin after losing a leg m": 0.12,
-  "at or below 332": true
+  "lost": [
+   0.15,
+   "H 21.8 deg, ahead, stride 1.0"
+  ],
+  "belly": [
+   0.52,
+   "H 21.2 deg, along a 0.5 m step, stride 0.8"
+  ],
+  "ballast": [
+   0.63,
+   "H 21.2 deg, along a 0.5 m step, stride 0.8"
+  ],
+  "foot_walk": [
+   255,
+   "H 21.6 deg, ahead, stride 1.0"
+  ],
+  "foot_lost": [
+   368,
+   "H 21.8 deg, ahead, stride 1.0"
+  ],
+  "bar_walk": [
+   254,
+   "H 21.2 deg, along a 0.5 m step, stride 0.8"
+  ],
+  "bar_reach": [
+   305,
+   "H 21.8 deg, ahead, stride 1.0"
+  ],
+  "bar_pose": [
+   236,
+   "H 21.6 deg, curve right, stride 0.6"
+  ],
+  "hip_pose": [
+   159,
+   "H 21.6 deg, curve right, stride 0.6"
+  ],
+  "hip_any": [
+   219,
+   "H 21.2 deg, sideways left, stride 0.5"
+  ],
+  "yaw": [
+   30.0,
+   "H 21.2 deg, along a 0.5 m step, stride 0.8"
+  ]
  },
- "lean_no levelling": {
-  "worst surviving foot kN": 389,
-  "hip bar at worst reach (W4 scaled by foot load)": 328,
-  "pressures in the pose, hip knee yaw": [
-   176,
-   189,
-   303
+ "worst_wind": {
+  "rows": 11,
+  "fails": [],
+  "standing": [
+   1.61,
+   "W 20 m/s, sideways left, stride 0.5"
   ],
-  "margin after losing a leg m": 0.11,
-  "at or below 332": true
+  "lost": [
+   0.12,
+   "W 25 m/s, ahead, stride 1.0"
+  ],
+  "belly": [
+   0.48,
+   "W 15 m/s, along a 0.5 m step, stride 0.8"
+  ],
+  "ballast": [
+   0.6,
+   "W 15 m/s, along a 0.5 m step, stride 0.8"
+  ],
+  "foot_walk": [
+   255,
+   "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
+  ],
+  "foot_lost": [
+   370,
+   "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
+  ],
+  "bar_walk": [
+   254,
+   "W 15 m/s, along a 0.5 m step, stride 0.8"
+  ],
+  "bar_reach": [
+   305,
+   "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
+  ],
+  "bar_pose": [
+   233,
+   "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
+  ],
+  "hip_pose": [
+   158,
+   "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
+  ],
+  "hip_any": [
+   216,
+   "W 15 m/s, sideways left, stride 0.5"
+  ],
+  "yaw": [
+   30.8,
+   "W 15 m/s, along a 0.5 m step, stride 0.8"
+  ]
  },
- "released_all": {
-  "manoeuvres and trip repeats": 25,
-  "any fail": [],
-  "highest walking bar": [
-   "T 14 along a 0.5 m step under the body, 25 deg",
-   266
+ "rejected_or_failing_rows": {
+  "0 step on 25 deg, any heading, continuous wave": [
+   "yaw",
+   "belly"
   ],
-  "highest after a leg loss, worst reach": [
-   "T 8 25 deg start from square stance, stride 0.8",
-   315
+  "15 seven legs, 25 deg, equal sharing": [
+   "pressure"
   ],
-  "highest after a leg loss, in the pose": 241,
-  "lowest margins": [
-   1.59,
-   0.12
+  "15 seven legs, 25 deg, loads steered, stride 0.5": [
+   "pressure"
   ],
-  "highest foot after a leg loss kN": 373,
-  "W4 kN": 361.1
+  "X ahead, no uphill shift": [
+   "foot load",
+   "walking foot load over 263"
+  ],
+  "X sideways, 0.10 m shift, first leg as in the steady order": [
+   "foot load"
+  ]
  },
+ "hip_rule": {
+  "highest static hip bar in the pose": 159,
+  "if 387 kN stood on any foot position used": 243,
+  "limit": 280.0,
+  "bar per kN allowed at 387 kN": 0.724
+ },
+ "reach_limit_table": [
+  [
+   -21,
+   2.2
+  ],
+  [
+   0,
+   2.12
+  ],
+  [
+   21,
+   1.42
+  ]
+ ],
  "shift_monitor": {
-  "hip bar astern at 21 deg after a leg loss, by shift": {
-   "0.00": 348,
-   "0.08": 317,
-   "0.12": 307,
-   "0.10": 310
-  },
-  "lowest relief opening": 332.0,
-  "shift error 1 sd mm (joint angles and tilt, section 3)": 13,
-  "trip below, measured m": 0.1,
-  "true shift at trip, 2 sd low, m": 0.074
- },
- "hidden_errors": {
-  "lean 21.8, shift 0.100": {
-   "astern": [
-    324,
-    237,
-    0.1,
-    256
-   ],
-   "start from square": [
-    325,
-    253,
-    0.1,
-    253
-   ],
-   "sideways": [
-    318,
-    249,
-    0.14,
-    249
-   ]
-  },
-  "lean 21.8, shift 0.074": {
-   "astern": [
-    334,
-    240,
-    0.07,
-    255
-   ],
-   "start from square": [
-    334,
-    257,
-    0.07,
-    252
-   ],
-   "sideways": [
-    326,
-    253,
-    0.11,
-    249
-   ]
-  },
-  "lean 21.2, shift 0.074": {
-   "astern": [
-    323,
-    231,
-    0.09,
-    255
-   ],
-   "start from square": [
-    324,
-    247,
-    0.09,
-    252
-   ],
-   "sideways": [
-    316,
-    243,
-    0.13,
-    249
-   ]
-  },
-  "lean 21.6, shift 0.074": {
-   "astern": [
-    331,
-    237,
-    0.08,
-    255
-   ],
-   "start from square": [
-    331,
-    254,
-    0.08,
-    252
-   ],
-   "sideways": [
-    322,
-    249,
-    0.12,
-    249
-   ]
-  }
+  "used m": 0.2,
+  "trip m": 0.16,
+  "gap in sd": 3.1,
+  "true shift at trip, 2 sd low, m": 0.134
  },
  "tilt_after_settling_deg": {
   "10 mm": [
@@ -290,7 +386,7 @@
   ],
   "present sensors, +/-0.8 over temperature; motion error rough, 0.3 deg; mean 0 s; trip 21.0": [
    20.5,
-   345.7,
+   344.8,
    98
   ],
   "present sensors, +/-0.8 over temperature; motion error rough, 0.3 deg; mean 0.5 s; trip 21.0": [
@@ -373,6 +469,16 @@
   "fastest body rotation deg/s": 1.4,
   "gained in a 0.5 s mean, half the window, deg": 0.36
  },
+ "foot_threshold": {
+  "reading needed kN": 25.0,
+  "sensor error at 20 kN (package A estimate)": 2.5,
+  "true load at a reading of 25 when the leg leans, corrected by joint angles": [
+   22.5,
+   27.5
+  ],
+  "true load at least, even if the correction is wrong by its full range 0.58-1.10": 11.9,
+  "lightest foot held by steering": 30.0
+ },
  "ankle_sensor_need": {
   "load change to see in 17 ms, kN": 9.4,
   "proof load, highest static share x 1.1 kN": 209,
@@ -410,129 +516,198 @@
  "margin_error_all": {
   "1 sd mm": 25,
   "mean mm": 0,
-  "1 in 740 mm": -79
+  "1 in 740 mm": -80
  },
- "rock_500kg_mm": 34,
+ "rock_500kg_mm": 36,
  "cop_check_mm": [
   46,
   44
  ],
  "cut_all_feet": [
-  3.07,
-  1.99
+  2.89,
+  1.87
  ],
  "cut_leg_lost": {
-  "L1": 2.18,
-  "L2": 3.07,
-  "L3": 3.07,
-  "L4": 2.39,
-  "R1": 2.18,
-  "R2": 3.07,
-  "R3": 3.07,
-  "R4": 2.38
+  "L1": 2.32,
+  "L2": 2.89,
+  "L3": 2.89,
+  "L4": 2.09,
+  "R1": 2.32,
+  "R2": 2.89,
+  "R3": 2.89,
+  "R4": 2.09
+ },
+ "wind_when_cutting": {
+  "80 kN chain": {
+   "stall sliding factor": 1.022,
+   "spare kN at 1.0": 3.1,
+   "gust m/s": 9.8,
+   "working factor": 1.471,
+   "spare kN at 1.3": 12.1,
+   "gust working m/s": 19.3,
+   "worn picks": 1.22,
+   "mass t": 72.7
+  },
+  "72 kN chain": {
+   "stall sliding factor": 1.131,
+   "spare kN at 1.0": 16.7,
+   "gust m/s": 22.7,
+   "working factor": 1.471,
+   "spare kN at 1.3": 12.1,
+   "gust working m/s": 19.3,
+   "worn picks": 1.22,
+   "mass t": 72.7
+  }
  },
  "proof_load": {
   "highest static share in the coming stance kN": [
-   98,
-   190
+   104,
+   184
   ],
   "load that can be applied kN": [
-   239,
-   392
+   236,
+   364
   ],
   "ratio min / median": [
-   1.73,
-   2.03
+   1.7,
+   1.97
   ],
   "share of landings that reach 1.1": 1.0
  },
  "vent_test_s": 0.058,
- "phase, level pairs, stride 0.8": {
-  "phase s": 1.07,
-  "swing s": 0.77,
-  "left for transfer s": 0.3,
-  "seat test fits": true,
-  "full test fits": false,
-  "speed with full test m/s": 0.22
- },
- "phase, level pairs, stride 1.0 (params swing)": {
+ "phase, level pairs, stride 1.0, 0.25 m/s": {
   "phase s": 1.33,
-  "swing s": 0.8,
-  "left for transfer s": 0.53,
+  "swing s": 0.82,
+  "left for transfer s": 0.52,
   "seat test fits": true,
   "full test fits": true,
-  "speed with full test m/s": 0.269
+  "speed with full test m/s": 0.265
  },
- "phase, level pairs, stride 1.0, B shortest swing": {
-  "phase s": 1.33,
+ "phase, 25 deg wave, stride 1.0, 0.10 m/s": {
+  "phase s": 1.43,
   "swing s": 0.86,
-  "left for transfer s": 0.48,
+  "left for transfer s": 0.57,
   "seat test fits": true,
   "full test fits": true,
-  "speed with full test m/s": 0.257
+  "speed with full test m/s": 0.11
  },
- "phase, 25 deg wave, stride 0.8": {
-  "phase s": 1.14,
-  "swing s": 0.89,
-  "left for transfer s": 0.25,
+ "phase, 25 deg sideways, stride 0.5, 0.05 m/s": {
+  "phase s": 1.43,
+  "swing s": 0.96,
+  "left for transfer s": 0.47,
+  "seat test fits": true,
+  "full test fits": true,
+  "speed with full test m/s": 0.051
+ },
+ "phase, 25 deg sideways, stride 0.5, at the 0.10 m/s of R07": {
+  "phase s": 0.71,
+  "swing s": 0.96,
+  "left for transfer s": -0.25,
   "seat test fits": false,
   "full test fits": false,
-  "speed with full test m/s": 0.086
+  "speed with full test m/s": 0.051
  },
- "phase, 25 deg wave, stride 1.0": {
-  "phase s": 1.43,
-  "swing s": 0.99,
-  "left for transfer s": 0.44,
+ "phase, 25 deg wave, stride 0.8, 0.10 m/s, same swing": {
+  "phase s": 1.14,
+  "swing s": 0.86,
+  "left for transfer s": 0.28,
   "seat test fits": true,
-  "full test fits": true,
-  "speed with full test m/s": 0.1
+  "full test fits": false,
+  "speed with full test m/s": 0.088
  },
- "react, pressure wired to the leg-pair safety controller, 5 ms task": {
-  "fault to shut ms": 86,
-  "after detection ms": 69,
-  "load kept %, foot stiffness 10 MN/m": 76,
-  "same, 16.3 MN/m on hard floor": 61
+ "reaction_by_load": [
+  {
+   "case": "mean load, nominal pose",
+   "load_kN": 94,
+   "bar": 41,
+   "trip_bar": 4.0,
+   "detect_ms": 17,
+   "fault_to_shut_ms": 91,
+   "same_valves_20pct_slower": 102,
+   "if_rate_is_proportional_to_pressure": 112,
+   "old_fixed_10_bar_ms": 118,
+   "old_fixed_10_bar_proportional": 170
+  },
+  {
+   "case": "light leg, worst reach",
+   "load_kN": 124,
+   "bar": 101,
+   "trip_bar": 4.1,
+   "detect_ms": 11,
+   "fault_to_shut_ms": 85,
+   "same_valves_20pct_slower": 96,
+   "if_rate_is_proportional_to_pressure": 90,
+   "old_fixed_10_bar_ms": 101,
+   "old_fixed_10_bar_proportional": 113,
+   "load_kept_pct_floor_rock": [
+    76,
+    54
+   ]
+  },
+  {
+   "case": "heavy leg, worst reach",
+   "load_kN": 197,
+   "bar": 161,
+   "trip_bar": 6.4,
+   "detect_ms": 13,
+   "fault_to_shut_ms": 87,
+   "same_valves_20pct_slower": 98,
+   "if_rate_is_proportional_to_pressure": 90,
+   "old_fixed_10_bar_ms": 95,
+   "old_fixed_10_bar_proportional": 99,
+   "load_kept_pct_floor_rock": [
+    81,
+    63
+   ]
+  },
+  {
+   "case": "230 bar, the earlier single case",
+   "load_kN": null,
+   "bar": 230,
+   "trip_bar": 9.2,
+   "detect_ms": 16,
+   "fault_to_shut_ms": 90,
+   "same_valves_20pct_slower": 101,
+   "if_rate_is_proportional_to_pressure": 90,
+   "old_fixed_10_bar_ms": 91,
+   "old_fixed_10_bar_proportional": 91
+  }
+ ],
+ "reaction_chain_ms": {
+  "after detection, supervisor": 74,
+  "after detection, leg-pair controller (5 ms task)": 69,
+  "sensor": 3,
+  "supervisor": 15,
+  "output": 1,
+  "pilot": 15,
+  "seat": 40
  },
- "react, same, 10 ms task": {
-  "fault to shut ms": 96,
-  "after detection ms": 79,
-  "load kept %, foot stiffness 10 MN/m": 73,
-  "same, 16.3 MN/m on hard floor": 56
- },
- "react, same, 10 ms task, pilot 30 ms": {
-  "fault to shut ms": 111,
-  "after detection ms": 94,
-  "load kept %, foot stiffness 10 MN/m": 69,
-  "same, 16.3 MN/m on hard floor": 49
- },
- "react, pressure over CAN to one central controller, 10 ms": {
-  "fault to shut ms": 127,
-  "after detection ms": 110,
-  "load kept %, foot stiffness 10 MN/m": 64,
-  "same, 16.3 MN/m on hard floor": 42
- },
- "react, 5 mm cylinder movement on CAN encoders": {
-  "fault to shut ms": 225,
-  "after detection ms": 91,
-  "load kept %, foot stiffness 10 MN/m": 37,
-  "same, 16.3 MN/m on hard floor": -3
- },
- "react_plus20": {
-  "5 ms task, valves 20 % slower ms": 97,
-  "10 ms task, pilot 30 ms, valves 20 % slower ms": 125
+ "react_guarantee_ms": {
+  "guaranteed for every loaded leg": 112,
+  "rejected: CAN to one central controller": 126,
+  "if the analogue modules update every 200 ms (old firmware)": 291
  },
  "gait_stop_mm": {
   "body": 28,
   "swing foot": 256
  },
  "feed_delay_ms": {
-  "calculated": 86,
-  "with pilot and seat 20 % slower": 97,
-  "guaranteed": 100,
+  "oil supply shut, either channel (seat valves SV, 15 ms)": 41,
+  "arm holding valves shut (pilot 15, seat 40)": 81,
+  "arm main shut-off AV1/AV2 (39 ms, package B)": 65,
+  "guaranteed, either channel alone": 60,
   "sensor_and_filter": 10,
-  "controller": 20,
+  "supervisor": 15,
   "output": 1,
-  "pilot": 15,
-  "seat": 40
+  "seat_valve": 15
+ },
+ "speed_trip": {
+  "encoder step deg (120 deg over 12 bit, ASSUMED)": 0.029,
+  "drum step at 5.05 m, mm": 2.6,
+  "time to see it over 24 mm/s, three steps, ms": {
+   "25 mm/s": 1549,
+   "49 mm/s": 267,
+   "67 mm/s": 165
+  }
  }
 }

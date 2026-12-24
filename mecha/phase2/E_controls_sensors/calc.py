@@ -1,5 +1,5 @@
 """Package E calculations other than the gait (gait_check.py) and the safety functions (calc_safety.py): load sharing, loops, centre-of-mass error,
-cutting stance, landing test, reaction time. SI, kN, m, bar. Assumed inputs are marked A-E. A few seconds."""
+cutting stance and wind, landing test, reaction time against leg load. SI, kN, m, bar. Assumed inputs are marked A-E. A few seconds."""
 import math,json,time; import numpy as np; from scipy.optimize import linprog,brentq
 from gait_check import *
 t0=time.time(); rng=np.random.default_rng(1); R={}
@@ -59,15 +59,25 @@ for Td in (.010,.015,.035):
     b=max(((yaw(Kv,Kp,Td)>=.35)*Kv,yaw(Kv,Kp,Td),Kv,Kp) for Kv in np.arange(.5,14,.5) for Kp in np.arange(0,.12,.004)); best[f'{Td*1e3:.0f} ms']={'position gain 1/s':float(b[2]) if b[0] else None,'damping':round(b[1],2),'pressure gain':round(float(b[3]),3)}
 nk=max((Kv for Kv in np.arange(.1,14,.1) if yaw(Kv,0,.015)>=.35),default=0); out('yaw_no_pressure_feedback',{'damping at gain 2/s':round(z0,2),'highest gain for damping 0.35':round(float(nk),1)},'leg yaw 3.7 Hz (package B), position loop alone'); out('yaw_with_pressure_feedback',best,'with washed-out pressure feedback (0.3 Hz), highest gain that keeps damping 0.35, by loop delay')
 print('--- 2b lean limit'); G=json.load(open(HERE/'gait_check_results.json'))
-W4=(LD['joints']['pressure_bar_W4']['hip'],LD['foot']['W4_leg_lost_static_vertical'])
-hp=lambda k_: G[k_]['bar_leg_lost_worst_reach'][0]; brief=lambda k_: {'worst surviving foot kN':G[k_]['foot_kN'][1],'hip bar at worst reach (W4 scaled by foot load)':hp(k_),'pressures in the pose, hip knee yaw':G[k_]['bar_leg_lost'],'margin after losing a leg m':G[k_]['leg_lost'],'at or below 332':bool(hp(k_)<=P_REL)}
-for nm,kk in (('normal, 20 deg lean','4 25 deg astern, stride 1.0'),('trip, 21 deg and 0.10 m','T 4 25 deg astern, stride 1.0'),('trip, start from square','T 8 25 deg start from square stance, stride 0.8'),('no levelling','S levelling only 0 deg')): out('lean_'+nm,brief(kk),nm)
-rel=[k_ for k_ in G if k_[0] in '123456789T' and not k_.startswith('15')]; wl=max(rel,key=hp); ww=max(rel,key=lambda k_:max(G[k_]['bar_with_0p47'])); out('released_all',{'manoeuvres and trip repeats':len(rel),'any fail':[k_ for k_ in rel if G[k_]['fails']],'highest walking bar':[ww,max(G[ww]['bar_with_0p47'])],'highest after a leg loss, worst reach':[wl,hp(wl)],'highest after a leg loss, in the pose':max(max(G[k_]['bar_leg_lost']) for k_ in rel),'lowest margins':[min(G[k_]['margin'] for k_ in rel),min(G[k_]['leg_lost'] for k_ in rel)],'highest foot after a leg loss kN':max(G[k_]['foot_kN'][1] for k_ in rel),'W4 kN':W4[1]},'released manoeuvres, normal and at the trip')
-SHF={x:hp(f'S lean at trip, uphill shift {x}, astern') for x in ('0.00','0.08','0.12')}; SHF['0.10']=hp('T 4 25 deg astern, stride 1.0'); out('shift_monitor',{'hip bar astern at 21 deg after a leg loss, by shift':SHF,'lowest relief opening':P_REL,'shift error 1 sd mm (joint angles and tilt, section 3)':13,'trip below, measured m':SHT,'true shift at trip, 2 sd low, m':HID},'uphill shift check')
-HR={}
-for k_ in G:
-    if k_[0]=='H': a_=k_[2:k_.rindex(',')]; HR.setdefault(a_,{})[k_[k_.rindex(',')+2:]]=[hp(k_),max(G[k_]['bar_leg_lost']),G[k_]['leg_lost'],max(G[k_]['bar_with_0p47'])]
-out('hidden_errors',HR,'sensor errors at the trip: hip bar at worst reach, highest in the pose, lost-leg margin m, walking bar')
+S=json.load(open(HERE/'gait_starts_results.json')); rows=[]
+for src,d_ in (('steady',G),('start',S)):
+    for k_,v in d_.items():
+        if not isinstance(v,dict) or 'fails' not in v: continue
+        if src=='steady':
+            if k_[:2]=='15' or k_[0] not in '123456789T': continue
+            grp='trip' if k_[0]=='T' else 'normal'; rows.append(dict(src=src,name=k_,grp=grp,standing=v['margin'],lost=min(v['leg_lost'],v['controller_lost']),foot_walk=v['foot_kN'][0],foot_lost=max(v['foot_kN'][1],v['foot_controller_lost_kN']),bar_walk=max(v['bar_with_0p47']),bar_reach=v['bar_leg_lost_worst_reach'][0],bar_pose=max(v['bar_leg_lost']),hip_pose=max(v['bar_leg_lost'][0],v['bar_controller_lost'][0]),hip_any=v['hip_if_W4_on_any_foot'],belly=v['belly'],ballast=v['ballast'],yaw=max(map(abs,v['yaw'])),fails=v['fails']))
+        else:
+            grp={'X':'rejected','S':'other order','H':'hidden sensor error','W':'wind'}.get(k_[0],'trip' if k_[:2]=='T ' else 'normal') if k_[:2] in ('X ','S ','H ','W ','WH','T ') else 'normal'; grp='trip' if k_[:2]=='T ' else grp
+            rows.append(dict(src=src,name=k_,grp=grp,standing=v['standing'],lost=min(v['leg_lost'],v['controller_lost']) if grp!='x' else 0,foot_walk=v['foot_walking_kN'],foot_lost=v['foot_leg_lost_kN'],bar_walk=v['bar_walking'],bar_reach=v['bar_leg_lost_worst_reach'],bar_pose=v['bar_leg_lost_pose'],hip_pose=v['hip_leg_lost_pose'],hip_any=v['hip_if_W4_on_any_foot'],belly=v['belly_ballast_m'][0],ballast=v['belly_ballast_m'][1],yaw=max(map(abs,v['yaw'])),fails=v['fails']))
+for grp in ('normal','trip','hidden sensor error','wind'):
+    q_=[r for r in rows if r['grp']==grp]; ex=lambda k_,f_: (lambda r:[r[k_],r['name']])(f_(q_,key=lambda r:r[k_])); out('worst_'+grp,{'rows':len(q_),'fails':[r['name'] for r in q_ if r['fails']],**{k_:ex(k_,min) for k_ in ('standing','lost','belly','ballast')},**{k_:ex(k_,max) for k_ in ('foot_walk','foot_lost','bar_walk','bar_reach','bar_pose','hip_pose','hip_any','yaw')}},f'worst over {grp} rows, steady and from a square start')
+out('rejected_or_failing_rows',{k_:v['fails'] for d_ in (G,S) for k_,v in d_.items() if isinstance(v,dict) and v.get('fails')},'every failing row in the two gait files'); BP=387.      # kN, load a leg settles at after package B's sudden leg loss at 485 kN
+ha=max(r['hip_any'] for r in rows if r['grp']!='rejected'); out('hip_rule',{'highest static hip bar in the pose':max(r['hip_pose'] for r in rows if r['grp']!='rejected'),f'if {BP:.0f} kN stood on any foot position used':round(ha*BP/F4),'limit':P_HIP,'bar per kN allowed at 387 kN':round(P_HIP/BP,3)},'280 bar rule')
+tb=[]
+for deg_ in (-21,0,21):
+    r_=np.arange(.9,2.2,.01); w_=[max(float(bar(CYL['hip'],*[float(x) for x in torques(l,a_,d_,BP,math.tan(rd(deg_))*BP)[:3]])) if np.isfinite(torques(l,a_,d_,BP,0.)[0]) else 0. for d_ in np.linspace(.96,2.44,12)) for a_ in r_]; ok_=[a_ for a_,x in zip(r_,w_) if x<=P_HIP]; tb.append([deg_,round(float(max(ok_)),2) if ok_ else None])
+out('reach_limit_table',tb,'largest reach from the hip joint, m, at which 387 kN stays within 280 bar at every height used (0.96-2.44 m), by lean of the load in the leg plane, deg (+ pushes the foot load outward)')
+sd=13.; out('shift_monitor',{'used m':SHL[0],'trip m':SHL[1],'gap in sd':round((SHL[0]-SHL[1])*1e3/sd,1),'true shift at trip, 2 sd low, m':round(SHL[1]-HID,3)},'uphill shift check (13 mm 1 sd from joint angles and tilt, section 3)')
 print('--- 2c false trips at 21 deg. The body is levelled to 20 deg on the mean of the front and rear unit, so a shared offset shifts the true lean, not the reading; a difference between them shows as half')
 def tilt(drop,T=3.):
     """measured body tilt (deg, roll and pitch combined) after foot L2 settles; sharing and body loops on"""
@@ -94,10 +104,10 @@ print('  false trips an hour on rubble (30 mm settlement, 1 sd): median, 95 % wo
 for k_,v_ in FT_.items(): print('   ',k_,v_)
 R['false_trips_per_hour_median_95pct_shareofmachines']=FT_
 rate_=.17/6.8*180/math.pi; out('runaway_lean',{'fastest body rotation deg/s':round(rate_,1),'gained in a 0.5 s mean, half the window, deg':round(rate_*.25,2)},'one side driven at 0.17 m/s across the 6.8 m track (ASSUMED worst): why an unfiltered second trip at 21.4 deg is kept')
-print('--- 2d ankle load sensor'); dN=.0028*17*197; out('ankle_sensor_need',{'load change to see in 17 ms, kN':round(dN,1),'proof load, highest static share x 1.1 kN':209,'axial reading / true vertical at 10 and 33 deg leg tilt, 0.47 side load':[[round(math.cos(rd(a_))+x_*KH*math.sin(rd(a_)),2) for x_ in (-1,1)] for a_ in (10,33)]},'ankle load sensor')
+print('--- 2d ankle load sensor'); dN=.0028*17*197; TH=25.; q20=[(TH-2*2.5)/x for x in (.58,1.10)]; out('foot_threshold',{'reading needed kN':TH,'sensor error at 20 kN (package A estimate)':2.5,'true load at a reading of 25 when the leg leans, corrected by joint angles':[round(TH-2.5,1),round(TH+2.5,1)],'true load at least, even if the correction is wrong by its full range 0.58-1.10':round((TH-2.5)*.58/1.10,1),'lightest foot held by steering':FLOOR},'foot load threshold'); out('ankle_sensor_need',{'load change to see in 17 ms, kN':round(dN,1),'proof load, highest static share x 1.1 kN':209,'axial reading / true vertical at 10 and 33 deg leg tilt, 0.47 side load':[[round(math.cos(rd(a_))+x_*KH*math.sin(rd(a_)),2) for x_ in (-1,1)] for a_ in (10,33)]},'ankle load sensor')
 print('--- 3 centre-of-mass and margin error (Monte Carlo, worst case of gait_check case 3)')
-S3=Sim(Terr(slope(315)),walk(1.,8),WAVE,sway=SWU,press=False); ids=[0,1,4,5,6,7]; F0=np.array([S3.foot(i,((0-1-S3.sw[i])//8)*8+S3.sw[i]+1) for i in ids]); q,psi,g=S3.at(0); Rb=basis(g*math.tan(rd(20))/math.tan(rd(25)),psi)
-v=F0@Rb[:,2]; Q3=np.array([*(q+SWU*g/np.linalg.norm(g)),0]); Q3[2]=((F0-Q3)@Rb[:,2]).mean()/Rb[2,2]; gc=Q3+Rb@(CG-np.array([XR,0,0])); m0=mrg(F0,gc,ACC); print('margin before error',round(float(m0),3))
+S3=Sim(Terr(slope(315)),walk(1.,8),WAVE,sway=SHL[0],press=False); ids=[0,1,4,5,6,7]; F0=np.array([S3.foot(i,((0-1-S3.sw[i])//8)*8+S3.sw[i]+1) for i in ids]); q,psi,g=S3.at(0); Rb=basis(g*math.tan(rd(20))/math.tan(rd(25)),psi)
+v=F0@Rb[:,2]; Q3=np.array([*(q+SHL[0]*g/np.linalg.norm(g)),0]); Q3[2]=((F0-Q3)@Rb[:,2]).mean()/Rb[2,2]; gc=Q3+Rb@(CG-np.array([XR,0,0])); m0=mrg(F0,gc,ACC); print('margin before error',round(float(m0),3))
 def mc(which='all',sj=.25,simu=.20,smod=(.015,.015,.03),fluid=.05,mud=100,cargo=0.,n=6000):
     """A-E6 1 sd: joint angle 0.25 deg (sensor +/-0.1 at 20 C, drift, mounting), tilt 0.20 deg, weighed mass model 15/15/30 mm, fuel and water level 5 %, mud 100 kg per leg"""
     e=[]
@@ -116,7 +126,7 @@ for w in ('joint angles','body tilt','mass model','fluids and mud','all'): out('
 mg=[]
 for a in range(0,360,30): dg=np.array([5.5,-1.15,1.5])-CG; dg=dg*500/MASS; mg.append(float(np.hypot(*dg[:2])))
 out('rock_500kg_mm',round(max(mg)*1e3),'centre-of-mass shift from 500 kg of rock left on the rake arm, mm'); out('cop_check_mm',[round(s1*math.sqrt((X[:,i]**2).sum())/W*1e3) for i in (0,1)],'independent check: centre of pressure from the eight foot loads, 1 sd x, y, one reading, mm')
-print('--- 4 cutting stance, all force directions, 10 deg'); Mx,cg0=f.masses(c,'mine'); th10=rd(10); dirs=np.array([u for _,u in f.tool_forces(c['tool'],np.array([-1.,0,0]),1.,1.,'any')])
+print('--- 4 cutting stance, all force directions, 10 deg'); Mx,cg0=f.masses(c,'mine'); Mx=72000.; th10=rd(10); dirs=np.array([u for _,u in f.tool_forces(c['tool'],np.array([-1.,0,0]),1.,1.,'any')])      # 72 t: lightest cutting mass (D-22), not the 76.5 t ceiling
 def tip(ids,F):
     b=99
     for cn,p in c['tool']['cut_points'].items():
@@ -126,27 +136,37 @@ def tip(ids,F):
             if mf>0: b=min(b,-mg/mf)
     return round(float(b),2)
 FW=f.working_force_kN(c['tool']); A8=list(range(8)); out('cut_all_feet',[tip(A8,FW),tip(A8,80.)],'tipping factor at rated power and at stall (limits 1.5, 1.1)'); out('cut_leg_lost',{IDS[i]:tip([j for j in A8 if j!=i],FW) for i in A8},'R29 tipping factor with that leg lost (limit 1.0)')
+LM=[json.loads(x) for x in open(HERE.parent/'loads/light_mass_results.txt') if x.strip()]; vw=lambda kN: math.sqrt(2e3*max(kN,0)/1.25/(1.3*40)); WC={}
+for r_ in LM:
+    F_=r_['chain_force_kN']; m_=F_*math.sqrt(2)*1.25; q_=FW*math.sqrt(2)*1.25; a1,a2=(r_['LC2_stall_any'][1]-1.)*m_,(r_['LC1_working_any'][1]/1.3-1)*q_; WC[f'{F_:.0f} kN chain']={'stall sliding factor':r_['LC2_stall_any'][1],'spare kN at 1.0':round(a1,1),'gust m/s':round(vw(a1),1),'working factor':r_['LC1_working_any'][1],'spare kN at 1.3':round(a2,1),'gust working m/s':round(vw(a2),1),'worn picks':r_['LC1w_worn_picks_any'][1],'mass t':r_['mass_t']}
+out('wind_when_cutting',WC,'cutting: side force left before sliding on 10 deg, any direction, as wind speed (shape 1.3, 40 m2 ASSUMED; all of the spare given to wind)')
 print('--- 5 landing test: load that can be put on the new foot, 25 deg, case 3'); rat=[]
 for a in range(0,360,45):
-    S_=Sim(Terr(slope(a)),walk(1.,8),WAVE,sway=SWU,press=False); td=lambda j,kk: ((kk-1-S_.sw[j])//8)*8+S_.sw[j]+1
-    def gp(tt): q,psi,g=S_.at(tt); Rb=basis(g*math.tan(rd(20))/math.tan(rd(25)),psi); return (np.array([*(q+SWU*g/np.linalg.norm(g)),0])+Rb@(CG-np.array([XR,0,0])))[:2]
+    S_=Sim(Terr(slope(a)),walk(1.,8),WAVE,sway=SHL[0],press=False); td=lambda j,kk: ((kk-1-S_.sw[j])//8)*8+S_.sw[j]+1
+    def gp(tt): q,psi,g=S_.at(tt); Rb=basis(g*math.tan(rd(20))/math.tan(rd(25)),psi); return (np.array([*(q+SHL[0]*g/np.linalg.norm(g)),0])+Rb@(CG-np.array([XR,0,0])))[:2]
     for kp in range(8,16):
-        i=IDS.index(WAVE[kp%8][0]); Fz=np.array([S_.foot(j,kp+1 if j==i else td(j,kp)) for j in range(8)]); r=linprog(-np.eye(8)[i],A_eq=np.vstack([np.ones(8),Fz[:,:2].T]),b_eq=W*np.r_[1,gp(kp+1)],bounds=[(20,None)]*8); pk=0
+        i=IDS.index(WAVE[kp%8][0]); Fz=np.array([S_.foot(j,kp+1 if j==i else td(j,kp)) for j in range(8)]); r=linprog(-np.eye(8)[i],A_eq=np.vstack([np.ones(8),Fz[:,:2].T]),b_eq=W*np.r_[1,gp(kp+1)],bounds=[(25,None)]*8); pk=0
         for kk in range(kp+1,kp+8):
             idd=[j for j in range(8) if IDS[j] not in WAVE[kk%8]]; Fk=np.array([S_.foot(j,td(j,kk)) for j in idd]); pk=max([pk]+[f.loads(Fk[:,:2],gp(kk+x),W)[idd.index(i)] for x in (0.,1.)])
         rat.append((-r.fun/pk,pk,-r.fun))
-rat=np.array(rat); out('proof_load',{'highest static share in the coming stance kN':[round(float(rat[:,1].min())),round(float(rat[:,1].max()))],'load that can be applied kN':[round(float(rat[:,2].min())),round(float(rat[:,2].max()))],'ratio min / median':[round(float(rat[:,0].min()),2),round(float(np.median(rat[:,0])),2)],'share of landings that reach 1.1':round(float((rat[:,0]>=1.1).mean()),2)},'proof load, other feet kept above 20 kN')
-print('--- 6 phase time against the landing test'); GL=c['gait_level']; SWL=.8/(3*.275)-.20; SWD=.8/(7*.105)-.20; KS=(1/(3*.315)-.20)/SWL     # shortest swing from package B speed limits: 0.275 level, 0.105 downhill, 0.315 level at 1.0 m stride
+rat=np.array(rat); out('proof_load',{'highest static share in the coming stance kN':[round(float(rat[:,1].min())),round(float(rat[:,1].max()))],'load that can be applied kN':[round(float(rat[:,2].min())),round(float(rat[:,2].max()))],'ratio min / median':[round(float(rat[:,0].min()),2),round(float(np.median(rat[:,0])),2)],'share of landings that reach 1.1':round(float((rat[:,0]>=1.1).mean()),2)},'proof load, other feet kept above 25 kN')
+print('--- 6 phase time against the landing test'); GL=c['gait_level']; VB=(.265,.110,.051); SWL,SWD,SWS=1/(3*VB[0])-.44,1/(7*VB[1])-.44,.5/(7*VB[2])-.44     # shortest swing left by package B's speed limits (its section 2: level, up and down 25 deg, sideways) with 0.44 s transfer
 need=dict(pilot_and_prefill_seat=.07,preload_076l_at_300_l_min=.15,hold=.05); nt=sum(need.values()); full=nt+.17      # A-E7 0.10 s to proof load, 0.07 s settlement watch
-print(f'  shortest swing at 0.8 m stride: level {SWL:.2f}, downhill {SWD:.2f} s; x{KS:.2f} at 1.0 m'); print(f'  seat test {nt:.2f} s, with proof load and settlement watch {full:.2f} s')
+print(f'  shortest swing: level {SWL:.2f}, 25 deg {SWD:.2f}, sideways on 25 deg {SWS:.2f} s'); print(f'  seat test {nt:.2f} s, with proof load and settlement watch {full:.2f} s')
 vent=.024+.010+.024; out('vent_test_s',vent,'proving a holding valve by itself: valve side vented (24 ms step), read, refilled; fits the 0.07 s settlement watch'); print('  shares the watch time, so it needs the full test')
-for nm,S_,N,v,sw in (('level pairs, stride 0.8',.8,4,.25,SWL),('level pairs, stride 1.0 (params swing)',GL['stride_m'],4,.25,GL['swing_s']),('level pairs, stride 1.0, B shortest swing',1.,4,.25,SWL*KS),('25 deg wave, stride 0.8',.8,8,.10,SWD),('25 deg wave, stride 1.0',1.,8,.10,SWD*KS)): tp=S_/(N-1)/v; out('phase, '+nm,{'phase s':round(tp,2),'swing s':round(sw,2),'left for transfer s':round(tp-sw,2),'seat test fits':bool(tp-sw>=nt-.005),'full test fits':bool(tp-sw>=full-.005),'speed with full test m/s':round(S_/(N-1)/(sw+full),3)},nm)
-print('--- 7 reaction: spool stuck open to tank on a loaded stance leg (package B: 28 % of the load gone 0.10 s after the fault at 180 mm bore; same force rate, lower pressure rate at the present bore)')
-SB=(180/CYL['hip']['bore'])**2; rate=.28*230/100.*SB; thr=10.; vc=127/6e4/(2*area(CYL['hip']['bore']))       # bar/ms; bar; m/s
-dt_=thr/rate       # pilot off-time 10-15 ms from the RE 22058 excerpt (coil switched without a freewheel diode); package B allowed 30. Seat 40 ms: package B, not measured
-for nm,ch in (('pressure wired to the leg-pair safety controller, 5 ms task',dict(detect=dt_,sensor_filter=3,controller=10,output=1,pilot=15,seat=40)),('same, 10 ms task',dict(detect=dt_,sensor_filter=3,controller=20,output=1,pilot=15,seat=40)),('same, 10 ms task, pilot 30 ms',dict(detect=dt_,sensor_filter=3,controller=20,output=1,pilot=30,seat=40)),('pressure over CAN to one central controller, 10 ms',dict(detect=dt_,sensor_filter=3,node=10,bus=10,controller=20,output=12,pilot=15,seat=40)),('5 mm cylinder movement on CAN encoders',dict(detect=5e-3/vc*1e3,sensor=10,bus=5,controller=20,output=1,pilot=15,seat=40))):
-    T_=sum(ch.values()); out('react, '+nm,{'fault to shut ms':round(T_),'after detection ms':round(T_-ch['detect']),'load kept %, foot stiffness 10 MN/m':round(100-.28*T_),f"same, {ks['bench floor']/1e3:.1f} MN/m on hard floor":round(100-.28*ks['bench floor']/1e4*T_)},nm)
-out('react_plus20',{'5 ms task, valves 20 % slower ms':round(dt_+3+10+1+1.2*55),'10 ms task, pilot 30 ms, valves 20 % slower ms':round(dt_+3+20+1+1.2*70)},'fault to shut'); out('gait_stop_mm',{'body':round(.25*110),'swing foot':round(1.0*4/3/.858*1.5*110)},'travel in 0.11 s at 0.25 m/s, mm (then B: foot runs on 0.10 m)')
+for nm,S_,N,v,sw in (('level pairs, stride 1.0, 0.25 m/s',1.,4,.25,SWL),('25 deg wave, stride 1.0, 0.10 m/s',1.,8,.10,SWD),('25 deg sideways, stride 0.5, 0.05 m/s',.5,8,.05,SWS),('25 deg sideways, stride 0.5, at the 0.10 m/s of R07',.5,8,.10,SWS),('25 deg wave, stride 0.8, 0.10 m/s, same swing',.8,8,.10,SWD)): tp=S_/(N-1)/v; out('phase, '+nm,{'phase s':round(tp,2),'swing s':round(sw,2),'left for transfer s':round(tp-sw,2),'seat test fits':bool(tp-sw>=nt-1e-9),'full test fits':bool(tp-sw>=full-1e-9),'speed with full test m/s':round(S_/(N-1)/(sw+full),3)},nm)
+print('--- 7 reaction: spool stuck open to tank on a stance leg. Force rate at 230 bar from package B (28 % of the load in 0.10 s at 180 mm bore, scaled to 190); flow through the open spool goes with the square root of pressure')
+SB=(180/CYL['hip']['bore'])**2; k7=.28*230/100.*SB/math.sqrt(230.); bpk=W4B[0]; CH=dict(sensor=3,supervisor=15,output=1,pilot=15,seat=40); CH2=dict(sensor=3,controller=10,output=1,pilot=15,seat=40); aft=sum(CH.values())
+# supervisor 15 ms: safe analogue filter 1, bus and logic cycles, output update: ASSUMED budget, to be proven. Pilot 10-15 ms from the RE 22058 excerpt; seat 40 ms package B limit, not measured
+KB={124:((85,76,54),(100,72,46),(200,44,0)),197:((85,81,64),(100,78,57),(200,56,14))}      # package B section 4: load kept %, floor 14.8 MN/m and bare rock, worst reach
+RT=[]
+for N,p0,nm in ((Fm,pst,'mean load, nominal pose'),(124.,124*bpk,'light leg, worst reach'),(197.,197*bpk,'heavy leg, worst reach'),(None,230.,'230 bar, the earlier single case')):
+    old=lambda d_: 2/k7*(math.sqrt(p0)-math.sqrt(p0-d_)); thr=max(4.,.04*p0); lin=lambda d_: d_/(.28*SB*p0/100.); t1,t0_=old(thr),old(10.); T1=t1+aft; r_=dict(case=nm,load_kN=None if N is None else round(N),bar=round(p0),trip_bar=round(thr,1),detect_ms=round(t1),fault_to_shut_ms=round(T1),same_valves_20pct_slower=round(T1+11),if_rate_is_proportional_to_pressure=round(lin(thr)+aft),old_fixed_10_bar_ms=round(t0_+aft),old_fixed_10_bar_proportional=round(lin(10.)+aft))
+    if N in KB: xs,a_,b_=zip(*KB[N]); r_['load_kept_pct_floor_rock']=[round(float(np.interp(T1,xs,y))) for y in (a_,b_)]
+    RT.append(r_); print('  ',r_)
+R['reaction_by_load']=RT; out('reaction_chain_ms',{'after detection, supervisor':aft,'after detection, leg-pair controller (5 ms task)':sum(CH2.values()),**CH},'chain after detection'); out('react_guarantee_ms',{'guaranteed for every loaded leg':max(max(r_['fault_to_shut_ms'],r_['if_rate_is_proportional_to_pressure']) for r_ in RT),'rejected: CAN to one central controller':round(RT[3]['detect_ms']+3+10+10+20+12+55),'if the analogue modules update every 200 ms (old firmware)':round(max(r_['fault_to_shut_ms'] for r_ in RT)+200)},'fault to valves shut')
+out('gait_stop_mm',{'body':round(.25*110),'swing foot':round(1.0*4/3/.858*1.5*110)},'travel in 0.11 s at 0.25 m/s, mm (then B: foot runs on 0.10 m)')
 print('--- 8 feed-force limiter: delay budget. The force response itself is in feed_check.py, on package C model')
-Tf=dict(sensor_and_filter=10,controller=20,output=1,pilot=15,seat=40); T0=sum(Tf.values()); out('feed_delay_ms',{'calculated':T0,'with pilot and seat 20 % slower':T0+11,'guaranteed':100,**Tf},'push over the trip force to arm valves shut; the pilot and seat times are the leg-valve values')
+Tf=dict(sensor_and_filter=10,supervisor=15,output=1,seat_valve=15); T0=sum(Tf.values()); out('feed_delay_ms',{'oil supply shut, either channel (seat valves SV, 15 ms)':T0,'arm holding valves shut (pilot 15, seat 40)':T0+40,'arm main shut-off AV1/AV2 (39 ms, package B)':T0+24,'guaranteed, either channel alone':60,**Tf},'push over the trip force to feed stopped')
+r5=5.05; lsb=120/4096; ov=[25,49,67]; out('speed_trip',{'encoder step deg (120 deg over 12 bit, ASSUMED)':round(lsb,3),'drum step at 5.05 m, mm':round(rd(lsb)*r5*1e3,1),'time to see it over 24 mm/s, three steps, ms':{f'{v} mm/s':round(3*rd(lsb)*r5*1e3/max(v-20,1)*1e3) for v in ov}},'feed-speed trip from joint angles: slow at small overspeeds')
 json.dump(R,open(HERE/'calc_results.json','w'),indent=1,default=float); print('time',round(time.time()-t0,1),'s')

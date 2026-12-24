@@ -19,44 +19,61 @@ items:
   supplier: HYDAC
   source: S-E1
   status: '24 inputs read 4-20 mA direct, 12 more read 0-32 V through a 250 ohm shunt; 31 needed. TO VERIFY: 5 ms task, PFHd, safety rating of the shunt inputs'
-- id: E-24
-  name: PL e supervisor controller, two per channel (lift permission, landing proof, load holding, feed limiter)
-  assembly: CS
-  qty: 4
-  make_or_buy: buy
-  maker: HIMA
-  model: HIMatrix F35
-  unit_mass_kg: 1.2
-  unit_cost_gbp:
-    value: 6500
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 20
-    basis: engineering estimate, no quotation
-  supplier: HIMA
-  source: S-E20
-  status: '8 analogue inputs, 24 inputs, 8 outputs each; one channel needs 12 and 13. Excerpt for variant F35 011: 1.2 kg, -20 to 60 C. PFHd, output current and vibration rating TO VERIFY'
-- id: E-25
-  name: Spring-mounted heated tray for the four supervisor units, inside the main electrics box
+- id: E-24A
+  name: 'PL e supervisor, set A: logic X20cSL8100, 13 analogue modules X20cSA4430, 7 output modules X20cSO4120, 1 switch module X20cSI9100, X20 processor (type open), bases'
   assembly: CS
   qty: 1
+  make_or_buy: buy
+  maker: B&R
+  model: X20 coated safety modules
+  unit_mass_kg: 3.5
+  unit_cost_gbp:
+    value: 19350
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: B&R
+  source: S-E25
+  status: 'module mass 0.12 kg with base ASSUMED. TO VERIFY: analogue update time (200 ms with old firmware is far too slow), 15 ms from input to output, temperature and vibration, coil load per output'
+- id: E-24B
+  name: 'PL e supervisor, set B: logic X20cSL8100, 7 analogue modules X20cSA4430, 7 output modules X20cSO4120, 1 switch module X20cSI9100, X20 processor (type open), bases'
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: B&R
+  model: X20 coated safety modules
+  unit_mass_kg: 2.8
+  unit_cost_gbp:
+    value: 13950
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: B&R
+  source: S-E25
+  status: 'module mass 0.12 kg with base ASSUMED. TO VERIFY: analogue update time (200 ms with old firmware is far too slow), 15 ms from input to output, temperature and vibration, coil load per output'
+- id: E-25
+  name: Sprung, heated tray in its own sealed compartment, one for each supervisor set
+  assembly: CS
+  qty: 2
   make_or_buy: make
   maker: '-'
   model: '-'
-  unit_mass_kg: 3
+  unit_mass_kg: 4.5
   unit_cost_gbp:
-    value: 1200
+    value: 1500
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 8
     basis: engineering estimate, no quotation
   supplier: panel shop
   source: '-'
-  status: to design
+  status: to design; keeps the modules above 5 C and away from track shock
 - id: E-26
-  name: 'Pressure switch: WE pilot lines, 2 per leg, and arm shut-offs, 2'
+  name: 'Pressure switch: WE pilot lines, 2 per leg'
   assembly: CS
-  qty: 18
+  qty: 16
   make_or_buy: buy
   maker: various
   model: TO VERIFY
@@ -69,17 +86,17 @@ items:
     basis: engineering estimate, no quotation
   supplier: distributor
   source: '-'
-  status: model open
+  status: model open. The switches of the feed and arm shut-offs are in package B valves
 - id: E-27
-  name: Extra cable, supervisor to legs and to the hitch
+  name: Extra cable, supervisor to legs, feed valves and hitch
   assembly: CS
   qty: 1
   make_or_buy: make
   maker: igus cable
   model: chainflex CF9 / CF77.UL.D
-  unit_mass_kg: 10.9
+  unit_mass_kg: 25.3
   unit_cost_gbp:
-    value: 1900
+    value: 2900
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 10
@@ -87,6 +104,57 @@ items:
   supplier: harness shop
   source: S-E16
   status: to design
+- id: E-31
+  name: 'Second angle sensor: leg yaw 8, arm joints 2 each'
+  assembly: CS
+  qty: 14
+  make_or_buy: buy
+  maker: Novotechnik
+  model: RFC4800, 4-20 mA
+  unit_mass_kg: 0.15
+  unit_cost_gbp:
+    value: 260
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Novotechnik
+  source: S-E27
+  status: 290 y a channel (excerpt); mass with magnet and bracket ASSUMED; sealing and shock TO VERIFY
+- id: E-32
+  name: Wind sensor on the cab roof
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: various
+  model: ultrasonic anemometer, TO VERIFY
+  unit_mass_kg: 0.5
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 6
+    basis: engineering estimate, no quotation
+  supplier: distributor
+  source: '-'
+  status: alarm only
+- id: E-33
+  name: 'Supply for the engine block and oil heaters: shore inlet, fuses, contactor'
+  assembly: CS
+  qty: 1
+  make_or_buy: make
+  maker: '-'
+  model: '-'
+  unit_mass_kg: 4
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 6
+    basis: engineering estimate, no quotation
+  supplier: panel shop
+  source: '-'
+  status: the heaters are in package B; mass ASSUMED
 - id: E-28
   name: Longer trunks for diagonal controller pairs, two bus cables each
   assembly: CS
@@ -206,7 +274,7 @@ items:
   supplier: Danfoss
   source: S-E4
   status: 'maker guide: nominal ranges from 0-10 to 0-1200 bar; 0-600 bar seen as 078G1006; low-range codes TO VERIFY. The 16 pilot-line units are counted only here: package B-SN-01 is now 56 cylinder-port
-    units. Proof test or replace every 7.5 years'
+    units. Replace or proof test every 5 years (maker: at most 7.5)'
 - id: E-07
   name: Inertial unit, safety rated
   assembly: CS
@@ -225,22 +293,23 @@ items:
   source: S-E6
   status: certificate TO VERIFY (sources disagree)
 - id: E-08
-  name: Ankle load sensor, two separate channels, built into package A ball joint or its stud (extra mass)
+  name: 'Foot load sensor: two strain-gauge bridges on a press-fit sleeve in the bored ankle stud, two amplifiers'
   assembly: CS
   qty: 8
-  make_or_buy: buy
+  make_or_buy: make to specification
   maker: TO VERIFY
-  model: special, needs in report section 7
-  unit_mass_kg: 1.5
+  model: custom (package A section 5)
+  unit_mass_kg: 0
   unit_cost_gbp:
-    value: 6000
+    value: 0
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 26
     basis: engineering estimate, no quotation
   supplier: load-cell maker
-  source: report section 7
-  status: package A ball joint has no pin; place and type open; PL e data needed from the maker
+  source: package A report section 5
+  status: 'SAME PART AS A-LG-23: mass (2 kg) and price are counted in package A, not here. CUSTOM PART WITH NO LEVEL DATA. Maker, accuracy (+/-2.5 kN at 20 kN is an estimate) and reliability open; 35 y
+    a channel is enough for SF03'
 - id: E-30
   name: Precise inclinometer, redundant, reference for the frame inertial units, with bracket and cable
   assembly: CS
@@ -259,9 +328,9 @@ items:
   source: S-E24
   status: 'excerpt: up to +/-0.1 deg, stable over temperature, redundant version, up to PL d, IP69K. Mass, error over temperature TO VERIFY'
 - id: E-23
-  name: Hitch load pins, wrist and tilt link, two axes, two separate channels each (extra mass over the plain pins in package C pin set)
+  name: 'Hitch load pins: two wrist pins with two axes, one tilt rod pin with one axis, two separate channels each (extra mass over the plain pins in package C pin set)'
   assembly: CS
-  qty: 2
+  qty: 3
   make_or_buy: buy
   maker: Magtrol
   model: LE 600 dual-channel class, special
@@ -274,7 +343,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: Magtrol
   source: S-E22
-  status: as E-08. Two-axis version TO VERIFY; same part as C-HI-02, count once
+  status: 300 y a channel is a purchase requirement (110 y is the least that gives PL e); no maker figure found. Two-axis version TO VERIFY; same pins as in package C, count once
 - id: E-09
   name: Lidar for footholds
   assembly: CS
@@ -418,7 +487,7 @@ items:
   make_or_buy: make
   maker: '-'
   model: '-'
-  unit_mass_kg: 38
+  unit_mass_kg: 43
   unit_cost_gbp:
     value: 11500
     basis: engineering estimate, no quotation
@@ -427,7 +496,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: panel shop
   source: '-'
-  status: to design; 21 kg allowance for fuses, relays, terminals, heater; replaces a 45 kg lump estimate
+  status: to design; 26 kg allowance for fuses, relays, terminals, heater
 - id: E-20
   name: Network switches, terminators, service port
   assembly: CS
@@ -446,7 +515,7 @@ items:
   source: '-'
   status: model open
 - id: E-22
-  name: Two 12 V 180 Ah batteries, isolators, second 150 A alternator
+  name: Two 12 V 180 Ah batteries of 1 400 A cranking current (CR-B11), isolators, second 150 A alternator
   assembly: CS
   qty: 1
   make_or_buy: buy
@@ -461,4 +530,4 @@ items:
     basis: engineering estimate, no quotation
   supplier: distributor
   source: '-'
-  status: 'replaces 2 x 225 Ah (145 kg): saves about 22 kg; cold-start current TO VERIFY with B and Volvo Penta'
+  status: model TO VERIFY; cold start to -10 C only with block and oil heaters (package B)
