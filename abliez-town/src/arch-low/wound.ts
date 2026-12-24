@@ -15,12 +15,12 @@ interface Pool { kind: Kind; u: number; w: number; px: number; E: number }
 const WARM = '#ffc078', HOT = '#ffce92', DEEP = '#ffb46c'; // the glow material squares these: they come out as amber, not cream
 /** the three great wounds, each with its own life. All of it stays dimmer than the whale and the title */
 const PLAN: Record<number, Pool[]> = {
-  6: [{ kind: 'stop', u: 0.02, w: -0.22, px: 22, E: 1.5 }, { kind: 'doors', u: -0.16, w: 0.5, px: 15, E: 0.95 }, { kind: 'stair', u: 0.62, w: 0.12, px: 6, E: 0.55 }], // the tram stop
-  8: [{ kind: 'door', u: 0.12, w: 0.02, px: 4, E: 1.25 }], // nearly everyone has left: one door
-  17: [{ kind: 'hall', u: 0.16, w: -0.12, px: 27, E: 1.05 }, { kind: 'room', u: -0.62, w: 0.3, px: 5, E: 0.5 }], // long and low: an arcade
+  6: [{ kind: 'stop', u: 0.02, w: -0.22, px: 22, E: 1.95 }, { kind: 'doors', u: -0.16, w: 0.5, px: 15, E: 1.24 }, { kind: 'stair', u: 0.62, w: 0.12, px: 6, E: 0.72 }], // the tram stop
+  8: [{ kind: 'door', u: 0.12, w: 0.02, px: 4, E: 1.63 }], // nearly everyone has left: one door
+  17: [{ kind: 'hall', u: 0.16, w: -0.12, px: 27, E: 1.37 }, { kind: 'room', u: -0.62, w: 0.3, px: 5, E: 0.65 }], // long and low: an arcade
 };
 /** lv: how much every storey glows by itself, the light the floor edges stand against. h, th: storey and slab in pixels */
-const STY: Record<number, { lv: number; h: number; th: number }> = { 6: { lv: 0.46, h: 6.2, th: 2.1 }, 8: { lv: 0.03, h: 6.6, th: 2.1 }, 17: { lv: 0.42, h: 5.4, th: 1.9 } }, SMALL = { lv: 0.085, h: 6.6, th: 2.1 };
+const STY: Record<number, { lv: number; h: number; th: number }> = { 6: { lv: 0.6, h: 6.2, th: 2.1 }, 8: { lv: 0.039, h: 6.6, th: 2.1 }, 17: { lv: 0.55, h: 5.4, th: 1.9 } }, SMALL = { lv: 0.085, h: 6.6, th: 2.1 };
 /** the smaller ones that are awake */
 const MINOR: Record<number, Pool[]> = { 2: [{ kind: 'doors', u: 0.1, w: 0.05, px: 11, E: 0.5 }], 4: [{ kind: 'room', u: -0.2, w: 0.1, px: 5, E: 0.5 }], 20: [{ kind: 'stair', u: 0.1, w: 0, px: 6, E: 0.55 }] };
 

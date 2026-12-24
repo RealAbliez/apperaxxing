@@ -1,66 +1,81 @@
 /**
- * SHOT 2, THE CLIMB. Seen down the slot every wall is edge-on and shows no windows, so the canyon read as two storeys and fog. Here the upper floors do what upper floors in a
- * market street do: they lean out over it, house after house, each turning a narrow south face with its lit rooms to the lens. One behind the other, their storeys shrink from a
- * hundred pixels to eight, dimmer and closer with every step, and all of them leave through the top of the frame. Beyond the last house stand towers, with a sliver of night between.
- * Plan coordinates: draw inside bent(). D is metres from the lens. Small things at the lens's feet are at the end of the file.
+ * SHOT 2, THE CLIMB. What closes the market street and carries the eye out through the top of the frame. Many small lit houses, one behind another, only made confetti in the fog:
+ * lamps without walls. So it is one idea now. A single dark house stands end-on across the end of the street, in three set-backs, every storey the same slab and the same columns,
+ * most rooms dark, its stair lit on each floor. Behind it one pale blue house and the bright haze it stands against. In front, left and right, the near-black edges of two pairs of
+ * houses with balconies, and two thin footbridges from wall to wall. There is no lamp without a wall behind it.
+ * The mist lies so thick that at 255 m a wall is as pale as the air behind it, so the two houses at the end are built like a stage set: smaller and nearer, each part drawn at the size
+ * it has in the frame at its real distance (255 and 560 m). The lens moves 2.5 m in six seconds, which is far too little to give that away.
+ * Plan coordinates: draw inside bent(). D is metres from the lens. Places are given as columns and rows of the 1920 frame at t = 9. Small things at the lens's feet are at the end.
  */
 import { EYE } from './bend';
-import { STREET } from '../layout/drop';
 import { Rng } from '../core/rng';
 import { strokeText } from '../materials/font';
-import * as P from './parts';
-import { K, MAT, PAINTS, PALETTE, PLASTERS, V3, bar, brass, clamp, conc, glow, j, lerp, light, noise2, paint, plaster, rubber, rust, sheet, v3, wood } from './util';
+import { K, MAT, V3, bar, brass, clamp, glow, j, lerp, noise2, paint, plaster, rubber, rust, sheet, v3, wood } from './util';
 
-const F = 2133.3, H0 = 15.6; // pixels per unit slope at 1920, height of the lens
+const F = 2133.3, H0 = 15.6, HOR = 376; // pixels per unit slope at 1920, height of the lens, row of the horizon
+/** plan x that lands on a column of the frame at distance D, and the height that lands on a row */
+const col = (px: number, D: number) => 0.008 * D + (px - 1270) / F * D, row = (py: number, D: number) => H0 + (HOR - py) / F * D;
 /* deep amber: the cold air in front of them adds blue, and anything paler ends up pink */ const ROOM = [['#ff7d20', 6], ['#ff9232', 5], ['#ff6a18', 3], ['#ffb060', 1.5]] as const;
-/** the patch of the 1920 frame behind the HIGH WATER sign: rooms stay dark there so its letters can be read */
-const behindSign = (x: number, y: number, D: number) => { const px = 1270 + (x / D - 0.008) * F, v = (y - EYE[1]) / D; return px > 1168 && px < 1356 && v > 0.112 && v < 0.147; };
-/** radiance of a room: most are dim, a few burn. `up` 0..1 = how high in the frame */
-const room = (r: Rng, up: number, D: number) => (D < 255 ? 2.6 * Math.pow(D / 60, 0.78) : 8 * Math.pow(D / 255, 1.5)) * 2.6 * Math.pow(10, r.range(-0.8, 0.22)) * lerp(1, 0.38, clamp(up));
+const quad = (k: K, x0: number, x1: number, y0: number, y1: number, z: number) => k.b.quad([x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]);
 
-interface Lean { D: number; /** x of the house wall and of the inner edge */ wall: number; xi: number; y0: number; fh: number }
-/** one house's upper floors, stacked by several hands: every few storeys another width, another skin */
-function lean(k: K, t: Lean) {
-  const { b, r } = k, sd = Math.sign(t.wall), z0 = EYE[1] - t.D, px = F / t.D, top = H0 + 0.27 * t.D + 5, sd0 = r.int(1, 9999); let y = t.y0, seg = 0;
-  // what holds it up: two raking struts and a beam
-  b.with(rust(0.9, '#4a3a32'), () => { for (const z of [z0 - 0.4, z0 - 4]) bar(b, [t.wall + sd * 0.2, t.y0 - 2.4, z], [lerp(t.wall, t.xi, 0.72), t.y0 + 0.1, z], 0.16, 0.16); bar(b, [t.wall, t.y0 - 0.08, z0 + 0.05], [t.xi, t.y0 - 0.08, z0 + 0.05], 0.16, 0.22); });
-  while (y < top) {
-    const n = r.int(2, 4), h = n * t.fh, x = t.xi + (seg ? j(r, Math.min(0.4, 5 / px)) : 0), zz = z0 + (seg ? j(r, 0.6) : 0), out = t.wall + sd * 0.8, w = Math.abs(out - x), cx = (x + out) / 2, X = (u: number) => x + sd * u;
-    b.with(r.pick([conc(0.95, '#3f403c'), plaster(r.pick(PLASTERS), 0.95), paint(r.pick(PAINTS), 0.95, { mat: MAT.corrugated }), { cls: 'surface', mat: MAT.brick, tint: '#6d5648', grime: 0.9 }]), () => b.box([cx, y + h / 2, zz - 3.5], [w, h - 0.02, 7], { omit: 'z' }));
-    for (let f = 0; f < n; f++) {
-      const yf = y + f * t.fh, up = (yf - H0) / (0.176 * t.D), nb = Math.max(1, Math.round((w - 0.2) / 1.05)), bw = (w - 0.2) / nb;
-      b.with(conc(0.95, '#4a4a45'), () => b.box([cx, yf + 0.06, zz + 0.09], [w + r.range(0.02, 0.22), 0.13, 0.24], { omit: 'z' }));
-      for (let i = 0; i < nb; i++) {
-        const c = X(0.1 + (i + 0.5) * bw), ww = bw * r.range(0.52, 0.76), wh = r.range(0.95, 1.4), wy = yf + 0.8, on = noise2(yf * 0.21 + sd0, i * 0.8 + t.D, 5) > 0.27 && r.chance(lerp(0.88, 0.62, clamp(up))) && !behindSign(c, wy + 0.6, t.D), E = room(r, up, t.D), col = r.weighted(ROOM as never) as string;
-        const q = (a: number, e: number, y0: number, y1: number, z: number) => b.quad([c + a * ww / 2, y0, zz + z], [c + e * ww / 2, y0, zz + z], [c + e * ww / 2, y1, zz + z], [c + a * ww / 2, y1, zz + z]);
-        b.with(paint('#101214', 0.9, { ao: 0.4 }), () => q(-1.18, 1.18, wy - 0.07, wy + wh + 0.07, 0.012));
-        if (on) b.with(glow('#ff8a40', E * 0.17), () => { for (const y0 of [yf + 0.02, yf + t.fh - 0.16]) b.quad([c - bw * 0.56, y0, zz + 0.225], [c + bw * 0.56, y0, zz + 0.225], [c + bw * 0.56, y0 + 0.13, zz + 0.225], [c - bw * 0.56, y0 + 0.13, zz + 0.225]); }); // its light on the slabs above and below: the storeys count themselves
-        if (on) { const cur = r.next(), split = r.range(0.3, 0.7); // a blind half down, a curtain to one side, or the bare room
-          if (cur < 0.4) { b.with(glow(col, E), () => q(-1, 1, wy, wy + wh * split, 0.02)); b.with(glow(col, E * 0.3), () => q(-1, 1, wy + wh * split, wy + wh, 0.02)); }
-          else if (cur < 0.7) { const e = lerp(-1, 1, split); b.with(glow(col, E), () => q(-1, e, wy, wy + wh, 0.02)); b.with(glow(col, E * 0.26), () => q(e, 1, wy, wy + wh, 0.02)); }
-          else b.with(glow(col, E), () => q(-1, 1, wy, wy + wh, 0.02)); }
-        if (px > 11) b.with(paint('#1c1f20', 0.8), () => { const g = Math.max(0.045, 1.1 / px); b.box([c + j(r, 0.03), wy + wh / 2, zz + 0.04], [g, wh, 0.03], { omit: 'z' }); if (r.chance(0.6)) b.box([c, wy + wh * 0.66, zz + 0.04], [ww, g, 0.03], { omit: 'z' }); });
-        if (r.chance(0.3)) { const bd = r.range(0.7, 1.15), bh = r.range(0.75, 1.0); b.with(r.chance(0.5) ? paint(r.pick(PAINTS), 0.95, { mat: MAT.corrugated }) : conc(0.95, '#4d4c46'), () => { b.box([c, yf + 0.12 + bh / 2, zz + bd / 2], [bw * 1.02, bh, bd], { omit: 'z' }); }); if (r.chance(0.5) && t.D < 130) P.laundry(k, [c - bw * 0.5, yf + 2.1, zz + bd], [c + bw * 0.5, yf + 2.05, zz + bd], { fill: 0.95 }); }
-        else if (r.chance(0.24)) b.with(paint('#6f6f66', 0.9), () => b.box([c + bw * 0.2, yf + 0.42, zz + 0.22], [0.72, 0.5, 0.36], { omit: 'z' }));
-      }
-    }
-    b.with(r.pick([rust(0.9), paint('#5b625f', 0.9), paint('#2f4744', 0.9)]), () => { const g = Math.max(0.06, 1.0 / px); for (const u of [0.05, w * r.range(0.4, 0.7)]) b.tube([[X(u), y, zz + 0.16], [X(u), y + h, zz + 0.16]], g, 5); });
-    y += h; seg++;
+interface Step { /** right edge in columns, row of its foot and of its roof, storey in pixels, metres it stands back */ n: number; foot: number; roof: number; fh: number; back: number }
+interface Front { D: number; left: number; bay: number; steps: Step[]; wall: string; /** what the haze puts on wall, floor edge and dark glass: colour and radiance */ air: string; wallE: number; slabE: number; glassE: number; /** a lit room, and how many of a storey's columns are lit */ room: number; runs: number; stair?: number; sign?: [number, number, number, number]; seed: string }
+/** a whole house seen end-on: columns run through all its set-backs, storeys get lower and dimmer as they climb */
+function front(k: K, q: Front) {
+  const { b } = k, r = new Rng(q.seed), H = q.steps[0].foot - q.steps[q.steps.length - 1].roof; for (const s of q.steps) { const D = q.D + s.back, z = EYE[1] - D, m = D / F, X = (c: number) => col(q.left + c * q.bay, D), Y = (py: number) => row(py, D), x0 = X(-6), x1 = X(s.n);
+    const low = s === q.steps[0] ? 14 : Y(s.foot); b.with(plaster(q.wall, 0.95), () => b.box([(x0 + x1) / 2, (low + Y(s.roof)) / 2, z - 1.5], [x1 - x0, Y(s.roof) - low, 3], { omit: 'zy' })); if (q.wallE) b.with(glow(q.air, 1), () => sheet(b, (u, v) => [lerp(x0, x1, u), lerp(Y(s.foot), Y(s.roof), v), z + 0.02], 1, 6, { aux: (_u, v) => [q.wallE * lerp(1, 0.75, v), 0, 1, 0] }));
+    // the roof of a step: a parapet, nothing tidy
+    b.with(plaster(q.wall, 0.95), () => b.box([(x0 + x1) / 2, Y(s.roof) + 2 * m, z - 0.1], [x1 - x0 + 2 * m, 5 * m, 0.24]));
+    for (let py = s.foot; py > s.roof + 2; py -= s.fh) { const up = clamp((s.foot - py + (q.steps[0].foot - s.foot)) / H), y = Y(py), dim = lerp(1, 0.55, up), hid = (c: number, a = 0.5) => { const X0 = q.left + c * q.bay; return !!q.sign && X0 > q.sign[0] - 6 && X0 < q.sign[2] + 6 && py - s.fh * a > q.sign[1] - 6 && py - s.fh * a < q.sign[3] + 6; };
+      b.with(plaster(q.wall, 0.95), () => b.box([(x0 + x1) / 2, y, z + 0.08], [x1 - x0 + m, 2.6 * m, 0.2], { omit: 'z' })); for (let c = -6; c < s.n; c++) if (!hid(c + 0.5, 0)) b.with(glow(q.air, q.slabE * (0.7 + 0.6 * noise2(c * 0.35, py * 0.05, 3)) * lerp(1, 0.75, up)), () => quad(k, X(c), X(c + 1) + 0.01, y - 1.1 * m, y + 1.3 * m, z + 0.19));
+      // which columns are lit: one short run on most floors, sometimes two, sometimes none
+      const lit = new Map<number, [string, number]>(), n = r.weighted([[0, 2.2], [1, 5], [2, 2]] as const); for (let e = 0; e < Math.round(n * q.runs); e++) { const a = r.int(0, s.n - 1), len = r.int(1, 4), tint: string = r.weighted(ROOM), E = q.room * Math.pow(10, r.range(-0.42, 0.16)) * dim; for (let c = a; c < Math.min(a + len, s.n); c++) lit.set(c, [tint, E * r.range(0.72, 1.1)]); }
+      for (let c = -6; c < s.n; c++) { if (hid(c + 0.5)) continue; const cx = X(c + 0.5), ww = (X(1) - X(0)) * 0.29, y0 = y + 0.27 * s.fh * m, y1 = y + 0.84 * s.fh * m;
+        if (c === q.stair) { const e = 0.5 * s.fh * m; b.with(glow('#ffc88c', q.room * 0.62 * dim * r.range(0.8, 1.15)), () => quad(k, cx - ww * 0.62, cx + ww * 0.62, y0 + e - 0.12 * s.fh * m, y1 + e - 0.1 * s.fh * m, z + 0.21)); continue; }
+        const L = lit.get(c); if (!L) { b.with(glow(q.air, q.glassE * r.range(0.6, 1.3)), () => quad(k, cx - ww, cx + ww, y0, y1, z + 0.05)); continue; }
+        const f = r.next() < 0.45 ? r.range(0.35, 0.65) : 1; b.with(glow(L[0], L[1]), () => quad(k, cx - ww, cx + ww, y0, lerp(y0, y1, f), z + 0.05)); if (f < 1) b.with(glow(L[0], L[1] * 0.28), () => quad(k, cx - ww, cx + ww, lerp(y0, y1, f), y1, z + 0.05));
+        b.with(glow(L[0], L[1] * 0.12), () => quad(k, X(c), X(c + 1), y - 1.1 * m, y + 1.3 * m, z + 0.2)); } } } // its light on the floor edge below
+}
+/** LOW RENT / HIGH WATER, on a black board bolted across the front of that house. a = left, top, right, bottom in the frame */
+function board(k: K, D: number, a: [number, number, number, number]) {
+  const { b } = k, z = EYE[1] - D + 0.42, m = D / F, [x0, x1] = [col(a[0], D), col(a[2], D)], [y0, y1] = [row(a[3], D), row(a[1], D)], cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+  b.with(paint('#08090a', 0.6, { flags: 1 }), () => b.box([cx, cy, z - 0.13], [x1 - x0, y1 - y0, 0.26])); b.with(paint('#23272a', 0.9), () => { for (const [x, y, w, h] of [[cx, y0, x1 - x0, 1.8 * m], [cx, y1, x1 - x0, 1.8 * m], [x0, cy, 1.8 * m, y1 - y0], [x1, cy, 1.8 * m, y1 - y0]]) b.box([x, y, z + 0.04], [w + m, h, 0.14]); for (const x of [0.15, 0.5, 0.85]) bar(b, [lerp(x0, x1, x), y1, z - 0.2], [lerp(x0, x1, x), y1 + 17 * m, z - 0.4], 0.08, 0.08); });
+  const rows: [string, number][] = [['LOW RENT', 0.73], ['HIGH WATER', 0.27]], W = x1 - x0 - 21 * m, one = strokeText('HIGH WATER', { font: 'condensed', height: 1, outlines: false }).width, h = Math.min(W / one, (y1 - y0) * 0.37);
+  for (const [t, v] of rows) { const S = strokeText(t, { font: 'condensed', height: h, align: 'left', outlines: false }), X0 = x0 + 15 * m, Y0 = lerp(y0, y1, v) - h / 2, g = h * 0.075; b.with(glow('#ff9a30', t[0] === 'L' ? 1.7 : 2), () => { for (const l of S.polylines) { const P2 = l.closed ? [...l.pts, l.pts[0]] : l.pts; for (let i = 0; i + 1 < P2.length; i++) { const [ax, ay] = P2[i], [bx, by] = P2[i + 1], L = Math.hypot(bx - ax, by - ay); if (L < 1e-5) continue; const ux = (bx - ax) / L * g, uy = (by - ay) / L * g; b.quad([X0 + ax - ux * 0.6 + uy, Y0 + ay - uy * 0.6 - ux, z + 0.06], [X0 + bx + ux * 0.6 + uy, Y0 + by + uy * 0.6 - ux, z + 0.06], [X0 + bx + ux * 0.6 - uy, Y0 + by + uy * 0.6 + ux, z + 0.06], [X0 + ax - ux * 0.6 - uy, Y0 + ay - uy * 0.6 + ux, z + 0.06]); } } }); }
+}
+
+interface Lean { D: number; /** x of the house wall and of the inner edge */ wall: number; xi: number; y0: number; fh: number; /** how far its balconies reach over the street */ out: number; /** the few floors with a light on */ lit: number[] }
+/** a house at the mouth of the gap: a near-black upright, known by the ladder of its balconies */
+function edge(k: K, t: Lean) {
+  const { b } = k, r = new Rng('edge' + t.D), sd = Math.sign(t.wall), z0 = EYE[1] - t.D, px = F / t.D, top = H0 + 0.2 * t.D + 4, far = t.wall + sd * 1.6, w = Math.abs(far - t.xi), cx = (far + t.xi) / 2, g = Math.max(0.045, 1.7 / px), iron = paint('#121517', 0.9, { flags: 1 }), X = (u: number) => t.xi - sd * u; // u metres out over the street
+  b.with(iron, () => { for (const z of [z0 - 0.4, z0 - 4]) bar(b, [t.wall + sd * 0.2, t.y0 - 2.4, z], [lerp(t.wall, t.xi, 0.8), t.y0 + 0.1, z], 0.18, 0.18); }); b.with(plaster('#1b1e20', 0.95), () => b.box([cx, (t.y0 + top) / 2, z0 - 3.5], [w, top - t.y0, 7], { omit: 'z' }));
+  for (let y = t.y0, f = 0; y < top; y += t.fh, f++) { b.with(plaster('#2a2d2f', 0.95), () => b.box([cx, y + 0.07, z0 + 0.08], [w + 0.04, 0.17, 0.3], { omit: 'z' }));
+    const nb = Math.max(1, Math.round(w / 1.25)); for (let i = 0; i < nb; i++) { const c = X(-(i + 0.5) * w / nb), on = i === 0 && t.lit.includes(f), wy = y + 0.85, wh = 1.25, ww = 0.36; b.with(iron, () => { quad(k, c - ww - 0.08, c + ww + 0.08, wy - 0.08, wy + wh + 0.08, z0 + 0.012); }); if (on) { b.with(glow('#ff9a40', 1.5), () => quad(k, c - ww, c + ww, wy, wy + wh * 0.6, z0 + 0.02)); b.with(glow('#ff9a40', 0.4), () => quad(k, c - ww, c + ww, wy + wh * 0.6, wy + wh, z0 + 0.02)); } else b.with(paint('#1a2126', 0.3, { mat: MAT.blackGlass }), () => quad(k, c - ww, c + ww, wy, wy + wh, z0 + 0.02)); b.with(iron, () => { b.box([c, wy + wh / 2, z0 + 0.04], [g, wh, 0.03], { omit: 'z' }); b.box([c, wy - 0.06, z0 + 0.08], [ww * 2 + 0.2, 0.06, 0.16], { omit: 'z' }); }); }
+    if (r.chance(0.2)) continue; const o = t.out * r.range(0.82, 1.12), dp = r.range(1.9, 2.8), za = z0 - 0.1, kind = r.next(); b.with(plaster('#232628', 0.95), () => b.box([X(o / 2 - 0.05), y + 0.07, za - dp / 2], [o + 0.1, 0.15, dp])); b.with(iron, () => bar(b, [X(0.02), y - 0.75, za - 0.1], [X(o * 0.85), y, za - 0.1], 0.07, 0.07));
+    if (kind < 0.18) { b.with(paint(r.pick(['#1d2a2a', '#2a201d', '#24282b']), 0.95, { mat: MAT.corrugated }), () => b.box([X(o / 2), y + t.fh * 0.48, za - dp / 2], [o, t.fh * 0.86, dp - 0.1], { omit: 'z' })); continue; } // boxed in
+    b.with(iron, () => { b.box([X(o / 2), y + 1.08, za], [o, 0.07, 0.07]); b.box([X(o), y + 1.08, za - dp / 2], [0.07, 0.07, dp]); b.box([X(o - 0.03), y + 0.6, za], [0.08, 1.05, 0.08]); if (kind < 0.62) { const n = Math.max(3, Math.round(o / 0.17)); for (let i = 1; i < n; i++) b.box([X(i * o / n), y + 0.6, za], [g * 0.8, 1, 0.03], { omit: 'z' }); } });
+    if (kind >= 0.62) b.with(kind < 0.82 ? paint(r.pick(['#26343a', '#3a2620', '#2c2f2c']), 0.95, { mat: MAT.corrugated }) : { cls: 'surface', mat: MAT.tarp, tint: r.pick(['#4a4236', '#2f3f42', '#4a2c26']), grime: 0.95 }, () => { const q = r.range(0.7, 0.92); quad(k, Math.min(X(0.03), X(o)), Math.max(X(0.03), X(o)), y + 0.15, y + 0.15 + q, za + 0.05); });
+    if (r.chance(0.4)) b.with({ cls: 'surface', mat: MAT.fabric, tint: r.pick(['#5a5548', '#39474c', '#54302a', '#44443e']), grime: 0.9 }, () => { const u = r.range(0.2, 0.45) * o, ww = r.range(0.35, 0.6), l = r.range(0.6, 1.0); sheet(b, (a, v) => [X(u) + (a - 0.5) * ww, y + 2.15 - l * (1 - v) + 0.03 * Math.sin(a * 6), za + 0.1 + 0.05 * noise2(a * 4, v * 3, f)], 4, 4, { both: true }); });
   }
 }
-/** beyond the end of the street: whole towers, only their windows and edges, storey over storey until the frame ends */
-function tower(k: K, D: number, xa: number, xb: number, fh: number, dens: number) {
-  const { b, r } = k, z = EYE[1] - D, top = H0 + 0.3 * D + 20, w = xb - xa, bay = Math.max(2.1, 5.2 * D / F), nb = Math.max(1, Math.floor(w / bay)), sd = r.int(1, 9999); b.with(conc(0.95, '#34383a'), () => b.box([(xa + xb) / 2, (STREET + top) / 2, z - 8], [w, top - STREET, 16], { omit: 'zyY' }));
-  for (let y = STREET + 9, f = 0; y < top - fh; y += fh, f++) { const up = (y - H0) / (0.176 * D); if (f % 7 === 3) { b.with(conc(0.95, '#4a4e50'), () => b.box([(xa + xb) / 2, y, z + 0.3], [w + 0.8, 0.5, 0.8], { omit: 'z' })); }
-    for (let i = 0; i < nb; i++) { const x = xa + (i + 0.5) * w / nb, X0 = x / D * F; if (Math.abs(X0) > 90 || behindSign(x, y + 1.5, D)) continue; if (noise2(f * 0.23 + sd, i * 0.7, 3) < 0.3 || !r.chance(dens * lerp(1, 0.55, clamp(up)))) continue; const ww = Math.max(1.1, 2.2 * D / F), wh = Math.min(fh * 0.55, Math.max(1.2, 2.6 * D / F)); b.with(glow(r.weighted(ROOM as never) as string, room(r, up, D)), () => b.quad([x - ww / 2, y + 0.9, z + 0.05], [x + ww / 2, y + 0.9, z + 0.05], [x + ww / 2, y + 0.9 + wh, z + 0.05], [x - ww / 2, y + 0.9 + wh, z + 0.05])); } }
+/** a footbridge one person wide: a sagging deck on two stringers, a rail, and at each end two raking struts and a doorway in the wall it comes from */
+function walk(k: K, A: V3, B: V3, lit: -1 | 1) {
+  const { b } = k, r = new Rng('walk' + A[2].toFixed(1)), n = 12, D = EYE[1] - A[2], g = Math.max(0.05, 1.9 * D / F), at = (t: number, y = 0, z = 0): V3 => { const p = v3.lerp(A, B, t); return [p[0], p[1] + y - 0.75 * t * (1 - t), p[2] + z]; }, line = (y: number, z: number) => Array.from({ length: n + 1 }, (_, i) => at(i / n, y, z)), ink = paint('#101315', 0.9, { flags: 1 });
+  b.with(ink, () => { for (const z of [0.6, -0.6]) { b.tube(line(-0.08, z), Math.max(0.06, g), 5); b.tube(line(1.02, z), g * 0.62, 5); for (let i = 0; i <= n; i++) { const p = at(i / n, 0.46, z); b.box(p, [g, 1.12, g]); } } }); b.with(wood('#3a3128', 0.95), () => { for (let i = 0; i < 24; i++) if (!r.chance(0.05)) { const p = at((i + 0.5) / 24, 0.02, 0); b.box(p, [Math.abs(B[0] - A[0]) / 24 - 0.03, 0.05, 1.4 + j(r, 0.08)]); } });
+  b.with({ cls: 'surface', mat: MAT.tarp, tint: '#3a3f3c', grime: 0.95 }, () => { const i0 = r.int(3, 6); for (const i of [i0, i0 + 1]) { const p = at(i / n, 0.12, 0.66), q = at((i + 1) / n, 0.12, 0.66); b.quad(p, q, [q[0], q[1] + 0.8, q[2]], [p[0], p[1] + 0.84, p[2]]); } });
+  for (const [p, s] of [[A, -1], [B, 1]] as [V3, -1 | 1][]) { const x = p[0]; b.with(ink, () => { for (const z of [0.55, -0.5]) bar(b, [x, p[1] - 1.7, p[2] + z], [x - s * 1.5, p[1] - 0.22, p[2] + z], g * 1.3, g * 1.3); b.box([x + s * 0.2, p[1] - 0.1, p[2]], [1.5, 0.22, 1.7]); b.box([x + s * 0.55, p[1] + 1.0, p[2] - 0.72], [1.05, 2.25, 0.08]); }); b.with(s === lit ? glow('#ff9a40', 1.7) : paint('#1c2226', 0.9), () => quad(k, x + s * 0.55 - 0.36, x + s * 0.55 + 0.36, p[1] + 0.05, p[1] + 1.85, p[2] - 0.66)); }
 }
-/** plan x that lands on a column of the 1920 frame at distance D */
-const col = (px: number, D: number) => 0.008 * D + (px - 1270) / F * D;
 export function climb(k: K) {
-  // left and right by turns. px = the column (1920 wide) where the inner edge stands: they fan in towards the middle, so every face shows one string of rooms past the one before it
-  for (const t of [[61, -4.4, 1164, 21.2, 2.65], [64, 4.5, 1370, 20.6, 2.7], [88, -4.3, 1190, 20.4, 2.6], [92, 4.5, 1337, 21.0, 2.6], [119, -4.2, 1213, 21.0, 2.7], [110, 4.4, 1317, 20.2, 2.6], [158, -4.0, 1232, 21.5, 2.65], [142, 4.3, 1299, 21.0, 2.7], [203, -3.9, 1246, 20.5, 2.7], [182, 4.2, 1284, 21.0, 2.7]]) lean(k, { D: t[0], wall: t[1], xi: col(t[2], t[0]), y0: t[3], fh: t[4] });
-  for (const [x, y, D] of [[-2.9, 20.7, 59.6], [3.0, 20.1, 46.8], [3.0, 20.4, 69.8], [-2.9, 19.9, 86.8]]) { const z = EYE[1] - D; k.b.with(glow(PALETTE.sodium, 16), () => k.b.ellipsoid([x, y, z], [0.1, 0.12, 0.1], 6, 4)); light(k, [x, y - 0.15, z + 0.3], { color: PALETTE.sodium, power: 5, range: 9, radius: 0.12, fog: 0.15 }); }
-  tower(k, 255, -16, col(1257, 255), 2.9, 0.85); tower(k, 335, col(1269, 335), 24, 3, 0.8); tower(k, 520, -13, col(1260, 520), 3, 0.85); tower(k, 780, col(1264, 780), 30, 3.1, 0.85);
+  const { b } = k, SIGN: [number, number, number, number] = [1184, 124, 1319, 198];
+  // the haze everything stands against: brightest low down, where the market's light hangs in it, ink again at the top of the frame
+  b.with(glow('#7f9db4', 1), () => sheet(b, (u, v) => [col(lerp(960, 1560, u), 900), row(lerp(420, -110, v), 900), EYE[1] - 900], 8, 10, { aux: (u, v) => [lerp(1.7, 0.42, clamp(v * 1.15)) * (0.55 + 0.45 * Math.sin(Math.PI * clamp(u))), 0, 1, 0] }));
+  front(k, { D: 200, left: 1232, bay: 10, seed: 'pale', wall: '#4c5a66', air: '#6f90aa', wallE: 0.44, slabE: 1.9, glassE: 0.1, room: 3, runs: 0.55, steps: [{ n: 12, foot: 392, roof: 26, fh: 10.4, back: 0 }, { n: 9, foot: 26, roof: -90, fh: 9, back: 8 }] });
+  front(k, { D: 88, left: 1128, bay: 15, seed: 'front', wall: '#14171a', air: '#6484a0', wallE: 0, slabE: 0.95, glassE: 0.34, room: 2.7, runs: 1.3, stair: 7, sign: SIGN, steps: [{ n: 12, foot: 392, roof: 104, fh: 22, back: 0 }, { n: 10, foot: 104, roof: 46, fh: 19.3, back: 2.2 }, { n: 8, foot: 46, roof: -80, fh: 16.6, back: 4.4 }] });
+  board(k, 88, SIGN);
+  b.with(paint('#0f1214', 0.95), () => { const m = 88 / F, z = EYE[1] - 89; for (const [px, py, w, h] of [[1295, 104, 15, 15], [1264, 46, 11, 12]]) { const x = col(px, 89), y = row(py, 89); b.cyl([x, y + 6 * m, z], [x, y + (6 + h) * m, z], w / 2 * m, w / 2 * m, 14, { caps: true }); b.lathe([x, y + (6 + h) * m, z], [0, 1, 0], [[w * 0.56 * m, 0], [0.01, 4 * m]], 14); for (const s of [-1, 1]) b.box([x + s * w * 0.38 * m, y + 3 * m, z], [1.6 * m, 8 * m, 0.15]); } for (const [px, py, h] of [[1281, 104, 34], [1254, 46, 30]]) b.box([col(px, 89), row(py - h / 2, 89), z], [2.2 * m, h * m, 0.12]); });
+  edge(k, { D: 80, wall: -4.3, xi: col(1168, 80), y0: 20.8, fh: 2.65, out: 0.95, lit: [2, 5] }); edge(k, { D: 82, wall: 4.4, xi: col(1360, 82), y0: 21.4, fh: 2.7, out: 0.95, lit: [1, 6] });
+  edge(k, { D: 62, wall: -4.4, xi: col(1152, 62), y0: 21.4, fh: 2.65, out: 1.15, lit: [1] }); edge(k, { D: 66, wall: 4.5, xi: col(1388, 66), y0: 20.6, fh: 2.7, out: 1.0, lit: [2] });
+  walk(k, [col(1166, 79), row(88, 79), EYE[1] - 79], [col(1362, 79), row(76, 79), EYE[1] - 79], -1); walk(k, [col(1146, 61), row(246, 61), EYE[1] - 61], [col(1392, 61), row(254, 61), EYE[1] - 61], 1);
 }
 
 /** one stroke of chalk: a ribbon that thickens, skips over the grain and thins where the rain has been */
