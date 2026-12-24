@@ -207,12 +207,12 @@
  "mass_kg": {
   "cutter": 3650,
   "hitch": 340,
-  "stick_assembly": 2242,
-  "boom_assembly": 3044,
-  "saved_vs_budget": 424,
+  "stick_assembly": 2300,
+  "boom_assembly": 3244,
+  "saved_vs_budget": 166,
   "parts": {
-   "boom": 1908,
-   "stick": 1105,
+   "boom": 2108,
+   "stick": 1163,
    "liftcyl": 756,
    "stickcyl": 622,
    "tiltcyl": 285,
@@ -224,7 +224,7 @@
  },
  "pressures_bar": {
   "M1_lift_push": [
-   194,
+   195,
    "r5.32 z0.425"
   ],
   "M1_lift_pull": [
@@ -248,11 +248,11 @@
    "r4.4 z3.0"
   ],
   "M2_lift_push": [
-   259,
+   260,
    "r5.32 z0.425"
   ],
   "M2_lift_pull": [
-   247,
+   246,
    "high_side_R"
   ],
   "M2_stick_push": [
@@ -275,16 +275,16 @@
  "feed_limit": {
   "lift": {
    "push": {
-    "tool_force_at_320_max": 374,
-    "limit_bar_for_M2": 149,
-    "needed_bar_for_M1": 194,
-    "tool_force_max_if_fixed_limit_set_for_M1": 216
+    "tool_force_at_320_max": 373,
+    "limit_bar_for_M2": 150,
+    "needed_bar_for_M1": 195,
+    "tool_force_max_if_fixed_limit_set_for_M1": 217
    },
    "pull": {
-    "tool_force_at_320_max": 283,
-    "limit_bar_for_M2": 116,
+    "tool_force_at_320_max": 284,
+    "limit_bar_for_M2": 115,
     "needed_bar_for_M1": 132,
-    "tool_force_max_if_fixed_limit_set_for_M1": 157
+    "tool_force_max_if_fixed_limit_set_for_M1": 158
    }
   },
   "stick": {
@@ -292,7 +292,7 @@
     "tool_force_at_320_max": 532,
     "limit_bar_for_M2": 70,
     "needed_bar_for_M1": 58,
-    "tool_force_max_if_fixed_limit_set_for_M1": 126
+    "tool_force_max_if_fixed_limit_set_for_M1": 127
    },
    "pull": {
     "tool_force_at_320_max": 251,
@@ -396,8 +396,8 @@
  },
  "stress_MPa": {
   "boom": {
-   "M1": 61,
-   "M2": 88
+   "M1": 62,
+   "M2": 89
   },
   "stick": {
    "M1": 50,
@@ -409,38 +409,38 @@
   }
  },
  "fatigue_life_h_FAT71": {
-  "boom": 21658,
-  "stick": 17423
+  "boom": 22277,
+  "stick": 17845
  },
  "natural_frequency_Hz": [
-  3.2,
-  4.6
+  3.1,
+  4.5
  ],
  "torso_loads_kN": {
   "M1": {
    "shoulder_pin": [
-    1032,
+    1037,
     "r5.32 z0.425",
-    960,
-    -380
+    964,
+    -381
    ],
    "shoulder_side_y": 92,
    "lift_base_each": [
-    609,
+    613,
     "r5.32 z0.425",
     "push"
    ]
   },
   "M2": {
    "shoulder_pin": [
-    1469,
+    1473,
     "r5.32 z0.425",
-    1355,
-    -566
+    1360,
+    -567
    ],
    "shoulder_side_y": 141,
    "lift_base_each": [
-    814,
+    818,
     "r5.32 z0.425",
     "push"
    ]

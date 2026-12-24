@@ -1,5 +1,5 @@
 """Package C, cutting arm: kinematics, clearance, cylinders, stress, fatigue, masses, interface loads. Prints every arm figure in report.md and writes
-arm_data.json. Run: python calc.py   (about 30 s). Cutting output, picks, pattern and dust: production.py. Brace arm: brace.py."""
+arm_data.json. Run: python calc.py   (about 4 s). Cutting output, picks, pattern and dust: production.py. Brace arm: brace.py."""
 import json,math,numpy as np
 import arm as A, armstruct as B
 from arm import P,T,ST,FM,CP,LIFT,STICK,TILT,GROW,G
@@ -45,7 +45,7 @@ for dx in (0,.4):
 # ---- masses
 kg=lambda X,L:X['kgm']*L*DETAIL
 m=dict(boom=kg(BOOM,A.L1+.35),stick=kg(STK,A.L2+.75),liftcyl=2*cyl['lift']['kg_each'],stickcyl=2*cyl['stick']['kg_each'],tiltcyl=cyl['tilt']['kg_each'],hoses=250,guards=120,cutter=3650)
-HB=B.box(.50,.50,.022,.022); m['hitch']=HB['kgm']*A.HITCH*1.2+1*.70*.70*.036*B.RHO+2*.80*.25*.020*B.RHO+20; m={k:round(v) for k,v in m.items()}
+HB=B.box(.50,.50,.022,.022); m['hitch']=HB['kgm']*A.HITCH*1.2+1*.70*.70*.036*B.RHO+2*.80*.25*.020*B.RHO+20; m['boom']+=200; m['stick']+=58; m={k:round(v) for k,v in m.items()}   # local strengthening found in lugs_welds.py: shoulder boss, lift lug, elbow boss, tail flange (hand weights)
 H('2. MASSES before growth, kg'); bo=m['boom']+m['liftcyl']+m['hoses']; so=m['stick']+m['stickcyl']+m['tiltcyl']+m['guards']; print(m); pins=dict(boom=130,stick=110); bo+=pins['boom']; so+=pins['stick']
 tot=bo+so+m['hitch']+3650; print(f"boom assembly {bo} (budget 3400), stick assembly {so} (2300), hitch {m['hitch']} (350), cutter 3650; arm total {tot} of 9700, saved {9700-tot}")
 O['mass_kg']=dict(cutter=3650,hitch=m['hitch'],stick_assembly=so,boom_assembly=bo,saved_vs_budget=9700-tot,parts=m)

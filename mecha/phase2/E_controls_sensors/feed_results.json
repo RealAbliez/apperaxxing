@@ -1,0 +1,54 @@
+{
+ "M2_kN": 141.4,
+ "trip push kN": 75,
+ "20 mm/s, 100 ms": {
+  "hitch_kN": 133,
+  "arm_kN": 121,
+  "within M2": true
+ },
+ "24 mm/s, 100 ms": {
+  "hitch_kN": 140,
+  "arm_kN": 124,
+  "within M2": true
+ },
+ "28 mm/s, 100 ms": {
+  "hitch_kN": 147,
+  "arm_kN": 128,
+  "within M2": false
+ },
+ "32 mm/s, 100 ms": {
+  "hitch_kN": 149,
+  "arm_kN": 130,
+  "within M2": false
+ },
+ "20 mm/s, 120 ms (delay 20 % longer)": {
+  "hitch_kN": 137,
+  "arm_kN": 123,
+  "within M2": true
+ },
+ "20 mm/s, 100 ms, oil and plates 20 % stiffer": {
+  "hitch_kN": 134,
+  "arm_kN": 123,
+  "within M2": true
+ },
+ "24 mm/s, 120 ms (delay 20 % longer)": {
+  "hitch_kN": 146,
+  "arm_kN": 128,
+  "within M2": false
+ },
+ "24 mm/s, 100 ms, oil and plates 20 % stiffer": {
+  "hitch_kN": 142,
+  "arm_kN": 125,
+  "within M2": false
+ },
+ "20 mm/s, 100 ms, far side and inclusion 300 MPa": {
+  "hitch_kN": 135,
+  "arm_kN": 121,
+  "within M2": true
+ },
+ "110 mm/s (130 l/min, valve jammed open), 100 ms": {
+  "hitch_kN": 329,
+  "arm_kN": 200,
+  "within M2": false
+ }
+}

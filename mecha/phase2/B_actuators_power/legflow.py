@@ -2,23 +2,27 @@
 SI inside; flows returned in l/min, pressures in bar. Body moves at constant speed; feet follow straight lines in plan."""
 import sys,math,pathlib,numpy as np
 HERE=pathlib.Path(__file__).resolve().parent; sys.path[:0]=[str(HERE.parent/'common'),str(HERE.parent/'loads')]; sys.dont_write_bytecode=True
-from machine import f,P,ST,M; from legmodel import torques,area,ann
-c=M(); l=c['leg_geometry']; K=c['leg_linkage']; g=9.81; KH=f.C['horiz_to_vert_leg_load']; H0=l['femur_joint_height_m']; Y0=l['nominal_reach_m']+l['coxa_m']; SHIFT=-c['gait']['body_shift_xy_per_phase'][0][0]
+from machine import f,P,ST,M; from legmodel import torques,area,ann,cyl_mass
+c=M(); l=c['leg_geometry']; K=c['leg_linkage']; g=9.81; KH=f.C['horiz_to_vert_leg_load']; H0=l['femur_joint_height_m']; Y0=l['nominal_reach_m']+l['coxa_m']; SHIFT=-c['gait']['body_shift_xy_per_phase'][0][0]; UPS=c['gait']['uphill_shift_m']
 A={k:area(K[k]['bore']) for k in K}; AN={k:A[k]-math.pi/4*(K[k]['rod']/1e3)**2 for k in K}   # m2
 GROW=1+f.C['mass_growth_allowance']
-# link masses kg before growth: phase2/loads/leg_trade.py breakdown of the 3 100 kg leg [A-B1: split of cylinders between links]
-LINK=dict(coxa=(536+140+94/3+60,.20),femur=(676+280+240+94/3+60,1.00),tibia=(313+85+94/3,.90),foot=(288,1.80))
+# link masses kg before growth: package A results (femur 564, tibia 357, coxa 461, foot 226, pins 471, bearings 34) plus this package's share [A-B1: split of pins, cylinders and valves between links]
+CK={k:cyl_mass(K[k]['bore'],K[k]['stroke_m']) for k in K}
+LINK=dict(coxa=(461+235+34+CK['hip']+2*CK['yaw']*.5+80,.20),femur=(564+160+CK['hip']+.8*CK['knee']+45,1.00),tibia=(357+76+.2*CK['knee']+5,.90),foot=(226+30,1.80))
 def clen(which,ang):   # pin-to-pin length; hip ang = femur angle th, knee ang = fold kn
     k=K[which]; a,b=k['base_arm_m'],k['lug_arm_m']; ph=(math.pi/2-ang if which=='hip' else math.pi-ang)+math.radians(k['offset_deg']); return np.sqrt(a*a+b*b-2*a*b*np.cos(ph))
 def darm(which,ang,e=1e-5): return (clen(which,ang+e)-clen(which,ang-e))/2/e        # dL/dangle, m
 def trap(u,r=1/3):     # 0..1 profile with constant-acceleration ramps of length r: peak 1/(1-r), acceleration 1/(r(1-r))
     u=np.clip(u,0,1); v=1/(1-r); return np.where(u<r,v*u*u/2/r,np.where(u<1-r,v*(u-r/2),1-v*(1-u)**2/2/r))
-def leg_cycle(v,npairs,ta,lift,xoff=0.,tilt=0.,stride=None,n=2000,xlag=.10,up=.45):
-    """one leg over one cycle. contact time = stride/v; Tc = N(ta+tt), contact = Tc-ta. xoff = foot x from machine centre (for tilt), tilt = body pitch to ground."""
-    S=stride or c['gait']['stride_m']; tc=S/v; Tc=tc+ta; t=np.arange(n)*Tc/n; sw=t<ta; u=t/ta
-    x=np.where(sw,-S/2-v*t+(S+v*ta)*trap((u-xlag)/(1-2*xlag)),S/2-v*(t-ta))+SHIFT
-    z=np.where(sw,lift*np.where(u<.5,trap(u/up),trap((1-u)/up)),0.)
-    h=H0-z-(x-SHIFT+xoff)*math.tan(tilt); r=np.hypot(Y0,x)-l['coxa_m']; q=np.arctan2(x,Y0); th,kn,_,_=torques(l,r,h,0,0)
+def leg_cycle(v,npairs,ta,lift,xoff=0.,tilt=0.,stride=None,n=2000,xlag=.03,up=.40,shift=None,rx=1/3,rz=1/3,side=None):
+    """one leg over one cycle. contact time = stride/v; Tc = N(ta+tt), contact = Tc-ta. xoff = foot x from machine centre (for tilt), tilt = body pitch to ground.
+    foot path: rises for the first `up` of the swing and lowers for the rest; moves forward except for the first and last `xlag`; rx, rz = share of each move spent accelerating"""
+    SH=SHIFT if shift is None else shift; S=stride or c['gait']['stride_m']; tc=S/v; Tc=tc+ta; t=np.arange(n)*Tc/n; sw=t<ta; u=t/ta
+    x=np.where(sw,-S/2-v*t+(S+v*ta)*trap((u-xlag)/(1-2*xlag),rx),S/2-v*(t-ta))+SH
+    z=np.where(sw,lift*np.where(u<up,trap(u/up,rz),trap((1-u)/(1-up),rz)),0.)
+    if side: Y,x=Y0+side[0]+side[1]*(x-SH),np.full_like(x,SH)      # sidestep: foot moves outward or inward, body held side[0] off centre
+    else: Y=Y0
+    h=H0-z-(0 if side else 1)*(x-SH+xoff)*math.tan(tilt); r=np.hypot(Y,x)-l['coxa_m']; q=np.arctan2(x,Y); th,kn,_,_=torques(l,r,h,0,0)
     return dict(t=t,sw=sw,Tc=Tc,tt=Tc/npairs-ta,x=x,z=z,h=h,r=r,q=q,th=th,kn=kn,dt=Tc/n)
 def ddt(y,dt): return (np.roll(y,-1)-np.roll(y,1))/2/dt
 def smooth(y,k): w=np.ones(k)/k; return np.convolve(np.r_[y[-k:],y,y[:k]],w,'same')[k:-k]

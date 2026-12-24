@@ -3,13 +3,13 @@ note: 'All prices and lead times are engineering estimates, not quotations. Carr
   Prosafe), work lights, foot cameras in D; 56 leg pressure transmitters (Danfoss DST P92S) in B.'
 items:
 - id: E-01
-  name: Safety controller (4 corner, 1 main)
+  name: Safety controller (4 diagonal leg pairs, 1 main)
   assembly: CS
   qty: 5
   make_or_buy: buy
   maker: TTControl / HYDAC
   model: HY-TTC 580
-  unit_mass_kg: 1.5
+  unit_mass_kg: 1.2
   unit_cost_gbp:
     value: 2200
     basis: engineering estimate, no quotation
@@ -18,7 +18,109 @@ items:
     basis: engineering estimate, no quotation
   supplier: HYDAC
   source: S-E1
-  status: 'TO VERIFY: analogue inputs per unit (33 needed), 5 ms task, mass'
+  status: '24 inputs read 4-20 mA direct, 12 more read 0-32 V through a 250 ohm shunt; 31 needed. TO VERIFY: 5 ms task, PFHd, safety rating of the shunt inputs'
+- id: E-24
+  name: PL e supervisor controller (lift permission and landing proof)
+  assembly: CS
+  qty: 2
+  make_or_buy: buy
+  maker: HIMA
+  model: HIMatrix F35
+  unit_mass_kg: 1.2
+  unit_cost_gbp:
+    value: 6500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 20
+    basis: engineering estimate, no quotation
+  supplier: HIMA
+  source: S-E20
+  status: 8 safe analogue inputs, 24 inputs, 8 outputs each; variant, mass, output current, temperature and vibration rating TO VERIFY
+- id: E-25
+  name: Spring-mounted heated tray for the supervisor, inside the main electrics box
+  assembly: CS
+  qty: 1
+  make_or_buy: make
+  maker: '-'
+  model: '-'
+  unit_mass_kg: 2
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: panel shop
+  source: '-'
+  status: to design
+- id: E-26
+  name: Pressure switch on the WE pilot lines, 2 per leg
+  assembly: CS
+  qty: 16
+  make_or_buy: buy
+  maker: various
+  model: TO VERIFY
+  unit_mass_kg: 0.12
+  unit_cost_gbp:
+    value: 130
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: distributor
+  source: '-'
+  status: model open
+- id: E-27
+  name: Extra cable, supervisor to legs
+  assembly: CS
+  qty: 1
+  make_or_buy: make
+  maker: igus cable
+  model: chainflex CF9 / CF77.UL.D
+  unit_mass_kg: 8
+  unit_cost_gbp:
+    value: 1500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: harness shop
+  source: S-E16
+  status: to design
+- id: E-28
+  name: Longer trunks for diagonal controller pairs, two bus cables each
+  assembly: CS
+  qty: 1
+  make_or_buy: make
+  maker: igus cable
+  model: chainflex CF9 / CF77.UL.D
+  unit_mass_kg: 13.1
+  unit_cost_gbp:
+    value: 2600
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: harness shop
+  source: S-E16
+  status: mass per metre ASSUMED; 24 m more trunk than a corner layout
+- id: E-29
+  name: 'Uncrewed trial kit, test programme only: socket and wiring on the machine. Pendant with 40 m cable or radio, and cab trapped-key lock, stay outside or in the cab budget'
+  assembly: CS
+  qty: 1
+  make_or_buy: buy
+  maker: various
+  model: TO VERIFY
+  unit_mass_kg: 0.5
+  unit_cost_gbp:
+    value: 6000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: distributor
+  source: '-'
+  status: enable and stop to PL d; maker open
 - id: E-02
   name: Gait computer, prototype
   assembly: CS
@@ -88,9 +190,9 @@ items:
   source: '-'
   status: screws to the sensor pads A provides on the pin ends
 - id: E-06
-  name: 'Pressure transmitter, SIL 2: 16 pilot lines, 13 central, 4 arm. The 56 leg units are in package B bill; use this model there'
+  name: 'Pressure transmitter, SIL 2: 8 pilot lines, 13 central, 4 arm. The 56 leg units are in package B bill; use this model there'
   assembly: CS
-  qty: 33
+  qty: 25
   make_or_buy: buy
   maker: Danfoss
   model: DST P92S
@@ -103,7 +205,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: Danfoss
   source: S-E4
-  status: 500 bar range and 16 bar range TO VERIFY
+  status: 'maker guide: nominal ranges from 0-10 to 0-1200 bar; 0-600 bar seen as 078G1006; low-range codes TO VERIFY. Proof test or replace every 7.5 years'
 - id: E-07
   name: Inertial unit, safety rated
   assembly: CS
@@ -326,19 +428,19 @@ items:
   source: '-'
   status: model open
 - id: E-22
-  name: Batteries 12 V 225 Ah, isolators, second alternator (mass only)
+  name: Two 12 V 180 Ah batteries, isolators, second 150 A alternator
   assembly: CS
   qty: 1
   make_or_buy: buy
   maker: various
-  model: per package B
-  unit_mass_kg: 145
+  model: class only
+  unit_mass_kg: 123
   unit_cost_gbp:
-    value: null
-    basis: costed by package B
+    value: 4000
+    basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: null
-    basis: unknown
-  supplier: package B
-  source: package B bom
-  status: mass here as B asked; B bill also lists the set, at 60 kg, which looks low
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: distributor
+  source: '-'
+  status: 'replaces 2 x 225 Ah (145 kg): saves about 22 kg; cold-start current TO VERIFY with B and Volvo Penta'

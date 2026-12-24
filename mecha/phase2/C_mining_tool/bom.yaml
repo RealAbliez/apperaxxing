@@ -35,15 +35,15 @@ items:
   source: S-C1, S-C5
   status: price range 12-30; pick mass and grade for hard limestone TO VERIFY
 - id: C-ST-01
-  name: Boom box 600 x 800, flange 24, web 18 mm, S690QL, length 2.65 m, with bosses
+  name: Boom box 600 x 800, flange 24, web 18 mm, S690QL, length 2.65 m; shoulder bosses R200 x 150 mm, lift lugs R145 x 100 mm; weld toes ground or TIG-dressed over the first 0.7 m
   assembly: AC
   qty: 1
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 1908
+  unit_mass_kg: 2108
   unit_cost_gbp:
-    value: 24000
+    value: 26500
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 20
@@ -52,22 +52,22 @@ items:
   source: calc.py
   status: FEA and weld detail check open
 - id: C-ST-02
-  name: Stick box 580 x 740, flange 25, web 16 mm, S690QL, length 1.15 m, with tail lugs and tilt horn
+  name: Stick box 580 x 740, flange 25, web 16 mm, S690QL, length 1.15 m, with tail (flange 28, web 18 mm), tail lugs R115 x 70 mm, elbow bosses R165 x 100 mm; tail and lug weld toes ground or TIG-dressed
   assembly: AC
   qty: 1
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 1105
+  unit_mass_kg: 1163
   unit_cost_gbp:
-    value: 16000
+    value: 17000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 20
     basis: engineering estimate, no quotation
   supplier: UK heavy fabricator, welding to EN 1090-2 EXC3 or ISO 5817 B; not selected
   source: calc.py
-  status: tail lugs not calculated
+  status: hand calculation done, FEA open
 - id: C-HI-01
   name: Bolted hitch box 500 x 500 x 22 mm with cutter flange plate
   assembly: AC
@@ -86,7 +86,7 @@ items:
   source: calc.py
   status: KEMROC LB40 bolt pattern and bolt size TO VERIFY
 - id: C-HI-02
-  name: Three-axis load pins or strain-gauged hitch, feed-force limiter input
+  name: Two-axis load pins at the wrist, feed-force limiter input
   assembly: AC
   qty: 1
   make_or_buy: buy
@@ -94,14 +94,14 @@ items:
   model: null
   unit_mass_kg: null
   unit_cost_gbp:
-    value: 8000
-    basis: engineering estimate, no quotation
+    value: null
+    basis: counted in package E, item E-23
   lead_time_weeks:
     value: 16
     basis: engineering estimate, no quotation
   supplier: null
   source: null
-  status: maker TO VERIFY; E to agree the interface
+  status: 'same part as E-23 in package E''s list, which is single-axis: count once, make it two-axis; mass and maker TO VERIFY'
 - id: C-CY-01
   name: Lift cylinder 200/140, stroke 1.056 m, pin centres 1.626-2.682 m, 350 bar
   assembly: AC
@@ -154,7 +154,7 @@ items:
   source: calc.py, S-B5, S-B6
   status: TO VERIFY
 - id: C-PN-01
-  name: 'Arm pin and bush set: 160, 110, 100, 120 mm pins, 42CrMo4 QT'
+  name: 'Arm pin and bush set: 160, 140, 130, 110, 100, 120 mm pins, 42CrMo4 QT'
   assembly: AC
   qty: 1
   make_or_buy: make
@@ -204,6 +204,23 @@ items:
   supplier: null
   source: S-B4
   status: flow size TO VERIFY
+- id: C-HV-03
+  name: 'Fixed port relief valve, arm cylinders: push lift 130, stick 58, tilt 130 bar; pull lift 122, stick 99, tilt 51 bar; sealed settings'
+  assembly: AC
+  qty: 6
+  make_or_buy: buy
+  maker: not selected
+  model: null
+  unit_mass_kg: null
+  unit_cost_gbp:
+    value: 350
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 14
+    basis: engineering estimate, no quotation
+  supplier: null
+  source: cr_d6.py
+  status: 'replaces the 350 bar port reliefs of package B: count once. Full opening within 5 % of setting TO VERIFY'
 - id: C-GD-01
   name: 'Rockfall guards for lift rods, tilt cylinder, hoses and hitch: 12 mm S690, bolted'
   assembly: AC

@@ -1,0 +1,833 @@
+{
+ "at the M1 pressures": {
+  "bar": [
+   205,
+   61,
+   77,
+   139,
+   201,
+   175
+  ],
+  "into_rock_kN": 414,
+  "pulling_back_kN": 514,
+  "cutting_kN": 95,
+  "cutting_other_rotation_kN": 95
+ },
+ "chosen": {
+  "bar": [
+   130,
+   58,
+   130,
+   122,
+   99,
+   51
+  ],
+  "into_rock_kN": 216,
+  "pulling_back_kN": 470,
+  "cutting_kN": 88,
+  "cutting_other_rotation_kN": 22
+ },
+ "capped at 216 in every direction": {
+  "bar": [
+   113,
+   143,
+   25,
+   56,
+   98,
+   79
+  ],
+  "into_rock_kN": 216,
+  "pulling_back_kN": 217,
+  "cutting_kN": 42,
+  "cutting_other_rotation_kN": 50
+ },
+ "fault_into rock": {
+  "shoulder": 956,
+  "elbow": 595,
+  "wrist": 519,
+  "lift": 429,
+  "boom": 56,
+  "stick": 46
+ },
+ "fault_pulling back": {
+  "shoulder": 1031,
+  "elbow": 690,
+  "wrist": 656,
+  "lift": 429,
+  "boom": 69,
+  "stick": 47
+ },
+ "machine M2 141 kN in the arm plane (check)": {
+  "tipping": 2.06,
+  "sliding": 1.54,
+  "share_sliding": 0.0
+ },
+ "machine 216 kN into rock, no side force": {
+  "tipping": 1.35,
+  "sliding": 1.15,
+  "share_sliding": 0.0
+ },
+ "machine 216 kN into rock with 66 kN sideways": {
+  "tipping": 1.29,
+  "sliding": 0.88,
+  "share_sliding": 0.04
+ },
+ "machine pulling back, what the chosen reliefs allow, 66 kN sideways": {
+  "tipping": 1.38,
+  "sliding": 0.65,
+  "share_sliding": 0.04
+ },
+ "slide_start_kN": 192,
+ "R13_sliding_by_force": {
+  "51.9": 1.523,
+  "56.0": 1.446,
+  "60.0": 1.377,
+  "64.0": 1.312,
+  "70.9": 1.207
+ },
+ "chain_force_limit_kN": 64.8,
+ "speed": {
+  "chain force held at 52 kN, 45 rpm": {
+   "power_kW": 104,
+   "chain_kN": 51.9,
+   "out": {
+    "50": {
+     "cutting": [
+      23.0,
+      33.3
+     ],
+     "with_moving": [
+      19.9,
+      27.2
+     ],
+     "t_shift": [
+      119,
+      163
+     ],
+     "t_shift_3_6h": [
+      83,
+      120
+     ],
+     "rate_3_6h": [
+      13.8,
+      20.0
+     ]
+    },
+    "75": {
+     "cutting": [
+      14.7,
+      21.6
+     ],
+     "with_moving": [
+      13.4,
+      18.8
+     ],
+     "t_shift": [
+      80,
+      113
+     ],
+     "t_shift_3_6h": [
+      53,
+      78
+     ],
+     "rate_3_6h": [
+      8.8,
+      12.9
+     ]
+    },
+    "100": {
+     "cutting": [
+      7.5,
+      12.3
+     ],
+     "with_moving": [
+      7.1,
+      11.3
+     ],
+     "t_shift": [
+      43,
+      68
+     ],
+     "t_shift_3_6h": [
+      27,
+      44
+     ],
+     "rate_3_6h": [
+      4.5,
+      7.4
+     ]
+    }
+   }
+  },
+  "chain force held at 52 kN, 55 rpm": {
+   "power_kW": 127,
+   "chain_kN": 51.9,
+   "out": {
+    "50": {
+     "cutting": [
+      28.1,
+      39.6
+     ],
+     "with_moving": [
+      23.6,
+      31.3
+     ],
+     "t_shift": [
+      142,
+      188
+     ],
+     "t_shift_3_6h": [
+      101,
+      143
+     ],
+     "rate_3_6h": [
+      16.8,
+      23.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      18.0,
+      26.4
+     ],
+     "with_moving": [
+      16.1,
+      22.4
+     ],
+     "t_shift": [
+      96,
+      134
+     ],
+     "t_shift_3_6h": [
+      65,
+      95
+     ],
+     "rate_3_6h": [
+      10.8,
+      15.8
+     ]
+    },
+    "100": {
+     "cutting": [
+      9.1,
+      15.0
+     ],
+     "with_moving": [
+      8.6,
+      13.6
+     ],
+     "t_shift": [
+      52,
+      82
+     ],
+     "t_shift_3_6h": [
+      33,
+      54
+     ],
+     "rate_3_6h": [
+      5.5,
+      9.0
+     ]
+    }
+   }
+  },
+  "chain force held at 52 kN, 65 rpm": {
+   "power_kW": 150,
+   "chain_kN": 51.9,
+   "out": {
+    "50": {
+     "cutting": [
+      33.2,
+      39.6
+     ],
+     "with_moving": [
+      27.1,
+      31.3
+     ],
+     "t_shift": [
+      163,
+      188
+     ],
+     "t_shift_3_6h": [
+      119,
+      143
+     ],
+     "rate_3_6h": [
+      19.9,
+      23.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      21.3,
+      31.1
+     ],
+     "with_moving": [
+      18.6,
+      25.8
+     ],
+     "t_shift": [
+      112,
+      155
+     ],
+     "t_shift_3_6h": [
+      77,
+      112
+     ],
+     "rate_3_6h": [
+      12.8,
+      18.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.8,
+      17.7
+     ],
+     "with_moving": [
+      10.1,
+      15.8
+     ],
+     "t_shift": [
+      60,
+      95
+     ],
+     "t_shift_3_6h": [
+      39,
+      64
+     ],
+     "rate_3_6h": [
+      6.5,
+      10.6
+     ]
+    }
+   }
+  },
+  "chain force up to the R13 limit, 45 rpm": {
+   "power_kW": 130,
+   "chain_kN": 64.8,
+   "out": {
+    "50": {
+     "cutting": [
+      28.7,
+      39.6
+     ],
+     "with_moving": [
+      24.1,
+      31.3
+     ],
+     "t_shift": [
+      144,
+      188
+     ],
+     "t_shift_3_6h": [
+      103,
+      143
+     ],
+     "rate_3_6h": [
+      17.2,
+      23.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      18.4,
+      26.9
+     ],
+     "with_moving": [
+      16.4,
+      22.8
+     ],
+     "t_shift": [
+      98,
+      137
+     ],
+     "t_shift_3_6h": [
+      66,
+      97
+     ],
+     "rate_3_6h": [
+      11.0,
+      16.2
+     ]
+    },
+    "100": {
+     "cutting": [
+      9.3,
+      15.3
+     ],
+     "with_moving": [
+      8.8,
+      13.9
+     ],
+     "t_shift": [
+      53,
+      83
+     ],
+     "t_shift_3_6h": [
+      34,
+      55
+     ],
+     "rate_3_6h": [
+      5.6,
+      9.2
+     ]
+    }
+   }
+  },
+  "chain force up to the R13 limit, 55 rpm": {
+   "power_kW": 150,
+   "chain_kN": 61.3,
+   "out": {
+    "50": {
+     "cutting": [
+      33.2,
+      39.6
+     ],
+     "with_moving": [
+      27.1,
+      31.3
+     ],
+     "t_shift": [
+      163,
+      188
+     ],
+     "t_shift_3_6h": [
+      119,
+      143
+     ],
+     "rate_3_6h": [
+      19.9,
+      23.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      21.3,
+      31.1
+     ],
+     "with_moving": [
+      18.6,
+      25.8
+     ],
+     "t_shift": [
+      112,
+      155
+     ],
+     "t_shift_3_6h": [
+      77,
+      112
+     ],
+     "rate_3_6h": [
+      12.8,
+      18.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.8,
+      17.7
+     ],
+     "with_moving": [
+      10.1,
+      15.8
+     ],
+     "t_shift": [
+      60,
+      95
+     ],
+     "t_shift_3_6h": [
+      39,
+      64
+     ],
+     "rate_3_6h": [
+      6.5,
+      10.6
+     ]
+    }
+   }
+  },
+  "chain force up to the R13 limit, 65 rpm": {
+   "power_kW": 150,
+   "chain_kN": 51.9,
+   "out": {
+    "50": {
+     "cutting": [
+      33.2,
+      39.6
+     ],
+     "with_moving": [
+      27.1,
+      31.3
+     ],
+     "t_shift": [
+      163,
+      188
+     ],
+     "t_shift_3_6h": [
+      119,
+      143
+     ],
+     "rate_3_6h": [
+      19.9,
+      23.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      21.3,
+      31.1
+     ],
+     "with_moving": [
+      18.6,
+      25.8
+     ],
+     "t_shift": [
+      112,
+      155
+     ],
+     "t_shift_3_6h": [
+      77,
+      112
+     ],
+     "rate_3_6h": [
+      12.8,
+      18.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.8,
+      17.7
+     ],
+     "with_moving": [
+      10.1,
+      15.8
+     ],
+     "t_shift": [
+      60,
+      95
+     ],
+     "t_shift_3_6h": [
+      39,
+      64
+     ],
+     "rate_3_6h": [
+      6.5,
+      10.6
+     ]
+    }
+   }
+  },
+  "150 kW or pump cut-off, breaks R13, 45 rpm": {
+   "power_kW": 142,
+   "chain_kN": 70.9,
+   "out": {
+    "50": {
+     "cutting": [
+      31.4,
+      39.6
+     ],
+     "with_moving": [
+      25.9,
+      31.3
+     ],
+     "t_shift": [
+      156,
+      188
+     ],
+     "t_shift_3_6h": [
+      113,
+      143
+     ],
+     "rate_3_6h": [
+      18.8,
+      23.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      20.1,
+      29.5
+     ],
+     "with_moving": [
+      17.7,
+      24.6
+     ],
+     "t_shift": [
+      106,
+      148
+     ],
+     "t_shift_3_6h": [
+      73,
+      106
+     ],
+     "rate_3_6h": [
+      12.1,
+      17.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.2,
+      16.8
+     ],
+     "with_moving": [
+      9.6,
+      15.1
+     ],
+     "t_shift": [
+      57,
+      90
+     ],
+     "t_shift_3_6h": [
+      37,
+      60
+     ],
+     "rate_3_6h": [
+      6.1,
+      10.1
+     ]
+    }
+   }
+  },
+  "150 kW or pump cut-off, breaks R13, 55 rpm": {
+   "power_kW": 150,
+   "chain_kN": 61.3,
+   "out": {
+    "50": {
+     "cutting": [
+      33.2,
+      39.6
+     ],
+     "with_moving": [
+      27.1,
+      31.3
+     ],
+     "t_shift": [
+      163,
+      188
+     ],
+     "t_shift_3_6h": [
+      119,
+      143
+     ],
+     "rate_3_6h": [
+      19.9,
+      23.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      21.3,
+      31.1
+     ],
+     "with_moving": [
+      18.6,
+      25.8
+     ],
+     "t_shift": [
+      112,
+      155
+     ],
+     "t_shift_3_6h": [
+      77,
+      112
+     ],
+     "rate_3_6h": [
+      12.8,
+      18.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.8,
+      17.7
+     ],
+     "with_moving": [
+      10.1,
+      15.8
+     ],
+     "t_shift": [
+      60,
+      95
+     ],
+     "t_shift_3_6h": [
+      39,
+      64
+     ],
+     "rate_3_6h": [
+      6.5,
+      10.6
+     ]
+    }
+   }
+  },
+  "150 kW or pump cut-off, breaks R13, 65 rpm": {
+   "power_kW": 150,
+   "chain_kN": 51.9,
+   "out": {
+    "50": {
+     "cutting": [
+      33.2,
+      39.6
+     ],
+     "with_moving": [
+      27.1,
+      31.3
+     ],
+     "t_shift": [
+      163,
+      188
+     ],
+     "t_shift_3_6h": [
+      119,
+      143
+     ],
+     "rate_3_6h": [
+      19.9,
+      23.8
+     ]
+    },
+    "75": {
+     "cutting": [
+      21.3,
+      31.1
+     ],
+     "with_moving": [
+      18.6,
+      25.8
+     ],
+     "t_shift": [
+      112,
+      155
+     ],
+     "t_shift_3_6h": [
+      77,
+      112
+     ],
+     "rate_3_6h": [
+      12.8,
+      18.7
+     ]
+    },
+    "100": {
+     "cutting": [
+      10.8,
+      17.7
+     ],
+     "with_moving": [
+      10.1,
+      15.8
+     ],
+     "t_shift": [
+      60,
+      95
+     ],
+     "t_shift_3_6h": [
+      39,
+      64
+     ],
+     "rate_3_6h": [
+      6.5,
+      10.6
+     ]
+    }
+   }
+  }
+ },
+ "swing_life_h": {
+  "65 rpm, all at drum speed": {
+   "0.1": [
+    "wrist boss hole",
+    6582
+   ],
+   "0.25": [
+    "wrist boss hole",
+    6582
+   ],
+   "0.5": [
+    "wrist boss hole",
+    3706
+   ]
+  },
+  "65 rpm, half at drum speed, rest at 2 and 3 times": {
+   "0.1": [
+    "wrist boss hole",
+    6582
+   ],
+   "0.25": [
+    "lift lug hole",
+    4147
+   ],
+   "0.5": [
+    "wrist boss hole",
+    424
+   ]
+  },
+  "55 rpm, all at drum speed": {
+   "0.1": [
+    "wrist boss hole",
+    6582
+   ],
+   "0.25": [
+    "wrist boss hole",
+    6582
+   ],
+   "0.5": [
+    "wrist boss hole",
+    4166
+   ]
+  },
+  "55 rpm, half at drum speed, rest at 2 and 3 times": {
+   "0.1": [
+    "wrist boss hole",
+    6582
+   ],
+   "0.25": [
+    "lift lug hole",
+    6483
+   ],
+   "0.5": [
+    "lift lug hole",
+    1662
+   ]
+  },
+  "45 rpm, all at drum speed": {
+   "0.1": [
+    "wrist boss hole",
+    6582
+   ],
+   "0.25": [
+    "wrist boss hole",
+    6582
+   ],
+   "0.5": [
+    "wrist boss hole",
+    4606
+   ]
+  },
+  "45 rpm, half at drum speed, rest at 2 and 3 times": {
+   "0.1": [
+    "wrist boss hole",
+    6582
+   ],
+   "0.25": [
+    "wrist boss hole",
+    6582
+   ],
+   "0.5": [
+    "wrist boss hole",
+    3180
+   ]
+  }
+ },
+ "life_55rpm_150kW": [
+  "wrist boss hole",
+  2939
+ ],
+ "life_at_R13_force": [
+  "wrist boss hole",
+  2276
+ ]
+}

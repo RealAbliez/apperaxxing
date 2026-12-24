@@ -5,10 +5,12 @@ H=pathlib.Path(__file__).resolve().parent; sys.path.insert(0,str(H.parent/'commo
 from machine import f,P,ST,M
 LD=json.load(open(H.parent/'loads/loads.json')); C=P['machine']; LG=C['leg_geometry']; LK=C['leg_linkage']
 A_,B_,CX=LG['femur_m'],LG['tibia_m'],LG['coxa_m']; Hh=LG['femur_joint_height_m']; SIG=ST['weld_design_stress_mpa']*1e6
-BASE_H=np.array([.55*math.cos(math.radians(65)),0,.55*math.sin(math.radians(65))])   # hip cylinder base pin on coxa (INTERFACES section 3)
-HL=float(os.environ.get('HIP_LUG',LK['hip']['lug_arm_m']))                              # hip cylinder lug on the femur; HIP_LUG=1.50 tests change request CR-A2
-OFB=14.; OFL=OFB+LK['knee']['offset_deg']                                          # split of the fixed combined offset (-10 deg): base pin 14 deg below the femur line, lug 4 deg outboard of the tibia line
-SK,NK=A_-1.40*math.cos(math.radians(OFB)),-1.40*math.sin(math.radians(OFB))
+KH_,KK=LK['hip'],LK['knee']; HB=KH_['base_arm_m']; HL=KH_['lug_arm_m']; KB,KL=KK['base_arm_m'],KK['lug_arm_m']; AHB=90+KH_['offset_deg']   # D-9 linkage: arms from the pins, base angle above horizontal
+BASE_H=HB*np.array([math.cos(math.radians(AHB)),0,math.sin(math.radians(AHB))])       # hip cylinder base pin on the coxa
+OFB=float(os.environ.get('OFB',12.5)); OFL=OFB+KK['offset_deg']                       # own choice: split of the fixed knee offset. Base pin OFB deg below the femur line, lug OFL deg outboard of the tibia line
+SK,NK=A_-KB*math.cos(math.radians(OFB)),-KB*math.sin(math.radians(OFB)); XL=KL*math.cos(math.radians(OFL))      # knee cylinder base pin on the femur (s, n); lug along the tibia
+AR=lambda d: math.pi/4*d*d; ROD={'hip':KH_['rod']/1e3,'knee':KK['rod']/1e3}; BO={'hip':KH_['bore']/1e3,'knee':KK['bore']/1e3}
+def cylbar(which,F): n=LK[which]['n']; return np.where(F>0,F/AR(BO[which]),-F/(AR(BO[which])-AR(ROD[which])))/n/1e5
 N1=LD['foot']['W1_walking_vertical_incl_1.3']*1e3; KH=P['calc']['horiz_to_vert_leg_load']; N4=LD['foot']['W4_leg_lost_static_vertical']*1e3; N5=LD['foot']['W5_one_more_foot_not_bearing_static']*1e3
 T20=math.tan(math.radians(20)); RR=LD['foot']['pose_range']['reach_from_hip_m']
 def rows(*a): return np.stack([np.asarray(x,float) for x in np.broadcast_arrays(*a)],-1)
@@ -17,7 +19,7 @@ def pose(r,d,N,h,q):
     r,d,N,h,q=[np.atleast_1d(np.asarray(x,float)) for x in np.broadcast_arrays(r,d,N,h,q)]; z=Hh+d; D=np.hypot(r,z)
     th=np.arctan2(-z,r)+np.arccos((A_**2+D**2-B_**2)/(2*A_*D)); o=0*r
     u=rows(np.cos(th),o,np.sin(th)); n=rows(-np.sin(th),o,np.cos(th)); foot=rows(r,o,-z); knee=A_*u; v=(foot-knee)/B_; F=rows(h,q,N)
-    cb,sb=math.cos(math.radians(OFL)),math.sin(math.radians(OFL)); wv=rows(-v[:,2],o,v[:,0]); lugk=knee+.45*(cb*v+sb*wv); basek=SK*u+NK*n; e=lugk-basek; Lk=np.linalg.norm(e,axis=1); e/=Lk[:,None]
+    cb,sb=math.cos(math.radians(OFL)),math.sin(math.radians(OFL)); wv=rows(-v[:,2],o,v[:,0]); lugk=knee+KL*(cb*v+sb*wv); basek=SK*u+NK*n; e=lugk-basek; Lk=np.linalg.norm(e,axis=1); e/=Lk[:,None]
     my=lambda x,y:x[:,2]*y[:,0]-x[:,0]*y[:,2]                                        # moment about +t of force y at arm x
     Fk=-my(foot-knee,F)/my(lugk-knee,e)
     lugh=HL*u; g=lugh-BASE_H; Lh=np.linalg.norm(g,axis=1); g=g/Lh[:,None]; Fh=-my(foot,F)/my(lugh,g)      # total of both hip cylinders, push +
@@ -31,7 +33,7 @@ def femur(p,s,e):
     dot=lambda a,b:(a*b).sum(1); return dot(F,p['u']),dot(F,p['n']),F[:,1],Mo[:,1],dot(Mo,p['n']),dot(Mo,p['u'])
 def tibia(p,x,e=0.):
     w=rows(-p['v'][:,2],0,p['v'][:,0]); X=p['knee']+x*p['v']+e*w; F=p['F'].copy(); Mo=np.cross(p['foot']-X,p['F'])
-    if x<.45*math.cos(math.radians(OFL)): G=p['Fk'][:,None]*p['ek']; F+=G; Mo+=np.cross(p['lugk']-X,G)
+    if x<XL: G=p['Fk'][:,None]*p['ek']; F+=G; Mo+=np.cross(p['lugk']-X,G)
     dot=lambda a,b:(a*b).sum(1); return dot(F,p['v']),dot(F,w),F[:,1],Mo[:,1],dot(Mo,w),dot(Mo,p['v'])
 def box(h,b,tf,tw):
     """box: depth h, width b, flange tf, web tw -> A, Wpitch, Wside, 2*A0, area properties"""

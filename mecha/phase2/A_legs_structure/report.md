@@ -1,160 +1,182 @@
-# Package A: legs and structure
-Params P2-0.3. Run `calc_leg.py`, `calc_frame.py`, `calc_slew_clash.py` (each under 15 s; add 1.2 or 0.8 for load sensitivity), then `make_bom.py`, `make_figure.py`. All sizes are in `design.py`. **This is hand calculation plus a 3D beam model of the frame. No solid or shell finite elements, dynamics or test has been run.** Sources (S-A#) are in `sources.md`; no maker datasheet could be opened, so catalogue figures are search excerpts.
+# Package A: legs and structure, revision 2
+Params P2-0.4, interfaces P2-1.2 plus section 9 of P2-1.3 and CR-D7. Run `calc_leg.py`, `calc_linkage.py`, `calc_reach.py`, `calc_frame.py` and `calc_slew_clash.py` (each under 60 s; add 1.2 or 0.8 for load sensitivity), then `make_bom.py` and `make_figure.py`. Sizes are in `design.py`, sources (S-A#) in `sources.md`. **This is hand calculation, a 3D beam model of the frame and prism clash checks. No solid or shell finite elements, dynamics or test has been run.**
 
-## 1. Decision summary
-- **The structure works, but each leg is 203 kg over budget** (2 113 kg against 1 910). Stress is within 180 MPa in every case and fatigue life is at least 9 300 h. Frame and torso come in 401 kg under, so package A is 1 220 kg over in total (CR-A1).
-- **The hip cylinder does not fit its linkage.** It has 0.44 m for end fittings and needs about 0.48. Moving its femur lug from 1.40 to 1.50 m from the hip pin gives 0.54 m and also brings lost-leg pressure under 350 bar (CR-A2). The knee cylinder needs a shorter stroke (CR-A3).
-- **Neighbouring legs collide if both yaw fully toward each other.** They never do this in either gait. An interlock is needed (CR-A4).
-- **Hip pin layout is feasible.** The true worst resultant is 1 472 kN in W1 and 1 767 kN in W4. The interface figure of 1 816 kN adds two forces that do not act in the same direction.
-- **Leg loads have almost no growth left:** 20 % more load breaks the femur, tibia, coxa and foot-pressure limits.
+## 1. Results against tests
+| Test | Value | Limit | Margin | Status |
+|---|---|---|---|---|
+| Leg stress, W4 and W5 at 20 deg lean as in `loads.json` | 179.4 MPa (femur, W5) | 180 | **0.3 %** | Pass, no growth left |
+| **Same at the 22 deg lean trip** | 194 (W5), 183 (W4) MPa, femur | 180 | **-8 %** | **Fail, CR-A5** |
+| Frame stress, all cases | 171 MPa (front yaw bracket, W5) | 180 | 5 % | Pass |
+| Fatigue life, worst detail | 11 200 h (hip-lug pin) | 5 000 | 125 % | Pass |
+| Hip / knee pressure, W1 | 270 / 301 bar | 320 | 16 / 6 % | Pass |
+| Hip / knee pressure, W5 | 323 / 264 bar | 350 | 8 / 25 % | Pass |
+| Bush pressure, W1 (hip) | 103 MPa | 140 | 26 % | Pass on B-grade data |
+| Cylinder, lug and barrel fouling, all poses | 15 mm smallest gap | 10 mm | 5 mm | Pass if B keeps the assumed sizes |
+| **Cylinder dead length, hip / knee** | 0.54 / 0.695 m available | 0.475 / 0.562 (my estimate) | 14 / 24 % | **Not proven: catalogue cylinders are too long (section 4)** |
+| Wide reach 1.07-2.03 m at E's loads | 172 MPa | 180 | 4 % | Pass |
+| Slew ring in M2, static safety with K_rep 1.8 | 2.10 | 1.0 | 110 % | Pass |
+| **Slew ring in rollover (ROPS)** | 1.03; 91 % of the limiting curve | 1.0; 100 % | **3 %; 9 %** | Thin pass; fails at +20 % |
+| **Slew ring radial load / axial load, M2** | 0.40 | 0.25 | - | **Open: Liebherr must check it** |
+| Leg / hip frame / torso mass | 2 114 / 10 035 / 4 721 kg | 2 115 / 10 050 / 4 760 | 1 / 15 / 39 kg | Pass, no growth left |
+| Leg-to-leg gap at the 50 deg interlock | 0.32 m | 0.10 | 0.22 m | Pass; **legs collide without the interlock** |
+| Right-hand ladder to rake arm / post, slew +/-40 deg | 0.62 / 0.70 m | 0.50 | 0.12 / 0.20 m | Pass |
+| R06 foot pressure, walking / standing | 427 / 155 kPa | 500 / 200 | 15 / 23 % | Pass |
+| R23 heaviest module; width | 23.1 t; 3.32 m | 40; 3.5 | 42 / 5 % | Pass |
+| R26 dead-machine recovery | Load paths only | - | - | **Not demonstrated** |
 
 ![Layout](leg_layout.png)
 
-## 2. Layout
+## 2. What changed
+- **Linkage (D-9, CR-D1):** I kept your linkage. The knee barrel first cut into my own tibia by up to 0.11 m, so I lengthened the open part of the tibia from 0.75 to 0.92 m. No change request is needed.
+- **Knee offset:** the fixed -5 deg is split. The base pin sits 12.5 deg below the femur line and the lug 7.5 deg outboard of the tibia line.
+- **Frame front:** the spine ends at x 4.85 m. The L1 and R1 brackets lose 0.10 m of root and go from 18 to 22 mm plate. At 18 mm they failed at 204 MPa.
+- **Torso:** deck step at z 2.95 m, two cab mount beams, and the rear right corner cut back 0.40 m.
+- **Access:** left walkway and ladder, plus the right-hand set of CR-D7.
+- **Loads:** W5 is now checked everywhere. The gait uses pairs up to 10 deg and shifts the body 0.10 m uphill on slopes.
+
 | Part | Design |
 |---|---|
-| Femur | Closed box, 400 wide, 340-520 deep, S690QL 18 mm (s < 0.40 m) then 16 mm. Hub tube at each end carries the bushes |
-| Hip cylinders | One each side of the femur, 330 mm from its centre line. Rod eyes sit on the ends of one 160 mm pin that passes right through the box, the usual excavator boom arrangement |
-| Knee cylinder | Below the femur. The fixed -10 deg offset is split: base pin 14 deg below the femur line, lug 4 deg outboard of the tibia line |
-| Tibia | Two 23 mm cheeks straddle the femur; box below, 430 tapering to 220 deep, webs 10 and flanges 14 mm. Open on the inner side for the first 0.75 m, where the cylinder enters |
-| Coxa | Box 500 wide, 620 high, 22 mm decks, 18 mm cheeks. The two cheeks are the hip clevis. Arms carry the cylinder bases |
-| Yaw axis | Two separate hollow kingpins, 180/90 x 240, at z = 2.06 and 1.34 m, 0.72 m apart. Hoses pass through the bore |
-| Yaw cylinders | Inside the frame, pointing inboard from arms at +/-0.32 m to anchors at y = +/-0.35 m. Pin length 1.10 m at zero yaw |
-| Foot | 0.6 m2 round, 20 mm 450 HB sole, 8 ribs, bolt-on cleats, 180 mm ball |
-| Hip frame | One closed box 2.10 x 0.86 x 10.6 m, 8 mm plate, 12 mm strips at the leg stations, 10 bulkheads, 16 boxed yaw brackets |
-| Torso | 22 mm base plate, two 25 x 900 mm plates at y = +/-0.30 in line with C's shoulder bosses. A 500 mm tube through the ring carries the slew cylinder arms |
-
-A forked femur was tried first and failed at 210 MPa, so the fork was moved to the coxa.
+| Femur | Closed box 400 wide, 340-520 deep, S690QL 18 mm (first 0.40 m) then 16 mm |
+| Tibia | Two 21 mm cheeks astride the femur, then a box tapering from 500 to 220 deep |
+| Coxa | Box 500 wide, 620 high, 22 mm decks; its cheeks form the hip clevis |
+| Yaw axis | Two hollow kingpins, 180/90 x 240, 0.72 m apart |
+| Hip frame | Box 2.10 x 0.86 x 10.4 m, 8 mm decks, 7 mm sides, 12 mm strips at the legs, 10 bulkheads, 16 boxed brackets |
+| Torso | 22 mm base plate, two 25 x 900 mm plates at y = +/-0.30, crank tube through the ring |
 
 ## 3. Strength
-Von Mises, including pitch and sideways bending, torsion, axial and shear, over the full reach, height and horizontal-direction range. MPa.
+Von Mises, MPa, over the full reach, height and force-direction range.
 
 | Section (limit 180) | W1 | W4 | W5 | M1 | M2 |
 |---|---|---|---|---|---|
-| Femur box | 165 | 177 | 170 | 80 | 98 |
-| Tibia | 144 | 171 | 164 | 76 | 96 |
-| Coxa body | 134 | 161 | 154 | 74 | 92 |
-| Coxa cylinder arms | 146 | 169 | - | - | - |
-| Yaw bracket root on the frame | 131 | 160 | - | - | - |
-| Deck strip at a leg station | 118 | 144 | - | - | - |
-| Frame box, both gaits | 100 | 116 | 116 | 66 | 81 |
+| Femur box | 164 | 169 | **179** | 80 | 99 |
+| Tibia | 139 | 161 | 171 | 79 | 98 |
+| Coxa body | 136 | 156 | 165 | 77 | 96 |
+| Coxa cylinder arms | 147 | 162 | 172 | - | - |
+| Yaw bracket root, middle / front | 129 / 137 | 151 / 161 | 161 / 171 | - | - |
+| Frame box, all gaits and support cases | 101 | 118 | 118 | 65 | 86 |
 
-- **Cylinder end loads** recomputed from the linkage match `loads.json` for W1: hip +763/+68 kN each, knee +787/-553. For W4 they are 894 and 937 kN.
-- **Finding for the lead:** W4 hip pressure is **351 bar** against 350, at reach 1.74 m with the foot 0.68 m low. `loads.json` says 343 because its height grid does not sample that end point.
-- **Ground force to one side** puts 390 kNm across the hip bushes and 222-239 kNm of torsion into the femur. This, not vertical load, sizes the bushes.
-- **Plate buckling:** 1.5 x stress is at most 48 % of critical stress.
-- **Box corner welds** must be full penetration: 90 MPa shear against 104. A 12 mm part-penetration weld failed at 120.
-
-### Pins and bushes
-34CrNiMo6 +QT, induction hardened. Pin limits: yield/2 in W1, yield/1.5 in W4 and at cylinder relief. Bush limits: GGB GAR-MAX 140 MPa dynamic, 210 static (S-A5).
-
-| Joint | Pin, mm | Pin stress W1 / W4, MPa | Limits | Bush pressure W1 / W4, MPa |
-|---|---|---|---|---|
-| Hip | 160/70 x 570 | 327 / 358 | 350 / 467 | 103 / 110 |
-| Knee | 130/50 x 560 | 301 / 351 | 350 / 467 | 75 / 85 |
-| Kingpins | 180/90 x 240 | 255 / 314 | 300 / 400 | 71 / 87 |
-| Hip cylinder lug, through femur | 160/90 x 810 | 310 / 364 | 350 / 467 | cylinder eye, B |
-| Hip cylinder base | 110/30 x 240 | 146 / 171 | 350 / 467 | cylinder eye, B |
-| Knee cylinder base; lug | 140/60; 150/60 | 238; 250 / 284; 297 | 350 / 467 | 422 MPa in the lug pin at 1 330 kN relief load |
-
-- **Clevis:** hip bushes are 290 mm apart in the femur hub, cheeks 480 mm apart, so the pin is in double shear.
-- **Sliding duty:** kingpin 0.24 MPa.m/s against 1.05 allowed. Loaded travel is 28 km in 5 000 h, so expect bush changes; wear rate in grit is TO VERIFY.
-- **Service:** two lip seals per bush, automatic grease (the liner tolerates it), pins held by bolted keeper plates.
-
-### Foot and ankle
-- **Pressure:** 438 kPa worst (500), 154 standing (200), 369 in M2. W4 gives 609 kPa for a static accident case.
-- **Uneven support:** 101 MPa on two rock ridges and 117 on three points, both in W4.
-- **Articulation:** the tibia leans 16 deg inboard to 1 deg outboard. Adding 20 deg of body lean against a level tread needs 29 deg; the ball gives +/-41 deg about a stud set at 8 deg, so 12 deg is left for local ground.
-- **Neck and stud:** 232 MPa (limit 393) and 146 MPa (180). Springs keep the foot level in the air.
-
-## 4. Fatigue
-**Method:** EN 1993-1-9 curves, safe-life factor 1.35 (high consequence), thickness reduction above 25 mm. No credit is taken for S690 or for peening. Damage sums must stay below 1.0 at 5 000 h.
-
-**Load spectrum, 843 750 steps per leg (assumed):** 75 % level with the pair gait, 20 % on 10 deg, 5 % on 25 deg. Foot loads come from the gait solver (static peaks 139, 166 and 195 kN), multiplied by a touchdown factor of 1.05-1.30, a load-sharing factor of 0.8-1.25, and 1.75 on one step in 1 000. Mining adds 1.08 million load swings and 1e8 cycles of chain ripple.
-
-| Governing details | Category | Damage | Life, h | Lowest category that still gives 5 000 h |
-|---|---|---|---|---|
-| Hip-lug pin shaft (machined) | 125 | 0.54 | 9 400 | about 112 |
-| **Femur web at the hip-lug boss** | 71 | 0.44 | 11 300 | 56 |
-| Frame: yaw bracket to side web | 71 | 0.40 | 12 400 | - |
-| Foot rib to hub, every step on three rocks | 71 | 0.39 | 12 800 | 56 |
-| Tibia web at the knee-cylinder boss | 71 | 0.21 | 23 700 | 50 |
-| Femur knee-cylinder bracket (ground, radius 150 mm or more) | 90 | 0.16 | 31 900 | 56 |
-
-- **Harsher ground** (50/30/20 % of steps at 0/10/25 deg) lowers the worst life to 8 400 h. **20 % more load** gives 5 300 h. Both are set by the hip-lug pin.
-- **Not allowed on any main member:** category 36-50 details, meaning load-carrying fillet welds, one-sided butt welds without back-gouging, or brackets added later. Hose clips go on bolted pads.
-
-## 5. Frame, lifting and transport
-- **Uneven ground:** with only four diagonal feet bearing, torsion is 1 296 kNm, stress 104 MPa and twist 0.41 deg, or 25 mm at the feet. Stiffness is 2 055 kNm/deg between end stations, after a 20 % reduction for the yaw-cylinder slots.
-- **The frame will not follow the ground.** Matching 0.15 m of unevenness would take 2 600 kNm, so the legs must do it through pressure sharing (B, E).
-- **Leg steel** bends only 0.8 mm at the foot in W1.
-- **Beam model:** 12 beam elements, loads at nodes, balance error below 1e-9 of weight. Beam theory is exact at nodes, so mesh refinement does not apply. It misses local stress; 10 % is added for warping and only 75 % of deck width is counted.
-- **Lifting:** four 60 mm eyes on the frame, 642 kN each at factor 1.5 on two carrying slings: 67 MPa. One eye on each leg, torso and arm module.
-- **Recovery:** the two tow eyes at each end take 784 kN on one eye at 82 MPa.
-- **Modules:** hip frame with power pack 23.7 t and 3.32 m wide with legs off; torso with cab 8.5 t; legs about 3.8 t each at the new mass (growth included).
-
-## 6. Slew ring and lock
-Liebherr KUD01800-050VJ15 (762 kg, S-A1). **Its limiting-load curve could not be reached.** I used the static rating and the ball-load formula instead.
-
-| Case | Axial kN, moment kNm, radial kN | Static factor (needs 1.45) | Bolt load / preload |
+| Pin, 34CrNiMo6 +QT, hardened | Size, mm | Stress W1 / W5 (limits 350 / 467) | Bush W1 / W5, MPa (limits 140 / 210) |
 |---|---|---|---|
-| M2 + dead load | 370, 1 245, 141 | 3.8 | 0.18 |
-| M2 with the lock left in | 370, 1 245, 1 140 | 2.4 | 0.18 |
-| ROPS 756 kN sideways | 229, 2 385, 756 | 1.85 (needs 1.0) | 0.38 |
+| Hip | 160/70 x 570 | 330 / 369 | 103 / 113 |
+| Knee | 130/50 x 560 | 293 / 346 | 73 / 84 |
+| Kingpins (limits 300 / 400) | 180/90 x 240 | 257 / 322 | 71 / 89 |
+| Hip cylinder lug | 160/90 x 810 | 311 / 373; 404 at relief | cylinder eye, B |
+| Hip cylinder base | 110/30 x 240 | 146 / 175 | cylinder eye, B |
+| Knee cylinder base; lug | 140/70; 150/75 | 219; 232 / 268; 283; 440 at relief | cylinder eye, B |
 
-- **Bolts:** 36 M30-10.9 in each ring, 393 kN preload, on a machined 45 mm seat ring; flatness to Liebherr's limits.
-- **Travel lock:** one 90 mm pin at 0.75 m radius, sprung in and hydraulically released. It must hold 142 kNm while walking and survives the full 749 kNm at 235 MPa (limit 533).
-- **Set mass:** ring, bolts and lock 915 kg, leaving 535 kg for slew cylinders and hose loop.
+- **Lean trip at 22 deg (D):** W4 and W5 in `loads.json` use 20 deg. I reran the legs with the side force for 22 deg and the same vertical load. The femur fails (194 MPa in W5); the tibia reaches 180.0 and all other leg parts pass. The frame was not rerun.
+- **Hip pin force:** 1 533 kN in W1, 1 760 in W4 and 1 870 in W5, as true vector sums. Cylinder forces match `loads.json`.
+- **Foot:** 109 MPa on three points in W4. The ankle needs 32.5 deg of its 41 deg.
+- **Box corner welds** must be full penetration: 84 MPa shear against 104.
+- **Frame twist:** on four diagonal feet, 105 MPa and 0.43 deg. Stiffness is 1 975 kNm/deg. The legs, not the frame, must follow the ground.
 
-## 7. Clearance, access and maintenance
-- **Leg to leg:** neighbours may close by 55 deg with 0.26 m left; at 60 deg the gap is 0.08 m and at 65 deg the knees touch. The gaits use at most 21 deg and leave 1.47 m.
-- **Leg to frame, yaw +/-35 deg:** 0.09 m at the coxa. Femur -25 to +31 deg clears the coxa by 0.04 m. The knee cylinder clears the femur by 17 mm and the hip cylinders by 22 mm, so B must keep to the assumed barrel diameters (264 and 216 mm).
-- **Torso:** parts below z = 2.45 m must stay within 1.39 m of the slew axis beside legs L2 and R2. The base plate corners are cut back for this.
-- **Leg locks:** bolt-on collars 190/130 x 270 mm (32 kg) on both hip rods stop a leg folding; they hold the 891 kN relief force at 59 MPa. A tie bar holds a raised leg.
-- **Stands:** four jacking pads under the frame, 205 kN each, for 30 t stands. Nobody works under the machine on cylinders alone.
-- **Dead machine (R26):** connect B's hand pump from outside, support the leg with a telehandler, release it, fold and tie it, then fit the collars. The load path exists; the procedure has not been tried.
-- **Access:** fold-up ladder on the left between L2 and L3, 1.5 m clear of both legs, first step at 0.4 m, deck at 2.13 m. Use only with legs locked. Second exit is D's.
+**Fatigue** (EN 1993-1-9 curves, safe-life factor 1.35, 675 000 steps a leg, 75/20/5 % at 0/10/25 deg; the spectrum is assumed):
 
-## 8. Materials and making
-| Item | Specification |
-|---|---|
-| Plate | S690QL (EN 10025-6), such as SSAB Strenx 700 E: 69 J at -40 deg C (S-A3). S690QL1 for 40 mm and thicker. -10 deg C service is comfortable; thickness limit TO VERIFY |
-| Plate loaded through its thickness | Z35 quality at yaw brackets, coxa decks and hubs |
-| Welding | EN 1090-2 EXC3 with ISO 5817 level B, B90 at the fatigue details above. Low-hydrogen wire. Preheat from the plate maker's table (an SSAB excerpt gives 140 deg C at 10-20 mm and 175 at 20-40 mm with consumables above 700 MPa; TO VERIFY), interpass 210 maximum |
-| Tests after 48 h | 100 % visual and magnetic particle; 100 % ultrasonic on full-penetration butt, T and corner welds; phased array at the two governing details |
-| After welding | No furnace stress relief as standard. Grind the marked toes, then machine bores. HFMI peening is held as reserve |
-| Corrosion | Blast Sa 2.5, epoxy zinc plus epoxy plus polyurethane, about 280 microns (C4). Boxes sealed and pressure tested. Kingpin bores drained |
-| In service | Magnetic particle check of the hip-lug boss and yaw bracket every 1 000 h |
-
-**Mounting faces for others:** valve banks on the side web between legs, 0.65-1.0 m from each yaw axis, y = 1.05-1.30, z = 1.5-2.0; accumulators inside the frame ends; slew cylinder brackets at x = -0.75, y = +/-0.65, z = 1.95, passing through windows in the ring drum; C's shoulder and lift bosses at y = +/-0.31 and +/-0.44; brace post box takes 312 kNm at 76 MPa; cab platform on the left takes 756 kN ROPS lateral load at 130 MPa; sensor pads on both pin ends of each joint.
-
-## 9. Results against tests
-| Test | Value | Limit | Margin | Status |
+| Detail | Category | Life, h | Harsher ground (50/30/20 %) | +20 % load |
 |---|---|---|---|---|
-| Stress, all cases | 177 MPa (femur, W4) | 180 | 2 % | Pass |
-| Fatigue life, category 71 weld | 11 300 h | 5 000 | 126 % | Pass |
-| Bush pressure, W1 | 103 MPa | 140 | 27 % | Pass (B-grade data) |
-| **Leg mass** | **2 113 kg** | **1 910** | **-11 %** | **Fail, CR-A1** |
-| Hip frame / torso mass | 10 050 / 4 754 kg | 10 200 / 5 000 | 1 / 5 % | Pass |
-| Modules (R23) | 23.7 t, 3.32 m | 40, 3.5 | 41 / 5 % | Pass |
-| R06 foot pressure | 438 / 154 kPa | 500 / 200 | 12 / 23 % | Pass |
-| Slew ring static factor, M2 | 3.8 | 1.45 | 2.6 x | Pass by formula; curve open |
-| Gap at +/-35 deg on both neighbours | 0 | 0.10 m | - | **Fail, CR-A4** |
-| W4 hip pressure | 351 bar | 350 | -0.4 % | **Fail, CR-A2** |
-| Cylinder dead length, hip / knee | 0.44 / 0.51 m | 0.48 / 0.56 (estimate) | -7 / -10 % | **Fail, CR-A2, A3** |
-| R26 recovery | Load paths only | - | - | Not demonstrated |
+| Hip-lug pin | 125 | 11 200 | 10 400 | 6 400 |
+| Front yaw bracket to side web | 71 | 12 900 | 10 100 | 7 200 |
+| Foot rib to hub | 71 | 16 100 | 15 000 | 9 200 |
+| Femur web at the hip-lug boss | 71 | 17 100 | 14 800 | 9 500 |
 
-**+/-20 % load.** At +20 % these fail: femur 212, tibia 205, coxa 203 and yaw bracket 192 MPa; hip, knee, hip-lug and king pins in W1 (up to 392 against 350); femur corner weld (108 against 104); foot pressure 526 kPa; W4 hip pressure 422 bar. At -20 % only the mass, clash and cylinder-fit items remain. The slew ring passes both.
+## 4. Does the linkage fit?
+**No fouling.** I checked 118 pairs of parts over W1 reach 1.40-1.86 m and the wide range 1.07-2.03 m, foot +/-0.93 m, wherever the strokes allow the pose.
 
-## 10. Change requests
-- **CR-A1:** raise the leg budget to 2 115 kg (A share); lower the hip frame to 10 050 and the torso to 4 760. Net +1 250 kg. B reports 814 kg under budget on power. C's data files show about 970 kg under on the arms, but C has not reported yet. If both hold, total mass and leg loads need not rise. W4 stress leaves room for only 1.8 % more leg load.
-- **CR-A2:** hip cylinder lug at 1.50 m, stroke 0.54. W4 pressure 349 bar, W1 297, pin length 1.09-1.60 m. The femur was rerun and passes at 173 MPa.
-- **CR-A3:** knee stroke 0.59 to 0.48 m. Dead length becomes about 0.61 m. The tightly folded transport pose (1.0 m reach) is then lost.
-- **CR-A4:** yaw interlock so that neighbours never close by more than 50 deg (E). Stops at +/-27 deg would also work but would leave no spare over the 27 deg the gait uses.
+| Closest parts | Gap |
+|---|---|
+| Knee cylinder base eye to femur | 15 mm |
+| Hip barrel to femur side | 16 mm |
+| Knee rod eye to tibia outer flange | 16 mm |
+| Knee barrel to tibia box, W1 / wide range | 37 / 22 mm |
+| Hip barrel to coxa arm | 23 mm |
+| Hip barrel to knee barrel, sideways | 84 mm |
+| Hip lug to knee cylinder lug | 0.47 m |
 
-## 11. Assumptions, TO VERIFY, open
-**Assumed:** the spectrum in section 4; equal sharing between the two hip cylinders (common pressure); cylinder eye widths 110 and 150 mm; category 125 for pin shafts; 160 mm rod-eye bore with a plain composite bush, because a spherical bearing would make the eye longer.
+The knee base pin sits below the femur, 0.56 m from the hip pin in a straight line. The hip cylinders run beside the femur and the knee cylinder under it, so they pass each other. **B must hold:** barrels 228 and 264 mm, eye radii 108/125 and 140/140 mm, and a 60 mm solid neck at the hip base eye. Reach under 1.15 m with the foot high is lost: the strokes run out.
 
-**TO VERIFY, in order:** ring limiting-load curve; cylinder dead lengths from a maker; bush sizes and wear in grit; EN 1993-1-9 categories against the purchased 2025 edition; S690QL thickness limits; pin seals; supplier for the 180 mm ball liner.
+**Dead length is the largest open item.** The only maker table I could read (Liebherr ISO 6022, 250 bar, S-A14) gives the length from rod shoulder to base eye, less stroke, *before* a rod eye is added:
 
-**Next:** shell and solid finite elements of the femur hip-lug zone, coxa and yaw bracket, where hand formulas are weakest; strain gauges on the first leg at W1 load.
+| Cylinder | Available, pin to pin | Liebherr ISO 6022 | My estimate for a welded mobile cylinder |
+|---|---|---|---|
+| Hip 190/130 | 0.54 m | 0.69 (180 bore) to 0.76 (200 bore) | 0.475 |
+| Knee 220/160 | 0.695 m | 0.90 | 0.562 |
+
+Those catalogue cylinders do not fit and are rated only 250 bar. Purpose-made welded cylinders with eyes integral to the barrel and rod are needed. Liebherr publishes no lengths for its 260 and 380 bar mobile ranges. **B needs a maker's drawing before the linkage is frozen.**
+
+## 5. Wide reach (E's manoeuvres)
+At E's own poses and loads, outside 1.40-1.86 m, the worst stress is 98 MPa walking and 123 MPa with a leg lost. The worst case anywhere is recovery on seven legs with a further leg lost: 172 MPa. Limits below allow 0.47 of the load sideways.
+
+| Reach, m | 1.07 | 1.2 | 1.3 | 1.4-1.5 | 1.6 | 1.7 | 1.8 | 1.86 | 1.9 | 1.95 | 2.03 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Walking limit, kN | 282 | 282 | 295 | 307 | 296 | 287 | 277 | 272 | **256** | 279 | 270 |
+| E uses, kN | 191 | 199 | 215 | 235 | 238 | 238 | 238 | 238 | 233 | 220 | 208 |
+| Leg-lost limit, kN | 316 | 338 | 359 | 368 | 371 | 363 | 350 | 342 | 337 | 353 | 343 |
+| E uses, kN | 252 | 257 | 265 | 345 | 345 | 345 | 333 | 306 | 306 | 177 | 85 |
+
+E should hold these as limits by reach. They apply at depths of 0.85-2.63 m, narrowing to 1.35-2.17 m at 1.07 m and 1.84-2.32 m at 2.03 m.
+
+## 6. Torso, cab and arm loads (interfaces section 8)
+| Item | Value | Limit |
+|---|---|---|
+| Cab mount beams, 869 kN pull and 316 kN shear a corner | 562 MPa | 650 (yield, rollover) |
+| C's shoulder boss, 1 469 kN a side: bearing / net section | 142 / 113 MPa | 360 / 180 |
+| Lift cylinder base tube, 814 kN each | 128 MPa | 180 |
+| Shoulder sideways, 141 kN | 30 MPa | 180 |
+| Rake post box, 312 kNm: bending / torsion | 86 / 52 MPa | 180 / 104 |
+| Slew crank arm at 350 bar | 162 MPa | 180 |
+
+- **Clearance over the legs, slew +/-40 deg:** cab beams 0.16 m above L2 and rake post housing 0.09 m above R2. The housing must stay above z 2.40 m (C). Torso parts below z 2.45 m stay within 1.39 m of the slew axis.
+- **Slew lock:** one 90 mm pin holds 144 kNm walking and survives the full 749 kNm at 235 MPa (limit 533).
+
+## 7. Walkways and ladders
+| | Left (L2-L3) | Right (R2-R3), CR-D7 |
+|---|---|---|
+| Walkway, x | -0.80 to 0.40 m | -0.80 to 0.05 m |
+| Ladder, x | -0.50 to -0.05 m | -0.50 to -0.05 m |
+| Gap to legs, gait yaw / parked within 5 deg | 0.42 / 0.82 m | Same or more |
+| Cab or torso clear of the ladder head | **Slew -40 to 0 deg only** | -40 to +40 deg |
+| Mass | D's item D-22 | 86 kg, in the hip frame budget |
+
+- **The right-hand set fits the budget** with 15 kg to spare. D-22 (260 kg) still includes a right-hand set, so D should drop that share.
+- **Rake arm:** a full-length walkway came within 0.27 m of the arm at -40 deg slew, so I ended it at x 0.05 m. The gap is now 0.62 m at any arm swing within +/-25 deg.
+- **For D:** at positive slew the cab overhangs the left ladder head, with about 0.37 m under its beams. The door route is then blocked and D's 21 s does not hold. The right-hand route stays open.
+- **For D:** its report uses the right ladder for the rear exit, and gives the hatch a descent line. The rear exit also needs a step from the torso deck (z 2.95) to the hip frame (z 2.13).
+
+## 8. Slew ring: Liebherr KUD01800-050VJ15-900-000
+Dimensions, 762 kg mass, 13 028 kN static rating and limiting-load curve are now read at source (S-A1). Liebherr's method multiplies loads by 1.8 for a hydraulic excavator and asks for a safety above 1.0. This replaces my earlier factor of 1.45.
+
+| Case | Axial kN, moment kNm, radial kN | Safety | Share of curve | Bolt load / preload |
+|---|---|---|---|---|
+| M2 + dead load | 357, 1 268, 141 | 2.10 | 0.47 | 0.19 |
+| M2 with the lock left in | 357, 1 268, 1 140 | 1.35 | 0.47 | 0.19 |
+| Rollover, 757 kN sideways | 215, 2 410, 757 | **1.03** | 0.91 | 0.39 |
+
+- **Rollover:** the catalogue compares the curve with unfactored loads. If the 1.8 were applied there too, rollover would exceed the curve (1.59). Ask Liebherr which applies.
+- **Radial load** exceeds a quarter of axial load in every case, so the catalogue requires Liebherr's own check.
+- **Seat:** flat within 0.23 mm, and 0.05 mm over any 100 mm (S-A1b). Calculated ring life is 2.1 times the need.
+
+## 9. Material and making
+- **Plate:** S690QL such as Strenx 700 E, made from 4 to 160 mm. Yield falls from 700 to 650 MPa above 53 mm (S-A3). Limits here use 650. The EN 1993-1-10 toughness limit is TO VERIFY.
+- **Preheat (S-A4, read at source):** none to 30 mm, 75 deg C to about 44 mm, 100 above. Add 25 deg C for clamped or damp joints, or heat input of 1.0-1.6 kJ/mm. Treat every joint welded in a fixture as clamped. Consumables above 700 MPa yield need more (140-190, excerpt only).
+- **Welding:** EN 1090-2 EXC3, ISO 5817 level B, B90 at the fatigue details. Interpass 300 deg C at most by SSAB's brochure; I specify 210. No furnace stress relief. All main welds tested after 48 h.
+- **Bushes:** GGB's site refused access, so its limits stay grade B. SKF's PWM type (140 / 200 MPa, excerpt) is a second source and passes every case. **Wear in grit is unknown.** Kingpins slide 28 km in 5 000 h.
+- **Service:** rod collars 190/130 (66 MPa at relief), four 30 t stands (204 kN each), magnetic particle checks every 1 000 h.
+
+## 10. +/-20 % load
+**At +20 % these fail:** femur 215, tibia 205, coxa 207 and front bracket 205 MPa; hip pressure 324 bar in W1 and 388 in W5; knee 362 bar in W1; hip pin 395, knee pin 351, hip-lug pin 374 and kingpin 309 MPa in W1; cab beams 675 MPa; foot 512 kPa; ring in rollover 0.86; recovery with a further leg lost at 1.5-1.9 m reach. **At -20 % everything passes.** Fatigue passes both.
+
+## 11. Failure cases, assumptions, TO VERIFY
+| Failure | What happens |
+|---|---|
+| Interlock fails, neighbours yaw fully toward each other | Knees collide from about 60 deg closing angle |
+| Hip cylinder relieves at 350 bar | Pins, collar and lugs hold 992 kN |
+| Lock pin left in during a stall | Pin and ring hold |
+| Later welding or added brackets | Category 36-50 details are not allowed on main members |
+
+**Assumed:** step spectrum, touchdown and load-sharing factors; equal load in the two hip cylinders; cylinder eye sizes; category 125 for pins; 0.35 m rake post housing radius and 0.50 m boom width in plan.
+
+**TO VERIFY, in order:** cylinder dead lengths from a mobile-cylinder maker; Liebherr's radial and rollover check; bush sizes and grit wear; EN 1993-1-9 categories (2025 edition); EN 1993-1-10 thickness limits; 34CrNiMo6 yield by size; pin seals; the 180 mm ball liner.
+
+**Change request CR-A5 (lead):** choose one. (a) Femur plate 20 and 17 mm instead of 18 and 16. This gives 179 MPa at 22 deg and adds 26 kg a leg, so the leg budget becomes 2 141 kg (+208 kg a machine). (b) Trip at 20 deg lean. I recommend (a). The design files still hold the approved 2 115 kg version.
+
+**Next step:** solid finite elements of the femur hip-lug zone, coxa and front bracket. These have the least margin and the weakest hand formulas.

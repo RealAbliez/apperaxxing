@@ -25,13 +25,19 @@ for u,(lo,b,hi) in pk.items():
 print('== 6. PATTERN: 6 m face, stations 2.2 m apart, 0.6 m advance in two 0.3 m webs, three vertical strips at y = 0 and +/-0.72 m, each cut top-down')
 SW,HF,ADV,WEB,NS=2.2,6.0,.6,.3,3; V=SW*HF*ADV; t=V*rho; np_=NS*ADV/WEB; raise_=62; ov=np_*(raise_+20)+130
 print(f"  per station {V:.1f} m3 = {t:.0f} t, {np_:.0f} passes; overhead {np_:.0f} x ({raise_} s raise at 130 l/min + 20 s slew and sump) + 130 s (2.2 m side walk, level, lock) = {ov/60:.1f} min")
-print(f"  with the cutter stopped for the raise (400 l/min): {(np_*(20+20+10)+130)/60:.1f} min")
-ov=np_*50+130
+print(f"  with the cutter stopped for the raise (400 l/min): {(np_*58+130)/60:.1f} min; per pass: retract 2 s, raise 20 s, slew 8 s, last 0.25 m and 0.3 m sump at the 20 mm/s cap 28 s")
+ov=np_*58+130
 for u in TG:
-    o=[(60*100/r,100/t*ov/60,r/rho/(SW/NS*WEB)/3600*1000,r*ts['cutting']*sh/(18*HF*rho)) for r in R[u]]
+    o=[(60*100/r,100/t*ov/60,r/rho/(SW/NS*WEB)/3600*1000,r*ts['cutting']*sh/(18*HF*rho)) for r in [min(x,.020*SW/NS*WEB*3600*rho) for x in R[u]]]
     print(f"  {u} MPa: 100 t takes {o[1][0]:.0f}-{o[0][0]:.0f} min cutting + {o[0][1]:.0f} min raising and moving; down-feed {o[0][2]:.0f}-{o[1][2]:.0f} mm/s; an 18 m wide 6 m lift advances {o[0][3]:.2f}-{o[1][3]:.2f} m per shift"); O.setdefault('time_per_100t_min',{})[u]=[round(o[1][0]),round(o[0][0]),round(o[0][1])]
-print(f"  raising and moving is {ov/60/(t/R[50][1]*60):.0%} of cutting time at the fastest rate, {ov/60/(t/R[75][1]*60):.0%} at 75 MPa high; the duty split allows {ts['repositioning_walking']/ts['cutting']:.0%}")
+print(f"  raising and moving is {ov/60/(t/min(R[50][1],39.6)*60):.0%} of cutting time at the fastest rate (39.6 t/h, feed cap), {ov/60/(t/R[75][1]*60):.0%} at 75 MPa high; the duty split allows {ts['repositioning_walking']/ts['cutting']:.0%}")
 for u in TG: v=R[u][1]/rho/(SW/NS*WEB)/3600; print(f"  {u} MPa: advance per drum turn {v/(T['rpm']/60)*1e3:.1f} mm")
+print('== 6b. WITH THE FEED CAP AND THIS CYCLE TIME: t/h over cutting plus raising and moving; shift average with 25 % of the shift for clearing and service'); CAP=.020; Rc=CAP*SW/NS*WEB*3600*rho; av=ts['cutting']+ts['repositioning_walking']; print(f"  feed cap {CAP*1e3:.0f} mm/s = {Rc:.1f} t/h while cutting"); O['cycle']={}
+for u in TG:
+    r=[min(x,Rc) for x in R[u]]; e_=[t/(t/x+ov/3600) for x in r]; e25=[x/(1+ts['repositioning_walking']/ts['cutting']) for x in r]; mv=[ov/3600/(t/x) for x in r]; O['cycle'][u]=dict(cutting_only=[round(x,1) for x in r],with_moving=[round(x,1) for x in e_],shift_average=[round(x*av,1) for x in e_],moving_over_cutting=[round(x,2) for x in mv])
+    print(f"  {u:3} MPa: cutting only {r[0]:.1f}-{r[1]:.1f}; with moving {e_[0]:.1f}-{e_[1]:.1f} (duty split of 25 %: {e25[0]:.1f}-{e25[1]:.1f}); target {TG[u]}: low {'meets' if e_[0]>=TG[u] else 'MISSES'}, high {'meets' if e_[1]>=TG[u] else 'MISSES'}; shift average {e_[0]*av:.1f}-{e_[1]*av:.1f}; moving/cutting {mv[0]:.0%}-{mv[1]:.0%}; share of the working time spent cutting {1/(1+mv[0]):.0%}-{1/(1+mv[1]):.0%}")
+print('  same, three webs (0.9 m advance, drum to x 6.2 m) per station:'); 
+for u in TG: r=[min(x,Rc) for x in R[u]]; e_=[1.5*t/(1.5*t/x+(9*58+130)/3600) for x in r]; O['cycle'][u]['with_moving_3_webs']=[round(x,1) for x in e_]; print(f"  {u:3} MPa: {e_[0]:.1f}-{e_[1]:.1f}")
 print('== 7. DUST WATER'); tcut=sh*ts['cutting']*60*.75
 for q in (2.4,3.2,5.,8.,12.): print(f"  {q:4} l/min: {q*tcut:5.0f} l per shift if valved on only under chain load ({tcut:.0f} min), {q*sh*ts['cutting']*60:5.0f} l if on through all cutting time; water by mass of rock {q*60/1e3/R[50][1]*100:.1f} / {q*60/1e3/R[75][1]*100:.1f} / {q*60/1e3/R[100][1]*100:.1f} % at 50/75/100 MPa high rate")
 qn=4*.8; print(f"  chosen: 4 full-cone nozzles x 0.8 l/min at 5-6 bar = {qn:.1f} l/min -> {qn*tcut:.0f} l of the 700 l tank; 1 % water needs {.01*R[50][1]*1e3/60:.1f} l/min at 50 MPa, {.01*R[50][1]*1e3/60*tcut:.0f} l per shift"); O['water']=dict(l_min=qn,l_shift=round(qn*tcut),boost_l_min=8,l_shift_at_1_percent=round(.01*R[50][1]*1e3/60*tcut))

@@ -22,9 +22,9 @@
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 357.0
+  unit_mass_kg: 368.8
   unit_cost_gbp:
-    value: 7100.0
+    value: 7400.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 26
@@ -135,15 +135,15 @@
   source: calc_leg.py
   status: bush-side finish and size tolerance TO VERIFY with bush maker
 - id: A-LG-14
-  name: Knee cylinder base pin 140/60 x 480, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  name: Knee cylinder base pin 140/70 x 480, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
   qty: 8
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 47.4
+  unit_mass_kg: 43.5
   unit_cost_gbp:
-    value: 1540.0
+    value: 1430.0
     basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
   lead_time_weeks:
     value: 14
@@ -152,15 +152,15 @@
   source: calc_leg.py
   status: bush-side finish and size tolerance TO VERIFY with bush maker
 - id: A-LG-15
-  name: Knee cylinder lug pin 150/60 x 540, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
+  name: Knee cylinder lug pin 150/75 x 540, 34CrNiMo6+QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome
   assembly: LG
   qty: 8
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 62.9
+  unit_mass_kg: 56.2
   unit_cost_gbp:
-    value: 2010.0
+    value: 1810.0
     basis: 'estimate: GBP 30/kg plus GBP 120 set-up'
   lead_time_weeks:
     value: 14
@@ -225,7 +225,8 @@
   qty: 8
   make_or_buy: buy
   maker: GGB
-  model: GAR-MAX (210 static / 140 dynamic MPa) or HSG (415 static); part numbers and these bores TO VERIFY
+  model: GAR-MAX (210 static / 140 dynamic MPa) or HSG (415 static). Second source SKF PWM filament wound (200 static / 140 dynamic MPa, 0.5 m/s). Part
+    numbers and these bores TO VERIFY
   unit_mass_kg: 14
   unit_cost_gbp:
     value: 1500
@@ -234,8 +235,8 @@
     value: 14
     basis: 'estimate: engineering judgement'
   supplier: GGB
-  source: S-A5, S-A6
-  status: 'TO VERIFY: sizes, wear life in grit'
+  source: S-A5, S-A6, S-A9
+  status: 'TO VERIFY: sizes, wear life in grit; GGB site refused access'
 - id: A-LG-21
   name: Dust and grease seals for pins, two per bush, set per leg
   assembly: LG
@@ -271,15 +272,15 @@
   source: calc_leg.py
   status: 'TO VERIFY: supplier for a 180 mm spherical liner'
 - id: A-HF-01
-  name: Hip frame weldment, box spine 2.10 x 0.86 x 10.6 m, 16 yaw brackets, seat ring, stops
+  name: Hip frame weldment, box spine 2.10 x 0.86 x 10.4 m, front recessed to x 4.85, 16 yaw brackets, seat ring, stops
   assembly: HF
   qty: 1
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 9973.2
+  unit_mass_kg: 9877.2
   unit_cost_gbp:
-    value: 199000.0
+    value: 198000.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 36
@@ -305,32 +306,32 @@
   source: S-A5
   status: TO VERIFY
 - id: A-HF-03
-  name: Fold-up access ladder, steps and handrails, left side between L2 and L3
+  name: Right-hand escape walkway and folding ladder between R2 and R3, rail and gate (CR-D7)
   assembly: HF
   qty: 1
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 65
+  unit_mass_kg: 85.5
   unit_cost_gbp:
-    value: 3000
+    value: 4500
     basis: 'estimate: judgement'
   lead_time_weeks:
     value: 8
     basis: 'estimate: engineering judgement'
   supplier: UK heavy fabricator to EN 1090-2 EXC3 or better with S690QL experience, to be tendered
-  source: report.md section 7
-  status: mass is inside the 1 500 kg access budget; layout with D
+  source: calc_frame.py, calc_slew_clash.py
+  status: inside the hip frame budget. The left-hand walkway and ladder are package D item D-22, which should now drop its right-hand share
 - id: A-TS-01
-  name: Torso frame weldment with slew crank
+  name: Torso frame weldment with slew crank, cab mount beams and rake arm post box
   assembly: TS
   qty: 1
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 4754.1
+  unit_mass_kg: 4720.6
   unit_cost_gbp:
-    value: 95000.0
+    value: 94000.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 30
@@ -354,7 +355,7 @@
     basis: 'estimate: engineering judgement'
   supplier: Liebherr Components
   source: S-A1
-  status: limiting-load curve TO VERIFY
+  status: data read at source; radial load check by Liebherr TO VERIFY; price not quoted
 - id: A-TS-03
   name: Ring bolts M30, 10.9, with hardened washers, both rings
   assembly: TS

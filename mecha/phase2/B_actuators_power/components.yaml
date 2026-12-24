@@ -1,44 +1,56 @@
-# Circuit components (tags as in circuit.svg) and the signal list for package E. n = per machine.
+# Circuit components (tags as in circuit.svg) and the signal list for package E. n = per machine. Params P2-0.4, INTERFACES P2-1.3.
 components:
-  P1:   {n: 1, what: stance and arm pump, model: Rexroth A11VLO260, set: "150-320 bar electric pressure control, power limit", safe_state: destroked}
-  P2:   {n: 1, what: "swing pump when walking, cutter pump when cutting", model: Rexroth A11VLO260, set: "170 bar walking; 330 bar cut-off and 150 kW limit cutting", safe_state: destroked}
+  P1:   {n: 1, what: stance and arm pump, model: Rexroth A11VLO260, set: "electric pressure control: 300 bar walking, 320 bar cutting; power limit", safe_state: destroked}
+  P2:   {n: 1, what: "swing pump when walking, cutter pump when cutting", model: Rexroth A11VLO260, set: "200 bar walking; cutting 280-405 l/min for 45-65 rpm, 330 bar cut-off, 150 kW limit", safe_state: destroked}
   MV:   {n: 1, what: "mode valve P2 to swing rail or cutter, spring centre shuts both", model: "cartridge set, code TO VERIFY", why: "cutter cannot be driven while walking"}
   RV1:  {n: 1, what: stance rail relief, set: 350 bar}
-  RV2:  {n: 1, what: swing rail relief, set: 210 bar}
+  RV2:  {n: 1, what: swing rail relief, set: 215 bar}
   RV3:  {n: 1, what: cutter relief at pump block, set: "345 bar, at most 367 bar with tolerance and override = 77.3 kN"}
   RV4:  {n: 1, what: cutter relief at the hitch, set: "350 bar, at most 376 bar = 79.1 kN"}
-  RV5:  {n: 72, what: "cylinder port relief behind a 2 mm orifice (35 l/min at 350 bar)", set: 350 bar, model: "Sun RD direct-acting series, size TO VERIFY"}
+  RV5:  {n: 56, what: "leg port relief behind a 1.5 mm orifice (19 l/min at 350 bar): hip bores and rods, knee bore and rod, yaw bores", model: "Rexroth DBDS 4 K1X, 420 bar spring (RE 25710)", set: "341 bar; every cartridge proved to open at 332-350 bar on a test bench, sealed, re-checked at 1 000 h [A]"}
   RV6:  {n: 1, what: prefill rail relief, set: "16 bar (limit of ZSF port A)"}
   RV7:  {n: 2, what: slew cross-line relief, set: "140 bar +/-10 %"}
-  AC1:  {n: 1, what: stance rail accumulator, model: HYDAC SB400 20 l class}
-  AC2:  {n: 1, what: swing rail accumulator, model: "HYDAC SB330 32 l class, precharge 110 bar"}
-  AC3:  {n: 4, what: "prefill accumulator, one per corner, serves two legs that never swing together", model: "HYDAC SB40-50, precharge 9 bar"}
-  V1:   {n: 8, what: "stance rail to leg, normally closed seat", model: "Rexroth LC size 25 class, TO VERIFY"}
+  RV8:  {n: 16, what: "yaw rod relief, no orifice, stops a swinging leg after power loss", model: "Rexroth DBDS 20 K1X (250 l/min)", set: "320 bar +/-5 %"}
+  RV9:  {n: 6, what: "fixed arm reliefs, one per arm function port, between the spool and the arm holding valve, sealed", model: "Rexroth DB 20 K2-1X cartridge, data sheet TO VERIFY", set_bar: {lift_push: 184, lift_pull: 156, stick_push: 66, stick_pull: 202, tilt_push: 80, tilt_pull: 177}, tolerance: "+/-5 %, +4 bar at 130 l/min", limit: "caps each cylinder at 214 kN square to its lever; along a line near all three joints the arm can still push 523 kN"}
+  AC1:  {n: 1, what: stance rail accumulator, model: HYDAC SB330 20 l}
+  AC2:  {n: 1, what: swing rail accumulator, model: "HYDAC SB330 32 l, precharge 135 bar"}
+  AC3:  {n: 4, what: "prefill accumulator, one per corner, serves two legs that never swing together; losing it releases no leg", model: "HYDAC SB40-50, precharge 9 bar"}
+  V1:   {n: 8, what: "stance rail to leg, spring-shut seat", model: "Rexroth LC size 25 (RE 21004)"}
   V2:   {n: 8, what: swing rail to leg, check valve}
-  S1_S5: {n: 40, what: "metering sections, own spool, position sensor and pressure sensor per port: S1 hip, S2+S5 knee, S3 yaw 1, S4 yaw 2", model: "Danfoss CMA200, 200 l/min per spool at 16 bar"}
-  HV1_HV2: {n: 16, what: hip bore holding checks, model: Sun CKGB}
-  HV3_HV5: {n: 16, what: hip rod 1 and knee rod holding checks, model: Sun CKIB}
-  HV4_HV6_HV8: {n: 24, what: knee and yaw bore holding checks, model: Sun CKEB}
-  HV7_HV9: {n: 16, what: yaw rod holding checks, model: Sun CKGB}
+  S1_S5: {n: 40, what: "metering sections, own spool, position sensor and pressure sensor per port: S1 hip, S2 port A knee bore, S2 port B and both ports of S5 knee rod, S3 yaw 1, S4 yaw 2", model: "Danfoss CMA200, 200 l/min per spool at 16 bar TO VERIFY"}
+  HV_stage_A: {n: 72, what: "holding checks at the cylinder: hip bores 2, knee bore 1, knee rod 2 in parallel, yaw bores 2, yaw rods 2", model: "Danfoss 4CK300 pilot-to-open check", pilot: SE2}
+  HV_stage_B: {n: 72, what: "second holding checks, in series with stage A, same ports, own cavity and seat", model: "Danfoss 4CK300", pilot: SE1}
+  HV3:  {n: 8, what: "hip rod 1, single stage (27 bar at most; losing it cannot drop the leg)", model: "Danfoss 4CK300", pilot: SE1}
   PF1_PF2: {n: 16, what: hip bore prefill valves, model: Rexroth ZSF 50}
-  PF3:  {n: 8, what: "hip rod 2 prefill valve, opened by SE or WE through a shuttle", model: Rexroth ZSF 40}
-  PF4:  {n: 8, what: knee bore prefill valve, model: Rexroth ZSF 63}
+  PF3:  {n: 8, what: "hip rod 2 prefill valve, opened by WE", model: Rexroth ZSF 40}
+  PF4:  {n: 16, what: "knee bore prefill valves, 2 x NG50 in parallel (open twice as fast as one NG63)", model: Rexroth ZSF 50}
   PF5_PF6: {n: 16, what: yaw bore prefill valves, model: Rexroth ZSF 40}
-  SE1:  {n: 8, what: "release pilot, 120 bar, gait computer", model: Rexroth M-3SEW 6}
-  SE2:  {n: 8, what: "release pilot in series, safety controller", model: Rexroth M-3SEW 6}
-  WE1:  {n: 8, what: "swing pilot, 14-16 bar, gait computer", model: Rexroth M-3SEW 6}
-  WE2:  {n: 8, what: "swing pilot in series, safety controller", model: Rexroth M-3SEW 6}
-  OR:   {n: 40, what: "outflow restrictor with free inflow; hip pair 150 l/min at 320 bar in total"}
+  SE1:  {n: 8, what: "stage B release pilot. Coil: gait computer, supply cut by the safety controllers", model: Rexroth M-3SEW 6}
+  SE2:  {n: 8, what: "stage A release pilot. Coil: safety controller of the diagonal pair", model: Rexroth M-3SEW 6}
+  WE1:  {n: 8, what: "swing pilot, gait computer, supply cut by the safety controllers", model: Rexroth M-3SEW 6}
+  WE2:  {n: 8, what: "swing pilot in series, safety controller of the diagonal pair", model: Rexroth M-3SEW 6}
+  OR:   {n: 40, what: "outflow restrictor with free inflow at 320 bar: hip pair 100 l/min in total, knee bore 250, yaw bores 150"}
   PR1:  {n: 1, what: prefill make-up from swing rail through a pressure reducer, set: 14 bar}
+  PR2:  {n: 5, what: "pilot reducer with filter: one per diagonal pair for SE2 and WE2, one for SE1 and WE1 of all legs", set: "135 bar +/-5 % (ZSF pilot limit 150)"}
+  T1_SV: {n: 6, what: "spring-shut remote shut-offs with position switches on every tank outlet: 2 main suctions, pilot and fan suction, prefill line, fuel feed, fuel return", model: TO VERIFY, trigger: "fire handle, engine stop first"}
+pilot_groups:
+  A: {legs: [L1, R4], own: "controller, PR2, SE2 and WE2 drain line to tank"}
+  B: {legs: [L4, R1], own: "controller, PR2, SE2 and WE2 drain line to tank"}
+  C: {legs: [L2, R3], own: "controller, PR2, SE2 and WE2 drain line to tank"}
+  D: {legs: [L3, R2], own: "controller, PR2, SE2 and WE2 drain line to tank"}
+  common: {legs: all, own: "SE1 and WE1 supply and a separate drain line; a fault here opens stage B only"}
 signals:
   outputs_gait_computer: "40 CMA sections on CAN (80 spool commands); per leg SE1, WE1; P1 and P2 pressure and stroke; fans; MV"
-  outputs_safety_controller: "per leg SE2, WE2 and V1 coil supply; MV coil supply; accumulator dump; engine stop; pump destroke"
-  inputs_per_leg: "7 cylinder-side pressures (hip bore 1, hip bore 2, hip rod 1, knee bore, knee rod, yaw bore 1, yaw bore 2); 10 spool positions and 10 port pressures from CMA; joint angles and foot contact per E"
-  inputs_central: "3 rail pressures, 4 prefill corner pressures, tank level and temperature, 3 filter clogging, cutter pressure and speed, slew pressures, engine CAN, accumulator dump status"
+  outputs_pair_controllers: "per leg SE2, WE2, V1. No freewheel diodes on any pilot coil"
+  outputs_main_safety: "coil supply of all SE1 and WE1; MV coil supply; accumulator dump; engine stop; pump destroke; tank shut-offs"
+  inputs_per_leg: "7 cylinder-side pressures, wired (hip bore 1, hip bore 2, hip rod 1, knee bore, knee rod, yaw bore 1, yaw bore 2); 3 pilot line pressures (stage A, stage B, WE); 10 spool positions and 10 port pressures from CMA; joint angles and foot pin per E"
+  inputs_central: "3 rail pressures, 4 prefill corner pressures, 5 pilot supply pressures, tank level and temperature, 3 filter clogging, cutter pressure, drum speed, slew pressures, arm pressures, engine CAN, accumulator dump status, shut-off positions"
 interlocks:
-  - "WE2 for a leg only if every other stance leg shows load, its own hip bores are below 30 bar, and the last-landed leg passed its seat test"
-  - "seat test at every landing: WE off, V1 on, preload; hip bore pressure must rise and hold within 0.1 s before the next leg may lift"
-  - "SE2 off within 0.10 s if any cylinder moves more than 5 mm from its commanded path"
-  - "swing mode and cutter mode exclusive; slew lock pin in before walking"
-timing_ms: {sensor: 10, safety_controller: 20, pilot_valve: 30, seat_valve_close: 40, total: 100, metering_spool_step: 24}
-timing_basis: "metering spool from S-B2; the rest are design limits to be proven on a leg rig"
+  - "WE2 for a leg only if every other stance leg shows load, its own hip bores are below 36 bar, and the last-landed leg passed its seat test. Hydraulics alone keep PF shut above about 41 bar"
+  - "seat test at every landing: WE off, V1 on, preload; hip bore pressure must rise and hold before the next leg may lift"
+  - "vent test at every landing: SE2 line vented on one step (stage A alone), SE1 line on the next (stage B alone)"
+  - "SE1, SE2, V1 off within 85 ms of a 10 bar mismatch between cylinder and commanded pressure"
+  - "yaw damping by pressure feedback in the CMA valve or corner node, loop delay 15 ms or less"
+  - "swing mode and cutter mode exclusive; slew lock pin in before walking; stance rail 320 bar only when the legs are locked for cutting"
+timing_ms: {detect: 16, sensor: 3, controller: 10, output: 1, pilot_valve: 15, seat_valve_close: 40, total: 85}
+timing_basis: "package E; pilot valve from RE 22058; seat valve 40 ms is a limit to be proven on a leg rig"

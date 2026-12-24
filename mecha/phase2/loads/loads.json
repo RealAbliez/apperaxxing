@@ -1,27 +1,28 @@
 {
- "params_revision": "P2-0.4",
+ "params_revision": "P2-0.6",
  "machine": {
-  "mass_kg": 75709,
-  "weight_kN": 742.7,
+  "mass_kg": 76507,
+  "weight_kN": 750.5,
   "cog_walk": [
-   0.34,
+   0.37,
    -0.0,
-   2.16
+   2.17
   ],
-  "margin_25deg_m": 1.976,
-  "margin_leg_lost_25deg_m": 0.311,
+  "margin_25deg_m": 1.996,
+  "margin_leg_lost_25deg_m": 0.33,
   "slip_factor": 1.5,
-  "foot_pressure_kPa": 427.0
+  "foot_pressure_kPa": 429.0
  },
  "foot": {
-  "W1_walking_vertical_incl_1.3": 256.0,
-  "W1_horizontal_any_direction": 120.3,
-  "W4_leg_lost_static_vertical": 339.6,
-  "W5_one_more_foot_not_bearing_static": 360.8,
+  "W1_walking_vertical_incl_1.3": 257.3,
+  "W1_horizontal_any_direction": 120.9,
+  "W4_leg_lost_static_vertical": 372.2,
+  "W4_W5_lean_deg": 22,
+  "W5_one_more_foot_not_bearing_static": 358.6,
   "pose_range": {
    "reach_from_hip_m": [
-    1.4,
-    1.86
+    1.38,
+    1.9
    ],
    "height_below_hip_m": [
     0.77,
@@ -30,43 +31,43 @@
   }
  },
  "joints": {
-  "hip_torque": 792,
-  "knee_torque": 358,
-  "yaw_torque": 278,
-  "coxa_kingpin_moment": 908,
+  "hip_torque": 807,
+  "knee_torque": 364,
+  "yaw_torque": 284,
+  "coxa_kingpin_moment": 923,
   "hip_cyl_force_each_push_pull": [
-   765,
-   41
+   716,
+   33
   ],
   "knee_cyl_force_push_pull": [
-   700,
-   -540
+   715,
+   -575
   ],
-  "hip_pin_resultant_max": 1814,
-  "knee_pin_resultant_max": 983,
+  "hip_pin_resultant_max": 1717,
+  "knee_pin_resultant_max": 999,
   "pressure_bar_W1": {
-   "hip": 270,
-   "knee": 301
+   "hip": 253,
+   "knee": 321
   },
   "pressure_bar_W4": {
-   "hip": 304,
-   "knee": 248
+   "hip": 322,
+   "knee": 323
   },
-  "yaw_pressure_bar_W1": 283
+  "yaw_pressure_bar_W1": 289
  },
  "cylinder_pin_length_range_m": {
   "hip": [
-   1.088,
-   1.606
+   1.153,
+   1.719
   ],
   "knee": [
-   1.281,
-   1.85
+   1.276,
+   1.86
   ]
  },
  "clearance": {
-  "knee_above_foot_min_m": 1.7,
-  "knee_outboard_of_foot_max_m": 0.6,
+  "knee_above_foot_min_m": 1.69,
+  "knee_outboard_of_foot_max_m": 0.62,
   "femur_angle_deg": [
    -26,
    31
@@ -74,8 +75,8 @@
  },
  "M1_LC1": {
   "tool_force_resultant_incl_1.25": 91.7,
-  "foot_vertical_max": 190.5,
-  "foot_shear_share_max": 50.9,
+  "foot_vertical_max": 193.0,
+  "foot_shear_share_max": 51.4,
   "slew_overturning_moment_from_tool": 589,
   "slew_torque_if_slew_locked": 486,
   "slew_radial": 91.7,
@@ -83,23 +84,23 @@
  },
  "M2_LC2": {
   "tool_force_resultant_incl_1.25": 141.4,
-  "foot_vertical_max": 221.7,
-  "foot_shear_share_max": 69.7,
+  "foot_vertical_max": 224.4,
+  "foot_shear_share_max": 70.3,
   "slew_overturning_moment_from_tool": 909,
   "slew_torque_if_slew_locked": 749,
   "slew_radial": 141.4,
   "slew_axial_from_tool": 141.4
  },
  "slew_dead_load": {
-  "mass_kg": 21958,
+  "mass_kg": 22434,
   "cog_x_from_axis_mining_m": 1.67,
-  "moment_kNm": 359
+  "moment_kNm": 368
  },
  "cab_ROPS_ISO3471_crawler_row_over_59.5t": {
-  "lateral_kN": 757,
-  "lateral_energy_kJ": 154,
-  "vertical_kN": 1485,
-  "longitudinal_kN": 606
+  "lateral_kN": 765,
+  "lateral_energy_kJ": 155,
+  "vertical_kN": 1500,
+  "longitudinal_kN": 612
  },
  "fatigue": {
   "design_life_h (A-LIFE-1)": 5000,
@@ -110,6 +111,6 @@
  },
  "handling": {
   "lift_factor": 1.5,
-  "tow_or_recovery_pull_kN": 785
+  "tow_or_recovery_pull_kN": 793
  }
 }

@@ -1,18 +1,96 @@
 {
- "  static factor": [
-  1.8504417218248486,
+ "  static safety S0 with K_rep 1.8 M2 stall + dead load": [
+  2.099435382025313,
   1.0,
   "-",
   "OK"
  ],
- "  worst bolt working load / M30-10.9 preload 393 kN": [
-  0.38188168536834594,
+ "  moment / limiting-load curve M2 stall + dead load": [
+  0.468166645855505,
+  1,
+  "-",
+  "OK"
+ ],
+ "  worst bolt working load / M30-10.9 preload 393 kN M2 stall + dead load": [
+  0.18642463878850307,
+  0.8,
+  "-",
+  "OK"
+ ],
+ "  static safety S0 with K_rep 1.8 M1 cutting + dead load": [
+  2.79369371908543,
+  1.0,
+  "-",
+  "OK"
+ ],
+ "  moment / limiting-load curve M1 cutting + dead load": [
+  0.3530758402264252,
+  1,
+  "-",
+  "OK"
+ ],
+ "  worst bolt working load / M30-10.9 preload 393 kN M1 cutting + dead load": [
+  0.13652350971853836,
+  0.8,
+  "-",
+  "OK"
+ ],
+ "  static safety S0 with K_rep 1.8 M2 with the travel lock left in (749 kNm on one pin)": [
+  1.3465847465145235,
+  1.0,
+  "-",
+  "OK"
+ ],
+ "  moment / limiting-load curve M2 with the travel lock left in (749 kNm on one pin)": [
+  0.468166645855505,
+  1,
+  "-",
+  "OK"
+ ],
+ "  worst bolt working load / M30-10.9 preload 393 kN M2 with the travel lock left in (749 kNm on one pin)": [
+  0.18642463878850307,
+  0.8,
+  "-",
+  "OK"
+ ],
+ "  static safety S0 with K_rep 1.8 walking, 20 deg lean, x1.3": [
+  3.9530279757916347,
+  1.0,
+  "-",
+  "OK"
+ ],
+ "  moment / limiting-load curve walking, 20 deg lean, x1.3": [
+  0.22804931536847076,
+  1,
+  "-",
+  "OK"
+ ],
+ "  worst bolt working load / M30-10.9 preload 393 kN walking, 20 deg lean, x1.3": [
+  0.0819159657479758,
+  0.8,
+  "-",
+  "OK"
+ ],
+ "  static safety S0 with K_rep 1.8 ROPS lateral 757 kN at z = 4.9 m + dead load": [
+  1.0291140728432742,
+  1.0,
+  "-",
+  "OK"
+ ],
+ "  moment / limiting-load curve ROPS lateral 757 kN at z = 4.9 m + dead load": [
+  0.9124737311127774,
+  1,
+  "-",
+  "OK"
+ ],
+ "  worst bolt working load / M30-10.9 preload 393 kN ROPS lateral 757 kN at z = 4.9 m + dead load": [
+  0.387135840107027,
   1.0,
   "-",
   "OK"
  ],
  "ring life / need: L10 revolutions over 0.24 M equivalent revolutions (20 deg sweeps every 10 s)": [
-  6.672296511494316,
+  2.0777963714960195,
   1,
   "-",
   "OK"
@@ -41,20 +119,20 @@
   "MPa",
   "OK"
  ],
- "leg-to-leg gap, both neighbours at 35 deg toward each other": [
-  0.0,
-  0.1,
-  "m",
-  "FAIL"
- ],
- "leg-to-leg gap, level gait, pairs; largest closing angle 15 deg": [
-  1.6942079928601321,
+ "leg-to-leg gap at the 50 deg interlock limit (D-11)": [
+  0.31718964388711,
   0.1,
   "m",
   "OK"
  ],
- "leg-to-leg gap, slope gait, one leg at a time; largest closing angle 21 deg": [
-  1.4733172405314727,
+ "leg-to-leg gap, level gait, pairs; largest closing angle 19 deg": [
+  1.557848552521748,
+  0.1,
+  "m",
+  "OK"
+ ],
+ "leg-to-leg gap, slope gait, one leg at a time; largest closing angle 18 deg": [
+  1.5318727302466446,
   0.1,
   "m",
   "OK"
@@ -89,21 +167,69 @@
   "m",
   "OK"
  ],
- "knee cylinder barrel (264 mm assumed) to femur underside": [
-  0.020577826453317904,
-  0.01,
+ "walkway (z 2.13) to leg L2 in plan, L2 yaw +/-35": [
+  0.16194576337397992,
+  0.02,
   "m",
   "OK"
  ],
- "knee cylinder rod to the start of the tibia inner flange": [
-  0.03772456629443137,
-  0.01,
+ "walkway to leg L3 in plan, L3 yaw +/-35": [
+  0.2438609678028791,
+  0.02,
   "m",
   "OK"
  ],
- "hip cylinder barrel (216 mm assumed) to femur side": [
-  0.02200000000000002,
-  0.01,
+ "ladder at x -0.5 to -0.05 to legs L2 and L3, gait yaw up to 27 deg": [
+  0.4222453273528465,
+  0.1,
+  "m",
+  "OK"
+ ],
+ "ladder, passage beside legs parked within +/-5 deg (person: 0.50 m)": [
+  0.8189299285386608,
+  0.5,
+  "m",
+  "OK"
+ ],
+ "cab mount beam underside to leg L2 tops, slew 0, any stance or swing pose": [
+  0.17653071712984225,
+  0.05,
+  "m",
+  "OK"
+ ],
+ "cab mount beam to L2 tops, slew +/-40, feet within +/-0.68 m, yaw +/-27": [
+  0.1608105877027537,
+  0.05,
+  "m",
+  "OK"
+ ],
+ "cab mount beam to L3 tops, same range": [
+  9.0,
+  0.05,
+  "m",
+  "OK"
+ ],
+ "rake post lower housing (z 2.40) to R2 tops, slew +/-40": [
+  0.08999999999999986,
+  0.05,
+  "m",
+  "OK"
+ ],
+ "rake post lower housing to R2, slew 0, swinging leg": [
+  9.0,
+  0.05,
+  "m",
+  "OK"
+ ],
+ "rake post housing (0.35 m radius) to right walkway and ladder, slew +/-40": [
+  0.6965862309184445,
+  0.5,
+  "m",
+  "OK"
+ ],
+ "rake arm, any swing within +/-25 deg, to right walkway and ladder, slew +/-40": [
+  0.6233458117024473,
+  0.5,
   "m",
   "OK"
  ]

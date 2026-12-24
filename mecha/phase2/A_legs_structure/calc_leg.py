@@ -7,15 +7,15 @@ print('== joint loads recomputed from the linkage, kN and kNm, load factor',K)
 for k,(p,*_) in CS.items():
     g=lambda x:np.linalg.norm(x,axis=1).max()*K/1e3
     print(f"{k}: hip cyl each {p['Fh'].max()*K/2e3:.0f}/{p['Fh'].min()*K/2e3:.0f}, knee cyl {p['Fk'].max()*K/1e3:.0f}/{p['Fk'].min()*K/1e3:.0f}, hip pin {g(p['hippin']):.0f}, knee pin {g(p['kneepin']):.0f}, sideways moment hip {g(p['Mlat_hip'][:,[0,2]]):.0f}, knee {g(p['Mlat_knee'][:,[0,2]]):.0f}")
-p4,r4,d4,a4=CS['W4']; j=int(p4['Fh'].argmax()); say('hip cylinder pressure, W4, full 0.68 m foot-height range',p4['Fh'][j]*K/2/(math.pi/4*.18**2)/1e5,350,'bar'); print(f'   at reach {r4[j]:.2f} m, foot {d4[j]:+.2f} m, horizontal force at {math.degrees(a4[j]):.0f} deg from outboard; foot +/-0.60 m gives {p4["Fh"][abs(d4)<=.60].max()*K/2/(math.pi/4*.18**2)/1e5:.0f} bar')
-print('\n== can the cylinder end fittings fit? Closed pin length = shortest pose less 13 mm. Minimum stack [estimate]: eye radius + weld + gland + piston + end wall + eye radius')
-for nm,rng,st0,parts in (('hip',CS['W1'][0]['Lh'],LK['hip']['stroke_m'],(.125,.025,.110,.090,.017,.108)),('knee',CS['W1'][0]['Lk'],LK['knee']['stroke_m'],(.140,.025,.130,.110,.017,.140))):
-    stw=pose(1.0,.6-Hh,1.,0,0)['Lh' if nm=='hip' else 'Lk'][0]; used=np.ptp(rng); need=sum(parts); have=rng.min()-.013-st0; print(f'  {nm}: walking poses {rng.min():.3f}-{rng.max():.3f} m (travel {used:.3f}); folded transport pose needs {stw:.3f} m; stroke in params {st0} m'); say(f'  {nm} dead length left, needed at least',have,need,'m',False)
-    print(f'     stroke cut to walking travel + 26 mm = {used+.026:.3f} m leaves {rng.min()-.013-used-.026:.3f} m')
+for k,lim in (('W1',320),('W4',350),('W5',350)):
+    for q_ in ('hip','knee'): say(f'{q_} cylinder pressure {k}',cylbar(q_,CS[k][0]['F'+q_[0]]).max()*K,lim,'bar')
+print('\n== can the cylinder end fittings fit? Minimum stack [estimate]: eye radius + end wall + piston + gland + weld + eye radius')
+from calc_linkage import STK,LMIN
+for nm in ('hip','knee'): say(f'{nm} dead length left, needed at least',LMIN[nm]-LK[nm]['stroke_m'],sum(STK[nm]),'m',False)
 # ---------------------------------------------------------------- femur
 ft=lambda s:np.interp(s,*FTOP); fb=lambda s:np.interp(s,*FBOT); fz=lambda s:(FTF,FTW) if s<FZ else (FTF2,FTW2)
 print('\n== femur box (von Mises: axial + pitch + sideways bending + torsion + shear), MPa')
-SS=[.12,.25,.35,.45,.55,.635,.66,.8,1.,1.2,round(HL-.01,2),round(HL+.01,2),1.65,1.8]; T={k:[] for k in CS}
+SS=[.12,.25,.35,.39,.41,round(SK-.01,3),round(SK+.01,3),.55,.70,.8,1.,1.2,1.4,round(HL-.01,2),round(HL+.01,2),1.65,1.8]; T={k:[] for k in CS}
 for s in SS:
     a,b=ft(s),fb(s)
     for k in CS: T[k].append(stress(ab(femur(CS[k][0],s,(a+b)/2)),a-b,FB,*fz(s))[1].max()/MPa)
@@ -35,7 +35,7 @@ def tib(p,x,sgn=False):
     w=tibia(p,x)
     if sgn: return corner(w,h,b,tf,tw)
     return stress(ab(w),h,b,tf,tw)[1]
-print('\n== tibia, MPa'); XS=[.12,.25,.35,.44,.455,.6,.74,.76,1.,1.2,1.4,1.49]; T={k:[] for k in CS}
+print('\n== tibia, MPa'); XS=[.12,.25,.35,.45,round(XL-.01,3),round(XL+.01,3),.6,.75,TZ-.01,TZ+.01,1.1,1.25,1.4,1.49]; T={k:[] for k in CS}
 for k in CS: T[k]=[tib(CS[k][0],x).max()/MPa for x in XS]
 print(' x',XS)
 for k in CS: print('',k,np.round(T[k]).astype(int).tolist()); say(f'tibia {k}',max(T[k]),180)
@@ -49,7 +49,7 @@ def vec(p,nm):
 def arm(k):   # one cylinder bracket arm: box 155 wide x 380 deep, 22 mm sides, 20 mm flanges, root centroid at r=.02, z=.34 above the hip pin
     p=CS[k][0]; F=-(p['Fh']/2)[:,None]*p['eh']*K; X=np.array([.02,0,.34]); M_=np.cross(BASE_H-X,F)[:,1]; A,Wp,Ws,_=box(.38,.155,.020,.022)
     return (np.linalg.norm(F,axis=1)/A+abs(M_)/Wp).max()
-for k in ('W1','W4'): say(f'coxa cylinder bracket arm {k}',arm(k)/MPa,180)
+for k in ('W1','W4','W5'): say(f'coxa cylinder bracket arm {k}',arm(k)/MPa,180)
 # ---------------------------------------------------------------- kingpins
 def king(p,yawnet=None):
     F=p['F']*K; X=np.array([-CX,0,0.]); M_=np.cross(p['foot']-X,F); a=LK['yaw']['arm_m']; Ty=abs(M_[:,2]); Ab,An=[math.pi/4*x for x in (.16**2,.16**2-.11**2)]; net=Ty/a*(Ab-An)/(Ab+An)
@@ -57,7 +57,7 @@ def king(p,yawnet=None):
 print('\n== kingpins (upper or lower), bush spacing',KSP)
 for k in CS:
     u,Ty,Fz=king(CS[k][0]); P_=u.max(); q=PIN['king']; print(f" {k}: moment on kingpin set {np.hypot(*np.cross(CS[k][0]['foot']+[CX,0,0],CS[k][0]['F'])[:,:2].T).max()*K/1e3:.0f} kNm, radial per kingpin {P_/1e3:.0f} kN, yaw torque {Ty.max()/1e3:.0f} kNm")
-    if k in('W1','W4'):
+    if k in('W1','W4','W5'):
         W_=PI/32*(q['D']**4-q['d']**4)/q['D']; A=PI/4*(q['D']**2-q['d']**2); s=P_*.090/W_; say(f'kingpin bending + shear {k}',math.sqrt(s*s+3*(P_/A)**2)/MPa,q['fy']/(2 if k=='W1' else 1.5)); say(f'kingpin bush pressure {k}',P_/q['D']/q['Lb']/MPa,140 if k=='W1' else 210)
 say('kingpin thrust washer 310/215 mm W4',N4*K/(PI/4*(.31**2-.215**2))/MPa,140)
 # ---------------------------------------------------------------- hip and knee pins, bushes
@@ -67,15 +67,15 @@ def pinvm(q,V,M_): A=PI/4*(q['D']**2-q['d']**2); W_=PI/32*(q['D']**4-q['d']**4)/
 print('\n== hip and knee pins')
 for nm in ('hip','knee'):
     q=PIN[nm]; arm_=(q['cheek']-q['sp'])/2
-    for k in ('W1','W4','M2'):
-        b,c=joint(CS[k][0],nm); print(f' {nm} {k}: bush {b/1e3:.0f} kN, cheek {c/1e3:.0f} kN'); say(f'{nm} pin von Mises {k}',pinvm(q,c,c*arm_),q['fy']/(1.5 if k=='W4' else 2)); say(f'{nm} bush pressure {k}',b/q['D']/q['Lb']/MPa,210 if k=='W4' else 140)
+    for k in ('W1','W4','W5','M2'):
+        b,c=joint(CS[k][0],nm); print(f' {nm} {k}: bush {b/1e3:.0f} kN, cheek {c/1e3:.0f} kN'); say(f'{nm} pin von Mises {k}',pinvm(q,c,c*arm_),q['fy']/(1.5 if k in ('W4','W5') else 2)); say(f'{nm} bush pressure {k}',b/q['D']/q['Lb']/MPa,210 if k in ('W4','W5') else 140)
     t,ro=(.055,.165) if nm=='hip' else (.045,.145); c=joint(CS['W4'][0],nm)[1]; say(f'{nm} cheek eye net section W4 ({t*1e3:.0f} mm at eye)',c/(2*(ro-q["D"]/2)*t)/MPa,180); say(f'{nm} cheek eye pin bearing W4',c/q['D']/t/MPa,SIG*2/MPa)
 print('\n== cylinder pins: W1, W4 and cylinder at 350 bar relief'); ar=lambda b,r=0:math.pi/4*((b/1e3)**2-(r/1e3)**2)
-rel={'hip':ar(180)*35e6,'knee':ar(220)*35e6}; print(f" relief force: hip {rel['hip']/1e3:.0f} kN each, knee {rel['knee']/1e3:.0f} kN push, {ar(220,160)*35e3:.0f} kN pull")
+rel={k:AR(BO[k])*35e6 for k in BO}; print(f" relief force: hip {rel['hip']/1e3:.0f} kN each, knee {rel['knee']/1e3:.0f} kN push, {(AR(BO['knee'])-AR(ROD['knee']))*35e3:.0f} kN pull")
 for nm,cy,af in (('hiplug','hip',EH-FB/2+.010),('hipbase','hip',None),('kneebase','knee',None),('kneelug','knee',None)):
     q=PIN[nm]; Fm=lambda k:abs(CS[k][0]['Fh' if cy=='hip' else 'Fk']).max()*K/(2 if cy=='hip' else 1)
     sp={'hipbase':.140,'kneebase':FB-.018,'kneelug':.50-.022}.get(nm)
-    for k,F_ in (('W1',Fm('W1')),('W4',Fm('W4')),('relief',rel[cy])):
+    for k,F_ in (('W1',Fm('W1')),('W4',Fm('W4')),('W5',Fm('W5')),('relief',rel[cy])):
         V,M_=(F_,F_*af) if af else (F_/2,F_/2*(sp/2-(EYE if cy=='hip' else EYEK)/4)); say(f'{nm} pin von Mises {k}',pinvm(q,V,M_),q['fy']/(2 if k=='W1' else 1.5))
 u=king(CS['W4'][0])[1].max()/.32/(ar(160)+ar(160,110))*ar(160); say('yaw arm pin von Mises W4 (double shear)',pinvm(PIN['yawarm'],u/2,u/2*.045),700/1.5)
 # ---------------------------------------------------------------- ankle and foot
@@ -100,8 +100,8 @@ def cox(p): w=[K*x for x in coxa(p,-.21)]; return corner(w,CH,CBW,CTT,CTW)
 def lugpin(p): q=PIN['hiplug']; return (p['Fh']/2*K*(EH-FB/2+.01)/(PI/32*(q['D']**4-q['d']**4)/q['D']))[None]
 def kp(p): q=PIN['king']; return (king(p)[0]*.09/(PI/32*(q['D']**4-q['d']**4)/q['D']))[None]
 def hp(p,nm='hip'): q=PIN[nm]; F,m=vec(p,nm); return (np.linalg.norm(F/2+m/q['cheek'],axis=1)*K*(q['cheek']-q['sp'])/2/(PI/32*(q['D']**4-q['d']**4)/q['D']))[None]
-DET=[('femur s=0.12 hip hub tube welded through webs',71,fs(.12),.02),('femur s=0.45 internal diaphragm weld',80,fs(.45),.02),('femur s=0.66 knee-cylinder bracket: web profile, r>=150, ground',90,fs(.66),.02),('femur s=0.41 web and flange butt joint, two-sided, ground flush',90,fs(.41),.02),('femur, hip-lug section, hip-cylinder boss welded through web',71,fs(HL-.01),.02),('femur long corner welds, stop-starts allowed',100,fs(.55),.02),
- ('tibia x=0.44 cylinder boss welded through web',71,lambda p:K*tib(p,.44,True),.022),('tibia x=0.75 inner flange start, ground radius',80,lambda p:K*tib(p,.755,True),.02),('tibia x=0.76 web butt 22/10, ground flush',90,lambda p:K*tib(p,.76,True),.02),('tibia x=1.49 butt weld to forged ankle stud',71,lambda p:K*tib(p,1.49,True),.02),('coxa body root, full-penetration T to boss, ground toe',71,cox,.035),('foot rib to hub, full penetration, every step on three rocks',71,lambda p:(p['F'][:,2]*K/3*(.36-.12)/footsec(1.5,be=.30))[None],.02),('hip pin shaft, machined (no weld)',125,hp,.02),('knee pin shaft, machined (no weld)',125,lambda p:hp(p,'knee'),.02),('hip-lug pin shaft, machined (no weld)',125,lugpin,.02),('kingpin shaft, machined (no weld)',125,kp,.02)]
+DET=[('femur s=0.12 hip hub tube welded through webs',71,fs(.12),.02),('femur s=0.55 internal diaphragm weld',80,fs(.55),.02),('femur s=0.70 knee-cylinder bracket toe: web profile, r>=150, ground',90,fs(.70),.02),('femur s=0.41 web and flange butt joint, two-sided, ground flush',90,fs(.41),.02),('femur, hip-lug section, hip-cylinder boss welded through web',71,fs(HL-.01),.02),('femur long corner welds, stop-starts allowed',100,fs(.55),.02),
+ ('tibia x=0.51 cylinder boss welded through web',71,lambda p:K*np.maximum(abs(tib(p,XL-.005,True)),abs(tib(p,XL+.005,True)))*np.sign(tib(p,XL+.005,True)),.022),('tibia x=0.92 inner flange start, ground radius',80,lambda p:K*tib(p,TZ+.005,True),.02),('tibia x=0.93 web butt 23/10, ground flush',90,lambda p:K*tib(p,TZ+.01,True),.02),('tibia x=1.49 butt weld to forged ankle stud',71,lambda p:K*tib(p,1.49,True),.02),('coxa body root, full-penetration T to boss, ground toe',71,cox,.035),('foot rib to hub, full penetration, every step on three rocks',71,lambda p:(p['F'][:,2]*K/3*(.36-.12)/footsec(1.5,be=.30))[None],.02),('hip pin shaft, machined (no weld)',125,hp,.02),('knee pin shaft, machined (no weld)',125,lambda p:hp(p,'knee'),.02),('hip-lug pin shaft, machined (no weld)',125,lugpin,.02),('kingpin shaft, machined (no weld)',125,kp,.02)]
 FAT=[]
 for n,cat,fn,t in DET:
     rg=ranges(fn,ST_); c=cutting(fn); D={i:damage(cat,v,t=t) for i,v in rg.items()}; w=max(D,key=D.get); dc=damage(cat,c,t=t); Dt=D[w]+dc
@@ -113,12 +113,13 @@ Dt=0
 for i,v in ranges(lambda p:(q(p,HL+.01)/.016)[None],ST_).items(): s,n=v[0]; Dt=max(Dt,float((n/(2e6*(80e6/1.35/np.maximum(s,1))**5)).sum()))
 say('corner weld shear fatigue damage, category 80, m = 5',Dt,1,'-')
 # bush sliding duty, level walking
-print('\n== bush duty in level walking (cycle 3.66 s, stance 3.2 s, swing 0.46 s)'); lev=[h for i,s,a,w,h in ST_ if s==0]
+GL=C['gait_level']; TS=4*(GL['swing_s']+GL['transfer_s'])-GL['swing_s']
+print(f'\n== bush duty in level walking (pairs gait, cycle {TS+GL["swing_s"]:.2f} s, stance {TS:.2f} s)'); lev=[h for i,s,a,w,h in ST_ if s==0]
 for nm,D_b,dang,pr in (('hip',PIN['hip']['D'],max(np.degrees(np.ptp(pose(h[:,1],0.,h[:,2],h[:,3],h[:,4])['th'])) for h in lev),max(joint(pose(h[:,1],0.,h[:,2],h[:,3],h[:,4]),'hip')[0] for h in lev)/PIN['hip']['D']/PIN['hip']['Lb']),('kingpin',PIN['king']['D'],max(np.ptp(h[:,5]) for h in lev),max(king(pose(h[:,1],0.,h[:,2],h[:,3],h[:,4]))[0].max() for h in lev)/PIN['king']['D']/PIN['king']['Lb'])):
-    v=math.radians(dang)*D_b/2/3.2; print(f' {nm}: {dang:.1f} deg in stance, pressure {pr/MPa:.0f} MPa, sliding {v*1e3:.1f} mm/s, total loaded travel {math.radians(dang)*D_b/2*STEPS/1e3:.0f} km in 5 000 h'); say(f'{nm} bush pressure x speed in stance',pr/MPa*v,1.05,'MPa.m/s')
-print(f' hip swing: about 25 deg up in 0.23 s = {math.radians(25)/.23*PIN["hip"]["D"]/2:.2f} m/s at the bush, over the 0.13 m/s dry limit but nearly unloaded; grease is specified')
+    v=math.radians(dang)*D_b/2/TS; print(f' {nm}: {dang:.1f} deg in stance, pressure {pr/MPa:.0f} MPa, sliding {v*1e3:.1f} mm/s, total loaded travel {math.radians(dang)*D_b/2*STEPS/1e3:.0f} km in 5 000 h'); say(f'{nm} bush pressure x speed in stance',pr/MPa*v,1.05,'MPa.m/s')
+dl=math.degrees(float(pose(1.5,-.25,1,0,0)['th'][0]-pose(1.5,0.,1,0,0)['th'][0])); print(f' hip swing: {dl:.1f} deg for the 0.25 m lift in 0.3 s = {math.radians(dl)/.3*PIN["hip"]["D"]/2:.2f} m/s at the bush against 0.13 m/s dry; grease is still specified')
 # maintenance locks
-p=pose(1.5,0.,LD['machine']['weight_kN']*1e3/8,0,0); g_=LK['hip']; Fr=.0254469*35e6*K; say('hip rod collar 190/130 mm, cylinder at relief 891 kN',Fr/(PI/4*(.19**2-.13**2))/MPa,180); print(f' standing load per hip cylinder {p["Fh"][0]/2e3:.0f} kN at pin length {p["Lh"][0]:.2f} m; collar length {p["Lh"][0]-CS["W1"][0]["Lh"].min():.2f} m, {cyl(.19,p["Lh"][0]-CS["W1"][0]["Lh"].min(),.13):.0f} kg each')
+p=pose(1.5,0.,LD['machine']['weight_kN']*1e3/8,0,0); g_=LK['hip']; Fr=rel['hip']*K; say(f'hip rod collar 190/130 mm, cylinder at relief {rel["hip"]/1e3:.0f} kN',Fr/(PI/4*(.19**2-.13**2))/MPa,180); print(f' standing load per hip cylinder {p["Fh"][0]/2e3:.0f} kN at pin length {p["Lh"][0]:.2f} m; collar length {p["Lh"][0]-CS["W1"][0]["Lh"].min():.2f} m, {cyl(.19,p["Lh"][0]-CS["W1"][0]["Lh"].min(),.13):.0f} kg each')
 # ---------------------------------------------------------------- mass
 if __name__=='__main__':
     n=60; xs=np.linspace(.10,1.85,n); boxm=lambda f_,xs:np.trapezoid([f_(x) for x in xs],xs)*RHO
@@ -133,5 +134,5 @@ if __name__=='__main__':
     brg={'bushes, thrust rings, seals, ball liner':34}; TOT={}
     print('\n== mass per leg, kg (A share: no cylinders, valves, hoses)')
     for a,d in (('femur',fem),('tibia',tibm),('coxa',cox_),('foot',foot),('pins',pins),('bearings',brg)): TOT[a]=sum(d.values()); print(f' {a:9s}{TOT[a]:6.0f}  '+', '.join(f'{k} {v:.0f}' for k,v in d.items()))
-    say('leg mass, package A share',sum(TOT.values()),1910,'kg'); json.dump({k:[v[0],v[1],v[2],v[3]] for k,v in R.items()}|{'mass':TOT,'pins':pins},open(H/'results_leg.json','w'),indent=1)
+    say('leg mass, package A share',sum(TOT.values()),2115,'kg'); json.dump({k:[v[0],v[1],v[2],v[3]] for k,v in R.items()}|{'mass':TOT,'pins':pins},open(H/'results_leg.json','w'),indent=1)
     print('\nFAILS:',[k for k,v in R.items() if v[3]=='FAIL'],[x[0] for x in FAT if x[5]<5000])

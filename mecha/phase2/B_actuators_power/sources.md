@@ -1,21 +1,25 @@
 # Package B sources
-Grade A read at source, B search excerpt, C trade or distributor data. Every maker site tried on 24 Dec 2026 (volvopenta.com, appliedfluidpower.com, paro.nl and others) is blocked by this session's network settings. **So nothing below is grade A except the KEMROC catalogue**, already on file. The datasheets must be read before any order.
+Grade A: read at source (maker's document). B: search excerpt or product listing. C: trade or distributor data. Read on 24 Dec 2026.
 
 | ID | Source | Used for | Grade |
 |---|---|---|---|
 | S2b | KEMROC catalogue 2026-09 (on file) | EK 160: 34 000 Nm and 80 kN at 380 bar, 350 l/min advised, 425 maximum, 150 kW, 400 bar maximum | A |
-| S-B1 | Rexroth RE 92500 (A11VO/A11VLO) excerpts; hydraulicpartsusa.com | 350 bar nominal, 400 maximum, size 260, EP and DRS controls; start viscosity limit 1 600 mm2/s; 138 kg | B, mass C |
-| S-B2 | Eaton CMA90 and CMA200 catalogues, excerpts from appliedfluidpower.com | 200 l/min at 16 bar, 400 l/min inlet, 380 bar, 24 ms step, 17.5 Hz, position and pressure sensor per port, 24.7 kg (1 section) to 77.4 kg (8). It is not certain that 200 l/min is per spool | B |
-| S-B3 | Rexroth RE 20478 (ZSF) excerpts; buyrexroth.com | Sizes 32-160; 350 bar at P and B, 16 bar at A, 150 bar at X; size 40 about 300 l/min; 4.2 / 5.5 / 7 kg | B |
-| S-B4 | Sun Hydraulics sheets, excerpts (paro.nl, wojanis.com) | CKIB 480, CKGB 240, CKEB 120 l/min; 3:1 pilot ratio; 350 bar. RDFA adjustable 55-315 bar. Sun calls these locking valves, not motion-control valves | B |
-| S-B5 | Liebherr 380 bar series-production cylinders, liebherr.com | Bore 100-220, rod 65-150, stroke to 2 300 mm, cushioning options | B |
+| S-B0 | kemroc.com EK 160 page and 2024 catalogue, excerpts | **Conflict:** 65 rpm at 350 l/min, and 60 rpm at 290-330 l/min. No lowest speed or motor size given | B |
+| S-B1 | Rexroth RE 92500 (A11VO/A11VLO) excerpts; hydraulicpartsusa.com | 350 bar nominal, 400 maximum, size 260; start viscosity limit 1 600 mm2/s; 138 kg. An excerpt says series 41 is now sold as A15VLO (RE 92511); that sheet was not found | B, mass C |
+| S-B2 | Eaton CMA90 and CMA200 catalogue excerpts, appliedfluidpower.com; powersource.danfoss.com excerpt | 200 l/min at 16 bar, 400 l/min inlet, 380 bar, 24 ms step, 17.5 Hz, sensors per port, 24.7 kg (1 section) to 77.4 kg (8). Not certain that 200 l/min is per spool. danfoss.com refused access; no CMA sheet found on assets.danfoss.com | B |
+| S-B3 | Rexroth RE 20478 (ZSF), 2020-12 | 350 bar at B, 150 at X, 16 at A; 4.2 / 5.5 / 7 kg; piston areas, spring forces and pilot volumes; 0.8 mm nozzle; 0.3 bar at 300 / 500 / 800 l/min; viscosity 10-800 mm2/s. No closing time or life | A |
+| S-B4 | Danfoss 4CK300, catalogue BC332375208102en-000205 page 31, assets.danfoss.com | 350 bar, 300 l/min, 3:1 pilot ratio, 0.86 kg, 5 drops/min leakage; 10 bar at 300 l/min piloted open, read from the curve. No closing time or reliability figure. Replaces the Sun CK valves: sunhydraulics.com refused access | A |
+| S-B5 | Liebherr 380 bar series cylinders brochure, liebherr.com | Closed length minus stroke: 160/110 622 mm, 190/125 750, 190/140 720, 220/150 800. No 190/130 and no rod above 150. No masses | A |
 | S-B6 | Interfluid Hydraulics listing, yourguides.net | UK made-to-order cylinders, bore 25-250 mm, 350 bar | C |
-| S-B7 | Rexroth RE 22058 (SEW 6) excerpt | 420/630 bar, 25 l/min, 3/2 seat valve | B |
+| S-B7 | Rexroth RE 22058 (M-SEW 6), 2013-06 | 420/630 bar, 25 l/min, 1.5 kg, on 25-40 ms, off 10-15 ms without rectifier | A |
 | S-B8 | Liebherr splitter boxes, liebherr.com | PVG 350 B: 2 drives, 385 kW, 2 000 rpm, 160 kg, SAE 1 | B |
-| S-B9 | Volvo Penta D11 Stage V page and leaflet excerpts | TAD1182VE 285 kW at 1 800 rpm; TAD1183VE 315 kW at 1 700 rpm, 1 938 Nm (web page says 1 949); 1 057 kg engine only; HVO approved in all Stage V engines | B |
+| S-B9 | volvopenta.com D11 Stage V page | TAD1183VE 315 kW at 1 700 rpm, 1 949 Nm at 1 400 rpm, diesel or HVO; TAD1182VE 285 kW at 1 800 | A |
+| S-B9b | Volvo Penta leaflet excerpts; lectura-specs | Older leaflet says 1 938 Nm; engine 1 057 kg. The leaflet on pubs.volvopenta.com could not be opened (incomplete certificate chain), so heat rejection and derating at 35 deg C stay TO VERIFY | B, mass C |
 | S-B10 | KTR MMC and HYDAC mobile cooler pages | Combined coolers are project-specific | B |
-| S-B11 | HYDAC bladder accumulator pages | SB40 2.5-50 l low pressure; SB330 and SB400 to 50 l and above. SB330 32 l mass not confirmed | B |
+| S-B11 | HYDAC SB330 32 l item page, catalog.hydac.com; excerpts for 20 l and SB40 | 32 l 102 kg (A); 20 l 63 kg (B); SB40-50 mass not found | A / B |
 | S-B12 | Cepsa Hidrosic HVLP 46 sheet excerpt | 45.3 and 8.0 mm2/s at 40 and 100 C, flash point 218 C, pour point -42 C, zinc-free | B |
-| S1, reviews C and D | Register in `sources/SOURCES.md` and Phase 1 reviews | Foot stiffness assumption, earlier swing figures | - |
-
-Hosts to allow for datasheets: pubs.volvopenta.com, volvopenta.com, boschrexroth.com, danfoss.com, sunhydraulics.com, liebherr.com, hydac.com, ktr.com.
+| S-B13 | Rexroth RE 25710 (DBDS 4), 2022-03; RE 25802 (DB, subplate form), 2024-12; product listings for DBDS 20 K1X and DB 20 K2-1X | Size 4: 20 l/min, 0.3 kg, springs to 500 bar, back pressure adds 1:1; **no setting tolerance is printed**. RE 25802: about +6 bar per 200 l/min. DBDS 20: 250 l/min, 400 bar. DB 20 K2: 350 bar, 300 or 400 l/min (listings disagree) | A, A, B, B |
+| S-B14 | Rexroth RE 21004-01 (LC cartridges), 2024-03 | NG25 420 bar, 0.5 kg, about 5 bar at 600 l/min | A |
+| S-B15 | Rexroth RE 08012 (reliability), 2025-02 | Valve MTTFd by movements a year: over 1 000 000 150 y; 500 000 up 300 y; 250 000 up 600 y; below 1 200 y. ZSF and the Danfoss checks are not listed in it | A |
+| S-E4, S-E9 | Package E register | Danfoss DST P92S; ISO 13849 method | see E |
+| S1, reviews C and D | Register in `sources/SOURCES.md` and Phase 1 reviews | Earlier swing figures | - |

@@ -1,0 +1,178 @@
+{
+ "rv5": [
+  341.0,
+  332.0,
+  350.0
+ ],
+ "sf02": {
+  "valves 150 y, relay": [
+   19,
+   18,
+   2e-07,
+   "d"
+  ],
+  "valves 300 y, relay": [
+   34,
+   30,
+   1e-07,
+   "d"
+  ],
+  "600 y, relay": [
+   57,
+   46,
+   6.3e-08,
+   "e"
+  ],
+  "CHOSEN: 600 y, second channel from a certified output (200 y)": [
+   57,
+   60,
+   5.6e-08,
+   "e"
+  ],
+  "chosen, every MTTFd 20 % lower": [
+   45,
+   48,
+   6.9e-08,
+   "e"
+  ],
+  "chosen, machine used over 2 470 h a year (300 y)": [
+   34,
+   35,
+   9.4e-08,
+   "e"
+  ],
+  "chosen, coverage 95 %": [
+   57,
+   60,
+   8.2e-08,
+   "d"
+  ],
+  "chosen, common cause 5 %": [
+   57,
+   60,
+   1.1e-07,
+   "d"
+  ],
+  "chosen valves, controller PL d as now (2e-7)": [
+   57,
+   60,
+   2.5e-07,
+   "d"
+  ]
+ },
+ "pf": {
+  "NG40": [
+   39,
+   42,
+   44
+  ],
+  "NG50": [
+   38,
+   41,
+   42
+  ],
+  "NG63": [
+   37,
+   40,
+   42
+  ]
+ },
+ "swing_start": {
+  "level": [
+   0.39,
+   0.46
+  ],
+  "25 deg up": [
+   0.48,
+   0.53
+  ],
+  "25 deg down": [
+   0.48,
+   0.58
+  ]
+ },
+ "faults": [
+  75,
+  0,
+  2775,
+  0
+ ],
+ "runon": {
+  "size-4 relief behind the orifice on the yaw rods": [
+   408,
+   146
+  ],
+  "size-20 relief set 320 bar, 250 l/min, on the yaw rods": [
+   333,
+   148
+  ],
+  "same, prefill valves shut in 0.10 s": [
+   333,
+   147
+  ],
+  "same, prefill valves never shut": [
+   333,
+   148
+  ]
+ },
+ "yaw_stuck": [
+  247,
+  415
+ ],
+ "arm": {
+  "lift push": 184,
+  "lift pull": 156,
+  "stick push": 66,
+  "stick pull": 202,
+  "tilt push": 80,
+  "tilt pull": 177
+ },
+ "no fixed relief, 320 bar": [
+  1330,
+  85,
+  169
+ ],
+ "fixed reliefs at their highest": [
+  523,
+  20,
+  93
+ ],
+ "fixed reliefs at their lowest": [
+  464,
+  13,
+  76
+ ],
+ "arm_square": 214,
+ "arm_all_dir": [
+  216,
+  30,
+  73
+ ],
+ "drum": {
+  "65": [
+   405,
+   150,
+   150
+  ],
+  "60": [
+   374,
+   138,
+   150
+  ],
+  "55": [
+   343,
+   127,
+   150
+  ],
+  "50": [
+   311,
+   115,
+   147
+  ],
+  "45": [
+   280,
+   104,
+   134
+  ]
+ }
+}

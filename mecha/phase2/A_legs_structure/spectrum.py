@@ -13,10 +13,10 @@ def stance(azs=range(0,360,30)):
     """per leg, slope, direction: arrays over the stance of reach, N, h, q for the walking gait"""
     Mm,cg=f.masses(C,'walk'); W=Mm*9.81; out=[]; CL=dict(C); CL['gait']=dict(C['gait'],phases=C['gait_level']['pairs'],body_shift_xy_per_phase=C['gait']['body_shift_xy_per_phase'][:4])
     for sl,w in SLOPES.items():
-        c_=CL if sl==0 else C; sh=np.array(c_['gait']['body_shift_xy_per_phase'],float)      # level: two legs swing at once (gait_level); slopes: one
+        c_=CL if sl<=10 else C; sh0=np.array(c_['gait']['body_shift_xy_per_phase'],float); up=C['gait']['uphill_shift_m'] if sl else 0.      # D-14: diagonal pairs up to 10 deg, one leg at a time above; D-10: body held uphill on slopes
         ln=math.radians(max(0,sl-C['body_level_capability_deg']))
         for az in (azs if sl else (0,90,180,270)):
-            u=np.array([math.cos(math.radians(az)),math.sin(math.radians(az))]); H={i['id']:[] for i in C['legs']}
+            u=np.array([math.cos(math.radians(az)),math.sin(math.radians(az))]); H={i['id']:[] for i in C['legs']}; sh=sh0-up*u
             for ph in range(len(sh)):
                 for fr in (0,.5,1):
                     ft=f.gait_feet(c_,ph,fr); ids=list(ft); p=[ft[i] for i in ids]; L=f.loads(p,cg[:2]+sh[ph]+cg[2]*(math.tan(ln)+.05)*u,W)

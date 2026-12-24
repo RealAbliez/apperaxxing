@@ -1,20 +1,33 @@
 {
  "ccf": 80,
+ "formula_check": {
+  "Ex14": 1.11,
+  "Ex15": 1.06,
+  "Ex17": 1.16,
+  "Ex18": 1.15,
+  "Ex22": 1.4,
+  "Ex23": 1.03,
+  "Ex27": 1.09,
+  "Ex29": 1.04,
+  "Ex30": 1.05,
+  "Ex31": 1.01,
+  "Ex35": 1.03
+ },
  "sf": [
   {
    "id": "SF01",
-   "name": "Leg release inhibit",
+   "name": "Leg release, leg-pair and main controllers only",
    "required": "e",
    "provisional": false,
    "category": "3",
    "MTTFd": [
-    19,
+    23,
     18
    ],
-   "MTTFd_used": 19,
+   "MTTFd_used": 21,
    "DCavg": 90,
    "PL_table": "d",
-   "PFHd": 9.4e-07,
+   "PFHd": 8.2e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": false
@@ -44,30 +57,30 @@
    "provisional": false,
    "category": "2",
    "MTTFd": [
-    35
+    52
    ],
-   "MTTFd_used": 35,
+   "MTTFd_used": 52,
    "DCavg": 92,
    "PL_table": "d",
-   "PFHd": 4.7e-07,
+   "PFHd": 3.7e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": false
   },
   {
    "id": "SF03",
-   "name": "Landing proof",
+   "name": "Landing proof, leg-pair and main controllers only",
    "required": "e",
    "provisional": false,
    "category": "3",
    "MTTFd": [
-    46,
+    79,
     38
    ],
-   "MTTFd_used": 42,
+   "MTTFd_used": 61,
    "DCavg": 91,
    "PL_table": "d",
-   "PFHd": 3.7e-07,
+   "PFHd": 3.1e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": false
@@ -86,6 +99,24 @@
    "DCavg": 94,
    "PL_table": "d",
    "PFHd": 3e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF04",
+   "name": "Uphill-shift check, 0.10 m present on slopes",
+   "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    21,
+    24
+   ],
+   "MTTFd_used": 23,
+   "DCavg": 92,
+   "PL_table": "d",
+   "PFHd": 6.6e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -205,13 +236,13 @@
    "provisional": false,
    "category": "3",
    "MTTFd": [
-    19,
+    23,
     32
    ],
-   "MTTFd_used": 26,
+   "MTTFd_used": 28,
    "DCavg": 91,
    "PL_table": "d",
-   "PFHd": 6.2e-07,
+   "PFHd": 5.5e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -256,7 +287,7 @@
    "id": "EX1",
    "name": "Maintenance key: pumps isolated, accumulators dumped",
    "required": "d",
-   "provisional": true,
+   "provisional": false,
    "category": "3",
    "MTTFd": [
     60,
@@ -274,7 +305,7 @@
    "id": "EX2",
    "name": "Exclusion-zone key: no walking, slewing, cutting",
    "required": "d",
-   "provisional": true,
+   "provisional": false,
    "category": "3",
    "MTTFd": [
     46,
@@ -292,16 +323,34 @@
    "id": "EX4",
    "name": "Feed-force limiter on the arm (package C)",
    "required": "d",
+   "provisional": false,
+   "category": "3",
+   "MTTFd": [
+    23,
+    38
+   ],
+   "MTTFd_used": 31,
+   "DCavg": 91,
+   "PL_table": "d",
+   "PFHd": 5.2e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "EX5",
+   "name": "Uncrewed trial mode: cab proved empty, enable held outside",
+   "required": "d",
    "provisional": true,
    "category": "3",
    "MTTFd": [
-    16,
-    38
+    24,
+    21
    ],
-   "MTTFd_used": 28,
+   "MTTFd_used": 23,
    "DCavg": 91,
    "PL_table": "d",
-   "PFHd": 6.4e-07,
+   "PFHd": 7.1e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -310,7 +359,7 @@
    "id": "EX3",
    "name": "Radio stop on ground staff (does SF06)",
    "required": "d",
-   "provisional": true,
+   "provisional": false,
    "category": "3",
    "MTTFd": [
     46,
@@ -328,9 +377,9 @@
  "PLe": [
   [
    "SF01",
-   19,
+   23,
    18,
-   2e-07,
+   1.8e-07,
    "d"
   ],
   [
@@ -342,31 +391,144 @@
   ],
   [
    "SF03",
-   46,
+   79,
    38,
+   6.2e-08,
+   "e"
+  ]
+ ],
+ "supervisor": [
+  [
+   "base",
+   "SF01 lift permission",
+   38,
+   115,
+   99,
+   6.5e-08,
+   "e"
+  ],
+  [
+   "base",
+   "SF03 landing proof",
+   60,
+   130,
+   99,
+   5.1e-08,
+   "e"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "SF01 lift permission",
+   30,
+   92,
+   99,
    7.8e-08,
    "e"
+  ],
+  [
+   "all MTTFd 20 % lower",
+   "SF03 landing proof",
+   48,
+   104,
+   99,
+   5.9e-08,
+   "e"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF01 lift permission",
+   38,
+   115,
+   95,
+   8.6e-08,
+   "d"
+  ],
+  [
+   "coverage 95 %, not 99",
+   "SF03 landing proof",
+   60,
+   130,
+   95,
+   6.2e-08,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF01 lift permission",
+   38,
+   115,
+   99,
+   1.3e-07,
+   "d"
+  ],
+  [
+   "common cause 5 %, not 2",
+   "SF03 landing proof",
+   60,
+   130,
+   99,
+   9.2e-08,
+   "e"
+  ],
+  [
+   "pilot valves 300 y (500 000 to a million operations a year)",
+   "SF01 lift permission",
+   43,
+   186,
+   99,
+   5.6e-08,
+   "e"
+  ],
+  [
+   "pilot valves 300 y (500 000 to a million operations a year)",
+   "SF03 landing proof",
+   75,
+   230,
+   99,
+   4.1e-08,
+   "e"
+  ],
+  [
+   "pressure sensor at 100 y, not 981",
+   "SF01 lift permission",
+   38,
+   38,
+   99,
+   9.6e-08,
+   "e"
+  ],
+  [
+   "pressure sensor at 100 y, not 981",
+   "SF03 landing proof",
+   60,
+   60,
+   99,
+   6.4e-08,
+   "e"
+  ],
+  [
+   "all eight sensor pairs counted",
+   "SF01 lift permission",
+   12,
+   67,
+   99,
+   1.6e-07,
+   "d"
   ]
  ],
  "enc24": 1.0742188140364045e-06,
  "minus20": [
   [
    "SF01",
-   "Leg release inhibit",
+   "Leg release, leg-pair and main controllers only",
    "c",
-   1.3e-06
+   1.1e-06
   ],
   [
    "SF02",
    "Load holding, valve fault or power loss (per leg)",
    "c",
    1e-06
-  ],
-  [
-   "SF02",
-   "Load holding, hose burst (one port, one valve)",
-   "c",
-   5.4e-07
   ],
   [
    "SF16",
@@ -379,8 +541,119 @@
   65,
   "c"
  ],
- "bus safety bus per corner": 26,
- "bus valve bus per corner": 54,
+ "ops_per_walking_hour": 1800.0,
+ "sf02_classes": [
+  [
+   150,
+   [
+    22,
+    16
+   ],
+   7.5e-07
+  ],
+  [
+   300,
+   [
+    40,
+    21
+   ],
+   4.7e-07
+  ],
+  [
+   600,
+   [
+    67,
+    26
+   ],
+   3.6e-07
+  ]
+ ],
+ "wiring": {
+  "trunk_before_m": 12.7,
+  "trunk_after_m": 36.9,
+  "extra_m": 24.2,
+  "longest_run_m": 6.2,
+  "kg_per_m": 0.54,
+  "extra_kg": 13.1,
+  "coil_drop_V": 0.28,
+  "sensor_lag_us": 0.46
+ },
+ "single_parts": [
+  {
+   "part": "Safety controller (one of four)",
+   "legs it serves": "L1+R4, L4+R1, L2+R3 or L3+R2",
+   "effect": "leg stays held unless SE1 or WE1 is also wrongly on; if both drop, margin 0.18 m or more",
+   "status": "re-paired"
+  },
+  {
+   "part": "Encoder bus",
+   "legs it serves": "same diagonal pairs",
+   "effect": "angles lost, legs lock",
+   "status": "re-paired"
+  },
+  {
+   "part": "Valve bus (CMA)",
+   "legs it serves": "same diagonal pairs",
+   "effect": "spools centre or misbehave; holding valves shut in 86 ms",
+   "status": "re-paired"
+  },
+  {
+   "part": "24 V feed or fuse, ground return",
+   "legs it serves": "per diagonal pair; own return per leg",
+   "effect": "coils drop, every valve springs shut",
+   "status": "re-paired"
+  },
+  {
+   "part": "Leg connector or trunk crushed",
+   "legs it serves": "one leg",
+   "effect": "one leg; SE1/WE1 and SE2/WE2 run in separate cables",
+   "status": "as designed"
+  },
+  {
+   "part": "Main controller or its relays",
+   "legs it serves": "all eight, SE1 supply only",
+   "effect": "cannot open SE2, WE1 or WE2",
+   "status": "as designed"
+  },
+  {
+   "part": "Supervisor unit",
+   "legs it serves": "all eight, supply of WE1 or of WE2 only",
+   "effect": "the other unit still blocks the lift",
+   "status": "as designed"
+  },
+  {
+   "part": "Gait computer",
+   "legs it serves": "all eight spools, SE1, WE1 command",
+   "effect": "cannot lift. **It can move the spools of all loaded legs at once: every corner controller must then shut its valves**",
+   "status": "PL d, SF02"
+  },
+  {
+   "part": "Pilot supply 120 bar or 16 bar",
+   "legs it serves": "all eight",
+   "effect": "loss shuts every valve",
+   "status": "as designed"
+  },
+  {
+   "part": "Pilot drain line",
+   "legs it serves": "all eight if shared",
+   "effect": "blocked or pressurised: holding valves of many legs may shut late or not at all",
+   "status": "**OPEN: B to give each leg its own vent**"
+  },
+  {
+   "part": "Prefill accumulator",
+   "legs it serves": "two neighbours (one per corner)",
+   "effect": "prefill valves are held shut by a loaded bore; affects a swinging leg only",
+   "status": "leave, prove on the leg rig"
+  },
+  {
+   "part": "Dirty or aerated oil",
+   "legs it serves": "all eight",
+   "effect": "holding valves of several legs may stick",
+   "status": "**OPEN: 2 % shared cause alone is 1.2e-7 per h (D)**"
+  }
+ ],
+ "bus safety bus per leg pair": 26,
+ "bus valve bus per leg pair": 54,
  "bus safety backbone A": 54,
  "bus safety backbone B": 54,
  "margin_ops_k": 34,
@@ -391,6 +664,13 @@
    12,
    1,
    60
+  ],
+  [
+   "PL e supervisor, 2 units, with heater",
+   1,
+   45,
+   1,
+   45
   ],
   [
    "gait computer",
@@ -498,20 +778,20 @@
    210
   ]
  ],
- "run_W": 2518,
- "conn_W": 3488,
- "stopped_W": 405,
- "hold_h": 8.0,
+ "run_W": 2563,
+ "conn_W": 3533,
+ "stopped_W": 450,
+ "hold_h": 5.8,
  "signals": [
-  311,
-  216
+  340,
+  229
  ],
  "counts": {
-  "P92S": 89,
+  "P92S": 81,
   "WV58MR": 30,
   "IMS365R": 3
  },
- "mass_kg": 495,
- "cost_gbp": 242120,
- "staff_py": 48.0
+ "mass_kg": 499,
+ "cost_gbp": 270280,
+ "staff_py": 49.5
 }

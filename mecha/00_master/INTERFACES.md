@@ -1,4 +1,4 @@
-# Interface document, revision P2-1.3 (lead-owned; change requests to the lead)
+# Interface document, revision P2-1.5 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -9,35 +9,35 @@ Positive rotation is right-handed about the joint axis; pitch joints positive ab
 HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm and tool | AB brace arm | PW power and fluid | CS control and sensors.
 
 ## 3. Machine data (params.yaml `machine` governs if anything here differs)
-**Mass budget, kg.** "Base" is what a package may use; the lead holds 15 % growth on top (75 709 kg total, 65 834 base).
+**Mass budget, kg.** "Base" is what a package may use; the lead holds 15 % growth on top (76 507 kg total  66 528 base).
 | Assembly | Base | Owner | Contents |
 |---|---|---|---|
-| LG eight legs | 26 640 (3 330 each) | A structure 2 115, B cylinders and services 1 215 per leg | coxa, femur, tibia, foot, pins; cylinders, valve block, hoses, sensors |
+| LG eight legs | 26 920 (3 365 each) | A structure 2 150, B cylinders and services 1 215 per leg | coxa, femur, tibia, foot, pins; cylinders, valve block, hoses, sensors |
 | HF hip frame, access, guards, water | 11 550 | A | frame 10 050; the rest 1 500 (fire kit and guards per D) |
 | TS torso frame; cab; slew set | 4 760; 2 400; 1 450 | A; D; A | slew ring, slew cylinders (B sizes them), lock pin, hose loop |
-| AC cutter; hitch; stick; boom | 3 650; 340; 2 242; 3 044 | C | |
+| AC cutter; hitch; stick; boom | 3 650; 340; 2 350; 3 350 | C | |
 | AB rake arm (bracing has no stability value, D-13) | 2 658 | C | |
-| PW power | 6 600 | B | engine set 1 750, cooling 930, pumps 800, fuel and DEF 650, oil and tank 1 350, central valves 1 120 |
+| PW power | 6 600 | B | engine set 1 450, cooling 885, pumps 800, fuel and DEF 650, oil and tank 1 350, central valves 1 465 |
 | CS electrics and controls | 500 | E | |
 
 **Positions, m.** Feet x = +4.50, +1.33, -1.83, -5.00; y = +/-3.40. Yaw axis (vertical) y = +/-1.45. Hip pitch pin y = +/-1.90, z = 1.70 in the nominal stance. Femur 2.00, tibia 1.80 (knee pin to foot ankle at ground level; foot height inside this length). Waist axis x = 1.00, y = 0; slew ring plane z about 2.15; range +/-40 deg. Cab centre (0.9, 1.1, 3.9). Cut points: params `tool.cut_points`.
 
 **Leg cylinder linkage (D-9, fixed).** Angles in the leg plane, 0 = outward horizontal, femur angle = th.
-- Hip (2 off, side by side): base pin on the coxa 0.55 m from the hip pin, at 65 deg above horizontal: 0.23 m outboard, 0.50 m up. Lug on the femur axis line 1.50 m from the hip pin. Bore 190, rod 130, stroke 0.54 m; pin-to-pin 1.08-1.62 m.
+- Hip (2 off, side by side): base pin on the coxa 0.60 m from the hip pin, at 65 deg above horizontal: 0.25 m outboard, 0.54 m up. Lug on the femur axis line 1.60 m from the hip pin. Bore 190, rod 130, stroke 0.59 m; pin-to-pin 1.143-1.729 m. Short-built custom cylinder, 0.55 m dead length (CR-B7).
 - Knee (1 off): base pin 1.60 m from the knee pin toward the hip, lug 0.52 m from the knee pin on the tibia, with a combined offset of -5 deg between them. Bore 220, rod 160, stroke 0.58 m; pin-to-pin 1.275-1.855 m.
 - Yaw (2 off): 0.32 m effective arm, +/-35 deg.
 
-**Leg pose envelope.** Reach 1.40-1.86 m from hip pin to ankle at full W1 load, 1.07-2.03 m in the other released manoeuvres (E checks their pressures); ankle 0.77-2.63 m below the hip pin; swing foot lift 0.65 m; yaw +/-35 deg; femur -26 to +31 deg. Neighbouring legs interlocked at 50 deg closing yaw angle (D-11). Body held 0.10 m uphill on slopes (D-10). Stride 1.0 m.
+**Leg pose envelope.** Reach 1.38-1.88 m from hip pin to ankle at full W1 load, 1.07-2.03 m in the other released manoeuvres (E checks their pressures); ankle 0.77-2.63 m below the hip pin; swing foot lift 0.65 m; yaw +/-35 deg; femur -26 to +31 deg. Neighbouring legs interlocked at 50 deg closing yaw angle (D-11). Body held 0.12 m uphill on slopes (D-10). Stride 1.0 m.
 
 ## 4. Loads (phase2/loads/loads.json; quasi-static, Phase 4 will confirm dynamics)
 | Case | Load |
 |---|---|
-| W1 worst leg walking, 1.3 dynamic factor included | 256 kN vertical with 120 kN horizontal in any direction |
-| W4 one leg lost on 25 deg, static | 340 kN vertical; 0.36 x that horizontal |
-| W5 one more foot not bearing, static | 361 kN |
-| Hip / knee / yaw torque (W1) | 792 / 358 / 278 kNm |
-| Hip cylinder, each; knee cylinder | +765 / +41 kN; +700 / -540 kN (push +). Pressures: W1 hip 270, knee 301, yaw 283 bar; W4 hip 304, knee 248 |
-| Hip pin; knee pin; moment on kingpin set | 1 814 kN; 983 kN; 908 kNm |
+| W1 worst leg walking, 1.3 dynamic factor included | 255 kN vertical with 120 kN horizontal in any direction |
+| W4 one leg lost on 25 deg at the 22 deg lean trip, 0.05 g included, static | 368 kN vertical; 0.40 x that horizontal |
+| W5 one more foot not bearing, static | 355 kN |
+| Hip / knee / yaw torque (W1) | 796 / 361 / 280 kNm |
+| Hip cylinder, each; knee cylinder | +706 / +33 kN; +710 / -554 kN (push +). Pressures: W1 hip 249, knee 310, yaw 285 bar; W4 hip 316, knee 309 |
+| Hip pin; knee pin; moment on kingpin set | 1 695 kN; 992 kN; 911 kNm |
 | M1 cutting, 1.25 factor included | 91.7 kN resultant at the tool, any direction; foot 190 kN with 51 kN shear |
 | M2 stall, 1.25 factor included | 141.4 kN resultant at the tool, any direction; foot 221 kN with 70 kN shear |
 | Slew ring: tool overturning; dead load | M2 909 kNm; 359 kNm from 21 958 kg |
@@ -76,8 +76,11 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 
 ## 9. Safety decisions from package D (P2-1.3)
 - **Corner safety controllers serve diagonal leg pairs** L1+R4, L4+R1, L2+R3, L3+R2, so one failure cannot drop neighbouring legs (CR-D5; E, B).
-- Lean limit 22 deg from gravity; the 0.10 m uphill shift is monitored (E). Hip reliefs within 5 % (B).
+- Lean limit 22 deg from gravity; the 0.12 m uphill shift is monitored (E). Hip reliefs within 5 % (B).
 - Leg release, load holding and landing proof stay at PL e. The lost-leg margin is not credited.
-- Fixed arm reliefs cap feed force at 216 kN; the limiter works at 141 kN (B, C). Drum speed 45-65 rpm (B, C).
+- Feed limiter at 141 kN, feed at most 20 mm/s (CR-E7). Fixed arm reliefs cannot cap the push in every direction (up to 523 kN in some poses, CR-B9), so **the limiter must reach PL e**: two hitch load-pin channels into the HIMatrix pair (E). Drum speed 45-65 rpm (B, C).
 - Escape ladders both sides: L2-L3 and R2-R3 (A).
 - **Test-programme rule, needs client agreement at the gate:** nobody on board above 10 deg until D's three conditions in its report are met.
+- Hip reliefs are bench-set at 341 bar and sealed, opening 332-350 bar (B).
+- Two HIMatrix F35 units with paired sensors carry SF01, SF03 and the limiter (E). Series holding valves carry SF02 (B). Separate WE1 and WE2 supplies and a pilot drain per leg (CR-E8).
+- Walking on seven legs is limited to 10 deg; above that the machine locks and is recovered (CR-E9).

@@ -1,0 +1,129 @@
+{
+ "inclusion, feed 20 mm/s, stop after 85 ms": {
+  "picks_kN": 130,
+  "hitch_kN": 129,
+  "arm_kN": 119
+ },
+ "inclusion, feed 20 mm/s, stop after 211 ms": {
+  "picks_kN": 168,
+  "hitch_kN": 166,
+  "arm_kN": 134
+ },
+ "inclusion, feed 24 mm/s, stop after 85 ms": {
+  "picks_kN": 137,
+  "hitch_kN": 135,
+  "arm_kN": 122
+ },
+ "inclusion, feed 35 mm/s, stop after 85 ms": {
+  "picks_kN": 149,
+  "hitch_kN": 147,
+  "arm_kN": 126
+ },
+ "inclusion, feed 110 mm/s, stop after 85 ms": {
+  "picks_kN": 311,
+  "hitch_kN": 302,
+  "arm_kN": 187
+ },
+ "inclusion, feed 340 mm/s, stop after 85 ms": {
+  "picks_kN": 905,
+  "hitch_kN": 892,
+  "arm_kN": 499
+ },
+ "inclusion, feed 20 mm/s, stop fails, fixed reliefs only, 0.45 s": {
+  "picks_kN": 172,
+  "hitch_kN": 172,
+  "arm_kN": 127
+ },
+ "inclusion, feed 110 mm/s, stop fails, fixed reliefs only, 0.45 s": {
+  "picks_kN": 289,
+  "hitch_kN": 289,
+  "arm_kN": 171
+ },
+ "inclusion, feed 20 mm/s, stop fails, 320 bar supply only, 0.45 s": {
+  "picks_kN": 226,
+  "hitch_kN": 226,
+  "arm_kN": 148
+ },
+ "void, feed 20 mm/s, stop after 85 ms": {
+  "picks_kN": 184,
+  "hitch_kN": 111,
+  "arm_kN": 116
+ },
+ "void, feed 24 mm/s, stop after 85 ms": {
+  "picks_kN": 187,
+  "hitch_kN": 121,
+  "arm_kN": 117
+ },
+ "void, feed 35 mm/s, stop after 85 ms": {
+  "picks_kN": 193,
+  "hitch_kN": 172,
+  "arm_kN": 132
+ },
+ "void, feed 110 mm/s, stop after 85 ms": {
+  "picks_kN": 267,
+  "hitch_kN": 278,
+  "arm_kN": 182
+ },
+ "approach 20 mm/s, stop after 85 ms, fixed reliefs": {
+  "picks_kN": 114,
+  "hitch_kN": 114,
+  "arm_kN": 70
+ },
+ "approach 110 mm/s, stop after 85 ms, fixed reliefs": {
+  "picks_kN": 186,
+  "hitch_kN": 197,
+  "arm_kN": 152
+ },
+ "approach 340 mm/s, stop after 85 ms, fixed reliefs": {
+  "picks_kN": 361,
+  "hitch_kN": 381,
+  "arm_kN": 205
+ },
+ "fixed reliefs act as well": {
+  "picks_kN": 184,
+  "hitch_kN": 127,
+  "arm_kN": 116
+ },
+ "push 70 kN when it happens": {
+  "picks_kN": 256,
+  "hitch_kN": 136,
+  "arm_kN": 140
+ },
+ "inclusion and far side 300 MPa": {
+  "picks_kN": 206,
+  "hitch_kN": 131,
+  "arm_kN": 119
+ },
+ "stop 20 % slower (102 ms)": {
+  "picks_kN": 184,
+  "hitch_kN": 133,
+  "arm_kN": 121
+ },
+ "legs twice as stiff": {
+  "picks_kN": 185,
+  "hitch_kN": 136,
+  "arm_kN": 121
+ },
+ "oil and plates 20 % stiffer": {
+  "picks_kN": 173,
+  "hitch_kN": 130,
+  "arm_kN": 120
+ },
+ "feed 20 % fast (24 mm/s)": {
+  "picks_kN": 187,
+  "hitch_kN": 135,
+  "arm_kN": 122
+ },
+ "arm supply orifice only: 40 l/min feed runaway (34 mm/s)": {
+  "picks_kN": 192,
+  "hitch_kN": 170,
+  "arm_kN": 130
+ },
+ "flow_20mm_s_l_min": {
+  "cut_down": [
+   14,
+   140
+  ],
+  "worst": 184
+ }
+}

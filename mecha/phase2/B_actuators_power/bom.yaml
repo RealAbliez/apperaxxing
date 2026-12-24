@@ -1,404 +1,13 @@
 # Package B bill of materials. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
-- id: B-CY-01
-  name: Hip cylinder 180/125, stroke 0.57 m, 350 bar, cushioned both ends, spherical eyes, chrome or HVOF rod
-  assembly: LG
-  qty: 16
-  make_or_buy: make to specification
-  maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
-  model: no standard part number; bore and rod inside Liebherr 380 bar range (100-220 / 65-150 mm)
-  unit_mass_kg: 209
-  unit_cost_gbp:
-    value: 9000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 26
-    basis: engineering estimate, no quotation
-  supplier: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
-  source: S-B5,S-B6
-  status: 'TO VERIFY: closed dead length 0.395 m'
-- id: B-CY-02
-  name: Knee cylinder 220/160, stroke 0.59 m, 350 bar, cushioned, spherical eyes
-  assembly: LG
-  qty: 8
-  make_or_buy: make to specification
-  maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
-  model: 'custom: rod above the 150 mm maximum of the Liebherr 380 bar range'
-  unit_mass_kg: 325
-  unit_cost_gbp:
-    value: 13000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 30
-    basis: engineering estimate, no quotation
-  supplier: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
-  source: S-B5,S-B6
-  status: 'TO VERIFY: closed dead length 0.449 m'
-- id: B-CY-03
-  name: Yaw cylinder 160/110, stroke 0.42 m, 350 bar, cushioned, spherical eyes
-  assembly: LG
-  qty: 16
-  make_or_buy: make to specification
-  maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
-  model: no standard part number
-  unit_mass_kg: 144
-  unit_cost_gbp:
-    value: 7000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 26
-    basis: engineering estimate, no quotation
-  supplier: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
-  source: S-B5,S-B6
-  status: specified
-- id: B-CY-04
-  name: Slew cylinder 140/90, stroke 0.87 m, cushioned
-  assembly: TS
-  qty: 2
-  make_or_buy: make to specification
-  maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
-  model: no standard part number
-  unit_mass_kg: 150
-  unit_cost_gbp:
-    value: 7000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 26
-    basis: engineering estimate, no quotation
-  supplier: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
-  source: S-B5
-  status: mass is an estimate; carried in the A slew-set budget
-- id: B-LV-01
-  name: Leg metering bank, 5 sections, independent port metering, CAN
-  assembly: PW
-  qty: 8
-  make_or_buy: buy
-  maker: Danfoss (formerly Eaton)
-  model: CMA200, 5 work sections
-  unit_mass_kg: 55
-  unit_cost_gbp:
-    value: 14000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 26
-    basis: engineering estimate, no quotation
-  supplier: Danfoss Power Solutions distributor
-  source: S-B2
-  status: code to be configured; mass interpolated from 1- and 8-section figures
-- id: B-LV-02
-  name: Prefill valve DN63, knee bore
-  assembly: LG
-  qty: 8
-  make_or_buy: buy
-  maker: Bosch Rexroth
-  model: ZSF 63 (RE 20478)
-  unit_mass_kg: 7
-  unit_cost_gbp:
-    value: 1800
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 16
-    basis: engineering estimate, no quotation
-  supplier: Bosch Rexroth
-  source: S-B3
-  status: 'TO VERIFY: pilot area ratio, flow curve, 0.84 million cycles'
-- id: B-LV-03
-  name: Prefill valve DN50, hip bores
-  assembly: LG
-  qty: 16
-  make_or_buy: buy
-  maker: Bosch Rexroth
-  model: ZSF 50 (RE 20478)
-  unit_mass_kg: 5.5
-  unit_cost_gbp:
-    value: 1400
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 16
-    basis: engineering estimate, no quotation
-  supplier: Bosch Rexroth
-  source: S-B3
-  status: as B-LV-02
-- id: B-LV-04
-  name: Prefill valve DN40, hip rod 2 and yaw bores
-  assembly: LG
-  qty: 24
-  make_or_buy: buy
-  maker: Bosch Rexroth
-  model: ZSF 40 (RE 20478)
-  unit_mass_kg: 4.2
-  unit_cost_gbp:
-    value: 1100
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 16
-    basis: engineering estimate, no quotation
-  supplier: Bosch Rexroth
-  source: S-B3
-  status: as B-LV-02
-- id: B-LV-05
-  name: Holding check, pilot to open, 480 l/min
-  assembly: LG
-  qty: 16
-  make_or_buy: buy
-  maker: Sun Hydraulics
-  model: CKIB-XCN, cavity T-19A
-  unit_mass_kg: null
-  unit_cost_gbp:
-    value: 260
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 8
-    basis: engineering estimate, no quotation
-  supplier: Sun Hydraulics distributor
-  source: S-B4
-  status: hip rod 1, knee rod; mass in holding blocks
-- id: B-LV-06
-  name: Holding check, pilot to open, 240 l/min
-  assembly: LG
-  qty: 32
-  make_or_buy: buy
-  maker: Sun Hydraulics
-  model: CKGB-XCN, cavity T-17A
-  unit_mass_kg: null
-  unit_cost_gbp:
-    value: 190
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 8
-    basis: engineering estimate, no quotation
-  supplier: Sun Hydraulics distributor
-  source: S-B4
-  status: hip bores, yaw rods
-- id: B-LV-07
-  name: Holding check, pilot to open, 120 l/min
-  assembly: LG
-  qty: 24
-  make_or_buy: buy
-  maker: Sun Hydraulics
-  model: CKEB-XCN, cavity T-2A
-  unit_mass_kg: null
-  unit_cost_gbp:
-    value: 130
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 8
-    basis: engineering estimate, no quotation
-  supplier: Sun Hydraulics distributor
-  source: S-B4
-  status: knee and yaw bores
-- id: B-LV-08
-  name: Port relief, direct acting, set 350 bar, behind a 2 mm orifice
-  assembly: LG
-  qty: 72
-  make_or_buy: buy
-  maker: Sun Hydraulics
-  model: RD series direct-acting relief, size to be selected
-  unit_mass_kg: null
-  unit_cost_gbp:
-    value: 120
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 8
-    basis: engineering estimate, no quotation
-  supplier: Sun Hydraulics distributor
-  source: S-B4
-  status: 'TO VERIFY: a model with a 350 bar setting (RDFA range stops at 315 bar)'
-- id: B-LV-09
-  name: Cylinder-mounted holding block (cavities, orifice, sensor ports)
-  assembly: LG
-  qty: 40
-  make_or_buy: make
-  maker: machined steel, own drawing
-  model: none
-  unit_mass_kg: 6
-  unit_cost_gbp:
-    value: 900
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 10
-    basis: engineering estimate, no quotation
-  supplier: UK machinist
-  source: A
-  status: design in Phase 3
-- id: B-LV-10
-  name: Pilot seat valve 3/2, SE1, SE2, WE1, WE2
-  assembly: LG
-  qty: 32
-  make_or_buy: buy
-  maker: Bosch Rexroth
-  model: M-3SEW 6 (RE 22058)
-  unit_mass_kg: 1.5
-  unit_cost_gbp:
-    value: 350
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 10
-    basis: engineering estimate, no quotation
-  supplier: Bosch Rexroth
-  source: S-B7
-  status: 'TO VERIFY: position-monitored version; mass is an estimate'
-- id: B-LV-11
-  name: Leg stance-rail isolator V1, normally closed seat cartridge with cover and seat pilot
-  assembly: LG
-  qty: 8
-  make_or_buy: buy
-  maker: Bosch Rexroth
-  model: LC series 2-way cartridge, size 25 class
-  unit_mass_kg: 4
-  unit_cost_gbp:
-    value: 900
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 14
-    basis: engineering estimate, no quotation
-  supplier: Bosch Rexroth
-  source: A
-  status: code TO VERIFY
-- id: B-HO-01
-  name: Leg hose, pipe and guard set
-  assembly: LG
-  qty: 8
-  make_or_buy: buy
-  maker: Parker or Manuli
-  model: DN25-DN40 multi-spiral, 350 bar min; DN50 x 2 low pressure
-  unit_mass_kg: 50
-  unit_cost_gbp:
-    value: 6000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 8
-    basis: engineering estimate, no quotation
-  supplier: Parker UK
-  source: A
-  status: hose codes TO VERIFY
-- id: B-SN-01
-  name: Pressure transmitters, 7 per leg
-  assembly: LG
-  qty: 56
-  make_or_buy: buy
-  maker: HYDAC
-  model: HDA series 0-600 bar
-  unit_mass_kg: 0.2
-  unit_cost_gbp:
-    value: 220
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 8
-    basis: engineering estimate, no quotation
-  supplier: HYDAC UK
-  source: A
-  status: model code TO VERIFY; safety-rated version for hip bores
-- id: B-PU-01
-  name: Pump, 260 cm3, 350 bar nominal, 400 bar peak, with charge impeller, electric pressure and flow control, power limit
-  assembly: PW
-  qty: 2
-  make_or_buy: buy
-  maker: Bosch Rexroth
-  model: A11VLO260
-  unit_mass_kg: 138
-  unit_cost_gbp:
-    value: 16000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 26
-    basis: engineering estimate, no quotation
-  supplier: Bosch Rexroth
-  source: S-B1
-  status: P1 stance and arms; P2 swing or cutter; speed limit at full stroke TO VERIFY
-- id: B-PU-02
-  name: Fan, pilot and make-up pumps
-  assembly: PW
-  qty: 2
-  make_or_buy: buy
-  maker: Bosch Rexroth
-  model: A10VO series, size to be selected
-  unit_mass_kg: 30
-  unit_cost_gbp:
-    value: 3500
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 16
-    basis: engineering estimate, no quotation
-  supplier: Bosch Rexroth
-  source: A
-  status: code TO VERIFY
-- id: B-GB-01
-  name: Pump splitter gearbox, 2 drives, 385 kW, SAE 1
-  assembly: PW
-  qty: 1
-  make_or_buy: buy
-  maker: Liebherr
-  model: PVG 350 B
-  unit_mass_kg: 160
-  unit_cost_gbp:
-    value: 15000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 24
-    basis: engineering estimate, no quotation
-  supplier: Liebherr Components
-  source: S-B8
-  status: specified
-- id: B-EN-01
-  name: Diesel engine 315 kW at 1 700 rpm, Stage V
-  assembly: PW
-  qty: 1
-  make_or_buy: buy
-  maker: Volvo Penta
-  model: TAD1183VE
-  unit_mass_kg: 1057
-  unit_cost_gbp:
-    value: 75000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 26
-    basis: engineering estimate, no quotation
-  supplier: Volvo Penta dealer
-  source: S-B9
-  status: specified; heat rejection and derating TO VERIFY
-- id: B-EN-02
-  name: Aftertreatment, exhaust, intake, mounts, coupling
-  assembly: PW
-  qty: 1
-  make_or_buy: buy
-  maker: Volvo Penta and others
-  model: matched kit
-  unit_mass_kg: 370
-  unit_cost_gbp:
-    value: 35000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 26
-    basis: engineering estimate, no quotation
-  supplier: Volvo Penta dealer
-  source: A
-  status: mass is an estimate
-- id: B-CO-01
-  name: Combined cooler 430 kW (oil 225, coolant 142, charge air 63), reversible hydraulic fans
-  assembly: PW
-  qty: 1
-  make_or_buy: make to specification
-  maker: KTR, HYDAC or AKG
-  model: project-specific (KTR MMC class)
-  unit_mass_kg: 791
-  unit_cost_gbp:
-    value: 45000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 24
-    basis: engineering estimate, no quotation
-  supplier: KTR or HYDAC UK
-  source: S-B10
-  status: mass from 1.7 kg/kW
 - id: B-AC-01
   name: Accumulator 32 l, swing rail
   assembly: PW
   qty: 1
   make_or_buy: buy
   maker: HYDAC
-  model: SB330 32 l class
-  unit_mass_kg: 87
+  model: SB330 32 l
+  unit_mass_kg: 102
   unit_cost_gbp:
     value: 2200
     basis: engineering estimate, no quotation
@@ -407,15 +16,15 @@ items:
     basis: engineering estimate, no quotation
   supplier: HYDAC UK
   source: S-B11
-  status: mass TO VERIFY
+  status: specified
 - id: B-AC-02
   name: Accumulator 20 l, stance rail
   assembly: PW
   qty: 1
   make_or_buy: buy
   maker: HYDAC
-  model: SB400 20 l class
-  unit_mass_kg: 65
+  model: SB330 20 l
+  unit_mass_kg: 63
   unit_cost_gbp:
     value: 2000
     basis: engineering estimate, no quotation
@@ -424,7 +33,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: HYDAC UK
   source: S-B11
-  status: mass TO VERIFY
+  status: specified
 - id: B-AC-03
   name: Low-pressure accumulator 50 l, prefill rail, one per corner
   assembly: PW
@@ -442,16 +51,34 @@ items:
   supplier: HYDAC UK
   source: S-B11
   status: mass TO VERIFY
+- id: B-CO-01
+  name: Combined cooler 442 kW (oil 237, coolant 142, charge air 63), reversible hydraulic fans
+  assembly: PW
+  qty: 1
+  make_or_buy: make to specification
+  maker: KTR, HYDAC or AKG
+  model: project-specific (KTR MMC class)
+  unit_mass_kg: 811
+  unit_cost_gbp:
+    value: 46000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 24
+    basis: engineering estimate, no quotation
+  supplier: KTR or HYDAC UK
+  source: S-B10
+  status: mass from 1.7 kg/kW
 - id: B-CV-01
-  name: 'Main manifold: rail reliefs, mode valve, accumulator shut-off and dump, prefill make-up, slew valve and 140 bar cross-line reliefs, cutter relief'
+  name: 'Main manifolds: rail reliefs, mode valve, accumulator shut-off and dump, prefill make-up, slew valve and 140 bar cross-line reliefs, cutter relief, arm relief
+    block'
   assembly: PW
   qty: 1
   make_or_buy: make to specification
   maker: Bosch Rexroth, HYDAC or Bucher
   model: custom manifold with catalogue cartridges
-  unit_mass_kg: 220
+  unit_mass_kg: 165
   unit_cost_gbp:
-    value: 40000
+    value: 42000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 26
@@ -459,14 +86,167 @@ items:
   supplier: Bosch Rexroth
   source: A
   status: cartridge codes in Phase 3
+- id: B-CV-02
+  name: Leg pilot blocks and V1 housings
+  assembly: PW
+  qty: 8
+  make_or_buy: make
+  maker: machined steel, own drawing
+  model: none
+  unit_mass_kg: 5
+  unit_cost_gbp:
+    value: 1200
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: UK machinist
+  source: A
+  status: mass is an estimate
+- id: B-CY-01
+  name: Hip cylinder 190/130, stroke 0.54 m, 350 bar, cushioned both ends, spherical eyes, chrome or HVOF rod, short build
+  assembly: LG
+  qty: 16
+  make_or_buy: make to specification
+  maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
+  model: 'custom: closed dead length 0.54 m; Liebherr 380 bar series needs 0.72-0.75 m'
+  unit_mass_kg: 224
+  unit_cost_gbp:
+    value: 9500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 28
+    basis: engineering estimate, no quotation
+  supplier: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
+  source: S-B5,S-B6
+  status: 'TO VERIFY: a maker must confirm the short build; mass from the project rule'
+- id: B-CY-02
+  name: Knee cylinder 220/160, stroke 0.58 m, 350 bar, cushioned, spherical eyes, short build
+  assembly: LG
+  qty: 8
+  make_or_buy: make to specification
+  maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
+  model: 'custom: closed dead length 0.70 m; Liebherr series needs 0.80 m and stops at a 150 mm rod'
+  unit_mass_kg: 322
+  unit_cost_gbp:
+    value: 13000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 30
+    basis: engineering estimate, no quotation
+  supplier: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
+  source: S-B5,S-B6
+  status: 'TO VERIFY: as B-CY-01'
+- id: B-CY-03
+  name: Yaw cylinder 160/110, stroke 0.42 m, 350 bar, cushioned, spherical eyes, short build
+  assembly: LG
+  qty: 16
+  make_or_buy: make to specification
+  maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
+  model: 'custom: closed dead length about 0.47 m; Liebherr series needs 0.62 m'
+  unit_mass_kg: 144
+  unit_cost_gbp:
+    value: 7500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 28
+    basis: engineering estimate, no quotation
+  supplier: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
+  source: S-B5,S-B6
+  status: 'TO VERIFY: as B-CY-01'
+- id: B-CY-04
+  name: Slew cylinder 140/90, stroke 0.87 m, cushioned
+  assembly: TS
+  qty: 2
+  make_or_buy: make to specification
+  maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
+  model: no standard part number
+  unit_mass_kg: 150
+  unit_cost_gbp:
+    value: 7000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 26
+    basis: engineering estimate, no quotation
+  supplier: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
+  source: S-B5
+  status: mass is an estimate; carried in the A slew-set budget
+- id: B-EN-01
+  name: Diesel engine 315 kW at 1 700 rpm, Stage V, with its own alternator
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: Volvo Penta
+  model: TAD1183VE
+  unit_mass_kg: 1057
+  unit_cost_gbp:
+    value: 75000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 26
+    basis: engineering estimate, no quotation
+  supplier: Volvo Penta dealer
+  source: S-B9
+  status: rating read at source; heat rejection and derating TO VERIFY
+- id: B-EN-02
+  name: Aftertreatment, exhaust, intake, mounts, coupling
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: Volvo Penta and others
+  model: matched kit
+  unit_mass_kg: 370
+  unit_cost_gbp:
+    value: 35000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 26
+    basis: engineering estimate, no quotation
+  supplier: Volvo Penta dealer
+  source: A
+  status: mass is an estimate
+- id: B-GB-01
+  name: Pump splitter gearbox, 2 drives, 385 kW, SAE 1
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: Liebherr
+  model: PVG 350 B
+  unit_mass_kg: 160
+  unit_cost_gbp:
+    value: 15000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 24
+    basis: engineering estimate, no quotation
+  supplier: Liebherr Components
+  source: S-B8
+  status: specified
+- id: B-HO-01
+  name: Leg hose, pipe and guard set
+  assembly: LG
+  qty: 8
+  make_or_buy: buy
+  maker: Parker or Manuli
+  model: DN25-DN38 multi-spiral, 350 bar min; DN50 x 3 low pressure
+  unit_mass_kg: 50
+  unit_cost_gbp:
+    value: 6500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Parker UK
+  source: A
+  status: hose codes TO VERIFY
 - id: B-HO-02
-  name: Central pipes, hoses and waist hose loop
+  name: Central steel pipe spine, hoses and waist hose loop
   assembly: PW
   qty: 1
   make_or_buy: buy
   maker: Parker or Manuli
   model: DN25-DN90
-  unit_mass_kg: 480
+  unit_mass_kg: 406
   unit_cost_gbp:
     value: 35000
     basis: engineering estimate, no quotation
@@ -476,23 +256,193 @@ items:
   supplier: Parker UK
   source: A
   status: codes TO VERIFY
-- id: B-TK-01
-  name: Oil reservoir 480 l with return filters, breather, level and temperature sensors, suction shut-offs, heater
+- id: B-LV-01
+  name: Leg metering bank, 5 sections, independent port metering, CAN
   assembly: PW
-  qty: 1
-  make_or_buy: make
-  maker: fabrication; filters HYDAC or MP Filtri
-  model: return 10 micron absolute, 1 000 l/min; pressure filters on both rails
-  unit_mass_kg: 330
+  qty: 8
+  make_or_buy: buy
+  maker: Danfoss (formerly Eaton)
+  model: CMA200, 5 work sections
+  unit_mass_kg: 55
   unit_cost_gbp:
     value: 14000
     basis: engineering estimate, no quotation
   lead_time_weeks:
+    value: 26
+    basis: engineering estimate, no quotation
+  supplier: Danfoss Power Solutions distributor
+  source: S-B2
+  status: 'TO VERIFY: 200 l/min per spool; mass interpolated from 1- and 8-section figures'
+- id: B-LV-02
+  name: 'Prefill valve NG50: hip bores 2, knee bore 2 per leg'
+  assembly: LG
+  qty: 32
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: ZSF 50 (RE 20478)
+  unit_mass_kg: 5.5
+  unit_cost_gbp:
+    value: 1400
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B3
+  status: 'TO VERIFY: closing time, life at 0.68 million cycles'
+- id: B-LV-04
+  name: 'Prefill valve NG40: hip rod 2, yaw bores'
+  assembly: LG
+  qty: 24
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: ZSF 40 (RE 20478)
+  unit_mass_kg: 4.2
+  unit_cost_gbp:
+    value: 1100
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B3
+  status: as B-LV-02
+- id: B-LV-05
+  name: Holding check, pilot to open, 350 bar, 300 l/min, stages A and B
+  assembly: LG
+  qty: 152
+  make_or_buy: buy
+  maker: Danfoss
+  model: 4CK300 cartridge, cavity A6935
+  unit_mass_kg: 0.86
+  unit_cost_gbp:
+    value: 220
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Danfoss Power Solutions distributor
+  source: S-B4
+  status: 'specified; TO VERIFY: closing time, reliability class'
+- id: B-LV-08
+  name: Leg port relief 341 bar behind a 1.5 mm orifice, bench-set to open at 332-350 bar, sealed
+  assembly: LG
+  qty: 56
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: DBDS 4 K1X, 420 bar spring (RE 25710)
+  unit_mass_kg: 0.3
+  unit_cost_gbp:
+    value: 190
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B13
+  status: 'TO VERIFY: maker to accept the +/-2.6 % opening window; no tolerance printed'
+- id: B-LV-09
+  name: Cylinder-mounted holding block (two valve stages, orifice, relief, sensor ports)
+  assembly: LG
+  qty: 40
+  make_or_buy: make
+  maker: machined steel, own drawing
+  model: none
+  unit_mass_kg: 6
+  unit_cost_gbp:
+    value: 1300
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
     value: 12
     basis: engineering estimate, no quotation
-  supplier: UK fabricator
+  supplier: UK machinist
   source: A
-  status: filter codes TO VERIFY
+  status: design in Phase 3
+- id: B-LV-10
+  name: Pilot seat valve 3/2, SE1, SE2, WE1, WE2, coils without rectifier
+  assembly: LG
+  qty: 32
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: M-3SEW 6 (RE 22058)
+  unit_mass_kg: 1.5
+  unit_cost_gbp:
+    value: 350
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B7
+  status: specified; 24 V DC, off in 10-15 ms
+- id: B-LV-11
+  name: Leg stance-rail isolator V1, spring-shut seat cartridge with cover and seat pilot
+  assembly: PW
+  qty: 8
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: LC 25 cartridge (RE 21004-01) with control cover
+  unit_mass_kg: 4
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 14
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B14
+  status: cover code TO VERIFY
+- id: B-LV-12
+  name: Yaw rod relief 320 bar, 250 l/min
+  assembly: LG
+  qty: 16
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: DBDS 20 K1X (RE 25402)
+  unit_mass_kg: 0.5
+  unit_cost_gbp:
+    value: 260
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B13
+  status: 'TO VERIFY: 400 bar spring, curve; mass is an estimate'
+- id: B-LV-13
+  name: Fixed arm port relief, six settings, sealed
+  assembly: PW
+  qty: 6
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: DB 20 K2-1X cartridge
+  unit_mass_kg: 0.5
+  unit_cost_gbp:
+    value: 350
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B13
+  status: 'TO VERIFY: data sheet not found; mass is an estimate'
+- id: B-LV-14
+  name: 'Pilot reducer 135 bar with filter: one per diagonal pair, one common'
+  assembly: PW
+  qty: 5
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: cartridge type TO VERIFY
+  unit_mass_kg: 2
+  unit_cost_gbp:
+    value: 600
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: A
+  status: code TO VERIFY; mass inside pilot blocks
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW
@@ -510,6 +460,74 @@ items:
   supplier: oil supplier
   source: S-B12
   status: specified
+- id: B-PU-01
+  name: Pump, 260 cm3, 350 bar nominal, 400 bar peak, with charge impeller, electric pressure and flow control, power limit
+  assembly: PW
+  qty: 2
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: A11VLO260
+  unit_mass_kg: 138
+  unit_cost_gbp:
+    value: 16000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 26
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: S-B1
+  status: 'P1 stance and arms; P2 swing or cutter; TO VERIFY: speed at full stroke; series 41 is now sold as A15VLO'
+- id: B-PU-02
+  name: Fan, pilot and make-up pumps
+  assembly: PW
+  qty: 2
+  make_or_buy: buy
+  maker: Bosch Rexroth
+  model: A10VO series, size to be selected
+  unit_mass_kg: 30
+  unit_cost_gbp:
+    value: 3500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth
+  source: A
+  status: code TO VERIFY
+- id: B-SN-01
+  name: 'Pressure transmitter, SIL 2: 7 cylinder ports and the second release pilot line, per leg'
+  assembly: LG
+  qty: 64
+  make_or_buy: buy
+  maker: Danfoss
+  model: DST P92S, 0-600 bar, dual output
+  unit_mass_kg: 0.2
+  unit_cost_gbp:
+    value: 260
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Danfoss
+  source: S-E4
+  status: same model as package E; mass is an estimate
+- id: B-TK-01
+  name: Oil reservoir 480 l with return filters, breather, level and temperature sensors, heater
+  assembly: PW
+  qty: 1
+  make_or_buy: make
+  maker: fabrication; filters HYDAC or MP Filtri
+  model: return 10 micron absolute, 1 000 l/min; pressure filters on both rails
+  unit_mass_kg: 330
+  unit_cost_gbp:
+    value: 14000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: UK fabricator
+  source: A
+  status: filter codes TO VERIFY
 - id: B-TK-02
   name: Fuel tank 550 l and DEF tank 40 l
   assembly: PW
@@ -527,20 +545,20 @@ items:
   supplier: UK fabricator
   source: A
   status: contents 506 kg extra
-- id: B-EL-01
-  name: '24 V supply: second 150 A alternator, 2 x 225 Ah batteries, isolators'
+- id: B-TK-03
+  name: 'Remote spring-shut shut-off valve with position switch: 4 oil outlets, 2 fuel lines'
   assembly: PW
-  qty: 1
+  qty: 6
   make_or_buy: buy
-  maker: Bosch or Mahle
-  model: class only
-  unit_mass_kg: 60
+  maker: to be selected
+  model: fire-safe ball or butterfly valve, DN90 to DN15
+  unit_mass_kg: 6.7
   unit_cost_gbp:
-    value: 4000
+    value: 900
     basis: engineering estimate, no quotation
   lead_time_weeks:
-    value: 8
+    value: 12
     basis: engineering estimate, no quotation
-  supplier: UK distributor
+  supplier: unknown
   source: A
-  status: mass sits in the E electrics budget
+  status: 'TO VERIFY: model; mass is an estimate'

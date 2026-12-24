@@ -10,10 +10,10 @@ def draw(r,d,al,lab):
     F=np.array([x*u+max(.17,ft(x))*n for x in s]+[x*u+min(-.16,fb(x))*n for x in s[::-1]]); poly(P2(F),a,'#9db7cf',al)
     x=np.linspace(0,1.5,30); T=np.array([p['knee'][0]+i*v+np.interp(i,*TH)/2*w for i in x]+[p['knee'][0]+i*v-np.interp(i,*TH)/2*w for i in x[::-1]]); poly(P2(T),a,'#c9d6b0',al)
     f_=p['foot'][0]+np.array([0,0,.15]); A,B=P2(BASE_H),P2(p['lugh'][0]); C1,D=P2(p['basek'][0]),P2(p['lugk'][0])
-    for (m,q,wd) in ((A,B,216),(C1,D,264)): e=(q-m)/np.linalg.norm(q-m); L_=np.linalg.norm(q-m); t=np.array([-e[1],e[0]])*wd/2000; poly(np.array([m+.1*e+t,m+L_*.62*e+t,m+L_*.62*e-t,m+.1*e-t]),a,'#e3b778',al*.85,4); a.plot(*zip(m,q),color='#7a5a20',lw=4*al,zorder=3,alpha=al)
+    for (m,q,wd) in ((A,B,228),(C1,D,264)): e=(q-m)/np.linalg.norm(q-m); L_=np.linalg.norm(q-m); t=np.array([-e[1],e[0]])*wd/2000; poly(np.array([m+.17*e+t,m+L_*.68*e+t,m+L_*.68*e-t,m+.17*e-t]),a,'#e3b778',al*.85,4); a.plot(*zip(m,q),color='#7a5a20',lw=4*al,zorder=3,alpha=al)
     g=P2(f_); a.add_patch(Circle(g,.09,fc='#888888',ec='k',alpha=al,zorder=6)); poly(np.array([g+[-.437,-.15],g+[.437,-.15],g+[.437,-.10],g+[.15,.05],g+[-.15,.05],g+[-.437,-.10]]),a,'#777777',al,5)
     if lab:
-        for q,t,o in ((P2(np.zeros(3)),'hip pin 160',(-.05,-.42)),(P2(p['knee'][0]),'knee pin 130',(.12,.22)),(B,'hip lug pin 160',(-.2,.5)),(C1,'knee cyl. base 140',(-.35,-.42)),(D,'knee lug 150',(-.95,-.2)),(A,'hip cyl. base 110',(-.2,.28)),(g,'ankle ball 180',(-1.2,.1))): a.add_patch(Circle(q,.045,fc='w',ec='k',zorder=8)); a.annotate(t,q,q+np.array(o),fontsize=8,arrowprops=dict(arrowstyle='-',lw=.6),zorder=9)
+        for q,t,o in ((P2(np.zeros(3)),'hip pin 160',(-.75,-.75)),(P2(p['knee'][0]),'knee pin 130',(.12,.22)),(B,'hip lug pin 160',(-.2,.5)),(C1,'knee cyl. base 140',(-.55,-.62)),(D,'knee lug 150',(-.95,-.2)),(A,'hip cyl. base 110',(-.2,.28)),(g,'ankle ball 180',(-1.2,.1))): a.add_patch(Circle(q,.045,fc='w',ec='k',zorder=8)); a.annotate(t,q,q+np.array(o),fontsize=8,arrowprops=dict(arrowstyle='-',lw=.6),zorder=9)
 poly(np.array([[0,FZB],[1.05,FZB],[1.05,FZT],[0,FZT]]),a,'#dddddd'); 
 for z in (2.06,1.34): poly(np.array([[1.05,z-.08],[1.66,z-.08],[1.66,z+.08],[1.05,z+.08]]),a,'#bbbbbb')
 poly(np.array([[1.29,1.42],[1.75,1.39],[2.07,1.45],[2.07,1.95],[1.95,2.01],[2.24,2.18],[2.20,2.30],[2.02,2.30],[1.70,2.01],[1.29,1.98]]),a,'#d9a6a0',.8,2); a.plot([1.45]*2,[1.15,2.35],'k-.',lw=.8); a.text(1.47,1.12,'yaw axis',fontsize=8)
@@ -23,7 +23,7 @@ poly(np.array([[-3.2,0],[3.2,0],[3.2,1.05],[-3.2,1.05]]),b,'#dddddd'); b.add_pat
 for x,y in ((1.33,27),(-1.83,6)):
     poly(np.array([[x-.45,1.05],[x+.45,1.05],[x+.21,1.45],[x+.15,1.6],[x,1.66],[x-.15,1.6],[x-.21,1.45]]),b,'#bbbbbb'); yw=math.radians(y); p=pose(1.5,0,1,0,0); kn=.45+p['knee'][0][0]
     poly(pl(R4(-.16,.3,.27),yw,x),b,'#d9a6a0',.8,4)
-    for sg in (1,-1): Q=np.array([[.30,sg*.33-.0775],[.80,sg*.33-.0775],[.80,sg*.33+.0775],[.30,sg*.33+.0775]]); poly(pl(Q,yw,x),b,'#d9a6a0',.9,5); Q=np.array([[.72,sg*.33-.108],[1.5,sg*.33-.108],[1.5,sg*.33+.108],[.72,sg*.33+.108]]); poly(pl(Q,yw,x),b,'#e3b778',.9,6)
+    for sg in (1,-1): Q=np.array([[.30,sg*.33-.0775],[.80,sg*.33-.0775],[.80,sg*.33+.0775],[.30,sg*.33+.0775]]); poly(pl(Q,yw,x),b,'#d9a6a0',.9,5); Q=np.array([[.72,sg*.33-.114],[1.5,sg*.33-.114],[1.5,sg*.33+.114],[.72,sg*.33+.114]]); poly(pl(Q,yw,x),b,'#e3b778',.9,6)
     poly(pl(R4(.45,kn,.20),yw,x),b,'#9db7cf',.9,5); c0=pl(np.array([[1.95,0]]),yw,x)[0]; b.add_patch(Circle(c0,.437,fc='none',ec='#555555',ls='--',zorder=7)); poly(pl(R4(kn-.2,kn+.17,.25),yw,x),b,'#c9d6b0',.9,6)
-b.axhline(1.75,color='k',ls=':',lw=.8); b.text(-.75,1.80,'3.5 m transport limit',fontsize=8); b.set_xlim(-3.2,3.2); b.set_ylim(-.1,4.2); b.set_aspect('equal'); b.set_title('Plan: L2 at 27 deg, L3 at 6 deg (extremes of the gait)',fontsize=10); b.set_xlabel('x, m'); b.set_ylabel('y, m')
+poly(np.array([[WK[0],WK[2]],[WK[1],WK[2]],[WK[1],WK[3]],[WK[0],WK[3]]]),b,'#e8e0a0',.8,2); poly(np.array([[LAD[0],WK[3]],[LAD[1],WK[3]],[LAD[1],2.15],[LAD[0],2.15]]),b,'#f0c040',.9,3); b.text(-.78,1.35,'walkway',fontsize=7,zorder=9); b.text(-.46,1.88,'ladder',fontsize=7,zorder=9); b.axhline(1.75,color='k',ls=':',lw=.8); b.text(-3.15,1.80,'3.5 m limit',fontsize=8); b.set_xlim(-3.2,3.2); b.set_ylim(-.1,4.2); b.set_aspect('equal'); b.set_title('Plan: L2 at 27 deg, L3 at 6 deg (extremes of the gait)',fontsize=10); b.set_xlabel('x, m'); b.set_ylabel('y, m')
 plt.tight_layout(); plt.savefig(H/'leg_layout.png',dpi=130)

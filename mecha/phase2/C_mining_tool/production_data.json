@@ -195,20 +195,88 @@
  },
  "time_per_100t_min": {
   "50": [
-   125,
+   152,
    181,
-   36
+   40
   ],
   "75": [
    193,
    282,
-   36
+   40
   ],
   "100": [
    339,
    557,
-   36
+   40
   ]
+ },
+ "cycle": {
+  "50": {
+   "cutting_only": [
+    33.2,
+    39.6
+   ],
+   "with_moving": [
+    27.1,
+    31.3
+   ],
+   "shift_average": [
+    20.3,
+    23.5
+   ],
+   "moving_over_cutting": [
+    0.22,
+    0.27
+   ],
+   "with_moving_3_webs": [
+    27.6,
+    31.9
+   ]
+  },
+  "75": {
+   "cutting_only": [
+    21.3,
+    31.1
+   ],
+   "with_moving": [
+    18.6,
+    25.8
+   ],
+   "shift_average": [
+    14.0,
+    19.3
+   ],
+   "moving_over_cutting": [
+    0.14,
+    0.21
+   ],
+   "with_moving_3_webs": [
+    18.8,
+    26.2
+   ]
+  },
+  "100": {
+   "cutting_only": [
+    10.8,
+    17.7
+   ],
+   "with_moving": [
+    10.1,
+    15.8
+   ],
+   "shift_average": [
+    7.5,
+    11.9
+   ],
+   "moving_over_cutting": [
+    0.07,
+    0.12
+   ],
+   "with_moving_3_webs": [
+    10.1,
+    16.0
+   ]
+  }
  },
  "water": {
   "l_min": 3.2,
