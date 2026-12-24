@@ -88,3 +88,7 @@ Ragged teal patches in the mist under the title (345,675) and rings round the la
 
 # Blind judge (fresh), shot 2 round 2 against round 3: round 3 wins, "slight, leaning clear"
 Better: a real tower with height, clear air between hat and canopy, ink blue and wet black held on the right. Bring back: round 2's clean grating (1145,735) and manhole (1405,740), brighter blue reflections (1270,640), a little mist round the background crowd (1230,420), softer awning edge (fringe now like icicles). Tower windows slightly too grid-like (1260,230).
+
+# Critic, shot 2, round 3: 8.5/10 (was 8), only minor problems
+1 drain grating chopped, 2 stool legs flat bright blue, 3 manhole flecked red, 4 umbrella cloth like satin with inked seams, 5 sleeves tubular. Tower reads as fifteen storeys, smaller windows higher up; its lit stair looks like a road marking. Loose sparks (1055,255), (1120,293), (1350,30). Jagged: fish trays, awning line, fringe, tassels. Keep: silhouette on amber steam, umbrella crowd in blue haze, rain, lanterns, wet ground.
+Cause of 1 and 3: the rebuilt iron had lost flag 1 (sheltered, dry). Thin wet metal breaks into mirror patches at this size.
