@@ -1,13 +1,13 @@
 id,who,activity,hazard,hazardous_event,severity,likelihood,score,mitigation,owner_package,residual_severity,residual_likelihood,residual_score,law
-H01,Operator,Walking,Roll-over,Machine tips on 25 deg slope or bench edge and crushes the cab,5,3,15,"Lost-leg stability, lean and friction limits, ROPS, four-point belt, cab uphill","A, B, D, E",5,2,10,"SMSR Annex I 3.4.1, 3.4.3; PUWER 26"
+H01,Operator,Walking,Roll-over,Machine tips on 25 deg slope or bench edge and crushes the cab,5,3,15,"No crew above 10 deg until released by the engineer; lost-leg stability, lean trip 22 deg, friction limit, ROPS, belt, cab uphill","A, B, D, E",5,2,10,"SMSR Annex I 3.4.1, 3.4.3; PUWER 26"
 H02,Operator,Cutting,Falling rock,Slab or crest block hits the cab,5,3,15,"Face inspection, scaling from the top, no undercut, stand-off, FOPS level II","D, site",5,2,10,"SMSR Annex I 3.4.4; Quarries 12, 30-33"
 H03,Operator,Cutting,"Thrown chain, pick or rock",Object through the front window,4,3,12,"ISO 10262 level II front guard, polycarbonate","D, C",4,1,4,SMSR Annex I 1.3.3
-H04,Operator,All,Fire,Oil or fuel fire traps the operator,5,3,15,"Two exits, 24 s door route, detection, suppression, tank valves","D, B",5,2,10,"SMSR Annex I 1.5.6, 3.5.2; Quarries 15"
+H04,Operator,All,Fire,Oil or fuel fire traps the operator,5,3,15,"Door 21 s, rear exit 24 s, hatch 23 s (estimates); automatic shutdown and release; tank valves","D, B",5,2,10,"SMSR Annex I 1.5.6, 3.5.2; Quarries 15"
 H05,Operator,All,Entrapment,"Machine on its side, door blocked",5,2,10,"Roof hatch and removable window, hammer, radio, rescue plan",D,5,1,5,"SMSR Annex I 1.5.14, 3.2.1"
 H06,Operator,"Entering, leaving",Fall from height,Fall from ladder or walkway (3 m),4,4,16,"Three-point access, rails, walkway, self-closing gate, heated treads, no exit while moving","A, D",4,2,8,SMSR Annex I 1.5.15; Work at Height Regs 2005 reg 6
-H07,Operator,Cutting,Silica dust,Long-term lung disease,5,3,15,"Wet cutting, H13 filter, 50 Pa pressure, alarm, air sampling","D, C",5,1,5,COSHH 7; EH40
+H07,Operator,Cutting,Silica dust,Long-term lung disease,5,3,15,"Wet cutting, H13 filter, 50 Pa pressure, second seal, boost blower, automatic cutter stop, air sampling","D, C",5,1,5,COSHH 7; EH40
 H08,Operator,Cutting,Noise,Hearing loss,3,3,9,"Cab reduction 27 dB, isolators, measurement",D,3,1,3,Noise Regs 2005 reg 4
-H09,Operator,"Cutting, walking",Whole-body vibration,Back injury,3,4,12,"Limits on foot shock 0.35 m/s2, seat, cutting-force control","D, E",3,3,9,Vibration Regs 2005 reg 4
+H09,Operator,"Cutting, walking",Whole-body vibration,Back injury,3,4,12,"Drum speed off resonance, dose meter with cut-off, limit on walking shock 0.35 m/s2, second operator","D, C, E",3,2,6,Vibration Regs 2005 reg 4
 H10,Operator,Walking on slope,Posture on side lean,"Fatigue, sliding in seat, mis-operation at 0.34 g",3,4,12,"Seat levelling 12 deg, face up or down the slope, belt",D,2,2,4,SMSR Annex I 1.1.6
 H11,Operator,All,Heat or cold,Heat stress or loss of concentration,2,3,6,Air conditioning and heater,D,2,1,2,PUWER 13; SMSR Annex I 1.5.5
 H12,Operator,All,Sudden illness,"No control, slow rescue",4,2,8,"Enable lever, response check, radio, rescue drill","D, E",4,1,4,Quarries 15
@@ -17,7 +17,7 @@ H15,Operator,Cutting,Tool stall kick,Arm or machine jerks,3,4,12,"Reliefs, stabi
 H16,Operator,Cutting,Slope failure of the bench,Machine goes over the edge,5,2,10,"Geotechnical assessment, edge protection, stand-off line","site, E",5,2,10,"Quarries 13, 30-33; L118 para 301"
 H17,Operator,All,Electric shock or overhead line,Boom touches a line,5,2,10,"Height limit, survey, no overhead lines on the bench","site, E",5,1,5,Electricity at Work Regs 1989 reg 14
 H18,Operator,All,Exhaust gas in cab,Carbon monoxide drawn into the inlet,4,2,8,"Fresh air inlet high and forward, away from exhaust; CO alarm","D, B",4,1,4,SMSR Annex I 1.1.7; COSHH 7
-H19,Ground staff,Walking,Struck or crushed by a leg,Person in the foot area is not seen,5,4,20,"Fenced zone, permit, cameras, detection, lights and sounder","E, D, site",5,2,10,"PUWER 28; Quarries 13, 22"
+H19,Ground staff,Walking,Struck or crushed by a leg,Person in the foot area is not seen,5,4,20,"TRIAL AREA: fence, trapped exclusion key, personnel keys, zone controller, radio stop","E, D, site",5,1,5,"PUWER 28; Quarries 13, 22"
 H20,Ground staff,Slewing,"Crushed between torso, arm and leg",Slew with a person on the frame,5,3,15,"Zone, slew limit, boarding interlock","E, D",5,1,5,PUWER 11
 H21,Ground staff,Cutting,Thrown rock or chain,Person hit,5,3,15,"Zone by measured throw distance, no one within it","C, site",5,1,5,PUWER 12
 H22,Ground staff,Cutting,Noise,Over 85 dB(A) within 18 m,3,4,12,"Zone, hearing protection within 32 m",site,3,1,3,"Noise Regs 2005 regs 4, 6, 7"
@@ -39,3 +39,6 @@ H37,Recovery,After fire,"Re-ignition, toxic smoke, burst accumulator",Rescuers h
 H38,Everyone,Wet or icy ground,Slide,Whole machine slides down slope,5,3,15,"Friction test, slope limit, stop rule","E, D",5,2,10,SMSR Annex I 3.4.1
 H39,Everyone,Trials,Unproven prototype,Unknown faults in first moves,5,4,20,"Unmanned tethered trials first, staged permits, catch slings, no operator on slopes until the lost-leg test passes","lead, E",5,2,10,"PUWER 4, 5; Quarries 18"
 H40,Everyone,All,Outside interference,Radio or network attack on controls,4,2,8,"No remote motion control, signed software, separate safety network",E,4,1,4,Regulation 2023/1230 Annex III 1.1.9 TO VERIFY
+H41,Ground staff,Normal quarry work,Struck by a leg outside a fenced area,No fence follows the machine; no detection system with a proven level,5,4,20,NOT PERMITTED until a proven detection system or moving fenced zone exists,"lead, E",5,2,10,"Quarries 13, 22; PUWER 28"
+H42,Everyone,Trials,Fault in one controller,Two legs of one corner released together,5,3,15,"Diagonal pairing, PL e, uncrewed slope trials","E, B",5,1,5,SMSR Annex I 1.2.1
+H43,Operator,Cutting,Uncontrolled arm force,Machine pushed over or slid by its own arm,5,3,15,Feed-force limiter with fixed reliefs behind it,"C, B, E",5,1,5,"SMSR Annex I 1.2.1, 1.3.1"

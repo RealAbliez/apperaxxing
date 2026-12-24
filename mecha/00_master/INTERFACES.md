@@ -1,4 +1,4 @@
-# Interface document, revision P2-1.2 (lead-owned; change requests to the lead)
+# Interface document, revision P2-1.3 (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -73,3 +73,11 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Safety reaction (B, E):** wired pressure sensors to corner safety controllers, 85 ms calculated; trigger is a 10 bar pressure mismatch, not cylinder movement; pilot coils without freewheel diodes; pressure tap on each SE and WE pilot line; yaw damping in the valve or corner node (CR-E4).
 - **Dust water:** 700 l tank, one refill per shift (D-12).
 - **Batteries and second alternator** are in E's mass and cost, not B's (CR-E6).
+
+## 9. Safety decisions from package D (P2-1.3)
+- **Corner safety controllers serve diagonal leg pairs** L1+R4, L4+R1, L2+R3, L3+R2, so one failure cannot drop neighbouring legs (CR-D5; E, B).
+- Lean limit 22 deg from gravity; the 0.10 m uphill shift is monitored (E). Hip reliefs within 5 % (B).
+- Leg release, load holding and landing proof stay at PL e. The lost-leg margin is not credited.
+- Fixed arm reliefs cap feed force at 216 kN; the limiter works at 141 kN (B, C). Drum speed 45-65 rpm (B, C).
+- Escape ladders both sides: L2-L3 and R2-R3 (A).
+- **Test-programme rule, needs client agreement at the gate:** nobody on board above 10 deg until D's three conditions in its report are met.

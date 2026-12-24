@@ -17,9 +17,9 @@ def scene(pose,direct=True):
     for l in c['legs']: o+=leg(l['foot'],l['id'])[1]
     o+=[box(-5,4.6,-1.3,1.3,1.3,1.9,tag='frame'),box(-4.0,-1.8,-.65,.65,1.9,2.95,tag='engine'),box(-4.4,-4.0,-1,1,1.9,3.15,tag='cooling'),box(-1.7,-.2,-.9,.9,1.9,2.4,tag='tanks')]
     o+=[box(-.5,2.1,-1.1,.40,2.3,3.55,True,'torso'),box(-.5,2.1,.40,1.1,2.3,2.95,True,'torso')]
-    e,h={'walk':((3.2,0,4.6),(3.5,0,2.6)),'high':((2.9,0,5.55),(4.4,0,6.0)),'low':((3.5,0,4.4),(4.4,0,1.8))}[pose]
-    t={'walk':(4.3,0,1.6),'high':c['tool']['cut_points']['high'],'low':c['tool']['cut_points']['low']}[pose]
-    o+=[cap((1.6,0,3.3),e,.32,True,'boom'),cap(e,h,.27,True,'stick'),cap(h,t,.25,True,'tool'),cap((t[0],-.2,t[2]),(t[0],.2,t[2]),.42,True,'drum')]
+    e,h={'walk':((3.09,0,5.37),(4.1,0,4.82)),'high':((2.62,0,5.55),(3.68,0,6.0)),'low':((3.5,0,4.4),(4.4,0,1.8))}[pose]
+    t={'walk':(4.2,0,2.8),'high':c['tool']['cut_points']['high'],'low':c['tool']['cut_points']['low']}[pose]
+    o+=[cap((1.9,0,3.0),e,.32,True,'boom'),cap(e,h,.27,True,'stick'),cap(h,t,.25,True,'tool'),cap((t[0],-.2,t[2]),(t[0],.2,t[2]),.42,True,'drum')]
     o+=[cap((1.8,-1.15,2.7),(3.2,-1.15,3.0),.22,True,'brace'),cap((3.2,-1.15,3.0),(4.2,-1.15,1.2),.18,True,'brace')]
     X,Y,Z=CAB['x'],CAB['y'],CAB['z']
     if direct:                                         # own cab: 4 posts 120 x 200, roof and floor ring, solid door/rear lower panels to 0.45 m above floor

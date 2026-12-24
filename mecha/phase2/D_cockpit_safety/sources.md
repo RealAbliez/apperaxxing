@@ -23,6 +23,8 @@ Grades: A read at source, B search excerpt only, C trade press. Read on 24 Dec 2
 | S-D12 | PUWER 1998/2306 (regs 3-6, 9, 10, 12, 14-18, 20, 24-26, 28 read; 11, 13, 19, 22 by title); LOLER 1998/2307 (2, 4, 9 read; 8 by title); Quarries 1999/2024 (6, 12-15, 18, 20, 22, 30-34, 43); COSHH 2002/2677 reg 7; Noise 2005/1643 reg 4; Vibration 2005/1093 reg 4; RIDDOR 2013/1471 Sch 2; PSSR 2000/128 reg 8 and Sch 1 item list; Outdoor Noise 2001/1701 Sch 1 | as listed | A |
 | S-D13 | Work at Height 2005/735 reg 6; Electricity at Work 1989/635 reg 14 | contents list only | A for titles |
 
+ISO 2631-1 weighting Wd in `vibration.py` is from general knowledge, TO VERIFY.
+
 ## Health and site guidance
 | ID | Source | Used for | Grade |
 |---|---|---|---|
@@ -40,8 +42,13 @@ Grades: A read at source, B search excerpt only, C trade press. Read on 24 Dec 2
 | S-D21 | Caterpillar 374 dealer pages (excerpts); Fecon guard page (excerpt) | 72-73 dB(A) in cab, 108 dB(A) outside; polycarbonate windows | B |
 | S-D22 | Brigade Electronics and Orlaco pages (excerpts) | BN360-300, BE-970WFM, IP-7101C, IP69K cameras | B |
 | S-D23 | Dafo Vehicle Fire Protection, mining-technology.com | Forrex, 5-25 l tanks, manual or automatic release, linear heat detection | C |
-| S-D24 | Package B report and `INTERFACES.md` P2-1.1 | Oil and fuel volumes, flash point, burst losses, valve-fault claim, slew relief | project |
+| S-D25 | Fortress Interlocks mGard and amGardpro brochures (search excerpts, fortress-safety.com) | Heavy-duty gate locks and trapped keys, maker claims Category 4 / PL e; stainless and solenoid key-release options. No outdoor rating or temperature found | B |
+| S-D26 | Forests 12 (2021) 827, Summit Winch Assist study (excerpt) | Peak rope tension 296 kN at the harvester | B |
+| S-D27 | Cattron Safe-E-Stop pages (excerpts) | SIL 3 to IEC 61508, 100 m range, five units; IP67 and IP30 both quoted; no response time found | B |
+| S-D28 | ASABE seat guidance and US patent excerpts | 0.8 Hz practical lower limit for a seat suspension | B |
+| S-D29 | Pilz and TUV SUD pages on ISO 13849-1:2023 (excerpts) | Low probability of the hazardous event may lower the required level by one, if justified and documented. Annex A itself not read | B |
+| S-D24 | Package B report (P2-0.2), package C report, package E report (P2-0.3), `INTERFACES.md` P2-1.2 | Oil and fuel volumes, flash point, burst losses, valve-fault claim, slew relief | project |
 | - | Tata Steel, Trelleborg, KAB Seating, GRAMMER, Sy-Klone | Named as likely suppliers from general knowledge; **no page read** | TO VERIFY |
 
 ## Hosts that were blocked, refused access or had no document
-Needed: `webstore.ansi.org`, `standards.iteh.ai`, `certifico.com` (ISO previews: 12117-2, 3164, 3449, 10262, 23875), `mechanika.ktu.lt` and `lsdyna.ansys.com` (ROPS test comparisons), `stacks.cdc.gov` and `pmc.ncbi.nlm.nih.gov` (cab dust and noise studies), `kemroc.com` (cutter noise and thrown-rock data), `hse.gov.uk` without `www`. HSE research reports RR400 and RR377 returned "not found". No blocked site was worked around.
+Needed: `webstore.ansi.org`, `standards.iteh.ai`, `certifico.com` (ISO previews: 12117-2, 3164, 3449, 10262, 23875), `mechanika.ktu.lt` and `lsdyna.ansys.com` (ROPS test comparisons), `stacks.cdc.gov` and `pmc.ncbi.nlm.nih.gov` (cab dust and noise studies), `kemroc.com` (cutter noise and thrown-rock data), `fortress-safety.com` (key-lock ratings), `hse.gov.uk` without `www`. HSE research reports RR400 and RR377 returned "not found". No blocked site was worked around.

@@ -103,15 +103,15 @@ items:
   source: TO VERIFY
   status: must be bypassed by captive stops at ROPS load
 - id: D-07
-  name: Cab door with frame, seals, inside and outside release
+  name: Cab door with frame, two seals, inside and outside release
   assembly: Cab
   qty: 1
   make_or_buy: make
   maker: UK cab builder
   model: drawing
-  unit_mass_kg: 95
+  unit_mass_kg: 97
   unit_cost_gbp:
-    value: 6000
+    value: 6300
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 14
@@ -171,7 +171,7 @@ items:
   source: calc.py section 8
   status: must give 27 dB cab reduction, fire-tested foam
 - id: D-11
-  name: Seat, suspended, 4-point belt with buckle switch
+  name: Seat, suspended, 4-point belt with single-point release and buckle switch
   assembly: Seat
   qty: 1
   make_or_buy: buy
@@ -239,15 +239,15 @@ items:
   source: calc.py section 10
   status: 107 A at 24 V assumed by B
 - id: D-15
-  name: Pressuriser and filter unit, 60 m3/h, pre-cleaner, H13 to EN 1822, pressure sensor
+  name: Pressuriser and filter unit, 60 m3/h with 180 m3/h boost, pre-cleaner, H13 to EN 1822, two pressure sensors
   assembly: Climate
   qty: 1
   make_or_buy: buy
   maker: Sy-Klone or equal
   model: model and flow TO VERIFY
-  unit_mass_kg: 40
+  unit_mass_kg: 48
   unit_cost_gbp:
-    value: 5500
+    value: 7000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 12
@@ -324,15 +324,15 @@ items:
   source: '-'
   status: catalogue items
 - id: D-20
-  name: Roof hatch, descent device, hammer, two extinguishers
+  name: Roof hatch with gas struts, rear exit fittings, descent device, hammer, two extinguishers
   assembly: Escape
   qty: 1
   make_or_buy: buy
   maker: TO VERIFY
   model: TO VERIFY
-  unit_mass_kg: 40
+  unit_mass_kg: 46
   unit_cost_gbp:
-    value: 3000
+    value: 4200
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 8
@@ -358,15 +358,15 @@ items:
   source: '-'
   status: E schematic
 - id: D-22
-  name: Side walkway, ladder with heated treads, rails, gate
+  name: Side walkways and ladders, left and right between legs 2 and 3, heated treads, rails, gates
   assembly: Escape
   qty: 1
   make_or_buy: make
   maker: UK fabricator
   model: drawing
-  unit_mass_kg: 160
+  unit_mass_kg: 260
   unit_cost_gbp:
-    value: 9000
+    value: 16000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 12
@@ -443,7 +443,24 @@ items:
   source: safety_functions.csv
   status: '-'
 - id: D-27
-  name: Static cab dust, noise and vibration logger
+  name: Seat vibration dose meter, three axes, with output to the controller
+  assembly: Safety
+  qty: 1
+  make_or_buy: buy
+  maker: TO VERIFY
+  model: TO VERIFY
+  unit_mass_kg: 1
+  unit_cost_gbp:
+    value: 3500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: vibration.py
+  status: to ISO 8041 accuracy TO VERIFY
+- id: D-28
+  name: Cab dust and noise logger
   assembly: Safety
   qty: 1
   make_or_buy: buy
@@ -451,7 +468,7 @@ items:
   model: TO VERIFY
   unit_mass_kg: 5
   unit_cost_gbp:
-    value: 8000
+    value: 6000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 8
@@ -459,3 +476,88 @@ items:
   supplier: TO VERIFY
   source: '-'
   status: for commissioning proof of R18
+- id: D-29
+  name: Gate bolt lock with trapped key, solenoid key release and personnel keys
+  assembly: Trial zone
+  qty: 2
+  make_or_buy: buy
+  maker: Fortress Interlocks
+  model: amGardpro or mGard range; codes, IP rating and temperature TO VERIFY
+  unit_mass_kg: 6
+  unit_cost_gbp:
+    value: 4500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Fortress Interlocks
+  source: S-D25
+  status: maker claims PL e; off the machine
+- id: D-30
+  name: Key exchange box, one master key to one gate and six personnel keys
+  assembly: Trial zone
+  qty: 1
+  make_or_buy: buy
+  maker: Fortress Interlocks
+  model: mGard exchange unit, code TO VERIFY
+  unit_mass_kg: 8
+  unit_cost_gbp:
+    value: 3000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Fortress Interlocks
+  source: S-D25
+  status: off the machine
+- id: D-31
+  name: 'Key switches on the machine: exclusion and maintenance'
+  assembly: Trial zone
+  qty: 2
+  make_or_buy: buy
+  maker: Fortress Interlocks
+  model: mGard key switch range, code TO VERIFY
+  unit_mass_kg: 2
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Fortress Interlocks
+  source: S-D25
+  status: two contacts each
+- id: D-32
+  name: Escape gate, push from inside, monitored
+  assembly: Trial zone
+  qty: 4
+  make_or_buy: buy
+  maker: Fortress Interlocks lock on site fence
+  model: code TO VERIFY
+  unit_mass_kg: 30
+  unit_cost_gbp:
+    value: 2500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: S-D25
+  status: opening it stops the machine by radio
+- id: D-33
+  name: Perimeter fence 2 m high, about 600 m, ballasted
+  assembly: Trial zone
+  qty: 1
+  make_or_buy: buy
+  maker: TO VERIFY
+  model: hire or buy
+  unit_mass_kg: null
+  unit_cost_gbp:
+    value: 30000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 6
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: '-'
+  status: length and distance to be set by the thrown-rock test
