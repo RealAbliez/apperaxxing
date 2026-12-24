@@ -6,7 +6,8 @@ export function hashStr(s: string): number {
 }
 export class Rng {
   private a: number;
-  constructor(seed: number | string) { this.a = (typeof seed === 'string' ? hashStr(seed) : (seed * 2654435761) >>> 0) || 1; for (let i = 0; i < 4; i++) this.next(); }
+  /** { state } takes the generator's start value as it is, to keep a look whose seed text has changed */
+  constructor(seed: number | string | { state: number }) { this.a = (typeof seed === 'object' ? seed.state : typeof seed === 'string' ? hashStr(seed) : (seed * 2654435761) >>> 0) || 1; for (let i = 0; i < 4; i++) this.next(); }
   /** mulberry32 */
   next(): number {
     let t = (this.a = (this.a + 0x6d2b79f5) | 0);

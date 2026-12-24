@@ -104,7 +104,7 @@ const bytes = (b: AllowSharedBufferSource | undefined) => !b ? new Uint8Array(0)
 const same = (a: Uint8Array, b: Uint8Array) => a.length === b.length && a.every((v, i) => v === b[i]);
 
 /** changes whenever the site is built again: the entry file carries a hash of everything it loads */
-function buildId() { const s = [...document.querySelectorAll<HTMLScriptElement>('script[type=module][src]')].map(x => new URL(x.src, location.href).pathname.split('/').pop()).sort().join('+'); return (globalThis as { ABLIEZ_BUILD?: string }).ABLIEZ_BUILD ?? (s || 'inline'); }
+function buildId() { const s = [...document.querySelectorAll<HTMLScriptElement>('script[type=module][src]')].map(x => new URL(x.src, location.href).pathname.split('/').pop()).sort().join('+'); return (globalThis as { NEVERTIDE_BUILD?: string }).NEVERTIDE_BUILD ?? (s || 'inline'); }
 
 export class FilmExporter {
   private store = new Store(); /** shots that could not be stored, kept while the page is open */ private kept = new Map<string, Saved>(); private pick = new Map<string, Promise<{ codec: Codec; name: string; cfg: VideoEncoderConfig } | null>>(); private noStore = '';

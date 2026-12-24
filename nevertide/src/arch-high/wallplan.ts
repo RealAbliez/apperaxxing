@@ -25,7 +25,7 @@ export const PLUG = { a: -0.236, w: 230 };
 export const batter = (y: number) => WALL.batter * (1 - clamp(y / WALL.height)) ** 1.35;
 
 function plan() {
-  const r = new Rng('abliez-wall'), sections: Section[] = [], bays: Bay[] = [], butts: Buttress[] = [], stains: Stain[] = [], leaks: Leak[] = [];
+  const r = new Rng({ state: 0xd000f0d }), sections: Section[] = [], bays: Bay[] = [], butts: Buttress[] = [], stains: Stain[] = [], leaks: Leak[] = [];
   const S0 = -0.5 * R, S1 = 0.9 * R, fixed = [...GATES.map((g, i) => ({ s: g.a * R, w: g.w + 112, type: 'gate' as BayType, gate: i })), { s: LETTERS.a * R, w: LETTERS.w, type: 'letters' as BayType, gate: -1 }, { s: PLUG.a * R, w: PLUG.w, type: 'plug' as BayType, gate: -1 }].sort((a, b) => a.s - b.s);
   // cut the arc into bays between the fixed ones; widths drift
   const cuts: { s0: number; s1: number; type: BayType; gate?: number }[] = []; let s = S0, last: BayType = 'flat', run = 0;

@@ -14,10 +14,10 @@ import shot4 from './shot4';
 import shot5 from './shot5';
 
 export const TABLES: Tables = { 1: shot1, 2: shot2, 3: shot3, 4: shot4, 5: shot5 };
-/** live tuning (src/lighting/tools): globalThis.ABLIEZ_LOOK = { 2: { post: { exposure: 1.4 }, lights: { rim: { power: 80 } } } } is laid over the table */
+/** live tuning (src/lighting/tools): globalThis.NEVERTIDE_LOOK = { 2: { post: { exposure: 1.4 }, lights: { rim: { power: 80 } } } } is laid over the table */
 type Over = Record<string, unknown>;
 const over = (a: unknown, b: unknown): unknown => { if (b === undefined) return a; if (Array.isArray(a) && b && typeof b === 'object' && !Array.isArray(b)) return a.map(x => { const o = (b as Over)[(x as { name?: string; match?: string }).name ?? (x as { match?: string }).match ?? '']; return o ? over(x, o) : x; }).concat(((b as Over).add as unknown[]) ?? []); if (a && b && typeof a === 'object' && typeof b === 'object' && !Array.isArray(b)) { const o: Over = { ...(a as Over) }; for (const k of Object.keys(b)) o[k] = over(o[k], (b as Over)[k]); return o; } return b; };
-export function table(s: ShotId): ShotLook { const o = (globalThis as { ABLIEZ_LOOK?: Record<number, unknown> }).ABLIEZ_LOOK?.[s]; return o ? over(TABLES[s], o) as ShotLook : TABLES[s]; }
+export function table(s: ShotId): ShotLook { const o = (globalThis as { NEVERTIDE_LOOK?: Record<number, unknown> }).NEVERTIDE_LOOK?.[s]; return o ? over(TABLES[s], o) as ShotLook : TABLES[s]; }
 
 const v3 = () => ({ value: new THREE.Vector3() }), v4 = () => ({ value: new THREE.Vector4() });
 const U = {
