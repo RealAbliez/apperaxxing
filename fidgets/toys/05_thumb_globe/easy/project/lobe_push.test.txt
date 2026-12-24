@@ -1,0 +1,40 @@
+{
+ "title": "Hard twist on a lobe",
+ "format": "2.127",
+ "target": 2,
+ "body": "crown",
+ "dependsOn": [],
+ "partMaterial": "PLA",
+ "partMade": {
+  "formedBy": "",
+  "others": "d1xguv222166136261:",
+  "ranOn": "d1xguv222166136261z 1662317242 4099137154 [0,0,1] 2070169636 13"
+ },
+ "partBox": [
+  [-24.4,-24.19,-6.1],
+  [21.4,24.19,7.5]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "seconds": 5,
+ "clamps": [
+  {
+   "name": "Lugs",
+   "faces": [
+    "ring convex [0,0,-1] from [5.49,13.57,-5.25] to [13.54,18.97,-3.95] 0t7z-ty1j-37-5xbb-xxdl-@rmte",
+    "ring convex [0,0,-1] from [-19.85,-4.43,-5.25] to [-18.07,4.47,-3.95] 0t7z-qmv2-101-ijmb-1vmq-@rmte",
+    "ring convex [0,0,-1] from [5.42,-18.98,-5.25] to [13.51,-13.61,-3.95] 0t7z-5eec-37-2fk7-9f4q-@rmte"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Thumb",
+   "faces": [
+    "lobe_corners convex [0,0,-1] from [-24.4,-2.91,1.51] to [-22.12,2.91,4.5] 0t7z-ruyn-69-nngv-0ylu-@i2zc"
+   ],
+   "spot": [-24.4,0,3.75],
+   "newtons": [0,-30,0]
+  }
+ ]
+}

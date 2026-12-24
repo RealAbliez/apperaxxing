@@ -1,0 +1,102 @@
+partdown 2
+part "Crown collar, easy turn" {
+  use dots = part("dots.part")
+  material "PLA"
+  color "#f3e3cf"
+  made by print(walls: 4, infill: 40)
+
+  // The origin of every part is the ball's centre, so heights here are heights above it.
+  // why: tip and dip come from optimize.py. Lower tips bare more ball, but under 7.5 they stop holding it on a loose printer.
+  param tip: length = 7.5 in 5..11 "Height of the crown's tips"
+  param dip: length = 1.5 in 0..6 "Height of its valleys"
+  param gap: length = 0.4 in 0.25..0.6 "Gap to the ball"
+  param neck_r: length = 18.55 in 17..20 "Radius of the neck"
+  param lug_reach: length = 1.3 in 0.8..1.8 "Reach of the lugs"
+  param rim_r: length = 21.4 in 20..23 "Outer radius"
+  param lug_edge: length = 0.85 in 0.8..1.6 "Height of a lug at its outer edge"
+  param leaf_t: length = 1 in 0.8..1.6 "Catch leaf thickness"
+  param leaf_r: length = 20.1 in 19.5..20.4 "Outer radius of the leaves"
+  param bump: length = 0.58 in 0.5..0.9 "How far the catch's bump stands out from its leaf"
+  let r = dots.ball_d / 2 + gap
+  let foot = dip - 7.6
+  let neck_top = foot + 3.85      // the 45 degree seat stays exactly where it was, so it still fits the printed pod
+  let seat_top = neck_top + rim_r - neck_r
+
+  // Section: a neck that drops into the pod, a 45 degree seat that prints without supports, and a domed crown that
+  // closes over the ball past its equator.
+  sketch section on xz {
+    half = path([r, foot], line([neck_r + lug_reach - 0.4, foot]), line([neck_r + lug_reach, foot + 0.4]), line([neck_r + lug_reach, foot + lug_edge]), line([neck_r, foot + lug_edge + lug_reach]), line([neck_r, neck_top]), line([rim_r, seat_top]), arc([18, 9], through: [20.4, 5.4]), line([sqrt(r * r - 81), 9]), arc([r, 0], center: [0, 0], way: cw))
+  }
+  ring = revolve(section, axis: y)
+
+  // Only three lugs stay on the neck, one under each tip, where the ball pulls.
+  sketch between_lugs on xy(foot + lug_edge + lug_reach) {
+    band = circle(r: 24) - circle(r: neck_r)
+    lug = path([0, 0], line([30 * cos(13 deg), -30 * sin(13 deg)]), line([30 * cos(13 deg), 30 * sin(13 deg)]))
+    waste = band - spin(turn(lug, 60 deg), count: 3)
+  }
+  lug_gaps = cut(between_lugs, depth: lug_edge + lug_reach)
+
+  // Behind each lug the neck is thinner, which leaves a catch leaf room to bend. The recess ends in a 45 degree slope that
+  // runs on into the seat, so nothing here is printed over air.
+  let room_r = neck_r - 0.5
+  let room_from = 118.5 deg
+  sketch room_plan on place(origin: [0, 0, 0], z: [sin(room_from), -cos(room_from), 0], x: [cos(room_from), sin(room_from), 0]) {
+    half = polygon([[room_r, foot - 1], [room_r, foot + 3.4], [neck_r, neck_top], [24, neck_top], [24, foot - 1]])
+  }
+  leaf_room = cut(room_plan, axis: y, angle: 40 deg)
+  leaf_rooms = spin(leaf_room, count: 3, about: z)
+
+  // Three catch leaves. Each stands on the bed beside the neck, tied to it by a web next to its lug, and bends sideways, in the
+  // plane of the layers. The bump near its free end clicks into a notch in the pod when the crown is home.
+  sketch leaf_plan on xy(foot) {
+    leaf = (circle(r: leaf_r) - circle(r: leaf_r - leaf_t)) & path([0, 0], line([30 * cos(72.8 deg), 30 * sin(72.8 deg)]), line([30 * cos(92 deg), 30 * sin(92 deg)]), line([30 * cos(111 deg), 30 * sin(111 deg)]))
+    web = (circle(r: leaf_r) - circle(r: 17.6)) & path([0, 0], line([30 * cos(72.8 deg), 30 * sin(72.8 deg)]), line([30 * cos(77.5 deg), 30 * sin(77.5 deg)]))
+    pin = circle(r: 2.5, center: [(leaf_r + bump - 2.5) * cos(108 deg), (leaf_r + bump - 2.5) * sin(108 deg)])
+    nib = pin - circle(r: leaf_r - leaf_t)
+    leaves = spin(round(leaf + web + nib, 0.4), count: 3)
+  }
+  leaves = extrude(leaf_plan, 3.4)
+
+  // A squashed first layer would make the bumps stick out further, so their lowest edge is cut back at 45 degrees.
+  sketch heel_plan on xz { half = polygon([[leaf_r, foot - 1], [24, foot - 1], [24, foot + 4.3], [leaf_r, foot + 0.4]]) }
+  heel = cut(heel_plan, axis: y)
+
+  // The crown's edge is one wave: three tips to hold the ball, three valleys to let the thumb roll off it.
+  let wave = plot(j, from: -14, to: 14, count: 29, at: plot(i, from: -14, to: 14, count: 29, at: [2 * i, 2 * j, dip + (tip - dip) * (1 - 8 * (i * i * i - 3 * i * j * j) / max(sqrt(4 * i * i + 4 * j * j) * (4 * i * i + 4 * j * j), 600)) / 2]))
+  crest = cut(surface: wave, toward: [0, 0, 1])
+  soft = fillet(edges(crest), 0.8)
+
+  // Nine finger lobes to twist by, three round each tip and none in the valleys, where the thumb rolls off. Their
+  // undersides carry on the seat's 45 degree slope, so they clear the pod's rim and print without supports.
+  param lobe_r: length = 24.4 in 23..27 "Reach of the finger lobes"
+  let lobe_low = neck_top + lobe_r - neck_r
+  let from_a = 45.5 deg
+  sketch lobe_a_plan on place(origin: [0, 0, 0], z: [sin(from_a), -cos(from_a), 0], x: [cos(from_a), sin(from_a), 0]) {
+    half = path([19.2, neck_top + 19.2 - neck_r], line([lobe_r, lobe_low]), line([lobe_r, lobe_low + 0.3]), arc([lobe_r - 0.6, lobe_low + 0.9], center: [lobe_r - 0.6, lobe_low + 0.3], way: ccw), line([19.2, lobe_low + 0.9]))
+  }
+  lobe_a = revolve(lobe_a_plan, axis: y, angle: 15 deg)
+  lobes_a = spin(lobe_a, count: 3, about: z)
+  let from_b = 67.5 deg
+  sketch lobe_b_plan on place(origin: [0, 0, 0], z: [sin(from_b), -cos(from_b), 0], x: [cos(from_b), sin(from_b), 0]) {
+    half = path([19.2, neck_top + 19.2 - neck_r], line([lobe_r, lobe_low]), line([lobe_r, lobe_low + 0.3]), arc([lobe_r - 0.6, lobe_low + 0.9], center: [lobe_r - 0.6, lobe_low + 0.3], way: ccw), line([19.2, lobe_low + 0.9]))
+  }
+  lobe_b = revolve(lobe_b_plan, axis: y, angle: 15 deg)
+  lobes_b = spin(lobe_b, count: 3, about: z)
+  let from_c = 89.5 deg
+  sketch lobe_c_plan on place(origin: [0, 0, 0], z: [sin(from_c), -cos(from_c), 0], x: [cos(from_c), sin(from_c), 0]) {
+    half = path([19.2, neck_top + 19.2 - neck_r], line([lobe_r, lobe_low]), line([lobe_r, lobe_low + 0.3]), arc([lobe_r - 0.6, lobe_low + 0.9], center: [lobe_r - 0.6, lobe_low + 0.3], way: ccw), line([19.2, lobe_low + 0.9]))
+  }
+  lobe_c = revolve(lobe_c_plan, axis: y, angle: 15 deg)
+  lobes_c = spin(lobe_c, count: 3, about: z)
+  // Round each lobe seen from above, so there are no sharp corners.
+  sketch lobe_round on xy(14) {
+    tip = circle(r: 3, center: [lobe_r - 3, 0])
+    waste = circle(r: 30) - circle(r: rim_r + 0.1) - spin(turn(tip, 38 deg) + turn(tip, 60 deg) + turn(tip, 82 deg), count: 3)
+  }
+  lobe_corners = cut(lobe_round, depth: 16)
+
+
+  frame centre = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(ring.bottom, at: [0, 0])
+}

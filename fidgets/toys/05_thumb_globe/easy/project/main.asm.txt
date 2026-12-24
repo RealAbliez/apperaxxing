@@ -1,0 +1,5 @@
+partdown 2
+assembly "Easy collar" {
+  use crown = part("crown.part")
+  joint still = fixed(world, crown.print_bed)
+}
