@@ -117,6 +117,6 @@ Lettering is our own stroke-built typeface in several weights (sign-painter bloc
 | 2 | 6-12 | THE DROP | 40 | umbrella figure against the steam-lit glow of Lowtide Noodles | wet street reflection to figure to stall to coral sign |
 | 3 | 12-17 | THE RISE | 27 | the Tether overhead and the train of lights inside it | walkways, traffic, up |
 | 4 | 17-23 | THE WHALE | 35 | the head leaving the tower's edge | dark tower, glow behind it, the head, the light on the facades |
-| 5 | 23-30 | THE REVEAL | 30 | the whale beside the Spindle; then the line of the sea above it all; then the title | Tether from lower right, up to Spindle, whale, Wall, ocean, title |
+| 5 | 23-30 | THE REVEAL | 40 | the whale beside the Spindle; then the line of the sea above it all; then the title | Tether from lower right, up to Spindle, whale, Wall, ocean, title |
 
 Cameras weigh something: they start and stop slowly, never reverse, and drift by centimetres, not shake.
