@@ -5,7 +5,7 @@ import arm as A, armstruct as B
 from arm import P,T,ST,FM,CP,LIFT,STICK,TILT,GROW,G
 H=lambda s:print('\n== '+s); O={}; deg=math.degrees; J3=(('lift',LIFT,'S'),('stick',STICK,'E'),('tilt',TILT,'W'))
 # ---- plate sections chosen here (S690QL): boom, stick, brace arm in brace.py
-BOOM=B.box(.60,.80,.024,.018); STK=B.box(.58,.74,.025,.016)
+BOOM=B.box(*A.BOX['boom']); ROOT=B.box(*A.BOX['boom_root']); STK=B.box(*A.BOX['stick'])
 DETAIL=1.45                      # bosses, diaphragms, brackets on top of plain box (Phase 1 rule)
 GRID=[(round(max(r,4.62) if z>5.5 else r,2),z) for r in (4.4,4.75,5.05,5.32) for z in (.425,1.,2.,3.,4.5,6.)]
 Q={k:A.pose(*v) for k,v in CP.items()}; Q.update({f'r{r} z{z}':A.pose(r,z) for r,z in GRID})
@@ -45,12 +45,13 @@ for dx in (0,.4):
 # ---- masses
 kg=lambda X,L:X['kgm']*L*DETAIL
 m=dict(boom=kg(BOOM,A.L1+.35),stick=kg(STK,A.L2+.75),liftcyl=2*cyl['lift']['kg_each'],stickcyl=2*cyl['stick']['kg_each'],tiltcyl=cyl['tilt']['kg_each'],hoses=250,guards=120,cutter=3650)
-HB=B.box(.50,.50,.022,.022); m['hitch']=HB['kgm']*A.HITCH*1.2+1*.70*.70*.036*B.RHO+2*.80*.25*.020*B.RHO+20; m['boom']+=200; m['stick']+=58; dk=lambda R,d,dt:math.pi*(R*R-d*d/4)*dt*B.RHO   # extra thickness dt on a boss or lug of outer radius R, hole d
-m['boom']+=2*dk(.145,.11,.030)+2*dk(.115,.10,.014); m['stick']+=2*dk(.14,.13,.020)+2*dk(.115,.10,.014)+dk(.125,.12,.036); m['hitch']+=2*dk(.14,.13,.020)+dk(.125,.12,.036)-math.pi*.14**2*.036*B.RHO   # design freeze: thicker lift, tail, tilt lugs and wrist bosses; 280 mm hole in the middle of the hitch flange plate
+HB=B.box(*A.BOX['hitch']); m['hitch']=B.box(.50,.50,.0215,.0215)['kgm']*A.HITCH*1.2+1*.70*.70*.036*B.RHO+2*.80*.25*.020*B.RHO+20; m['boom']+=200; m['stick']+=58; dk=lambda R,d,dt:math.pi*(R*R-d*d/4)*dt*B.RHO   # extra thickness dt on a boss or lug of outer radius R, hole d
+gx=[sum(L['n'][k]*dk(L['R'],L['d'],L['t']-L['t0']) for L in A.LG.values()) for k in (0,1,2)]; pin=[round(sum(L['n'][k]*math.pi/4*L['d']**2*(L['t']-L['t0'])*B.RHO for L in A.LG.values())) for k in (0,1,2)]   # everything above the first issue's sizes
+t0_=B.box(.58,.55,.028,.018); m['boom']+=gx[0]+(ROOT['kgm']-BOOM['kgm'])*(A.ROOT+.35)*1.05; m['stick']+=gx[1]+(B.box(A.BOX['tail'][0],.55,*A.BOX['tail'][1:])['kgm']-t0_['kgm'])*.85*1.05; m['hitch']+=gx[2]+pin[2]-math.pi*.17**2*.036*B.RHO   # thicker boom root and tail plates; hitch walls 23 mm at the wrist tapering to 20 at the cutter; 340 mm hole in the middle of the hitch flange plate
 m={k:round(v) for k,v in m.items()}   # local strengthening found in lugs_welds.py: shoulder boss, lift lug, elbow boss, tail flange (hand weights)
-H('2. MASSES before growth, kg'); bo=m['boom']+m['liftcyl']+m['hoses']; so=m['stick']+m['stickcyl']+m['tiltcyl']+m['guards']; print(m); pins=dict(boom=137,stick=122)   # longer pins for the thicker lugs
+H('2. MASSES before growth, kg'); bo=m['boom']+m['liftcyl']+m['hoses']; so=m['stick']+m['stickcyl']+m['tiltcyl']+m['guards']; print(m); pins=dict(boom=130+pin[0],stick=110+pin[1])   # longer pins for the thicker lugs
 bo+=pins['boom']; so+=pins['stick']
-tot=bo+so+m['hitch']+3650; print(f"boom assembly {bo} (cap 3350), stick assembly {so} (cap 2350), hitch {m['hitch']} (350), cutter 3650; arm total {tot} of 9700, saved {9700-tot}")
+tot=bo+so+m['hitch']+3650; print(f"boom assembly {bo} (cap 3500), stick assembly {so} (cap 2700), hitch {m['hitch']} (cap 400), cutter 3650; arm total {tot} of 9700, saved {9700-tot}")
 O['mass_kg']=dict(cutter=3650,hitch=m['hitch'],stick_assembly=so,boom_assembly=bo,saved_vs_budget=9700-tot,parts=m)
 mw={**m}; mw['stick']+=mw.pop('guards')
 H('3. CYLINDER PRESSURES, bar (tool force any direction in the arm plane, plus dead load with growth)')
@@ -88,13 +89,13 @@ for n,(a_,b_) in mv.items():
     v=sum(sum(vol(x,y).values()) for x,y in zip(qs,qs[1:])); d=math.hypot(b_[0]-a_[0],b_[1]-a_[1]); O['moves'][n]=dict(litres=round(v,1),s_at_130=round(v/130*60),s_at_400=round(v/400*60)); print(f"{n}: {v:.0f} l of oil over {d:.1f} m; {v/130*60:.0f} s at 130 l/min (cutter running), {v/400*60:.0f} s at 400 l/min; tip speed at 130 l/min {d/(v/130*60)*1e3:.0f} mm/s")
 O['cylinders']=cyl; O['cylinder_areas']=ff
 H('4. STRESS, M1 and M2 in every direction in space, dead load included; limit %d MPa at welds'%ST['weld_design_stress_mpa'])
-SEC=[('boom',s,BOOM) for s in (0.,.4,1.1,1.8,2.19,2.21,2.5)]+[('stick',s,STK) for s in (0.,.35,.7,1.0)]
+SEC=[('boom',s,ROOT if s<A.ROOT else BOOM) for s in (0.,.4,1.1,1.5,1.8,2.19,2.21,2.5)]+[('stick',s,STK) for s in (0.,.35,.7,1.0)]
 MX={(b,s,k):B.matrix(q,b,s,mw) for b,s,_ in SEC for k,(q,_) in Q.items()}; res={}
 for b,s,X in SEC:
     r={c:max((B.stress(X,FM[c],MX[b,s,k])[0],k) for k in Q) for c in FM}; g=max((B.stress(X,1,MX[b,s,k])[1],k) for k in Q); gt=max(B.stress(X,1,MX[b,s,k])[2] for k in Q); ds=max(B.stress(X,1,MX[b,s,k])[3] for k in Q)
     res[b,s]=(r,g,gt,ds); print(f"{b:6} {s:4.2f} m  M1 {r['M1'][0]:4.0f}  M2 {r['M2'][0]:4.0f} MPa at {r['M2'][1]:12} | {g[0]:.3f} MPa per kN, dead {ds:.0f}")
 O['stress_MPa']={b:{c:round(max(res[x,s][0][c][0] for x,s in res if x==b)) for c in FM} for b in('boom','stick')}
-hs=(FM['M2']*A.LT/HB['Wy']+FM['M2']/HB['A'])/1e3; print(f"hitch box 500 x 500 x 22 at the wrist: M2 {hs:.0f} MPa any direction, {A.LT/HB['Wy']/1e3:.3f} MPa per kN (one-piece forging, no weld at the corner)"); O['stress_MPa']['hitch']=dict(M1=round(hs*FM['M1']/FM['M2']),M2=round(hs))
+hs=(FM['M2']*A.LT/HB['Wy']+FM['M2']/HB['A'])/1e3; print(f"hitch box 500 x 500 x 23 at the wrist: M2 {hs:.0f} MPa any direction, {A.LT/HB['Wy']/1e3:.3f} MPa per kN (one-piece forging, no weld at the corner)"); O['stress_MPa']['hitch']=dict(M1=round(hs*FM['M1']/FM['M2']),M2=round(hs))
 lift15={b:max(1.5*res[x,s][3] for x,s in res if x==b) for b in('boom','stick')}; print('lifting 1.5 x dead load:',{k:round(v) for k,v in lift15.items()},'MPa; walking 1.3 x dead:',{k:round(v*1.3/1.5) for k,v in lift15.items()})
 H('5. ARM NATURAL FREQUENCY AND FATIGUE')
 BE=1.2e6                                                # kPa, effective oil and hose stiffness (A)

@@ -1,14 +1,20 @@
-"""Whole-machine checks with the final params (P2-0.6, which holds package C mass caps, positions and walking pose), using the common Phase 1 routines
-unchanged. Run: python stability_check.py [mine1|mine2|lost|brace|nobrace|walk] [new]   (each case 5-50 s; no argument = lost)"""
+"""Whole-machine checks with the final params (P2-0.8), using the common Phase 1 routines
+unchanged. Run: python stability_check.py [mine1|mine2|lost|brace|nobrace|walk] [new] [light]   (each case 5-50 s; no argument = lost)"""
 import sys,json,math,numpy as np
 import arm as A
 from arm import f,M,P
 case=(sys.argv+['lost'])[1] if __name__=='__main__' else 'none'; EX=dict(top_strip=[6.2,.72,6.0],toe_strip=[6.2,.72,.425]); C=M()
-if 'new' in sys.argv:                 # 'new' as second argument: boom and stick masses after the lug and boss strengthening
+if 'new' in sys.argv:                 # 'new' as second argument: boom, stick and hitch masses of this folder
     m_=json.load(open(A.HERE/'arm_data.json'))['mass_kg']
     for i in C['masses']:
         if i['name'].startswith('boom with'): i['kg']=m_['boom_assembly']
         if i['name'].startswith('stick with'): i['kg']=m_['stick_assembly']
+        if i['name'].startswith('tool adapter'): i['kg']=m_['hitch']
+if 'light' in sys.argv:               # lightest cutting mass, as loads/light_mass.py: no growth allowance, water tank empty, fuel at 30 %
+    C.pop('max_mass_kg',None); f.C['mass_growth_allowance']=0.
+    for i in C['masses']:
+        if 'water tank' in i['name']: i['kg']-=700
+        if i['name'].startswith('fuel'): i['kg']-=round(.7*550*.84)
 CPS={**C['tool']['cut_points'],**EX}
 def show(n,r):
     print(n,r['mass_t'],'t, CoG',r['cog_mine']); [print(f"   {l:12} {k:16} tipping {r[l][k]['tipping_fos']:.2f} {r[l][k]['tip_case']}  sliding {r[l][k]['sliding_fos']:.3f} {r[l][k]['slide_case']}") for l in ('LC1_working','LC2_stall') for k in ('axis_horizontal','any')]

@@ -35,15 +35,15 @@ items:
   source: S-C1, S-C5
   status: price range 12-30; pick mass and grade for hard limestone TO VERIFY
 - id: C-ST-01
-  name: Boom box 600 x 800, flange 24, web 18 mm, S690QL, length 2.65 m; shoulder bosses R200 x 150 mm, lift lugs R145 x 130 mm (2 x 65), stick cylinder base lugs R115 x 84 mm; weld toes ground or TIG-dressed over the first 0.7 m and at all lugs
+  name: Boom box 600 x 800, web 18 mm, flange 28 mm over the first 1.45 m from the shoulder and 23 mm beyond, S690QL, length 2.65 m; shoulder bosses R200 x 162 mm, elbow fork cheeks R165 x 138, lift lugs R145 x 176 mm (2 x 88), stick cylinder base lugs R115 x 116 mm; weld toes ground or TIG-dressed
   assembly: AC
   qty: 1
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 2142
+  unit_mass_kg: 2307
   unit_cost_gbp:
-    value: 29000
+    value: 31000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 20
@@ -52,15 +52,15 @@ items:
   source: calc.py
   status: FEA and weld detail check open
 - id: C-ST-02
-  name: Stick box 580 x 740, flange 25, web 16 mm, S690QL, length 1.15 m, with one-piece machined forged tail and elbow node to 0.4 m behind the elbow (flange 28, web 18 mm); tail lugs R115 x 84, elbow bosses R165 x 100, wrist bosses R140 x 100, tilt base lugs R125 x 126 mm; weld toes ground or TIG-dressed
+  name: Stick box 580 x 740, flange 23, web 16 mm, S690QL, length 1.15 m, with one-piece machined forged tail and elbow node (flange 32.5, web 18 mm); tail lugs R115 x 116, elbow bosses R165 x 138, wrist bosses R140 x 141, tilt base lugs R125 x 164 mm; weld toes ground or TIG-dressed
   assembly: AC
   qty: 1
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 1196
+  unit_mass_kg: 1284
   unit_cost_gbp:
-    value: 45000
+    value: 48000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 30
@@ -69,15 +69,15 @@ items:
   source: calc.py
   status: hand calculation done, FEA open; forging steel, supplier and fatigue class 125 TO VERIFY
 - id: C-HI-01
-  name: Hitch, one-piece machined forging, box 500 x 500 x 22 mm; wrist bosses R140 x 100, tilt horn R125 x 126 mm, cutter flange plate 700 x 700 x 36 mm with 280 mm centre hole
+  name: Hitch, one-piece machined forging, box 500 x 500 mm, wall 23 mm at the wrist to 20 mm at the cutter; wrist bosses R140 x 141, tilt horn R125 x 164 mm, cutter flange plate 700 x 700 x 36 mm with 340 mm centre hole
   assembly: AC
   qty: 1
   make_or_buy: make
   maker: fabricator to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 349
+  unit_mass_kg: 399
   unit_cost_gbp:
-    value: 25000
+    value: 28000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 30
@@ -86,7 +86,7 @@ items:
   source: calc.py
   status: KEMROC LB40 bolt pattern and bolt size TO VERIFY; forging steel and supplier TO VERIFY
 - id: C-HI-02
-  name: Two-axis load pin, two separate channels, wrist left and right, diameter 130 mm, about 265 mm long
+  name: Two-axis load pin, two separate channels, wrist left and right, diameter 130 mm, about 347 mm long
   assembly: AC
   qty: 2
   make_or_buy: buy
@@ -103,7 +103,7 @@ items:
   source: hitch_pins.py
   status: 'same parts as the two hitch pins in package E''s list: count once; mass, maker, range and two-axis version TO VERIFY'
 - id: C-HI-03
-  name: Two-axis load pin, two separate channels, tilt rod eye on the hitch horn, diameter 120 mm, about 306 mm long
+  name: Two-axis load pin, two separate channels, tilt rod eye on the hitch horn, diameter 120 mm, about 344 mm long
   assembly: AC
   qty: 1
   make_or_buy: buy
@@ -118,7 +118,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: null
   source: hitch_pins.py
-  status: 'NOT in package E list (CR-C9); TO VERIFY. If only single-axis pins exist: five pins in the rod eyes of the arm cylinders instead, see report section 2'
+  status: 'CR-C9 approved: third pin; check it is counted once with package E; TO VERIFY. If only single-axis pins exist: five pins in the rod eyes of the arm cylinders instead, see report section 2'
 - id: C-CY-01
   name: Lift cylinder 200/140, stroke 1.056 m, pin centres 1.626-2.682 m, 350 bar
   assembly: AC
@@ -177,7 +177,7 @@ items:
   make_or_buy: make
   maker: machine shop to be chosen
   model: C drawing, not issued
-  unit_mass_kg: 259
+  unit_mass_kg: 304
   unit_cost_gbp:
     value: 9000
     basis: engineering estimate, no quotation

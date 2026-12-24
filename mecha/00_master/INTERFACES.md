@@ -1,4 +1,4 @@
-# Interface document, revision P2-2.0 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-2.1 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -90,5 +90,7 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Mass band (D-22):** 72 t minimum when cutting (empty water, 30 % fuel), 76.5 t maximum ready to work. Removable ballast up to 6.5 t, low and rearward on the hip frame (A).
 - **Multi-leg lowering trip SF02b (E, B, D):** PL e, reference held only in the safety controllers, yaw included. No crewed walking before it is proven on the rig (D-26).
 - **Arm feed shut-off (B, E):** two supply valves in series, each with its own coil supply. AV1 and AV2 are on another branch and are not a channel (D-27).
-- **Accidental tool force 155 kN, once (A, C):** three feed spools jammed together. The machine slides but does not tip.
+- **Accidental tool force 170 kN, once (A, C):** three feed spools jammed together. The machine slides but does not tip.
 - **Leg-loss case for hydraulics (B, E):** settled 356 kN, peak 463 kN, at poses allowed by the 280 bar rule. The structure stays sized for 373 and 485.
+- **Feed-force limiter (C, E):** trips at 90 kN push at once, or 75 kN as a 1.0 s mean; feed stopped in 60 ms; PL e (D-29).
+- **Leg plates, yaw brackets and bulkheads behind them, ankle neck: package G** (`phase2/G_leg_structure`). Package A keeps the frame, slew ring, torso, ballast, pins and bushes.

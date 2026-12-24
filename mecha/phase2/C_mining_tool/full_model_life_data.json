@@ -1,0 +1,29 @@
+{
+ "65 rpm, 50 %, damping 8 %": [
+  "lift lug hole",
+  38178
+ ],
+ "65 rpm, 50 %, damping 5 %": [
+  "lift lug hole",
+  21628
+ ],
+ "65 rpm, 50 %, damping 5 %, legs half as stiff": [
+  "lift lug hole",
+  8301
+ ],
+ "65 rpm, 50 %, damping 5 %, legs twice as stiff": [
+  "boom 0.0",
+  9879
+ ],
+ "55 rpm, 50 %, damping 5 %": [
+  "lift lug hole",
+  18834
+ ],
+ "swing_limit": {
+  "65": 0.62,
+  "60": 0.62,
+  "55": 0.76,
+  "50": 0.87,
+  "45": 0.85
+ }
+}

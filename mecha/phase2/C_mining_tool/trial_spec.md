@@ -11,7 +11,7 @@ Purpose: find out whether an EK 160 cuts limestone at 50-100 MPa, at what rate, 
 | Test | Content | Time |
 |---|---|---|
 | T1 commissioning | Free running, calibration, 50 MPa rock | 2 days |
-| T2 rate and force swing | Each rock set: depth of advance 0.2, 0.3, 0.4 m; cut down only; drum at 45, 50, 55, 60 and 65 rpm; 3 repeats of at least 20 min | 8 days |
+| T2 rate and force swing | Each rock set: depth of advance (web) 0.30, 0.40, 0.45 m, with 0.40 m the machine's pattern; cut down only; drum at 45, 50, 55, 60 and 65 rpm; 3 repeats of at least 20 min | 8 days |
 | T2b lowest drum speed | Each rock set: lower the drum speed in steps of 5 rpm at rated chain force until the chain jerks, stalls or the speed is no longer steady; hold each step 5 min | 1 day |
 | T3 endurance | 10 h of cutting in the 70-85 MPa set and 10 h in the 95-110 MPa set | 5 days |
 | T4 loads | Sump, side cutting, stall on purpose (10 times), floor cut; break into a sawn slot and meet a hard insert at 10 and 20 mm/s feed (checks `limiter.py`) | 1 day |
@@ -27,7 +27,7 @@ About 19 working days on site plus 4 spare. Total with preparation, laboratory w
 | **Force swing at the picks** | From chain force and hitch load at 1, 2 and 3 times drum speed: swing = 1.41 x r.m.s. of the 0.5-5 Hz part over the mean, per drum speed, with the host arm's own amplification removed | from above |
 | Natural frequency and damping of the host arm, later of the machine | Let the arm ring after a sudden release, at five reaches | 500 Hz |
 | **Lowest steady drum speed** | Drum speed sensor: speed ripple at most 10 % at rated chain force for 5 min | 500 Hz |
-| Limiter trips | Times an hour the hitch push would pass 75 kN | from above |
+| Limiter trips | Times an hour the hitch push would pass 90 kN, or 75 kN as a 1.0 s mean | from above |
 | Drum rotation | Direction in which the underside of the drum moves | once |
 | Arm load, three axes | Load pins at the hitch | 500 Hz |
 | Side force share | Out-of-plane force over the in-plane resultant | from above |
@@ -44,11 +44,13 @@ About 19 working days on site plus 4 spare. Total with preparation, laboratory w
 | Mean arm load at rated power | At most 73 kN (M1 without its 1.25 factor) | Raise M1, rerun `calc.py` and stability |
 | Highest arm load, stall included | At most 113 kN at 80 kN chain force (M2 without its 1.25 factor) | Raise M2, rerun |
 | Load scatter, 1-20 Hz | Standard deviation at most 20 % of the mean | Rerun fatigue with the measured spectrum |
-| Force swing, no limiter trips | At most +/-15 % at 65 rpm, 16 % at 60, 21 % at 55, 26 % at 50, 29 % at 45 | Lower the mean push or the drum speed, and restate the output |
-| **Force swing, arm life 3 000 h** | At most **+/-30 % at 65 rpm, 38 % at 60, 52 % at 55, 59 % at 50, 65 % at 45** (arm damping 5 % or more) | That drum speed is barred. If no speed passes at the output needed, change the pick layout or damp the arm actively |
+| Force swing, output (R11) and no limiter trips | At most +/-30 % at any speed used, and 15 % with picks worn to a push/chain ratio of 1.2 (trip at 90 kN push, or 75 kN as a 1.0 s mean) | Lower the mean push or the drum speed, and restate the output |
+| **Force swing, arm life 3 000 h** | At most **+/-62 % at 65 and 60 rpm, 76 % at 55, 85 % at 50 and 45** (arm damping 5 % or more; `full_model_life.py`) | That drum speed is barred. If no speed passes at the output needed, change the pick layout or damp the arm actively |
 | **Lowest steady drum speed** | 45 rpm or lower, in every rock set | Raise the lowest drum speed allowed on the machine; D reruns the vibration limit |
-| Arm damping (on the machine, before first cutting) | At least 5 % | Rerun `cr_d6.py speed` with the measured value |
+| Arm damping (on the machine, before first cutting) | At least 5 % | Rerun `full_model_life.py` with the measured value |
 | Side force share | At most 0.2 on average; above 0.5 the arm needs thicker plate | Rerun fatigue |
+| Web 0.40 m | Same t/h as 0.30 m at the same power, within 5 % | Go back to 0.30 m: R11 at 50 MPa is then 29.5 t/h with the feed caps |
+| Push/chain ratio | Record it against pick wear; change at 1.2, stop at 1.3 | Correct the ratio with KEMROC |
 | Picks | At most 6 per 100 m3 at 100 MPa | Revise cost per tonne |
 | Dust | Silica at the cab position reported against the UK limit of 0.1 mg/m3 (8 h) | More water or enclosure |
 

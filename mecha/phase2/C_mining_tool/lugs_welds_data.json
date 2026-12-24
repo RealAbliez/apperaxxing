@@ -1,209 +1,207 @@
 {
  "shoulder_pin_kN_per_side": [
-  1038,
-  1475
+  1044,
+  1481
  ],
  "elbow_pin_kN_per_side": [
-  618,
-  916
+  619,
+  917
  ],
  "wrist_pin_kN_per_side": [
   464,
   694
  ],
  "shoulder boss, boom side": {
-  "F": 1475,
-  "bearing": 61,
-  "net": 41,
-  "shear": 31
+  "F": 1481,
+  "bearing": 57,
+  "net": 38.1,
+  "shear": 29
  },
  "elbow boss, boom fork cheek": {
-  "F": 916,
-  "bearing": 65,
-  "net": 48,
-  "shear": 35
+  "F": 917,
+  "bearing": 47,
+  "net": 35.0,
+  "shear": 26
  },
  "elbow boss, stick": {
-  "F": 916,
-  "bearing": 65,
-  "net": 48,
-  "shear": 35
+  "F": 917,
+  "bearing": 47,
+  "net": 35.0,
+  "shear": 26
  },
  "wrist boss, stick": {
   "F": 694,
-  "bearing": 53,
-  "net": 46,
-  "shear": 32
+  "bearing": 38,
+  "net": 32.8,
+  "shear": 23
  },
  "wrist boss, hitch": {
   "F": 694,
-  "bearing": 53,
-  "net": 46,
-  "shear": 32
+  "bearing": 38,
+  "net": 32.8,
+  "shear": 23
  },
  "stick tail lug, each cylinder, two cheeks": {
-  "F": 354,
-  "bearing": 42,
-  "net": 32,
-  "shear": 23,
-  "weld": 50
+  "F": 355,
+  "bearing": 31,
+  "net": 23.5,
+  "shear": 17
  },
  "stick cylinder base lug on boom, two cheeks": {
-  "F": 354,
-  "bearing": 42,
-  "net": 32,
-  "shear": 23,
-  "weld": 50
+  "F": 355,
+  "bearing": 31,
+  "net": 23.5,
+  "shear": 17,
+  "weld": 39.7
  },
  "lift lug on boom, each cylinder, two cheeks": {
-  "F": 819,
-  "bearing": 57,
-  "net": 35,
-  "shear": 27,
-  "weld": 43
+  "F": 826,
+  "bearing": 43,
+  "net": 26.1,
+  "shear": 20,
+  "weld": 43.8
  },
  "tilt horn on hitch, two cheeks": {
   "F": 552,
-  "bearing": 37,
-  "net": 34,
-  "shear": 23,
-  "weld": 46
+  "bearing": 28,
+  "net": 25.9,
+  "shear": 18
  },
  "tilt base lug on stick, two cheeks": {
   "F": 552,
-  "bearing": 37,
-  "net": 34,
-  "shear": 23,
-  "weld": 46
+  "bearing": 28,
+  "net": 25.9,
+  "shear": 18,
+  "weld": 43.0
  },
  "elbow pin 140, per side": {
-  "shear": 59,
-  "bending": 110
+  "shear": 60,
+  "bending": 143
  },
  "wrist pin 130, per side": {
   "shear": 52,
-  "bending": 105
+  "bending": 138
  },
  "stick cylinder pin 100": {
   "shear": 23,
-  "bending": 101
+  "bending": 116
  },
  "tail_0.0": {
-  "normal": 60,
-  "combined": 76
+  "normal": 54.8,
+  "combined": 72
  },
  "tail_0.4": {
-  "normal": 51,
-  "combined": 81
+  "normal": 46.4,
+  "combined": 78
  },
  "tail_0.7": {
-  "normal": 34,
-  "combined": 92
+  "normal": 31.1,
+  "combined": 91
  },
  "detail_life_h": {
   "stick tail at the elbow, one-piece forging": [
-   112633,
-   41911,
-   34924,
-   28034
+   232134,
+   84949,
+   68292,
+   54669
   ],
-  "stick tail weld 0.4 m behind, treated": [
-   40785,
-   17344,
-   14493,
-   11681
+  "stick tail 0.4 m behind, forging": [
+   1059353,
+   341775,
+   266745,
+   199946
   ],
-  "tail lug weld, treated": [
-   46438,
-   19088,
-   15988,
-   13380
+  "stick cylinder lug weld on boom, treated": [
+   268921,
+   91647,
+   76320,
+   61180
   ],
   "lift lug weld on boom": [
-   42853,
-   10608,
-   15625,
-   12869
+   39888,
+   10089,
+   14718,
+   12014
   ],
   "tilt base lug weld on stick, treated": [
-   164812,
-   34379,
-   50730,
-   40795
+   288057,
+   55100,
+   86069,
+   66732
   ],
   "shoulder boss hole edge, net x 3": [
-   157877,
-   3215,
-   42990,
-   36515
+   276741,
+   4719,
+   85812,
+   63290
   ],
   "elbow boss hole edge, net x 3": [
-   27261,
-   1622,
-   10422,
-   8347
+   282980,
+   7198,
+   87743,
+   64714
   ],
   "wrist boss hole edge, net x 3": [
-   24357,
-   1953,
-   8784,
-   7489
+   280547,
+   10233,
+   86990,
+   64158
   ],
   "tail lug hole edge, net x 3": [
-   24631,
-   11069,
-   9303,
-   7619
+   222574,
+   82909,
+   66270,
+   52286
   ],
   "lift lug hole edge, net x 3": [
-   26253,
-   6958,
-   10106,
-   8302
+   202059,
+   39423,
+   61980,
+   48715
   ],
   "tilt lug hole edge, net x 3": [
-   30978,
-   7929,
-   11415,
-   9498
+   215822,
+   40921,
+   64908,
+   51640
   ]
  },
  "bound_life_h": {
   "class 71": {
-   "boom_0.0": 935,
-   "boom_0.4": 1230,
-   "boom_1.1": 2107,
-   "stick_0.0": 2258
+   "boom_0.0": 1156,
+   "boom_0.4": 1540,
+   "boom_1.1": 2716,
+   "stick_0.0": 2054
   },
   "class 80, as in report": {
-   "boom_0.0": 1477,
-   "boom_0.4": 1989,
-   "boom_1.1": 3548,
-   "stick_0.0": 3818
+   "boom_0.0": 1887,
+   "boom_0.4": 2526,
+   "boom_1.1": 4797,
+   "stick_0.0": 3451
   },
   "class 80 x 1.3: toe ground or TIG dressed": {
-   "boom_0.0": 4717,
-   "boom_0.4": 6763,
-   "boom_1.1": 13241,
-   "stick_0.0": 15436
+   "boom_0.0": 6077,
+   "boom_0.4": 8803,
+   "boom_1.1": 19064,
+   "stick_0.0": 12785
   },
   "class 90: attachments moved off the flange": {
-   "boom_0.0": 2404,
-   "boom_0.4": 3317,
-   "boom_1.1": 6441,
-   "stick_0.0": 6956
+   "boom_0.0": 3133,
+   "boom_0.4": 4420,
+   "boom_1.1": 8497,
+   "stick_0.0": 5968
   }
  },
  "crack_growth_h": {
   "worst pose and direction all the time": {
-   "1.0": 2806,
-   "2.0": 1773,
-   "3.0": 1316
+   "1.0": 3346,
+   "2.0": 2114,
+   "3.0": 1569
   },
   "assumed spectrum, averaged over the grid": {
-   "1.0": 22699,
-   "2.0": 14345,
-   "3.0": 10645
+   "1.0": 30032,
+   "2.0": 18980,
+   "3.0": 14083
   }
  }
 }

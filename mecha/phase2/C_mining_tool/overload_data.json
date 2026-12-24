@@ -1,0 +1,151 @@
+{
+ "boom box": [
+  105,
+  180
+ ],
+ "stick box": [
+  92,
+  180
+ ],
+ "hitch box": [
+  58,
+  180
+ ],
+ "shoulder boss, boom side, net": [
+  48,
+  180
+ ],
+ "elbow boss, boom fork cheek, net": [
+  45,
+  180
+ ],
+ "elbow boss, stick, net": [
+  45,
+  180
+ ],
+ "wrist boss, stick, net": [
+  42,
+  180
+ ],
+ "wrist boss, hitch, net": [
+  42,
+  180
+ ],
+ "stick tail lug, each cylinder, two cheeks, net": [
+  30,
+  180
+ ],
+ "stick cylinder base lug on boom, two cheeks, net": [
+  30,
+  180
+ ],
+ "stick cylinder base lug on boom, two cheeks, weld": [
+  51,
+  180
+ ],
+ "lift lug on boom, each cylinder, two cheeks, net": [
+  33,
+  180
+ ],
+ "lift lug on boom, each cylinder, two cheeks, weld": [
+  56,
+  180
+ ],
+ "tilt horn on hitch, two cheeks, net": [
+  33,
+  180
+ ],
+ "tilt base lug on stick, two cheeks, net": [
+  33,
+  180
+ ],
+ "tilt base lug on stick, two cheeks, weld": [
+  55,
+  180
+ ],
+ "tail at 0.0 m, normal stress": [
+  70,
+  180
+ ],
+ "tail at 0.4 m, normal stress": [
+  59,
+  180
+ ],
+ "tail at 0.7 m, normal stress": [
+  40,
+  180
+ ],
+ "torso_kN": [
+  1820,
+  985,
+  179
+ ],
+ "torso shoulder boss, bearing (package A 142 MPa at 1 475 kN)": [
+  175,
+  360
+ ],
+ "torso shoulder boss, net section (113 at 1 475)": [
+  139,
+  180
+ ],
+ "torso lift base tube (128 at 819 kN)": [
+  154,
+  180
+ ],
+ "torso shoulder, sideways (30 at 141 kN)": [
+  38,
+  180
+ ],
+ "slew_ring": 1.63,
+ "trip_damage_3000": [
+  0.001,
+  "boom 1.5"
+ ],
+ "accidental_155": {
+  "boom box": [
+   92,
+   650
+  ],
+  "stick box": [
+   80,
+   650
+  ],
+  "hitch box": [
+   50,
+   650
+  ],
+  "worst lug or boss, hole edge (3 x net): shoulder boss, boom si": [
+   125,
+   650
+  ],
+  "worst lug weld: lift lug on boom, each cylinder,": [
+   48,
+   650
+  ],
+  "tail forging, bending and shear together (91 at M2)": [
+   100,
+   650
+  ],
+  "wrist load pin, bending": [
+   148,
+   550
+  ],
+  "tilt load pin, bending": [
+   147,
+   550
+  ],
+  "elbow pin, bending": [
+   157,
+   550
+  ],
+  "stick cylinder pin, bending": [
+   127,
+   550
+  ]
+ },
+ "torso_155_kN": [
+  1600,
+  882,
+  154
+ ]
+}

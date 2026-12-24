@@ -1,203 +1,173 @@
 {
- "inclusion, feed 20 mm/s, stop after 85 ms": {
-  "picks_kN": 130,
-  "hitch_kN": 129,
-  "arm_kN": 119
+ "trip 80 kN, stop in 60 ms": {
+  "picks_kN": 180,
+  "hitch_kN": 126,
+  "arm_kN": 115
  },
- "inclusion, feed 20 mm/s, stop after 211 ms": {
-  "picks_kN": 168,
-  "hitch_kN": 166,
-  "arm_kN": 134
+ "trip 90 kN, stop in 60 ms": {
+  "picks_kN": 180,
+  "hitch_kN": 137,
+  "arm_kN": 123
  },
- "inclusion, feed 24 mm/s, stop after 85 ms": {
-  "picks_kN": 137,
-  "hitch_kN": 135,
-  "arm_kN": 122
- },
- "inclusion, feed 35 mm/s, stop after 85 ms": {
-  "picks_kN": 149,
-  "hitch_kN": 147,
-  "arm_kN": 126
- },
- "inclusion, feed 110 mm/s, stop after 85 ms": {
-  "picks_kN": 311,
-  "hitch_kN": 302,
-  "arm_kN": 187
- },
- "inclusion, feed 340 mm/s, stop after 85 ms": {
-  "picks_kN": 907,
-  "hitch_kN": 894,
-  "arm_kN": 500
- },
- "inclusion, feed 20 mm/s, stop fails, fixed reliefs only, 0.45 s": {
-  "picks_kN": 172,
-  "hitch_kN": 172,
-  "arm_kN": 127
- },
- "inclusion, feed 110 mm/s, stop fails, fixed reliefs only, 0.45 s": {
-  "picks_kN": 289,
-  "hitch_kN": 289,
-  "arm_kN": 171
- },
- "inclusion, feed 20 mm/s, stop fails, 320 bar supply only, 0.45 s": {
-  "picks_kN": 226,
-  "hitch_kN": 226,
-  "arm_kN": 148
- },
- "void, feed 20 mm/s, stop after 85 ms": {
-  "picks_kN": 184,
-  "hitch_kN": 111,
-  "arm_kN": 116
- },
- "void, feed 24 mm/s, stop after 85 ms": {
-  "picks_kN": 186,
-  "hitch_kN": 121,
-  "arm_kN": 117
- },
- "void, feed 35 mm/s, stop after 85 ms": {
-  "picks_kN": 193,
-  "hitch_kN": 173,
+ "trip 100 kN, stop in 60 ms": {
+  "picks_kN": 180,
+  "hitch_kN": 148,
   "arm_kN": 132
  },
- "void, feed 110 mm/s, stop after 85 ms": {
-  "picks_kN": 268,
-  "hitch_kN": 279,
-  "arm_kN": 182
- },
- "jammed spool, 20 l/min device, 81 mm/s": {
-  "picks_kN": 185,
-  "hitch_kN": 184,
-  "arm_kN": 133
- },
- "jammed spool, 40 l/min device, 162 mm/s": {
-  "picks_kN": 266,
-  "hitch_kN": 275,
-  "arm_kN": 171
- },
- "jammed spool, 80 l/min device, 323 mm/s": {
-  "picks_kN": 371,
-  "hitch_kN": 391,
-  "arm_kN": 215
- },
- "jammed spool, 130 l/min device, 525 mm/s": {
-  "picks_kN": 569,
-  "hitch_kN": 593,
-  "arm_kN": 303
- },
- "approach 20 mm/s, stop after 85 ms, fixed reliefs": {
-  "picks_kN": 114,
-  "hitch_kN": 114,
-  "arm_kN": 70
- },
- "approach 110 mm/s, stop after 85 ms, fixed reliefs": {
-  "picks_kN": 186,
-  "hitch_kN": 194,
-  "arm_kN": 152
- },
- "approach 340 mm/s, stop after 85 ms, fixed reliefs": {
-  "picks_kN": 362,
-  "hitch_kN": 382,
-  "arm_kN": 205
- },
- "fixed reliefs act as well": {
-  "picks_kN": 184,
-  "hitch_kN": 127,
-  "arm_kN": 116
- },
- "push 70 kN when it happens": {
-  "picks_kN": 255,
+ "trip 80 kN, stop in 100 ms": {
+  "picks_kN": 180,
   "hitch_kN": 136,
-  "arm_kN": 140
+  "arm_kN": 120
  },
- "inclusion and far side 300 MPa": {
-  "picks_kN": 206,
-  "hitch_kN": 131,
-  "arm_kN": 119
+ "trip 90 kN, stop in 100 ms": {
+  "picks_kN": 180,
+  "hitch_kN": 149,
+  "arm_kN": 128
  },
- "stop 20 % slower (102 ms)": {
-  "picks_kN": 184,
-  "hitch_kN": 133,
+ "trip 100 kN, stop in 100 ms": {
+  "picks_kN": 180,
+  "hitch_kN": 159,
+  "arm_kN": 136
+ },
+ "inclusion, feed 20 mm/s, stop fails, fixed reliefs only, 0.45 s": {
+  "picks_kN": 169,
+  "hitch_kN": 168,
+  "arm_kN": 122
+ },
+ "inclusion, feed 110 mm/s, stop fails, fixed reliefs only, 0.45 s": {
+  "picks_kN": 287,
+  "hitch_kN": 287,
+  "arm_kN": 168
+ },
+ "25 mm/s, spool check stops the feed 46 ms after the jam": {
+  "picks_kN": 177,
+  "hitch_kN": 107,
+  "arm_kN": 113
+ },
+ "25 mm/s, only the force trip acts": {
+  "picks_kN": 177,
+  "hitch_kN": 134,
   "arm_kN": 121
  },
- "guaranteed stop of package E, 100 ms": {
-  "picks_kN": 184,
-  "hitch_kN": 133,
-  "arm_kN": 121
+ "30 mm/s, spool check stops the feed 46 ms after the jam": {
+  "picks_kN": 180,
+  "hitch_kN": 111,
+  "arm_kN": 114
  },
- "100 ms, trip read 5 kN late (80 kN)": {
-  "picks_kN": 184,
-  "hitch_kN": 140,
-  "arm_kN": 124
- },
- "100 ms, trip at 80 kN, push 70 kN when it happens": {
-  "picks_kN": 255,
-  "hitch_kN": 140,
-  "arm_kN": 140
- },
- "fallback: push found from cylinder rod pins, 100 ms, trip 75 kN, 20 mm/s": {
-  "picks_kN": 184,
-  "hitch_kN": 136,
-  "arm_kN": 121
- },
- "fallback: push found from cylinder rod pins, 100 ms, trip 65 kN, 20 mm/s": {
-  "picks_kN": 184,
-  "hitch_kN": 127,
-  "arm_kN": 116
- },
- "fallback: push found from cylinder rod pins, 100 ms, trip 65 kN, 15 mm/s": {
-  "picks_kN": 181,
-  "hitch_kN": 118,
-  "arm_kN": 116
- },
- "slow feed 15 mm/s, 100 ms, trip 85 kN, push 52 kN": {
-  "picks_kN": 181,
+ "30 mm/s, only the force trip acts": {
+  "picks_kN": 180,
   "hitch_kN": 140,
   "arm_kN": 125
  },
- "slow feed 10 mm/s, 100 ms, trip 85 kN, push 52 kN": {
-  "picks_kN": 180,
+ "two spools jammed open, 49 mm/s, only the force trip acts": {
+  "picks_kN": 188,
+  "hitch_kN": 153,
+  "arm_kN": 131
+ },
+ "three spools jammed open, 67 mm/s, only the force trip acts": {
+  "picks_kN": 196,
+  "hitch_kN": 167,
+  "arm_kN": 136
+ },
+ "approach 20 mm/s, fixed reliefs": {
+  "picks_kN": 109,
+  "hitch_kN": 109,
+  "arm_kN": 70
+ },
+ "approach 110 mm/s, fixed reliefs": {
+  "picks_kN": 233,
+  "hitch_kN": 239,
+  "arm_kN": 148
+ },
+ "contact 1 MPa": {
+  "picks_kN": 118,
+  "hitch_kN": 124,
+  "arm_kN": 119
+ },
+ "contact 3 MPa": {
+  "picks_kN": 120,
+  "hitch_kN": 126,
+  "arm_kN": 120
+ },
+ "contact 10 MPa": {
+  "picks_kN": 123,
+  "hitch_kN": 128,
+  "arm_kN": 121
+ },
+ "contact 30 MPa": {
+  "picks_kN": 127,
   "hitch_kN": 131,
-  "arm_kN": 116
- },
- "slow feed 10 mm/s, 100 ms, trip 95 kN, push 52 kN": {
-  "picks_kN": 180,
-  "hitch_kN": 139,
-  "arm_kN": 116
- },
- "slow feed 10 mm/s, 100 ms, trip 95 kN, push 85 kN": {
-  "picks_kN": 318,
-  "hitch_kN": 156,
-  "arm_kN": 158
- },
- "slow feed 15 mm/s, 100 ms, trip 85 kN, push 75 kN": {
-  "picks_kN": 276,
-  "hitch_kN": 143,
-  "arm_kN": 146
- },
- "chain and push 61 kN (55 rpm, 150 kW), 100 ms": {
-  "picks_kN": 221,
-  "hitch_kN": 133,
-  "arm_kN": 128
- },
- "legs twice as stiff": {
-  "picks_kN": 185,
-  "hitch_kN": 136,
-  "arm_kN": 121
- },
- "oil and plates 20 % stiffer": {
-  "picks_kN": 173,
-  "hitch_kN": 130,
-  "arm_kN": 121
- },
- "feed 20 % fast (24 mm/s)": {
-  "picks_kN": 186,
-  "hitch_kN": 135,
   "arm_kN": 122
  },
- "arm supply orifice only: 40 l/min feed runaway (34 mm/s)": {
-  "picks_kN": 192,
-  "hitch_kN": 170,
+ "contact 100 MPa": {
+  "picks_kN": 133,
+  "hitch_kN": 135,
+  "arm_kN": 124
+ },
+ "stuck cutter, feed creeping at 2 mm/s on 200 MPa": {
+  "picks_kN": 117,
+  "hitch_kN": 117,
+  "arm_kN": 109
+ },
+ "same, stop fails: fixed reliefs hold, 5 s": {
+  "picks_kN": 171,
+  "hitch_kN": 171,
+  "arm_kN": 128
+ },
+ "push 70 kN when it happens": {
+  "picks_kN": 252,
+  "hitch_kN": 135,
+  "arm_kN": 136
+ },
+ "inclusion and far side 300 MPa": {
+  "picks_kN": 202,
+  "hitch_kN": 138,
+  "arm_kN": 123
+ },
+ "stop 20 % slower (72 ms)": {
+  "picks_kN": 180,
+  "hitch_kN": 141,
+  "arm_kN": 125
+ },
+ "push read 7 kN low (trips at 97)": {
+  "picks_kN": 180,
+  "hitch_kN": 144,
   "arm_kN": 130
+ },
+ "push read 7 kN low, 24 mm/s, stop 72 ms, reliefs act": {
+  "picks_kN": 183,
+  "hitch_kN": 142,
+  "arm_kN": 121
+ },
+ "push read 7 kN low, 24 mm/s, stop 72 ms, no reliefs": {
+  "picks_kN": 183,
+  "hitch_kN": 153,
+  "arm_kN": 133
+ },
+ "fallback: push from cylinder rod pins": {
+  "picks_kN": 180,
+  "hitch_kN": 136,
+  "arm_kN": 124
+ },
+ "chain and push 61 kN (55 rpm, 150 kW)": {
+  "picks_kN": 217,
+  "hitch_kN": 135,
+  "arm_kN": 124
+ },
+ "legs twice as stiff": {
+  "picks_kN": 181,
+  "hitch_kN": 141,
+  "arm_kN": 125
+ },
+ "oil and plates 20 % stiffer": {
+  "picks_kN": 169,
+  "hitch_kN": 139,
+  "arm_kN": 124
+ },
+ "chain at 79 kN (old relief)": {
+  "picks_kN": 183,
+  "hitch_kN": 141,
+  "arm_kN": 128
  },
  "flow_20mm_s_l_min": {
   "cut_down": [

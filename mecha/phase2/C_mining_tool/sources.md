@@ -17,6 +17,7 @@ Grade A read at source, B search excerpt only, C trade or marketing data. Read o
 | S-C12 | Packages B and E reports | Final relief settings (RV9), 100 ms guaranteed stop, arm shut-off, leg stiffness 14.8 MN/m vertical, dual-channel pin class | - |
 | S-C10 | Cerchar index of Turkish limestones, below 1.72 and mostly 0.2-1 | Reason to expect low pick wear; the client's rock is not tested | B |
 | S-C13 | Fatigue class 125 for machined forgings; gain from expanded (cold-worked) bushes | Stick tail, hitch, pin holes. General knowledge, not read: TO VERIFY. No credit taken for the bushes | - |
+| S-C14 | Yield of S690 plate 50-100 mm thick (650 MPa) and of 42CrMo4 QT at 100-160 mm (550 MPa) | Accidental case in `overload.py`. General knowledge, not read: TO VERIFY | - |
 | S-B4, S-B5, S-B6 | Package B sources | Holding valves; cylinder ranges and UK maker | B, C |
 | Phase 1 model | `phase1/common/firstpass.py`, used unchanged | Output, stability, walking margins | - |
 

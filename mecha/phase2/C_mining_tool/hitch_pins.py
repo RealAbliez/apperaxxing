@@ -2,7 +2,7 @@
 Tool force at the drum centre in the arm plane, side share 0.2, every pose of calc.py. Readings are tared with the arm free. Writes hitch_pins_data.json. Run: python hitch_pins.py (about 5 s)"""
 import io,json,math,contextlib,numpy as np
 with contextlib.redirect_stdout(io.StringIO()): import calc as K
-A=K.A; O={}; TRIP=75.; SPR=.44; GAIN=.01; FR=.03   # trip push; wrist boss spacing; bridge gain error 1 % (A); tilt cylinder friction 3 % of its force (A)
+A=K.A; O={}; TRIP=100.; PEAK=180.; SPR=.44; GAIN=.01; FR=.03   # trip push; wrist boss spacing; bridge gain error 1 % (A); tilt cylinder friction 3 % of its force (A)
 rows=[]
 for k,(q,_) in K.Q.items():
     p=A.pts(q); ar=A.arms(q)['tilt'][1]; lv=p['D']-p['W']; x,y=A.tilt(q[1],q[2],p['W']); u=(y-x)/np.hypot(*(y-x))
@@ -16,12 +16,14 @@ print(f"  so a trip on the wrist pins alone would act at a push of {TRIP*TRIP/rr
 print(f"  one side only, side share 0.2: twice the lower side reads {2*np.minimum(rr[:,2],rr[:,3]).min():.0f} to {2*np.minimum(rr[:,2],rr[:,3]).max():.0f} kN")
 print(f"  push from wrist pins plus a tilt rod pin, tared, 1 % gain error on every bridge, all adding up: error at most {g1.max():.1f} kN; with tilt pressure instead of the pin (3 % friction): {g2.max():.1f} kN")
 W=A.GROW*(K.m['cutter']+K.m['hitch'])*9.81e-3; print(f"  free-arm check before each pass: hitch and cutter weigh {W:.0f} kN, seen by every channel")
-print("fit and pin strength"); pi=math.pi
-for n,F,d,L,planes in (('wrist pin, one each side: stick boss 100 + gap 5 + hitch boss 100 mm',694.,130,205,1),('tilt rod pin on the hitch horn: cheeks 2 x 63, cylinder eye 110 (A), gaps 10 mm',552.,120,246,2)):
-    bore,gr=40,2; di=d-2*gr; At=pi/4*(di*di-bore*bore); I_=pi/64*(di**4-bore**4); M=F*1e3*(50+5)/2 if planes==1 else F*1e3/2*(63/2+5+110/4); tau=F*1e3/planes/At; b_=M*di/2/I_; print(f"  {n}: diameter {d}, bore {bore}, sensing groove {gr} mm deep (A): grip {L} mm, about {L+60} long with keeper and connector; at M2 shear {tau:.0f} (150), bending {b_:.0f} (350) MPa"); O[n.split(',')[0].split(' on')[0]]=dict(diameter=d,length_mm=L+60,shear=round(tau),bending=round(b_))
-print('  free width between the hitch bosses 240 mm (shear planes 440 mm apart, hitch bosses 100 mm each): both pins are drawn outwards, no clash at the wrist')
+import io,contextlib
+with contextlib.redirect_stdout(io.StringIO()): import lugs_welds as LW_
+TW,TT=A.LG['wrist']['t']*1e3,A.LG['tilt']['t']*1e3; FW,FT_=LW_.P_['W']['M2'][0],LW_.Ft; PKF=PEAK/A.FM['M2']; print('fit and pin strength, wrist and tilt loads scaled from M2 to the fast trip peak'); pi=math.pi
+for n,F,d,L,planes in ((f'wrist pin, one each side: stick boss {TW:.0f} + gap 5 + hitch boss {TW:.0f} mm',FW*PKF,130,2*TW+5,1),(f'tilt rod pin on the hitch horn: cheeks 2 x {TT/2:.0f}, cylinder eye 110 (A), gaps 10 mm',FT_*PKF,120,TT+120,2)):
+    bore,gr=40,2; di=d-2*gr; At=pi/4*(di*di-bore*bore); I_=pi/64*(di**4-bore**4); M=F*1e3*(TW/2+5)/2 if planes==1 else F*1e3/2*(TT/4+5+110/4); tau=F*1e3/planes/At; b_=M*di/2/I_; print(f"  {n}: diameter {d}, bore {bore}, sensing groove {gr} mm deep (A): grip {L:.0f} mm, about {L+60:.0f} long with keeper and connector; at the fast trip peak shear {tau:.0f} (150), bending {b_:.0f} (350) MPa"); O[n.split(',')[0].split(' on')[0]]=dict(diameter=d,length_mm=round(L+60),shear=round(tau),bending=round(b_))
+print(f'  free width between the hitch bosses {440-2*TW:.0f} mm (shear planes 440 mm apart): both pins are drawn outwards, no clash at the wrist')
 # single-axis pins only
-s1=np.array([.2*TRIP*np.hypot(*(A.pts(q)['D']-A.pts(q)['W']))/SPR for q,_ in K.Q.values()]).max(); print(f"single-axis pins at right angles, one in each wrist boss: the 20 % side force shifts {s1:.0f} kN from one boss to the other, more than the 75 kN trip can tolerate, and there is no second channel: rejected")
+s1=np.array([.2*TRIP*np.hypot(*(A.pts(q)['D']-A.pts(q)['W']))/SPR for q,_ in K.Q.values()]).max(); print(f"single-axis pins at right angles, one in each wrist boss: the 20 % side force shifts {s1:.0f} kN from one boss to the other, more than the trip can tolerate, and there is no second channel: rejected")
 w=[]; REL=dict(lift=2*614,stick=2*314,tilt=570)          # pin measuring ranges, about cylinder force at 350 bar rounded down to M2 use (A)
 for k,(q,_) in K.Q.items():
     p=A.pts(q); G=[]

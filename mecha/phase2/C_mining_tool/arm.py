@@ -27,6 +27,11 @@ def ik(r,z,b=None):
     b=rad(beta(z) if b is None else b); W=np.array([r,z])-LT*u(b); d=W-S; D=np.hypot(*d)
     if D>.985*(L1+L2) or D<abs(L1-L2)*1.02: return None
     a=math.atan2(d[1],d[0]); t1=a+math.acos((L1**2+D*D-L2**2)/(2*L1*D)); E_=S+L1*u(t1); t2=math.atan2(*(W-E_)[::-1]); return t1,t2,b
+# strengthened details: hole d, total thickness t, outer radius Ro, m; thickness t0 already in the hand weights of calc.py; how many on boom, stick, hitch
+LG=dict(shoulder=dict(d=.160,t=.162,R=.200,t0=.150,n=(2,0,0)),elbow=dict(d=.140,t=.138,R=.165,t0=.100,n=(2,2,0)),wrist=dict(d=.130,t=.141,R=.140,t0=.080,n=(0,2,2)),
+        tail=dict(d=.100,t=.116,R=.115,t0=.070,n=(2,2,0)),lift=dict(d=.110,t=.176,R=.145,t0=.100,n=(2,0,0)),tilt=dict(d=.120,t=.164,R=.125,t0=.090,n=(0,1,1)))
+BOX=dict(boom=(.60,.80,.023,.018),boom_root=(.60,.80,.028,.018),stick=(.58,.74,.023,.016),tail=(.58,.0325,.018),hitch=(.50,.50,.023,.023)); ROOT=1.45      # boom_root: thicker plates over the first ROOT m from the shoulder
+WELD=dict(tail=.015,lift=.020,tilt=.017)     # fillet throat of the lug welds, m
 def pts(q):
     t1,t2,b=q; E_=S+L1*u(t1); W=E_+L2*u(t2); return dict(S=S,E=E_,W=W,D=W+LT*u(b),CT=W+CG_T*u(b))
 def lift(t1,g=LIFT): B=S+np.array(g['base']); A=S+g['lug'][0]*u(t1)+g['lug'][1]*nrm(t1); return B,A

@@ -71,31 +71,7 @@ if __name__=='__main__' and part=='speed':
     c=A.M(); c['tool']['cut_points']={'top_strip':[6.2,.72,6.0]}; sl={}   # the governing point
     for F in (F0,56.,60.,64.,70.9): c['tool']['force_cap_kN']=F; sl[F]=f.mining(c)['LC1_working']['any']['sliding_fos']
     Fm_=float(np.interp(-1.3,[-x for x in sl.values()],list(sl))); print('  R13 sliding factor (1.3 needed) by chain force:',{round(k,1):round(z,2) for k,z in sl.items()},f'-> at most {Fm_:.1f} kN'); O['R13_sliding_by_force']={round(k,1):z for k,z in sl.items()}; O['chain_force_limit_kN']=round(Fm_,1)
-    def det(n,s2,cat,rt,j,scale=1.,sw=.1,rpm=65,mix=None,z=.08):
-        kk=s2*rt/M2*scale; return 3000/max(np.mean([B.damage(cat,[(r*kk*x_,n_) for r,n_ in SP(K.fr[k],sw,rpm,mix,z)]) for x_,k in zip(W.RP[j] if j!='one' else [1.]*len(K.GP),K.GP)]),1e-9)
-    PH=np.random.default_rng(1).uniform(0,2*np.pi,(6,3)); NC={}
-    def SP(f1,sw,rpm,mix,z=.08):
-        """base spectrum without its +/-10 % block, plus the force swing at 1, 2, 3 times drum speed, each amplified by the arm mode f1 (damping z) and rainflow counted over one drum turn, six random phase sets"""
-        mix=mix or {1:1.}; key=(round(f1,3),rpm,tuple(mix.items()),z)
-        if key not in NC:
-            k=np.array(list(mix),float); r=k*rpm/60/f1; a=np.array(list(mix.values()))/np.sqrt((1-r*r)**2+(2*z*r)**2); t=np.linspace(0,1,120,endpoint=False); out=[]
-            for ph in PH:
-                x=sum(a[i]*np.sin(2*np.pi*k[i]*t+ph[i]) for i in range(len(k))); x=np.roll(x,-int(x.argmax())); x=np.append(x,x[0]); d=np.diff(x); st=[]
-                for v_ in [x[0]]+[x[n] for n in range(1,len(x)-1) if d[n-1]*d[n]<0]+[x[-1]]:
-                    st.append(v_)
-                    while len(st)>=3 and abs(st[-1]-st[-2])>=abs(st[-2]-st[-3]):
-                        if len(st)==3: out.append((abs(st[1]-st[0]),.5/6)); st.pop(0)
-                        else: out.append((abs(st[-2]-st[-3]),1/6)); del st[-3:-1]
-                out+=[(abs(b-c_),.5/6) for b,c_ in zip(st,st[1:])]
-            NC[key]=out
-        s=list(K.spectrum(K.f0)); s.pop(-3); return s+[(r_*sw*K.Fm,n*rpm*60*3000) for r_,n in NC[key]]
-    N3=lambda n:W.O[n]['net']*3; L_T,L_L,L_H='stick tail lug, each cylinder, two cheeks','lift lug on boom, each cylinder, two cheeks','tilt horn on hitch, two cheeks'
-    DT=[('stick tail forging',W.O['tail_0.0']['normal'],125,1,'stick'),('stick tail weld at 0.4 m',W.O['tail_0.4']['normal'],92,1,'stick'),('tail lug hole',N3(L_T),160,1,'stick'),('tail lug weld',W.O[L_T]['weld'],92,1,'stick'),('lift lug hole',N3(L_L),160,1,'lift'),('lift lug weld',W.O[L_L]['weld'],92,1,'lift'),('tilt lug hole',N3(L_H),160,1,'tilt'),('tilt base lug weld',W.O[L_H]['weld'],92,1,'tilt'),('wrist boss hole',N3('wrist boss, stick'),160,W.split('W'),'one'),('elbow boss hole',N3('elbow boss, stick'),160,W.split('E'),'one'),('shoulder boss hole',N3('shoulder boss, boom side'),160,W.split('S'),'one'),('hitch forging',K.O['stress_MPa']['hitch']['M2'],125,1,'one')]
-    def box(scale=1.,sw=.1,rpm=65,mix=None,z=.08):
-        G=K.GRS[K.KAP]; r={}
-        for b,cat in (('boom',92),('stick',92)): r[b+' box, treated welds']=min(3000/max(max(np.mean([B.damage(cat,[(z_*g[c_]*scale,n_) for z_,n_ in SP(K.fr[k],sw,rpm,mix,z)]) for g,k in zip(G[b2,s],K.GP)]) for c_ in range(4)),1e-9) for b2,s in G if b2==b)
-        return r
-    def weak(**k): r={**{d[0]:det(*d,**k) for d in DT},**box(**k)}; w=min(r,key=r.get); return w,r[w],r
+    from swinglife import det,box,weak,SP,DT,PH
     O['speed']={}; HC=ts=P['duty']['time_split']['cutting']*8; HW=(P['duty']['time_split']['cutting']+P['duty']['time_split']['repositioning_walking'])*8; LV=3.6; Vh=PR.ov/3600
     for mode,Fx in (('chain force held at 52 kN',F0),(f'chain force up to the R13 limit',min(Fm_,70.9)),('150 kW or pump cut-off, breaks R13',70.9)):
         print(f'  -- {mode}')
@@ -128,10 +104,4 @@ if __name__=='__main__' and part=='speed':
     lo,hi=0.,1.5
     for _ in range(12): m_=(lo+hi)/2; lo,hi=(m_,hi) if lh(m_)>=3000 else (lo,m_)
     print(f"  as read behind the hitch at 3.25 Hz, amplification included: +/-{lo:.0%} of the mean = +/-{lo*K.Fm:.0f} kN for 3 000 h"); O['swing_allowed_at_hitch']=dict(share=round(lo,2),kN=round(lo*K.Fm))
-    print('  swing at the picks at which the push at the hitch peaks at the limiter trip (75 kN, rated push 52), by drum speed: middle pose / worst pose'); O['swing_at_trip']={}; tt_=np.linspace(0,1,240,endpoint=False)
-    for n in (65,60,55,50,45):
-        pk=[]
-        for k_ in K.GP:
-            r_=np.array([1,2,3])*n/60/K.fr[k_]; am=np.array([.85,.4,.34])/np.sqrt((1-r_*r_)**2+(.16*r_)**2); pk.append(np.mean([max(sum(am[i]*np.sin(2*np.pi*(i+1)*tt_+p_[i]) for i in range(3))) for p_ in PH]))
-        o_=[(75/F0-1)/float(np.median(pk)),(75/F0-1)/max(pk)]; O['swing_at_trip'][n]=[round(z,2) for z in o_]; print(f"  {n} rpm: +/-{o_[0]:.0%} / {o_[1]:.0%}")
     json.dump(O,open(A.HERE/'cr_d6_data.json','w'),indent=1)
