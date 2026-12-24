@@ -1,0 +1,146 @@
+{
+ "66.5 deg, elbow 0 mm sideways": [
+  "boom",
+  100
+ ],
+ "66.5 deg, elbow 25 mm sideways": [
+  "boom",
+  100
+ ],
+ "66.5 deg, elbow 100 mm sideways": [
+  "boom",
+  98
+ ],
+ "66.5 deg, elbow 300 mm sideways": [
+  "boom",
+  71
+ ],
+ "78.24 deg, elbow 0 mm sideways": [
+  "boom",
+  100
+ ],
+ "78.24 deg, elbow 25 mm sideways": [
+  "boom",
+  99
+ ],
+ "78.24 deg, elbow 100 mm sideways": [
+  "boom",
+  97
+ ],
+ "78.24 deg, elbow 300 mm sideways": [
+  "boom",
+  32
+ ],
+ "85 deg, elbow 0 mm sideways": [
+  "boom",
+  100
+ ],
+ "85 deg, elbow 25 mm sideways": [
+  "boom",
+  99
+ ],
+ "85 deg, elbow 100 mm sideways": [
+  "boom",
+  87
+ ],
+ "85 deg, elbow 300 mm sideways": [
+  "boom",
+  0
+ ],
+ "90 deg, elbow 0 mm sideways": [
+  "boom",
+  100
+ ],
+ "90 deg, elbow 25 mm sideways": [
+  "boom",
+  99
+ ],
+ "90 deg, elbow 100 mm sideways": [
+  "boom",
+  81
+ ],
+ "90 deg, elbow 300 mm sideways": [
+  "boom",
+  0
+ ],
+ "95 deg, elbow 0 mm sideways": [
+  "boom",
+  100
+ ],
+ "95 deg, elbow 25 mm sideways": [
+  "boom",
+  99
+ ],
+ "95 deg, elbow 100 mm sideways": [
+  "boom",
+  73
+ ],
+ "95 deg, elbow 300 mm sideways": [
+  "boom",
+  0
+ ],
+ "100 deg, elbow 0 mm sideways": [
+  "boom",
+  100
+ ],
+ "100 deg, elbow 25 mm sideways": [
+  "boom",
+  99
+ ],
+ "100 deg, elbow 100 mm sideways": [
+  "boom",
+  71
+ ],
+ "100 deg, elbow 300 mm sideways": [
+  "boom",
+  0
+ ],
+ "105 deg, elbow 0 mm sideways": [
+  "lift rod L",
+  0
+ ],
+ "105 deg, elbow 25 mm sideways": [
+  "lift rod L",
+  0
+ ],
+ "105 deg, elbow 100 mm sideways": [
+  "lift rod L",
+  0
+ ],
+ "105 deg, elbow 300 mm sideways": [
+  "boom",
+  0
+ ],
+ "110 deg, elbow 0 mm sideways": [
+  "lift rod L",
+  0
+ ],
+ "110 deg, elbow 25 mm sideways": [
+  "lift rod L",
+  0
+ ],
+ "110 deg, elbow 100 mm sideways": [
+  "lift rod L",
+  0
+ ],
+ "110 deg, elbow 300 mm sideways": [
+  "boom",
+  0
+ ],
+ "115 deg, elbow 0 mm sideways": [
+  "lift rod L",
+  0
+ ],
+ "115 deg, elbow 25 mm sideways": [
+  "lift rod L",
+  0
+ ],
+ "115 deg, elbow 100 mm sideways": [
+  "lift rod L",
+  0
+ ],
+ "115 deg, elbow 300 mm sideways": [
+  "boom",
+  0
+ ]
+}

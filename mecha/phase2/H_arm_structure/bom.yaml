@@ -1,0 +1,274 @@
+# Package H bill of materials (replaces the boom, stick, hitch, arm pins and arm cylinders of package C). Prices are engineering estimates, not quotations. null = unknown.
+items:
+- id: H-BO-01
+  name: 'Boom weldment, 2.65 m: foot forgings 78 mm with shoulder and cylinder-base bosses in one piece, webs 26, fork cheeks 50 with elbow bosses in one piece, flanges 28, lift cross tube 275/150'
+  assembly: AC
+  qty: 1
+  make_or_buy: make
+  maker: null
+  model: null
+  unit_mass_kg: 2196
+  unit_cost_gbp:
+    value: 30700
+    basis: engineering estimate at 14 GBP/kg made, no quotation
+  lead_time_weeks:
+    value: 20
+    basis: engineering estimate
+  supplier: null
+  source: layout.py, fem.py
+  status: 'S690QL plate (EN 10025-6), full-penetration welds, toes ground; forged or cut-from-plate foot and cheeks: maker to choose, mill data TO VERIFY'
+- id: H-ST-01
+  name: 'Stick weldment, 1.15 m: node plates 43 with tail and tilt-base bosses in one piece, webs 24, wrist cheeks 36, flanges 25, elbow tube 270/175, wrist tube 250/160'
+  assembly: AC
+  qty: 1
+  make_or_buy: make
+  maker: null
+  model: null
+  unit_mass_kg: 1035
+  unit_cost_gbp:
+    value: 15500
+    basis: engineering estimate at 15 GBP/kg made, no quotation
+  lead_time_weeks:
+    value: 18
+    basis: engineering estimate
+  supplier: null
+  source: layout.py, fem.py
+  status: S690QL plate (EN 10025-6), full-penetration welds, toes ground
+- id: H-HI-01
+  name: 'Hitch: two side plates 46 mm machined from thick plate with wrist and tilt bosses and weld ledges in one piece, pocketed to 28; flange 700 x 700 x 45 with upstands; closing plates 20 and 52'
+  assembly: AC
+  qty: 1
+  make_or_buy: make
+  maker: null
+  model: null
+  unit_mass_kg: 484
+  unit_cost_gbp:
+    value: 10600
+    basis: engineering estimate at 22 GBP/kg made, no quotation
+  lead_time_weeks:
+    value: 18
+    basis: engineering estimate
+  supplier: null
+  source: layout.py, fem.py
+  status: S690QL plate (EN 10025-6), full-penetration welds, toes ground; LB40 bolt pattern and register of the EK 160 TO VERIFY with KEMROC
+- id: H-CY-01
+  name: Lift cylinder 200/140, pin to pin 1.626-2.666 m, cushioned both ends, eyes 110 wide
+  assembly: AC
+  qty: 2
+  make_or_buy: buy
+  maker: null
+  model: null
+  unit_mass_kg: 374
+  unit_cost_gbp:
+    value: 9000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 16
+    basis: engineering estimate
+  supplier: null
+  source: statics.py, package C mass rule
+  status: 320 bar working, 400 bar proof; dead length and eye sizes with the maker TO VERIFY
+- id: H-CY-02
+  name: Stick cylinder 260/180, one instead of two 180/125, pin to pin 1.779-2.929 m, cushioned both ends, eyes 150 wide
+  assembly: AC
+  qty: 1
+  make_or_buy: buy
+  maker: null
+  model: null
+  unit_mass_kg: 700
+  unit_cost_gbp:
+    value: 16000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 18
+    basis: engineering estimate
+  supplier: null
+  source: statics.py, package C mass rule
+  status: as above, TO VERIFY
+- id: H-CY-03
+  name: Tilt cylinder 240/140, pin to pin 1.068-1.468 m, cushioned both ends, eyes 140 wide
+  assembly: AC
+  qty: 1
+  make_or_buy: buy
+  maker: null
+  model: null
+  unit_mass_kg: 293
+  unit_cost_gbp:
+    value: 11000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 18
+    basis: engineering estimate
+  supplier: null
+  source: statics.py, package C mass rule
+  status: as above, TO VERIFY
+- id: H-PN-01
+  name: Elbow pin 150 bored 60, 42CrMo4 QT, induction hardened
+  assembly: AC
+  qty: 1
+  make_or_buy: make
+  maker: null
+  model: null
+  unit_mass_kg: 81
+  unit_cost_gbp:
+    value: 1500
+    basis: engineering estimate at 18 GBP/kg made, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate
+  supplier: null
+  source: checks.py
+  status: material condition TO VERIFY
+- id: H-PN-02
+  name: Stick cylinder base pin 160 bored 60, 42CrMo4 QT, induction hardened
+  assembly: AC
+  qty: 1
+  make_or_buy: make
+  maker: null
+  model: null
+  unit_mass_kg: 90
+  unit_cost_gbp:
+    value: 1600
+    basis: engineering estimate at 18 GBP/kg made, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate
+  supplier: null
+  source: checks.py
+  status: material condition TO VERIFY
+- id: H-PN-03
+  name: Stick tail pin 150 bored 60, 42CrMo4 QT, induction hardened
+  assembly: AC
+  qty: 1
+  make_or_buy: make
+  maker: null
+  model: null
+  unit_mass_kg: 60
+  unit_cost_gbp:
+    value: 1100
+    basis: engineering estimate at 18 GBP/kg made, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate
+  supplier: null
+  source: checks.py
+  status: material condition TO VERIFY
+- id: H-PN-04
+  name: Tilt base pin 140 bored 60, 42CrMo4 QT, induction hardened
+  assembly: AC
+  qty: 1
+  make_or_buy: make
+  maker: null
+  model: null
+  unit_mass_kg: 49
+  unit_cost_gbp:
+    value: 900
+    basis: engineering estimate at 18 GBP/kg made, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate
+  supplier: null
+  source: checks.py
+  status: material condition TO VERIFY
+- id: H-PN-05
+  name: Lift stub pin 140 bored 60, in the boom cross tube, 42CrMo4 QT, induction hardened
+  assembly: AC
+  qty: 2
+  make_or_buy: make
+  maker: null
+  model: null
+  unit_mass_kg: 40
+  unit_cost_gbp:
+    value: 700
+    basis: engineering estimate at 18 GBP/kg made, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate
+  supplier: null
+  source: checks.py
+  status: material condition TO VERIFY
+- id: H-PN-06
+  name: Wrist load pin 140 bored 60, one per side, drawn outwards
+  assembly: AC
+  qty: 2
+  make_or_buy: buy
+  maker: null
+  model: null
+  unit_mass_kg: 24
+  unit_cost_gbp:
+    value: null
+    basis: unknown, quotation needed
+  lead_time_weeks:
+    value: null
+    basis: unknown, quotation needed
+  supplier: null
+  source: 'statics.py: 714 kN at M2, 1 000 kN once'
+  status: bigger than package C had (130); strain-gauge maker, bore and dual-channel version with package E TO VERIFY
+- id: H-PN-07
+  name: Tilt rod load pin 140 bored 60
+  assembly: AC
+  qty: 1
+  make_or_buy: buy
+  maker: null
+  model: null
+  unit_mass_kg: 63
+  unit_cost_gbp:
+    value: null
+    basis: unknown, quotation needed
+  lead_time_weeks:
+    value: null
+    basis: unknown, quotation needed
+  supplier: null
+  source: 'statics.py: 739 kN at M2, 1 011 kN once'
+  status: bigger than package C had (120); TO VERIFY as above
+- id: H-BU-01
+  name: Set of steel-backed or bronze bushes, thrust washers, seals and pin keepers
+  assembly: AC
+  qty: 1
+  make_or_buy: buy
+  maker: null
+  model: null
+  unit_mass_kg: 65
+  unit_cost_gbp:
+    value: 4500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate
+  supplier: null
+  source: allowance in layout.py
+  status: 'allowed bearing pressure above 60 MPa needs a grooved hardened steel bush: maker TO VERIFY'
+- id: H-HO-01
+  name: 'Hose set: DN38 pressure, DN51 return, bundle (2 x DN20 tilt, DN20 water, sensor cables), clamps every 0.4 m, guards at shoulder and wrist'
+  assembly: AC
+  qty: 1
+  make_or_buy: buy
+  maker: null
+  model: null
+  unit_mass_kg: 250
+  unit_cost_gbp:
+    value: 6000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate
+  supplier: null
+  source: hoses.py
+  status: working bend radius 390 mm or more needs compact-bend hose for DN38 and DN51; model and ports TO VERIFY
+- id: H-GU-01
+  name: Bolted covers over the tilt rod end
+  assembly: AC
+  qty: 2
+  make_or_buy: make
+  maker: null
+  model: null
+  unit_mass_kg: 30
+  unit_cost_gbp:
+    value: 400
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 6
+    basis: engineering estimate
+  supplier: null
+  source: allowance
+  status: sheet 12 mm

@@ -1,0 +1,34 @@
+{
+ "joint_deg": {
+  "boom": [
+   -2.87,
+   78.24
+  ],
+  "stick_to_boom": [
+   -101.46,
+   -22.04
+  ],
+  "tool_to_stick": [
+   -53.31,
+   -10.74
+  ]
+ },
+ "lift": {
+  "pin_min": 1.626,
+  "pin_max": 2.666,
+  "stroke": 1.039,
+  "closed_needs": 1.579
+ },
+ "stick": {
+  "pin_min": 1.779,
+  "pin_max": 2.929,
+  "stroke": 1.15,
+  "closed_needs": 1.726
+ },
+ "tilt": {
+  "pin_min": 1.068,
+  "pin_max": 1.468,
+  "stroke": 0.4,
+  "closed_needs": 0.964
+ }
+}

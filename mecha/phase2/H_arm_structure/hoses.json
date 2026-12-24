@@ -1,0 +1,20 @@
+{
+ "shoulder": {
+  "loop_m": 2.284,
+  "min_radius_mm": 768,
+  "pose": "78 -101 -11",
+  "worst_miss_mm": 0.0
+ },
+ "elbow": {
+  "loop_m": 1.74,
+  "min_radius_mm": 391,
+  "pose": "r4.4 z1.0",
+  "worst_miss_mm": 0.0
+ },
+ "wrist": {
+  "loop_m": 0.9,
+  "min_radius_mm": 436,
+  "pose": "17 -82 -11",
+  "worst_miss_mm": 0.0
+ }
+}

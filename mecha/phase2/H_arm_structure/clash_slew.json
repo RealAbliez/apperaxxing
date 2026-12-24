@@ -1,0 +1,398 @@
+[
+{
+"pair": "stick / leg L1",
+"gap_mm": 0,
+"pose": "r5.32 z0.425",
+"slew": 30
+},
+{
+"pair": "stick / leg R1",
+"gap_mm": 0,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "hitch / hip frame",
+"gap_mm": 0,
+"pose": "r4.75 z0.425",
+"slew": -30
+},
+{
+"pair": "hitch / leg L1",
+"gap_mm": 0,
+"pose": "low",
+"slew": 30
+},
+{
+"pair": "hitch / leg R1",
+"gap_mm": 0,
+"pose": "low",
+"slew": -40
+},
+{
+"pair": "cutter / hip frame",
+"gap_mm": 0,
+"pose": "low",
+"slew": -30
+},
+{
+"pair": "cutter / leg L1",
+"gap_mm": 0,
+"pose": "low",
+"slew": 20
+},
+{
+"pair": "cutter / leg R1",
+"gap_mm": 0,
+"pose": "low",
+"slew": -40
+},
+{
+"pair": "cutter pressure hose DN38 / leg L1",
+"gap_mm": 33,
+"pose": "r4.4 z0.425",
+"slew": 40
+},
+{
+"pair": "cutter return hose DN51 / leg L1",
+"gap_mm": 47,
+"pose": "r4.4 z0.425",
+"slew": 40
+},
+{
+"pair": "stick / hip frame",
+"gap_mm": 70,
+"pose": "r5.32 z0.425",
+"slew": -20
+},
+{
+"pair": "cutter pressure hose DN38 / leg R1",
+"gap_mm": 71,
+"pose": "r4.4 z0.425",
+"slew": -30
+},
+{
+"pair": "small line bundle / leg L1",
+"gap_mm": 84,
+"pose": "r4.4 z0.425",
+"slew": 40
+},
+{
+"pair": "small line bundle / leg R1",
+"gap_mm": 90,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "cutter return hose DN51 / leg R1",
+"gap_mm": 91,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "wrist load pins / leg L1",
+"gap_mm": 103,
+"pose": "r4.4 z0.425",
+"slew": 30
+},
+{
+"pair": "wrist load pins / leg R1",
+"gap_mm": 103,
+"pose": "r4.4 z0.425",
+"slew": -30
+},
+{
+"pair": "cutter pressure hose DN38 / hip frame",
+"gap_mm": 127,
+"pose": "r4.4 z0.425",
+"slew": 30
+},
+{
+"pair": "cutter return hose DN51 / hip frame",
+"gap_mm": 135,
+"pose": "r4.4 z0.425",
+"slew": 30
+},
+{
+"pair": "lift cylinder L / hip frame",
+"gap_mm": 150,
+"pose": "work r4.95 z4.5",
+"slew": -30
+},
+{
+"pair": "lift cylinder R / hip frame",
+"gap_mm": 150,
+"pose": "work r4.95 z4.5",
+"slew": 30
+},
+{
+"pair": "small line bundle / hip frame",
+"gap_mm": 151,
+"pose": "r4.4 z0.425",
+"slew": 30
+},
+{
+"pair": "wrist load pins / hip frame",
+"gap_mm": 168,
+"pose": "r5.32 z0.425",
+"slew": -20
+},
+{
+"pair": "lift rod L / hip frame",
+"gap_mm": 245,
+"pose": "r5.32 z0.425",
+"slew": -40
+},
+{
+"pair": "lift rod R / hip frame",
+"gap_mm": 245,
+"pose": "r5.32 z0.425",
+"slew": 40
+},
+{
+"pair": "boom / hip frame",
+"gap_mm": 261,
+"pose": "r5.32 z0.425",
+"slew": 0
+},
+{
+"pair": "lift pins / hip frame",
+"gap_mm": 367,
+"pose": "r5.32 z0.425",
+"slew": 0
+},
+{
+"pair": "boom / leg L1",
+"gap_mm": 445,
+"pose": "r5.32 z0.425",
+"slew": 30
+},
+{
+"pair": "boom / leg R1",
+"gap_mm": 445,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "lift rod L / leg R1",
+"gap_mm": 473,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "lift rod R / leg L1",
+"gap_mm": 473,
+"pose": "r5.32 z0.425",
+"slew": 30
+},
+{
+"pair": "lift rod L / leg L1",
+"gap_mm": 494,
+"pose": "r5.32 z0.425",
+"slew": 10
+},
+{
+"pair": "lift rod R / leg R1",
+"gap_mm": 494,
+"pose": "r5.32 z0.425",
+"slew": -10
+},
+{
+"pair": "lift pins / leg L1",
+"gap_mm": 534,
+"pose": "r5.32 z0.425",
+"slew": 30
+},
+{
+"pair": "lift pins / leg R1",
+"gap_mm": 534,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "tilt cylinder / leg L1",
+"gap_mm": 589,
+"pose": "r5.32 z0.425",
+"slew": 30
+},
+{
+"pair": "tilt cylinder / leg R1",
+"gap_mm": 589,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "tilt rod / leg L1",
+"gap_mm": 613,
+"pose": "r5.32 z0.425",
+"slew": 30
+},
+{
+"pair": "tilt rod / leg R1",
+"gap_mm": 613,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "lift cylinder L / leg R1",
+"gap_mm": 634,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "lift cylinder R / leg L1",
+"gap_mm": 634,
+"pose": "r5.32 z0.425",
+"slew": 30
+},
+{
+"pair": "lift cylinder L / leg L1",
+"gap_mm": 646,
+"pose": "r5.32 z0.425",
+"slew": 10
+},
+{
+"pair": "lift cylinder R / leg R1",
+"gap_mm": 646,
+"pose": "r5.32 z0.425",
+"slew": -10
+},
+{
+"pair": "tilt load pin / leg L1",
+"gap_mm": 670,
+"pose": "r5.32 z0.425",
+"slew": 30
+},
+{
+"pair": "tilt load pin / leg R1",
+"gap_mm": 670,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "elbow pin / hip frame",
+"gap_mm": 681,
+"pose": "r5.32 z0.425",
+"slew": -10
+},
+{
+"pair": "elbow pin / leg L1",
+"gap_mm": 682,
+"pose": "r5.32 z0.425",
+"slew": 30
+},
+{
+"pair": "elbow pin / leg R1",
+"gap_mm": 682,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "tilt rod / hip frame",
+"gap_mm": 706,
+"pose": "r5.32 z0.425",
+"slew": -20
+},
+{
+"pair": "tilt load pin / hip frame",
+"gap_mm": 727,
+"pose": "r5.32 z0.425",
+"slew": -20
+},
+{
+"pair": "tilt cylinder / hip frame",
+"gap_mm": 772,
+"pose": "r5.32 z0.425",
+"slew": -20
+},
+{
+"pair": "stick cylinder / hip frame",
+"gap_mm": 1092,
+"pose": "r4.4 z4.5",
+"slew": -40
+},
+{
+"pair": "stick cylinder base pin / hip frame",
+"gap_mm": 1163,
+"pose": "r4.4 z4.5",
+"slew": 20
+},
+{
+"pair": "tilt base pin / leg L1",
+"gap_mm": 1164,
+"pose": "r5.32 z0.425",
+"slew": 30
+},
+{
+"pair": "tilt base pin / leg R1",
+"gap_mm": 1164,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
+"pair": "tilt base pin / hip frame",
+"gap_mm": 1235,
+"pose": "r5.32 z0.425",
+"slew": -20
+},
+{
+"pair": "stick rod / hip frame",
+"gap_mm": 1349,
+"pose": "r5.32 z0.425",
+"slew": -10
+},
+{
+"pair": "tail pin / hip frame",
+"gap_mm": 1427,
+"pose": "r5.32 z0.425",
+"slew": -20
+},
+{
+"pair": "stick rod / leg L1",
+"gap_mm": 1443,
+"pose": "r5.32 z0.425",
+"slew": 20
+},
+{
+"pair": "stick rod / leg R1",
+"gap_mm": 1443,
+"pose": "r5.32 z0.425",
+"slew": -20
+},
+{
+"pair": "tail pin / leg L1",
+"gap_mm": 1517,
+"pose": "r5.32 z0.425",
+"slew": 20
+},
+{
+"pair": "tail pin / leg R1",
+"gap_mm": 1517,
+"pose": "r5.32 z0.425",
+"slew": -20
+},
+{
+"pair": "stick cylinder / leg L1",
+"gap_mm": 1533,
+"pose": "r5.32 z0.425",
+"slew": 20
+},
+{
+"pair": "stick cylinder / leg R1",
+"gap_mm": 1533,
+"pose": "r5.32 z0.425",
+"slew": -20
+},
+{
+"pair": "stick cylinder base pin / leg L1",
+"gap_mm": 2598,
+"pose": "r5.32 z0.425",
+"slew": 10
+},
+{
+"pair": "stick cylinder base pin / leg R1",
+"gap_mm": 2598,
+"pose": "r5.32 z0.425",
+"slew": -10
+}
+]
