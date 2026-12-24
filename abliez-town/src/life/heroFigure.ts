@@ -6,6 +6,7 @@ import { MAT, PALETTE } from '../core/canon';
 import { hash2, noise1 } from '../core/rng';
 import { Figure, type FigureSpec } from './figure';
 import { walk, type Solved } from './rig';
+import { makeForwardMaterial } from '../renderer/forward';
 import { aim, canopyOf, netBag, umbrella } from './carry';
 export const HERO_SPEC: FigureSpec = {
   seed: 1, build: { H: 1.67, shoulder: 0.90, girth: 0.97, hip: 1.02 }, coat: 'long', head: 'bun', scarf: true, hoodDown: true, belt: true, hem: 0.29, flare: 0.74, cell: 0.0135, detail: 1, rich: true, close: true, glove: '#5c4a3a',
@@ -23,10 +24,10 @@ export function buildHero(ctx: CityContext, o: { cell?: number; speed?: number; 
   // the wrist strap of the bag cuts across the fingers: a short bar of rope inside the fist hides the join
   const cyc = (t: number) => G.speed * t / (2 * G.step);
   // she carries it at the shoulder: the fist stands clear of her outline, the shaft leans in over her head
-  f.attach(um, (s, t) => { const g = f.hold(s, 'R'), head = s.j.top, ph = TAU * cyc(t - 0.12), top: V3 = [head[0] * 0.7 - 0.085 + 0.012 * Math.cos(ph), g[1] + SHAFT, head[2] - 0.03 + 0.010 * Math.sin(2 * ph) + 0.02 * (noise1(t * 0.6, 4) - 0.5)]; return aim(g, v3.sub(top, g), [0.35, 0, 1]).multiply(new THREE.Matrix4().makeRotationY(1.02 + 0.12 * (noise1(t * 0.35, 9) - 0.5))); });
+  f.attach(um, (s, t) => { const g = f.hold(s, 'R'), head = s.j.top, ph = TAU * cyc(t - 0.12), top: V3 = [head[0] * 0.7 - 0.108 + 0.012 * Math.cos(ph), g[1] + SHAFT, head[2] + 0.015 + 0.010 * Math.sin(2 * ph) + 0.02 * (noise1(t * 0.6, 4) - 0.5)]; return aim(g, v3.sub(top, g), [0.35, 0, 1]).multiply(new THREE.Matrix4().makeRotationY(1.02 + 0.12 * (noise1(t * 0.35, 9) - 0.5))); });
   f.attach(bag, (s, t) => { const g = grip(s, 'L', 0.085), ph = TAU * cyc(t - 0.22); return aim(g, [0.03 + 0.045 * Math.cos(ph), 1, 0.075 * Math.cos(ph + 0.4)], [0.4, 0, 1]).multiply(new THREE.Matrix4().makeRotationY(0.25 * Math.cos(ph - 0.8))); });
   const pose = (s: number, start = 0) => walk(f.b, { ...G, duty: slow ? 0.68 : 0.64, seed: 5, start, phase: 0.08, lean: 0.05, hunch: 0.10, sway: slow ? 0.027 : 0.021, bob: slow ? 0.009 : 0.013, headDown: 0.13, toeOut: 0.10, width: 0.07,
-    armR: (t, c) => ({ hand: [-0.325, 1.444 + 0.006 * Math.cos(2 * TAU * c + 0.8), 0.200], pole: [-0.34, -1, -0.06], dir: [0.50, 0.42, 0.75], edge: [-0.14, -1, 0.05] }),
+    armR: (t, c) => ({ hand: [-0.348, 1.450 + 0.006 * Math.cos(2 * TAU * c + 0.8), 0.232], pole: [-0.42, -1, -0.06], dir: [0.50, 0.42, 0.75], edge: [-0.14, -1, 0.05] }),
     armL: (t, c) => ({ flex: 0.02 + 0.085 * Math.cos(TAU * c + 2.9), abd: 0.135 + 0.01 * Math.sin(TAU * c), twist: 0.15, elbow: 0.10 + 0.03 * Math.cos(TAU * c + 2.4), wrist: 0.05 }) }, s);
   if (o.lens) f.cull(o.lens.map(v => ({ p: pose(v.t), ...v })));
   // ---- water leaving her: beads that hang from the hem, drops that let go of hem and umbrella. They keep her speed, so in her space they fall straight down
@@ -43,8 +44,12 @@ export function buildHero(ctx: CityContext, o: { cell?: number; speed?: number; 
     for (const im of wet) { hem.forEach((v, k) => { const w = f.where(v), g = 0.0028 + 0.0016 * hash2(k, 5); set(im, k, w[0], w[1] - g * 1.1, w[2], g, g * 1.9); }); coat.forEach((e, k) => drop(im, nB + k, e, k, 0.0036)); im.instanceMatrix.needsUpdate = true; }
     for (const im of fall) { rim.forEach((e, k) => drop(im, k, e, k + coat.length, 0.0042)); im.instanceMatrix.needsUpdate = true; }
   };
+  // ---- under her soles the wet deck sees no light: without this the stall's reflection shines through between boot and ground
+  const sg = new THREE.PlaneGeometry(2, 2).rotateX(-Math.PI / 2), sm = makeForwardMaterial({ vertexShader: `out vec2 q;out float k;void main(){q=position.xz;k=length(modelMatrix[1].xyz);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`, fragmentShader: `in vec2 q;in float k;void main(){float r=length(q);if(r>1.)discard;oColor=vec4(0.,0.,0.,k*.94*smoothstep(1.,.45,r));}` }); sm.polygonOffset = true; sm.polygonOffsetFactor = -2; sm.polygonOffsetUnits = -8;
+  const soles = new THREE.Group(), pads = [0, 1].map(() => { const m = new THREE.Mesh(sg, sm); m.matrixAutoUpdate = false; m.frustumCulled = false; soles.add(m); return m; }); soles.matrixAutoUpdate = false; soles.name = 'life/soles';
+  const press = (world: THREE.Matrix4) => { const j = f.sol.j; soles.matrix.copy(world); ([[j.anL, j.ballL], [j.anR, j.ballR]] as V3[][]).forEach(([a, c], i) => { const l = Math.hypot(c[0] - a[0], c[2] - a[2]) || 1, dx = (c[0] - a[0]) / l, dz = (c[2] - a[2]) / l, k = Math.max(0.01, Math.exp(-Math.max(0, c[1] - 0.024) / 0.035)), L_ = 0.19, W_ = 0.078; /* column 1 is flat, so its length carries the strength */ pads[i].matrix.set(dz * W_, 0, dx * L_, c[0] - dx * 0.035, 0, k, 0, 0.006, -dx * W_, 0, dz * L_, c[2] - dz * 0.035, 0, 0, 0, 1); }); soles.updateMatrixWorld(true); };
   const upd = (s: number, start = 0) => { f.update(pose(s, start), s); drips(s); };
-  return { f, um, bag, update: upd };
+  return { f, um, bag, update: upd, /** forward object: add with ctx.addForward; press() after the figure's world matrix is set */ soles, press };
 }
 /** centre of the closed fist */
 export function grip(s: Solved, side: 'L' | 'R', d: number): V3 { const w = side === 'L' ? s.j.wrL : s.j.wrR, h = side === 'L' ? s.j.haL : s.j.haR; return v3.add(w, v3.mul(v3.norm(v3.sub(h, w)), d)); }

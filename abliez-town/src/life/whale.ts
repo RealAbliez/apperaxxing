@@ -14,9 +14,9 @@ import { whaleRadius, whaleSpine } from '../layout/routes';
 const L = WHALE.length, TAU = Math.PI * 2, bump = (x: number, c: number, w: number) => Math.exp(-(((x - c) / w) ** 2)), sg = (x: number, p: number) => Math.sign(x) * Math.pow(Math.abs(x), p);
 const curve = (xs: number[], ys: number[]) => (x: number) => { let k = 0; while (k < xs.length - 2 && x > xs[k + 1]) k++; const h = xs[k + 1] - xs[k], t = clamp((x - xs[k]) / h), d = (i: number) => i <= 0 || i >= xs.length - 1 ? 0 : (ys[i + 1] - ys[i - 1]) / (xs[i + 1] - xs[i - 1]), t2 = t * t, t3 = t2 * t, m0 = k === 0 ? (ys[1] - ys[0]) / h : d(k), m1 = k + 1 === xs.length - 1 ? (ys[k + 1] - ys[k]) / h : d(k + 1); return (2 * t3 - 3 * t2 + 1) * ys[k] + (t3 - 2 * t2 + t) * h * m0 + (-2 * t3 + 3 * t2) * ys[k + 1] + (t3 - t2) * h * m1; };
 const S = [0, 0.012, 0.03, 0.06, 0.10, 0.15, 0.20, 0.27, 0.35, 0.45, 0.55, 0.65, 0.75, 0.85, 0.92, 0.97, 1];
-const wW = curve(S, [0.003, 0.018, 0.029, 0.041, 0.053, 0.065, 0.074, 0.083, 0.087, 0.081, 0.067, 0.049, 0.032, 0.0175, 0.0115, 0.009, 0.004]);
-const hU = curve(S, [0.002, 0.007, 0.010, 0.013, 0.018, 0.028, 0.043, 0.061, 0.070, 0.067, 0.057, 0.044, 0.032, 0.023, 0.017, 0.010, 0.003]);
-const hD = curve(S, [0.003, 0.019, 0.033, 0.050, 0.067, 0.083, 0.093, 0.095, 0.086, 0.069, 0.051, 0.037, 0.027, 0.019, 0.013, 0.008, 0.003]);
+const wW = curve(S, [0.003, 0.018, 0.029, 0.041, 0.053, 0.065, 0.074, 0.083, 0.087, 0.081, 0.067, 0.049, 0.033, 0.0205, 0.0165, 0.0145, 0.008]);
+const hU = curve(S, [0.002, 0.007, 0.010, 0.013, 0.018, 0.028, 0.043, 0.061, 0.070, 0.067, 0.057, 0.044, 0.032, 0.0245, 0.0215, 0.0185, 0.010]);
+const hD = curve(S, [0.003, 0.019, 0.033, 0.050, 0.067, 0.083, 0.093, 0.095, 0.086, 0.069, 0.051, 0.037, 0.027, 0.0205, 0.0175, 0.0150, 0.008]);
 const yC = curve(S, [-0.004, -0.004, -0.003, -0.001, 0.002, 0.004, 0.004, 0.002, 0, 0, 0.002, 0.004, 0.005, 0.004, 0.002, 0, 0]);
 /** angle of the mouth line from the top of the head: it climbs behind the chin and drops to a corner under the eye */
 const lip = curve([0, 0.02, 0.06, 0.11, 0.155, 0.185, 0.208, 1], [1.62, 1.46, 1.30, 1.24, 1.32, 1.52, 1.86, 1.86]);
@@ -51,7 +51,7 @@ function flipper(u: number, v: number): Sm {
 /** right fluke: span +X, trailing edge toward +Z, notch at the middle */
 export const FLUKE = 0.160 * L;
 function fluke(u: number, v: number): Sm {
-  const le = curve([0, 0.12, 0.35, 0.6, 0.85, 1], [-0.050, -0.040, -0.014, 0.012, 0.040, 0.066]), te = curve([0, 0.05, 0.16, 0.4, 0.65, 0.85, 1], [0.016, 0.030, 0.039, 0.044, 0.050, 0.060, 0.068]);
+  const le = curve([0, 0.12, 0.35, 0.6, 0.85, 1], [-0.066, -0.045, -0.014, 0.012, 0.040, 0.066]), te = curve([0, 0.05, 0.16, 0.4, 0.65, 0.85, 1], [0.016, 0.030, 0.039, 0.044, 0.050, 0.060, 0.068]);
   const a = le(u) * L, z1 = te(u) * L + 0.0016 * L * Math.sin(u * 70) * smoothstep(0.05, 0.2, u), C = z1 - a, th = v * TAU, c = Math.cos(th), t = Math.sin(th), z = lerp(z1, a, 0.5 + 0.5 * c), y = t * C * 0.06 * Math.pow(0.52 + 0.48 * c, 0.5) * (1.1 - 0.7 * u) + 0.012 * L * u * u;
   let b = 0.05 + 0.70 * Math.pow(Math.max(0, c), 8) * (0.7 + 0.3 * Math.cos(u * 50)) + 0.85 * Math.pow(Math.max(0, -c), 9) * (0.75 + 0.25 * Math.cos(u * 70)) + 0.35 * smoothstep(0.9, 0.98, u); for (let k = 0; k < 4; k++) b += 0.24 * bump(c, -0.6 + 0.4 * k, 0.05) * (0.5 + 0.5 * Math.cos(u * 40 + k * 2)); return { p: [u * FLUKE, y, z], b: b * smoothstep(0, 0.05, u) };
 }
@@ -79,6 +79,8 @@ float vn(float x){float i=floor(x),f=x-i;return mix(h1(i),h1(i+1.),f*f*(3.-2.*f)
 /* how strongly an edge is drawn along its length: full in places, gone in others, and the pattern creeps */
 float patchy(float u,float rg,float t,float s){float x=u*(rg<.5?13.:6.5)+s+t*.16;return smoothstep(.36,.66,.50*vn(x)+.32*vn(x*2.7+5.)+.18*vn(x*7.1+9.));}
 vec4 bil(sampler2D s,float u,float v,float r0,float n){vec2 q=vec2(clamp(u,0.,1.)*511.,r0+clamp(v,0.,1.)*(n-1.));vec2 f=fract(q);ivec2 i=ivec2(q),j=min(i+1,ivec2(511,int(r0+n-1.)));return mix(mix(texelFetch(s,i,0),texelFetch(s,ivec2(j.x,i.y),0),f.x),mix(texelFetch(s,ivec2(i.x,j.y),0),texelFetch(s,j,0),f.x),f.y);}
+/* the bright rim of a blade fails lightly in a few places, a metre or two at a time. The points stay where they are, so the outline does not move */
+float nick(float u,float t,float s){float x=u*17.+s*1.7+t*.12;return 1.-.80*smoothstep(.52,.70,.68*vn(x)+.32*vn(x*2.9+11.));}
 /* spine: a travelling wave that grows toward the tail, same formula as layout/routes.ts whaleSpine */
 float spineA(float z){return max(0.,.25+z/150.);}
 vec2 spineY(float z,float t){float a=spineA(z),b=6.2831853*t/${WHALE_BEAT.toFixed(1)}-1.9*a;return vec2(26.*a*a*sin(b),26.*(2.*a*sin(b)-1.9*a*a*cos(b))/150.);}
@@ -98,7 +100,7 @@ void main(){
   v+=(rg<.5?.0035:.006)*sin(u*21.+aR.z*6.28+t*.23)*(.3+aR.w);if(rg<.5)v=fract(v);
   float E=max(ed.x,ed.y);
   float r0=rg<.5?0.:rg<1.5?256.:352.,n=rg<.5?256.:96.;vec4 A=bil(uA,u,v,r0,n),B=bil(uB,u,v,r0,n);vec3 p=A.xyz,N=normalize(B.xyz+1e-5),plate=vec3(0.);float bri=A.w*ends;
-  if(cls<.5){if(rg<.5)bri*=mix(1.,mix(.16,1.,pt),E);else if(rg<1.5)bri*=mix(1.,mix(.72,1.02,pt),E)*mix(1.,.55,smoothstep(.84,1.,u));else bri*=mix(1.15,mix(.42,.80,pt),E)*mix(1.,.5,smoothstep(.86,1.,u));}
+  if(cls<.5){if(rg<.5)bri*=mix(1.,mix(.16,1.,pt),E);else if(rg<1.5)bri*=mix(1.,mix(.60,.90,pt)*nick(u,t,sd+(ed.x>ed.y?7.:0.)),E)*mix(1.,.55,smoothstep(.84,1.,u));else bri*=mix(1.15,mix(.40,.72,pt),E)*mix(1.,nick(u,t,sd+(ed.x>ed.y?7.:0.)),max(E,.6))*mix(1.,.5,smoothstep(.86,1.,u));}
   if(cls>.5&&cls<1.5){float h=-log(max(aR.x,.002))*3.2;vec3 d=n3(p*.05+vec3(0,t*.11,aR.z*9.));p+=N*h+d*(1.2+h*.5);bri=rg<.5?.09+.10*A.w:0.;} /* no haze round the blades */
   if(rg<.5){bend(p,N,p.z,t);}
   else if(rg<1.5){float w=u*u;p.y+=(mir>0.?uBend.x:uBend.y)*w*${FLIPPER.toFixed(1)};vec4 q=(mir>0.?uFR:uFL)*vec4(p,1.);N=mat3(mir>0.?uFR:uFL)*N;if(mir<0.)N=N;p=q.xyz;}

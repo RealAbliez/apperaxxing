@@ -1,10 +1,11 @@
 /** Everything that flies, floats or hovers, put on the paths of layout/routes.ts. Far craft are threads of light; near craft are models. */
 import * as THREE from 'three';
-import type { CityContext, V3 } from '../core/types';
+import type { CityContext, ShotId, V3 } from '../core/types';
 import { GeoBuilder } from '../core/kit';
 import { PALETTE, lin } from '../core/canon';
 import { hash2, noise1 } from '../core/rng';
 import { makeForwardMaterial } from '../renderer/forward';
+import { createLook } from '../lighting/index';
 import { DRONES, FLOCKS, LANES, SHIPS, birdAt, droneAt, laneVehicles, shipAt } from '../layout/plan';
 import { CRAFT, WING0, drone, gull, ship, shipLamps, slungLoad } from './craft';
 const E = new THREE.Euler(), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P0 = new THREE.Vector3(), S1 = new THREE.Vector3();
@@ -47,10 +48,23 @@ export async function buildDrones(ctx: CityContext) {
     ctx.onUpdate(t => { const q = droneAt(i, t), h = Math.atan2(q.dir[0], -q.dir[2]); g.position.set(...q.p); g.rotation.set(-0.09 + 0.02 * Math.sin(t * 1.9 + i), -h + 0.05 * Math.sin(t * 0.6 + i), 0.03 * Math.sin(t * 1.4 + i * 2), 'YXZ'); B.rotation.set(0.12 + 0.07 * Math.sin(t * 1.55 + i * 3), 0.15 * Math.sin(t * 0.5 + i), 0.06 * Math.sin(t * 1.62 + i), 'YXZ'); g.updateMatrixWorld(true); lm.begin(); lm.add([q.p[0] + q.dir[0], q.p[1], q.p[2] + q.dir[2]], HEAD, 14, 0.12, q.dir); if ((t * 0.9 + i * 0.37) % 1 < 0.16) lm.add([q.p[0], q.p[1] + 0.5, q.p[2]], TAIL, 40, 0.16); lm.add([q.p[0], q.p[1] - 3.9, q.p[2]], AMB, 7, 0.1); lm.end(); }, d.shots); await ctx.yield('drones');
   }
 }
+/** far ships, repainted over their own depth. Nine kilometres of moonlit air would leave them paler than the sea they sit on; here they get the sea's own haze (the formula of atmos/ocean.ts): near-black hulls, a dim deckhouse, moonlight along what faces up, a few lit cabins */
+function farPaint(g: THREE.Group, shots: ShotId[], ctx: CityContext) {
+  const moon = createLook().moon(5), F = new THREE.Group(); F.matrixAutoUpdate = false; F.matrix = g.matrix; F.name = 'life/shipFar';
+  const mk = (cabins: boolean) => { const m = makeForwardMaterial({ uniforms: { uML: { value: new THREE.Vector3(...moon.dir) }, uMI: { value: new THREE.Vector3(...moon.irradiance) } }, side: THREE.FrontSide,
+    vertexShader: `in vec4 aTint;out vec3 vW,vN,vT;out vec2 vQ;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=mat3(modelMatrix)*normal;vT=aTint.rgb;vQ=uv;gl_Position=projectionMatrix*viewMatrix*w;}`,
+    fragmentShader: `in vec3 vW,vN,vT;in vec2 vQ;uniform vec3 uML,uMI;
+void main(){vec3 n=normalize(vN),e=vW-uCam;float d=length(e);vec3 rd=e/d,a=vT*vT;float l=dot(a,vec3(.3,.5,.2)),house=smoothstep(.10,.30,l);a*=mix(.38,1.25,house);
+  vec3 R=a*(.80*skyRadiance(normalize(n+vec3(0.,.6,0.)))+uMI*max(dot(n,uML),0.)*.318);
+  ${cabins ? 'vec2 c=floor(vQ/vec2(4.8,3.));float h=fract(sin(dot(c,vec2(12.9,78.2)))*43758.5);R+=step(.80,h)*vec3(1.,.62,.28)*.05;' : ''}
+  R=mix(skyRadiance(normalize(vec3(rd.x,.012,rd.z)))*.92,R,exp(-max(0.,d-5000.)/52000.));float T=fogTransmittance(vW);R=R*T+(1.-T)*(.5*fogAmbient(uCam+rd*d*.2,rd)+.5*fogAmbient(uCam+rd*d*.7,rd));oColor=vec4(R,1.);}` }); m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -8; return m; };
+  const plain = mk(false), lit = mk(true); for (const c of g.children as THREE.Mesh[]) { const q = new THREE.Mesh(c.geometry, c.name.endsWith(':facade') ? lit : plain); q.matrixAutoUpdate = false; q.frustumCulled = false; q.renderOrder = -3; F.add(q); }
+  ctx.addForward(F, { shots, reflect: false }); return F;
+}
 export async function buildShips(ctx: CityContext) {
   for (const s of SHIPS) {
-    if (!s.shots.some(q => ctx.shots.includes(q))) continue; const b = new GeoBuilder('ship' + s.seed); ship(b, s); const g = b.build(ctx.materials, 'life/ship' + s.seed); g.matrixAutoUpdate = false; ctx.add(g, { shots: s.shots, cast: false }); const lamps = shipLamps(s), lm = new Lamps(lamps.length, { minPx: 1.8 }), v = new THREE.Vector3(), cs = lamps.map(l => lin(l[1])); ctx.addForward(lm.pts, { shots: s.shots, reflect: false });
-    ctx.onUpdate(t => { const q = shipAt(s, t); g.matrix.makeRotationY(-q.heading).multiply(M.makeRotationZ(0.006 * Math.sin(t * 0.5 + s.seed))).setPosition(...q.p); g.updateMatrixWorld(true); lm.begin(); lamps.forEach((l, i) => { v.set(...l[0]).applyMatrix4(g.matrix); lm.add([v.x, v.y, v.z], cs[i], 26 * l[2], 1.5); }); lm.end(); }, s.shots); await ctx.yield('ships');
+    if (!s.shots.some(q => ctx.shots.includes(q))) continue; const b = new GeoBuilder('ship' + s.seed); ship(b, s); const g = b.build(ctx.materials, 'life/ship' + s.seed); g.matrixAutoUpdate = false; ctx.add(g, { shots: s.shots, cast: false }); const far = s.back > 1000 ? farPaint(g, s.shots, ctx) : null; const lamps = shipLamps(s), lm = new Lamps(lamps.length, { minPx: 1.8 }), v = new THREE.Vector3(), cs = lamps.map(l => lin(l[1])); ctx.addForward(lm.pts, { shots: s.shots, reflect: false });
+    ctx.onUpdate(t => { const q = shipAt(s, t); g.matrix.makeRotationY(-q.heading).multiply(M.makeRotationZ(0.006 * Math.sin(t * 0.5 + s.seed))).setPosition(...q.p); g.updateMatrixWorld(true); far?.updateMatrixWorld(true); lm.begin(); lamps.forEach((l, i) => { v.set(...l[0]).applyMatrix4(g.matrix); lm.add([v.x, v.y, v.z], cs[i], 26 * l[2], 1.5); }); lm.end(); }, s.shots); await ctx.yield('ships');
   }
 }
 export async function buildBirds(ctx: CityContext) {
