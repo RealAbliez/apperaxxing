@@ -25,7 +25,7 @@ export async function createMaterials(gl: THREE.WebGLRenderer, o: { res?: number
     tube: mk('tube', true, TUBE_FRAG),
     foliage: twin(mk('foliage', true, M + FOLIAGE_FRAG, { side: D, vertexShader: bend(FOLIAGE_VERT), defines: DD }), FOLIAGE_DEPTH),
     cloth: twin(mk('cloth', true, M + CLOTH_FRAG, { side: D, vertexShader: bend(CLOTH_VERT), defines: DD })),
-    street: mk('street', true, M + RIPPLE_GLSL + 'float bx(vec2 p,vec2 c,vec2 h){vec2 q=abs(p-c)-h;return length(max(q,0.))+min(max(q.x,q.y),0.);}\n' + STREET_FRAG),
+    street: mk('street', true, M + RIPPLE_GLSL + 'float bx(vec2 p,vec2 c,vec2 h){vec2 q=abs(p-c)-h;return length(max(q,0.))+min(max(q.x,q.y),0.);}\n' + STREET_FRAG, { defines: { AUX_BLEND: 1 } }),
     water: mk('water', false, M + RIPPLE_GLSL + WATER_FRAG),
   };
   return Object.assign(lib, { uniforms, signs, textures: tex }) as FilmMaterials;

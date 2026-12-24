@@ -18,7 +18,12 @@ float flicker(float seed,float t){if(seed<=0.)return 1.;float hum=.96+.04*sin(t*
 export const GBUF_VERT = /* glsl */`
 in vec4 aTint;in vec4 aMat;
 #ifdef HAS_AUX
-in vec4 aAux;flat out vec4 vAux;
+in vec4 aAux;
+#ifdef AUX_BLEND
+out vec4 vAux; /* street: wetness must run on between grid points. Flat, every triangle was one tone of wet, and a low camera saw the grid as ruled lines */
+#else
+flat out vec4 vAux;
+#endif
 #endif
 out vec3 vWorld;out vec3 vObj;out vec3 vNrm;out vec2 vUv;out vec4 vTint;flat out vec4 vMat;flat out float vInst;
 uniform float uTime;
@@ -43,7 +48,11 @@ export const GBUF_FRAG_HEAD = /* glsl */`
 precision highp float;precision highp int;precision highp sampler2D;precision highp sampler2DArray;
 in vec3 vWorld;in vec3 vObj;in vec3 vNrm;in vec2 vUv;in vec4 vTint;flat in vec4 vMat;flat in float vInst;
 #ifdef HAS_AUX
+#ifdef AUX_BLEND
+in vec4 vAux;
+#else
 flat in vec4 vAux;
+#endif
 #endif
 uniform float uTime;
 layout(location=0) out vec4 gAlbedo;   /* linear albedo, perceptual roughness */
