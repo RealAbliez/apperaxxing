@@ -23,7 +23,12 @@ const L: ShotLook = {
     { match: '^wall$', gain: 0.25, at: [3482, 82, -1816, 8] }, // cut by the right edge of the frame
     { match: '^whale', gain: 8, fog: 0.4 }],
   pool: { at: pool(0, 2.9, 90), r: 760, h: 210, color: tone(WHALE, 0.108), hold: 0.65 },
-  ember: { at: [-690, 40, -1640], r: 330, h: 95, color: hex('#FFA04A', 0.1) }, // the lit quarter between the title and the foot of the Spindle
+  airs: [
+    { name: 'quarter', at: [-690, 40, -1640], r: 330, h: 95, color: hex('#FFA04A', 0.1) }, // many small lamps merged in the mist between the title and the foot of the Spindle
+    { name: 'gate6', at: [3230, 60, -1900], r: 380, h: 300, hold: 0.6 }, // the spray bank under gate 6 is lit by this glow, not by single lamps
+    { name: 'title', at: [-1292, 40, -2353], r: 620, h: 220, dim: 0.48 }, // a darker ground behind the letters
+    { name: 'southeast', at: [2380, 40, -1600], r: 560, h: 110, color: hex('#FF9A3C', 0.03) }, // sodium haze low on the right
+  ],
   lights: [
     // moonlit gaps in the cloud far in the west, almost in the plane of the Wall: they graze it, so ribs and gates catch and the flat face stays dark.
     // Three separate pools make large light and dark shapes on it. The dark gap between a and b belongs to HOLD THE SEA. None of them reaches the near city (z > -500)

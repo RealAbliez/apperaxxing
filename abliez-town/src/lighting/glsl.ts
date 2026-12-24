@@ -3,7 +3,7 @@ const U = /* glsl */`
 uniform highp sampler3D uLkVol;uniform highp sampler2D uLkSky,uLkMapA,uLkMapB;
 uniform vec4 uLkRect;/* map origin, 1/size */uniform vec4 uLkF1;/* sigma, fall, ground, lumpy */uniform vec4 uLkF2;/* layer, top, 1/soft, billow */uniform vec4 uLkF3;/* air, 1/air fall, steam, 1/steam fall */uniform vec4 uLkF4;/* noise scale xz, noise scale y, steam foot, - */uniform vec3 uLkOff,uLkPh;
 uniform vec3 uLkGlow,uLkBase,uLkASky,uLkFar,uLkMoonD,uLkMoonC,uLkEye;uniform vec4 uLkH;/* 1/glow fall, sky from, 1/(to-from), 1/far distance */
-uniform vec4 uLkD0,uLkD1,uLkD2;/* deep haze: near colour + from, far colour + 1/(to-from), top, 1/fall, thickening */uniform vec4 uLkE0,uLkE1;/* ember: middle + 1/r2, colour + 1/h2 */uniform vec4 uLkP0,uLkP1,uLkP2;/* pool: middle + 1/r2, colour + 1/h2, share of amber it pushes aside */uniform vec3 uLkZen,uLkHor,uLkHalo,uLkHaloD,uLkCloud,uLkCity,uLkBankD,uLkBank;uniform vec4 uLkS;/* cover, bank tightness, cloud drift */
+uniform vec4 uLkD0,uLkD1,uLkD2;/* deep haze: near colour + from, far colour + 1/(to-from), top, 1/fall, thickening */uniform vec4 uLkE0[4],uLkE1[4];uniform vec2 uLkE2[4];/* airs: middle + 1/r2, colour + 1/h2, hold and dim */uniform vec4 uLkP0,uLkP1,uLkP2;/* pool: middle + 1/r2, colour + 1/h2, share of amber it pushes aside */uniform vec3 uLkZen,uLkHor,uLkHalo,uLkHaloD,uLkCloud,uLkCity,uLkBankD,uLkBank;uniform vec4 uLkS;/* cover, bank tightness, cloud drift */
 `;
 /** also usable alone by our own forward shaders: they get the whole look */
 export const LOOK_GLSL = U + /* glsl */`
@@ -36,8 +36,8 @@ vec3 fogAmbient(vec3 p,vec3 v){
   float far=1.-exp(-distance(p,uLkEye)*uLkH.w);
   vec3 deep=vec3(0.);if(uLkD1.w>0.){float u=clamp((distance(p,uLkEye)-uLkD0.w)*uLkD1.w,0.,1.);deep=mix(uLkD0.rgb,uLkD1.rgb,u)*u*exp(-max(h-uLkD2.x,0.)*uLkD2.y);}
   if(uLkP0.w>0.){vec3 q=p-uLkP0.xyz;float g=exp(-dot(q.xz,q.xz)*uLkP0.w-q.y*q.y*uLkP1.w);deep+=uLkP1.rgb*g;warm*=1.-uLkP2.x*g;}
-  if(uLkE0.w>0.){vec3 q=p-uLkE0.xyz;deep+=uLkE1.rgb*exp(-dot(q.xz,q.xz)*uLkE0.w-q.y*q.y*uLkE1.w);}
-  return deep+warm*mix(vec3(1.),vec3(.80,.86,1.),far)+uLkBase*(1.-s)+mix(sky,sky*uLkFar,far);
+  float dim=1.;for(int i=0;i<4;i++){if(uLkE0[i].w<=0.)break;vec3 q=p-uLkE0[i].xyz;float g=exp(-dot(q.xz,q.xz)*uLkE0[i].w-q.y*q.y*uLkE1[i].w);deep+=uLkE1[i].rgb*g;warm*=1.-uLkE2[i].x*g;dim*=1.-uLkE2[i].y*g;}
+  return dim*(deep+warm*mix(vec3(1.),vec3(.80,.86,1.),far)+uLkBase*(1.-s)+mix(sky,sky*uLkFar,far));
 }
 /* fog droplets: a strong forward lobe and a weak backward one */
 float lkHg(float c,float g){float d=1.+g*g-2.*g*c;return (1.-g*g)/(12.566371*d*sqrt(d));}
