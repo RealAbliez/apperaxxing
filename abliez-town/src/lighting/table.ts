@@ -8,7 +8,8 @@ import { PALETTE, lin } from '../core/canon';
 /** a named light of ours. `at` may move with film time */
 export interface NamedLight extends Omit<CityLight, 'shots' | 'pos' | 'update' | 'color'> { name: string; pos: V3; color: RGB; at?(t: number): V3; aim?: V3; /** cone: full brightness inside, nothing outside, degrees from the axis */ cone?: [number, number]; /** power multiplier over time */ dim?(t: number): number }
 /** rebalance lights that other modules registered, by name (regular expression; '' = lights without a name) */
-export interface Adjust { match: string; gain?: number; fog?: number; radius?: number; /** only those within r metres of x, y, z */ at?: [x: number, y: number, z: number, r: number] }
+export interface Adjust { match: string; gain?: number; fog?: number; radius?: number; /** only those within r metres of x, y, z */ at?: [x: number, y: number, z: number, r: number]; /** only those that pass */ test?(l: CityLight): boolean;
+  /** fixed for all shots when the city is built. `key`: evaluated in every pass, so that its glow in the mist is sampled finely: a strong lamp in fog that gets two or three visits a frame shows as a ball with a rim */ key?: boolean; /** new cone, degrees: fully lit inside, dark outside */ cone?: [number, number] }
 /** big soft moonlit-cloud lights far outside the city are `key` without shadow and fog 0 */
 /** a local bank of steam or mist baked into the shot's fog map: x, z, radius, amount 0..1 */
 export type Puff = [x: number, z: number, r: number, k: number];

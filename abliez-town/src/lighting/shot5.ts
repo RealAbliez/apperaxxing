@@ -14,7 +14,10 @@ const L: ShotLook = {
   haze: { glow: [0.13, 0.118, 0.105], glowFall: 85, base: hex('#27424A', 0.0010), sky: hex('#3c5563', 0.0085), skyFrom: 25, skyTo: 240, moon: 1.6, far: [0.74, 1.0, 1.06], farDist: 4200 },
   grade: { contrast: 1.18, white: 11, toe: 1, sat: 1.04, shadowSat: 0.85, shadow: [0.84, 1.0, 1.16], mid: [1.04, 1.0, 0.95], high: [1.0, 0.985, 0.95], bleed: 0.22 },
   map: [-3400, -3050, 4600, 2300], blur: [45, 210], glowGamma: 0.7, 
-  adjust: [{ match: '^wall$', gain: 2.6, fog: 2 }, { match: '^wall-bounce', gain: 0.6 } /* flat fill: more of it and the ribs vanish */, { match: '^crown', gain: 2 }, { match: '^whale', gain: 8, fog: 0.4 }],
+  adjust: [{ match: '^wall$', gain: 2.6, fog: 2 }, { match: '^wall-bounce', gain: 0.6 } /* flat fill: more of it and the ribs vanish */, { match: '^crown', gain: 2 },
+    { match: '^wall$', key: true, gain: 0.5, test: l => l.radius === 6 && l.pos[1] < 140 }, // ember lamps at the outfalls of the gates, deep in the mist
+    { match: '^wall$', key: true, gain: 0.54, cone: [24, 112], at: [412, 544, -2840, 280] }, // floods of HOLD THE SEA: soft lower edge, held under the whale
+    { match: '^whale', gain: 8, fog: 0.4 }],
   lights: [
     // moonlit gaps in the cloud far in the west, almost in the plane of the Wall: they graze it, so ribs and gates catch and the flat face stays dark.
     // Three separate pools make large light and dark shapes on it. The dark gap between a and b belongs to HOLD THE SEA. None of them reaches the near city (z > -500)

@@ -7,6 +7,7 @@
 import type { CityLight, CityModule, ShotId } from '../core/types';
 import { v3 } from '../core/kit';
 import { bake, createLook, table } from './look';
+import type { Adjust } from './table';
 export { createLook };
 
 const mod: CityModule = {
@@ -18,7 +19,10 @@ const mod: CityModule = {
     }
     // rebalance the lamps other modules registered. The city is built once for several shots, so this follows the shot being drawn
     const mine = new Set(ctx.shots.flatMap(s => table(s).lights.map(l => l.name))), others = ctx.lights.all.filter(l => !mine.has(l.name ?? '')), orig = new Map(others.map(l => [l, { p: l.power, f: l.fog, r: l.radius }])), gain = new Map<CityLight, number>(); let now = '';
-    const pick = (s: ShotId) => { gain.clear(); const rules = table(s).adjust.map(a => ({ ...a, re: a.match === '' ? null : new RegExp(a.match) })); for (const l of others) { const o = orig.get(l)!; let g = 1, f = 1; l.radius = o.r; if (l.shots.includes(s)) for (const a of rules) if (a.at && Math.hypot(l.pos[0] - a.at[0], l.pos[1] - a.at[1], l.pos[2] - a.at[2]) > a.at[3]) continue; else if (a.re ? a.re.test(l.name ?? '') : !l.name) { g *= a.gain ?? 1; f *= a.fog ?? 1; if (a.radius) l.radius = a.radius; } gain.set(l, g); if (!l.update) l.power = o.p * g; l.fog = f !== 1 ? (o.f ?? 1) * f : o.f; } };
+    const hits = (l: CityLight, a: Adjust) => (!a.at || Math.hypot(l.pos[0] - a.at[0], l.pos[1] - a.at[1], l.pos[2] - a.at[2]) <= a.at[3]) && (a.match === '' ? !l.name : new RegExp(a.match).test(l.name ?? '')) && (!a.test || a.test(l));
+    // the fixed rules of every shot, whichever shots this city is built for: the same lamp must be the same lamp in the page and in the offline render
+    for (const s of [1, 2, 3, 4, 5] as ShotId[]) for (const a of table(s).adjust) if (a.key || a.cone) for (const l of others) if (hits(l, a)) { if (a.key) l.key = true; if (a.cone && l.dir) { l.cosInner = Math.cos(a.cone[0] * Math.PI / 180); l.cosOuter = Math.cos(a.cone[1] * Math.PI / 180); } }
+    const pick = (s: ShotId) => { gain.clear(); const rules = table(s).adjust; for (const l of others) { const o = orig.get(l)!; let g = 1, f = 1; l.radius = o.r; if (l.shots.includes(s)) for (const a of rules) if (hits(l, a)) { g *= a.gain ?? 1; f *= a.fog ?? 1; if (a.radius) l.radius = a.radius; } gain.set(l, g); if (!l.update) l.power = o.p * g; l.fog = f !== 1 ? (o.f ?? 1) * f : o.f; } };
     for (const l of others) if (l.update) { const u = l.update, p = l.power; l.update = (q, t) => { q.power = p; u(q, t); q.power *= gain.get(q) ?? 1; }; }
     ctx.onUpdate((_t, s) => { const k = s + ':' + ((globalThis as { ABLIEZ_LOOK_ID?: number }).ABLIEZ_LOOK_ID ?? 0); if (k !== now) { now = k; pick(s); } }); pick(ctx.shots[0]); now = '';
     let leaks: { pos: readonly number[]; strength: number; fall: number }[] = []; try { leaks = (await import('../arch-high/wallplan')).LEAKS; } catch (e) { console.warn('no leaks', e); }

@@ -1,10 +1,15 @@
 /** In-page half of tools/bench.mjs: like app/lab.ts, plus live table overrides, re-grading without re-rendering, luminance statistics and a false-colour view */
 import * as THREE from 'three';
-import { City } from '../../core/city'; import { MODULES } from '../../core/registry'; import type { CameraState, RenderOpts, ShotId } from '../../core/types';
+import { v3 } from '../../core/kit'; import { SHOTS } from '../../layout/shots'; import { City } from '../../core/city'; import { MODULES } from '../../core/registry'; import type { CameraState, RenderOpts, ShotId } from '../../core/types';
 import { createMaterials } from '../../materials/index'; import { createRenderer } from '../../renderer/index'; import type { FilmRenderer } from '../../renderer/pipeline'; import { createLook } from '../index'; import { BLOCKOUT } from '../../layout/index';
 /** blockout parts whose real module exists: off, so that lamps and shapes are not there twice */
 const DONE = ['wall', 'ocean', 'crown', 'spindle', 'fabric', 'tether', 'drop', 'stalls', 'lowtide', 'whale', 'people', 'signs', 'lights', 'title'];
-interface Job extends RenderOpts { look?: object; modules?: string[]; config?: object; zones?: boolean; variants?: { tag: string; look: object }[]; off?: string; /** blockout parts to keep */ keep?: string[] }
+interface Job extends RenderOpts { look?: object; modules?: string[]; config?: object; zones?: boolean; variants?: { tag: string; look: object }[]; off?: string; /** list the lamps that stand within r pixels (full frame, 1920 wide) of these points of the picture: [x, y, r] */ who?: [number, number, number][]; /** blockout parts to keep */ keep?: string[] }
+/** lamps near a point of the picture, strongest first */
+function who(o: Job, L: City['lights']['all']): string {
+  const c = SHOTS[o.shot - 1].camera(o.t), f = v3.norm(v3.sub(c.target, c.pos)), r = v3.norm(v3.cross(f, [0, 1, 0])), u = v3.cross(r, f), k = 1920 * c.focal / 36;
+  return (o.who ?? []).map(([X, Y, R]) => `\n   lamps near ${X},${Y}: ` + L.filter(l => l.shots.includes(o.shot as ShotId) && l.power > 0).map(l => { const d = v3.sub(l.pos, c.pos), z = v3.dot(d, f), x = 960 + v3.dot(d, r) / z * k, y = 402 - v3.dot(d, u) / z * k; return { l, z, x, y, q: Math.hypot(x - X, y - Y) }; }).filter(q => q.z > 0 && q.q < R).sort((a, b) => b.l.power / (b.q + 9) - a.l.power / (a.q + 9)).slice(0, 7).map(q => `${q.l.name ?? '-'} @${q.x | 0},${q.y | 0} P${q.l.power | 0} r${q.l.radius.toFixed(1)} range ${q.l.range?.toFixed(0) ?? '-'} fog ${q.l.fog ?? 1} pos ${q.l.pos.map(v => v | 0)} z${q.z | 0}`).join(' | ')).join('');
+}
 interface Pic { tag: string; png: string; stats: string }
 let gl: THREE.WebGLRenderer, city: City, film: FilmRenderer, key = '', id = 0; const G = globalThis as unknown as { ABLIEZ_LOOK?: object; ABLIEZ_LOOK_ID?: number };
 /** share of the picture in each luminance zone (display-linear), its mean, and where the brightest 1 % sits */
@@ -23,6 +28,6 @@ async function run(o: Job): Promise<{ pics: Pic[]; info: string; errors: string[
   const t0 = performance.now(), pics: Pic[] = []; await film.renderFrame(city, { ...o, cam: o.cam as CameraState }); gl.getContext().finish(); const ms = performance.now() - t0; city.lights.all = keep;
   const shoot = (tag: string) => { const s = stats(); pics.push({ tag, png: gl.domElement.toDataURL('image/png'), stats: s.s }); if (o.zones) pics.push({ tag: tag + '_zones', png: s.zones, stats: '' }); }; shoot('');
   for (const v of o.variants ?? []) { G.ABLIEZ_LOOK = { [o.shot]: v.look }; film.present(); shoot('_' + v.tag); }
-  const st = city.stats(); return { pics, info: `build ${tb | 0} ms, render ${ms | 0} ms, tris ${st.tris}, draws ${st.draws}, lights ${st.lights}`, errors: city.errors };
+  const st = city.stats(); return { pics, info: `build ${tb | 0} ms, render ${ms | 0} ms, tris ${st.tris}, draws ${st.draws}, lights ${st.lights}${who(o, city.lights.all)}`, errors: city.errors };
 }
 (window as unknown as { bench: unknown }).bench = { run };
