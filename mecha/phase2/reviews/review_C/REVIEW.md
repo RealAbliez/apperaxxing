@@ -1,0 +1,161 @@
+# Independent review C: actuators and power
+Reviewed: `phase2/B_actuators_power/`, with params P2-0.8 as they stand now (body 0.32 m back, 0.20 m uphill on slopes), INTERFACES P2-1.9 and the current `loads.json`. Packages C and E are used as context. My code is in this folder and imports no project calculation module. Both sides are calculations; nothing has been built or tested.
+
+## 1. Verdict
+**Not ready for the gate. Two critical and nine major findings.**
+
+- **The two critical faults are in the circuit, not in the arithmetic.** One cylinder chamber has no way out for its oil in stance. The oil that refills the leg cylinders is missing from the pump balance, and with it the machine misses its level speed.
+- B's arithmetic is sound. Swing flow, rail pressure, cylinder pressures, load kept and fuel repeat within about 10 %.
+- **The filed results are out of date.** They were run with the feet 0.55 m ahead, not 0.32 m, and with the old loads. Section 5 lists what moves.
+- I found no invented part, price or source. Prices are marked as estimates. Several key ratings are still unread at source, and B says so.
+
+## 2. Comparison
+"Theirs" is the filed report. "Repeat" compares like with like: my model with B's inputs. The last column is judged on current params.
+
+| Item | Theirs | Mine, B's inputs | Difference | Mine, now | Result now |
+|---|---|---|---|---|---|
+| Swing flow, mean / peak, level 0.25 m/s, l/min | 373 / 1 228 | 373 / 1 228 | 0 % | 394 / 1 325 | - |
+| Swing rail pressure needed, bar | 142 | 136 | -4 % | 142 | Pass (rail 177) |
+| Level speed limit, no make-up oil, m/s | 0.265 | 0.265 | 0 | 0.2525 | Pass, 1 % spare |
+| **Level speed limit with make-up oil from P2** | not counted | below 0.20 | - | **0.2075** | **Fail (0.25)** |
+| 25 deg up / down limit, m/s | 0.110 / 0.110 | 0.120 / 0.1175 | +9 / +7 % | 0.1175 / 0.1225 | Pass (0.10) |
+| Lowest bore pressure in swing, bar | 11-14 | 11-14 | 0 | 11-14 | Pass, no cavitation |
+| W1 hip / knee, bar | 252 / 314 | 252 / 314 | 0 | 244 / 299 | Pass |
+| W4 hip / knee, bar | 305 / 287 | 305 / 287 | 0 | 265 / 246 | Pass (332) |
+| **Knee stroke used, of 0.580 m** | 0.579 | 0.578 | 0 | **0.594** | **Fail, 14 mm short** |
+| Rod buckling factor, hip / knee | 10 / 15 | 10 / 15 | 0 | 10 / 15 | Pass |
+| Load kept, 100 ms, bare rock, 197 / 124 kN | 57 / 46 % | 59 / 51 % | +2 / +5 points | same | Confirmed, B cautious |
+| Leg lost, gait pose: peak, sink | 346 bar, 1.0 mm | 346 bar, 0.9 mm | 0 | 342-346 bar, 2-3 mm | Holds |
+| Leg lost, worst reach, 332 bar relief | Does not hold | Holds, 7 mm | Differs | Holds or not, by lean direction | **Not proven** |
+| Jammed spool, drum speed | 25 mm/s | 23-25 | - | 23-25 | Confirmed |
+| Jammed spool, spool check acts, kN | 112 | 85-106 (static) | - | same | Agrees (limit 141) |
+| Engine, level / cutting, kW | 258 / 269 | - / 269 | 0 | 262; 298 with make-up / 269 | Pass (315) |
+| Fuel, tank | 351 l, 1.41 shifts | 352 l, 1.40 | 0 | same | Pass |
+| SF02 failure rate per leg | 6.1e-8 | 6.1e-8 (B's formula) | 0 | same | See M8 |
+
+The current leg-loss figures cover the two worst lean directions, 270 and 315 deg. The spread shows how sensitive the case is.
+
+## 3. Findings
+
+### Critical
+
+**C1. Hip rod 2 has no outlet in stance.**
+- *Evidence:* `components.yaml:31` gives the rod side of the second hip cylinder one valve, PF3, "opened by WE". WE is off in stance (`make_figures.py:60`). An unpiloted ZSF valve passes oil into the cylinder only (RE 20478). S1 and S6 serve hip rod 1 only (`components.yaml:26`). `circuit.png` shows no relief, holding valve or spool on this port; every other leg port has a relief.
+- *My number:* the hip cylinder lengthens up to 11.9 mm during a level stance and 31 mm going up 25 deg. The trapped oil reaches 350 bar after about 9 mm. Both bores at 206 bar can push it to 775 bar.
+- *Effect:* the leg cannot extend properly, or the cylinder, hose or valve is overloaded with nothing to protect it. The text and code never mention it.
+- *Fix:* join both hip rods to one metered, relieved port, or give rod 2 its own spool and relief. Then redo the flow split: S1/S6 would carry twice the rod oil unless PF3 still shares it in swing.
+
+**C2. Prefill make-up oil is not in the pump balance, and level R07 fails with it.**
+- *Evidence:* `components.yaml:39` (PR1) feeds the prefill rail from the swing rail. The balance has only 20 l/min for "leakage and pilot make-up" (`calc_gait.py:68`). In stance the bores are emptied to tank through the spools, so that oil does not return to the prefill rail.
+- *My number:* the bores take a net 7.6 l per level cycle, 96 l/min (176 at B's old foot offset, 158 going down 25 deg). P2 must then give 510 of 420 l/min at 0.25 m/s. **The level limit falls to 0.2075 m/s.** The B make-up pump, 28 cm3, gives about 45 l/min.
+- Engine power rises to about 298 kW, 95 % of 315. Oil heat rises to 263 kW against a 257 kW oil cooler.
+- *Fix:* feed the prefill rail from the stance return line through a back-pressure valve of about 14 bar. That oil is free. A larger P2 alone treats the symptom.
+
+### Major
+
+**M1. The knee cylinder is too short for the current pose range.** `loads.json` needs 1.259-1.852 m, 0.593 m, against a 0.580 m stroke (`params.yaml:98`). B's own script now prints -7 mm spare at each end; `report.md:138` says +1 mm. The straight gaits use only 0.32 m, so the shortage is at the corners of the pose range. The wider released range (0.97-2.01 m) needs 0.692 m in the knee and 0.604 m in the hip (0.590 available) if all heights are allowed. Lengthen the knee or cut the corners of the range by software.
+
+**M2. The level speed has almost no margin, and B's check misses it.** `ok()` (`calc_gait.py:82`) compares P2 with the mean swing flow but leaves out the 5 % leakage that B prints. At 0.2625 m/s it says "ok" while the same run prints 437 of 420 l/min. Without make-up oil my limit is 0.2525 m/s, 1 % above R07, not 6 %.
+
+**M3. The "no single fault" claim holds only for a locked leg.**
+- *Evidence:* walking stance legs are metered "through both holding stages" (`make_figures.py:60`), so both stages are open by command in every moving stance leg. `released()` (`calc_hold.py:35`) treats stage A as shut unless its own controller fails.
+- *Effect:* one gait computer fault that opens the spools lowers several legs, neighbours included, until the valves shut. That is 85 ms, or up to 112 ms for the lightest legs by package E's new trip. My hand estimate is about 10 mm of sinking from the hips in 85 ms, knee not included.
+- The trip compares the cylinder with the *commanded* pressure (`components.yaml:63`). The gait computer supplies that command, so the trip must use a value it cannot corrupt.
+- The same gap applies to the claim in `report.md` section 4 that no shared part frees the yaw of one side. Reword both claims and show the fault on the rig.
+
+**M4. A leg lost at the worst reach is still not held.**
+- The new W4 load is lower, but the pressure per kN at the worst reach is higher (0.840 against 0.816 bar/kN one step earlier). In B's own code the 485 kN case now reaches 428 bar and sinks 309 mm in 15 s. The "4 % lower" case, which held, now fails too: 237 mm.
+- My model holds in one lean direction (7 mm) and fails in the other (137 mm). The outcome turns on whether the settled pressure lies above or below about 315 bar, where the relief shuts again.
+- With my own unscaled peak of 438 kN it holds (7 mm). The 485 kN design load belongs to the old 373 kN static load. The lead should restate it.
+- B's rule 1 (no foothold above 280 bar at 361 kN) still works: the worst reach gives 303 bar and is barred, the gait gives 261. **The rule is now essential, not a refinement.** Package E rates it PL d.
+
+**M5. Oil temperature is above the prefill valve's rating.** The cooler is sized for 75 deg C in the tank (`calc_system.py:60`). RE 20478 limits ZSF valves to 70 deg C. At 65 deg C in the tank the oil cooler needs about 1.33 times the capacity per degree; at 70, 1.14 times with nothing spare.
+
+**M6. Cold-start limits are wrong.** `report.md` section 7 says -8 deg C is warm enough, from the ZSF limit of 800 mm2/s. The LC cartridges (RE 21004-01) and M-3SEW 6 pilots (RE 22058) are limited to 500 mm2/s. I get 500 at about -3 deg C. `components.yaml:59` asks for a tank above 10 deg C, which is enough; make the report agree, and include the oil standing in the leg lines.
+
+**M7. Cutter relief settings contradict decision D-24.** `components.yaml:8-9`, the drawing and `calc_system.py:48` still have 345 and 350 bar with a 330 bar cut-off, up to 79.1 kN. `params.yaml:244` says 324 bar and 72 kN. By B's own table the cut-off becomes 306 bar. The cutter still gets its 150 kW: I need 246 bar at the motor and about 273 at the pump.
+
+**M8. PL e for load holding is a per-leg figure.** 6.1e-8 per hour is for one leg. All eight legs protect the same people: about 4.2e-7 for eight, which is in the PL d band. Package E now prints its own eight-leg figure (2.9e-7). Whether the function is per leg or per machine is for the assessor, but B should state it.
+
+**M9. Accumulators are at their limits.**
+- Swing rail, 32 l: it must give 911 l/min at 0.25 m/s and 1 026 at 0.2625. HYDAC's catalogue page for a 32 l SB330 lists 240 US gpm, 908 l/min. The page is for the US version; the European sheet was not read.
+- Prefill corners, 50 l: a rising leg pushes about 5.4 l into the rail. There is room for about 3.4 l between 14 and 16 bar, so about 2 l goes over RV6 at each step and must also be made up. RV6 is set at 16 bar, exactly the ZSF port A limit, with no allowance for its override.
+
+### Minor
+1. The stance bores and rod sides that fill need up to 635 l/min on the level if all of it comes from P1; B counts about 240. Rod-side filling needs a path from the return line. The circuit shows none.
+2. The time to swing start is 0.44-0.45 s on the slope against the 0.44 s landing test. B passes it against the longest allowed time instead.
+3. Cylinder travel is 105 / 132 / 213 km for hip / knee / yaw in 5 000 h. B computes it, but the report gives neither travel nor seal life.
+4. The dead lengths, 0.55 m hip and 0.69 m knee, look feasible for a special build: my build-up needs 0.54 and 0.62. The hip has about 10 mm to spare. No maker has confirmed either.
+5. The arm reliefs lift the arm at standstill (factor 1.42 on tilt; I get about 1.5 in package C's poses). While moving, about 9 bar of return pressure stops the tilt cylinder, and I estimate 11. Package C also finds this in 3 of 68 poses. `report.md:176` says only "yes".
+6. Section 8 of the report compares with old budgets. The central valves now pass (1 687 of 1 690).
+7. INTERFACES lines 52 and 63 still say 243 / 231 kW and 55 kg per bank. B has 269 / 262 kW and 62 kg.
+8. V2, eight swing check valves, has no line of its own in `bom.yaml`.
+9. `components.yaml` is still marked P2-0.7.
+
+## 4. Second pair of feed shut-offs (package E, CR-E17)
+**Yes, fit it. It adds protection that the six line caps cannot give.**
+
+- **Caps limit speed, not force.** With nothing shutting, I get 141 kN between 73 and 210 ms after the 80 kN trip. The push then climbs to the arm reliefs, 220 kN into rock by B's figure.
+- **Today only one channel stops the cutting feed quickly.** `circuit.png` shows AV1/AV2 on the S7 branch and SV1/SV2 on the separate FV branch. While cutting, AV1/AV2 are already shut and FV feeds past them. So AV1/AV2 are no second channel here, although package E's report (line 106) counts them as a fallback. The real fallback is the arm holding valves, 81 ms.
+- **What it gains** (resultant at the drum in kN, my static estimate, middle to stiffest pose, limit 141):
+
+| Case | Stop in 60 ms | 81 ms | 100 ms |
+|---|---|---|---|
+| Normal feed, 20 mm/s | 119-131 | 121-137 | 123-144 |
+| One spool jammed, 25 mm/s | 120-135 | 123-144 | 126-152 |
+| Two jammed, 49 mm/s | 128-160 | 134-178 | 139-195 |
+
+- **The supply valve is the one that matters.** With only the return shut, RV9 drains the rod side to tank, and the lift pair still pushes with about 426 kN. Give each channel its own supply valve first; the return valve comes second.
+- **It does not cure two or three jams at once,** nor E's PL d result for a jam while moving. Keep the caps.
+- **Room:** the circuit has room, in series ahead of FV; a pressure loss before the 160 bar reducer does no harm. The mass does not fit. E's 5 kg covers the two valves only. With the block about 75 mm longer I get 12 kg, so central valves reach 1 699 of 1 690 kg. The power total still has room. The size 10 valve sheet was not read.
+
+## 5. What the new params and loads change
+I reran B's scripts in a scratch copy.
+
+| Result | Filed | Now |
+|---|---|---|
+| Swing flow mean / peak, level | 373 / 1 228 | 394 / 1 325 l/min |
+| P2 use at 0.25 m/s, no make-up oil | about 392 | 413 of 420 l/min |
+| Limits by B's code, level / up / down | 0.265 / 0.110 / 0.110 | 0.260 / 0.110 / 0.120 m/s |
+| Engine, level / up / down | 258 / 247 / 172 | 262 / 243 / 181 kW |
+| Stance pressure going up | 229 | 216 bar |
+| Sidestep on 25 deg | 0.051 | 0.048 m/s |
+| W1 hip / knee / yaw | 252 / 314 / 288 | 244 / 299 / 278 bar |
+| Relief margin above W4 hip | 9 % | 25 % |
+| Leg lost, gait pose | 346 bar, 1.0 mm | 346 bar, 2.8 mm |
+| Leg lost, worst reach, 373 kN settled | holds | does not hold |
+| Knee spare stroke, each end | +1 mm | -7 mm |
+| Cooler, total | 461 | 466 kW |
+| Fuel, tank life | 351 l, 1.41 | 352 l, 1.40 |
+
+- An ordinary 333 bar relief of +/-5 % would now clear W4 by 19 % and still open by 350 bar. The special bench band of 332-350 is no longer needed for W4. It still helps the lost-leg case.
+- The 0.20 m uphill shift itself moves little: about 1 to 4 % in slope flows, +8 kW going up, 2 bar less spare for lowering going down.
+
+## 6. Reproduction
+B's scripts run cleanly, each part under a minute. With the foot offset and masses set back, swing flows, speeds and pressures match the filed print to every digit. Other values differ by 1-2 % because the exact old mass list is not stored. One figure cannot repeat: the 134 kN with only the force limiter. Package C has changed `limiter.py` since; the rerun gives 155 kN. Package E now sets the trip at 80 kN and finds 130.
+
+## 7. Parts
+| Part | Status |
+|---|---|
+| Volvo Penta TAD1183VE, 315 kW at 1 700 rpm | Confirmed at source |
+| Liebherr splitter box PVG 350 B, 385 kW, 160 kg | Confirmed at source |
+| Liebherr cylinder series, 0.72-0.80 m dead length | Confirmed at source |
+| Rexroth ZSF, DBDS, M-3SEW 6, LC cartridges | Read; limits in M5 and M6 |
+| Danfoss 4CK300 / 4CK120, 350 bar | Read in B's saved copy. No life or closing time given |
+| HYDAC SB330 32 l | Catalogue page read; see M9 |
+| Rexroth 4WREEM 6 (RE 29064) | The type exists: it is listed in RE 08012. Its own sheet was not read |
+| Danfoss CMA200 | **Not confirmed** whether 200 l/min is per spool or per section |
+
+If CMA200 is rated per section, 0.25 and 0.10 m/s still pass in my model, but the spare lowering pressure at 0.11 m/s downhill is only 2 bar.
+
+Lost-leg peaks above 350 bar on parts rated 350 bar still need the makers' written consent. B says this too.
+
+## 8. Not checked
+- danfoss.com and parker.com refused automated access and pubs.volvopenta.com did not connect; I stopped there. So the CMA200 sheet, engine derating at 35 deg C and altitude, heat rejection and starter torque are unverified.
+- Closing times (40 ms seat, 15 ms pilot), valve life and relief closing pressure: no maker's data exists in the files.
+- Slew relief, valve cover and manifold masses were not recalculated. The parts list total was not traced to the reported power mass.
+- My arm stiffness and jam forces are static estimates, not a time simulation. My leg-loss model is a rigid body on springs.
+- Hose sizes and common-cause effects of dirty oil were not checked.
+
+## 9. My files
+`own_core.py` (geometry, dynamics), `check_gait.py`, `check_cyl_loss.py`, `check_arm.py`, `check_power.py`, `check_extra.py`, `check_round2.py` (stroke, shut-offs), each with its `*_own.json`. Each runs in under a minute with the project's Python environment.
