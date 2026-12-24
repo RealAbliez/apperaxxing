@@ -39,8 +39,8 @@ void main(){
   vec4 A=texture(uNoise,x*.031+.4),B=texture(uNoise,x*.127+.17),C=texture(uNoise,x*.71),E=texture(uNoise,x*3.1);
   Smp m=matSample(id,uv,dx,dy);vec3 alb=applyTint(id,m.alb,vTint.rgb);float ro=m.ro,h=m.h;vec2 n=m.n;float metal=0.;float gr=vMat.z/255.,vao=vMat.w/255.;
   /* repairs: rectangular concrete and setts let into the deck, with sunk or proud edges */
-  vec2 pc=floor(x/vec2(4.3,5.9)+.3*A.rg);vec3 pr=hash32(pc+11.);vec2 pf=(fract(x/vec2(4.3,5.9)+.3*A.rg)-.5)*vec2(4.3,5.9);float pe=max(abs(pf.x)-(.5+1.1*pr.x),abs(pf.y)-(.4+1.6*pr.y))+.012*(C.g-.5);float patchM=step(pr.z,.30)*iv2(pe,max(px,.004));float lip=step(pr.z,.30)*iv2(abs(pe)-.014,max(px,.006));
-  if(patchM>.01){Smp k=matSample(pr.z<.17?0:17,uv+pr.xy*9.,dx,dy);vec3 ka=k.alb*(pr.z<.17?.72:.62);alb=mix(alb,ka,patchM);h=mix(h,k.h*.45+.30,patchM);n=mix(n,k.n*.6,patchM);ro=mix(ro,k.ro,patchM);}
+  vec2 pc=floor(x/vec2(4.3,5.9)+.3*A.rg);vec3 pr=hash32(pc+11.);vec2 pf=(fract(x/vec2(4.3,5.9)+.3*A.rg)-.5)*vec2(4.3,5.9);float pa=(pr.y-.5)*.44;pf=mat2(cos(pa),-sin(pa),sin(pa),cos(pa))*pf;float pe=max(abs(pf.x)-(.5+1.1*pr.x),abs(pf.y)-(.4+1.5*pr.y))+.20*(C.g-.5)+.16*(B.b-.5)+.035*(E.g-.5);/* set in crooked and broken at the rim: seen from a low camera a straight edge ruled a line across the wet street */float hDeck=h,hPatch=h;float patchM=step(pr.z,.30)*iv2(pe,max(px,.004));float lip=step(pr.z,.30)*iv2(abs(pe)-.014,max(px,.006));
+  if(patchM>.01){Smp k=matSample(pr.z<.17?0:17,uv+pr.xy*9.,dx,dy);vec3 ka=k.alb*(pr.z<.17?.72:.62);alb=mix(alb,ka,patchM);hPatch=k.h*.45+.30;h=mix(h,hPatch,patchM);n=mix(n,k.n*.6,patchM);ro=mix(ro,k.ro,patchM);}
   alb*=1.-.65*lip;h-=.22*lip;
   /* iron covers and grated gullies */
   vec2 mc=floor(x/6.7);vec3 mr=hash32(mc+3.);vec2 mp=(fract(x/6.7)-.25-.5*mr.xy)*6.7;float iron=0.,hole=0.;if(mr.z<.34){float l=length(mp);iron=iv2(l-.34,max(px,.004));float ring=iv2(abs(l-.352)-.010,max(px,.004));vec2 q=fract(mp/.052)-.5;float stud=smoothstep(.40,.30,max(abs(q.x),abs(q.y)))*step(l,.29);n=mix(n,(q*step(.26,max(abs(q.x),abs(q.y)))*step(l,.30))*1.3*near,iron);h=mix(h,.40+.30*stud,iron)-ring*.4;alb*=1.-.8*ring;}
@@ -49,7 +49,7 @@ void main(){
   /* grit in the low places, tyre and foot wear down the middle of things */
   float grit=smoothstep(.52,.68,B.g*.5+C.g*.3+.25*(1.-h));alb=mix(alb,vec3(.050,.041,.031)*(.5+E.a),grit*.55*(.4+gr));
   /* standing water: large dips, small dips, and the texture's own relief decide the shoreline */
-  float bed=(A.r-.5)*1.35+(B.r-.5)*.85+(C.r-.5)*.30+(h-.45)*.34+(E.r-.5)*.05;float film=clamp(vAux.x,0.,1.);float level=mix(-.52,.40,film);float depth=level-bed-iron*.02*0.;float pud=smoothstep(.0,.018+px*.6,depth);float isle=smoothstep(-.34,-.62,depth+.16*(C.r-.5)-.10*(h-.45))*(1.-.75*film);float damp=1.-.8*isle;  /* it never stops raining: dry-ish islands are rare and small */
+  float bed=(A.r-.5)*1.35+(B.r-.5)*.85+(C.r-.5)*.30+(mix(mix(hDeck,hPatch,step(pr.z,.30)*smoothstep(.16,-.16,pe)),h,iron)-.45)*.34+(E.r-.5)*.05;/* water does not stop at the rim of a repair: the step is spread over a hand or two */float film=clamp(vAux.x,0.,1.);float level=mix(-.52,.40,film);float depth=level-bed-iron*.02*0.;float pud=smoothstep(.0,.018+px*.6,depth);float isle=smoothstep(-.34,-.62,depth+.16*(C.r-.5)-.10*(h-.45))*(1.-.75*film);float damp=1.-.8*isle;  /* it never stops raining: dry-ish islands are rare and small */
   float skin=(1.-isle)*mix(1.,smoothstep(1.06,.60,h+.22*(E.g-.5)+.22*smoothstep(-.05,-.45,depth)),near*.8+.2);  /* film sits between the stones; crowns stand proud */
   /* rubbish */
   vec3 lc=vec3(0.);float lit=0.;vec2 ln=vec2(0.);if(px<.05){for(int i=0;i<2;i++){float cs=i==0?.62:.23;vec2 q=x/cs+float(i)*13.7,ci=floor(q);vec3 r=hash32(ci+float(i)*31.),r2=hash32(ci*1.3+7.);float clump=smoothstep(.45,.70,B.g+.25*(A.g-.5));if(r.z>(i==0?.012+.055*clump:.06+.22*clump))continue;vec2 d=(fract(q)-.25-.5*r.xy)*cs;float an=r2.x*6.283;d=mat2(cos(an),-sin(an),sin(an),cos(an))*d;float s;vec3 c;
