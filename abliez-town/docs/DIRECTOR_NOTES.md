@@ -59,3 +59,6 @@ Shot 2 round 2 frame: out/critic/s2_r2.png. A fresh judge compares it blind with
 # Blind judge (fresh, saw neither before), shot 2 round 1 against round 2: round 2 wins, "clear"
 Bring back from round 1: cooler, bluer gap for warm/cold separation (slate blue, still not turquoise); umbrella rim clear of the lantern at (1010,270); pointed awning fringe at (1700,285), the new one looks like hanging gloves.
 Also: far windows verge on confetti (1270,200); menu faint on the right; HIGH WATER cut off and ghosted.
+
+# Critic, shot 2, round 2: 8/10 ("passes as a film frame at normal viewing size")
+Major: canyon height, windows float in fog like confetti. Minor: shell-like awning trims, pointed elbows, drawn-on umbrella specks and seams, jagged table and bowls, floating glitter lines (1025,155), stray post (818,400), scrap (430,400), dry manhole and grating. Keep: silhouette against amber steam, rain, lanterns, wet reflections.
