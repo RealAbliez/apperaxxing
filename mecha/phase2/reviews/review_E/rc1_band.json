@@ -1,0 +1,707 @@
+{
+ "worst commands the check lets through, 76.5 t, level and 10 deg": {
+  "settled_kN": 264,
+  "peak_kN": 331,
+  "sink_mm": 26.6,
+  "travel_mm": 36,
+  "runs": 8362,
+  "poses": 68,
+  "of": 810,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    10,
+    225,
+    7.6,
+    "L3+R2",
+    [
+     "+++",
+     "nnn",
+     "+n-",
+     "-n+",
+     "+-n",
+     "--n"
+    ],
+    null,
+    0.956,
+    2
+   ],
+   "peak": [
+    "ahead",
+    10,
+    180,
+    4.0,
+    "L1+R4",
+    [
+     "+-n",
+     "+nn",
+     "--+",
+     "-+-",
+     "+n-",
+     "n--"
+    ],
+    null,
+    0.806,
+    2
+   ],
+   "sink": [
+    "turning",
+    10,
+    315,
+    2.0,
+    "all down",
+    [
+     "n+-",
+     "-+n",
+     "-n-",
+     "--n",
+     "-+-",
+     "-+-",
+     "-+-",
+     "-nn"
+    ],
+    null,
+    1.715,
+    1
+   ],
+   "travel": [
+    "ahead",
+    10,
+    180,
+    4.0,
+    "L1+R4",
+    [
+     "++n",
+     "+nn",
+     "--+",
+     "-+-",
+     "+n-",
+     "n--"
+    ],
+    null,
+    1.5,
+    1
+   ]
+  },
+  "ok": true
+ },
+ "the same, load signal of the worst leg frozen in both sets, 76.5 t, level and 10 deg": {
+  "settled_kN": 296,
+  "peak_kN": 340,
+  "sink_mm": 25.8,
+  "travel_mm": 27,
+  "runs": 5010,
+  "poses": 41,
+  "of": 810,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    10,
+    180,
+    7.6,
+    "landed L3+R2",
+    [
+     "+-+",
+     "-++",
+     "nn+",
+     "++-",
+     "+++",
+     "-nn",
+     "---",
+     "+++"
+    ],
+    null,
+    0.386,
+    8
+   ],
+   "peak": [
+    "ahead",
+    10,
+    270,
+    4.0,
+    "L1+R4",
+    [
+     "n-+",
+     "+++",
+     "-n+",
+     "-++",
+     "+n-",
+     "+nn"
+    ],
+    null,
+    0.586,
+    8
+   ],
+   "sink": [
+    "sideways",
+    0,
+    0,
+    6.3,
+    "L2+R3",
+    [
+     "+--",
+     "++n",
+     "n++",
+     "-n-",
+     "n+-",
+     "n+n"
+    ],
+    null,
+    1.66,
+    8
+   ],
+   "travel": [
+    "ahead",
+    10,
+    180,
+    6.6,
+    "L2+R3",
+    [
+     "+++",
+     "+n-",
+     "+nn",
+     "+++",
+     "+n-",
+     "+--"
+    ],
+    null,
+    1.61,
+    1
+   ]
+  },
+  "ok": true
+ },
+ "worst commands the check lets through, 76.5 t, 25 deg": {
+  "settled_kN": 308,
+  "peak_kN": 327,
+  "sink_mm": 22.1,
+  "travel_mm": 22,
+  "runs": 13000,
+  "poses": 99,
+  "of": 1160,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    25,
+    180,
+    15.0,
+    "R1",
+    [
+     "-+-",
+     "-+-",
+     "n+-",
+     "+n+",
+     "+--",
+     "+++",
+     "++n"
+    ],
+    null,
+    0.286,
+    2
+   ],
+   "peak": [
+    "ahead",
+    25,
+    180,
+    15.0,
+    "R1",
+    [
+     "-++",
+     "-+-",
+     "n+-",
+     "+n+",
+     "+--",
+     "+++",
+     "++n"
+    ],
+    null,
+    0.276,
+    2
+   ],
+   "sink": [
+    "ahead",
+    25,
+    45,
+    15.61,
+    "landed R1",
+    [
+     "+--",
+     "nnn",
+     "n--",
+     "+++",
+     "n+-",
+     "-+-",
+     "++-",
+     "++n"
+    ],
+    null,
+    1.415,
+    1
+   ],
+   "travel": [
+    "ahead",
+    25,
+    180,
+    15.0,
+    "R1",
+    [
+     "--+",
+     "-+-",
+     "n+-",
+     "+n+",
+     "---",
+     "+++",
+     "++n"
+    ],
+    null,
+    0.331,
+    2
+   ]
+  },
+  "ok": true
+ },
+ "the same, load signal of the worst leg frozen in both sets, 76.5 t, 25 deg": {
+  "settled_kN": 296,
+  "peak_kN": 310,
+  "sink_mm": 20.3,
+  "travel_mm": 20,
+  "runs": 8151,
+  "poses": 61,
+  "of": 1160,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    25,
+    135,
+    15.61,
+    "R1",
+    [
+     "--n",
+     "nnn",
+     "+n-",
+     "+-+",
+     "+n-",
+     "+++",
+     "+++"
+    ],
+    null,
+    0.306,
+    8
+   ],
+   "peak": [
+    "ahead",
+    25,
+    135,
+    15.61,
+    "R1",
+    [
+     "--n",
+     "nnn",
+     "+n-",
+     "+-+",
+     "+n-",
+     "+++",
+     "+++"
+    ],
+    null,
+    0.306,
+    8
+   ],
+   "sink": [
+    "start",
+    25,
+    315,
+    3.61,
+    "L1",
+    [
+     "nnn",
+     "+++",
+     "+++",
+     "n--",
+     "+-+",
+     "n-n",
+     "n++"
+    ],
+    null,
+    1.29,
+    1
+   ],
+   "travel": [
+    "ahead",
+    25,
+    180,
+    10.3,
+    "L2",
+    [
+     "+-+",
+     "+n-",
+     "+n-",
+     "+++",
+     "---",
+     "++n",
+     "+--"
+    ],
+    null,
+    0.251,
+    8
+   ]
+  },
+  "ok": true
+ },
+ "worst commands the check lets through, 80 t, level and 10 deg": {
+  "settled_kN": 283,
+  "peak_kN": 313,
+  "sink_mm": 29.0,
+  "travel_mm": 33,
+  "runs": 10453,
+  "poses": 87,
+  "of": 810,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    10,
+    180,
+    4.0,
+    "L1+R4",
+    [
+     "nnn",
+     "+-n",
+     "n-n",
+     "+++",
+     "-n-",
+     "+n+"
+    ],
+    null,
+    1.15,
+    2
+   ],
+   "peak": [
+    "ahead",
+    10,
+    180,
+    4.0,
+    "L1+R4",
+    [
+     "nnn",
+     "++n",
+     "n-n",
+     "-+-",
+     "-n-",
+     "nn+"
+    ],
+    null,
+    1.87,
+    2
+   ],
+   "sink": [
+    "start",
+    10,
+    225,
+    2.6,
+    "landed L2+R3",
+    [
+     "++n",
+     "-+n",
+     "-+n",
+     "+-n",
+     "++n",
+     "++-",
+     "n+-",
+     "nn+"
+    ],
+    null,
+    2.25,
+    1
+   ],
+   "travel": [
+    "ahead",
+    10,
+    315,
+    5.6,
+    "L4+R1",
+    [
+     "n+n",
+     "-nn",
+     "n--",
+     "-+n",
+     "nnn",
+     "n-n"
+    ],
+    null,
+    1.44,
+    1
+   ]
+  },
+  "ok": true
+ },
+ "the same, load signal of the worst leg frozen in both sets, 80 t, level and 10 deg": {
+  "settled_kN": 302,
+  "peak_kN": 349,
+  "sink_mm": 25.8,
+  "travel_mm": 35,
+  "runs": 5937,
+  "poses": 50,
+  "of": 810,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    10,
+    180,
+    6.6,
+    "L2+R3",
+    [
+     "+-+",
+     "+n-",
+     "+n-",
+     "+n+",
+     "+--",
+     "+--"
+    ],
+    null,
+    0.666,
+    8
+   ],
+   "peak": [
+    "ahead",
+    10,
+    270,
+    4.0,
+    "L1+R4",
+    [
+     "n--",
+     "++n",
+     "-n+",
+     "+nn",
+     "++-",
+     "+nn"
+    ],
+    null,
+    0.606,
+    8
+   ],
+   "sink": [
+    "start",
+    0,
+    0,
+    2.3,
+    "L2+R3",
+    [
+     "n-n",
+     "n+n",
+     "-+n",
+     "+n+",
+     "+++",
+     "++n"
+    ],
+    null,
+    1.66,
+    1
+   ],
+   "travel": [
+    "ahead",
+    10,
+    180,
+    4.0,
+    "L1+R4",
+    [
+     "+++",
+     "+nn",
+     "+-+",
+     "-+-",
+     "+n-",
+     "+-n"
+    ],
+    null,
+    1.375,
+    1
+   ]
+  },
+  "ok": true
+ },
+ "worst commands the check lets through, 80 t, 25 deg": {
+  "settled_kN": 323,
+  "peak_kN": 338,
+  "sink_mm": 22.9,
+  "travel_mm": 24,
+  "runs": 12129,
+  "poses": 93,
+  "of": 1160,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    25,
+    135,
+    15.61,
+    "R1",
+    [
+     "+++",
+     "n+-",
+     "nnn",
+     "+-+",
+     "+--",
+     "++n",
+     "+-n"
+    ],
+    null,
+    0.321,
+    2
+   ],
+   "peak": [
+    "ahead",
+    25,
+    135,
+    15.61,
+    "R1",
+    [
+     "+++",
+     "n+-",
+     "nnn",
+     "+-+",
+     "+--",
+     "++n",
+     "+-n"
+    ],
+    null,
+    0.321,
+    2
+   ],
+   "sink": [
+    "start",
+    25,
+    45,
+    3.0,
+    "L1",
+    [
+     "+++",
+     "n+n",
+     "nn+",
+     "n+-",
+     "-++",
+     "++n",
+     "+n+"
+    ],
+    null,
+    1.465,
+    1
+   ],
+   "travel": [
+    "ahead",
+    25,
+    180,
+    14.61,
+    "landed R2",
+    [
+     "--+",
+     "n+-",
+     "+--",
+     "nn-",
+     "+n-",
+     "---",
+     "+-n",
+     "n-n"
+    ],
+    null,
+    0.786,
+    2
+   ]
+  },
+  "ok": true
+ },
+ "the same, load signal of the worst leg frozen in both sets, 80 t, 25 deg": {
+  "settled_kN": 326,
+  "peak_kN": 343,
+  "sink_mm": 19.7,
+  "travel_mm": 19,
+  "runs": 5958,
+  "poses": 44,
+  "of": 1160,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    25,
+    135,
+    15.61,
+    "R1",
+    [
+     "-n-",
+     "-++",
+     "+-+",
+     "n++",
+     "---",
+     "+n+",
+     "+n-"
+    ],
+    null,
+    0.426,
+    8
+   ],
+   "peak": [
+    "ahead",
+    25,
+    135,
+    15.61,
+    "R1",
+    [
+     "-n-",
+     "-++",
+     "+-+",
+     "-+-",
+     "---",
+     "+n+",
+     "+n-"
+    ],
+    null,
+    0.426,
+    8
+   ],
+   "sink": [
+    "sideways",
+    25,
+    225,
+    13.0,
+    "L3",
+    [
+     "++-",
+     "++-",
+     "++-",
+     "-++",
+     "+-n",
+     "+n-",
+     "++-"
+    ],
+    null,
+    1.25,
+    1
+   ],
+   "travel": [
+    "ahead",
+    25,
+    180,
+    14.61,
+    "landed R2",
+    [
+     "+nn",
+     "++-",
+     "--+",
+     "+-+",
+     "+--",
+     "++n",
+     "+n+",
+     "+-n"
+    ],
+    null,
+    0.211,
+    8
+   ]
+  },
+  "ok": true
+ }
+}

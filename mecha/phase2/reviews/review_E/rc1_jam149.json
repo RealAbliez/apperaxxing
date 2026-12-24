@@ -1,0 +1,447 @@
+{
+ "hip limiter 26 jammed, passes 149 l/min at 216 bar, not 102: set A, 76.5 t, level and 10 deg": {
+  "settled_kN": 291,
+  "peak_kN": 330,
+  "sink_mm": 6.8,
+  "travel_mm": 21,
+  "runs": 18964,
+  "poses": 340,
+  "of": 810,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    10,
+    180,
+    5.6,
+    "L4+R1",
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     4,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    10,
+    135,
+    4.6,
+    "landed L1+R4",
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "nnn",
+     "+nn"
+    ],
+    [
+     1,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "sink": [
+    "ahead",
+    10,
+    270,
+    5.0,
+    "L4+R1",
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "-nn",
+     "nnn",
+     "-nn"
+    ],
+    [
+     5,
+     0,
+     -1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    10,
+    180,
+    7.6,
+    "landed L3+R2",
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     1,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "hip limiter 26 jammed, passes 149 l/min at 216 bar, not 102: set A, 76.5 t, 25 deg": {
+  "settled_kN": 396,
+  "peak_kN": 411,
+  "sink_mm": 6.9,
+  "travel_mm": 38,
+  "runs": 15152,
+  "poses": 248,
+  "of": 1160,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    25,
+    135,
+    9.61,
+    "landed L3",
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     5,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    25,
+    135,
+    9.61,
+    "landed L3",
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     5,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "sink": [
+    "sideways",
+    25,
+    0,
+    13.0,
+    "L3",
+    [
+     "0nn",
+     "nnn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     2,
+     0,
+     -1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    25,
+    180,
+    13.61,
+    "landed R3",
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     1,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ]
+  },
+  "ok": false
+ },
+ "hip limiter 26 jammed, passes 149 l/min at 216 bar, not 102: set A, 80 t, level and 10 deg": {
+  "settled_kN": 300,
+  "peak_kN": 335,
+  "sink_mm": 6.9,
+  "travel_mm": 21,
+  "runs": 21269,
+  "poses": 394,
+  "of": 810,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "start",
+    10,
+    180,
+    1.6,
+    "landed L4+R1",
+    [
+     "-nn",
+     "-nn",
+     "0nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     5,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    10,
+    135,
+    4.6,
+    "landed L1+R4",
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     1,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "sink": [
+    "ahead",
+    10,
+    270,
+    6.0,
+    "L2+R3",
+    [
+     "-nn",
+     "0nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "nnn"
+    ],
+    [
+     3,
+     0,
+     -1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    10,
+    180,
+    7.6,
+    "landed L3+R2",
+    [
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     7,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "hip limiter 26 jammed, passes 149 l/min at 216 bar, not 102: set A, 80 t, 25 deg": {
+  "settled_kN": 392,
+  "peak_kN": 403,
+  "sink_mm": 6.9,
+  "travel_mm": 45,
+  "runs": 16589,
+  "poses": 271,
+  "of": 1160,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    25,
+    135,
+    9.61,
+    "landed L3",
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     5,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    25,
+    135,
+    9.61,
+    "landed L3",
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     5,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "sink": [
+    "sideways",
+    25,
+    45,
+    10.61,
+    "landed R3",
+    [
+     "0nn",
+     "+nn",
+     "nnn",
+     "0nn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "-nn"
+    ],
+    [
+     7,
+     0,
+     -1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ],
+   "travel": [
+    "sideways",
+    25,
+    180,
+    12.61,
+    "landed L4",
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "nnn"
+    ],
+    [
+     4,
+     0,
+     1.0,
+     1.46
+    ],
+    -1.0,
+    0
+   ]
+  },
+  "ok": false
+ }
+}

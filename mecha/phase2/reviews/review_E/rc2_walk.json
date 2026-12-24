@@ -1,0 +1,794 @@
+{
+ "76.5 t, 10 deg, body levelled by 5 deg, pairs ahead": {
+  "stand": 2.222,
+  "lost": 0.627,
+  "foot": 196.304,
+  "foot_lost": 274.796,
+  "at": [
+   10,
+   195,
+   4.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   135,
+   5.6,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.813
+   ],
+   "reach": [
+    1.473,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "76.5 t, 10 deg, body levelled by 5 deg, start and stop": {
+  "stand": 2.222,
+  "lost": 0.602,
+  "foot": 198.166,
+  "foot_lost": 277.569,
+  "at": [
+   10,
+   195,
+   8.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   225,
+   2.6,
+   "L2+R3 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.813
+   ],
+   "reach": [
+    1.472,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "76.5 t, 10 deg, body levelled by 5 deg, sideways": {
+  "stand": 2.366,
+  "lost": 0.692,
+  "foot": 192.752,
+  "foot_lost": 266.45,
+  "at": [
+   10,
+   150,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   135,
+   7.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    7.253,
+    11.662
+   ],
+   "reach": [
+    1.251,
+    1.791
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "76.5 t, 10 deg, body parallel, pairs ahead": {
+  "stand": 2.043,
+  "lost": 0.446,
+  "foot": 217.215,
+  "foot_lost": 316.499,
+  "at": [
+   10,
+   210,
+   4.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   135,
+   5.6,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.5,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "76.5 t, 10 deg, body parallel, start and stop": {
+  "stand": 2.043,
+  "lost": 0.421,
+  "foot": 218.583,
+  "foot_lost": 319.041,
+  "at": [
+   10,
+   210,
+   0.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   225,
+   2.6,
+   "L2+R3 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.5,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "76.5 t, 10 deg, body parallel, sideways": {
+  "stand": 2.186,
+  "lost": 0.511,
+  "foot": 213.786,
+  "foot_lost": 305.862,
+  "at": [
+   10,
+   150,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   135,
+   7.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    8.276,
+    10.66
+   ],
+   "reach": [
+    1.28,
+    1.773
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "76.5 t, 25 deg, ahead, uphill shift 0.16": {
+  "stand": 1.923,
+  "lost": 0.311,
+  "foot": 244.617,
+  "foot_lost": 334.81,
+  "at": [
+   25,
+   150,
+   15.61,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   135,
+   15.61,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -11.417,
+    29.425
+   ],
+   "reach": [
+    1.276,
+    1.868
+   ],
+   "depth": [
+    1.267,
+    2.133
+   ]
+  }
+ },
+ "76.5 t, 25 deg, start and stop": {
+  "stand": 1.753,
+  "lost": 0.217,
+  "foot": 249.986,
+  "foot_lost": 350.406,
+  "at": [
+   25,
+   150,
+   23.61,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   225,
+   3.61,
+   "L1 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    -11.417,
+    29.425
+   ],
+   "reach": [
+    1.274,
+    1.868
+   ],
+   "depth": [
+    1.267,
+    2.133
+   ]
+  }
+ },
+ "80 t, 4.2 t frame, 10 deg, body levelled by 5 deg, pairs ahead": {
+  "stand": 2.1,
+  "lost": 0.529,
+  "foot": 215.614,
+  "foot_lost": 308.651,
+  "at": [
+   10,
+   195,
+   4.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   135,
+   5.6,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.813
+   ],
+   "reach": [
+    1.473,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "80 t, 4.2 t frame, 10 deg, body levelled by 5 deg, start and stop": {
+  "stand": 2.1,
+  "lost": 0.504,
+  "foot": 217.235,
+  "foot_lost": 311.412,
+  "at": [
+   10,
+   195,
+   8.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   225,
+   2.6,
+   "L2+R3 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.813
+   ],
+   "reach": [
+    1.472,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "80 t, 4.2 t frame, 10 deg, body levelled by 5 deg, sideways": {
+  "stand": 2.246,
+  "lost": 0.592,
+  "foot": 211.989,
+  "foot_lost": 298.251,
+  "at": [
+   10,
+   150,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   135,
+   7.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    7.253,
+    11.662
+   ],
+   "reach": [
+    1.251,
+    1.791
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "80 t, 4.2 t frame, 10 deg, body parallel, pairs ahead": {
+  "stand": 1.906,
+  "lost": 0.332,
+  "foot": 239.499,
+  "foot_lost": 356.288,
+  "at": [
+   10,
+   210,
+   4.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   135,
+   5.6,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.5,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "80 t, 4.2 t frame, 10 deg, body parallel, start and stop": {
+  "stand": 1.906,
+  "lost": 0.306,
+  "foot": 240.556,
+  "foot_lost": 358.786,
+  "at": [
+   10,
+   210,
+   0.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   225,
+   2.6,
+   "L2+R3 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.5,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "80 t, 4.2 t frame, 10 deg, body parallel, sideways": {
+  "stand": 2.05,
+  "lost": 0.394,
+  "foot": 236.015,
+  "foot_lost": 343.621,
+  "at": [
+   10,
+   150,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   135,
+   7.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    8.276,
+    10.66
+   ],
+   "reach": [
+    1.28,
+    1.773
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "80 t, 4.2 t frame, 25 deg, ahead, uphill shift 0.16": {
+  "stand": 1.756,
+  "lost": 0.16,
+  "foot": 266.059,
+  "foot_lost": 380.198,
+  "at": [
+   25,
+   150,
+   15.61,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   135,
+   15.61,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -11.417,
+    29.425
+   ],
+   "reach": [
+    1.276,
+    1.868
+   ],
+   "depth": [
+    1.267,
+    2.133
+   ]
+  }
+ },
+ "80 t, 4.2 t frame, 25 deg, start and stop": {
+  "stand": 1.587,
+  "lost": 0.066,
+  "foot": 273.846,
+  "foot_lost": 399.263,
+  "at": [
+   25,
+   150,
+   23.61,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   225,
+   3.61,
+   "L1 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    -11.417,
+    29.425
+   ],
+   "reach": [
+    1.274,
+    1.868
+   ],
+   "depth": [
+    1.267,
+    2.133
+   ]
+  }
+ },
+ "80 t, 5.3 t frame, 10 deg, body levelled by 5 deg, pairs ahead": {
+  "stand": 2.128,
+  "lost": 0.549,
+  "foot": 213.135,
+  "foot_lost": 304.79,
+  "at": [
+   10,
+   195,
+   4.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   135,
+   5.6,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.813
+   ],
+   "reach": [
+    1.473,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "80 t, 5.3 t frame, 10 deg, body levelled by 5 deg, start and stop": {
+  "stand": 2.128,
+  "lost": 0.523,
+  "foot": 214.843,
+  "foot_lost": 307.58,
+  "at": [
+   10,
+   195,
+   0.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   225,
+   2.6,
+   "L2+R3 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.813
+   ],
+   "reach": [
+    1.472,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "80 t, 5.3 t frame, 10 deg, body levelled by 5 deg, sideways": {
+  "stand": 2.273,
+  "lost": 0.612,
+  "foot": 209.485,
+  "foot_lost": 294.691,
+  "at": [
+   10,
+   150,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   135,
+   7.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    7.253,
+    11.662
+   ],
+   "reach": [
+    1.251,
+    1.791
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "80 t, 5.3 t frame, 10 deg, body parallel, pairs ahead": {
+  "stand": 1.93,
+  "lost": 0.348,
+  "foot": 237.441,
+  "foot_lost": 353.267,
+  "at": [
+   10,
+   210,
+   4.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   135,
+   5.6,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.5,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "80 t, 5.3 t frame, 10 deg, body parallel, start and stop": {
+  "stand": 1.93,
+  "lost": 0.322,
+  "foot": 238.575,
+  "foot_lost": 355.789,
+  "at": [
+   10,
+   210,
+   0.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   225,
+   2.6,
+   "L2+R3 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.5,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "80 t, 5.3 t frame, 10 deg, body parallel, sideways": {
+  "stand": 2.073,
+  "lost": 0.411,
+  "foot": 233.935,
+  "foot_lost": 340.861,
+  "at": [
+   10,
+   150,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   135,
+   7.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    8.276,
+    10.66
+   ],
+   "reach": [
+    1.28,
+    1.773
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "80 t, 5.3 t frame, 25 deg, ahead, uphill shift 0.16": {
+  "stand": 1.77,
+  "lost": 0.169,
+  "foot": 265.567,
+  "foot_lost": 379.479,
+  "at": [
+   25,
+   150,
+   15.61,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   135,
+   15.61,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -11.417,
+    29.425
+   ],
+   "reach": [
+    1.276,
+    1.868
+   ],
+   "depth": [
+    1.267,
+    2.133
+   ]
+  }
+ },
+ "80 t, 5.3 t frame, 25 deg, start and stop": {
+  "stand": 1.601,
+  "lost": 0.075,
+  "foot": 272.682,
+  "foot_lost": 397.711,
+  "at": [
+   25,
+   150,
+   23.61,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   225,
+   3.61,
+   "L1 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    -11.417,
+    29.425
+   ],
+   "reach": [
+    1.274,
+    1.868
+   ],
+   "depth": [
+    1.267,
+    2.133
+   ]
+  }
+ },
+ "wrong motion level": [
+  2.333286361880333,
+  0.7039387401203457,
+  146.27038158221936,
+  255.65320484402383
+ ],
+ "wrong motion 10 deg levelled": [
+  2.0866195431141565,
+  0.4956737250947541,
+  162.69825418494725,
+  283.98944154898777
+ ],
+ "wrong motion 10 deg parallel": [
+  1.909120595354716,
+  0.31540710737994265,
+  178.73199475572306,
+  325.92814168327504
+ ],
+ "wrong motion 25 deg": [
+  1.8161910101575653,
+  0.20700097191427158,
+  194.41996334431587,
+  342.4893746288915
+ ]
+}

@@ -170,3 +170,108 @@ This costs walking speed (package B needs 59 mm/s of yaw for 0.25 m/s), landing 
 
 ## 8. My files
 `own_gait.py`, `check_gait.py` (margins); `own_dyn.py`, `check_sf02b.py` (SF02b, one part per run); `check_pl.py` (failure rates); `check_usability.py` (false stops, landings); `check_their_code_deeper.py`, `cone_change.txt` (their code). Results are in the `*_own*.json` files. Each run takes about 10 to 130 s.
+
+## Recheck 1
+Package E, repair 2 (`report.md` of 24 December, params D-32, D-43), and package B's V3 caps (D-44). Own scripts: `own_dyn2.py` (my model, now walking when the fault comes), `check_rc1.py`, `check_rc2.py`, `check_rc3.py`; results `rc1_*.json`, `rc2_*.json`. Loads are settled / peak in kN, limits 373 / 463. They are the worst found in searches of 2 to 14 s a case, so lower bounds. One seed each. Nothing has been tested on hardware.
+
+**Verdict: SF02b holds for the single faults I tried up to 10 deg. It is not closed on 25 deg: one gait computer fault on a landing leg still breaks the limit.**
+
+| Point | State | Severity of what is left |
+|---|---|---|
+| C1, SF02b, up to 10 deg | Closed by calculation | Minor: chain times not measured |
+| **C1, SF02b, 25 deg: landing leg** | **Not closed, new single fault** | **Critical for release on 25 deg** (nobody aboard) |
+| C2, levels claimed | Counting corrected; **e not reached** | **Critical for crew aboard while walking** |
+| V3 without a cap | Fixed by B's caps | Major: a jammed cap, tolerance |
+| Hidden limiter jam | Closed, on conditions | Minor; client need not add the check for this |
+| List of failing combinations | **Not complete** | Major |
+| M1 slow sink; M3 lean sensors | M1 closed: my worst sink is 29 mm of 30, no spare. M3 answered, not recalculated | Minor |
+| M2 independence | Better; leg valves 55 of 65 points | Major |
+| M4 chain times | Open: 75 ms is a budget | Major until measured |
+| M5 rubble | Better, still fails | Major |
+| M6 frozen load signal | Loads pass (mine 326 / 349); found in two steps, not one | Minor |
+| M7 24 V; M8 radio | Closed on paper; types and EMC tests open | Minor |
+| M9 X20 temperature | Closed for set A; set B rating not confirmed | Minor |
+| 10 deg speed | **E's 0.239 is wrong for a levelled body** | Major |
+| 80 t on 25 deg | **Fails, confirmed** | Major: keep 76.5 t |
+
+### 1. SF02b, single faults
+| Fault | 76.5 t: to 10 deg | 25 deg | 80 t: to 10 deg | 25 deg |
+|---|---|---|---|---|
+| Set A, anything to all hips | 228 / 249 | 246 / 260 | 229 / 250 | 250 / 270 |
+| Set B, anything to knees and yaws | 279 / 321 | 284 / 303 | 280 / 362 | 289 / 314 |
+| One leg, all spools, 105 ms or trip | 244 / 274 | 307 / 315 | 243 / 283 | 309 / 318 |
+| Worst commands the check lets through | 264 / 331 | 308 / 327 | 283 / 313 | 323 / 338 |
+| The same, worst leg's load frozen in both sets | 296 / 340 | 296 / 310 | 302 / 349 | 326 / 343 |
+| Set A, landing leg already at 90 % of its load, V3 capped | 321 / 348 | 364 / 375 | 326 / 348 | 360 / 371 |
+| The same at 100 % | 330 / 358 | **375 / 386** | 335 / 360 | **374 / 386** |
+| **Gait computer, wrong command to the landing leg** | 291 / 314 | **469 / 520 FAILS** | 291 / 315 | **490 / 546 FAILS** |
+
+- **The landing leg is the hole.** The check ties only the standing feet to one body motion. The leg whose turn it is may be sent anything (`report.md`, section 3, "Free leg"). Hip out with knee in slides the foot sideways first; the load rises late, the trip comes at 75 to 91 ms, and the valves shut 74 ms after that. The leg follows its (wrong) command, so the movement trip says nothing.
+- It is rare: 42 of 6 264 full-speed commands on 25 deg, in 24 of 232 landings; none on level and 10 deg. With the leg half loaded 10 of 6 264, worst 484 / 545.
+- **Package E's own model shows it too:** 37 of 9 504, worst 451 / 499. E ran one leg with every spool only with a 105 ms stop, and there it passes (mine 306).
+- *Fix:* after touchdown, let the check pass only pressing down with the hip, while knee and yaw follow the body motion. Or stop within 105 ms. Then rerun.
+- **Landing leg part loaded:** E starts all landings at zero load. If set A fails late in the press-down, 25 deg is at the limit with no spare.
+- **Consistent but wrong body motion** (0.06 m, coasting at up to twice the speed, 1 deg more lean): passes. Margin after a lost leg 0.50 m on 10 deg, 0.21 on 25; foot 284 and 342 kN.
+- One shifted sensor misleads one set only; the other still trips (reasoned, not run). Not run either: the same shift in both sets, and a raised leg driven into its neighbour.
+
+### 2. V3: capped and uncapped
+B's caps give 144 + 26 = 170 l/min. The maker's tolerance is +/-10 % (S-B45), so I used 186.
+
+| Case | To 10 deg, 76.5 / 80 t | 25 deg, 76.5 / 80 t |
+|---|---|---|
+| Caps sound, V3 stuck open, then a set A fault | 313 / 347; 318 / 356 | **390 / 423; 385 / 407 FAIL** |
+| One cap jammed open (about 290 l/min, my estimate), then a set A fault | **381 / 428; 395 / 450 FAIL** | **468 / 497; 485 / 508 FAIL** |
+| **No caps, 480 l/min, set A fault alone** | **405 / 535; 425 / 563 FAIL** | **484 / 567; 504 / 592 FAIL** |
+| No caps, V3 stuck open as well | 405 / 539; 425 / 561 | 485 / 658; 504 / 662 |
+
+- **Without the caps one single fault broke the limit even on level ground with crew aboard.** At 76.5 t 2 to 9 % of random set A commands during a landing did so, at 80 t up to 20 %. All package E's V3 and landing results before the caps were too low.
+- With the caps E's V3 figures stand (418 / 436 and 421 / 432 on 25 deg). V3 stuck open still fails there, so its switch is needed. **A jammed cap is a new hidden fault: test the caps with the limiters.**
+- Press-down 230 l/min needs its own run with these tolerances.
+
+### 3. The hidden limiter jam and the client's question
+- 356 / 430 is right as an upper figure, but it is **not the hip limiter.** It is set B with a knee or yaw limiter wide open (356 on 25 deg, 430 on the level). For the hip E has 345 / 367. I get 317 / 343 for the hip and 351 / 390 for knee and yaw. All pass.
+- **Answer: the extra pressure check on the hip outflow is no longer needed to stay inside 373 kN,** if all three are adopted: 26 l/min hip cartridges, split valve buses, command check. Keep the angle test before the walk.
+- **It is needed again** if the hip stays at 38 l/min (wide open 398 / 434, 80 t 419 / 432), or if the 26 cartridge passes more than about 130 l/min when stuck. At 149 l/min I get **396.** The 102 l/min is scaled, not maker data. Ask Danfoss first.
+- E still asks B for that pressure reading (CR-E30). That is good practice, not a condition.
+
+### 4. The list of failing combinations
+| Combination | Independent faults? |
+|---|---|
+| Same error in both sets (E 491; mine 483, 80 t 503; level 413 / 554) | **One** shared fault, not two. Rests wholly on two teams and two makes |
+| V3 stuck, then a set fault | Two; V3 is hidden until its switch reads |
+| Both level valves stuck, then set B | Three, but the two valves share make and oil. E 388 / 442; mine 359 / 394 and 371 / 405, few poses, so E's stands |
+
+**Missing:** the landing leg above (one fault); a jammed V3 cap plus a set fault; 38 l/min hip limiter wide open; press-down 200 l/min on 25 deg (E's own 390); one bus for both sets (E's own 386); oil that holds both stages open.
+
+### 5. Performance levels
+My count, controllers included at an assumed 100 years: SF01 1.5e-7, SF02b 1.3e-7, SF12 2.2e-7, SF23 2.3e-7 per h. **All d; E's figures agree.**
+- **SF02b and SF01: d is not enough with crew aboard while walking.** S2, F2, and P2 because the leg moves in under a second: e. SF01 could be argued to d with the lost-leg margin, but D does not credit it, and two neighbouring legs at once tip the machine.
+- **SF12 and SF23:** e by D's risk graph. The slope changes slowly at 0.25 m/s, so P1 and level d can be argued if the operator has a separate slope display. Only the assessor may accept that.
+- **Radio above 10 deg, nobody aboard: d is enough,** if people are kept out.
+- D-31 already asks for e. **So nobody aboard while walking until then.** With better parts (300, 726, 2 090 years) SF01 and SF02b reach e in my count (8.6 and 7.5e-8); **SF12 and SF23 do not (1.1 and 1.2e-7, E says 9.1 and 9.7e-8).** With 5 % shared cause none does.
+
+### 6. Speed on 10 deg, and the body parallel to the ground
+| Ahead, hip 26, 5 mm/s of height control | Mine | B | E |
+|---|---|---|---|
+| Body levelled by 5 deg | **0.120 m/s** | 0.119 | 0.239 |
+| The same, moving along the body's own plane | 0.238 | - | 0.239 |
+| Body levelled by 2.5 deg | 0.164 | - | - |
+| **Body parallel** | **0.261** | 0.261, engine 0.258 | - |
+
+**B is right.** E's body would run into the slope at 22 mm/s. So 0.25 m/s on 10 deg needs the body parallel, with 3 % spare.
+
+| 10 deg, body parallel, starts included | 76.5 t: calm; wind 20 m/s | 80 t: calm; wind 20 m/s |
+|---|---|---|
+| Standing margin, m (limit 0.30) | 2.04; 1.96 | 1.91; 1.81 |
+| After one more leg lost, m (limit 0) | 0.42; 0.34 (levelled 0.60) | 0.31; 0.22 |
+| Foot after a leg lost, kN | 319; 331 | 359; **373, no spare** |
+| Worst fault run, set or passed command | 282 / 361 | 282 / 361 |
+
+- **It is safe in calculation for crew at 76.5 t.** Lean is 10 deg, trip 21. D's roll-over study tilts gravity, so it already describes this pose.
+- Conditions: E reruns gait and faults in this pose; keep the 8.0 deg crew stop; at 80 t limit wind below 20 m/s; two neighbouring legs lost still tips; the crew condition of section 5 applies.
+
+### 7. 80 t, rubble, 24 V
+- **80 t on 25 deg** with D's centre of mass: steady 380 kN and 0.16 m, starts and stops **399 kN** and 0.07 m (E 385 / 409 and 0.16 / 0.06). Fails. On 10 deg levelled 311 kN and 0.50 m, passes. B also finds the next leg ready after 0.55 s of 0.53.
+- **Rubble:** E's own figures miss 0.25 m/s at 12 mm of give and fail at 20 mm (0.19-0.21; 0.094 on 25 deg). False stops up to 1.8 an hour, 3.1 on 25 deg. Better than before, still unmeasured soil. Sideways on 25 deg 0.027 m/s, not 0.033.
+
+**Required before the next release:** 1. Bind the landing leg in the command check and rerun 25 deg. 2. Add V3 cap jams to the test and the list. 3. Correct the 10 deg speed and choose the body pose. 4. Ask Danfoss for the stuck-open flow. 5. Keep crew off the walking machine until e is shown.
