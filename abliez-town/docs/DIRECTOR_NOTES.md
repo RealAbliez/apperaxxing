@@ -82,3 +82,6 @@ The nearer drone carries an unlit black crate, about (1690,215) at t = 20.5: giv
 # Blind judge (fresh), shot 5 round 3 against round 4: round 3 wins, "slight"
 Lost on the whale: fins clump into one shaggy mass, tail frays. Won on the Wall: soft falloff under HOLD THE SEA, visible outlet of the main fall, one heavier fall at gate 6. Next: round 3's fins and flukes (dissolving only at the tips) on round 4's city. Both: right-hand towers (1290,450) look most like CG, clean faces, uniform window glow.
 Shot 2: the veil over the canyon was measured layer by layer; one plume (seed 7) beside the figure caused all of it. Measure before changing.
+
+# Critic, shot 5, round 4: 8.5/10, only minor problems
+Ragged teal patches in the mist under the title (345,675) and rings round the lamp beside the final E (645,665): both from 8 fixed glow points per lamp, going to 24. Merged flippers (same as the judge). Pale rib blade (155,310), striped pole (1626,400), faint pipe ring (1027,270), orange spot cut by the right edge (1917,500). Keep: dissolving body, falls, moonlit sea.
