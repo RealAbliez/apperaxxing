@@ -103,3 +103,7 @@ Ragged teal mist, checkered mark and speckle in shot 5 came from one density sam
 
 # Blind judge (fresh), shot 5 round 3 against round 5: round 5 wins, "slight, confident of the direction"
 Better: soft slogan glow, towers broken up by finer structure, visible outlet of the main fall, calmer haze. Bring back: darker ground behind the title (330,600), a little warm haze at right (1650,480), slightly cleaner flipper and tail tips. Faults: red ring of the pipe (1028,268) looks stuck on; both: orange mist at gate 6 (1850,530) ends in an abrupt flat lower edge.
+
+# Critic, shot 5, round 5: 8.5/10, only minor problems, none near the focal point
+1 flat lower edge of the orange mist at gate 6 (1860,525), 2 red ring of the burst pipe like a lifebuoy (1027,268), 3 tower lights too dense, 4 plain black slabs (832,620), (1755,780), 5 whale rims a touch too even. Also pale cut-out building (905,560), red streak (1800,592), empty plain lower right. Keep: separate flippers, smoky amber and teal city behind the title, falls, moonlit sea.
+Five full-size rounds done; one polish pass, then the final still.
