@@ -30,10 +30,14 @@ export interface ShotLook {
   };
   /** light that has already bounced around inside the mist */
   haze: { /** radiance the city's own lamps put into the mist at street level where it is busiest, and the height over which it fades */ glow: RGB; glowFall: number; /** same everywhere, however dark the street */ base: RGB; /** moonlit from above: radiance above the mist */ sky: RGB; skyFrom: number; skyTo: number; /** extra toward the moon */ moon: number; /** colour that distance turns it into, and over how many metres */ far: RGB; farDist: number; /** airlight that grows with distance from the lens and has no lamp in it: each plane of houses stands a step paler and bluer than the one before. Colour near and far (radiance), from and to metres, full up to `top` metres above the ground, then fading over `fall` */ deep?: { near: RGB; far: RGB; from: number; to: number; top: number; fall: number; /** how much thicker the mist gets over that stretch */ thick: number } };
+  /** a broad pool of coloured light in the mist with no lamp in it: middle, radius on the ground, half height, radiance at the middle, how much of the amber glow it pushes aside. Smooth however lumpy the mist; a point lamp in lumpy mist draws ragged edges */
+  pool?: { at(t: number): V3; r: number; h: number; color: RGB; hold: number };
   grade: { /** saturation left in the shadows before they are tinted (1 = all): lets the tint win over warm spill */ shadowSat?: number; contrast: number; /** white point: exposed radiance that reaches 1 */ white: number; toe: number; sat: number; shadow: RGB; mid: RGB; high: RGB; /** share of colour bled between channels before the curve: how pale bright lamps burn */ bleed: number };
   /** area of the baked maps on the ground: x0, z0, x1, z1; blur of the glow in metres */ map: [number, number, number, number]; blur: [number, number]; /** below 1 lifts the quieter streets toward the busy ones */ glowGamma: number;
   adjust: Adjust[];
   window?: Window;
+  /** a soft patch of ground whose cool reflections are printed brighter: `gain` per colour channel; anything darker than `from` (linear, exposed) or warm stays as it is */
+  wet?: { at: V3; right: V3; up: V3; gain: RGB; from: number };
   lights: NamedLight[];
 }
 export const SODIUM = lin(PALETTE.sodium), TUNGSTEN = lin(PALETTE.tungsten), GOLD = lin(PALETTE.gold), CORAL = lin(PALETTE.coral), EMBER = lin(PALETTE.ember), MOON = lin(PALETTE.moon), WHALE = lin(PALETTE.whale);

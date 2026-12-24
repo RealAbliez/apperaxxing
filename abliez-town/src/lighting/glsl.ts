@@ -3,7 +3,7 @@ const U = /* glsl */`
 uniform highp sampler3D uLkVol;uniform highp sampler2D uLkSky,uLkMapA,uLkMapB;
 uniform vec4 uLkRect;/* map origin, 1/size */uniform vec4 uLkF1;/* sigma, fall, ground, lumpy */uniform vec4 uLkF2;/* layer, top, 1/soft, billow */uniform vec4 uLkF3;/* air, 1/air fall, steam, 1/steam fall */uniform vec4 uLkF4;/* noise scale xz, noise scale y, steam foot, - */uniform vec3 uLkOff,uLkPh;
 uniform vec3 uLkGlow,uLkBase,uLkASky,uLkFar,uLkMoonD,uLkMoonC,uLkEye;uniform vec4 uLkH;/* 1/glow fall, sky from, 1/(to-from), 1/far distance */
-uniform vec4 uLkD0,uLkD1,uLkD2;/* deep haze: near colour + from, far colour + 1/(to-from), top, 1/fall, thickening */uniform vec3 uLkZen,uLkHor,uLkHalo,uLkHaloD,uLkCloud,uLkCity,uLkBankD,uLkBank;uniform vec4 uLkS;/* cover, bank tightness, cloud drift */
+uniform vec4 uLkD0,uLkD1,uLkD2;/* deep haze: near colour + from, far colour + 1/(to-from), top, 1/fall, thickening */uniform vec4 uLkP0,uLkP1,uLkP2;/* pool: middle + 1/r2, colour + 1/h2, share of amber it pushes aside */uniform vec3 uLkZen,uLkHor,uLkHalo,uLkHaloD,uLkCloud,uLkCity,uLkBankD,uLkBank;uniform vec4 uLkS;/* cover, bank tightness, cloud drift */
 `;
 /** also usable alone by our own forward shaders: they get the whole look */
 export const LOOK_GLSL = U + /* glsl */`
@@ -35,6 +35,7 @@ vec3 fogAmbient(vec3 p,vec3 v){
   vec3 warm=g.rgb*uLkGlow*exp(-max(h,0.)*uLkH.x),sky=uLkASky*mix(.18,1.,s)*(1.+uLkMoonC.x*m);
   float far=1.-exp(-distance(p,uLkEye)*uLkH.w);
   vec3 deep=vec3(0.);if(uLkD1.w>0.){float u=clamp((distance(p,uLkEye)-uLkD0.w)*uLkD1.w,0.,1.);deep=mix(uLkD0.rgb,uLkD1.rgb,u)*u*exp(-max(h-uLkD2.x,0.)*uLkD2.y);}
+  if(uLkP0.w>0.){vec3 q=p-uLkP0.xyz;float g=exp(-dot(q.xz,q.xz)*uLkP0.w-q.y*q.y*uLkP1.w);deep+=uLkP1.rgb*g;warm*=1.-uLkP2.x*g;}
   return deep+warm*mix(vec3(1.),vec3(.80,.86,1.),far)+uLkBase*(1.-s)+mix(sky,sky*uLkFar,far);
 }
 /* fog droplets: a strong forward lobe and a weak backward one */
@@ -48,6 +49,11 @@ float fogPhase(float c){return mix(lkHg(c,uLkPh.z),lkHg(c,uLkPh.x),uLkPh.y);}
 export const GRADE_GLSL = /* glsl */`
 uniform vec4 uLkG1;/* contrast, white, toe, saturation */uniform vec4 uLkG2;/* bleed, curve b, curve c, shadow saturation */uniform vec3 uLkGS,uLkGM,uLkGH;uniform highp sampler2D uLkSky;
 uniform vec4 uLkW0,uLkW1,uLkW2;/* window: middle and on/off; picture -> window; gain, weak from, weak gain, stain */
+uniform vec4 uLkV0,uLkV1,uLkV2;/* wet patch: middle and on/off; picture -> patch; gain, darkest */
+vec3 lkWet(vec3 c,vec2 uv){
+  if(uLkV0.z<.5)return c;vec2 d=uv-uLkV0.xy,w=vec2(dot(uLkV1.xy,d),dot(uLkV1.zw,d));float m=exp(-1.2*dot(w,w)),hi=max(c.r,max(c.g,c.b));
+  return c*mix(vec3(1.),uLkV2.rgb,m*smoothstep(-.15,.2,(c.b-c.r)/max(hi,1e-5))*smoothstep(uLkV2.w,uLkV2.w*4.,hi));
+}
 vec3 lkWindow(vec3 c,vec2 uv){
   if(uLkW0.z<.5)return c;vec2 d=uv-uLkW0.xy,w=vec2(dot(uLkW1.xy,d),dot(uLkW1.zw,d)),a=abs(w);float m=smoothstep(1.03,.96,a.x)*smoothstep(1.08,.92,a.y);if(m<=0.)return c;
   float n=textureLod(uLkSky,w*vec2(.42,.10)+.37,1.).r,n2=textureLod(uLkSky,w*vec2(1.7,.16)+.11,0.).g,wk=smoothstep(uLkW2.y-.16,uLkW2.y+.16,w.x);
@@ -56,7 +62,7 @@ vec3 lkWindow(vec3 c,vec2 uv){
 }
 vec3 lkCurve(vec3 x){vec3 z=pow(x,vec3(uLkG1.x));return z/(z*uLkG2.y+uLkG2.z);}
 vec3 grade(vec3 c,vec2 uv){
-  c=max(lkWindow(c,uv),0.);float cool=min(c.g,c.b)-c.r,whale=clamp(cool/max(max(c.g,c.b),1e-5)*1.7-.25,0.,1.)*smoothstep(.015,.12,c.g);
+  c=max(lkWet(lkWindow(c,uv),uv),0.);float cool=min(c.g,c.b)-c.r,whale=clamp(cool/max(max(c.g,c.b),1e-5)*1.7-.25,0.,1.)*smoothstep(.015,.12,c.g);
   float mx=max(c.r,max(c.g,c.b)),l0=dot(c,vec3(.25,.60,.15));/* the hotter the light, the more it spills into the other layers */float bl=uLkG2.x*(.35+.65*smoothstep(.12,3.,mx));c=mix(c,vec3(l0),bl*(1.-.45*whale));
   vec3 y=lkCurve(c);float l=dot(y,vec3(.2126,.7152,.0722));y=max(mix(vec3(l),y,uLkG1.w*mix(1.,.90,smoothstep(.35,.95,l))),0.);
   float s=1.-smoothstep(0.,.21,l),h=smoothstep(.30,.85,l),m=1.-s-h;y=mix(vec3(l),y,mix(1.,uLkG2.w,max(s,0.)*(1.-whale)));vec3 t=uLkGS*max(s,0.)+uLkGM*max(m,0.)+uLkGH*h;t=mix(t,vec3(1.),whale*.85);y*=t;

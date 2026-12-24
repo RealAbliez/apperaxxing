@@ -5,7 +5,7 @@ const L: ShotLook = {
   moon: { az: -1, el: 52, color: tone(MOON, 1), power: 1.5, size: 0.05 },
   dome: 9,
   sky: { zenith: hex('#12304a', 0.024), horizon: hex('#1f4256', 0.034), halo: 0.12, haloColor: tone([0.60, 0.72, 0.86], 1), cover: 0.6, cloud: hex('#456a86', 0.036), city: hex('#C8601A', 0.004), bank: [-110, 30], bankColor: [0, 0, 0], bankTight: 5 },
-  fog: { sigma: 0.0040, fall: 17, ground: 14, layer: 0, top: 10, soft: 6, billow: 6, air: 0.0006, airFall: 400, tile: [19, 10], lumpy: 1, wind: [0.12, 0.30, 0.22], steam: 0, steamY: 14.6, steamFall: 2.2, puffs: [], g1: 0.70, share: 0.5, g2: -0.1 },
+  fog: { sigma: 0.0040, fall: 17, ground: 14, layer: 0, top: 10, soft: 6, billow: 6, air: 0.0006, airFall: 400, tile: [19, 10], lumpy: 1, wind: [0.12, 0.30, 0.22], steam: 0.24, steamY: 14, steamFall: 1.5, puffs: [[5.5, -55, 5.5, 1], [2.2, -57, 5, 0.8], [9.2, -58, 5, 0.7]] /* a low sheet of mist behind the crowd, in front of the houses. It ends below the eaves, so the tower stays clear */, g1: 0.70, share: 0.5, g2: -0.1 },
   haze: { glow: [0.006, 0.006, 0.006], glowFall: 16, base: hex('#1f5563', 0.0022), sky: hex('#22525c', 0.008), skyFrom: 12, skyTo: 70, moon: 1.0, far: [0.72, 1.04, 1.08], farDist: 160,
     // the depth of the canyon: ink near, slate far, dark again toward the top of the frame
     deep: { near: hex('#234f66', 0.95), far: hex('#4a7a96', 1.10), from: 40, to: 125, top: 11, fall: 13, thick: 0.6 } },
@@ -18,6 +18,8 @@ const L: ShotLook = {
     { match: '', gain: 2.2, fog: 0.4, at: [5.6, 16, -31, 6.5] }, // the stalls on the right: a second, lower pool
   ],
   // LOWTIDE NOODLES, held under the hero: a quarter down, its right-hand tube tired, rust-water along the lower edge
+  // the sky in the wet deck between the menu board and the crates
+  wet: { at: [1.14, 14, -28], right: [0.44, 0, 0], up: [0.59, 0, -3.2], gain: [1.1, 1.4, 1.66], from: 0.02 },
   window: { at: [-2.67, 17.1, -28.7], right: [1.32, 0, 0.17], up: [0, 0.40, 0], gain: 0.74, weak: [0.42, 0.72], stain: 0.7 },
   lights: [
     { name: 'k-rim', pos: [1.05, 18.0, -31.8], aim: [-1.05, 15.3, -24.6], cone: [16, 34], color: tone(TUNGSTEN, 1), power: 26, radius: 0.22, key: true, shadow: true, fog: 0.3 },
