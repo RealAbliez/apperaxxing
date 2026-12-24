@@ -23,6 +23,9 @@ class Buffers {
 interface Job { city: City; o: RenderOpts; cfg: RendererConfig; def: ShotDef; plan: LightPlan; i: number; N: number; full: [number, number]; win: [number, number, number, number]; out: [number, number, number, number]; mir: { x: number; y0: number; y1: number } | null; view: DebugView }
 const VIEWS: Record<string, [number, 'g0' | 'g1' | 'g2' | 'dist' | 'lit' | 'hdr']> = { albedo: [1, 'g0'], normal: [2, 'g1'], rough: [3, 'g0'], emissive: [1, 'g2'], depth: [4, 'dist'], light: [1, 'lit'], sky: [1, 'lit'], reflect: [1, 'hdr'], fog: [1, 'hdr'] };
 const CUBE: [V3, V3, V3][] = [[[0, 0, -1], [0, -1, 0], [1, 0, 0]], [[0, 0, 1], [0, -1, 0], [-1, 0, 0]], [[1, 0, 0], [0, 0, 1], [0, 1, 0]], [[1, 0, 0], [0, 0, -1], [0, -1, 0]], [[1, 0, 0], [0, -1, 0], [0, 0, 1]], [[-1, 0, 0], [0, -1, 0], [0, 0, -1]]];
+/** Films with few passes: slide the dither of fog, reflections and shadows a little every frame (evenly, so that a few neighbouring frames together are smooth).
+ *  Left alone it would stay in the same place on the screen, like a dirty window. Pixel, lens, shutter and lamp samples stay fixed: edges and small lamps must not twinkle. */
+const moveNoise = (frame: number, ...pairs: [number, number][]) => { const g = [.7548776662, .5698402910, .8191725134, .6710436067, .5497004779, .8566748839, .7338918566, .6287067210, .5385972572, .8812714616]; pairs.forEach((p, k) => { p[0] = (p[0] + frame * g[2 * k]) % 1; p[1] = (p[1] + frame * g[2 * k + 1]) % 1; }); };
 const V = (value: unknown) => ({ value }), v3 = () => V(new THREE.Vector3()), v4 = () => V(new THREE.Vector4()), v2 = () => V(new THREE.Vector2()), m4 = () => V(new THREE.Matrix4());
 
 export class FilmRenderer implements FilmRendererAPI {
@@ -125,7 +128,7 @@ export class FilmRenderer implements FilmRendererAPI {
     const fresh = i === 0 || !cfg.reuse, mirror = fresh && i % cfg.mirrorEvery === 0; if (j.mir && !mirror) mv = this.mirEye; else if (j.mir) { mv = this.mirEye.mirrorOf(e, def.reflectY!); mv.crop(-j.mir.x, j.mir.x, j.mir.y0, j.mir.y1); mv.clipBelow(def.reflectY! + 0.0005).finish(); }
     e.P.set(uncropped); const [wx, wy, ww, wh] = j.win; e.crop(2 * wx / W - 1, 2 * (wx + ww) / W - 1, 2 * wy / H - 1, 2 * (wy + wh) / H - 1).finish();
     // per-pass numbers
-    const a = sample2(i, DIM.noise), b = sample2(i, DIM.misc), c = sample2(i, DIM.ssr), f = sample2(i, DIM.fog), r = sample2(i, DIM.refl); u.uS0.value.set(a[0], a[1], b[0], b[1]); u.uS1.value.set(b[1], c[1], c[0], f[0]); u.uS2.value.set(r[0], r[1], f[1], c[0]); u.uN.value = N;
+    const a = sample2(i, DIM.noise), b = sample2(i, DIM.misc), c = sample2(i, DIM.ssr), f = sample2(i, DIM.fog), r = sample2(i, DIM.refl); if (cfg.moveNoise) moveNoise(Math.round(o.t * 24), a, b, c, f, r); u.uS0.value.set(a[0], a[1], b[0], b[1]); u.uS1.value.set(b[1], c[1], c[0], f[0]); u.uS2.value.set(r[0], r[1], f[1], c[0]); u.uN.value = N;
     // lights and shadow maps
     const vis: Visit[] = j.plan.passes[i]; let slots = 0; const mp = def.reflectY; u.uNL.value = this.lights.fill(vis, time, p => { if (!mv) return 0; const q = mv.project(p); if (!q || p[1] < mp!) return 0; return Math.min(1, Math.max(0, (1 - Math.max(Math.abs(q[0]), Math.abs(q[1]))) / 0.04)); }, v => v.shadow && slots < MAX_SLOTS ? slots++ : -1, !fresh); this.rows(); G.mark('update');
     if (fresh) this.moonSetup(j, i, N); G.mark('moon'); this.shadows.begin(); this.domeSetup(j, i, N, true); G.mark('dome');
