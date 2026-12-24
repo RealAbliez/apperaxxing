@@ -75,6 +75,9 @@ flat out vec4 vCol;flat out vec3 vW;out float vPx;
 float h1(float p){p=fract(p*.1031);p*=p+33.33;p*=p+p;return fract(p);}
 float h2(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 vec3 n3(vec3 p){return vec3(sin(p.y*1.7+p.z*.9)+sin(p.z*2.3-p.x),sin(p.z*1.5+p.x*1.1)+sin(p.x*2.1-p.y*1.3),sin(p.x*1.9+p.y*.8)+sin(p.y*2.5-p.z*1.2))*.5;}
+float vn(float x){float i=floor(x),f=x-i;return mix(h1(i),h1(i+1.),f*f*(3.-2.*f));}
+/* how strongly an edge is drawn along its length: full in places, gone in others, and the pattern creeps */
+float patchy(float u,float rg,float t,float s){float x=u*(rg<.5?13.:6.5)+s+t*.16;return smoothstep(.36,.66,.50*vn(x)+.32*vn(x*2.7+5.)+.18*vn(x*7.1+9.));}
 vec4 bil(sampler2D s,float u,float v,float r0,float n){vec2 q=vec2(clamp(u,0.,1.)*511.,r0+clamp(v,0.,1.)*(n-1.));vec2 f=fract(q);ivec2 i=ivec2(q),j=min(i+1,ivec2(511,int(r0+n-1.)));return mix(mix(texelFetch(s,i,0),texelFetch(s,ivec2(j.x,i.y),0),f.x),mix(texelFetch(s,ivec2(i.x,j.y),0),texelFetch(s,j,0),f.x),f.y);}
 /* spine: a travelling wave that grows toward the tail, same formula as layout/routes.ts whaleSpine */
 float spineA(float z){return max(0.,.25+z/150.);}
@@ -83,9 +86,18 @@ void bend(inout vec3 p,inout vec3 n,float zs,float t){vec2 y=spineY(zs,t);float 
 void main(){
   float mir=step(3.5,aP.z)*-2.+1.,rg=aP.z-(mir<0.?4.:0.),cls=aP.w,t=uT,age=0.;
   if(cls>1.5){float life=11.;age=fract(t/life+aR.z)*life;t-=age;}
-  float sp=rg<.5?.021:rg<1.5?.034:.055,u=fract(aP.x+(cls>1.5?0.:t*sp*(.75+.5*aR.w))),v=aP.y,ends=smoothstep(0.,.02,u)*smoothstep(1.,.96,u);
+  float sp=(cls>1.5?0.:rg<.5?.021:rg<1.5?.034:.055)*(.75+.5*aR.w),v=aP.y;
+  /* edges: ed = (leading, trailing or back). Where the line is weak its points let go, stay in the air the whale has left, and thin out behind it */
+  float k1=h1(aR.z*613.+aR.w*97.),k2=h1(aR.x*441.+aR.z*53.),sd=rg*17.3+(mir<0.?40.:0.),gone=0.,pt=1.;vec2 ed=vec2(0.);
+  if(cls<.5){float c=cos(v*6.2831853),ba=abs(v*2.-1.)*3.14159;ed=rg<.5?vec2(0.,exp(-ba*ba/.04)):vec2(smoothstep(.72,.97,c),smoothstep(.60,.95,-c));
+    float es=sd+(ed.x>ed.y?7.:0.),TL=46./max(uSpeed.z,1.),life=1.6*TL,a=fract(t/life+k1)*life-.6*TL,tq=a>0.?t-a:t,uq=fract(aP.x+tq*sp),tip=rg<.5?0.:smoothstep(.80,1.,uq);
+    float pr=max(ed.y*(rg<.5?.45:.95),max(ed.x*.40,tip*.7))*(1.-.85*patchy(uq,rg,tq,es));if(a>0.&&k2<pr){gone=a;t=tq;}
+    pt=patchy(fract(aP.x+t*sp),rg,t,es);}
+  float u=fract(aP.x+t*sp),ends=smoothstep(0.,.02,u)*smoothstep(1.,.96,u);
   v+=(rg<.5?.0035:.006)*sin(u*21.+aR.z*6.28+t*.23)*(.3+aR.w);if(rg<.5)v=fract(v);
+  float E=max(ed.x,ed.y);if(rg>.5&&k2>.35)v+=(k1-.5)*.24*E*vn(u*9.+sd+31.-t*.1);
   float r0=rg<.5?0.:rg<1.5?256.:352.,n=rg<.5?256.:96.;vec4 A=bil(uA,u,v,r0,n),B=bil(uB,u,v,r0,n);vec3 p=A.xyz,N=normalize(B.xyz+1e-5),plate=vec3(0.);float bri=A.w*ends;
+  if(cls<.5){bri*=mix(1.,rg<.5?mix(.16,1.,pt):mix(ed.x>ed.y?.13:.03,1.05,pt),E);if(rg>.5)bri*=mix(1.,(.12+.88*pt)*mix(1.,.45,smoothstep(.7,1.,u)),smoothstep(.45,.9,u));}
   if(cls>.5&&cls<1.5){float h=-log(max(aR.x,.002))*3.2;vec3 d=n3(p*.05+vec3(0,t*.11,aR.z*9.));p+=N*h+d*(1.2+h*.5);bri=.09+.10*A.w;}
   if(rg<.5){bend(p,N,p.z,t);}
   else if(rg<1.5){float w=u*u;p.y+=(mir>0.?uBend.x:uBend.y)*w*${FLIPPER.toFixed(1)};vec4 q=(mir>0.?uFR:uFL)*vec4(p,1.);N=mat3(mir>0.?uFR:uFL)*N;if(mir<0.)N=N;p=q.xyz;}
@@ -97,13 +109,15 @@ void main(){
   float jit=(cls<.5?(rg<.5?.5:.9):1.4);p+=(vec3(h1(aR.z*917.),h1(aR.w*533.),h1(aR.x*771.+aR.z*37.))-.5)*jit;
   float fade=1.;
   if(cls>1.5){p.z+=uSpeed.z*age;vec3 d=n3(p*.028+vec3(aR.z*20.,uT*.05,aR.w*13.));p+=d*(.6+2.6*age)+vec3((aR.w-.5)*age*5.,-.5*age+(aR.x-.5)*age*5.5,(h1(aR.y*331.)-.5)*age*9.);fade=exp(-age*.42)*smoothstep(0.,.6,age);bri=(.25+.7*A.w)*(.5+aR.y);}
+  if(gone>0.){float D=uSpeed.z*gone*gone/(gone+2.76/max(uSpeed.z,1.))*(.30+.70*aR.x)*(.35+1.1*vn(u*19.+sd+3.));vec3 d=n3(p*.06+vec3(0,uT*.1,0));p+=vec3(d.x*.20+(k1-.5)*.09,d.y*.24+(h1(aR.y*331.)-.5)*.11,1.)*D;fade=exp(-D/15.)*smoothstep(60.,40.,D);bri=.30+.5*bri+.45*aR.y*aR.y;}
   vec4 w=uM*vec4(p,1.);vec3 Nw=normalize(mat3(uM)*N),V=uCam-w.xyz;float dist=length(V);V/=dist;
   /* rain interference: thin horizontal bands slip sideways and drop out, then heal */
   vec3 R=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);float tear=0.,drop=1.;
   for(int k=0;k<2;k++){float bh=k==0?2.2:7.,id=floor(w.y/bh+float(k)*.37),ph=uT*(k==0?1.35:.55)+h1(id+31.*float(k))*7.,ce=floor(ph),fr=fract(ph),on=step(k==0?.86:.91,h2(vec2(id,ce)));float en=on*exp(-fr*5.)*smoothstep(0.,.05,fr);tear+=en*(h2(vec2(id,ce+9.))-.5)*(k==0?9.:6.);drop*=1.-en*(k==0?.85:.6);}
   w.xyz+=R*tear;
-  float nv=dot(Nw,V),face=mix(.10,1.,smoothstep(-.2,.4,nv)),rim=1.+.7*pow(1.-abs(nv),3.);if(cls>.5)face=.75,rim=1.;
-  if(rg>.5&&cls<.5)face=mix(.5,1.,smoothstep(-.3,.3,nv));
+  float nv=dot(Nw,V),face=mix(.10,1.,smoothstep(-.2,.4,nv)),rim=1.+.7*pow(1.-abs(nv),3.);if(cls>.5||gone>0.)face=.75,rim=1.;
+  else if(rg<.5){float x=u*11.+(aP.y>.5?3.:60.)+t*.13,k=smoothstep(.36,.70,.6*vn(x)+.4*vn(x*3.3+4.));rim=1.+.7*k*pow(1.-abs(nv),3.);face*=mix(clamp(abs(nv)*2.6,.22,1.),1.,k*.75);} /* the round body piles its points up at the outline: let that line come and go */
+  if(rg>.5&&cls<.5&&gone<=0.)face=mix(.5,1.,smoothstep(-.3,.3,nv));
   float spark=step(.985,aR.y)*3.2*(.55+.45*sin(uT*(1.2+aR.w*2.)+aR.z*40.)),tw=.8+.2*sin(uT*(.8+2.*aR.w)+aR.z*60.);
   float open=1.;if(rg>1.5&&cls<1.5){float fo=abs(dot(normalize(mat3(uM)*plate),V));open=clamp(fo*2.1,.16,1.);} /* a blade seen on edge piles its points up: they share the light of the area they cover */
   float I=open*bri*face*rim*(.35+1.3*aR.x*aR.x+spark)*tw*drop*fade*uGain;

@@ -75,3 +75,6 @@ Better: falls that read as water, no blown lamp, lit gatehouses, winch wheels, f
 # Critic, shot 5, round 3: 8.5/10 ("holds as a big-budget film frame at normal viewing size", only minor problems)
 Orange ball with a hard rim (1582,497) first; plank-like left ribs; falls start from blank wall; gates 8 and 6 alike; neon-like whale tail; speckle over SEA; drone blob (1693,520). Keep: large fall, moonlit sea with ships, Tether interior.
 Critic and judge differ on the Tether openings (restrained / too dark): three largest +30 %. Round 3 = state of commit aedd416.
+
+# To do in shot 4 (step 5)
+The nearer drone carries an unlit black crate, about (1690,215) at t = 20.5: give it a lamp or a readable shape. Re-check the falls and the whale's new edges at full size.
