@@ -8,7 +8,7 @@ export const R = WALL.radius;
 export type BayType = 'flat' | 'arch' | 'slots' | 'gate' | 'pipes' | 'plug' | 'letters';
 export interface Terrace { y: number; d: number }
 export interface Bay { s0: number; s1: number; type: BayType; sec: number; seed: number; gate?: number }
-export interface Buttress { s: number; w: number; kind: 'major' | 'rib' | 'shaft'; d: number; slim?: boolean; /** snapped off at `top` */ broken?: boolean; /** a break placed by hand where a camera looks: a spalled corner or a length gone altogether, from y0 to y1 */ hurt?: { kind: 'spall' | 'gap'; y0: number; y1: number }; /** 0 = never built, or gone */ top: number; seed: number; sec: number }
+export interface Buttress { s: number; w: number; kind: 'major' | 'rib' | 'shaft'; d: number; slim?: boolean; /** snapped off at `top` */ broken?: boolean; /** 0..1, how far this rib sinks into shadow */ dim?: number; /** a break placed by hand where a camera looks: a spalled corner or a length gone altogether, from y0 to y1 */ hurt?: { kind: 'spall' | 'gap'; y0: number; y1: number }; /** 0 = never built, or gone */ top: number; seed: number; sec: number }
 export interface Section { s0: number; s1: number; terraces: Terrace[]; tone: T3; seed: number; damp: number }
 export interface Gate { a: number; w: number; h: number; sill: number; label: string }
 export interface Leak { /** lip where water leaves the concrete */ pos: V3; /** unit vector away from the Wall */ out: V3; width: number; /** metres it falls before it hits a ledge or the foot */ fall: number; /** 0..1: 1 = a gate that never closed, 0.2 = a weep that wets the wall */ strength: number; a: number; kind: 'gate' | 'plug' | 'sluice' | 'crack' }
@@ -47,6 +47,7 @@ function plan() {
   butts.forEach((B, i) => { const h = (k: number) => hash2(B.seed % 9973, k); if (B.kind === 'major') { if (!B.slim) B.w *= lerp(0.72, 1.55, h(1) ** 1.4); return; } const west = B.s < 300; /* the marching row left of the Spindle keeps its beat */ if (bays[i].type === 'letters' || (!west && h(2) < 0.2)) { B.top = 0; return; } B.s += (h(3) - 0.5) * (west ? 12 : 30); B.w *= Math.exp(west ? lerp(-0.22, 0.34, h(4)) : lerp(-0.45, 0.5, h(4))); B.d *= lerp(0.9, 1.6, h(5)); if (h(6) < (west ? 0.1 : 0.28)) { B.broken = true; B.top = lerp(260, 640, h(7)); } });
   // the breaks one can see over the whale and between the towers in shot 5, one to a rib, never two alike side by side
   for (const [i, kind, y0, y1] of [[10, 'spall', 640, 742], [11, 'gap', 668, 726], [13, 'spall', 742, 872], [18, 'gap', 560, 622], [21, 'spall', 430, 540], [32, 'spall', 690, 800], [35, 'gap', 690, 752], [39, 'spall', 540, 640]] as const) { const B = butts[i]; if (B && B.top > 0) { B.hurt = { kind, y0, y1 }; B.broken = false; if (B.top < y1 + 60) B.top = 955; } }
+  for (const [i, k] of [[9, 0.8], [12, 0.85], [16, 0.8], [22, 0.6]] as const) if (butts[i]) butts[i].dim = k; // some of the marching row stand in the shade of their neighbours
   // a gate's section must not have terraces across the leaf
   for (const b of bays) if (b.type === 'gate' || b.type === 'letters' || b.type === 'plug') sections[b.sec].terraces = sections[b.sec].terraces.filter(t => t.y < 330 || t.y > 850);
   const secAt = (q: number) => { for (const x of sections) if (q >= x.s0 && q < x.s1) return x; return sections[q < 0 ? 0 : sections.length - 1]; };
@@ -69,6 +70,14 @@ function plan() {
   return { sections, bays, butts, stains, leaks, bins, secAt, zAt, wp };
 }
 export const PLAN = plan();
+/** what the water comes out of. s, y = the lip */
+export interface Source { s: number; y: number; w: number; kind: 'crack' | 'pipe' | 'plug' | 'sluice'; seed: number }
+/** every fall that is not a gate or the old plug needs a wound to come from. The first is the great fall of shot 5, whose place is fixed in atmos/reveal.ts (HERO) */
+export const SOURCES: Source[] = [{ s: 886, y: 784, w: 19, kind: 'crack', seed: 3 }, ...PLAN.leaks.filter(l => l.kind === 'crack' || l.kind === 'sluice').filter(l => !PLAN.bays.some(b => b.type === 'plug' && l.a * R > b.s0 && l.a * R < b.s1)).map((l, i): Source => ({ s: l.a * R, y: l.pos[1], w: Math.max(l.width, 6), kind: l.kind === 'sluice' ? 'sluice' : (['pipe', 'crack', 'plug'] as const)[i % 3], seed: 10 + i }))];
+for (const q of SOURCES) { if (Math.abs(q.s + 718) < 12) q.kind = 'pipe'; if (Math.abs(q.s - 3638) < 12) q.kind = 'plug'; }
+const wounds = new Map<number, Source[]>(); for (const q of SOURCES) for (let i = Math.floor((q.s - 130) / 60); i <= Math.floor((q.s + 130) / 60); i++) wounds.set(i, [...(wounds.get(i) ?? []), q]);
+/** the wet round a wound: a black halo, then a stain that widens as it runs down. 1 = dry */
+export function wet(s: number, y: number) { let k = 1; for (const q of wounds.get(Math.floor(s / 60)) ?? []) { const u = s - q.s, v = y - q.y - 6, g = q.w > 15 ? 98 : 26 + q.w * 2.2, n = 0.55 + 0.9 * noise2(s / 13 + q.seed, y / 80, 3); if (v > -20) k = Math.min(k, lerp(0.2, 1, smoothstep(0.45, 1.25, Math.hypot(u, v * 0.62) / (g * n)))); else { const h = (g * 0.72 - v * 0.055) * n, f = smoothstep(620, 90, -v); k = Math.min(k, lerp(1, lerp(1, 0.24, f), smoothstep(1.3, 0.55, Math.abs(u) / h))); } } return k; }
 /** where water leaves the Wall. Agent 8 hangs waterfalls here */
 export const LEAKS: Leak[] = PLAN.leaks;
 
@@ -80,7 +89,7 @@ export function rake(s: number, y: number) { let k = 1; for (const B of PLAN.but
 /** painted tone of the concrete, sRGB tint, at arc length s and height y. `pour` shifts it per lift */
 export function tone(s: number, y: number, pour = 0, open = false): T3 {
   const sec = PLAN.secAt(s), m = fbm2(s / 230, y / 340, 4, 11), m2 = fbm2(s / 34, y / 120, 3, 23), v = noise2(s / 7.5, y / 300, 5), v2 = noise2(s / 19, y / 420, 6);
-  let k = 0.9 + (m - 0.5) * 1.05 + (m2 - 0.5) * 0.42 + pour; k *= campaign(sec, s, y); if (open) k *= 0.42 + 0.58 * rake(s, y); { const q = Math.abs(s - LETTERS.a * R) / (LETTERS.w / 2); if (q < 1.3 && y > 440 && y < 900) k = lerp(k, 0.5 * k * 0.66 / Math.max(...sec.tone), smoothstep(440, 580, y) * smoothstep(900, 780, y) * smoothstep(1.3, 0.92, q + 0.2 * (noise2(s / 40, y / 60, 9) - 0.5))); } for (let i = 1; i < 3; i++) { const g = GATES[i], u = Math.abs(s - g.a * R), v = y - g.sill - g.h; if (u < 62 && v > 50 && v < 172) k *= lerp(1, 0.36, smoothstep(62, 50, u) * smoothstep(50, 62, v) * smoothstep(172, 158, v)); } /* dark plate behind a gate's number */ const c: T3 = [sec.tone[0] * k, sec.tone[1] * k, sec.tone[2] * k];
+  let k = 0.9 + (m - 0.5) * 1.05 + (m2 - 0.5) * 0.42 + pour; k *= campaign(sec, s, y); if (open) k *= 0.42 + 0.58 * rake(s, y); { const q = Math.abs(s - LETTERS.a * R) / (LETTERS.w / 2); if (q < 1.3 && y > 440 && y < 900) k = lerp(k, 0.5 * k * 0.66 / Math.max(...sec.tone), smoothstep(440, 580, y) * smoothstep(900, 780, y) * smoothstep(1.3, 0.92, q + 0.2 * (noise2(s / 40, y / 60, 9) - 0.5))); } for (let i = 1; i < 3; i++) { const g = GATES[i], u = Math.abs(s - g.a * R), v = y - g.sill - g.h; if (u < 72 && v > 48 && v < 190) k *= lerp(1, 0.24, smoothstep(72, 58, u) * smoothstep(48, 60, v) * smoothstep(190, 176, v)); } /* dark plate behind a gate's number */ const c: T3 = [sec.tone[0] * k, sec.tone[1] * k, sec.tone[2] * k];
   const mix = (t: T3, w: number) => { w = clamp(w); c[0] += (t[0] - c[0]) * w; c[1] += (t[1] - c[1]) * w; c[2] += (t[2] - c[2]) * w; };
   mix(DAMP, smoothstep(0.56, 0.82, v) * 0.36 * (0.3 + 0.7 * sec.damp)); mix(LIME, smoothstep(0.7, 0.9, v2) * 0.24);
   for (const t of sec.terraces) { const d = t.y - y; if (d > 0 && d < 130) mix(DAMP, smoothstep(130 * (0.25 + 0.75 * noise1(s / 11, t.y | 0)), 0, d) * 0.6); }
@@ -90,7 +99,7 @@ export function tone(s: number, y: number, pour = 0, open = false): T3 {
     if (y > t.y0 || y < t.y1) continue; const u = (t.y0 - y) / (t.y0 - t.y1), wob = (noise1(y / 70, t.seed) - 0.5) * t.w * 0.7, wd = t.w * (0.55 + 0.6 * noise1(y / 95, t.seed + 7)) * (t.kind === 'lime' ? 0.8 + 0.5 * u : 1), x = Math.abs(s - t.s - wob) / wd; if (x > 1.5) continue;
     const e = smoothstep(1.35, 0.35, x + 0.5 * (noise2(s / 5.5, y / 150, t.seed) - 0.5)), f = smoothstep(0, 0.03, u) * (1 - smoothstep(0.45 + 0.4 * noise1(s / 6, t.seed + 3), 1, u)); mix(t.kind === 'damp' ? DAMP : t.kind === 'lime' ? LIME : t.kind === 'algae' ? ALGAE : RUST, e * f * t.k);
   }
-  return [curve(c[0]), curve(c[1]), curve(c[2])];
+  const q = open ? wet(s, y) : 1; return [curve(c[0] * q), curve(c[1] * q), curve(c[2] * q)]; // the wet of an open wound lies over every older stain
 }
 /** the material multiplies concrete by the tint as is, so the painted tone is opened up here: stains stay deep, lime stays bright */
 const curve = (v: number) => 0.02 + 0.97 * (1 - Math.exp(-2.5 * Math.max(0, v) ** 2.1));
