@@ -1,5 +1,7 @@
 # C1: six legs, central diesel, hydraulic (fix 1, against calculator and requirements P1-0.4)
 
+> **Lead note after recheck D.** A 74 kN chain-force cap was added so R13 holds if the chain slows; at that cap LC1 is 1.51 / 1.42 and output at 100 MPa is 9.1-16.8 t/h. Checked at 480 instants, the leg-loss margin is 0.032 m on 25 deg and 0.007 m on the level, and a sudden loss can tip the machine. R09 is **not demonstrated**. Not selected.
+
 ## 1. What changed and why
 Independent review found the leg cylinders over pressure inside their own stance range, the mass 5-6 t light, and a machine that could go over after losing a leg if the ground under the lifted foot was 0.15 m low. All three are fixed on paper. The price is 11 t.
 

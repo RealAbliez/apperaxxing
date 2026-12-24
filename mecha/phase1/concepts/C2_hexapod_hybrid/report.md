@@ -1,4 +1,6 @@
 # C2 hexapod, series hybrid, KR 165 drum: Phase 1 report
+
+> **Lead note.** Not carried forward. R10 is **not assessable**, not a pass: KEMROC's mining page limits KR cutters to 80 MPa (review B1). This concept was not redesigned to the P1-0.4 limits.
 Calculator revision P1-0.2. `results.json` is unedited firstpass output; "X§n" is section n of `extra_calcs.py` output. Grades: A read at source, B search excerpt, C trade press, TV = TO VERIFY.
 
 ## 1. Verdict

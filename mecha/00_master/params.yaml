@@ -1,6 +1,6 @@
 # MASTER PARAMETER FILE. Owner: lead engineer only. Sub-agents: read only; send change requests.
 # Every value: value, unit, basis (S = source id in sources/SOURCES.md, A = assumption, D = decision, C = calculated).
-meta: {project: Legged mining mecha, revision: P1-0.4, status: Phase 1 baseline, units: "SI (t, kN, kW, MPa, m, deg where named)"}
+meta: {project: Legged mining mecha, revision: P1-0.5, status: Phase 1 baseline, units: "SI (t, kN, kW, MPa, m, deg where named)"}
 
 client_decisions:   # answers given before Phase 1
   output_target: none fixed; lead maximises within budget and stability, proposes figure at Phase 1 gate
@@ -66,7 +66,13 @@ decisions:
   D-1: mining stands are bench floors of 10 deg or less (client to confirm)
   D-2: 15 % mass growth allowance on every concept
   D-3: cutting head axis locked horizontal, no rotator, so the cutter cannot push the machine sideways at full reach other than by drum side-sweep
+  D-4: recommended concept is C4b (eight legs, KEMROC EK 160, diesel-hydraulic); awaiting client approval at the Phase 1 gate
+  D-5: no rear spades; R13 and R14 must pass on the feet alone, for force in any direction
+  D-6: body levelling and gait interlocked; C4b needs its 5 deg levelling to survive a lost leg on 25 deg
 change_log:
+  P1-0.5 (after recheck D):
+    - decisions D-4 to D-6; R13/R14 original any-direction wording restored; R29 added
+    - no change to any calculation input
   P1-0.4 (after independent reviews A, B, C):
     - A1 tool heading and slewed centre of mass derived from arm geometry; slope directions every 10 deg around the worst case
     - A6 10 % side force added; A2 smallest possible worst-leg load after losing a leg now reported

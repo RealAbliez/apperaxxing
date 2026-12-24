@@ -2,31 +2,31 @@
  "name": "C4b_octopod_ek160",
  "walking": {
   "level": {
-   "min_margin_m": 2.862,
-   "min_margin_after_losing_a_stance_leg_m": 1.063,
-   "worst_leg_static_kN_after_loss": 206.1
+   "min_margin_m": 2.891,
+   "min_margin_after_losing_a_stance_leg_m": 1.086,
+   "worst_leg_static_kN_after_loss": 198.5
   },
   "slope25": {
-   "min_margin_m": 1.831,
-   "min_margin_after_losing_a_stance_leg_m": 0.198,
-   "worst_leg_static_kN_after_loss": 373.0
+   "min_margin_m": 1.897,
+   "min_margin_after_losing_a_stance_leg_m": 0.249,
+   "worst_leg_static_kN_after_loss": 350.9
   },
-  "mass_kg": 74324,
-  "weight_kN": 729.1,
+  "mass_kg": 72830,
+  "weight_kN": 714.5,
   "cog_walk": [
-   0.29,
+   0.38,
    -0.02,
-   2.02
+   2.03
   ],
-  "worst_leg_vertical_kN": 263.4,
-  "worst_foot_pressure_kPa": 439.0,
-  "static_all_feet_pressure_kPa": 152.0,
+  "worst_leg_vertical_kN": 252.5,
+  "worst_foot_pressure_kPa": 421.0,
+  "static_all_feet_pressure_kPa": 149.0,
   "slip_fos_25deg": 1.5
  },
  "joints": {
-  "hip_pitch_kNm": 806,
-  "knee_kNm": 391,
-  "hip_yaw_kNm": 305,
+  "hip_pitch_kNm": 773,
+  "knee_kNm": 375,
+  "hip_yaw_kNm": 292,
   "infeasible_poses": [],
   "stance_reach_range_m": [
    1.8,
@@ -43,13 +43,13 @@
    "reach": 0.0,
    "side_L": 31.9,
    "side_R": -31.9,
-   "high_side_L": 17.7,
-   "high_side_R": -17.7
+   "high_side_L": 37.3,
+   "high_side_R": -37.3
   },
   "heading_basis": "derived from arm geometry",
   "LC1_working": {
    "axis_horizontal": {
-    "tipping_fos": 3.165,
+    "tipping_fos": 3.16,
     "tip_case": [
      "high",
      [
@@ -58,24 +58,24 @@
       -1
      ]
     ],
-    "sliding_fos": 1.899,
+    "sliding_fos": 1.881,
     "slide_case": [
-     "low",
+     "high_side_L",
      [
-      -30,
-      1,
-      1
+      60,
+      -1,
+      -1
      ],
-     180
+     225
     ]
    },
    "any": {
-    "tipping_fos": 3.287,
+    "tipping_fos": 3.105,
     "tip_case": [
-     "high",
-     270
+     "high_side_L",
+     225
     ],
-    "sliding_fos": 1.71,
+    "sliding_fos": 1.698,
     "slide_case": [
      "side_R",
      330,
@@ -85,7 +85,7 @@
   },
   "LC1w_worn_picks": {
    "axis_horizontal": {
-    "tipping_fos": 2.486,
+    "tipping_fos": 2.482,
     "tip_case": [
      "high",
      [
@@ -94,24 +94,24 @@
       -1
      ]
     ],
-    "sliding_fos": 1.688,
+    "sliding_fos": 1.67,
     "slide_case": [
-     "reach",
+     "low",
      [
       -15,
       1,
-      -1
+      1
      ],
      180
     ]
    },
    "any": {
-    "tipping_fos": 2.787,
+    "tipping_fos": 2.677,
     "tip_case": [
-     "high",
-     270
+     "high_side_L",
+     225
     ],
-    "sliding_fos": 1.53,
+    "sliding_fos": 1.518,
     "slide_case": [
      "side_R",
      330,
@@ -121,7 +121,7 @@
   },
   "LC2_stall": {
    "axis_horizontal": {
-    "tipping_fos": 2.349,
+    "tipping_fos": 2.048,
     "tip_case": [
      "high",
      [
@@ -130,9 +130,9 @@
       -1
      ]
     ],
-    "sliding_fos": 1.666,
+    "sliding_fos": 1.491,
     "slide_case": [
-     "side_R",
+     "high_side_R",
      [
       -15,
       1,
@@ -142,25 +142,25 @@
     ]
    },
    "any": {
-    "tipping_fos": 2.417,
+    "tipping_fos": 2.012,
     "tip_case": [
      "high_side_L",
      225
     ],
-    "sliding_fos": 1.332,
+    "sliding_fos": 1.244,
     "slide_case": [
-     "side_R",
-     330,
-     100
+     "high_side_L",
+     210,
+     295
     ]
    }
   },
   "cog_mine": [
-   0.36,
+   0.46,
    -0.02,
-   2.32
+   2.34
   ],
-  "mass_t": 74.3
+  "mass_t": 72.8
  },
  "production": {
   "UCS50": {
@@ -183,13 +183,13 @@
   }
  },
  "power": {
-  "walk_level_kW": 278,
-  "walk_25deg_kW": 201,
+  "walk_level_kW": 273,
+  "walk_25deg_kW": 197,
   "cutting_kW": 232,
-  "peak_drive_kW": 278,
-  "engine_shaft_kW_needed": 299,
-  "shift_energy_kWh": 1286,
-  "shift_fuel_L": 346
+  "peak_drive_kW": 273,
+  "engine_shaft_kW_needed": 294,
+  "shift_energy_kWh": 1280,
+  "shift_fuel_L": 344
  },
- "specific_mass_t_per_t_h_100MPa": 4.2
+ "specific_mass_t_per_t_h_100MPa": 4.11
 }

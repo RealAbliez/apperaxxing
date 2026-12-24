@@ -35,7 +35,7 @@
   "levelling_foot_height_range_m": 3.14
  },
  "mining": {
-  "working_force_kN": 51.9,
+  "working_force_kN": 74,
   "stall_force_kN": 80.0,
   "slew_deg": {
    "high": 0.0,
@@ -48,7 +48,7 @@
   "heading_basis": "derived from arm geometry",
   "LC1_working": {
    "axis_horizontal": {
-    "tipping_fos": 2.158,
+    "tipping_fos": 1.512,
     "tip_case": [
      "side_front",
      [
@@ -57,34 +57,34 @@
       -1
      ]
     ],
-    "sliding_fos": 1.816,
+    "sliding_fos": 1.424,
     "slide_case": [
-     "side_wall",
+     "side_front",
      [
-      -30,
+      -15,
       1,
       -1
      ],
-     145
+     200
     ]
    },
    "any": {
-    "tipping_fos": 2.155,
+    "tipping_fos": 1.51,
     "tip_case": [
      "side_front_left",
      285
     ],
-    "sliding_fos": 1.468,
+    "sliding_fos": 1.091,
     "slide_case": [
      "side_front",
      210,
-     215
+     210
     ]
    }
   },
   "LC1w_worn_picks": {
    "axis_horizontal": {
-    "tipping_fos": 1.689,
+    "tipping_fos": 1.183,
     "tip_case": [
      "side_front",
      [
@@ -93,28 +93,28 @@
       -1
      ]
     ],
-    "sliding_fos": 1.57,
+    "sliding_fos": 1.066,
     "slide_case": [
-     "side_wall",
+     "side_front",
      [
-      60,
+      75,
       -1,
       -1
      ],
-     145
+     210
     ]
    },
    "any": {
-    "tipping_fos": 1.767,
+    "tipping_fos": 1.238,
     "tip_case": [
      "high",
      270
     ],
-    "sliding_fos": 1.279,
+    "sliding_fos": 0.903,
     "slide_case": [
      "side_front",
-     210,
-     215
+     225,
+     205
     ]
    }
   },
@@ -169,16 +169,16 @@
    "low_net_t_h": 33.2
   },
   "UCS75": {
-   "net_m3_h": 12.5,
-   "net_t_h": 31.1,
-   "shift_avg_t_h": 18.7,
-   "low_net_t_h": 21.3
+   "net_m3_h": 12.1,
+   "net_t_h": 30.2,
+   "shift_avg_t_h": 18.1,
+   "low_net_t_h": 19.6
   },
   "UCS100": {
-   "net_m3_h": 7.1,
-   "net_t_h": 17.7,
-   "shift_avg_t_h": 10.6,
-   "low_net_t_h": 10.8
+   "net_m3_h": 6.7,
+   "net_t_h": 16.8,
+   "shift_avg_t_h": 10.1,
+   "low_net_t_h": 9.1
   }
  },
  "power": {
@@ -190,5 +190,5 @@
   "shift_energy_kWh": 1205,
   "shift_fuel_L": 317
  },
- "specific_mass_t_per_t_h_100MPa": 4.14
+ "specific_mass_t_per_t_h_100MPa": 4.37
 }

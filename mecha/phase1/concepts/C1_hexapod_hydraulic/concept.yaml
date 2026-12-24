@@ -188,6 +188,7 @@ tool:
   model: KEMROC EK 160 (2150 mm drums, 800 mm cutting width)
   power_kW: 150
   max_cutting_force_kN: 80.0
+  force_cap_kN: 74             # added by lead (review D7): motor relief so LC1 holds if the chain slows
   ucs_limit_MPa: 120
   drum_diameter_m: 0.85
   rpm: 65

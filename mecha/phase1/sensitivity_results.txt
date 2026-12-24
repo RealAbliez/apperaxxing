@@ -1,12 +1,12 @@
-C1 base 73.3 t LC1 2.158 1.816 LC2 1.399 1.319 25deg 1.471 lost 0.08 leg after loss 377.1
-C1 mass+20 88.0 t LC1 2.589 1.983 LC2 1.678 1.549 25deg 1.471 lost 0.08 leg after loss 452.5
-C4b mass+20 89.2 t LC1 3.798 2.051 LC2 2.819 1.822 25deg 1.831 lost 0.198 leg after loss 447.6
-C4b base 74.3 t LC1 3.165 1.899 LC2 2.349 1.666 25deg 1.831 lost 0.198 leg after loss 373.0
-C1 mass-20 58.7 t LC1 1.726 1.581 LC2 1.119 0.95 25deg 1.471 lost 0.08 leg after loss 301.7
-C1 force+20 73.3 t LC1 1.798 1.628 LC2 1.166 1.018 25deg 1.471 lost 0.08 leg after loss 377.1
-C4b mass-20 59.5 t LC1 2.532 1.707 LC2 1.879 1.455 25deg 1.831 lost 0.198 leg after loss 298.4
-C4b force+20 74.3 t LC1 2.637 1.743 LC2 1.957 1.474 25deg 1.831 lost 0.198 leg after loss 373.0
-C1 mu-20 73.3 t LC1 2.158 1.453 LC2 1.399 1.055 25deg 1.471 lost 0.08 leg after loss 377.1
-C1 cog 73.3 t LC1 2.107 1.811 LC2 1.366 1.292 25deg 1.419 lost 0.032 leg after loss 381.6
-C4b mu-20 74.3 t LC1 3.165 1.519 LC2 2.349 1.359 25deg 1.831 lost 0.198 leg after loss 373.0
-C4b cog 74.3 t LC1 3.121 1.899 LC2 2.323 1.663 25deg 1.736 lost 0.108 leg after loss 408.3
+C1 base 73.3 t LC1 2.158 1.816 any 2.155 1.468 LC2 1.399 1.319 any 1.397 1.015 25deg 1.471 lost 0.08 leg after loss 377.1
+C1 cog 73.3 t LC1 2.107 1.811 any 2.092 1.453 LC2 1.366 1.292 any 1.356 0.999 25deg 1.419 lost 0.032 leg after loss 381.6
+C1 force+20 73.3 t LC1 1.798 1.628 any 1.796 1.27 LC2 1.166 1.018 any 1.164 0.814 25deg 1.471 lost 0.08 leg after loss 377.1
+C1 mass+20 88.0 t LC1 2.589 1.983 any 2.586 1.671 LC2 1.678 1.549 any 1.676 1.197 25deg 1.471 lost 0.08 leg after loss 452.5
+C1 mass-20 58.7 t LC1 1.726 1.581 any 1.724 1.227 LC2 1.119 0.95 any 1.118 0.767 25deg 1.471 lost 0.08 leg after loss 301.7
+C1 mu-20 73.3 t LC1 2.158 1.453 any 2.155 1.174 LC2 1.399 1.055 any 1.397 0.812 25deg 1.471 lost 0.08 leg after loss 377.1
+C4b cog 72.8 t LC1 3.118 1.881 any 3.059 1.694 LC2 2.021 1.489 any 1.983 1.234 25deg 1.82 lost 0.173 leg after loss 379.7
+C4b force+20 72.8 t LC1 2.633 1.724 any 2.587 1.519 LC2 1.707 1.313 any 1.677 1.047 25deg 1.897 lost 0.249 leg after loss 350.9
+C4b mass+20 87.4 t LC1 3.792 2.033 any 3.726 1.87 LC2 2.458 1.662 any 2.415 1.447 25deg 1.897 lost 0.249 leg after loss 421.1
+C4b mass-20 58.3 t LC1 2.528 1.688 any 2.484 1.478 LC2 1.638 1.273 any 1.61 1.004 25deg 1.897 lost 0.249 leg after loss 280.7
+C4b mu-20 72.8 t LC1 3.16 1.505 any 3.105 1.358 LC2 2.048 1.193 any 2.012 0.995 25deg 1.897 lost 0.249 leg after loss 350.9
+full80 | LC1 locked axis (2.048, 1.491) any (2.012, 1.244) | LC2 locked axis (2.048, 1.491) any (2.012, 1.244) 72.8 None

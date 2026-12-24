@@ -12,5 +12,7 @@ elif k=='cog':   # centre of mass 0.10 m higher and 0.05 m further back and side
     for i in c['masses']:
         for q in ('pos','pos_walk','pos_mine'):
             if q in i: i[q]=[i[q][0]-.05,i[q][1]+.05,i[q][2]+.10]
+c['tool'].pop('force_cap_kN',None)   # both machines at rated-power force, as R13 defines it; full-force cases are in variants.py
 r=f.run(c); m=r['mining']; w=r['walking']; g=lambda x:(m[x]['axis_horizontal']['tipping_fos'],m[x]['axis_horizontal']['sliding_fos'])
-print(n,k,m['mass_t'],'t LC1',*g('LC1_working'),'LC2',*g('LC2_stall'),'25deg',w['slope25']['min_margin_m'],'lost',w['slope25']['min_margin_after_losing_a_stance_leg_m'],'leg after loss',w['slope25']['worst_leg_static_kN_after_loss'])
+a=lambda x:(m[x]['any']['tipping_fos'],m[x]['any']['sliding_fos'])
+print(n,k,m['mass_t'],'t LC1',*g('LC1_working'),'any',*a('LC1_working'),'LC2',*g('LC2_stall'),'any',*a('LC2_stall'),'25deg',w['slope25']['min_margin_m'],'lost',w['slope25']['min_margin_after_losing_a_stance_leg_m'],'leg after loss',w['slope25']['worst_leg_static_kN_after_loss'])
