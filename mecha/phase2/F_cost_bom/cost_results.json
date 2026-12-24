@@ -1,0 +1,2332 @@
+{
+ "own": 117875.0,
+ "blended": 125906.25,
+ "base_real": 41641057.673207484,
+ "base_nom": 45026746.86246058,
+ "py": 191.10902964098634,
+ "months": 68.25833652740513,
+ "groups": {
+  "Engineering": 23686788.7111521,
+  "Prototype": 5497184.65,
+  "Trials": 2875701.5725,
+  "Rigs and early trials": 2512007.5,
+  "Safety and approval": 1100000.0,
+  "Facilities and overheads": 5969375.239555385
+ },
+ "lines": {
+  "structures": {
+   "name": "Structures: legs, frame, torso, fatigue, drawings, weld engineering",
+   "group": "Engineering",
+   "real": 2329265.625,
+   "nominal": 2468980.1105167945,
+   "start": 3.0,
+   "end": 46.258336527405135,
+   "py": 18.5,
+   "mc_mean_real": 2655583.188256197
+  },
+  "hydraulics": {
+   "name": "Hydraulics, engine, cooling, commissioning support",
+   "group": "Engineering",
+   "real": 2140406.25,
+   "nominal": 2293623.794463683,
+   "start": 3.0,
+   "end": 57.758336527405135,
+   "py": 17.0,
+   "mc_mean_real": 2452997.570140511
+  },
+  "arm": {
+   "name": "Cutting arm, tool, rake arm, production study",
+   "group": "Engineering",
+   "real": 881343.75,
+   "nominal": 952809.3230696752,
+   "start": 3.0,
+   "end": 66.75833652740513,
+   "py": 7.0,
+   "mc_mean_real": 1008414.0626982101
+  },
+  "cab": {
+   "name": "Cab, guarding, escape, fire, ergonomics",
+   "group": "Engineering",
+   "real": 881343.75,
+   "nominal": 934208.6904658141,
+   "start": 3.0,
+   "end": 46.258336527405135,
+   "py": 7.0,
+   "mc_mean_real": 1007823.9893524428
+  },
+  "controls": {
+   "name": "Controls, sensors, software, functional safety, electrics",
+   "group": "Engineering",
+   "real": 7932093.75,
+   "nominal": 8575283.907627078,
+   "start": 3.0,
+   "end": 66.75833652740513,
+   "py": 63.0,
+   "mc_mean_real": 8877201.72935346
+  },
+  "rigs": {
+   "name": "Rig design and test: foot, cylinder, one-leg, cab",
+   "group": "Engineering",
+   "real": 1196109.375,
+   "nominal": 1248344.5176390118,
+   "start": 3.0,
+   "end": 29.479302414718283,
+   "py": 9.5,
+   "mc_mean_real": 1382177.7707843834
+  },
+  "dynamics": {
+   "name": "Machine dynamics, roll simulation, stability",
+   "group": "Engineering",
+   "real": 377718.75,
+   "nominal": 407923.15020662436,
+   "start": 3.0,
+   "end": 65.75833652740513,
+   "py": 3.0,
+   "mc_mean_real": 439169.7744043038
+  },
+  "product_safety": {
+   "name": "Product safety, technical file, health and safety",
+   "group": "Engineering",
+   "real": 629531.25,
+   "nominal": 679518.8315631073,
+   "start": 0.0,
+   "end": 68.25833652740513,
+   "py": 5.0,
+   "mc_mean_real": 723005.0052689129
+  },
+  "site": {
+   "name": "Geotechnical and quarry operations",
+   "group": "Engineering",
+   "real": 314765.625,
+   "nominal": 350160.2490846845,
+   "start": 30.479302414718283,
+   "end": 66.75833652740513,
+   "py": 2.5,
+   "mc_mean_real": 351314.3296386277
+  },
+  "management": {
+   "name": "Programme management, planning, purchasing, commercial",
+   "group": "Engineering",
+   "real": 2864717.061134534,
+   "nominal": 3092188.3387695802,
+   "start": 0.0,
+   "end": 68.25833652740513,
+   "py": 22.752778842468377,
+   "mc_mean_real": 4013272.14372116
+  },
+  "systems": {
+   "name": "Chief engineer, systems, configuration, quality",
+   "group": "Engineering",
+   "real": 2148537.7958509005,
+   "nominal": 2319141.254077185,
+   "start": 0.0,
+   "end": 68.25833652740513,
+   "py": 17.064584131851284,
+   "mc_mean_real": 3095656.3153214003
+  },
+  "trials_eng": {
+   "name": "Trials engineers",
+   "group": "Engineering",
+   "real": 1290539.0625,
+   "nominal": 1460007.151877447,
+   "start": 46.258336527405135,
+   "end": 66.75833652740513,
+   "py": 10.25,
+   "mc_mean_real": 2087208.5800633267
+  },
+  "technicians": {
+   "name": "Trials and workshop technicians",
+   "group": "Engineering",
+   "real": 700416.6666666666,
+   "nominal": 792392.3981398239,
+   "start": 46.258336527405135,
+   "end": 66.75833652740513,
+   "py": 8.541666666666666,
+   "mc_mean_real": 1143302.1281665233
+  },
+  "machine_parts": {
+   "name": "Machine: parts and fabrication",
+   "group": "Prototype",
+   "real": 3238077.15,
+   "nominal": 3507773.724669884,
+   "start": 30.479302414718283,
+   "end": 38.378497508623994,
+   "py": null,
+   "mc_mean_real": 3597261.3560850434
+  },
+  "assembly": {
+   "name": "Assembly, factory test and rework labour",
+   "group": "Prototype",
+   "real": 1210000.0,
+   "nominal": 1335613.6050480078,
+   "start": 39.758336527405135,
+   "end": 50.258336527405135,
+   "py": null,
+   "mc_mean_real": 1340950.2887119
+  },
+  "tooling": {
+   "name": "Jigs, lifting gear, transport frames, flushing",
+   "group": "Prototype",
+   "real": 705600.0,
+   "nominal": 762366.2077221099,
+   "start": 30.479302414718283,
+   "end": 38.378497508623994,
+   "py": null,
+   "mc_mean_real": 783868.7885659569
+  },
+  "spares": {
+   "name": "Spares including long-lead parts",
+   "group": "Prototype",
+   "real": 343507.5,
+   "nominal": 377122.68247059284,
+   "start": 30.479302414718283,
+   "end": 57.758336527405135,
+   "py": null,
+   "mc_mean_real": 381611.1222907036
+  },
+  "rework": {
+   "name": "Hardware changes during trials",
+   "group": "Trials",
+   "real": 485711.5725,
+   "nominal": 546288.0275855873,
+   "start": 50.758336527405135,
+   "end": 66.75833652740513,
+   "py": null,
+   "mc_mean_real": 705441.2895302685
+  },
+  "cutting_trial": {
+   "name": "Early cutting trial on a hired excavator (package C)",
+   "group": "Rigs and early trials",
+   "real": 180000.0,
+   "nominal": 184334.99999999953,
+   "start": 3.0,
+   "end": 8.0,
+   "py": null,
+   "mc_mean_real": 218520.21731032696
+  },
+  "foot_rig": {
+   "name": "Foot-grip rig: frame, rams, three soils, bench rock",
+   "group": "Rigs and early trials",
+   "real": 260000.0,
+   "nominal": 266814.166666666,
+   "start": 3.0,
+   "end": 9.5,
+   "py": null,
+   "mc_mean_real": 286731.86510264646
+  },
+  "cylinder_rig": {
+   "name": "Cylinder and valve rig, sample cylinders and valves, life test",
+   "group": "Rigs and early trials",
+   "real": 360000.0,
+   "nominal": 371423.5894978917,
+   "start": 3.0,
+   "end": 13.39919509390571,
+   "py": null,
+   "mc_mean_real": 399576.34311494825
+  },
+  "leg_rig": {
+   "name": "One-leg rig: reaction frame, power pack, controls, foundation",
+   "group": "Rigs and early trials",
+   "real": 950000.0,
+   "nominal": 997323.6789167323,
+   "start": 10.5,
+   "end": 24.979302414718283,
+   "py": null,
+   "mc_mean_real": 1051816.2700852521
+  },
+  "rig_leg": {
+   "name": "Rig leg: ninth leg, later the spare",
+   "group": "Rigs and early trials",
+   "real": 222007.50000000003,
+   "nominal": 231058.05729859855,
+   "start": 3.0,
+   "end": 22.479302414718283,
+   "py": null,
+   "mc_mean_real": 238529.380250168
+  },
+  "hil": {
+   "name": "Hardware-in-the-loop bench and driver simulator",
+   "group": "Rigs and early trials",
+   "real": 430000.0,
+   "nominal": 455148.6571775,
+   "start": 10.5,
+   "end": 34.5,
+   "py": null,
+   "mc_mean_real": 470451.8664676873
+  },
+  "mockup": {
+   "name": "Plywood cab, tilt mock-up, escape drills",
+   "group": "Rigs and early trials",
+   "real": 110000.0,
+   "nominal": 114685.4637499998,
+   "start": 3.0,
+   "end": 24.5,
+   "py": null,
+   "mc_mean_real": 123582.50304956424
+  },
+  "rops_test": {
+   "name": "ROPS and FOPS laboratory test, one repeat",
+   "group": "Safety and approval",
+   "real": 130000.0,
+   "nominal": 138885.56500386182,
+   "start": 24.5,
+   "end": 31.179570716749712,
+   "py": null,
+   "mc_mean_real": 160253.40899368728
+  },
+  "roll_test": {
+   "name": "Roll test on a mock-up to check the simulation (package D condition)",
+   "group": "Safety and approval",
+   "real": 400000.0,
+   "nominal": 452129.63210711064,
+   "start": 57.758336527405135,
+   "end": 65.75833652740513,
+   "py": null,
+   "mc_mean_real": 482629.14852183964
+  },
+  "assessor": {
+   "name": "Functional safety assessor",
+   "group": "Safety and approval",
+   "real": 230000.0,
+   "nominal": 248999.6616691083,
+   "start": 3.0,
+   "end": 68.25833652740513,
+   "py": null,
+   "mc_mean_real": 259636.3114885782
+  },
+  "approvals": {
+   "name": "Approved body, chartered mechanical and geotechnical engineers, pressure and fire competent persons",
+   "group": "Safety and approval",
+   "real": 220000.0,
+   "nominal": 239655.67991437533,
+   "start": 10.5,
+   "end": 68.25833652740513,
+   "py": null,
+   "mc_mean_real": 250027.5639128402
+  },
+  "peer_review": {
+   "name": "Independent stress, fatigue and dynamics review",
+   "group": "Safety and approval",
+   "real": 120000.0,
+   "nominal": 125925.6899999998,
+   "start": 10.5,
+   "end": 24.5,
+   "py": null,
+   "mc_mean_real": 136581.9568276282
+  },
+  "licences": {
+   "name": "Engineering software and computing",
+   "group": "Facilities and overheads",
+   "real": 1305166.7305481026,
+   "nominal": 1412982.931861973,
+   "start": 3.0,
+   "end": 68.25833652740513,
+   "py": null,
+   "mc_mean_real": 1861751.771414942
+  },
+  "fitout": {
+   "name": "Hall fit-out: cranes, power, floor, stores",
+   "group": "Facilities and overheads",
+   "real": 550000.0,
+   "nominal": 573676.1250000009,
+   "start": 9.5,
+   "end": 18.5,
+   "py": null,
+   "mc_mean_real": 616003.5192996969
+  },
+  "facility": {
+   "name": "Hall of 2 000 m2: rent, rates, energy, security",
+   "group": "Facilities and overheads",
+   "real": 2350333.4610962053,
+   "nominal": 2558210.4972477253,
+   "start": 9.5,
+   "end": 68.25833652740513,
+   "py": null,
+   "mc_mean_real": 3443079.948973756
+  },
+  "insurance": {
+   "name": "Insurance: works, liability, professional, transit",
+   "group": "Facilities and overheads",
+   "real": 1023875.047911077,
+   "nominal": 1105695.4776906548,
+   "start": 0.0,
+   "end": 68.25833652740513,
+   "py": null,
+   "mc_mean_real": 1544405.9499217097
+  },
+  "professional": {
+   "name": "Legal, audit, patents, standards, storage and disposal at the end",
+   "group": "Facilities and overheads",
+   "real": 380000.0,
+   "nominal": 410366.7555720528,
+   "start": 0.0,
+   "end": 68.25833652740513,
+   "py": null,
+   "mc_mean_real": 427377.34279445466
+  },
+  "travel": {
+   "name": "Travel, relocation, operator training",
+   "group": "Facilities and overheads",
+   "real": 360000.0,
+   "nominal": 388768.5052787869,
+   "start": 0.0,
+   "end": 68.25833652740513,
+   "py": null,
+   "mc_mean_real": 393457.3001459073
+  },
+  "ramp": {
+   "name": "Trial ground: pad, 25 deg ramp, steps, anchors",
+   "group": "Trials",
+   "real": 620000.0,
+   "nominal": 669935.7432216143,
+   "start": 30.479302414718283,
+   "end": 38.47930241471828,
+   "py": null,
+   "mc_mean_real": 707172.4904873928
+  },
+  "tether": {
+   "name": "Tether gantry, dead weights, crane hire",
+   "group": "Trials",
+   "real": 440000.0,
+   "nominal": 491218.9372471586,
+   "start": 50.758336527405135,
+   "end": 57.758336527405135,
+   "py": null,
+   "mc_mean_real": 505129.24538850307
+  },
+  "quarry": {
+   "name": "Quarry hire with loader, dumper, welfare, security, fuel",
+   "group": "Trials",
+   "real": 768000.0,
+   "nominal": 863782.6004973992,
+   "start": 50.758336527405135,
+   "end": 66.75833652740513,
+   "py": null,
+   "mc_mean_real": 1257695.8353150096
+  },
+  "trial_zone": {
+   "name": "Fence, trapped keys and gates, test instruments",
+   "group": "Trials",
+   "real": 171990.0,
+   "nominal": 185842.33625271847,
+   "start": 30.479302414718283,
+   "end": 38.47930241471828,
+   "py": null,
+   "mc_mean_real": 191068.017212952
+  },
+  "consumables": {
+   "name": "Picks, oil, fuel, filters, small tools for trials",
+   "group": "Trials",
+   "real": 200000.0,
+   "nominal": 224105.91636775483,
+   "start": 46.258336527405135,
+   "end": 66.75833652740513,
+   "py": null,
+   "mc_mean_real": 240873.54801788894
+  },
+  "transport": {
+   "name": "Transport: five moves, abnormal load, lifting at each end",
+   "group": "Trials",
+   "real": 190000.0,
+   "nominal": 212030.2292242124,
+   "start": 39.758336527405135,
+   "end": 68.25833652740513,
+   "py": null,
+   "mc_mean_real": 216728.82093231243
+  }
+ },
+ "mc": {
+  "P10": 46667928.73415776,
+  "P50": 62399355.75108326,
+  "P80": 77619613.85488795,
+  "P90": 87050976.53625053,
+  "mean": 65082959.43164013,
+  "p_in": 0.1709,
+  "P50_real": 56572581.96762459,
+  "P80_real": 69217630.8194312,
+  "p_in_real": 0.2935,
+  "T50": 87.61782651381873,
+  "T80": 100.9762507720304,
+  "py50": 235.38304368951
+ },
+ "controls": {
+  "E": 49.5,
+  "F": 63.0,
+  "rows": [
+   [
+    "Functional safety: plan, analysis, assessor support",
+    5.0,
+    7.0,
+    "18 safety functions, three at PL e, several assessor rounds; E allows 5"
+   ],
+   [
+    "Safety controller and supervisor software and its verification",
+    7.5,
+    11.0,
+    "about 12 000 lines at 1 000-1 700 lines a person-year for safety code (S-F12) gives 7-12"
+   ],
+   [
+    "Gait, balance and load-sharing control",
+    8.0,
+    9.5,
+    "load steering, landing test and leg-loss handling have no product to copy"
+   ],
+   [
+    "Perception and foothold map",
+    5.0,
+    6.0,
+    "dust, cameras and people warning included"
+   ],
+   [
+    "Machine simulation and hardware-in-the-loop rig",
+    5.5,
+    7.0,
+    "the same model must also serve the driver simulator and fault injection"
+   ],
+   [
+    "Electrics, harness, electromagnetic compatibility",
+    5.0,
+    5.5,
+    "-"
+   ],
+   [
+    "Operator interface software",
+    2.5,
+    3.5,
+    "needs a driver simulator for workload tests"
+   ],
+   [
+    "Single-leg bench, valve and landing tests",
+    4.0,
+    4.5,
+    "-"
+   ],
+   [
+    "Tethered and quarry trials, controls share",
+    7.0,
+    9.0,
+    "F plans about two years of trials; E does not state a length"
+   ]
+  ]
+ },
+ "critical": [
+  "A0",
+  "A2",
+  "G1",
+  "B1",
+  "B3",
+  "B4",
+  "B5",
+  "G2",
+  "D1",
+  "E1",
+  "E2",
+  "G3",
+  "F2",
+  "G4",
+  "H1",
+  "G5"
+ ],
+ "criticality": {
+  "A0": 1.0,
+  "A1": 0.04825,
+  "A2": 0.64045,
+  "A3": 0.31955,
+  "A4": 0.0,
+  "G1": 1.0,
+  "B1": 0.94945,
+  "B2": 5e-05,
+  "B3": 0.94945,
+  "B4": 0.9495,
+  "B5": 0.9495,
+  "C1": 0.05045,
+  "C2": 0.00055,
+  "G2": 0.99945,
+  "D1": 0.68705,
+  "D2": 0.31655,
+  "D3": 0.0,
+  "D4": 0.0,
+  "E1": 0.99945,
+  "E2": 1.0,
+  "G3": 1.0,
+  "F1": 0.0,
+  "F2": 1.0,
+  "G4": 0.5718,
+  "H1": 0.5718,
+  "H2": 0.43075,
+  "G5": 1.0
+ },
+ "correlation": {
+  "0": [
+   63.03599680443458,
+   68.33428864816676,
+   0.0021
+  ],
+  "0.3": [
+   62.39935575108326,
+   77.61961385488794,
+   0.1709
+  ],
+  "0.6": [
+   61.57951946895372,
+   84.11992069903044,
+   0.2663
+  ]
+ },
+ "risks": [
+  {
+   "key": "leg",
+   "name": "One-leg rig forces a leg redesign",
+   "p": 0.5,
+   "mean": 1.985256326665515,
+   "if_happens": 3.966149888453731,
+   "delay_if": 5.613317175064126,
+   "dP80": 2.9680236023840307
+  },
+  {
+   "key": "gait",
+   "name": "Real gait or leg-loss behaviour differs from calculation",
+   "p": 0.4,
+   "mean": 1.7377474084975821,
+   "if_happens": 4.259706847646973,
+   "delay_if": 4.920998531286874,
+   "dP80": 2.613807508061409
+  },
+  {
+   "key": "integration",
+   "name": "Faults found at commissioning",
+   "p": 0.6,
+   "mean": 1.6987214262909727,
+   "if_happens": 2.8201567631625672,
+   "delay_if": 3.471013527942642,
+   "dP80": 2.440128174945399
+  },
+  {
+   "key": "fall",
+   "name": "Machine falls or is badly damaged in trials",
+   "p": 0.15,
+   "mean": 1.3583387265186657,
+   "if_happens": 9.013528377695193,
+   "delay_if": 7.661238379030924,
+   "dP80": 2.152456680853054
+  },
+  {
+   "key": "rops",
+   "name": "Cab test fails or roll bar must be added",
+   "p": 0.4,
+   "mean": 0.7106622282726536,
+   "if_happens": 1.7826720889819476,
+   "delay_if": 1.7192506471349847,
+   "dP80": 0.9835810697763115
+  },
+  {
+   "key": "welding",
+   "name": "S690 cracking or distortion, large parts repaired",
+   "p": 0.35,
+   "mean": 0.5645608354624212,
+   "if_happens": 1.602272840818565,
+   "delay_if": 2.0180493523833096,
+   "dP80": 0.8736245702499151
+  },
+  {
+   "key": "vibration",
+   "name": "Cutting force swing above 25 %, arm or cab changed",
+   "p": 0.3,
+   "mean": 0.5349007495554041,
+   "if_happens": 1.77766949004787,
+   "delay_if": 1.5105092957974913,
+   "dP80": 0.8345485331916809
+  },
+  {
+   "key": "ple",
+   "name": "Assessor rejects the PL e design",
+   "p": 0.4,
+   "mean": 0.5214166540204997,
+   "if_happens": 1.3038676019517375,
+   "delay_if": 0.0016318198277746835,
+   "dP80": 0.8178120751628727
+  },
+  {
+   "key": "tool",
+   "name": "Cutter fails or is too weak in 100 MPa rock",
+   "p": 0.3,
+   "mean": 0.473646131891846,
+   "if_happens": 1.5767181487744537,
+   "delay_if": 0.28720084362629617,
+   "dP80": 0.7825025510005802
+  },
+  {
+   "key": "fire",
+   "name": "Fire on the machine",
+   "p": 0.05,
+   "mean": 0.4303434263088325,
+   "if_happens": 8.693806592097626,
+   "delay_if": 6.726066384568185,
+   "dP80": 0.7287621588326693
+  },
+  {
+   "key": "mass",
+   "name": "Mass growth breaks leg or slew-ring margins",
+   "p": 0.35,
+   "mean": 0.4156960618918768,
+   "if_happens": 1.1877030339767907,
+   "delay_if": 0.19523202890801458,
+   "dP80": 0.6395772947846651
+  },
+  {
+   "key": "supplier",
+   "name": "Key supplier late or fails",
+   "p": 0.3,
+   "mean": 0.41147900053249914,
+   "if_happens": 1.3582406355256615,
+   "delay_if": 1.9302554769696871,
+   "dP80": 0.6531324279268086
+  },
+  {
+   "key": "friction",
+   "name": "Foot grip below 0.56, feet or spades redesigned",
+   "p": 0.25,
+   "mean": 0.40509327330248024,
+   "if_happens": 1.5961121879530347,
+   "delay_if": 2.397473662860432,
+   "dP80": 0.6804300639983714
+  },
+  {
+   "key": "staffing",
+   "name": "Controls and safety staff not found in time",
+   "p": 0.4,
+   "mean": 0.36116006324072264,
+   "if_happens": 0.9048229067787114,
+   "delay_if": 0.001340721574813639,
+   "dP80": 0.548632710507825
+  },
+  {
+   "key": "valves",
+   "name": "Short cylinders or holding valves miss time or life",
+   "p": 0.35,
+   "mean": 0.3090699477892001,
+   "if_happens": 0.8720935321365691,
+   "delay_if": 0.0,
+   "dP80": 0.5011627661276757
+  },
+  {
+   "key": "site",
+   "name": "Planning or quarry permission late",
+   "p": 0.25,
+   "mean": 0.09070194764550862,
+   "if_happens": 0.3561128686513884,
+   "delay_if": 0.0,
+   "dP80": 0.15630326884523035
+  }
+ ],
+ "sensitivity": {
+  "Staff rate": [
+   55.722099348618954,
+   69.46509564900713,
+   0.3275,
+   69.03898712586448,
+   85.7239799845365,
+   0.0729
+  ],
+  "All task durations": [
+   58.14290597257796,
+   72.39947275783238,
+   0.2662,
+   66.75965807808018,
+   82.93839469079364,
+   0.1007
+  ],
+  "Engineering effort without controls": [
+   58.019419657666226,
+   72.3507088847674,
+   0.2706,
+   66.76154235310992,
+   82.87612909763826,
+   0.09855
+  ],
+  "Facilities and overheads": [
+   60.61702749559869,
+   75.42955753689664,
+   0.20645,
+   64.15520398466884,
+   79.82695382015183,
+   0.13995
+  ],
+  "Controls and software effort": [
+   60.44313508255343,
+   75.41713428004955,
+   0.21615,
+   64.29672389359432,
+   79.75937592809522,
+   0.1318
+  ],
+  "Rigs, trials and safety purchases": [
+   60.66435703509094,
+   75.59253531972743,
+   0.20775,
+   64.11502451885583,
+   79.61770251366802,
+   0.1391
+  ],
+  "Machine, assembly, tooling, spares": [
+   61.04217933819246,
+   76.17100959860589,
+   0.20215,
+   63.733269045482366,
+   79.07011806986388,
+   0.14405
+  ]
+ },
+ "upgrades": {
+  "U12": {
+   "name": "Next slew ring up and thicker plate at the parts with under 5 % margin",
+   "improves": "Slew ring in a roll, frame and femur stress, growth",
+   "mass": "+600 to +1 500 kg, out of the 15 % growth; leg pressures must be rerun",
+   "basis": "steel at GBP 20/kg, larger ring, 0.5 to 1 person-year",
+   "safety": 2,
+   "quality": 4,
+   "risk_points": 0.7970044977274382,
+   "points": 6.797004497727438,
+   "per_million": 26.665761323915106,
+   "gross": 0.2548963224849525,
+   "low": 0.12,
+   "high": 0.45,
+   "avoided": 0.15940089954548764,
+   "net_mean": 0.1301474040655663,
+   "P50": 62.518314458256576,
+   "P80": 77.66370979956132,
+   "p_in": 0.16705,
+   "months": -0.02726910166781238,
+   "base_months": 0.0
+  },
+  "U11": {
+   "name": "S690 weld programme: full-size joint fatigue tests and a trial leg and frame section",
+   "improves": "Fatigue life, weld repair risk",
+   "mass": "0",
+   "basis": "20 to 30 joints, laboratory time, one trial section, 1 person-year",
+   "safety": 2,
+   "quality": 4,
+   "risk_points": 2.0312213543587614,
+   "points": 8.031221354358761,
+   "per_million": 23.834775901635577,
+   "gross": 0.3369539276351093,
+   "low": 0.19,
+   "high": 0.56,
+   "avoided": 0.4062442708717523,
+   "net_mean": -0.027269819030798385,
+   "P50": 62.36398450086414,
+   "P80": 77.41263325970134,
+   "p_in": 0.1693,
+   "months": -0.6117979407196401,
+   "base_months": 0.0
+  },
+  "U1": {
+   "name": "Endurance on the one-leg rig: full 0.68 million steps while the machine is being made",
+   "improves": "R08, R09, fatigue, holding-valve life",
+   "mass": "0",
+   "basis": "900 h of cycling at 4.75 s, 1.5 to 2 person-years, wear parts and energy",
+   "safety": 3,
+   "quality": 4,
+   "risk_points": 1.5301775330817917,
+   "points": 8.530177533081792,
+   "per_million": 20.7353328147971,
+   "gross": 0.4113836806609878,
+   "low": 0.24,
+   "high": 0.65,
+   "avoided": 0.30603550661635837,
+   "net_mean": 0.15856785447768498,
+   "P50": 62.511801036641174,
+   "P80": 77.63397291882697,
+   "p_in": 0.1658,
+   "months": -0.3428801881717334,
+   "base_months": 0.0
+  },
+  "U13": {
+   "name": "Anchor winch and rope for slope trials, forestry type",
+   "improves": "R03 trials, fall risk; package D option 7",
+   "mass": "+100 to +200 kg attachment; winch stays off board",
+   "basis": "winch class for 225 kN static, anchors, load sensing; type TO VERIFY",
+   "safety": 4,
+   "quality": 2,
+   "risk_points": 2.5933872376443476,
+   "points": 8.593387237644347,
+   "per_million": 18.203273584771605,
+   "gross": 0.47207922232369,
+   "low": 0.26,
+   "high": 0.75,
+   "avoided": 0.5186774475288696,
+   "net_mean": 0.020270334977854326,
+   "P50": 62.5363997440481,
+   "P80": 77.33490522573146,
+   "p_in": 0.1634,
+   "months": -0.3697501376672392,
+   "base_months": 0.0
+  },
+  "U7": {
+   "name": "Longer cutting trial: four rocks, EK 160 and EK 220 side by side, 60 h more",
+   "improves": "R10, R11, R18, tool choice",
+   "mass": "0; an EK 220 would add about 2.3 t (S2b)",
+   "basis": "twice package C trial cost, second tool, two more sites",
+   "safety": 1,
+   "quality": 5,
+   "risk_points": 1.4571969145045138,
+   "points": 7.457196914504514,
+   "per_million": 17.30177993307433,
+   "gross": 0.4310074999999989,
+   "low": 0.26,
+   "high": 0.7,
+   "avoided": 0.29143938290090277,
+   "net_mean": 0.18240177668233065,
+   "P50": 62.62966662276797,
+   "P80": 77.64159761967298,
+   "p_in": 0.16425,
+   "months": 0.2241732617955421,
+   "base_months": 0.0
+  },
+  "U6": {
+   "name": "Second cylinder maker in parallel: own design, six more prototypes, one million cycles on each type",
+   "improves": "R05, R08, R22, short-build risk",
+   "mass": "0; confirms the cylinder mass",
+   "basis": "the base already has two samples of each type (B-TS-01); this adds six at twice BOM price, a second maker and cycle rig time",
+   "safety": 3,
+   "quality": 4,
+   "risk_points": 1.9052731046581797,
+   "points": 8.90527310465818,
+   "per_million": 16.454717401205563,
+   "gross": 0.5411987874070526,
+   "low": 0.33,
+   "high": 0.9,
+   "avoided": 0.38105462093163595,
+   "net_mean": 0.22844468761455503,
+   "P50": 62.62822896440063,
+   "P80": 77.7467455572765,
+   "p_in": 0.16405,
+   "months": -0.46505088439010933,
+   "base_months": 0.0
+  },
+  "U5": {
+   "name": "PL e units for the leg-pair and main controllers, position-monitored holding valves",
+   "improves": "SF01, SF02, SF03, feed limiter",
+   "mass": "+20 to +60 kg; controls line has no spare",
+   "basis": "five controllers at supervisor price or above, position switches on the 184 holding-valve seats in the BOM, 2 to 3 person-years of rework. Models TO VERIFY",
+   "safety": 4,
+   "quality": 3,
+   "risk_points": 1.1458115596664118,
+   "points": 8.145811559666411,
+   "per_million": 14.749547182865284,
+   "gross": 0.5522753653840636,
+   "low": 0.28,
+   "high": 1.0,
+   "avoided": 0.22916231193328238,
+   "net_mean": 0.4145674500700421,
+   "P50": 62.871172791713505,
+   "P80": 78.04343790290332,
+   "p_in": 0.1613,
+   "months": 0.0,
+   "base_months": 0.0
+  },
+  "U8": {
+   "name": "Independent dynamics model by a second team and a second safety assessor",
+   "improves": "R03, R08, R09, R25, PL e case",
+   "mass": "0",
+   "basis": "3 to 4 person-years and 80 to 120 assessor days",
+   "safety": 4,
+   "quality": 2,
+   "risk_points": 3.073232010226439,
+   "points": 9.07323201022644,
+   "per_million": 13.551324740733607,
+   "gross": 0.669545759091244,
+   "low": 0.38,
+   "high": 1.0,
+   "avoided": 0.6146464020452879,
+   "net_mean": 0.11658075954411642,
+   "P50": 62.5797264246539,
+   "P80": 77.50459212244341,
+   "p_in": 0.16445,
+   "months": -0.5653954783441293,
+   "base_months": 0.0
+  },
+  "U3": {
+   "name": "Full spare leg, arm cylinders and valve bank, new and tested",
+   "improves": "Trial days lost to breakdown, R26",
+   "mass": "0 (off board)",
+   "basis": "one leg from the BOM plus arm cylinders and one bank",
+   "safety": 0,
+   "quality": 2,
+   "risk_points": 1.9644942718668084,
+   "points": 3.9644942718668084,
+   "per_million": 12.230986149414434,
+   "gross": 0.32413529239885625,
+   "low": 0.22,
+   "high": 0.48,
+   "avoided": 0.3928988543733617,
+   "net_mean": -0.027885917995808984,
+   "P50": 62.458677945006755,
+   "P80": 77.39364260958665,
+   "p_in": 0.16595,
+   "months": -0.6022648297930857,
+   "base_months": 0.0
+  },
+  "U9": {
+   "name": "Small-scale eight-legged walker, about 1 t, to prove gait and lost-leg software first",
+   "improves": "R03, R05, R09, R25, gait software",
+   "mass": "0",
+   "basis": "parts about GBP 350 000, 5 to 6 person-years; scale effects limit what it proves",
+   "safety": 4,
+   "quality": 4,
+   "risk_points": 5,
+   "points": 13,
+   "per_million": 10.72635014768846,
+   "gross": 1.211968639938676,
+   "low": 0.7,
+   "high": 1.9,
+   "avoided": 1.4464233860725342,
+   "net_mean": -0.11708735418002648,
+   "P50": 62.42145283187645,
+   "P80": 76.89946316872854,
+   "p_in": 0.16035,
+   "months": -1.6129709798644143,
+   "base_months": 0.0
+  },
+  "U2": {
+   "name": "Second one-leg rig: two test programmes side by side",
+   "improves": "R07, R08, one-leg-rig risk",
+   "mass": "0",
+   "basis": "about 60 % of the first rig, one more leg, 2 to 3 person-years",
+   "safety": 2,
+   "quality": 3,
+   "risk_points": 4.773411990460645,
+   "points": 9.773411990460644,
+   "per_million": 8.07031538821642,
+   "gross": 1.2110322236886726,
+   "low": 0.75,
+   "high": 1.9,
+   "avoided": 0.9546823980921292,
+   "net_mean": 0.38904428713801753,
+   "P50": 62.82351521086599,
+   "P80": 77.73163464445426,
+   "p_in": 0.15555,
+   "months": -2.3744792363584963,
+   "base_months": -0.9000000000000057
+  },
+  "U4": {
+   "name": "Full-scale roll test with crushable legs, two more ROPS frames, roll bar on the torso",
+   "improves": "R17, R03 with crew, roll case of package D",
+   "mass": "+300 to +600 kg roll bar",
+   "basis": "weighted test body, tip platform, two frames at package D cost, laboratory, 2 to 3 person-years",
+   "safety": 5,
+   "quality": 3,
+   "risk_points": 2.0786398825859713,
+   "points": 10.078639882585971,
+   "per_million": 6.110053163016017,
+   "gross": 1.649517543250147,
+   "low": 0.9,
+   "high": 2.8,
+   "avoided": 0.4157279765171943,
+   "net_mean": 1.5363119100043177,
+   "P50": 63.97113937207729,
+   "P80": 79.21647417167412,
+   "p_in": 0.1381,
+   "months": -0.5690503194897474,
+   "base_months": 0.0
+  },
+  "U10": {
+   "name": "Dedicated test site for four years: 25 deg slope, benches, steps, rock face, next to the hall",
+   "improves": "R03 to R09, R24, R28, trial hours",
+   "mass": "0",
+   "basis": "land lease, earthworks beyond the base trial ground, drainage, security",
+   "safety": 3,
+   "quality": 3,
+   "risk_points": 1.6000492853149164,
+   "points": 7.600049285314917,
+   "per_million": 3.324989826263254,
+   "gross": 2.2857361021931704,
+   "low": 1.3,
+   "high": 3.6,
+   "avoided": 0.3200098570629833,
+   "net_mean": 2.274262568630751,
+   "P50": 64.70964727014592,
+   "P80": 79.8892537945688,
+   "p_in": 0.12305,
+   "months": -0.1881422282906442,
+   "base_months": 0.0
+  }
+ },
+ "packages": {
+  "Q1": {
+   "name": "First set: low cost, little added mass",
+   "of": [
+    "U1",
+    "U6",
+    "U7",
+    "U9",
+    "U11",
+    "U13"
+   ],
+   "gross": 3.4045917579655143,
+   "low": 1.98,
+   "high": 5.46,
+   "avoided": 3.0905089032293724,
+   "net_mean": 0.7044250030406984,
+   "P50": 63.2996423140703,
+   "P80": 77.24590535976297,
+   "p_in": 0.1263,
+   "months": -3.0152963281963707,
+   "base_months": 0.0
+  },
+  "Q2": {
+   "name": "Recommended: first set plus roll, PL e and independent checks",
+   "of": [
+    "U1",
+    "U4",
+    "U5",
+    "U6",
+    "U7",
+    "U8",
+    "U9",
+    "U11",
+    "U12",
+    "U13"
+   ],
+   "gross": 6.5308267481759215,
+   "low": 3.66,
+   "high": 10.71,
+   "avoided": 4.226463403066912,
+   "net_mean": 3.1776533537043417,
+   "P50": 65.87401895365174,
+   "P80": 79.67630457530923,
+   "p_in": 0.07585,
+   "months": -3.842776635831953,
+   "base_months": 0.0
+  },
+  "Q3": {
+   "name": "Everything",
+   "of": [
+    "U1",
+    "U2",
+    "U3",
+    "U4",
+    "U5",
+    "U6",
+    "U7",
+    "U8",
+    "U9",
+    "U10",
+    "U11",
+    "U12",
+    "U13"
+   ],
+   "gross": 10.344995593204683,
+   "low": 5.93,
+   "high": 16.69,
+   "avoided": 5.478236034918451,
+   "net_mean": 6.200555421889905,
+   "P50": 69.01692271464889,
+   "P80": 82.51751005120792,
+   "p_in": 0.0333,
+   "months": -6.408682735696715,
+   "base_months": -0.9000000000000057
+  }
+ },
+ "overlap": {
+  "P50": 61.597291491675946,
+  "P80": 76.67141645795833
+ },
+ "gates": [
+  {
+   "gate": "G1",
+   "name": "GATE 1: tool cuts and feet grip",
+   "month": 10.5,
+   "spent": 4.895851407720721,
+   "orders": 1.2283817362153309,
+   "stop": 1.3961933401749926,
+   "committed": 7.520426484111043,
+   "fte": 36.73188075016109,
+   "spent50": 5.1938274944285485,
+   "spent80": 5.867777771385391,
+   "month50": 11.72846056912155,
+   "next": 12.838848938157799
+  },
+  {
+   "gate": "G2",
+   "name": "GATE 2: order eight legs and frame",
+   "month": 30.479302414718283,
+   "spent": 17.73470034587852,
+   "orders": 3.507773724669884,
+   "stop": 1.2867076108427318,
+   "committed": 22.529181681391133,
+   "fte": 33.253555271250846,
+   "spent50": 22.49365840413512,
+   "spent80": 27.514021097750366,
+   "month50": 37.28568906254762,
+   "next": 16.52449461617424
+  },
+  {
+   "gate": "G3",
+   "name": "GATE 3: release to uncrewed trials",
+   "month": 50.758336527405135,
+   "spent": 34.25919496205276,
+   "orders": 0.0,
+   "stop": 1.4102914878712225,
+   "committed": 35.66948644992399,
+   "fte": 37.17977424857693,
+   "spent50": 44.371562894895625,
+   "spent80": 52.70380848773834,
+   "month50": 63.60771857719349,
+   "next": 5.481985642070612
+  },
+  {
+   "gate": "G4",
+   "name": "GATE 4: crew on board, 10 deg or less",
+   "month": 58.758336527405135,
+   "spent": 39.74118060412337,
+   "orders": 0.0,
+   "stop": 1.2930268089709356,
+   "committed": 41.03420741309431,
+   "fte": 33.45431410977408,
+   "spent50": 53.39413229388454,
+   "spent80": 65.66934137129665,
+   "month50": 75.33702384208061,
+   "next": 5.106173653878365
+  },
+  {
+   "gate": "G5",
+   "name": "GATE 5: slope decision and acceptance",
+   "month": 68.25833652740513,
+   "spent": 44.84735425800174,
+   "orders": 0.0,
+   "stop": 0.0,
+   "committed": 44.84735425800174,
+   "fte": 0,
+   "spent50": 62.39935575108326,
+   "spent80": 77.61961385488794,
+   "month50": 87.61782651381873,
+   "next": 0
+  }
+ ],
+ "quarters": [
+  "2027 Q2",
+  "2027 Q3",
+  "2027 Q4",
+  "2028 Q1",
+  "2028 Q2",
+  "2028 Q3",
+  "2028 Q4",
+  "2029 Q1",
+  "2029 Q2",
+  "2029 Q3",
+  "2029 Q4",
+  "2030 Q1",
+  "2030 Q2",
+  "2030 Q3",
+  "2030 Q4",
+  "2031 Q1",
+  "2031 Q2",
+  "2031 Q3",
+  "2031 Q4",
+  "2032 Q1",
+  "2032 Q2",
+  "2032 Q3",
+  "2032 Q4",
+  "2033 Q1"
+ ],
+ "cash": {
+  "Engineering": [
+   267696.902720349,
+   1238624.0600736558,
+   1238624.0600736558,
+   1238624.0600736558,
+   1238624.0600736558,
+   1238624.0600736558,
+   1238624.0600736558,
+   1238624.0600736558,
+   1238624.0600736558,
+   1214076.2088593806,
+   1121521.0011563674,
+   1126147.1621617386,
+   1126147.1621617386,
+   1126147.1621617386,
+   1126147.1621617386,
+   1180490.3134417785,
+   1219752.7618687968,
+   1219752.7618687968,
+   1219752.7618687968,
+   1125857.7861266015,
+   1094093.8792263821,
+   1092523.0899020392,
+   405483.12122502096,
+   0.0
+  ],
+  "Prototype": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   1330457.1160129155,
+   331009.55890454433,
+   2375691.416792437,
+   677393.7749449915,
+   423077.7913548754,
+   423077.7913548754,
+   328737.23665346083,
+   41473.9041983017,
+   41473.9041983017,
+   10483.725495891114,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Trials": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   269644.71730849694,
+   320916.7798028748,
+   265216.582362961,
+   16677.20771711696,
+   22318.971497285514,
+   41358.829474364466,
+   93371.14442786701,
+   530025.603701334,
+   530025.603701334,
+   372718.8110336448,
+   319503.2020239803,
+   319503.2020239803,
+   91923.1353212049,
+   0.0
+  ],
+  "Rigs and early trials": [
+   0.0,
+   392483.49977297464,
+   355616.4997729747,
+   311027.3519963304,
+   365093.6088647927,
+   315119.1580064895,
+   315119.1580064895,
+   297081.0669951618,
+   127014.31452420588,
+   56893.5821471875,
+   56893.5821471875,
+   28446.79107359375,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Safety and approval": [
+   0.0,
+   11446.797830858342,
+   11446.797830858342,
+   31162.760442637642,
+   50878.72305441694,
+   50878.72305441694,
+   50878.72305441694,
+   50878.72305441694,
+   80373.46384765508,
+   86272.41200630271,
+   48420.97509886929,
+   23894.646625845555,
+   23894.646625845555,
+   23894.646625845555,
+   23894.646625845555,
+   23894.646625845555,
+   23894.646625845555,
+   23894.646625845555,
+   23894.646625845555,
+   150584.95677237865,
+   193443.25866601206,
+   179785.35654625666,
+   17987.384428194957,
+   0.0
+  ],
+  "Facilities and overheads": [
+   83718.5977031562,
+   148675.03118205402,
+   148675.03118205402,
+   416874.0866436338,
+   470513.8977359497,
+   470513.8977359497,
+   311159.41856928286,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   279288.5227359495,
+   210242.49085987132,
+   0.0
+  ]
+ },
+ "cash_total": [
+  351415.5004235052,
+  1791229.3888595426,
+  1754362.3888595428,
+  1997688.2591562574,
+  2125110.289728815,
+  2075135.8388705119,
+  1915781.359703845,
+  1865872.3728591842,
+  1725300.3611814664,
+  1636530.7257488202,
+  3106225.9144597864,
+  2109703.4613045463,
+  4070238.330678932,
+  2123401.3141856417,
+  1874727.0943756942,
+  1948110.1036328133,
+  1945044.3123119194,
+  2094435.4391302275,
+  2094435.4391302275,
+  1938933.8021644657,
+  1886328.8626523241,
+  1871100.1712082257,
+  725636.1318342921,
+  0.0
+ ],
+ "cash_p50": [
+  351415.5004235052,
+  1791229.3888595426,
+  1754362.3888595428,
+  2430086.495159438,
+  3045067.581742987,
+  2973459.260537481,
+  2745120.44873027,
+  2673605.930818963,
+  2472180.4905822407,
+  2344982.603298194,
+  4450906.797358964,
+  3022991.158698513,
+  5832238.849259783,
+  3042618.7930614483,
+  2686293.848978132,
+  2791444.26099186,
+  2787051.2928674463,
+  3001113.63093675,
+  3001113.63093675,
+  2778295.5513664735,
+  2702918.0066234125,
+  2681096.83581034,
+  1039763.005181228,
+  0.0
+ ],
+ "cash_p80": [
+  351415.5004235052,
+  1791229.3888595426,
+  1754362.3888595428,
+  2808913.4633938,
+  3851048.279213406,
+  3760486.38042035,
+  3471709.9363243347,
+  3381266.6690575127,
+  3126527.1356349327,
+  2965662.001513862,
+  5628990.65547085,
+  3823128.5799967656,
+  7375939.213653608,
+  3847951.335324628,
+  3397312.876270326,
+  3530294.9209618475,
+  3524739.204419596,
+  3795460.420463782,
+  3795460.420463782,
+  3513665.958149883,
+  3418337.182619739,
+  3390740.296818602,
+  1314971.646573752,
+  0.0
+ ],
+ "schedule": {
+  "A0": {
+   "name": "Set up: funding, core team, assessor, quotations",
+   "start": 0.0,
+   "end": 3.0,
+   "p80_end": 3.911042173444926,
+   "critical": true,
+   "gate": null,
+   "after": [],
+   "float": 0.0
+  },
+  "A1": {
+   "name": "Early cutting trial",
+   "start": 3.0,
+   "end": 8.0,
+   "p80_end": 10.060980223728247,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "A0"
+   ],
+   "float": 1.5
+  },
+  "A2": {
+   "name": "Foot-grip rig: design, build, test",
+   "start": 3.0,
+   "end": 9.5,
+   "p80_end": 11.721514430514407,
+   "critical": true,
+   "gate": null,
+   "after": [
+    "A0"
+   ],
+   "float": 0.0
+  },
+  "A3": {
+   "name": "Preliminary design, safety plan, long-lead quotations",
+   "start": 3.0,
+   "end": 9.0,
+   "p80_end": 11.068066171634692,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "A0"
+   ],
+   "float": 0.5
+  },
+  "A4": {
+   "name": "First cylinder and valve set, then valve and cylinder rig",
+   "start": 3.0,
+   "end": 13.39919509390571,
+   "p80_end": 19.402856415716943,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "A0"
+   ],
+   "float": 9.080107320812573
+  },
+  "G1": {
+   "name": "GATE 1: tool cuts and feet grip",
+   "start": 9.5,
+   "end": 10.5,
+   "p80_end": 12.9839861473161,
+   "critical": true,
+   "gate": 1,
+   "after": [
+    "A1",
+    "A2",
+    "A3"
+   ],
+   "float": 0.0
+  },
+  "B1": {
+   "name": "Leg detail design and finite element analysis",
+   "start": 10.5,
+   "end": 15.5,
+   "p80_end": 20.103400750804088,
+   "critical": true,
+   "gate": null,
+   "after": [
+    "G1"
+   ],
+   "float": 0.0
+  },
+  "B2": {
+   "name": "One-leg rig build",
+   "start": 10.5,
+   "end": 18.5,
+   "p80_end": 21.87336788212059,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "G1"
+   ],
+   "float": 3.9793024147182834
+  },
+  "B3": {
+   "name": "One leg made",
+   "start": 15.5,
+   "end": 22.479302414718283,
+   "p80_end": 28.235575694439213,
+   "critical": true,
+   "gate": null,
+   "after": [
+    "B1"
+   ],
+   "float": 0.0
+  },
+  "B4": {
+   "name": "Leg rig assembly and commissioning",
+   "start": 22.479302414718283,
+   "end": 24.979302414718283,
+   "p80_end": 31.11428997581982,
+   "critical": true,
+   "gate": null,
+   "after": [
+    "B2",
+    "B3",
+    "A4"
+   ],
+   "float": 0.0
+  },
+  "B5": {
+   "name": "Leg rig tests: valve times, landing test, 0.1 million steps",
+   "start": 24.979302414718283,
+   "end": 29.479302414718283,
+   "p80_end": 41.643193350286495,
+   "critical": true,
+   "gate": null,
+   "after": [
+    "B4"
+   ],
+   "float": 0.0
+  },
+  "C1": {
+   "name": "Whole-machine detail design",
+   "start": 10.5,
+   "end": 24.5,
+   "p80_end": 33.138587839062154,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "G1"
+   ],
+   "float": 4.979302414718283
+  },
+  "C2": {
+   "name": "Control and safety software, bench-tested",
+   "start": 10.5,
+   "end": 34.5,
+   "p80_end": 45.51403786664087,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "G1"
+   ],
+   "float": 11.758336527405135
+  },
+  "G2": {
+   "name": "GATE 2: order eight legs and frame",
+   "start": 29.479302414718283,
+   "end": 30.479302414718283,
+   "p80_end": 42.7368911944381,
+   "critical": true,
+   "gate": 2,
+   "after": [
+    "B5",
+    "C1"
+   ],
+   "float": 0.0
+  },
+  "D1": {
+   "name": "Hip frame and torso made",
+   "start": 30.479302414718283,
+   "end": 39.758336527405135,
+   "p80_end": 55.05313153412788,
+   "critical": true,
+   "gate": null,
+   "after": [
+    "G2"
+   ],
+   "float": 0.0
+  },
+  "D2": {
+   "name": "Seven leg sets and cylinders made",
+   "start": 30.479302414718283,
+   "end": 39.378497508623994,
+   "p80_end": 54.67831685547943,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "G2"
+   ],
+   "float": 0.3798390187811407
+  },
+  "D3": {
+   "name": "Engine, valves, cab, arm, slew ring, cutter bought",
+   "start": 30.479302414718283,
+   "end": 38.378497508623994,
+   "p80_end": 51.95528377362436,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "G2"
+   ],
+   "float": 1.3798390187811407
+  },
+  "D4": {
+   "name": "Cab frame made and ROPS/FOPS tested",
+   "start": 24.5,
+   "end": 31.179570716749712,
+   "p80_end": 41.20676522920019,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "C1"
+   ],
+   "float": 26.578765810655423
+  },
+  "E1": {
+   "name": "Assembly",
+   "start": 39.758336527405135,
+   "end": 46.258336527405135,
+   "p80_end": 63.53505109866415,
+   "critical": true,
+   "gate": null,
+   "after": [
+    "D1",
+    "D2",
+    "D3"
+   ],
+   "float": 0.0
+  },
+  "E2": {
+   "name": "Factory test and commissioning",
+   "start": 46.258336527405135,
+   "end": 50.258336527405135,
+   "p80_end": 71.42149342165652,
+   "critical": true,
+   "gate": null,
+   "after": [
+    "E1",
+    "C2"
+   ],
+   "float": 0.0
+  },
+  "G3": {
+   "name": "GATE 3: release to uncrewed trials",
+   "start": 50.258336527405135,
+   "end": 50.758336527405135,
+   "p80_end": 72.09561169583563,
+   "critical": true,
+   "gate": 3,
+   "after": [
+    "E2"
+   ],
+   "float": 0.0
+  },
+  "F1": {
+   "name": "Trial ground permission and building",
+   "start": 30.479302414718283,
+   "end": 38.47930241471828,
+   "p80_end": 54.09661189489022,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "G2"
+   ],
+   "float": 12.279034112686851
+  },
+  "F2": {
+   "name": "Uncrewed tethered trials: level, 10 deg, 25 deg, leg lost",
+   "start": 50.758336527405135,
+   "end": 57.758336527405135,
+   "p80_end": 85.64050413739686,
+   "critical": true,
+   "gate": null,
+   "after": [
+    "G3",
+    "F1"
+   ],
+   "float": 0.0
+  },
+  "G4": {
+   "name": "GATE 4: crew on board, 10 deg or less",
+   "start": 57.758336527405135,
+   "end": 58.758336527405135,
+   "p80_end": 86.94881609741967,
+   "critical": true,
+   "gate": 4,
+   "after": [
+    "F2",
+    "D4"
+   ],
+   "float": 0.0
+  },
+  "H1": {
+   "name": "Crewed trials at 10 deg or less: walking and cutting",
+   "start": 58.758336527405135,
+   "end": 66.75833652740513,
+   "p80_end": 97.77291603849723,
+   "critical": true,
+   "gate": null,
+   "after": [
+    "G4"
+   ],
+   "float": 0.0
+  },
+  "H2": {
+   "name": "Uncrewed slope work, roll simulation and test, package D conditions",
+   "start": 57.758336527405135,
+   "end": 65.75833652740513,
+   "p80_end": 97.400712547778,
+   "critical": false,
+   "gate": null,
+   "after": [
+    "F2"
+   ],
+   "float": 1.0
+  },
+  "G5": {
+   "name": "GATE 5: slope decision and acceptance",
+   "start": 66.75833652740513,
+   "end": 68.25833652740513,
+   "p80_end": 100.9762507720304,
+   "critical": true,
+   "gate": 5,
+   "after": [
+    "H1",
+    "H2"
+   ],
+   "float": 0.0
+  }
+ },
+ "checks": {
+  "base_model": 41641057.673207484,
+  "base_second_method": 41641057.673207484,
+  "agree": true,
+  "cash_sums_to_base": true,
+  "schedule_second": 68.25833652740513,
+  "schedule_model": 68.25833652740513,
+  "halves_P80": [
+   77.58826212635223,
+   77.67132576492709
+  ]
+ },
+ "bench": {
+  "prototype_parts": 3.23807715,
+  "prototype_with_assembly_tooling": 5.15367715,
+  "per_tonne_built_k": 77.79616776283514,
+  "programme_per_tonne_k": 628.5831677614386,
+  "excavator_per_tonne_k": 4.890453834115806,
+  "terrier_per_tonne_k": 178.8888888888889,
+  "tbm_per_tonne_k": [
+   7.5,
+   20.0
+  ]
+ },
+ "hist": [
+  18,
+  40,
+  54,
+  72,
+  121,
+  163,
+  177,
+  239,
+  249,
+  311,
+  294,
+  370,
+  383,
+  464,
+  449,
+  502,
+  548,
+  529,
+  489,
+  513,
+  508,
+  543,
+  576,
+  551,
+  515,
+  543,
+  567,
+  500,
+  477,
+  513,
+  458,
+  421,
+  437,
+  419,
+  394,
+  365,
+  379,
+  398,
+  363,
+  317,
+  321,
+  287,
+  247,
+  266,
+  228,
+  236,
+  226,
+  223,
+  213,
+  199,
+  167,
+  136,
+  163,
+  127,
+  130,
+  115,
+  114,
+  106,
+  91,
+  106,
+  83,
+  84,
+  76,
+  72,
+  62,
+  45,
+  46,
+  51,
+  51,
+  40,
+  40,
+  39,
+  40,
+  18,
+  24,
+  25,
+  27,
+  24,
+  17,
+  14,
+  16,
+  12,
+  19,
+  13,
+  19
+ ],
+ "cdf": [
+  [
+   1.0,
+   39.035188916420886
+  ],
+  [
+   2.0,
+   40.53881345092004
+  ],
+  [
+   3.0,
+   41.70361318881983
+  ],
+  [
+   4.0,
+   42.648517033107666
+  ],
+  [
+   5.0,
+   43.39916035160305
+  ],
+  [
+   6.0,
+   44.120541314484406
+  ],
+  [
+   7.0,
+   44.81976974869092
+  ],
+  [
+   8.0,
+   45.535112549446985
+  ],
+  [
+   9.0,
+   46.13287316620848
+  ],
+  [
+   10.0,
+   46.66792873415776
+  ],
+  [
+   11.0,
+   47.191442695867174
+  ],
+  [
+   12.0,
+   47.74893945937027
+  ],
+  [
+   13.0,
+   48.21717362162052
+  ],
+  [
+   14.0,
+   48.64925923284772
+  ],
+  [
+   15.0,
+   49.072837772241996
+  ],
+  [
+   16.0,
+   49.54714248208864
+  ],
+  [
+   17.0,
+   49.969953324470424
+  ],
+  [
+   18.0,
+   50.4246299146327
+  ],
+  [
+   19.0,
+   50.781179663905625
+  ],
+  [
+   20.0,
+   51.17201898090576
+  ],
+  [
+   21.0,
+   51.55429060183393
+  ],
+  [
+   22.0,
+   51.8991827808375
+  ],
+  [
+   23.0,
+   52.211686877201544
+  ],
+  [
+   24.0,
+   52.61277156471915
+  ],
+  [
+   25.0,
+   53.011966669001396
+  ],
+  [
+   26.0,
+   53.416387809488654
+  ],
+  [
+   27.0,
+   53.79764801087895
+  ],
+  [
+   28.0,
+   54.24452831758846
+  ],
+  [
+   29.0,
+   54.60088103672208
+  ],
+  [
+   30.0,
+   55.00183734042234
+  ],
+  [
+   31.0,
+   55.40180909128416
+  ],
+  [
+   32.0,
+   55.797777847879985
+  ],
+  [
+   33.0,
+   56.18503114681666
+  ],
+  [
+   34.0,
+   56.556328947767625
+  ],
+  [
+   35.0,
+   56.91272189860558
+  ],
+  [
+   36.0,
+   57.23176366022173
+  ],
+  [
+   37.0,
+   57.601206425392164
+  ],
+  [
+   38.0,
+   57.964549879791846
+  ],
+  [
+   39.0,
+   58.296733541057044
+  ],
+  [
+   40.0,
+   58.677688160973496
+  ],
+  [
+   41.0,
+   59.058816768170985
+  ],
+  [
+   42.0,
+   59.42884434173557
+  ],
+  [
+   43.0,
+   59.79585517536491
+  ],
+  [
+   44.0,
+   60.18238059314691
+  ],
+  [
+   45.0,
+   60.54160230541951
+  ],
+  [
+   46.0,
+   60.938589590403424
+  ],
+  [
+   47.0,
+   61.28714829684529
+  ],
+  [
+   48.0,
+   61.626420961191954
+  ],
+  [
+   49.0,
+   61.992556956702266
+  ],
+  [
+   50.0,
+   62.39935575108326
+  ],
+  [
+   51.0,
+   62.78410397778885
+  ],
+  [
+   52.0,
+   63.20349614938462
+  ],
+  [
+   53.0,
+   63.60138584500387
+  ],
+  [
+   54.0,
+   64.0428709091389
+  ],
+  [
+   55.0,
+   64.39380241815842
+  ],
+  [
+   56.0,
+   64.80819967295822
+  ],
+  [
+   57.0,
+   65.24207144949614
+  ],
+  [
+   58.0,
+   65.65780498461804
+  ],
+  [
+   59.0,
+   66.11862825971006
+  ],
+  [
+   60.0,
+   66.54178103454562
+  ],
+  [
+   61.0,
+   67.06445671209352
+  ],
+  [
+   62.0,
+   67.49742109400185
+  ],
+  [
+   63.0,
+   67.97464282817431
+  ],
+  [
+   64.0,
+   68.47396729065518
+  ],
+  [
+   65.0,
+   68.92608025668513
+  ],
+  [
+   66.0,
+   69.44021806079944
+  ],
+  [
+   67.0,
+   69.9223154868394
+  ],
+  [
+   68.0,
+   70.48774132247651
+  ],
+  [
+   69.0,
+   71.02739098263844
+  ],
+  [
+   70.0,
+   71.53721981753492
+  ],
+  [
+   71.0,
+   72.07384745379717
+  ],
+  [
+   72.0,
+   72.60039789842992
+  ],
+  [
+   73.0,
+   73.10177323387622
+  ],
+  [
+   74.0,
+   73.64579215796591
+  ],
+  [
+   75.0,
+   74.23142540359994
+  ],
+  [
+   76.0,
+   74.89397630351378
+  ],
+  [
+   77.0,
+   75.47232640891474
+  ],
+  [
+   78.0,
+   76.1335954285652
+  ],
+  [
+   79.0,
+   76.84156238698495
+  ],
+  [
+   80.0,
+   77.61961385488794
+  ],
+  [
+   81.0,
+   78.32974682063141
+  ],
+  [
+   82.0,
+   79.12813177933832
+  ],
+  [
+   83.0,
+   80.03487309952057
+  ],
+  [
+   84.0,
+   80.86778585239078
+  ],
+  [
+   85.0,
+   81.7650014183285
+  ],
+  [
+   86.0,
+   82.6360596857401
+  ],
+  [
+   87.0,
+   83.58580754902981
+  ],
+  [
+   88.0,
+   84.53635677946735
+  ],
+  [
+   89.0,
+   85.59385633961566
+  ],
+  [
+   90.0,
+   87.05097653625053
+  ],
+  [
+   91.0,
+   88.31746722120151
+  ],
+  [
+   92.0,
+   89.90469505930282
+  ],
+  [
+   93.0,
+   91.59564018572007
+  ],
+  [
+   94.0,
+   93.56812872835141
+  ],
+  [
+   95.0,
+   95.689082333736
+  ],
+  [
+   96.0,
+   98.14600939649684
+  ],
+  [
+   97.0,
+   101.61757920061044
+  ],
+  [
+   98.0,
+   106.26306882676718
+  ],
+  [
+   99.0,
+   113.49228042865674
+  ]
+ ],
+ "contingency": {
+  "base_plus_20": 54032096.234952696,
+  "p80_over_base": 0.7238556916400392,
+  "mean_risk_events": 7.072111799382174
+ },
+ "chance": {
+  "50": 0.1709,
+  "55": 0.29995,
+  "60": 0.4346,
+  "65": 0.5646,
+  "70": 0.67105,
+  "75": 0.76215,
+  "80": 0.8296,
+  "85": 0.88445,
+  "90": 0.9206
+ },
+ "vat": {
+  "peak_quarter": 0.8140476661357865
+ }
+}

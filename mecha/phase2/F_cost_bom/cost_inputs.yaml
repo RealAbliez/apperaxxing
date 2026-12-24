@@ -1,0 +1,208 @@
+# Package F inputs. GBP excluding VAT, price base December 2026. Three-point values are [low, most likely, high], F's judgement unless a source is named.
+# Nothing here is a quotation. S-F# = sources.md. Lines marked "from ..." are read from the package files by the scripts.
+fx: {USD: 1.278, EUR: 1.193}            # per GBP, 21 December 2026 (S-F6)
+inflation:                              # calendar-year growth, %, OBR October 2026, Table A.1, read at source (S-F1)
+  cpi:      {2027: 3.4, 2028: 2.1, 2029: 2.1, 2030: 2.0, 2031: 2.0, 2032: 2.0, 2033: 2.0, 2034: 2.0, 2035: 2.0}   # 2032 on: held at the 2031 value
+  earnings: {2027: 3.0, 2028: 2.2, 2029: 2.3, 2030: 2.5, 2031: 2.6, 2032: 2.6, 2033: 2.6, 2034: 2.6, 2035: 2.6}
+  sd_points_per_year: 0.6               # lasting error; OBR gives a 1 in 5 chance that 2027 is 1 point higher
+start: 2027.25                          # 1 April 2027, assumed date of funding
+
+# ---------------------------------------------------------------- workshop
+workshop_rates_gbp_per_h: {coded_fabrication: 65, large_machining: 95, weld_testing: 85, fitter: 55}   # estimates; published consumer guides 50-80 workshop, 80-150 coded (S-F9)
+fabrication:
+  plate_gbp_per_kg: 3.0                 # S690QL; low-grade published range EUR 2 500-5 000 per t (S-F10), TO VERIFY
+  buy_to_finished: 1.45                 # plate bought per kg finished: nesting, bevels, trials, scrap
+  consumables_gbp_per_kg: 0.8           # wire, gas, preheat, blast and prime
+  supplier_margin: 0.10
+  classes:                              # hours per finished tonne. General steelwork is quoted at 20-70 h/t (S-F11); full-penetration S690 one-offs taken at 1.5 to 3 times that
+    leg:   {fab_h_t: 150, mach_h_t: 75, ndt_h_t: 12}
+    foot:  {fab_h_t: 100, mach_h_t: 40, ndt_h_t: 6}
+    frame: {fab_h_t: 110, mach_h_t: 28, ndt_h_t: 10}
+    arm:   {fab_h_t: 130, mach_h_t: 50, ndt_h_t: 12}
+    rake:  {fab_h_t: 120, mach_h_t: 30, ndt_h_t: 8}
+  items: {A-LG-01: leg, A-LG-02: leg, A-LG-03: leg, A-LG-04: foot, A-HF-01: frame, A-TS-01: frame, C-ST-01: arm, C-ST-02: arm, C-HI-01: arm, C-BR-01: rake, C-BR-02: rake, C-BR-03: rake, C-BR-04: arm}
+price_overrides:
+  C-CU-01: {gbp: 240000, kind: estimate by weight, basis: 'estimate: 3 650 kg at about GBP 65/kg, class of heavy hydraulic attachments; range 150 000-380 000; KEMROC quotation needed', lead: 26}
+  C-CU-02: {gbp: 20, kind: estimate by class, basis: engineering estimate (package C), lead: 6}
+  B-PU-01: {amount: 19522.86, currency: EUR, replace: true, kind: published price, basis: 'published web-shop price EUR 19 522.86 for an A11VLO260 variant (S-F7); our order code differs'}
+  E-09: {amount: 18000, currency: USD, replace: true, kind: published price, basis: 'published reseller and 2020 launch price USD 18 000 for OS0-128 (S-F8); E has not stated the channel count'}
+
+# ---------------------------------------------------------------- gaps no package lists (scope machine counts in the mass check)
+gaps:
+- {id: F-01, name: 'Arm control valve: 8 metering sections for lift, stick, tilt, rake lift, rake stick, blade, rake swing and slew', assembly: PW, line: power and fluid, scope: machine, qty: 1, kg: 90, gbp: 24000, lead: 26, basis: 'class: 8 sections at B-LV-01 price per section', maker: Danfoss, model: 'CMA200 class, TO VERIFY', unless: 'arm (control|metering|spool)', status: 'gap: B lists metering banks for the legs only'}
+- {id: F-02, name: 'Water tank 700 l with pump, level sensor and fill point, empty', assembly: HF, line: 'access, guards, water', scope: machine, qty: 1, kg: 60, gbp: 4500, lead: 10, basis: class, mob: make, unless: 'water tank', status: 'gap: in params.yaml, in no package list'}
+- {id: F-03, name: 'Dust water, 700 l', assembly: HF, line: 'access, guards, water', scope: machine, qty: 1, kg: 700, gbp: 5, lead: 0, basis: class, supplier: site supply, maker: '-', model: '-'}
+- {id: F-04, name: 'Belly plates, engine and valve bay covers', assembly: HF, line: 'access, guards, water', scope: machine, qty: 1, kg: 300, gbp: 7500, lead: 12, basis: 'GBP 25/kg sheet work', mob: make, maker: fabricator, model: 'drawing, not issued', status: 'gap: mass inside the params access line, in no package list; mass is an assumption'}
+- {id: F-05, name: 'Fuel 550 l and DEF 40 l, first fill', assembly: PW, line: power and fluid, scope: machine, qty: 1, kg: 506, gbp: 800, lead: 1, basis: 'about GBP 1.4 per litre', unless: 'first fill', supplier: fuel supplier, maker: '-', model: HVO or diesel}
+- {id: F-06, name: 'Coolant 70 l, slew-ring grease and automatic greaser', assembly: PW, line: power and fluid, scope: machine, qty: 1, kg: 85, gbp: 3200, lead: 8, basis: class}
+- {id: F-07, name: 'General fasteners, brackets, clamps, shims and dowels for the whole machine', assembly: HF, line: hip frame, scope: machine, qty: 1, kg: 220, gbp: 14000, lead: 6, basis: '0.3 % of machine mass at about GBP 60/kg', supplier: fastener stockist, unless: 'general fasteners'}
+- {id: F-08, name: 'Blast, zinc primer and two top coats, about 650 m2, 0.45 kg/m2 dry', assembly: HF, line: hip frame, scope: machine, qty: 1, kg: 290, gbp: 32000, lead: 4, basis: 'GBP 50/m2 including masking', mob: make, maker: paint contractor, model: 'ISO 12944 C4 class', unless: 'top coat'}
+- {id: F-09, name: 'Drum speed sensor, chain pressure tap and cutter case-drain filter', assembly: CS, line: electrics and controls, scope: machine, qty: 1, kg: 3, gbp: 2500, lead: 12, basis: class, unless: 'drum speed sensor', status: 'gap: B asks for a drum speed sensor, no list has one'}
+- {id: F-10, name: 'Markings, reflective tape, plates, manuals holder, lightning and earth bonds', assembly: HF, line: hip frame, scope: machine, qty: 1, kg: 15, gbp: 3000, lead: 4, basis: class}
+- {id: F-11, name: 'Structural strain gauges, accelerometers and data logger, 96 channels', assembly: test, scope: test equipment, qty: 1, kg: null, gbp: 110000, lead: 16, basis: class}
+- {id: F-20, name: 'Welding jigs and turning fixtures: leg parts, hip frame, torso, arm', assembly: tooling, scope: tooling, qty: 1, kg: null, gbp: 230000, lead: 16, basis: '1 000 h design and make plus steel', mob: make}
+- {id: F-21, name: 'Line-boring and pin-alignment fixtures, gauges, laser tracker hire', assembly: tooling, scope: tooling, qty: 1, kg: null, gbp: 95000, lead: 14, basis: class}
+- {id: F-22, name: 'Assembly stands for frame, torso and eight legs, access scaffolds', assembly: tooling, scope: tooling, qty: 1, kg: null, gbp: 90000, lead: 12, basis: class, mob: make}
+- {id: F-23, name: 'Lifting beams, slings, shackles and lifting points with certificates, 25 t', assembly: lifting, scope: tooling, qty: 1, kg: null, gbp: 48000, lead: 10, basis: class}
+- {id: F-24, name: 'Transport frames for five modules, the heaviest 23.1 t (package A)', assembly: transport, scope: tooling, qty: 5, kg: null, gbp: 14000, lead: 12, basis: class, mob: make}
+- {id: F-25, name: 'Flushing rig, filter cart, 1 500 l flushing oil, oil analysis', assembly: consumables, scope: tooling, qty: 1, kg: null, gbp: 38000, lead: 8, basis: class}
+- {id: F-26, name: 'Assembly consumables: sealant, threadlock, solvents, caps, cable ties, cutting tools', assembly: consumables, scope: tooling, qty: 1, kg: null, gbp: 25000, lead: 2, basis: class}
+- {id: F-27, name: 'Bolt tensioning and hydraulic torque tools up to M30', assembly: tooling, scope: tooling, qty: 1, kg: null, gbp: 22000, lead: 6, basis: class}
+- {id: F-28, name: 'Recovery kit for R26: hand pump, hoses, leg-release tools, towing bridle for 793 kN', assembly: service, scope: service kit, qty: 1, kg: null, gbp: 30000, lead: 12, basis: class, status: 'gap: method in package D, kit in no list'}
+- {id: F-40, name: 'Spare hip cylinder', copy: B-CY-01, scope: spares, assembly: spares, qty: 2, basis: ''}
+- {id: F-41, name: 'Spare knee cylinder', copy: B-CY-02, scope: spares, assembly: spares, qty: 1, basis: ''}
+- {id: F-42, name: 'Spare yaw cylinder', copy: B-CY-03, scope: spares, assembly: spares, qty: 1, basis: ''}
+- {id: F-43, name: 'Spare main pump', copy: B-PU-01, scope: spares, assembly: spares, qty: 1, basis: ''}
+- {id: F-44, name: 'Spare slew ring', copy: A-TS-02, scope: spares, assembly: spares, qty: 1, basis: ''}
+- {id: F-45, name: 'Spare leg metering bank', copy: B-LV-01, scope: spares, assembly: spares, qty: 1, basis: ''}
+- {id: F-46, name: 'Spare safety controller', copy: E-01, scope: spares, assembly: spares, qty: 2, basis: ''}
+- {id: F-47, name: 'Spare safety supervisor', copy: E-24, scope: spares, assembly: spares, qty: 1, basis: ''}
+- {id: F-48, name: 'Spare angle encoder', copy: E-04, scope: spares, assembly: spares, qty: 5, basis: ''}
+- {id: F-49, name: 'Spare ankle load pin', copy: E-08, scope: spares, assembly: spares, qty: 2, basis: ''}
+- {id: F-50, name: 'Seal kits, bushes, hoses, filters, cartridges, sensors and connectors for the trial period', assembly: spares, scope: spares, qty: 1, kg: null, gbp: 170000, lead: 14, basis: 'about 15 % of hydraulic and sensor parts'}
+- {id: F-51, name: 'Chain, sprocket and drum wear set for the cutter, one', assembly: spares, scope: spares, qty: 1, kg: null, gbp: 45000, lead: 16, basis: 'about 20 % of cutter price', maker: KEMROC, model: 'part numbers TO VERIFY', supplier: KEMROC}
+bom_total_factor: [0.85, 1.05, 1.60]      # applied to every bought and made part: no quotations exist, custom cylinders and manifolds lean high
+
+# ---------------------------------------------------------------- staff
+staff_rate:                              # GBP per person-year, build-up printed by cost_model.py
+  salary: 65000                          # experienced engineering team; survey mean about 62 000 (S-F3), software median 59 863 (S-F4)
+  employer_ni: {rate: 0.15, threshold: 5000}     # read at source (S-F2)
+  pension: 0.08
+  levy_insurance_benefits: 0.045
+  overhead_on_salary: 0.55               # office, computing, HR, finance, recruitment, training, general management
+  contractor: 150000                     # median advertised day rate GBP 525 (S-F5) x 220 days + agency 18 % + desk 14 000
+  contractor_share: 0.25
+  technician: 82000
+  rate_factor: [0.92, 1.0, 1.20]
+staff_effort:                            # person-years tied to work content; window = first task start to last task end
+  structures:   {name: 'Structures: legs, frame, torso, fatigue, drawings, weld engineering', py: [14, 18.5, 28], window: [A3, E1]}
+  hydraulics:   {name: 'Hydraulics, engine, cooling, commissioning support', py: [13, 17, 26], window: [A3, F2]}
+  arm:          {name: 'Cutting arm, tool, rake arm, production study', py: [5, 7, 11], window: [A1, H1]}
+  cab:          {name: 'Cab, guarding, escape, fire, ergonomics', py: [5, 7, 11], window: [A3, E1]}
+  controls:     {name: 'Controls, sensors, software, functional safety, electrics', py: from package E, low: 0.77, high: 1.45, window: [A3, H1]}
+  rigs:         {name: 'Rig design and test: foot, cylinder, one-leg, cab', py: [7, 9.5, 15], window: [A2, B5]}
+  dynamics:     {name: 'Machine dynamics, roll simulation, stability', py: [2, 3, 5], window: [A3, H2]}
+  product_safety: {name: 'Product safety, technical file, health and safety', py: [3.5, 5, 8], window: [A0, G5]}
+  site:         {name: 'Geotechnical and quarry operations', py: [1.5, 2.5, 4], window: [F1, H1]}
+controls_challenge:                      # F's most likely effort per line of package E's own list, person-years; matched on the first words
+  'Functional safety': [7.0, '18 safety functions, three at PL e, several assessor rounds; E allows 5']
+  'Safety controller': [11.0, 'about 12 000 lines at 1 000-1 700 lines a person-year for safety code (S-F12) gives 7-12']
+  'Gait, balance': [9.5, 'load steering, landing test and leg-loss handling have no product to copy']
+  'Perception': [6.0, 'dust, cameras and people warning included']
+  'Machine simulation': [7.0, 'the same model must also serve the driver simulator and fault injection']
+  'Electrics': [5.5, '-']
+  'Operator interface': [3.5, 'needs a driver simulator for workload tests']
+  'Single-leg bench': [4.5, '-']
+  'Tethered and quarry': [9.0, 'F plans about two years of trials; E does not state a length']
+staff_level:                             # people needed for as long as the window lasts
+  management:  {name: 'Programme management, planning, purchasing, commercial', fte: [3.2, 4.0, 5.0], window: [A0, G5], rate: engineer}
+  systems:     {name: 'Chief engineer, systems, configuration, quality', fte: [2.4, 3.0, 4.0], window: [A0, G5], rate: engineer}
+  trials_eng:  {name: 'Trials engineers', fte: [4.5, 6.0, 8.5], window: [E2, H1], rate: engineer}
+  technicians: {name: 'Trials and workshop technicians', fte: [4, 5, 7], window: [E2, H1], rate: technician}
+standing_team_fte: [8, 12, 18]           # work-content staff kept on while the critical path slips
+
+# ---------------------------------------------------------------- other costs, GBP thousand. per_month lines run for the window
+lines:
+  machine_parts:   {name: 'Machine: parts and fabrication', from_bom: [machine], window: [D1, D3], profile: buy, group: Prototype}
+  assembly:        {name: 'Assembly, factory test and rework labour', hours: [17000, 22000, 34000], window: [E1, E2], group: Prototype, labour: true}
+  tooling:         {name: 'Jigs, lifting gear, transport frames, flushing', from_bom: [tooling, service kit], window: [D1, D3], group: Prototype}
+  spares:          {name: 'Spares including long-lead parts', from_bom: [spares], window: [D1, F2], group: Prototype}
+  rework:          {name: 'Hardware changes during trials', pct_of_machine: [0.08, 0.15, 0.35], window: [F2, H1], group: Trials}
+  cutting_trial:   {name: 'Early cutting trial on a hired excavator (package C)', k: from trial_spec, high_factor: 1.5, window: [A1, A1], group: Rigs and early trials}
+  foot_rig:        {name: 'Foot-grip rig: frame, rams, three soils, bench rock', k: [150, 260, 450], window: [A2, A2], group: Rigs and early trials}
+  cylinder_rig:    {name: 'Cylinder and valve rig, sample cylinders and valves, life test', k: [220, 360, 620], window: [A4, A4], group: Rigs and early trials}
+  leg_rig:         {name: 'One-leg rig: reaction frame, power pack, controls, foundation', k: [600, 950, 1600], window: [B2, B4], group: Rigs and early trials}
+  rig_leg:         {name: 'Rig leg: ninth leg, later the spare', legs: [1.1, 1.35, 1.9], window: [A4, B3], group: Rigs and early trials}
+  hil:             {name: 'Hardware-in-the-loop bench and driver simulator', k: [260, 430, 720], window: [C2, C2], group: Rigs and early trials}
+  mockup:          {name: 'Plywood cab, tilt mock-up, escape drills', k: [60, 110, 200], window: [A3, C1], group: Rigs and early trials}
+  rops_test:       {name: 'ROPS and FOPS laboratory test, one repeat', k: [70, 130, 280], window: [D4, D4], group: Safety and approval}
+  roll_test:       {name: 'Roll test on a mock-up to check the simulation (package D condition)', k: [150, 400, 900], window: [H2, H2], group: Safety and approval}
+  assessor:        {name: 'Functional safety assessor', k: [130, 230, 420], window: [A3, G5], group: Safety and approval}
+  approvals:       {name: 'Approved body, chartered mechanical and geotechnical engineers, pressure and fire competent persons', k: [110, 220, 420], window: [C1, G5], group: Safety and approval}
+  peer_review:     {name: 'Independent stress, fatigue and dynamics review', k: [60, 120, 230], window: [B1, C1], group: Safety and approval}
+  licences:        {name: 'Engineering software and computing', per_month: [12, 20, 32], window: [A3, G5], group: Facilities and overheads}
+  fitout:          {name: 'Hall fit-out: cranes, power, floor, stores', k: [300, 550, 1000], window: [G1, B2], group: Facilities and overheads}
+  facility:        {name: 'Hall of 2 000 m2: rent, rates, energy, security', per_month: [28, 40, 62], window: [G1, G5], group: Facilities and overheads}
+  insurance:       {name: 'Insurance: works, liability, professional, transit', per_month: [9, 15, 27], window: [A0, G5], group: Facilities and overheads}
+  professional:    {name: 'Legal, audit, patents, standards, storage and disposal at the end', k: [200, 380, 700], window: [A0, G5], group: Facilities and overheads}
+  travel:          {name: 'Travel, relocation, operator training', k: [220, 360, 600], window: [A0, G5], group: Facilities and overheads}
+  ramp:            {name: 'Trial ground: pad, 25 deg ramp, steps, anchors', k: [350, 620, 1150], window: [F1, F1], group: Trials}
+  tether:          {name: 'Tether gantry, dead weights, crane hire', k: [220, 440, 850], window: [F2, F2], group: Trials}
+  quarry:          {name: 'Quarry hire with loader, dumper, welfare, security, fuel', per_month: [28, 48, 90], window: [F2, H1], group: Trials}
+  trial_zone:      {name: 'Fence, trapped keys and gates, test instruments', from_bom: [trial zone, test equipment], window: [F1, F1], group: Trials}
+  consumables:     {name: 'Picks, oil, fuel, filters, small tools for trials', k: [100, 200, 420], window: [E2, H1], group: Trials}
+  transport:       {name: 'Transport: five moves, abnormal load, lifting at each end', k: [100, 190, 360], window: [E1, G5], group: Trials}
+
+# ---------------------------------------------------------------- schedule, months. lead: weeks read from the BOM, plus the three values
+tasks:
+  A0: {name: 'Set up: funding, core team, assessor, quotations', d: [2, 3, 5], after: []}
+  A1: {name: 'Early cutting trial', d: [4, 5, 8], after: [A0], basis: 'C: about 14 weeks, plus machine and tool hire'}
+  A2: {name: 'Foot-grip rig: design, build, test', d: [5, 6.5, 10], after: [A0]}
+  A3: {name: 'Preliminary design, safety plan, long-lead quotations', d: [5, 6, 9], after: [A0]}
+  A4: {name: 'First cylinder and valve set, then valve and cylinder rig', lead: cylinders, d: [2, 3.5, 6], after: [A0]}
+  G1: {name: 'GATE 1: tool cuts and feet grip', d: [0.5, 1, 1.5], after: [A1, A2, A3], gate: 1}
+  B1: {name: 'Leg detail design and finite element analysis', d: [4, 5, 8], after: [G1]}
+  B2: {name: 'One-leg rig build', d: [6, 8, 11], after: [G1]}
+  B3: {name: 'One leg made', lead: leg_weldments, d: [0.5, 1, 2], after: [B1]}
+  B4: {name: 'Leg rig assembly and commissioning', d: [1.5, 2.5, 4], after: [B2, B3, A4]}
+  B5: {name: 'Leg rig tests: valve times, landing test, 0.1 million steps', d: [3, 4.5, 8], after: [B4]}
+  C1: {name: 'Whole-machine detail design', d: [11, 14, 19], after: [G1]}
+  C2: {name: 'Control and safety software, bench-tested', d: [18, 24, 34], after: [G1]}
+  G2: {name: 'GATE 2: order eight legs and frame', d: [0.5, 1, 1.5], after: [B5, C1], gate: 2}
+  D1: {name: 'Hip frame and torso made', lead: frame, d: [0.5, 1, 2], after: [G2]}
+  D2: {name: 'Seven leg sets and cylinders made', lead: cylinders, d: [1, 2, 3.5], after: [G2]}
+  D3: {name: 'Engine, valves, cab, arm, slew ring, cutter bought', lead: slew_ring, d: [0.5, 1, 2], after: [G2]}
+  D4: {name: 'Cab frame made and ROPS/FOPS tested', lead: cab_frame, d: [1.5, 3, 6], after: [C1]}
+  E1: {name: 'Assembly', d: [5, 6.5, 10], after: [D1, D2, D3]}
+  E2: {name: 'Factory test and commissioning', d: [3, 4, 7], after: [E1, C2]}
+  G3: {name: 'GATE 3: release to uncrewed trials', d: [0.3, 0.5, 1], after: [E2], gate: 3}
+  F1: {name: 'Trial ground permission and building', d: [5, 8, 13], after: [G2]}
+  F2: {name: 'Uncrewed tethered trials: level, 10 deg, 25 deg, leg lost', d: [5, 7, 12], after: [G3, F1]}
+  G4: {name: 'GATE 4: crew on board, 10 deg or less', d: [0.5, 1, 2], after: [F2, D4], gate: 4}
+  H1: {name: 'Crewed trials at 10 deg or less: walking and cutting', d: [6, 8, 12], after: [G4]}
+  H2: {name: 'Uncrewed slope work, roll simulation and test, package D conditions', d: [6, 8, 13], after: [F2]}
+  G5: {name: 'GATE 5: slope decision and acceptance', d: [1, 1.5, 3], after: [H1, H2], gate: 5}
+lead_factor: [0.9, 1.0, 1.4]
+
+# ---------------------------------------------------------------- risk events: probability, direct cost GBP thousand, delay in months added to a task
+risks:
+  tool:        {name: 'Cutter fails or is too weak in 100 MPa rock', p: 0.30, k: [300, 900, 2500], delay: [2, 4, 8], at: C1}
+  friction:    {name: 'Foot grip below 0.56, feet or spades redesigned', p: 0.25, k: [100, 300, 900], delay: [1, 2, 4], at: B1}
+  valves:      {name: 'Short cylinders or holding valves miss time or life', p: 0.35, k: [200, 600, 1500], delay: [2, 4, 7], at: A4}
+  leg:         {name: 'One-leg rig forces a leg redesign', p: 0.50, k: [400, 1000, 2500], delay: [3, 5, 9], at: B5}
+  welding:     {name: 'S690 cracking or distortion, large parts repaired', p: 0.35, k: [200, 450, 1200], delay: [1, 2.5, 5], at: D1}
+  ple:         {name: 'Assessor rejects the PL e design', p: 0.40, k: [300, 800, 2200], delay: [2, 4, 8], at: C2}
+  rops:        {name: 'Cab test fails or roll bar must be added', p: 0.40, k: [200, 600, 1800], delay: [1, 3, 6], at: H2}
+  mass:        {name: 'Mass growth breaks leg or slew-ring margins', p: 0.35, k: [200, 600, 2000], delay: [1, 3, 6], at: C1}
+  integration: {name: 'Faults found at commissioning', p: 0.60, k: [200, 600, 1500], delay: [1, 3, 6], at: E2}
+  fall:        {name: 'Machine falls or is badly damaged in trials', p: 0.15, k: [800, 2500, 6000], delay: [3, 6, 12], at: F2}
+  gait:        {name: 'Real gait or leg-loss behaviour differs from calculation', p: 0.40, k: [200, 700, 2000], delay: [2, 4, 8], at: F2}
+  vibration:   {name: 'Cutting force swing above 25 %, arm or cab changed', p: 0.30, k: [100, 350, 1000], delay: [1, 2, 4], at: H1}
+  staffing:    {name: 'Controls and safety staff not found in time', p: 0.40, k: [200, 600, 1500], delay: [1, 2.5, 5], at: C2}
+  supplier:    {name: 'Key supplier late or fails', p: 0.30, k: [100, 300, 900], delay: [1, 3, 6], at: D2}
+  site:        {name: 'Planning or quarry permission late', p: 0.25, k: [50, 200, 600], delay: [2, 4, 8], at: F1}
+  fire:        {name: 'Fire on the machine', p: 0.05, k: [500, 2000, 6000], delay: [3, 6, 12], at: H1}
+montecarlo: {runs: 20000, seed: 20261224, rho: 0.30, rho_events: 0.15}
+reference_gbp: 50000000                   # client's reference figure, no longer a limit (client decision, 24 December 2026)
+
+# ---------------------------------------------------------------- upgrades: extra spending for a better or safer machine. None is in the base estimate.
+# k: [low, likely, high] GBP thousand including its own staff; ops change the risk model (F's judgement of how far the upgrade lowers each risk)
+# points 0 to 5, F's judgement: safety = lowers the chance of harm; quality = better machine or stronger proof of a requirement
+upgrades:
+  U1:  {name: 'Endurance on the one-leg rig: full 0.68 million steps while the machine is being made', k: [240, 380, 650], window: [B5, E1], safety: 3, quality: 4, improves: 'R08, R09, fatigue, holding-valve life', mass: '0', basis: '900 h of cycling at 4.75 s, 1.5 to 2 person-years, wear parts and energy', ops: [[scale, risks.integration, 0.9], [scale, risks.gait, 0.95], [scale, risks.fall, 0.95]]}
+  U2:  {name: 'Second one-leg rig: two test programmes side by side', k: [750, 1150, 1900], window: [B2, B5], safety: 2, quality: 3, improves: 'R07, R08, one-leg-rig risk', mass: '0', basis: 'about 60 % of the first rig, one more leg, 2 to 3 person-years', ops: [[scale, risks.leg, 0.85], [scale_delay, risks.leg, 0.6], [scale_delay, risks.valves, 0.7], [scale, tasks.B5, 0.8]]}
+  U3:  {name: 'Full spare leg, arm cylinders and valve bank, new and tested', k: [220, 300, 480], window: [D1, D3], safety: 0, quality: 2, improves: 'Trial days lost to breakdown, R26', mass: '0 (off board)', basis: 'one leg from the BOM plus arm cylinders and one bank', ops: [[scale_delay, risks.integration, 0.85], [scale_delay, risks.fall, 0.8], [scale_delay, risks.supplier, 0.8]]}
+  U4:  {name: 'Full-scale roll test with crushable legs, two more ROPS frames, roll bar on the torso', k: [900, 1500, 2800], window: [D4, H2], safety: 5, quality: 3, improves: 'R17, R03 with crew, roll case of package D', mass: '+300 to +600 kg roll bar', basis: 'weighted test body, tip platform, two frames at package D cost, laboratory, 2 to 3 person-years', ops: [[scale, risks.rops, 0.5], [scale_delay, risks.rops, 0.6]]}
+  U5:  {name: 'PL e units for the leg-pair and main controllers, position-monitored holding valves', k: [280, 520, 1000], window: [C1, D3], safety: 4, quality: 3, improves: 'SF01, SF02, SF03, feed limiter', mass: '+20 to +60 kg; controls line has no spare', basis: 'five controllers at supervisor price or above, position switches on the 184 holding-valve seats in the BOM, 2 to 3 person-years of rework. Models TO VERIFY', ops: [[scale, risks.ple, 0.6], [scale, risks.valves, 0.9]]}
+  U6:  {name: 'Second cylinder maker in parallel: own design, six more prototypes, one million cycles on each type', k: [330, 520, 900], window: [A3, B3], safety: 3, quality: 4, improves: 'R05, R08, R22, short-build risk', mass: '0; confirms the cylinder mass', basis: 'the base already has two samples of each type (B-TS-01); this adds six at twice BOM price, a second maker and cycle rig time', ops: [[scale, risks.valves, 0.7], [scale, risks.leg, 0.9], [scale, risks.supplier, 0.75]]}
+  U7:  {name: 'Longer cutting trial: four rocks, EK 160 and EK 220 side by side, 60 h more', k: [260, 420, 700], window: [A1, A1], safety: 1, quality: 5, improves: 'R10, R11, R18, tool choice', mass: '0; an EK 220 would add about 2.3 t (S2b)', basis: 'twice package C trial cost, second tool, two more sites', ops: [[scale, risks.tool, 0.6], [scale, risks.vibration, 0.6], [scale, tasks.A1, 1.3]]}
+  U8:  {name: 'Independent dynamics model by a second team and a second safety assessor', k: [380, 620, 1000], window: [B1, F2], safety: 4, quality: 2, improves: 'R03, R08, R09, R25, PL e case', mass: '0', basis: '3 to 4 person-years and 80 to 120 assessor days', ops: [[scale, risks.gait, 0.8], [scale, risks.ple, 0.8], [scale, risks.fall, 0.85]]}
+  U9:  {name: 'Small-scale eight-legged walker, about 1 t, to prove gait and lost-leg software first', k: [700, 1150, 1900], window: [G1, G2], safety: 4, quality: 4, improves: 'R03, R05, R09, R25, gait software', mass: '0', basis: 'parts about GBP 350 000, 5 to 6 person-years; scale effects limit what it proves', ops: [[scale, risks.gait, 0.55], [scale, risks.fall, 0.65], [scale, risks.integration, 0.85], [scale_delay, risks.staffing, 0.9]]}
+  U10: {name: 'Dedicated test site for four years: 25 deg slope, benches, steps, rock face, next to the hall', k: [1300, 2100, 3600], window: [G1, G5], safety: 3, quality: 3, improves: 'R03 to R09, R24, R28, trial hours', mass: '0', basis: 'land lease, earthworks beyond the base trial ground, drainage, security', ops: [[scale, risks.site, 0.3], [scale, risks.fall, 0.85], [scale, risks.gait, 0.95], [scale, tasks.F1, 0.6]]}
+  U11: {name: 'S690 weld programme: full-size joint fatigue tests and a trial leg and frame section', k: [190, 320, 560], window: [G1, B5], safety: 2, quality: 4, improves: 'Fatigue life, weld repair risk', mass: '0', basis: '20 to 30 joints, laboratory time, one trial section, 1 person-year', ops: [[scale, risks.welding, 0.5], [scale, risks.leg, 0.93]]}
+  U12: {name: 'Next slew ring up and thicker plate at the parts with under 5 % margin', k: [120, 240, 450], window: [C1, D3], safety: 2, quality: 4, improves: 'Slew ring in a roll, frame and femur stress, growth', mass: '+600 to +1 500 kg, out of the 15 % growth; leg pressures must be rerun', basis: 'steel at GBP 20/kg, larger ring, 0.5 to 1 person-year', ops: [[scale, risks.mass, 0.6]]}
+  U13: {name: 'Anchor winch and rope for slope trials, forestry type', k: [260, 430, 750], window: [F1, F2], safety: 4, quality: 2, improves: 'R03 trials, fall risk; package D option 7', mass: '+100 to +200 kg attachment; winch stays off board', basis: 'winch class for 225 kN static, anchors, load sensing; type TO VERIFY', ops: [[scale, risks.fall, 0.6]]}
+packages:
+  Q1: {name: 'First set: low cost, little added mass', of: [U1, U6, U7, U9, U11, U13]}
+  Q2: {name: 'Recommended: first set plus roll, PL e and independent checks', of: [U1, U4, U5, U6, U7, U8, U9, U11, U12, U13]}
+  Q3: {name: 'Everything', of: [U1, U2, U3, U4, U5, U6, U7, U8, U9, U10, U11, U12, U13]}

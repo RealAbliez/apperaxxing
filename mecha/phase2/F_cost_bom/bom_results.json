@@ -1,0 +1,184 @@
+{
+ "cost_by_scope": {
+  "machine": 3083883.0,
+  "service kit": 54000,
+  "spares": 327150.0,
+  "trial zone": 53800,
+  "test equipment": 110000,
+  "tooling": 618000
+ },
+ "machine_by_package": {
+  "A": 872328.0,
+  "B": 1119520.0,
+  "C": 462380.0,
+  "D": 202990,
+  "E": 335160.0,
+  "F": 91505
+ },
+ "mass_budget": {
+  "cutter": 3650,
+  "hitch": 340,
+  "boom and stick": 5700,
+  "rake arm": 2658,
+  "torso frame": 4760,
+  "cab": 2400,
+  "slew set": 1450,
+  "power and fluid": 6600,
+  "hip frame": 10050,
+  "electrics and controls": 500,
+  "access, guards, water": 1500,
+  "eight legs": 26920
+ },
+ "mass_bom": {
+  "cutter": 3650,
+  "hitch": 340,
+  "boom and stick": 5544,
+  "rake arm": 2658,
+  "torso frame": 4720.6,
+  "cab": 2425.8,
+  "slew set": 1215.0,
+  "power and fluid": 6419.6,
+  "hip frame": 10557.5,
+  "electrics and controls": 500.3,
+  "access, guards, water": 1326,
+  "eight legs": 26889.1
+ },
+ "base_mass": 66528,
+ "bom_mass": 66245.9,
+ "one_leg_cost": 164450.0,
+ "lead_weeks": {
+  "cylinders": 30,
+  "leg_weldments": 26,
+  "frame": 36,
+  "torso": 30,
+  "valves": 26,
+  "engine": 26,
+  "slew_ring": 30,
+  "cutter": 26,
+  "cab_frame": 16,
+  "control": 20
+ },
+ "fabrication": {
+  "material": 146502.8,
+  "fabrication_h": 4249.5,
+  "machining_h": 1603.5,
+  "ndt_h": 357.4,
+  "consumables": 26942.9,
+  "margin": 63246.7,
+  "total": 695708.2,
+  "mass": 33678.8,
+  "pkg": 642900.0
+ },
+ "cylinders": 458000,
+ "valves": 374280,
+ "cutter": 240000,
+ "controls": 335160.0,
+ "rows": 182,
+ "changed": [],
+ "warnings": [],
+ "duplicates": [
+  [
+   "D-24",
+   "Duplicate of B-TK-03 (tank shut-off valves)."
+  ],
+  [
+   "C-HI-02",
+   "Duplicate of E-23 (hitch load pin)."
+  ],
+  [
+   "E-06",
+   "8 leg pilot-line transmitters removed, counted in B-SN-01"
+  ],
+  [
+   "B-LV-16",
+   "Duplicate of E-26 (pilot-line pressure switches)."
+  ],
+  [
+   "B-TS-01",
+   "Test item, not on the machine: cost carried by the project line cylinder_rig in cost_inputs.yaml."
+  ],
+  [
+   "B-TS-02",
+   "Test item, not on the machine: cost carried by the project line cylinder_rig in cost_inputs.yaml."
+  ],
+  [
+   "B-TS-03",
+   "Test item, not on the machine: cost carried by the project lines leg_rig and rig_leg in cost_inputs.yaml."
+  ]
+ ],
+ "fixed_by_package": [
+  "D-22: duplicate already removed by the package"
+ ],
+ "open_makers": [
+  "A-LG-22",
+  "A-TS-03",
+  "B-TK-03",
+  "C-HO-01",
+  "C-HV-03",
+  "C-WA-01",
+  "C-HO-02",
+  "D-09",
+  "D-10",
+  "D-14",
+  "D-18",
+  "D-19",
+  "D-20",
+  "D-27",
+  "D-28",
+  "D-36",
+  "E-26",
+  "E-29",
+  "E-15",
+  "E-20",
+  "E-22",
+  "F-06",
+  "F-07",
+  "F-09",
+  "F-10"
+ ],
+ "package_raw": {
+  "A": 876408.0,
+  "B": 1860720,
+  "C": 191640,
+  "D": 262790,
+  "E": 308760
+ },
+ "kinds": {
+  "estimate by hours and weight": [
+   13,
+   695700.0
+  ],
+  "estimate by weight": [
+   9,
+   394400.0
+  ],
+  "estimate by class": [
+   151,
+   3051333
+  ],
+  "counted in another row": [
+   6,
+   0
+  ],
+  "published price": [
+   3,
+   105400.0
+  ]
+ },
+ "no_mass": [
+  "C-HV-01",
+  "C-HV-03",
+  "C-WA-01",
+  "C-HV-02",
+  "D-04"
+ ],
+ "quotations": 0,
+ "checks": {
+  "total_rows": 4246833.0,
+  "total_from_csv": 4246833.0,
+  "equal": true,
+  "rows_without_price_basis": [],
+  "rows_without_lead": [],
+  "rows_without_supplier": []
+ }
+}

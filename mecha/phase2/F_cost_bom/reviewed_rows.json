@@ -1,0 +1,902 @@
+{
+"A-LG-01": [
+"Femur weldment, S690QL box 400 wide, 20/16 mm",
+8,
+598.9,
+12000.0
+],
+"A-LG-02": [
+"Tibia weldment with forged S690QL ankle stud",
+8,
+379.1,
+7600.0
+],
+"A-LG-03": [
+"Coxa weldment with hip cylinder arms and yaw arms",
+8,
+485.3,
+9700.0
+],
+"A-LG-04": [
+"Foot, 450 HB sole, 8 ribs, bolt-on cleats, ball socket",
+8,
+226.1,
+4500.0
+],
+"A-LG-10": [
+"Hip pin 160/70 x 570, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome",
+8,
+72.7,
+3390.0
+],
+"A-LG-11": [
+"Knee pin 130/60 x 560, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome",
+8,
+45.9,
+2190.0
+],
+"A-LG-12": [
+"Hip cylinder lug pin 160/100 x 810, through the femur, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome",
+8,
+77.9,
+3630.0
+],
+"A-LG-13": [
+"Hip cylinder base pin 110/60 x 240, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome",
+16,
+12.6,
+690.0
+],
+"A-LG-14": [
+"Knee cylinder base pin 140/80 x 480, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome",
+8,
+39.1,
+1880.0
+],
+"A-LG-15": [
+"Knee cylinder lug pin 150/75 x 540, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome",
+8,
+56.2,
+2650.0
+],
+"A-LG-16": [
+"Yaw kingpin 180/100 x 240, bolted flange, hollow for hoses, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome",
+16,
+33.1,
+1610.0
+],
+"A-LG-17": [
+"Yaw cylinder pin 90/40 x 200, 36NiCrMo16 (1.6773) +QT, induction hardened 55 HRC, ground, zinc-nickel or hard chrome",
+16,
+8.0,
+480.0
+],
+"A-LG-18": [
+"Pin retainer plates, bolts, kingpin flanges, set per leg",
+8,
+26,
+400
+],
+"A-LG-20": [
+"Filament-wound composite bushes for hip (2 x 160 x 105), knee (2 x 130 x 100), kingpins (2 x 180 x 105), set per leg",
+8,
+14,
+1500
+],
+"A-LG-21": [
+"Dust and grease seals for pins, two per bush, set per leg",
+8,
+3,
+500
+],
+"A-LG-22": [
+"Ankle ball liner, thrust rings and boot, set per leg",
+8,
+17,
+1800
+],
+"A-HF-01": [
+"Hip frame weldment, box spine 2.10 x 0.86 x 10.4 m, front recessed to x 4.85, 16 yaw brackets, seat ring, stops",
+1,
+9875.0,
+198000.0
+],
+"A-HF-02": [
+"Bushes and thrust rings at the frame end of the kingpins, set for machine",
+1,
+72,
+3500
+],
+"A-HF-03": [
+"Right-hand escape walkway and folding ladder between R2 and R3, rail and gate (CR-D7)",
+1,
+85.5,
+4500
+],
+"A-TS-01": [
+"Torso frame weldment with slew crank, S960QL cab mount beams and rake arm post box",
+1,
+4720.6,
+94000.0
+],
+"A-TS-02": [
+"Slew ring, four-point ball, raceway 1 800 mm, height 109 mm",
+1,
+762,
+14000
+],
+"A-TS-03": [
+"Ring bolts M30, 10.9, with hardened washers, both rings",
+72,
+1.5,
+14
+],
+"A-TS-04": [
+"Slew travel lock, 90 mm pin, spring in, hydraulic out, two position switches",
+1,
+45,
+4000
+],
+"A-SV-01": [
+"Service kit, not carried: 16 hip rod collars 190/130, 4 frame stands rated 30 t, 8 leg tie bars",
+1,
+null,
+24000
+],
+"A-PR-01": [
+"High-frequency peening of reachable outside weld toes: hip-lug bosses, coxa roots, yaw brackets, foot ribs",
+1,
+0,
+75000
+],
+"B-AC-01": [
+"Accumulator 32 l, swing rail",
+1,
+102,
+2200
+],
+"B-AC-02": [
+"Accumulator 20 l, stance rail",
+1,
+63,
+2000
+],
+"B-AC-03": [
+"Low-pressure accumulator 50 l, prefill rail, one per corner",
+4,
+42,
+1200
+],
+"B-CO-01": [
+"Combined cooler 461 kW (oil 257, coolant 142, charge air 63), reversible hydraulic fans",
+1,
+844,
+48000
+],
+"B-CV-01": [
+"Main manifolds: rail reliefs, mode valve, accumulator shut-off and dump, prefill make-up, slew valve and 140 bar cross-line reliefs, cutter relief",
+1,
+155,
+40000
+],
+"B-CV-02": [
+"Leg pilot blocks and V1 housings",
+8,
+5,
+1200
+],
+"B-CY-01": [
+"Hip cylinder 190/130, stroke 0.59 m, 350 bar, cushioned both ends, spherical eyes, chrome or HVOF rod, short build",
+16,
+234,
+9500
+],
+"B-CY-02": [
+"Knee cylinder 220/160, stroke 0.58 m, 350 bar, cushioned, spherical eyes, short build",
+8,
+322,
+13000
+],
+"B-CY-03": [
+"Yaw cylinder 160/110, stroke 0.42 m, 350 bar, cushioned, spherical eyes, short build",
+16,
+144,
+7500
+],
+"B-CY-04": [
+"Slew cylinder 140/90, stroke 0.87 m, cushioned",
+2,
+150,
+7000
+],
+"B-EN-01": [
+"Diesel engine 315 kW at 1 700 rpm, Stage V, with its own alternator",
+1,
+1057,
+75000
+],
+"B-EN-02": [
+"Aftertreatment, exhaust, intake, mounts, coupling",
+1,
+370,
+35000
+],
+"B-GB-01": [
+"Pump splitter gearbox, 2 drives, 385 kW, SAE 1",
+1,
+160,
+15000
+],
+"B-HO-01": [
+"Leg hose, pipe and guard set",
+8,
+50,
+6500
+],
+"B-HO-02": [
+"Central steel pipe spine, hoses and waist hose loop",
+1,
+406,
+35000
+],
+"B-LV-01": [
+"Leg metering bank, 6 sections, independent port metering, CAN",
+8,
+62,
+17000
+],
+"B-LV-02": [
+"Prefill valve NG40: hip bores 2, knee bore 2, yaw bores 2 per leg",
+48,
+4.2,
+1100
+],
+"B-LV-04": [
+"Prefill valve NG32: hip rod 2",
+8,
+3.5,
+900
+],
+"B-LV-05": [
+"Holding check, pilot to open, 350 bar, 300 l/min, stages A and B, knee and rod ports",
+120,
+0.86,
+220
+],
+"B-LV-06": [
+"Holding check, pilot to open, 350 bar, 120 l/min, stages A and B, hip and yaw bores",
+64,
+0.28,
+120
+],
+"B-LV-08": [
+"Leg port relief 341 bar behind a 1.5 mm orifice, bench-set to open at 332-350 bar, sealed",
+56,
+0.3,
+190
+],
+"B-LV-09": [
+"Cylinder-mounted holding block (two valve stages, orifice, relief, sensor ports)",
+40,
+6,
+1400
+],
+"B-LV-10": [
+"Pilot seat valve 3/2, SE1, SE2, WE1, WE2, coils without rectifier",
+32,
+1.5,
+350
+],
+"B-LV-11": [
+"Leg stance-rail isolator V1, spring-shut seat cartridge with cover and seat pilot",
+8,
+4,
+900
+],
+"B-LV-12": [
+"Yaw rod relief 320 bar, 250 l/min",
+16,
+0.5,
+260
+],
+"B-LV-14": [
+"Pilot reducer 135 bar with filter: one per diagonal pair, one common",
+5,
+2,
+600
+],
+"B-LV-15": [
+"Pilot drain line set, two per leg",
+8,
+1.25,
+300
+],
+"B-LV-16": [
+"Pressure switch after WE1 and WE2 on each leg",
+16,
+0.1,
+120
+],
+"B-OI-01": [
+"Hydraulic oil HVLP 46, zinc-free, litres",
+1120,
+0.87,
+4
+],
+"B-PU-01": [
+"Pump, 260 cm3, 350 bar nominal, 400 bar peak, with charge impeller, electric pressure and flow control, power limit",
+2,
+138,
+16000
+],
+"B-PU-02": [
+"Fan, pilot and make-up pumps",
+2,
+30,
+3500
+],
+"B-SN-01": [
+"Pressure transmitter, SIL 2: 7 cylinder ports and the second release pilot line, per leg",
+64,
+0.2,
+260
+],
+"B-TK-01": [
+"Oil reservoir 480 l with return filters, breather, level and temperature sensors, heater",
+1,
+330,
+14000
+],
+"B-TK-02": [
+"Fuel tank 550 l and DEF tank 40 l",
+1,
+145,
+6000
+],
+"B-TK-03": [
+"Remote spring-shut shut-off valve with position switch: 4 oil outlets, 2 fuel lines",
+6,
+6.7,
+900
+],
+"B-TS-01": [
+"Prototype cylinders for proof and endurance test: hip, knee, yaw, two each",
+1,
+null,
+90000
+],
+"B-TS-02": [
+"Life and switching test of holding, prefill and pilot valves to give a B10d or MTTFd figure and closing times",
+1,
+null,
+200000
+],
+"B-TS-03": [
+"One-leg rig: real leg set, one bank, rails, load frame",
+1,
+null,
+450000
+],
+"C-CU-01": [
+"Chain cutter 150 kW, 800 mm cutting width",
+1,
+3650,
+null
+],
+"C-CU-02": [
+"Round-shank pick, spare set (107 fitted: 44 drum, 63 chain)",
+107,
+null,
+20
+],
+"C-ST-01": [
+"Boom box 600 x 800, flange 24, web 18 mm, S690QL, length 2.65 m; shoulder bosses R200 x 150 mm, lift lugs R145 x 100 mm; weld toes ground or TIG-dressed over the first 0.7 m",
+1,
+2108,
+26500
+],
+"C-ST-02": [
+"Stick box 580 x 740, flange 25, web 16 mm, S690QL, length 1.15 m, with tail (flange 28, web 18 mm), tail lugs R115 x 70 mm, elbow bosses R165 x 100 mm; tail and lug weld toes ground or TIG-dressed",
+1,
+1163,
+17000
+],
+"C-HI-01": [
+"Bolted hitch box 500 x 500 x 22 mm with cutter flange plate",
+1,
+340,
+6000
+],
+"C-HI-02": [
+"Two-axis load pins at the wrist, feed-force limiter input",
+1,
+null,
+null
+],
+"C-CY-01": [
+"Lift cylinder 200/140, stroke 1.056 m, pin centres 1.626-2.682 m, 350 bar",
+2,
+378,
+11000
+],
+"C-CY-02": [
+"Stick cylinder 180/125, stroke 1.117 m, pin centres 2.216-3.334 m, 350 bar",
+2,
+311,
+9500
+],
+"C-CY-03": [
+"Tilt cylinder 220/140, stroke 0.518 m, pin centres 1.200-1.718 m, 350 bar",
+1,
+285,
+9000
+],
+"C-PN-01": [
+"Arm pin and bush set: 160, 140, 130, 110, 100, 120 mm pins, 42CrMo4 QT",
+1,
+240,
+9000
+],
+"C-HO-01": [
+"Arm hose set: DN38 pressure (420 bar class), DN51 return, case drain, arm lines, water line, clamps and sleeves",
+1,
+250,
+9000
+],
+"C-HV-01": [
+"Load-holding valve flanged to each arm cylinder port, seven cylinders",
+14,
+null,
+350
+],
+"C-HV-03": [
+"Fixed port relief valve, arm cylinders: push lift 130, stick 58, tilt 130 bar; pull lift 122, stick 99, tilt 51 bar; sealed settings",
+6,
+null,
+350
+],
+"C-GD-01": [
+"Rockfall guards for lift rods, tilt cylinder, hoses and hitch: 12 mm S690, bolted",
+1,
+120,
+3000
+],
+"C-WA-01": [
+"Dust spray set: 4 full-cone nozzles 0.8 l/min at 5-6 bar, 24 V pump, 100 micron filter, chain-pressure interlock, frost drain",
+1,
+null,
+3500
+],
+"C-BR-01": [
+"Brace boom box 400 x 500, 10 mm, S690QL, 3.20 m",
+1,
+701,
+10000
+],
+"C-BR-02": [
+"Brace stick box 340 x 420, flange 10, web 8 mm, S690QL, 3.00 m",
+1,
+526,
+8000
+],
+"C-BR-03": [
+"Rake blade 1.80 x 0.65 m with bolt-on wear edge and tilt link",
+1,
+430,
+5000
+],
+"C-BR-04": [
+"Swing post casting or weldment with bearings 0.60 m apart",
+1,
+300,
+8000
+],
+"C-CY-04": [
+"Brace lift cylinder 125/80, stroke 0.56 m",
+2,
+86,
+3500
+],
+"C-CY-05": [
+"Brace stick cylinder 160/100, stroke 0.79 m",
+1,
+176,
+5500
+],
+"C-CY-06": [
+"Blade cylinder 100/70, stroke 0.45 m",
+1,
+51,
+2500
+],
+"C-CY-07": [
+"Swing cylinder 125/80, stroke 0.40 m",
+1,
+72,
+3000
+],
+"C-HO-02": [
+"Brace arm hoses, pins, bushes and guards",
+1,
+230,
+7000
+],
+"C-HV-02": [
+"Load-holding valve flanged to each brace-arm cylinder port, five cylinders",
+10,
+null,
+250
+],
+"D-01": [
+"Post and ring tube RHS 200 x 120 x 12.5, S355NH to EN 10210, Charpy tested at -20 deg C",
+17,
+57.9,
+180
+],
+"D-02": [
+"Roof plate 10 mm S355 with hatch frame",
+1,
+141,
+1500
+],
+"D-03": [
+"Floor plate 6 mm with stiffeners",
+1,
+112,
+900
+],
+"D-04": [
+"ROPS frame welding, machining, inspection and one spare frame for test",
+1,
+null,
+45000
+],
+"D-05": [
+"Corner mounts, gussets, captive stops, 16 bolts M30 class 10.9",
+1,
+100,
+3500
+],
+"D-06": [
+"Viscous cab isolators, set of 4",
+1,
+40,
+1200
+],
+"D-07": [
+"Left cab door with frame, two seals, inside and outside release",
+1,
+97,
+6300
+],
+"D-08": [
+"Front guard and roof grille, ISO 10262 level II",
+1,
+110,
+5000
+],
+"D-09": [
+"Polycarbonate glazing, hard-coated, 12 mm class, 4.5 m2",
+1,
+130,
+6000
+],
+"D-10": [
+"Lining, acoustic and thermal trim",
+1,
+90,
+4000
+],
+"D-11": [
+"Seat, suspended, 4-point belt with single-point release and buckle switch",
+1,
+50,
+3500
+],
+"D-12": [
+"Seat and console roll-levelling cradle, +/-12 deg, 5 deg/s, with spring-applied brake",
+1,
+120,
+18000
+],
+"D-13": [
+"Consoles, joysticks, pedals, enable levers",
+1,
+60,
+9000
+],
+"D-14": [
+"24 V electric air conditioning and heater, 4.5 kW cooling",
+1,
+70,
+6500
+],
+"D-15": [
+"Pressuriser and filter unit, 60 m3/h with 180 m3/h boost, pre-cleaner, H13 to EN 1822, two pressure sensors",
+1,
+48,
+7000
+],
+"D-16": [
+"Displays and cab electronics",
+1,
+30,
+4000
+],
+"D-17": [
+"Rugged wide-angle camera, IP69K, 184 deg or 120 deg",
+19,
+1.0,
+450
+],
+"D-18": [
+"Camera wash and air-blast nozzles",
+19,
+0.5,
+120
+],
+"D-19": [
+"Wipers, washers, work lights, mirrors, CO alarm",
+1,
+30,
+3500
+],
+"D-20": [
+"Roof hatch with gas struts, descent device, hammer, two extinguishers",
+1,
+46,
+4200
+],
+"D-21": [
+"Cab wiring",
+1,
+40,
+3000
+],
+"D-22": [
+"Left walkway and ladder between L2 and L3, heated treads, rails, gate",
+1,
+86,
+9000
+],
+"D-23": [
+"Fixed fire suppression: linear heat detection, optical detector, agent tanks, nozzles, panel",
+1,
+120,
+18000
+],
+"D-24": [
+"Fire-safe shut-off valve on each oil and fuel tank outlet, remote and hand operated",
+4,
+8,
+1500
+],
+"D-25": [
+"Hot-surface lagging and spray shields",
+1,
+60,
+6000
+],
+"D-26": [
+"Emergency stop buttons, trapped-key set, sounder and beacon",
+1,
+15,
+4000
+],
+"D-27": [
+"Seat vibration dose meter, three axes, with output to the controller",
+1,
+1,
+3500
+],
+"D-28": [
+"Cab dust and noise logger",
+1,
+5,
+6000
+],
+"D-29": [
+"Gate bolt lock with trapped key, solenoid key release and personnel keys",
+2,
+6,
+4500
+],
+"D-30": [
+"Key exchange box, one master key to one gate and six personnel keys",
+1,
+8,
+3000
+],
+"D-31": [
+"Key switches on the machine: exclusion and maintenance",
+2,
+2,
+900
+],
+"D-32": [
+"Escape gate, push from inside, monitored",
+4,
+30,
+2500
+],
+"D-33": [
+"Perimeter fence 2 m high, about 600 m, ballasted",
+1,
+null,
+30000
+],
+"D-34": [
+"Rear cab door 0.6 x 1.3 m with two seals, one-pull release inside and outside",
+1,
+8,
+4500
+],
+"D-35": [
+"Step and handrail from torso rear ledge (z 2.95) to hip frame (z 2.13), and walk-on cover over valves on the crossing",
+1,
+60,
+3500
+],
+"D-36": [
+"Open-ladder lamps and photoluminescent route marking, both ladders powered to drop on alarm",
+1,
+10,
+2500
+],
+"E-01": [
+"Safety controller (4 diagonal leg pairs, 1 main)",
+5,
+1.2,
+2200
+],
+"E-24": [
+"PL e supervisor controller, two per channel (lift permission, landing proof, load holding, feed limiter)",
+4,
+1.2,
+6500
+],
+"E-25": [
+"Spring-mounted heated tray for the four supervisor units, inside the main electrics box",
+1,
+3,
+1200
+],
+"E-26": [
+"Pressure switch: WE pilot lines, 2 per leg, and arm shut-offs, 2",
+18,
+0.12,
+130
+],
+"E-27": [
+"Extra cable, supervisor to legs and to the hitch",
+1,
+10.9,
+1900
+],
+"E-28": [
+"Longer trunks for diagonal controller pairs, two bus cables each",
+1,
+13.1,
+2600
+],
+"E-29": [
+"Uncrewed trial kit, test programme only: socket and wiring on the machine. Pendant with 40 m cable or radio, and cab trapped-key lock, stay outside or in the cab budget",
+1,
+0.5,
+6000
+],
+"E-02": [
+"Gait computer, prototype",
+1,
+6,
+45000
+],
+"E-03": [
+"Perception computer",
+1,
+5,
+5000
+],
+"E-04": [
+"Joint angle encoder, redundant",
+30,
+0.35,
+650
+],
+"E-05": [
+"Encoder guard, shaft coupling and bracket",
+30,
+1.0,
+150
+],
+"E-06": [
+"Pressure transmitter, SIL 2: 16 pilot lines, 13 central, 4 arm. The 56 leg units are in package B bill; use this model there",
+33,
+0.15,
+240
+],
+"E-07": [
+"Inertial unit, safety rated",
+3,
+0.5,
+1100
+],
+"E-08": [
+"Ankle load pin, two separate channels, made to measure (extra mass over a plain pin)",
+8,
+1.5,
+4500
+],
+"E-23": [
+"Hitch load pins, wrist and tilt link, two axes, two separate channels each (extra mass over the plain pins in package C pin set)",
+2,
+1.5,
+6000
+],
+"E-09": [
+"Lidar for footholds",
+4,
+0.45,
+7000
+],
+"E-10": [
+"People-detection camera set",
+6,
+1.2,
+2200
+],
+"E-11": [
+"Lidar bracket with wash and air nozzle",
+4,
+2.0,
+350
+],
+"E-13": [
+"Radio emergency stop: receiver and 5 worn units",
+1,
+3,
+9000
+],
+"E-15": [
+"Slew pin, mode valve and leg-prop switches",
+1,
+3,
+900
+],
+"E-16": [
+"Leg harness: screened, hose-loop routed, sealed connectors",
+8,
+11,
+3200
+],
+"E-17": [
+"Hip frame, waist and torso harness",
+1,
+85,
+24000
+],
+"E-18": [
+"Corner bracket, guard and moulded M12 junctions (controller itself is IP67, no box)",
+4,
+6,
+1100
+],
+"E-19": [
+"Main electrics box in aluminium, fuses, relays, 24 V distribution",
+1,
+38,
+11500
+],
+"E-20": [
+"Network switches, terminators, service port",
+1,
+4,
+2500
+],
+"E-22": [
+"Two 12 V 180 Ah batteries, isolators, second 150 A alternator",
+1,
+123,
+4000
+]
+}
