@@ -1,7 +1,7 @@
 {
  "shoulder_pin_kN_per_side": [
-  1037,
-  1473
+  1038,
+  1475
  ],
  "elbow_pin_kN_per_side": [
   618,
@@ -12,7 +12,7 @@
   694
  ],
  "shoulder boss, boom side": {
-  "F": 1473,
+  "F": 1475,
   "bearing": 61,
   "net": 41,
   "shear": 31
@@ -31,49 +31,49 @@
  },
  "wrist boss, stick": {
   "F": 694,
-  "bearing": 67,
-  "net": 58,
-  "shear": 40
+  "bearing": 53,
+  "net": 46,
+  "shear": 32
  },
  "wrist boss, hitch": {
   "F": 694,
-  "bearing": 67,
-  "net": 58,
-  "shear": 40
+  "bearing": 53,
+  "net": 46,
+  "shear": 32
  },
  "stick tail lug, each cylinder, two cheeks": {
   "F": 354,
-  "bearing": 51,
-  "net": 39,
-  "shear": 28,
+  "bearing": 42,
+  "net": 32,
+  "shear": 23,
   "weld": 50
  },
  "stick cylinder base lug on boom, two cheeks": {
   "F": 354,
-  "bearing": 51,
-  "net": 39,
-  "shear": 28,
+  "bearing": 42,
+  "net": 32,
+  "shear": 23,
   "weld": 50
  },
  "lift lug on boom, each cylinder, two cheeks": {
-  "F": 818,
-  "bearing": 74,
-  "net": 45,
-  "shear": 35,
+  "F": 819,
+  "bearing": 57,
+  "net": 35,
+  "shear": 27,
   "weld": 43
  },
  "tilt horn on hitch, two cheeks": {
   "F": 552,
-  "bearing": 51,
-  "net": 47,
-  "shear": 32,
+  "bearing": 37,
+  "net": 34,
+  "shear": 23,
   "weld": 46
  },
  "tilt base lug on stick, two cheeks": {
   "F": 552,
-  "bearing": 51,
-  "net": 47,
-  "shear": 32,
+  "bearing": 37,
+  "net": 34,
+  "shear": 23,
   "weld": 46
  },
  "elbow pin 140, per side": {
@@ -82,11 +82,11 @@
  },
  "wrist pin 130, per side": {
   "shear": 52,
-  "bending": 88
+  "bending": 105
  },
  "stick cylinder pin 100": {
   "shear": 23,
-  "bending": 95
+  "bending": 101
  },
  "tail_0.0": {
   "normal": 60,
@@ -94,104 +94,116 @@
  },
  "tail_0.4": {
   "normal": 51,
-  "combined": 80
+  "combined": 81
  },
  "tail_0.7": {
   "normal": 34,
   "combined": 92
  },
  "detail_life_h": {
-  "stick tail at the elbow, treated weld": [
-   14778,
-   7092,
-   5955,
-   4962
+  "stick tail at the elbow, one-piece forging": [
+   112633,
+   41911,
+   34924,
+   28034
+  ],
+  "stick tail weld 0.4 m behind, treated": [
+   40785,
+   17344,
+   14493,
+   11681
   ],
   "tail lug weld, treated": [
-   46056,
-   18923,
-   15840,
-   13220
+   46438,
+   19088,
+   15988,
+   13380
   ],
   "lift lug weld on boom": [
-   42032,
-   10516,
-   15451,
-   12751
+   42853,
+   10608,
+   15625,
+   12869
   ],
-  "tilt horn weld": [
-   27721,
-   7304,
-   10400,
-   8517
+  "tilt base lug weld on stick, treated": [
+   164812,
+   34379,
+   50730,
+   40795
   ],
   "shoulder boss hole edge, net x 3": [
-   135022,
-   3188,
-   42359,
-   32214
+   157877,
+   3215,
+   42990,
+   36515
   ],
   "elbow boss hole edge, net x 3": [
-   26991,
-   1608,
-   10312,
-   8258
+   27261,
+   1622,
+   10422,
+   8347
   ],
   "wrist boss hole edge, net x 3": [
-   6582,
-   787,
-   2770,
-   2395
+   24357,
+   1953,
+   8784,
+   7489
   ],
   "tail lug hole edge, net x 3": [
-   8002,
-   3947,
-   3415,
-   2922
+   24631,
+   11069,
+   9303,
+   7619
   ],
   "lift lug hole edge, net x 3": [
-   6683,
-   2116,
-   2974,
-   2554
+   26253,
+   6958,
+   10106,
+   8302
+  ],
+  "tilt lug hole edge, net x 3": [
+   30978,
+   7929,
+   11415,
+   9498
   ]
  },
  "bound_life_h": {
   "class 71": {
-   "boom_0.0": 927,
-   "boom_0.4": 1220,
-   "boom_1.1": 2090,
-   "stick_0.0": 2240
+   "boom_0.0": 935,
+   "boom_0.4": 1230,
+   "boom_1.1": 2107,
+   "stick_0.0": 2258
   },
   "class 80, as in report": {
-   "boom_0.0": 1466,
-   "boom_0.4": 1973,
-   "boom_1.1": 3518,
-   "stick_0.0": 3785
+   "boom_0.0": 1477,
+   "boom_0.4": 1989,
+   "boom_1.1": 3548,
+   "stick_0.0": 3818
   },
   "class 80 x 1.3: toe ground or TIG dressed": {
-   "boom_0.0": 4677,
-   "boom_0.4": 6705,
-   "boom_1.1": 13126,
-   "stick_0.0": 15303
+   "boom_0.0": 4717,
+   "boom_0.4": 6763,
+   "boom_1.1": 13241,
+   "stick_0.0": 15436
   },
   "class 90: attachments moved off the flange": {
-   "boom_0.0": 2383,
-   "boom_0.4": 3288,
-   "boom_1.1": 6099,
-   "stick_0.0": 6896
+   "boom_0.0": 2404,
+   "boom_0.4": 3317,
+   "boom_1.1": 6441,
+   "stick_0.0": 6956
   }
  },
  "crack_growth_h": {
   "worst pose and direction all the time": {
-   "1.0": 2786,
-   "2.0": 1761,
-   "3.0": 1306
+   "1.0": 2806,
+   "2.0": 1773,
+   "3.0": 1316
   },
   "assumed spectrum, averaged over the grid": {
-   "1.0": 22540,
-   "2.0": 14245,
-   "3.0": 10570
+   "1.0": 22699,
+   "2.0": 14345,
+   "3.0": 10645
   }
  }
 }

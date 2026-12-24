@@ -22,11 +22,10 @@ print('== 5. PICKS (107 on the tool at 800 mm width: 44 drum + 63 chain)')
 pk={50:(2,3,20),75:(4,4.5,20),100:(5.5,6,100)}   # per 100 m3: maker trend / base / abrasive. Maker limestone data 2 at 30-40 MPa, 3 Riyadh, 4 at 70 MPa; EK 160 abrasive sandstone 20; literature up to 100
 for u,(lo,b,hi) in pk.items():
     c=[n/100/rho*p for n,p in((lo,12),(b,20),(hi,30))]; n_=b/100*R[u][1]/rho*sh*ts['cutting']; print(f"  {u} MPa: {b} (range {lo}-{hi}) picks per 100 m3 -> GBP {c[1]:.2f} ({c[0]:.2f}-{c[2]:.2f}) per t at GBP 20 (12-30) per pick; {n_:.1f} picks a shift at the high rate, {n_*3:.0f} min to change; abrasive case {hi/100*R[u][1]/rho*sh*ts['cutting']:.0f} picks"); O.setdefault('picks',{})[u]=dict(per_100m3=[lo,b,hi],gbp_per_t=[round(x,2) for x in c])
-print('== 6. PATTERN: 6 m face, stations 2.2 m apart, 0.6 m advance in two 0.3 m webs, three vertical strips at y = 0 and +/-0.72 m, each cut top-down')
-SW,HF,ADV,WEB,NS=2.2,6.0,.6,.3,3; V=SW*HF*ADV; t=V*rho; np_=NS*ADV/WEB; raise_=62; ov=np_*(raise_+20)+130
-print(f"  per station {V:.1f} m3 = {t:.0f} t, {np_:.0f} passes; overhead {np_:.0f} x ({raise_} s raise at 130 l/min + 20 s slew and sump) + 130 s (2.2 m side walk, level, lock) = {ov/60:.1f} min")
-print(f"  with the cutter stopped for the raise (400 l/min): {(np_*58+130)/60:.1f} min; per pass: retract 2 s, raise 20 s, slew 8 s, last 0.25 m and 0.3 m sump at the 20 mm/s cap 28 s")
-ov=np_*58+130
+print('== 6. PATTERN: 6 m face, stations 2.2 m apart, 0.9 m advance in three 0.3 m webs (drum centre x 5.6, 5.9, 6.2), three vertical strips at y = 0 and +/-0.72 m, each cut top-down')
+SW,HF,ADV,WEB,NS=2.2,6.0,.9,.3,3; V=SW*HF*ADV; t=V*rho; np_=NS*ADV/WEB; PASS=dict(retract=2.,chain_stop_start=2.,raise_with_slew=20.,approach=.25/.020); MOVE=130.; tp=sum(PASS.values()); ov=np_*tp+MOVE
+print(f"  per station {V:.1f} m3 = {t:.0f} t, {np_:.0f} passes; per pass {PASS} = {tp:.1f} s; station move {MOVE:.0f} s (2.2 m side walk, level, lock, (A)); overhead {ov/60:.1f} min")
+print("  the 0.3 m sump into the face is cutting: its rock is already in the cutting time. The first issue counted it twice (15 s per pass)")
 for u in TG:
     o=[(60*100/r,100/t*ov/60,r/rho/(SW/NS*WEB)/3600*1000,r*ts['cutting']*sh/(18*HF*rho)) for r in [min(x,.020*SW/NS*WEB*3600*rho) for x in R[u]]]
     print(f"  {u} MPa: 100 t takes {o[1][0]:.0f}-{o[0][0]:.0f} min cutting + {o[0][1]:.0f} min raising and moving; down-feed {o[0][2]:.0f}-{o[1][2]:.0f} mm/s; an 18 m wide 6 m lift advances {o[0][3]:.2f}-{o[1][3]:.2f} m per shift"); O.setdefault('time_per_100t_min',{})[u]=[round(o[1][0]),round(o[0][0]),round(o[0][1])]
@@ -36,8 +35,9 @@ print('== 6b. WITH THE FEED CAP AND THIS CYCLE TIME: t/h over cutting plus raisi
 for u in TG:
     r=[min(x,Rc) for x in R[u]]; e_=[t/(t/x+ov/3600) for x in r]; e25=[x/(1+ts['repositioning_walking']/ts['cutting']) for x in r]; mv=[ov/3600/(t/x) for x in r]; O['cycle'][u]=dict(cutting_only=[round(x,1) for x in r],with_moving=[round(x,1) for x in e_],shift_average=[round(x*av,1) for x in e_],moving_over_cutting=[round(x,2) for x in mv])
     print(f"  {u:3} MPa: cutting only {r[0]:.1f}-{r[1]:.1f}; with moving {e_[0]:.1f}-{e_[1]:.1f} (duty split of 25 %: {e25[0]:.1f}-{e25[1]:.1f}); target {TG[u]}: low {'meets' if e_[0]>=TG[u] else 'MISSES'}, high {'meets' if e_[1]>=TG[u] else 'MISSES'}; shift average {e_[0]*av:.1f}-{e_[1]*av:.1f}; moving/cutting {mv[0]:.0%}-{mv[1]:.0%}; share of the working time spent cutting {1/(1+mv[0]):.0%}-{1/(1+mv[1]):.0%}")
-print('  same, three webs (0.9 m advance, drum to x 6.2 m) per station:'); 
-for u in TG: r=[min(x,Rc) for x in R[u]]; e_=[1.5*t/(1.5*t/x+(9*58+130)/3600) for x in r]; O['cycle'][u]['with_moving_3_webs']=[round(x,1) for x in e_]; print(f"  {u:3} MPa: {e_[0]:.1f}-{e_[1]:.1f}")
+print('== 6c. WHAT EACH CHANGE GAINS, t/h with raising and moving, low - high'); O['cycle_steps']={}
+for n_,w_,p_ in (('first issue: 2 webs, 58 s per pass',2,58.),('sump no longer counted twice',2,43.),('and slew while raising (chain stop and start added)',2,tp),('and 3 webs per station (adopted)',3,tp),('and approach slowly only over the last 0.10 m: NOT adopted, limiter needs 0.25 m',3,tp-7.5),('and no raise at all: bound only, cutting upwards leaves rock overhanging the drum',3,2+12.5)):
+    r_={u:[t*w_/3/(t*w_/3/x+(NS*w_*p_+MOVE)/3600) for x in [min(y,Rc) for y in R[u]]] for u in TG}; O['cycle_steps'][n_]={u:[round(x,1) for x in v] for u,v in r_.items()}; print(f"  {n_:88}"+' | '.join(f"{v[0]:.1f}-{v[1]:.1f}" for v in r_.values()))
 print('== 7. DUST WATER'); tcut=sh*ts['cutting']*60*.75
 for q in (2.4,3.2,5.,8.,12.): print(f"  {q:4} l/min: {q*tcut:5.0f} l per shift if valved on only under chain load ({tcut:.0f} min), {q*sh*ts['cutting']*60:5.0f} l if on through all cutting time; water by mass of rock {q*60/1e3/R[50][1]*100:.1f} / {q*60/1e3/R[75][1]*100:.1f} / {q*60/1e3/R[100][1]*100:.1f} % at 50/75/100 MPa high rate")
 qn=4*.8; print(f"  chosen: 4 full-cone nozzles x 0.8 l/min at 5-6 bar = {qn:.1f} l/min -> {qn*tcut:.0f} l of the 700 l tank; 1 % water needs {.01*R[50][1]*1e3/60:.1f} l/min at 50 MPa, {.01*R[50][1]*1e3/60*tcut:.0f} l per shift"); O['water']=dict(l_min=qn,l_shift=round(qn*tcut),boost_l_min=8,l_shift_at_1_percent=round(.01*R[50][1]*1e3/60*tcut))

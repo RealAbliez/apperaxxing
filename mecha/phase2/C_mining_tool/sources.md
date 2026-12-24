@@ -14,8 +14,9 @@ Grade A read at source, B search excerpt only, C trade or marketing data. Read o
 | S-C8 | Actuators 11(3) 83 | Pick force scatter follows a chi-square distribution with 2 degrees of freedom | B |
 | S-C9 | EN 1993-1-9, detail categories and curve shape | Fatigue check. Quoted from general knowledge, standard not read: TO VERIFY | - |
 | S-C11 | IIW guidance on weld toe grinding and TIG dressing (class x 1.3); crack growth constants of the BS 7910 type (5.21e-13, exponent 3) | Boom weld fix, inspection interval. General knowledge, documents not read: TO VERIFY | - |
-| S-C12 | Packages B and E reports | Relief settings, 85 ms reaction, leg stiffness 14.8 MN/m vertical | - |
+| S-C12 | Packages B and E reports | Final relief settings (RV9), 100 ms guaranteed stop, arm shut-off, leg stiffness 14.8 MN/m vertical, dual-channel pin class | - |
 | S-C10 | Cerchar index of Turkish limestones, below 1.72 and mostly 0.2-1 | Reason to expect low pick wear; the client's rock is not tested | B |
+| S-C13 | Fatigue class 125 for machined forgings; gain from expanded (cold-worked) bushes | Stick tail, hitch, pin holes. General knowledge, not read: TO VERIFY. No credit taken for the bushes | - |
 | S-B4, S-B5, S-B6 | Package B sources | Holding valves; cylinder ranges and UK maker | B, C |
 | Phase 1 model | `phase1/common/firstpass.py`, used unchanged | Output, stability, walking margins | - |
 

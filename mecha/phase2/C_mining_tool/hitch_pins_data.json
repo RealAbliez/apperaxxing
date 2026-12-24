@@ -1,0 +1,39 @@
+{
+ "wrist pin": {
+  "diameter": 130,
+  "length_mm": 265,
+  "shear": 62,
+  "bending": 98
+ },
+ "tilt rod pin": {
+  "diameter": 120,
+  "length_mm": 306,
+  "shear": 30,
+  "bending": 117
+ },
+ "single_axis_fallback": {
+  "worst_error_kN": 5.5,
+  "pose": "r5.32 z6.0",
+  "median_error_kN": 2.8
+ },
+ "trip_push_kN": 75.0,
+ "wrist_pins_together_kN": [
+  49,
+  311
+ ],
+ "tilt_rod_kN": 263,
+ "wrist_only_trip_at_push_kN": [
+  18,
+  115
+ ],
+ "read_low_share": 0.07,
+ "error_three_pins_kN": 5.8,
+ "error_tilt_pressure_kN": 11.1,
+ "check_weight_kN": 45,
+ "pins": {
+  "wrist": "2, diameter 130 mm",
+  "tilt_rod": "1, diameter 120 mm"
+ },
+ "bridges_per_pin": 2,
+ "axes": 2
+}

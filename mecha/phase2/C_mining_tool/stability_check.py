@@ -1,4 +1,4 @@
-"""Whole-machine checks with the final params (P2-0.4, which holds package C's masses, positions and walking pose), using the common Phase 1 routines
+"""Whole-machine checks with the final params (P2-0.6, which holds package C mass caps, positions and walking pose), using the common Phase 1 routines
 unchanged. Run: python stability_check.py [mine1|mine2|lost|brace|nobrace|walk] [new]   (each case 5-50 s; no argument = lost)"""
 import sys,json,math,numpy as np
 import arm as A

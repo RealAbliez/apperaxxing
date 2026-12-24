@@ -34,7 +34,7 @@ for M_,K_ in zip(Mq,Kq):          # modal damping
 Cq=np.stack(Cq); comp=np.einsum('ni,nij,nj->n',Je,np.linalg.inv(Kq),Je); meff=1/np.einsum('ni,nij,nj->n',Je,Mi,Je)
 thc=np.zeros((N,6)); thc[:,3:5]=np.stack([np.linalg.solve(Jt[i][:,3:5],e[i]) for i in range(N)]); yd=np.einsum('nij,nj->ni',g,thc)      # cylinder speeds for 1 m/s along e, tool pitch held
 print(f"stiffness at the drum along the feed {1/comp.max()/1e6:.1f}-{1/comp.min()/1e6:.1f} MN/m; mass felt at the drum {meff.min()/1e3:.1f}-{meff.max()/1e3:.1f} t; push that gives M2 with the chain at {FT/1e3:.0f} kN: {FNOK/1e3:.0f} kN; rated push {FN0/1e3:.0f} kN")
-def run(v,gap=None,ucs=200.,F0=FN0,delay=.085,trip=75e3,stop=True,relief=None,tv=.010,npk=25,T_=.45,dt=1e-4,free=False,fixed=False):
+def run(v,gap=None,ucs=200.,F0=FN0,delay=.085,trip=75e3,stop=True,relief=None,tv=.010,npk=25,T_=.45,dt=1e-4,free=False,fixed=False,sense='hitch'):
     """v m/s feed; gap None = inclusion under the picks, else rock again after gap (m). Feed stops 'delay' after the push passes 'trip'. relief: push (N) held by pose-set relief
     valves on the cylinders, time constant tv. free: arm starts unloaded. fixed: the fixed port reliefs of CR-D6 act. Returns peak push at the tool and peak load carried by the arm and by the hitch, all as push in N, per case"""
     c=crush(ucs,npk); F0=0. if free else F0; th=np.zeros((N,6)); w=np.zeros((N,6)); y=np.zeros((N,3)); g3=g[:,:,3:]; dg=np.abs(np.diagonal(g3,axis1=1,axis2=2)); f0=np.linalg.solve(np.swapaxes(g3,1,2),Je[:,3:,None])[:,:,0]*F0   # cylinder force carrying F0
@@ -43,12 +43,13 @@ def run(v,gap=None,ucs=200.,F0=FN0,delay=.085,trip=75e3,stop=True,relief=None,tv
     for i in range(int(T_/dt)):
         t=i*dt; x=np.einsum('nj,nj->n',Je,th)+d0; dm=np.maximum(dm,x); F=c*dm**2*np.clip((x-dm+.001)/.001,0,1)*(dm>0); pk=np.maximum(pk,F)
         fs=K*(y-np.einsum('nij,nj->ni',g,th)); ft=f0+fs; ap=np.maximum(ap,(np.abs(ft)*dg/lev).max(1))
-        tt=np.where((F>trip)&np.isinf(tt),t,tt); go=(t<tt+delay) if stop else np.ones(N,bool); yv=yd*(v*go)[:,None]
+        rd=F if sense=='hitch' else np.hypot(*np.einsum('nij,nj->ni',GI,ft).T); tt=np.where((rd>trip)&np.isinf(tt),t,tt); go=(t<tt+delay) if stop else np.ones(N,bool); yv=yd*(v*go)[:,None]
         if relief is not None:
             ex=np.sign(ft)*np.maximum(np.abs(ft)-fcap,0); yv=yv-ex/K/tv
         if fixed: yv=yv-(np.maximum(ft-HI,0)+np.minimum(ft-LO,0))/K/tv
         ac=np.einsum('nij,nj->ni',Mi,np.einsum('nji,nj->ni',g,fs)-np.einsum('ij,nj->ni',KB,th)-np.einsum('nij,nj->ni',Cq,w-(thc*(v*go)[:,None]))-Je*(F-F0)[:,None]); hp=np.maximum(hp,np.abs(F+CUT*np.einsum('nj,nj->n',Jce,ac))); w=w+ac*dt; th=th+w*dt; y=y+yv*dt
     return pk,ap,hp
+GI=np.stack([np.linalg.pinv(np.linalg.solve(g[i][:,3:].T,Jt[i][:,3:].T)) for i in range(N)])   # tool push (2 components) from the three cylinder forces, for the fallback sensing
 R=lambda x:np.sqrt(x*x+np.minimum(x,FT)**2)/1e3
 def show(n,*rs,key=None):
     a,b,h=[max(float(R(r[i]).max()) for r in rs) for i in (0,1,2)]; i_=max(rs,key=lambda r:r[1].max()); w=cases[int(i_[1].argmax())]; lim=M2/1e3+.5
@@ -62,10 +63,12 @@ if __name__=='__main__':
     [show(f'inclusion, feed {v*1e3:.0f} mm/s, stop fails, fixed reliefs only, 0.45 s',run(v,stop=False,fixed=True)) for v in (.020,.11)]; show('inclusion, feed 20 mm/s, stop fails, 320 bar supply only, 0.45 s',run(.020,stop=False))
     print('== B. BREAKING INTO A VOID, worst of gaps 5-200 mm, far side 200 MPa')
     for v in (.020,.024,.035,.11): show(f'void, feed {v*1e3:.0f} mm/s, stop after 85 ms',*[run(v,gap=h) for h in GAPS])
+    print('== B2. ONE SPOOL JAMS OPEN WHILE CUTTING 100 MPa ROCK: speeds from feed_flow.py for a fixed flow device of 20, 40, 80, 130 l/min; limiter stops the arm in 100 ms, reliefs act')
+    [show(f'jammed spool, {q_} l/min device, {v*1e3:.0f} mm/s',run(v,delay=.100,fixed=True,ucs=100.)) for q_,v in ((20,.081),(40,.162),(80,.323),(130,.525))]
     print('== C. FREE ARM DRIVEN INTO ROCK'); [show(f'approach {v*1e3:.0f} mm/s, stop after 85 ms, fixed reliefs',run(v,gap=0.,free=True,fixed=True)) for v in (.020,.11,.34)]
     print('== D. SENSITIVITY at 20 mm/s and 85 ms, worst of inclusion and voids')
     K0,KB0=K.copy(),KB.copy()
-    both('fixed reliefs act as well',v=.020,fixed=True); both('push 70 kN when it happens',v=.020,F0=70e3); both('inclusion and far side 300 MPa',v=.020,ucs=300.); both('stop 20 % slower (102 ms)',v=.020,delay=.102)
+    both('fixed reliefs act as well',v=.020,fixed=True); both('push 70 kN when it happens',v=.020,F0=70e3); both('inclusion and far side 300 MPa',v=.020,ucs=300.); both('stop 20 % slower (102 ms)',v=.020,delay=.102); both('guaranteed stop of package E, 100 ms',v=.020,delay=.100); both('100 ms, trip read 5 kN late (80 kN)',v=.020,delay=.100,trip=80e3); both('100 ms, trip at 80 kN, push 70 kN when it happens',v=.020,delay=.100,trip=80e3,F0=70e3); [both(f'fallback: push found from cylinder rod pins, {d_*1e3:.0f} ms, trip {t_/1e3:.0f} kN, {v_*1e3:.0f} mm/s',v=v_,delay=d_,trip=t_,sense='cylinder pins') for v_,d_,t_ in ((.020,.100,75e3),(.020,.100,65e3),(.015,.100,65e3))]; [both(f'slow feed {v_*1e3:.0f} mm/s, 100 ms, trip {t_/1e3:.0f} kN, push {f_/1e3:.0f} kN',v=v_,delay=.100,trip=t_,F0=f_) for v_,t_,f_ in ((.015,85e3,FN0),(.010,85e3,FN0),(.010,95e3,FN0),(.010,95e3,85e3),(.015,85e3,75e3))]; both('chain and push 61 kN (55 rpm, 150 kW), 100 ms',v=.020,delay=.100,F0=61e3)
     KB[:]=2*KB0; both('legs twice as stiff',v=.020); KB[:]=KB0; K[:]=1.2*K0; both('oil and plates 20 % stiffer',v=.020); K[:]=K0; both('feed 20 % fast (24 mm/s)',v=.024); both('arm supply orifice only: 40 l/min feed runaway (34 mm/s)',v=.034)
     print('== E. OIL FLOW'); ar=np.abs(np.diagonal(g[:,:,3:],axis1=1,axis2=2)); Aj=np.array([[D['cylinder_areas'][j]['area_cm2_'+x]/1e4 for x in ('push','pull')] for j in ('lift','stick','tilt')])
     need=np.where(yd>0,yd*Aj[:,0],-yd*Aj[:,1]).sum(1)*6e4*.020; dn=[i for i,(k,d) in enumerate(cases) if d==-90 and k.startswith('r5.05')]

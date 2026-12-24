@@ -79,7 +79,8 @@ def clearance(q,psi,L=None,nose=NOSE):
         d=p[:,:2]-AX; loc=np.c_[AX[0]+d[:,0]*c+d[:,1]*s,-d[:,0]*s+d[:,1]*c,p[:,2]]; e=np.maximum(np.abs(loc-CAB['c'])-CAB['h'],0)
         ov=np.c_[np.maximum(e[:,0]-hd,0),np.maximum(e[:,1]-.1,0),np.maximum(e[:,2]-hd,0)]; g['cab']=min(g['cab'],np.linalg.norm(ov,axis=1).min())
     return {k:float(v) for k,v in g.items()}
-RELIEF_BAR=(130,58,130,122,99,51)   # fixed port reliefs (CR-D6): lift, stick, tilt push side; lift, stick, tilt pull side
+RELIEF_BAR=(130,58,130,122,99,51)   # fixed port reliefs RV9, final (package B, lead): lift, stick, tilt push side; lift, stick, tilt pull side; same with the cutter on or off
+RELIEF_OLD=(184,66,80,156,202,177)  # earlier package B set, for comparison only
 REL=(-56,-9)                     # tool-to-stick angle range of the tilt linkage, deg
 def pose(r,z,psi=0.,need=.10,L=None):
     """tool pitch nearest the law that is reachable, inside the tilt range, clear of everything, body behind the cut face"""

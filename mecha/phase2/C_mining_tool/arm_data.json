@@ -206,29 +206,29 @@
  ],
  "mass_kg": {
   "cutter": 3650,
-  "hitch": 340,
-  "stick_assembly": 2300,
-  "boom_assembly": 3244,
-  "saved_vs_budget": 166,
+  "hitch": 349,
+  "stick_assembly": 2345,
+  "boom_assembly": 3285,
+  "saved_vs_budget": 71,
   "parts": {
-   "boom": 2108,
-   "stick": 1163,
+   "boom": 2142,
+   "stick": 1196,
    "liftcyl": 756,
    "stickcyl": 622,
    "tiltcyl": 285,
    "hoses": 250,
    "guards": 120,
    "cutter": 3650,
-   "hitch": 340
+   "hitch": 349
   }
  },
  "pressures_bar": {
   "M1_lift_push": [
-   195,
+   196,
    "r5.32 z0.425"
   ],
   "M1_lift_pull": [
-   132,
+   131,
    "high_side_R"
   ],
   "M1_stick_push": [
@@ -248,7 +248,7 @@
    "r4.4 z3.0"
   ],
   "M2_lift_push": [
-   260,
+   261,
    "r5.32 z0.425"
   ],
   "M2_lift_pull": [
@@ -277,13 +277,13 @@
    "push": {
     "tool_force_at_320_max": 373,
     "limit_bar_for_M2": 150,
-    "needed_bar_for_M1": 195,
-    "tool_force_max_if_fixed_limit_set_for_M1": 217
+    "needed_bar_for_M1": 196,
+    "tool_force_max_if_fixed_limit_set_for_M1": 218
    },
    "pull": {
     "tool_force_at_320_max": 284,
-    "limit_bar_for_M2": 115,
-    "needed_bar_for_M1": 132,
+    "limit_bar_for_M2": 114,
+    "needed_bar_for_M1": 131,
     "tool_force_max_if_fixed_limit_set_for_M1": 158
    }
   },
@@ -295,7 +295,7 @@
     "tool_force_max_if_fixed_limit_set_for_M1": 127
    },
    "pull": {
-    "tool_force_at_320_max": 251,
+    "tool_force_at_320_max": 250,
     "limit_bar_for_M2": 186,
     "needed_bar_for_M1": 191,
     "tool_force_max_if_fixed_limit_set_for_M1": 153
@@ -409,8 +409,8 @@
   }
  },
  "fatigue_life_h_FAT71": {
-  "boom": 22277,
-  "stick": 17845
+  "boom": 22468,
+  "stick": 18066
  },
  "natural_frequency_Hz": [
   3.1,
@@ -419,28 +419,28 @@
  "torso_loads_kN": {
   "M1": {
    "shoulder_pin": [
-    1037,
+    1038,
     "r5.32 z0.425",
-    964,
+    966,
     -381
    ],
    "shoulder_side_y": 92,
    "lift_base_each": [
-    613,
+    615,
     "r5.32 z0.425",
     "push"
    ]
   },
   "M2": {
    "shoulder_pin": [
-    1473,
+    1475,
     "r5.32 z0.425",
-    1360,
+    1361,
     -567
    ],
    "shoulder_side_y": 141,
    "lift_base_each": [
-    818,
+    819,
     "r5.32 z0.425",
     "push"
    ]
