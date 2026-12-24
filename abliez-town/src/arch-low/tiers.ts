@@ -19,22 +19,57 @@ const col = (px: number, D: number) => 0.008 * D + (px - 1270) / F * D, row = (p
 const quad = (k: K, x0: number, x1: number, y0: number, y1: number, z: number) => k.b.quad([x0, y0, z], [x1, y0, z], [x1, y1, z], [x0, y1, z]);
 
 interface Step { /** right edge in columns, row of its foot and of its roof, storey in pixels, metres it stands back */ n: number; foot: number; roof: number; fh: number; back: number }
-interface Front { D: number; left: number; bay: number; steps: Step[]; wall: string; /** what the haze puts on wall, floor edge and dark glass: colour and radiance */ air: string; wallE: number; slabE: number; glassE: number; /** a lit room, and how many of a storey's columns are lit */ room: number; runs: number; stair?: number; sign?: [number, number, number, number]; seed: string }
-/** a whole house seen end-on: columns run through all its set-backs, storeys get lower and dimmer as they climb */
+interface Front { D: number; left: number; bay: number; steps: Step[]; wall: string; /** what the haze puts on wall, floor edge and dark glass: colour and radiance */ air: string; wallE: number; slabE: number; glassE: number; /** a lit room, and how many of a storey's columns are lit */ room: number; runs: number; seed: string }
+/** the pale house in the haze behind: only its floors and columns, storeys lower and dimmer as they climb */
 function front(k: K, q: Front) {
   const { b } = k, r = new Rng(q.seed), H = q.steps[0].foot - q.steps[q.steps.length - 1].roof; for (const s of q.steps) { const D = q.D + s.back, z = EYE[1] - D, m = D / F, X = (c: number) => col(q.left + c * q.bay, D), Y = (py: number) => row(py, D), x0 = X(-6), x1 = X(s.n);
     const low = s === q.steps[0] ? 14 : Y(s.foot); b.with(plaster(q.wall, 0.95), () => b.box([(x0 + x1) / 2, (low + Y(s.roof)) / 2, z - 1.5], [x1 - x0, Y(s.roof) - low, 3], { omit: 'zy' })); if (q.wallE) b.with(glow(q.air, 1), () => sheet(b, (u, v) => [lerp(x0, x1, u), lerp(Y(s.foot), Y(s.roof), v), z + 0.02], 1, 6, { aux: (_u, v) => [q.wallE * lerp(1, 0.75, v), 0, 1, 0] }));
     // the roof of a step: a parapet, nothing tidy
     b.with(plaster(q.wall, 0.95), () => b.box([(x0 + x1) / 2, Y(s.roof) + 2 * m, z - 0.1], [x1 - x0 + 2 * m, 5 * m, 0.24]));
-    for (let py = s.foot; py > s.roof + 2; py -= s.fh) { const up = clamp((s.foot - py + (q.steps[0].foot - s.foot)) / H), y = Y(py), dim = lerp(1, 0.55, up), hid = (c: number, a = 0.5) => { const X0 = q.left + c * q.bay; return !!q.sign && X0 > q.sign[0] - 6 && X0 < q.sign[2] + 6 && py - s.fh * a > q.sign[1] - 6 && py - s.fh * a < q.sign[3] + 6; };
-      b.with(plaster(q.wall, 0.95), () => b.box([(x0 + x1) / 2, y, z + 0.08], [x1 - x0 + m, 2.6 * m, 0.2], { omit: 'z' })); for (let c = -6; c < s.n; c++) if (!hid(c + 0.5, 0)) b.with(glow(q.air, q.slabE * (0.7 + 0.6 * noise2(c * 0.35, py * 0.05, 3)) * lerp(1, 0.75, up)), () => quad(k, X(c), X(c + 1) + 0.01, y - 1.1 * m, y + 1.3 * m, z + 0.19));
+    for (let py = s.foot; py > s.roof + 2; py -= s.fh) { const up = clamp((s.foot - py + (q.steps[0].foot - s.foot)) / H), y = Y(py), dim = lerp(1, 0.55, up);
+      b.with(plaster(q.wall, 0.95), () => b.box([(x0 + x1) / 2, y, z + 0.08], [x1 - x0 + m, 2.6 * m, 0.2], { omit: 'z' })); for (let c = -6; c < s.n; c++) b.with(glow(q.air, q.slabE * (0.7 + 0.6 * noise2(c * 0.35, py * 0.05, 3)) * lerp(1, 0.75, up)), () => quad(k, X(c), X(c + 1) + 0.01, y - 1.1 * m, y + 1.3 * m, z + 0.19));
       // which columns are lit: one short run on most floors, sometimes two, sometimes none
       const lit = new Map<number, [string, number]>(), n = r.weighted([[0, 2.2], [1, 5], [2, 2]] as const); for (let e = 0; e < Math.round(n * q.runs); e++) { const a = r.int(0, s.n - 1), len = r.int(1, 4), tint: string = r.weighted(ROOM), E = q.room * Math.pow(10, r.range(-0.42, 0.16)) * dim; for (let c = a; c < Math.min(a + len, s.n); c++) lit.set(c, [tint, E * r.range(0.72, 1.1)]); }
-      for (let c = -6; c < s.n; c++) { if (hid(c + 0.5)) continue; const cx = X(c + 0.5), ww = (X(1) - X(0)) * 0.29, y0 = y + 0.27 * s.fh * m, y1 = y + 0.84 * s.fh * m;
-        if (c === q.stair) { const e = 0.5 * s.fh * m; b.with(glow('#ffc88c', q.room * 0.62 * dim * r.range(0.8, 1.15)), () => quad(k, cx - ww * 0.62, cx + ww * 0.62, y0 + e - 0.12 * s.fh * m, y1 + e - 0.1 * s.fh * m, z + 0.21)); continue; }
+      for (let c = -6; c < s.n; c++) { const cx = X(c + 0.5), ww = (X(1) - X(0)) * 0.29, y0 = y + 0.27 * s.fh * m, y1 = y + 0.84 * s.fh * m;
         const L = lit.get(c); if (!L) { b.with(glow(q.air, q.glassE * r.range(0.6, 1.3)), () => quad(k, cx - ww, cx + ww, y0, y1, z + 0.05)); continue; }
         const f = r.next() < 0.45 ? r.range(0.35, 0.65) : 1; b.with(glow(L[0], L[1]), () => quad(k, cx - ww, cx + ww, y0, lerp(y0, y1, f), z + 0.05)); if (f < 1) b.with(glow(L[0], L[1] * 0.28), () => quad(k, cx - ww, cx + ww, lerp(y0, y1, f), y1, z + 0.05));
         b.with(glow(L[0], L[1] * 0.12), () => quad(k, X(c), X(c + 1), y - 1.1 * m, y + 1.3 * m, z + 0.2)); } } } // its light on the floor edge below
+}
+interface Tier { /** right edge as a column, row of its foot and of its roof, metres it stands back, width of a room in columns */ right: number; foot: number; roof: number; back: number; bay: number }
+type Bay = { x0: number; x1: number; kind: 'room' | 'wide' | 'slit' | 'pier' | 'stair' | 'slot' };
+/**
+ * The house that closes the street: about forty storeys, and it has to look it. So storeys and rooms shrink all the way up, and no two floors are alike: rooms of several widths in stacks,
+ * a dark slot from top to bottom, two service floors without windows, dark flats, three wide windows, washing. All sizes are pixels of the 1920 frame.
+ */
+function tower(k: K, D0: number, left: number, tiers: Tier[], sign: [number, number, number, number]) {
+  const { b } = k, r = new Rng('tower'), foot = tiers[0].foot, H = foot - tiers[tiers.length - 1].roof, wall = '#14171a', air = '#6484a0', STAIR = 1240, WIDE: [number, number, string, number][] = [[1172, 262, '#ff8a2c', 2.5], [1276, 226, '#ff8420', 2], [1186, 74, '#ff7d20', 2.6]];
+  const warm = [['#ff7d20', 6], ['#ff9232', 3], ['#ff6a18', 3], ['#ff8a2a', 3], ['#e2521a', 1.4]] as const;
+  for (const T of tiers) { const D = D0 + T.back, z = EYE[1] - D, m = D / F, X = (px: number) => col(px, D), Y = (py: number) => row(py, D), low = T === tiers[0] ? 14 : Y(T.foot), x0 = X(left - 40), x1 = X(T.right);
+    const pane = (px0: number, px1: number, py0: number, py1: number, tint: string, E: number, dz = 0.05) => b.with(glow(tint, E), () => quad(k, X(px0), X(px1), Y(py0), Y(py1), z + dz)); // py0 is the lower row
+    b.with(plaster(wall, 0.95), () => { b.box([(x0 + x1) / 2, (low + Y(T.roof)) / 2, z - 1.5], [x1 - x0, Y(T.roof) - low, 3], { omit: 'zy' }); b.box([(x0 + x1) / 2, Y(T.roof) + 2 * m, z - 0.1], [x1 - x0 + 2 * m, 4 * m, 0.24]); });
+    // the stacks: what is behind each column of windows stays the same all the way up a tier
+    const bays: Bay[] = []; for (let x = left - 40; x < T.right - 3;) { const q = r.next(), near = Math.abs(x + T.bay * 0.4 - STAIR) < T.bay * 0.75 && T.right > STAIR + 20, slot = Math.abs(x - 1204) < T.bay * 0.5, kind: Bay['kind'] = near && !bays.some(a => a.kind === 'stair') ? 'stair' : slot && !bays.some(a => a.kind === 'slot') ? 'slot' : q < 0.55 ? 'room' : q < 0.72 ? 'wide' : q < 0.87 ? 'slit' : 'pier', w = T.bay * { room: 1, wide: 1.75, slit: 0.6, pier: 0.5, stair: 0.85, slot: 0.5 }[kind]; bays.push({ x0: x, x1: Math.min(x + w, T.right), kind }); x += w; }
+    for (let py = T.foot, f = 0; py > T.roof + 5; f++) { const up = clamp((foot - py) / H), fh = lerp(14.5, 7.8, Math.pow(up, 0.75)), top = py - fh, dim = lerp(1, 0.6, up), mid = py - fh / 2, hid = (a: number, c: number) => c > sign[0] - 4 && a < sign[2] + 4 && mid > sign[1] - 5 && mid < sign[3] + 5, service = Math.abs(mid - 212) < fh * 0.6 || Math.abs(mid - 22) < fh * 0.6;
+      // the edge of the floor: caught by the haze in places, stained or hidden in others, and gone where the slot runs
+      const floor = r.chance(0.16) ? 0.35 : r.range(0.75, 1.15); for (const a of bays) if (a.kind !== 'slot' && !hid(a.x0, a.x1)) pane(a.x0, a.x1 + 0.1, py + 0.9, py - (a.kind === 'wide' ? 1.3 : 0.7), air, 1.9 * floor * (0.35 + 1.1 * noise2(a.x0 * 0.06, py * 0.045, 3)), a.kind === 'wide' ? 0.3 : 0.16);
+      if (service) { for (const a of bays) if (!hid(a.x0, a.x1)) pane(a.x0, a.x1, py - fh * 0.35, py - fh * 0.5, air, 0.16); py = top; continue; }
+      const dark = r.chance(0.5) ? r.range(left, T.right) : -999, dw = r.range(1.5, 4) * T.bay; let run = 0, tint = '', E = 0;
+      for (const a of bays) { const w = a.x1 - a.x0; if (a.kind === 'pier' || a.kind === 'slot' || hid(a.x0, a.x1) || WIDE.some(q => a.x1 > q[0] - 2 && a.x0 < q[0] + T.bay * 2.3 && mid < q[1] + fh / 2 && mid > q[1] - fh / 2)) continue;
+        if (a.kind === 'stair') { if (T === tiers[tiers.length - 1]) continue; const s = r.next(); if (s < 0.34) continue; // no bulb on this landing
+          const e = r.range(0.35, 1) * dim, t = r.pick(['#ff8a34', '#ff9a48', '#ff7a28']), sh = f % 2 ? 1.3 : -1.1, half = s > 0.82; pane(a.x0 + 1, a.x1 - 1, py - 1.5, top + 1.5, t, 0.85 * e, 0.04); pane(a.x0 + w * 0.22 + sh + (half ? 1.6 : 0), a.x1 - w * 0.22 + sh, mid + fh * r.range(0.12, 0.3), mid - fh * r.range(0.02, 0.2), t, 2.3 * e, 0.06); continue; }
+        const slit = a.kind === 'slit', g = slit ? 0.27 : a.kind === 'wide' ? 0.13 : 0.2, wy0 = py - fh * (slit ? 0.48 : 0.26), wy1 = py - fh * 0.82;
+        if (run <= 0 && r.chance(0.115)) { run = r.int(1, 3); tint = r.weighted(warm); E = 2.4 * Math.pow(10, r.range(-0.6, 0.08)) * dim; }
+        if (run-- > 0 && !(slit && r.chance(0.6))) { const e = E * r.range(0.7, 1.1), c = r.next(), xm = lerp(a.x0 + w * g, a.x1 - w * g, r.range(0.35, 0.7)); if (c < 0.3) { pane(a.x0 + w * g, xm, wy0, wy1, tint, e); pane(xm, a.x1 - w * g, wy0, wy1, tint, e * 0.25); } else if (c < 0.55) { pane(a.x0 + w * g, a.x1 - w * g, wy0, lerp(wy0, wy1, 0.55), tint, e); pane(a.x0 + w * g, a.x1 - w * g, lerp(wy0, wy1, 0.55), wy1, tint, e * 0.3); } else pane(a.x0 + w * g, a.x1 - w * g, wy0, wy1, tint, e); pane(a.x0, a.x1, py + 0.9, py - 0.7, tint, e * 0.1, 0.31); continue; }
+        if (Math.abs((a.x0 + a.x1) / 2 - dark) < dw || r.chance(0.12)) continue; // an empty flat: not even the sky in its glass
+        pane(a.x0 + w * g, a.x1 - w * g, wy0, wy1, air, 0.6 * r.range(0.4, 1.4)); }
+      py = top; }
+    for (const [wx, wy, t, E] of WIDE) if (wy < T.foot && wy > T.roof) { const w = T.bay * 2.2, h = 7.5; for (let i = 0; i < 3; i++) pane(wx + i * w / 3 + 0.4, wx + (i + 1) * w / 3 - 0.4, wy + h / 2, wy - h / 2, t, E * [1, 0.72, 0.9][i], 0.07); pane(wx - 2, wx + w + 2, wy + h / 2 + 3, wy + h / 2 + 1, t, E * 0.14, 0.32); }
+  }
+  // washing on the balconies, a rain pipe in front of the stair, and boxes people have hung outside
+  const at = (px: number, py: number, w: number, h: number, tint: string, E: number) => { const T = tiers.find(t => py < t.foot && py > t.roof); if (!T || px + w > T.right) return; const D = D0 + T.back, z = EYE[1] - D + 0.4; b.with(glow(tint, E), () => quad(k, col(px, D), col(px + w, D), row(py + h, D), row(py, D), z)); };
+  for (const [px, py] of [[1158, 226], [1214, 246], [1262, 274], [1176, 108], [1254, 96], [1218, 58], [1170, 36], [1284, 206]]) { let x = px; for (let i = r.int(2, 5); i > 0; i--) { const w = r.range(2.2, 4.6); at(x, py + r.range(-0.5, 0.8), w, r.range(4, 7.5), r.pick(['#a9b2b4', '#8f6a58', '#a08a62', '#6f8296', '#b7b1a2']), r.range(0.5, 1.05)); x += w + r.range(0.6, 2); } }
+  for (let i = 0; i < 15; i++) at(r.range(1150, 1300), r.range(5, 300), r.range(3, 6), r.range(3, 5), '#0c0e10', 0.02);
+  { const m = D0 / F, z = EYE[1] - D0 + 0.45; b.with(paint('#0e1113', 0.95, { flags: 1 }), () => b.box([col(1246.5, D0), (row(foot, D0) + row(110, D0)) / 2, z], [2.2 * m, row(110, D0) - row(foot, D0), 0.1])); }
 }
 /** LOW RENT / HIGH WATER, on a black board bolted across the front of that house. a = left, top, right, bottom in the frame */
 function board(k: K, D: number, a: [number, number, number, number]) {
@@ -70,7 +105,7 @@ export function climb(k: K) {
   // the haze everything stands against: brightest low down, where the market's light hangs in it, ink again at the top of the frame
   b.with(glow('#7f9db4', 1), () => sheet(b, (u, v) => [col(lerp(960, 1560, u), 900), row(lerp(420, -110, v), 900), EYE[1] - 900], 8, 10, { aux: (u, v) => [lerp(1.7, 0.42, clamp(v * 1.15)) * (0.55 + 0.45 * Math.sin(Math.PI * clamp(u))), 0, 1, 0] }));
   front(k, { D: 200, left: 1232, bay: 10, seed: 'pale', wall: '#4c5a66', air: '#6f90aa', wallE: 0.44, slabE: 1.9, glassE: 0.1, room: 3, runs: 0.55, steps: [{ n: 12, foot: 392, roof: 26, fh: 10.4, back: 0 }, { n: 9, foot: 26, roof: -90, fh: 9, back: 8 }] });
-  front(k, { D: 88, left: 1128, bay: 15, seed: 'front', wall: '#14171a', air: '#6484a0', wallE: 0, slabE: 0.95, glassE: 0.34, room: 2.7, runs: 1.3, stair: 7, sign: SIGN, steps: [{ n: 12, foot: 392, roof: 104, fh: 22, back: 0 }, { n: 10, foot: 104, roof: 46, fh: 19.3, back: 2.2 }, { n: 8, foot: 46, roof: -80, fh: 16.6, back: 4.4 }] });
+  tower(k, 88, 1128, [{ right: 1308, foot: 392, roof: 104, back: 0, bay: 11.5 }, { right: 1278, foot: 104, roof: 46, back: 2.2, bay: 9.8 }, { right: 1248, foot: 46, roof: -80, back: 4.4, bay: 8.6 }], SIGN);
   board(k, 88, SIGN);
   b.with(paint('#0f1214', 0.95), () => { const m = 88 / F, z = EYE[1] - 89; for (const [px, py, w, h] of [[1295, 104, 15, 15], [1264, 46, 11, 12]]) { const x = col(px, 89), y = row(py, 89); b.cyl([x, y + 6 * m, z], [x, y + (6 + h) * m, z], w / 2 * m, w / 2 * m, 14, { caps: true }); b.lathe([x, y + (6 + h) * m, z], [0, 1, 0], [[w * 0.56 * m, 0], [0.01, 4 * m]], 14); for (const s of [-1, 1]) b.box([x + s * w * 0.38 * m, y + 3 * m, z], [1.6 * m, 8 * m, 0.15]); } for (const [px, py, h] of [[1281, 104, 34], [1254, 46, 30]]) b.box([col(px, 89), row(py - h / 2, 89), z], [2.2 * m, h * m, 0.12]); });
   edge(k, { D: 80, wall: -4.3, xi: col(1168, 80), y0: 20.8, fh: 2.65, out: 0.95, lit: [2, 5] }); edge(k, { D: 82, wall: 4.4, xi: col(1360, 82), y0: 21.4, fh: 2.7, out: 0.95, lit: [1, 6] });

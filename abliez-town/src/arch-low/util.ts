@@ -34,7 +34,7 @@ export const PLASTERS = ['#8d8676', '#6f7468', '#7b6a5a', '#586a66', '#978a74', 
 export const TARPS = ['#8E2F22', '#2b5a55', '#6f6a5c', '#8a6a3a', '#3d4a4f', '#a3927a', '#4b2b28', '#50614f'];
 
 /** grid surface. f(u,v) -> local point, u,v 0..1. Normal = dU x dV. uv: 'm' metres (surface buckets), 'n' 0..1 (cloth) */
-export function sheet(b: GeoBuilder, f: (u: number, v: number) => V3, nu: number, nv: number, o: { uv?: 'm' | 'n'; both?: boolean; wear?: (u: number, v: number) => number; ao?: (u: number, v: number) => number; size?: [number, number]; skip?: (i: number, j: number) => boolean; aux?: (u: number, v: number) => [number, number, number, number] } = {}) {
+export function sheet(b: GeoBuilder, f: (u: number, v: number) => V3, nu: number, nv: number, o: { uv?: 'm' | 'n'; /** the part of 0..1 that u covers: the cloth shader lays five folds over a full 0..1, far too many for a rag */ span?: [number, number]; both?: boolean; wear?: (u: number, v: number) => number; ao?: (u: number, v: number) => number; size?: [number, number]; skip?: (i: number, j: number) => boolean; aux?: (u: number, v: number) => [number, number, number, number] } = {}) {
   const P: V3[][] = []; for (let j = 0; j <= nv; j++) { const row: V3[] = []; for (let i = 0; i <= nu; i++) row.push(f(i / nu, j / nv)); P.push(row); }
   const [u0, v0] = b.uvOff(), W = o.size?.[0] ?? v3.len(v3.sub(P[nv >> 1][nu], P[nv >> 1][0])), H = o.size?.[1] ?? v3.len(v3.sub(P[nv][nu >> 1], P[0][nu >> 1]));
   for (const side of o.both ? [1, -1] : [1]) {
@@ -42,7 +42,7 @@ export function sheet(b: GeoBuilder, f: (u: number, v: number) => V3, nu: number
     for (let j = 0; j <= nv; j++) { const row: number[] = []; for (let i = 0; i <= nu; i++) {
       const du = v3.sub(P[j][Math.min(nu, i + 1)], P[j][Math.max(0, i - 1)]), dv = v3.sub(P[Math.min(nv, j + 1)][i], P[Math.max(0, j - 1)][i]), n = v3.norm(v3.cross(du, dv)), u = i / nu, v = j / nv;
       if (o.aux) b.s.aux = o.aux(u, v);
-      row.push(b.vert(P[j][i], side > 0 ? n : v3.mul(n, -1), o.uv === 'n' ? u : u0 + u * W, o.uv === 'n' ? v : v0 + v * H, o.wear ? o.wear(u, v) : b.s.wear, o.ao ? o.ao(u, v) : 1));
+      row.push(b.vert(P[j][i], side > 0 ? n : v3.mul(n, -1), o.uv === 'n' ? (o.span ? lerp(o.span[0], o.span[1], u) : u) : u0 + u * W, o.uv === 'n' ? v : v0 + v * H, o.wear ? o.wear(u, v) : b.s.wear, o.ao ? o.ao(u, v) : 1));
     } id.push(row); }
     for (let j = 0; j < nv; j++) for (let i = 0; i < nu; i++) { if (o.skip?.(i, j)) continue; const [p, q, r, s] = [id[j][i], id[j][i + 1], id[j + 1][i + 1], id[j + 1][i]]; if (side > 0) { b.tri(p, q, r); b.tri(p, r, s); } else { b.tri(p, r, q); b.tri(p, s, r); } }
   }

@@ -77,7 +77,7 @@ export const TRADES: Record<Trade, (k: K, o: UnitOpt) => void> = {
   /** shut for years: papered over, painted name, one lamp above */
   closed(k, o) {
     const { b, r } = k, w = o.w, h = o.h, x0 = -w / 2 + 0.3, x1 = w / 2 - 0.3, y1 = 2.75, t = r.pick(['#46565a', '#55605c', '#5f2a22', '#6d5b38', '#3f5a55']); surround(k, o, x0, x1, y1, r.pick([conc(0.8), plaster(r.pick(PLASTERS), 0.8), brick()]));
-    shutterCurtain(k, x0, x1, 0.08, y1, -0.16, t, { dent: 0.035 }); b.with(paint(t, 0.8), () => { for (const x of [x0 + 0.03, x1 - 0.03]) b.box([x, y1 / 2, -0.12], [0.06, y1, 0.1], { bevel: bv(k, 0.006) }); b.box([0, y1 + 0.17, 0.09], [x1 - x0 + 0.2, 0.36, 0.34], { bevel: bv(k, 0.02) }); }); posters(k, x0 + 0.2, 0.7, x1 - x0 - 0.4, 1.3, r.int(4, 8), -0.125);
+    shutterCurtain(k, x0, x1, 0.08, y1, -0.16, t, { dent: 0.035 }); b.with(paint(t, 0.8, { flags: k.shots.includes(2) ? 1 : 0 }), () => { for (const x of [x0 + 0.03, x1 - 0.03]) b.box([x, y1 / 2, -0.12], [0.06, y1, 0.1], { bevel: bv(k, 0.006) }); b.box([0, y1 + 0.17, 0.09], [x1 - x0 + 0.2, 0.36, 0.34], { bevel: bv(k, 0.02) }); }); posters(k, x0 + 0.2, 0.7, x1 - x0 - 0.4, 1.3, r.int(4, 8), -0.125);
     b.with(steel(0.6), () => { b.box([0, 0.16, -0.09], [0.1, 0.09, 0.05], { bevel: 0.01 }); }); step(k, x1 - x0, 0.2, 0.08); sign(k, [0, y1 + 0.18, 0.265], { text: r.pick(['BARNACLE LOANS', 'DRY SOCKET DENTAL', 'SALT LEDGER', 'OLD PRESSURE']), style: 'painted', height: 0.16, face: t, color: '#a3967a', bracket: 'none', panel: false, age: 0.9 });
   },
   /** half-raised shutter, someone still working at the back */
