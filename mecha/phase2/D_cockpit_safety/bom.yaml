@@ -665,3 +665,105 @@ items:
   supplier: TO VERIFY
   source: calc.py section 11
   status: lamp follows slew angle; ladder must also drop by hand
+- id: D-40
+  name: 'Outer roll frame, S690QL square tube, bolted arms and pads: two hoops, two front pads, 4.2 t version'
+  assembly: Roll frame
+  qty: 1
+  make_or_buy: make
+  maker: UK fabricator to EN 1090 or equal
+  model: roll_frame_fe.py, set 4; tube sizes in S690 TO VERIFY
+  unit_mass_kg: 4181
+  unit_cost_gbp:
+    value: 84000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 20
+    basis: engineering estimate, no quotation
+  supplier: fabricator
+  source: params rate 20 GBP/kg
+  status: 'the lead chooses the mass: 3 109 kg about 62 000, 5 272 kg about 105 000; S960 as an option after the break test'
+- id: D-41
+  name: Frame foot bolts, flange plates, shear keys and lifting points
+  assembly: Roll frame
+  qty: 4
+  make_or_buy: make
+  maker: fabricator
+  model: drawing, forces in report section 2
+  unit_mass_kg: null
+  unit_cost_gbp:
+    value: 1500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: fabricator
+  source: calc.py section 4b
+  status: mass is inside the frame mass (18 % for fittings, assumed); hip-frame side by package A
+- id: D-42
+  name: Two extra roll frames for the break tests, and test rig hire
+  assembly: Roll frame
+  qty: 1
+  make_or_buy: make
+  maker: test house TO VERIFY
+  model: drawing
+  unit_mass_kg: null
+  unit_cost_gbp:
+    value: 300000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 30
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: report section 2
+  status: off the machine
+- id: D-43
+  name: 'Full-size uncrewed roll tests: dummy machine of 80 t, prepared bank, crane, instrumented dummy'
+  assembly: Roll frame
+  qty: 1
+  make_or_buy: buy
+  maker: test house TO VERIFY
+  model: test plan in report section 2
+  unit_mass_kg: null
+  unit_cost_gbp:
+    value: 1200000
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 40
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: report section 2
+  status: middle of the 1-2 M estimate less the break tests; off the machine
+- id: D-44
+  name: Torso lock pin position switches at slew 0
+  assembly: Safety
+  qty: 2
+  make_or_buy: buy
+  maker: TO VERIFY
+  model: TO VERIFY
+  unit_mass_kg: 0.5
+  unit_cost_gbp:
+    value: 300
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: safety_functions.csv SF24
+  status: for package E to include
+- id: D-45
+  name: Four-point belt anchors rated 25 kN in total, side head support and edge padding
+  assembly: Seat
+  qty: 1
+  make_or_buy: buy
+  maker: TO VERIFY
+  model: TO VERIFY
+  unit_mass_kg: 6
+  unit_cost_gbp:
+    value: 2500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: calc.py section 4b
+  status: standard for the belt test TO VERIFY

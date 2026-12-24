@@ -1,4 +1,4 @@
-# Interface document, revision P2-2.7 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-2.8 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -100,3 +100,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Cutting arm structure: package H** (`phase2/H_arm_structure`): boom, stick, hitch, horn, lugs, pins, welds, hose routes. Package C keeps cutting loads, output, limiter and arm hydraulics.
 - **Operator inside while walking (client decision, D-31):** outer roll frame on the hip frame, designed by D with mounts by A; clear of legs, arm slew, ladders, valve banks and escape routes. Lean and slope functions PL e, wind PL d (E). Radio walking stays for slopes above 10 deg, trials and recovery.
 - **Level gait (B, E):** stride 1.1 m, swing 0.80 s, transfer 0.53 s; press-down of the landed leg at 170 l/min.
+- **Roll frame (D, A, H, E), D-33:** two hoops and front pads, bolt-off, 8.4 m wide, 5.3 t. The boom is a needed roll stop. Torso locked at zero slew with crew aboard while walking. Loads and positions in `phase2/D_cockpit_safety/report.md`.

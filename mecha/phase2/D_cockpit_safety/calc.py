@@ -88,17 +88,14 @@ print('  force needed = energy x 1.25 / crush distance; mean deceleration = forc
 E10=max(q[5] for q in RO['cab side downhill',10.] if 'cab' in q[1])
 for nm_,Eo in (('10 deg',E10),('25 deg',Ec)):
     F1=Eo*1.25/Da; hq,kgm,mq=frame(F1,h0,1.28,690.,4*1.6); print(f'  Option 3, stronger cab for {nm_}, {Eo:.0f} kJ: lateral strength {F1:.0f} kN, S690 posts {hq} mm, frame {mq:.0f} kg against {(4*1.75+4*1.46+4*1.0)*A*7.85e-3:.0f}; slew ring reaches its limit near 1 054 kN (review B), so ring and torso must carry {F1/1054:.1f} times that')
-print('  Option 2, roll frame fixed to the hip frame, not the torso: bar on each side; does the machine stop on it?')
-for ey,ez in ((4.4,4.5),(5.0,4.5)):
-    r_={}
-    for al in (.01,10.,15.,25.):
-        o=[roll(1,al,w_,(('bar',ey,ez),('bar2',-ey,ez)),1.,k_) for w_ in (.05,.3,.6) for k_ in (True,False)]; ok=[not any(q[0]=='hits' and (q[1] in('bar2','boom') or 'cab' in q[1]) for q in x) and x[-1][0]!='hits' for x in o]; eb=[max(q[5] for q in x if q[0]=='hits' and q[1]=='bar') for x in o]; r_[al]=(sum(ok),round(max(eb))); print(f'    bar at y {ey}, z {ez}, slope {al:.0f} deg: stops in {sum(ok)} of 6 runs (start 0.05, 0.3, 0.6 rad/s; downhill knees standing or gone); energy into the bar up to {max(eb):.0f} kJ')
-    if ey==5.0: RF=r_
-E2=RF[10.][1]*1.25; cr=.4; F2_=E2/cr; e_=np.array([ey-fy_,ez]); n_=np.array([ez,-(ey-fy_)])/np.hypot(*e_); M2_=F2_*abs((ey-1.3)*n_[1]-(ez-2.0)*n_[0]); d_=1.2; N_=.65*M2_/d_; Lc=4.4
-a2=next(b for b in range(120,400,10) if N_*1e3<=(4*b*b/14*.93)*min(690.,.7*math.pi**2*210e3*(b*.39)**2/(Lc*500)**2)/1.0); mf2=1.25*2*(2*(2*Lc+3.0)*4*a2*a2/14*.93*7.85e-3+4.0*60); print(f'    10 deg: {E2:.0f} kJ with 1.25 in hand over {cr} m of crush in replaceable tubes: {F2_:.0f} kN; moment at the hip frame {M2_:.0f} kNm; one of two trusses takes 65 % (A): chord force {N_:.0f} kN, S690 box {a2} mm; both sides {mf2:.0f} kg, with hip frame reinforcement and crush tubes about {mf2*1.35:.0f} kg (A: +35 %)')
-mR=mf2*1.35; print(f'    ready mass 73 740 + {mR:.0f} = {73740+mR:.0f} kg against 76 500; if it replaces {max(0,73740+mR-76500):.0f} kg of ballast (z 1.19, frame about 3.3): centre of mass up about {(mR*(3.3-cg[2])+max(0,73740+mR-76500)*(cg[2]-1.19))/76500*1e3:.0f} mm, margin lost at 21 deg {math.sin(math.radians(21))*(mR*(3.3-cg[2])+max(0,73740+mR-76500)*(cg[2]-1.19))/76500*1e3:.0f} mm')
+RS=json.load(open(H/'frame_study.json')); FE_=json.load(open(H/'roll_frame_fe.json')); print('  Outer roll frame on the hip frame (D-31), machine at 80 t: roll_frame_fe.py and frame_study.py. Runs on the level and on 10 deg, all directions, start 0.05 to 0.3 rad/s')
+for t_ in ('2 t','3 t','4 t','5 t'):
+    q_=RS[t_]; a_=lambda k_,v_,f_: f_(x[v_] for al_ in ('0','10') for x in q_[k_][al_].values()); print(f"    frame {q_['mass']['with_fittings']} kg: cab touched in {a_('frame','cab_touched',sum)} of {a_('frame','runs',sum)} runs, up to {a_('frame','cab_work_max_kJ',max)} kJ; pads 30 % weaker: {a_('pads 30 % weaker','cab_touched',sum)}, up to {a_('pads 30 % weaker','cab_work_max_kJ',max)} kJ; crush up to {a_('frame','crush_mm_max',max)} mm; slow sideways rolls stopped on the side {sum(q_['frame'][al_]['sideways, within 30 deg']['stopped_on_side'] for al_ in ('0','10'))} of 120")
+q_=RS['4 t']['no frame']; print(f"    no frame: cab touched in {sum(x['cab_touched'] for al_ in q_ for x in q_[al_].values())} of {sum(x['runs'] for al_ in q_ for x in q_[al_].values())} runs, up to {max(x['cab_work_max_kJ'] for al_ in q_ for x in q_[al_].values())} kJ")
+fb=[(max(abs(b_[2]) for b_ in v['base_at_peak_kN'].values()),max(math.hypot(b_[0],b_[1]) for b_ in v['base_at_peak_kN'].values())) for k_,v in FE_.items() if k_.endswith('| 4 t')]; sh('4 t frame: largest vertical and sideways force at one foot on the hip frame, times 1.25 for stronger steel',f'{1.25*max(x[0] for x in fb):.0f} / {1.25*max(x[1] for x in fb):.0f}','kN')
+g_=RS['4 t']['seat']; sh('seat acceleration, 10 / 50 / 100 ms, worst run',' / '.join(str(g_[k_]['max_g']) for k_ in ('10 ms','50 ms','100 ms')),'g'); sh('belt load, 100 kg person: 10 ms worst x 1.5 for belt slack and stretch (A)',f"{g_['10 ms']['max_g']*.981*1.5:.0f}",'kN')
 print('  Set-back from a crest below the machine: width lying on its side + ground that can break away')
-wl=5.0
+wl=5.9                                                                                     # pad height: the machine on its side reaches 5.9 m (was 5.0 without the roll frame)
 for H_ in (6.,10.,15.):
     z_=[H_*(1/math.tan(math.radians(b))-1/math.tan(math.radians(80))) for b in (60,50)]; print(f'    bench {H_:.0f} m high, face 80 deg, break-back at 60 / 50 deg (A): {z_[0]:.1f} / {z_[1]:.1f} m; crewed set-back {wl+z_[0]:.1f} / {wl+z_[1]:.1f} m; falling over that bench: {m*G*H_/1e6:.1f} MJ')
 for sb in (10,15): print(f'    bench width with a face in front and {sb} m behind: 1.19 to the face + {2*Rf+9.5:.1f} over the feet + {sb} = {1.19+2*Rf+9.5+sb:.0f} m')

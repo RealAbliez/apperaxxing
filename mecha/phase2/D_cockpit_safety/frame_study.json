@@ -1,0 +1,3313 @@
+{
+ "5 t": {
+  "mass": {
+   "tube": 4468,
+   "with_fittings": 5272,
+   "centre": [
+    -2.34,
+    0.0,
+    4.85
+   ],
+   "caps_kN": {
+    "mid": [
+     546,
+     751,
+     1330
+    ],
+    "rear": [
+     546,
+     1170,
+     1179
+    ],
+    "front": [
+     402,
+     633,
+     287
+    ]
+   }
+  },
+  "frame": {
+   "0": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 60,
+     "past_its_back": 0,
+     "still_moving": 9,
+     "frame_force_max_kN": 2554,
+     "crush_mm_max": 953,
+     "crush_mm_90pc": 887,
+     "frame_work_max_kJ": 1388,
+     "seat_g_median": 6.6,
+     "seat_g_max": 17.4
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 38,
+     "past_its_back": 0,
+     "still_moving": 6,
+     "frame_force_max_kN": 2958,
+     "crush_mm_max": 1565,
+     "crush_mm_90pc": 1433,
+     "frame_work_max_kJ": 1756,
+     "seat_g_median": 6.2,
+     "seat_g_max": 14.8
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 23,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 5449,
+     "crush_mm_max": 1519,
+     "crush_mm_90pc": 1453,
+     "frame_work_max_kJ": 1778,
+     "seat_g_median": 4.8,
+     "seat_g_max": 15.8
+    }
+   },
+   "0, 0.6 rad/s": {
+    "sideways, within 30 deg": {
+     "runs": 20,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 18,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 2554,
+     "crush_mm_max": 1804,
+     "crush_mm_90pc": 1756,
+     "frame_work_max_kJ": 1763,
+     "seat_g_median": 7.2,
+     "seat_g_max": 15.1
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 4802,
+     "crush_mm_max": 2191,
+     "crush_mm_90pc": 2136,
+     "frame_work_max_kJ": 2494,
+     "seat_g_median": 5.1,
+     "seat_g_max": 8.9
+    },
+    "over the front or rear": {
+     "runs": 12,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 0,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 5589,
+     "crush_mm_max": 2164,
+     "crush_mm_90pc": 2150,
+     "frame_work_max_kJ": 2397,
+     "seat_g_median": 5.3,
+     "seat_g_max": 6.8
+    }
+   },
+   "10": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 53,
+     "past_its_back": 0,
+     "still_moving": 4,
+     "frame_force_max_kN": 4021,
+     "crush_mm_max": 1324,
+     "crush_mm_90pc": 906,
+     "frame_work_max_kJ": 1766,
+     "seat_g_median": 6.4,
+     "seat_g_max": 15.4
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 22,
+     "past_its_back": 4,
+     "still_moving": 1,
+     "frame_force_max_kN": 3972,
+     "crush_mm_max": 2208,
+     "crush_mm_90pc": 1678,
+     "frame_work_max_kJ": 2820,
+     "seat_g_median": 5.6,
+     "seat_g_max": 17.5
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 6,
+     "past_its_back": 15,
+     "still_moving": 1,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 1350,
+     "crush_mm_90pc": 1155,
+     "frame_work_max_kJ": 2132,
+     "seat_g_median": 6.9,
+     "seat_g_max": 16.2
+    }
+   },
+   "10, 0.6 rad/s": {
+    "sideways, within 30 deg": {
+     "runs": 20,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 12,
+     "past_its_back": 2,
+     "still_moving": 0,
+     "frame_force_max_kN": 3613,
+     "crush_mm_max": 2047,
+     "crush_mm_90pc": 1619,
+     "frame_work_max_kJ": 2581,
+     "seat_g_median": 6.0,
+     "seat_g_max": 17.5
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 4,
+     "still_moving": 2,
+     "frame_force_max_kN": 3971,
+     "crush_mm_max": 2044,
+     "crush_mm_90pc": 1816,
+     "frame_work_max_kJ": 2515,
+     "seat_g_median": 5.9,
+     "seat_g_max": 17.5
+    },
+    "over the front or rear": {
+     "runs": 12,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 0,
+     "past_its_back": 6,
+     "still_moving": 0,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 1565,
+     "crush_mm_90pc": 1522,
+     "frame_work_max_kJ": 2551,
+     "seat_g_median": 11.2,
+     "seat_g_max": 17.2
+    }
+   }
+  },
+  "stab": {
+   "without frame": {
+    "mass_kg": 74728,
+    "centre": [
+     0.379,
+     -0.004,
+     2.176
+    ],
+    "margin_one_leg_lost_25deg_m": 0.153,
+    "worst_leg_kN": 364,
+    "worst_hip_bar": 306,
+    "crewed_10deg_margin_m": 0.837,
+    "crewed_10deg_hip_bar": 205
+   },
+   "with frame": {
+    "mass_kg": 80000,
+    "centre": [
+     0.2,
+     -0.004,
+     2.353
+    ],
+    "margin_one_leg_lost_25deg_m": 0.206,
+    "worst_leg_kN": 384,
+    "worst_hip_bar": 323,
+    "crewed_10deg_margin_m": 0.946,
+    "crewed_10deg_hip_bar": 214
+   },
+   "tube area, m2: from the side / from the front": [
+    14.1,
+    15.2
+   ],
+   "wind at 20 m/s on the frame, kN, at height m": [
+    5.2,
+    4.7
+   ],
+   "support margin that costs, mm": 31
+  },
+  "pads 30 % weaker": {
+   "0": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 60,
+     "past_its_back": 0,
+     "still_moving": 8,
+     "frame_force_max_kN": 1788,
+     "crush_mm_max": 1208,
+     "crush_mm_90pc": 1072,
+     "frame_work_max_kJ": 1478,
+     "seat_g_median": 7.3,
+     "seat_g_max": 19.2
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 34,
+     "past_its_back": 0,
+     "still_moving": 6,
+     "frame_force_max_kN": 2277,
+     "crush_mm_max": 2212,
+     "crush_mm_90pc": 1917,
+     "frame_work_max_kJ": 1904,
+     "seat_g_median": 6.1,
+     "seat_g_max": 14.8
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 19,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 3906,
+     "crush_mm_max": 2068,
+     "crush_mm_90pc": 1885,
+     "frame_work_max_kJ": 1847,
+     "seat_g_median": 4.0,
+     "seat_g_max": 15.8
+    }
+   },
+   "10": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 50,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 2980,
+     "crush_mm_max": 1560,
+     "crush_mm_90pc": 1326,
+     "frame_work_max_kJ": 1869,
+     "seat_g_median": 6.8,
+     "seat_g_max": 12.9
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3289,
+     "crush_mm_max": 2488,
+     "crush_mm_90pc": 2375,
+     "frame_work_max_kJ": 3180,
+     "seat_g_median": 5.3,
+     "seat_g_max": 9.0
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 6,
+     "past_its_back": 11,
+     "still_moving": 3,
+     "frame_force_max_kN": 3915,
+     "crush_mm_max": 2200,
+     "crush_mm_90pc": 1790,
+     "frame_work_max_kJ": 2379,
+     "seat_g_median": 5.6,
+     "seat_g_max": 15.5
+    }
+   }
+  },
+  "steep": {
+   "15": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 12,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3878,
+     "crush_mm_max": 1869,
+     "crush_mm_90pc": 1698,
+     "frame_work_max_kJ": 3000,
+     "seat_g_median": 6.6,
+     "seat_g_max": 14.4
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 4,
+     "still_moving": 0,
+     "frame_force_max_kN": 3499,
+     "crush_mm_max": 2139,
+     "crush_mm_90pc": 1873,
+     "frame_work_max_kJ": 2567,
+     "seat_g_median": 5.9,
+     "seat_g_max": 17.3
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 6,
+     "still_moving": 0,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 675,
+     "crush_mm_90pc": 654,
+     "frame_work_max_kJ": 2311,
+     "seat_g_median": 15.7,
+     "seat_g_max": 18.2
+    }
+   },
+   "25": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 12,
+     "past_its_back": 12,
+     "still_moving": 2,
+     "frame_force_max_kN": 2676,
+     "crush_mm_max": 2152,
+     "crush_mm_90pc": 1654,
+     "frame_work_max_kJ": 6090,
+     "seat_g_median": 9.2,
+     "seat_g_max": 16.4
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 480,
+     "stopped_on_side": 2,
+     "past_its_back": 10,
+     "still_moving": 4,
+     "frame_force_max_kN": 5138,
+     "crush_mm_max": 2774,
+     "crush_mm_90pc": 2631,
+     "frame_work_max_kJ": 9270,
+     "seat_g_median": 10.9,
+     "seat_g_max": 23.3
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 6,
+     "still_moving": 2,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 2562,
+     "crush_mm_90pc": 2400,
+     "frame_work_max_kJ": 8261,
+     "seat_g_median": 10.4,
+     "seat_g_max": 23.2
+    }
+   },
+   "35": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 3,
+     "cab_work_max_kJ": 718,
+     "stopped_on_side": 10,
+     "past_its_back": 14,
+     "still_moving": 24,
+     "frame_force_max_kN": 3042,
+     "crush_mm_max": 4033,
+     "crush_mm_90pc": 3425,
+     "frame_work_max_kJ": 13459,
+     "seat_g_median": 12.8,
+     "seat_g_max": 37.0
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 4,
+     "cab_over_155_kJ": 3,
+     "cab_work_max_kJ": 519,
+     "stopped_on_side": 1,
+     "past_its_back": 13,
+     "still_moving": 16,
+     "frame_force_max_kN": 5301,
+     "crush_mm_max": 4352,
+     "crush_mm_90pc": 4221,
+     "frame_work_max_kJ": 11775,
+     "seat_g_median": 22.9,
+     "seat_g_max": 40.1
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 2,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 152,
+     "stopped_on_side": 2,
+     "past_its_back": 6,
+     "still_moving": 8,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 3486,
+     "crush_mm_90pc": 3421,
+     "frame_work_max_kJ": 9310,
+     "seat_g_median": 18.4,
+     "seat_g_max": 25.8
+    }
+   }
+  },
+  "sens": {
+   "base": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 21,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 3957,
+     "crush_mm_max": 1324,
+     "crush_mm_90pc": 871,
+     "frame_work_max_kJ": 1766,
+     "seat_g_median": 5.8,
+     "seat_g_max": 15.4
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 2,
+     "still_moving": 1,
+     "frame_force_max_kN": 3354,
+     "crush_mm_max": 2208,
+     "crush_mm_90pc": 1947,
+     "frame_work_max_kJ": 2820,
+     "seat_g_median": 5.4,
+     "seat_g_max": 17.5
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 0,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 563,
+     "crush_mm_90pc": 522,
+     "frame_work_max_kJ": 2112,
+     "seat_g_median": 6.9,
+     "seat_g_max": 15.5
+    }
+   },
+   "friction 0.4": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 4260,
+     "crush_mm_max": 715,
+     "crush_mm_90pc": 563,
+     "frame_work_max_kJ": 1168,
+     "seat_g_median": 6.2,
+     "seat_g_max": 17.1
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 2,
+     "still_moving": 1,
+     "frame_force_max_kN": 3975,
+     "crush_mm_max": 1991,
+     "crush_mm_90pc": 1785,
+     "frame_work_max_kJ": 2046,
+     "seat_g_median": 6.6,
+     "seat_g_max": 15.6
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 1,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 559,
+     "crush_mm_90pc": 520,
+     "frame_work_max_kJ": 2072,
+     "seat_g_median": 6.9,
+     "seat_g_max": 16.2
+    }
+   },
+   "friction 1.0": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2795,
+     "crush_mm_max": 1108,
+     "crush_mm_90pc": 938,
+     "frame_work_max_kJ": 1866,
+     "seat_g_median": 7.0,
+     "seat_g_max": 13.4
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 6,
+     "past_its_back": 1,
+     "still_moving": 0,
+     "frame_force_max_kN": 2795,
+     "crush_mm_max": 2203,
+     "crush_mm_90pc": 1995,
+     "frame_work_max_kJ": 2788,
+     "seat_g_median": 5.2,
+     "seat_g_max": 17.6
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 1,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 565,
+     "crush_mm_90pc": 524,
+     "frame_work_max_kJ": 2205,
+     "seat_g_median": 7.0,
+     "seat_g_max": 15.6
+    }
+   },
+   "pad force -20 %": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 3451,
+     "crush_mm_max": 1447,
+     "crush_mm_90pc": 1239,
+     "frame_work_max_kJ": 1827,
+     "seat_g_median": 6.9,
+     "seat_g_max": 13.5
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2817,
+     "crush_mm_max": 2281,
+     "crush_mm_90pc": 2248,
+     "frame_work_max_kJ": 2949,
+     "seat_g_median": 5.1,
+     "seat_g_max": 9.3
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 0,
+     "frame_force_max_kN": 4474,
+     "crush_mm_max": 777,
+     "crush_mm_90pc": 686,
+     "frame_work_max_kJ": 2266,
+     "seat_g_median": 6.0,
+     "seat_g_max": 15.5
+    }
+   },
+   "pad force +20 %": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 3,
+     "frame_force_max_kN": 3065,
+     "crush_mm_max": 801,
+     "crush_mm_90pc": 707,
+     "frame_work_max_kJ": 1497,
+     "seat_g_median": 6.4,
+     "seat_g_max": 17.3
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 5,
+     "past_its_back": 4,
+     "still_moving": 1,
+     "frame_force_max_kN": 4751,
+     "crush_mm_max": 1890,
+     "crush_mm_90pc": 1709,
+     "frame_work_max_kJ": 2310,
+     "seat_g_median": 8.5,
+     "seat_g_max": 16.9
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 0,
+     "frame_force_max_kN": 6711,
+     "crush_mm_max": 503,
+     "crush_mm_90pc": 473,
+     "frame_work_max_kJ": 2083,
+     "seat_g_median": 8.2,
+     "seat_g_max": 16.3
+    }
+   },
+   "boom and rake give way": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 347,
+     "stopped_on_side": 21,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 2554,
+     "crush_mm_max": 1641,
+     "crush_mm_90pc": 1208,
+     "frame_work_max_kJ": 1578,
+     "seat_g_median": 5.6,
+     "seat_g_max": 15.4
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 12,
+     "cab_over_155_kJ": 4,
+     "cab_work_max_kJ": 383,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 4037,
+     "crush_mm_max": 2208,
+     "crush_mm_90pc": 2005,
+     "frame_work_max_kJ": 2977,
+     "seat_g_median": 5.5,
+     "seat_g_max": 17.5
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 6,
+     "cab_over_155_kJ": 4,
+     "cab_work_max_kJ": 249,
+     "stopped_on_side": 2,
+     "past_its_back": 2,
+     "still_moving": 0,
+     "frame_force_max_kN": 3234,
+     "crush_mm_max": 1251,
+     "crush_mm_90pc": 1224,
+     "frame_work_max_kJ": 1753,
+     "seat_g_median": 6.0,
+     "seat_g_max": 15.4
+    }
+   },
+   "knees at half strength": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 5300,
+     "crush_mm_max": 1353,
+     "crush_mm_90pc": 918,
+     "frame_work_max_kJ": 1858,
+     "seat_g_median": 6.2,
+     "seat_g_max": 14.3
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 6,
+     "past_its_back": 2,
+     "still_moving": 2,
+     "frame_force_max_kN": 3230,
+     "crush_mm_max": 2098,
+     "crush_mm_90pc": 1841,
+     "frame_work_max_kJ": 2641,
+     "seat_g_median": 5.2,
+     "seat_g_max": 17.0
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 0,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 563,
+     "crush_mm_90pc": 522,
+     "frame_work_max_kJ": 2112,
+     "seat_g_median": 6.9,
+     "seat_g_max": 15.5
+    }
+   },
+   "83 t": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 3682,
+     "crush_mm_max": 911,
+     "crush_mm_90pc": 889,
+     "frame_work_max_kJ": 1768,
+     "seat_g_median": 7.3,
+     "seat_g_max": 15.2
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 2,
+     "still_moving": 1,
+     "frame_force_max_kN": 2882,
+     "crush_mm_max": 2226,
+     "crush_mm_90pc": 2147,
+     "frame_work_max_kJ": 2822,
+     "seat_g_median": 4.8,
+     "seat_g_max": 17.0
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 0,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 574,
+     "crush_mm_90pc": 545,
+     "frame_work_max_kJ": 2280,
+     "seat_g_median": 6.7,
+     "seat_g_max": 15.4
+    }
+   },
+   "torso slewed +40": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 4076,
+     "crush_mm_max": 889,
+     "crush_mm_90pc": 822,
+     "frame_work_max_kJ": 1594,
+     "seat_g_median": 6.3,
+     "seat_g_max": 16.4
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 7,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 5049,
+     "crush_mm_max": 2277,
+     "crush_mm_90pc": 1922,
+     "frame_work_max_kJ": 2666,
+     "seat_g_median": 5.5,
+     "seat_g_max": 14.7
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 1,
+     "frame_force_max_kN": 3973,
+     "crush_mm_max": 1035,
+     "crush_mm_90pc": 1027,
+     "frame_work_max_kJ": 1313,
+     "seat_g_median": 6.6,
+     "seat_g_max": 15.0
+    }
+   },
+   "torso slewed -40": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 68,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 2765,
+     "crush_mm_max": 893,
+     "crush_mm_90pc": 819,
+     "frame_work_max_kJ": 1675,
+     "seat_g_median": 5.5,
+     "seat_g_max": 15.2
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 7,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 237,
+     "stopped_on_side": 9,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 5286,
+     "crush_mm_max": 2279,
+     "crush_mm_90pc": 1785,
+     "frame_work_max_kJ": 2529,
+     "seat_g_median": 6.0,
+     "seat_g_max": 13.4
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 0,
+     "frame_force_max_kN": 3971,
+     "crush_mm_max": 1020,
+     "crush_mm_90pc": 1017,
+     "frame_work_max_kJ": 1305,
+     "seat_g_median": 6.6,
+     "seat_g_max": 15.5
+    }
+   },
+   "time step 0.2 ms": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 21,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 3963,
+     "crush_mm_max": 1324,
+     "crush_mm_90pc": 871,
+     "frame_work_max_kJ": 1766,
+     "seat_g_median": 5.8,
+     "seat_g_max": 15.4
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 2,
+     "still_moving": 2,
+     "frame_force_max_kN": 3355,
+     "crush_mm_max": 2208,
+     "crush_mm_90pc": 1947,
+     "frame_work_max_kJ": 2819,
+     "seat_g_median": 5.4,
+     "seat_g_max": 17.5
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 0,
+     "frame_force_max_kN": 5593,
+     "crush_mm_max": 563,
+     "crush_mm_90pc": 522,
+     "frame_work_max_kJ": 2113,
+     "seat_g_median": 6.9,
+     "seat_g_max": 15.4
+    }
+   },
+   "arm at a quarter of its crush force (200 kN a point)": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 21,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 2641,
+     "crush_mm_max": 1381,
+     "crush_mm_90pc": 1224,
+     "frame_work_max_kJ": 1765,
+     "seat_g_median": 5.6,
+     "seat_g_max": 15.4
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 6,
+     "past_its_back": 2,
+     "still_moving": 3,
+     "frame_force_max_kN": 3971,
+     "crush_mm_max": 2208,
+     "crush_mm_90pc": 1947,
+     "frame_work_max_kJ": 2598,
+     "seat_g_median": 5.9,
+     "seat_g_max": 17.5
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 0,
+     "frame_force_max_kN": 4990,
+     "crush_mm_max": 921,
+     "crush_mm_90pc": 912,
+     "frame_work_max_kJ": 1749,
+     "seat_g_median": 6.2,
+     "seat_g_max": 15.6
+    }
+   }
+  }
+ },
+ "3 t": {
+  "mass": {
+   "tube": 2635,
+   "with_fittings": 3109,
+   "centre": [
+    -2.35,
+    0.0,
+    4.82
+   ],
+   "caps_kN": {
+    "mid": [
+     242,
+     360,
+     705
+    ],
+    "rear": [
+     242,
+     533,
+     583
+    ],
+    "front": [
+     184,
+     303,
+     131
+    ]
+   }
+  },
+  "need": {
+   "0": {
+    "least_kJ": 1711,
+    "least_at": 270,
+    "over_front_kJ": 2285,
+    "over_rear_kJ": 3037,
+    "tilt_side": 59.3,
+    "tilt_front": 64.0
+   },
+   "10": {
+    "least_kJ": 1216,
+    "least_at": 270,
+    "over_front_kJ": 1677,
+    "over_rear_kJ": 2286,
+    "tilt_side": 49.4,
+    "tilt_front": 54.0
+   },
+   "25": {
+    "least_kJ": 607,
+    "least_at": 270,
+    "over_front_kJ": 906,
+    "over_rear_kJ": 1310,
+    "tilt_side": 34.4,
+    "tilt_front": 39.0
+   },
+   "legs vanish, slope 0": {
+    "runs": 104,
+    "largest_tilt_deg": 17.4,
+    "which": "all right legs",
+    "cab_touched": 0,
+    "seat_g_max": 18.7
+   },
+   "legs vanish, slope 10": {
+    "runs": 104,
+    "largest_tilt_deg": 17.0,
+    "which": "all left legs",
+    "cab_touched": 0,
+    "seat_g_max": 18.6
+   },
+   "legs vanish, slope 25": {
+    "runs": 104,
+    "largest_tilt_deg": 22.7,
+    "which": "L1 L2",
+    "cab_touched": 0,
+    "seat_g_max": 19.6
+   }
+  },
+  "no frame": {
+   "0": {
+    "sideways, within 30 deg": {
+     "runs": 40,
+     "cab_touched": 23,
+     "cab_over_155_kJ": 13,
+     "cab_work_max_kJ": 1007,
+     "stopped_on_side": 24,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 5.7,
+     "seat_g_max": 12.8
+    },
+    "diagonal": {
+     "runs": 32,
+     "cab_touched": 22,
+     "cab_over_155_kJ": 15,
+     "cab_work_max_kJ": 1702,
+     "stopped_on_side": 16,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 5.4,
+     "seat_g_max": 10.4
+    },
+    "over the front or rear": {
+     "runs": 24,
+     "cab_touched": 12,
+     "cab_over_155_kJ": 11,
+     "cab_work_max_kJ": 1747,
+     "stopped_on_side": 12,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 6.8,
+     "seat_g_max": 15.3
+    }
+   },
+   "10": {
+    "sideways, within 30 deg": {
+     "runs": 40,
+     "cab_touched": 33,
+     "cab_over_155_kJ": 26,
+     "cab_work_max_kJ": 1161,
+     "stopped_on_side": 15,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 6.9,
+     "seat_g_max": 11.9
+    },
+    "diagonal": {
+     "runs": 32,
+     "cab_touched": 31,
+     "cab_over_155_kJ": 25,
+     "cab_work_max_kJ": 2057,
+     "stopped_on_side": 6,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 6.0,
+     "seat_g_max": 13.5
+    },
+    "over the front or rear": {
+     "runs": 24,
+     "cab_touched": 20,
+     "cab_over_155_kJ": 17,
+     "cab_work_max_kJ": 2026,
+     "stopped_on_side": 4,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 8.9,
+     "seat_g_max": 15.2
+    }
+   }
+  },
+  "frame": {
+   "0": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 60,
+     "past_its_back": 0,
+     "still_moving": 4,
+     "frame_force_max_kN": 1196,
+     "crush_mm_max": 1408,
+     "crush_mm_90pc": 1054,
+     "frame_work_max_kJ": 1207,
+     "seat_g_median": 6.9,
+     "seat_g_max": 17.7
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 4,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 22,
+     "stopped_on_side": 34,
+     "past_its_back": 0,
+     "still_moving": 4,
+     "frame_force_max_kN": 1760,
+     "crush_mm_max": 2666,
+     "crush_mm_90pc": 2503,
+     "frame_work_max_kJ": 2074,
+     "seat_g_median": 5.9,
+     "seat_g_max": 15.0
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 15,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 2835,
+     "crush_mm_max": 2557,
+     "crush_mm_90pc": 2427,
+     "frame_work_max_kJ": 2034,
+     "seat_g_median": 3.6,
+     "seat_g_max": 15.7
+    }
+   },
+   "0, 0.6 rad/s": {
+    "sideways, within 30 deg": {
+     "runs": 20,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 68,
+     "stopped_on_side": 16,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 1411,
+     "crush_mm_max": 2667,
+     "crush_mm_90pc": 2386,
+     "frame_work_max_kJ": 2124,
+     "seat_g_median": 5.8,
+     "seat_g_max": 11.9
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 4,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 133,
+     "stopped_on_side": 2,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2692,
+     "crush_mm_max": 3324,
+     "crush_mm_90pc": 3271,
+     "frame_work_max_kJ": 2808,
+     "seat_g_median": 4.5,
+     "seat_g_max": 6.2
+    },
+    "over the front or rear": {
+     "runs": 12,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 16,
+     "stopped_on_side": 0,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2839,
+     "crush_mm_max": 2612,
+     "crush_mm_90pc": 2582,
+     "frame_work_max_kJ": 2671,
+     "seat_g_median": 4.4,
+     "seat_g_max": 5.7
+    }
+   },
+   "10": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 15,
+     "stopped_on_side": 42,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 2003,
+     "crush_mm_max": 2228,
+     "crush_mm_90pc": 1607,
+     "frame_work_max_kJ": 2179,
+     "seat_g_median": 6.1,
+     "seat_g_max": 14.8
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 11,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 219,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2017,
+     "crush_mm_max": 2775,
+     "crush_mm_90pc": 2629,
+     "frame_work_max_kJ": 2974,
+     "seat_g_median": 5.1,
+     "seat_g_max": 6.9
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 6,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 101,
+     "stopped_on_side": 6,
+     "past_its_back": 4,
+     "still_moving": 2,
+     "frame_force_max_kN": 2839,
+     "crush_mm_max": 2609,
+     "crush_mm_90pc": 2518,
+     "frame_work_max_kJ": 2755,
+     "seat_g_median": 5.1,
+     "seat_g_max": 15.7
+    }
+   },
+   "10, 0.6 rad/s": {
+    "sideways, within 30 deg": {
+     "runs": 20,
+     "cab_touched": 5,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 109,
+     "stopped_on_side": 9,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2001,
+     "crush_mm_max": 2756,
+     "crush_mm_90pc": 2501,
+     "frame_work_max_kJ": 3080,
+     "seat_g_median": 4.3,
+     "seat_g_max": 9.3
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 6,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 94,
+     "stopped_on_side": 0,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2001,
+     "crush_mm_max": 3338,
+     "crush_mm_90pc": 3234,
+     "frame_work_max_kJ": 3074,
+     "seat_g_median": 5.0,
+     "seat_g_max": 6.9
+    },
+    "over the front or rear": {
+     "runs": 12,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 153,
+     "stopped_on_side": 0,
+     "past_its_back": 2,
+     "still_moving": 0,
+     "frame_force_max_kN": 2839,
+     "crush_mm_max": 3030,
+     "crush_mm_90pc": 2728,
+     "frame_work_max_kJ": 3195,
+     "seat_g_median": 5.4,
+     "seat_g_max": 15.9
+    }
+   }
+  },
+  "stab": {
+   "without frame": {
+    "mass_kg": 76891,
+    "centre": [
+     0.379,
+     -0.004,
+     2.176
+    ],
+    "margin_one_leg_lost_25deg_m": 0.153,
+    "worst_leg_kN": 375,
+    "worst_hip_bar": 315,
+    "crewed_10deg_margin_m": 0.837,
+    "crewed_10deg_hip_bar": 211
+   },
+   "with frame": {
+    "mass_kg": 80000,
+    "centre": [
+     0.273,
+     -0.004,
+     2.279
+    ],
+    "margin_one_leg_lost_25deg_m": 0.185,
+    "worst_leg_kN": 387,
+    "worst_hip_bar": 325,
+    "crewed_10deg_margin_m": 0.902,
+    "crewed_10deg_hip_bar": 216
+   },
+   "tube area, m2: from the side / from the front": [
+    11.2,
+    12.1
+   ],
+   "wind at 20 m/s on the frame, kN, at height m": [
+    4.1,
+    4.7
+   ],
+   "support margin that costs, mm": 25
+  },
+  "pads 30 % weaker": {
+   "0": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 60,
+     "past_its_back": 0,
+     "still_moving": 5,
+     "frame_force_max_kN": 837,
+     "crush_mm_max": 1662,
+     "crush_mm_90pc": 1426,
+     "frame_work_max_kJ": 1116,
+     "seat_g_median": 6.9,
+     "seat_g_max": 15.5
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 11,
+     "cab_over_155_kJ": 3,
+     "cab_work_max_kJ": 184,
+     "stopped_on_side": 33,
+     "past_its_back": 0,
+     "still_moving": 3,
+     "frame_force_max_kN": 1246,
+     "crush_mm_max": 3061,
+     "crush_mm_90pc": 2857,
+     "frame_work_max_kJ": 2080,
+     "seat_g_median": 5.0,
+     "seat_g_max": 15.0
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 16,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 216,
+     "stopped_on_side": 15,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 1987,
+     "crush_mm_max": 3134,
+     "crush_mm_90pc": 2781,
+     "frame_work_max_kJ": 2098,
+     "seat_g_median": 3.9,
+     "seat_g_max": 15.7
+    }
+   },
+   "10": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 10,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 229,
+     "stopped_on_side": 38,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 1400,
+     "crush_mm_max": 2612,
+     "crush_mm_90pc": 2115,
+     "frame_work_max_kJ": 1868,
+     "seat_g_median": 5.2,
+     "seat_g_max": 14.6
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 19,
+     "cab_over_155_kJ": 5,
+     "cab_work_max_kJ": 581,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 1491,
+     "crush_mm_max": 3687,
+     "crush_mm_90pc": 3265,
+     "frame_work_max_kJ": 2881,
+     "seat_g_median": 5.4,
+     "seat_g_max": 7.0
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 19,
+     "cab_over_155_kJ": 9,
+     "cab_work_max_kJ": 640,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 1987,
+     "crush_mm_max": 3110,
+     "crush_mm_90pc": 2975,
+     "frame_work_max_kJ": 3239,
+     "seat_g_median": 5.5,
+     "seat_g_max": 14.0
+    }
+   }
+  },
+  "steep": {
+   "15": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 12,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2003,
+     "crush_mm_max": 1695,
+     "crush_mm_90pc": 1683,
+     "frame_work_max_kJ": 2418,
+     "seat_g_median": 4.5,
+     "seat_g_max": 12.3
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 4,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 106,
+     "stopped_on_side": 2,
+     "past_its_back": 2,
+     "still_moving": 0,
+     "frame_force_max_kN": 1979,
+     "crush_mm_max": 3324,
+     "crush_mm_90pc": 3125,
+     "frame_work_max_kJ": 3493,
+     "seat_g_median": 5.6,
+     "seat_g_max": 15.0
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 0,
+     "frame_force_max_kN": 2839,
+     "crush_mm_max": 2489,
+     "crush_mm_90pc": 2418,
+     "frame_work_max_kJ": 3297,
+     "seat_g_median": 10.6,
+     "seat_g_max": 18.1
+    }
+   },
+   "25": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 12,
+     "past_its_back": 12,
+     "still_moving": 0,
+     "frame_force_max_kN": 1409,
+     "crush_mm_max": 2183,
+     "crush_mm_90pc": 2169,
+     "frame_work_max_kJ": 4103,
+     "seat_g_median": 11.6,
+     "seat_g_max": 18.5
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 7,
+     "cab_over_155_kJ": 3,
+     "cab_work_max_kJ": 1042,
+     "stopped_on_side": 2,
+     "past_its_back": 8,
+     "still_moving": 1,
+     "frame_force_max_kN": 2334,
+     "crush_mm_max": 3656,
+     "crush_mm_90pc": 3564,
+     "frame_work_max_kJ": 5347,
+     "seat_g_median": 6.7,
+     "seat_g_max": 18.5
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 133,
+     "stopped_on_side": 2,
+     "past_its_back": 6,
+     "still_moving": 0,
+     "frame_force_max_kN": 2839,
+     "crush_mm_max": 3183,
+     "crush_mm_90pc": 3183,
+     "frame_work_max_kJ": 5291,
+     "seat_g_median": 12.7,
+     "seat_g_max": 13.1
+    }
+   },
+   "35": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 6,
+     "cab_over_155_kJ": 3,
+     "cab_work_max_kJ": 1942,
+     "stopped_on_side": 10,
+     "past_its_back": 12,
+     "still_moving": 24,
+     "frame_force_max_kN": 1660,
+     "crush_mm_max": 4555,
+     "crush_mm_90pc": 4346,
+     "frame_work_max_kJ": 6965,
+     "seat_g_median": 11.1,
+     "seat_g_max": 28.6
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 2,
+     "cab_over_155_kJ": 2,
+     "cab_work_max_kJ": 613,
+     "stopped_on_side": 2,
+     "past_its_back": 14,
+     "still_moving": 16,
+     "frame_force_max_kN": 2657,
+     "crush_mm_max": 4869,
+     "crush_mm_90pc": 4265,
+     "frame_work_max_kJ": 6911,
+     "seat_g_median": 23.2,
+     "seat_g_max": 35.0
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 402,
+     "stopped_on_side": 2,
+     "past_its_back": 6,
+     "still_moving": 8,
+     "frame_force_max_kN": 2839,
+     "crush_mm_max": 3742,
+     "crush_mm_90pc": 3660,
+     "frame_work_max_kJ": 5401,
+     "seat_g_median": 16.4,
+     "seat_g_max": 25.8
+    }
+   }
+  },
+  "sens": {
+   "arm at a quarter of its crush force (200 kN a point)": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 59,
+     "stopped_on_side": 14,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 2317,
+     "crush_mm_max": 2292,
+     "crush_mm_90pc": 1752,
+     "frame_work_max_kJ": 2162,
+     "seat_g_median": 6.0,
+     "seat_g_max": 13.3
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 6,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 245,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2398,
+     "crush_mm_max": 2825,
+     "crush_mm_90pc": 2697,
+     "frame_work_max_kJ": 2971,
+     "seat_g_median": 4.1,
+     "seat_g_max": 6.9
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 4,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 36,
+     "stopped_on_side": 2,
+     "past_its_back": 1,
+     "still_moving": 1,
+     "frame_force_max_kN": 2806,
+     "crush_mm_max": 2109,
+     "crush_mm_90pc": 1895,
+     "frame_work_max_kJ": 2220,
+     "seat_g_median": 4.9,
+     "seat_g_max": 15.8
+    }
+   }
+  }
+ },
+ "2 t": {
+  "mass": {
+   "tube": 1762,
+   "with_fittings": 2079,
+   "centre": [
+    -2.35,
+    0.0,
+    4.81
+   ],
+   "caps_kN": {
+    "mid": [
+     139,
+     203,
+     238
+    ],
+    "rear": [
+     139,
+     291,
+     324
+    ],
+    "front": [
+     99,
+     168,
+     70
+    ]
+   }
+  },
+  "frame": {
+   "0": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 23,
+     "stopped_on_side": 59,
+     "past_its_back": 0,
+     "still_moving": 3,
+     "frame_force_max_kN": 662,
+     "crush_mm_max": 2362,
+     "crush_mm_90pc": 1522,
+     "frame_work_max_kJ": 1068,
+     "seat_g_median": 6.8,
+     "seat_g_max": 15.6
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 13,
+     "cab_over_155_kJ": 4,
+     "cab_work_max_kJ": 487,
+     "stopped_on_side": 32,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 1033,
+     "crush_mm_max": 3358,
+     "crush_mm_90pc": 3221,
+     "frame_work_max_kJ": 1847,
+     "seat_g_median": 5.4,
+     "seat_g_max": 15.1
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 17,
+     "cab_over_155_kJ": 13,
+     "cab_work_max_kJ": 641,
+     "stopped_on_side": 16,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 1264,
+     "crush_mm_max": 3454,
+     "crush_mm_90pc": 3041,
+     "frame_work_max_kJ": 1822,
+     "seat_g_median": 4.8,
+     "seat_g_max": 15.7
+    }
+   },
+   "0, 0.6 rad/s": {
+    "sideways, within 30 deg": {
+     "runs": 20,
+     "cab_touched": 8,
+     "cab_over_155_kJ": 4,
+     "cab_work_max_kJ": 535,
+     "stopped_on_side": 12,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 871,
+     "crush_mm_max": 3588,
+     "crush_mm_90pc": 3413,
+     "frame_work_max_kJ": 2238,
+     "seat_g_median": 3.8,
+     "seat_g_max": 8.7
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 13,
+     "cab_over_155_kJ": 5,
+     "cab_work_max_kJ": 1007,
+     "stopped_on_side": 1,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 1185,
+     "crush_mm_max": 4164,
+     "crush_mm_90pc": 3971,
+     "frame_work_max_kJ": 2373,
+     "seat_g_median": 5.1,
+     "seat_g_max": 10.0
+    },
+    "over the front or rear": {
+     "runs": 12,
+     "cab_touched": 8,
+     "cab_over_155_kJ": 6,
+     "cab_work_max_kJ": 751,
+     "stopped_on_side": 1,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 1264,
+     "crush_mm_max": 3337,
+     "crush_mm_90pc": 3313,
+     "frame_work_max_kJ": 2003,
+     "seat_g_median": 5.3,
+     "seat_g_max": 7.0
+    }
+   },
+   "10": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 13,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 262,
+     "stopped_on_side": 36,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 955,
+     "crush_mm_max": 2682,
+     "crush_mm_90pc": 2341,
+     "frame_work_max_kJ": 2147,
+     "seat_g_median": 5.4,
+     "seat_g_max": 14.2
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 23,
+     "cab_over_155_kJ": 8,
+     "cab_work_max_kJ": 1015,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 1047,
+     "crush_mm_max": 3783,
+     "crush_mm_90pc": 3457,
+     "frame_work_max_kJ": 2634,
+     "seat_g_median": 5.2,
+     "seat_g_max": 9.0
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 31,
+     "cab_over_155_kJ": 15,
+     "cab_work_max_kJ": 976,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 1264,
+     "crush_mm_max": 3727,
+     "crush_mm_90pc": 3416,
+     "frame_work_max_kJ": 2568,
+     "seat_g_median": 5.7,
+     "seat_g_max": 14.6
+    }
+   },
+   "10, 0.6 rad/s": {
+    "sideways, within 30 deg": {
+     "runs": 20,
+     "cab_touched": 12,
+     "cab_over_155_kJ": 5,
+     "cab_work_max_kJ": 648,
+     "stopped_on_side": 8,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 955,
+     "crush_mm_max": 3620,
+     "crush_mm_90pc": 3392,
+     "frame_work_max_kJ": 3069,
+     "seat_g_median": 4.6,
+     "seat_g_max": 11.9
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 16,
+     "cab_over_155_kJ": 9,
+     "cab_work_max_kJ": 1087,
+     "stopped_on_side": 0,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 1089,
+     "crush_mm_max": 4046,
+     "crush_mm_90pc": 3914,
+     "frame_work_max_kJ": 2652,
+     "seat_g_median": 6.6,
+     "seat_g_max": 10.6
+    },
+    "over the front or rear": {
+     "runs": 12,
+     "cab_touched": 11,
+     "cab_over_155_kJ": 6,
+     "cab_work_max_kJ": 983,
+     "stopped_on_side": 0,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 1264,
+     "crush_mm_max": 3916,
+     "crush_mm_90pc": 3460,
+     "frame_work_max_kJ": 2614,
+     "seat_g_median": 7.6,
+     "seat_g_max": 9.8
+    }
+   }
+  },
+  "stab": {
+   "without frame": {
+    "mass_kg": 77921,
+    "centre": [
+     0.379,
+     -0.004,
+     2.176
+    ],
+    "margin_one_leg_lost_25deg_m": 0.153,
+    "worst_leg_kN": 380,
+    "worst_hip_bar": 319,
+    "crewed_10deg_margin_m": 0.837,
+    "crewed_10deg_hip_bar": 214
+   },
+   "with frame": {
+    "mass_kg": 80000,
+    "centre": [
+     0.308,
+     -0.004,
+     2.245
+    ],
+    "margin_one_leg_lost_25deg_m": 0.174,
+    "worst_leg_kN": 388,
+    "worst_hip_bar": 326,
+    "crewed_10deg_margin_m": 0.88,
+    "crewed_10deg_hip_bar": 217
+   },
+   "tube area, m2: from the side / from the front": [
+    9.5,
+    10.2
+   ],
+   "wind at 20 m/s on the frame, kN, at height m": [
+    3.5,
+    4.7
+   ],
+   "support margin that costs, mm": 21
+  },
+  "pads 30 % weaker": {
+   "0": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 2,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 145,
+     "stopped_on_side": 58,
+     "past_its_back": 0,
+     "still_moving": 4,
+     "frame_force_max_kN": 464,
+     "crush_mm_max": 2981,
+     "crush_mm_90pc": 1959,
+     "frame_work_max_kJ": 1253,
+     "seat_g_median": 5.7,
+     "seat_g_max": 17.3
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 15,
+     "cab_over_155_kJ": 8,
+     "cab_work_max_kJ": 810,
+     "stopped_on_side": 35,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 795,
+     "crush_mm_max": 3683,
+     "crush_mm_90pc": 3376,
+     "frame_work_max_kJ": 1695,
+     "seat_g_median": 5.7,
+     "seat_g_max": 15.1
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 18,
+     "cab_over_155_kJ": 16,
+     "cab_work_max_kJ": 995,
+     "stopped_on_side": 17,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 884,
+     "crush_mm_max": 3683,
+     "crush_mm_90pc": 3489,
+     "frame_work_max_kJ": 1577,
+     "seat_g_median": 5.0,
+     "seat_g_max": 15.7
+    }
+   },
+   "10": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 28,
+     "cab_over_155_kJ": 7,
+     "cab_work_max_kJ": 354,
+     "stopped_on_side": 30,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 669,
+     "crush_mm_max": 3684,
+     "crush_mm_90pc": 3184,
+     "frame_work_max_kJ": 2084,
+     "seat_g_median": 5.2,
+     "seat_g_max": 13.9
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 31,
+     "cab_over_155_kJ": 17,
+     "cab_work_max_kJ": 1274,
+     "stopped_on_side": 16,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 773,
+     "crush_mm_max": 4114,
+     "crush_mm_90pc": 3775,
+     "frame_work_max_kJ": 2451,
+     "seat_g_median": 5.2,
+     "seat_g_max": 9.6
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 32,
+     "cab_over_155_kJ": 27,
+     "cab_work_max_kJ": 1420,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 884,
+     "crush_mm_max": 3957,
+     "crush_mm_90pc": 3729,
+     "frame_work_max_kJ": 1959,
+     "seat_g_median": 7.4,
+     "seat_g_max": 14.6
+    }
+   }
+  }
+ },
+ "4 t": {
+  "mass": {
+   "tube": 3543,
+   "with_fittings": 4181,
+   "centre": [
+    -2.36,
+    0.0,
+    4.82
+   ],
+   "caps_kN": {
+    "mid": [
+     372,
+     412,
+     802
+    ],
+    "rear": [
+     372,
+     852,
+     1064
+    ],
+    "front": [
+     296,
+     466,
+     212
+    ]
+   }
+  },
+  "frame": {
+   "0": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 60,
+     "past_its_back": 0,
+     "still_moving": 4,
+     "frame_force_max_kN": 1729,
+     "crush_mm_max": 1195,
+     "crush_mm_90pc": 971,
+     "frame_work_max_kJ": 1410,
+     "seat_g_median": 7.2,
+     "seat_g_max": 19.2
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 34,
+     "past_its_back": 0,
+     "still_moving": 5,
+     "frame_force_max_kN": 2593,
+     "crush_mm_max": 2197,
+     "crush_mm_90pc": 1889,
+     "frame_work_max_kJ": 1984,
+     "seat_g_median": 6.2,
+     "seat_g_max": 15.0
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 4140,
+     "crush_mm_max": 2049,
+     "crush_mm_90pc": 1857,
+     "frame_work_max_kJ": 1811,
+     "seat_g_median": 3.8,
+     "seat_g_max": 15.7
+    }
+   },
+   "0, 0.6 rad/s": {
+    "sideways, within 30 deg": {
+     "runs": 20,
+     "cab_touched": 2,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 18,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 1729,
+     "crush_mm_max": 2315,
+     "crush_mm_90pc": 2085,
+     "frame_work_max_kJ": 1901,
+     "seat_g_median": 6.1,
+     "seat_g_max": 14.7
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 3,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3824,
+     "crush_mm_max": 2989,
+     "crush_mm_90pc": 2696,
+     "frame_work_max_kJ": 2845,
+     "seat_g_median": 5.0,
+     "seat_g_max": 7.8
+    },
+    "over the front or rear": {
+     "runs": 12,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 0,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 4154,
+     "crush_mm_max": 2403,
+     "crush_mm_90pc": 2394,
+     "frame_work_max_kJ": 2644,
+     "seat_g_median": 5.2,
+     "seat_g_max": 5.6
+    }
+   },
+   "10": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 50,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 3205,
+     "crush_mm_max": 1603,
+     "crush_mm_90pc": 1320,
+     "frame_work_max_kJ": 1689,
+     "seat_g_median": 6.0,
+     "seat_g_max": 12.6
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3487,
+     "crush_mm_max": 2466,
+     "crush_mm_90pc": 2337,
+     "frame_work_max_kJ": 3207,
+     "seat_g_median": 5.3,
+     "seat_g_max": 8.7
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 6,
+     "past_its_back": 9,
+     "still_moving": 3,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 2242,
+     "crush_mm_90pc": 1691,
+     "frame_work_max_kJ": 2304,
+     "seat_g_median": 5.7,
+     "seat_g_max": 15.6
+    }
+   },
+   "10, 0.6 rad/s": {
+    "sideways, within 30 deg": {
+     "runs": 20,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 27,
+     "stopped_on_side": 10,
+     "past_its_back": 2,
+     "still_moving": 0,
+     "frame_force_max_kN": 3140,
+     "crush_mm_max": 2444,
+     "crush_mm_90pc": 1934,
+     "frame_work_max_kJ": 2652,
+     "seat_g_median": 5.8,
+     "seat_g_max": 11.9
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 2,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 3,
+     "stopped_on_side": 0,
+     "past_its_back": 2,
+     "still_moving": 0,
+     "frame_force_max_kN": 3137,
+     "crush_mm_max": 2449,
+     "crush_mm_90pc": 2431,
+     "frame_work_max_kJ": 3016,
+     "seat_g_median": 5.3,
+     "seat_g_max": 7.8
+    },
+    "over the front or rear": {
+     "runs": 12,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 0,
+     "past_its_back": 6,
+     "still_moving": 0,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 2246,
+     "crush_mm_90pc": 2198,
+     "frame_work_max_kJ": 2803,
+     "seat_g_median": 5.4,
+     "seat_g_max": 15.7
+    }
+   }
+  },
+  "pads 30 % weaker": {
+   "0": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 60,
+     "past_its_back": 0,
+     "still_moving": 6,
+     "frame_force_max_kN": 1211,
+     "crush_mm_max": 1388,
+     "crush_mm_90pc": 1086,
+     "frame_work_max_kJ": 1207,
+     "seat_g_median": 6.8,
+     "seat_g_max": 16.5
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 4,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 38,
+     "stopped_on_side": 34,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 1828,
+     "crush_mm_max": 2568,
+     "crush_mm_90pc": 2487,
+     "frame_work_max_kJ": 2165,
+     "seat_g_median": 5.8,
+     "seat_g_max": 15.0
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 14,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 2904,
+     "crush_mm_max": 2517,
+     "crush_mm_90pc": 2419,
+     "frame_work_max_kJ": 2117,
+     "seat_g_median": 3.6,
+     "seat_g_max": 15.7
+    }
+   },
+   "10": {
+    "sideways, within 30 deg": {
+     "runs": 60,
+     "cab_touched": 2,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 48,
+     "stopped_on_side": 40,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2193,
+     "crush_mm_max": 2378,
+     "crush_mm_90pc": 1688,
+     "frame_work_max_kJ": 2253,
+     "seat_g_median": 6.1,
+     "seat_g_max": 14.8
+    },
+    "diagonal": {
+     "runs": 48,
+     "cab_touched": 10,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 198,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2194,
+     "crush_mm_max": 2817,
+     "crush_mm_90pc": 2616,
+     "frame_work_max_kJ": 3115,
+     "seat_g_median": 5.3,
+     "seat_g_max": 6.9
+    },
+    "over the front or rear": {
+     "runs": 36,
+     "cab_touched": 7,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 55,
+     "stopped_on_side": 6,
+     "past_its_back": 2,
+     "still_moving": 2,
+     "frame_force_max_kN": 2909,
+     "crush_mm_max": 2551,
+     "crush_mm_90pc": 2450,
+     "frame_work_max_kJ": 2844,
+     "seat_g_median": 5.2,
+     "seat_g_max": 15.4
+    }
+   }
+  },
+  "seat": {
+   "10 ms": {
+    "runs": 96,
+    "median_g": 5.7,
+    "p90_g": 14.5,
+    "max_g": 15.7,
+    "belt_kN_at_max_100kg": 15.4
+   },
+   "50 ms": {
+    "runs": 96,
+    "median_g": 4.4,
+    "p90_g": 8.6,
+    "max_g": 10.9,
+    "belt_kN_at_max_100kg": 10.7
+   },
+   "100 ms": {
+    "runs": 96,
+    "median_g": 3.6,
+    "p90_g": 6.0,
+    "max_g": 7.4,
+    "belt_kN_at_max_100kg": 7.3
+   }
+  },
+  "steep": {
+   "15": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 12,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2697,
+     "crush_mm_max": 1897,
+     "crush_mm_90pc": 1482,
+     "frame_work_max_kJ": 2591,
+     "seat_g_median": 6.2,
+     "seat_g_max": 13.2
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 4,
+     "still_moving": 0,
+     "frame_force_max_kN": 3139,
+     "crush_mm_max": 2083,
+     "crush_mm_90pc": 2025,
+     "frame_work_max_kJ": 2747,
+     "seat_g_median": 6.0,
+     "seat_g_max": 17.4
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 5,
+     "still_moving": 0,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 1127,
+     "crush_mm_90pc": 1126,
+     "frame_work_max_kJ": 2659,
+     "seat_g_median": 15.7,
+     "seat_g_max": 18.0
+    }
+   },
+   "25": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 12,
+     "past_its_back": 12,
+     "still_moving": 0,
+     "frame_force_max_kN": 2062,
+     "crush_mm_max": 2111,
+     "crush_mm_90pc": 1905,
+     "frame_work_max_kJ": 3866,
+     "seat_g_median": 8.1,
+     "seat_g_max": 17.9
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 4,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 155,
+     "stopped_on_side": 2,
+     "past_its_back": 10,
+     "still_moving": 4,
+     "frame_force_max_kN": 3683,
+     "crush_mm_max": 3816,
+     "crush_mm_90pc": 3690,
+     "frame_work_max_kJ": 8818,
+     "seat_g_median": 7.8,
+     "seat_g_max": 21.4
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 2,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 120,
+     "stopped_on_side": 2,
+     "past_its_back": 6,
+     "still_moving": 3,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 3239,
+     "crush_mm_90pc": 3238,
+     "frame_work_max_kJ": 8272,
+     "seat_g_median": 12.7,
+     "seat_g_max": 20.5
+    }
+   },
+   "35": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 4,
+     "cab_over_155_kJ": 3,
+     "cab_work_max_kJ": 633,
+     "stopped_on_side": 10,
+     "past_its_back": 12,
+     "still_moving": 24,
+     "frame_force_max_kN": 2585,
+     "crush_mm_max": 4816,
+     "crush_mm_90pc": 3978,
+     "frame_work_max_kJ": 9848,
+     "seat_g_median": 10.9,
+     "seat_g_max": 33.2
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 2,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 21,
+     "stopped_on_side": 2,
+     "past_its_back": 12,
+     "still_moving": 16,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 4222,
+     "crush_mm_90pc": 3445,
+     "frame_work_max_kJ": 6465,
+     "seat_g_median": 20.1,
+     "seat_g_max": 33.3
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 2,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 506,
+     "stopped_on_side": 2,
+     "past_its_back": 6,
+     "still_moving": 8,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 4609,
+     "crush_mm_90pc": 3791,
+     "frame_work_max_kJ": 5834,
+     "seat_g_median": 17.0,
+     "seat_g_max": 25.4
+    }
+   }
+  },
+  "stab": {
+   "without frame": {
+    "mass_kg": 75819,
+    "centre": [
+     0.379,
+     -0.004,
+     2.176
+    ],
+    "margin_one_leg_lost_25deg_m": 0.153,
+    "worst_leg_kN": 370,
+    "worst_hip_bar": 311,
+    "crewed_10deg_margin_m": 0.837,
+    "crewed_10deg_hip_bar": 208
+   },
+   "with frame": {
+    "mass_kg": 80000,
+    "centre": [
+     0.236,
+     -0.004,
+     2.314
+    ],
+    "margin_one_leg_lost_25deg_m": 0.196,
+    "worst_leg_kN": 385,
+    "worst_hip_bar": 324,
+    "crewed_10deg_margin_m": 0.925,
+    "crewed_10deg_hip_bar": 215
+   },
+   "tube area, m2: from the side / from the front": [
+    13.0,
+    14.1
+   ],
+   "wind at 20 m/s on the frame, kN, at height m": [
+    4.8,
+    4.7
+   ],
+   "support margin that costs, mm": 29
+  },
+  "need": {
+   "0": {
+    "least_kJ": 1698,
+    "least_at": 270,
+    "over_front_kJ": 2296,
+    "over_rear_kJ": 2992,
+    "tilt_side": 59.0,
+    "tilt_front": 63.8
+   },
+   "10": {
+    "least_kJ": 1203,
+    "least_at": 270,
+    "over_front_kJ": 1683,
+    "over_rear_kJ": 2247,
+    "tilt_side": 49.0,
+    "tilt_front": 53.8
+   },
+   "25": {
+    "least_kJ": 596,
+    "least_at": 270,
+    "over_front_kJ": 907,
+    "over_rear_kJ": 1281,
+    "tilt_side": 34.0,
+    "tilt_front": 38.8
+   },
+   "legs vanish, slope 0": {
+    "runs": 104,
+    "largest_tilt_deg": 17.2,
+    "which": "all left legs",
+    "cab_touched": 0,
+    "seat_g_max": 18.7
+   },
+   "legs vanish, slope 10": {
+    "runs": 104,
+    "largest_tilt_deg": 17.3,
+    "which": "all right legs",
+    "cab_touched": 0,
+    "seat_g_max": 18.6
+   },
+   "legs vanish, slope 25": {
+    "runs": 104,
+    "largest_tilt_deg": 23.1,
+    "which": "L1 L2",
+    "cab_touched": 0,
+    "seat_g_max": 19.5
+   }
+  },
+  "no frame": {
+   "0": {
+    "sideways, within 30 deg": {
+     "runs": 40,
+     "cab_touched": 23,
+     "cab_over_155_kJ": 15,
+     "cab_work_max_kJ": 1040,
+     "stopped_on_side": 24,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 5.7,
+     "seat_g_max": 12.8
+    },
+    "diagonal": {
+     "runs": 32,
+     "cab_touched": 23,
+     "cab_over_155_kJ": 16,
+     "cab_work_max_kJ": 1708,
+     "stopped_on_side": 16,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 5.8,
+     "seat_g_max": 15.2
+    },
+    "over the front or rear": {
+     "runs": 24,
+     "cab_touched": 14,
+     "cab_over_155_kJ": 12,
+     "cab_work_max_kJ": 1747,
+     "stopped_on_side": 10,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 9.6,
+     "seat_g_max": 16.0
+    }
+   },
+   "10": {
+    "sideways, within 30 deg": {
+     "runs": 40,
+     "cab_touched": 33,
+     "cab_over_155_kJ": 27,
+     "cab_work_max_kJ": 1161,
+     "stopped_on_side": 14,
+     "past_its_back": 1,
+     "still_moving": 0,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 6.9,
+     "seat_g_max": 11.9
+    },
+    "diagonal": {
+     "runs": 32,
+     "cab_touched": 31,
+     "cab_over_155_kJ": 25,
+     "cab_work_max_kJ": 2057,
+     "stopped_on_side": 6,
+     "past_its_back": 0,
+     "still_moving": 2,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 6.0,
+     "seat_g_max": 13.5
+    },
+    "over the front or rear": {
+     "runs": 24,
+     "cab_touched": 20,
+     "cab_over_155_kJ": 17,
+     "cab_work_max_kJ": 2026,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 0,
+     "crush_mm_max": 0,
+     "crush_mm_90pc": 0,
+     "frame_work_max_kJ": 0,
+     "seat_g_median": 8.9,
+     "seat_g_max": 15.2
+    }
+   }
+  },
+  "sens": {
+   "base": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 3135,
+     "crush_mm_max": 1603,
+     "crush_mm_90pc": 1393,
+     "frame_work_max_kJ": 1689,
+     "seat_g_median": 6.0,
+     "seat_g_max": 12.3
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3110,
+     "crush_mm_max": 2462,
+     "crush_mm_90pc": 2388,
+     "frame_work_max_kJ": 3207,
+     "seat_g_median": 4.7,
+     "seat_g_max": 8.6
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 2,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 1057,
+     "crush_mm_90pc": 787,
+     "frame_work_max_kJ": 2304,
+     "seat_g_median": 6.6,
+     "seat_g_max": 15.6
+    }
+   },
+   "friction 0.4": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 22,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 2987,
+     "crush_mm_max": 1499,
+     "crush_mm_90pc": 864,
+     "frame_work_max_kJ": 1386,
+     "seat_g_median": 5.2,
+     "seat_g_max": 15.2
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3135,
+     "crush_mm_max": 2535,
+     "crush_mm_90pc": 2450,
+     "frame_work_max_kJ": 2717,
+     "seat_g_median": 5.0,
+     "seat_g_max": 9.3
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 2,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 1057,
+     "crush_mm_90pc": 781,
+     "frame_work_max_kJ": 2013,
+     "seat_g_median": 10.2,
+     "seat_g_max": 16.1
+    }
+   },
+   "friction 1.0": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3141,
+     "crush_mm_max": 1601,
+     "crush_mm_90pc": 1404,
+     "frame_work_max_kJ": 1860,
+     "seat_g_median": 5.4,
+     "seat_g_max": 12.4
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3051,
+     "crush_mm_max": 2464,
+     "crush_mm_90pc": 2401,
+     "frame_work_max_kJ": 3135,
+     "seat_g_median": 4.7,
+     "seat_g_max": 8.7
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 1,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 1062,
+     "crush_mm_90pc": 792,
+     "frame_work_max_kJ": 2342,
+     "seat_g_median": 6.7,
+     "seat_g_max": 15.7
+    }
+   },
+   "pad force -20 %": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 16,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2512,
+     "crush_mm_max": 2111,
+     "crush_mm_90pc": 1646,
+     "frame_work_max_kJ": 2225,
+     "seat_g_median": 5.9,
+     "seat_g_max": 12.2
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 2,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 78,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2512,
+     "crush_mm_max": 2560,
+     "crush_mm_90pc": 2557,
+     "frame_work_max_kJ": 3065,
+     "seat_g_median": 4.6,
+     "seat_g_max": 9.9
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 2,
+     "still_moving": 1,
+     "frame_force_max_kN": 3324,
+     "crush_mm_max": 1753,
+     "crush_mm_90pc": 1682,
+     "frame_work_max_kJ": 2407,
+     "seat_g_median": 6.5,
+     "seat_g_max": 15.5
+    }
+   },
+   "pad force +20 %": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 4281,
+     "crush_mm_max": 1441,
+     "crush_mm_90pc": 965,
+     "frame_work_max_kJ": 1636,
+     "seat_g_median": 7.0,
+     "seat_g_max": 14.5
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 3759,
+     "crush_mm_max": 2260,
+     "crush_mm_90pc": 2197,
+     "frame_work_max_kJ": 2914,
+     "seat_g_median": 5.5,
+     "seat_g_max": 11.1
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 1,
+     "frame_force_max_kN": 4987,
+     "crush_mm_max": 724,
+     "crush_mm_90pc": 659,
+     "frame_work_max_kJ": 2285,
+     "seat_g_median": 10.7,
+     "seat_g_max": 15.6
+    }
+   },
+   "boom and rake give way": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 4,
+     "cab_over_155_kJ": 2,
+     "cab_work_max_kJ": 456,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 1729,
+     "crush_mm_max": 2202,
+     "crush_mm_90pc": 1657,
+     "frame_work_max_kJ": 2190,
+     "seat_g_median": 6.0,
+     "seat_g_max": 12.3
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 12,
+     "cab_over_155_kJ": 8,
+     "cab_work_max_kJ": 519,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 3116,
+     "crush_mm_max": 2462,
+     "crush_mm_90pc": 2388,
+     "frame_work_max_kJ": 3027,
+     "seat_g_median": 4.2,
+     "seat_g_max": 8.6
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 6,
+     "cab_over_155_kJ": 5,
+     "cab_work_max_kJ": 373,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 1,
+     "frame_force_max_kN": 2028,
+     "crush_mm_max": 1451,
+     "crush_mm_90pc": 1443,
+     "frame_work_max_kJ": 1724,
+     "seat_g_median": 10.7,
+     "seat_g_max": 15.6
+    }
+   },
+   "knees at half strength": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2285,
+     "crush_mm_max": 1566,
+     "crush_mm_90pc": 1332,
+     "frame_work_max_kJ": 1832,
+     "seat_g_median": 6.1,
+     "seat_g_max": 12.3
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 5,
+     "past_its_back": 1,
+     "still_moving": 1,
+     "frame_force_max_kN": 3110,
+     "crush_mm_max": 2215,
+     "crush_mm_90pc": 2053,
+     "frame_work_max_kJ": 2576,
+     "seat_g_median": 4.8,
+     "seat_g_max": 7.8
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 2,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 1057,
+     "crush_mm_90pc": 787,
+     "frame_work_max_kJ": 2304,
+     "seat_g_median": 6.6,
+     "seat_g_max": 15.6
+    }
+   },
+   "83 t": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3136,
+     "crush_mm_max": 1597,
+     "crush_mm_90pc": 1426,
+     "frame_work_max_kJ": 1726,
+     "seat_g_median": 6.6,
+     "seat_g_max": 12.2
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 2942,
+     "crush_mm_max": 2452,
+     "crush_mm_90pc": 2436,
+     "frame_work_max_kJ": 3296,
+     "seat_g_median": 4.7,
+     "seat_g_max": 8.1
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 1,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 1216,
+     "crush_mm_90pc": 904,
+     "frame_work_max_kJ": 2398,
+     "seat_g_median": 7.6,
+     "seat_g_max": 15.1
+    }
+   },
+   "torso slewed +40": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 3336,
+     "crush_mm_max": 1729,
+     "crush_mm_90pc": 1377,
+     "frame_work_max_kJ": 1983,
+     "seat_g_median": 6.4,
+     "seat_g_max": 13.1
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 6,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 4141,
+     "crush_mm_max": 2522,
+     "crush_mm_90pc": 2425,
+     "frame_work_max_kJ": 2774,
+     "seat_g_median": 4.5,
+     "seat_g_max": 8.5
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 2,
+     "still_moving": 1,
+     "frame_force_max_kN": 3137,
+     "crush_mm_max": 1763,
+     "crush_mm_90pc": 1442,
+     "frame_work_max_kJ": 1596,
+     "seat_g_median": 5.1,
+     "seat_g_max": 5.7
+    }
+   },
+   "torso slewed -40": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 3,
+     "cab_work_max_kJ": 198,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3139,
+     "crush_mm_max": 1686,
+     "crush_mm_90pc": 1366,
+     "frame_work_max_kJ": 1972,
+     "seat_g_median": 6.3,
+     "seat_g_max": 12.0
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 8,
+     "cab_over_155_kJ": 1,
+     "cab_work_max_kJ": 279,
+     "stopped_on_side": 7,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 4139,
+     "crush_mm_max": 2526,
+     "crush_mm_90pc": 2423,
+     "frame_work_max_kJ": 2574,
+     "seat_g_median": 4.7,
+     "seat_g_max": 8.8
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 37,
+     "stopped_on_side": 3,
+     "past_its_back": 1,
+     "still_moving": 2,
+     "frame_force_max_kN": 3138,
+     "crush_mm_max": 1277,
+     "crush_mm_90pc": 1228,
+     "frame_work_max_kJ": 1596,
+     "seat_g_median": 5.3,
+     "seat_g_max": 6.3
+    }
+   },
+   "time step 0.2 ms": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3135,
+     "crush_mm_max": 1603,
+     "crush_mm_90pc": 1394,
+     "frame_work_max_kJ": 1690,
+     "seat_g_median": 6.5,
+     "seat_g_max": 12.7
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 0,
+     "frame_force_max_kN": 3093,
+     "crush_mm_max": 2462,
+     "crush_mm_90pc": 2388,
+     "frame_work_max_kJ": 3207,
+     "seat_g_median": 4.7,
+     "seat_g_max": 8.6
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 0,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 2,
+     "frame_force_max_kN": 4155,
+     "crush_mm_max": 1057,
+     "crush_mm_90pc": 787,
+     "frame_work_max_kJ": 2304,
+     "seat_g_median": 6.0,
+     "seat_g_max": 15.6
+    }
+   },
+   "arm at a quarter of its crush force (200 kN a point)": {
+    "sideways, within 30 deg": {
+     "runs": 24,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 0,
+     "stopped_on_side": 20,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 2403,
+     "crush_mm_max": 1664,
+     "crush_mm_90pc": 1503,
+     "frame_work_max_kJ": 1689,
+     "seat_g_median": 6.0,
+     "seat_g_max": 12.3
+    },
+    "diagonal": {
+     "runs": 16,
+     "cab_touched": 3,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 2,
+     "stopped_on_side": 4,
+     "past_its_back": 0,
+     "still_moving": 1,
+     "frame_force_max_kN": 3866,
+     "crush_mm_max": 2462,
+     "crush_mm_90pc": 2388,
+     "frame_work_max_kJ": 2858,
+     "seat_g_median": 4.3,
+     "seat_g_max": 8.6
+    },
+    "over the front or rear": {
+     "runs": 8,
+     "cab_touched": 1,
+     "cab_over_155_kJ": 0,
+     "cab_work_max_kJ": 42,
+     "stopped_on_side": 2,
+     "past_its_back": 3,
+     "still_moving": 1,
+     "frame_force_max_kN": 4082,
+     "crush_mm_max": 1057,
+     "crush_mm_90pc": 975,
+     "frame_work_max_kJ": 1873,
+     "seat_g_median": 10.7,
+     "seat_g_max": 15.7
+    }
+   }
+  }
+ }
+}

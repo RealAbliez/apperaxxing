@@ -53,7 +53,9 @@ ISO 2631-1 weighting Wd in `vibration.py` is from general knowledge, TO VERIFY.
 | S-D33 | Caterpillar press releases, Cat Command for 349-395 excavators (excerpts) | Remote control to 400 m, stop on lost link; maker claim, no price | B |
 | S-D34 | NSW Resources Regulator safety alert SA23-04 (search excerpt) | An unidentified misfired charge went off while an excavator dug blasted rock; fragments hit the cab | B |
 | S-D35 | Package C `arm.py`, drum water sources S-C6 and S-C7 | Arm geometry and strokes; 40 to 50 % less dust with drum water | project |
-| S-D24 | Package A (rev 4), B, C and E (P2-0.8) reports, `INTERFACES.md` P2-1.9, `loads.json` and `light_mass_results.txt` P2-0.8, independent reviews A, B and C, all as found on 24 Dec 2026 | Limiter and relief forces, series-valve and controller failure rates, ladder clearance, oil and fuel volumes, flash point, burst losses, valve-fault claim, slew relief | project |
+| S-D24 | Package A (rev 4), B, C and E (P2-0.8) reports, `INTERFACES.md` P2-1.9 to P2-2.7, params P2-1.0 (decision D-31), package E report P2-0.9, `loads.json` and `light_mass_results.txt` P2-0.8, independent reviews A, B and C, all as found on 24 Dec 2026 | Limiter and relief forces, series-valve and controller failure rates, ladder clearance, oil and fuel volumes, flash point, burst losses, valve-fault claim, slew relief | project |
+| S-D36 | Own calculation: `roll3d.py`, `roll_frame_fe.py` (CalculiX), `frame_study.py`, `roll_frame_fit.py` | Roll-over cases, frame strength, clearances, wind area. Strength of S690 (690/830 MPa) and S960 (960/1 040 MPa) are nominal values from general knowledge, TO VERIFY with the mill certificate | project |
+| - | Seat-belt anchorage test level for heavy machines (ISO 6683 or equal) | **Not read.** The 25 kN in the report comes from my own accelerations, not from a standard | TO VERIFY |
 | - | Tata Steel, Trelleborg, KAB Seating, GRAMMER, Sy-Klone | Named as likely suppliers from general knowledge; **no page read** | TO VERIFY |
 
 ## Hosts that were blocked, refused access or had no document
