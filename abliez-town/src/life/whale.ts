@@ -90,26 +90,27 @@ void main(){
   /* edges: ed = (leading, trailing or back). Where the line is weak its points let go, stay in the air the whale has left, and thin out behind it */
   float k1=h1(aR.z*613.+aR.w*97.),k2=h1(aR.x*441.+aR.z*53.),sd=rg*17.3+(mir<0.?40.:0.),gone=0.,pt=1.;vec2 ed=vec2(0.);
   if(cls<.5){float c=cos(v*6.2831853),ba=abs(v*2.-1.)*3.14159;ed=rg<.5?vec2(0.,exp(-ba*ba/.04)):vec2(smoothstep(.72,.97,c),smoothstep(.60,.95,-c));
-    float es=sd+(ed.x>ed.y?7.:0.),TL=46./max(uSpeed.z,1.),life=1.6*TL,a=fract(t/life+k1)*life-.6*TL,tq=a>0.?t-a:t,uq=fract(aP.x+tq*sp),tip=rg<.5?0.:smoothstep(.80,1.,uq);
-    float pr=max(ed.y*(rg<.5?.45:.95),max(ed.x*.40,tip*.7))*(1.-.85*patchy(uq,rg,tq,es));if(a>0.&&k2<pr){gone=a;t=tq;}
+    float es=sd+(ed.x>ed.y?7.:0.),TL=46./max(uSpeed.z,1.),life=1.6*TL,a=fract(t/life+k1)*life-.6*TL,tq=a>0.?t-a:t,uq=fract(aP.x+tq*sp);
+    /* the blades stay whole, they are what says humpback: only their outer sixth and the notch of the tail come apart */
+    float pr=rg<.5?ed.y*.45*(1.-.85*patchy(uq,rg,tq,es))*smoothstep(.86,.70,uq):rg<1.5?.85*smoothstep(.80,.96,uq):max(.80*smoothstep(.82,.97,uq),.55*ed.y*smoothstep(.16,.06,uq));if(a>0.&&k2<pr){gone=a;t=tq;}
     pt=patchy(fract(aP.x+t*sp),rg,t,es);}
   float u=fract(aP.x+t*sp),ends=smoothstep(0.,.02,u)*smoothstep(1.,.96,u);
   v+=(rg<.5?.0035:.006)*sin(u*21.+aR.z*6.28+t*.23)*(.3+aR.w);if(rg<.5)v=fract(v);
-  float E=max(ed.x,ed.y);if(rg>.5&&k2>.35)v+=(k1-.5)*.24*E*vn(u*9.+sd+31.-t*.1);
+  float E=max(ed.x,ed.y);
   float r0=rg<.5?0.:rg<1.5?256.:352.,n=rg<.5?256.:96.;vec4 A=bil(uA,u,v,r0,n),B=bil(uB,u,v,r0,n);vec3 p=A.xyz,N=normalize(B.xyz+1e-5),plate=vec3(0.);float bri=A.w*ends;
-  if(cls<.5){bri*=mix(1.,rg<.5?mix(.16,1.,pt):mix(ed.x>ed.y?.13:.03,1.05,pt),E);if(rg>.5)bri*=mix(1.,(.12+.88*pt)*mix(1.,.45,smoothstep(.7,1.,u)),smoothstep(.45,.9,u));}
-  if(cls>.5&&cls<1.5){float h=-log(max(aR.x,.002))*3.2;vec3 d=n3(p*.05+vec3(0,t*.11,aR.z*9.));p+=N*h+d*(1.2+h*.5);bri=.09+.10*A.w;}
+  if(cls<.5){if(rg<.5)bri*=mix(1.,mix(.16,1.,pt),E);else if(rg<1.5)bri*=mix(1.,mix(.72,1.02,pt),E)*mix(1.,.55,smoothstep(.84,1.,u));else bri*=mix(1.15,mix(.42,.80,pt),E)*mix(1.,.5,smoothstep(.86,1.,u));}
+  if(cls>.5&&cls<1.5){float h=-log(max(aR.x,.002))*3.2;vec3 d=n3(p*.05+vec3(0,t*.11,aR.z*9.));p+=N*h+d*(1.2+h*.5);bri=rg<.5?.09+.10*A.w:0.;} /* no haze round the blades */
   if(rg<.5){bend(p,N,p.z,t);}
   else if(rg<1.5){float w=u*u;p.y+=(mir>0.?uBend.x:uBend.y)*w*${FLIPPER.toFixed(1)};vec4 q=(mir>0.?uFR:uFL)*vec4(p,1.);N=mat3(mir>0.?uFR:uFL)*N;if(mir<0.)N=N;p=q.xyz;}
   else{p.x*=mir;N.x*=mir;
     /* the blades are not a flat plate: tips trail behind the stroke, and the tail stock twists so one blade is always turned to the eye */
     float uu=u*u;p.y+=(uBend.w+.10*mir*sin(uBend.z*3.+.8))*uu*${FLUKE.toFixed(1)};p.z+=.10*uu*uBend.w*${FLUKE.toFixed(1)};N=normalize(vec3(N.x-2.*uBend.w*u*mir*N.y,N.y,N.z));
     float tw=${TWIST},ct=cos(tw),st=sin(tw);p.xy=vec2(p.x*ct-p.y*st,p.x*st+p.y*ct);N.xy=vec2(N.x*ct-N.y*st,N.x*st+N.y*ct);vec2 pl=normalize(vec2(-2.*uBend.w*u*mir,1.));plate=vec3(pl.x*ct-pl.y*st,pl.x*st+pl.y*ct,0.);
-    float e=uBend.z,c=cos(e),s=sin(e);plate=vec3(plate.x,plate.y*c,plate.y*s);p=vec3(p.x,p.y*c-p.z*s,p.z*c+p.y*s);p.z+=${(0.452 * L).toFixed(1)};bend(p,N,${(0.452 * L).toFixed(1)},t);}
-  float jit=(cls<.5?(rg<.5?.5:.9):1.4);p+=(vec3(h1(aR.z*917.),h1(aR.w*533.),h1(aR.x*771.+aR.z*37.))-.5)*jit;
+    float e=uBend.z,c=cos(e),s=sin(e);plate=vec3(plate.x,plate.y*c,plate.y*s);p=vec3(p.x,p.y*c-p.z*s,p.z*c+p.y*s);p.z+=${(0.452 * L).toFixed(1)};bend(p,N,${(0.452 * L).toFixed(1)},t+gone*.8);} /* what leaves the tail follows it, or the stroke would carry the blades through their own dust */
+  float jit=(cls<.5?.5:1.4);p+=(vec3(h1(aR.z*917.),h1(aR.w*533.),h1(aR.x*771.+aR.z*37.))-.5)*jit;
   float fade=1.;
-  if(cls>1.5){p.z+=uSpeed.z*age;vec3 d=n3(p*.028+vec3(aR.z*20.,uT*.05,aR.w*13.));p+=d*(.6+2.6*age)+vec3((aR.w-.5)*age*5.,-.5*age+(aR.x-.5)*age*5.5,(h1(aR.y*331.)-.5)*age*9.);fade=exp(-age*.42)*smoothstep(0.,.6,age);bri=(.25+.7*A.w)*(.5+aR.y);}
-  if(gone>0.){float D=uSpeed.z*gone*gone/(gone+2.76/max(uSpeed.z,1.))*(.30+.70*aR.x)*(.35+1.1*vn(u*19.+sd+3.));vec3 d=n3(p*.06+vec3(0,uT*.1,0));p+=vec3(d.x*.20+(k1-.5)*.09,d.y*.24+(h1(aR.y*331.)-.5)*.11,1.)*D;fade=exp(-D/15.)*smoothstep(60.,40.,D);bri=.30+.5*bri+.45*aR.y*aR.y;}
+  if(cls>1.5){p.z+=uSpeed.z*age;vec3 d=n3(p*.028+vec3(aR.z*20.,uT*.05,aR.w*13.));p+=d*(.6+2.6*age)+vec3((aR.w-.5)*age*5.,-.5*age+(aR.x-.5)*age*5.5,(h1(aR.y*331.)-.5)*age*9.);fade=exp(-age*.42)*smoothstep(0.,.6,age);if(rg>1.5)fade*=1.4*smoothstep(160.,190.,p.z); /* the cloud begins clear of the tail */bri=(.25+.7*A.w)*(.5+aR.y);}
+  if(gone>0.){float D=uSpeed.z*gone*gone/(gone+2.76/max(uSpeed.z,1.))*(.30+.70*aR.x)*(.35+1.1*vn(u*19.+sd+3.))*(rg>.5&&rg<1.5&&mir<0.?.14:1.);vec3 d=n3(p*.06+vec3(0,uT*.1,0));p+=vec3(d.x*.20+(k1-.5)*.09,d.y*.24+(h1(aR.y*331.)-.5)*.11,1.)*D;fade=exp(-D/15.)*smoothstep(60.,40.,D);bri=.30+.5*bri+.45*aR.y*aR.y;}
   vec4 w=uM*vec4(p,1.);vec3 Nw=normalize(mat3(uM)*N),V=uCam-w.xyz;float dist=length(V);V/=dist;
   /* rain interference: thin horizontal bands slip sideways and drop out, then heal */
   vec3 R=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]);float tear=0.,drop=1.;
@@ -137,8 +138,8 @@ export function makeWhale(o: WhaleOpts = {}) {
   const pickV = (k: number, x: number) => { const c = cdf[k]; let a = 0, b = c.length - 1; while (b - a > 1) { const m = (a + b) >> 1; if (c[m] <= x) a = m; else b = m; } return (a + (x - c[a]) / (c[b] - c[a] || 1)) / (c.length - 1); };
   const fil = ROWS.map((_, k) => Array.from({ length: k ? 90 : 520 }, () => pickV(k, r.next())));
   for (let i = 0; i < N; i++) {
-    const cls = i < N * 0.055 ? 2 : i < N * 0.125 ? 1 : 0, q = r.next(), rg = cls === 2 ? (q < 0.62 ? 2 : q < 0.9 ? 1 : 0) : q < 0.70 ? 0 : q < 0.88 ? 1 : 2, mir = rg && r.chance(0.5) ? 4 : 0; let u = r.next(), v = r.chance(0.62) ? r.pick(fil[rg]) + r.gauss(0, rg ? 0.006 : 0.0016) : pickV(rg, r.next());
-    if (cls === 2) { if (rg === 2) { u = Math.pow(r.next(), 0.6); v = 0.5 + r.gauss(0, 0.05); } else if (rg === 1) { u = 1 - 0.5 * r.next() ** 2; v = 0.5 + r.gauss(0, 0.06); } else { u = r.range(0.6, 0.95); } }
+    const cls = i < N * 0.055 ? 2 : i < N * 0.125 ? 1 : 0, q = r.next(), rg = cls === 2 ? (q < 0.72 ? 2 : 1) : q < 0.70 ? 0 : q < 0.88 ? 1 : 2, mir = rg && r.chance(0.5) && (cls < 2 || rg === 2) ? 4 : 0; let u = r.next(), v = r.chance(0.62) ? r.pick(fil[rg]) + r.gauss(0, rg ? 0.006 : 0.0016) : pickV(rg, r.next());
+    if (cls === 2) { if (rg === 2) { u = r.chance(0.72) ? 1 - 0.20 * r.next() : r.range(0.02, 0.12); v = 0.5 + r.gauss(0, 0.05); } else { u = 1 - 0.18 * r.next(); v = 0.5 + r.gauss(0, 0.06); } } // motes leave from the two tail tips, the notch and the near flipper's tip, so the cloud trails behind and never lies over the outline
     P.set([u, clamp(v, 0, 1), rg + mir, cls], i * 4); R.set([r.next(), r.next(), r.next(), r.next()], i * 4);
   }
   const g = new THREE.BufferGeometry(); const aP = new THREE.BufferAttribute(P, 4); g.setAttribute('aP', aP); g.setAttribute('aR', new THREE.BufferAttribute(R, 4)); g.setAttribute('position', aP); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e6);
