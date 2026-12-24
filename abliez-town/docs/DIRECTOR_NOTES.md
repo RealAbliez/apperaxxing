@@ -93,3 +93,7 @@ Better: a real tower with height, clear air between hat and canopy, ink blue and
 1 drain grating chopped, 2 stool legs flat bright blue, 3 manhole flecked red, 4 umbrella cloth like satin with inked seams, 5 sleeves tubular. Tower reads as fifteen storeys, smaller windows higher up; its lit stair looks like a road marking. Loose sparks (1055,255), (1120,293), (1350,30). Jagged: fish trays, awning line, fringe, tassels. Keep: silhouette on amber steam, umbrella crowd in blue haze, rain, lanterns, wet ground.
 Cause of 1 and 3: the rebuilt iron had lost flag 1 (sheltered, dry). Thin wet metal breaks into mirror patches at this size.
 Test render: with dry iron the bars are straight and even over dark slots, the manhole has no red flecks (cleaner than rounds 2 and 3). Rule for the rest of the film: small iron at street level gets flag 1.
+
+# Shots 1 and 3 with the new towers (960 px, 8 passes): intact, nothing broken
+After approval. Shot 1: oarsman's arms sit too high, elbows up beside the head (415,150 at 960 px), check the new elbow code; middle distance still too dark. Shot 3: still all brown, no clear focal point, lamps at the edges burn out.
+Shot 5, round 5: small checkered mark (518,672) and ragged teal mist share one dither grain, a fault in the fog integral; must be cured before clips, it would flicker.
