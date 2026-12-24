@@ -103,7 +103,7 @@ items:
   source: TO VERIFY
   status: must be bypassed by captive stops at ROPS load
 - id: D-07
-  name: Cab door with frame, two seals, inside and outside release
+  name: Left cab door with frame, two seals, inside and outside release
   assembly: Cab
   qty: 1
   make_or_buy: make
@@ -137,7 +137,7 @@ items:
   source: S-D9
   status: impact test needed
 - id: D-09
-  name: Polycarbonate glazing, hard-coated, 12 mm class, 4.5 m2, with one push-out rear window
+  name: Polycarbonate glazing, hard-coated, 12 mm class, 4.5 m2
   assembly: Cab
   qty: 1
   make_or_buy: buy
@@ -324,7 +324,7 @@ items:
   source: '-'
   status: catalogue items
 - id: D-20
-  name: Roof hatch with gas struts, rear exit fittings, descent device, hammer, two extinguishers
+  name: Roof hatch with gas struts, descent device, hammer, two extinguishers
   assembly: Escape
   qty: 1
   make_or_buy: buy
@@ -358,22 +358,22 @@ items:
   source: '-'
   status: E schematic
 - id: D-22
-  name: Side walkways and ladders, left and right between legs 2 and 3, heated treads, rails, gates
+  name: Left walkway and ladder between L2 and L3, heated treads, rails, gate
   assembly: Escape
   qty: 1
   make_or_buy: make
   maker: UK fabricator
   model: drawing
-  unit_mass_kg: 260
+  unit_mass_kg: 86
   unit_cost_gbp:
-    value: 16000
+    value: 9000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 12
     basis: engineering estimate, no quotation
   supplier: fabricator
   source: calc.py section 11
-  status: route to ground between L2 and L3; mass from the access and guards line
+  status: mirror of A-HF-03, which is the right-hand set and is in package A; mass taken equal to it; from the access and guards line
 - id: D-23
   name: 'Fixed fire suppression: linear heat detection, optical detector, agent tanks, nozzles, panel'
   assembly: Fire
@@ -561,3 +561,54 @@ items:
   supplier: TO VERIFY
   source: '-'
   status: length and distance to be set by the thrown-rock test
+- id: D-34
+  name: Rear cab door 0.6 x 1.3 m with two seals, one-pull release inside and outside
+  assembly: Escape
+  qty: 1
+  make_or_buy: make
+  maker: UK cab builder
+  model: drawing
+  unit_mass_kg: 8
+  unit_cost_gbp:
+    value: 4500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 14
+    basis: engineering estimate, no quotation
+  supplier: cab builder
+  source: calc.py sections 11, 14
+  status: replaces the push-out window; mass is net of the window and panel it replaces, TO VERIFY
+- id: D-35
+  name: Step and handrail from torso rear ledge (z 2.95) to hip frame (z 2.13), and walk-on cover over valves on the crossing
+  assembly: Escape
+  qty: 1
+  make_or_buy: make
+  maker: UK fabricator
+  model: drawing
+  unit_mass_kg: 60
+  unit_cost_gbp:
+    value: 3500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 12
+    basis: engineering estimate, no quotation
+  supplier: fabricator
+  source: calc.py section 11
+  status: mass is an estimate, from the access and guards line; clash with valves and hose loop TO VERIFY by A and B
+- id: D-36
+  name: Open-ladder lamps and photoluminescent route marking, both ladders powered to drop on alarm
+  assembly: Escape
+  qty: 1
+  make_or_buy: buy
+  maker: TO VERIFY
+  model: TO VERIFY
+  unit_mass_kg: 10
+  unit_cost_gbp:
+    value: 2500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: TO VERIFY
+  source: calc.py section 11
+  status: lamp follows slew angle; ladder must also drop by hand

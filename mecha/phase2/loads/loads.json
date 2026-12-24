@@ -1,5 +1,5 @@
 {
- "params_revision": "P2-0.6",
+ "params_revision": "P2-0.7",
  "machine": {
   "mass_kg": 76507,
   "weight_kN": 750.5,
@@ -16,9 +16,9 @@
  "foot": {
   "W1_walking_vertical_incl_1.3": 258.6,
   "W1_horizontal_any_direction": 121.6,
-  "W4_leg_lost_static_vertical": 379.6,
-  "W4_W5_lean_deg": 22,
-  "W5_one_more_foot_not_bearing_static": 362.0,
+  "W4_leg_lost_static_vertical": 361.1,
+  "W4_W5_lean_deg": 21,
+  "W5_one_more_foot_not_bearing_static": 353.6,
   "pose_range": {
    "reach_from_hip_m": [
     1.38,
@@ -50,8 +50,8 @@
    "knee": 314
   },
   "pressure_bar_W4": {
-   "hip": 326,
-   "knee": 319
+   "hip": 305,
+   "knee": 287
   },
   "yaw_pressure_bar_W1": 288
  },

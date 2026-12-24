@@ -1,6 +1,6 @@
 """Package D: cab and safety calculations. Geometry, mass and limits from params.yaml; ROPS loads from phase2/loads/loads.json.
 Prints every key figure in report.md. Run rops_fe.py (cases base, plus20, t10) and visibility.py first: their json results are read here.
-(A) marks an assumption. Run stability_d.py and vibration.py first too. Run time about 5 s."""
+(A) marks an assumption. Run stability_d.py, lean_w4.py, yaw_free.py and vibration.py first too. Run time about 5 s."""
 import os; os.environ.setdefault('OMP_NUM_THREADS','1')
 import sys,json,math,csv,pathlib,numpy as np
 H=pathlib.Path(__file__).resolve().parent; sys.path.insert(0,str(H.parent/'common')); from machine import f,P,M
@@ -49,8 +49,8 @@ for i in c['masses']:
     p=i.get('pos_walk',i['pos']); b=next((v for k0,v in own.items() if i['name'].startswith(k0)),(1.2,1.2)); J+=i['kg']*1.15*((p[1]-cy)**2+(p[2]-cz)**2+(b[0]**2+b[1]**2)/12)
 g=c['leg_geometry']; dd,zz=g['nominal_reach_m'],g['femur_joint_height_m']; Lr=math.hypot(dd,zz); th=math.atan2(-zz,dd)+math.acos((g['femur_m']**2+Lr*Lr-g['tibia_m']**2)/(2*g['femur_m']*Lr)); foy=abs(c['legs'][0]['foot'][1]); ky,kz=foy-dd+g['femur_m']*math.cos(th),zz+g['femur_m']*math.sin(th)
 Rf=math.sqrt(c['foot_area_m2']/math.pi); fy_=foy+Rf; sh('knee pin (y, z)',f'{ky:.2f}, {kz:.2f}','m'); sh('roll inertia about centre of mass',r1(J/1e3,0),'t m2'); sh('static lean at which it tips over the downhill foot edge',r1(math.degrees(math.atan2(fy_-cy,cz))),'deg')
-def roll(s,al=25.,w0=.05):
-    al=math.radians(al); up=[('cab outer edge',1.85,4.80),('boom',.30,5.75),('boom',-.30,5.75),('brace',-1.37,3.0)]
+def roll(s,al=25.,w0=.05,ex=(),ks=1.):                                                   # ex: extra outline points; ks: scale on mass and inertia
+    J,Mt=J0*ks,Mt0*ks; al=math.radians(al); up=list(ex)+[('cab outer edge',1.85,4.80),('boom',.30,5.75),('boom',-.30,5.75),('brace',-1.37,3.0)]
     q=sorted({('feet uphill',-fy_,0.),('feet',fy_,0.),('knees',ky+.27,kz),('knees uphill',-ky-.27,kz)}|{(n,s*y,z) for n,y,z in up},key=lambda v:v[1:]); lo=[];hi=[]
     X0=lambda o,a,b:(a[1]-o[1])*(b[2]-o[2])-(a[2]-o[2])*(b[1]-o[1])
     for A_,seq in ((lo,q),(hi,q[::-1])):
@@ -71,7 +71,7 @@ def roll(s,al=25.,w0=.05):
         out.append(('hits',hu[(j+1)%n][0],math.degrees(ph1),K/1e3,w1*np.linalg.norm(e),(.5*Ip*w1**2-.5*In*w2**2)/1e3)); w=w2; ph=ph1
         if ph>2*math.pi: out.append(('still rolling after a full turn','')); break
     return out
-RO={}
+J0,Mt0=J,Mt; RO={}
 for s,nm in ((1,'cab side downhill'),(-1,'cab side uphill')):
     for al in (25.,15.):
         o=roll(s,al); RO[nm,al]=o; print(f'  {nm}, slope {al:.0f}:')
@@ -79,24 +79,56 @@ for s,nm in ((1,'cab side downhill'),(-1,'cab side uphill')):
 for nm in ('cab side downhill','cab side uphill'):
     hits=[q for q in RO[nm,25.] if q[0]=='hits' and 'cab' in q[1]]
     if hits: sh(f'{nm}: impact on the cab edge, against ROPS {Ucap:.0f} kJ to DLV contact and 153 kJ in the standard',r1(hits[0][5],0),'kJ'); sh('  cut in cab energy needed with 1.25 in hand',r1(max(0,1-Ucap/1.25/hits[0][5]),2)); sh('  share the ground, boom and legs must absorb',r1(max(0,1-Ucap/hits[0][5]),2))
+# ------------------------------------------------------------------ 4b. stronger or energy-absorbing cab, money no limit, NOT in the frozen design
+h('4b What a stronger or energy-absorbing structure would need (study only)')
+Ec=max(q[5] for q in RO['cab side downhill',25.] if 'cab' in q[1]); rho=7.85e-3
+def frame(F,hgt,L_,fy_,tie):                                                              # two portals, 8 hinges, RHS with b = 0.65 h and t = h/14; 30 % extra for joints and gussets (A)
+    M=F*hgt/8; h_=next(x for x in range(150,700,5) if Wp(x,.65*x,x/14)*fy_/1e3>=M); a_=h_*.65*h_-(h_-h_/7)*(.65*h_-h_/7); return h_,a_*rho,a_*rho*(2*(2*hgt+L_)+tie)*1.3
+print('  force needed = energy x 1.25 / crush distance; mean deceleration = force / machine mass')
+print(f'  A. same cab outline, only the {Da*1e3:.0f} mm before a post reaches the operator:'); F1=Ec*1.25/Da
+for ys in (355.,690.): hq,kgm,mq=frame(F1,h0,1.28,ys,4*1.6); print(f'     lateral strength {F1:.0f} kN ({F1/Fmax:.1f} x now), {F1*1e3/m/G:.1f} g; yield {ys:.0f}: posts {hq} x {.65*hq:.0f} mm, frame {mq:.0f} kg against {975} now; pull per mount {F1*ov*lev/2.4:.0f} kN against {T:.0f}')
+print(f'  B. crushable block outside the present cab, cab not strengthened: block depth needed at {Fmax:.0f} kN and 70 % usable crush: {(Ec*1.25-Ucap)/Fmax/.7:.1f} m')
+print('  C. separate roll frame on the torso around the cab, crush distance = 0.9 of the gap from its edge to the cab edge:')
+for ey,ez in ((2.15,5.10),(2.30,5.30),(2.60,5.60)):
+    cr=.9*math.hypot(ey-1.85,ez-4.80)
+    for it in range(3):
+        ks=1. if it==0 else 1+dm/m; o=roll(1,25.,.05,(('roll frame',ey,ez),),ks); Eh=max(q[5] for q in o if q[0]=='hits' and q[1]=='roll frame'); F3=Eh*1.25/cr; hq,kgm,mf=frame(F3,ez-2.95,2*(ey-.40)*.8,690.,4*2.2); dm=mf*1.5                 # +50 % for mounts, torso and slew ring strengthening (A)
+    print(f'     frame edge at y {ey}, z {ez}, crush {cr:.2f} m: first impact {Eh:.0f} kJ, force {F3:.0f} kN, {F3*1e3/(m*ks)/G:.1f} g; S690 posts {hq} mm, frame {mf:.0f} kg, with torso reinforcement about {dm:.0f} kg; all impacts:',[(q[1],round(q[5])) for q in o if q[0]=='hits'],o[-1][:2] if o[-1][0]!='hits' else '')
+W5r=json.load(open(H/'lean_w4.json')); print(f'  mass the frozen legs can still take before a lost leg opens the lowest relief, centre of mass unchanged: {m*(332/W5r["22"][1]-1)/1e3:.1f} t at the 22 deg trip, {m*(332/W5r["21"][1]-1)/1e3:.1f} t at 21 deg, {m*(332/W5r["21.8"][1]-1)/1e3:.1f} t at 21 deg with the sensor 0.8 deg low')
 # ------------------------------------------------------------------ 5. lean limit
 h('5 Lean limit (stability_d.py, own code, 0.05 g and 0.05 m mass-centre error included)'); lim=P['structure_common']['cylinder_relief_bar']; ST=json.load(open(H/'stability_d.json')); LE={int(k):v for k,v in ST['lean'].items()}
-for k,v in LE.items(): print(f'  25 deg slope, lean {k} deg: margin after losing a leg {v[0]:.2f} m; hip of worst survivor {v[3]} bar with load sharing, {v[4]} without; relief {lim}, 5 % low {lim*.95:.0f}')
+for k,v in LE.items(): print(f'  25 deg slope, lean {k} deg: margin after losing a leg {v[0]:.2f} m; hip of worst survivor {v[3]} bar with load sharing, {v[4]} without; reliefs set 341, opening 332-350')
 li=lambda x,n: float(np.interp(x,list(LE),[v[n] for v in LE.values()])); trip,serr=22.,.8
 sh('trip at 22 deg indicated, sensor 0.8 deg low: true lean, margin, hip pressure',f'{trip+serr:.1f} deg, {li(trip+serr,0):.2f} m, {li(trip+serr,4):.0f} bar','',f'{lim*.95:.0f} bar',li(trip+serr,4)<lim*.95)
-sh('lean at which a relief 5 % low would open after a lost leg',r1(np.interp(lim*.95,[v[4] for v in LE.values()],list(LE))),'deg'); sh('gap between normal lean and trip, against sensor error 0.8',2.0,'deg',.8,True); sh('without the uphill shift, lean 22',f"{ST['no_shift_22'][0]:.2f} m, {ST['no_shift_22'][3]} bar",'')
+sh('lean at which the lowest relief would open after a lost leg, own model',r1(np.interp(lim*.95,[v[4] for v in LE.values()],list(LE))),'deg'); sh('gap between normal lean and trip, against sensor error 0.8',2.0,'deg',.8,True); sh('without the uphill shift, lean 22',f"{ST['no_shift_22'][0]:.2f} m, {ST['no_shift_22'][3]} bar",'')
 for k,v in ST['two'].items(): print(f'  slope {k}: margin after losing one leg {v[0]:.2f}, a corner pair {v[1]:.2f}, a diagonal pair {v[2]:.2f}, any two {v[3]:.2f} m')
 for k,v in ST['landed'].items(): print(f'  slope {k}: corner pair lost, frame corner lands at up to {v[1]:.0f} deg lean (tips over at about 62); static margin then {v[0]:.2f} m')
-q=7.5e-7*8; sh('load-holding faults, 8 legs at package E 7.5e-7 each',f'{q:.1e}','per h'); sh('two legs at once if 2 % share a common cause (A)',f'{q*.02:.1e}','per h',1e-7,q*.02<1e-7); sh('controller failures, 4 corners at 2e-7 each, both legs lost',f'{4*2e-7:.0e}','per h',1e-7,False)
+q=8.1e-8*8; sh('load-holding faults, 8 legs at package E 8.1e-8 each (series valves and controllers, by numbers)',f'{q:.1e}','per h'); sh('two legs at once if 2 % share a common cause (A)',f'{q*.02:.1e}','per h',1e-7,q*.02<1e-7); sh('common-cause share at which that reaches the PL e ceiling',r1(1e-7/q*100,0),'%')
+sh('one leg-pair controller lost, now a diagonal pair, 25 deg: margin left',f"{ST['two']['25'][2]:.2f}",'m',0,ST['two']['25'][2]>0); sh('two of the four controllers lost at once: legs of a corner can go, 25 deg',f"{ST['two']['25'][3]:.2f}",'m',0,ST['two']['25'][3]>0)
 F2=W*math.cos(math.radians(25))*-ST['two']['25'][1]/2.5; sh('uphill rope pull at 2.5 m height that would hold a corner-pair loss on 25 deg, static',r1(F2,0),'kN')
 for le in (25,20,13,8): print(f'  lean {le} deg: {G*math.sin(math.radians(le)):.2f} m/s2 = {math.sin(math.radians(le)):.2f} g sideways on the operator')
 sh('head shift from 12 deg seat roll',r1(head[2]*1e3*math.sin(math.radians(12)),0),'mm, uphill, away from the downhill posts')
-# ------------------------------------------------------------------ 5b. package B single-valve-fault claim
-h('5b Test of the package B claim (its report on params P2-0.2, 180 mm bore): one valve fault leaves a stance leg 72 % of its load'); q230=127*math.sqrt(230/320); Ah=2*math.pi/4*.18**2; dV0=q230*.1/60/.28; mmL=q230*.1/60*1e-3/Ah/12e-3   # l; hip bore travel per mm of leg shortening, both backed out of B's 28 % and 12 mm
-Lt=dV0*1e-3/Ah/mmL; soil=202e3/10e6; oil=Lt-soil; sh('leg shortening that sheds the whole 202 kN (B): total, foot and ground part at 10 MN/m, oil part',f'{Lt*1e3:.0f} = {soil*1e3:.0f} + {oil*1e3:.0f}','mm')
-for kg,nm in ((10e6,'10 MN/m, B value'),(14.8e6,'14.8 MN/m, package E value'),(30e6,'30 MN/m, firm bench (A)'),(100e6,'100 MN/m, bare rock (A)')):
-    dv=(oil+202e3/kg)*Ah*mmL*1e3; keep=lambda t: max(0,1-q230/60*t/2/dv)**2; print(f'  {nm}: load kept with holding valves shut in 0.085 / 0.10 / 0.15 / 0.20 / 0.30 s:',' / '.join(f'{keep(t)*100:.0f} %' for t in (.085,.1,.15,.2,.3)))
-sh('whole leg lost instead: margin on 25 deg and hip pressure on the worst survivor',f'{LE[20][0]:.2f} m, {LE[20][4]} bar')
+# ------------------------------------------------------------------ 5b. package B single-valve-fault claim, current circuit
+h('5b One valve fault on a stance leg, own calculation on the current circuit: 100 l/min restrictor at 320 bar, 190 mm bores, linkage from params')
+hp=c['leg_linkage']['hip']; Ab=2*math.pi/4*(hp['bore']/1e3)**2; Kq,Qo=1.2e9,100/6e4      # oil 1.2 GPa and 6 l of hose and block volume as package B
+def leg(N,k,r_):                                                                          # N kN straight down at reach r_: bore pressure Pa, foot speed per cylinder speed, oil volume m3 that sheds the load
+    L_=math.hypot(r_,zz); t1=math.atan2(-zz,r_)+math.acos((g['femur_m']**2+L_*L_-g['tibia_m']**2)/(2*g['femur_m']*L_)); ph=math.pi/2-t1+math.radians(hp['offset_deg']); a_,b_=hp['base_arm_m'],hp['lug_arm_m']
+    arm=a_*b_*math.sin(ph)/math.sqrt(a_*a_+b_*b_-2*a_*b_*math.cos(ph)); p=N*1e3*r_/(Ab*arm); return p,r_/arm,(Ab*.28+.006)*p/Kq+N*1e3/k/(r_/arm)*Ab
+def kept(N,k,t_,sq): 
+    o=[]
+    for r_ in (1.4,1.6,1.86): p,q,v=leg(N,k,r_); fl=Qo*math.sqrt(p/320e5)*t_/v; o.append(max(0,1-fl/2)**2 if sq else max(0,1-fl))
+    return min(o)*100
+for k,nk in ((14.8e6,'14.8 MN/m (E)'),(100e6,'100 MN/m, bare rock')):
+    for N in (197,124): print(f'  {N} kN leg, {nk}: load kept after 85 / 100 / 200 ms, constant outflow',' / '.join(f'{kept(N,k,t_,0):.0f}' for t_ in (.085,.1,.2)),'%; outflow falling with pressure',' / '.join(f'{kept(N,k,t_,1):.0f}' for t_ in (.085,.1,.2)),'%')
+w4=json.load(open(H/'lean_w4.json')); lo5=332; wp=lambda le: float(np.interp(le,[float(k) for k in w4],[v[1] for v in w4.values()]))
+print('whole leg lost instead: hip of worst survivor by the common model that sets W4 (lean_w4.py) and by my own 3-D model; lowest relief opens at 332 bar')
+for tr in (22,21): 
+    for er in (0,.8): print(f'  trip at {tr} deg, sensor {er} deg low: common {wp(tr+er):.0f} bar','PASS' if wp(tr+er)<lo5 else 'FAIL',f'; own {li(tr+er,4):.0f} bar','PASS' if li(tr+er,4)<lo5 else 'FAIL',f'; margin common {np.interp(tr+er,[float(k) for k in w4],[v[2] for v in w4.values()]):.2f}, own {li(tr+er,0):.2f} m')
+sh('true lean at which the common model reaches 332 bar',r1(np.interp(lo5,[v[1] for v in w4.values()],[float(k) for k in w4]),2),'deg')
+h('5c Yaw hold and stacked sensor errors (yaw_free.py)')
+YF=json.load(open(H/'yaw_free.json')); print('  share of cylinder limits needed, share of cases that cannot be held:')
+for k,v in YF.items(): print('   ',k,v)
+print('  package E, trip 22 deg, shift error to 0.074 m: 338 bar; with the lean sensor also 0.8 deg low, common model step added:',round(338+wp(22.8)-wp(22)),'bar; same with a 21 deg trip, shift error only / both errors:',round(338+wp(21)-wp(22)),'/',round(338+wp(21.8)-wp(22)),'bar; lowest relief 332')
 # ------------------------------------------------------------------ 6. visibility
 h('6 Visibility (visibility.py)'); VI=json.load(open(H/'visibility.json'))
 for k0,v in VI.items():
@@ -128,8 +160,36 @@ h('10 Climate and cab electrical load'); UA=4.5*5.0+7.5*1.5; dT=35-23; Q=UA*dT+4
 el={'air conditioning, 107 A at 24 V (B)':107*24/1e3,'fans and filter blower':.45,'cameras, displays, radio':.45,'work lights':1.0,'wipers, screen heat, seat':.55,'seat levelling, peak':.3}; sh('24 V supply for the cab',r1(sum(el.values())),'kW',6,sum(el.values())<6)
 # ------------------------------------------------------------------ 11. escape and fire
 h('11 Escape and fire (step times estimated)')
-st=[('react; engine stop and fire release are automatic',2,2,2),('open single-point harness',2,2,2),('open door / rear exit / hatch, one pull',2,2,2),('leave seat and pass the opening',4,6,7),('step down to walkway / torso deck and down / clip on line',3,3,4),('along walkway',2,3,0),('ladder 2.0 m at 0.35 m/s / same / descend 4.8 m at 0.8 m/s',6,6,6)]
-for n,k0 in (('left door',1),('rear exit to right-hand ladder',2),('roof hatch and line, third way',3)): x=sum(q[k0] for q in st); sh(f'{n}: base / +20 % / +50 %',f'{x} / {x*1.2:.0f} / {x*1.5:.0f}','s',30,x*1.2<30)
+TQ=np.array([[-.30,-.70],[.10,-1.10],[2.30,-1.10],[2.30,1.10],[-.30,1.10]]); WL,WR=(-.80,.40,1.05,1.72),(-.80,.05,-1.72,-1.05); HL,HR=np.array([-.28,1.60]),np.array([-.28,-1.60])   # package A: torso outline, walkways (z 2.13), ladder heads
+def rot(p,s_): p=np.atleast_2d(p)-[ax,0]; a_=math.radians(s_); return p@np.array([[math.cos(a_),math.sin(a_)],[-math.sin(a_),math.cos(a_)]])+[ax,0]
+def clear(p,s_):                                                                          # distance outside the slewed torso outline (half planes, never too large)
+    q_=rot(p,-s_); m=[]
+    for u,v in zip(TQ,np.roll(TQ,-1,0)): e=v-u; nrm=np.array([e[1],-e[0]])/np.hypot(*e); m.append((q_-u)@nrm)
+    return np.max(m,0)
+def seg(a_,b_): return a_+np.linspace(0,1,25)[:,None]*(b_-a_)
+def onfloor(p): return (abs(p[1])<=1.05 and p[0]>-5.5) or any(w_[0]<=p[0]<=w_[1] and w_[2]<=p[1]<=w_[3] for w_ in (WL,WR))
+def walk(s_,head_):                                                                       # rear ledge (z 2.95, 0.35 m deep, x -0.30 to 0.05) to a ladder head: ledge walk + frame walk round the torso, 0.2 m clear
+    best=(9e9,None); gx=[p for a_ in np.arange(-1.3,.41,.1) for b_ in np.arange(-1.6,1.61,.2) for p in [np.array([a_,b_])] if onfloor(p) and clear(p,s_)[0]>=.2]
+    for yl in np.arange(.45,1.06,.1):
+        p=rot([-.60,yl],s_)[0]
+        if not onfloor(p): continue
+        led=abs(yl-.75)
+        if clear(seg(p,head_),s_).min()>=.2: best=min(best,(led+np.hypot(*(head_-p)),round(yl,2))); continue
+        for g_ in gx:
+            if clear(seg(p,g_),s_).min()>=.2 and clear(seg(g_,head_),s_).min()>=.2: best=min(best,(led+np.hypot(*(g_-p))+np.hypot(*(head_-g_)),round(yl,2)))
+    return best
+print('  Left door: package A gives headroom at the left ladder only at slew -40 to 0. Reach from the door to the 2.13 m walkway:')
+for s_ in (0,-5,-10,-20,-40): e_=rot([X[0]+.12,Y[1]],s_)[0]; print(f'    slew {s_}: rear edge of the door opening at x {e_[0]:.2f}, y {e_[1]:.2f}; past the walkway end (x 0.40) by {max(0,e_[0]-.40):.2f} m, outside its edge (y 1.72) by {max(0,e_[1]-1.72):.2f} m')
+base=[('react; engine stop, fire release and ladder drop are automatic',2,2,2),('open single-point harness',2,2,2),('open door / rear door / hatch, one pull',2,2,2),('leave seat and pass the opening / turn round the seat / climb out',4,6,7),('step down: ledge to walkway / rear ledge, fixed step, frame / clip on line',3,4,4),('ladder 2.1 m at 0.35 m/s / same / descend 4.8 m at 0.8 m/s',6,6,6)]
+for q in base: print('   ',q[0],q[1:],'s')
+B0=[sum(q[k] for q in base) for k in (1,2,3)]
+def rowt(n,x): sh(f'{n}: base / +20 % / +50 %',f'{x:.0f} / {x*1.2:.1f} / {x*1.5:.0f}','s',30,x*1.2<=30); return x
+rowt('left door, slew -5 to 0',B0[0]+2); RD={}
+for s_ in (-40,-30,-20,-10,0,10,20,30,40):
+    for nm,hd,ok in (('left',HL,s_<=0),('right',HR,True)):
+        if ok: wl,yl=walk(s_,hd); RD[s_,nm]=rowt(f'rear door, slew {s_:+d}, {nm} ladder, {wl:.1f} m at 1 m/s',B0[1]+wl)
+b_=[min(v for (a_,n_),v in RD.items() if a_==s_) for s_ in range(-40,41,10)]; sh('rear door, nearest open ladder, best to worst slew',f'{min(b_):.0f} to {max(b_):.0f}','s'); sh('same, +20 % / +50 % at the worst slew',f'{max(b_)*1.2:.1f} / {max(b_)*1.5:.0f}','s',30,max(b_)*1.2<=30)
+sh('same if the ladder must be dropped by hand, 2 s more, +20 %',r1((max(b_)+2)*1.2),'s',30,(max(b_)+2)*1.2<=30); rowt('roof hatch and line, any slew',B0[2])
 def dist(p,a,b): p,a,b=map(np.array,(p,a,b)); t=(b-a)/np.linalg.norm(b-a); return abs(float(t[0]*(p-a)[1]-t[1]*(p-a)[0]))
 sh('machine on its left side: roof hatch centre above ground',r1(dist((1.15,4.8),(ky+.27,kz),(1.85,4.8)),1),'m'); sh('machine on its right side',r1(dist((1.15,4.8),(-ky-.27,kz),(-.30,5.75)),1),'m'); sh('on its side: react 2, harness while hanging 6, hatch 2, climb out 8, move clear 5; base / +20 %','23 / 28','s',30,True)
 for nm,vol in (('rail hose burst',19),('tank line with shut-off valves',20),('tank line without them',480),('fuel tank',550)): print(f'  {nm}: {vol} l, about {vol*.87*43 if vol<500 else vol*.84*43:.0f} MJ of heat')
@@ -139,14 +199,16 @@ v=math.sqrt(2*G*2*(math.sin(math.pi/4)-.7*math.cos(math.pi/4))); vx=v*math.cos(m
 z0=np.linspace(0,3,301); hit=[(6-z)>=math.hypot(so,max(0,Z[0]-z)) for z in z0]; sh('tallest standing slab (top at 6 m) that cannot reach the cab when it topples',r1(6-z0[hit.index(False)],1),'m')
 sh('pick tip speed',r1(math.pi*c['tool']['drum_diameter_m']*c['tool']['rpm']/60),'m/s'); sh('10 kg fragment falling 1.7 m to window level',r1(10*G*1.7,0),'J'); sh('25 kg block bouncing off the boom at 7 m/s (A)',r1(.5*25*49,0),'J (front guard 11 600 J)')
 h('12b Feed-force limiter'); m2=L['M2_LC2']['tool_force_resultant_incl_1.25']; sm=json.load(open(H.parent/'loads/stability.json'))['mining']['LC2_stall']['any']; tp=next(v for k,v in sm.items() if 'tip' in k)
-sh('tool force that slides / tips the machine, 10 deg bench',f"{m2*sm['sliding_fos']:.0f} / {m2*tp:.0f}",'kN'); sh('force with fixed arm reliefs only (C) / with nothing (C)','216 / 532','kN'); sh('arm stress at 216 kN',r1(88*216/m2,0),'MPa',180,88*216/m2<180)
+sh('tool force that slides / tips the machine, 10 deg bench',f"{m2*sm['sliding_fos']:.0f} / {m2*tp:.0f}",'kN'); sl_,tp_=m2*sm['sliding_fos'],m2*tp
+for nm,Fq in (('limiter working, 20 mm/s, 100 ms (E)',133),('feed stop fails, speed cap holds, reliefs act (C)',172),('fixed reliefs, into rock (C)',216),('limiter works but the speed cap has failed, 110 mm/s, 85 ms (C)',302),('valve jammed open at 110 mm/s (E)',329),('feed stop and speed cap fail, 110 mm/s, reliefs act (C)',289),('fixed reliefs, pulling back (C)',470),('worst pose on package B settings',523)): print(f'  {nm}: {Fq} kN;','below' if Fq<sl_ else 'ABOVE',f'{sl_:.0f} kN to slide,','below' if Fq<tp_ else 'ABOVE',f'{tp_:.0f} kN to tip in the worst direction')
+for nm,pf_ in (('PL e ceiling',1e-7),('package E now, 8.8e-8',8.8e-8),('feed-speed trip today, 7.1e-7',7.1e-7)): sh(f'dangerous limiter failures in 3 000 h of cutting, {nm}',f'{pf_*3000:.1e}')
 # ------------------------------------------------------------------ 13. ground friction and recovery
 h('13 Wet or icy ground (R28) and recovery (R26)')
 for mu in (.7,.6,.5,.4,.3,.15): print(f'  friction {mu}: walking slope limit at slip factor 1.3 = {math.degrees(math.atan(mu/1.3)):.0f} deg')
 SB=json.load(open(H.parent/'loads/stability.json'))['mining']; mu0=P['site']['mu_mine']['value']; print(f"  bench friction needed, force in any direction: cutting {mu0*1.3/SB['LC1_working']['any']['sliding_fos']:.2f}, stall {mu0/SB['LC2_stall']['any']['sliding_fos']:.2f}")
 for sl in (0,10,25): print(f'  dead machine dragged up {sl} deg at friction 0.7: {W*(math.sin(math.radians(sl))+.7*math.cos(math.radians(sl))):.0f} kN')
 # ------------------------------------------------------------------ 14. masses
-h('14 Cab mass'); wm=A*7.85e-3; tube=4*1.75+4*1.46+4*1.0; MB={'ROPS tube':tube*wm,'roof plate 10 mm and hatch frame':141,'floor plate 6 mm':112,'corner mounts, gussets, captive pins':100,'door with second seal':97,'front and roof grille':110,'glazing 4.5 m2 at 29 kg/m2':130,'lining and acoustic trim':90,'seat with harness':50,'seat levelling module':120,'consoles and controls':60,'air conditioning, heater, filter unit with boost blower':118,'displays and cab electronics':30,'wipers, washers, lights, mirrors':30,'hatch, rear exit fittings, escape gear, extinguisher':46,'cab isolators':40,'cab wiring':40,'operator':100}
+h('14 Cab mass'); wm=A*7.85e-3; tube=4*1.75+4*1.46+4*1.0; MB={'ROPS tube':tube*wm,'roof plate 10 mm and hatch frame':141,'floor plate 6 mm':112,'corner mounts, gussets, captive pins':100,'left door with second seal':97,'rear door 0.6 x 1.3 m, net of the window and panel it replaces':8,'front and roof grille':110,'glazing 4.5 m2 at 29 kg/m2':130,'lining and acoustic trim':90,'seat with harness':50,'seat levelling module':120,'consoles and controls':60,'air conditioning, heater, filter unit with boost blower':118,'displays and cab electronics':30,'wipers, washers, lights, mirrors':30,'hatch, rear exit fittings, escape gear, extinguisher':46,'cab isolators':40,'cab wiring':40,'operator':100}
 for k0,v in MB.items(): print(f'  {k0}: {v:.0f} kg')
 bud=next(i['kg'] for i in c['masses'] if i['name'].startswith('cab')); sh('total',r1(sum(MB.values()),0),'kg',bud,sum(MB.values())<=bud)
 # ------------------------------------------------------------------ 15. safety functions and registers

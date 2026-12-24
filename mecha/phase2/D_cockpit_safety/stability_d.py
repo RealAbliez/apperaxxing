@@ -79,7 +79,7 @@ def landed(slope):
 if __name__=='__main__':
     print(f'mass {m:.0f} kg, W {W:.1f} kN, cg {cg.round(3)}, stride {S}, uphill {UP}, hip bar per kN {PB:.3f}'); O={'PB':PB}
     O['lean']={}
-    for lean in (20,21,22,23,24,25):
+    for lean in (20,21,22,23,25):
         r=case(25,lean,load=True); O['lean'][lean]=[round(x,3) for x in r]+[round(r[1]*PB),round(r[2]*PB)]; print(f'  slope 25, lean {lean}: lost-leg margin {r[0]:.3f} m; worst leg {r[1]:.0f} kN = {r[1]*PB:.0f} bar with load sharing, {r[2]:.0f} kN = {r[2]*PB:.0f} bar without')
     r=case(25,22,up=0,load=True); O['no_shift_22']=[round(x,3) for x in r]+[round(r[1]*PB)]; print(f'  slope 25, lean 22, no uphill shift: {r[0]:.3f} m, {r[1]*PB:.0f} bar')
     O['two']={}

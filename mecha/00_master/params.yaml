@@ -1,6 +1,6 @@
 # MASTER PARAMETER FILE. Owner: lead engineer only. Sub-agents: read only; send change requests.
 # Every value: value, unit, basis (S = source id in sources/SOURCES.md, A = assumption, D = decision, C = calculated).
-meta: {project: Legged mining mecha, revision: P2-0.6, status: Phase 2 in work, units: "SI (t, kN, kW, MPa, m, deg where named)"}
+meta: {project: Legged mining mecha, revision: P2-0.7, status: Phase 2 in work, units: "SI (t, kN, kW, MPa, m, deg where named)"}
 
 client_decisions:   # answers given before Phase 1
   output_target: none fixed; lead maximises within budget and stability, proposes figure at Phase 1 gate
@@ -97,7 +97,7 @@ machine:
     hip:  {n: 2, bore: 190, rod: 130, base_arm_m: 0.60, lug_arm_m: 1.60, offset_deg: -25, stroke_m: 0.59, sign: 1}    # base on coxa, above the hip pin; lug on top of femur; pushes femur down
     knee: {n: 1, bore: 220, rod: 160, base_arm_m: 1.60, lug_arm_m: 0.52, offset_deg: -5, stroke_m: 0.58, sign: -1}   # base on femur 1.40 m from the knee pin; lug on tibia
     yaw:  {n: 2, bore: 160, rod: 110, arm_m: 0.32, stroke_m: 0.42}
-  lean_trip_deg: 22             # package D/E limit; W4 and W5 loads are taken at this lean
+  lean_trip_deg: 21             # package D/E limit; W4 and W5 loads are taken at this lean
   body_level_capability_deg: 5
   gait:
     stride_m: 1.0
@@ -278,9 +278,13 @@ decisions:
   D-16: safety controllers and pilot supplies serve diagonal leg pairs L1+R4, L4+R1, L2+R3, L3+R2 (CR-D5, E8)
   D-17: cutting feed capped at 20 mm/s (CR-E7); walking on seven legs only up to 10 deg (CR-E9)
   D-18: client, 24 Dec 2026 - going over GBP 50 M is acceptable; the best product comes before the lowest price. Cost is still estimated and reported in full. Safety and performance requirements unchanged
+  D-19: lean trip 21 deg from gravity (CR-D8), so a lean sensor error cannot take leg pressure past a low-set relief
+  D-20: leg yaw holding stays at PL d (package D ruling); no shared part may serve all legs of one side
+  D-21: cutting feed limited by a fixed flow device as well as the 20 mm/s trip
   D-5: no rear spades; R13 and R14 must pass on the feet alone, for force in any direction
   D-6: body levelling and gait interlocked; C4b needs its 5 deg levelling to survive a lost leg on 25 deg
 change_log:
+  P2-0.7: CR-D8 lean trip 22 to 21 deg; D-19 to D-21
   P2-0.6a (note only, no engineering value changed): D-18 budget limit relaxed by the client
   P2-0.6 (freeze for Phase 2 review):
     - CR-C7 stronger boom 3 350 kg and stick 2 350 kg (caps); CR-C3a two-axis hitch pins

@@ -1,4 +1,4 @@
-# Interface document, revision P2-1.5 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-1.6 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -33,10 +33,10 @@ HF hip frame (chassis) | LG leg assemblies | TS torso and cab | AC cutting arm a
 | Case | Load |
 |---|---|
 | W1 worst leg walking, 1.3 dynamic factor included | 259 kN vertical with 122 kN horizontal in any direction |
-| W4 one leg lost on 25 deg at the 22 deg lean trip, 0.05 g included, static | 380 kN vertical; 0.40 x that horizontal |
-| W5 one more foot not bearing, static | 362 kN |
+| W4 one leg lost on 25 deg at the 21 deg lean trip, 0.05 g included, static | 361 kN vertical; 0.38 x that horizontal |
+| W5 one more foot not bearing, static | 354 kN |
 | Hip / knee / yaw torque (W1) | 806 / 366 / 283 kNm |
-| Hip cylinder, each; knee cylinder | +715 / +33 kN; +719 / -562 kN (push +). Pressures: W1 hip 252, knee 314, yaw 288 bar; W4 hip 326, knee 319 |
+| Hip cylinder, each; knee cylinder | +715 / +33 kN; +719 / -562 kN (push +). Pressures: W1 hip 252, knee 314, yaw 288 bar; W4 hip 305, knee 287 |
 | Hip pin; knee pin; moment on kingpin set | 1 717 kN; 1 005 kN; 922 kNm |
 | M1 cutting, 1.25 factor included | 91.7 kN resultant at the tool, any direction; foot 190 kN with 51 kN shear |
 | M2 stall, 1.25 factor included | 141.4 kN resultant at the tool, any direction; foot 221 kN with 70 kN shear |
@@ -76,7 +76,7 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 
 ## 9. Safety decisions from package D (P2-1.3)
 - **Corner safety controllers serve diagonal leg pairs** L1+R4, L4+R1, L2+R3, L3+R2, so one failure cannot drop neighbouring legs (CR-D5; E, B).
-- Lean limit 22 deg from gravity; the 0.12 m uphill shift is monitored (E). Hip reliefs within 5 % (B).
+- Lean limit 21 deg from gravity (CR-D8); the 0.12 m uphill shift is monitored (E). Hip reliefs within 5 % (B).
 - Leg release, load holding and landing proof stay at PL e. The lost-leg margin is not credited.
 - Feed limiter at 141 kN, feed at most 20 mm/s (CR-E7). Fixed arm reliefs cannot cap the push in every direction (up to 523 kN in some poses, CR-B9), so **the limiter must reach PL e**: two hitch load-pin channels into the HIMatrix pair (E). Drum speed 45-65 rpm (B, C).
 - Escape ladders both sides: L2-L3 and R2-R3 (A).
@@ -85,3 +85,5 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - Four HIMatrix F35 units with paired sensors carry SF01, SF03 and the limiter (E). Series holding valves carry SF02 (B). Separate WE1 and WE2 supplies and a pilot drain per leg (CR-E8).
 - Walking on seven legs is limited to 10 deg; above that the machine locks and is recovered (CR-E9).
 - Uphill-shift monitor trips at 0.10 m; body shift along a 0.5 m step is 0.51 m (E). A second independent shut-off in the arm supply completes the limiter's second channel (CR-E12, B).
+- Yaw holding is PL d; no shared part may serve all legs of one side (B, E). Cutting feed is capped by a fixed flow device in cutting mode, so the feed-speed trip can be PL d (B, D, E).
+- Escape: rear door is the main route, with a step, valve cover and self-dropping ladders (CR-D10; A, B). The left door counts only from -5 to 0 deg slew.

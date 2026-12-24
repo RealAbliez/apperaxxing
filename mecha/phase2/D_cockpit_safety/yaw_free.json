@@ -1,0 +1,62 @@
+{
+ "R": 1.95,
+ "Fs": 169.32507752123595,
+ "lean 20, all hold": [
+  0.3,
+  0.0
+ ],
+ "lean 20, one yaw free": [
+  0.44,
+  0.0
+ ],
+ "lean 20, one corner pair yaw free": [
+  0.89,
+  0.0
+ ],
+ "lean 20, four legs of one side yaw free": [
+  9.99,
+  0.583
+ ],
+ "lean 20, all eight yaw free": [
+  9.99,
+  1.0
+ ],
+ "lean 20, one leg lost": [
+  0.59,
+  0.0
+ ],
+ "lean 20, friction 0.6, one yaw free": [
+  0.56,
+  0.0
+ ],
+ "lean 22.8, one yaw free": [
+  0.52,
+  0.0
+ ],
+ "lean 22.8, shift 0.074, one leg lost": [
+  0.78,
+  0.0
+ ],
+ "strike": [
+  330,
+  379
+ ],
+ "bars": {
+  "21/0.074": [
+   0.23,
+   317
+  ],
+  "21.8/0.074": [
+   0.2,
+   322
+  ],
+  "22/0.074": [
+   0.19,
+   324
+  ],
+  "22.8/0.074": [
+   0.16,
+   335
+  ]
+ }
+}
