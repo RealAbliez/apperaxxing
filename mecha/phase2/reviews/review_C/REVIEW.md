@@ -241,3 +241,107 @@ The bore pressure then no longer shows the foot load, and the seat test relies o
 2. **Landing test sequence:** the shut rod sides. A small change, but it affects the seat test signal and SF03.
 3. **Evidence no calculation can give:** valve closing times and life, short cylinders, CMA200 rating, A15VLO280 speed, and the ruling on PL per leg or per machine.
 4. **R07 level** holds only on ground firm enough for a 0.50 s landing. The client should be told.
+
+## Recheck 2
+Package B's repairs 2 and 3, checked against params P2-1.0 and INTERFACES P2-2.7. My code: `check_repair2.py` (flows, pressures, engine, speeds, 80 t), `check_repair2b.py` (landing, limiter test, faults, masses), `check_repair2c.py` (rails during a landing). B's seven scripts ran cleanly in a scratch copy and gave the filed figures. I judge the hydraulics only; package E's trip is being redesigned.
+
+**Verdict: the speeds, the limiter sizes and the 80 t figures repeat. C1 is closed. Two things still fail that package B should have fixed: the inflow half of the standstill limiter test cannot be read as written (R1), and the landing time leaves out the knee (R2). Neither changes R07 at 76.5 t in my model. R1 matters more, because that test is the only cover for a limiter already stuck open (401 kN against 373).**
+
+### Figures
+| Item | B | Mine | Result |
+|---|---|---|---|
+| Speed limit, level / up / down, m/s | 0.260 / 0.110 / 0.109 | 0.258 / 0.108 / 0.112; level 0.265 with B's foot path | **Confirmed** |
+| Engine, level / up / down, kW | 286 / 243 / 232 | 281 / 244 / 143 | Same; downhill B is cautious, as before |
+| P2, level / up / down, of 452 l/min | 406 / 199 / 260 | 399 / 202 / 266 | Same |
+| Swing pressure needed / held, level, bar | 134 / 174 | 154 / 172; 133 needed with B's foot path | Pass |
+| Prefill ring, level / up / down, bar | 12.5-14.6 / 12.8-14.8 / 9.8-12.5 | 12.5-14.7 / 12.8-15.0 / 10.5-13.4 | Pass, limit 16 |
+| Stance rail, level / up | 281 l/min at 180 / 341 at 191 bar | 287 at 180 / 358 at 191 | Same |
+| Limiter use, highest, level / up / down | 90 / 79 / 88 % | 91 / 79 / 89 % | Same |
+| Limiter heat, level / slopes, kW | 9 / 4-5 | 9.0 / 4.2-4.6 | Same |
+| Level limit if limiters need 20 bar / feet sink 27 mm / stride 1.0 m | 0.253 / 0.252 / 0.247 | 0.255 / 0.255 / 0.242 | Same trend; the 1.1 m stride is needed |
+| Net hip pressure, rod share | 0.266 | 0.266 | Same |
+| Hip, bar per kN of N / of H, at 1.6 m | 0.47 / 0.50 | 0.472 / 0.501 | Same |
+| Knee, same | 0.20 / -0.89 | 0.202 / -0.888 | Same |
+
+### 1. Landing test, chambers, V2
+- **The valve sequence is right.** Loading with SE1 and SE2 on and the rod spools open to tank removes the trapped rod oil. Shutting SE1, SE2 and LE together gives two shut seats for the hold. **C1 is closed.**
+- **The pressure to load relation is right,** including its warning: 15 kN of side push reads like 16 kN of load. The constants hold at 1.6 m only. The hip goes from 0.41 to 0.55 bar per kN between 1.4 and 1.86 m reach, so package E must use the joint angles.
+- **Chamber table: no chamber loses its outlet.** I compared it with the circuit drawing. One entry is incomplete: in landing the knee rod is listed as "Spool to tank", but its only path is the 19 l/min limiter. The two wide checks open with WE, which is off.
+- **V2 correction: right.** A plain check would also have kept a leg on the swing rail after V1 shuts. LE now removes that.
+
+**R1 (major, package B). The inflow test cannot be read as written.** The table says "spool fully open", and `calc_leg.py:108` reads the flow from the pressure drop over that spool. A fully open spool loses 16 bar at 200 l/min, so:
+
+| Port | Limiter good | Limiter stuck wide open |
+|---|---|---|
+| Hip pair or knee bore | 0.6 bar at 38 l/min | 6.9 bar at 131 l/min |
+| Yaw bore | 0.3 bar at 26.5 l/min | 3.4 bar at 92 l/min |
+
+The DST P92S transmitter has an error of 1 to 2.5 % of 600 bar (package E, S-E4), so 6 to 15 bar on each side of the spool. The test cannot reliably tell a good limiter from one stuck wide open, and "within 10 %" is far out of reach. *Fix:* part-open the spool so that 50 bar falls across it at the right flow. A stuck limiter then shows about 130 bar, and the flow error is about 8 %. The limiter still has over 100 bar.
+
+The outflow steps are better, because the leg moves. But in 0.15 s the hip turns only 0.16 deg and the knee 0.28 deg, and 10 % of that is 0.02 to 0.03 deg. The encoder is listed at +/-0.1 deg. Allow about 0.5 s a port. The sum of 49 s is right for the times assumed; a readable test needs about 65 s (my estimate). The steps do cover all 14 cartridges of a leg.
+
+**R2 (medium, package B). The landing time counts only the hip bores.** When the foot goes straight down, the knee cylinder must lengthen 0.25 mm per mm. Its rod oil leaves only through the 19 l/min limiter.
+
+| Ground gives | B, s | Mine, hips only | Mine, with the knee, level / slope |
+|---|---|---|---|
+| 0 mm | 0.34 | 0.32 | 0.35 / 0.38 |
+| 12 mm | 0.43 | 0.40 | 0.53 / 0.56 |
+| 27 mm | 0.55 | 0.49 | 0.76 / 0.78 |
+
+If the foot may carry a side force of 0.3 of its load meanwhile (assumed), 12 mm takes 0.44 to 0.45 s and 27 mm 0.67 s. B already has "no time to spare" on slopes, so some median landings will overrun 0.53 s. R07 still holds in my model at 0.61 s level and 0.645 s on slopes. On soft ground the machine will wait more often than B says. *Fix:* let LE also open the wide knee rod checks, or bypass that limiter, then recalculate.
+
+**R3 (minor, package B). V1 and V2 are open together while a leg lands.** On the level the swing rail (up to 190 bar) then feeds the stance rail (180) through the leg's gallery. In my model 31 l/min crosses over, P2 goes to full stroke and the swing rail still holds 171 bar against 154 needed. It is harmless, but B charges the press-down oil to P1 and does not mention the link.
+
+### 2. R07 and the cut in rail margin from 30 to 20 bar
+- **Justified for steady walking.** B's stance pressure already includes the limiter. All other losses together (spools, held-open checks, hoses, return, inlet, V1) need 11 bar on the level and 8 uphill. That leaves 9 to 12 bar for control.
+- **Not much is left for a landing.** Two feet taking 170 l/min each pull the stance rail down 11 to 14 bar in 0.15 s if P1 does not react. P1 must react within that time. AC1 has no precharge in `components.yaml`.
+- **It is worth 5 kW and 0.002 m/s.** With 30 bar my level limit is 0.256, so R07 does not depend on it. The report does not mention the change. It should.
+- **The level margin stays thin.** If the most loaded leg carries 20 % more than calculated, the limit falls to 0.253.
+
+### 3. Flow limits
+- **Sizes, heat and count are right:** 72 fixed, 40 level, 40 switch checks, 8 bypasses. The whole set weighs 133 kg by the parts list.
+- **Stuck shut:** no chamber loses its relief. On the level a shut knee limiter pushes the foot sideways at about 105 mm/s; the foot slips at about 88 kN, so its vertical load stays bounded. A shut hip limiter adds about 27 kN per 0.1 s. B's statement holds, but B gives no figure.
+- **Stuck open plus a computer fault fails (401 against 373), as B says.** Only the standstill test covers it, so R1 must be fixed first.
+- **No maker data** for working pressure at +/-5 %, reverse flow or failure direction. The part is a candidate.
+
+### 4. 80 t
+| Item | B | Mine | Result |
+|---|---|---|---|
+| Speeds, level / up / down | 0.258 / 0.110 / 0.109 | 0.257 / 0.108 / 0.112 | Pass |
+| Engine on the level, of 299 kW | 290 | 284 | Pass |
+| Hip / knee / yaw pressure, bar | 281 / 312 / 291 | 281 / 312 / 291 | Pass, 18 / 7 / 5 % |
+| Lost leg, settled / peak, kN | 372 / 484 | 372 / 484 | **Peak fails 463** |
+| 280 bar foothold rule | 0.692 against 0.722 needed | 0.692 | **Fails** |
+| Fault with frozen load signals / limiter open, kN | 374-379 / 409-419 | 383 / 419, simple scaling | **Fail 373** |
+| 10 % package, level | 0.275 | 0.275 with B's foot path; **0.264 with an even one** | **No reserve** |
+
+- **The 10 % package** needs 335 to 368 kW from the engine in my model, depending on the foot path; B has 345. With B's path the swing rail needs 179 bar and holds 190, and the limiters are at 100 %.
+- **Both engines are real and Stage V.** Volvo Penta lists the TAD1385VE at 405 kW, 1 710 rpm and 2 650 Nm. Cummins lists the X12 at 383 kW, 1 900 rpm and 2 299 Nm. I saw both only as search excerpts of the makers' pages; the Volvo page gave no table when opened, and I did not open the Cummins site. Mass, heat and power at 1 700 rpm are not confirmed.
+- **The package is not complete.** Pump, cooler and engine are counted. Missing: a larger aftertreatment set, more fuel per shift, and the splitter box. The PVG 350 B is listed at 385 kW at 2 000 rpm, about 1 840 Nm; the package needs about 1 940 Nm at 1 700 rpm less the auxiliaries. The Volvo engine can exceed the box and needs a power limit.
+- **Mass:** 7 481 kg with the Volvo and 7 128 to 7 196 with the Cummins, limit 7 100. The sums are right. After B's 165 kg of loss-free savings the Cummins fits (6 963 to 7 031) and the Volvo does not (7 316), before the missing items.
+
+### 5. Items left open before
+| Item | State now | Reason |
+|---|---|---|
+| C1 landing test | Closed | Section 1; R2 is a new timing point |
+| M3 moving stance | Partly | Hydraulic limits are right; trip and rig test open with E |
+| M4 leg lost | Closed at 76.5 t | Holds only with the 280 bar rule; open at 80 t |
+| M8 PL per leg or machine | Open | Ruling by the assessor; B states it openly |
+| Minor 4 short cylinders | Open | No maker has confirmed |
+| Minor 7 INTERFACES line 63 | Closed | Now 62 kg; CR-B25 asks for 10 kg more |
+| Minor 9 revision marks | Partly | B cites P2-2.6, the file is P2-2.7. `components.yaml:44` points to report section 10; it is section 11 |
+| N1 trip on healthy legs | With E | Not judged |
+| N2 sink with the rail joined | Closed for hydraulics | Pressure no longer sets the flow; B has 16 mm, rig test needed |
+| N4 slide on slopes | Partly | Capped at 0.14 m/s; still needs friction 0.92 |
+| N5 landing time | Partly | Budget now 0.53 s; see R2 |
+| N6 P3 drive | Open | No confirmed third drive |
+| N6 valve models, knee stroke | Closed | LCT 40, DR 30, LC 25 named; list has 0.64 m |
+| N6 mass | Closed for power (7 082 both ways) | Leg: parts list 1 234 kg, report 1 246; 12 kg a leg untraced |
+| Maker data | Open | A15VLO280 speed, CMA200 rating, European SB330 sheet, TAD1183VE derating, valve closing times and life |
+
+### 6. What package B itself still has to fix
+1. **R1:** rewrite the inflow test with a part-open spool, and allow longer reading times.
+2. **R2:** open the knee rod path during the press-down, correct the table and recalculate the landing time.
+3. **Small:** state the 20 bar margin, the V1 and V2 link and the AC1 precharge; complete the 80 t package; correct the two references and the 12 kg.
+
+Everything else that is open needs a maker, a rig, the assessor or another package.
