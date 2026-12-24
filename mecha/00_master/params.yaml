@@ -293,6 +293,9 @@ decisions:
   D-23: one flow cap on each of the six arm feed lines, with monitored spools; a jammed spool then gives at most 25 mm/s and 112 kN (package B)
   D-24: cutter relief 324 bar, so chain force is at most 72 kN. Extra margin only - R14 is judged at the maker's 80 kN and passes there (sliding 1.022 at the lightest cutting mass)
   D-25: every change of manoeuvre goes through a square stop on eight feet. Wind limits 20 m/s walking, 19 m/s cutting (with the 72 kN relief), CR-E18
+  D-26: no crewed walking at any slope until trip SF02b (several legs lowered by one gait computer fault) is proven at PL e on the leg rig. Its reference comes only from the safety controllers (CR-D11)
+  D-27: second independent supply shut-off for the arm feed; line caps stay at 25 mm/s (CR-D12)
+  D-28: picks changed at push/chain ratio 1.2, cutting stops at 1.3; two wind sensors of different types stop the machine at 20 m/s walking and 19 m/s cutting, falling to 13 with worn picks (CR-D13, D14)
   D-22: mass band. The machine must weigh at least 72 t when cutting with empty water and 30 % fuel, and at most 76.5 t ready to work. Removable steel ballast low and rearward on the hip frame makes up the minimum and comes off as real parts use the growth allowance. Growth is never counted as ballast in any stability check
   D-5: no rear spades; R13 and R14 must pass on the feet alone, for force in any direction
   D-6: body levelling and gait interlocked; C4b needs its 5 deg levelling to survive a lost leg on 25 deg
