@@ -1,4 +1,4 @@
-# Package B bill of materials, params P2-0.9. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package B bill of materials, params P2-1.0. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
 - id: B-AC-01
   name: Accumulator 32 l, swing rail

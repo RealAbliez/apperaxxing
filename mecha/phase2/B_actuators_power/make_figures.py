@@ -30,7 +30,7 @@ def circuit():
     y=4.85; B(.35,y-.18,.6,.36,'WE1',fontsize=7); B(1.2,y-.18,.6,.36,'WE2',fontsize=7); L([(0,y),(.35,y)],INK,1); L([(.95,y),(1.2,y)],INK,1); L([(1.8,y),(2.9,y)],INK,1); ax.add_patch(Circle((2.35,y),.11,fc='white',ec=INK,lw=1,zorder=4)); T(2.35,y,'p',fontsize=6); T(1.55,y-.29,'WE1 gait, WE2 pair controller; separate supplies',fontsize=5.3); T(1.52,4.4,'own drains, one per stage; no freewheel diodes',fontsize=5.6)
     # leg inlet
     P=8.55; L([(4.6,P),(16.3,P)],INK,2); B(4.35,8.75,.5,.4,'V1',fontsize=7); L([(4.6,ht),(4.6,9.15)],OR,1.5); L([(4.6,8.75),(4.6,P)]); dot(4.6,ht,OR); T(4.28,8.95,'spring\nshut',fontsize=6,ha='right')
-    B(6.6,8.75,.5,.4,'V2',fontsize=7); L([(6.85,sw),(6.85,9.15)],BL,1.5); L([(6.85,8.75),(6.85,P)]); dot(6.85,sw,BL); T(7.17,8.97,'check when LE is on,\nshut when off',fontsize=6,ha='left'); T(6.85,7.72,'V3: bypass around the hip limiter,\n200 l/min, opened together with V2\nby LE, one diagonal pair at a time',fontsize=6,ha='left')
+    B(6.6,8.75,.5,.4,'V2',fontsize=7); L([(6.85,sw),(6.85,9.15)],BL,1.5); L([(6.85,8.75),(6.85,P)]); dot(6.85,sw,BL); T(7.17,8.97,'check when LE is on,\nshut when off',fontsize=6,ha='left'); T(6.85,7.72,'V3: bypass around the hip limiter,\n170 l/min, opened together with V2\nby LE, one diagonal pair at a time',fontsize=6,ha='left')
     # sections and cylinders
     S=[('S1 hip; S6 A with S1 B',5.05,1.7),('S2 A bore; S2 B, S5, S6 B rod',9.35,1.95),('S3 yaw 1',12.0,1.5),('S4 yaw 2',14.45,1.5)]; SB,SA,WE=6.85,5.93,1.75
     for n,x,w in S:

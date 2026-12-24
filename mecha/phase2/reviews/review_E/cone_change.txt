@@ -1,0 +1,54 @@
+--- /tmp/claude-0/s/358939643665/scratchpad/review_E/mecha/phase2/E_controls_sensors/sf02b.py	2026-12-24 14:41:32.762134834 +0000
++++ /tmp/claude-0/s/358939643665/scratchpad/review_E/patch/mecha/phase2/E_controls_sensors/sf02b.py	2026-12-24 14:56:19.212102800 +0000
+@@ -19,7 +19,7 @@
+ @njit(cache=False)
+ def fl(q,dp,comp,stuck=False): return 0. if dp<=0 else q/6e4*((math.sqrt(dp/14.) if stuck else min(1.,math.sqrt(dp/14.))) if comp else math.sqrt(dp/320.))      # limiter regulates from 14 bar (package B); stuck open it passes like a plain orifice
+ @njit(cache=False)
+-def sim(rf,U,E3,T3,rho,N0,Nex,k,mode,ym,KL,Kr,KT,Q,comp,uy,prail,m,I,T,dt,vb,dd,band,lr,vy,dy,chain,trip_on,pb,travel,blindA,blindL,mu,KC,cc,off,sm,chA,oj,op,sz):
++def sim(nz,rf,U,E3,T3,rho,N0,Nex,k,mode,ym,KL,Kr,KT,Q,comp,uy,prail,m,I,T,dt,vb,dd,band,lr,vy,dy,chain,trip_on,pb,travel,blindA,blindL,mu,KC,cc,off,sm,chA,oj,op,sz):
+     n=len(N0); q=np.zeros(6); v=np.zeros(6); s=np.zeros((n,3)); F=np.zeros((n,3)); F[:,2]=N0; F0=F.copy(); pk=np.zeros(n); Ns=np.zeros(n); ns=0; tt=-1.; why=0; tj=-1; ts=1e9; tn=0.; cu=np.zeros((n,2)); xl=np.zeros(n); yl=np.zeros(n); cy=np.zeros((n,2)); pyk=0.; vmax=0.; lp=N0.copy(); lS=0.;
+     Fr=np.zeros(3); Mr=np.zeros(3); mm=np.array([m,m,m,I[0],I[1],I[2]]); Kt=np.array([5*KL,5*KL,n*KL,KL*(rf[:,1]**2).sum(),KL*(rf[:,0]**2).sum(),.5*KL*((rf[:,:2])**2).sum()]); C=.05*2*np.sqrt(Kt*mm); st=np.zeros(3); W_=N0.sum()
+     for i in range(int(T/dt)):
+@@ -34,8 +34,9 @@
+             for a_ in range(3): F[j,a_]=U[j,a_]*fu+E3[j,a_]*fr+T3[j,a_]*ft
+             if F[j,2]<=0: F[j]=0.
+             else:
+-                h=math.hypot(F[j,0],F[j,1])
+-                if h>.7*F[j,2]: F[j,0]*=.7*F[j,2]/h; F[j,1]*=.7*F[j,2]/h
++                fn=F[j,0]*nz[0]+F[j,1]*nz[1]+F[j,2]*nz[2]; g0=F[j,0]-fn*nz[0]; g1=F[j,1]-fn*nz[1]; g2=F[j,2]-fn*nz[2]; h=math.sqrt(g0*g0+g1*g1+g2*g2)
++                if fn<=0: F[j]=0.
++                elif h>.7*fn: k_=.7*fn/h; F[j,0]=fn*nz[0]+g0*k_; F[j,1]=fn*nz[1]+g1*k_; F[j,2]=fn*nz[2]+g2*k_
+             if F[j,2]>pk[j]: pk[j]=F[j,2]
+             R0=r[0]-dx; R1=r[1]-dY; R2=r[2]-dz
+             for a_ in range(3): S[a_]+=F[j,a_]
+@@ -90,7 +91,7 @@
+         m_=len(F); v=(F-gc)@R+CG; ids_=o_ids; d=v[:,:2]-np.c_[FT[ids_,0],np.sign(FT[ids_,1])*YAWY]; ln=np.hypot(*d.T); r=dict(d=d,re=ln-l['coxa_m'],de=ZF-v[:,2],R=R); Nex=f.loads(F[:,:2],gc[:2],W); mu=np.zeros(m_); N0=Nex.copy()
+         if j is not None: kp=[i for i in range(m_) if i not in j]; N0=np.zeros(m_); N0[kp]=f.loads(F[kp][:,:2],gc[:2],W); mu[j]=1.
+         e=np.c_[d/ln[:,None],np.zeros(m_)]@R.T; U=np.tile(R[:,2],(m_,1)); ks=KYAW/ln**2/1e3
+-        o.append(dict(nm=nm+(' landing' if j is not None else ''),t=t,rf=F-gc,F=F,gc=gc,U=U,E=e,T=np.cross(U,e),rho=ln,N0=np.maximum(N0,0),Nex=np.maximum(Nex,N0),mu=mu,k=levers(r,N0),KT=1/(1/ks+1/40e3),vy=vy))
++        g_=S.rec[0]['g']; nz_=np.array([-g_[0],-g_[1],1.]); nz_/=np.linalg.norm(nz_); o.append(dict(nz=nz_,nm=nm+(' landing' if j is not None else ''),t=t,rf=F-gc,F=F,gc=gc,U=U,E=e,T=np.cross(U,e),rho=ln,N0=np.maximum(N0,0),Nex=np.maximum(Nex,N0),mu=mu,k=levers(r,N0),KT=1/(1/ks+1/40e3),vy=vy))
+     p=None
+     for r in S.rec:
+         o_ids=list(r['ids']); add(r['t'],r['F'],r['gc'],r['R'],None)
+@@ -102,7 +103,7 @@
+ Mt=MASS/1e3
+ def run(c_,mode,ym,d,KL=14.8e3,T=.9,bA=-1,bL=-1,oj=-1,op=-1):
+     h=-c_['rf'][:,2].mean(); I=np.array([Mt*(6.8**2+4)/12,Mt*(9.6**2+4)/12,Mt*(9.6**2+6.8**2)/12])
+-    return sim(c_['rf'],c_['U'],c_['E'],c_['T'],c_['rho'],c_['N0'],c_['Nex'],c_['k'],np.array(mode,float),np.array(ym,float),KL,12e3,c_['KT'],np.array(d['Q'],float),d['comp'],d['uy'],300.,Mt,I,T,5e-4,d['vb'],d['dd'],d['band'],d['lr'],c_['vy'],d['dy'],d['chain'],d['trip'],d['pb'],.37 if c_['vy']>.2 else .175,bA,bL,1+c_['mu']*(d['land']-1),12.4e3 if KL<12e3 else 27.9e3,CC,d.get('off',0.),d.get('sm',0.),d.get('chA',0.),oj,op,d.get('sz',45.))
++    return sim(c_['nz'],c_['rf'],c_['U'],c_['E'],c_['T'],c_['rho'],c_['N0'],c_['Nex'],c_['k'],np.array(mode,float),np.array(ym,float),KL,12e3,c_['KT'],np.array(d['Q'],float),d['comp'],d['uy'],300.,Mt,I,T,5e-4,d['vb'],d['dd'],d['band'],d['lr'],c_['vy'],d['dy'],d['chain'],d['trip'],d['pb'],.37 if c_['vy']>.2 else .175,bA,bL,1+c_['mu']*(d['land']-1),12.4e3 if KL<12e3 else 27.9e3,CC,d.get('off',0.),d.get('sm',0.),d.get('chA',0.),oj,op,d.get('sz',45.))
+ def after(c_,q):
+     """lost margin and margin left: centre of mass moved and body leaned, all standing feet still count"""
+     gc=c_['gc']; h=-c_['rf'][:,2].mean(); g2=gc+np.array([q[0],q[1],0]); a=mrg(c_['F'],gc,ACC)-ERR; b=mrg(c_['F'],g2,ACC)-ERR; return a,b,min(mrg(np.delete(c_['F'],j,0),g2,ACC) for j in range(len(c_['F'])))-ERR if len(c_['F'])==7 else 9.
+@@ -237,7 +238,11 @@
+     return R_
+ if __name__=='__main__':
+     O={}; K3=(('rubble',10.7e3),('floor',14.8e3),('bare rock',21.8e3)); part=sys.argv[1] if len(sys.argv)>1 else 'faults'
+-    if part=='faults':
++    if part=='cone':
++        D_=dict(chA=.084,sm=70.); hunt('own cone, 25 deg, rock, seed 3',SL,dict(SLOPE,**D_),21.8e3,4,seed=3); hunt('own cone, level and 10, rock, seed 3',LV,dict(LEVEL,**D_),21.8e3,2,seed=3); hunt('25 deg, floor',SL,dict(SLOPE,**D_),14.8e3,8,seed=3)
++    elif part=='slow':
++        for T_ in (2.5,5.): hunt(f'slow quarter speed, {T_} s',SL,dict(SLOPE,Q=(10,10,5,10,10),uy=.014),21.8e3,40,T=T_)
++    elif part=='faults':
+         print('-- circuit as package B has it, with the new trip'); hunt('today, 25 deg, bare rock',SL,TODAY,21.8e3,16); hunt('today, 25 deg, floor',SL,TODAY,14.8e3,12); hunt('today, sinking only, floor',SL,TODAY,14.8e3,8,'sink'); hunt('today, level and 10 deg, floor',LV,TODAY,14.8e3,4)
+         print('-- new flow limits, no trip'); hunt('limits only, no trip, 1.5 s, floor',SL,dict(SLOPE,trip=False),14.8e3,20,T=1.5)
+         print('-- new flow limits and trip')

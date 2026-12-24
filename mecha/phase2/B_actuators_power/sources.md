@@ -29,7 +29,7 @@ Grade A: read at source (maker's document). B: search excerpt or product listing
 | S-B21 | Rexroth RE 08012 (2025-02) table, and search excerpt for RE 29064 | 4WREEM, sizes 6 and 10: spool position monitoring listed, MTTFd 150-1 200 y; the switch signal must not directly drive a safety function. RE 29064 itself was not opened: mass, switch logic TO VERIFY | A, C |
 | S-B22 | Review A, `reviews/review_A`; package C `limiter.py`, `arm.py` (read only) | Lost-leg model for comparison; force after a jammed spool | - |
 | S-B23 | Rexroth RD 92802-01-B (A15VO/A15VLO operating manual), 2023-03-27, boschrexroth.com | Size 280 exists as A15VLO; 148 kg without through drive. The data sheet RE 92802 was not opened: speed at full stroke, through drive and pressure limits TO VERIFY | A for size and mass |
-| S-B24 | Rexroth RE 10335 (PVV and PVQ fixed vane pumps), 2005-10, boschrexroth.com | PVV4-1X/122: 177 l/min at 1 500 rpm, 600-1 800 rpm, 23 kg, -10 to +70 C, 13-860 mm2/s; about 7 kW at 15 bar and 1 700 rpm, read from the chart | A |
+| S-B24 | Rexroth RE 10335 (PVV and PVQ fixed vane pumps), 2005-10, boschrexroth.com | PVV4-1X/122: 177 l/min at 1 500 rpm, 600-1 800 rpm, 23 kg, -10 to +70 C, 13-860 mm2/s; PVV5-1X/154: 34 kg, 223 l/min; about 7 kW at 15 bar and 1 700 rpm, read from the chart | A |
 | S-B25 | HYDAC accumulator listings, search excerpts | SB330N up to 25 l/s and SB330H up to 30 l/s for 10-50 l; US catalogue page of the 32 l SB330: 240 US gpm, 908 l/min. European sheet not opened | B |
 | S-B26 | Package E `gait_check.py`, `gait_starts.py` (run once, read only); stored in `poses_E.json` | 5 470 stance poses of 21 released manoeuvres | - |
 | S-B27 | Review C, `reviews/review_C/REVIEW.md` | Faults C1 to M9 and the minor list closed in this issue | - |
@@ -38,5 +38,9 @@ Grade A: read at source (maker's document). B: search excerpt or product listing
 | S-B30 | Rexroth RE 21045 (LCT), 2022-11, boschrexroth.com | Size 40, version B40 opens at 2.89 bar | A |
 | S-B31 | Heater mats, trade listings, search excerpts | 24 V silicone mats of 60 W, 200 x 300 mm are listed; a 150 W listing gives two different voltages. No 24 V, 300 W mat found | C |
 | S-B32 | Package E `report.md` section 3 and `sf02b.py`, CR-E23 and CR-E24 (read only; a copy was run in scratch) | Flow limits, trip values, foot load after one computer fault, seat test time | - |
+| S-B33 | Volvo Penta D13 Stage V ratings, search excerpts of leaflet 47711513 and a LECTURA listing (maker pages could not be opened) | TAD1385VE: 405 kW at 1 710 rpm, 2 650 Nm, 1 215 kg. TAD1384VE 375 kW and TAD1383VE 345 kW at 1 900 rpm. **Rating, mass, heat: TO VERIFY** | C |
+| S-B34 | Cummins X12 Stage V, search excerpts of maker pages and brochure 0063474 (the site refused direct reading) | 383 kW at 1 900 rpm, 2 299 Nm at 1 400 rpm; 862 kg on the web page, 930 kg dry in the brochure, aftertreatment 78-87 kg. **Power at 1 700 rpm, mass, heat: TO VERIFY** | B |
+| S-B35 | Rexroth HAB bladder accumulators (RE 50171), listings and search excerpts | HAB32-330: 900 l/min, 77 or 85 kg in two listings; HAB20-330: 53 kg. Data sheet not opened: TO VERIFY | C |
+| S-B36 | Package E `report.md` of 14:39 and `sf02b.py`, CR-E27 to CR-E29; package C `limiter.py` of 15:24 (read only; a copy of the first was run in scratch) | Agreed limiter set, 170 l/min, fault loads; feed trip | - |
 | S-E4, S-E9 | Package E register | Danfoss DST P92S; ISO 13849 method | see E |
 | S1, reviews C and D | Register in `sources/SOURCES.md` and Phase 1 reviews | Earlier swing figures | - |

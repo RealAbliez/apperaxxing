@@ -1,0 +1,588 @@
+{
+ "level and 10 deg, MOVEMENT HALF ALONE: every load signal frozen in both sets": {
+  "runs": 9108,
+  "poses": 92,
+  "of": 810,
+  "settled_kN": 441,
+  "peak_kN": 624,
+  "sink_mm": 48.8,
+  "travel_mm": 431,
+  "foot_slip_mm": 675,
+  "horizontal_foot_kN": 337,
+  "share_of_random_faults_over": 0.0248,
+  "never_tripped": 113,
+  "fault_to_trip_ms_median_max": [
+   136,
+   1985
+  ],
+  "lowest_margin_m": 2.27,
+  "worst": {
+   "settled": [
+    "sideways",
+    10,
+    45,
+    6.6,
+    "landed L2+R3",
+    [
+     "-00",
+     "0+0",
+     "-00",
+     "0-0",
+     "000",
+     "-00",
+     "+-+",
+     "0-0"
+    ],
+    440.9,
+    {
+     "trip_ms": 511,
+     "cause": 4
+    }
+   ],
+   "peak": [
+    "sideways",
+    10,
+    180,
+    4.3,
+    "L1+R4",
+    [
+     "00+",
+     "000",
+     "000",
+     "000",
+     "0+0",
+     "+0-"
+    ],
+    624.4,
+    {
+     "trip_ms": 291,
+     "cause": 4
+    }
+   ],
+   "sink": [
+    "start",
+    10,
+    90,
+    1.0,
+    "L4+R1",
+    [
+     "0-0",
+     "000",
+     "0+0",
+     "000",
+     "0+0",
+     "000"
+    ],
+    48.8,
+    {
+     "trip_ms": 1985,
+     "cause": 1
+    }
+   ],
+   "travel": [
+    "start",
+    10,
+    0,
+    0.6,
+    "L1+R4",
+    [
+     "000",
+     "000",
+     "000",
+     "0++",
+     "000",
+     "-+0"
+    ],
+    431.4,
+    {
+     "trip_ms": 1640,
+     "cause": 7
+    }
+   ],
+   "slip": [
+    "turning",
+    0,
+    0,
+    1.6,
+    "landed L4+R1",
+    [
+     "0-0",
+     "0+0",
+     "0+0",
+     "0+0",
+     "+--",
+     "000",
+     "000",
+     "0-0"
+    ],
+    675.2,
+    {
+     "trip_ms": null,
+     "cause": 0
+    }
+   ],
+   "horiz": [
+    "sideways",
+    10,
+    45,
+    6.6,
+    "landed L2+R3",
+    [
+     "+00",
+     "0+0",
+     "-00",
+     "000",
+     "000",
+     "0+0",
+     "+-+",
+     "000"
+    ],
+    336.8,
+    {
+     "trip_ms": 631,
+     "cause": 4
+    }
+   ]
+  }
+ },
+ "level and 10 deg, LOAD HALF ALONE: every angle frozen in both sets": {
+  "runs": 9059,
+  "poses": 90,
+  "of": 810,
+  "settled_kN": 424,
+  "peak_kN": 524,
+  "sink_mm": 63.8,
+  "travel_mm": 207,
+  "foot_slip_mm": 822,
+  "horizontal_foot_kN": 256,
+  "share_of_random_faults_over": 0.0,
+  "never_tripped": 6,
+  "fault_to_trip_ms_median_max": [
+   31,
+   1945
+  ],
+  "lowest_margin_m": 2.33,
+  "worst": {
+   "settled": [
+    "ahead",
+    10,
+    270,
+    6.6,
+    "landed L2+R3",
+    [
+     "0+-",
+     "+--",
+     "-00",
+     "-00",
+     "000",
+     "0++",
+     "0+-",
+     "-+-"
+    ],
+    423.6,
+    {
+     "trip_ms": 80,
+     "cause": 5
+    }
+   ],
+   "peak": [
+    "ahead",
+    10,
+    270,
+    6.6,
+    "landed L2+R3",
+    [
+     "0+-",
+     "+--",
+     "-+0",
+     "-00",
+     "000",
+     "0-+",
+     "0+-",
+     "-+-"
+    ],
+    523.8,
+    {
+     "trip_ms": 75,
+     "cause": 5
+    }
+   ],
+   "sink": [
+    "stop",
+    10,
+    225,
+    11.0,
+    "all down",
+    [
+     "000",
+     "000",
+     "000",
+     "000",
+     "000",
+     "000",
+     "000",
+     "-00"
+    ],
+    63.8,
+    {
+     "trip_ms": null,
+     "cause": 0
+    }
+   ],
+   "travel": [
+    "ahead",
+    10,
+    315,
+    4.6,
+    "L1+R4",
+    [
+     "-+-",
+     "+--",
+     "+0+",
+     "0++",
+     "+00",
+     "00+"
+    ],
+    206.8,
+    {
+     "trip_ms": 391,
+     "cause": 5
+    }
+   ],
+   "slip": [
+    "turning",
+    10,
+    270,
+    0.6,
+    "landed L1+R4",
+    [
+     "00-",
+     "000",
+     "000",
+     "000",
+     "000",
+     "000",
+     "000",
+     "0-0"
+    ],
+    821.9,
+    {
+     "trip_ms": null,
+     "cause": 0
+    }
+   ],
+   "horiz": [
+    "ahead",
+    10,
+    270,
+    6.6,
+    "landed L2+R3",
+    [
+     "0+-",
+     "+--",
+     "-+0",
+     "-00",
+     "000",
+     "0-+",
+     "0+-",
+     "-+-"
+    ],
+    256.4,
+    {
+     "trip_ms": 75,
+     "cause": 5
+    }
+   ]
+  }
+ },
+ "level and 10 deg, loads of the worst leg frozen in both sets": {
+  "runs": 9232,
+  "poses": 91,
+  "of": 810,
+  "settled_kN": 408,
+  "peak_kN": 502,
+  "sink_mm": 11.9,
+  "travel_mm": 124,
+  "foot_slip_mm": 202,
+  "horizontal_foot_kN": 258,
+  "share_of_random_faults_over": 0.0,
+  "never_tripped": 0,
+  "fault_to_trip_ms_median_max": [
+   40,
+   631
+  ],
+  "lowest_margin_m": 2.32,
+  "worst": {
+   "settled": [
+    "stop",
+    10,
+    45,
+    10.6,
+    "landed L2+R3",
+    [
+     "0+-",
+     "0+0",
+     "0+-",
+     "+0+",
+     "-0-",
+     "-0-",
+     "++-",
+     "-0-"
+    ],
+    408.0,
+    {
+     "trip_ms": 40,
+     "cause": 8
+    }
+   ],
+   "peak": [
+    "sideways",
+    10,
+    180,
+    4.3,
+    "L1+R4",
+    [
+     "+0-",
+     "+++",
+     "+++",
+     "--+",
+     "++-",
+     "--+"
+    ],
+    502.0,
+    {
+     "trip_ms": 40,
+     "cause": 8
+    }
+   ],
+   "sink": [
+    "stop",
+    10,
+    0,
+    10.3,
+    "L2+R3",
+    [
+     "000",
+     "000",
+     "+00",
+     "-00",
+     "0-0",
+     "000"
+    ],
+    11.9,
+    {
+     "trip_ms": 291,
+     "cause": 8
+    }
+   ],
+   "travel": [
+    "ahead",
+    10,
+    225,
+    7.6,
+    "L3+R2",
+    [
+     "-++",
+     "-00",
+     "0+-",
+     "0-0",
+     "+--",
+     "00-"
+    ],
+    124.2,
+    {
+     "trip_ms": 131,
+     "cause": 4
+    }
+   ],
+   "slip": [
+    "sideways",
+    10,
+    90,
+    6.6,
+    "landed L2+R3",
+    [
+     "000",
+     "000",
+     "000",
+     "000",
+     "000",
+     "000",
+     "00+",
+     "000"
+    ],
+    201.7,
+    {
+     "trip_ms": 566,
+     "cause": 8
+    }
+   ],
+   "horiz": [
+    "ahead",
+    10,
+    315,
+    7.3,
+    "L3+R2",
+    [
+     "--+",
+     "++-",
+     "--+",
+     "-+-",
+     "0+-",
+     "0+-"
+    ],
+    258.1,
+    {
+     "trip_ms": 31,
+     "cause": 8
+    }
+   ]
+  }
+ },
+ "level and 10 deg, angles of the worst leg frozen in both sets": {
+  "runs": 11476,
+  "poses": 114,
+  "of": 810,
+  "settled_kN": 416,
+  "peak_kN": 497,
+  "sink_mm": 23.1,
+  "travel_mm": 135,
+  "foot_slip_mm": 178,
+  "horizontal_foot_kN": 245,
+  "share_of_random_faults_over": 0.0,
+  "never_tripped": 1,
+  "fault_to_trip_ms_median_max": [
+   25,
+   711
+  ],
+  "lowest_margin_m": 2.33,
+  "worst": {
+   "settled": [
+    "ahead",
+    10,
+    270,
+    6.6,
+    "landed L2+R3",
+    [
+     "0+-",
+     "+--",
+     "-+0",
+     "0-0",
+     "000",
+     "00+",
+     "0+-",
+     "-+-"
+    ],
+    416.2,
+    {
+     "trip_ms": 80,
+     "cause": 4
+    }
+   ],
+   "peak": [
+    "ahead",
+    10,
+    270,
+    6.6,
+    "landed L2+R3",
+    [
+     "0+-",
+     "+--",
+     "-+0",
+     "0-0",
+     "000",
+     "00+",
+     "0+-",
+     "-+-"
+    ],
+    497.5,
+    {
+     "trip_ms": 80,
+     "cause": 4
+    }
+   ],
+   "sink": [
+    "start",
+    0,
+    0,
+    1.6,
+    "L4+R1",
+    [
+     "000",
+     "000",
+     "000",
+     "-00",
+     "-00",
+     "0-0"
+    ],
+    23.1,
+    {
+     "trip_ms": 711,
+     "cause": 1
+    }
+   ],
+   "travel": [
+    "stop",
+    10,
+    0,
+    9.6,
+    "L4+R1",
+    [
+     "000",
+     "00-",
+     "000",
+     "000",
+     "+-+",
+     "+-+"
+    ],
+    134.7,
+    {
+     "trip_ms": 216,
+     "cause": 5
+    }
+   ],
+   "slip": [
+    "sideways",
+    10,
+    180,
+    4.3,
+    "L1+R4",
+    [
+     "+++",
+     "0+0",
+     "00+",
+     "-00",
+     "00-",
+     "-++"
+    ],
+    177.8,
+    {
+     "trip_ms": 121,
+     "cause": 8
+    }
+   ],
+   "horiz": [
+    "stop",
+    10,
+    45,
+    11.6,
+    "landed L3+R2",
+    [
+     "0-0",
+     "--+",
+     "0+0",
+     "-0-",
+     "-0-",
+     "+-+",
+     "-+-",
+     "-0-"
+    ],
+    245.4,
+    {
+     "trip_ms": 45,
+     "cause": 5
+    }
+   ]
+  }
+ }
+}

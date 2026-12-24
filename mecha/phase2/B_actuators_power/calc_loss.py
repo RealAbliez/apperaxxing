@@ -1,10 +1,11 @@
 """Package B, part 5: a leg lost suddenly and the port reliefs (review A, M2); cutter relief settings; valve movements and replacement. Needs gait.json. Writes loss.json. About 15 s."""
-import json,math,time,itertools,numpy as np; from numba import njit; from legflow import *
+import json,math,sys,time,itertools,numpy as np; from numba import njit; from legflow import *
 t0=time.time(); O={}; P_=lambda s:print('\n== '+s); LD=json.load(open(HERE.parent/'loads/loads.json')); G=json.load(open(HERE/'gait.json'))
 CD,RHO=.62,870.; qor=lambda d,dp:CD*math.pi/4*(d*1e-3)**2*math.sqrt(2*max(dp,0)*1e5/RHO)*6e4
-mt,cg=f.masses(c,'walk'); m=mt/1e3; W=m*9.81; h=float(cg[2]); LEAN=math.radians(21); ID=[x['id'] for x in c['legs']]; FT=np.array([x['foot'] for x in c['legs']],float); N4=LD['foot']['W4_leg_lost_static_vertical']; PB=LD['joints']['pressure_bar_W4']; 
+mt,cg=f.masses(c,'walk'); KF=float(sys.argv[1])/(mt/1e3) if len(sys.argv)>1 else 1.; mt*=KF;      # argument: machine mass in t for a separate check, prints section 1 only and writes nothing
+m=mt/1e3; W=m*9.81; h=float(cg[2]); LEAN=math.radians(21); ID=[x['id'] for x in c['legs']]; FT=np.array([x['foot'] for x in c['legs']],float); N4=LD['foot']['W4_leg_lost_static_vertical']; PB=LD['joints']['pressure_bar_W4']; 
 P_('1. A STANCE LEG IS LOST AT ONCE ON 25 DEG: DO THE RELIEFS OPEN, AND SHUT AGAIN?')
-SETL,PEAK,SENS=356.,463.,485.      # kN: lead's restated case (package E's highest settled load over every released manoeuvre at the trip, and 1.3 x that); 485 kN of the old 373 kN case kept as a sensitivity
+SETL,PEAK,SENS=356.*KF,463.*KF,485.*KF      # kN: lead's restated case (package E's highest settled load over every released manoeuvre at the trip, and 1.3 x that); 485 kN of the old 373 kN case kept as a sensitivity
 RULE=280/387.; SHTRIP=.16; KW=PB['knee']/N4      # 280 bar rule as package E enforces it: bar per kN of foot load allowed at a foothold; uphill shift at its own trip; highest knee bar per kN (loads.json, worst reach)
 print(f"  model: rigid machine {m:.1f} t, centre of mass {h:.2f} m high, box inertia as review A, on locked legs that only push, 5 % damping, lean 21 deg, uphill shift at its trip {SHTRIP} m; one leg lifted, then a second lost in no time")
 print(f"  rule: a foothold is refused if 387 kN there would pass 280 bar = {RULE:.3f} bar per kN at the hip. The worst reach of loads.json has {PB['hip']/N4:.3f} and is barred on slopes. Knee, any reach: {KW:.3f}")
@@ -54,6 +55,7 @@ print(f"  SENSITIVITY, {SENS:.0f} kN peak:"); show('hip at the rule, 485 kN',RUL
 print('  WITHOUT the rule, worst reach, for comparison:'); show('hip, worst reach, design case',PB['hip']/N4,2); show('hip, worst reach, 485 kN',PB['hip']/N4,2,SENS/PEAK)
 gp=G['poses']['25 deg, one more leg lost, static']; print(f"  THE POSES THE STRAIGHT GAIT USES (hip {gp['hip']/gp['N']:.3f} bar per kN):"); show('hip, worst gait pose, design case',gp['hip']/gp['N'],2)
 print(f"  each 1.5 mm orifice passes only {qor(1.5,20):.1f}-{qor(1.5,80):.1f} l/min at 20-80 bar excess, so a relief cannot clip a peak: the parts see it in full. Rated 350 bar: checks, prefill and relief valves")
+if len(sys.argv)>1: sys.exit()
 P_('1b. YAW: THE SAME EVENT SIDEWAYS'); r=K['yaw']['arm_m']; An,Bb=AN['yaw'],A['yaw']; ps=G['poses']['25 deg, one more leg lost, static']['yaw'] if 'poses' in G else 281; Ko=1.2e9; Va,Vb=An*.21+.0012,Bb*.21+.0008; kt=Ko*r*r*(An**2/Va+Bb**2/Vb); lv=Y0; Me=mt/6*lv**2      # Nm/rad; six legs share the machine sideways
 def yaw(p1,rod_o,fac,T=1.5,dt=5e-5,bore_o=332.):
     """twist of one leg's yaw joint about its axis: load step to static p1 bar from p0, chosen so that the elastic peak is fac x p1; rod relief 250 l/min at 12 % over, bore relief behind 1.5 mm"""

@@ -1,0 +1,133 @@
+{
+ "now": {
+  "level": {
+   "shaft": 289.6,
+   "rail_need": 133.9,
+   "rail_lo": 173.6,
+   "pmin": 14.4,
+   "q_p2": 405.5,
+   "p_stance": 166.3,
+   "hp_rail": 186.3,
+   "lim_share": 0.9,
+   "stance": 296
+  },
+  "up": {
+   "shaft": 248.7,
+   "rail_need": 139.8,
+   "rail_lo": 180.3,
+   "pmin": 21.3,
+   "q_p2": 198.9,
+   "p_stance": 178.7,
+   "hp_rail": 198.7,
+   "lim_share": 0.8,
+   "stance": 359
+  },
+  "down": {
+   "shaft": 224.1,
+   "rail_need": 121.5,
+   "rail_lo": 181.6,
+   "pmin": 7.6,
+   "q_p2": 259.9,
+   "p_stance": 179.5,
+   "hp_rail": 199.5,
+   "lim_share": 0.9,
+   "stance": 233
+  },
+  "vmax": [
+   0.258,
+   0.11,
+   0.109
+  ]
+ },
+ "bar": {
+  "hip W1": 259,
+  "knee W1": 312,
+  "hip W4": 281,
+  "knee W4": 258,
+  "yaw W1": 291
+ },
+ "rule": [
+  405,
+  0.692,
+  293
+ ],
+ "settled foot load after a lost leg": 372,
+ "peak": 484,
+ "cool": {
+  "now": [
+   255,
+   61
+  ],
+  "opt": [
+   310,
+   67,
+   229,
+   75
+  ]
+ },
+ "opt": {
+  "315 kW, swing rail 210 bar": {
+   "vmax": [
+    0.257,
+    0.113,
+    0.109
+   ],
+   "kw275": 345,
+   "need": 188,
+   "hold": 190,
+   "p2": 456,
+   "share": 0.99
+  },
+  "383 kW, swing rail 210 bar": {
+   "vmax": [
+    0.272,
+    0.113,
+    0.109
+   ],
+   "kw275": 345,
+   "need": 188,
+   "hold": 190,
+   "p2": 456,
+   "share": 0.99
+  },
+  "PACKAGE: 383 kW, swing rail 210 bar, P3 154 cm3": {
+   "vmax": [
+    0.275,
+    0.112,
+    0.112
+   ],
+   "kw275": 345,
+   "need": 188,
+   "hold": 190,
+   "p2": 451,
+   "share": 0.99
+  },
+  "76.5 t with the package, for comparison": {
+   "vmax": [
+    0.275,
+    0.112,
+    0.112
+   ],
+   "kw275": 341,
+   "need": 188,
+   "hold": 190,
+   "p2": 451,
+   "share": 0.99
+  }
+ },
+ "pack": {
+  "Volvo Penta TAD1385VE, 405 kW, 1 215 kg": [
+   398,
+   398
+  ],
+  "Cummins X12, 383 kW, 862 to 930 kg": [
+   45,
+   113
+  ]
+ },
+ "out": {
+  "no loss, maker data or drawing work only": 165,
+  "only if a maker or a test proves it": 407,
+  "not advised": 289
+ }
+}

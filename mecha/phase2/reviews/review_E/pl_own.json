@@ -1,0 +1,252 @@
+{
+ "SF01 as filed": {
+  "channels_y": [
+   54.4,
+   97.8
+  ],
+  "PFHd": 6.11e-08,
+  "PL": "e"
+ },
+ "SF02 as filed, one leg": {
+  "channels_y": [
+   76.4,
+   76.4
+  ],
+  "PFHd": 3.59e-08,
+  "PL": "e"
+ },
+ "SF03 as filed": {
+  "channels_y": [
+   82.9,
+   324.0
+  ],
+  "PFHd": 2.05e-08,
+  "PL": "e"
+ },
+ "SF02b, SF12 as filed: angles of ONE leg": {
+  "channels_y": [
+   38.2,
+   38.2
+  ],
+  "PFHd": 8.27e-08,
+  "PL": "e"
+ },
+ "SF04 as filed": {
+  "channels_y": [
+   63.3,
+   63.3
+  ],
+  "PFHd": 4.38e-08,
+  "PL": "e"
+ },
+ "SF23 as filed": {
+  "channels_y": [
+   36.0,
+   36.0
+  ],
+  "PFHd": 8.84e-08,
+  "PL": "e"
+ },
+ "EX4 as filed": {
+  "channels_y": [
+   82.9,
+   82.9
+  ],
+  "PFHd": 4.11e-08,
+  "PL": "e"
+ },
+ "EX7 as filed": {
+  "channels_y": [
+   42,
+   19
+  ],
+  "PFHd": 2.63e-07,
+  "PL": "d"
+ },
+ "SF01, set B reads hip bore, knee bore, knee rod and corner pressure (report section 2)": {
+  "channels_y": [
+   54.4,
+   32.7
+  ],
+  "PFHd": 1.12e-07,
+  "PL": "d"
+ },
+ "SF01, both sets need the knee pressures": {
+  "channels_y": [
+   25.8,
+   32.7
+  ],
+  "PFHd": 1.69e-07,
+  "PL": "d"
+ },
+ "SF12 slope: a ground plane needs 3 feet, 9 angles": {
+  "channels_y": [
+   21.4,
+   21.4
+  ],
+  "PFHd": 1.76e-07,
+  "PL": "d"
+ },
+ "SF23 10 deg stop: 3 feet, 9 angles": {
+  "channels_y": [
+   20.6,
+   20.6
+  ],
+  "PFHd": 1.83e-07,
+  "PL": "d"
+ },
+ "SF12 slope: a ground plane needs 8 feet, 24 angles": {
+  "channels_y": [
+   10.1,
+   10.1
+  ],
+  "PFHd": 4.82e-07,
+  "PL": "d"
+ },
+ "SF23 10 deg stop: 8 feet, 24 angles": {
+  "channels_y": [
+   10.0,
+   10.0
+  ],
+  "PFHd": 4.93e-07,
+  "PL": "c"
+ },
+ "SF02b, movement half WITH the sum-of-feet check it relies on (set A 8 ankle bridges, set B 28 pressures)": {
+  "channels_y": [
+   9.4,
+   18.3
+  ],
+  "PFHd": 3.51e-07,
+  "PL": "c"
+ },
+ "SF02b, load half for all eight feet": {
+  "channels_y": [
+   10.8,
+   24.4
+  ],
+  "PFHd": 2.69e-07,
+  "PL": "d"
+ },
+ "SF02b, both halves of one leg in series": {
+  "channels_y": [
+   33.1,
+   33.1
+  ],
+  "PFHd": 1.05e-07,
+  "PL": "d"
+ },
+ "SF02b, movement half, valves of all eight legs": {
+  "channels_y": [
+   8.8,
+   8.8
+  ],
+  "PFHd": 5.38e-07,
+  "PL": "c"
+ },
+ "SF02b, movement half, valves of two legs": {
+  "channels_y": [
+   25.9,
+   25.9
+  ],
+  "PFHd": 1.28e-07,
+  "PL": "d"
+ },
+ "SF02b as filed plus the ten flow limiters of one leg (no second channel exists for them)": {
+  "channels_y": [
+   10.8,
+   10.8
+  ],
+  "PFHd": 4.02e-07,
+  "PL": "d"
+ },
+ "EX4 with all five bridges per set (two pins of two axes, one of one)": {
+  "channels_y": [
+   53.4,
+   53.4
+  ],
+  "PFHd": 6.07e-08,
+  "PL": "e"
+ },
+ "EX4 least pin MTTFd, five bridges, y": 180,
+ "SF02b and SF12, parts 20 % worse": [
+  30.6,
+  1.06e-07,
+  "d"
+ ],
+ "SF02b and SF12, parts 10 % worse": [
+  34.4,
+  9.28e-08,
+  "e"
+ ],
+ "SF02b and SF12, shared cause 3 %": [
+  38.2,
+  1.12e-07,
+  "d"
+ ],
+ "SF02b and SF12, shared cause 5 %": [
+  38.2,
+  1.71e-07,
+  "d"
+ ],
+ "SF02b and SF12, coverage 97 %": [
+  38.2,
+  1.11e-07,
+  "d"
+ ],
+ "SF23, parts 20 % worse": [
+  28.8,
+  1.14e-07,
+  "d"
+ ],
+ "SF23, parts 10 % worse": [
+  32.4,
+  9.94e-08,
+  "e"
+ ],
+ "SF23, shared cause 3 %": [
+  36.0,
+  1.2e-07,
+  "d"
+ ],
+ "SF23, shared cause 5 %": [
+  36.0,
+  1.82e-07,
+  "d"
+ ],
+ "SF23, coverage 97 %": [
+  36.0,
+  1.21e-07,
+  "d"
+ ],
+ "SF04, parts 20 % worse": [
+  50.6,
+  5.58e-08,
+  "e"
+ ],
+ "SF04, parts 10 % worse": [
+  57.0,
+  4.91e-08,
+  "e"
+ ],
+ "SF04, shared cause 3 %": [
+  63.3,
+  6.17e-08,
+  "e"
+ ],
+ "SF04, shared cause 5 %": [
+  63.3,
+  9.74e-08,
+  "e"
+ ],
+ "SF04, coverage 97 %": [
+  63.3,
+  5.44e-08,
+  "d"
+ ],
+ "112 limiters MTTFd y": 1.34,
+ "CCF": {
+  "filed": 80,
+  "without_proven_oil_cleanliness_and_EMC": 55,
+  "needed": 65
+ }
+}

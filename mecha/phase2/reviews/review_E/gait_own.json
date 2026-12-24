@@ -1,0 +1,1794 @@
+{
+ "0 deg pairs ahead, stride 1.1": {
+  "stand": 2.375,
+  "lost": 0.77,
+  "foot": 183.486,
+  "foot_lost": 259.365,
+  "at": [
+   0,
+   0,
+   5.0,
+   "L1+R4"
+  ],
+  "lost_at": [
+   0,
+   0,
+   6.0,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.501,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "0 deg pairs astern, stride 1.1": {
+  "stand": 2.375,
+  "lost": 0.77,
+  "foot": 183.487,
+  "foot_lost": 259.365,
+  "at": [
+   0,
+   0,
+   7.0,
+   "L1+R4"
+  ],
+  "lost_at": [
+   0,
+   0,
+   6.0,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.501,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "0 deg pairs sideways 0.5": {
+  "stand": 2.597,
+  "lost": 0.871,
+  "foot": 174.748,
+  "foot_lost": 250.174,
+  "at": [
+   0,
+   0,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   0,
+   0,
+   7.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    8.276,
+    10.66
+   ],
+   "reach": [
+    1.28,
+    1.773
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "0 deg pairs turn 6 deg a cycle": {
+  "stand": 2.61,
+  "lost": 0.839,
+  "foot": 168.136,
+  "foot_lost": 238.164,
+  "at": [
+   0,
+   0,
+   1.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   0,
+   0,
+   1.0,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    4.898,
+    14.33
+   ],
+   "reach": [
+    1.321,
+    1.732
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "0 deg pairs start and stop ahead 1.1": {
+  "stand": 2.375,
+  "lost": 0.75,
+  "foot": 185.82,
+  "foot_lost": 259.365,
+  "at": [
+   0,
+   0,
+   9.0,
+   "L1+R4"
+  ],
+  "lost_at": [
+   0,
+   0,
+   3.0,
+   "L2+R3 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.501,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "0 deg pairs start sideways 0.5": {
+  "stand": 2.597,
+  "lost": 0.865,
+  "foot": 175.735,
+  "foot_lost": 250.174,
+  "at": [
+   0,
+   0,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   0,
+   0,
+   4.0,
+   "L1+R4 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    8.276,
+    10.66
+   ],
+   "reach": [
+    1.28,
+    1.773
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "10 deg pairs ahead, stride 1.1": {
+  "stand": 2.129,
+  "lost": 0.563,
+  "foot": 202.759,
+  "foot_lost": 287.46,
+  "at": [
+   10,
+   195,
+   5.0,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   135,
+   6.0,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.779
+   ],
+   "reach": [
+    1.474,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "10 deg pairs astern, stride 1.1": {
+  "stand": 2.129,
+  "lost": 0.563,
+  "foot": 202.759,
+  "foot_lost": 287.46,
+  "at": [
+   10,
+   195,
+   7.0,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   135,
+   6.0,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.779
+   ],
+   "reach": [
+    1.474,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "10 deg pairs sideways 0.5": {
+  "stand": 2.347,
+  "lost": 0.662,
+  "foot": 196.004,
+  "foot_lost": 273.545,
+  "at": [
+   10,
+   150,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   135,
+   7.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    7.253,
+    11.662
+   ],
+   "reach": [
+    1.253,
+    1.791
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "10 deg pairs turn 6 deg a cycle": {
+  "stand": 2.361,
+  "lost": 0.631,
+  "foot": 190.232,
+  "foot_lost": 261.268,
+  "at": [
+   10,
+   165,
+   1.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   135,
+   4.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    3.88,
+    15.086
+   ],
+   "reach": [
+    1.292,
+    1.753
+   ],
+   "depth": [
+    1.191,
+    2.209
+   ]
+  }
+ },
+ "10 deg pairs start and stop ahead 1.1": {
+  "stand": 2.129,
+  "lost": 0.544,
+  "foot": 203.561,
+  "foot_lost": 292.681,
+  "at": [
+   10,
+   195,
+   9.0,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   225,
+   3.0,
+   "L2+R3 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.779
+   ],
+   "reach": [
+    1.474,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "10 deg pairs start sideways 0.5": {
+  "stand": 2.347,
+  "lost": 0.657,
+  "foot": 196.727,
+  "foot_lost": 273.545,
+  "at": [
+   10,
+   150,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   225,
+   4.0,
+   "L1+R4 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    7.253,
+    11.662
+   ],
+   "reach": [
+    1.253,
+    1.791
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "25 deg ahead 1.0": {
+  "stand": 1.982,
+  "lost": 0.369,
+  "foot": 239.952,
+  "foot_lost": 321.947,
+  "at": [
+   25,
+   150,
+   16.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   135,
+   16.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -12.922,
+    31.041
+   ],
+   "reach": [
+    1.218,
+    1.896
+   ],
+   "depth": [
+    1.199,
+    2.201
+   ]
+  }
+ },
+ "25 deg astern 1.0": {
+  "stand": 1.982,
+  "lost": 0.386,
+  "foot": 239.952,
+  "foot_lost": 321.947,
+  "at": [
+   25,
+   150,
+   8.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   8.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -12.922,
+    30.542
+   ],
+   "reach": [
+    1.218,
+    1.896
+   ],
+   "depth": [
+    1.201,
+    2.199
+   ]
+  }
+ },
+ "25 deg sideways 0.5": {
+  "stand": 1.758,
+  "lost": 0.337,
+  "foot": 240.248,
+  "foot_lost": 327.001,
+  "at": [
+   25,
+   150,
+   15.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   120,
+   14.0,
+   "R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    0.539,
+    21.185
+   ],
+   "reach": [
+    0.972,
+    2.015
+   ],
+   "depth": [
+    1.189,
+    2.211
+   ]
+  }
+ },
+ "25 deg turn 6 deg": {
+  "stand": 1.917,
+  "lost": 0.437,
+  "foot": 233.847,
+  "foot_lost": 299.644,
+  "at": [
+   25,
+   210,
+   1.0,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   7.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -3.559,
+    25.495
+   ],
+   "reach": [
+    0.989,
+    1.995
+   ],
+   "depth": [
+    1.192,
+    2.208
+   ]
+  }
+ },
+ "25 deg start ahead 1.0": {
+  "stand": 1.829,
+  "lost": 0.29,
+  "foot": 245.163,
+  "foot_lost": 337.181,
+  "at": [
+   25,
+   210,
+   4.0,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   210,
+   4.0,
+   "L1 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    -12.922,
+    30.542
+   ],
+   "reach": [
+    1.217,
+    1.896
+   ],
+   "depth": [
+    1.196,
+    2.204
+   ]
+  }
+ },
+ "25 deg start sideways 0.5": {
+  "stand": 1.757,
+  "lost": 0.288,
+  "foot": 243.981,
+  "foot_lost": 338.977,
+  "at": [
+   25,
+   150,
+   7.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   240,
+   2.0,
+   "L2 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    0.488,
+    21.185
+   ],
+   "reach": [
+    0.972,
+    2.015
+   ],
+   "depth": [
+    1.189,
+    2.211
+   ]
+  }
+ },
+ "25 deg stop ahead 1.0": {
+  "stand": 1.803,
+  "lost": 0.321,
+  "foot": 242.398,
+  "foot_lost": 329.714,
+  "at": [
+   25,
+   150,
+   24.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   24.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -12.922,
+    30.542
+   ],
+   "reach": [
+    1.218,
+    1.896
+   ],
+   "depth": [
+    1.196,
+    2.204
+   ]
+  }
+ },
+ "25 deg stop sideways 0.5": {
+  "stand": 1.761,
+  "lost": 0.283,
+  "foot": 244.472,
+  "foot_lost": 340.348,
+  "at": [
+   25,
+   210,
+   17.0,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   120,
+   22.0,
+   "R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    0.488,
+    21.185
+   ],
+   "reach": [
+    0.972,
+    2.015
+   ],
+   "depth": [
+    1.189,
+    2.211
+   ]
+  }
+ },
+ "25 deg ahead 1.0 at trip": {
+  "stand": 1.911,
+  "lost": 0.297,
+  "foot": 245.59,
+  "foot_lost": 337.316,
+  "at": [
+   25,
+   150,
+   16.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   135,
+   16.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -11.436,
+    29.439
+   ],
+   "reach": [
+    1.273,
+    1.854
+   ],
+   "depth": [
+    1.299,
+    2.101
+   ]
+  }
+ },
+ "25 deg astern 1.0 at trip": {
+  "stand": 1.911,
+  "lost": 0.316,
+  "foot": 245.59,
+  "foot_lost": 337.316,
+  "at": [
+   25,
+   150,
+   8.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   8.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -11.436,
+    29.09
+   ],
+   "reach": [
+    1.273,
+    1.854
+   ],
+   "depth": [
+    1.301,
+    2.099
+   ]
+  }
+ },
+ "25 deg sideways 0.5 at trip": {
+  "stand": 1.686,
+  "lost": 0.265,
+  "foot": 245.971,
+  "foot_lost": 343.249,
+  "at": [
+   25,
+   150,
+   15.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   120,
+   14.0,
+   "R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    2.228,
+    19.187
+   ],
+   "reach": [
+    1.029,
+    1.972
+   ],
+   "depth": [
+    1.291,
+    2.109
+   ]
+  }
+ },
+ "25 deg turn 6 deg at trip": {
+  "stand": 1.846,
+  "lost": 0.366,
+  "foot": 239.659,
+  "foot_lost": 315.082,
+  "at": [
+   25,
+   210,
+   1.0,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   7.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -1.767,
+    23.57
+   ],
+   "reach": [
+    1.044,
+    1.954
+   ],
+   "depth": [
+    1.294,
+    2.106
+   ]
+  }
+ },
+ "25 deg start ahead 1.0 at trip": {
+  "stand": 1.757,
+  "lost": 0.22,
+  "foot": 250.981,
+  "foot_lost": 353.003,
+  "at": [
+   25,
+   210,
+   4.0,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   210,
+   4.0,
+   "L1 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    -11.436,
+    29.09
+   ],
+   "reach": [
+    1.272,
+    1.854
+   ],
+   "depth": [
+    1.296,
+    2.104
+   ]
+  }
+ },
+ "25 deg start sideways 0.5 at trip": {
+  "stand": 1.686,
+  "lost": 0.217,
+  "foot": 249.952,
+  "foot_lost": 355.401,
+  "at": [
+   25,
+   150,
+   7.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   240,
+   2.0,
+   "L2 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    2.126,
+    19.187
+   ],
+   "reach": [
+    1.029,
+    1.972
+   ],
+   "depth": [
+    1.291,
+    2.109
+   ]
+  }
+ },
+ "25 deg stop ahead 1.0 at trip": {
+  "stand": 1.732,
+  "lost": 0.251,
+  "foot": 248.365,
+  "foot_lost": 345.951,
+  "at": [
+   25,
+   150,
+   24.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   24.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -11.436,
+    29.09
+   ],
+   "reach": [
+    1.273,
+    1.854
+   ],
+   "depth": [
+    1.296,
+    2.104
+   ]
+  }
+ },
+ "25 deg stop sideways 0.5 at trip": {
+  "stand": 1.689,
+  "lost": 0.211,
+  "foot": 250.439,
+  "foot_lost": 356.759,
+  "at": [
+   25,
+   210,
+   17.0,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   120,
+   22.0,
+   "R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    2.126,
+    19.187
+   ],
+   "reach": [
+    1.029,
+    1.972
+   ],
+   "depth": [
+    1.291,
+    2.109
+   ]
+  }
+ },
+ "real timing, 0 deg pairs ahead, stride 1.1": {
+  "stand": 2.468,
+  "lost": 0.836,
+  "foot": 176.059,
+  "foot_lost": 250.703,
+  "at": [
+   0,
+   0,
+   4.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   0,
+   0,
+   5.6,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.5,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "real timing, 0 deg pairs astern, stride 1.1": {
+  "stand": 2.468,
+  "lost": 0.836,
+  "foot": 176.059,
+  "foot_lost": 250.703,
+  "at": [
+   0,
+   0,
+   7.0,
+   "L1+R4"
+  ],
+  "lost_at": [
+   0,
+   0,
+   6.0,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.5,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "real timing, 0 deg pairs sideways 0.5": {
+  "stand": 2.616,
+  "lost": 0.901,
+  "foot": 171.488,
+  "foot_lost": 246.037,
+  "at": [
+   0,
+   0,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   0,
+   0,
+   7.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    8.276,
+    10.66
+   ],
+   "reach": [
+    1.28,
+    1.773
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "real timing, 0 deg pairs turn 6 deg a cycle": {
+  "stand": 2.61,
+  "lost": 0.839,
+  "foot": 168.11,
+  "foot_lost": 238.112,
+  "at": [
+   0,
+   0,
+   1.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   0,
+   0,
+   1.0,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    4.349,
+    15.046
+   ],
+   "reach": [
+    1.294,
+    1.76
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "real timing, 0 deg pairs start and stop ahead 1.1": {
+  "stand": 2.468,
+  "lost": 0.81,
+  "foot": 178.964,
+  "foot_lost": 250.703,
+  "at": [
+   0,
+   0,
+   0.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   0,
+   0,
+   2.6,
+   "L2+R3 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    -6.727,
+    24.044
+   ],
+   "reach": [
+    1.5,
+    1.685
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "real timing, 0 deg pairs start sideways 0.5": {
+  "stand": 2.616,
+  "lost": 0.893,
+  "foot": 172.817,
+  "foot_lost": 246.037,
+  "at": [
+   0,
+   0,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   0,
+   0,
+   4.0,
+   "L1+R4 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    8.276,
+    10.66
+   ],
+   "reach": [
+    1.28,
+    1.773
+   ],
+   "depth": [
+    1.7,
+    1.7
+   ]
+  }
+ },
+ "real timing, 10 deg pairs ahead, stride 1.1": {
+  "stand": 2.222,
+  "lost": 0.627,
+  "foot": 196.304,
+  "foot_lost": 274.796,
+  "at": [
+   10,
+   195,
+   4.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   135,
+   5.6,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.813
+   ],
+   "reach": [
+    1.473,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "real timing, 10 deg pairs astern, stride 1.1": {
+  "stand": 2.222,
+  "lost": 0.627,
+  "foot": 196.304,
+  "foot_lost": 274.796,
+  "at": [
+   10,
+   195,
+   7.0,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   135,
+   6.0,
+   "L4+R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.813
+   ],
+   "reach": [
+    1.473,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "real timing, 10 deg pairs sideways 0.5": {
+  "stand": 2.366,
+  "lost": 0.692,
+  "foot": 192.752,
+  "foot_lost": 266.45,
+  "at": [
+   10,
+   150,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   135,
+   7.0,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    7.253,
+    11.662
+   ],
+   "reach": [
+    1.251,
+    1.791
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "real timing, 10 deg pairs turn 6 deg a cycle": {
+  "stand": 2.362,
+  "lost": 0.632,
+  "foot": 190.206,
+  "foot_lost": 261.178,
+  "at": [
+   10,
+   165,
+   1.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   135,
+   3.6,
+   "L3+R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    3.344,
+    15.815
+   ],
+   "reach": [
+    1.265,
+    1.78
+   ],
+   "depth": [
+    1.191,
+    2.209
+   ]
+  }
+ },
+ "real timing, 10 deg pairs start and stop ahead 1.1": {
+  "stand": 2.222,
+  "lost": 0.602,
+  "foot": 198.166,
+  "foot_lost": 277.569,
+  "at": [
+   10,
+   195,
+   8.6,
+   "L1+R4"
+  ],
+  "lost_at": [
+   10,
+   225,
+   2.6,
+   "L2+R3 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    -7.607,
+    24.813
+   ],
+   "reach": [
+    1.472,
+    1.71
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "real timing, 10 deg pairs start sideways 0.5": {
+  "stand": 2.366,
+  "lost": 0.684,
+  "foot": 193.869,
+  "foot_lost": 266.45,
+  "at": [
+   10,
+   150,
+   5.0,
+   "L4+R1"
+  ],
+  "lost_at": [
+   10,
+   225,
+   4.0,
+   "L1+R4 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    7.253,
+    11.662
+   ],
+   "reach": [
+    1.252,
+    1.791
+   ],
+   "depth": [
+    1.194,
+    2.206
+   ]
+  }
+ },
+ "real timing, 25 deg ahead 1.0": {
+  "stand": 1.995,
+  "lost": 0.383,
+  "foot": 238.956,
+  "foot_lost": 319.378,
+  "at": [
+   25,
+   150,
+   15.61,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   135,
+   15.61,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -12.9,
+    31.023
+   ],
+   "reach": [
+    1.22,
+    1.911
+   ],
+   "depth": [
+    1.159,
+    2.241
+   ]
+  }
+ },
+ "real timing, 25 deg astern 1.0": {
+  "stand": 1.995,
+  "lost": 0.4,
+  "foot": 238.956,
+  "foot_lost": 319.378,
+  "at": [
+   25,
+   150,
+   8.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   8.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -12.9,
+    30.521
+   ],
+   "reach": [
+    1.22,
+    1.911
+   ],
+   "depth": [
+    1.159,
+    2.241
+   ]
+  }
+ },
+ "real timing, 25 deg sideways 0.5": {
+  "stand": 1.766,
+  "lost": 0.344,
+  "foot": 239.633,
+  "foot_lost": 324.943,
+  "at": [
+   25,
+   150,
+   15.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   120,
+   14.0,
+   "R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    0.562,
+    20.869
+   ],
+   "reach": [
+    0.996,
+    2.014
+   ],
+   "depth": [
+    1.189,
+    2.211
+   ]
+  }
+ },
+ "real timing, 25 deg turn 6 deg": {
+  "stand": 1.918,
+  "lost": 0.438,
+  "foot": 233.829,
+  "foot_lost": 299.663,
+  "at": [
+   25,
+   210,
+   0.61,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   7.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -3.248,
+    25.071
+   ],
+   "reach": [
+    0.996,
+    2.008
+   ],
+   "depth": [
+    1.191,
+    2.209
+   ]
+  }
+ },
+ "real timing, 25 deg start ahead 1.0": {
+  "stand": 1.842,
+  "lost": 0.305,
+  "foot": 244.148,
+  "foot_lost": 334.527,
+  "at": [
+   25,
+   210,
+   3.61,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   210,
+   3.61,
+   "L1 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    -12.9,
+    30.521
+   ],
+   "reach": [
+    1.218,
+    1.911
+   ],
+   "depth": [
+    1.159,
+    2.241
+   ]
+  }
+ },
+ "real timing, 25 deg start sideways 0.5": {
+  "stand": 1.764,
+  "lost": 0.298,
+  "foot": 243.1,
+  "foot_lost": 336.214,
+  "at": [
+   25,
+   150,
+   7.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   240,
+   1.61,
+   "L2 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    0.512,
+    20.869
+   ],
+   "reach": [
+    0.996,
+    2.014
+   ],
+   "depth": [
+    1.189,
+    2.211
+   ]
+  }
+ },
+ "real timing, 25 deg stop ahead 1.0": {
+  "stand": 1.824,
+  "lost": 0.338,
+  "foot": 240.589,
+  "foot_lost": 326.587,
+  "at": [
+   25,
+   150,
+   23.61,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   23.61,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -12.9,
+    30.521
+   ],
+   "reach": [
+    1.22,
+    1.911
+   ],
+   "depth": [
+    1.159,
+    2.241
+   ]
+  }
+ },
+ "real timing, 25 deg stop sideways 0.5": {
+  "stand": 1.764,
+  "lost": 0.313,
+  "foot": 242.514,
+  "foot_lost": 330.012,
+  "at": [
+   25,
+   210,
+   16.61,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   120,
+   22.0,
+   "R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    0.562,
+    20.869
+   ],
+   "reach": [
+    0.996,
+    2.014
+   ],
+   "depth": [
+    1.189,
+    2.211
+   ]
+  }
+ },
+ "real timing, 25 deg ahead 1.0 at trip": {
+  "stand": 1.923,
+  "lost": 0.311,
+  "foot": 244.611,
+  "foot_lost": 334.794,
+  "at": [
+   25,
+   150,
+   15.61,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   135,
+   15.61,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -11.417,
+    29.425
+   ],
+   "reach": [
+    1.276,
+    1.868
+   ],
+   "depth": [
+    1.267,
+    2.133
+   ]
+  }
+ },
+ "real timing, 25 deg astern 1.0 at trip": {
+  "stand": 1.923,
+  "lost": 0.33,
+  "foot": 244.611,
+  "foot_lost": 334.794,
+  "at": [
+   25,
+   150,
+   8.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   8.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -11.417,
+    29.072
+   ],
+   "reach": [
+    1.276,
+    1.868
+   ],
+   "depth": [
+    1.267,
+    2.133
+   ]
+  }
+ },
+ "real timing, 25 deg sideways 0.5 at trip": {
+  "stand": 1.694,
+  "lost": 0.273,
+  "foot": 245.369,
+  "foot_lost": 341.202,
+  "at": [
+   25,
+   150,
+   15.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   120,
+   14.0,
+   "R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    2.264,
+    18.901
+   ],
+   "reach": [
+    1.05,
+    1.971
+   ],
+   "depth": [
+    1.291,
+    2.109
+   ]
+  }
+ },
+ "real timing, 25 deg turn 6 deg at trip": {
+  "stand": 1.846,
+  "lost": 0.367,
+  "foot": 239.64,
+  "foot_lost": 315.105,
+  "at": [
+   25,
+   210,
+   0.61,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   7.0,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -1.552,
+    23.156
+   ],
+   "reach": [
+    1.048,
+    1.967
+   ],
+   "depth": [
+    1.293,
+    2.107
+   ]
+  }
+ },
+ "real timing, 25 deg start ahead 1.0 at trip": {
+  "stand": 1.771,
+  "lost": 0.234,
+  "foot": 249.98,
+  "foot_lost": 350.39,
+  "at": [
+   25,
+   210,
+   3.61,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   210,
+   3.61,
+   "L1 up, lose L2"
+  ],
+  "range": {
+   "yaw": [
+    -11.417,
+    29.072
+   ],
+   "reach": [
+    1.274,
+    1.868
+   ],
+   "depth": [
+    1.267,
+    2.133
+   ]
+  }
+ },
+ "real timing, 25 deg start sideways 0.5 at trip": {
+  "stand": 1.693,
+  "lost": 0.227,
+  "foot": 249.071,
+  "foot_lost": 352.64,
+  "at": [
+   25,
+   150,
+   7.0,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   240,
+   1.61,
+   "L2 up, lose L1"
+  ],
+  "range": {
+   "yaw": [
+    2.164,
+    18.901
+   ],
+   "reach": [
+    1.05,
+    1.971
+   ],
+   "depth": [
+    1.291,
+    2.109
+   ]
+  }
+ },
+ "real timing, 25 deg stop ahead 1.0 at trip": {
+  "stand": 1.753,
+  "lost": 0.268,
+  "foot": 246.378,
+  "foot_lost": 342.814,
+  "at": [
+   25,
+   150,
+   23.61,
+   "R1"
+  ],
+  "lost_at": [
+   25,
+   150,
+   23.61,
+   "R1 up, lose R2"
+  ],
+  "range": {
+   "yaw": [
+    -11.417,
+    29.072
+   ],
+   "reach": [
+    1.276,
+    1.868
+   ],
+   "depth": [
+    1.267,
+    2.133
+   ]
+  }
+ },
+ "real timing, 25 deg stop sideways 0.5 at trip": {
+  "stand": 1.692,
+  "lost": 0.242,
+  "foot": 248.442,
+  "foot_lost": 345.913,
+  "at": [
+   25,
+   210,
+   16.61,
+   "L1"
+  ],
+  "lost_at": [
+   25,
+   120,
+   22.0,
+   "R2 up, lose R1"
+  ],
+  "range": {
+   "yaw": [
+    2.264,
+    18.901
+   ],
+   "reach": [
+    1.05,
+    1.971
+   ],
+   "depth": [
+    1.291,
+    2.109
+   ]
+  }
+ }
+}
