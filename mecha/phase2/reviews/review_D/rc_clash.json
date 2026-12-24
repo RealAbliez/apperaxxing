@@ -1,0 +1,500 @@
+{
+ "mass": {
+  "boom": 2196.5,
+  "elbow_pin": 80.7,
+  "stick_cylinder_base_pin": 89.6,
+  "lift_pins": 81.4,
+  "stick": 1035.2,
+  "tail_pin": 60.3,
+  "tilt_base_pin": 48.7,
+  "hitch": 484.1,
+  "wrist_load_pins": 47.3,
+  "tilt_load_pin": 62.8,
+  "cutter": 8559.1,
+  "lift_cylinder_L": 230.7,
+  "lift_rod_L": 170.6,
+  "lift_cylinder_R": 230.7,
+  "lift_rod_R": 170.6,
+  "stick_cylinder": 400.0,
+  "stick_rod": 313.0,
+  "tilt_cylinder": 212.7,
+  "tilt_rod": 101.8
+ },
+ "overlap_mm3": {
+  "mine 0": {
+   "deg": [
+    7.6,
+    -54.2,
+    -82.0
+   ],
+   "pairs": 31,
+   "found": {}
+  },
+  "mine 1": {
+   "deg": [
+    -0.5,
+    -90.3,
+    -104.1
+   ],
+   "pairs": 31,
+   "found": {}
+  },
+  "mine 2": {
+   "deg": [
+    2.8,
+    -88.3,
+    -101.3
+   ],
+   "pairs": 31,
+   "found": {}
+  },
+  "mine 3": {
+   "deg": [
+    47.6,
+    -24.6,
+    -56.1
+   ],
+   "pairs": 35,
+   "found": {}
+  },
+  "all closed": {
+   "deg": [
+    78.2,
+    56.2,
+    45.5
+   ],
+   "pairs": 40,
+   "found": {}
+  },
+  "all open": {
+   "deg": [
+    -2.9,
+    -104.3,
+    -157.6
+   ],
+   "pairs": 33,
+   "found": {}
+  },
+  "H low (as filed)": {
+   "deg": [
+    8.1,
+    -47.5,
+    -90.0
+   ],
+   "pairs": 31,
+   "found": {}
+  }
+ },
+ "gaps": {
+  "stick_cylinder_base_pin/stick_cylinder": [
+   0.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "lift_pins/lift_rod_L": [
+   0.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "lift_pins/lift_rod_R": [
+   0.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "tail_pin/stick_rod": [
+   0.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "tilt_base_pin/tilt_cylinder": [
+   0.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "tilt_load_pin/tilt_rod": [
+   0.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "lift_cylinder_L/lift_rod_L": [
+   0.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "lift_cylinder_R/lift_rod_R": [
+   0.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "stick_cylinder/stick_rod": [
+   0.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "tilt_cylinder/tilt_rod": [
+   0.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "boom/stick": [
+   10.0,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "boom/lift_cylinder_L": [
+   10.0,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "boom/lift_rod_L": [
+   10.0,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "boom/lift_cylinder_R": [
+   10.0,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "boom/lift_rod_R": [
+   10.0,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "stick/hitch": [
+   10.0,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "stick/wrist_load_pins": [
+   10.5,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "elbow_pin/stick": [
+   13.0,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "stick/tilt_cylinder": [
+   24.2,
+   [
+    63,
+    6,
+    -6
+   ]
+  ],
+  "boom/stick_cylinder": [
+   48.0,
+   [
+    78,
+    56,
+    24
+   ]
+  ],
+  "stick/stick_cylinder": [
+   50.8,
+   [
+    -3,
+    -25,
+    -57
+   ]
+  ],
+  "stick/stick_rod": [
+   75.0,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "hitch/tilt_cylinder": [
+   83.2,
+   [
+    63,
+    6,
+    -6
+   ]
+  ],
+  "stick/tilt_rod": [
+   84.0,
+   [
+    63,
+    6,
+    -6
+   ]
+  ],
+  "lift_pins/lift_cylinder_L": [
+   95.9,
+   [
+    -3,
+    -25,
+    -57
+   ]
+  ],
+  "lift_pins/lift_cylinder_R": [
+   95.9,
+   [
+    -3,
+    -25,
+    -57
+   ]
+  ],
+  "boom/cab": [
+   100.0,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "tilt_load_pin/tilt_cylinder": [
+   101.4,
+   [
+    63,
+    6,
+    -6
+   ]
+  ],
+  "tail_pin/stick_cylinder": [
+   110.9,
+   [
+    -3,
+    -25,
+    -57
+   ]
+  ],
+  "stick_cylinder_base_pin/cab": [
+   115.0,
+   [
+    38,
+    -64,
+    -96
+   ]
+  ],
+  "boom/stick_rod": [
+   127.4,
+   [
+    -3,
+    -25,
+    -57
+   ]
+  ],
+  "lift_pins/stick": [
+   133.1,
+   [
+    78,
+    -23,
+    -55
+   ]
+  ],
+  "hitch/tilt_rod": [
+   138.0,
+   [
+    31,
+    -27,
+    -51
+   ]
+  ],
+  "stick/tilt_load_pin": [
+   144.5,
+   [
+    63,
+    6,
+    -6
+   ]
+  ],
+  "stick/cutter": [
+   162.0,
+   [
+    51,
+    -29,
+    -76
+   ]
+  ],
+  "stick/lift_rod_L": [
+   178.4,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "stick/lift_rod_R": [
+   178.4,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "boom/tilt_cylinder": [
+   222.6,
+   [
+    63,
+    6,
+    -6
+   ]
+  ],
+  "elbow_pin/tilt_cylinder": [
+   233.9,
+   [
+    63,
+    6,
+    -6
+   ]
+  ],
+  "stick_rod/tilt_cylinder": [
+   241.8,
+   [
+    0,
+    -92,
+    -122
+   ]
+  ]
+ },
+ "cab": {
+  "boom/cab": [
+   100.0,
+   [
+    -3,
+    -104,
+    -136
+   ]
+  ],
+  "stick_cylinder_base_pin/cab": [
+   115.0,
+   [
+    38,
+    -64,
+    -96
+   ]
+  ],
+  "stick/cab": [
+   281.7,
+   [
+    78,
+    56,
+    24
+   ]
+  ],
+  "stick_cylinder/cab": [
+   291.4,
+   [
+    78,
+    -23,
+    -55
+   ]
+  ],
+  "tail_pin/cab": [
+   315.1,
+   [
+    78,
+    56,
+    24
+   ]
+  ],
+  "stick_rod/cab": [
+   360.0,
+   [
+    78,
+    16,
+    -16
+   ]
+  ],
+  "lift_cylinder_L/cab": [
+   622.3,
+   [
+    78,
+    56,
+    24
+   ]
+  ],
+  "lift_rod_L/cab": [
+   745.0,
+   [
+    78,
+    56,
+    24
+   ]
+  ],
+  "tilt_base_pin/cab": [
+   770.0,
+   [
+    78,
+    56,
+    24
+   ]
+  ],
+  "tilt_cylinder/cab": [
+   781.9,
+   [
+    78,
+    56,
+    24
+   ]
+  ],
+  "lift_pins/cab": [
+   894.8,
+   [
+    78,
+    -23,
+    -55
+   ]
+  ]
+ }
+}

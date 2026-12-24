@@ -1,0 +1,542 @@
+{
+ "boom, elbow side force shared by both fork arms (as H), 8 %": {
+  "fork plate inside at the lift boss step": {
+   "across at corner line": [
+    2273,
+    89
+   ],
+   "along": [
+    3000000000000,
+    32
+   ],
+   "shear": [
+    3000000000000,
+    3
+   ],
+   "across 8 mm off": [
+    3539,
+    104
+   ],
+   "across 12 mm off": [
+    5807,
+    94
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    40
+   ]
+  },
+  "foot plate inside at the diaphragm ledge": {
+   "across at corner line": [
+    108141,
+    52
+   ],
+   "along": [
+    3000000000000,
+    10
+   ],
+   "shear": [
+    3000000000000,
+    16
+   ],
+   "across 8 mm off": [
+    1111996,
+    57
+   ],
+   "across 12 mm off": [
+    4406081,
+    54
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    16
+   ]
+  }
+ },
+ "boom, elbow side force shared by both fork arms (as H), 5 %": {
+  "fork plate inside at the lift boss step": {
+   "across at corner line": [
+    1142,
+    116
+   ],
+   "along": [
+    120105029,
+    39
+   ],
+   "shear": [
+    3000000000000,
+    3
+   ],
+   "across 8 mm off": [
+    1630,
+    134
+   ],
+   "across 12 mm off": [
+    2420,
+    122
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    49
+   ]
+  },
+  "foot plate inside at the diaphragm ledge": {
+   "across at corner line": [
+    26194,
+    62
+   ],
+   "along": [
+    3000000000000,
+    12
+   ],
+   "shear": [
+    3000000000000,
+    20
+   ],
+   "across 8 mm off": [
+    88962,
+    69
+   ],
+   "across 12 mm off": [
+    185561,
+    64
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    19
+   ]
+  }
+ },
+ "boom, all on one fork arm (one thrust washer), 8 %": {
+  "fork plate inside at the lift boss step": {
+   "across at corner line": [
+    516,
+    139
+   ],
+   "along": [
+    710213,
+    45
+   ],
+   "shear": [
+    3000000000000,
+    3
+   ],
+   "across 8 mm off": [
+    698,
+    161
+   ],
+   "across 12 mm off": [
+    972,
+    146
+   ],
+   "along 8 mm off": [
+    610817,
+    58
+   ]
+  },
+  "foot plate inside at the diaphragm ledge": {
+   "across at corner line": [
+    10238,
+    66
+   ],
+   "along": [
+    3000000000000,
+    12
+   ],
+   "shear": [
+    3000000000000,
+    21
+   ],
+   "across 8 mm off": [
+    24782,
+    74
+   ],
+   "across 12 mm off": [
+    45157,
+    69
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    19
+   ]
+  }
+ },
+ "boom, all on one fork arm (one thrust washer), 5 %": {
+  "fork plate inside at the lift boss step": {
+   "across at corner line": [
+    253,
+    190
+   ],
+   "along": [
+    40022,
+    58
+   ],
+   "shear": [
+    3000000000000,
+    4
+   ],
+   "across 8 mm off": [
+    340,
+    220
+   ],
+   "across 12 mm off": [
+    466,
+    199
+   ],
+   "along 8 mm off": [
+    36310,
+    75
+   ]
+  },
+  "foot plate inside at the diaphragm ledge": {
+   "across at corner line": [
+    4241,
+    86
+   ],
+   "along": [
+    3000000000000,
+    15
+   ],
+   "shear": [
+    3000000000000,
+    27
+   ],
+   "across 8 mm off": [
+    8450,
+    97
+   ],
+   "across 12 mm off": [
+    12754,
+    90
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    25
+   ]
+  }
+ },
+ "boom, 4 x drum speed": {
+  "fork plate inside at the lift boss step": {
+   "across at corner line": [
+    118945,
+    55
+   ],
+   "along": [
+    113923041,
+    38
+   ],
+   "shear": [
+    3000000000000,
+    3
+   ],
+   "across 8 mm off": [
+    204875,
+    66
+   ],
+   "across 12 mm off": [
+    536417,
+    59
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    43
+   ]
+  },
+  "foot plate inside at the diaphragm ledge": {
+   "across at corner line": [
+    41539,
+    53
+   ],
+   "along": [
+    3000000000000,
+    11
+   ],
+   "shear": [
+    3000000000000,
+    18
+   ],
+   "across 8 mm off": [
+    1065434,
+    57
+   ],
+   "across 12 mm off": [
+    2829452,
+    55
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    17
+   ]
+  }
+ },
+ "hitch, tilt pin loose in its bosses, 8 %": {
+  "end of low ledge": {
+   "across at corner line": [
+    1079,
+    117
+   ],
+   "along": [
+    3000000000000,
+    22
+   ],
+   "shear": [
+    3000000000000,
+    12
+   ],
+   "across 8 mm off": [
+    2079,
+    126
+   ],
+   "across 12 mm off": [
+    3658,
+    112
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    24
+   ]
+  },
+  "end of top ledge": {
+   "across at corner line": [
+    3625,
+    94
+   ],
+   "along": [
+    3000000000000,
+    12
+   ],
+   "shear": [
+    3000000000000,
+    8
+   ],
+   "across 8 mm off": [
+    3100,
+    126
+   ],
+   "across 12 mm off": [
+    5879,
+    110
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    17
+   ]
+  }
+ },
+ "hitch, tilt pin tight in its bosses, 8 %": {
+  "end of low ledge": {
+   "across at corner line": [
+    1221,
+    117
+   ],
+   "along": [
+    3000000000000,
+    20
+   ],
+   "shear": [
+    3000000000000,
+    11
+   ],
+   "across 8 mm off": [
+    2409,
+    126
+   ],
+   "across 12 mm off": [
+    4306,
+    111
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    24
+   ]
+  },
+  "end of top ledge": {
+   "across at corner line": [
+    687,
+    151
+   ],
+   "along": [
+    3000000000000,
+    24
+   ],
+   "shear": [
+    3000000000000,
+    11
+   ],
+   "across 8 mm off": [
+    602,
+    204
+   ],
+   "across 12 mm off": [
+    937,
+    178
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    31
+   ]
+  }
+ },
+ "hitch, tilt pin loose in its bosses, 5 %": {
+  "end of low ledge": {
+   "across at corner line": [
+    937,
+    125
+   ],
+   "along": [
+    3000000000000,
+    26
+   ],
+   "shear": [
+    3000000000000,
+    13
+   ],
+   "across 8 mm off": [
+    1745,
+    134
+   ],
+   "across 12 mm off": [
+    2983,
+    119
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    28
+   ]
+  },
+  "end of top ledge": {
+   "across at corner line": [
+    2941,
+    101
+   ],
+   "along": [
+    3000000000000,
+    13
+   ],
+   "shear": [
+    3000000000000,
+    8
+   ],
+   "across 8 mm off": [
+    2531,
+    135
+   ],
+   "across 12 mm off": [
+    4670,
+    118
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    18
+   ]
+  }
+ },
+ "hitch, tilt pin tight in its bosses, 5 %": {
+  "end of low ledge": {
+   "across at corner line": [
+    1032,
+    124
+   ],
+   "along": [
+    3000000000000,
+    25
+   ],
+   "shear": [
+    3000000000000,
+    12
+   ],
+   "across 8 mm off": [
+    1952,
+    134
+   ],
+   "across 12 mm off": [
+    3385,
+    118
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    26
+   ]
+  },
+  "end of top ledge": {
+   "across at corner line": [
+    588,
+    161
+   ],
+   "along": [
+    3000000000000,
+    25
+   ],
+   "shear": [
+    3000000000000,
+    11
+   ],
+   "across 8 mm off": [
+    515,
+    217
+   ],
+   "across 12 mm off": [
+    800,
+    190
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    34
+   ]
+  }
+ },
+ "hitch, 4 x drum speed": {
+  "end of low ledge": {
+   "across at corner line": [
+    730,
+    113
+   ],
+   "along": [
+    3000000000000,
+    16
+   ],
+   "shear": [
+    3000000000000,
+    16
+   ],
+   "across 8 mm off": [
+    1628,
+    121
+   ],
+   "across 12 mm off": [
+    3162,
+    107
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    22
+   ]
+  },
+  "end of top ledge": {
+   "across at corner line": [
+    359,
+    126
+   ],
+   "along": [
+    3000000000000,
+    17
+   ],
+   "shear": [
+    3000000000000,
+    9
+   ],
+   "across 8 mm off": [
+    318,
+    169
+   ],
+   "across 12 mm off": [
+    520,
+    149
+   ],
+   "along 8 mm off": [
+    3000000000000,
+    24
+   ]
+  }
+ }
+}

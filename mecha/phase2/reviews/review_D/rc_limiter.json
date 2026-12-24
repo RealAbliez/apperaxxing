@@ -1,0 +1,90 @@
+{
+ "soft pair 13 mm/s, 89 kN exact": [
+  134.6,
+  "work r4.6 z0.425",
+  -60,
+  300,
+  0.0025,
+  135
+ ],
+ "soft pair, pins 7 kN low": [
+  139.5,
+  "work r4.6 z0.425",
+  -60,
+  300,
+  0.005,
+  140
+ ],
+ "hard pair 10 mm/s, 96 kN, pins 7 kN low": [
+  140.8,
+  "work r4.6 z0.425",
+  -60,
+  300,
+  0.005,
+  141
+ ],
+ "hard pair, pins low, 72 ms": [
+  141.8,
+  "work r4.6 z0.425",
+  -60,
+  300,
+  0.005,
+  142
+ ],
+ "three jammed, shared cap 33.3 mm/s, force trip": [
+  171.6,
+  "work r4.6 z0.425",
+  -60,
+  300,
+  0.005,
+  172
+ ],
+ "same, hard trip 96 kN, pins low, 72 ms": [
+  184.5,
+  "work r4.6 z0.425",
+  -60,
+  300,
+  0.0025,
+  186
+ ],
+ "three jammed, no shared cap 66 mm/s, force trip": [
+  216.6,
+  "r5.32 z0.425",
+  -60,
+  300,
+  0.005,
+  219
+ ],
+ "same, pins low, 72 ms": [
+  241.8,
+  "r5.32 z0.425",
+  -60,
+  300,
+  0.0025,
+  245
+ ],
+ "shared cap, both trips dead, tilt relief 75 bar": [
+  259.9,
+  "work r4.95 z1.0",
+  -60,
+  300,
+  0.015,
+  260
+ ],
+ "shared cap, both trips dead, tilt relief 51 bar": [
+  254.1,
+  "r5.32 z0.425",
+  -60,
+  300,
+  0.01,
+  254
+ ],
+ "soft pair, pins low, legs 1.1 MN/m, 5 %": [
+  147.0,
+  "work r4.6 z0.425",
+  -60,
+  300,
+  0.0,
+  148
+ ]
+}

@@ -1,0 +1,14 @@
+{
+ "damper 0, slope 5 deg, swing 0.15": 135,
+ "damper 0, slope 5 deg, swing 0.3": 176,
+ "damper 0, slope 5 deg, swing 0.5": 230,
+ "damper 0, slope 10 deg, swing 0.15": 173,
+ "damper 0, slope 10 deg, swing 0.3": 214,
+ "damper 0, slope 10 deg, swing 0.5": 268,
+ "damper 1, slope 5 deg, swing 0.15": 112,
+ "damper 1, slope 5 deg, swing 0.3": 131,
+ "damper 1, slope 5 deg, swing 0.5": 156,
+ "damper 1, slope 10 deg, swing 0.15": 150,
+ "damper 1, slope 10 deg, swing 0.3": 169,
+ "damper 1, slope 10 deg, swing 0.5": 194
+}

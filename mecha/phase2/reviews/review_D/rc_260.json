@@ -1,0 +1,272 @@
+{
+ "boom, side force on one side": {
+  "largest_12mm_off": [
+   [
+    647,
+    [
+     2355,
+     258,
+     -267
+    ],
+    [
+     "work r4.8 z5.5",
+     1
+    ],
+    14
+   ],
+   [
+    566,
+    [
+     2430,
+     258,
+     -340
+    ],
+    [
+     "work r4.6 z5.5",
+     1
+    ],
+    16
+   ],
+   [
+    555,
+    [
+     2313,
+     258,
+     -207
+    ],
+    [
+     "work r4.6 z5.5",
+     1
+    ],
+    13
+   ]
+  ],
+  "face_area_over_yield_mm2": 0,
+  "over_yield_farthest_from_edge_mm": 9
+ },
+ "boom, side force shared": {
+  "largest_12mm_off": [
+   [
+    393,
+    [
+     2364,
+     258,
+     -301
+    ],
+    [
+     "work r4.8 z5.5",
+     0
+    ],
+    13
+   ],
+   [
+    371,
+    [
+     2422,
+     258,
+     -347
+    ],
+    [
+     "work r4.6 z5.5",
+     0
+    ],
+    16
+   ],
+   [
+    363,
+    [
+     249,
+     277,
+     -208
+    ],
+    [
+     "r5.32 z0.425",
+     0
+    ],
+    12
+   ]
+  ],
+  "face_area_over_yield_mm2": 0,
+  "over_yield_farthest_from_edge_mm": 0
+ },
+ "hitch, side force on one side": {
+  "largest_12mm_off": [
+   [
+    615,
+    [
+     115,
+     238,
+     -141
+    ],
+    [
+     "r5.32 z6.0",
+     1
+    ],
+    12
+   ],
+   [
+    356,
+    [
+     114,
+     284,
+     -194
+    ],
+    [
+     "work r4.8 z6.0",
+     1
+    ],
+    12
+   ],
+   [
+    340,
+    [
+     -40,
+     254,
+     -58
+    ],
+    [
+     "r5.05 z6.0",
+     -1
+    ],
+    16
+   ]
+  ],
+  "face_area_over_yield_mm2": 276,
+  "over_yield_farthest_from_edge_mm": 8
+ },
+ "hitch, side force shared": {
+  "largest_12mm_off": [
+   [
+    500,
+    [
+     115,
+     238,
+     -141
+    ],
+    [
+     "r5.32 z6.0",
+     0
+    ],
+    12
+   ],
+   [
+    314,
+    [
+     -40,
+     254,
+     -58
+    ],
+    [
+     "r5.05 z6.0",
+     0
+    ],
+    16
+   ],
+   [
+    284,
+    [
+     49,
+     238,
+     -166
+    ],
+    [
+     "r5.32 z6.0",
+     0
+    ],
+    17
+   ]
+  ],
+  "face_area_over_yield_mm2": 32,
+  "over_yield_farthest_from_edge_mm": 6
+ },
+ "stick, side force on one side": {
+  "largest_12mm_off": [
+   [
+    638,
+    [
+     1138,
+     207,
+     -79
+    ],
+    [
+     "work r4.8 z0.425",
+     -1
+    ],
+    21
+   ],
+   [
+    604,
+    [
+     1186,
+     209,
+     71
+    ],
+    [
+     "r4.4 z3.0",
+     -1
+    ],
+    16
+   ],
+   [
+    541,
+    [
+     1247,
+     225,
+     16
+    ],
+    [
+     "r4.4 z3.0",
+     -1
+    ],
+    18
+   ]
+  ],
+  "face_area_over_yield_mm2": 0,
+  "over_yield_farthest_from_edge_mm": 0
+ },
+ "stick, side force shared": {
+  "largest_12mm_off": [
+   [
+    635,
+    [
+     1138,
+     207,
+     -79
+    ],
+    [
+     "work r4.8 z0.425",
+     0
+    ],
+    21
+   ],
+   [
+    602,
+    [
+     1186,
+     209,
+     71
+    ],
+    [
+     "r4.4 z3.0",
+     0
+    ],
+    16
+   ],
+   [
+    536,
+    [
+     1247,
+     225,
+     16
+    ],
+    [
+     "r4.4 z3.0",
+     0
+    ],
+    18
+   ]
+  ],
+  "face_area_over_yield_mm2": 0,
+  "over_yield_farthest_from_edge_mm": 0
+ }
+}

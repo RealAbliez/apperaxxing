@@ -1,4 +1,5 @@
 # Review D: package C, cutting arm and cutter
+> **See "Recheck 1" at the end (package H's new arm, package C repair 1).** It replaces my odds of "about 6 in 10", my false trip counts and my 0.45 s limiter runs below.
 Independent check of `phase2/C_mining_tool` as filed on 24 Dec 2026 (params P2-0.8; P2-0.9 appeared while I worked). Own scripts are in this folder and import no project calculation module. Two results come from C's own functions, run in a scratch copy, and are marked so. Everything is calculation; nothing is tested. "C" is package C.
 
 ## 1. Verdict
@@ -120,3 +121,78 @@ Cylinder statics, reach geometry, cap on jammed feed with one spool, peak at the
 - The tail forging, crack growth, brace arm strength, dust figures, and reach in a solid layout, because no such layout exists.
 - EN 1993-1-9 and other standards: not read. Prices: no quotation or price list was seen.
 - Everything the cutting trial must settle: force swing, scatter, damping, rate, strength limit.
+
+# Recheck 1: package H's new arm and package C's repair 1
+
+## R1. Verdict
+**The new arm can be built and is strong enough statically. Its fatigue life is not shown.** H's 3 067 h rests on an error in the size of the pick scatter, which I made first and H's script repeats. Put right, H's own model gives 2 417 to 2 899 h for hitch and stick, below 3 000. **Package C's repair holds, and on the chance of meeting R11 C is right and I was wrong.**
+
+## R2. My earlier findings
+| Finding | Status | Evidence, my numbers |
+|---|---|---|
+| C1 parts overlap | **Closed** | H's STEP bodies, moved by my own kinematics to four random poses, both ends of the range and H's toe pose: no overlap volume. 60 more poses for gaps: smallest moving gap 10 mm (`rc_clash.py`). Slewed arm against legs still needs the interlock, as H says |
+| C2 tilt horn 631 MPa | **Closed for strength** | Horn is gone; hitch solid model, 12 mm or more from edges: 356 MPa or less at 260 kN outside the ledge corner |
+| M1 lift lugs outside the webs | **Closed** | Cross tube through both side plates. Foot plate range 61 to 66 MPa against H's 68 |
+| M2 fillet weld roots | **Closed on paper** | No fillet or partial welds left; three one-sided closing welds at class 71. Not modelled by me; needs the weld drawing and ultrasonic test |
+| M3 three jammed spools | **Closed once the cap is fitted** | 172 and 185 kN with the cap (C 177, 187); 217 and 242 without it (C 224, 240) |
+| M4 false trips | **Closed, with push easing** | Section R5 |
+| M5 R11 marked "Pass" | **Closed** | Now "Fail; calculated, not proven" |
+| M6 slewing at twice drum speed | **Closed once fitted** | Damper and 5 deg levelling: 112 / 131 / 156 kNm at 15 / 30 / 50 % swing (C 108 / 126 / 151); relief holds 147. Damper alone fails from about 15 % |
+| Cab gap 59 mm | **Closed, no tolerance** | 100.0 mm in every pose (boss at 350, cab at 450) |
+| M1 not held in all cuts | **Open** | Section R4 |
+
+Cylinder and shoulder forces repeat within 1 %; elbow and wrist come out 7 and 3 % lower because I place the pin force differently: shoulder 1 557 kN a side (H 1 565), pressures 256 / 274 / 248 bar (258 / 275 / 248), self-raise 1.51. Solid masses repeat exactly: 2 196.5 / 1 035.2 / 484.1 kg steel. The tilt rod body in the STEP file is flagged invalid by the modeller; harmless here.
+
+## R3. New findings on package H
+**N1, Major. Pick scatter is too small by the square root of 2, and with it the life fails.** `dyn.py:108` turns a power density into wave heights without the factor 2 under the root. H states 20 % scatter; inside its 0 to 20 Hz band the formula gives 10.8 % where 15.3 is meant. My own `own_dyn.py` has the same mistake, so my earlier agreement with H's method proved nothing on this point. H's own scripts, rerun by me with only that factor changed (`rc_H_scatter.py`):
+
+| Life, h | As filed | Scatter put right |
+|---|---|---|
+| Hitch, 28 / 20 mm mesh | 3 616 / 3 071 | **2 767 / 2 499** |
+| Stick, 34 / 24 mm mesh | 3 952 / 3 578 | **2 736 / 2 417** |
+| Boom, 42 mm mesh | 5 803 | 4 971 |
+
+With 5 % damping it is worse again. "Pass, thin" (`report.md:15`) must become "Fail".
+
+**N2, Major. The governing corners are more sensitive than H shows.** My route: solid elements on H's STEP bodies, own solver, own vibration model and rainflow (`rc_fe.py`, `rc_life.py`), stress read 0.4 and 1.0 plate thicknesses from the corner, H's class 125, scatter put right.
+
+| Spot | My life, h | What it hangs on |
+|---|---|---|
+| Boom fork plate, inside, at the lift boss step (2332, 258, -255) | **2 273** (range 89 MPa; H 7 176, 67 MPa) | Side force shared equally by both fork arms, as H assumes (`dyn.py:123`, E=0) |
+| Same | **516** (139 MPa) | Side force on one fork arm. H's drawing shows a 10 mm side gap with thrust washers, so one arm takes it |
+| Hitch, end of the low ledge | **1 079** (117 MPa) | Flexible cutter body, wrist force at y 250 mm. At H's 261 mm, before the scatter was put right: 5 114 h, 73 MPa against H's 75. With a stiff cutter body the spot is harmless |
+| Hitch, end of the top ledge | 3 625 loose, **687** tight | Whether the bent tilt pin is clamped by its bosses. H leaves this moment out |
+
+My elastic models put the wrist force at 241 to 255 mm. H reads stress beside a ledge, not ahead of its end, which is why its hitch figure jumps between meshes (2 757 / 3 611 / 3 067). H reports that openly; calling 2 % over the limit a pass was not justified. No corner radius is given anywhere, and the CAD corners are sharp: class 125 needs a stated radius.
+**Cure:** tie both fork arms axially at the elbow, state the tilt pin fit, thicken or fade out the three ledge ends, state radii, then rerun.
+
+**N3, Minor. Pins.** H's bending of 535 MPa at 260 kN is right (I get 537), but not "of 900". The parts list names 42CrMo4 at 140 to 160 mm diameter. Published tables put its yield there at about 500 to 550 MPa (trade site copy of EN 10083-3, standard not read). M2 is fine; at 260 kN nothing is left. Name a stronger steel or lower the claim.
+
+## R4. H's own fails, judged
+- **Four times drum speed: a real fail, honestly reported.** I get lift amplification 5.8 (H 5.7) at modes of 4.2 to 5.1 Hz. All swing at that frequency is an extreme case. The spectrum must be measured before the arm is released for full life.
+- **5 % damping: a real fail, and larger than "3 and 5 % in stress"** once N1 is put right.
+- **Crest sump 81.6 kN: right, I get 81.6.** Down and back 91.8 is right too. The mean load of 73 kN is held; peaks at M1 open a relief, so the drum backs off. It costs output, not safety. **Minor, open.**
+
+## R5. Package C repair 1
+- **Limiter, on H's new arm, which C has not run:** soft pair with pins low 139.5 kN (C 139.9), hard pair 140.8 (139.8), 72 ms stop 141.8 (140.9). Limit 141.4. My first runs of 0.45 s were too short, as C says of its own. **With legs of 1.1 MN/m and 5 % damping I get 147 kN:** over M2, below the accidental 200. **Minor.**
+- **False trips:** at 54 kN push the soft pair acts 22 times an hour at 20 % swing with exact pins and 121 with pins high; the hard pair 0.6 and 12. At 48 kN and 20 % swing: 0 to 3. This supports C: large swing needs less push. My earlier counts were too low because of N1.
+- **Output:** the table is sound. My own sum gives 23.7 / 15.3 / 8.2 t/h as the middle of the spread (C 23.6 / 15.4 / 8.3).
+
+**6 in 10 or 18 / 26 / 32 %? C's figure is right for the machine as designed.** Same rock model, same three field results, same spread; losses switched on one by one (`rc_rate.py`):
+
+| Chance of 30 / 20 / 10 t/h, 120 MPa rating | 50 | 75 | 100 MPa |
+|---|---|---|---|
+| Full 150 kW at the picks, nothing held back (my first figure) | 60 % | 57 % | 64 % |
+| Push held down so the force trip does not act | 36 | 33 | 40 |
+| And the feed caps | 25 | 33 | 40 |
+| And thin chips, drive losses: all as C | **18** | **25** | **31** |
+
+My figure left out that the machine cannot push hard enough to use 150 kW. The last step may count drive losses twice, so a fair range is **18 to 25 / 25 to 33 / 31 to 40 %**. **Tell the client: about 1 in 4 at 50 MPa and 1 in 3 at 75 and 100, not 6 in 10.** If the 80 MPa rating is right: about 1 in 5, 1 in 30 and nil. These odds rest on three field results.
+
+## R6. 260 kN with both trips dead
+**Load confirmed:** 260 kN in my simulation, 255 by statics. **"Nothing yields" is nearly right.** Away from corners (12 mm or more) the solid models stay below yield: boom 647 of 690 MPa at the fork plate, stick 638, hitch 615. H's closest point, 614 at the shoulder boss, is a shell effect; I get 226. In the sharp corners small patches do yield, at most 9 mm from the edge and 276 mm2 in the hitch. That does not break the arm once, but the arm must be inspected afterwards. The usual factor of 1.21 is not kept at the surface, as H says, nor on the pins (N3). Cylinder pressure if locked: 545 bar (H 541). **Still open for package B:** relief on the locked side or proof pressure.
+
+## R7. How sure, and not checked
+- My solid solver agrees with a bar by hand within 1 % and with CalculiX solid elements on the hitch (largest force left over 23 N of 100 000). Hitch at 32 and 24 mm mesh differs by 13 % in range at the low ledge; the boom fork plate was read on one mesh, 30 mm refined to 14.
+- Not checked: roll-over case, the open fork solid model, hoses, slewed clash against legs, welds one by one, life of the stick by my own solid model, cutter bolts, price list, EN standards.
+- Rerun of H's functions (`rc_H_scatter.py`) is H's code, not mine; all else is my own.
