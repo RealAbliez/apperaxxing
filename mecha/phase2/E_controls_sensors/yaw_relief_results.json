@@ -1,0 +1,479 @@
+{
+ "76.5 t": {
+  "cases": 706048,
+  "over_a_relief_with_equal_sharing": 0,
+  "no_balance_found": 0,
+  "highest_yaw_bar_equal_sharing": 285,
+  "yaw_bar_needed_with_best_sharing": 0,
+  "by_manoeuvre": {
+   "ahead, stride 1.0": {
+    "yaw_bar_equal": 261,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "astern, stride 1.0": {
+    "yaw_bar_equal": 261,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways left, stride 0.5": {
+    "yaw_bar_equal": 256,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways right, stride 0.5": {
+    "yaw_bar_equal": 256,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn left, 6 deg": {
+    "yaw_bar_equal": 254,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn right, 6 deg": {
+    "yaw_bar_equal": 254,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve right, stride 0.6": {
+    "yaw_bar_equal": 258,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve left, stride 0.6": {
+    "yaw_bar_equal": 257,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "ahead, stride 1.0, other trip": {
+    "yaw_bar_equal": 257,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "astern, stride 1.0, other trip": {
+    "yaw_bar_equal": 257,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways left, stride 0.5, other trip": {
+    "yaw_bar_equal": 243,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways right, stride 0.5, other trip": {
+    "yaw_bar_equal": 243,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn left, 6 deg, other trip": {
+    "yaw_bar_equal": 240,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn right, 6 deg, other trip": {
+    "yaw_bar_equal": 241,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve right, stride 0.6, other trip": {
+    "yaw_bar_equal": 245,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve left, stride 0.6, other trip": {
+    "yaw_bar_equal": 244,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "along a 0.5 m step": {
+    "yaw_bar_equal": 258,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "along a 0.5 m step, other trip": {
+    "yaw_bar_equal": 253,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across a 0.5 m step": {
+    "yaw_bar_equal": 285,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across a 0.5 m step, other trip": {
+    "yaw_bar_equal": 280,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across toe and crest": {
+    "yaw_bar_equal": 255,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across toe and crest, other trip": {
+    "yaw_bar_equal": 250,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   }
+  },
+  "first_without_balance": [],
+  "loads_after_the_loss": {
+   "solved": 149,
+   "tried": 150,
+   "yaw_bar_without_relief": 240.61,
+   "yaw_bar": 240.61,
+   "hip_knee_bar": 178.55,
+   "foot_kN": 364.95,
+   "foot_kN_without_relief": 364.95,
+   "side_kN": 120.69,
+   "side_kN_without_relief": 120.69,
+   "yaw_turn_deg": 0.0,
+   "foot_moves_mm_yaw": 0.0,
+   "foot_moves_mm_hip": 0.0,
+   "foot_moves_mm_knee": 0.0,
+   "foot_slips_mm": 96.86,
+   "body_moves_mm": 38.66,
+   "kkt_mm": 0.0,
+   "worst_foot": "curve right, stride 0.6, R2 up, t 23.0, then lose R1, push down"
+  },
+  "peak_as_1.30_times_static": {
+   "solved": 149,
+   "tried": 150,
+   "yaw_opens_in": 20,
+   "yaw_bar_without_relief": 315.41,
+   "yaw_bar": 304.0,
+   "hip_knee_bar": 235.06,
+   "foot_kN": 476.25,
+   "foot_kN_without_relief": 476.25,
+   "side_moment_kNm": 298.66,
+   "side_moment_kNm_without_relief": 309.23,
+   "yaw_turn_deg": 0.27,
+   "foot_moves_mm_yaw": 9.27,
+   "foot_moves_mm_hip": 0.0,
+   "foot_moves_mm_knee": 0.0,
+   "foot_slips_mm": 152.03,
+   "body_moves_mm": 59.2,
+   "kkt_mm": 0.0,
+   "worst_turn": "across a 0.5 m step, L1 up, t 10.0, then lose L2, push down"
+  }
+ },
+ "78.0 t": {
+  "cases": 706048,
+  "over_a_relief_with_equal_sharing": 0,
+  "no_balance_found": 0,
+  "highest_yaw_bar_equal_sharing": 290,
+  "yaw_bar_needed_with_best_sharing": 0,
+  "by_manoeuvre": {
+   "ahead, stride 1.0": {
+    "yaw_bar_equal": 266,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "astern, stride 1.0": {
+    "yaw_bar_equal": 266,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways left, stride 0.5": {
+    "yaw_bar_equal": 261,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways right, stride 0.5": {
+    "yaw_bar_equal": 261,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn left, 6 deg": {
+    "yaw_bar_equal": 259,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn right, 6 deg": {
+    "yaw_bar_equal": 259,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve right, stride 0.6": {
+    "yaw_bar_equal": 263,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve left, stride 0.6": {
+    "yaw_bar_equal": 262,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "ahead, stride 1.0, other trip": {
+    "yaw_bar_equal": 262,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "astern, stride 1.0, other trip": {
+    "yaw_bar_equal": 262,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways left, stride 0.5, other trip": {
+    "yaw_bar_equal": 247,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways right, stride 0.5, other trip": {
+    "yaw_bar_equal": 247,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn left, 6 deg, other trip": {
+    "yaw_bar_equal": 245,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn right, 6 deg, other trip": {
+    "yaw_bar_equal": 245,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve right, stride 0.6, other trip": {
+    "yaw_bar_equal": 250,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve left, stride 0.6, other trip": {
+    "yaw_bar_equal": 249,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "along a 0.5 m step": {
+    "yaw_bar_equal": 263,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "along a 0.5 m step, other trip": {
+    "yaw_bar_equal": 258,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across a 0.5 m step": {
+    "yaw_bar_equal": 290,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across a 0.5 m step, other trip": {
+    "yaw_bar_equal": 285,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across toe and crest": {
+    "yaw_bar_equal": 260,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across toe and crest, other trip": {
+    "yaw_bar_equal": 254,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   }
+  },
+  "first_without_balance": [],
+  "loads_after_the_loss": {
+   "solved": 149,
+   "tried": 150,
+   "yaw_bar_without_relief": 245.32,
+   "yaw_bar": 245.32,
+   "hip_knee_bar": 182.05,
+   "foot_kN": 372.1,
+   "foot_kN_without_relief": 372.1,
+   "side_kN": 123.05,
+   "side_kN_without_relief": 123.05,
+   "yaw_turn_deg": 0.0,
+   "foot_moves_mm_yaw": 0.0,
+   "foot_moves_mm_hip": 0.0,
+   "foot_moves_mm_knee": 0.0,
+   "foot_slips_mm": 98.76,
+   "body_moves_mm": 39.42,
+   "kkt_mm": 0.0,
+   "worst_foot": "curve right, stride 0.6, R2 up, t 23.0, then lose R1, push down"
+  },
+  "peak_as_1.30_times_static": {
+   "solved": 148,
+   "tried": 150,
+   "yaw_opens_in": 20,
+   "yaw_bar_without_relief": 321.6,
+   "yaw_bar": 304.0,
+   "hip_knee_bar": 239.67,
+   "foot_kN": 485.58,
+   "foot_kN_without_relief": 485.58,
+   "side_moment_kNm": 298.66,
+   "side_moment_kNm_without_relief": 315.3,
+   "yaw_turn_deg": 0.42,
+   "foot_moves_mm_yaw": 14.29,
+   "foot_moves_mm_hip": 0.0,
+   "foot_moves_mm_knee": 0.0,
+   "foot_slips_mm": 166.61,
+   "body_moves_mm": 64.78,
+   "kkt_mm": 0.0,
+   "worst_turn": "across a 0.5 m step, L1 up, t 10.0, then lose L2, push down"
+  }
+ },
+ "80.0 t": {
+  "cases": 706048,
+  "over_a_relief_with_equal_sharing": 0,
+  "no_balance_found": 0,
+  "highest_yaw_bar_equal_sharing": 298,
+  "yaw_bar_needed_with_best_sharing": 0,
+  "by_manoeuvre": {
+   "ahead, stride 1.0": {
+    "yaw_bar_equal": 273,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "astern, stride 1.0": {
+    "yaw_bar_equal": 273,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways left, stride 0.5": {
+    "yaw_bar_equal": 268,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways right, stride 0.5": {
+    "yaw_bar_equal": 268,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn left, 6 deg": {
+    "yaw_bar_equal": 266,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn right, 6 deg": {
+    "yaw_bar_equal": 266,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve right, stride 0.6": {
+    "yaw_bar_equal": 269,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve left, stride 0.6": {
+    "yaw_bar_equal": 268,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "ahead, stride 1.0, other trip": {
+    "yaw_bar_equal": 269,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "astern, stride 1.0, other trip": {
+    "yaw_bar_equal": 269,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways left, stride 0.5, other trip": {
+    "yaw_bar_equal": 254,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "sideways right, stride 0.5, other trip": {
+    "yaw_bar_equal": 254,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn left, 6 deg, other trip": {
+    "yaw_bar_equal": 251,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "turn right, 6 deg, other trip": {
+    "yaw_bar_equal": 252,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve right, stride 0.6, other trip": {
+    "yaw_bar_equal": 256,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "curve left, stride 0.6, other trip": {
+    "yaw_bar_equal": 255,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "along a 0.5 m step": {
+    "yaw_bar_equal": 270,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "along a 0.5 m step, other trip": {
+    "yaw_bar_equal": 264,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across a 0.5 m step": {
+    "yaw_bar_equal": 298,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across a 0.5 m step, other trip": {
+    "yaw_bar_equal": 292,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across toe and crest": {
+    "yaw_bar_equal": 267,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   },
+   "across toe and crest, other trip": {
+    "yaw_bar_equal": 261,
+    "yaw_bar_best": 0,
+    "cases_over": 0
+   }
+  },
+  "first_without_balance": [],
+  "loads_after_the_loss": {
+   "solved": 147,
+   "tried": 150,
+   "yaw_bar_without_relief": 251.61,
+   "yaw_bar": 251.61,
+   "hip_knee_bar": 186.72,
+   "foot_kN": 381.65,
+   "foot_kN_without_relief": 381.65,
+   "side_kN": 126.21,
+   "side_kN_without_relief": 126.21,
+   "yaw_turn_deg": 0.0,
+   "foot_moves_mm_yaw": 0.0,
+   "foot_moves_mm_hip": 0.0,
+   "foot_moves_mm_knee": 0.0,
+   "foot_slips_mm": 101.29,
+   "body_moves_mm": 40.43,
+   "kkt_mm": 0.0,
+   "worst_foot": "curve right, stride 0.6, R2 up, t 23.0, then lose R1, push down"
+  },
+  "peak_as_1.30_times_static": {
+   "solved": 149,
+   "tried": 150,
+   "yaw_opens_in": 44,
+   "yaw_bar_without_relief": 329.84,
+   "yaw_bar": 304.0,
+   "hip_knee_bar": 245.81,
+   "foot_kN": 498.03,
+   "foot_kN_without_relief": 498.03,
+   "side_moment_kNm": 298.66,
+   "side_moment_kNm_without_relief": 323.38,
+   "yaw_turn_deg": 0.62,
+   "foot_moves_mm_yaw": 21.14,
+   "foot_moves_mm_hip": 0.0,
+   "foot_moves_mm_knee": 0.0,
+   "foot_slips_mm": 187.07,
+   "body_moves_mm": 72.54,
+   "kkt_mm": 0.0,
+   "worst_turn": "across a 0.5 m step, L1 up, t 11.0, then lose L2, push down"
+  }
+ }
+}

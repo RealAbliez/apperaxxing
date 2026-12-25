@@ -1,4 +1,4 @@
-"""Package E: released leg pose envelope for package B (cylinder sizing). Replays every released manoeuvre of gait_starts.py and gait_check.py, normal and at the 21 deg lean trip, and lists
+"""Package E: released leg pose envelope for package B (cylinder sizing). Replays every released manoeuvre of gait_starts.py and gait_check.py, normal and at the 21 deg lean trip, with the setting of repair 2 and the slope setting of repair 3, and lists
 by ankle height which reach is used, the hip and knee pin-to-pin lengths and the pressures at the leg-loss loads (settled 356, peak 463 kN). Then the rule the software enforces: what the strokes and
 the 280 bar limit allow. Heights are ankle below hip joint in body axes. Writes pose_envelope.csv, pose_envelope_poses.csv and envelope_results.json. About 40 s"""
 import json,time,csv; import gait_check as G; import gait_starts as S; from gait_check import *
@@ -21,7 +21,14 @@ def allm():
     G.LEV=LEV
     for dg in (0,10): take(f'pairs, {dg} deg',lambda: sum((S.run(kw_,o_,0.,dg,range(0,360,30),n=12,r=4) for kw_,o_ in ((dict(stride=G.STRL,N=4),PAIR),(dict(stride=G.STRL,N=4,dirn=math.pi),PAIR[::-1]),(dict(stride=.5,dirn=rd(90),N=4),PAIR),(dict(stride=.5,dirn=rd(-90),N=4),PAIR),(dict(stride=0,turn=rd(6),N=4),PAIR),(dict(stride=0,turn=-rd(6),N=4),PAIR))),[]))
     take('0.5 m step, level',lambda: [cross(None,h,s_,up=.1) for h in (-5,0,5) for s_ in (1,-1)])
-allm(); A=np.concatenate([a for _,a in ALLP]); r,h,tl=A.T; L={j:cl(j,r,h) for j in CYL}; hb,kb=pr(r,h,F4_,tl); hk,kk=pr(r,h,FPK,tl); rng=lambda x:[round(float(np.nanmin(x)),3),round(float(np.nanmax(x)),3)]
+def slopes():      # slope setting of repair 3 (lower_body.py): uphill 0.30 with trips at 0.26 and 0.34, feet 0.10 m ahead, 0.17 m higher sideways and turning, 0.2 m raised at steps, toe and crest
+    import lower_body as LB
+    G.LEV=rd(25-TRIP); dl=LB.setm()
+    for sh in (.26,.34):
+        for i in range(8): take(f'slope setting, trip {sh:.2f}, '+S.MAN[i][0],LB.man(i,sh,-.17 if i in (2,3,4,5) else 0,dl))
+        take(f'slope setting, trip {sh:.2f}, along a 0.5 m step',LB.steps(sh,.2,dl,.6)); take(f'slope setting, trip {sh:.2f}, across toe and crest',LB.crest(sh,.2,dl)); take(f'slope setting, trip {sh-.12:.2f}, across a 0.5 m step',LB.across(sh-.12,.2,dl))
+    G.LEV=LEV
+allm(); slopes(); A=np.concatenate([a for _,a in ALLP]); r,h,tl=A.T; L={j:cl(j,r,h) for j in CYL}; hb,kb=pr(r,h,F4_,tl); hk,kk=pr(r,h,FPK,tl); rng=lambda x:[round(float(np.nanmin(x)),3),round(float(np.nanmax(x)),3)]
 def corners(j):
     x=[cl(j,r+a,np.clip(h+b,.77,2.63)) for a in (-PLACE,0,PLACE) for b in (-ROUGH,0,ROUGH)]; return [round(float(min(np.nanmin(y) for y in x)),3),round(float(max(np.nanmax(y) for y in x)),3)]
 W_='used_with_0.15_rough_ground_and_0.05_placing_m'; O['poses']=len(A); O['pin_to_pin_available_m']={j:list(LIM[j]) for j in CYL}

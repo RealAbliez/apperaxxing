@@ -1,31 +1,31 @@
 {
- "set A fault, any one limiter jammed wide open, 76.5 t, level and 10 deg": {
-  "settled_kN": 291,
-  "peak_kN": 314,
-  "sink_mm": 3.5,
+ "set A fault, any hip limiter jammed wide open, 80 t, level and 10 deg": {
+  "settled_kN": 320,
+  "peak_kN": 340,
+  "sink_mm": 3.6,
   "each_seed_settled": [
-   286,
-   282,
-   282,
-   291
+   313,
+   314,
+   313,
+   320
   ],
   "each_seed_peak": [
-   304,
-   314,
-   314,
-   313
+   333,
+   333,
+   332,
+   340
   ],
-  "body_shift_mm": 22,
-  "foot_slip_mm": 27,
+  "body_shift_mm": 23,
+  "foot_slip_mm": 31,
   "lean_deg": 0.1,
-  "lowest_margin_m": 2.27,
-  "runs": 185910,
-  "poses": 684,
+  "lowest_margin_m": 2.06,
+  "runs": 74338,
+  "poses": 640,
   "of": 684,
   "random_faults_over": 0.0,
   "worst": {
    "settled": [
-    "10 deg, uphill 180, ahead, landing",
+    "10 deg, uphill 225, ahead, landing",
     1.0,
     [
      "-nn",
@@ -35,6 +35,196 @@
      "+nn",
      "+nn",
      "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 225, ahead, landing",
+    1.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 90, ahead",
+    2.0,
+    [
+     "-nn",
+     "-nn",
+     "0nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 0, start and stop",
+    5.0,
+    [
+     "+nn",
+     "0nn",
+     "-nn",
+     "0nn",
+     "0nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "set B fault, any knee or yaw limiter jammed wide open, 80 t, level and 10 deg": {
+  "settled_kN": 328,
+  "peak_kN": 414,
+  "sink_mm": 5.3,
+  "each_seed_settled": [
+   328,
+   308,
+   321,
+   319
+  ],
+  "each_seed_peak": [
+   414,
+   399,
+   412,
+   390
+  ],
+  "body_shift_mm": 59,
+  "foot_slip_mm": 152,
+  "lean_deg": 0.16,
+  "lowest_margin_m": 2.02,
+  "runs": 65519,
+  "poses": 381,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 225, sideways, landing",
+    1.0,
+    [
+     "n++",
+     "n+-",
+     "n-n",
+     "n--",
+     "n+-",
+     "n+-",
+     "n--",
+     "n--"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 135, ahead",
+    1.5,
+    [
+     "n++",
+     "n++",
+     "n++",
+     "n++",
+     "n-n",
+     "n-0"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "0 deg, uphill 0, sideways",
+    2.0,
+    [
+     "n+-",
+     "n--",
+     "n--",
+     "n--",
+     "n-+",
+     "n-+"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 0, start and stop",
+    5.0,
+    [
+     "n+-",
+     "n-+",
+     "n+-",
+     "n++",
+     "n-+",
+     "n-+"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "one spool sticks and its own limiter is jammed wide open, 80 t, level and 10 deg": {
+  "settled_kN": 323,
+  "peak_kN": 337,
+  "sink_mm": 3.8,
+  "each_seed_settled": [
+   323,
+   300,
+   308,
+   319
+  ],
+  "each_seed_peak": [
+   337,
+   331,
+   333,
+   333
+  ],
+  "body_shift_mm": 37,
+  "foot_slip_mm": 220,
+  "lean_deg": 0.12,
+  "lowest_margin_m": 2.05,
+  "runs": 43427,
+  "poses": 684,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 270, sideways, landing",
+    2.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+n",
      "nnn"
     ],
     [
@@ -43,15 +233,207 @@
     ]
    ],
    "peak": [
-    "10 deg, uphill 180, ahead, landing",
+    "10 deg, uphill 270, sideways, landing",
     2.0,
     [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+n",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 135, sideways",
+    2.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "n-n",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 180, ahead",
+    0.5,
+    [
+     "nn+",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "V3 stuck open, set A fault, package B's first circuit (two caps side by side, check), 80 t, level and 10 deg": {
+  "settled_kN": 366,
+  "peak_kN": 409,
+  "sink_mm": 3.2,
+  "each_seed_settled": [
+   366,
+   359,
+   362,
+   358
+  ],
+  "each_seed_peak": [
+   409,
+   400,
+   400,
+   398
+  ],
+  "body_shift_mm": 26,
+  "foot_slip_mm": 37,
+  "lean_deg": 0.14,
+  "lowest_margin_m": 2.06,
+  "runs": 63336,
+  "poses": 602,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 225, ahead, landing",
+    1.0,
+    [
+     "-nn",
      "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 225, ahead, landing",
+    1.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 270, ahead",
+    0.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 0, start and stop",
+    5.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "nnn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "V3 stuck open, one cap jammed to pass 110 l/min at 216 bar, set A fault, 80 t, level and 10 deg": {
+  "settled_kN": 372,
+  "peak_kN": 423,
+  "sink_mm": 3.3,
+  "each_seed_settled": [
+   367,
+   372,
+   359,
+   358
+  ],
+  "each_seed_peak": [
+   411,
+   423,
+   409,
+   381
+  ],
+  "body_shift_mm": 28,
+  "foot_slip_mm": 36,
+  "lean_deg": 0.14,
+  "lowest_margin_m": 2.06,
+  "runs": 48813,
+  "poses": 522,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
      "+nn",
      "+nn",
      "-nn",
      "+nn",
-     "0nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "nnn",
      "-nn",
      "-nn"
     ],
@@ -61,7 +443,3818 @@
     ]
    ],
    "sink": [
-    "10 deg, uphill 90, ahead",
+    "10 deg, uphill 135, ahead",
+    2.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 0, start and stop",
+    5.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "V3 stuck open, one cap jammed to pass 139 l/min at 216 bar, set A fault, 80 t, level and 10 deg": {
+  "settled_kN": 383,
+  "peak_kN": 435,
+  "sink_mm": 3.2,
+  "each_seed_settled": [
+   378,
+   383,
+   372,
+   373
+  ],
+  "each_seed_peak": [
+   427,
+   435,
+   418,
+   423
+  ],
+  "body_shift_mm": 28,
+  "foot_slip_mm": 40,
+  "lean_deg": 0.15,
+  "lowest_margin_m": 2.05,
+  "runs": 44361,
+  "poses": 495,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "0nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 45, ahead",
+    1.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 0, start and stop",
+    5.0,
+    [
+     "+nn",
+     "0nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "V3 stuck open, one cap jammed to pass 180 l/min at 216 bar, set A fault, 80 t, level and 10 deg": {
+  "settled_kN": 395,
+  "peak_kN": 451,
+  "sink_mm": 3.3,
+  "each_seed_settled": [
+   395,
+   395,
+   395,
+   395
+  ],
+  "each_seed_peak": [
+   449,
+   446,
+   451,
+   451
+  ],
+  "body_shift_mm": 30,
+  "foot_slip_mm": 46,
+  "lean_deg": 0.15,
+  "lowest_margin_m": 2.06,
+  "runs": 40386,
+  "poses": 470,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 90, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "nnn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 270, ahead, landing",
+    1.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "nnn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 135, ahead",
+    2.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 315, start and stop",
+    5.0,
+    [
+     "0nn",
+     "+nn",
+     "-nn",
+     "0nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "V3 stuck open, one cap jammed to pass 283 l/min at 216 bar, set A fault, 80 t, level and 10 deg": {
+  "settled_kN": 432,
+  "peak_kN": 499,
+  "sink_mm": 3.3,
+  "each_seed_settled": [
+   413,
+   429,
+   431,
+   432
+  ],
+  "each_seed_peak": [
+   488,
+   488,
+   499,
+   485
+  ],
+  "body_shift_mm": 34,
+  "foot_slip_mm": 56,
+  "lean_deg": 0.19,
+  "lowest_margin_m": 2.05,
+  "runs": 45010,
+  "poses": 481,
+  "of": 684,
+  "random_faults_over": 0.03418,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 270, ahead",
+    1.5,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "nnn",
+     "0nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 270, ahead",
+    0.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "0nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 45, ahead",
+    2.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 0, start and stop",
+    5.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "V3 stuck open, set A fault, caps in pairs in series (either may be jammed), 80 t, level and 10 deg": {
+  "settled_kN": 365,
+  "peak_kN": 410,
+  "sink_mm": 3.3,
+  "each_seed_settled": [
+   360,
+   365,
+   359,
+   342
+  ],
+  "each_seed_peak": [
+   403,
+   410,
+   399,
+   381
+  ],
+  "body_shift_mm": 27,
+  "foot_slip_mm": 37,
+  "lean_deg": 0.13,
+  "lowest_margin_m": 2.06,
+  "runs": 65251,
+  "poses": 612,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 45, ahead",
+    3.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 315, start and stop",
+    5.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "nnn",
+     "nnn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "V3 stuck open, set A fault, oil out, no check valve (D-44 as first drawn), 80 t, level and 10 deg": {
+  "settled_kN": 393,
+  "peak_kN": 470,
+  "sink_mm": 7.6,
+  "each_seed_settled": [
+   373,
+   381,
+   373,
+   393
+  ],
+  "each_seed_peak": [
+   470,
+   458,
+   458,
+   458
+  ],
+  "body_shift_mm": 38,
+  "foot_slip_mm": 53,
+  "lean_deg": 0.3,
+  "lowest_margin_m": 2.06,
+  "runs": 52411,
+  "poses": 564,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 315, ahead",
+    1.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 45, ahead",
+    0.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 270, ahead",
+    3.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 0, start and stop",
+    5.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "both holding stages of one leg held open by dirt, set A, a hip cylinder of it keeps moving until the rails are empty, 300 ms, 80 t, level and 10 deg": {
+  "settled_kN": 464,
+  "peak_kN": 600,
+  "sink_mm": 2.7,
+  "each_seed_settled": [
+   464,
+   454,
+   454,
+   445
+  ],
+  "each_seed_peak": [
+   600,
+   567,
+   569,
+   580
+  ],
+  "body_shift_mm": 63,
+  "foot_slip_mm": 87,
+  "lean_deg": 0.28,
+  "lowest_margin_m": 2.01,
+  "runs": 41147,
+  "poses": 684,
+  "of": 684,
+  "random_faults_over": 0.00392,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 90, sideways, landing",
+    3.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 90, sideways, landing",
+    3.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 0, ahead",
+    3.0,
+    [
+     "nnn",
+     "nnn",
+     "-nn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 180, ahead",
+    0.5,
+    [
+     "nnn",
+     "-nn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "both holding stages of one leg held open by dirt, set A, a hip cylinder of it keeps moving until the rails are empty, 600 ms, 80 t, level and 10 deg": {
+  "settled_kN": 445,
+  "peak_kN": 535,
+  "sink_mm": 4.4,
+  "each_seed_settled": [
+   443,
+   445,
+   445,
+   445
+  ],
+  "each_seed_peak": [
+   535,
+   523,
+   509,
+   519
+  ],
+  "body_shift_mm": 97,
+  "foot_slip_mm": 130,
+  "lean_deg": 0.7,
+  "lowest_margin_m": 1.94,
+  "runs": 35657,
+  "poses": 684,
+  "of": 684,
+  "random_faults_over": 0.01001,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 90, sideways",
+    0.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 90, sideways, landing",
+    3.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 315, ahead",
+    0.0,
+    [
+     "nnn",
+     "nnn",
+     "-nn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 180, ahead",
+    0.5,
+    [
+     "-nn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "both holding stages of one leg held open by dirt, set B, a knee or yaw cylinder of it keeps moving until the rails are empty, 300 ms, 80 t, level and 10 deg": {
+  "settled_kN": 390,
+  "peak_kN": 408,
+  "sink_mm": 3.8,
+  "each_seed_settled": [
+   390,
+   389,
+   378,
+   390
+  ],
+  "each_seed_peak": [
+   408,
+   404,
+   404,
+   408
+  ],
+  "body_shift_mm": 92,
+  "foot_slip_mm": 219,
+  "lean_deg": 0.18,
+  "lowest_margin_m": 1.99,
+  "runs": 38853,
+  "poses": 684,
+  "of": 684,
+  "random_faults_over": 0.00016,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 270, sideways, landing",
+    2.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+-",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 270, sideways, landing",
+    2.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n++",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 45, sideways",
+    1.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "n-+",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 225, ahead",
+    0.5,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+-",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "both holding stages of one leg held open by dirt, set B, a knee or yaw cylinder of it keeps moving until the rails are empty, 600 ms, 80 t, level and 10 deg": {
+  "settled_kN": 479,
+  "peak_kN": 586,
+  "sink_mm": 4.3,
+  "each_seed_settled": [
+   471,
+   479,
+   466,
+   479
+  ],
+  "each_seed_peak": [
+   572,
+   586,
+   534,
+   543
+  ],
+  "body_shift_mm": 234,
+  "foot_slip_mm": 407,
+  "lean_deg": 0.39,
+  "lowest_margin_m": 1.9,
+  "runs": 36416,
+  "poses": 669,
+  "of": 684,
+  "random_faults_over": 0.00913,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 225, sideways, eight feet",
+    2.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+-",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 270, sideways, eight feet",
+    2.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n++",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 90, sideways",
+    2.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n--"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 225, ahead",
+    0.5,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+-",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "set A fault, any hip limiter jammed wide open, 80 t, 25 deg": {
+  "settled_kN": 354,
+  "peak_kN": 366,
+  "sink_mm": 3.2,
+  "each_seed_settled": [
+   353,
+   334,
+   315,
+   354
+  ],
+  "each_seed_peak": [
+   366,
+   346,
+   330,
+   366
+  ],
+  "body_shift_mm": 33,
+  "foot_slip_mm": 54,
+  "lean_deg": 0.06,
+  "lowest_margin_m": 1.71,
+  "runs": 49125,
+  "poses": 604,
+  "of": 1280,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 0, ahead",
+    3.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "nnn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "set B fault, any knee or yaw limiter jammed wide open, 80 t, 25 deg": {
+  "settled_kN": 364,
+  "peak_kN": 411,
+  "sink_mm": 4.4,
+  "each_seed_settled": [
+   329,
+   353,
+   325,
+   364
+  ],
+  "each_seed_peak": [
+   411,
+   380,
+   370,
+   402
+  ],
+  "body_shift_mm": 53,
+  "foot_slip_mm": 89,
+  "lean_deg": 0.12,
+  "lowest_margin_m": 1.7,
+  "runs": 49795,
+  "poses": 323,
+  "of": 1280,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 0, turning",
+    4.0,
+    [
+     "n+-",
+     "n+-",
+     "n-+",
+     "n-+",
+     "n--",
+     "n--",
+     "n++"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 315, turning",
+    4.5,
+    [
+     "n+-",
+     "n--",
+     "n--",
+     "n-+",
+     "n--",
+     "n--",
+     "n++"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 270, sideways",
+    0.0,
+    [
+     "n--",
+     "n++",
+     "n+n",
+     "n-+",
+     "n--",
+     "n--",
+     "n+-"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "n-0",
+     "nnn",
+     "n-0",
+     "n0n",
+     "nn-",
+     "n-+",
+     "nn+"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "one spool sticks and its own limiter is jammed wide open, 80 t, 25 deg": {
+  "settled_kN": 353,
+  "peak_kN": 416,
+  "sink_mm": 3.3,
+  "each_seed_settled": [
+   344,
+   353,
+   348,
+   351
+  ],
+  "each_seed_peak": [
+   409,
+   416,
+   409,
+   409
+  ],
+  "body_shift_mm": 49,
+  "foot_slip_mm": 92,
+  "lean_deg": 0.13,
+  "lowest_margin_m": 1.7,
+  "runs": 41253,
+  "poses": 1260,
+  "of": 1280,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 225, ahead, landing",
+    4.0,
+    [
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 45, sideways, landing",
+    5.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+n"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 270, sideways",
+    7.5,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n-n",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "nnn",
+     "nn+",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "V3 stuck open, set A fault, package B's first circuit (two caps side by side, check), 80 t, 25 deg": {
+  "settled_kN": 430,
+  "peak_kN": 467,
+  "sink_mm": 3.1,
+  "each_seed_settled": [
+   430,
+   428,
+   422,
+   421
+  ],
+  "each_seed_peak": [
+   463,
+   467,
+   456,
+   439
+  ],
+  "body_shift_mm": 44,
+  "foot_slip_mm": 73,
+  "lean_deg": 0.09,
+  "lowest_margin_m": 1.7,
+  "runs": 55047,
+  "poses": 648,
+  "of": 1280,
+  "random_faults_over": 0.00182,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 225, ahead, landing",
+    4.0,
+    [
+     "nnn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 225, ahead",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 180, ahead",
+    4.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "V3 stuck open, one cap jammed to pass 110 l/min at 216 bar, set A fault, 80 t, 25 deg": {
+  "settled_kN": 438,
+  "peak_kN": 490,
+  "sink_mm": 2.3,
+  "each_seed_settled": [
+   434,
+   437,
+   438,
+   436
+  ],
+  "each_seed_peak": [
+   467,
+   490,
+   464,
+   476
+  ],
+  "body_shift_mm": 46,
+  "foot_slip_mm": 73,
+  "lean_deg": 0.1,
+  "lowest_margin_m": 1.7,
+  "runs": 51174,
+  "poses": 599,
+  "of": 1280,
+  "random_faults_over": 0.01671,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 225, start and stop",
+    20.0,
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 225, ahead",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "nnn",
+     "+nn",
+     "+nn",
+     "0nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 0, ahead",
+    3.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "+nn",
+     "0nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "V3 stuck open, one cap jammed to pass 139 l/min at 216 bar, set A fault, 80 t, 25 deg": {
+  "settled_kN": 462,
+  "peak_kN": 528,
+  "sink_mm": 2.6,
+  "each_seed_settled": [
+   452,
+   452,
+   453,
+   462
+  ],
+  "each_seed_peak": [
+   488,
+   497,
+   503,
+   528
+  ],
+  "body_shift_mm": 54,
+  "foot_slip_mm": 78,
+  "lean_deg": 0.13,
+  "lowest_margin_m": 1.7,
+  "runs": 50138,
+  "poses": 580,
+  "of": 1280,
+  "random_faults_over": 0.08363,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "0nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 0, ahead",
+    2.5,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "nnn",
+     "+nn",
+     "0nn",
+     "nnn",
+     "+nn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "V3 stuck open, one cap jammed to pass 180 l/min at 216 bar, set A fault, 80 t, 25 deg": {
+  "settled_kN": 480,
+  "peak_kN": 536,
+  "sink_mm": 2.6,
+  "each_seed_settled": [
+   477,
+   476,
+   480,
+   474
+  ],
+  "each_seed_peak": [
+   523,
+   520,
+   531,
+   536
+  ],
+  "body_shift_mm": 59,
+  "foot_slip_mm": 82,
+  "lean_deg": 0.14,
+  "lowest_margin_m": 1.69,
+  "runs": 57343,
+  "poses": 645,
+  "of": 1280,
+  "random_faults_over": 0.19927,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 90, turning, landing",
+    3.0,
+    [
+     "-nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "nnn",
+     "+nn",
+     "nnn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 180, start and stop, landing",
+    5.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "0nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "V3 stuck open, one cap jammed to pass 283 l/min at 216 bar, set A fault, 80 t, 25 deg": {
+  "settled_kN": 502,
+  "peak_kN": 576,
+  "sink_mm": 2.6,
+  "each_seed_settled": [
+   494,
+   495,
+   492,
+   502
+  ],
+  "each_seed_peak": [
+   561,
+   574,
+   555,
+   576
+  ],
+  "body_shift_mm": 67,
+  "foot_slip_mm": 105,
+  "lean_deg": 0.19,
+  "lowest_margin_m": 1.68,
+  "runs": 59473,
+  "poses": 666,
+  "of": 1280,
+  "random_faults_over": 0.33814,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 270, sideways, eight feet",
+    1.0,
+    [
+     "0nn",
+     "0nn",
+     "0nn",
+     "0nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 270, sideways, eight feet",
+    1.0,
+    [
+     "nnn",
+     "-nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 180, start and stop, landing",
+    1.0,
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "nnn",
+     "nnn",
+     "-nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "-nn",
+     "0nn",
+     "+nn",
+     "0nn",
+     "+nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "V3 stuck open, set A fault, caps in pairs in series (either may be jammed), 80 t, 25 deg": {
+  "settled_kN": 368,
+  "peak_kN": 389,
+  "sink_mm": 2.5,
+  "each_seed_settled": [
+   363,
+   367,
+   368,
+   351
+  ],
+  "each_seed_peak": [
+   377,
+   389,
+   389,
+   364
+  ],
+  "body_shift_mm": 40,
+  "foot_slip_mm": 64,
+  "lean_deg": 0.07,
+  "lowest_margin_m": 1.71,
+  "runs": 73546,
+  "poses": 823,
+  "of": 1280,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 135, ahead, landing",
+    1.0,
+    [
+     "nnn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    1.0,
+    [
+     "nnn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 45, ahead",
+    7.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "V3 stuck open, set A fault, oil out, no check valve (D-44 as first drawn), 80 t, 25 deg": {
+  "settled_kN": 424,
+  "peak_kN": 526,
+  "sink_mm": 7.8,
+  "each_seed_settled": [
+   420,
+   415,
+   424,
+   422
+  ],
+  "each_seed_peak": [
+   504,
+   524,
+   526,
+   526
+  ],
+  "body_shift_mm": 58,
+  "foot_slip_mm": 86,
+  "lean_deg": 0.29,
+  "lowest_margin_m": 1.7,
+  "runs": 72347,
+  "poses": 837,
+  "of": 1280,
+  "random_faults_over": 0.00102,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 315, start and stop",
+    0.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead",
+    7.5,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 135, ahead",
+    3.5,
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "both holding stages of one leg held open by dirt, set A, a hip cylinder of it keeps moving until the rails are empty, 300 ms, 80 t, 25 deg": {
+  "settled_kN": 497,
+  "peak_kN": 639,
+  "sink_mm": 2.5,
+  "each_seed_settled": [
+   497,
+   497,
+   494,
+   484
+  ],
+  "each_seed_peak": [
+   604,
+   600,
+   620,
+   639
+  ],
+  "body_shift_mm": 83,
+  "foot_slip_mm": 113,
+  "lean_deg": 0.31,
+  "lowest_margin_m": 1.71,
+  "runs": 56808,
+  "poses": 1279,
+  "of": 1280,
+  "random_faults_over": 0.00248,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 90, sideways, landing",
+    3.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 0, ahead",
+    7.5,
+    [
+     "-nn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "both holding stages of one leg held open by dirt, set A, a hip cylinder of it keeps moving until the rails are empty, 600 ms, 80 t, 25 deg": {
+  "settled_kN": 497,
+  "peak_kN": 568,
+  "sink_mm": 3.2,
+  "each_seed_settled": [
+   497,
+   497,
+   483,
+   481
+  ],
+  "each_seed_peak": [
+   565,
+   568,
+   565,
+   568
+  ],
+  "body_shift_mm": 113,
+  "foot_slip_mm": 157,
+  "lean_deg": 0.62,
+  "lowest_margin_m": 1.7,
+  "runs": 49469,
+  "poses": 1275,
+  "of": 1280,
+  "random_faults_over": 0.02593,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 90, sideways, landing",
+    3.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 225, sideways, landing",
+    6.0,
+    [
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 180, ahead",
+    7.5,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "-nn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 225, sideways",
+    0.5,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "both holding stages of one leg held open by dirt, set B, a knee or yaw cylinder of it keeps moving until the rails are empty, 300 ms, 80 t, 25 deg": {
+  "settled_kN": 409,
+  "peak_kN": 454,
+  "sink_mm": 6.1,
+  "each_seed_settled": [
+   409,
+   409,
+   389,
+   409
+  ],
+  "each_seed_peak": [
+   453,
+   453,
+   443,
+   454
+  ],
+  "body_shift_mm": 107,
+  "foot_slip_mm": 146,
+  "lean_deg": 0.25,
+  "lowest_margin_m": 1.67,
+  "runs": 52810,
+  "poses": 1195,
+  "of": 1280,
+  "random_faults_over": 0.00016,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 0, sideways, eight feet",
+    5.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+-"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 180, sideways",
+    0.5,
+    [
+     "n++",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 0, ahead, eight feet",
+    7.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n++",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "nnn",
+     "n++",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "both holding stages of one leg held open by dirt, set B, a knee or yaw cylinder of it keeps moving until the rails are empty, 600 ms, 80 t, 25 deg": {
+  "settled_kN": 506,
+  "peak_kN": 553,
+  "sink_mm": 12.2,
+  "each_seed_settled": [
+   500,
+   506,
+   506,
+   497
+  ],
+  "each_seed_peak": [
+   544,
+   552,
+   553,
+   535
+  ],
+  "body_shift_mm": 211,
+  "foot_slip_mm": 281,
+  "lean_deg": 0.5,
+  "lowest_margin_m": 1.63,
+  "runs": 30378,
+  "poses": 952,
+  "of": 1280,
+  "random_faults_over": 0.00896,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 315, sideways, eight feet",
+    5.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+-"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 315, sideways, landing",
+    5.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+-"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 0, ahead",
+    2.5,
+    [
+     "nnn",
+     "n0-",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "nnn",
+     "n++",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "both level valves stuck open, set A fault, 80 t, 25 deg": {
+  "settled_kN": 334,
+  "peak_kN": 349,
+  "sink_mm": 2.5,
+  "each_seed_settled": [
+   334,
+   334,
+   334,
+   319
+  ],
+  "each_seed_peak": [
+   349,
+   349,
+   349,
+   336
+  ],
+  "body_shift_mm": 39,
+  "foot_slip_mm": 59,
+  "lean_deg": 0.08,
+  "lowest_margin_m": 1.71,
+  "runs": 87745,
+  "poses": 937,
+  "of": 1280,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 180, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "0nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 180, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 0, ahead",
+    3.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "both level valves stuck open, set B fault, 80 t, 25 deg": {
+  "settled_kN": 390,
+  "peak_kN": 444,
+  "sink_mm": 13.1,
+  "each_seed_settled": [
+   384,
+   390,
+   386,
+   386
+  ],
+  "each_seed_peak": [
+   431,
+   444,
+   441,
+   444
+  ],
+  "body_shift_mm": 140,
+  "foot_slip_mm": 185,
+  "lean_deg": 0.17,
+  "lowest_margin_m": 1.68,
+  "runs": 57200,
+  "poses": 355,
+  "of": 1280,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 45, turning",
+    4.5,
+    [
+     "n+-",
+     "n+-",
+     "n-+",
+     "n-+",
+     "n--",
+     "n--",
+     "n++"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 0, sideways",
+    4.5,
+    [
+     "n-+",
+     "n-+",
+     "n+-",
+     "n++",
+     "n0+",
+     "n--",
+     "n--"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 180, turning",
+    4.5,
+    [
+     "n0+",
+     "n++",
+     "n-+",
+     "n-+",
+     "n-+",
+     "n+-",
+     "n--"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "n-+",
+     "n--",
+     "n++",
+     "n++",
+     "n+-",
+     "n-+",
+     "n-+"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "both 56 l/min level caps jammed wide open, set A fault late in a landing at 90 %, 80 t, level and 10 deg": {
+  "settled_kN": 419,
+  "peak_kN": 474,
+  "sink_mm": 2.2,
+  "each_seed_settled": [
+   419,
+   419,
+   419,
+   419
+  ],
+  "each_seed_peak": [
+   474,
+   472,
+   472,
+   472
+  ],
+  "body_shift_mm": 43,
+  "foot_slip_mm": 56,
+  "lean_deg": 0.1,
+  "lowest_margin_m": 2.74,
+  "runs": 67913,
+  "poses": 180,
+  "of": 180,
+  "random_faults_over": 0.00277,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 270, start and stop, landing",
+    4.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "nnn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 225, ahead, landing",
+    3.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "0nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 45, ahead, landing",
+    3.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 90, start and stop, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "set A fault late in a landing at 90 %, one cap jammed to pass 110 l/min, 80 t, level and 10 deg": {
+  "settled_kN": 330,
+  "peak_kN": 377,
+  "sink_mm": 2.4,
+  "each_seed_settled": [
+   330,
+   330,
+   330,
+   330
+  ],
+  "each_seed_peak": [
+   377,
+   377,
+   377,
+   377
+  ],
+  "body_shift_mm": 29,
+  "foot_slip_mm": 39,
+  "lean_deg": 0.07,
+  "lowest_margin_m": 2.74,
+  "runs": 69717,
+  "poses": 180,
+  "of": 180,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 225, ahead, landing",
+    3.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "nnn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "nnn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 315, start and stop, landing",
+    4.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 90, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "set A fault late in a landing at 90 %, one cap jammed to pass 139 l/min, 80 t, level and 10 deg": {
+  "settled_kN": 351,
+  "peak_kN": 393,
+  "sink_mm": 2.4,
+  "each_seed_settled": [
+   351,
+   351,
+   351,
+   351
+  ],
+  "each_seed_peak": [
+   393,
+   391,
+   393,
+   391
+  ],
+  "body_shift_mm": 31,
+  "foot_slip_mm": 42,
+  "lean_deg": 0.08,
+  "lowest_margin_m": 2.74,
+  "runs": 63376,
+  "poses": 180,
+  "of": 180,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 225, ahead, landing",
+    3.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "nnn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 225, ahead, landing",
+    1.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 315, start and stop, landing",
+    4.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 90, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "nnn",
+     "-nn",
+     "+nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "set A fault late in a landing at 90 %, one cap jammed to pass 180 l/min, 80 t, level and 10 deg": {
+  "settled_kN": 380,
+  "peak_kN": 419,
+  "sink_mm": 2.4,
+  "each_seed_settled": [
+   380,
+   380,
+   380,
+   380
+  ],
+  "each_seed_peak": [
+   414,
+   419,
+   415,
+   413
+  ],
+  "body_shift_mm": 35,
+  "foot_slip_mm": 46,
+  "lean_deg": 0.08,
+  "lowest_margin_m": 2.74,
+  "runs": 62572,
+  "poses": 180,
+  "of": 180,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 225, start and stop, landing",
+    4.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "nnn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 225, ahead, landing",
+    1.0,
+    [
+     "+nn",
+     "-nn",
+     "nnn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 90, ahead, landing",
+    3.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "0nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 90, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "nnn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "set A fault late in a landing at 90 %, one cap jammed wide open, 283 l/min, 80 t, level and 10 deg": {
+  "settled_kN": 419,
+  "peak_kN": 474,
+  "sink_mm": 2.2,
+  "each_seed_settled": [
+   419,
+   419,
+   419,
+   419
+  ],
+  "each_seed_peak": [
+   474,
+   472,
+   472,
+   472
+  ],
+  "body_shift_mm": 43,
+  "foot_slip_mm": 56,
+  "lean_deg": 0.1,
+  "lowest_margin_m": 2.74,
+  "runs": 69564,
+  "poses": 180,
+  "of": 180,
+  "random_faults_over": 0.00294,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 270, start and stop, landing",
+    4.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "nnn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 225, ahead, landing",
+    3.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "0nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 45, ahead, landing",
+    3.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 90, start and stop, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "set A fault late in a landing at 90 %, caps in pairs in series, one jammed, 80 t, level and 10 deg": {
+  "settled_kN": 311,
+  "peak_kN": 366,
+  "sink_mm": 2.4,
+  "each_seed_settled": [
+   311,
+   311,
+   311,
+   311
+  ],
+  "each_seed_peak": [
+   366,
+   366,
+   366,
+   365
+  ],
+  "body_shift_mm": 27,
+  "foot_slip_mm": 37,
+  "lean_deg": 0.07,
+  "lowest_margin_m": 2.74,
+  "runs": 74372,
+  "poses": 180,
+  "of": 180,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 225, ahead, landing",
+    3.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 45, start and stop, landing",
+    11.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 90, ahead, landing",
+    2.0,
+    [
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "LV1 and LV3 both stuck in the level setting (144 + 28), set A fault late in a landing at 90 %, 80 t, 25 deg": {
+  "settled_kN": 419,
+  "peak_kN": 448,
+  "sink_mm": 2.4,
+  "each_seed_settled": [
+   419,
+   408,
+   419,
+   419
+  ],
+  "each_seed_peak": [
+   448,
+   424,
+   448,
+   448
+  ],
+  "body_shift_mm": 39,
+  "foot_slip_mm": 57,
+  "lean_deg": 0.09,
+  "lowest_margin_m": 2.25,
+  "runs": 68436,
+  "poses": 344,
+  "of": 352,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 315, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 90, turning, landing",
+    1.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "0nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "LV1 or LV3 stuck, the 88 cap of the other stage jammed wide open, set A fault late in a landing at 90 %, 80 t, 25 deg": {
+  "settled_kN": 419,
+  "peak_kN": 448,
+  "sink_mm": 2.4,
+  "each_seed_settled": [
+   419,
+   408,
+   419,
+   419
+  ],
+  "each_seed_peak": [
+   448,
+   424,
+   448,
+   448
+  ],
+  "body_shift_mm": 39,
+  "foot_slip_mm": 57,
+  "lean_deg": 0.09,
+  "lowest_margin_m": 2.25,
+  "runs": 67195,
+  "poses": 344,
+  "of": 352,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 315, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 90, turning, landing",
+    1.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "0nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "set A fault late in a landing at 90 %, one cap jammed to pass 110 l/min, 80 t, 25 deg": {
+  "settled_kN": 430,
+  "peak_kN": 484,
+  "sink_mm": 2.4,
+  "each_seed_settled": [
+   430,
+   429,
+   430,
+   426
+  ],
+  "each_seed_peak": [
+   484,
+   463,
+   484,
+   484
+  ],
+  "body_shift_mm": 43,
+  "foot_slip_mm": 65,
+  "lean_deg": 0.1,
+  "lowest_margin_m": 2.25,
+  "runs": 55361,
+  "poses": 331,
+  "of": 352,
+  "random_faults_over": 0.00287,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 315, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 90, turning, landing",
+    1.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "set A fault late in a landing at 90 %, one cap jammed to pass 139 l/min, 80 t, 25 deg": {
+  "settled_kN": 446,
+  "peak_kN": 507,
+  "sink_mm": 2.5,
+  "each_seed_settled": [
+   446,
+   441,
+   446,
+   446
+  ],
+  "each_seed_peak": [
+   505,
+   494,
+   507,
+   500
+  ],
+  "body_shift_mm": 47,
+  "foot_slip_mm": 73,
+  "lean_deg": 0.12,
+  "lowest_margin_m": 2.25,
+  "runs": 81060,
+  "poses": 350,
+  "of": 352,
+  "random_faults_over": 0.01243,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "+nn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 180, ahead, landing",
+    4.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 90, turning, landing",
+    1.0,
+    [
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "set A fault late in a landing at 90 %, one cap jammed to pass 180 l/min, 80 t, 25 deg": {
+  "settled_kN": 469,
+  "peak_kN": 517,
+  "sink_mm": 2.6,
+  "each_seed_settled": [
+   469,
+   469,
+   469,
+   469
+  ],
+  "each_seed_peak": [
+   515,
+   509,
+   516,
+   517
+  ],
+  "body_shift_mm": 53,
+  "foot_slip_mm": 80,
+  "lean_deg": 0.13,
+  "lowest_margin_m": 2.25,
+  "runs": 77825,
+  "poses": 348,
+  "of": 352,
+  "random_faults_over": 0.0335,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 90, turning, landing",
+    7.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 180, ahead, landing",
+    4.0,
+    [
+     "+nn",
+     "nnn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 90, turning, landing",
+    1.0,
+    [
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "nnn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "set A fault late in a landing at 90 %, one cap jammed wide open, 283 l/min, 80 t, 25 deg": {
+  "settled_kN": 503,
+  "peak_kN": 583,
+  "sink_mm": 2.8,
+  "each_seed_settled": [
+   501,
+   488,
+   501,
+   503
+  ],
+  "each_seed_peak": [
+   583,
+   544,
+   583,
+   572
+  ],
+  "body_shift_mm": 61,
+  "foot_slip_mm": 88,
+  "lean_deg": 0.17,
+  "lowest_margin_m": 2.24,
+  "runs": 81866,
+  "poses": 350,
+  "of": 352,
+  "random_faults_over": 0.05175,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 90, sideways, landing",
+    7.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "0nn",
+     "+nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 180, ahead, landing",
+    4.0,
+    [
+     "+nn",
+     "nnn",
+     "nnn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 90, ahead, landing",
+    6.0,
+    [
+     "nnn",
+     "nnn",
+     "+nn",
+     "0nn",
+     "-nn",
+     "+nn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "set A fault late in a landing at 90 %, caps in pairs in series, one jammed, 80 t, 25 deg": {
+  "settled_kN": 320,
+  "peak_kN": 333,
+  "sink_mm": 2.4,
+  "each_seed_settled": [
+   320,
+   320,
+   320,
+   320
+  ],
+  "each_seed_peak": [
+   333,
+   333,
+   333,
+   333
+  ],
+  "body_shift_mm": 25,
+  "foot_slip_mm": 41,
+  "lean_deg": 0.05,
+  "lowest_margin_m": 2.25,
+  "runs": 89623,
+  "poses": 352,
+  "of": 352,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 180, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 180, ahead, landing",
+    6.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 315, ahead, landing",
+    2.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 90, turning, landing",
+    1.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "set A fault, any hip limiter jammed wide open, 76.5 t, level and 10 deg": {
+  "settled_kN": 314,
+  "peak_kN": 332,
+  "sink_mm": 3.8,
+  "each_seed_settled": [
+   306,
+   308,
+   306,
+   314
+  ],
+  "each_seed_peak": [
+   324,
+   328,
+   325,
+   332
+  ],
+  "body_shift_mm": 25,
+  "foot_slip_mm": 35,
+  "lean_deg": 0.1,
+  "lowest_margin_m": 2.06,
+  "runs": 119171,
+  "poses": 681,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 225, ahead, landing",
+    1.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 225, ahead, landing",
+    1.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 45, ahead",
     2.0,
     [
      "-nn",
@@ -81,11 +4274,11 @@
     5.0,
     [
      "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
      "0nn",
-     "-nn"
+     "-nn",
+     "0nn",
+     "0nn",
+     "+nn"
     ],
     [
      -1.0,
@@ -95,39 +4288,39 @@
   },
   "ok": true
  },
- "set B fault, any one limiter jammed wide open, 76.5 t, level and 10 deg": {
-  "settled_kN": 350,
-  "peak_kN": 427,
-  "sink_mm": 7.0,
+ "set B fault, any knee or yaw limiter jammed wide open, 76.5 t, level and 10 deg": {
+  "settled_kN": 324,
+  "peak_kN": 419,
+  "sink_mm": 5.7,
   "each_seed_settled": [
-   339,
-   347,
-   350,
-   330
+   324,
+   323,
+   321,
+   312
   ],
   "each_seed_peak": [
-   404,
-   427,
-   384,
-   394
+   408,
+   419,
+   408,
+   381
   ],
-  "body_shift_mm": 82,
-  "foot_slip_mm": 169,
-  "lean_deg": 0.22,
-  "lowest_margin_m": 2.22,
-  "runs": 157356,
-  "poses": 627,
+  "body_shift_mm": 70,
+  "foot_slip_mm": 167,
+  "lean_deg": 0.19,
+  "lowest_margin_m": 2.03,
+  "runs": 104214,
+  "poses": 523,
   "of": 684,
   "random_faults_over": 0.0,
   "worst": {
    "settled": [
-    "10 deg, uphill 180, ahead",
-    0.0,
+    "10 deg, uphill 90, sideways",
+    1.0,
     [
+     "n+-",
+     "n+-",
+     "n0-",
      "n--",
-     "n++",
-     "n-+",
-     "n-+",
      "n+-",
      "n-+"
     ],
@@ -144,7 +4337,7 @@
      "n+-",
      "n-+",
      "n-+",
-     "nn+",
+     "n-+",
      "n++"
     ],
     [
@@ -153,109 +4346,15 @@
     ]
    ],
    "sink": [
-    "10 deg, uphill 0, turning",
-    0.5,
-    [
-     "n-+",
-     "n--",
-     "n--",
-     "n-+",
-     "n-+",
-     "n--"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "10 deg, uphill 0, start and stop",
-    5.0,
-    [
-     "n+n",
-     "n0-",
-     "nn-",
-     "n++",
-     "n0+",
-     "n++"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, one hip limiter jammed wide open for oil out, 76.5 t, level and 10 deg": {
-  "settled_kN": 249,
-  "peak_kN": 274,
-  "sink_mm": 3.7,
-  "each_seed_settled": [
-   240,
-   248,
-   249,
-   248
-  ],
-  "each_seed_peak": [
-   274,
-   268,
-   274,
-   274
-  ],
-  "body_shift_mm": 21,
-  "foot_slip_mm": 25,
-  "lean_deg": 0.09,
-  "lowest_margin_m": 2.27,
-  "runs": 162222,
-  "poses": 684,
-  "of": 684,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "10 deg, uphill 225, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "0nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "10 deg, uphill 270, ahead",
+    "10 deg, uphill 90, sideways",
     0.0,
     [
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "10 deg, uphill 135, ahead",
-    3.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
+     "nn0",
+     "nnn",
+     "n-0",
+     "n-n",
+     "n--",
+     "n-n"
     ],
     [
      -1.0,
@@ -263,111 +4362,15 @@
     ]
    ],
    "margin": [
-    "10 deg, uphill 0, start and stop",
+    "10 deg, uphill 315, start and stop",
     5.0,
     [
-     "+nn",
+     "nn-",
+     "n-n",
+     "n+-",
+     "nn-",
      "nnn",
-     "-nn",
-     "+nn",
-     "nnn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, one hip bypass V3 stuck open, 76.5 t, level and 10 deg": {
-  "settled_kN": 327,
-  "peak_kN": 383,
-  "sink_mm": 4.4,
-  "each_seed_settled": [
-   326,
-   321,
-   321,
-   327
-  ],
-  "each_seed_peak": [
-   376,
-   373,
-   373,
-   383
-  ],
-  "body_shift_mm": 24,
-  "foot_slip_mm": 30,
-  "lean_deg": 0.13,
-  "lowest_margin_m": 2.27,
-  "runs": 144666,
-  "poses": 684,
-  "of": 684,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "10 deg, uphill 225, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "10 deg, uphill 180, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "10 deg, uphill 180, ahead",
-    1.5,
-    [
-     "-nn",
-     "-nn",
-     "0nn",
-     "-nn",
-     "-nn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "10 deg, uphill 0, start and stop",
-    5.0,
-    [
-     "+nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "0nn",
-     "+nn"
+     "n+n"
     ],
     [
      -1.0,
@@ -378,2151 +4381,123 @@
   "ok": true
  },
  "one spool sticks and its own limiter is jammed wide open, 76.5 t, level and 10 deg": {
-  "settled_kN": 306,
-  "peak_kN": 334,
-  "sink_mm": 4.7,
+  "settled_kN": 317,
+  "peak_kN": 330,
+  "sink_mm": 3.7,
   "each_seed_settled": [
+   317,
+   313,
    306,
-   304,
-   306,
-   306
+   317
   ],
   "each_seed_peak": [
-   331,
-   334,
-   331,
-   332
-  ],
-  "body_shift_mm": 42,
-  "foot_slip_mm": 214,
-  "lean_deg": 0.16,
-  "lowest_margin_m": 2.25,
-  "runs": 126843,
-  "poses": 684,
-  "of": 684,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "10 deg, uphill 270, sideways, landing",
-    2.0,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "n+n",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "10 deg, uphill 180, ahead",
-    0.5,
-    [
-     "nn-",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "10 deg, uphill 180, ahead",
-    1.5,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nn+",
-     "nnn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "10 deg, uphill 180, ahead",
-    0.5,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nn-",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, any one limiter jammed wide open, 76.5 t, 25 deg": {
-  "settled_kN": 345,
-  "peak_kN": 367,
-  "sink_mm": 2.9,
-  "each_seed_settled": [
-   322,
-   331,
-   322,
-   345
-  ],
-  "each_seed_peak": [
-   346,
-   356,
-   346,
-   367
-  ],
-  "body_shift_mm": 36,
-  "foot_slip_mm": 54,
-  "lean_deg": 0.07,
-  "lowest_margin_m": 1.71,
-  "runs": 126165,
-  "poses": 1102,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, start and stop, landing",
-    17.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 135, start and stop, landing",
-    17.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 225, ahead",
-    0.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "-nn",
-     "0nn",
-     "nnn",
-     "nnn",
-     "+nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set B fault, any one limiter jammed wide open, 76.5 t, 25 deg": {
-  "settled_kN": 351,
-  "peak_kN": 378,
-  "sink_mm": 3.9,
-  "each_seed_settled": [
-   350,
-   343,
-   332,
-   351
-  ],
-  "each_seed_peak": [
-   378,
-   373,
-   366,
-   377
-  ],
-  "body_shift_mm": 54,
-  "foot_slip_mm": 79,
-  "lean_deg": 0.13,
-  "lowest_margin_m": 1.69,
-  "runs": 122945,
-  "poses": 680,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 0, turning",
-    4.0,
-    [
-     "n+-",
-     "n+-",
-     "n-+",
-     "n-+",
-     "n--",
-     "n--",
-     "n++"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 0, sideways",
-    4.0,
-    [
-     "n-+",
-     "n-+",
-     "n+-",
-     "n++",
-     "n++",
-     "n--",
-     "n--"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 135, sideways",
-    4.5,
-    [
-     "n-+",
-     "n--",
-     "n-+",
-     "n+-",
-     "n--",
-     "n--",
-     "n--"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "n-+",
-     "n+-",
-     "n++",
-     "n+n",
-     "n+-",
-     "n+0",
-     "nn-"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, one hip limiter jammed wide open for oil out, 76.5 t, 25 deg": {
-  "settled_kN": 278,
-  "peak_kN": 300,
-  "sink_mm": 3.1,
-  "each_seed_settled": [
-   278,
-   278,
-   278,
-   277
-  ],
-  "each_seed_peak": [
-   300,
-   300,
-   300,
-   300
-  ],
-  "body_shift_mm": 28,
-  "foot_slip_mm": 44,
-  "lean_deg": 0.07,
-  "lowest_margin_m": 1.71,
-  "runs": 171638,
-  "poses": 1221,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, ahead",
-    7.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 225, ahead, landing",
-    5.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 135, ahead",
-    5.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "-nn",
-     "+nn",
-     "+nn",
-     "0nn",
-     "+nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, one hip bypass V3 stuck open, 76.5 t, 25 deg": {
-  "settled_kN": 418,
-  "peak_kN": 436,
-  "sink_mm": 5.4,
-  "each_seed_settled": [
-   388,
-   411,
-   395,
-   418
-  ],
-  "each_seed_peak": [
-   432,
-   428,
-   420,
-   436
-  ],
-  "body_shift_mm": 55,
-  "foot_slip_mm": 75,
-  "lean_deg": 0.12,
-  "lowest_margin_m": 1.7,
-  "runs": 124255,
-  "poses": 1088,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 225, start and stop, landing",
-    14.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 225, start and stop, landing",
-    14.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 135, ahead",
-    7.5,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": false
- },
- "one spool sticks and its own limiter is jammed wide open, 76.5 t, 25 deg": {
-  "settled_kN": 341,
-  "peak_kN": 398,
-  "sink_mm": 3.3,
-  "each_seed_settled": [
-   341,
    330,
-   341,
-   341
-  ],
-  "each_seed_peak": [
-   391,
-   398,
-   391,
-   391
-  ],
-  "body_shift_mm": 46,
-  "foot_slip_mm": 90,
-  "lean_deg": 0.14,
-  "lowest_margin_m": 1.69,
-  "runs": 189859,
-  "poses": 1280,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 0, sideways, landing",
-    5.0,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "n+n"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 45, sideways, landing",
-    5.0,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "n+n"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 315, sideways",
-    7.0,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "n-n",
-     "nnn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "nn+",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 46 % for oil out, 76.5 t, 25 deg": {
-  "settled_kN": 299,
-  "peak_kN": 315,
-  "sink_mm": 3.4,
-  "each_seed_settled": [
-   299,
-   288,
-   294,
-   288
-  ],
-  "each_seed_peak": [
-   315,
-   313,
-   315,
-   313
-  ],
-  "body_shift_mm": 32,
-  "foot_slip_mm": 49,
-  "lean_deg": 0.06,
-  "lowest_margin_m": 1.71,
-  "runs": 162889,
-  "poses": 1203,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 180, sideways, landing",
-    6.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 135, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 225, ahead",
-    1.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "+nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 76 % for oil out, 76.5 t, 25 deg": {
-  "settled_kN": 315,
-  "peak_kN": 337,
-  "sink_mm": 4.0,
-  "each_seed_settled": [
-   302,
-   315,
-   307,
-   304
-  ],
-  "each_seed_peak": [
-   324,
-   337,
-   333,
-   332
-  ],
-  "body_shift_mm": 34,
-  "foot_slip_mm": 53,
-  "lean_deg": 0.07,
-  "lowest_margin_m": 1.71,
-  "runs": 119397,
-  "poses": 1083,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 180, ahead, landing",
-    6.0,
-    [
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 225, ahead",
-    3.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 225, ahead",
-    0.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 100 % for oil out, 76.5 t, 25 deg": {
-  "settled_kN": 323,
-  "peak_kN": 363,
-  "sink_mm": 4.2,
-  "each_seed_settled": [
-   323,
-   323,
-   323,
-   323
-  ],
-  "each_seed_peak": [
-   360,
-   363,
-   360,
-   363
-  ],
-  "body_shift_mm": 34,
-  "foot_slip_mm": 51,
-  "lean_deg": 0.08,
-  "lowest_margin_m": 1.71,
-  "runs": 157835,
-  "poses": 1178,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, ahead",
-    7.5,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 225, ahead",
-    3.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 270, ahead",
-    3.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, any one limiter jammed wide open, 80 t, level and 10 deg": {
-  "settled_kN": 292,
-  "peak_kN": 320,
-  "sink_mm": 3.3,
-  "each_seed_settled": [
-   292,
-   277,
-   287,
-   280
-  ],
-  "each_seed_peak": [
-   310,
-   302,
+   327,
    320,
-   309
-  ],
-  "body_shift_mm": 22,
-  "foot_slip_mm": 26,
-  "lean_deg": 0.1,
-  "lowest_margin_m": 2.27,
-  "runs": 193313,
-  "poses": 684,
-  "of": 684,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "10 deg, uphill 225, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "10 deg, uphill 180, ahead, landing",
-    2.0,
-    [
-     "+nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "+nn",
-     "0nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "10 deg, uphill 0, ahead",
-    1.0,
-    [
-     "-nn",
-     "-nn",
-     "nnn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "10 deg, uphill 0, start and stop",
-    5.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "0nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set B fault, any one limiter jammed wide open, 80 t, level and 10 deg": {
-  "settled_kN": 349,
-  "peak_kN": 430,
-  "sink_mm": 6.8,
-  "each_seed_settled": [
-   342,
-   341,
-   349,
-   338
-  ],
-  "each_seed_peak": [
-   429,
-   430,
-   400,
-   427
-  ],
-  "body_shift_mm": 81,
-  "foot_slip_mm": 171,
-  "lean_deg": 0.22,
-  "lowest_margin_m": 2.22,
-  "runs": 177603,
-  "poses": 643,
-  "of": 684,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "10 deg, uphill 180, ahead, landing",
-    2.0,
-    [
-     "n--",
-     "n++",
-     "n++",
-     "nn0",
-     "n+-",
-     "n-+",
-     "n+n",
-     "n-+"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "10 deg, uphill 180, ahead",
-    1.5,
-    [
-     "n+-",
-     "n--",
-     "nn0",
-     "n-+",
-     "nn-",
-     "n+-"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "10 deg, uphill 0, sideways",
-    0.0,
-    [
-     "n-+",
-     "n--",
-     "n--",
-     "n-+",
-     "n--",
-     "n-+"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "10 deg, uphill 0, start and stop",
-    5.0,
-    [
-     "n+n",
-     "n0-",
-     "nn-",
-     "n++",
-     "n0+",
-     "n++"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, one hip limiter jammed wide open for oil out, 80 t, level and 10 deg": {
-  "settled_kN": 260,
-  "peak_kN": 282,
-  "sink_mm": 3.8,
-  "each_seed_settled": [
-   246,
-   255,
-   255,
-   260
-  ],
-  "each_seed_peak": [
-   281,
-   281,
-   282,
-   277
-  ],
-  "body_shift_mm": 22,
-  "foot_slip_mm": 26,
-  "lean_deg": 0.1,
-  "lowest_margin_m": 2.27,
-  "runs": 192417,
-  "poses": 684,
-  "of": 684,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "10 deg, uphill 180, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "nnn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "10 deg, uphill 135, ahead, landing",
-    2.0,
-    [
-     "-nn",
-     "0nn",
-     "+nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "10 deg, uphill 225, ahead",
-    1.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "10 deg, uphill 0, start and stop",
-    5.0,
-    [
-     "+nn",
-     "nnn",
-     "-nn",
-     "+nn",
-     "nnn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, one hip bypass V3 stuck open, 80 t, level and 10 deg": {
-  "settled_kN": 336,
-  "peak_kN": 385,
-  "sink_mm": 5.1,
-  "each_seed_settled": [
-   324,
-   334,
-   336,
-   335
-  ],
-  "each_seed_peak": [
-   375,
-   385,
-   376,
-   373
-  ],
-  "body_shift_mm": 24,
-  "foot_slip_mm": 30,
-  "lean_deg": 0.13,
-  "lowest_margin_m": 2.27,
-  "runs": 139601,
-  "poses": 684,
-  "of": 684,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "10 deg, uphill 225, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "10 deg, uphill 180, ahead, landing",
-    2.0,
-    [
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "+nn",
-     "nnn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "10 deg, uphill 180, ahead",
-    1.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "10 deg, uphill 0, start and stop",
-    5.0,
-    [
-     "nnn",
-     "nnn",
-     "-nn",
-     "nnn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "one spool sticks and its own limiter is jammed wide open, 80 t, level and 10 deg": {
-  "settled_kN": 313,
-  "peak_kN": 337,
-  "sink_mm": 4.8,
-  "each_seed_settled": [
-   313,
-   310,
-   304,
-   313
-  ],
-  "each_seed_peak": [
-   336,
-   337,
-   336,
-   336
-  ],
-  "body_shift_mm": 41,
-  "foot_slip_mm": 214,
-  "lean_deg": 0.16,
-  "lowest_margin_m": 2.25,
-  "runs": 103244,
-  "poses": 684,
-  "of": 684,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "10 deg, uphill 270, sideways, landing",
-    2.0,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "n+n",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "10 deg, uphill 180, ahead",
-    0.5,
-    [
-     "nn-",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "10 deg, uphill 180, ahead",
-    1.5,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nn+",
-     "nnn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "10 deg, uphill 180, ahead",
-    0.5,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nn-",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, any one limiter jammed wide open, 80 t, 25 deg": {
-  "settled_kN": 345,
-  "peak_kN": 366,
-  "sink_mm": 3.0,
-  "each_seed_settled": [
-   317,
-   320,
-   331,
-   345
-  ],
-  "each_seed_peak": [
-   343,
-   340,
-   345,
-   366
-  ],
-  "body_shift_mm": 34,
-  "foot_slip_mm": 51,
-  "lean_deg": 0.07,
-  "lowest_margin_m": 1.71,
-  "runs": 135255,
-  "poses": 1131,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, start and stop, landing",
-    9.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 135, start and stop, landing",
-    9.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 225, ahead",
-    1.5,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "nnn",
-     "+nn",
-     "nnn",
-     "+nn",
-     "nnn",
-     "nnn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set B fault, any one limiter jammed wide open, 80 t, 25 deg": {
-  "settled_kN": 356,
-  "peak_kN": 390,
-  "sink_mm": 3.5,
-  "each_seed_settled": [
-   350,
-   352,
-   334,
-   356
-  ],
-  "each_seed_peak": [
-   390,
-   376,
-   366,
-   382
-  ],
-  "body_shift_mm": 49,
-  "foot_slip_mm": 80,
-  "lean_deg": 0.12,
-  "lowest_margin_m": 1.7,
-  "runs": 133697,
-  "poses": 727,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 0, turning",
-    4.0,
-    [
-     "n+-",
-     "n+-",
-     "n-+",
-     "n-+",
-     "n--",
-     "n--",
-     "n++"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 0, sideways",
-    4.0,
-    [
-     "n+-",
-     "n+-",
-     "n-+",
-     "n++",
-     "n--",
-     "n--",
-     "n++"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 180, turning, landing",
-    4.0,
-    [
-     "n--",
-     "n++",
-     "n--",
-     "n--",
-     "n-+",
-     "n+-",
-     "n--",
-     "n-+"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "nn+",
-     "n-n",
-     "n0+",
-     "n+n",
-     "n-n",
-     "nn+",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, one hip limiter jammed wide open for oil out, 80 t, 25 deg": {
-  "settled_kN": 285,
-  "peak_kN": 306,
-  "sink_mm": 3.1,
-  "each_seed_settled": [
-   282,
-   285,
-   285,
-   282
-  ],
-  "each_seed_peak": [
-   303,
-   306,
-   306,
-   303
-  ],
-  "body_shift_mm": 27,
-  "foot_slip_mm": 44,
-  "lean_deg": 0.07,
-  "lowest_margin_m": 1.71,
-  "runs": 142178,
-  "poses": 1160,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, ahead",
-    7.5,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 225, ahead",
-    3.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 225, ahead",
-    0.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "set A fault, one hip bypass V3 stuck open, 80 t, 25 deg": {
-  "settled_kN": 421,
-  "peak_kN": 432,
-  "sink_mm": 5.4,
-  "each_seed_settled": [
-   393,
-   389,
-   421,
-   417
-  ],
-  "each_seed_peak": [
-   423,
-   410,
-   432,
-   428
-  ],
-  "body_shift_mm": 42,
-  "foot_slip_mm": 63,
-  "lean_deg": 0.12,
-  "lowest_margin_m": 1.7,
-  "runs": 110663,
-  "poses": 1044,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, start and stop, landing",
-    18.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 135, start and stop, landing",
-    18.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 135, ahead",
-    7.5,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": false
- },
- "one spool sticks and its own limiter is jammed wide open, 80 t, 25 deg": {
-  "settled_kN": 344,
-  "peak_kN": 397,
-  "sink_mm": 3.4,
-  "each_seed_settled": [
-   344,
-   332,
-   339,
-   344
-  ],
-  "each_seed_peak": [
-   388,
-   397,
-   388,
-   388
-  ],
-  "body_shift_mm": 44,
-  "foot_slip_mm": 90,
-  "lean_deg": 0.13,
-  "lowest_margin_m": 1.69,
-  "runs": 115244,
-  "poses": 1280,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 0, sideways, landing",
-    5.0,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "n+n"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 45, sideways, landing",
-    5.0,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "n+n"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 315, sideways",
-    7.0,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "n-n",
-     "nnn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "nn+",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 46 % for oil out, 80 t, 25 deg": {
-  "settled_kN": 289,
-  "peak_kN": 317,
-  "sink_mm": 3.3,
-  "each_seed_settled": [
-   289,
-   289,
-   289,
-   289
-  ],
-  "each_seed_peak": [
-   310,
-   317,
-   313,
-   313
-  ],
-  "body_shift_mm": 28,
-  "foot_slip_mm": 46,
-  "lean_deg": 0.06,
-  "lowest_margin_m": 1.71,
-  "runs": 179479,
-  "poses": 1232,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 225, ahead",
-    3.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 225, ahead, landing",
-    5.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 135, ahead",
-    5.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "+nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 76 % for oil out, 80 t, 25 deg": {
-  "settled_kN": 313,
-  "peak_kN": 344,
-  "sink_mm": 4.0,
-  "each_seed_settled": [
-   311,
-   313,
-   313,
-   301
-  ],
-  "each_seed_peak": [
-   339,
-   344,
-   344,
-   328
-  ],
-  "body_shift_mm": 30,
-  "foot_slip_mm": 51,
-  "lean_deg": 0.07,
-  "lowest_margin_m": 1.71,
-  "runs": 138811,
-  "poses": 1139,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 225, ahead",
-    3.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 225, ahead",
-    3.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 135, ahead",
-    5.5,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 100 % for oil out, 80 t, 25 deg": {
-  "settled_kN": 331,
-  "peak_kN": 371,
-  "sink_mm": 4.5,
-  "each_seed_settled": [
-   325,
-   324,
-   331,
-   331
-  ],
-  "each_seed_peak": [
-   357,
-   354,
-   371,
-   371
-  ],
-  "body_shift_mm": 34,
-  "foot_slip_mm": 53,
-  "lean_deg": 0.08,
-  "lowest_margin_m": 1.71,
-  "runs": 135978,
-  "poses": 1132,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, ahead",
-    7.5,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 225, ahead",
-    3.0,
-    [
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 225, ahead",
-    1.5,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "-nn",
-     "nnn",
-     "+nn",
-     "nnn",
-     "-nn",
-     "nnn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 46 %, oil in or out, 76.5 t, 25 deg": {
-  "settled_kN": 330,
-  "peak_kN": 354,
-  "sink_mm": 3.4,
-  "each_seed_settled": [
-   330,
-   322,
-   317,
-   324
-  ],
-  "each_seed_peak": [
-   354,
-   340,
-   334,
-   349
+   330
   ],
   "body_shift_mm": 37,
-  "foot_slip_mm": 57,
+  "foot_slip_mm": 219,
+  "lean_deg": 0.12,
+  "lowest_margin_m": 2.05,
+  "runs": 91201,
+  "poses": 684,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 270, sideways, landing",
+    2.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+n",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 270, sideways, landing",
+    2.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+n",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 135, sideways",
+    2.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "n-n",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 180, ahead",
+    0.5,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nn-",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "set A fault, any hip limiter jammed wide open, 76.5 t, 25 deg": {
+  "settled_kN": 367,
+  "peak_kN": 392,
+  "sink_mm": 3.0,
+  "each_seed_settled": [
+   362,
+   338,
+   367,
+   362
+  ],
+  "each_seed_peak": [
+   373,
+   353,
+   392,
+   373
+  ],
+  "body_shift_mm": 36,
+  "foot_slip_mm": 56,
   "lean_deg": 0.07,
   "lowest_margin_m": 1.71,
-  "runs": 1091317,
-  "poses": 1280,
+  "runs": 81481,
+  "poses": 882,
   "of": 1280,
   "random_faults_over": 0.0,
   "worst": {
@@ -2563,10 +4538,10 @@
     ]
    ],
    "sink": [
-    "25 deg, uphill 180, ahead",
-    5.5,
+    "25 deg, uphill 90, ahead",
+    4.5,
     [
-     "-nn",
+     "nnn",
      "-nn",
      "-nn",
      "-nn",
@@ -2583,12 +4558,12 @@
     "25 deg, uphill 135, sideways",
     7.0,
     [
-     "nnn",
+     "+nn",
      "-nn",
      "+nn",
      "+nn",
      "+nn",
-     "+nn",
+     "-nn",
      "-nn"
     ],
     [
@@ -2599,453 +4574,157 @@
   },
   "ok": true
  },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 60 %, oil in or out, 76.5 t, 25 deg": {
-  "settled_kN": 361,
-  "peak_kN": 386,
+ "set B fault, any knee or yaw limiter jammed wide open, 76.5 t, 25 deg": {
+  "settled_kN": 358,
+  "peak_kN": 401,
+  "sink_mm": 5.5,
+  "each_seed_settled": [
+   341,
+   358,
+   325,
+   332
+  ],
+  "each_seed_peak": [
+   401,
+   387,
+   369,
+   398
+  ],
+  "body_shift_mm": 63,
+  "foot_slip_mm": 107,
+  "lean_deg": 0.13,
+  "lowest_margin_m": 1.7,
+  "runs": 81845,
+  "poses": 489,
+  "of": 1280,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 0, turning",
+    4.0,
+    [
+     "n+-",
+     "n+-",
+     "n-+",
+     "n-+",
+     "n-n",
+     "n--",
+     "n++"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 315, turning",
+    4.0,
+    [
+     "n+-",
+     "n--",
+     "n--",
+     "n-+",
+     "n--",
+     "n--",
+     "n++"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 180, start and stop",
+    20.0,
+    [
+     "n++",
+     "n-+",
+     "n-+",
+     "n-+",
+     "n-+",
+     "n+-",
+     "n-+"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "n-+",
+     "n-n",
+     "nn-",
+     "n+0",
+     "n00",
+     "nn0",
+     "nn0"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "one spool sticks and its own limiter is jammed wide open, 76.5 t, 25 deg": {
+  "settled_kN": 348,
+  "peak_kN": 414,
   "sink_mm": 3.5,
   "each_seed_settled": [
    348,
-   361,
-   350,
-   344
+   348,
+   343,
+   346
   ],
   "each_seed_peak": [
-   361,
-   386,
-   370,
-   364
+   408,
+   414,
+   408,
+   408
   ],
-  "body_shift_mm": 41,
-  "foot_slip_mm": 60,
-  "lean_deg": 0.08,
-  "lowest_margin_m": 1.71,
-  "runs": 987986,
+  "body_shift_mm": 51,
+  "foot_slip_mm": 92,
+  "lean_deg": 0.13,
+  "lowest_margin_m": 1.69,
+  "runs": 82554,
   "poses": 1280,
   "of": 1280,
   "random_faults_over": 0.0,
   "worst": {
    "settled": [
-    "25 deg, uphill 135, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 135, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 225, ahead",
-    0.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "nnn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 100 %, oil in or out, 76.5 t, 25 deg": {
-  "settled_kN": 429,
-  "peak_kN": 462,
-  "sink_mm": 4.4,
-  "each_seed_settled": [
-   429,
-   429,
-   420,
-   421
-  ],
-  "each_seed_peak": [
-   462,
-   462,
-   448,
-   462
-  ],
-  "body_shift_mm": 55,
-  "foot_slip_mm": 73,
-  "lean_deg": 0.1,
-  "lowest_margin_m": 1.7,
-  "runs": 915829,
-  "poses": 1280,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, start and stop, landing",
-    10.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 135, ahead, landing",
-    2.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 225, ahead",
-    0.5,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "+nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "+nn",
-     "+nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": false
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 46 %, oil in or out, 80 t, 25 deg": {
-  "settled_kN": 326,
-  "peak_kN": 349,
-  "sink_mm": 3.4,
-  "each_seed_settled": [
-   323,
-   308,
-   326,
-   326
-  ],
-  "each_seed_peak": [
-   342,
-   329,
-   349,
-   349
-  ],
-  "body_shift_mm": 35,
-  "foot_slip_mm": 55,
-  "lean_deg": 0.07,
-  "lowest_margin_m": 1.71,
-  "runs": 972365,
-  "poses": 1280,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 135, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 225, ahead",
-    1.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "nnn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 60 %, oil in or out, 80 t, 25 deg": {
-  "settled_kN": 351,
-  "peak_kN": 367,
-  "sink_mm": 3.7,
-  "each_seed_settled": [
-   351,
-   351,
-   351,
-   348
-  ],
-  "each_seed_peak": [
-   365,
-   367,
-   365,
-   362
-  ],
-  "body_shift_mm": 40,
-  "foot_slip_mm": 61,
-  "lean_deg": 0.08,
-  "lowest_margin_m": 1.71,
-  "runs": 1022337,
-  "poses": 1280,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, start and stop, landing",
-    9.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 180, ahead, landing",
-    1.0,
-    [
-     "-nn",
-     "-nn",
-     "+nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 135, ahead",
-    5.0,
-    [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "nnn",
-     "0nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "+nn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": true
- },
- "hip limiters left at 38 l/min: set A fault, one hip limiter jammed to 100 %, oil in or out, 80 t, 25 deg": {
-  "settled_kN": 433,
-  "peak_kN": 458,
-  "sink_mm": 4.4,
-  "each_seed_settled": [
-   419,
-   433,
-   431,
-   432
-  ],
-  "each_seed_peak": [
-   450,
-   453,
-   458,
-   454
-  ],
-  "body_shift_mm": 50,
-  "foot_slip_mm": 75,
-  "lean_deg": 0.1,
-  "lowest_margin_m": 1.7,
-  "runs": 979995,
-  "poses": 1280,
-  "of": 1280,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 135, start and stop, landing",
-    10.0,
-    [
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ],
-   "peak": [
     "25 deg, uphill 225, ahead, landing",
+    4.0,
+    [
+     "nnn",
+     "nnn",
+     "+nn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 45, sideways, landing",
     5.0,
     [
-     "+nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "+nn",
-     "-nn"
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n+n"
     ],
     [
      -1.0,
@@ -3053,16 +4732,16 @@
     ]
    ],
    "sink": [
-    "25 deg, uphill 225, ahead",
-    3.5,
+    "25 deg, uphill 0, sideways",
+    7.5,
     [
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn",
-     "-nn"
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "n-n",
+     "nnn",
+     "nnn"
     ],
     [
      -1.0,
@@ -3073,13 +4752,13 @@
     "25 deg, uphill 135, sideways",
     7.0,
     [
-     "+nn",
-     "+nn",
-     "+nn",
+     "nn+",
      "nnn",
-     "-nn",
-     "+nn",
-     "+nn"
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
     ],
     [
      -1.0,
@@ -3087,6 +4766,6 @@
     ]
    ]
   },
-  "ok": false
+  "ok": true
  }
 }

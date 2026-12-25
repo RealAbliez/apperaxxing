@@ -53,23 +53,6 @@ items:
   supplier: STW
   source: S-E35
   status: ratings, analogue input count, mass and MTTFd TO VERIFY
-- id: E-37
-  name: Cylinder position sensor, hip and knee, second principle inside set B (fitted by the cylinder maker, package B)
-  assembly: CS
-  qty: 16
-  make_or_buy: buy
-  maker: HYDAC
-  model: HLT 1100-R2, CANopen Safety
-  unit_mass_kg: 1.5
-  unit_cost_gbp:
-    value: 900
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 16
-    basis: engineering estimate, no quotation
-  supplier: HYDAC
-  source: S-E37
-  status: MTTFd, shock and fit in the short cylinders TO VERIFY; mass ASSUMED
 - id: E-38
   name: 'Buffered 24 V supply, one for each safety set: buffer module, diode, undervoltage relay, own fuse and return'
   assembly: CS
@@ -190,9 +173,9 @@ items:
   source: S-E16
   status: to design
 - id: E-31
-  name: 'Second angle sensor: every leg joint 2 (48), arm joints 2 each (6), waist 2'
+  name: 'Second angle sensor: every leg joint 2 (48), arm joints 2 each (6), waist 2, rake arm joints 2 each (6)'
   assembly: CS
-  qty: 56
+  qty: 62
   make_or_buy: buy
   maker: Novotechnik
   model: RFC4800, 4-20 mA
@@ -379,7 +362,7 @@ items:
 - id: E-04
   name: Joint angle encoder, redundant
   assembly: CS
-  qty: 30
+  qty: 31
   make_or_buy: buy
   maker: SIKO
   model: WV58MR
@@ -396,7 +379,7 @@ items:
 - id: E-05
   name: Encoder guard, shaft coupling and bracket
   assembly: CS
-  qty: 30
+  qty: 31
   make_or_buy: make
   maker: '-'
   model: '-'

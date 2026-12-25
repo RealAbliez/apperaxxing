@@ -40,7 +40,7 @@ if __name__=='__main__':
     for med in (.006,.012,.020):
         for nm,q,ag in (('as filed, 170 l/min',170,False),('second press, 170 l/min',170,True),('second press, 230 l/min',230,True)):
             t,ok=land('level',q,med,again=ag); r=dict(median_s=round(float(np.median(t[ok])),2),p95_s=round(float(np.quantile(t[ok],.95)),2),within_053=round(float((t[ok]<=.53).mean()),3),refused_per_hour=round(float((~ok).mean())*fph,1),late_per_hour=round(float((t[ok]>.53).mean())*fph),speed_m_s={f'refused foothold costs {f_} s':speed(t,ok,f_) for f_ in (3,10)}); pv(f'level, median give {med*1e3:.0f} mm, {nm}',r)
-        for q in (170,110):
+        for q in (170,114):
             t,ok=land('slope',q,med,again=True); ph=.82+np.where(ok,t,t+6.); pv(f'25 deg, median give {med*1e3:.0f} mm, second press, {q} l/min',dict(median_s=round(float(np.median(t[ok])),2),p95_s=round(float(np.quantile(t[ok],.95)),2),within_053=round(float((t[ok]<=.53).mean()),3),speed_m_s=round(float(1.0/(8*np.maximum(ph,(1.0/.11+.82)/8).mean()-.82)),3)))
     DC={(k,g_):[c for c in poses(k,kg=g_,az=[0,90,180,270]) if not c['la'].any()] for k,g_ in (('level','floor'),('level','rubble'),('slope','rubble'))}
     from sf02b import NEW,WIDE,OLD

@@ -1,6 +1,6 @@
 """Package E gait check: support margin over every manoeuvre (R03, R08, R09, R25) on the current machine. Quasi-static, SI (kN, m, bar).
 Exact 3-D feet and centre of mass; tipping about each support edge with 0.05 g horizontal in the worst direction; a 0.05 m centre-of-mass error is taken
-off every margin in the worst direction. Belly: hip frame at 1.05 m and package A's ballast at 1.12 m above the feet, 0.10 m to be left. Ankle point contact (foot width ignored, conservative). Geometry only from params.yaml; checked against firstpass.
+off every margin in the worst direction. Belly: hip frame at 1.05 m and package A's ballast at 1.12 m above the feet, 0.10 m to be left. Each foot is a ball joint 0.17 m above the ground (foot width ignored, conservative). Geometry only from params.yaml; checked against firstpass.
 Limits: stance >= 0.30 m in every manoeuvre (R03, R25; covers R08 because the same feet stay down with joints locked); one more leg lost >= 0 (R09).
 After a leg loss the foot loads also carry the 0.05 g push (downhill; on the level the worst of four directions), as package D does. Also checks the loss of
 both legs of one safety controller: diagonal pairs as wired, and neighbours for comparison (CR-D5). Starts from and stops in a square stance, and wind: gait_starts.py.
@@ -14,6 +14,7 @@ c=M(); l=c['leg_geometry']; IDS=[x['id'] for x in c['legs']]; FT=np.array([x['fo
 SH=-c['gait']['body_shift_xy_per_phase'][0][0]; ZF=l['femur_joint_height_m']; LEV=math.radians(c['body_level_capability_deg']); STEP=f.S['step_m']['value']
 ACC=f.C['walk_accel_g']; ERR=.05; YAWY=1.45; PLAN=.78; EDGE=.45; BELLY=1.05; KH=f.C['horiz_to_vert_leg_load']
 # PLAN: planned leg height use +/-0.78 m of the +/-0.93 m envelope, 0.15 m kept for rough ground. EDGE: foot centre to step edge (foot radius 0.44). BELLY: underside of hip frame, ASSUMED
+FTH=.17      # m, ball of the ankle above the ground the pad stands on, square to it (D-50, INTERFACES P2-3.6): hip pin 1.70 m above ground, ball 1.53 m below it
 XR=FT[:,0].mean()+SH          # body point over the centre of the feet while walking (0.35 m; centre of mass is at 0.36 m)
 K=c['leg_linkage']; CYL={k:dict(which=k,n=K[k]['n'],bore=K[k]['bore'],rod=K[k]['rod'],a=K[k]['base_arm_m'],b=K[k]['lug_arm_m'],g=math.radians(K[k]['offset_deg']),sign=K[k]['sign']) for k in ('hip','knee')}
 LD=json.load(open(HERE.parent/'loads/loads.json')); assert abs(LD['machine']['mass_kg']-MASS)<1 and LD['foot']['W4_W5_lean_deg']==c['lean_trip_deg'],'loads.json does not match params.yaml'     # the W4 envelope is recomputed and compared below as well
@@ -56,6 +57,8 @@ class Terr:
         e=p@s.d-s.d0
         return np.maximum(e,0)*np.linalg.norm(s.g) if s.k=='toe' else np.minimum(e,0)*np.linalg.norm(s.g) if s.k=='crest' else p@s.g
     def z(s,p): return s.smooth(p)+s.st*((p@s.d-s.d0)>0)
+    def slope(s,p):
+        e=p@s.d-s.d0; on=e>0 if s.k=='toe' else e<0 if s.k=='crest' else np.ones(len(p),bool); return on[:,None]*s.g
     def safe(s,p):
         """foothold rule: whole pad off the edge, moved the shortest way"""
         e=p@s.d-s.d0; return p+s.d*(math.copysign(EDGE,e)-e) if s.st and abs(e)<EDGE else p
@@ -104,6 +107,7 @@ class Sim:
                 R,h,m=half(tgt+w*(a-tgt))
                 if h<=PLAN: break
         sw_=s.sway(tag[0]) if callable(s.sway) else s.sway; Q3=np.array([*(q+sw_*g/max(np.linalg.norm(g),1e-9)),0])+np.array([0,0,(m+s.up)/R[2,2]]); gc=Q3+R@(s.cg-np.array([XR,0,0])); n=len(ids)
+        F=F+np.c_[np.zeros((n,2)),FTH*np.sqrt(1+(s.T.slope(F[:,:2])**2).sum(1))]      # from here on F is the ball, where the leg is pinned and its force acts. The software plans the ball over the foothold, so only its height changes
         m=mrg(F,gc,ACC)-ERR; L=[mrg(np.delete(F,j,0),gc,ACC)-ERR for j in range(n)]; j=int(np.argmin(L))
         if m<o['m']: o['m']=m; o['wm']=tag
         if L[j]<o['l']: o['l']=L[j]; o['wl']=(*tag,'then lose '+IDS[ids[j]])

@@ -26,16 +26,16 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    36,
-    25
+    66,
+    55
    ],
-   "MTTFd_used": 31,
+   "MTTFd_used": 61,
    "DCavg": 99,
-   "PL_table": "d",
-   "PFHd": 1e-07,
-   "PL_formula": "d",
-   "PL": "d",
-   "ok": false
+   "PL_table": "e",
+   "PFHd": 4.4e-08,
+   "PL_formula": "e",
+   "PL": "e",
+   "ok": true
   },
   {
    "id": "SF02",
@@ -116,16 +116,16 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    28,
-    28
+    37,
+    37
    ],
-   "MTTFd_used": 28,
+   "MTTFd_used": 37,
    "DCavg": 99,
-   "PL_table": "d",
-   "PFHd": 1.1e-07,
-   "PL_formula": "d",
-   "PL": "d",
-   "ok": false
+   "PL_table": "e",
+   "PFHd": 7.7e-08,
+   "PL_formula": "e",
+   "PL": "e",
+   "ok": true
   },
   {
    "id": "SF04",
@@ -314,16 +314,16 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    18,
-    18
+    36,
+    36
    ],
-   "MTTFd_used": 18,
+   "MTTFd_used": 36,
    "DCavg": 99,
-   "PL_table": "d",
-   "PFHd": 2e-07,
-   "PL_formula": "d",
-   "PL": "d",
-   "ok": false
+   "PL_table": "e",
+   "PFHd": 8.1e-08,
+   "PL_formula": "e",
+   "PL": "e",
+   "ok": true
   },
   {
    "id": "SF12",
@@ -350,16 +350,16 @@
    "provisional": false,
    "category": "4",
    "MTTFd": [
-    17,
-    17
+    34,
+    34
    ],
-   "MTTFd_used": 17,
+   "MTTFd_used": 34,
    "DCavg": 99,
-   "PL_table": "d",
-   "PFHd": 2e-07,
-   "PL_formula": "d",
-   "PL": "d",
-   "ok": false
+   "PL_table": "e",
+   "PFHd": 8.7e-08,
+   "PL_formula": "e",
+   "PL": "e",
+   "ok": true
   },
   {
    "id": "SF24",
@@ -375,6 +375,24 @@
    "DCavg": 91,
    "PL_table": "d",
    "PFHd": 2.5e-07,
+   "PL_formula": "d",
+   "PL": "d",
+   "ok": true
+  },
+  {
+   "id": "SF25",
+   "name": "Rake arm in its walking park, or no first step",
+   "required": "d",
+   "provisional": true,
+   "category": "3",
+   "MTTFd": [
+    31,
+    31
+   ],
+   "MTTFd_used": 31,
+   "DCavg": 93,
+   "PL_table": "d",
+   "PFHd": 2.2e-07,
    "PL_formula": "d",
    "PL": "d",
    "ok": true
@@ -634,11 +652,11 @@
   [
    "base",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   36,
-   25,
+   66,
+   55,
    99,
-   1e-07,
-   "d"
+   4.4e-08,
+   "e"
   ],
   [
    "base",
@@ -670,11 +688,11 @@
   [
    "base",
    "SF02b Command check: movement and load of one leg, all in series",
-   28,
-   28,
+   37,
+   37,
    99,
-   1.1e-07,
-   "d"
+   7.7e-08,
+   "e"
   ],
   [
    "base",
@@ -688,20 +706,20 @@
   [
    "base",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   18,
-   18,
+   36,
+   36,
    99,
-   2e-07,
-   "d"
+   8.1e-08,
+   "e"
   ],
   [
    "base",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   17,
-   17,
+   34,
+   34,
    99,
-   2e-07,
-   "d"
+   8.7e-08,
+   "e"
   ],
   [
    "base",
@@ -742,11 +760,11 @@
   [
    "all MTTFd 20 % lower",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   29,
-   20,
+   53,
+   44,
    99,
-   1.4e-07,
-   "d"
+   5.7e-08,
+   "e"
   ],
   [
    "all MTTFd 20 % lower",
@@ -778,10 +796,10 @@
   [
    "all MTTFd 20 % lower",
    "SF02b Command check: movement and load of one leg, all in series",
-   22,
-   22,
+   30,
+   30,
    99,
-   1.5e-07,
+   1e-07,
    "d"
   ],
   [
@@ -796,19 +814,19 @@
   [
    "all MTTFd 20 % lower",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   14,
-   14,
+   28,
+   28,
    99,
-   2.7e-07,
+   1.1e-07,
    "d"
   ],
   [
    "all MTTFd 20 % lower",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   14,
-   14,
+   27,
+   27,
    99,
-   2.8e-07,
+   1.2e-07,
    "d"
   ],
   [
@@ -850,10 +868,10 @@
   [
    "coverage 95 %, not 99",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   36,
-   25,
+   66,
+   55,
    95,
-   2e-07,
+   6.8e-08,
    "d"
   ],
   [
@@ -886,10 +904,10 @@
   [
    "coverage 95 %, not 99",
    "SF02b Command check: movement and load of one leg, all in series",
-   28,
-   28,
+   37,
+   37,
    95,
-   2.3e-07,
+   1.4e-07,
    "d"
   ],
   [
@@ -904,19 +922,19 @@
   [
    "coverage 95 %, not 99",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   18,
-   18,
+   36,
+   36,
    95,
-   4.7e-07,
+   1.5e-07,
    "d"
   ],
   [
    "coverage 95 %, not 99",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   17,
-   17,
+   34,
+   34,
    95,
-   5e-07,
+   1.7e-07,
    "d"
   ],
   [
@@ -958,10 +976,10 @@
   [
    "common cause 5 %, not 2",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   36,
-   25,
+   66,
+   55,
    99,
-   2.2e-07,
+   1e-07,
    "d"
   ],
   [
@@ -994,10 +1012,10 @@
   [
    "common cause 5 %, not 2",
    "SF02b Command check: movement and load of one leg, all in series",
-   28,
-   28,
+   37,
+   37,
    99,
-   2.3e-07,
+   1.7e-07,
    "d"
   ],
   [
@@ -1012,19 +1030,19 @@
   [
    "common cause 5 %, not 2",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   18,
-   18,
+   36,
+   36,
    99,
-   3.8e-07,
+   1.8e-07,
    "d"
   ],
   [
    "common cause 5 %, not 2",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   17,
-   17,
+   34,
+   34,
    99,
-   4e-07,
+   1.9e-07,
    "d"
   ],
   [
@@ -1066,11 +1084,11 @@
   [
    "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   34,
-   24,
+   60,
+   50,
    99,
-   1.1e-07,
-   "d"
+   4.9e-08,
+   "e"
   ],
   [
    "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
@@ -1102,10 +1120,10 @@
   [
    "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
    "SF02b Command check: movement and load of one leg, all in series",
-   21,
-   21,
+   26,
+   26,
    99,
-   1.6e-07,
+   1.2e-07,
    "d"
   ],
   [
@@ -1120,19 +1138,19 @@
   [
    "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   15,
-   15,
+   25,
+   25,
    99,
-   2.6e-07,
+   1.3e-07,
    "d"
   ],
   [
    "leg valves 300 y (over 500 000 movements a year), feed seat valves 600 y",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   14,
-   14,
+   24,
+   24,
    99,
-   2.6e-07,
+   1.3e-07,
    "d"
   ],
   [
@@ -1174,11 +1192,11 @@
   [
    "leg valves 150 y (over a million a year)",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   30,
-   22,
+   50,
+   43,
    99,
-   1.2e-07,
-   "d"
+   6e-08,
+   "e"
   ],
   [
    "leg valves 150 y (over a million a year)",
@@ -1210,10 +1228,10 @@
   [
    "leg valves 150 y (over a million a year)",
    "SF02b Command check: movement and load of one leg, all in series",
-   14,
-   14,
+   16,
+   16,
    99,
-   2.7e-07,
+   2.2e-07,
    "d"
   ],
   [
@@ -1228,20 +1246,20 @@
   [
    "leg valves 150 y (over a million a year)",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   11,
-   11,
+   16,
+   16,
    99,
-   3.9e-07,
+   2.3e-07,
    "d"
   ],
   [
    "controllers 50 y, not 100",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   26,
-   20,
+   40,
+   35,
    99,
-   1.4e-07,
-   "d"
+   7.6e-08,
+   "e"
   ],
   [
    "controllers 50 y, not 100",
@@ -1273,10 +1291,10 @@
   [
    "controllers 50 y, not 100",
    "SF02b Command check: movement and load of one leg, all in series",
-   22,
-   22,
+   27,
+   27,
    99,
-   1.5e-07,
+   1.1e-07,
    "d"
   ],
   [
@@ -1291,19 +1309,19 @@
   [
    "controllers 50 y, not 100",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   15,
-   15,
+   26,
+   26,
    99,
-   2.5e-07,
+   1.2e-07,
    "d"
   ],
   [
    "controllers 50 y, not 100",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   15,
-   15,
+   25,
+   25,
    99,
-   2.6e-07,
+   1.3e-07,
    "d"
   ],
   [
@@ -1345,11 +1363,11 @@
   [
    "controllers 300 y",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   47,
-   30,
+   118,
+   87,
    99,
-   7.8e-08,
-   "d"
+   2.5e-08,
+   "e"
   ],
   [
    "controllers 300 y",
@@ -1381,10 +1399,10 @@
   [
    "controllers 300 y",
    "SF02b Command check: movement and load of one leg, all in series",
-   34,
-   34,
+   50,
+   50,
    99,
-   8.6e-08,
+   5.5e-08,
    "e"
   ],
   [
@@ -1399,20 +1417,20 @@
   [
    "controllers 300 y",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   20,
-   20,
+   47,
+   47,
    99,
-   1.7e-07,
-   "d"
+   5.9e-08,
+   "e"
   ],
   [
    "controllers 300 y",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   20,
-   20,
+   43,
+   43,
    99,
-   1.7e-07,
-   "d"
+   6.4e-08,
+   "e"
   ],
   [
    "controllers 300 y",
@@ -1453,10 +1471,10 @@
   [
    "controllers find 90 % of their own faults, not 99",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   36,
-   25,
-   96,
-   1.7e-07,
+   66,
+   55,
+   94,
+   7.7e-08,
    "d"
   ],
   [
@@ -1489,10 +1507,10 @@
   [
    "controllers find 90 % of their own faults, not 99",
    "SF02b Command check: movement and load of one leg, all in series",
-   28,
-   28,
-   97,
-   1.8e-07,
+   37,
+   37,
+   96,
+   1.3e-07,
    "d"
   ],
   [
@@ -1507,19 +1525,19 @@
   [
    "controllers find 90 % of their own faults, not 99",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   18,
-   18,
-   97,
-   3.1e-07,
+   36,
+   36,
+   96,
+   1.4e-07,
    "d"
   ],
   [
    "controllers find 90 % of their own faults, not 99",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   17,
-   17,
-   97,
-   3.2e-07,
+   34,
+   34,
+   96,
+   1.5e-07,
    "d"
   ],
   [
@@ -1561,10 +1579,10 @@
   [
    "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   52,
-   40,
+   75,
+   68,
    99,
-   6.1e-08,
+   3.6e-08,
    "e"
   ],
   [
@@ -1597,10 +1615,10 @@
   [
    "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
    "SF02b Command check: movement and load of one leg, all in series",
-   36,
-   36,
+   42,
+   42,
    99,
-   8e-08,
+   6.7e-08,
    "e"
   ],
   [
@@ -1615,20 +1633,20 @@
   [
    "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   27,
-   27,
+   38,
+   38,
    99,
-   1.2e-07,
-   "d"
+   7.5e-08,
+   "e"
   ],
   [
    "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   26,
-   26,
+   36,
+   36,
    99,
-   1.2e-07,
-   "d"
+   8.1e-08,
+   "e"
   ],
   [
    "controllers 100 y, angle sensors 726 y, pressure sensors 2 090 y",
@@ -1669,10 +1687,10 @@
   [
    "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   79,
-   54,
+   151,
+   124,
    99,
-   4.1e-08,
+   1.8e-08,
    "e"
   ],
   [
@@ -1705,10 +1723,10 @@
   [
    "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
    "SF02b Command check: movement and load of one leg, all in series",
-   48,
-   48,
+   58,
+   58,
    99,
-   5.8e-08,
+   4.6e-08,
    "e"
   ],
   [
@@ -1723,19 +1741,19 @@
   [
    "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   33,
-   33,
+   51,
+   51,
    99,
-   9.1e-08,
+   5.3e-08,
    "e"
   ],
   [
    "controllers 300 y, angle sensors 726 y, pressure sensors 2 090 y",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   31,
-   31,
+   47,
+   47,
    99,
-   9.7e-08,
+   5.8e-08,
    "e"
   ],
   [
@@ -1777,11 +1795,11 @@
   [
    "inclinometers 75 y, not 300",
    "SF02b Command check: movement and load of one leg, all in series",
-   28,
-   28,
+   37,
+   37,
    99,
-   1.1e-07,
-   "d"
+   7.7e-08,
+   "e"
   ],
   [
    "inclinometers 75 y, not 300",
@@ -1795,38 +1813,146 @@
   [
    "inclinometers 75 y, not 300",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   15,
-   15,
+   26,
+   26,
    99,
-   2.5e-07,
+   1.2e-07,
    "d"
   ],
   [
    "leg angle sensors 91 y, not 290",
    "SF02b Command check: movement and load of one leg, all in series",
-   17,
-   17,
+   34,
+   34,
    99,
-   2.1e-07,
-   "d"
+   8.5e-08,
+   "e"
   ],
   [
    "leg angle sensors 91 y, not 290",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   8,
-   8,
+   29,
+   29,
    99,
-   6.2e-07,
-   "c"
+   1.1e-07,
+   "d"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   66,
+   55,
+   99,
+   4.1e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "SF02 Load holding, hip and knee ports (per leg)",
+   44,
+   44,
+   99,
+   5.7e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "SF02a Yaw holding (per leg)",
+   45,
+   33,
+   99,
+   6.7e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "SF03 Landing proof, ankle bridge against hip bore 2",
+   46,
+   79,
+   99,
+   4.2e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "SF02b Command check: movement and load of one leg, all in series",
+   37,
+   37,
+   99,
+   6.9e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "SF04 Lean limit, crew aboard",
+   40,
+   40,
+   99,
+   6.4e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   36,
+   36,
+   99,
+   7.3e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   34,
+   34,
+   99,
+   7.8e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "EX4 Feed-force limiter on the arm, three load pins",
+   35,
+   35,
+   99,
+   7.4e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "EX6 Feed-speed trip at 16 or 12.5 mm/s from arm angles",
+   45,
+   45,
+   99,
+   5.6e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "EX6 Feed spool check before each cut",
+   32,
+   32,
+   99,
+   8.3e-08,
+   "e"
+  ],
+  [
+   "valves and sensors replaced every 10 years",
+   "EX6 Too much feed commanded: spool positions (A), valve commands (B)",
+   32,
+   52,
+   99,
+   6.5e-08,
+   "e"
   ],
   [
    "valves and sensors replaced every 5 years",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   36,
-   25,
+   66,
+   55,
    99,
-   8.4e-08,
-   "d"
+   4e-08,
+   "e"
   ],
   [
    "valves and sensors replaced every 5 years",
@@ -1858,11 +1984,11 @@
   [
    "valves and sensors replaced every 5 years",
    "SF02b Command check: movement and load of one leg, all in series",
-   28,
-   28,
+   37,
+   37,
    99,
-   9e-08,
-   "d"
+   6.5e-08,
+   "e"
   ],
   [
    "valves and sensors replaced every 5 years",
@@ -1876,20 +2002,20 @@
   [
    "valves and sensors replaced every 5 years",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   18,
-   18,
+   36,
+   36,
    99,
-   1.5e-07,
-   "d"
+   6.9e-08,
+   "e"
   ],
   [
    "valves and sensors replaced every 5 years",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   17,
-   17,
+   34,
+   34,
    99,
-   1.5e-07,
-   "d"
+   7.3e-08,
+   "e"
   ],
   [
    "valves and sensors replaced every 5 years",
@@ -1928,13 +2054,202 @@
    "e"
   ],
   [
+   "angle vote catches 70 % of angle failures, not 90",
+   "SF02b Command check: movement and load of one leg, all in series",
+   35,
+   35,
+   99,
+   8.4e-08,
+   "e"
+  ],
+  [
+   "angle vote catches 70 % of angle failures, not 90",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   29,
+   29,
+   99,
+   1e-07,
+   "d"
+  ],
+  [
+   "angle vote catches 70 % of angle failures, not 90",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   28,
+   28,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "no angle vote (repair 2)",
+   "SF02b Command check: movement and load of one leg, all in series",
+   28,
+   28,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "no angle vote (repair 2)",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   18,
+   18,
+   99,
+   2e-07,
+   "d"
+  ],
+  [
+   "no angle vote (repair 2)",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   17,
+   17,
+   99,
+   2e-07,
+   "d"
+  ],
+  [
+   "controllers 50 y and leg valves 300 y",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   37,
+   33,
+   99,
+   8.2e-08,
+   "e"
+  ],
+  [
+   "controllers 50 y and leg valves 300 y",
+   "SF02b Command check: movement and load of one leg, all in series",
+   21,
+   21,
+   99,
+   1.6e-07,
+   "d"
+  ],
+  [
+   "controllers 50 y and leg valves 300 y",
+   "SF04 Lean limit, crew aboard",
+   21,
+   21,
+   99,
+   1.5e-07,
+   "d"
+  ],
+  [
+   "controllers 50 y and leg valves 300 y",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   20,
+   20,
+   99,
+   1.7e-07,
+   "d"
+  ],
+  [
+   "controllers 50 y and leg valves 300 y",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   19,
+   19,
+   99,
+   1.8e-07,
+   "d"
+  ],
+  [
+   "common cause 3 %, not 2",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   66,
+   55,
+   99,
+   6.3e-08,
+   "e"
+  ],
+  [
+   "common cause 3 %, not 2",
+   "SF02b Command check: movement and load of one leg, all in series",
+   37,
+   37,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "common cause 3 %, not 2",
+   "SF04 Lean limit, crew aboard",
+   40,
+   40,
+   99,
+   9.9e-08,
+   "e"
+  ],
+  [
+   "common cause 3 %, not 2",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   36,
+   36,
+   99,
+   1.1e-07,
+   "d"
+  ],
+  [
+   "common cause 3 %, not 2",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   34,
+   34,
+   99,
+   1.2e-07,
+   "d"
+  ],
+  [
+   "common cause 1 % (IEC 62061 scale, over 85 points)",
+   "SF01 Lift permission: own leg empty, all other feet loaded",
+   66,
+   55,
+   99,
+   2.5e-08,
+   "e"
+  ],
+  [
+   "common cause 1 % (IEC 62061 scale, over 85 points)",
+   "SF02b Command check: movement and load of one leg, all in series",
+   37,
+   37,
+   99,
+   4.7e-08,
+   "e"
+  ],
+  [
+   "common cause 1 % (IEC 62061 scale, over 85 points)",
+   "SF04 Lean limit, crew aboard",
+   40,
+   40,
+   99,
+   4.3e-08,
+   "e"
+  ],
+  [
+   "common cause 1 % (IEC 62061 scale, over 85 points)",
+   "SF12 Slope limit, crew aboard, ground plane from three feet",
+   36,
+   36,
+   99,
+   5e-08,
+   "e"
+  ],
+  [
+   "common cause 1 % (IEC 62061 scale, over 85 points)",
+   "SF23 Crewed walking stops when the ground is over 10 deg",
+   34,
+   34,
+   99,
+   5.4e-08,
+   "e"
+  ],
+  [
    "pressure sensors 100 y, not 981",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   6,
-   3,
+   22,
+   13,
    99,
-   1.6e-06,
-   "c"
+   2.1e-07,
+   "d"
   ],
   [
    "pressure sensors 100 y, not 981",
@@ -1966,10 +2281,10 @@
   [
    "pressure sensors 100 y, not 981",
    "SF02b Command check: movement and load of one leg, all in series",
-   14,
-   14,
+   16,
+   16,
    99,
-   2.8e-07,
+   2.3e-07,
    "d"
   ],
   [
@@ -2011,11 +2326,11 @@
   [
    "outputs without line test, 100 y",
    "SF01 Lift permission: own leg empty, all other feet loaded",
-   26,
-   20,
+   40,
+   35,
    99,
-   1.4e-07,
-   "d"
+   7.6e-08,
+   "e"
   ],
   [
    "outputs without line test, 100 y",
@@ -2047,10 +2362,10 @@
   [
    "outputs without line test, 100 y",
    "SF02b Command check: movement and load of one leg, all in series",
-   18,
-   18,
+   21,
+   21,
    99,
-   2e-07,
+   1.5e-07,
    "d"
   ],
   [
@@ -2065,19 +2380,19 @@
   [
    "outputs without line test, 100 y",
    "SF12 Slope limit, crew aboard, ground plane from three feet",
-   13,
-   13,
+   21,
+   21,
    99,
-   3e-07,
+   1.6e-07,
    "d"
   ],
   [
    "outputs without line test, 100 y",
    "SF23 Crewed walking stops when the ground is over 10 deg",
-   13,
-   13,
+   20,
+   20,
    99,
-   3.1e-07,
+   1.7e-07,
    "d"
   ],
   [
@@ -2135,40 +2450,34 @@
  "sf02_eight_legs": 5e-07,
  "sf02b_counts": {
   "SF02b, one leg, valves of one leg (chosen)": [
-   28,
-   28,
-   1.1e-07,
-   "d"
+   37,
+   37,
+   7.7e-08,
+   "e"
   ],
   "SF02b, two legs": [
+   23,
+   23,
+   1.4e-07,
+   "d"
+  ],
+  "SF02b, sensors of all eight legs, valves of one": [
    16,
    16,
    2.3e-07,
    "d"
   ],
-  "SF02b, sensors of all eight legs, valves of one": [
-   7,
-   7,
-   7.2e-07,
-   "c"
-  ],
   "SF02b, every sensor and valve": [
-   5,
-   5,
-   1.5e-06,
+   7,
+   7,
+   7.9e-07,
    "c"
   ],
   "SF12, all eight feet for the ground plane": [
-   9,
-   9,
-   5e-07,
-   "c"
-  ],
-  "SF12, if set B used the cylinder sensors and encoders (100 y) as its only angles": [
-   18,
-   9,
-   3.4e-07,
-   "c"
+   30,
+   30,
+   1e-07,
+   "d"
   ],
   "ten limiters of one leg, tested before every walk": [
    15.0,
@@ -2186,15 +2495,287 @@
   2.4e-07
  ],
  "needed_for_e": {
-  "SF02b: controllers, y": 150,
-  "SF02b: controllers, with 726 y angle sensors, y": 80,
-  "SF12: controllers and angle sensors both, y": 550,
-  "SF12: controllers, with 726 y angle sensors, y": 180,
-  "SF23: controllers, with 726 y angle sensors, y": 250,
-  "SF01: controllers, y": 330,
-  "SF01: controllers, with 2 090 y pressure sensors, y": 60,
+  "SF02b: controllers, y": 70,
+  "SF02b: controllers, with 726 y angle sensors, y": 60,
+  "SF12: controllers and angle sensors both, y": 110,
+  "SF12: controllers, with 726 y angle sensors, y": 60,
+  "SF23: controllers, with 726 y angle sensors, y": 70,
+  "SF01: controllers, y": 50,
+  "SF01: controllers, with 2 090 y pressure sensors, y": 50,
   "SF04: controllers, y": 60,
   "EX4: controllers, y": 70
+ },
+ "certified_logic": {
+  "today: both PL d, 100 y ASSUMED, common cause 2 %": {
+   "SF01": [
+    55,
+    4.4e-08,
+    "e"
+   ],
+   "SF02b": [
+    37,
+    7.7e-08,
+    "e"
+   ],
+   "SF04": [
+    40,
+    7.1e-08,
+    "e"
+   ],
+   "SF12": [
+    36,
+    8.1e-08,
+    "e"
+   ],
+   "SF23": [
+    34,
+    8.7e-08,
+    "e"
+   ]
+  },
+  "today: both PL d, 100 y ASSUMED, common cause 5 %": {
+   "SF01": [
+    55,
+    1e-07,
+    "d"
+   ],
+   "SF02b": [
+    37,
+    1.7e-07,
+    "d"
+   ],
+   "SF04": [
+    40,
+    1.6e-07,
+    "d"
+   ],
+   "SF12": [
+    36,
+    1.8e-07,
+    "d"
+   ],
+   "SF23": [
+    34,
+    1.9e-07,
+    "d"
+   ]
+  },
+  "today: both PL d, 50 y ASSUMED, common cause 2 %": {
+   "SF01": [
+    35,
+    7.6e-08,
+    "e"
+   ],
+   "SF02b": [
+    27,
+    1.1e-07,
+    "d"
+   ],
+   "SF04": [
+    29,
+    1.1e-07,
+    "d"
+   ],
+   "SF12": [
+    26,
+    1.2e-07,
+    "d"
+   ],
+   "SF23": [
+    25,
+    1.3e-07,
+    "d"
+   ]
+  },
+  "today: both PL d, 50 y ASSUMED, common cause 5 %": {
+   "SF01": [
+    35,
+    1.7e-07,
+    "d"
+   ],
+   "SF02b": [
+    27,
+    2.4e-07,
+    "d"
+   ],
+   "SF04": [
+    29,
+    2.3e-07,
+    "d"
+   ],
+   "SF12": [
+    26,
+    2.5e-07,
+    "d"
+   ],
+   "SF23": [
+    25,
+    2.6e-07,
+    "d"
+   ]
+  },
+  "set A certified, set B PL d 100 y, common cause 2 %": {
+   "SF01": [
+    55,
+    4.8e-08,
+    "e"
+   ],
+   "SF02b": [
+    37,
+    7.9e-08,
+    "e"
+   ],
+   "SF04": [
+    40,
+    7.3e-08,
+    "e"
+   ],
+   "SF12": [
+    36,
+    8.4e-08,
+    "e"
+   ],
+   "SF23": [
+    34,
+    8.9e-08,
+    "e"
+   ]
+  },
+  "set A certified, set B PL d 100 y, common cause 5 %": {
+   "SF01": [
+    55,
+    8.8e-08,
+    "e"
+   ],
+   "SF02b": [
+    37,
+    1.5e-07,
+    "d"
+   ],
+   "SF04": [
+    40,
+    1.4e-07,
+    "d"
+   ],
+   "SF12": [
+    36,
+    1.6e-07,
+    "d"
+   ],
+   "SF23": [
+    34,
+    1.7e-07,
+    "d"
+   ]
+  },
+  "set A certified, set B PL d 50 y, common cause 2 %": {
+   "SF01": [
+    35,
+    6.1e-08,
+    "e"
+   ],
+   "SF02b": [
+    27,
+    9.4e-08,
+    "d"
+   ],
+   "SF04": [
+    29,
+    8.8e-08,
+    "d"
+   ],
+   "SF12": [
+    26,
+    9.9e-08,
+    "d"
+   ],
+   "SF23": [
+    25,
+    1e-07,
+    "d"
+   ]
+  },
+  "set A certified, set B PL d 50 y, common cause 5 %": {
+   "SF01": [
+    35,
+    1.2e-07,
+    "d"
+   ],
+   "SF02b": [
+    27,
+    1.9e-07,
+    "d"
+   ],
+   "SF04": [
+    29,
+    1.7e-07,
+    "d"
+   ],
+   "SF12": [
+    26,
+    1.9e-07,
+    "d"
+   ],
+   "SF23": [
+    25,
+    2.1e-07,
+    "d"
+   ]
+  },
+  "both certified, common cause 2 %": {
+   "SF01": [
+    122,
+    5.5e-08,
+    "e"
+   ],
+   "SF02b": [
+    60,
+    8.4e-08,
+    "e"
+   ],
+   "SF04": [
+    67,
+    7.8e-08,
+    "e"
+   ],
+   "SF12": [
+    55,
+    8.8e-08,
+    "e"
+   ],
+   "SF23": [
+    51,
+    9.3e-08,
+    "e"
+   ]
+  },
+  "both certified, common cause 5 %": {
+   "SF01": [
+    122,
+    7.8e-08,
+    "e"
+   ],
+   "SF02b": [
+    60,
+    1.4e-07,
+    "d"
+   ],
+   "SF04": [
+    67,
+    1.3e-07,
+    "d"
+   ],
+   "SF12": [
+    55,
+    1.5e-07,
+    "d"
+   ],
+   "SF23": [
+    51,
+    1.6e-07,
+    "d"
+   ]
+  }
  },
  "wind_needed_y": {
   "c": 11,
@@ -2422,13 +3003,6 @@
    72
   ],
   [
-   "cylinder position sensors",
-   16,
-   1.5,
-   1,
-   24
-  ],
-  [
    "gait computer",
    1,
    80,
@@ -2451,10 +3025,10 @@
   ],
   [
    "second angle sensors",
-   56,
+   62,
    0.5,
    1,
-   28
+   31
   ],
   [
    "pressure transmitters",
@@ -2563,29 +3137,29 @@
   ]
  ],
  "cold_start_A": 195,
- "run_W": 3069,
- "conn_W": 4312,
+ "run_W": 3048,
+ "conn_W": 4292,
  "stopped_W": 501,
  "hold_h": 5.2,
  "signals": [
-  544,
-  402
+  537,
+  394
  ],
  "counts": {
   "P92S": 96,
-  "WV58MR": 30,
+  "WV58MR": 31,
   "IMS365R": 3
  },
  "supervisor_io": {
   "A": {
-   "analogue in": 79,
+   "analogue in": 82,
    "coil outputs": 45,
-   "switch inputs": 19
+   "switch inputs": 20
   },
   "B": {
-   "analogue in": 67,
-   "coil outputs": 61,
-   "switch inputs": 23
+   "analogue in": 78,
+   "coil outputs": 62,
+   "switch inputs": 24
   }
  },
  "supervisor_modules": {
@@ -2595,7 +3169,7 @@
    "chosen": 3
   },
   "B": {
-   "units_for_analogue_36_each": 2,
+   "units_for_analogue_36_each": 3,
    "units_for_coils_36_each": 2,
    "chosen": 3
   }
@@ -2606,7 +3180,7 @@
   "same_in_steel_kg": 29.3,
   "contents_allowance_kg": 26
  },
- "mass_kg": 582,
- "cost_gbp": 345460,
+ "mass_kg": 560,
+ "cost_gbp": 333420,
  "staff_py": 54.0
 }

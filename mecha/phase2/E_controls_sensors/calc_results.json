@@ -96,11 +96,11 @@
   "rows": 36,
   "fails": [],
   "standing": [
-   1.75,
+   1.76,
    "5 25 deg sideways, stride 0.5"
   ],
   "lost": [
-   0.276,
+   0.285,
    "along a 0.5 m step, stride 0.8"
   ],
   "belly": [
@@ -116,19 +116,19 @@
    "ahead, stride 1.0"
   ],
   "foot_lost": [
-   340,
+   338,
    "ahead, stride 1.0"
   ],
   "bar_walk": [
-   256,
+   249,
    "14 along a 0.5 m step under the body, 25 deg"
   ],
   "bar_reach": [
-   286,
+   284,
    "ahead, stride 1.0"
   ],
   "bar_pose": [
-   205,
+   204,
    "curve right, stride 0.6"
   ],
   "hip_pose": [
@@ -136,11 +136,11 @@
    "curve right, stride 0.6"
   ],
   "hip_any": [
-   194,
+   207,
    "5 25 deg sideways, stride 0.5"
   ],
   "yaw": [
-   33.35,
+   32.01,
    "13 0.5 m step on 25 deg, stop-and-step"
   ]
  },
@@ -148,11 +148,11 @@
   "rows": 21,
   "fails": [],
   "standing": [
-   1.68,
+   1.69,
    "T 5 25 deg sideways, stride 0.5"
   ],
   "lost": [
-   0.2,
+   0.21,
    "T ahead, stride 1.0"
   ],
   "belly": [
@@ -168,31 +168,31 @@
    "T ahead, stride 1.0"
   ],
   "foot_lost": [
-   356,
+   354,
    "T ahead, stride 1.0"
   ],
   "bar_walk": [
-   257,
+   250,
    "T 14 along a 0.5 m step under the body, 25 deg"
   ],
   "bar_reach": [
-   299,
+   298,
    "T ahead, stride 1.0"
   ],
   "bar_pose": [
-   224,
+   223,
    "T curve right, stride 0.6"
   ],
   "hip_pose": [
-   152,
+   153,
    "T curve right, stride 0.6"
   ],
   "hip_any": [
-   197,
+   206,
    "T 5 25 deg sideways, stride 0.5"
   ],
   "yaw": [
-   31.55,
+   30.09,
    "T 13 0.5 m step on 25 deg, stop-and-step"
   ]
  },
@@ -200,11 +200,11 @@
   "rows": 9,
   "fails": [],
   "standing": [
-   1.63,
+   1.64,
    "H 21.6 deg, sideways left, stride 0.5"
   ],
   "lost": [
-   0.15,
+   0.16,
    "H 21.8 deg, ahead, stride 1.0"
   ],
   "belly": [
@@ -220,45 +220,43 @@
    "H 21.6 deg, ahead, stride 1.0"
   ],
   "foot_lost": [
-   368,
+   365,
    "H 21.8 deg, ahead, stride 1.0"
   ],
   "bar_walk": [
-   254,
+   247,
    "H 21.2 deg, along a 0.5 m step, stride 0.8"
   ],
   "bar_reach": [
-   314,
+   311,
    "H 21.8 deg, ahead, stride 1.0"
   ],
   "bar_pose": [
-   236,
+   235,
    "H 21.6 deg, curve right, stride 0.6"
   ],
   "hip_pose": [
-   159,
+   160,
    "H 21.6 deg, curve right, stride 0.6"
   ],
   "hip_any": [
-   198,
-   "H 21.6 deg, sideways left, stride 0.5"
+   206,
+   "H 21.2 deg, sideways left, stride 0.5"
   ],
   "yaw": [
-   30.0,
+   28.1,
    "H 21.2 deg, along a 0.5 m step, stride 0.8"
   ]
  },
  "worst_wind": {
   "rows": 31,
-  "fails": [
-   "W 25 m/s, ahead, stride 1.0"
-  ],
+  "fails": [],
   "standing": [
-   1.54,
+   1.56,
    "W 22 m/s, sideways left, stride 0.5"
   ],
   "lost": [
-   0.065,
+   0.08,
    "W 25 m/s, ahead, stride 1.0"
   ],
   "belly": [
@@ -274,19 +272,19 @@
    "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
   ],
   "foot_lost": [
-   376,
+   372,
    "W 25 m/s, ahead, stride 1.0"
   ],
   "bar_walk": [
-   254,
+   247,
    "W 15 m/s, along a 0.5 m step, stride 0.8"
   ],
   "bar_reach": [
-   317,
+   314,
    "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
   ],
   "bar_pose": [
-   234,
+   233,
    "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
   ],
   "hip_pose": [
@@ -294,11 +292,11 @@
    "WH 15 m/s and 21.6 deg true together, ahead, stride 1.0"
   ],
   "hip_any": [
-   195,
+   205,
    "W 15 m/s, sideways left, stride 0.5"
   ],
   "yaw": [
-   30.8,
+   28.9,
    "W 15 m/s, along a 0.5 m step, stride 0.8"
   ]
  },
@@ -322,9 +320,6 @@
    "pressure after a leg loss"
   ],
   "X sideways, 0.10 m shift, first leg as in the steady order": [
-   "foot load"
-  ],
-  "W 25 m/s, ahead, stride 1.0": [
    "foot load"
   ],
   "80 t, 5.3 t frame, shift as now, ahead, stride 1.0": [
@@ -375,9 +370,6 @@
   "80 t, 5.3 t frame, shift corrected, uphill shift 0.30 (trip 0.26), ahead, stride 1.0, wind 20 m/s": [
    "foot load"
   ],
-  "80 t, 5.3 t frame, shift corrected, uphill shift 0.30 (trip 0.26), ahead, stride 1.0, wind 10 m/s": [
-   "foot load"
-  ],
   "80 t, 5.3 t frame, shift corrected, astern, stride 1.0, wind 20 m/s": [
    "foot load",
    "walking foot load over 263"
@@ -401,7 +393,7 @@
  },
  "hip_rule": {
   "highest static hip bar in the pose": 171,
-  "if 356 kN stood on any foot position used": 223,
+  "if 356 kN stood on any foot position used": 234,
   "limit": 280.0,
   "bar per kN allowed at 356 kN": 0.787
  },
@@ -676,41 +668,40 @@
   ],
   "share of landings that reach 1.1": 1.0
  },
- "extra time at 170 l/min press-down, s": 0.02,
  "phase, level pairs, stride 1.1, 0.25 m/s": {
   "cycle s": 5.16,
   "time for the swing s": 0.76,
   "swing needed s": 0.76,
   "fits": true,
-  "ready to lift s, with 170 l/min": 0.47,
+  "ready to lift s": 0.47,
   "transfer s": 0.53,
   "landing test fits": true
  },
  "phase, 25 deg up and down, stride 1.0, 0.10 m/s": {
-  "cycle s": 10.82,
-  "time for the swing s": 0.82,
-  "swing needed s": 0.82,
+  "cycle s": 10.74,
+  "time for the swing s": 0.74,
+  "swing needed s": 0.74,
   "fits": true,
-  "ready to lift s, with 170 l/min": 0.52,
-  "transfer s": 0.53,
+  "ready to lift s": 0.59,
+  "transfer s": 0.6,
   "landing test fits": true
  },
  "phase, 25 deg sideways, stride 0.5, 0.045 m/s": {
-  "cycle s": 12.09,
-  "time for the swing s": 0.98,
-  "swing needed s": 0.95,
+  "cycle s": 12.01,
+  "time for the swing s": 0.9,
+  "swing needed s": 0.87,
   "fits": true,
-  "ready to lift s, with 170 l/min": 0.52,
-  "transfer s": 0.53,
+  "ready to lift s": 0.59,
+  "transfer s": 0.6,
   "landing test fits": true
  },
  "phase, 25 deg sideways at 0.10 m/s": {
-  "cycle s": 5.11,
-  "time for the swing s": 0.11,
-  "swing needed s": 0.95,
+  "cycle s": 5.03,
+  "time for the swing s": 0.03,
+  "swing needed s": 0.87,
   "fits": false,
-  "ready to lift s, with 170 l/min": 0.52,
-  "transfer s": 0.53,
+  "ready to lift s": 0.59,
+  "transfer s": 0.6,
   "landing test fits": true
  },
  "reaction_by_load": [
@@ -809,71 +800,71 @@
   }
  },
  "speeds within the flow limits": {
-  "10 deg sideways, pairs, m/s": 0.042,
-  "10 deg turn, pairs, deg/s": 0.485,
-  "10 deg ahead, pairs, m/s": 0.239,
-  "25 deg sideways, m/s": 0.033,
-  "25 deg turn, deg/s": 0.35,
-  "25 deg ahead, m/s": 0.109
+  "10 deg sideways, pairs, m/s": 0.048,
+  "10 deg turn, pairs, deg/s": 0.52,
+  "10 deg ahead, pairs, m/s": 0.26,
+  "25 deg sideways, m/s": 0.029,
+  "25 deg turn, deg/s": 0.331,
+  "25 deg ahead, m/s": 0.104
  },
  "moves": {
   "10 deg, 2.2 m": {
-   "sideways_min": 1.3,
-   "turn_ahead_turn_back_min": 7.4,
-   "turn_ahead_min": 3.9
+   "sideways_min": 1.2,
+   "turn_ahead_turn_back_min": 6.9,
+   "turn_ahead_min": 3.6
   },
   "10 deg, 10 m": {
-   "sideways_min": 4.4,
-   "turn_ahead_turn_back_min": 7.9,
-   "turn_ahead_min": 4.4
+   "sideways_min": 3.9,
+   "turn_ahead_turn_back_min": 7.4,
+   "turn_ahead_min": 4.1
   },
   "10 deg, 20 m": {
-   "sideways_min": 8.4,
-   "turn_ahead_turn_back_min": 8.6,
-   "turn_ahead_min": 5.1
+   "sideways_min": 7.3,
+   "turn_ahead_turn_back_min": 8.0,
+   "turn_ahead_min": 4.8
   },
   "10 deg, 50 m": {
-   "sideways_min": 20.3,
-   "turn_ahead_turn_back_min": 10.7,
-   "turn_ahead_min": 7.2
+   "sideways_min": 17.8,
+   "turn_ahead_turn_back_min": 10.0,
+   "turn_ahead_min": 6.7
   },
   "10 deg, 100 m": {
-   "sideways_min": 40.1,
-   "turn_ahead_turn_back_min": 14.2,
-   "turn_ahead_min": 10.7
+   "sideways_min": 35.1,
+   "turn_ahead_turn_back_min": 13.2,
+   "turn_ahead_min": 9.9
   },
   "10 deg, turning wins beyond, m, with / without turning back": [
-   21.0,
-   10.5
+   22.5,
+   11.0
   ],
   "25 deg, 2.2 m": {
-   "sideways_min": 1.6,
-   "turn_ahead_turn_back_min": 10.2,
-   "turn_ahead_min": 5.4
+   "sideways_min": 1.8,
+   "turn_ahead_turn_back_min": 10.7,
+   "turn_ahead_min": 5.7
   },
   "25 deg, 10 m": {
-   "sideways_min": 5.5,
-   "turn_ahead_turn_back_min": 11.3,
-   "turn_ahead_min": 6.6
+   "sideways_min": 6.2,
+   "turn_ahead_turn_back_min": 12.0,
+   "turn_ahead_min": 7.0
   },
   "25 deg, 20 m": {
-   "sideways_min": 10.6,
-   "turn_ahead_turn_back_min": 12.9,
-   "turn_ahead_min": 8.1
+   "sideways_min": 12.0,
+   "turn_ahead_turn_back_min": 13.6,
+   "turn_ahead_min": 8.6
   },
   "25 deg, 50 m": {
-   "sideways_min": 25.7,
-   "turn_ahead_turn_back_min": 17.5,
-   "turn_ahead_min": 12.7
+   "sideways_min": 29.2,
+   "turn_ahead_turn_back_min": 18.4,
+   "turn_ahead_min": 13.4
   },
   "25 deg, 100 m": {
-   "sideways_min": 51.0,
-   "turn_ahead_turn_back_min": 25.1,
-   "turn_ahead_min": 20.4
+   "sideways_min": 58.0,
+   "turn_ahead_turn_back_min": 26.4,
+   "turn_ahead_min": 21.4
   },
   "25 deg, turning wins beyond, m, with / without turning back": [
-   27.0,
-   13.5
+   24.0,
+   12.0
   ]
  },
  "both sets lose one leg load and the computer fails unseen, per h": {

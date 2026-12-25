@@ -1,6 +1,6 @@
 """Package E: the command check ("gate") between the gait computer and the leg valves (SF02b, first layer). About 90 s. Writes gate_results.json
 1 how much a correct walk differs from one rigid body motion as each safety set sees it, so how wide the band must be; 2 the same for wrong commands; 3 wrong but consistent body motion; 4 slow common sinking;
-5 slope reading while the body sways; 6 frozen load signals against statics at every lift and landing; 7 height correction needed; 8 walking speed that leaves it free inside the flow limits. Sensor errors ASSUMED: joint angles 0.3 deg (1 sd) in the gait computer and in each set, foot loads 2.5 % and 2 kN (1 sd)."""
+5 slope reading while the body sways; 6 frozen load signals against statics at every lift and landing; 7 height correction needed; 8 walking speed that leaves it free inside the flow limits; 9 how often a limit on the sideways part gathered over time would refuse a correct step. Sensor errors ASSUMED: joint angles 0.3 deg (1 sd) in the gait computer and in each set, foot loads 2.5 % and 2 kN (1 sd)."""
 import json; from fault_model import *
 O={}; rg=np.random.default_rng(3); BH,BV=.010,.015; TR=.005; N_=20000      # TR: most height correction a foot may get, m/s (was 10 mm/s; see need() and speeds())
 def pv(n,x): O[n]=x; print(f'{n}: {x}',flush=True)
@@ -88,7 +88,7 @@ def need(Z,cap,k,settle,n=20000,T=1.29,tau=.25):
     return round(float(np.quantile(abs(e),.99))*k/1e3)
 def speeds_for(kind,d0,trim,hip=HIP,way='ahead'):
     """highest speed, m/s (turning: deg/s), at which every standing leg can still be raised or lowered at `trim` inside the flow limiters (-5 %), even body speed"""
-    ko=66 if kind=='level' else 38; k=np.array([LM/A_H,LM/A_K])*.95; lo=np.array([hip,ko])*k; hi=np.array([hip,min(38,19*A_K/AR_K)])*k; V0=dict(ahead=(VL,VS),sideways=(.06,.045),turning=(.66,.55))[way][kind=='slope']; b=9.
+    ko=KBO[kind]; k=np.array([LM/A_H,LM/A_K])*.95; lo=np.array([hip,ko])*k; hi=np.array([hip,min(38,19*A_K/AR_K)])*k; V0=dict(ahead=(VL,VS),sideways=(.06,.045),turning=(.66,.55))[way][kind=='slope']; b=9.
     for c in PC[kind]:
         if c['la'].any() or 'eight' in c['nm'] or not c['nm'].endswith(way) or c['nm'].split(' ')[0]!=d0: continue
         for j in range(c['n']):
@@ -96,6 +96,14 @@ def speeds_for(kind,d0,trim,hip=HIP,way='ahead'):
             for g in (trim,-trim):
                 for a in (0,1): b=min(b,(hi[a]-z[a]*g)/L[a] if L[a]>0 else (lo[a]+z[a]*g)/-L[a])
     return round(float(b),3)
+def bias(CS,T,sg):
+    """steady sideways part a correct walk shows when only the angle errors count (sg deg, 1 sd, in the gait computer and in the set); share of steps in which it would pass 3 mm while a foot lands (T s) or 5 mm between two landings (1.3 s)"""
+    c0=[c for c in CS if not c['la'].any()]; r=np.random.default_rng(3); H=[]
+    for _ in range(4000):
+        c=c0[r.integers(len(c0))]; n=c['n']; g=r.normal(0,rd(sg),(n,3)); s=r.normal(0,rd(sg),(n,3)); V=[];P=[]; v=c['_v']
+        for j in range(n): Jg,Pg=seen(c,j,g[j]); Js,Ps=seen(c,j,s[j]); V.append(Js@np.linalg.solve(Jg,-np.array([v[0]-v[2]*Pg[1],v[1]+v[2]*Pg[0],0.]))); P.append(Ps)
+        H.append(fit(np.array(V),np.array(P))[0].max()*1e3)
+    H=np.array(H); return dict(steady_part_mm_s=[round(float(np.quantile(H,q)),1) for q in (.5,.99,.999)],over_3_mm_while_landing=round(float((H*T>3).mean()),3),over_5_mm_between_landings=round(float((H*1.3>5).mean()),3))
 if __name__=='__main__':
     t0=time.time()
     for k in ('level','slope'):
@@ -108,4 +116,6 @@ if __name__=='__main__':
     for nm,k,d0 in (('level','level','0'),('10 deg','level','10'),('25 deg','slope','25')): pv(f'8 highest speed ahead, {nm}, by height correction in mm/s',{str(t):speeds_for(k,d0,t/1e3) for t in (0,5,10,15)}|{'15 with the hip limiter at 38':speeds_for(k,d0,.015,38.)})
     for nm,k,d0 in (('10 deg','level','10'),('25 deg','slope','25')):
         for w_ in ('sideways','turning'): pv(f'8 highest speed {w_}, {nm}, by height correction in mm/s',{str(t):speeds_for(k,d0,t/1e3,way=w_) for t in (0,5)}|{f'{t} with the hip limiter at 38':speeds_for(k,d0,t/1e3,38.,w_) for t in (0,5)})
+    for k,T in (('level',.53),('slope',.60)):
+        for sg in (.3,.1): pv(f'9 false refusals of a limit on what is gathered over time, {k}, angle errors {sg} deg',bias(poses(k),T,sg))
     json.dump(O,open(HERE/'gate_results.json','w'),indent=1,default=float); print('time',round(time.time()-t0))

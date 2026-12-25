@@ -1,40 +1,40 @@
 {
- "design reviewed (repair 1): motion trip only, level and 10 deg": {
-  "settled_kN": 437,
-  "peak_kN": 599,
-  "sink_mm": 13.3,
+ "design first reviewed (repair 1): motion trip only, 80 t, level and 10 deg": {
+  "settled_kN": 456,
+  "peak_kN": 637,
+  "sink_mm": 12.7,
   "each_seed_settled": [
-   437,
-   428,
-   431,
-   436
+   438,
+   442,
+   456,
+   439
   ],
   "each_seed_peak": [
-   597,
-   578,
-   572,
-   599
+   637,
+   543,
+   560,
+   536
   ],
-  "body_shift_mm": 158,
-  "foot_slip_mm": 313,
-  "lean_deg": 0.54,
-  "lowest_margin_m": 2.1,
-  "runs": 887942,
-  "poses": 684,
+  "body_shift_mm": 157,
+  "foot_slip_mm": 184,
+  "lean_deg": 0.36,
+  "lowest_margin_m": 1.91,
+  "runs": 66216,
+  "poses": 271,
   "of": 684,
   "random_faults_over": 0.0,
   "worst": {
    "settled": [
     "10 deg, uphill 135, start and stop, landing",
-    9.0,
+    5.0,
     [
-     "-nn",
+     "--0",
      "-++",
-     "-++",
+     "n0+",
      "++-",
      "--+",
-     "-n0",
-     "0++",
+     "-0n",
+     "00+",
      "--+"
     ],
     [
@@ -44,13 +44,31 @@
    ],
    "peak": [
     "10 deg, uphill 0, ahead",
-    0.0,
+    0.5,
     [
-     "0+-",
      "++-",
-     "--+",
-     "--+",
-     "--n",
+     "++-",
+     "0-n",
+     "-n+",
+     "-+0",
+     "+++"
+    ],
+    [
+     0.056,
+     1
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 0, ahead, eight feet",
+    2.0,
+    [
+     "+0-",
+     "0n+",
+     "00+",
+     "-0-",
+     "-n-",
+     "---",
+     "nn-",
      "+++"
     ],
     [
@@ -58,221 +76,13 @@
      2
     ]
    ],
-   "sink": [
-    "10 deg, uphill 0, start and stop",
-    1.0,
-    [
-     "-+-",
-     "n+-",
-     "-n+",
-     "0--",
-     "n++",
-     "---"
-    ],
-    [
-     0.056,
-     1
-    ]
-   ],
    "margin": [
-    "10 deg, uphill 180, ahead",
-    0.0,
-    [
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn",
-     "nnn"
-    ],
-    [
-     -1.0,
-     0
-    ]
-   ]
-  },
-  "ok": false
- },
- "design reviewed (repair 1): motion trip only, 25 deg": {
-  "settled_kN": 498,
-  "peak_kN": 568,
-  "sink_mm": 11.2,
-  "each_seed_settled": [
-   497,
-   491,
-   498,
-   494
-  ],
-  "each_seed_peak": [
-   558,
-   568,
-   557,
-   565
-  ],
-  "body_shift_mm": 133,
-  "foot_slip_mm": 217,
-  "lean_deg": 0.41,
-  "lowest_margin_m": 1.66,
-  "runs": 702137,
-  "poses": 1263,
-  "of": 1280,
-  "random_faults_over": 0.00099,
-  "worst": {
-   "settled": [
-    "25 deg, uphill 90, sideways",
-    7.0,
-    [
-     "--n",
-     "0-0",
-     "n0n",
-     "+++",
-     "+n+",
-     "-n-",
-     "n0-"
-    ],
-    [
-     0.066,
-     2
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 90, start and stop",
-    15.0,
-    [
-     "n-n",
-     "+-0",
-     "00n",
-     "+n+",
-     "+-+",
-     "-nn",
-     "-+0"
-    ],
-    [
-     0.142,
-     2
-    ]
-   ],
-   "sink": [
-    "25 deg, uphill 0, ahead",
-    4.5,
-    [
-     "nnn",
-     "0+-",
-     "-n+",
-     "--n",
-     "nnn",
-     "-nn",
-     "-++"
-    ],
-    [
-     0.116,
-     2
-    ]
-   ],
-   "margin": [
-    "25 deg, uphill 135, sideways",
-    7.0,
-    [
-     "-0n",
-     "-++",
-     "n0+",
-     "0n+",
-     "+--",
-     "-n0",
-     "-n0"
-    ],
-    [
-     0.096,
-     1
-    ]
-   ]
-  },
-  "ok": false
- },
- "both command checks fooled by the same error, second layer only, level and 10 deg": {
-  "settled_kN": 426,
-  "peak_kN": 613,
-  "sink_mm": 14.5,
-  "each_seed_settled": [
-   423,
-   425,
-   422,
-   426
-  ],
-  "each_seed_peak": [
-   598,
-   598,
-   613,
-   592
-  ],
-  "body_shift_mm": 171,
-  "foot_slip_mm": 296,
-  "lean_deg": 0.65,
-  "lowest_margin_m": 2.07,
-  "runs": 790513,
-  "poses": 684,
-  "of": 684,
-  "random_faults_over": 0.0,
-  "worst": {
-   "settled": [
-    "10 deg, uphill 225, turning, landing",
-    2.0,
-    [
-     "---",
-     "---",
-     "n-0",
-     "n-0",
-     "-+-",
-     "n0-",
-     "+++",
-     "-0-"
-    ],
-    [
-     0.066,
-     1
-    ]
-   ],
-   "peak": [
-    "10 deg, uphill 180, turning, landing",
-    2.0,
-    [
-     "-0n",
-     "+++",
-     "-+n",
-     "--n",
-     "++-",
-     "0-0",
-     "-+0",
-     "-00"
-    ],
-    [
-     0.132,
-     1
-    ]
-   ],
-   "sink": [
-    "10 deg, uphill 0, ahead",
-    1.0,
-    [
-     "00-",
-     "++-",
-     "-n+",
-     "--0",
-     "+n+",
-     "---"
-    ],
-    [
-     0.086,
-     1
-    ]
-   ],
-   "margin": [
-    "10 deg, uphill 135, ahead",
+    "10 deg, uphill 225, ahead",
     0.5,
     [
      "nnn",
      "nnn",
-     "0nn",
+     "nnn",
      "nnn",
      "nnn",
      "nnn"
@@ -285,91 +95,91 @@
   },
   "ok": false
  },
- "one set may command everything (one shared valve bus), level and 10 deg": {
-  "settled_kN": 373,
-  "peak_kN": 441,
-  "sink_mm": 7.1,
+ "walking setting of repair 2: worst commands the check lets through, 80 t, level and 10 deg": {
+  "settled_kN": 284,
+  "peak_kN": 339,
+  "sink_mm": 15.8,
   "each_seed_settled": [
-   372,
-   368,
-   373,
-   370
+   283,
+   280,
+   284,
+   275
   ],
   "each_seed_peak": [
-   430,
-   435,
-   429,
-   441
+   339,
+   307,
+   319,
+   308
   ],
-  "body_shift_mm": 82,
-  "foot_slip_mm": 100,
-  "lean_deg": 0.19,
-  "lowest_margin_m": 2.23,
-  "runs": 1027273,
-  "poses": 684,
+  "body_shift_mm": 37,
+  "foot_slip_mm": 34,
+  "lean_deg": 0.54,
+  "lowest_margin_m": 1.7,
+  "runs": 39827,
+  "poses": 185,
   "of": 684,
   "random_faults_over": 0.0,
   "worst": {
    "settled": [
-    "10 deg, uphill 0, ahead, landing",
-    2.0,
+    "10 deg, uphill 135, ahead",
+    0.0,
     [
-     "-n+",
-     "++-",
-     "++-",
-     "---",
-     "+++",
-     "---",
-     "--+",
-     "---"
+     "n++",
+     "n+n",
+     "-0n",
+     "nn+",
+     "n-n",
+     "+-+"
     ],
     [
-     -1.0,
-     0
+     2.1,
+     2
     ]
    ],
    "peak": [
-    "10 deg, uphill 45, ahead",
-    0.0,
+    "10 deg, uphill 225, ahead",
+    0.5,
     [
-     "++-",
-     "++-",
-     "--+",
-     "--+",
-     "-0+",
-     "+++"
+     "nn-",
+     "+0+",
+     "n--",
+     "0-n",
+     "+-+",
+     "---"
     ],
     [
-     -1.0,
-     0
+     1.386,
+     2
     ]
    ],
    "sink": [
-    "10 deg, uphill 180, ahead",
-    2.5,
+    "10 deg, uphill 270, start and stop, eight feet",
+    7.0,
     [
-     "--n",
-     "---",
-     "-+-",
+     "00+",
      "--+",
-     "+-+",
-     "--+"
+     "n+n",
+     "n0+",
+     "+0+",
+     "+0+",
+     "+n+",
+     "n++"
     ],
     [
-     -1.0,
-     0
+     1.756,
+     1
     ]
    ],
    "margin": [
-    "10 deg, uphill 0, ahead",
-    1.0,
+    "10 deg, uphill 225, ahead",
+    0.5,
     [
-     "-+-",
-     "--+",
-     "-+-",
-     "+++",
-     "+++",
-     "---"
+     "n-0",
+     "n0+",
+     "n-n",
+     "0-+",
+     "++0",
+     "-n0"
     ],
     [
      -1.0,
@@ -379,141 +189,712 @@
   },
   "ok": true
  },
- "both command checks fooled by the same error, second layer only, 25 deg": {
-  "settled_kN": 491,
-  "peak_kN": 574,
-  "sink_mm": 10.4,
+ "design first reviewed (repair 1): motion trip only, 80 t, 25 deg": {
+  "settled_kN": 523,
+  "peak_kN": 584,
+  "sink_mm": 10.0,
   "each_seed_settled": [
-   488,
-   487,
-   489,
-   491
+   491,
+   508,
+   523,
+   482
   ],
   "each_seed_peak": [
-   553,
-   574,
-   554,
-   562
+   539,
+   545,
+   584,
+   552
   ],
-  "body_shift_mm": 136,
-  "foot_slip_mm": 186,
-  "lean_deg": 0.35,
-  "lowest_margin_m": 1.67,
-  "runs": 565687,
-  "poses": 1206,
+  "body_shift_mm": 117,
+  "foot_slip_mm": 169,
+  "lean_deg": 0.33,
+  "lowest_margin_m": 1.7,
+  "runs": 50871,
+  "poses": 218,
   "of": 1280,
-  "random_faults_over": 0.00042,
+  "random_faults_over": 0.00299,
   "worst": {
    "settled": [
-    "25 deg, uphill 270, ahead, landing",
-    4.0,
+    "25 deg, uphill 270, ahead",
+    3.0,
     [
-     "-++",
      "+--",
      "-n+",
      "--+",
-     "--n",
-     "0nn",
-     "+nn",
-     "++-"
-    ],
-    [
-     0.136,
-     1
-    ]
-   ],
-   "peak": [
-    "25 deg, uphill 90, start and stop, landing",
-    23.0,
-    [
-     "-++",
-     "n00",
-     "+n+",
-     "n++",
-     "+-0",
-     "+n-",
-     "+--",
+     "+-n",
+     "+-n",
+     "+n0",
      "++-"
     ],
     [
      0.102,
-     8
+     2
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 270, ahead",
+    3.0,
+    [
+     "+--",
+     "-n+",
+     "-nn",
+     "+-n",
+     "+-n",
+     "+n0",
+     "+0-"
+    ],
+    [
+     0.142,
+     2
     ]
    ],
    "sink": [
-    "25 deg, uphill 0, ahead",
-    4.0,
+    "25 deg, uphill 315, ahead",
+    3.5,
     [
-     "+0+",
-     "-0n",
-     "-n+",
+     "--n",
      "+--",
-     "n++",
-     "-0-",
+     "-nn",
+     "0-0",
+     "0++",
+     "+-n",
+     "-n-"
+    ],
+    [
+     0.092,
+     2
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 315, sideways",
+    4.5,
+    [
+     "--+",
+     "--+",
+     "+n-",
+     "+++",
+     "+++",
+     "-0+",
      "---"
     ],
     [
-     0.146,
+     0.036,
      1
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "walking setting of repair 2: worst commands the check lets through, 80 t, 25 deg": {
+  "settled_kN": 332,
+  "peak_kN": 346,
+  "sink_mm": 17.3,
+  "each_seed_settled": [
+   325,
+   321,
+   312,
+   332
+  ],
+  "each_seed_peak": [
+   334,
+   334,
+   331,
+   346
+  ],
+  "body_shift_mm": 23,
+  "foot_slip_mm": 42,
+  "lean_deg": 0.57,
+  "lowest_margin_m": 1.61,
+  "runs": 59310,
+  "poses": 262,
+  "of": 1280,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 135, ahead",
+    7.5,
+    [
+     "-0+",
+     "+-n",
+     "-+-",
+     "n--",
+     "-+n",
+     "+-+",
+     "n0n"
+    ],
+    [
+     0.372,
+     2
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead",
+    7.5,
+    [
+     "-0+",
+     "+-n",
+     "-+-",
+     "n--",
+     "-+n",
+     "+-+",
+     "-0n"
+    ],
+    [
+     0.382,
+     2
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 270, start and stop, eight feet",
+    13.0,
+    [
+     "-0+",
+     "+-+",
+     "n-+",
+     "+++",
+     "+-+",
+     "+++",
+     "0++",
+     "+-+"
+    ],
+    [
+     1.18,
+     1
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 225, sideways",
+    0.0,
+    [
+     "0-n",
+     "+++",
+     "--n",
+     "n-n",
+     "nn+",
+     "n+n",
+     "-0-"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "the same error in both sets, second layer only, 80 t, level and 10 deg": {
+  "settled_kN": 444,
+  "peak_kN": 614,
+  "sink_mm": 10.8,
+  "each_seed_settled": [
+   429,
+   444,
+   438,
+   434
+  ],
+  "each_seed_peak": [
+   510,
+   614,
+   576,
+   607
+  ],
+  "body_shift_mm": 128,
+  "foot_slip_mm": 176,
+  "lean_deg": 0.29,
+  "lowest_margin_m": 1.98,
+  "runs": 54993,
+  "poses": 230,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 90, sideways",
+    2.5,
+    [
+     "0+n",
+     "-++",
+     "+++",
+     "n-0",
+     "+++",
+     "---"
+    ],
+    [
+     0.076,
+     2
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 90, turning",
+    1.5,
+    [
+     "--n",
+     "n++",
+     "0++",
+     "++-",
+     "--0",
+     "-+-"
+    ],
+    [
+     0.092,
+     1
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 0, start and stop",
+    8.0,
+    [
+     "--n",
+     "--n",
+     "--n",
+     "nn0",
+     "-nn",
+     "-nn"
+    ],
+    [
+     0.216,
+     1
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 135, start and stop",
+    1.0,
+    [
+     "nnn",
+     "nnn",
+     "n0n",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "one set may command every spool (one valve bus), 80 t, level and 10 deg": {
+  "settled_kN": 365,
+  "peak_kN": 430,
+  "sink_mm": 4.4,
+  "each_seed_settled": [
+   365,
+   355,
+   361,
+   334
+  ],
+  "each_seed_peak": [
+   430,
+   404,
+   410,
+   408
+  ],
+  "body_shift_mm": 70,
+  "foot_slip_mm": 84,
+  "lean_deg": 0.16,
+  "lowest_margin_m": 2.01,
+  "runs": 79588,
+  "poses": 325,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 135, turning, landing",
+    2.0,
+    [
+     "--+",
+     "+++",
+     "+++",
+     "--n",
+     "+++",
+     "--n",
+     "-++",
+     "--+"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 135, ahead",
+    1.5,
+    [
+     "-++",
+     "+++",
+     "+++",
+     "++0",
+     "--n",
+     "--n"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 180, turning",
+    0.0,
+    [
+     "+--",
+     "n--",
+     "--n",
+     "---",
+     "---",
+     "n0+"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 0, start and stop",
+    5.0,
+    [
+     "-+-",
+     "---",
+     "++-",
+     "+++",
+     "-++",
+     "--n"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "hip limiter 38 l/min, one jammed wide open, set A fault, 80 t, level and 10 deg": {
+  "settled_kN": 351,
+  "peak_kN": 383,
+  "sink_mm": 4.2,
+  "each_seed_settled": [
+   351,
+   342,
+   347,
+   345
+  ],
+  "each_seed_peak": [
+   383,
+   367,
+   370,
+   368
+  ],
+  "body_shift_mm": 26,
+  "foot_slip_mm": 36,
+  "lean_deg": 0.13,
+  "lowest_margin_m": 2.06,
+  "runs": 75001,
+  "poses": 632,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 225, ahead, landing",
+    1.0,
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 135, ahead, landing",
+    2.0,
+    [
+     "+nn",
+     "nnn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 0, ahead",
+    0.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 0, start and stop",
+    5.0,
+    [
+     "+nn",
+     "nnn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "one leg, all its spools, press-down 200 l/min, 80 t, level and 10 deg": {
+  "settled_kN": 287,
+  "peak_kN": 319,
+  "sink_mm": 2.0,
+  "each_seed_settled": [
+   271,
+   277,
+   287,
+   287
+  ],
+  "each_seed_peak": [
+   299,
+   319,
+   306,
+   306
+  ],
+  "body_shift_mm": 31,
+  "foot_slip_mm": 82,
+  "lean_deg": 0.1,
+  "lowest_margin_m": 2.05,
+  "runs": 68676,
+  "poses": 684,
+  "of": 684,
+  "random_faults_over": 0.0,
+  "worst": {
+   "settled": [
+    "10 deg, uphill 90, ahead, landing",
+    3.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "++-",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     0.016,
+     2
+    ]
+   ],
+   "peak": [
+    "10 deg, uphill 225, ahead, landing",
+    3.0,
+    [
+     "nnn",
+     "++-",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     0.016,
+     2
+    ]
+   ],
+   "sink": [
+    "10 deg, uphill 0, ahead",
+    3.0,
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "---"
+    ],
+    [
+     0.202,
+     1
+    ]
+   ],
+   "margin": [
+    "10 deg, uphill 0, start and stop",
+    5.0,
+    [
+     "nnn",
+     "nnn",
+     "++-",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     0.116,
+     1
+    ]
+   ]
+  },
+  "ok": true
+ },
+ "the same error in both sets, second layer only, 80 t, 25 deg": {
+  "settled_kN": 513,
+  "peak_kN": 574,
+  "sink_mm": 10.2,
+  "each_seed_settled": [
+   493,
+   512,
+   513,
+   496
+  ],
+  "each_seed_peak": [
+   545,
+   558,
+   540,
+   574
+  ],
+  "body_shift_mm": 115,
+  "foot_slip_mm": 174,
+  "lean_deg": 0.32,
+  "lowest_margin_m": 1.7,
+  "runs": 46840,
+  "poses": 204,
+  "of": 1280,
+  "random_faults_over": 0.00046,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 90, ahead",
+    7.0,
+    [
+     "-n-",
+     "n-n",
+     "nn+",
+     "n++",
+     "+-+",
+     "-0-",
+     "-+-"
+    ],
+    [
+     0.112,
+     1
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 270, turning, landing",
+    2.0,
+    [
+     "-+n",
+     "+--",
+     "+0n",
+     "--0",
+     "-n+",
+     "+n0",
+     "++-",
+     "++n"
+    ],
+    [
+     0.112,
+     2
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 0, ahead, landing",
+    2.0,
+    [
+     "n-+",
+     "--n",
+     "0+-",
+     "+++",
+     "-+n",
+     "-nn",
+     "---",
+     "--0"
+    ],
+    [
+     0.086,
+     2
     ]
    ],
    "margin": [
     "25 deg, uphill 135, sideways",
     7.5,
     [
-     "+++",
-     "0nn",
-     "00n",
-     "nn0",
-     "---",
-     "-+n",
-     "+--"
+     "+00",
+     "-++",
+     "--+",
+     "n-0",
+     "--0",
+     "+--",
+     "-++"
     ],
     [
-     0.132,
+     0.086,
      2
     ]
    ]
   },
   "ok": false
  },
- "one set may command everything (one shared valve bus), 25 deg": {
-  "settled_kN": 386,
-  "peak_kN": 425,
-  "sink_mm": 6.5,
+ "one set may command every spool (one valve bus), 80 t, 25 deg": {
+  "settled_kN": 377,
+  "peak_kN": 410,
+  "sink_mm": 5.6,
   "each_seed_settled": [
-   384,
-   386,
-   386,
-   383
+   377,
+   367,
+   366,
+   366
   ],
   "each_seed_peak": [
    410,
-   419,
-   425,
-   419
+   392,
+   403,
+   403
   ],
-  "body_shift_mm": 68,
-  "foot_slip_mm": 126,
-  "lean_deg": 0.18,
-  "lowest_margin_m": 1.69,
-  "runs": 824968,
-  "poses": 1277,
+  "body_shift_mm": 56,
+  "foot_slip_mm": 82,
+  "lean_deg": 0.09,
+  "lowest_margin_m": 1.7,
+  "runs": 71455,
+  "poses": 306,
   "of": 1280,
   "random_faults_over": 0.0,
   "worst": {
    "settled": [
-    "25 deg, uphill 315, start and stop, landing",
-    11.0,
+    "25 deg, uphill 180, start and stop, landing",
+    4.0,
     [
-     "++-",
-     "--+",
-     "--+",
      "---",
-     "--n",
-     "-++",
      "+++",
-     "--+"
+     "---",
+     "---",
+     "--+",
+     "--+",
+     "++-",
+     "++-"
     ],
     [
      -1.0,
@@ -521,16 +902,15 @@
     ]
    ],
    "peak": [
-    "25 deg, uphill 180, ahead, landing",
-    7.0,
+    "25 deg, uphill 135, sideways",
+    6.5,
     [
-     "---",
-     "---",
-     "+++",
-     "---",
-     "++-",
+     "--0",
      "--+",
-     "-0+",
+     "+++",
+     "+++",
+     "+-+",
+     "--+",
      "--+"
     ],
     [
@@ -539,15 +919,15 @@
     ]
    ],
    "sink": [
-    "25 deg, uphill 180, ahead",
-    0.0,
+    "25 deg, uphill 180, turning",
+    4.5,
     [
+     "---",
+     "---",
      "+++",
      "---",
-     "---",
+     "++-",
      "--+",
-     "--+",
-     "+--",
      "--+"
     ],
     [
@@ -560,8 +940,8 @@
     7.0,
     [
      "--+",
-     "--+",
-     "-n-",
+     "---",
+     "+++",
      "+++",
      "+--",
      "--+",
@@ -570,6 +950,201 @@
     [
      -1.0,
      0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "hip limiter 38 l/min, one jammed wide open, set A fault, 80 t, 25 deg": {
+  "settled_kN": 406,
+  "peak_kN": 430,
+  "sink_mm": 4.5,
+  "each_seed_settled": [
+   394,
+   402,
+   405,
+   406
+  ],
+  "each_seed_peak": [
+   422,
+   429,
+   430,
+   430
+  ],
+  "body_shift_mm": 41,
+  "foot_slip_mm": 71,
+  "lean_deg": 0.12,
+  "lowest_margin_m": 1.7,
+  "runs": 59612,
+  "poses": 690,
+  "of": 1280,
+  "random_faults_over": 0.00011,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 135, ahead",
+    0.0,
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 135, ahead",
+    0.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 270, ahead",
+    3.0,
+    [
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    [
+     -1.0,
+     0
+    ]
+   ]
+  },
+  "ok": false
+ },
+ "one leg, all its spools, press-down 200 l/min, 80 t, 25 deg": {
+  "settled_kN": 405,
+  "peak_kN": 437,
+  "sink_mm": 2.0,
+  "each_seed_settled": [
+   398,
+   405,
+   404,
+   391
+  ],
+  "each_seed_peak": [
+   413,
+   421,
+   437,
+   399
+  ],
+  "body_shift_mm": 62,
+  "foot_slip_mm": 101,
+  "lean_deg": 0.12,
+  "lowest_margin_m": 1.71,
+  "runs": 58078,
+  "poses": 1118,
+  "of": 1280,
+  "random_faults_over": 0.00014,
+  "worst": {
+   "settled": [
+    "25 deg, uphill 270, start and stop, landing",
+    11.0,
+    [
+     "+--",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     0.026,
+     2
+    ]
+   ],
+   "peak": [
+    "25 deg, uphill 225, start and stop, landing",
+    10.0,
+    [
+     "nnn",
+     "+-+",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     0.02,
+     2
+    ]
+   ],
+   "sink": [
+    "25 deg, uphill 315, start and stop, landing",
+    10.0,
+    [
+     "nnn",
+     "+--",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     0.026,
+     2
+    ]
+   ],
+   "margin": [
+    "25 deg, uphill 135, sideways",
+    7.0,
+    [
+     "-++",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    [
+     0.152,
+     1
     ]
    ]
   },

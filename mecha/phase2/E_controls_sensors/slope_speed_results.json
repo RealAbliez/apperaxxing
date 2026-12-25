@@ -1,0 +1,3796 @@
+{
+ "speed, level, 0 / 5 mm/s of height correction": {
+  "ahead": [
+   0.28,
+   0.27
+  ],
+  "sideways": [
+   0.063,
+   0.051
+  ],
+  "turning": [
+   0.657,
+   0.551
+  ]
+ },
+ "speed, 10 deg, body levelled by 5 deg, 0 / 5 mm/s of height correction": {
+  "ahead": [
+   0.161,
+   0.13
+  ],
+  "sideways": [
+   0.052,
+   0.041
+  ],
+  "turning": [
+   0.62,
+   0.513
+  ]
+ },
+ "speed, 10 deg, body levelled by 3 deg, 0 / 5 mm/s of height correction": {
+  "ahead": [
+   0.206,
+   0.167
+  ],
+  "sideways": [
+   0.057,
+   0.045
+  ],
+  "turning": [
+   0.63,
+   0.516
+  ]
+ },
+ "speed, 10 deg, body levelled by 2 deg, 0 / 5 mm/s of height correction": {
+  "ahead": [
+   0.24,
+   0.193
+  ],
+  "sideways": [
+   0.059,
+   0.047
+  ],
+  "turning": [
+   0.636,
+   0.519
+  ]
+ },
+ "speed, 10 deg, body levelled by 1 deg, 0 / 5 mm/s of height correction": {
+  "ahead": [
+   0.273,
+   0.233
+  ],
+  "sideways": [
+   0.061,
+   0.049
+  ],
+  "turning": [
+   0.644,
+   0.524
+  ]
+ },
+ "speed, 10 deg, body levelled by 0 deg, 0 / 5 mm/s of height correction": {
+  "ahead": [
+   0.269,
+   0.26
+  ],
+  "sideways": [
+   0.06,
+   0.048
+  ],
+  "turning": [
+   0.647,
+   0.52
+  ]
+ },
+ "speed, 25 deg, levelled by 4 deg (at the trip), uphill 0.20, normal height, 0 / 5 mm/s of height correction": {
+  "ahead": [
+   0.12,
+   0.114
+  ],
+  "sideways": [
+   0.042,
+   0.033
+  ],
+  "turning": [
+   0.487,
+   0.386
+  ]
+ },
+ "speed, 25 deg, levelled by 4 deg (at the trip), chosen setting: uphill 0.30, 0.17 m higher sideways and turning, 0 / 5 mm/s of height correction": {
+  "ahead": [
+   0.112,
+   0.106
+  ],
+  "sideways": [
+   0.035,
+   0.028
+  ],
+  "turning": [
+   0.392,
+   0.314
+  ]
+ },
+ "feet moved 0.10 m ahead with the mass centre (shift 0.42), speeds ahead/sideways/turning": {
+  "0 deg": [
+   0.272,
+   0.05,
+   0.55
+  ],
+  "10 deg": [
+   0.262,
+   0.048,
+   0.519
+  ],
+  "25 deg": [
+   0.11,
+   0.029,
+   0.331
+  ],
+  "25 deg, eight manoeuvres, worst: lost leg m, kN, mass t, yaw, stroke mm, belly m": [
+   0.21,
+   371,
+   80.3,
+   [
+    3.7,
+    25.7
+   ],
+   5,
+   0.48,
+   []
+  ]
+ },
+ "feet moved 0.07 m ahead with the mass centre (shift 0.39), speeds ahead/sideways/turning": {
+  "0 deg": [
+   0.281,
+   0.05,
+   0.545
+  ],
+  "10 deg": [
+   0.266,
+   0.047,
+   0.515
+  ],
+  "25 deg": [
+   0.112,
+   0.029,
+   0.329
+  ],
+  "25 deg, eight manoeuvres, worst: lost leg m, kN, mass t, yaw, stroke mm, belly m": [
+   0.19,
+   374,
+   79.8,
+   [
+    2.8,
+    24.8
+   ],
+   5,
+   0.48,
+   []
+  ]
+ },
+ "feet moved 0.04 m ahead with the mass centre (shift 0.36), speeds ahead/sideways/turning": {
+  "0 deg": [
+   0.29,
+   0.049,
+   0.541
+  ],
+  "10 deg": [
+   0.267,
+   0.046,
+   0.511
+  ],
+  "25 deg": [
+   0.115,
+   0.028,
+   0.328
+  ],
+  "25 deg, eight manoeuvres, worst: lost leg m, kN, mass t, yaw, stroke mm, belly m": [
+   0.17,
+   378,
+   78.9,
+   [
+    1.9,
+    23.8
+   ],
+   4,
+   0.48,
+   []
+  ]
+ },
+ "feet moved 0.00 m ahead with the mass centre (shift 0.32), speeds ahead/sideways/turning": {
+  "0 deg": [
+   0.297,
+   0.048,
+   0.537
+  ],
+  "10 deg": [
+   0.27,
+   0.046,
+   0.508
+  ],
+  "25 deg": [
+   0.119,
+   0.028,
+   0.327
+  ],
+  "25 deg, eight manoeuvres, worst: lost leg m, kN, mass t, yaw, stroke mm, belly m": [
+   0.143,
+   383,
+   77.9,
+   [
+    0.7,
+    22.5
+   ],
+   4,
+   0.48,
+   []
+  ]
+ },
+ "feet moved -0.05 m ahead with the mass centre (shift 0.27), speeds ahead/sideways/turning": {
+  "0 deg": [
+   0.296,
+   0.047,
+   0.534
+  ],
+  "10 deg": [
+   0.267,
+   0.045,
+   0.505
+  ],
+  "25 deg": [
+   0.121,
+   0.027,
+   0.326
+  ],
+  "25 deg, eight manoeuvres, worst: lost leg m, kN, mass t, yaw, stroke mm, belly m": [
+   0.11,
+   389,
+   76.7,
+   [
+    -1.0,
+    20.9
+   ],
+   4,
+   0.49,
+   []
+  ]
+ },
+ "25 deg, speed allowed by step time, 0.56 s of transfer, by swing time": {
+  "0.60 s": 0.115,
+  "0.65 s": 0.111,
+  "0.70 s": 0.107,
+  "0.76 s": 0.102,
+  "0.82 s": 0.098
+ },
+ "25 deg, longest swing for 0.10 m/s, by transfer time": {
+  "0.53 s": 0.82,
+  "0.55 s": 0.8,
+  "0.56 s": 0.79,
+  "0.60 s": 0.74
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, pairs, body levelled by 5 deg, wind 0 m/s, worst": {
+  "standing_m": 2.13,
+  "lost_leg_m": 0.518,
+  "foot_kN": [
+   206,
+   301
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, levelled 5, wind 0, each": {
+  "ahead": {
+   "standing_m": 2.13,
+   "lost_leg_m": 0.518,
+   "foot_kN": [
+    206,
+    301
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -5.1,
+    27.8
+   ],
+   "bar": 195,
+   "hip_bar": 135,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 2.13,
+   "lost_leg_m": 0.518,
+   "foot_kN": [
+    206,
+    301
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -5.1,
+    27.8
+   ],
+   "bar": 195,
+   "hip_bar": 135,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.32,
+   "lost_leg_m": 0.63,
+   "foot_kN": [
+    199,
+    284
+   ],
+   "belly_m": 0.58,
+   "yaw": [
+    9.8,
+    15.7
+   ],
+   "bar": 194,
+   "hip_bar": 130,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.32,
+   "lost_leg_m": 0.608,
+   "foot_kN": [
+    193,
+    269
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    6.5,
+    18.7
+   ],
+   "bar": 188,
+   "hip_bar": 126,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, pairs, body levelled by 5 deg, wind 22 m/s, worst": {
+  "standing_m": 2.02,
+  "lost_leg_m": 0.422,
+  "foot_kN": [
+   206,
+   321
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, levelled 5, wind 22, each": {
+  "ahead": {
+   "standing_m": 2.02,
+   "lost_leg_m": 0.422,
+   "foot_kN": [
+    206,
+    321
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -5.1,
+    27.8
+   ],
+   "bar": 195,
+   "hip_bar": 140,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 2.02,
+   "lost_leg_m": 0.422,
+   "foot_kN": [
+    206,
+    321
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -5.1,
+    27.8
+   ],
+   "bar": 195,
+   "hip_bar": 140,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.21,
+   "lost_leg_m": 0.534,
+   "foot_kN": [
+    199,
+    303
+   ],
+   "belly_m": 0.58,
+   "yaw": [
+    9.8,
+    15.7
+   ],
+   "bar": 194,
+   "hip_bar": 133,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.22,
+   "lost_leg_m": 0.512,
+   "foot_kN": [
+    193,
+    289
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    6.5,
+    18.7
+   ],
+   "bar": 188,
+   "hip_bar": 132,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 0 m/s, worst": {
+  "standing_m": 1.93,
+  "lost_leg_m": 0.316,
+  "foot_kN": [
+   229,
+   347
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, levelled 0, wind 0, each": {
+  "ahead": {
+   "standing_m": 1.93,
+   "lost_leg_m": 0.316,
+   "foot_kN": [
+    229,
+    347
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 212,
+   "hip_bar": 155,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.93,
+   "lost_leg_m": 0.316,
+   "foot_kN": [
+    229,
+    347
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 212,
+   "hip_bar": 155,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.12,
+   "lost_leg_m": 0.428,
+   "foot_kN": [
+    223,
+    328
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.2,
+    15.2
+   ],
+   "bar": 209,
+   "hip_bar": 147,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.12,
+   "lost_leg_m": 0.408,
+   "foot_kN": [
+    217,
+    315
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.4
+   ],
+   "bar": 203,
+   "hip_bar": 149,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 10 m/s, worst": {
+  "standing_m": 1.91,
+  "lost_leg_m": 0.296,
+  "foot_kN": [
+   229,
+   351
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, levelled 0, wind 10, each": {
+  "ahead": {
+   "standing_m": 1.91,
+   "lost_leg_m": 0.296,
+   "foot_kN": [
+    229,
+    351
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 212,
+   "hip_bar": 156,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.91,
+   "lost_leg_m": 0.296,
+   "foot_kN": [
+    229,
+    351
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 212,
+   "hip_bar": 156,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.1,
+   "lost_leg_m": 0.408,
+   "foot_kN": [
+    223,
+    332
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.2,
+    15.2
+   ],
+   "bar": 209,
+   "hip_bar": 149,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.1,
+   "lost_leg_m": 0.388,
+   "foot_kN": [
+    217,
+    319
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.4
+   ],
+   "bar": 203,
+   "hip_bar": 150,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 16 m/s, worst": {
+  "standing_m": 1.88,
+  "lost_leg_m": 0.266,
+  "foot_kN": [
+   229,
+   358
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, levelled 0, wind 16, each": {
+  "ahead": {
+   "standing_m": 1.88,
+   "lost_leg_m": 0.266,
+   "foot_kN": [
+    229,
+    358
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 212,
+   "hip_bar": 158,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.88,
+   "lost_leg_m": 0.266,
+   "foot_kN": [
+    229,
+    358
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 212,
+   "hip_bar": 158,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.06,
+   "lost_leg_m": 0.378,
+   "foot_kN": [
+    223,
+    338
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.2,
+    15.2
+   ],
+   "bar": 209,
+   "hip_bar": 150,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.07,
+   "lost_leg_m": 0.357,
+   "foot_kN": [
+    217,
+    325
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.4
+   ],
+   "bar": 203,
+   "hip_bar": 152,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 20 m/s, worst": {
+  "standing_m": 1.85,
+  "lost_leg_m": 0.238,
+  "foot_kN": [
+   229,
+   364
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, levelled 0, wind 20, each": {
+  "ahead": {
+   "standing_m": 1.85,
+   "lost_leg_m": 0.238,
+   "foot_kN": [
+    229,
+    364
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 212,
+   "hip_bar": 160,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.85,
+   "lost_leg_m": 0.238,
+   "foot_kN": [
+    229,
+    364
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 212,
+   "hip_bar": 160,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.03,
+   "lost_leg_m": 0.349,
+   "foot_kN": [
+    223,
+    344
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.2,
+    15.2
+   ],
+   "bar": 209,
+   "hip_bar": 152,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.03,
+   "lost_leg_m": 0.329,
+   "foot_kN": [
+    217,
+    331
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.4
+   ],
+   "bar": 203,
+   "hip_bar": 155,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 22 m/s, worst": {
+  "standing_m": 1.83,
+  "lost_leg_m": 0.222,
+  "foot_kN": [
+   229,
+   367
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.11 m ahead, levelled 0, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.83,
+   "lost_leg_m": 0.222,
+   "foot_kN": [
+    229,
+    367
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 212,
+   "hip_bar": 161,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.83,
+   "lost_leg_m": 0.222,
+   "foot_kN": [
+    229,
+    367
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 212,
+   "hip_bar": 161,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.01,
+   "lost_leg_m": 0.333,
+   "foot_kN": [
+    223,
+    347
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.2,
+    15.2
+   ],
+   "bar": 209,
+   "hip_bar": 153,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.02,
+   "lost_leg_m": 0.313,
+   "foot_kN": [
+    217,
+    334
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.4
+   ],
+   "bar": 203,
+   "hip_bar": 156,
+   "fails": []
+  }
+ },
+ "11 deg, 76.5 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 0 m/s, worst": {
+  "standing_m": 1.88,
+  "lost_leg_m": 0.272,
+  "foot_kN": [
+   233,
+   357
+  ],
+  "fails": []
+ },
+ "11 deg, 76.5 t, feet 0.11 m ahead, levelled 0, wind 0, each": {
+  "ahead": {
+   "standing_m": 1.88,
+   "lost_leg_m": 0.272,
+   "foot_kN": [
+    233,
+    357
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.8,
+    27.7
+   ],
+   "bar": 216,
+   "hip_bar": 159,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.88,
+   "lost_leg_m": 0.272,
+   "foot_kN": [
+    233,
+    357
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.8,
+    27.7
+   ],
+   "bar": 216,
+   "hip_bar": 159,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.07,
+   "lost_leg_m": 0.383,
+   "foot_kN": [
+    227,
+    337
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.1,
+    15.3
+   ],
+   "bar": 213,
+   "hip_bar": 151,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.07,
+   "lost_leg_m": 0.364,
+   "foot_kN": [
+    222,
+    324
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.5
+   ],
+   "bar": 207,
+   "hip_bar": 154,
+   "fails": []
+  }
+ },
+ "11 deg, 76.5 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 22 m/s, worst": {
+  "standing_m": 1.77,
+  "lost_leg_m": 0.177,
+  "foot_kN": [
+   233,
+   377
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "11 deg, 76.5 t, feet 0.11 m ahead, levelled 0, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.77,
+   "lost_leg_m": 0.177,
+   "foot_kN": [
+    233,
+    377
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.8,
+    27.7
+   ],
+   "bar": 216,
+   "hip_bar": 165,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.77,
+   "lost_leg_m": 0.177,
+   "foot_kN": [
+    233,
+    377
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.8,
+    27.7
+   ],
+   "bar": 216,
+   "hip_bar": 165,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.96,
+   "lost_leg_m": 0.288,
+   "foot_kN": [
+    227,
+    357
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.1,
+    15.3
+   ],
+   "bar": 213,
+   "hip_bar": 156,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.96,
+   "lost_leg_m": 0.269,
+   "foot_kN": [
+    222,
+    344
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.5
+   ],
+   "bar": 207,
+   "hip_bar": 161,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, pairs, body levelled by 5 deg, wind 0 m/s, worst": {
+  "standing_m": 2.03,
+  "lost_leg_m": 0.444,
+  "foot_kN": [
+   214,
+   315
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, levelled 5, wind 0, each": {
+  "ahead": {
+   "standing_m": 2.03,
+   "lost_leg_m": 0.444,
+   "foot_kN": [
+    214,
+    315
+   ],
+   "belly_m": 0.55,
+   "yaw": [
+    -8.1,
+    25.3
+   ],
+   "bar": 201,
+   "hip_bar": 138,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 2.03,
+   "lost_leg_m": 0.444,
+   "foot_kN": [
+    214,
+    315
+   ],
+   "belly_m": 0.55,
+   "yaw": [
+    -8.1,
+    25.3
+   ],
+   "bar": 201,
+   "hip_bar": 138,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.22,
+   "lost_leg_m": 0.554,
+   "foot_kN": [
+    207,
+    298
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    7.0,
+    12.3
+   ],
+   "bar": 201,
+   "hip_bar": 134,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.23,
+   "lost_leg_m": 0.53,
+   "foot_kN": [
+    201,
+    283
+   ],
+   "belly_m": 0.6,
+   "yaw": [
+    3.6,
+    15.4
+   ],
+   "bar": 195,
+   "hip_bar": 133,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, pairs, body levelled by 5 deg, wind 22 m/s, worst": {
+  "standing_m": 1.93,
+  "lost_leg_m": 0.348,
+  "foot_kN": [
+   214,
+   336
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, levelled 5, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.93,
+   "lost_leg_m": 0.348,
+   "foot_kN": [
+    214,
+    336
+   ],
+   "belly_m": 0.55,
+   "yaw": [
+    -8.1,
+    25.3
+   ],
+   "bar": 201,
+   "hip_bar": 143,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.93,
+   "lost_leg_m": 0.348,
+   "foot_kN": [
+    214,
+    336
+   ],
+   "belly_m": 0.55,
+   "yaw": [
+    -8.1,
+    25.3
+   ],
+   "bar": 201,
+   "hip_bar": 143,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.12,
+   "lost_leg_m": 0.458,
+   "foot_kN": [
+    207,
+    317
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    7.0,
+    12.3
+   ],
+   "bar": 201,
+   "hip_bar": 139,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.12,
+   "lost_leg_m": 0.434,
+   "foot_kN": [
+    201,
+    303
+   ],
+   "belly_m": 0.6,
+   "yaw": [
+    3.6,
+    15.4
+   ],
+   "bar": 195,
+   "hip_bar": 139,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 0 m/s, worst": {
+  "standing_m": 1.84,
+  "lost_leg_m": 0.242,
+  "foot_kN": [
+   237,
+   362
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, levelled 0, wind 0, each": {
+  "ahead": {
+   "standing_m": 1.84,
+   "lost_leg_m": 0.242,
+   "foot_kN": [
+    237,
+    362
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 216,
+   "hip_bar": 161,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.84,
+   "lost_leg_m": 0.242,
+   "foot_kN": [
+    237,
+    362
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 216,
+   "hip_bar": 161,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.02,
+   "lost_leg_m": 0.352,
+   "foot_kN": [
+    231,
+    342
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.5,
+    11.7
+   ],
+   "bar": 215,
+   "hip_bar": 154,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.03,
+   "lost_leg_m": 0.33,
+   "foot_kN": [
+    226,
+    329
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.2,
+    15.2
+   ],
+   "bar": 210,
+   "hip_bar": 156,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 10 m/s, worst": {
+  "standing_m": 1.81,
+  "lost_leg_m": 0.223,
+  "foot_kN": [
+   237,
+   366
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, levelled 0, wind 10, each": {
+  "ahead": {
+   "standing_m": 1.81,
+   "lost_leg_m": 0.223,
+   "foot_kN": [
+    237,
+    366
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 216,
+   "hip_bar": 162,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.81,
+   "lost_leg_m": 0.223,
+   "foot_kN": [
+    237,
+    366
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 216,
+   "hip_bar": 162,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.0,
+   "lost_leg_m": 0.333,
+   "foot_kN": [
+    231,
+    346
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.5,
+    11.7
+   ],
+   "bar": 215,
+   "hip_bar": 155,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.01,
+   "lost_leg_m": 0.31,
+   "foot_kN": [
+    226,
+    333
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.2,
+    15.2
+   ],
+   "bar": 210,
+   "hip_bar": 158,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 16 m/s, worst": {
+  "standing_m": 1.78,
+  "lost_leg_m": 0.193,
+  "foot_kN": [
+   237,
+   372
+  ],
+  "fails": []
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, levelled 0, wind 16, each": {
+  "ahead": {
+   "standing_m": 1.78,
+   "lost_leg_m": 0.193,
+   "foot_kN": [
+    237,
+    372
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 216,
+   "hip_bar": 164,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.78,
+   "lost_leg_m": 0.193,
+   "foot_kN": [
+    237,
+    372
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 216,
+   "hip_bar": 164,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 1.97,
+   "lost_leg_m": 0.302,
+   "foot_kN": [
+    231,
+    352
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.5,
+    11.7
+   ],
+   "bar": 215,
+   "hip_bar": 156,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.97,
+   "lost_leg_m": 0.28,
+   "foot_kN": [
+    226,
+    339
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.2,
+    15.2
+   ],
+   "bar": 210,
+   "hip_bar": 160,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 20 m/s, worst": {
+  "standing_m": 1.75,
+  "lost_leg_m": 0.165,
+  "foot_kN": [
+   237,
+   378
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, levelled 0, wind 20, each": {
+  "ahead": {
+   "standing_m": 1.75,
+   "lost_leg_m": 0.165,
+   "foot_kN": [
+    237,
+    378
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 216,
+   "hip_bar": 165,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.75,
+   "lost_leg_m": 0.165,
+   "foot_kN": [
+    237,
+    378
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 216,
+   "hip_bar": 165,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.94,
+   "lost_leg_m": 0.274,
+   "foot_kN": [
+    231,
+    358
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.5,
+    11.7
+   ],
+   "bar": 215,
+   "hip_bar": 158,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.94,
+   "lost_leg_m": 0.252,
+   "foot_kN": [
+    226,
+    345
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.2,
+    15.2
+   ],
+   "bar": 210,
+   "hip_bar": 162,
+   "fails": []
+  }
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 22 m/s, worst": {
+  "standing_m": 1.73,
+  "lost_leg_m": 0.149,
+  "foot_kN": [
+   237,
+   382
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 76.5 t, feet 0.00 m ahead, levelled 0, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.73,
+   "lost_leg_m": 0.149,
+   "foot_kN": [
+    237,
+    382
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 216,
+   "hip_bar": 166,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.73,
+   "lost_leg_m": 0.149,
+   "foot_kN": [
+    237,
+    382
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 216,
+   "hip_bar": 166,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.92,
+   "lost_leg_m": 0.258,
+   "foot_kN": [
+    231,
+    361
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.5,
+    11.7
+   ],
+   "bar": 215,
+   "hip_bar": 159,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.92,
+   "lost_leg_m": 0.235,
+   "foot_kN": [
+    226,
+    349
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.2,
+    15.2
+   ],
+   "bar": 210,
+   "hip_bar": 163,
+   "fails": []
+  }
+ },
+ "11 deg, 76.5 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 0 m/s, worst": {
+  "standing_m": 1.79,
+  "lost_leg_m": 0.199,
+  "foot_kN": [
+   242,
+   371
+  ],
+  "fails": []
+ },
+ "11 deg, 76.5 t, feet 0.00 m ahead, levelled 0, wind 0, each": {
+  "ahead": {
+   "standing_m": 1.79,
+   "lost_leg_m": 0.199,
+   "foot_kN": [
+    242,
+    371
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -8.0,
+    25.1
+   ],
+   "bar": 219,
+   "hip_bar": 166,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.79,
+   "lost_leg_m": 0.199,
+   "foot_kN": [
+    242,
+    371
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -8.0,
+    25.1
+   ],
+   "bar": 219,
+   "hip_bar": 166,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 1.97,
+   "lost_leg_m": 0.308,
+   "foot_kN": [
+    236,
+    351
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.4,
+    11.8
+   ],
+   "bar": 219,
+   "hip_bar": 157,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.98,
+   "lost_leg_m": 0.286,
+   "foot_kN": [
+    231,
+    338
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.1,
+    15.3
+   ],
+   "bar": 213,
+   "hip_bar": 161,
+   "fails": []
+  }
+ },
+ "11 deg, 76.5 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 22 m/s, worst": {
+  "standing_m": 1.68,
+  "lost_leg_m": 0.105,
+  "foot_kN": [
+   242,
+   391
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "11 deg, 76.5 t, feet 0.00 m ahead, levelled 0, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.68,
+   "lost_leg_m": 0.105,
+   "foot_kN": [
+    242,
+    391
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -8.0,
+    25.1
+   ],
+   "bar": 219,
+   "hip_bar": 166,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.68,
+   "lost_leg_m": 0.105,
+   "foot_kN": [
+    242,
+    391
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -8.0,
+    25.1
+   ],
+   "bar": 219,
+   "hip_bar": 166,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.87,
+   "lost_leg_m": 0.213,
+   "foot_kN": [
+    236,
+    370
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.4,
+    11.8
+   ],
+   "bar": 219,
+   "hip_bar": 163,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.87,
+   "lost_leg_m": 0.192,
+   "foot_kN": [
+    231,
+    358
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.1,
+    15.3
+   ],
+   "bar": 213,
+   "hip_bar": 167,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, pairs, body levelled by 5 deg, wind 0 m/s, worst": {
+  "standing_m": 2.13,
+  "lost_leg_m": 0.518,
+  "foot_kN": [
+   215,
+   314
+  ],
+  "fails": []
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, levelled 5, wind 0, each": {
+  "ahead": {
+   "standing_m": 2.13,
+   "lost_leg_m": 0.518,
+   "foot_kN": [
+    215,
+    314
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -5.1,
+    27.8
+   ],
+   "bar": 204,
+   "hip_bar": 141,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 2.13,
+   "lost_leg_m": 0.518,
+   "foot_kN": [
+    215,
+    314
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -5.1,
+    27.8
+   ],
+   "bar": 204,
+   "hip_bar": 141,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.32,
+   "lost_leg_m": 0.63,
+   "foot_kN": [
+    208,
+    297
+   ],
+   "belly_m": 0.58,
+   "yaw": [
+    9.8,
+    15.7
+   ],
+   "bar": 203,
+   "hip_bar": 136,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.32,
+   "lost_leg_m": 0.608,
+   "foot_kN": [
+    202,
+    281
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    6.5,
+    18.7
+   ],
+   "bar": 197,
+   "hip_bar": 132,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, pairs, body levelled by 5 deg, wind 22 m/s, worst": {
+  "standing_m": 2.03,
+  "lost_leg_m": 0.426,
+  "foot_kN": [
+   215,
+   335
+  ],
+  "fails": []
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, levelled 5, wind 22, each": {
+  "ahead": {
+   "standing_m": 2.03,
+   "lost_leg_m": 0.426,
+   "foot_kN": [
+    215,
+    335
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -5.1,
+    27.8
+   ],
+   "bar": 204,
+   "hip_bar": 146,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 2.03,
+   "lost_leg_m": 0.426,
+   "foot_kN": [
+    215,
+    335
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -5.1,
+    27.8
+   ],
+   "bar": 204,
+   "hip_bar": 146,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.22,
+   "lost_leg_m": 0.538,
+   "foot_kN": [
+    208,
+    316
+   ],
+   "belly_m": 0.58,
+   "yaw": [
+    9.8,
+    15.7
+   ],
+   "bar": 203,
+   "hip_bar": 139,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.22,
+   "lost_leg_m": 0.516,
+   "foot_kN": [
+    202,
+    301
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    6.5,
+    18.7
+   ],
+   "bar": 197,
+   "hip_bar": 138,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 0 m/s, worst": {
+  "standing_m": 1.93,
+  "lost_leg_m": 0.316,
+  "foot_kN": [
+   239,
+   363
+  ],
+  "fails": []
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, levelled 0, wind 0, each": {
+  "ahead": {
+   "standing_m": 1.93,
+   "lost_leg_m": 0.316,
+   "foot_kN": [
+    239,
+    363
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 222,
+   "hip_bar": 162,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.93,
+   "lost_leg_m": 0.316,
+   "foot_kN": [
+    239,
+    363
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 222,
+   "hip_bar": 162,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.12,
+   "lost_leg_m": 0.428,
+   "foot_kN": [
+    233,
+    343
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.2,
+    15.2
+   ],
+   "bar": 218,
+   "hip_bar": 154,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.12,
+   "lost_leg_m": 0.408,
+   "foot_kN": [
+    227,
+    329
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.4
+   ],
+   "bar": 213,
+   "hip_bar": 156,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 10 m/s, worst": {
+  "standing_m": 1.91,
+  "lost_leg_m": 0.297,
+  "foot_kN": [
+   239,
+   367
+  ],
+  "fails": []
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, levelled 0, wind 10, each": {
+  "ahead": {
+   "standing_m": 1.91,
+   "lost_leg_m": 0.297,
+   "foot_kN": [
+    239,
+    367
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 222,
+   "hip_bar": 163,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.91,
+   "lost_leg_m": 0.297,
+   "foot_kN": [
+    239,
+    367
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 222,
+   "hip_bar": 163,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.1,
+   "lost_leg_m": 0.409,
+   "foot_kN": [
+    233,
+    347
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.2,
+    15.2
+   ],
+   "bar": 218,
+   "hip_bar": 155,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.1,
+   "lost_leg_m": 0.389,
+   "foot_kN": [
+    227,
+    333
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.4
+   ],
+   "bar": 213,
+   "hip_bar": 157,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 16 m/s, worst": {
+  "standing_m": 1.88,
+  "lost_leg_m": 0.268,
+  "foot_kN": [
+   239,
+   373
+  ],
+  "fails": []
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, levelled 0, wind 16, each": {
+  "ahead": {
+   "standing_m": 1.88,
+   "lost_leg_m": 0.268,
+   "foot_kN": [
+    239,
+    373
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 222,
+   "hip_bar": 165,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.88,
+   "lost_leg_m": 0.268,
+   "foot_kN": [
+    239,
+    373
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 222,
+   "hip_bar": 165,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.07,
+   "lost_leg_m": 0.38,
+   "foot_kN": [
+    233,
+    353
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.2,
+    15.2
+   ],
+   "bar": 218,
+   "hip_bar": 157,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.07,
+   "lost_leg_m": 0.36,
+   "foot_kN": [
+    227,
+    339
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.4
+   ],
+   "bar": 213,
+   "hip_bar": 159,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 20 m/s, worst": {
+  "standing_m": 1.85,
+  "lost_leg_m": 0.241,
+  "foot_kN": [
+   239,
+   379
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, levelled 0, wind 20, each": {
+  "ahead": {
+   "standing_m": 1.85,
+   "lost_leg_m": 0.241,
+   "foot_kN": [
+    239,
+    379
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 222,
+   "hip_bar": 167,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.85,
+   "lost_leg_m": 0.241,
+   "foot_kN": [
+    239,
+    379
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 222,
+   "hip_bar": 167,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 2.04,
+   "lost_leg_m": 0.353,
+   "foot_kN": [
+    233,
+    359
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.2,
+    15.2
+   ],
+   "bar": 218,
+   "hip_bar": 159,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.04,
+   "lost_leg_m": 0.333,
+   "foot_kN": [
+    227,
+    345
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.4
+   ],
+   "bar": 213,
+   "hip_bar": 161,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 22 m/s, worst": {
+  "standing_m": 1.83,
+  "lost_leg_m": 0.226,
+  "foot_kN": [
+   239,
+   383
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.11 m ahead, levelled 0, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.83,
+   "lost_leg_m": 0.226,
+   "foot_kN": [
+    239,
+    383
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 222,
+   "hip_bar": 168,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.83,
+   "lost_leg_m": 0.226,
+   "foot_kN": [
+    239,
+    383
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.7,
+    27.6
+   ],
+   "bar": 222,
+   "hip_bar": 168,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 2.02,
+   "lost_leg_m": 0.337,
+   "foot_kN": [
+    233,
+    362
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.2,
+    15.2
+   ],
+   "bar": 218,
+   "hip_bar": 160,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.02,
+   "lost_leg_m": 0.317,
+   "foot_kN": [
+    227,
+    349
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.4
+   ],
+   "bar": 213,
+   "hip_bar": 163,
+   "fails": []
+  }
+ },
+ "11 deg, 80.0 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 0 m/s, worst": {
+  "standing_m": 1.88,
+  "lost_leg_m": 0.272,
+  "foot_kN": [
+   244,
+   373
+  ],
+  "fails": []
+ },
+ "11 deg, 80.0 t, feet 0.11 m ahead, levelled 0, wind 0, each": {
+  "ahead": {
+   "standing_m": 1.88,
+   "lost_leg_m": 0.272,
+   "foot_kN": [
+    244,
+    373
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.8,
+    27.7
+   ],
+   "bar": 226,
+   "hip_bar": 167,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.88,
+   "lost_leg_m": 0.272,
+   "foot_kN": [
+    244,
+    373
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.8,
+    27.7
+   ],
+   "bar": 226,
+   "hip_bar": 167,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.07,
+   "lost_leg_m": 0.383,
+   "foot_kN": [
+    238,
+    353
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.1,
+    15.3
+   ],
+   "bar": 222,
+   "hip_bar": 158,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.07,
+   "lost_leg_m": 0.364,
+   "foot_kN": [
+    232,
+    339
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.5
+   ],
+   "bar": 216,
+   "hip_bar": 161,
+   "fails": []
+  }
+ },
+ "11 deg, 80.0 t, feet 0.11 m ahead, pairs, body levelled by 0 deg, wind 22 m/s, worst": {
+  "standing_m": 1.78,
+  "lost_leg_m": 0.181,
+  "foot_kN": [
+   244,
+   393
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "11 deg, 80.0 t, feet 0.11 m ahead, levelled 0, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.78,
+   "lost_leg_m": 0.181,
+   "foot_kN": [
+    244,
+    393
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.8,
+    27.7
+   ],
+   "bar": 226,
+   "hip_bar": 173,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.78,
+   "lost_leg_m": 0.181,
+   "foot_kN": [
+    244,
+    393
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -4.8,
+    27.7
+   ],
+   "bar": 226,
+   "hip_bar": 173,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.97,
+   "lost_leg_m": 0.292,
+   "foot_kN": [
+    238,
+    372
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    10.1,
+    15.3
+   ],
+   "bar": 222,
+   "hip_bar": 163,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.97,
+   "lost_leg_m": 0.273,
+   "foot_kN": [
+    232,
+    359
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.0,
+    18.5
+   ],
+   "bar": 216,
+   "hip_bar": 168,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, pairs, body levelled by 5 deg, wind 0 m/s, worst": {
+  "standing_m": 2.07,
+  "lost_leg_m": 0.471,
+  "foot_kN": [
+   221,
+   324
+  ],
+  "fails": []
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, levelled 5, wind 0, each": {
+  "ahead": {
+   "standing_m": 2.07,
+   "lost_leg_m": 0.471,
+   "foot_kN": [
+    221,
+    324
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -7.0,
+    26.2
+   ],
+   "bar": 208,
+   "hip_bar": 142,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 2.07,
+   "lost_leg_m": 0.471,
+   "foot_kN": [
+    221,
+    324
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -7.0,
+    26.2
+   ],
+   "bar": 208,
+   "hip_bar": 142,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.26,
+   "lost_leg_m": 0.582,
+   "foot_kN": [
+    213,
+    306
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    8.1,
+    13.5
+   ],
+   "bar": 208,
+   "hip_bar": 138,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.26,
+   "lost_leg_m": 0.559,
+   "foot_kN": [
+    207,
+    290
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    4.7,
+    16.7
+   ],
+   "bar": 201,
+   "hip_bar": 136,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, pairs, body levelled by 5 deg, wind 22 m/s, worst": {
+  "standing_m": 1.97,
+  "lost_leg_m": 0.38,
+  "foot_kN": [
+   221,
+   344
+  ],
+  "fails": []
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, levelled 5, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.97,
+   "lost_leg_m": 0.38,
+   "foot_kN": [
+    221,
+    344
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -7.0,
+    26.2
+   ],
+   "bar": 208,
+   "hip_bar": 148,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.97,
+   "lost_leg_m": 0.38,
+   "foot_kN": [
+    221,
+    344
+   ],
+   "belly_m": 0.54,
+   "yaw": [
+    -7.0,
+    26.2
+   ],
+   "bar": 208,
+   "hip_bar": 148,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.16,
+   "lost_leg_m": 0.49,
+   "foot_kN": [
+    213,
+    325
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    8.1,
+    13.5
+   ],
+   "bar": 208,
+   "hip_bar": 143,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.16,
+   "lost_leg_m": 0.467,
+   "foot_kN": [
+    207,
+    310
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    4.7,
+    16.7
+   ],
+   "bar": 201,
+   "hip_bar": 142,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, pairs, body levelled by 0 deg, wind 0 m/s, worst": {
+  "standing_m": 1.87,
+  "lost_leg_m": 0.269,
+  "foot_kN": [
+   244,
+   373
+  ],
+  "fails": []
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, levelled 0, wind 0, each": {
+  "ahead": {
+   "standing_m": 1.87,
+   "lost_leg_m": 0.269,
+   "foot_kN": [
+    244,
+    373
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.7,
+    26.0
+   ],
+   "bar": 223,
+   "hip_bar": 166,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.87,
+   "lost_leg_m": 0.269,
+   "foot_kN": [
+    244,
+    373
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.7,
+    26.0
+   ],
+   "bar": 223,
+   "hip_bar": 166,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.06,
+   "lost_leg_m": 0.38,
+   "foot_kN": [
+    238,
+    352
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    8.5,
+    13.0
+   ],
+   "bar": 222,
+   "hip_bar": 158,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.06,
+   "lost_leg_m": 0.359,
+   "foot_kN": [
+    233,
+    338
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    5.2,
+    16.4
+   ],
+   "bar": 217,
+   "hip_bar": 160,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, pairs, body levelled by 0 deg, wind 10 m/s, worst": {
+  "standing_m": 1.85,
+  "lost_leg_m": 0.251,
+  "foot_kN": [
+   244,
+   377
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, levelled 0, wind 10, each": {
+  "ahead": {
+   "standing_m": 1.85,
+   "lost_leg_m": 0.251,
+   "foot_kN": [
+    244,
+    377
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.7,
+    26.0
+   ],
+   "bar": 223,
+   "hip_bar": 167,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.85,
+   "lost_leg_m": 0.251,
+   "foot_kN": [
+    244,
+    377
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.7,
+    26.0
+   ],
+   "bar": 223,
+   "hip_bar": 167,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 2.04,
+   "lost_leg_m": 0.362,
+   "foot_kN": [
+    238,
+    356
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    8.5,
+    13.0
+   ],
+   "bar": 222,
+   "hip_bar": 159,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.04,
+   "lost_leg_m": 0.34,
+   "foot_kN": [
+    233,
+    342
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    5.2,
+    16.4
+   ],
+   "bar": 217,
+   "hip_bar": 162,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, pairs, body levelled by 0 deg, wind 16 m/s, worst": {
+  "standing_m": 1.82,
+  "lost_leg_m": 0.222,
+  "foot_kN": [
+   244,
+   383
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, levelled 0, wind 16, each": {
+  "ahead": {
+   "standing_m": 1.82,
+   "lost_leg_m": 0.222,
+   "foot_kN": [
+    244,
+    383
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.7,
+    26.0
+   ],
+   "bar": 223,
+   "hip_bar": 169,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.82,
+   "lost_leg_m": 0.222,
+   "foot_kN": [
+    244,
+    383
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.7,
+    26.0
+   ],
+   "bar": 223,
+   "hip_bar": 169,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 2.01,
+   "lost_leg_m": 0.332,
+   "foot_kN": [
+    238,
+    362
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    8.5,
+    13.0
+   ],
+   "bar": 222,
+   "hip_bar": 161,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.01,
+   "lost_leg_m": 0.311,
+   "foot_kN": [
+    233,
+    349
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    5.2,
+    16.4
+   ],
+   "bar": 217,
+   "hip_bar": 164,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, pairs, body levelled by 0 deg, wind 20 m/s, worst": {
+  "standing_m": 1.79,
+  "lost_leg_m": 0.195,
+  "foot_kN": [
+   244,
+   389
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, levelled 0, wind 20, each": {
+  "ahead": {
+   "standing_m": 1.79,
+   "lost_leg_m": 0.195,
+   "foot_kN": [
+    244,
+    389
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.7,
+    26.0
+   ],
+   "bar": 223,
+   "hip_bar": 171,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.79,
+   "lost_leg_m": 0.195,
+   "foot_kN": [
+    244,
+    389
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.7,
+    26.0
+   ],
+   "bar": 223,
+   "hip_bar": 171,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.98,
+   "lost_leg_m": 0.306,
+   "foot_kN": [
+    238,
+    368
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    8.5,
+    13.0
+   ],
+   "bar": 222,
+   "hip_bar": 163,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.98,
+   "lost_leg_m": 0.284,
+   "foot_kN": [
+    233,
+    355
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    5.2,
+    16.4
+   ],
+   "bar": 217,
+   "hip_bar": 166,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, pairs, body levelled by 0 deg, wind 22 m/s, worst": {
+  "standing_m": 1.77,
+  "lost_leg_m": 0.18,
+  "foot_kN": [
+   244,
+   392
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.04 m ahead, levelled 0, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.77,
+   "lost_leg_m": 0.18,
+   "foot_kN": [
+    244,
+    392
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.7,
+    26.0
+   ],
+   "bar": 223,
+   "hip_bar": 172,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.77,
+   "lost_leg_m": 0.18,
+   "foot_kN": [
+    244,
+    392
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.7,
+    26.0
+   ],
+   "bar": 223,
+   "hip_bar": 172,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.96,
+   "lost_leg_m": 0.29,
+   "foot_kN": [
+    238,
+    371
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    8.5,
+    13.0
+   ],
+   "bar": 222,
+   "hip_bar": 164,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.96,
+   "lost_leg_m": 0.268,
+   "foot_kN": [
+    233,
+    358
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    5.2,
+    16.4
+   ],
+   "bar": 217,
+   "hip_bar": 167,
+   "fails": []
+  }
+ },
+ "11 deg, 80.0 t, feet 0.04 m ahead, pairs, body levelled by 0 deg, wind 0 m/s, worst": {
+  "standing_m": 1.82,
+  "lost_leg_m": 0.226,
+  "foot_kN": [
+   250,
+   383
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "11 deg, 80.0 t, feet 0.04 m ahead, levelled 0, wind 0, each": {
+  "ahead": {
+   "standing_m": 1.82,
+   "lost_leg_m": 0.226,
+   "foot_kN": [
+    250,
+    383
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.8,
+    26.1
+   ],
+   "bar": 226,
+   "hip_bar": 171,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.82,
+   "lost_leg_m": 0.226,
+   "foot_kN": [
+    250,
+    383
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.8,
+    26.1
+   ],
+   "bar": 226,
+   "hip_bar": 171,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 2.01,
+   "lost_leg_m": 0.336,
+   "foot_kN": [
+    243,
+    362
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    8.4,
+    13.1
+   ],
+   "bar": 226,
+   "hip_bar": 162,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.01,
+   "lost_leg_m": 0.315,
+   "foot_kN": [
+    238,
+    348
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    5.2,
+    16.5
+   ],
+   "bar": 221,
+   "hip_bar": 165,
+   "fails": []
+  }
+ },
+ "11 deg, 80.0 t, feet 0.04 m ahead, pairs, body levelled by 0 deg, wind 22 m/s, worst": {
+  "standing_m": 1.72,
+  "lost_leg_m": 0.136,
+  "foot_kN": [
+   250,
+   403
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load",
+   "sideways: foot load"
+  ]
+ },
+ "11 deg, 80.0 t, feet 0.04 m ahead, levelled 0, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.72,
+   "lost_leg_m": 0.136,
+   "foot_kN": [
+    250,
+    403
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.8,
+    26.1
+   ],
+   "bar": 226,
+   "hip_bar": 174,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.72,
+   "lost_leg_m": 0.136,
+   "foot_kN": [
+    250,
+    403
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -6.8,
+    26.1
+   ],
+   "bar": 226,
+   "hip_bar": 174,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.91,
+   "lost_leg_m": 0.245,
+   "foot_kN": [
+    243,
+    381
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    8.4,
+    13.1
+   ],
+   "bar": 226,
+   "hip_bar": 167,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "turning": {
+   "standing_m": 1.91,
+   "lost_leg_m": 0.224,
+   "foot_kN": [
+    238,
+    368
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    5.2,
+    16.5
+   ],
+   "bar": 221,
+   "hip_bar": 172,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, pairs, body levelled by 5 deg, wind 0 m/s, worst": {
+  "standing_m": 2.03,
+  "lost_leg_m": 0.444,
+  "foot_kN": [
+   224,
+   330
+  ],
+  "fails": []
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, levelled 5, wind 0, each": {
+  "ahead": {
+   "standing_m": 2.03,
+   "lost_leg_m": 0.444,
+   "foot_kN": [
+    224,
+    330
+   ],
+   "belly_m": 0.55,
+   "yaw": [
+    -8.1,
+    25.3
+   ],
+   "bar": 211,
+   "hip_bar": 144,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 2.03,
+   "lost_leg_m": 0.444,
+   "foot_kN": [
+    224,
+    330
+   ],
+   "belly_m": 0.55,
+   "yaw": [
+    -8.1,
+    25.3
+   ],
+   "bar": 211,
+   "hip_bar": 144,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.22,
+   "lost_leg_m": 0.554,
+   "foot_kN": [
+    217,
+    311
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    7.0,
+    12.3
+   ],
+   "bar": 210,
+   "hip_bar": 140,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.23,
+   "lost_leg_m": 0.53,
+   "foot_kN": [
+    211,
+    296
+   ],
+   "belly_m": 0.6,
+   "yaw": [
+    3.6,
+    15.4
+   ],
+   "bar": 204,
+   "hip_bar": 139,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, pairs, body levelled by 5 deg, wind 22 m/s, worst": {
+  "standing_m": 1.93,
+  "lost_leg_m": 0.353,
+  "foot_kN": [
+   224,
+   350
+  ],
+  "fails": []
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, levelled 5, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.93,
+   "lost_leg_m": 0.353,
+   "foot_kN": [
+    224,
+    350
+   ],
+   "belly_m": 0.55,
+   "yaw": [
+    -8.1,
+    25.3
+   ],
+   "bar": 211,
+   "hip_bar": 150,
+   "fails": []
+  },
+  "astern": {
+   "standing_m": 1.93,
+   "lost_leg_m": 0.353,
+   "foot_kN": [
+    224,
+    350
+   ],
+   "belly_m": 0.55,
+   "yaw": [
+    -8.1,
+    25.3
+   ],
+   "bar": 211,
+   "hip_bar": 150,
+   "fails": []
+  },
+  "sideways": {
+   "standing_m": 2.12,
+   "lost_leg_m": 0.462,
+   "foot_kN": [
+    217,
+    330
+   ],
+   "belly_m": 0.59,
+   "yaw": [
+    7.0,
+    12.3
+   ],
+   "bar": 210,
+   "hip_bar": 145,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.12,
+   "lost_leg_m": 0.438,
+   "foot_kN": [
+    211,
+    316
+   ],
+   "belly_m": 0.6,
+   "yaw": [
+    3.6,
+    15.4
+   ],
+   "bar": 204,
+   "hip_bar": 145,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 0 m/s, worst": {
+  "standing_m": 1.84,
+  "lost_leg_m": 0.242,
+  "foot_kN": [
+   248,
+   378
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, levelled 0, wind 0, each": {
+  "ahead": {
+   "standing_m": 1.84,
+   "lost_leg_m": 0.242,
+   "foot_kN": [
+    248,
+    378
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 226,
+   "hip_bar": 169,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.84,
+   "lost_leg_m": 0.242,
+   "foot_kN": [
+    248,
+    378
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 226,
+   "hip_bar": 169,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 2.02,
+   "lost_leg_m": 0.352,
+   "foot_kN": [
+    241,
+    357
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.5,
+    11.7
+   ],
+   "bar": 225,
+   "hip_bar": 161,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.03,
+   "lost_leg_m": 0.33,
+   "foot_kN": [
+    236,
+    344
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.2,
+    15.2
+   ],
+   "bar": 219,
+   "hip_bar": 163,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 10 m/s, worst": {
+  "standing_m": 1.82,
+  "lost_leg_m": 0.224,
+  "foot_kN": [
+   248,
+   382
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, levelled 0, wind 10, each": {
+  "ahead": {
+   "standing_m": 1.82,
+   "lost_leg_m": 0.224,
+   "foot_kN": [
+    248,
+    382
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 226,
+   "hip_bar": 170,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.82,
+   "lost_leg_m": 0.224,
+   "foot_kN": [
+    248,
+    382
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 226,
+   "hip_bar": 170,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 2.0,
+   "lost_leg_m": 0.334,
+   "foot_kN": [
+    241,
+    361
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.5,
+    11.7
+   ],
+   "bar": 225,
+   "hip_bar": 162,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 2.01,
+   "lost_leg_m": 0.311,
+   "foot_kN": [
+    236,
+    348
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.2,
+    15.2
+   ],
+   "bar": 219,
+   "hip_bar": 165,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 16 m/s, worst": {
+  "standing_m": 1.78,
+  "lost_leg_m": 0.195,
+  "foot_kN": [
+   248,
+   389
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, levelled 0, wind 16, each": {
+  "ahead": {
+   "standing_m": 1.78,
+   "lost_leg_m": 0.195,
+   "foot_kN": [
+    248,
+    389
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 226,
+   "hip_bar": 172,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.78,
+   "lost_leg_m": 0.195,
+   "foot_kN": [
+    248,
+    389
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 226,
+   "hip_bar": 172,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.97,
+   "lost_leg_m": 0.305,
+   "foot_kN": [
+    241,
+    368
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.5,
+    11.7
+   ],
+   "bar": 225,
+   "hip_bar": 163,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.97,
+   "lost_leg_m": 0.282,
+   "foot_kN": [
+    236,
+    354
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.2,
+    15.2
+   ],
+   "bar": 219,
+   "hip_bar": 167,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 20 m/s, worst": {
+  "standing_m": 1.75,
+  "lost_leg_m": 0.168,
+  "foot_kN": [
+   248,
+   395
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, levelled 0, wind 20, each": {
+  "ahead": {
+   "standing_m": 1.75,
+   "lost_leg_m": 0.168,
+   "foot_kN": [
+    248,
+    395
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 226,
+   "hip_bar": 173,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.75,
+   "lost_leg_m": 0.168,
+   "foot_kN": [
+    248,
+    395
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 226,
+   "hip_bar": 173,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.94,
+   "lost_leg_m": 0.278,
+   "foot_kN": [
+    241,
+    373
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.5,
+    11.7
+   ],
+   "bar": 225,
+   "hip_bar": 165,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.94,
+   "lost_leg_m": 0.255,
+   "foot_kN": [
+    236,
+    360
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.2,
+    15.2
+   ],
+   "bar": 219,
+   "hip_bar": 169,
+   "fails": []
+  }
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 22 m/s, worst": {
+  "standing_m": 1.74,
+  "lost_leg_m": 0.153,
+  "foot_kN": [
+   248,
+   398
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load",
+   "sideways: foot load"
+  ]
+ },
+ "10 deg, 80.0 t, feet 0.00 m ahead, levelled 0, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.74,
+   "lost_leg_m": 0.153,
+   "foot_kN": [
+    248,
+    398
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 226,
+   "hip_bar": 173,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.74,
+   "lost_leg_m": 0.153,
+   "foot_kN": [
+    248,
+    398
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -7.8,
+    25.0
+   ],
+   "bar": 226,
+   "hip_bar": 173,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.92,
+   "lost_leg_m": 0.262,
+   "foot_kN": [
+    241,
+    376
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.5,
+    11.7
+   ],
+   "bar": 225,
+   "hip_bar": 166,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "turning": {
+   "standing_m": 1.93,
+   "lost_leg_m": 0.24,
+   "foot_kN": [
+    236,
+    364
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.2,
+    15.2
+   ],
+   "bar": 219,
+   "hip_bar": 170,
+   "fails": []
+  }
+ },
+ "11 deg, 80.0 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 0 m/s, worst": {
+  "standing_m": 1.79,
+  "lost_leg_m": 0.199,
+  "foot_kN": [
+   253,
+   388
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load"
+  ]
+ },
+ "11 deg, 80.0 t, feet 0.00 m ahead, levelled 0, wind 0, each": {
+  "ahead": {
+   "standing_m": 1.79,
+   "lost_leg_m": 0.199,
+   "foot_kN": [
+    253,
+    388
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -8.0,
+    25.1
+   ],
+   "bar": 229,
+   "hip_bar": 173,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.79,
+   "lost_leg_m": 0.199,
+   "foot_kN": [
+    253,
+    388
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -8.0,
+    25.1
+   ],
+   "bar": 229,
+   "hip_bar": 173,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.97,
+   "lost_leg_m": 0.308,
+   "foot_kN": [
+    247,
+    367
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.4,
+    11.8
+   ],
+   "bar": 229,
+   "hip_bar": 164,
+   "fails": []
+  },
+  "turning": {
+   "standing_m": 1.98,
+   "lost_leg_m": 0.286,
+   "foot_kN": [
+    241,
+    354
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.1,
+    15.3
+   ],
+   "bar": 223,
+   "hip_bar": 168,
+   "fails": []
+  }
+ },
+ "11 deg, 80.0 t, feet 0.00 m ahead, pairs, body levelled by 0 deg, wind 22 m/s, worst": {
+  "standing_m": 1.68,
+  "lost_leg_m": 0.109,
+  "foot_kN": [
+   253,
+   408
+  ],
+  "fails": [
+   "ahead: foot load",
+   "astern: foot load",
+   "sideways: foot load"
+  ]
+ },
+ "11 deg, 80.0 t, feet 0.00 m ahead, levelled 0, wind 22, each": {
+  "ahead": {
+   "standing_m": 1.68,
+   "lost_leg_m": 0.109,
+   "foot_kN": [
+    253,
+    408
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -8.0,
+    25.1
+   ],
+   "bar": 229,
+   "hip_bar": 174,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "astern": {
+   "standing_m": 1.68,
+   "lost_leg_m": 0.109,
+   "foot_kN": [
+    253,
+    408
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    -8.0,
+    25.1
+   ],
+   "bar": 229,
+   "hip_bar": 174,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "sideways": {
+   "standing_m": 1.87,
+   "lost_leg_m": 0.217,
+   "foot_kN": [
+    247,
+    386
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    7.4,
+    11.8
+   ],
+   "bar": 229,
+   "hip_bar": 170,
+   "fails": [
+    "foot load"
+   ]
+  },
+  "turning": {
+   "standing_m": 1.87,
+   "lost_leg_m": 0.196,
+   "foot_kN": [
+    241,
+    373
+   ],
+   "belly_m": 1.07,
+   "yaw": [
+    4.1,
+    15.3
+   ],
+   "bar": 223,
+   "hip_bar": 175,
+   "fails": []
+  }
+ }
+}

@@ -1,4 +1,4 @@
-# Interface document, revision P2-3.8 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-3.9 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -113,3 +113,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Leg plates (G), D-51:** tapered coxa, femur and tibia in work in `G_leg_structure/taper/`; the filed parts stay valid until those are reviewed. All pin positions and outer envelopes unchanged.
 - **Stress reading (A, G, H, I), D-53:** 180 MPa is judged on mid-plate stress at the smaller of one plate thickness or half a thickness plus 12 mm from the weld toe, on two meshes, finest at most 30 mm at the governing corner. Toes by fatigue. Report surface stress beside it.
 - **Pins (G, H, B):** every main pin gets a stated fit. Check stress and life with the pin tight and with the largest play the fit allows after wear.
+- **Limits from package E, repair 3 (B, G, F), D-57, D-58, provisional:** W4D 485 kN stays, check 498 as a sensitivity. Side moment on a leg at most 299 kNm x cos(yaw) plus the relief's own rise. Limiters hip 28, knee bore 44 / 78 l/min. Wind limits on 25 deg: 76.5 t 25 m/s, 78 t 20, 80 t 10.

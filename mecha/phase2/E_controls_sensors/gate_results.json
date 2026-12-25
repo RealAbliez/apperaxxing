@@ -2,20 +2,20 @@
  "1 and 2 level": {
   "correct_walk_sideways_mm_s": [
    3.3,
-   7.1,
-   9.8
+   7.0,
+   10.2
   ],
   "correct_walk_up_down_mm_s": [
    3.3,
    6.0,
-   7.2
+   7.3
   ],
-  "refused_wrongly": 0.0,
+  "refused_wrongly": 0.0002,
   "random_faults_let_through": 0.0
  },
  "3 wrong but consistent body motion, level": {
-  "standing": 2.14,
-  "lost": 0.51,
+  "standing": 1.93,
+  "lost": 0.28,
   "off_path_m": 0.08
  },
  "4 slow common sinking, level": {
@@ -36,7 +36,7 @@
    "without_after_5_s_mm": 75
   },
   "22 mm/s": {
-   "with_height_limit_mm": 22.2,
+   "with_height_limit_mm": 22.1,
    "without_after_5_s_mm": 110
   }
  },
@@ -90,12 +90,12 @@
  },
  "6 frozen load signal, statics only": {
   "level pairs": {
-   "within one step (one lift and one landing)": 0.71,
-   "within two steps": 0.85,
+   "within one step (one lift and one landing)": 0.69,
+   "within two steps": 0.84,
    "longest, steps": 4
   },
   "25 deg": {
-   "within one step (one lift and one landing)": 0.46,
+   "within one step (one lift and one landing)": 0.45,
    "within two steps": 0.64,
    "longest, steps": 7
   }
@@ -111,7 +111,7 @@
   2.2
  ],
  "7 load error left at the end of a phase, level, rock or floor, kN (99 %), by correction limit in mm/s": {
-  "0": 55,
+  "0": 54,
   "2": 22,
   "3": 21,
   "5": 21,
@@ -119,7 +119,7 @@
   "15": 21
  },
  "7 load error left at the end of a phase, level, rubble, kN (99 %), by correction limit in mm/s": {
-  "0": 62,
+  "0": 61,
   "2": 30,
   "3": 25,
   "5": 21,
@@ -129,7 +129,7 @@
  "7 foot drift from angle errors, slope, mm/s (50, 99, 99.9 %)": [
   0.1,
   0.7,
-  0.9
+  1.0
  ],
  "7 load error left at the end of a phase, slope, rock, kN (99 %), by correction limit in mm/s": {
   "0": 35,
@@ -148,48 +148,84 @@
   "15": 20
  },
  "8 highest speed ahead, level, by height correction in mm/s": {
-  "0": 0.271,
-  "5": 0.259,
-  "10": 0.196,
-  "15": 0.126,
-  "15 with the hip limiter at 38": 0.234
+  "0": 0.28,
+  "5": 0.27,
+  "10": 0.223,
+  "15": 0.152,
+  "15 with the hip limiter at 38": 0.25
  },
  "8 highest speed ahead, 10 deg, by height correction in mm/s": {
-  "0": 0.247,
-  "5": 0.239,
-  "10": 0.18,
-  "15": 0.115,
-  "15 with the hip limiter at 38": 0.222
+  "0": 0.269,
+  "5": 0.26,
+  "10": 0.202,
+  "15": 0.137,
+  "15 with the hip limiter at 38": 0.241
  },
  "8 highest speed ahead, 25 deg, by height correction in mm/s": {
-  "0": 0.127,
-  "5": 0.119,
-  "10": 0.111,
-  "15": 0.077,
-  "15 with the hip limiter at 38": 0.101
+  "0": 0.115,
+  "5": 0.109,
+  "10": 0.088,
+  "15": 0.059,
+  "15 with the hip limiter at 38": 0.095
  },
  "8 highest speed sideways, 10 deg, by height correction in mm/s": {
-  "0": 0.053,
-  "5": 0.042,
-  "0 with the hip limiter at 38": 0.061,
-  "5 with the hip limiter at 38": 0.057
+  "0": 0.06,
+  "5": 0.048,
+  "0 with the hip limiter at 38": 0.062,
+  "5 with the hip limiter at 38": 0.058
  },
  "8 highest speed turning, 10 deg, by height correction in mm/s": {
-  "0": 0.614,
-  "5": 0.485,
-  "0 with the hip limiter at 38": 0.652,
-  "5 with the hip limiter at 38": 0.613
+  "0": 0.647,
+  "5": 0.52,
+  "0 with the hip limiter at 38": 0.648,
+  "5 with the hip limiter at 38": 0.601
  },
  "8 highest speed sideways, 25 deg, by height correction in mm/s": {
-  "0": 0.042,
-  "5": 0.033,
-  "0 with the hip limiter at 38": 0.059,
-  "5 with the hip limiter at 38": 0.052
+  "0": 0.036,
+  "5": 0.029,
+  "0 with the hip limiter at 38": 0.049,
+  "5 with the hip limiter at 38": 0.042
  },
  "8 highest speed turning, 25 deg, by height correction in mm/s": {
-  "0": 0.444,
-  "5": 0.35,
-  "0 with the hip limiter at 38": 0.627,
-  "5 with the hip limiter at 38": 0.555
+  "0": 0.413,
+  "5": 0.331,
+  "0 with the hip limiter at 38": 0.561,
+  "5 with the hip limiter at 38": 0.479
+ },
+ "9 false refusals of a limit on what is gathered over time, level, angle errors 0.3 deg": {
+  "steady_part_mm_s": [
+   1.7,
+   6.1,
+   7.3
+  ],
+  "over_3_mm_while_landing": 0.019,
+  "over_5_mm_between_landings": 0.103
+ },
+ "9 false refusals of a limit on what is gathered over time, level, angle errors 0.1 deg": {
+  "steady_part_mm_s": [
+   0.6,
+   2.0,
+   2.4
+  ],
+  "over_3_mm_while_landing": 0.0,
+  "over_5_mm_between_landings": 0.0
+ },
+ "9 false refusals of a limit on what is gathered over time, slope, angle errors 0.3 deg": {
+  "steady_part_mm_s": [
+   0.8,
+   2.5,
+   2.8
+  ],
+  "over_3_mm_while_landing": 0.0,
+  "over_5_mm_between_landings": 0.0
+ },
+ "9 false refusals of a limit on what is gathered over time, slope, angle errors 0.1 deg": {
+  "steady_part_mm_s": [
+   0.3,
+   0.8,
+   0.9
+  ],
+  "over_3_mm_while_landing": 0.0,
+  "over_5_mm_between_landings": 0.0
  }
 }
