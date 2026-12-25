@@ -1,0 +1,4301 @@
+{
+ "R": {
+  "W1 walking, 25 deg slope at 21 deg lean, x 1.3: mid-plane anywhere, toes included, worst in stiffener": [
+   89.89740434599726,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "inside package G's bays, both ways": {
+   "W1 walking, 25 deg slope at 21 deg lean, x 1.3": {
+    "bracket rib 2": [
+     186.49825510692264,
+     219.38265532212623,
+     165.60408528333204,
+     176.1675734433825,
+     78.21687644648085
+    ],
+    "bracket rib 0": [
+     182.867235016713,
+     214.62171386499958,
+     166.43641977854674,
+     177.9874669730981,
+     78.32056331095056
+    ],
+    "bracket rib 3": [
+     170.68204265943064,
+     219.9071071017585,
+     162.19490969537523,
+     183.5190132091265,
+     78.21687644648085
+    ],
+    "bracket rib 1": [
+     169.78450068253107,
+     197.45044792374952,
+     206.3277401283444,
+     216.29662223529914,
+     68.88069014260927
+    ],
+    "yaw tray 0": [
+     131.39887910718522,
+     214.95442606002308,
+     189.80414358627527,
+     333.13974135161646,
+     36.201959088651726
+    ],
+    "yaw tray 3": [
+     128.86559500349398,
+     130.16051239685933,
+     168.15561943070747,
+     169.1542638887316,
+     86.63607032355888
+    ],
+    "bracket upper 1": [
+     115.06775246537597,
+     229.6974630320877,
+     121.48347220685149,
+     292.178719219149,
+     93.86867262159286
+    ],
+    "side web": [
+     111.42127312144824,
+     111.73960299086855,
+     120.39022615350548,
+     120.80793964871478,
+     82.55931485436423
+    ],
+    "bay bulkhead 1": [
+     107.63870215504315,
+     131.15098159991132,
+     130.21164977338586,
+     133.21182106814516,
+     21.434541268448793
+    ]
+   },
+   "W4 one more leg lost, 21 deg lean, static": {
+    "bracket rib 2": [
+     308.1943974720574,
+     358.5461794145126,
+     275.15142622729945,
+     294.2701527832101,
+     78.21687644648085
+    ],
+    "bracket rib 0": [
+     243.4976475364667,
+     285.38195662850444,
+     214.32634552264213,
+     224.17481360568814,
+     78.32056331095056
+    ],
+    "bracket rib 1": [
+     221.21506158957513,
+     267.61650293200887,
+     275.6745810966586,
+     289.6900198947337,
+     68.88069014260927
+    ],
+    "bracket rib 3": [
+     210.260206210003,
+     257.82708125803737,
+     192.86567628208954,
+     213.1020579653255,
+     78.21687644648085
+    ],
+    "yaw tray 0": [
+     174.5570736772753,
+     285.4932880554923,
+     252.00027763498804,
+     442.3926218909013,
+     36.201959088651726
+    ],
+    "side web": [
+     155.2928453717129,
+     156.94123408825163,
+     167.39142613325103,
+     169.7496075303565,
+     82.55931485436423
+    ],
+    "bay deck zone": [
+     153.71606550877087,
+     196.91675609110135,
+     137.0451364907704,
+     164.7965960032134,
+     64.57194626148959
+    ],
+    "bracket upper 2": [
+     150.34077269778535,
+     385.7866545888523,
+     213.14739463869765,
+     504.8015600192446,
+     93.93383250473147
+    ],
+    "yaw tray 3": [
+     147.9885075967739,
+     148.95879561779856,
+     192.81295004111595,
+     193.7416535632175,
+     86.63607032355888
+    ]
+   },
+   "level gait, six feet, 10 deg lean, x 1.3": {
+    "bracket rib 0": [
+     174.26298486786263,
+     209.0456150310902,
+     154.29967458880233,
+     164.58679987097042,
+     78.21687644648085
+    ],
+    "bracket rib 2": [
+     164.365240593644,
+     205.12150693799316,
+     151.5574920070714,
+     166.9043972191484,
+     78.21687644648085
+    ],
+    "bracket rib 1": [
+     159.9021537080817,
+     181.0918480863062,
+     193.81954905485122,
+     196.4515866144253,
+     68.88069014260927
+    ],
+    "bracket rib 3": [
+     148.74659403157833,
+     185.61528269970077,
+     135.78037013161824,
+     155.15976029262688,
+     78.21687644648085
+    ],
+    "bay deck zone": [
+     112.29968802453241,
+     130.96392095209356,
+     93.5468649594387,
+     105.72409004204525,
+     64.57194626148959
+    ],
+    "bracket upper 1": [
+     108.30711507571652,
+     214.35461924783908,
+     104.48096138252662,
+     228.85002369889463,
+     70.39478396619485
+    ],
+    "side web": [
+     107.66088161158514,
+     109.44175815385421,
+     115.97298196839273,
+     118.46596378140983,
+     82.55931485436423
+    ],
+    "bay bulkhead 1": [
+     104.88258412901959,
+     122.15256348583053,
+     118.29920675562146,
+     130.25744285465407,
+     21.434541268448793
+    ],
+    "hoop to ring zone": [
+     100.04610902297334,
+     118.08307513967262,
+     96.26240457943636,
+     101.5493839279059,
+     90.67548136848231
+    ]
+   },
+   "level gait, five feet, 10 deg lean, static": {
+    "bracket rib 2": [
+     301.31805448555764,
+     350.03738107087884,
+     267.98295909137937,
+     286.51914604250607,
+     78.21687644648085
+    ],
+    "bracket rib 0": [
+     255.46197037652345,
+     308.59930387063787,
+     226.48877440622988,
+     242.89486894245712,
+     78.21687644648085
+    ],
+    "bracket rib 1": [
+     227.54869611982588,
+     255.4017631614385,
+     274.70733131086547,
+     279.4734285504117,
+     68.88069014260927
+    ],
+    "bracket rib 3": [
+     215.1962643754906,
+     252.1251962110836,
+     189.44516950245344,
+     204.92682100412804,
+     78.21687644648085
+    ],
+    "bay deck zone": [
+     189.52445530586442,
+     226.16301370715988,
+     163.44462604383364,
+     186.59977006120124,
+     64.57194626148959
+    ],
+    "bracket upper 1": [
+     174.7894421330488,
+     306.8213214821912,
+     153.85345740256574,
+     333.5598421587198,
+     70.39478396619485
+    ],
+    "hoop to ring zone": [
+     156.43771736678752,
+     209.9135334582519,
+     150.8957737498357,
+     157.0901164387314,
+     90.67548136848231
+    ],
+    "side web": [
+     147.78243633989172,
+     151.5257326656264,
+     158.26344481871888,
+     163.67133474062183,
+     82.55931485436423
+    ],
+    "bracket upper 2": [
+     147.30789994903864,
+     378.9871506872221,
+     209.99978061505809,
+     496.1925799039307,
+     93.93383250473147
+    ]
+   },
+   "level gait, six feet, level ground, x 1.3": {
+    "bracket rib 0": [
+     142.4778804868888,
+     175.62558133056044,
+     128.92325194056963,
+     139.8117332976161,
+     78.21687644648085
+    ],
+    "bracket rib 1": [
+     124.3318615874576,
+     139.08768682510302,
+     148.4882381291101,
+     149.34143492785978,
+     68.88069014260927
+    ],
+    "bracket rib 2": [
+     120.88002198129371,
+     149.1389623214938,
+     109.32907333464006,
+     120.00523943851465,
+     78.21687644648085
+    ],
+    "bracket rib 3": [
+     116.34576977711188,
+     146.8612578918961,
+     107.91229137905395,
+     122.30117364275836,
+     78.21687644648085
+    ],
+    "bay deck zone": [
+     102.1535166987848,
+     120.4185878752043,
+     86.60696697426606,
+     98.74555334858634,
+     64.57194626148959
+    ],
+    "bracket upper 1": [
+     97.87662546496149,
+     169.58254515526357,
+     85.11735475244127,
+     184.20125036012632,
+     70.39478396619485
+    ]
+   },
+   "uneven ground: L1, L2, R3, R4 only": {
+    "bracket rib 2": [
+     201.45961945939737,
+     232.1123173389924,
+     175.32100132251247,
+     182.86966052393768,
+     78.32056331095056
+    ],
+    "bracket rib 0": [
+     194.234087136703,
+     227.20808075688623,
+     169.903879400624,
+     176.80060597031934,
+     78.32056331095056
+    ],
+    "side web": [
+     110.4941022106773,
+     111.61971990738083,
+     119.45270436206067,
+     120.46349625469688,
+     90.74658152103103
+    ],
+    "hoop to ring zone": [
+     97.88789935918933,
+     151.8444393434548,
+     124.68597929959438,
+     125.78700267575175,
+     90.67548136848231
+    ],
+    "bracket upper 2": [
+     95.8074951782547,
+     256.7975583490323,
+     144.24694771403318,
+     338.9882409777558,
+     93.93383250473147
+    ],
+    "bracket upper 0": [
+     93.39988150684951,
+     245.67428379492378,
+     125.83944469835235,
+     266.4501760497922,
+     70.32544548423472
+    ],
+    "deck strip": [
+     90.15384729298964,
+     92.27978947276999,
+     91.96649474672317,
+     93.77865059122371,
+     87.05618455698745
+    ]
+   },
+   "uneven ground: four corner feet only": {
+    "bracket rib 0": [
+     157.77677618469235,
+     184.2730987732632,
+     137.82711090003463,
+     143.411952291911,
+     78.32056331095056
+    ],
+    "bracket rib 3": [
+     124.25559266890802,
+     141.96899475095685,
+     107.5048966595849,
+     112.2187407882109,
+     78.21687644648085
+    ]
+   },
+   "uneven ground: middle four feet only": {
+    "bracket rib 1": [
+     167.5648126991659,
+     189.36376122148252,
+     201.05727118039218,
+     203.02646625063025,
+     68.88069014260927
+    ],
+    "bay bulkhead 1": [
+     93.98712200064018,
+     106.16845841369955,
+     108.87563483939243,
+     111.51125400459716,
+     21.434541268448793
+    ]
+   },
+   "W4, one more leg lost, all feet from one instant of package E, heaviest foot 440 kN": {
+    "bracket rib 2": [
+     317.11467633378777,
+     370.4595447950158,
+     284.42438213300295,
+     304.278088919425,
+     78.21687644648085
+    ],
+    "bracket rib 0": [
+     240.5026142599339,
+     285.91487774753665,
+     219.30865710808183,
+     237.64983143451676,
+     78.32056331095056
+    ],
+    "bracket rib 1": [
+     236.84381497728964,
+     293.91367018285007,
+     300.37971481844585,
+     319.8572515941703,
+     68.88069014260927
+    ],
+    "bracket rib 3": [
+     236.76741943172155,
+     314.3788069294128,
+     227.72080481224066,
+     263.90155339566707,
+     78.21687644648085
+    ],
+    "bracket lower 2": [
+     199.12364734107643,
+     205.59211312022597,
+     179.00453718214706,
+     186.9174481981541,
+     98.4883417254896
+    ],
+    "bay deck zone": [
+     191.29390649616207,
+     235.6368540632257,
+     166.69109274003185,
+     194.40127131033816,
+     64.57194626148959
+    ],
+    "hoop to ring zone": [
+     182.28850593446597,
+     189.9082817354716,
+     170.35797267854755,
+     209.0582492026325,
+     63.17717752679641
+    ],
+    "bracket upper 1": [
+     177.29821685762062,
+     322.9582538026781,
+     166.67611056462331,
+     403.9088108940506,
+     93.86867262159286
+    ],
+    "yaw tray 0": [
+     173.5668044475081,
+     283.8946813250537,
+     250.9739508479135,
+     439.08626696603164,
+     36.201959088651726
+    ]
+   },
+   "W1, walking on 25 deg, all feet from one instant of package E, x 1.3": {
+    "bracket rib 2": [
+     174.51804590054874,
+     215.2635755725764,
+     160.14904969811985,
+     175.4372586328434,
+     78.21687644648085
+    ],
+    "bracket rib 0": [
+     158.5543439831294,
+     187.46351779436048,
+     143.5693537683994,
+     155.2737381247595,
+     78.32056331095056
+    ],
+    "bracket rib 3": [
+     157.74335900053552,
+     211.18107976699434,
+     151.579693532363,
+     176.35885800753533,
+     78.21687644648085
+    ],
+    "bracket rib 1": [
+     148.48091438221698,
+     172.70653734378598,
+     179.80653466995514,
+     191.13802425310658,
+     68.88069014260927
+    ],
+    "yaw tray 3": [
+     117.4558666066565,
+     118.76708855675761,
+     153.32710267411582,
+     154.29612519613,
+     86.63607032355888
+    ],
+    "bracket upper 1": [
+     111.63155948294207,
+     201.30555876280056,
+     106.99954787943413,
+     256.8243797510572,
+     93.86867262159286
+    ],
+    "side web": [
+     109.31443957401869,
+     111.67272474757257,
+     118.22688078991635,
+     121.5541010964664,
+     82.55931485436423
+    ],
+    "foot web insert": [
+     108.24798295788288,
+     142.58564903686303,
+     98.22329450932574,
+     151.79024115752563,
+     74.35656961945307
+    ],
+    "yaw tray 0": [
+     107.61323339275312,
+     177.03724920158217,
+     155.49162494858695,
+     273.9368713329108,
+     36.201959088651726
+    ]
+   },
+   "M2 stall": {
+    "bracket rib 0": [
+     166.51243713467275,
+     192.33782233649754,
+     147.64080338191238,
+     154.52861400388701,
+     78.32056331095056
+    ],
+    "ring drum": [
+     144.4915684955993,
+     155.51761628431817,
+     124.95483819276404,
+     141.24015021727126,
+     64.91650904908761
+    ],
+    "bay bulkhead 1": [
+     134.97329122607144,
+     136.20998860450132,
+     183.94370339965798,
+     197.27266599488973,
+     21.434541268448793
+    ],
+    "bracket rib 1": [
+     106.9824748904363,
+     121.69481862836356,
+     129.39265628024643,
+     132.0729244065469,
+     68.88069014260927
+    ],
+    "bracket rib 3": [
+     101.50906016507008,
+     119.44551226623113,
+     89.86194144935328,
+     97.15976988166484,
+     78.21687644648085
+    ],
+    "bracket rib 2": [
+     98.67409478924098,
+     112.79305420384088,
+     85.59388302280006,
+     91.48911719795547,
+     78.21687644648085
+    ],
+    "bay web": [
+     91.89380594012943,
+     95.93216024955849,
+     99.45664419236098,
+     101.91341063101554,
+     59.032864377379866
+    ],
+    "side web": [
+     91.6473323022595,
+     98.76955384528007,
+     93.75711529911115,
+     105.32105584961229,
+     22.940322485211084
+    ]
+   },
+   "lifting on four eyes, x 1.5": {}
+  },
+  "W4 one more leg lost, 21 deg lean, static: mid-plate off the toe (D-53), worst in side web": [
+   125.72804713787939,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "both ways": {
+   "W4 one more leg lost, 21 deg lean, static": {
+    "side web": [
+     125.24991434950071,
+     126.19694046227231,
+     125.72804713787939,
+     126.61959579095306,
+     115.61893838928582
+    ],
+    "bottom deck": [
+     107.51394590639103,
+     108.76089860204074,
+     107.67672382170925,
+     108.952460366656,
+     87.82978916993255
+    ],
+    "top deck": [
+     107.07946899402737,
+     108.45555765941177,
+     107.05734448619577,
+     108.27171552711322,
+     95.87690688358501
+    ],
+    "deck inside the ring": [
+     91.19958417219411,
+     92.73013881982358,
+     105.35442407454217,
+     107.06230139331784,
+     74.43432940707693
+    ],
+    "deck strip": [
+     95.53038437643222,
+     95.83312482413746,
+     96.91880526318718,
+     97.5526101522244,
+     75.36488811520564
+    ],
+    "hoop to ring zone": [
+     90.2724653429192,
+     90.66265315464965,
+     90.45929837166426,
+     90.94553737064513,
+     113.74385188724801
+    ]
+   },
+   "level gait, six feet, 10 deg lean, x 1.3": {
+    "stiffener": [
+     96.54422323683109,
+     102.6099784390705,
+     120.30336281447143,
+     121.4111395908415,
+     95.55884733034083
+    ]
+   },
+   "level gait, five feet, 10 deg lean, static": {
+    "side web": [
+     126.14911928851676,
+     127.14194330466819,
+     126.59395709536753,
+     127.54025288465576,
+     115.61893838928582
+    ],
+    "top deck": [
+     111.10116187120862,
+     112.39022599671036,
+     111.18932688576349,
+     112.13450555398148,
+     95.87690688358501
+    ],
+    "bottom deck": [
+     108.45484560521842,
+     109.9135722304988,
+     108.70917171565502,
+     110.38632830125441,
+     87.82978916993255
+    ],
+    "deck strip": [
+     94.52545521968383,
+     94.89209263857826,
+     95.8654411326368,
+     96.51523616715932,
+     75.36488811520564
+    ]
+   },
+   "level gait, six feet, level ground, x 1.3": {
+    "stiffener": [
+     95.58022953504754,
+     101.92919368813469,
+     119.21017316257456,
+     120.44144904211414,
+     95.55884733034083
+    ]
+   },
+   "uneven ground: L1, L2, R3, R4 only": {
+    "top deck": [
+     96.99136483566687,
+     99.92910140099906,
+     97.82346186902392,
+     104.65062015731732,
+     78.1151179182288
+    ]
+   },
+   "W4, one more leg lost, all feet from one instant of package E, heaviest foot 440 kN": {
+    "side web": [
+     118.86086116177106,
+     119.71952527637382,
+     119.34704374801298,
+     120.16780465019387,
+     115.61893838928582
+    ],
+    "bottom deck": [
+     107.28286638660668,
+     107.8956108843633,
+     108.3644275185258,
+     108.95468565914389,
+     89.02464163588942
+    ],
+    "bulkhead 1.85": [
+     95.10151598921452,
+     96.96136639914906,
+     108.04153992630333,
+     109.97030983308444,
+     22.130212685303036
+    ],
+    "top deck": [
+     103.74743370627262,
+     106.8958094702755,
+     104.62103501452302,
+     111.95396800433136,
+     78.1151179182288
+    ],
+    "foot web insert": [
+     90.04636195320543,
+     91.9952014821524,
+     98.4798749809008,
+     101.49803315835159,
+     105.58692013456249
+    ],
+    "deck strip": [
+     95.23392008331753,
+     95.56794390836943,
+     96.60129374263221,
+     97.25352431092948,
+     75.36488811520564
+    ],
+    "bulkhead -5.55": [
+     95.64825503758024,
+     96.92847055789593,
+     95.58746519415651,
+     100.71415094388726,
+     99.41135611055142
+    ],
+    "bottom strip": [
+     91.36250453914457,
+     92.38452993543676,
+     94.5570008647366,
+     94.88264348532498,
+     102.11974832606208
+    ]
+   },
+   "M2 stall": {
+    "bulkhead 0.15": [
+     142.1014612004417,
+     148.85996102780783,
+     159.0735534546474,
+     165.88499370053125,
+     27.775567614169884
+    ],
+    "ring gusset": [
+     231.6238576192797,
+     253.46076386777395,
+     139.2998510062777,
+     142.70391164622063,
+     27.78317326719805
+    ],
+    "bulkhead 1.85": [
+     103.60201900658853,
+     107.35637464349581,
+     119.04401235104226,
+     122.94418789965833,
+     22.130212685303036
+    ],
+    "stiffener": [
+     101.66943727895732,
+     104.19872142398533,
+     114.04382444048848,
+     123.46411289351862,
+     46.387590334597625
+    ],
+    "bulkhead 1.85 inner": [
+     95.79239869827704,
+     122.58951338210485,
+     76.37676365505274,
+     86.0058669338619,
+     23.102956401940677
+    ],
+    "deck strip": [
+     124.63318281007696,
+     134.1350626049916,
+     59.20587839176647,
+     141.7687176416548,
+     27.886613410285076
+    ],
+    "seat ring": [
+     156.54095420728956,
+     198.75305398725206,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "lifting on four eyes, x 1.5": {
+    "stiffener": [
+     95.57384706543611,
+     100.55086888951843,
+     125.36403528627262,
+     125.38026796945405,
+     95.55884733034083
+    ]
+   }
+  },
+  "level gait, six feet, 10 deg lean, x 1.3: mid-plate off the toe (D-53), worst in stiffener": [
+   120.30336281447143,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "level gait, six feet, 10 deg lean, x 1.3: package A's thick zone where it runs into package G's bay (hoop to ring zone), mid-plate off the toe (D-53)": [
+   96.26240457943636,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "level gait, five feet, 10 deg lean, static: mid-plate off the toe (D-53), worst in side web": [
+   126.59395709536753,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "level gait, five feet, 10 deg lean, static: package A's thick zone where it runs into package G's bay (hoop to ring zone), mid-plate off the toe (D-53)": [
+   150.8957737498357,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "level gait, six feet, level ground, x 1.3: mid-plate off the toe (D-53), worst in stiffener": [
+   119.21017316257456,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "uneven ground: L1, L2, R3, R4 only: mid-plate off the toe (D-53), worst in top deck": [
+   97.82346186902392,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "uneven ground: L1, L2, R3, R4 only: package A's thick zone where it runs into package G's bay (hoop to ring zone), mid-plate off the toe (D-53)": [
+   124.68597929959438,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "uneven ground: four corner feet only: mid-plane anywhere, toes included, worst in stiffener": [
+   79.6615863989928,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "uneven ground: middle four feet only: mid-plane anywhere, toes included, worst in deck inside the ring": [
+   72.80988043228781,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "W4, one more leg lost, all feet from one instant of package E, heaviest foot 440 kN: mid-plate off the toe (D-53), worst in side web": [
+   119.34704374801298,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "W4, one more leg lost, all feet from one instant of package E, heaviest foot 440 kN: package A's thick zone where it runs into package G's bay (hoop to ring zone), mid-plate off the toe (D-53)": [
+   170.35797267854755,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "W4D sudden loss, 1.3 x the static case, once: mid-plane, worst in side web": [
+   156.68022650256938,
+   537.1900826446281,
+   "MPa",
+   "OK"
+  ],
+  "W4D sudden loss, 1.3 x the static case, once: plate face (membrane + bending), worst in side web": [
+   157.8120883692506,
+   537.1900826446281,
+   "MPa",
+   "OK"
+  ],
+  "one-time, points inside crossing plates included": {
+   "W4D sudden loss, 1.3 x the static case, once": [
+    156.68022650256938,
+    157.8120883692506
+   ],
+   "accidental tool force 200 kN": [
+    310.8704557631225,
+    339.5222542000873
+   ],
+   "roll-over through the catcher, sideways": [
+    358.2910085944167,
+    493.21331642256126
+   ],
+   "roll-over through the catcher, sideways, other side": [
+    358.2910085944167,
+    493.21331642256126
+   ],
+   "roll-over through the catcher, lengthways": [
+    380.53398821386133,
+    402.928587525823
+   ],
+   "roll on the outer frame, torso held by the catcher, sideways": [
+    622.7753544232352,
+    891.9570579110938
+   ],
+   "roll on the outer frame, torso held by the catcher, sideways, other side": [
+    622.7753544232352,
+    891.9570579110938
+   ],
+   "roll on the outer frame, torso held by the catcher, lengthways": [
+    595.3780936130679,
+    859.8197620019398
+   ],
+   "roll on the outer frame, forward fall, catcher pulls, lengthways": [
+    539.8030823874894,
+    560.8352187829179
+   ],
+   "roll on the outer frame, forward fall, catcher pulls, the other way": [
+    399.6150901879912,
+    470.4152066686912
+   ],
+   "roll on the outer frame, forward fall, catcher pulls, sideways": [
+    604.1548908580502,
+    805.7758478843567
+   ],
+   "roll on the outer frame, forward fall, catcher pulls, other side": [
+    604.1548908580502,
+    805.7758478843567
+   ]
+  },
+  "W1, walking on 25 deg, all feet from one instant of package E, x 1.3: mid-plane anywhere, toes included, worst in stiffener": [
+   88.78809956997581,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "W1, walking on 25 deg, all feet from one instant of package E, x 1.3: package A's thick zone where it runs into package G's bay (foot web insert), mid-plate off the toe (D-53)": [
+   98.22329450932574,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "M2 stall: mid-plate off the toe (D-53), worst in bulkhead 0.15": [
+   159.0735534546474,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "accidental tool force 200 kN: mid-plane, worst in ring gusset": [
+   229.41154049986503,
+   537.1900826446281,
+   "MPa",
+   "OK"
+  ],
+  "accidental tool force 200 kN: plate face (membrane + bending), worst in ring gusset": [
+   230.13981890604236,
+   537.1900826446281,
+   "MPa",
+   "OK"
+  ],
+  "lifting on four eyes, x 1.5: mid-plate off the toe (D-53), worst in stiffener": [
+   125.36403528627262,
+   180.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways: mid-plane, worst in bulkhead 0.15": [
+   290.20508668385656,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways: plate face (membrane + bending), worst in ring gusset": [
+   354.70549521205623,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways: section use, worst in ring gusset t 32": [
+   0.2540069183704785,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways: section use, inside the G bays, for information, worst in ring gusset t 32": [
+   0.6123855417766418,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll-over through the catcher, sideways: full penetration weld, ring drum to seat ring": [
+   0.2078596922381509,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways, other side: mid-plane, worst in bulkhead 0.15": [
+   290.20508668385656,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways, other side: plate face (membrane + bending), worst in ring gusset": [
+   354.70549521205623,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways, other side: section use, worst in ring gusset t 32": [
+   0.2540069183704785,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll-over through the catcher, sideways, other side: section use, inside the G bays, for information, worst in ring gusset t 32": [
+   0.6123855417766418,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll-over through the catcher, sideways, other side: full penetration weld, ring drum to seat ring": [
+   0.2078596922381509,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll-over through the catcher, lengthways: mid-plane, worst in bulkhead 0.15": [
+   380.53398821386133,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, lengthways: plate face (membrane + bending), worst in bulkhead 0.15": [
+   387.12621862405956,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll-over through the catcher, lengthways: section use, worst in bulkhead 0.15 t 29": [
+   0.35521384660413075,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll-over through the catcher, lengthways: section use, inside the G bays, for information, worst in catcher wall t 60": [
+   0.43455553445852513,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll-over through the catcher, lengthways: full penetration weld, bulkhead 1.85 inner to catcher ring plate": [
+   0.15323094481128274,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, sideways: mid-plane, worst in bulkhead 0.15": [
+   443.40807062185525,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, sideways: plate face (membrane + bending), worst in ring gusset": [
+   665.6464848454314,
+   975.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, sideways: section use, worst in ring gusset t 32": [
+   0.6774789787884729,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, sideways: section use, inside the G bays, for information, worst in ring gusset t 32": [
+   1.8931921036752248,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll on the outer frame, torso held by the catcher, sideways: full penetration weld, ring gusset to seat ring": [
+   0.4994358638223315,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, sideways, other side: mid-plane, worst in bulkhead 0.15": [
+   443.40807062185525,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, sideways, other side: plate face (membrane + bending), worst in ring gusset": [
+   665.6464848454314,
+   975.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, sideways, other side: section use, worst in ring gusset t 32": [
+   0.6774789787884729,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, sideways, other side: section use, inside the G bays, for information, worst in ring gusset t 32": [
+   1.8931921036752248,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll on the outer frame, torso held by the catcher, sideways, other side: full penetration weld, ring gusset to seat ring": [
+   0.4994358638223315,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, lengthways: mid-plane, worst in bulkhead 1.85 inner": [
+   552.3704733783765,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, lengthways: plate face (membrane + bending), worst in bulkhead 1.85 inner": [
+   706.4402991608902,
+   975.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, lengthways: section use, worst in bulkhead 1.85 inner t 32": [
+   0.880420605529652,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, torso held by the catcher, lengthways: section use, inside the G bays, for information, worst in catcher lip t 59": [
+   0.9300260276596528,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll on the outer frame, torso held by the catcher, lengthways: full penetration weld, bulkhead 1.85 inner to catcher ring plate": [
+   0.6830791486401455,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, lengthways: mid-plane, worst in bulkhead 0.15": [
+   539.8030823874894,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, lengthways: plate face (membrane + bending), worst in bulkhead 0.15": [
+   560.8352187829179,
+   975.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, lengthways: section use, worst in bulkhead 0.15 t 29": [
+   0.7156103397572254,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, lengthways: section use, inside the G bays, for information, worst in catcher wall t 60": [
+   0.41986218088146565,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, lengthways: full penetration weld, bottom deck to bulkhead 0.15": [
+   0.2657341581561691,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, the other way: mid-plane, worst in bulkhead 0.15": [
+   399.6150901879912,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, the other way: plate face (membrane + bending), worst in bulkhead 0.15": [
+   415.0723372938499,
+   975.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, the other way: section use, worst in bulkhead 0.15 t 29": [
+   0.39443948780079263,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, the other way: section use, inside the G bays, for information, worst in catcher wall t 60": [
+   0.41510837190442024,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, the other way: full penetration weld, bulkhead 1.85 inner to catcher ring plate": [
+   0.28655910517304917,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, sideways: mid-plane, worst in ring gusset": [
+   386.1473743415959,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, sideways: plate face (membrane + bending), worst in ring gusset": [
+   552.3957850226196,
+   975.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, sideways: section use, worst in ring gusset t 32": [
+   0.5262346271048581,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, sideways: section use, inside the G bays, for information, worst in ring gusset t 32": [
+   0.9530619929535971,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, sideways: full penetration weld, ring gusset to seat ring": [
+   0.3735672781179222,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, other side: mid-plane, worst in ring gusset": [
+   386.1473743415959,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, other side: plate face (membrane + bending), worst in ring gusset": [
+   552.3957850226196,
+   975.0,
+   "MPa",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, other side: section use, worst in ring gusset t 32": [
+   0.5262346271048581,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, other side: section use, inside the G bays, for information, worst in ring gusset t 32": [
+   0.9530619929535971,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll on the outer frame, forward fall, catcher pulls, other side: full penetration weld, ring gusset to seat ring": [
+   0.3735672781179222,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "twist between the end leg stations in the torsion case": [
+   0.24056247981637519,
+   null,
+   "deg",
+   ""
+  ],
+  "seat flatness mm": {
+   "W1 walking, 25 deg slope at 21 deg lean, x 1.3": 0.3206097937793263,
+   "W4 one more leg lost, 21 deg lean, static": 0.4803035211274871,
+   "level gait, six feet, 10 deg lean, x 1.3": 0.3447667999373689,
+   "level gait, six feet, level ground, x 1.3": 0.30423614031896573,
+   "W4, one more leg lost, all feet from one instant of package E, heaviest foot 440 kN": 0.4871269545793091,
+   "W1, walking on 25 deg, all feet from one instant of package E, x 1.3": 0.31555320437818857,
+   "M2 stall": 0.3399159876841693
+  },
+  "fatigue, package A, 5 000 h walking and 3 000 h cutting, worst in ring gusset": [
+   4.812427960261872,
+   1.0,
+   "-",
+   "FAIL"
+  ],
+  "fatigue table, package A": [
+   {
+    "plate": "ring gusset",
+    "t": 32.0,
+    "place": [
+     570,
+     870,
+     2100
+    ],
+    "reading": "weld to seat ring",
+    "cat": 90.0,
+    "damage": 4.812427960261872,
+    "damage_mean_line": 2.285173699096057,
+    "walking": 0.02104714885354042,
+    "range_cutting": 142.4692071888674
+   },
+   {
+    "plate": "seat ring",
+    "t": 50.0,
+    "place": [
+     580,
+     822,
+     2125
+    ],
+    "reading": "weld to seat step",
+    "cat": 90.0,
+    "damage": 4.334433504828923,
+    "damage_mean_line": 2.063509662936046,
+    "walking": 0.061837997287511826,
+    "range_cutting": 136.9343185208101
+   },
+   {
+    "plate": "deck strip",
+    "t": 18.0,
+    "place": [
+     205,
+     572,
+     2125
+    ],
+    "reading": "butt joint to seat ring",
+    "cat": 90.0,
+    "damage": 2.9998931341552657,
+    "damage_mean_line": 1.4155614941336194,
+    "walking": 0.026457609608769417,
+    "range_cutting": 122.02245941831625
+   },
+   {
+    "plate": "ring gusset",
+    "t": 32.0,
+    "place": [
+     570,
+     872,
+     2088
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 1.923655288155808,
+    "damage_mean_line": 0.814473051412161,
+    "walking": 0.004850949626415968,
+    "range_cutting": 152.74587332095646
+   },
+   {
+    "plate": "deck strip",
+    "t": 18.0,
+    "place": [
+     586,
+     894,
+     2125
+    ],
+    "reading": "weld to ring gusset",
+    "cat": 90.0,
+    "damage": 1.518916543443167,
+    "damage_mean_line": 0.6973265292780828,
+    "walking": 0.10001148283481598,
+    "range_cutting": 123.87550340596476
+   },
+   {
+    "plate": "bulkhead 1.85",
+    "t": 20.0,
+    "place": [
+     1850,
+     431,
+     1938
+    ],
+    "reading": "weld to ring drum",
+    "cat": 90.0,
+    "damage": 1.4458942015378062,
+    "damage_mean_line": 0.6362815183843862,
+    "walking": 0.016026480123400688,
+    "range_cutting": 81.06525096889871
+   },
+   {
+    "plate": "bottom deck",
+    "t": 10.0,
+    "place": [
+     2050,
+     690,
+     1275
+    ],
+    "reading": "butt joint to bay deck zone",
+    "cat": 90.0,
+    "damage": 1.4438667301902537,
+    "damage_mean_line": 1.2539945853612267,
+    "walking": 1.1567329168319702,
+    "range_cutting": 57.67470845833233
+   },
+   {
+    "plate": "bulkhead 0.15",
+    "t": 29.0,
+    "place": [
+     150,
+     749,
+     1969
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 1.4329857163598523,
+    "damage_mean_line": 0.665769098919354,
+    "walking": 0.02485578879714012,
+    "range_cutting": 114.55405397854989
+   },
+   {
+    "plate": "ring drum",
+    "t": 14.0,
+    "place": [
+     1854,
+     415,
+     1938
+    ],
+    "reading": "weld to bulkhead 1.85",
+    "cat": 90.0,
+    "damage": 1.2819200254921992,
+    "damage_mean_line": 0.5732842433438451,
+    "walking": 0.05549706891179085,
+    "range_cutting": 77.9964197833497
+   },
+   {
+    "plate": "top deck",
+    "t": 10.0,
+    "place": [
+     2100,
+     1010,
+     2125
+    ],
+    "reading": "butt joint to deck strip",
+    "cat": 90.0,
+    "damage": 1.1018255345066423,
+    "damage_mean_line": 1.0349509664249759,
+    "walking": 1.013340711593628,
+    "range_cutting": 47.323649362704145
+   },
+   {
+    "plate": "stiffener",
+    "t": 6.0,
+    "place": [
+     1830,
+     350,
+     1343
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 1.0489074931638296,
+    "damage_mean_line": 0.4460513273566249,
+    "walking": 0.013977515511214733,
+    "range_cutting": 105.15660871793321
+   },
+   {
+    "plate": "bottom deck",
+    "t": 10.0,
+    "place": [
+     -550,
+     697,
+     1275
+    ],
+    "reading": "weld to stiffener",
+    "cat": 90.0,
+    "damage": 1.0011174240496927,
+    "damage_mean_line": 1.001101052543098,
+    "walking": 1.001097321510315,
+    "range_cutting": 30.050922254903977
+   },
+   {
+    "plate": "side web",
+    "t": 8.0,
+    "place": [
+     3180,
+     1045,
+     1336
+    ],
+    "reading": "butt joint to side web",
+    "cat": 90.0,
+    "damage": 0.9440390467643738,
+    "damage_mean_line": 0.9440390467643738,
+    "walking": 0.9440390467643738,
+    "range_cutting": 19.456007645828024
+   },
+   {
+    "plate": "top deck",
+    "t": 10.0,
+    "place": [
+     -535,
+     697,
+     2125
+    ],
+    "reading": "weld to stiffener",
+    "cat": 90.0,
+    "damage": 0.9077777726280741,
+    "damage_mean_line": 0.9076696914935801,
+    "walking": 0.9076517820358276,
+    "range_cutting": 31.693729707326426
+   },
+   {
+    "plate": "side web",
+    "t": 16.0,
+    "place": [
+     1870,
+     1045,
+     1290
+    ],
+    "reading": "weld to bay deck zone",
+    "cat": 90.0,
+    "damage": 0.8745522467536796,
+    "damage_mean_line": 0.4532339514780694,
+    "walking": 0.19720955193042755,
+    "range_cutting": 67.24984993058209
+   },
+   {
+    "plate": "bulkhead 1.85 inner",
+    "t": 32.0,
+    "place": [
+     1850,
+     207,
+     1755
+    ],
+    "reading": "weld to yaw tray 1",
+    "cat": 90.0,
+    "damage": 0.8513389118820563,
+    "damage_mean_line": 0.4364811407778254,
+    "walking": 0.12063605338335037,
+    "range_cutting": 87.03417832059921
+   },
+   {
+    "plate": "stiffener",
+    "t": 6.0,
+    "place": [
+     1840,
+     350,
+     1336
+    ],
+    "reading": "weld to bulkhead 1.85",
+    "cat": 90.0,
+    "damage": 0.7540366205093012,
+    "damage_mean_line": 0.3338506008471511,
+    "walking": 0.040637318044900894,
+    "range_cutting": 70.37245863561554
+   },
+   {
+    "plate": "ring drum",
+    "t": 14.0,
+    "place": [
+     1863,
+     395,
+     1937
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.7284125090473696,
+    "damage_mean_line": 0.3080429904122347,
+    "walking": 0.027579020708799362,
+    "range_cutting": 96.2734016305361
+   },
+   {
+    "plate": "bulkhead 1.85",
+    "t": 20.0,
+    "place": [
+     1850,
+     454,
+     1868
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.7173605704481317,
+    "damage_mean_line": 0.29410153588024507,
+    "walking": 0.00644662557169795,
+    "range_cutting": 96.83075499348607
+   },
+   {
+    "plate": "deck inside the ring",
+    "t": 18.0,
+    "place": [
+     1102,
+     280,
+     2068
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.6552871465682983,
+    "damage_mean_line": 0.6552871465682983,
+    "walking": 0.6552871465682983,
+    "range_cutting": 11.788773371772418
+   },
+   {
+    "plate": "bulkhead 1.85",
+    "t": 20.0,
+    "place": [
+     1850,
+     215,
+     1680
+    ],
+    "reading": "butt joint to bulkhead 1.85 inner",
+    "cat": 90.0,
+    "damage": 0.456291791420492,
+    "damage_mean_line": 0.21558432069125325,
+    "walking": 0.022059554234147072,
+    "range_cutting": 68.37419696674692
+   },
+   {
+    "plate": "deck strip",
+    "t": 18.0,
+    "place": [
+     187,
+     568,
+     2125
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.41694457421450076,
+    "damage_mean_line": 0.1517762428591931,
+    "walking": 0.00615872535854578,
+    "range_cutting": 105.36496163215728
+   },
+   {
+    "plate": "hoop to ring zone",
+    "t": 12.0,
+    "place": [
+     -100,
+     1010,
+     2125
+    ],
+    "reading": "butt joint to deck strip",
+    "cat": 90.0,
+    "damage": 0.41255127788572615,
+    "damage_mean_line": 0.4099885319810965,
+    "walking": 0.4094819128513336,
+    "range_cutting": 37.15950862633255
+   },
+   {
+    "plate": "hoop to ring zone",
+    "t": 12.0,
+    "place": [
+     -143,
+     1045,
+     2119
+    ],
+    "reading": "weld to hoop to ring zone",
+    "cat": 90.0,
+    "damage": 0.3837903355935756,
+    "damage_mean_line": 0.38194300488145855,
+    "walking": 0.38161370158195496,
+    "range_cutting": 35.844737052057795
+   },
+   {
+    "plate": "bulkhead 1.85 inner",
+    "t": 32.0,
+    "place": [
+     1850,
+     192,
+     1782
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.37912750168740667,
+    "damage_mean_line": 0.2955414925432679,
+    "walking": 0.24867604672908783,
+    "range_cutting": 101.4299982064268
+   },
+   {
+    "plate": "seat ring",
+    "t": 50.0,
+    "place": [
+     578,
+     837,
+     2125
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.3685189839196625,
+    "damage_mean_line": 0.14814426704771316,
+    "walking": 0.029367664828896523,
+    "range_cutting": 101.55434992667645
+   },
+   {
+    "plate": "seat ring",
+    "t": 50.0,
+    "place": [
+     479,
+     830,
+     2125
+    ],
+    "reading": "butt joint to deck strip",
+    "cat": 90.0,
+    "damage": 0.2883516346512475,
+    "damage_mean_line": 0.10542600394927155,
+    "walking": 0.013791789300739765,
+    "range_cutting": 78.63809809297928
+   },
+   {
+    "plate": "bulkhead 1.85 inner",
+    "t": 32.0,
+    "place": [
+     1850,
+     224,
+     2068
+    ],
+    "reading": "butt joint to bulkhead 1.85",
+    "cat": 90.0,
+    "damage": 0.24784816272238017,
+    "damage_mean_line": 0.10190440437720559,
+    "walking": 0.019210951402783394,
+    "range_cutting": 57.769407313864974
+   },
+   {
+    "plate": "bulkhead -5.55",
+    "t": 8.0,
+    "place": [
+     -5550,
+     405,
+     1280
+    ],
+    "reading": "weld to bottom deck",
+    "cat": 90.0,
+    "damage": 0.21684442460536957,
+    "damage_mean_line": 0.21684442460536957,
+    "walking": 0.21684442460536957,
+    "range_cutting": 26.531898719179736
+   },
+   {
+    "plate": "bottom strip",
+    "t": 12.0,
+    "place": [
+     1805,
+     315,
+     1275
+    ],
+    "reading": "butt joint to bottom deck",
+    "cat": 90.0,
+    "damage": 0.2059340507882949,
+    "damage_mean_line": 0.2056265116865707,
+    "walking": 0.20554688572883606,
+    "range_cutting": 31.693896095949707
+   },
+   {
+    "plate": "bulkhead 3.40 inner",
+    "t": 18.0,
+    "place": [
+     3400,
+     324,
+     1486
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.1449662744998932,
+    "damage_mean_line": 0.1449662744998932,
+    "walking": 0.1449662744998932,
+    "range_cutting": 14.050273774462124
+   },
+   {
+    "plate": "bulkhead -3.40",
+    "t": 10.0,
+    "place": [
+     -3400,
+     309,
+     1477
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.09504235535860062,
+    "damage_mean_line": 0.09504235535860062,
+    "walking": 0.09504235535860062,
+    "range_cutting": 5.276458837732638
+   },
+   {
+    "plate": "deck inside the ring",
+    "t": 18.0,
+    "place": [
+     1743,
+     38,
+     2068
+    ],
+    "reading": "butt joint to catcher ring plate",
+    "cat": 90.0,
+    "damage": 0.0821886733174324,
+    "damage_mean_line": 0.0821886733174324,
+    "walking": 0.0821886733174324,
+    "range_cutting": 3.8646396845323476
+   },
+   {
+    "plate": "seat step",
+    "t": 100.0,
+    "place": [
+     706,
+     822,
+     2088
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.03739543631672859,
+    "damage_mean_line": 0.03739543631672859,
+    "walking": 0.03739543631672859,
+    "range_cutting": 10.725487022512205
+   },
+   {
+    "plate": "catcher ring plate",
+    "t": 45.0,
+    "place": [
+     630,
+     709,
+     2068
+    ],
+    "reading": "weld to catcher wall",
+    "cat": 90.0,
+    "damage": 0.036541517823934555,
+    "damage_mean_line": 0.036541517823934555,
+    "walking": 0.036541517823934555,
+    "range_cutting": 5.632111357365405
+   },
+   {
+    "plate": "foot stiffener",
+    "t": 16.0,
+    "place": [
+     -1171,
+     700,
+     2085
+    ],
+    "reading": "weld to foot bulkhead zone",
+    "cat": 90.0,
+    "damage": 0.03412893787026405,
+    "damage_mean_line": 0.03412893787026405,
+    "walking": 0.03412893787026405,
+    "range_cutting": 11.539659980380382
+   },
+   {
+    "plate": "seat step",
+    "t": 100.0,
+    "place": [
+     1850,
+     199,
+     2096
+    ],
+    "reading": "butt joint to bulkhead 1.85",
+    "cat": 90.0,
+    "damage": 0.022084685042500496,
+    "damage_mean_line": 0.022084685042500496,
+    "walking": 0.022084685042500496,
+    "range_cutting": 6.98502773861107
+   },
+   {
+    "plate": "bulkhead -1.16",
+    "t": 13.0,
+    "place": [
+     -1160,
+     690,
+     1284
+    ],
+    "reading": "weld to bay deck zone",
+    "cat": 90.0,
+    "damage": 0.0196390300989151,
+    "damage_mean_line": 0.0196390300989151,
+    "walking": 0.0196390300989151,
+    "range_cutting": 5.957043897087691
+   },
+   {
+    "plate": "bulkhead 3.40",
+    "t": 10.0,
+    "place": [
+     3400,
+     1002,
+     1282
+    ],
+    "reading": "weld to bottom deck",
+    "cat": 90.0,
+    "damage": 0.019300755113363266,
+    "damage_mean_line": 0.019300755113363266,
+    "walking": 0.019300755113363266,
+    "range_cutting": 5.787692136460343
+   },
+   {
+    "plate": "bulkhead -1.16",
+    "t": 13.0,
+    "place": [
+     -1160,
+     309,
+     1477
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.018908537924289703,
+    "damage_mean_line": 0.018908537924289703,
+    "walking": 0.018908537924289703,
+    "range_cutting": 13.249981442866122
+   },
+   {
+    "plate": "bulkhead 3.40",
+    "t": 10.0,
+    "place": [
+     3400,
+     460,
+     1517
+    ],
+    "reading": "butt joint to bulkhead 3.40 inner",
+    "cat": 90.0,
+    "damage": 0.01762525923550129,
+    "damage_mean_line": 0.01762525923550129,
+    "walking": 0.01762525923550129,
+    "range_cutting": 4.750562055492143
+   },
+   {
+    "plate": "foot stiffener",
+    "t": 16.0,
+    "place": [
+     -1202,
+     700,
+     2085
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.01419616024941206,
+    "damage_mean_line": 0.01419616024941206,
+    "walking": 0.01419616024941206,
+    "range_cutting": 13.859710628977247
+   },
+   {
+    "plate": "bulkhead -3.40",
+    "t": 10.0,
+    "place": [
+     -3400,
+     1002,
+     1279
+    ],
+    "reading": "weld to bottom deck",
+    "cat": 90.0,
+    "damage": 0.01356823742389679,
+    "damage_mean_line": 0.01356823742389679,
+    "walking": 0.01356823742389679,
+    "range_cutting": 4.160538212503745
+   },
+   {
+    "plate": "bulkhead 3.40 inner",
+    "t": 18.0,
+    "place": [
+     3400,
+     353,
+     2063
+    ],
+    "reading": "weld to stiffener",
+    "cat": 90.0,
+    "damage": 0.0012862874427810311,
+    "damage_mean_line": 0.0012862874427810311,
+    "walking": 0.0012862874427810311,
+    "range_cutting": 9.380128871582874
+   },
+   {
+    "plate": "bulkhead 3.40",
+    "t": 10.0,
+    "place": [
+     3400,
+     675,
+     2012
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.001219913479872048,
+    "damage_mean_line": 0.001219913479872048,
+    "walking": 0.001219913479872048,
+    "range_cutting": 5.845815610220338
+   }
+  ],
+  "fatigue, inside package G's bays, for information, 5 000 h walking and 3 000 h cutting, worst in bracket upper 0": [
+   22.068792983585276,
+   1.0,
+   "-",
+   "G"
+  ],
+  "fatigue table, inside package G's bays, for information": [
+   {
+    "plate": "bracket upper 0",
+    "t": 50.0,
+    "place": [
+     4359,
+     1399,
+     2006
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 22.068792983585276,
+    "damage_mean_line": 20.477947144327707,
+    "walking": 18.211872100830078,
+    "range_cutting": 146.25400425150582
+   },
+   {
+    "plate": "bracket rib 0",
+    "t": 28.0,
+    "place": [
+     4600,
+     1321,
+     2031
+    ],
+    "reading": "weld to bracket upper 0",
+    "cat": 90.0,
+    "damage": 18.27281636051822,
+    "damage_mean_line": 17.005134495693284,
+    "walking": 15.809745788574219,
+    "range_cutting": 102.0503676034295
+   },
+   {
+    "plate": "bracket upper 0",
+    "t": 50.0,
+    "place": [
+     4635,
+     1318,
+     2006
+    ],
+    "reading": "butt joint to bracket upper 0",
+    "cat": 90.0,
+    "damage": 17.15940973614481,
+    "damage_mean_line": 15.882495204340794,
+    "walking": 14.374893188476562,
+    "range_cutting": 109.51144297269762
+   },
+   {
+    "plate": "bracket upper 1",
+    "t": 50.0,
+    "place": [
+     1189,
+     1399,
+     2006
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 16.476239906065206,
+    "damage_mean_line": 16.330574847587812,
+    "walking": 16.24635124206543,
+    "range_cutting": 87.64006882201633
+   },
+   {
+    "plate": "bracket upper 0",
+    "t": 50.0,
+    "place": [
+     4614,
+     1321,
+     2006
+    ],
+    "reading": "weld to bracket rib 0",
+    "cat": 90.0,
+    "damage": 14.119143636317105,
+    "damage_mean_line": 13.062986646632773,
+    "walking": 11.977843284606934,
+    "range_cutting": 88.50235525916821
+   },
+   {
+    "plate": "bracket upper 2",
+    "t": 50.0,
+    "place": [
+     -1971,
+     1399,
+     2006
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 13.111786084849568,
+    "damage_mean_line": 13.110601028873127,
+    "walking": 13.109789848327637,
+    "range_cutting": 57.67130435508507
+   },
+   {
+    "plate": "bracket upper 1",
+    "t": 50.0,
+    "place": [
+     1444,
+     1321,
+     2006
+    ],
+    "reading": "weld to bracket rib 1",
+    "cat": 90.0,
+    "damage": 13.04503844483315,
+    "damage_mean_line": 12.95372919821008,
+    "walking": 12.911371231079102,
+    "range_cutting": 57.42287077752421
+   },
+   {
+    "plate": "bracket rib 2",
+    "t": 28.0,
+    "place": [
+     -1730,
+     1321,
+     2031
+    ],
+    "reading": "weld to bracket upper 2",
+    "cat": 90.0,
+    "damage": 12.49118937305157,
+    "damage_mean_line": 12.490056257574059,
+    "walking": 12.489605903625488,
+    "range_cutting": 46.3336564491925
+   },
+   {
+    "plate": "bracket upper 3",
+    "t": 50.0,
+    "place": [
+     -5141,
+     1399,
+     2006
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 12.434973068106313,
+    "damage_mean_line": 12.288588977329862,
+    "walking": 12.093672752380371,
+    "range_cutting": 97.19865907584227
+   },
+   {
+    "plate": "bracket rib 3",
+    "t": 28.0,
+    "place": [
+     -4900,
+     1321,
+     2031
+    ],
+    "reading": "weld to bracket upper 3",
+    "cat": 90.0,
+    "damage": 12.179968555993224,
+    "damage_mean_line": 12.105995324333394,
+    "walking": 11.941094398498535,
+    "range_cutting": 71.8074836977294
+   },
+   {
+    "plate": "bracket upper 3",
+    "t": 50.0,
+    "place": [
+     -5086,
+     1321,
+     2006
+    ],
+    "reading": "weld to bracket rib 3",
+    "cat": 90.0,
+    "damage": 12.155869505888113,
+    "damage_mean_line": 12.063866031579245,
+    "walking": 11.943120956420898,
+    "range_cutting": 58.65225282634323
+   },
+   {
+    "plate": "bracket upper 1",
+    "t": 50.0,
+    "place": [
+     1465,
+     1318,
+     2006
+    ],
+    "reading": "butt joint to bracket upper 1",
+    "cat": 90.0,
+    "damage": 11.684991229680918,
+    "damage_mean_line": 11.613020913884625,
+    "walking": 11.57919692993164,
+    "range_cutting": 63.77302510960308
+   },
+   {
+    "plate": "bracket upper 2",
+    "t": 50.0,
+    "place": [
+     -1916,
+     1321,
+     2006
+    ],
+    "reading": "weld to bracket rib 2",
+    "cat": 90.0,
+    "damage": 10.697793799253864,
+    "damage_mean_line": 10.69497988128053,
+    "walking": 10.694093704223633,
+    "range_cutting": 42.97244886741659
+   },
+   {
+    "plate": "bracket upper 2",
+    "t": 50.0,
+    "place": [
+     -1695,
+     1318,
+     2006
+    ],
+    "reading": "butt joint to bracket upper 2",
+    "cat": 90.0,
+    "damage": 10.606611835297235,
+    "damage_mean_line": 10.60626726623485,
+    "walking": 10.605978965759277,
+    "range_cutting": 44.51778540400123
+   },
+   {
+    "plate": "bracket upper 3",
+    "t": 50.0,
+    "place": [
+     -4865,
+     1318,
+     2006
+    ],
+    "reading": "butt joint to bracket upper 3",
+    "cat": 90.0,
+    "damage": 9.52205122394724,
+    "damage_mean_line": 9.422516492754616,
+    "walking": 9.295534133911133,
+    "range_cutting": 73.44916916174637
+   },
+   {
+    "plate": "bay deck zone",
+    "t": 30.0,
+    "place": [
+     1020,
+     1034,
+     2125
+    ],
+    "reading": "weld to bay web",
+    "cat": 90.0,
+    "damage": 6.555387303776579,
+    "damage_mean_line": 6.554224661168236,
+    "walking": 6.5538763999938965,
+    "range_cutting": 35.60255106200013
+   },
+   {
+    "plate": "ring drum",
+    "t": 14.0,
+    "place": [
+     1445,
+     839,
+     1928
+    ],
+    "reading": "weld to bay bulkhead 1",
+    "cat": 90.0,
+    "damage": 6.247850870283176,
+    "damage_mean_line": 2.9556378894687416,
+    "walking": 0.14849230647087097,
+    "range_cutting": 120.05448349197785
+   },
+   {
+    "plate": "bay web",
+    "t": 21.0,
+    "place": [
+     1460,
+     1045,
+     1994
+    ],
+    "reading": "weld to bracket upper 1",
+    "cat": 90.0,
+    "damage": 6.20387282089617,
+    "damage_mean_line": 6.1576425117732745,
+    "walking": 6.141465663909912,
+    "range_cutting": 59.57062056157798
+   },
+   {
+    "plate": "foot web insert",
+    "t": 16.0,
+    "place": [
+     -4702,
+     1045,
+     1998
+    ],
+    "reading": "weld to bracket upper 3",
+    "cat": 90.0,
+    "damage": 5.678136734784643,
+    "damage_mean_line": 5.670405604778575,
+    "walking": 5.666405200958252,
+    "range_cutting": 45.91408418114885
+   },
+   {
+    "plate": "bay web",
+    "t": 21.0,
+    "place": [
+     -1482,
+     1045,
+     2024
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 5.42919103015032,
+    "damage_mean_line": 5.428906589915046,
+    "walking": 5.428834915161133,
+    "range_cutting": 54.55295787653719
+   },
+   {
+    "plate": "bay web",
+    "t": 21.0,
+    "place": [
+     -1480,
+     1045,
+     2033
+    ],
+    "reading": "butt joint to hoop to ring zone",
+    "cat": 90.0,
+    "damage": 4.819418172053679,
+    "damage_mean_line": 4.818767771124838,
+    "walking": 4.818593978881836,
+    "range_cutting": 41.528719863552
+   },
+   {
+    "plate": "foot web insert",
+    "t": 16.0,
+    "place": [
+     -4635,
+     1045,
+     1998
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 4.738943806960243,
+    "damage_mean_line": 4.733453747414676,
+    "walking": 4.731630325317383,
+    "range_cutting": 59.97946658514481
+   },
+   {
+    "plate": "bracket rib 1",
+    "t": 28.0,
+    "place": [
+     1230,
+     1321,
+     2031
+    ],
+    "reading": "weld to bracket upper 1",
+    "cat": 90.0,
+    "damage": 3.504016874911619,
+    "damage_mean_line": 3.4970360749110543,
+    "walking": 3.494846820831299,
+    "range_cutting": 45.714724070314105
+   },
+   {
+    "plate": "bay web",
+    "t": 21.0,
+    "place": [
+     1127,
+     1045,
+     1599
+    ],
+    "reading": "at a weld, no room for the two points",
+    "cat": 90.0,
+    "damage": 2.832659339659903,
+    "damage_mean_line": 1.658340642104505,
+    "walking": 0.7451596856117249,
+    "range_cutting": 91.51625113409474
+   },
+   {
+    "plate": "hoop to ring zone",
+    "t": 24.0,
+    "place": [
+     -1460,
+     1045,
+     1996
+    ],
+    "reading": "butt joint to foot web insert",
+    "cat": 90.0,
+    "damage": 2.397501401930673,
+    "damage_mean_line": 2.3974861297747627,
+    "walking": 2.3974833488464355,
+    "range_cutting": 32.44287742082408
+   },
+   {
+    "plate": "bay bulkhead 1",
+    "t": 35.0,
+    "place": [
+     1230,
+     909,
+     2012
+    ],
+    "reading": "weld to continuation 1",
+    "cat": 90.0,
+    "damage": 1.9625216424797864,
+    "damage_mean_line": 1.7886861929272924,
+    "walking": 1.7063778638839722,
+    "range_cutting": 71.95372278657194
+   },
+   {
+    "plate": "hoop to ring zone",
+    "t": 24.0,
+    "place": [
+     -1421,
+     1032,
+     2125
+    ],
+    "reading": "weld to foot web insert",
+    "cat": 90.0,
+    "damage": 1.7689878940582275,
+    "damage_mean_line": 1.7689878940582275,
+    "walking": 1.7689878940582275,
+    "range_cutting": 26.597563473143225
+   },
+   {
+    "plate": "bay web ring",
+    "t": 48.0,
+    "place": [
+     935,
+     1045,
+     1795
+    ],
+    "reading": "butt joint to bay web",
+    "cat": 90.0,
+    "damage": 1.5967735095138678,
+    "damage_mean_line": 0.9376434915618235,
+    "walking": 0.484334260225296,
+    "range_cutting": 82.24243128788086
+   },
+   {
+    "plate": "side web",
+    "t": 10.0,
+    "place": [
+     3984,
+     1045,
+     1700
+    ],
+    "reading": "butt joint to bay web ring",
+    "cat": 90.0,
+    "damage": 1.5936807004601377,
+    "damage_mean_line": 1.5928882132095676,
+    "walking": 1.5927237272262573,
+    "range_cutting": 36.340750772883354
+   },
+   {
+    "plate": "bay bulkhead 1",
+    "t": 35.0,
+    "place": [
+     1430,
+     923,
+     2026
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 1.4810222352414337,
+    "damage_mean_line": 1.4801227253196172,
+    "walking": 1.479942798614502,
+    "range_cutting": 48.8321499374822
+   },
+   {
+    "plate": "bay deck zone",
+    "t": 19.0,
+    "place": [
+     1890,
+     1014,
+     1275
+    ],
+    "reading": "butt joint to bay deck zone",
+    "cat": 90.0,
+    "damage": 1.2439701575936937,
+    "damage_mean_line": 0.7051068306478727,
+    "walking": 0.3485294580459595,
+    "range_cutting": 71.53770028804888
+   },
+   {
+    "plate": "bay bulkhead 3",
+    "t": 8.0,
+    "place": [
+     -5100,
+     740,
+     1434
+    ],
+    "reading": "butt joint to bay bulkhead 3",
+    "cat": 90.0,
+    "damage": 1.1820479381111855,
+    "damage_mean_line": 1.1815672128471948,
+    "walking": 1.1814512014389038,
+    "range_cutting": 35.394988951577375
+   },
+   {
+    "plate": "ring drum",
+    "t": 14.0,
+    "place": [
+     1537,
+     783,
+     2010
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 1.0935618105808607,
+    "damage_mean_line": 1.0516390611016095,
+    "walking": 1.0340781211853027,
+    "range_cutting": 85.18682993814186
+   },
+   {
+    "plate": "bay bulkhead 2",
+    "t": 8.0,
+    "place": [
+     -1930,
+     740,
+     1434
+    ],
+    "reading": "butt joint to bay bulkhead 2",
+    "cat": 90.0,
+    "damage": 1.0931081771850586,
+    "damage_mean_line": 1.0931081771850586,
+    "walking": 1.0931081771850586,
+    "range_cutting": 26.435878839266255
+   },
+   {
+    "plate": "side web",
+    "t": 16.0,
+    "place": [
+     793,
+     1045,
+     1755
+    ],
+    "reading": "weld to yaw tray 1",
+    "cat": 90.0,
+    "damage": 1.0865970209003648,
+    "damage_mean_line": 0.5941686287272503,
+    "walking": 0.3780513107776642,
+    "range_cutting": 69.31293979757177
+   },
+   {
+    "plate": "bay bulkhead 3",
+    "t": 18.0,
+    "place": [
+     -4900,
+     921,
+     2111
+    ],
+    "reading": "weld to bay deck zone",
+    "cat": 90.0,
+    "damage": 1.0161181909192767,
+    "damage_mean_line": 1.0161100754909091,
+    "walking": 1.0161068439483643,
+    "range_cutting": 29.4167940441872
+   },
+   {
+    "plate": "bay bulkhead 2",
+    "t": 18.0,
+    "place": [
+     -1730,
+     921,
+     2111
+    ],
+    "reading": "weld to bay deck zone",
+    "cat": 90.0,
+    "damage": 0.9783082008361816,
+    "damage_mean_line": 0.9783082008361816,
+    "walking": 0.9783082008361816,
+    "range_cutting": 22.747272093924835
+   },
+   {
+    "plate": "bulkhead 4.85",
+    "t": 10.0,
+    "place": [
+     4850,
+     1034,
+     1400
+    ],
+    "reading": "weld to bay web",
+    "cat": 90.0,
+    "damage": 0.9311094715647295,
+    "damage_mean_line": 0.9225807373308796,
+    "walking": 0.9168074131011963,
+    "range_cutting": 41.01615272363753
+   },
+   {
+    "plate": "bay web ring",
+    "t": 48.0,
+    "place": [
+     925,
+     1045,
+     1804
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.9243900657352772,
+    "damage_mean_line": 0.5419733037873955,
+    "walking": 0.31440407037734985,
+    "range_cutting": 86.03231273521243
+   },
+   {
+    "plate": "bay web ring",
+    "t": 48.0,
+    "place": [
+     884,
+     1045,
+     1751
+    ],
+    "reading": "weld to ring gusset",
+    "cat": 90.0,
+    "damage": 0.8967037426755501,
+    "damage_mean_line": 0.7197846077657105,
+    "walking": 0.6336327791213989,
+    "range_cutting": 64.48699296181304
+   },
+   {
+    "plate": "bay bulkhead 0",
+    "t": 18.0,
+    "place": [
+     4400,
+     1004,
+     2111
+    ],
+    "reading": "weld to bay deck zone",
+    "cat": 90.0,
+    "damage": 0.8966350688148583,
+    "damage_mean_line": 0.8897649701663419,
+    "walking": 0.887687623500824,
+    "range_cutting": 42.82801432299375
+   },
+   {
+    "plate": "continuation 1",
+    "t": 12.0,
+    "place": [
+     1397,
+     1034,
+     2006
+    ],
+    "reading": "weld to bay web",
+    "cat": 90.0,
+    "damage": 0.8515811776125893,
+    "damage_mean_line": 0.8515800636883137,
+    "walking": 0.8515799045562744,
+    "range_cutting": 27.22430659352044
+   },
+   {
+    "plate": "continuation 0",
+    "t": 12.0,
+    "place": [
+     4450,
+     1034,
+     2006
+    ],
+    "reading": "weld to bay web",
+    "cat": 90.0,
+    "damage": 0.8163576459016365,
+    "damage_mean_line": 0.8101274295365091,
+    "walking": 0.8084307312965393,
+    "range_cutting": 42.87739829280309
+   },
+   {
+    "plate": "continuation 3",
+    "t": 12.0,
+    "place": [
+     -5109,
+     841,
+     1394
+    ],
+    "reading": "weld to bay bulkhead 3",
+    "cat": 90.0,
+    "damage": 0.7267019748687744,
+    "damage_mean_line": 0.7267019748687744,
+    "walking": 0.7267019748687744,
+    "range_cutting": 26.77189148145104
+   },
+   {
+    "plate": "deck strip",
+    "t": 18.0,
+    "place": [
+     1817,
+     541,
+     2125
+    ],
+    "reading": "butt joint to seat ring",
+    "cat": 90.0,
+    "damage": 0.7149473902810097,
+    "damage_mean_line": 0.2780137948602922,
+    "walking": 0.03420795500278473,
+    "range_cutting": 79.60019253518286
+   },
+   {
+    "plate": "bracket lower 3",
+    "t": 17.0,
+    "place": [
+     -5183,
+     1403,
+     1394
+    ],
+    "reading": "butt joint to bracket lower 3",
+    "cat": 90.0,
+    "damage": 0.6900651666828816,
+    "damage_mean_line": 0.6900512751602732,
+    "walking": 0.6900492906570435,
+    "range_cutting": 27.982245464292056
+   },
+   {
+    "plate": "bay web ring",
+    "t": 40.0,
+    "place": [
+     -4522,
+     1045,
+     1573
+    ],
+    "reading": "at a weld, no room for the two points",
+    "cat": 90.0,
+    "damage": 0.6702394485473633,
+    "damage_mean_line": 0.6702394485473633,
+    "walking": 0.6702394485473633,
+    "range_cutting": 18.404362204759146
+   },
+   {
+    "plate": "bracket lower 3",
+    "t": 50.0,
+    "place": [
+     -4914,
+     1321,
+     1394
+    ],
+    "reading": "weld to bracket rib 3",
+    "cat": 90.0,
+    "damage": 0.6469583011862544,
+    "damage_mean_line": 0.6469270002990577,
+    "walking": 0.6469225287437439,
+    "range_cutting": 25.57934385472482
+   },
+   {
+    "plate": "bracket lower 2",
+    "t": 43.0,
+    "place": [
+     -1420,
+     1053,
+     1275
+    ],
+    "reading": "at a weld, no room for the two points",
+    "cat": 90.0,
+    "damage": 0.6425878405570984,
+    "damage_mean_line": 0.6425878405570984,
+    "walking": 0.6425878405570984,
+    "range_cutting": 19.679239377295218
+   },
+   {
+    "plate": "continuation 2",
+    "t": 12.0,
+    "place": [
+     -1780,
+     1034,
+     2006
+    ],
+    "reading": "weld to bay web",
+    "cat": 90.0,
+    "damage": 0.5663865804672241,
+    "damage_mean_line": 0.5663865804672241,
+    "walking": 0.5663865804672241,
+    "range_cutting": 20.17550566094351
+   },
+   {
+    "plate": "bracket lower 3",
+    "t": 50.0,
+    "place": [
+     -5052,
+     1328,
+     1394
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.5354557976158708,
+    "damage_mean_line": 0.5354469535876345,
+    "walking": 0.5354456901550293,
+    "range_cutting": 33.25391551215394
+   },
+   {
+    "plate": "bracket lower 2",
+    "t": 17.0,
+    "place": [
+     -2013,
+     1403,
+     1394
+    ],
+    "reading": "butt joint to bracket lower 2",
+    "cat": 90.0,
+    "damage": 0.529999852180481,
+    "damage_mean_line": 0.529999852180481,
+    "walking": 0.529999852180481,
+    "range_cutting": 21.436869671991992
+   },
+   {
+    "plate": "bottom strip",
+    "t": 10.0,
+    "place": [
+     -2299,
+     680,
+     1275
+    ],
+    "reading": "butt joint to bay deck zone",
+    "cat": 90.0,
+    "damage": 0.5167436003684998,
+    "damage_mean_line": 0.5167436003684998,
+    "walking": 0.5167436003684998,
+    "range_cutting": 14.847990285526393
+   },
+   {
+    "plate": "seat ring",
+    "t": 50.0,
+    "place": [
+     976,
+     956,
+     2125
+    ],
+    "reading": "weld to ring drum",
+    "cat": 90.0,
+    "damage": 0.5161692500114441,
+    "damage_mean_line": 0.5161692500114441,
+    "walking": 0.5161692500114441,
+    "range_cutting": 16.363478129598256
+   },
+   {
+    "plate": "yaw tray 3",
+    "t": 16.0,
+    "place": [
+     -5241,
+     405,
+     1635
+    ],
+    "reading": "butt joint to yaw tray 3",
+    "cat": 90.0,
+    "damage": 0.5051844352230093,
+    "damage_mean_line": 0.42485729598296235,
+    "walking": 0.3940158784389496,
+    "range_cutting": 54.690867201146915
+   },
+   {
+    "plate": "stiffener",
+    "t": 6.0,
+    "place": [
+     -1934,
+     700,
+     2085
+    ],
+    "reading": "weld to bay bulkhead 2",
+    "cat": 90.0,
+    "damage": 0.4867348074913025,
+    "damage_mean_line": 0.4867348074913025,
+    "walking": 0.4867348074913025,
+    "range_cutting": 15.658027680777295
+   },
+   {
+    "plate": "bracket lower 0",
+    "t": 50.0,
+    "place": [
+     4414,
+     1321,
+     1394
+    ],
+    "reading": "weld to bracket rib 0",
+    "cat": 90.0,
+    "damage": 0.47124790000507016,
+    "damage_mean_line": 0.47123309826799825,
+    "walking": 0.47123098373413086,
+    "range_cutting": 24.70459019107919
+   },
+   {
+    "plate": "bracket lower 2",
+    "t": 50.0,
+    "place": [
+     -1744,
+     1321,
+     1394
+    ],
+    "reading": "weld to bracket rib 2",
+    "cat": 90.0,
+    "damage": 0.460796605012061,
+    "damage_mean_line": 0.4607835574027451,
+    "walking": 0.46078169345855713,
+    "range_cutting": 24.026902496758396
+   },
+   {
+    "plate": "bulkhead 1.85",
+    "t": 20.0,
+    "place": [
+     1850,
+     520,
+     2116
+    ],
+    "reading": "weld to deck strip",
+    "cat": 90.0,
+    "damage": 0.4428860154361853,
+    "damage_mean_line": 0.1571175068946004,
+    "walking": 0.015166506171226501,
+    "range_cutting": 61.984534622159146
+   },
+   {
+    "plate": "seat ring",
+    "t": 50.0,
+    "place": [
+     967,
+     979,
+     2125
+    ],
+    "reading": "butt joint to bay deck zone",
+    "cat": 90.0,
+    "damage": 0.39418742060661316,
+    "damage_mean_line": 0.39418742060661316,
+    "walking": 0.39418742060661316,
+    "range_cutting": 14.983744247839864
+   },
+   {
+    "plate": "bracket lower 2",
+    "t": 50.0,
+    "place": [
+     -1882,
+     1328,
+     1394
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.37117642164230347,
+    "damage_mean_line": 0.37117642164230347,
+    "walking": 0.37117642164230347,
+    "range_cutting": 30.965454460399766
+   },
+   {
+    "plate": "bracket lower 1",
+    "t": 43.0,
+    "place": [
+     963,
+     1056,
+     1275
+    ],
+    "reading": "weld to bay web",
+    "cat": 90.0,
+    "damage": 0.3610219438981306,
+    "damage_mean_line": 0.361019433539501,
+    "walking": 0.3610190749168396,
+    "range_cutting": 25.649900484694918
+   },
+   {
+    "plate": "yaw tray 0",
+    "t": 34.0,
+    "place": [
+     4840,
+     326,
+     1765
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.32923106645065237,
+    "damage_mean_line": 0.30711087893890077,
+    "walking": 0.30031388998031616,
+    "range_cutting": 60.611270684572354
+   },
+   {
+    "plate": "bracket lower 0",
+    "t": 50.0,
+    "place": [
+     4448,
+     1328,
+     1394
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.321666955947876,
+    "damage_mean_line": 0.321666955947876,
+    "walking": 0.321666955947876,
+    "range_cutting": 28.98716705602707
+   },
+   {
+    "plate": "bulkhead -5.55",
+    "t": 8.0,
+    "place": [
+     -5550,
+     625,
+     2120
+    ],
+    "reading": "weld to top deck",
+    "cat": 90.0,
+    "damage": 0.318411648273468,
+    "damage_mean_line": 0.318411648273468,
+    "walking": 0.318411648273468,
+    "range_cutting": 19.355275439717126
+   },
+   {
+    "plate": "continuation 2",
+    "t": 12.0,
+    "place": [
+     -1971,
+     841,
+     1394
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.31134453415870667,
+    "damage_mean_line": 0.31134453415870667,
+    "walking": 0.31134453415870667,
+    "range_cutting": 26.70294225732645
+   },
+   {
+    "plate": "bulkhead -2.29 rim",
+    "t": 12.0,
+    "place": [
+     -2292,
+     153,
+     1894
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.27543413639068604,
+    "damage_mean_line": 0.27543413639068604,
+    "walking": 0.27543413639068604,
+    "range_cutting": 29.96462601286464
+   },
+   {
+    "plate": "ring gusset",
+    "t": 32.0,
+    "place": [
+     868,
+     885,
+     1775
+    ],
+    "reading": "weld to yaw tray 1",
+    "cat": 90.0,
+    "damage": 0.24828644620391405,
+    "damage_mean_line": 0.19642586336372417,
+    "walking": 0.1682082712650299,
+    "range_cutting": 70.6232193256385
+   },
+   {
+    "plate": "yaw tray 1",
+    "t": 20.0,
+    "place": [
+     1679,
+     404,
+     1635
+    ],
+    "reading": "butt joint to yaw tray 1",
+    "cat": 90.0,
+    "damage": 0.2209178991880198,
+    "damage_mean_line": 0.21387840086802218,
+    "walking": 0.21207185089588165,
+    "range_cutting": 41.04358047468152
+   },
+   {
+    "plate": "bulkhead 4.04 rim",
+    "t": 12.0,
+    "place": [
+     4038,
+     153,
+     1894
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.21072912216186523,
+    "damage_mean_line": 0.21072912216186523,
+    "walking": 0.21072912216186523,
+    "range_cutting": 29.543952277409275
+   },
+   {
+    "plate": "yaw tray 2",
+    "t": 16.0,
+    "place": [
+     -2071,
+     405,
+     1635
+    ],
+    "reading": "butt joint to yaw tray 2",
+    "cat": 90.0,
+    "damage": 0.2097563456521351,
+    "damage_mean_line": 0.19921112860619417,
+    "walking": 0.19627797603607178,
+    "range_cutting": 43.12902880437164
+   },
+   {
+    "plate": "bulkhead -2.29",
+    "t": 7.0,
+    "place": [
+     -2292,
+     690,
+     2116
+    ],
+    "reading": "weld to bay deck zone",
+    "cat": 90.0,
+    "damage": 0.20303140580654144,
+    "damage_mean_line": 0.20303140580654144,
+    "walking": 0.20303140580654144,
+    "range_cutting": 9.988031771764856
+   },
+   {
+    "plate": "continuation 1",
+    "t": 12.0,
+    "place": [
+     1017,
+     973,
+     2006
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.2010431110588914,
+    "damage_mean_line": 0.16839544950579935,
+    "walking": 0.15611636638641357,
+    "range_cutting": 63.03400961546846
+   },
+   {
+    "plate": "yaw tray 0",
+    "t": 26.0,
+    "place": [
+     4819,
+     281,
+     1765
+    ],
+    "reading": "butt joint to yaw tray 0",
+    "cat": 90.0,
+    "damage": 0.1593530058635191,
+    "damage_mean_line": 0.15933261103646104,
+    "walking": 0.15932969748973846,
+    "range_cutting": 29.008746333299086
+   },
+   {
+    "plate": "bracket lower 1",
+    "t": 43.0,
+    "place": [
+     1682,
+     1093,
+     1275
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.15723812580108643,
+    "damage_mean_line": 0.15723812580108643,
+    "walking": 0.15723812580108643,
+    "range_cutting": 21.818048954196648
+   },
+   {
+    "plate": "ring gusset",
+    "t": 32.0,
+    "place": [
+     868,
+     889,
+     1772
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.15446814281074311,
+    "damage_mean_line": 0.1306298734557255,
+    "walking": 0.11968603730201721,
+    "range_cutting": 83.9479458557814
+   },
+   {
+    "plate": "foot bulkhead zone",
+    "t": 15.0,
+    "place": [
+     -4538,
+     1037,
+     1990
+    ],
+    "reading": "weld to foot web insert",
+    "cat": 90.0,
+    "damage": 0.11526466906070709,
+    "damage_mean_line": 0.11526466906070709,
+    "walking": 0.11526466906070709,
+    "range_cutting": 13.971095440732892
+   },
+   {
+    "plate": "bulkhead 4.04",
+    "t": 7.0,
+    "place": [
+     4038,
+     1034,
+     1412
+    ],
+    "reading": "weld to bay web",
+    "cat": 90.0,
+    "damage": 0.10109139233827591,
+    "damage_mean_line": 0.10109139233827591,
+    "walking": 0.10109139233827591,
+    "range_cutting": 11.096275692302239
+   },
+   {
+    "plate": "bulkhead -4.54 rim",
+    "t": 12.0,
+    "place": [
+     -4538,
+     153,
+     1894
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.08674042671918869,
+    "damage_mean_line": 0.08674042671918869,
+    "walking": 0.08674042671918869,
+    "range_cutting": 30.5705662922427
+   },
+   {
+    "plate": "catcher ring plate",
+    "t": 45.0,
+    "place": [
+     1150,
+     729,
+     2068
+    ],
+    "reading": "butt joint to deck inside the ring",
+    "cat": 90.0,
+    "damage": 0.08495820313692093,
+    "damage_mean_line": 0.08495820313692093,
+    "walking": 0.08495820313692093,
+    "range_cutting": 6.754567577255873
+   },
+   {
+    "plate": "bulkhead -2.29 rim",
+    "t": 12.0,
+    "place": [
+     -2292,
+     210,
+     1627
+    ],
+    "reading": "weld to yaw tray 2",
+    "cat": 90.0,
+    "damage": 0.08475033819876251,
+    "damage_mean_line": 0.08474179901207753,
+    "walking": 0.08474057912826538,
+    "range_cutting": 27.331849846956036
+   },
+   {
+    "plate": "seat step",
+    "t": 100.0,
+    "place": [
+     852,
+     860,
+     2096
+    ],
+    "reading": "weld to ring gusset",
+    "cat": 90.0,
+    "damage": 0.08082536607980728,
+    "damage_mean_line": 0.08082536607980728,
+    "walking": 0.08082536607980728,
+    "range_cutting": 6.7347088157365835
+   },
+   {
+    "plate": "bulkhead 4.04",
+    "t": 7.0,
+    "place": [
+     4038,
+     40,
+     1400
+    ],
+    "reading": "butt joint to bulkhead 4.04 rim",
+    "cat": 90.0,
+    "damage": 0.07938481867313385,
+    "damage_mean_line": 0.07938481867313385,
+    "walking": 0.07938481867313385,
+    "range_cutting": 8.644267385508538
+   },
+   {
+    "plate": "bay end plate",
+    "t": 28.0,
+    "place": [
+     4850,
+     575,
+     2116
+    ],
+    "reading": "weld to deck strip",
+    "cat": 90.0,
+    "damage": 0.07799935340881348,
+    "damage_mean_line": 0.07799935340881348,
+    "walking": 0.07799935340881348,
+    "range_cutting": 17.918543295650153
+   },
+   {
+    "plate": "bulkhead -1.37 rim",
+    "t": 12.0,
+    "place": [
+     -1368,
+     153,
+     1894
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.07651525735855103,
+    "damage_mean_line": 0.07651525735855103,
+    "walking": 0.07651525735855103,
+    "range_cutting": 22.8102727106463
+   },
+   {
+    "plate": "bay bulkhead 2",
+    "t": 8.0,
+    "place": [
+     -1730,
+     462,
+     1629
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.06843902915716171,
+    "damage_mean_line": 0.06843902915716171,
+    "walking": 0.06843902915716171,
+    "range_cutting": 31.948937335451888
+   },
+   {
+    "plate": "foot stiffener",
+    "t": 16.0,
+    "place": [
+     -1358,
+     700,
+     2085
+    ],
+    "reading": "weld to foot bulkhead zone",
+    "cat": 90.0,
+    "damage": 0.06409262865781784,
+    "damage_mean_line": 0.06409262865781784,
+    "walking": 0.06409262865781784,
+    "range_cutting": 10.600550772243178
+   },
+   {
+    "plate": "yaw tray 1",
+    "t": 20.0,
+    "place": [
+     1248,
+     860,
+     1765
+    ],
+    "reading": "weld to bay bulkhead 1",
+    "cat": 90.0,
+    "damage": 0.06330535118075797,
+    "damage_mean_line": 0.04559380578590158,
+    "walking": 0.0400419756770134,
+    "range_cutting": 44.38244778676868
+   },
+   {
+    "plate": "bulkhead -1.37",
+    "t": 7.0,
+    "place": [
+     -1368,
+     600,
+     2082
+    ],
+    "reading": "butt joint to foot bulkhead zone",
+    "cat": 90.0,
+    "damage": 0.06058449298143387,
+    "damage_mean_line": 0.06058449298143387,
+    "walking": 0.06058449298143387,
+    "range_cutting": 8.070940007007483
+   },
+   {
+    "plate": "bulkhead -1.37",
+    "t": 7.0,
+    "place": [
+     -1368,
+     353,
+     1297
+    ],
+    "reading": "weld to stiffener",
+    "cat": 90.0,
+    "damage": 0.055315230041742325,
+    "damage_mean_line": 0.055315230041742325,
+    "walking": 0.055315230041742325,
+    "range_cutting": 8.946280698081216
+   },
+   {
+    "plate": "yaw tray 1",
+    "t": 20.0,
+    "place": [
+     1389,
+     874,
+     1765
+    ],
+    "reading": "free plate",
+    "cat": 125.0,
+    "damage": 0.053657340594153294,
+    "damage_mean_line": 0.041897501121116704,
+    "walking": 0.03823137655854225,
+    "range_cutting": 64.38275896440592
+   },
+   {
+    "plate": "bulkhead -4.54 rim",
+    "t": 12.0,
+    "place": [
+     -4538,
+     210,
+     1643
+    ],
+    "reading": "weld to yaw tray 3",
+    "cat": 90.0,
+    "damage": 0.046929730203605004,
+    "damage_mean_line": 0.04690618744453494,
+    "walking": 0.04690282419323921,
+    "range_cutting": 28.516464992169933
+   },
+   {
+    "plate": "bulkhead -1.37 rim",
+    "t": 12.0,
+    "place": [
+     -1368,
+     210,
+     1757
+    ],
+    "reading": "weld to yaw tray 2",
+    "cat": 90.0,
+    "damage": 0.04094526836378136,
+    "damage_mean_line": 0.040931748125829746,
+    "walking": 0.04092981666326523,
+    "range_cutting": 27.82112088247639
+   },
+   {
+    "plate": "bulkhead -2.29",
+    "t": 7.0,
+    "place": [
+     -2292,
+     520,
+     1775
+    ],
+    "reading": "butt joint to bulkhead -2.29 rim",
+    "cat": 90.0,
+    "damage": 0.03695566579699516,
+    "damage_mean_line": 0.03695566579699516,
+    "walking": 0.03695566579699516,
+    "range_cutting": 18.81613813729564
+   },
+   {
+    "plate": "bulkhead 4.04 rim",
+    "t": 12.0,
+    "place": [
+     4038,
+     210,
+     1648
+    ],
+    "reading": "weld to yaw tray 0",
+    "cat": 90.0,
+    "damage": 0.03690791502594948,
+    "damage_mean_line": 0.03690791502594948,
+    "walking": 0.03690791502594948,
+    "range_cutting": 26.40847506078312
+   },
+   {
+    "plate": "bulkhead -4.54",
+    "t": 7.0,
+    "place": [
+     -4538,
+     1034,
+     1412
+    ],
+    "reading": "weld to bay web",
+    "cat": 90.0,
+    "damage": 0.035886771976947784,
+    "damage_mean_line": 0.035886771976947784,
+    "walking": 0.035886771976947784,
+    "range_cutting": 7.3635741327083934
+   },
+   {
+    "plate": "bulkhead -4.54",
+    "t": 7.0,
+    "place": [
+     -4538,
+     520,
+     1725
+    ],
+    "reading": "butt joint to bulkhead -4.54 rim",
+    "cat": 90.0,
+    "damage": 0.027648596093058586,
+    "damage_mean_line": 0.027648596093058586,
+    "walking": 0.027648596093058586,
+    "range_cutting": 22.5261504598565
+   }
+  ],
+  "roll frame feet, side, front pad: section use, worst in bulkhead -1.16 t 13": [
+   0.6233461204228801,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame feet, side, front pad: section use, inside the G bays, for information, worst in hoop to ring zone t 24": [
+   0.5545505128894238,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll frame feet, side, front pad: full penetration weld, foot bulkhead zone to foot web insert": [
+   0.5207330577077309,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame foot, side, front pad, frame: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   486.4426346004893,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame foot, side, front pad, bracket zone: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   401.9607039767624,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame feet, on its back, front pads: section use, worst in hoop to ring zone t 12": [
+   1.1039789893291911,
+   1.0,
+   "-",
+   "FAIL"
+  ],
+  "roll frame feet, on its back, front pads: section use, inside the G bays, for information, worst in hoop to ring zone t 24": [
+   1.23674050594627,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll frame feet, on its back, front pads: full penetration weld, side web to bulkhead -3.40": [
+   0.8495249375270215,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame foot, on its back, front pads, frame: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   677.4941637084039,
+   650.0,
+   "MPa",
+   "FAIL"
+  ],
+  "roll frame foot, on its back, front pads, bracket zone: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   669.3178294736697,
+   650.0,
+   "MPa",
+   "FAIL"
+  ],
+  "roll frame feet, pitch forward, front pad: section use, worst in bulkhead -1.16 t 13": [
+   0.8397019390381651,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame feet, pitch forward, front pad: section use, inside the G bays, for information, worst in hoop to ring zone t 24": [
+   0.5612216019628263,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll frame feet, pitch forward, front pad: full penetration weld, foot bulkhead zone to foot web insert": [
+   0.5906619121193954,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame foot, pitch forward, front pad, frame: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   569.9757676323376,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame foot, pitch forward, front pad, bracket zone: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   399.48166436817434,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame feet, side, mid pad: section use, worst in bulkhead -1.16 t 13": [
+   0.696233290553222,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame feet, side, mid pad: section use, inside the G bays, for information, worst in hoop to ring zone t 24": [
+   0.6079014038751664,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll frame feet, side, mid pad: full penetration weld, foot bulkhead zone to foot web insert": [
+   0.491953455155471,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame foot, side, mid pad, frame: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   518.5515102962434,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame foot, side, mid pad, bracket zone: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   399.1754014207058,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame feet, side with friction, mid pad: section use, worst in hoop to ring zone t 12": [
+   0.5250979525771455,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame feet, side with friction, mid pad: section use, inside the G bays, for information, worst in hoop to ring zone t 24": [
+   0.6022482070327265,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll frame feet, side with friction, mid pad: full penetration weld, foot bulkhead zone to foot web insert": [
+   0.5002365173942298,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame foot, side with friction, mid pad, frame: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   465.4820031880836,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame foot, side with friction, mid pad, bracket zone: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   385.2195468947052,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame feet, 45 deg down, mid pad: section use, worst in bulkhead -1.16 t 13": [
+   0.5140201334624045,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame feet, 45 deg down, mid pad: section use, inside the G bays, for information, worst in foot bulkhead zone t 20": [
+   0.5586537581690408,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll frame feet, 45 deg down, mid pad: full penetration weld, foot bulkhead zone to foot web insert": [
+   0.715107142413326,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame foot, 45 deg down, mid pad, frame: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   418.76512598470333,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame foot, 45 deg down, mid pad, bracket zone: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   403.87387027730773,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame feet, side, rear pad: section use, worst in side web t 8": [
+   0.2776922537732896,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame feet, side, rear pad: section use, inside the G bays, for information, worst in side web t 12": [
+   0.2721177481180654,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll frame feet, side, rear pad: full penetration weld, side web to bulkhead -3.40": [
+   0.28265740512881976,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame foot, side, rear pad, frame: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   338.14879688225875,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame foot, side, rear pad, bracket zone: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   298.77098906478255,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame feet, 45 deg down, rear pad: section use, worst in stiffener t 6": [
+   0.19395575034861232,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame feet, 45 deg down, rear pad: section use, inside the G bays, for information, worst in bracket upper 3 t 50": [
+   0.3620964982080465,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll frame feet, 45 deg down, rear pad: full penetration weld, stiffener to bulkhead -1.16": [
+   0.15627116884456393,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame foot, 45 deg down, rear pad, frame: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   273.0667496092913,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame foot, 45 deg down, rear pad, bracket zone: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   255.59741030909493,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame feet, pitch back, rear pads: section use, worst in foot web insert t 16": [
+   0.1791340339925831,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame feet, pitch back, rear pads: section use, inside the G bays, for information, worst in foot web insert t 16": [
+   0.20821413058278526,
+   1.0,
+   "-",
+   "G"
+  ],
+  "roll frame feet, pitch back, rear pads: full penetration weld, foot web insert to bay deck zone": [
+   0.1757109599753153,
+   1.0,
+   "-",
+   "OK"
+  ],
+  "roll frame foot, pitch back, rear pads, frame: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   227.55304714337123,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame foot, pitch back, rear pads, bracket zone: larger of mid-plane and face / 1.5, once, with plastic hinges in plate bending": [
+   195.67723349350246,
+   650.0,
+   "MPa",
+   "OK"
+  ],
+  "roll frame of package D": {
+   "side, front pad | dyn 0.5 s | 108 t": {
+    "frame": [
+     542.9019439786686,
+     "bulkhead -1.16",
+     [
+      -1160.0,
+      309.0,
+      1477.0
+     ]
+    ],
+    "bracket zone": [
+     437.41519421309835,
+     "foot bulkhead zone",
+     [
+      -1368.0,
+      1026.0,
+      2022.0
+     ]
+    ]
+   },
+   "on its back, front pads | 108 t": {
+    "frame": [
+     700.6498687741988,
+     "hoop to ring zone",
+     [
+      -559.0,
+      1003.0,
+      1275.0
+     ]
+    ],
+    "bracket zone": [
+     777.9096174773514,
+     "hoop to ring zone",
+     [
+      -1314.0,
+      1029.0,
+      2125.0
+     ]
+    ]
+   },
+   "pitch forward, front pad | 108 t": {
+    "frame": [
+     634.3774130404148,
+     "bulkhead -1.16",
+     [
+      -1160.0,
+      309.0,
+      1477.0
+     ]
+    ],
+    "bracket zone": [
+     599.2224965522615,
+     "hoop to ring zone",
+     [
+      -1359.0,
+      1045.0,
+      1765.0
+     ]
+    ]
+   },
+   "side, mid pad | 108 t": {
+    "frame": [
+     571.7505750717723,
+     "bulkhead -1.16",
+     [
+      -1160.0,
+      309.0,
+      1477.0
+     ]
+    ],
+    "bracket zone": [
+     458.73621063863123,
+     "foot web insert",
+     [
+      -1314.0,
+      1045.0,
+      2076.0
+     ]
+    ]
+   },
+   "side with friction, mid pad | 108 t": {
+    "frame": [
+     470.1655299006488,
+     "hoop to ring zone",
+     [
+      -549.0,
+      1045.0,
+      1329.0
+     ]
+    ],
+    "bracket zone": [
+     471.9750478269168,
+     "hoop to ring zone",
+     [
+      -1314.0,
+      1029.0,
+      2125.0
+     ]
+    ]
+   },
+   "45 deg down, mid pad | 108 t": {
+    "frame": [
+     507.7440566684129,
+     "bulkhead -1.16",
+     [
+      -1160.0,
+      309.0,
+      1477.0
+     ]
+    ],
+    "bracket zone": [
+     467.38637430415986,
+     "hoop to ring zone",
+     [
+      -1314.0,
+      1029.0,
+      2125.0
+     ]
+    ]
+   },
+   "side, rear pad | 108 t": {
+    "frame": [
+     338.7818452276991,
+     "side web",
+     [
+      -2363.0,
+      1045.0,
+      1696.0
+     ]
+    ],
+    "bracket zone": [
+     317.0418947804768,
+     "foot web insert",
+     [
+      -4498.0,
+      1045.0,
+      2075.0
+     ]
+    ]
+   },
+   "45 deg down, rear pad | 108 t": {
+    "frame": [
+     283.5529844166598,
+     "stiffener",
+     [
+      -1140.0,
+      350.0,
+      2062.0
+     ]
+    ],
+    "bracket zone": [
+     288.84413345728285,
+     "foot bulkhead zone",
+     [
+      -4538.0,
+      1000.0,
+      2082.0
+     ]
+    ]
+   },
+   "pitch back, rear pads | 108 t": {
+    "frame": [
+     227.5544239015263,
+     "stiffener",
+     [
+      -587.0,
+      0.0,
+      2072.0
+     ]
+    ],
+    "bracket zone": [
+     222.26649316663932,
+     "hoop to ring zone",
+     [
+      -1314.0,
+      1029.0,
+      2125.0
+     ]
+    ]
+   }
+  }
+ },
+ "bays": {
+  "W1 walking, 25 deg slope at 21 deg lean, x 1.3": {
+   "L1": {
+    "upper_kN": 670.0276952003039,
+    "lower_kN": 729.9592994577674,
+    "pull_out_kN": 726.933349444834,
+    "push_in_kN": 667.9204822515358,
+    "vertical_kN": 234.94497914654033,
+    "yaw_kNm": 212.12384647511485
+   },
+   "L2": {
+    "upper_kN": 684.2139528608825,
+    "lower_kN": 689.9198942908906,
+    "pull_out_kN": 685.9430736281995,
+    "push_in_kN": 674.5618030411524,
+    "vertical_kN": 256.700516889228,
+    "yaw_kNm": 214.23305340768232
+   },
+   "L3": {
+    "upper_kN": 637.3028114063105,
+    "lower_kN": 661.0182133747364,
+    "pull_out_kN": 625.2071641960878,
+    "push_in_kN": 625.2071641960878,
+    "vertical_kN": 235.02969806423528,
+    "yaw_kNm": 198.55858898953198
+   },
+   "L4": {
+    "upper_kN": 707.1526065125255,
+    "lower_kN": 758.1382610759194,
+    "pull_out_kN": 627.8351963398436,
+    "push_in_kN": 593.8138842449398,
+    "vertical_kN": 213.26028864314262,
+    "yaw_kNm": 210.09211351963268
+   }
+  },
+  "W4 one more leg lost, 21 deg lean, static": {
+   "L1": {
+    "upper_kN": 1013.4392364259884,
+    "lower_kN": 1114.764514729772,
+    "pull_out_kN": 1109.717373353753,
+    "push_in_kN": 1013.3903037557752,
+    "vertical_kN": 313.21397075461283,
+    "yaw_kNm": 281.1627119591088
+   },
+   "L2": {
+    "upper_kN": 898.057785382911,
+    "lower_kN": 926.5275151633645,
+    "pull_out_kN": 903.8447183445388,
+    "push_in_kN": 886.6261154390011,
+    "vertical_kN": 337.85881622983123,
+    "yaw_kNm": 281.58223471571654
+   },
+   "L3": {
+    "upper_kN": 939.6476761954452,
+    "lower_kN": 901.7040779207073,
+    "pull_out_kN": 886.6977349593878,
+    "push_in_kN": 926.4936560357521,
+    "vertical_kN": 387.7104971782991,
+    "yaw_kNm": 281.60498025042705
+   },
+   "L4": {
+    "upper_kN": 902.8400448620661,
+    "lower_kN": 1004.7385333957758,
+    "pull_out_kN": 940.3759863788748,
+    "push_in_kN": 860.407682388037,
+    "vertical_kN": 263.36228980517814,
+    "yaw_kNm": 238.9864516304943
+   }
+  },
+  "level gait, six feet, 10 deg lean, x 1.3": {
+   "L1": {
+    "upper_kN": 697.8513337884477,
+    "lower_kN": 727.195916578653,
+    "pull_out_kN": 724.4473397842964,
+    "push_in_kN": 691.1701947345542,
+    "vertical_kN": 225.05052793770068,
+    "yaw_kNm": 110.29083430908396
+   },
+   "L2": {
+    "upper_kN": 646.7872882613249,
+    "lower_kN": 652.8215869190134,
+    "pull_out_kN": 644.4227108042754,
+    "push_in_kN": 644.4227108042754,
+    "vertical_kN": 239.87516968603373,
+    "yaw_kNm": 106.76238039136865
+   },
+   "L3": {
+    "upper_kN": 611.288683083476,
+    "lower_kN": 629.8136953368281,
+    "pull_out_kN": 555.1074033102673,
+    "push_in_kN": 555.1074033102673,
+    "vertical_kN": 206.34757733443695,
+    "yaw_kNm": 92.79580586192755
+   },
+   "L4": {
+    "upper_kN": 648.2533332299914,
+    "lower_kN": 671.298770904994,
+    "pull_out_kN": 607.0093555683836,
+    "push_in_kN": 580.3283749631042,
+    "vertical_kN": 187.9546670639633,
+    "yaw_kNm": 93.9190356418323
+   }
+  },
+  "level gait, five feet, 10 deg lean, static": {
+   "L1": {
+    "upper_kN": 1045.9257098996495,
+    "lower_kN": 1093.1106663177604,
+    "pull_out_kN": 1089.797194973977,
+    "push_in_kN": 1036.7959844288146,
+    "vertical_kN": 329.2341326360108,
+    "yaw_kNm": 150.68361382779102
+   },
+   "L2": {
+    "upper_kN": 959.8569858794134,
+    "lower_kN": 976.2595620231102,
+    "pull_out_kN": 973.3846652744508,
+    "push_in_kN": 956.7124579421118,
+    "vertical_kN": 340.6390917104845,
+    "yaw_kNm": 158.49984437161368
+   },
+   "L3": {
+    "upper_kN": 949.5165840598745,
+    "lower_kN": 916.3519528974782,
+    "pull_out_kN": 910.9259085363461,
+    "push_in_kN": 936.4617083991831,
+    "vertical_kN": 378.4269917934582,
+    "yaw_kNm": 150.914324923603
+   },
+   "L4": {
+    "upper_kN": 871.1522742449432,
+    "lower_kN": 921.4751153004677,
+    "pull_out_kN": 899.9048844983345,
+    "push_in_kN": 857.1902957241724,
+    "vertical_kN": 268.8500245902245,
+    "yaw_kNm": 124.7216485302842
+   }
+  },
+  "level gait, six feet, level ground, x 1.3": {
+   "L1": {
+    "upper_kN": 577.8354107992236,
+    "lower_kN": 582.5724629150837,
+    "pull_out_kN": 567.0037579910787,
+    "push_in_kN": 560.5718587040831,
+    "vertical_kN": 184.09791870041371,
+    "yaw_kNm": 20.372495413238603
+   },
+   "L2": {
+    "upper_kN": 546.5200215528399,
+    "lower_kN": 546.1390496531095,
+    "pull_out_kN": 545.8215515223848,
+    "push_in_kN": 545.8215515223848,
+    "vertical_kN": 185.08354028065742,
+    "yaw_kNm": 19.9770687857193
+   },
+   "L3": {
+    "upper_kN": 493.6998991275799,
+    "lower_kN": 497.0072897607898,
+    "pull_out_kN": 456.50624402837656,
+    "push_in_kN": 456.7013045674549,
+    "vertical_kN": 151.55594792906055,
+    "yaw_kNm": 17.31696703616034
+   },
+   "L4": {
+    "upper_kN": 513.4685406887348,
+    "lower_kN": 516.9219507707602,
+    "pull_out_kN": 464.069952798682,
+    "push_in_kN": 459.0952735973817,
+    "vertical_kN": 147.22487677553406,
+    "yaw_kNm": 17.435799099112618
+   }
+  },
+  "uneven ground: L1, L2, R3, R4 only": {
+   "L1": {
+    "upper_kN": 717.3855627645305,
+    "lower_kN": 717.3855627645305,
+    "pull_out_kN": 717.3855627645305,
+    "push_in_kN": 717.3855627645305,
+    "vertical_kN": 250.17954032653313,
+    "yaw_kNm": 1.6641408419946614e-14
+   },
+   "L2": {
+    "upper_kN": 338.3938041292708,
+    "lower_kN": 338.3938041292708,
+    "pull_out_kN": 338.3938041292708,
+    "push_in_kN": 338.3938041292708,
+    "vertical_kN": 107.9118647772972,
+    "yaw_kNm": 1.6641408419946614e-14
+   },
+   "L3": {
+    "upper_kN": 718.7781457121316,
+    "lower_kN": 718.7781457121316,
+    "pull_out_kN": 718.7781457121316,
+    "push_in_kN": 718.7781457121316,
+    "vertical_kN": 250.70229454070952,
+    "yaw_kNm": 1.6641408419946614e-14
+   },
+   "L4": {
+    "upper_kN": 339.78638707687173,
+    "lower_kN": 339.78638707687173,
+    "pull_out_kN": 339.78638707687173,
+    "push_in_kN": 339.78638707687173,
+    "vertical_kN": 108.43461899147356,
+    "yaw_kNm": 1.6641408419946614e-14
+   }
+  },
+  "uneven ground: four corner feet only": {
+   "L1": {
+    "upper_kN": 592.050099279527,
+    "lower_kN": 592.050099279527,
+    "pull_out_kN": 592.050099279527,
+    "push_in_kN": 592.050099279527,
+    "vertical_kN": 203.1305355721626,
+    "yaw_kNm": 1.1777024053971892e-15
+   },
+   "L2": {
+    "upper_kN": 59.41095130880607,
+    "lower_kN": 59.41095130880607,
+    "pull_out_kN": 59.41095130880607,
+    "push_in_kN": 59.41095130880607,
+    "vertical_kN": 41.41792034099622,
+    "yaw_kNm": 0
+   },
+   "L3": {
+    "upper_kN": 59.41095130880607,
+    "lower_kN": 59.41095130880607,
+    "pull_out_kN": 59.41095130880607,
+    "push_in_kN": 59.41095130880607,
+    "vertical_kN": 41.41792034099622,
+    "yaw_kNm": 0
+   },
+   "L4": {
+    "upper_kN": 466.5144335094784,
+    "lower_kN": 466.5144335094784,
+    "pull_out_kN": 466.5144335094784,
+    "push_in_kN": 466.5144335094784,
+    "vertical_kN": 156.00637796002127,
+    "yaw_kNm": 1.1777024053971892e-15
+   }
+  },
+  "uneven ground: middle four feet only": {
+   "L1": {
+    "upper_kN": 59.41095130880607,
+    "lower_kN": 59.41095130880607,
+    "pull_out_kN": 59.41095130880607,
+    "push_in_kN": 59.41095130880607,
+    "vertical_kN": 41.41792034099622,
+    "yaw_kNm": 0
+   },
+   "L2": {
+    "upper_kN": 717.983029814671,
+    "lower_kN": 717.983029814671,
+    "pull_out_kN": 717.983029814671,
+    "push_in_kN": 717.983029814671,
+    "vertical_kN": 250.4038202653551,
+    "yaw_kNm": 2.807282737288977e-15
+   },
+   "L3": {
+    "upper_kN": 340.5815029743349,
+    "lower_kN": 340.5815029743349,
+    "pull_out_kN": 340.5815029743349,
+    "push_in_kN": 340.5815029743349,
+    "vertical_kN": 108.73309326682896,
+    "yaw_kNm": 2.807282737288977e-15
+   },
+   "L4": {
+    "upper_kN": 59.41095130880607,
+    "lower_kN": 59.41095130880607,
+    "pull_out_kN": 59.41095130880607,
+    "push_in_kN": 59.41095130880607,
+    "vertical_kN": 41.41792034099622,
+    "yaw_kNm": 0
+   }
+  },
+  "M2 stall": {
+   "L1": {
+    "upper_kN": 613.8945930815279,
+    "lower_kN": 627.1997632145545,
+    "pull_out_kN": 617.4720885380929,
+    "push_in_kN": 609.6839850125946,
+    "vertical_kN": 214.92391547747044,
+    "yaw_kNm": 104.57065628512713
+   },
+   "L2": {
+    "upper_kN": 445.14409998780593,
+    "lower_kN": 446.452823541899,
+    "pull_out_kN": 445.14409998780593,
+    "push_in_kN": 445.14409998780593,
+    "vertical_kN": 159.82192774509073,
+    "yaw_kNm": 81.55323600501914
+   },
+   "L3": {
+    "upper_kN": 363.60403044274125,
+    "lower_kN": 357.13481747836636,
+    "pull_out_kN": 349.1090707195704,
+    "push_in_kN": 360.33975849453486,
+    "vertical_kN": 123.83298071943871,
+    "yaw_kNm": 82.77796069229586
+   },
+   "L4": {
+    "upper_kN": 395.7950052415691,
+    "lower_kN": 408.5981891094758,
+    "pull_out_kN": 389.2232048341621,
+    "push_in_kN": 387.40026424045,
+    "vertical_kN": 128.37716712558546,
+    "yaw_kNm": 86.76179759497346
+   }
+  },
+  "accidental tool force 200 kN": {
+   "L1": {
+    "upper_kN": 760.8593809172426,
+    "lower_kN": 782.4876995900532,
+    "pull_out_kN": 762.5005210505909,
+    "push_in_kN": 752.3513654167863,
+    "vertical_kN": 277.14251045408224,
+    "yaw_kNm": 162.70013784038647
+   },
+   "L2": {
+    "upper_kN": 515.4758511289785,
+    "lower_kN": 523.7087569221613,
+    "pull_out_kN": 515.4758511289785,
+    "push_in_kN": 515.4758511289785,
+    "vertical_kN": 195.53208375925203,
+    "yaw_kNm": 120.27189220881407
+   },
+   "L3": {
+    "upper_kN": 412.5091373740566,
+    "lower_kN": 403.5428227815043,
+    "pull_out_kN": 388.6027735366566,
+    "push_in_kN": 406.48454714367995,
+    "vertical_kN": 145.70504933028005,
+    "yaw_kNm": 125.24149993518428
+   },
+   "L4": {
+    "upper_kN": 469.2094713216313,
+    "lower_kN": 506.46700639014335,
+    "pull_out_kN": 466.51552243035445,
+    "push_in_kN": 451.7224283663133,
+    "vertical_kN": 162.24003514828854,
+    "yaw_kNm": 136.217954336337
+   }
+  }
+ },
+ "plates_kg": {
+  "bay bulkhead 0": 305.1799912000001,
+  "bay bulkhead 1": 434.8806217219303,
+  "bay bulkhead 2": 305.1799912000001,
+  "bay bulkhead 3": 305.1799912000001,
+  "bay deck zone": 1212.6158368501635,
+  "bay end plate": 194.30319999999998,
+  "bay web": 640.9668145858096,
+  "bay web ring": 434.379342928224,
+  "bottom deck": 1036.42451,
+  "bottom strip": 518.3198,
+  "bracket lower 0": 339.2801714629526,
+  "bracket lower 1": 349.19389350450456,
+  "bracket lower 2": 328.26560837984846,
+  "bracket lower 3": 328.2656083798486,
+  "bracket rib 0": 65.76886811143837,
+  "bracket rib 1": 65.76886811143837,
+  "bracket rib 2": 65.76886811143837,
+  "bracket rib 3": 65.76886811143837,
+  "bracket upper 0": 315.45241033829654,
+  "bracket upper 1": 326.14570647109844,
+  "bracket upper 2": 304.4378472551924,
+  "bracket upper 3": 304.43784725519254,
+  "bulkhead -1.16": 100.35407596710054,
+  "bulkhead -1.37": 36.431850000000004,
+  "bulkhead -1.37 rim": 44.914559999999994,
+  "bulkhead -2.29": 63.329875000000015,
+  "bulkhead -2.29 rim": 44.914559999999994,
+  "bulkhead -3.40": 115.6211930516158,
+  "bulkhead -4.54": 36.43185000000001,
+  "bulkhead -4.54 rim": 44.914559999999994,
+  "bulkhead -5.55": 111.56420000000001,
+  "bulkhead 0.15": 333.7483787966192,
+  "bulkhead 1.85": 218.94397807505626,
+  "bulkhead 1.85 inner": 56.63070888258525,
+  "bulkhead 3.40": 78.06825000000002,
+  "bulkhead 3.40 inner": 67.59529749290841,
+  "bulkhead 4.04": 63.32987500000002,
+  "bulkhead 4.04 rim": 44.914559999999994,
+  "bulkhead 4.85": 40.035000000000025,
+  "catcher lip": 175.28524200962704,
+  "catcher ring plate": 229.97149656300908,
+  "catcher wall": 388.41450388958896,
+  "continuation 0": 59.45150400000006,
+  "continuation 1": 63.51340800000006,
+  "continuation 2": 63.513408000000055,
+  "continuation 3": 63.513408000000055,
+  "deck inside the ring": 210.20069412307842,
+  "deck strip": 499.0528242473841,
+  "foot bulkhead zone": 219.02677500000013,
+  "foot stiffener": 4.169919999999999,
+  "foot web insert": 163.70704000000003,
+  "hoop to ring zone": 561.9595200000005,
+  "ring drum": 137.79457698061353,
+  "ring gusset": 158.0048000000002,
+  "seat ring": 244.72098428047047,
+  "seat step": 247.50856448384133,
+  "side web": 792.9651279670154,
+  "stiffener": 370.3246855019772,
+  "top deck": 836.4912900000002,
+  "yaw tray 0": 186.90688421870948,
+  "yaw tray 1": 257.3156814830329,
+  "yaw tray 2": 120.57728316666973,
+  "yaw tray 3": 131.23570093717794
+ },
+ "mesh": 110,
+ "K": 1.0
+}
