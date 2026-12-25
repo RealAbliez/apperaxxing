@@ -440,3 +440,112 @@ Section 8 also quotes 401 and 382 kN for 76.5 t only, not 409-419 at 80 t. `comp
 M3 and N4 (trip and slide: rig test, friction 0.92), M8 (safety level per leg or per machine: assessor), minor 4 (short cylinders: maker), N1 (with package E), N6 (P3 through drive: maker), all maker data. The 12 kg a leg is now traced: closed.
 
 **Before the next freeze:** (1) add a pressure reading to the hip outflow test, with pass limits agreed with package E; (2) put the nine missing items in section 8; (3) correct the claim in `report.md:12` and the 383 kW in D-36.
+
+## Recheck 4
+Package B, repair 9 (`report.md` of 25 December, INTERFACES P2-3.9). Only the eight changes asked for were checked. Own scripts: `check_repair4.py`, `check_repair4b.py`, `check_repair4c.py`, results in the `repair4*_own.json` files. They use no calculation module of the project. Nothing has been tested on hardware. Line numbers are those of B's `report.md`.
+
+| Point | State | Worst severity left |
+|---|---|---|
+| 1. Bored rods, legs | Closed by calculation | Minor |
+| **1. Bored rods, lift and tilt** | **Not shown: fatigue leaves out the pin friction bending** | **Major** |
+| 2. Engine and pump line | Closed by calculation, four maker answers needed | Major until answered |
+| 3. V3 and limiters | Sizes right; tolerance and stuck-open flow not proven | Major |
+| **4. Shared feed cap stuck open** | **Open. There is a simple cure** | **Major** |
+| **5. Oil holds both valve stages open** | **Open. The new parts are real but are no cure** | **Critical** |
+| 6. Yaw after a lost leg | Can be closed; the 324 bar does no harm | Minor |
+| 7. Speeds at 80 t | Closed by calculation; no time to spare on slopes | Minor |
+| 8. Masses, parts, prices | Closed | Minor |
+
+### 1. Bored rods
+| | Hip | Knee | Yaw | Lift | Stick | Tilt |
+|---|---|---|---|---|---|---|
+| Stress, mine / B, MPa (limit 467; stick 400) | 295 / 300 | 251 / 255 | 255 / 258 | 211 / 219 | 127 / 134 | 160 / 163 |
+| Buckling factor, mine / B (3.5 needed) | 11.8 / 11.4 | 16.1 / 15.6 | 14.3 / 13.8 | 6.8 / 6.7 | 16.3 / 15.6 | 33.7 / 31.2 |
+| **Fatigue damage, B; with pin friction (limit 1)** | 0.14; 0.4-0.6 | 0.00; 0.0 | 0.09; 0.2 | **0.74; 1.4-2.2** | 0.36; 0.7-1.1 | **0.55; 1.1-1.6** |
+
+- **Strength and buckling pass.** The yield figures B quotes from memory (700 MPa up to 160 mm, 600 above) agree with what I remember of EN 10083-3. Neither of us has read it.
+- **Major: the fatigue check leaves out bending.** B's strength check counts pin friction of 0.15 and gets nearly double the plain stress (hip 172 to 300 MPa). Its fatigue check uses the plain stress only (`calc_weight.py`, section 1b). With the same friction the stress range at the end of the bore rises by 1.23 to 1.35 and the damage by 2 to 4.5. The leg rods still pass. **Lift and tilt go over 1, the stick may.** This is an upper bound: it assumes the friction moment swings fully with every load cycle. B has to show less.
+- **Simple cure:** solid lift and tilt rods in 34CrNiMo6. That costs about 76 kg.
+- **Minor: the plug has nothing to rest on.** The bore has one diameter to the end, and 375 bar pushes the plug in with 266 kN at the hip and 424 at the knee. A 5 mm step leaves a thin nose under the thread: 288 MPa at the hip, 190 at the knee, **431 of 467 at the yaw**, before any thread preload. The yaw needs a smaller bore near the nose.
+- **Minor: no check of the eye is reported.** With an assumed eye of twice the pin diameter I get 45 to 82 MPa in pull. That is harmless, so the eye is no risk, but it has to be written down.
+- **Sealing:** the rod does get 0.07 to 0.09 mm thinner at 375 bar, as B says. Only the seal maker can say if that is allowed.
+- **Mass saved** repeats: 1 228 kg on the 40 leg cylinders.
+
+### 2. Engine, pump line, cooling
+| 80 t | B | Mine |
+|---|---|---|
+| Engine at 0.25 level / 0.10 up / 0.10 down, kW (limit 345) | 293 / 251 / 207 | 290 / 250 / 129 |
+| Swing pump at 0.25, l/min (limit 466) | 395 | 393 |
+| P1 through drive / input shaft, Nm | 1 596 / 3 156 | 1 596 / 3 155 |
+
+- **The power is right.** Downhill I get less, because the legs are then pushed by the weight. B's figure is on the safe side.
+- **Cooling fits:** about 255 kW of heat in the oil at 0.25 m/s against a 335 kW cooler.
+- **Torque:** 363 kW at 1 750 rpm needs 1 979 Nm. The 373 kW rating is listed with **2 169** Nm at 1 400 rpm. B's source list (S-B34) gives 2 299, which belongs to the 383 kW rating. The needed torque still lies inside the published points. I saw them only as search excerpts.
+- **The two pumps can ask for 3 155 Nm and the engine gives about 2 000.** The power limiter must therefore work at all times, or the engine stalls. B does not say how fast it reacts.
+- **What the makers must confirm.** Cummins: (1) 1 979 Nm continuous at 1 750 rpm, on HVO, at 35 deg C; (2) heat to coolant and charge air; (3) the bending load of a 425 kg, 1.45 m pump line on the flywheel housing, about 2.7 kNm without the rear support, and the torsional vibration of that line. Rexroth: (4) A15VLO280 at 1 750 rpm and full stroke, 1 596 Nm through P1, and a drive for P3 on P2.
+- **All fallbacks are over the mass limit** (line 114). So answers 1 and 4 decide whether this power group exists.
+
+### 3. V3, limiters, standstill test
+I read the Danfoss sheets for 2CFRC60 and FAR1-16 directly on assets.danfoss.com.
+
+| B's claim | Maker's sheet | Result |
+|---|---|---|
+| 28, 34, 26.5, 19 in range 4-40; 44 and 56 in range 6-60; 350 bar; 0.29 kg | The same; 1 l/min steps | Right |
+| FAR1-16 for 88 l/min, 350 bar, 0.67 kg | 3.8-114 l/min, 350 bar, 0.67 kg | Right |
+| 2CFRC60: no tolerance printed, curve falls 8 % | No tolerance; 40 falls to 37 | Right |
+| FAR1-16 "bench-set to +/-5 %" (`bom.yaml`, B-LV-33) | **+/-10 % from 30 to 114 l/min** | **Not proven** |
+| V3 stages start to control at 14 bar | **About 18 to 20 bar on the curve** | Wrong, harmless: 96 bar is left, 40 needed |
+| Hip cartridge jammed wide open: 110 l/min | **No figure.** The curve shows nearly full flow already at 0 bar "load pressure" | **Not proven** |
+
+- **Major: the 110 l/min has no basis.** It assumes control starts at 14 bar, a figure from another maker's part. Package E allows 130, which needs 10.0 bar or more. At 7 bar it is 156. The sheet cannot settle it. B says so too. Its own fallback, two 14 l/min cartridges side by side, should be taken unless Danfoss answers.
+- **Minor: 10 % tolerance takes the last time on slopes.** With caps at -10 % the press-down is 106 l/min and the next leg is ready after 0.58 s, not 0.565, of 0.57. At +10 % it is 126 l/min, and package E ran less.
+- **The standstill test finds what B says.** My readings: 80 good, 176 one 88 cap open, 5 shut, 80 one 56 cap open (not seen), 154 or 136 both open, 36 one shut. Good stages with +/-10 % caps read 62 to 103 bar, inside the band of 52 to 106.
+- **Half-jammed hip cartridge: B's 54 l/min is the inflow side only.** On the outflow side up to 80 l/min can stay hidden. That is below package E's 130, so **my major finding of Recheck 3 is closed**, on two conditions: the 130 is confirmed, and package E runs the limiter jam at 80 t. So far it was run at 76.5 t only (367 / 392 kN).
+- The test still needs the CMA200's own port sensors. Their accuracy is unknown.
+
+### 4. Shared feed cap
+- **B missed a simple cure: a second cap in series,** as it did for V3. One stuck cap then changes nothing: 186 to 190 kN instead of 212 to 240, inside 200.
+- **The pressure allows it.** The sheet asks for 6 to 14 bar per cap. At 14 bar the supply needs 193.5 bar. A setting of 201.6 to 201.9 bar with +/-4 % then just stays under 210. At 6 to 10 bar there is room.
+- **Put the second one behind the 3 micron filter and take another make.** Today the only cap sits in front of the filter (line 176), so dirt reaches it first. Add a pressure point between them so that each can be tested. About 2 to 3 kg and GBP 600 to 1 000, my estimate.
+- Package E already plans an oil flow sensor in this line (its report, line 216). It would also find a stuck cap while cutting. B does not use it.
+- **Both trips dead, 271 to 302 kN, is not cured by this.** It stays a fail that someone must accept by name, or the arm must carry it.
+
+### 5. Oil that holds both stages of a leg open
+- **The parts are real.** A complete HYDAC DFZ size 30 with a 3 micron BH/HC element is in the maker's catalogue (part 2062076); B had only seen it in size 110. The catalogue gives 23 l/min for that size and a French sheet 80: ask. HAWE NBVP 16 exists with 400 bar and 20 l/min. Sun CKIB and CKEB exist at 350 bar and 3 to 1. A distributor lists CKIB at 460 l/min, B writes 480. I found no closing time and no mass for the CKIB.
+- **They are not a cure, and B says so.** The filter does not stop dirt that is made after it, water, varnish or wear debris in the valves. The sensor warns; it stops nothing. Two makes help against a design fault, but both still sit in the same oil. Package E gives 464 to 506 kN settled and 568 to 639 peak against 373 and 463. **Critical if anyone is aboard while walking.**
+- **The new makes open a new gap. Major.** Package E passes at 105 ms from wrong frame to shut valves and fails at 130 (its report, line 144). The 74 ms were calculated with the old valves. No closing time is known for the Sun checks or the HAWE pilots, so the trip is unproven for every fault, not just this one.
+- **A better way to look at:** a third way to stop that does not use the pilot oil. If each safety set could also cut the 24 V of the other set's spools in the CMA200, the spools would centre and close the leg even with both holding stages open. Whether they do so on loss of power, and how fast, is a question for Danfoss. Neither B nor E lists it.
+
+### 6. Yaw after a lost leg
+- I get 325 bar for 370 kN with 0.38 of it sideways at the longest reach. B's 324 is right for that case, but the highest load, the longest reach and a push square to the leg do not meet in one released pose. Package E's 298 is the figure to use.
+- **Even at 324 bar nothing breaks.** The relief opens at 304 bar and that leg still holds 132 of 141 kN. The missing 9 kN go to five other legs, 2 kN each. Six feet could hold 790 kN sideways; the machine needs 332 to 371.
+- Change the status from "fails" to "passes, relief may open and the leg turns up to 0.6 deg" (package E's figure). Package G must take 299 kNm on the leg.
+
+### 7. Speeds at 80 t
+| | B | Mine, masses with 15 % growth |
+|---|---|---|
+| Level / up / down, m/s | 0.265 / 0.106 / 0.108 | 0.262-0.266 / 0.108 / 0.110 |
+| Up / down with 0.60 s transfer | - | 0.105 / 0.108 |
+| Up / down with 27 mm of give, 0.71 s | 0.095 / 0.095 | 0.096 / 0.098, **fails** |
+| Level with 0.48 s transfer | about 0.275 | 0.275 |
+| Next leg may lift, up / down | 0.56 / 0.565 s | 0.54 / 0.54 s of 0.57 |
+
+- **R07 is met on ground that gives 12 mm.** It fails on softer ground.
+- **The new downhill foot path is not critical in my model:** the old one, mirrored, gives 0.108. So a small change by package E would not break R07.
+- **Package E still works with 0.60 s** (its report, line 59). It must accept 0.57 s. In my model R07 also holds at 0.60 and 0.65 s.
+- The height control lost in Recheck 3 is back: at 0.265 m/s the knee limiter is 83 % used. **That finding is closed.**
+
+### 8. Masses, parts and prices
+- **The parts list adds up:** 1 112 kg a leg and 6 867 kg for power (B 6 870). V2 (B-LV-23) has no mass; it must say where it is counted.
+- **I found no invented part.** All makers and types I looked up exist. All prices are marked as estimates without a quotation, so none is presented as a real price.
+- **For the lead:** `params.yaml` still gives an uphill shift of 0.20 m and a hip pin 1.70 m above the foot. B works with 0.30 and 1.53, as INTERFACES says (`legflow.py`, line 7). Any package that reads params alone gets the wrong legs.
+
+### What blocks closing Phase 2
+1. **Oil that holds both stages open** (point 5): a third way to stop, or a written rule that nobody is aboard while the machine walks.
+2. **Closing times of the new holding and pilot valves:** under 105 ms in all, from the makers or a bench test. Until then SF02b is not shown.
+3. **Danfoss:** wide-open flow of the 28 l/min cartridge, or take the pair of 14 l/min.
+4. **Shared feed cap:** second cap in series. **Both trips dead** needs a name against it.
+5. **Lift and tilt rods:** fatigue with bending, or solid rods.
+6. **Cummins and Rexroth:** torque at 1 750 rpm and the through drive. There is no fallback inside the mass limit.
+
+Points 4 (cap) and 5 are paper work for package B. Points 2, 3 and 6 need makers. Point 1 needs a decision. The remaining fails (soft ground, 10 % speed margin, lost-leg peak, 280 bar rule at 80 t, R11) are listed honestly in section 8 and need the client's acceptance, not another repair.
