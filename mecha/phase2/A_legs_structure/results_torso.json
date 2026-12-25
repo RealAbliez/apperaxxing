@@ -1,2449 +1,6065 @@
 {
- "M2: shoulder cheek, mid-plane": [
-  254.05363755003165,
-  180.0,
-  "MPa",
-  "FAIL"
- ],
- "M2: shoulder cheek, plate face, peak": [
-  316.84651700742774,
-  180.0,
-  "MPa",
-  "FAIL"
- ],
- "M2: lift lug plate, mid-plane": [
-  127.75515970967993,
+ "M2: shoulder shelf, mid-plate off the toe (D-53)": [
+  83.68957276518412,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: lift lug plate, plate face, peak": [
-  251.1908067795438,
+ "both ways": {
+  "M2": {
+   "shoulder shelf": [
+    158.21649134344935,
+    177.46451723756238,
+    83.68957276518412,
+    99.68583239352034,
+    27.458992066479613
+   ],
+   "cab beam web, root": [
+    74.60400054176722,
+    123.59172333756061,
+    48.464755234275515,
+    55.85775396257362,
+    42.90695247156601
+   ],
+   "base plate": [
+    61.101629568631616,
+    121.13917922627837,
+    52.69875524549123,
+    117.46313510339802,
+    29.42915838692677
+   ],
+   "main plate": [
+    114.61305912069294,
+    115.36398547145252,
+    83.86399471216409,
+    85.69365990979686,
+    36.69038400985257
+   ],
+   "cab beam web": [
+    76.27333595388734,
+    113.74945570832305,
+    41.86399236894288,
+    43.225520253366966,
+    22.719121971875044
+   ],
+   "cab beam flange": [
+    100.89999030556983,
+    104.74956925456283,
+    101.25596717077264,
+    105.19092856945744,
+    53.61156833873547
+   ],
+   "cross plate": [
+    72.0438585747754,
+    97.05581050572455,
+    64.57700416150885,
+    95.17292738079973,
+    41.21475434866562
+   ],
+   "cab beam pad": [
+    73.44552778258458,
+    93.93019336141126,
+    24.165295084103082,
+    25.85495739491725,
+    53.527000200473566
+   ],
+   "lift base tube": [
+    62.97281775800445,
+    93.83198741510448,
+    40.08421725038963,
+    47.04804817626674,
+    48.0317774069631
+   ],
+   "cross plate flange": [
+    64.2160995696103,
+    86.12717071232163,
+    48.720563186380126,
+    67.78797713444827,
+    51.504912998031344
+   ],
+   "shoulder cheek, eye block": [
+    68.73345358793543,
+    82.77291316392922,
+    40.86042854487468,
+    43.26351406840054,
+    34.03023709590144
+   ],
+   "shoulder cheek, inner eye": [
+    70.98502190655712,
+    82.14878424844242,
+    83.65430445259284,
+    97.70781403185708,
+    31.2735638543326
+   ],
+   "hose plate": [
+    67.33119711571005,
+    81.08999427802816,
+    77.40776199863264,
+    88.8043054713465,
+    40.65300358186545
+   ],
+   "lift lug flange": [
+    52.04635761649801,
+    80.1267689526929,
+    7.953773867665478,
+    22.089938709399426,
+    39.64988658781387
+   ],
+   "shoulder cheek": [
+    63.3772367982818,
+    78.1538146049684,
+    52.07392865919032,
+    75.97760777176688,
+    28.963836497072478
+   ],
+   "base plate, inner": [
+    66.35311178308709,
+    76.07880575632224,
+    49.51686289747401,
+    60.55783638935157,
+    55.90699457629553
+   ],
+   "base plate, middle": [
+    65.6250266207441,
+    76.04330633696857,
+    27.41833690357911,
+    55.64985112966733,
+    53.74045259798575
+   ],
+   "lift base tube, side": [
+    53.66457644835138,
+    75.59158076205046,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "base plate, ring seat": [
+    49.813890039548156,
+    75.39338730970204,
+    36.108147236094595,
+    60.354869567088116,
+    56.11211087216165
+   ],
+   "shoulder cheek, fillet": [
+    70.94946613859923,
+    75.32226735070061,
+    77.03441903390453,
+    79.44841263838725,
+    5.67858046149253
+   ],
+   "lift lug plate": [
+    57.10300008171468,
+    73.82329377001005,
+    36.04251425377593,
+    43.13805933351288,
+    39.826904008355534
+   ],
+   "shoulder rib": [
+    64.13078364775727,
+    73.13602070119583,
+    50.3852018316751,
+    64.11392563622896,
+    54.74185444527516
+   ],
+   "cab beam edge": [
+    70.21251103123934,
+    72.74143329719253,
+    67.99661129836355,
+    69.29538764211163,
+    56.663919835176614
+   ],
+   "cheek rear rib": [
+    49.57276492365723,
+    72.7206968478954,
+    20.37866297627803,
+    29.37476256766455,
+    48.280496803331836
+   ],
+   "rake post box": [
+    70.61375791364301,
+    72.62860491549853,
+    58.50970930674369,
+    60.90070459624684,
+    26.62993959228313
+   ],
+   "lift base strap": [
+    50.080935636819675,
+    69.99826552339658,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "lift lug plate, eye": [
+    60.47943554411069,
+    69.21307340853126,
+    76.68057475976848,
+    86.03839349241758,
+    21.722437437700343
+   ],
+   "base plate, front part": [
+    44.52234659768015,
+    68.3544566335238,
+    28.26700432416839,
+    73.16960229259159,
+    46.784455056473085
+   ],
+   "base plate, front": [
+    50.397804054988015,
+    61.68354695040228,
+    17.136470715284762,
+    23.306348186911382,
+    22.48380893667001
+   ],
+   "crank tube": [
+    50.25688136220359,
+    60.290876605767174,
+    34.987586448250234,
+    43.84490351356462,
+    59.53111710479381
+   ],
+   "lift lug flange, lower": [
+    33.955101481728015,
+    56.429601639163224,
+    38.6093112227071,
+    63.18900213463419,
+    38.116008829684084
+   ],
+   "rake post box, top": [
+    47.81487147251346,
+    55.41308772353423,
+    17.523634174362545,
+    21.402763723812523,
+    64.21431499376084
+   ],
+   "base plate, hook zone": [
+    31.442964186279056,
+    55.33525086731881,
+    29.701803151782308,
+    57.442152677202024,
+    31.980590246947376
+   ],
+   "top cap": [
+    49.42926766350736,
+    49.58037649579658,
+    46.81461749908953,
+    47.61115900176176,
+    51.7181762013823
+   ],
+   "hook ring": [
+    33.6894401528509,
+    40.974740201709714,
+    38.060889806096306,
+    46.82207826048894,
+    64.7720063356072
+   ],
+   "cab beam diaphragm": [
+    24.777940607803536,
+    27.49182519731672,
+    25.69489745922722,
+    27.26970964314702,
+    60.78706043910765
+   ],
+   "lock lug rib": [
+    12.729087487060408,
+    27.26620789059792,
+    12.61242962742342,
+    27.002879514604885,
+    68.03516836724538
+   ],
+   "hook foot": [
+    22.591034499288895,
+    25.50883725207176,
+    9.963985019602324,
+    15.799435949406455,
+    59.315714510503
+   ]
+  },
+  "rake post": {
+   "rake post box": [
+    150.69163486153488,
+    192.0235756761939,
+    91.5077085609283,
+    93.37234332326332,
+    57.15636319304026
+   ],
+   "rake post box, top": [
+    109.11078559597938,
+    136.4218880269189,
+    94.04967951398672,
+    104.88593805587601,
+    60.56516888586091
+   ],
+   "shoulder rib": [
+    111.40350580741224,
+    134.67944566014546,
+    29.063045930848652,
+    29.506730517553308,
+    55.99888508976898
+   ],
+   "lift lug plate": [
+    64.89196886142325,
+    79.41268226996628,
+    12.20677214264693,
+    33.704338063643824,
+    55.958799723154556
+   ],
+   "cab beam web, root": [
+    38.39100132136435,
+    75.92813319085519,
+    19.43337011204617,
+    27.11663036997312,
+    26.31364222004904
+   ],
+   "shoulder shelf": [
+    49.595332412046474,
+    70.23373483696918,
+    35.04027116099879,
+    35.73466378917917,
+    51.95391879013322
+   ],
+   "cross plate": [
+    38.06188437314197,
+    51.65603686721301,
+    32.26845792994714,
+    50.94397765755295,
+    43.70771533744455
+   ],
+   "base plate, ring seat": [
+    27.17886664194374,
+    47.183075633807256,
+    21.87806794254561,
+    30.35416121515204,
+    58.491790247517336
+   ],
+   "shoulder cheek, eye block": [
+    41.29651703706879,
+    46.657729781456446,
+    13.424834482091669,
+    19.34850369700622,
+    31.68826547685162
+   ],
+   "cab beam edge": [
+    43.934415368717275,
+    44.59473131076304,
+    42.55121210349331,
+    43.77413161466718,
+    56.663919835176614
+   ],
+   "cab beam flange": [
+    38.96113503301913,
+    44.08436636605546,
+    36.59592667551353,
+    39.18573548995672,
+    29.48275099618771
+   ],
+   "cross plate flange": [
+    34.01972024143947,
+    43.707624882722456,
+    29.127291904758394,
+    35.83342123955145,
+    51.504912998031344
+   ],
+   "base plate, front part": [
+    32.085734202384494,
+    42.41894854154264,
+    15.411272431931065,
+    23.029055544945198,
+    46.784455056473085
+   ],
+   "base plate": [
+    29.342229110147077,
+    38.74035635815999,
+    33.5314080572501,
+    40.57667971429921,
+    25.666218659484816
+   ],
+   "hose plate": [
+    35.377087785674554,
+    37.85552827403495,
+    41.68507028518847,
+    44.28531098405225,
+    45.45921767562502
+   ],
+   "lift lug flange": [
+    31.555236454142864,
+    37.84643924441488,
+    13.736062909669045,
+    14.449678396838543,
+    30.04101732969281
+   ],
+   "shoulder cheek, fillet": [
+    23.937431930780093,
+    35.91881092587934,
+    14.230487910572721,
+    28.37605185985533,
+    7.860039573841961
+   ],
+   "main plate": [
+    34.26857807371275,
+    35.71386397010686,
+    22.767865921328898,
+    25.330753114874987,
+    45.34063899722321
+   ],
+   "lift base strap": [
+    25.471581400770333,
+    35.234433807055986,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "base plate, hook zone": [
+    24.380009473555237,
+    34.627039362484304,
+    17.631912447543364,
+    21.781240527122268,
+    31.980590246947376
+   ],
+   "lift base tube, side": [
+    23.16096182101761,
+    33.21574346767359,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "base plate, front": [
+    12.367652827340525,
+    29.81710645453251,
+    7.2642585368312425,
+    8.50432082154801,
+    53.56023720842085
+   ],
+   "base plate, middle": [
+    21.174884739225902,
+    28.890287899296446,
+    14.295024403521865,
+    18.099267463154245,
+    53.993114704602334
+   ],
+   "cab beam web": [
+    21.813272084515884,
+    28.769993477931127,
+    14.164872312686267,
+    23.02998252304102,
+    61.26837923905761
+   ],
+   "lift base tube": [
+    18.705218505858,
+    26.951721591192182,
+    14.407794933465272,
+    14.827645418560738,
+    56.41357557734459
+   ],
+   "lift lug flange, lower": [
+    21.716268911159393,
+    26.75375780434117,
+    24.55174748193612,
+    30.184862742547992,
+    38.116008829684084
+   ],
+   "shoulder cheek": [
+    18.02345502726753,
+    25.438654484054197,
+    13.233080775272281,
+    22.403896588546633,
+    58.44159282250102
+   ],
+   "cheek rear rib": [
+    13.795840784853931,
+    23.986549327342196,
+    7.288370132701877,
+    11.195461030417416,
+    48.280496803331836
+   ],
+   "base plate, inner": [
+    17.362992947766173,
+    23.1975276918084,
+    17.03491386337998,
+    18.786904003531593,
+    57.55976148550454
+   ],
+   "cab beam pad": [
+    19.866465983543453,
+    21.453106823938175,
+    15.216809183953917,
+    16.64631344318204,
+    53.527000200473566
+   ],
+   "hook ring": [
+    13.475225829096951,
+    21.34012613105303,
+    15.158604452592984,
+    18.745067609875683,
+    62.300796167737346
+   ],
+   "crank tube": [
+    14.527082811098111,
+    15.984511874236404,
+    10.105942401553332,
+    12.183898990859774,
+    59.53111710479381
+   ],
+   "top cap": [
+    14.862415976125344,
+    15.051229604853022,
+    14.43223343272928,
+    14.595613140713079,
+    51.7181762013823
+   ],
+   "cab beam diaphragm": [
+    11.226754370943826,
+    14.493570880733644,
+    11.414857018670682,
+    13.236789444491434,
+    57.237987977915765
+   ],
+   "lift lug plate, eye": [
+    7.621986969619679,
+    13.01455442641082,
+    8.662385327889126,
+    13.529786606884477,
+    33.09826601704641
+   ],
+   "shoulder cheek, inner eye": [
+    11.483521779597803,
+    12.135780465035674,
+    13.841690914059495,
+    14.68493519661983,
+    28.365026056332475
+   ],
+   "hook foot": [
+    9.77865945416358,
+    10.626966884811642,
+    4.63187152228511,
+    8.321221627832228,
+    76.22248145518233
+   ],
+   "lock lug rib": [
+    3.7168216606140447,
+    6.591077323422892,
+    3.5930532299564093,
+    7.001218514506916,
+    58.7229089381182
+   ]
+  }
+ },
+ "M2: cab beam web, root, mid-plate off the toe (D-53)": [
+  48.464755234275515,
   180.0,
   "MPa",
-  "FAIL"
+  "OK"
  ],
- "M2: base plate, front, mid-plane": [
-  153.05746948403373,
+ "M2: base plate, mid-plate off the toe (D-53)": [
+  52.69875524549123,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: base plate, front, plate face, peak": [
-  228.3520747447262,
-  180.0,
-  "MPa",
-  "FAIL"
- ],
- "M2: shoulder rib, mid-plane": [
-  156.00171738157457,
+ "M2: main plate, mid-plate off the toe (D-53)": [
+  83.86399471216409,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: shoulder rib, plate face, peak": [
-  215.98464986133953,
-  180.0,
-  "MPa",
-  "FAIL"
- ],
- "M2: base plate, middle, mid-plane": [
-  172.44266118518826,
+ "M2: cab beam web, mid-plate off the toe (D-53)": [
+  41.86399236894288,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: base plate, middle, plate face, peak": [
-  194.0310633624781,
-  180.0,
-  "MPa",
-  "FAIL"
- ],
- "M2: lift base tube, mid-plane": [
-  93.81149086965178,
+ "M2: cab beam flange, mid-plate off the toe (D-53)": [
+  101.25596717077264,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: lift base tube, plate face, peak": [
-  190.61293425711608,
-  180.0,
-  "MPa",
-  "FAIL"
- ],
- "M2: base plate, ring seat, mid-plane": [
-  98.45113995758716,
+ "M2: cross plate, mid-plate off the toe (D-53)": [
+  64.57700416150885,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: base plate, ring seat, plate face, peak": [
-  175.6705106510206,
+ "M2: cab beam pad, mid-plate off the toe (D-53)": [
+  24.165295084103082,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cab beam web, root, mid-plane": [
-  98.6474176546077,
+ "M2: lift base tube, mid-plate off the toe (D-53)": [
+  40.08421725038963,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cab beam web, root, plate face, peak": [
-  155.20268889185886,
+ "M2: cross plate flange, mid-plate off the toe (D-53)": [
+  48.720563186380126,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: base plate, mid-plane": [
-  134.767981463921,
+ "M2: shoulder cheek, eye block, mid-plate off the toe (D-53)": [
+  40.86042854487468,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: base plate, plate face, peak": [
-  153.653986850926,
+ "M2: shoulder cheek, inner eye, mid-plate off the toe (D-53)": [
+  83.65430445259284,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: main plate, mid-plane": [
-  129.5637219111369,
+ "M2: hose plate, mid-plate off the toe (D-53)": [
+  77.40776199863264,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: main plate, plate face, peak": [
-  147.92492987262685,
+ "M2: lift lug flange, mid-plate off the toe (D-53)": [
+  7.953773867665478,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cab beam flange, mid-plane": [
-  135.64601261045055,
+ "M2: shoulder cheek, mid-plate off the toe (D-53)": [
+  52.07392865919032,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cab beam flange, plate face, peak": [
-  144.46253625186145,
+ "M2: base plate, inner, mid-plate off the toe (D-53)": [
+  49.51686289747401,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: shoulder shelf, mid-plane": [
-  88.48601776827418,
+ "M2: base plate, middle, mid-plate off the toe (D-53)": [
+  27.41833690357911,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: shoulder shelf, plate face, peak": [
-  126.45769751907237,
+ "M2: lift base tube, side, mid-plate off the toe (D-53)": [
+  0.0,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cab beam web, mid-plane": [
-  68.69337133148066,
+ "M2: base plate, ring seat, mid-plate off the toe (D-53)": [
+  36.108147236094595,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cab beam web, plate face, peak": [
-  112.8036431725753,
+ "M2: shoulder cheek, fillet, mid-plate off the toe (D-53)": [
+  77.03441903390453,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cheek rear rib, mid-plane": [
-  59.977701928403285,
+ "M2: lift lug plate, mid-plate off the toe (D-53)": [
+  36.04251425377593,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cheek rear rib, plate face, peak": [
-  110.246373808348,
+ "M2: shoulder rib, mid-plate off the toe (D-53)": [
+  50.3852018316751,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cab beam edge, mid-plane": [
-  98.30569088331411,
+ "M2: cab beam edge, mid-plate off the toe (D-53)": [
+  67.99661129836355,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cab beam edge, plate face, peak": [
-  103.91016004738279,
+ "M2: cheek rear rib, mid-plate off the toe (D-53)": [
+  20.37866297627803,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: rake post box, mid-plane": [
-  100.7257475133771,
+ "M2: rake post box, mid-plate off the toe (D-53)": [
+  58.50970930674369,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: rake post box, plate face, peak": [
-  103.8495778503558,
+ "M2: lift base strap, mid-plate off the toe (D-53)": [
+  0.0,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cross plate, mid-plane": [
-  70.70260624748317,
+ "M2: lift lug plate, eye, mid-plate off the toe (D-53)": [
+  76.68057475976848,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cross plate, plate face, peak": [
-  101.24980974578015,
+ "M2: base plate, front part, mid-plate off the toe (D-53)": [
+  28.26700432416839,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: base plate, hook zone, mid-plane": [
-  42.44208645830205,
+ "M2: base plate, front, mid-plate off the toe (D-53)": [
+  17.136470715284762,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: base plate, hook zone, plate face, peak": [
-  72.15289558213615,
+ "M2: crank tube, mid-plate off the toe (D-53)": [
+  34.987586448250234,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cab beam pad, mid-plane": [
-  60.33767265044337,
+ "M2: lift lug flange, lower, mid-plate off the toe (D-53)": [
+  38.6093112227071,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: cab beam pad, plate face, peak": [
-  64.60908293481883,
+ "M2: rake post box, top, mid-plate off the toe (D-53)": [
+  17.523634174362545,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: rake post box, top, mid-plane": [
-  54.068075404628566,
+ "M2: base plate, hook zone, mid-plate off the toe (D-53)": [
+  29.701803151782308,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: rake post box, top, plate face, peak": [
-  63.21914170244617,
+ "M2: top cap, mid-plate off the toe (D-53)": [
+  46.81461749908953,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: crank tube, mid-plane": [
-  39.44595920527791,
+ "M2: hook ring, mid-plate off the toe (D-53)": [
+  38.060889806096306,
+  null,
+  "MPa",
+  ""
+ ],
+ "M2: cab beam diaphragm, mid-plate off the toe (D-53)": [
+  25.69489745922722,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: crank tube, plate face, peak": [
-  57.18030011597718,
+ "M2: lock lug rib, mid-plate off the toe (D-53)": [
+  12.61242962742342,
   180.0,
   "MPa",
   "OK"
  ],
- "M2: hook ring, mid-plane": [
-  33.06473434099672,
-  180.0,
+ "M2: hook foot, mid-plate off the toe (D-53)": [
+  9.963985019602324,
+  null,
   "MPa",
-  "OK"
- ],
- "M2: hook ring, plate face, peak": [
-  49.41237783841346,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "M2: hook foot, mid-plane": [
-  34.24506974646444,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "M2: hook foot, plate face, peak": [
-  47.18927582305563,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "M2: cab beam diaphragm, mid-plane": [
-  34.73024375733342,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "M2: cab beam diaphragm, plate face, peak": [
-  45.602030845920524,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "M2: top cap, mid-plane": [
-  40.75039159110953,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "M2: top cap, plate face, peak": [
-  41.835770002076714,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "200 kN once: shoulder cheek, mid-plane": [
-  339.05232555444366,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: shoulder cheek, plate face, peak": [
-  426.8928508983018,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: lift lug plate, mid-plane": [
-  164.19110027627335,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: lift lug plate, plate face, peak": [
-  322.39788118160226,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: shoulder rib, mid-plane": [
-  214.05817190096045,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: shoulder rib, plate face, peak": [
-  296.6131531203673,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: base plate, front, mid-plane": [
-  196.43833612917007,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: base plate, front, plate face, peak": [
-  293.06056961556357,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: base plate, middle, mid-plane": [
-  218.24170953932764,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: base plate, middle, plate face, peak": [
-  244.82023721373602,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: lift base tube, mid-plane": [
-  128.222631289083,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: lift base tube, plate face, peak": [
-  244.59400407452566,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: base plate, ring seat, mid-plane": [
-  125.29012157430499,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: base plate, ring seat, plate face, peak": [
-  221.638846563372,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: cab beam web, root, mid-plane": [
-  133.56639748806333,
-  710.7438016528926,
-  "MPa",
-  "OK"
- ],
- "200 kN once: cab beam web, root, plate face, peak": [
-  209.61728970134584,
-  710.7438016528926,
-  "MPa",
-  "OK"
- ],
- "200 kN once: base plate, mid-plane": [
-  173.69651091772275,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: base plate, plate face, peak": [
-  197.73367904827546,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: cab beam flange, mid-plane": [
-  184.76281107510286,
-  710.7438016528926,
-  "MPa",
-  "OK"
- ],
- "200 kN once: cab beam flange, plate face, peak": [
-  196.7702064003024,
-  710.7438016528926,
-  "MPa",
-  "OK"
- ],
- "200 kN once: main plate, mid-plane": [
-  168.1796373713127,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: main plate, plate face, peak": [
-  190.55463212258738,
-  537.1900826446281,
-  "MPa",
-  "OK"
+  ""
  ],
  "200 kN once: shoulder shelf, mid-plane": [
-  120.4610937284824,
+  149.68192414709705,
   537.1900826446281,
   "MPa",
   "OK"
  ],
  "200 kN once: shoulder shelf, plate face, peak": [
-  172.41231963019544,
+  180.25504388226977,
   537.1900826446281,
   "MPa",
   "OK"
  ],
- "200 kN once: cab beam web, mid-plane": [
-  91.43466087114484,
+ "one-time, points inside crossing plates included": {
+  "200 kN once": {
+   "shoulder shelf": 216.5601583620648,
+   "cab beam flange": 137.92886011354025,
+   "cross plate": 94.8443074864574,
+   "cross plate flange": 86.56701818191871,
+   "shoulder cheek, inner eye": 96.25629733352585,
+   "cab beam web, root": 96.69699846356593,
+   "shoulder cheek, eye block": 88.30673930336741,
+   "shoulder cheek": 81.39256872823762,
+   "base plate": 79.08030176382265,
+   "hose plate": 90.96768238073165,
+   "main plate": 148.94231260033177,
+   "shoulder cheek, fillet": 95.09912502985563,
+   "cab beam edge": 94.2232823162824,
+   "shoulder rib": 88.01524846401338,
+   "lift lug plate": 77.91103516930238,
+   "lift lug plate, eye": 77.9549077480228,
+   "base plate, middle": 83.74822648137031,
+   "base plate, inner": 86.89613963024895,
+   "rake post box": 90.58052933585628,
+   "base plate, ring seat": 65.5949594782593,
+   "crank tube": 66.76020611625974,
+   "base plate, front part": 56.95673756984967,
+   "lift lug flange, lower": 45.0730497545233,
+   "cheek rear rib": 65.45329409729662,
+   "base plate, hook zone": 40.2617575547245,
+   "top cap": 64.19779730970205,
+   "lift base tube": 86.73549145461537,
+   "cab beam web": 100.47559730718243,
+   "lift base strap": 64.45274887698268,
+   "hook ring": 44.326029367823466,
+   "lift base tube, side": 69.06350558995231,
+   "lift lug flange": 66.99479480188998,
+   "base plate, front": 69.21289350501914,
+   "cab beam pad": 97.28380207008281,
+   "lock lug rib": 17.342637544504488,
+   "cab beam diaphragm": 33.38549747431738,
+   "rake post box, top": 61.079722494551326,
+   "hook foot": 29.696504644110597
+  },
+  "roll-over to +y (left), cab at 1023 kN x 1.2": {
+   "cab beam edge": 677.9620980079045,
+   "hook ring": 354.90760338138824,
+   "cab beam web": 507.5983991928289,
+   "cross plate": 446.76109519993247,
+   "cab beam flange": 440.92060381719216,
+   "cross plate flange": 289.7981541833732,
+   "hook foot": 374.4118016506771,
+   "cab beam pad": 351.8314720466953,
+   "base plate": 228.03039891727175,
+   "main plate": 283.1549946604685,
+   "cab beam diaphragm": 302.6874359468162,
+   "base plate, hook zone": 239.48145666842214,
+   "hose plate": 273.2267806174669,
+   "base plate, middle": 117.07139771918698,
+   "cab beam web, root": 174.5717218744637,
+   "base plate, ring seat": 115.28447426544538,
+   "top cap": 177.079021846836,
+   "base plate, inner": 159.630628071614,
+   "shoulder shelf": 181.88060397998504,
+   "cheek rear rib": 100.9301647287953,
+   "crank tube": 89.3177607056754,
+   "shoulder cheek": 73.40315955047328,
+   "lift lug flange, lower": 46.624483457534225,
+   "shoulder cheek, fillet": 77.93667802118274,
+   "shoulder cheek, eye block": 89.92429981131286,
+   "shoulder rib": 82.45090766243342,
+   "base plate, front part": 32.22595296223004,
+   "lift lug plate": 69.29640832133245,
+   "lock lug rib": 22.902493893387966,
+   "lift base tube": 57.9206190596472,
+   "base plate, front": 50.538510656402195,
+   "shoulder cheek, inner eye": 16.263365876567228,
+   "rake post box": 21.898498659697594,
+   "lift base strap": 27.86045841937227,
+   "lift lug plate, eye": 16.452564072536067,
+   "lift base tube, side": 21.70650359457264,
+   "rake post box, top": 11.045365273659248,
+   "lift lug flange": 10.08256672775669
+  },
+  "roll-over to -y (right), cab at 1023 kN x 1.2": {
+   "cab beam edge": 656.7481531675527,
+   "hook ring": 348.5440201141555,
+   "hook foot": 433.248360166619,
+   "cab beam web": 500.03763326048323,
+   "cross plate": 442.9833489610234,
+   "base plate": 234.46665778178098,
+   "cab beam flange": 420.11920967337636,
+   "cab beam pad": 340.19474104360336,
+   "main plate": 285.82735909215404,
+   "cross plate flange": 273.8244509471582,
+   "base plate, hook zone": 244.17196457750268,
+   "cab beam diaphragm": 297.13030776289725,
+   "hose plate": 265.5452550862995,
+   "base plate, middle": 113.78423912017672,
+   "cab beam web, root": 171.53809981365129,
+   "base plate, ring seat": 105.18978377836223,
+   "top cap": 173.98742758887187,
+   "shoulder shelf": 177.20981513320575,
+   "base plate, inner": 112.35522907780064,
+   "cheek rear rib": 98.92756580232609,
+   "shoulder cheek": 75.2223737575476,
+   "lift lug flange, lower": 38.44136209093176,
+   "crank tube": 51.366346698653985,
+   "shoulder cheek, fillet": 74.13117932442947,
+   "base plate, front part": 35.014319124179195,
+   "shoulder rib": 78.13418488100132,
+   "shoulder cheek, eye block": 85.16352276178371,
+   "lift lug plate": 64.34998376180889,
+   "lock lug rib": 22.430810400465397,
+   "lift base tube": 56.49035791932791,
+   "base plate, front": 44.02526486111124,
+   "shoulder cheek, inner eye": 20.399772316389637,
+   "rake post box": 23.72321678813905,
+   "lift base strap": 27.174386101201755,
+   "lift lug plate, eye": 15.45780172412168,
+   "lift base tube, side": 19.842117943096337,
+   "rake post box, top": 12.111671484709067,
+   "lift lug flange": 12.353709290081532
+  },
+  "roll-over to +x, cab at 684 kN x 1.2": {
+   "cab beam edge": 553.2136718693362,
+   "cab beam flange": 478.07762527021674,
+   "hook ring": 202.6103792084941,
+   "main plate": 252.566887266763,
+   "cab beam web": 431.1010403121293,
+   "cab beam pad": 308.20289836021806,
+   "hook foot": 244.77501156404475,
+   "cab beam web, root": 184.54496887772635,
+   "base plate, hook zone": 167.91866207505223,
+   "base plate, middle": 90.08617154022352,
+   "cab beam diaphragm": 171.67067351507345,
+   "lock lug rib": 84.9314882524737,
+   "hose plate": 243.82454812194166,
+   "cross plate": 94.48058643083618,
+   "shoulder shelf": 182.34308634488502,
+   "shoulder rib": 172.80053746643125,
+   "top cap": 113.45847014748814,
+   "base plate": 101.03246119219732,
+   "shoulder cheek, eye block": 98.24729078795676,
+   "shoulder cheek": 66.58279648546016,
+   "cheek rear rib": 90.60409289946567,
+   "base plate, inner": 82.52808604962972,
+   "shoulder cheek, fillet": 95.83221825568428,
+   "base plate, ring seat": 32.912695362610826,
+   "lift lug plate": 110.84105672961961,
+   "cross plate flange": 78.76054762075626,
+   "crank tube": 41.29911056694036,
+   "base plate, front part": 27.42343474888991,
+   "lift base tube": 73.58462266050816,
+   "base plate, front": 61.705744456567146,
+   "shoulder cheek, inner eye": 32.59242745870484,
+   "rake post box": 35.48852297089876,
+   "lift base strap": 31.10483466757647,
+   "lift lug plate, eye": 22.735493160712835,
+   "lift lug flange, lower": 19.42616434928805,
+   "lift base tube, side": 26.256307967928795,
+   "rake post box, top": 18.36801855249192,
+   "lift lug flange": 6.250511810758425
+  },
+  "roll-over to -x, cab at 684 kN x 1.2": {
+   "cab beam edge": 553.7731625288801,
+   "cab beam flange": 478.7019478730354,
+   "main plate": 260.33800902599654,
+   "hook ring": 216.58150357428855,
+   "cab beam web": 429.370103599127,
+   "hook foot": 178.70401593503064,
+   "cab beam pad": 317.1204307542382,
+   "cab beam web, root": 187.3293387000791,
+   "cab beam diaphragm": 171.42853834875274,
+   "lock lug rib": 88.69325250069775,
+   "base plate, hook zone": 130.57546753113934,
+   "hose plate": 245.50648238293937,
+   "shoulder shelf": 179.78467468847506,
+   "top cap": 127.22752993921537,
+   "base plate": 107.72464970896272,
+   "shoulder rib": 168.7201881298629,
+   "cross plate": 84.49488955124663,
+   "shoulder cheek, eye block": 104.11434660474657,
+   "shoulder cheek, fillet": 100.59661628957528,
+   "base plate, middle": 64.06230384880129,
+   "shoulder cheek": 90.73477535920935,
+   "base plate, ring seat": 37.59676620252796,
+   "cross plate flange": 74.2476932526654,
+   "base plate, inner": 74.07725895542768,
+   "lift lug plate": 108.37836029629588,
+   "crank tube": 51.71320022471041,
+   "cheek rear rib": 74.97088001035031,
+   "lift base tube": 73.79356550008816,
+   "base plate, front part": 23.680239584220658,
+   "base plate, front": 49.44673853784439,
+   "rake post box": 37.07835197890129,
+   "shoulder cheek, inner eye": 26.844414542596155,
+   "lift base strap": 31.78129723289538,
+   "lift lug plate, eye": 20.645236913888898,
+   "lift lug flange, lower": 17.02905374932498,
+   "rake post box, top": 20.57461025714772,
+   "lift base tube, side": 28.189852469602524,
+   "lift lug flange": 6.470704594341383
+  },
+  "vertical 1 500 kN": {
+   "cab beam edge": 453.1072005164382,
+   "cross plate flange": 325.84947524553826,
+   "base plate": 110.39060678622278,
+   "cab beam flange": 302.3542738233338,
+   "cross plate": 271.78835596102783,
+   "base plate, hook zone": 153.19547566556312,
+   "cab beam web": 271.76280360386625,
+   "hook ring": 166.5067673355689,
+   "cab beam pad": 220.57351036381806,
+   "main plate": 198.0840590051208,
+   "base plate, middle": 127.46919680156155,
+   "hose plate": 201.37634835095756,
+   "cab beam diaphragm": 167.4052491338891,
+   "top cap": 149.5298023288587,
+   "base plate, ring seat": 63.647795749959656,
+   "base plate, inner": 109.7454543090085,
+   "cheek rear rib": 88.95693116523206,
+   "hook foot": 121.24465169052235,
+   "cab beam web, root": 89.2871801041905,
+   "crank tube": 79.06716484992543,
+   "shoulder cheek": 53.735909236623534,
+   "lift lug flange, lower": 39.244636356657004,
+   "shoulder shelf": 96.8022556574836,
+   "lock lug rib": 30.707589625365845,
+   "shoulder rib": 63.60660041461853,
+   "base plate, front part": 30.881905543512904,
+   "shoulder cheek, fillet": 50.49328540514785,
+   "shoulder cheek, eye block": 38.31229878002577,
+   "lift lug plate": 45.89515176839288,
+   "base plate, front": 32.40715484337895,
+   "lift base tube": 35.34731057505192,
+   "shoulder cheek, inner eye": 13.222707427425783,
+   "rake post box": 14.105537077030872,
+   "lift base tube, side": 10.965522693675632,
+   "lift base strap": 15.421654376922021,
+   "lift lug plate, eye": 10.172404924914668,
+   "rake post box, top": 7.190289302973421,
+   "lift lug flange": 2.438877185843899
+  },
+  "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield": {
+   "hook ring": 519.6719179558563,
+   "base plate, hook zone": 528.2208306520735,
+   "hook foot": 597.843990075462,
+   "base plate, middle": 829.3142975219669,
+   "base plate": 373.23624726805497,
+   "main plate": 442.94463947298084,
+   "shoulder rib": 458.55369637102285,
+   "cross plate flange": 396.75673903224595,
+   "lock lug rib": 416.5927171258048,
+   "cross plate": 295.0939222449236,
+   "shoulder cheek": 271.25951883738884,
+   "base plate, inner": 328.5183954723772,
+   "shoulder cheek, fillet": 298.3791906001312,
+   "shoulder cheek, inner eye": 265.03781348717956,
+   "cab beam web": 377.02475308937505,
+   "lift lug plate": 414.263477763851,
+   "cab beam edge": 306.0253796410799,
+   "crank tube": 275.02790430402473,
+   "hose plate": 249.85717506166645,
+   "base plate, ring seat": 131.7118005561479,
+   "cab beam flange": 272.6367696077946,
+   "rake post box": 422.9778668630905,
+   "shoulder cheek, eye block": 166.56665515660262,
+   "cab beam web, root": 241.20923844538828,
+   "base plate, front part": 105.18682898301051,
+   "cheek rear rib": 223.83992894143844,
+   "rake post box, top": 209.73171197054117,
+   "top cap": 177.3717818944835,
+   "cab beam diaphragm": 138.8471351486964,
+   "cab beam pad": 169.94631590877447,
+   "lift lug flange, lower": 137.27567047559938,
+   "shoulder shelf": 139.74637214262194,
+   "lift base tube": 113.33131624292564,
+   "lift lug plate, eye": 106.96612033559792,
+   "lift base tube, side": 108.24441730396265,
+   "lift base strap": 112.85550425895327,
+   "lift lug flange": 98.62361703224936,
+   "base plate, front": 101.45289090500285
+  },
+  "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield": {
+   "hook ring": 474.56604018675245,
+   "base plate, hook zone": 466.3252996035627,
+   "hook foot": 567.6123401046078,
+   "base plate": 386.39233358843535,
+   "base plate, middle": 717.1790995322302,
+   "main plate": 424.8487588113957,
+   "cab beam edge": 435.0900185495339,
+   "shoulder rib": 464.35876024729237,
+   "cross plate": 328.7289219247594,
+   "lock lug rib": 423.8880874119145,
+   "cab beam flange": 375.08884920155236,
+   "base plate, inner": 298.04398929018527,
+   "shoulder cheek, fillet": 285.0944932117133,
+   "shoulder cheek": 269.29524758240973,
+   "shoulder cheek, inner eye": 264.5907781126379,
+   "cross plate flange": 428.470984227869,
+   "lift lug plate": 430.0392900586259,
+   "rake post box": 435.25421082265126,
+   "base plate, ring seat": 135.49951590729523,
+   "hose plate": 248.29699861996917,
+   "crank tube": 266.61621003499084,
+   "shoulder cheek, eye block": 196.62238548064005,
+   "base plate, front part": 112.33424072827322,
+   "cab beam web, root": 252.38172589817276,
+   "rake post box, top": 270.8674906407052,
+   "cab beam web": 352.8306291656197,
+   "cab beam pad": 350.0383702506722,
+   "cheek rear rib": 203.36660761863064,
+   "lift lug flange, lower": 114.61657622287309,
+   "shoulder shelf": 158.68990881678644,
+   "top cap": 148.60877483667196,
+   "cab beam diaphragm": 127.13165143124692,
+   "lift base strap": 126.8883997944861,
+   "lift lug plate, eye": 96.18240575052418,
+   "lift base tube": 91.88261089461375,
+   "lift base tube, side": 117.19553621039081,
+   "base plate, front": 98.23121919746086,
+   "lift lug flange": 102.82695903601197
+  },
+  "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield": {
+   "hook ring": 293.78187566372304,
+   "base plate, hook zone": 400.6322269903084,
+   "base plate, middle": 355.57938721134,
+   "hook foot": 423.2403374139013,
+   "shoulder cheek": 233.19743624653253,
+   "cab beam flange": 321.07135287428764,
+   "rake post box": 296.8453219304651,
+   "rake post box, top": 346.4375512436219,
+   "base plate, ring seat": 98.7731124216406,
+   "shoulder rib": 145.82603391078626,
+   "main plate": 333.18403638048096,
+   "cab beam edge": 206.23454530533084,
+   "cross plate": 120.23743882919673,
+   "shoulder cheek, fillet": 175.66727459529505,
+   "shoulder shelf": 204.35560614737702,
+   "shoulder cheek, eye block": 150.97283572878123,
+   "lift lug plate, eye": 144.34542279449096,
+   "base plate, inner": 135.01527434952732,
+   "cheek rear rib": 128.4828306165283,
+   "cab beam web, root": 297.9283247559467,
+   "base plate": 102.95256845635022,
+   "crank tube": 119.01817801422274,
+   "base plate, front part": 112.00239214986199,
+   "hose plate": 105.41470495478403,
+   "top cap": 143.6275634081195,
+   "shoulder cheek, inner eye": 133.21395059834845,
+   "lift lug plate": 156.62272956155937,
+   "base plate, front": 159.6997847065519,
+   "lift base tube, side": 133.9076697225178,
+   "lift base strap": 102.155500143531,
+   "cab beam pad": 163.60007884260733,
+   "lift base tube": 113.19281081784136,
+   "cab beam web": 178.03374128482105,
+   "lift lug flange, lower": 80.80039485343097,
+   "cross plate flange": 62.27565109104733,
+   "cab beam diaphragm": 66.1756245336939,
+   "lift lug flange": 109.0955408743442,
+   "lock lug rib": 14.544585209573478
+  },
+  "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield": {
+   "hook ring": 264.63473875850474,
+   "hook foot": 317.9003369756376,
+   "base plate, hook zone": 209.30812928193018,
+   "shoulder cheek": 139.69764438739517,
+   "shoulder rib": 47.63563964669982,
+   "base plate, middle": 83.95356830515405,
+   "rake post box": 88.52639850577364,
+   "cab beam flange": 89.4048279544086,
+   "cab beam edge": 77.86426622572975,
+   "rake post box, top": 99.01075195100701,
+   "main plate": 85.4715244968717,
+   "shoulder shelf": 73.01736921678804,
+   "cross plate": 42.611685733141684,
+   "lift lug plate, eye": 48.50335038335501,
+   "shoulder cheek, eye block": 50.399749761305415,
+   "shoulder cheek, fillet": 45.55244062030343,
+   "base plate, ring seat": 28.78551773479781,
+   "base plate": 32.366994052893794,
+   "cab beam web, root": 81.81528030829084,
+   "lift lug plate": 46.4059935845576,
+   "cab beam pad": 62.22979286044255,
+   "shoulder cheek, inner eye": 39.05115152328927,
+   "base plate, inner": 34.122475282847745,
+   "base plate, front": 48.758049923550786,
+   "cheek rear rib": 35.155410939775344,
+   "hose plate": 33.87330765350452,
+   "lift base tube, side": 42.67101485261847,
+   "crank tube": 29.94084081565522,
+   "cab beam web": 68.62887085620972,
+   "base plate, front part": 32.66974202745038,
+   "top cap": 37.412674114109606,
+   "lift base strap": 34.07757436338015,
+   "lift base tube": 38.23581480235632,
+   "lift lug flange, lower": 26.0023293996702,
+   "cab beam diaphragm": 23.4510783617622,
+   "lift lug flange": 36.744657997533245,
+   "cross plate flange": 21.422577180919312,
+   "lock lug rib": 5.3686549652298625
+  }
+ },
+ "200 kN once: cab beam flange, mid-plane": [
+  137.92886011354025,
   710.7438016528926,
   "MPa",
   "OK"
  ],
- "200 kN once: cab beam web, plate face, peak": [
-  150.26829210559993,
-  710.7438016528926,
-  "MPa",
-  "OK"
- ],
- "200 kN once: cheek rear rib, mid-plane": [
-  78.65618544152194,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: cheek rear rib, plate face, peak": [
-  145.41523043018174,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: cab beam edge, mid-plane": [
-  132.63015837738527,
-  710.7438016528926,
-  "MPa",
-  "OK"
- ],
- "200 kN once: cab beam edge, plate face, peak": [
-  140.31123638544176,
+ "200 kN once: cab beam flange, plate face, peak": [
+  143.1816737603034,
   710.7438016528926,
   "MPa",
   "OK"
  ],
  "200 kN once: cross plate, mid-plane": [
-  92.41637704728912,
+  75.20518418874622,
   537.1900826446281,
   "MPa",
   "OK"
  ],
  "200 kN once: cross plate, plate face, peak": [
-  135.9999087675432,
+  119.02152141161919,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cross plate flange, mid-plane": [
+  81.31342905153716,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cross plate flange, plate face, peak": [
+  113.13950306190274,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: shoulder cheek, inner eye, mid-plane": [
+  96.25629733352585,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: shoulder cheek, inner eye, plate face, peak": [
+  111.01307884409185,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cab beam web, root, mid-plane": [
+  62.738104478220336,
+  710.7438016528926,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cab beam web, root, plate face, peak": [
+  110.49509543564153,
+  710.7438016528926,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: shoulder cheek, eye block, mid-plane": [
+  88.30673930336741,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: shoulder cheek, eye block, plate face, peak": [
+  106.58217300388907,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: shoulder cheek, mid-plane": [
+  81.39256872823762,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: shoulder cheek, plate face, peak": [
+  106.17430867016391,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: base plate, mid-plane": [
+  61.356997059996075,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: base plate, plate face, peak": [
+  106.12396403920185,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: hose plate, mid-plane": [
+  90.96768238073165,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: hose plate, plate face, peak": [
+  102.3534891137243,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: main plate, mid-plane": [
+  97.1252866269804,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: main plate, plate face, peak": [
+  101.31263835832456,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: shoulder cheek, fillet, mid-plane": [
+  95.09912502985563,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: shoulder cheek, fillet, plate face, peak": [
+  98.51792091439081,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cab beam edge, mid-plane": [
+  94.2232823162824,
+  710.7438016528926,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cab beam edge, plate face, peak": [
+  97.72104507155197,
+  710.7438016528926,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: shoulder rib, mid-plane": [
+  70.62434494278364,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: shoulder rib, plate face, peak": [
+  91.683850034964,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lift lug plate, mid-plane": [
+  62.48241070664108,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lift lug plate, plate face, peak": [
+  90.88077735298357,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lift lug plate, eye, mid-plane": [
+  77.9549077480228,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lift lug plate, eye, plate face, peak": [
+  89.11100787944686,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: base plate, middle, mid-plane": [
+  37.61298472687485,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: base plate, middle, plate face, peak": [
+  88.79628600168162,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: base plate, inner, mid-plane": [
+  72.86992564727348,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: base plate, inner, plate face, peak": [
+  87.24450994212158,
   537.1900826446281,
   "MPa",
   "OK"
  ],
  "200 kN once: rake post box, mid-plane": [
-  128.80504940461108,
+  81.68709179254495,
   537.1900826446281,
   "MPa",
   "OK"
  ],
  "200 kN once: rake post box, plate face, peak": [
-  132.7679286815946,
+  85.06624247827308,
   537.1900826446281,
   "MPa",
   "OK"
  ],
- "200 kN once: base plate, hook zone, mid-plane": [
-  56.39864765861715,
+ "200 kN once: base plate, ring seat, mid-plane": [
+  45.408451225870614,
   537.1900826446281,
   "MPa",
   "OK"
  ],
- "200 kN once: base plate, hook zone, plate face, peak": [
-  97.00778377890946,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: cab beam pad, mid-plane": [
-  78.87925724088397,
-  710.7438016528926,
-  "MPa",
-  "OK"
- ],
- "200 kN once: cab beam pad, plate face, peak": [
-  84.94148954453864,
-  710.7438016528926,
-  "MPa",
-  "OK"
- ],
- "200 kN once: rake post box, top, mid-plane": [
-  69.11624564369488,
-  537.1900826446281,
-  "MPa",
-  "OK"
- ],
- "200 kN once: rake post box, top, plate face, peak": [
-  80.65828359688867,
+ "200 kN once: base plate, ring seat, plate face, peak": [
+  80.96077304016247,
   537.1900826446281,
   "MPa",
   "OK"
  ],
  "200 kN once: crank tube, mid-plane": [
-  52.90795228489527,
+  66.76020611625974,
   537.1900826446281,
   "MPa",
   "OK"
  ],
  "200 kN once: crank tube, plate face, peak": [
-  76.3554676056793,
+  79.8609954797923,
   537.1900826446281,
   "MPa",
   "OK"
  ],
- "200 kN once: hook ring, mid-plane": [
-  43.943540316023004,
+ "200 kN once: base plate, front part, mid-plane": [
+  36.40303927746584,
   537.1900826446281,
   "MPa",
   "OK"
  ],
- "200 kN once: hook ring, plate face, peak": [
-  66.87875206931581,
+ "200 kN once: base plate, front part, plate face, peak": [
+  73.18422791654666,
   537.1900826446281,
   "MPa",
   "OK"
  ],
- "200 kN once: hook foot, mid-plane": [
-  45.600314219423886,
+ "200 kN once: lift lug flange, lower, mid-plane": [
+  45.0730497545233,
   537.1900826446281,
   "MPa",
   "OK"
  ],
- "200 kN once: hook foot, plate face, peak": [
-  62.96913472414761,
+ "200 kN once: lift lug flange, lower, plate face, peak": [
+  72.771976539569,
   537.1900826446281,
   "MPa",
   "OK"
  ],
- "200 kN once: cab beam diaphragm, mid-plane": [
-  45.17250806248383,
-  710.7438016528926,
+ "200 kN once: cheek rear rib, mid-plane": [
+  38.47857156386098,
+  537.1900826446281,
   "MPa",
   "OK"
  ],
- "200 kN once: cab beam diaphragm, plate face, peak": [
-  58.659598387094775,
-  710.7438016528926,
+ "200 kN once: cheek rear rib, plate face, peak": [
+  71.18246052357665,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: base plate, hook zone, mid-plane": [
+  38.359511961265255,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: base plate, hook zone, plate face, peak": [
+  70.27513955883745,
+  537.1900826446281,
   "MPa",
   "OK"
  ],
  "200 kN once: top cap, mid-plane": [
-  52.91736609706296,
+  64.19779730970205,
   537.1900826446281,
   "MPa",
   "OK"
  ],
  "200 kN once: top cap, plate face, peak": [
-  54.363082044729765,
+  64.43657789673044,
   537.1900826446281,
   "MPa",
   "OK"
  ],
+ "200 kN once: lift base tube, mid-plane": [
+  47.3199927232958,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lift base tube, plate face, peak": [
+  62.60087717726428,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cab beam web, mid-plane": [
+  54.849265710239756,
+  710.7438016528926,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cab beam web, plate face, peak": [
+  56.48091112543609,
+  710.7438016528926,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lift base strap, mid-plane": [
+  43.03150846553536,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lift base strap, plate face, peak": [
+  54.02253999181861,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: hook ring, mid-plane": [
+  44.326029367823466,
+  null,
+  "MPa",
+  ""
+ ],
+ "200 kN once: hook ring, plate face, peak": [
+  53.90619691871234,
+  null,
+  "MPa",
+  ""
+ ],
+ "200 kN once: lift base tube, side, mid-plane": [
+  42.93194637347099,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lift base tube, side, plate face, peak": [
+  52.35789712550548,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lift lug flange, mid-plane": [
+  24.158427360896525,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lift lug flange, plate face, peak": [
+  50.632004493983096,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: base plate, front, mid-plane": [
+  44.6732486579349,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: base plate, front, plate face, peak": [
+  50.17311283155288,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cab beam pad, mid-plane": [
+  41.8479247509177,
+  710.7438016528926,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cab beam pad, plate face, peak": [
+  44.12253314211683,
+  710.7438016528926,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lock lug rib, mid-plane": [
+  17.342637544504488,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: lock lug rib, plate face, peak": [
+  36.847410838625734,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cab beam diaphragm, mid-plane": [
+  33.38549747431738,
+  710.7438016528926,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: cab beam diaphragm, plate face, peak": [
+  35.54316255010498,
+  710.7438016528926,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: rake post box, top, mid-plane": [
+  23.68528491736524,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: rake post box, top, plate face, peak": [
+  33.02240743525983,
+  537.1900826446281,
+  "MPa",
+  "OK"
+ ],
+ "200 kN once: hook foot, mid-plane": [
+  6.817116518620445,
+  null,
+  "MPa",
+  ""
+ ],
+ "200 kN once: hook foot, plate face, peak": [
+  17.409257321401384,
+  null,
+  "MPa",
+  ""
+ ],
  "200 kN ring loads": [
-  1806.6547484837465,
-  224.7789591484064,
-  1191.3284834865533,
-  -364.7361377307424,
-  -46.850685166958066
+  1830.5771948052804,
+  226.8656436431688,
+  1202.3879113087946,
+  -367.2607532004842,
+  -46.42428312381336
  ],
- "rake post: rake post box, mid-plane": [
-  142.7421194163187,
+ "rake post: rake post box, mid-plate off the toe (D-53)": [
+  91.5077085609283,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: rake post box, plate face, peak": [
-  170.35745011372353,
+ "rake post: rake post box, top, mid-plate off the toe (D-53)": [
+  94.04967951398672,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: shoulder rib, mid-plane": [
-  120.21194494869818,
+ "rake post: shoulder rib, mid-plate off the toe (D-53)": [
+  29.063045930848652,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: shoulder rib, plate face, peak": [
-  135.39873127538664,
+ "rake post: lift lug plate, mid-plate off the toe (D-53)": [
+  12.20677214264693,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: rake post box, top, mid-plane": [
-  92.67147816250997,
+ "rake post: cab beam web, root, mid-plate off the toe (D-53)": [
+  19.43337011204617,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: rake post box, top, plate face, peak": [
-  126.92367347848926,
+ "rake post: shoulder shelf, mid-plate off the toe (D-53)": [
+  35.04027116099879,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: shoulder shelf, mid-plane": [
-  81.0330326443392,
+ "rake post: cross plate, mid-plate off the toe (D-53)": [
+  32.26845792994714,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: shoulder shelf, plate face, peak": [
-  114.66408939808827,
+ "rake post: base plate, ring seat, mid-plate off the toe (D-53)": [
+  21.87806794254561,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: lift lug plate, mid-plane": [
-  59.82349420481069,
+ "rake post: shoulder cheek, eye block, mid-plate off the toe (D-53)": [
+  13.424834482091669,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: lift lug plate, plate face, peak": [
-  78.55520976664799,
+ "rake post: cab beam edge, mid-plate off the toe (D-53)": [
+  42.55121210349331,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cab beam web, root, mid-plane": [
-  60.5618608610288,
+ "rake post: cab beam flange, mid-plate off the toe (D-53)": [
+  36.59592667551353,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cab beam web, root, plate face, peak": [
-  77.17474189407865,
+ "rake post: cross plate flange, mid-plate off the toe (D-53)": [
+  29.127291904758394,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: base plate, mid-plane": [
-  67.35570523802748,
+ "rake post: base plate, front part, mid-plate off the toe (D-53)": [
+  15.411272431931065,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: base plate, plate face, peak": [
-  74.72864047475473,
+ "rake post: base plate, mid-plate off the toe (D-53)": [
+  33.5314080572501,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: shoulder cheek, mid-plane": [
-  64.17921045397725,
+ "rake post: hose plate, mid-plate off the toe (D-53)": [
+  41.68507028518847,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: shoulder cheek, plate face, peak": [
-  72.27589857319106,
+ "rake post: lift lug flange, mid-plate off the toe (D-53)": [
+  13.736062909669045,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: lift base tube, mid-plane": [
-  60.67315571238639,
+ "rake post: shoulder cheek, fillet, mid-plate off the toe (D-53)": [
+  14.230487910572721,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: lift base tube, plate face, peak": [
-  70.82496679987631,
+ "rake post: main plate, mid-plate off the toe (D-53)": [
+  22.767865921328898,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cross plate, mid-plane": [
-  36.66000411465607,
+ "rake post: lift base strap, mid-plate off the toe (D-53)": [
+  0.0,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cross plate, plate face, peak": [
-  59.768011877186474,
+ "rake post: base plate, hook zone, mid-plate off the toe (D-53)": [
+  17.631912447543364,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cab beam flange, mid-plane": [
-  54.60082792798947,
+ "rake post: lift base tube, side, mid-plate off the toe (D-53)": [
+  0.0,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cab beam flange, plate face, peak": [
-  58.275359525683754,
+ "rake post: base plate, front, mid-plate off the toe (D-53)": [
+  7.2642585368312425,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: base plate, ring seat, mid-plane": [
-  33.551204848158136,
+ "rake post: base plate, middle, mid-plate off the toe (D-53)": [
+  14.295024403521865,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: base plate, ring seat, plate face, peak": [
-  57.5908360690523,
+ "rake post: cab beam web, mid-plate off the toe (D-53)": [
+  14.164872312686267,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cab beam edge, mid-plane": [
-  54.351466388707145,
+ "rake post: lift base tube, mid-plate off the toe (D-53)": [
+  14.407794933465272,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cab beam edge, plate face, peak": [
-  57.083573025257174,
+ "rake post: lift lug flange, lower, mid-plate off the toe (D-53)": [
+  24.55174748193612,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: base plate, middle, mid-plane": [
-  43.44831742885275,
+ "rake post: shoulder cheek, mid-plate off the toe (D-53)": [
+  13.233080775272281,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: base plate, middle, plate face, peak": [
-  55.34463853760165,
+ "rake post: cheek rear rib, mid-plate off the toe (D-53)": [
+  7.288370132701877,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: main plate, mid-plane": [
-  38.44859851787811,
+ "rake post: base plate, inner, mid-plate off the toe (D-53)": [
+  17.03491386337998,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: main plate, plate face, peak": [
-  43.56521450367919,
+ "rake post: cab beam pad, mid-plate off the toe (D-53)": [
+  15.216809183953917,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: base plate, hook zone, mid-plane": [
-  29.39701591347587,
+ "rake post: hook ring, mid-plate off the toe (D-53)": [
+  15.158604452592984,
+  null,
+  "MPa",
+  ""
+ ],
+ "rake post: crank tube, mid-plate off the toe (D-53)": [
+  10.105942401553332,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: base plate, hook zone, plate face, peak": [
-  39.368444297361464,
+ "rake post: top cap, mid-plate off the toe (D-53)": [
+  14.43223343272928,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cab beam web, mid-plane": [
-  28.15602757689381,
+ "rake post: cab beam diaphragm, mid-plate off the toe (D-53)": [
+  11.414857018670682,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cab beam web, plate face, peak": [
-  39.16984999351876,
+ "rake post: lift lug plate, eye, mid-plate off the toe (D-53)": [
+  8.662385327889126,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: base plate, front, mid-plane": [
-  24.463104356992286,
+ "rake post: shoulder cheek, inner eye, mid-plate off the toe (D-53)": [
+  13.841690914059495,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: base plate, front, plate face, peak": [
-  37.846511183039546,
+ "rake post: hook foot, mid-plate off the toe (D-53)": [
+  4.63187152228511,
+  null,
+  "MPa",
+  ""
+ ],
+ "rake post: lock lug rib, mid-plate off the toe (D-53)": [
+  3.5930532299564093,
   180.0,
   "MPa",
   "OK"
  ],
- "rake post: cheek rear rib, mid-plane": [
-  17.523800742549433,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: cheek rear rib, plate face, peak": [
-  36.56659727712517,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: hook ring, mid-plane": [
-  20.999992331962073,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: hook ring, plate face, peak": [
-  32.84523834772264,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: hook foot, mid-plane": [
-  21.857852444389742,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: hook foot, plate face, peak": [
-  29.436360392768893,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: cab beam pad, mid-plane": [
-  21.361480635015315,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: cab beam pad, plate face, peak": [
-  21.964019766349686,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: cab beam diaphragm, mid-plane": [
-  11.993232171689353,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: cab beam diaphragm, plate face, peak": [
-  16.84041278246344,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: crank tube, mid-plane": [
-  9.581610340314551,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: crank tube, plate face, peak": [
-  14.77519280356347,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: top cap, mid-plane": [
-  12.640122239042597,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "rake post: top cap, plate face, peak": [
-  13.223091758112298,
-  180.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam web, mid-plane": [
-  793.6370551284763,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam edge, mid-plane": [
+  677.9620980079045,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam web, plate face, peak": [
-  834.9539092146551,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam edge, plate face, peak": [
+  709.5512206044107,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam edge, mid-plane": [
-  640.8553868651945,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: hook ring, mid-plane": [
+  254.61306784169395,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: hook ring, plate face, peak": [
+  625.6824319954187,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam web, mid-plane": [
+  507.5983991928289,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam edge, plate face, peak": [
-  671.3483504656805,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam web, plate face, peak": [
+  528.0042039079868,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cross plate, mid-plane": [
-  597.6856620993143,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cross plate, mid-plane": [
+  422.42512867178544,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cross plate, plate face, peak": [
-  631.1340111854589,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cross plate, plate face, peak": [
+  489.45781813254985,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: base plate, middle, mid-plane": [
-  271.7478025596748,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: base plate, middle, plate face, peak": [
-  628.3187110987834,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam flange, mid-plane": [
-  516.004179587383,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam flange, mid-plane": [
+  440.92060381719216,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam flange, plate face, peak": [
-  585.7867693555253,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam flange, plate face, peak": [
+  472.69836759369826,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: base plate, hook zone, mid-plane": [
-  335.6523917612131,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cross plate flange, mid-plane": [
+  289.7981541833732,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: base plate, hook zone, plate face, peak": [
-  578.3463544392588,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cross plate flange, plate face, peak": [
+  436.01944468265043,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: hook foot, mid-plane": [
-  294.3518021768927,
-  650.0,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: hook foot, mid-plane": [
+  289.5123065702632,
+  null,
   "MPa",
-  "OK"
+  ""
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: hook foot, plate face, peak": [
-  542.9148351601672,
-  650.0,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: hook foot, plate face, peak": [
+  418.1478367544258,
+  null,
   "MPa",
-  "OK"
+  ""
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: base plate, mid-plane": [
-  265.4487273682767,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: base plate, plate face, peak": [
-  518.4736921079447,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: main plate, mid-plane": [
-  348.0867903450257,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: main plate, plate face, peak": [
-  498.05881211204337,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: hook ring, mid-plane": [
-  280.3983626308372,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: hook ring, plate face, peak": [
-  460.48498829848654,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: base plate, ring seat, mid-plane": [
-  127.10098026868839,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: base plate, ring seat, plate face, peak": [
-  425.7723010788205,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam web, root, mid-plane": [
-  248.5139620277114,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam pad, mid-plane": [
+  331.268213753927,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam web, root, plate face, peak": [
-  338.38879177048403,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam pad, plate face, peak": [
+  414.5340315950477,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam pad, mid-plane": [
-  268.5590918206533,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, mid-plane": [
+  213.8135106970221,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, plate face, peak": [
+  409.46025579393665,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: main plate, mid-plane": [
+  176.07490704491585,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: main plate, plate face, peak": [
+  390.780785833809,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam diaphragm, mid-plane": [
+  302.6874359468162,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam pad, plate face, peak": [
-  314.11559149329105,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam diaphragm, plate face, peak": [
+  334.33973031105126,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: shoulder cheek, mid-plane": [
-  157.61203896587384,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, hook zone, mid-plane": [
+  210.46202078803785,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: shoulder cheek, plate face, peak": [
-  299.025361701715,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, hook zone, plate face, peak": [
+  278.61699927334075,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cheek rear rib, mid-plane": [
-  148.24614849523704,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: hose plate, mid-plane": [
+  251.1603455395643,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cheek rear rib, plate face, peak": [
-  254.5703923661016,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: hose plate, plate face, peak": [
+  256.28508423396653,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam diaphragm, mid-plane": [
-  221.16878834458,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, middle, mid-plane": [
+  117.07139771918698,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, middle, plate face, peak": [
+  251.35828169820516,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam web, root, mid-plane": [
+  140.07697223752552,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: cab beam diaphragm, plate face, peak": [
-  246.73266796362338,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cab beam web, root, plate face, peak": [
+  198.97016825663127,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: crank tube, mid-plane": [
-  84.29832824407987,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, ring seat, mid-plane": [
+  94.35913470135525,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: crank tube, plate face, peak": [
-  243.69290855814157,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, ring seat, plate face, peak": [
+  197.1076771331156,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: top cap, mid-plane": [
-  194.90231947586977,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: top cap, mid-plane": [
+  177.079021846836,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: top cap, plate face, peak": [
-  229.64117091116827,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: top cap, plate face, peak": [
+  183.9384965618245,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: shoulder rib, mid-plane": [
-  111.41034505308065,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, inner, mid-plane": [
+  123.5849707292038,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: shoulder rib, plate face, peak": [
-  153.6158455768026,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, inner, plate face, peak": [
+  172.86996253428688,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: shoulder shelf, mid-plane": [
-  64.92052115589317,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder shelf, mid-plane": [
+  128.47757720272776,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: shoulder shelf, plate face, peak": [
-  101.29515760493452,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder shelf, plate face, peak": [
+  147.10827739239213,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: lift lug plate, mid-plane": [
-  68.20029515659036,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cheek rear rib, mid-plane": [
+  65.78324551703002,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: lift lug plate, plate face, peak": [
-  79.66600589872903,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: cheek rear rib, plate face, peak": [
+  131.7294122337536,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: base plate, front, mid-plane": [
-  43.68532390431397,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: crank tube, mid-plane": [
+  89.3177607056754,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: base plate, front, plate face, peak": [
-  51.72163358468508,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: crank tube, plate face, peak": [
+  127.17938450063677,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: lift base tube, mid-plane": [
-  33.14963371576899,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder cheek, mid-plane": [
+  64.70392160007538,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: lift base tube, plate face, peak": [
-  47.41249143114242,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder cheek, plate face, peak": [
+  121.59205383425875,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: rake post box, mid-plane": [
-  20.721062442981196,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift lug flange, lower, mid-plane": [
+  46.624483457534225,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: rake post box, plate face, peak": [
-  38.303124694505705,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift lug flange, lower, plate face, peak": [
+  96.44496552219957,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: rake post box, top, mid-plane": [
-  17.584532798494486,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder cheek, fillet, mid-plane": [
+  48.66178609900936,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +y (left), cab at 1209 kN x 1.2: rake post box, top, plate face, peak": [
-  19.61364257820773,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder cheek, fillet, plate face, peak": [
+  83.79886613110234,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam web, mid-plane": [
-  784.1979517290672,
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder cheek, eye block, mid-plane": [
+  41.1033807557184,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder cheek, eye block, plate face, peak": [
+  70.5108057203964,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder rib, mid-plane": [
+  53.4721645017627,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder rib, plate face, peak": [
+  69.08552458963705,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, front part, mid-plane": [
+  32.22595296223004,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, front part, plate face, peak": [
+  69.02959874981916,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift lug plate, mid-plane": [
+  21.397688480764273,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift lug plate, plate face, peak": [
+  48.005498760414476,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lock lug rib, mid-plane": [
+  22.902493893387966,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lock lug rib, plate face, peak": [
+  47.86110298986156,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift base tube, mid-plane": [
+  36.52928898065451,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift base tube, plate face, peak": [
+  42.63732536196589,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, front, mid-plane": [
+  30.76429703038962,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: base plate, front, plate face, peak": [
+  35.931288610370615,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder cheek, inner eye, mid-plane": [
+  16.263365876567228,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: shoulder cheek, inner eye, plate face, peak": [
+  27.677920297703775,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: rake post box, mid-plane": [
+  16.807077724504914,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: rake post box, plate face, peak": [
+  22.43986435598973,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift base strap, mid-plane": [
+  16.789755400210122,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift base strap, plate face, peak": [
+  19.941700279627412,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift lug plate, eye, mid-plane": [
+  13.350242245596217,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift lug plate, eye, plate face, peak": [
+  18.646341367294443,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift base tube, side, mid-plane": [
+  9.66941868574455,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift base tube, side, plate face, peak": [
+  17.932749836741568,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: rake post box, top, mid-plane": [
+  8.597862075788447,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: rake post box, top, plate face, peak": [
+  9.12304425837252,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift lug flange, mid-plane": [
+  4.039168580247984,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +y (left), cab at 1023 kN x 1.2: lift lug flange, plate face, peak": [
+  5.950786367731884,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam edge, mid-plane": [
+  656.7481531675527,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam web, plate face, peak": [
-  822.5849836529146,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam edge, plate face, peak": [
+  687.4230290728203,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam edge, mid-plane": [
-  623.465075211912,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: hook ring, mid-plane": [
+  264.61182641325024,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: hook ring, plate face, peak": [
+  593.2097548028612,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: hook foot, mid-plane": [
+  349.212736864815,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: hook foot, plate face, peak": [
+  537.5450331100956,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam web, mid-plane": [
+  500.03763326048323,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam edge, plate face, peak": [
-  654.5326407160394,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam web, plate face, peak": [
+  519.0591032520293,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cross plate, mid-plane": [
-  593.3749497144266,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cross plate, mid-plane": [
+  425.49088479790413,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cross plate, plate face, peak": [
-  629.9039850901299,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cross plate, plate face, peak": [
+  493.52866063115965,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: base plate, mid-plane": [
-  274.06132290471646,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, mid-plane": [
+  212.7152298756195,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: base plate, plate face, peak": [
-  616.8177595500609,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, plate face, peak": [
+  484.1560390486165,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: base plate, hook zone, mid-plane": [
-  307.2268373148739,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: base plate, hook zone, plate face, peak": [
-  595.4436977200506,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam flange, mid-plane": [
-  510.3388594602093,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam flange, mid-plane": [
+  420.11920967337636,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam flange, plate face, peak": [
-  578.8866340273363,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam flange, plate face, peak": [
+  449.45885719570543,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: base plate, middle, mid-plane": [
-  262.6725286600094,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: base plate, middle, plate face, peak": [
-  525.9059530422697,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: hook foot, mid-plane": [
-  255.9400196444333,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: hook foot, plate face, peak": [
-  512.1540149146316,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: hook ring, mid-plane": [
-  258.2513414988129,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: hook ring, plate face, peak": [
-  452.3483579728692,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: main plate, mid-plane": [
-  305.2980886092756,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: main plate, plate face, peak": [
-  444.84956569296673,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: base plate, ring seat, mid-plane": [
-  119.61591337362972,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: base plate, ring seat, plate face, peak": [
-  382.0613187518957,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam web, root, mid-plane": [
-  251.08882672413978,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam pad, mid-plane": [
+  320.99348238123594,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam web, root, plate face, peak": [
-  339.42599873454935,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam pad, plate face, peak": [
+  403.0552172828171,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam pad, mid-plane": [
-  261.326895780234,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: main plate, mid-plane": [
+  176.6841548207806,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: main plate, plate face, peak": [
+  384.1324848504002,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cross plate flange, mid-plane": [
+  239.15978416743383,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cross plate flange, plate face, peak": [
+  367.34827599187037,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, hook zone, mid-plane": [
+  168.45177227422337,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, hook zone, plate face, peak": [
+  351.8889195249476,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam diaphragm, mid-plane": [
+  297.13030776289725,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam pad, plate face, peak": [
-  306.78943465650764,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam diaphragm, plate face, peak": [
+  328.25022506367634,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: shoulder cheek, mid-plane": [
-  138.44212325493135,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: hose plate, mid-plane": [
+  230.7088649977172,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: shoulder cheek, plate face, peak": [
-  279.0357738959995,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: hose plate, plate face, peak": [
+  236.6811496428291,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cheek rear rib, mid-plane": [
-  126.35541474785904,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, middle, mid-plane": [
+  103.23947152296108,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cheek rear rib, plate face, peak": [
-  264.4625384638312,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, middle, plate face, peak": [
+  213.92106626745118,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam diaphragm, mid-plane": [
-  216.47464208538037,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam web, root, mid-plane": [
+  136.69667756585147,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: cab beam diaphragm, plate face, peak": [
-  242.9142597091791,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cab beam web, root, plate face, peak": [
+  196.61700821898782,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: top cap, mid-plane": [
-  185.52594980055508,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, ring seat, mid-plane": [
+  86.59819646888053,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: top cap, plate face, peak": [
-  216.4939814115208,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, ring seat, plate face, peak": [
+  185.53883608493433,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: crank tube, mid-plane": [
-  58.62184744982646,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: top cap, mid-plane": [
+  173.98742758887187,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: crank tube, plate face, peak": [
-  203.37620451277127,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: top cap, plate face, peak": [
+  179.63548656366183,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: shoulder rib, mid-plane": [
-  109.07500535060008,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder shelf, mid-plane": [
+  126.49533876446719,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: shoulder rib, plate face, peak": [
-  146.61814188049757,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder shelf, plate face, peak": [
+  144.76452366964253,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: shoulder shelf, mid-plane": [
-  70.99395016345841,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, inner, mid-plane": [
+  82.55570062492265,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: shoulder shelf, plate face, peak": [
-  98.93125028865127,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, inner, plate face, peak": [
+  131.53768609027392,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: lift lug plate, mid-plane": [
-  65.23929514308075,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cheek rear rib, mid-plane": [
+  62.71935607550538,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: lift lug plate, plate face, peak": [
-  90.89577945191529,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: cheek rear rib, plate face, peak": [
+  123.33047950296766,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: lift base tube, mid-plane": [
-  36.31001462589796,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder cheek, mid-plane": [
+  61.547328354431585,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: lift base tube, plate face, peak": [
-  52.65438148155687,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder cheek, plate face, peak": [
+  114.39224837759926,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: base plate, front, mid-plane": [
-  38.02544312690925,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift lug flange, lower, mid-plane": [
+  38.44136209093176,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: base plate, front, plate face, peak": [
-  49.17578073458146,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift lug flange, lower, plate face, peak": [
+  107.84807157166557,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: rake post box, mid-plane": [
-  22.082648165237636,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: crank tube, mid-plane": [
+  51.366346698653985,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: rake post box, plate face, peak": [
-  41.64902219322054,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: crank tube, plate face, peak": [
+  97.7521495945609,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: rake post box, top, mid-plane": [
-  17.553601011739758,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder cheek, fillet, mid-plane": [
+  39.31948980744003,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -y (right), cab at 1209 kN x 1.2: rake post box, top, plate face, peak": [
-  21.887366441072373,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder cheek, fillet, plate face, peak": [
+  71.63370082161829,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam edge, mid-plane": [
-  691.8468992196873,
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, front part, mid-plane": [
+  35.014319124179195,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, front part, plate face, peak": [
+  70.62279281634186,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder rib, mid-plane": [
+  53.23118570018862,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder rib, plate face, peak": [
+  69.56867125552613,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder cheek, eye block, mid-plane": [
+  36.07676608616186,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder cheek, eye block, plate face, peak": [
+  65.30127724045674,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift lug plate, mid-plane": [
+  21.563320594326786,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift lug plate, plate face, peak": [
+  54.931253569489975,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lock lug rib, mid-plane": [
+  22.430810400465397,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lock lug rib, plate face, peak": [
+  45.408949507218615,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift base tube, mid-plane": [
+  35.25331032475171,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift base tube, plate face, peak": [
+  41.757429177217766,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, front, mid-plane": [
+  28.953620982983853,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: base plate, front, plate face, peak": [
+  36.38567145941026,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder cheek, inner eye, mid-plane": [
+  20.399772316389637,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: shoulder cheek, inner eye, plate face, peak": [
+  27.448486118461716,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: rake post box, mid-plane": [
+  16.389917052761945,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: rake post box, plate face, peak": [
+  23.619662319887443,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift base strap, mid-plane": [
+  16.437301838201304,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift base strap, plate face, peak": [
+  19.803211245138694,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift lug plate, eye, mid-plane": [
+  13.193856896754488,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift lug plate, eye, plate face, peak": [
+  18.316593164566452,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift base tube, side, mid-plane": [
+  8.201798831040941,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift base tube, side, plate face, peak": [
+  15.308103832559324,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: rake post box, top, mid-plane": [
+  8.90904684618317,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: rake post box, top, plate face, peak": [
+  9.455031842689502,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift lug flange, mid-plane": [
+  4.240421540910141,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -y (right), cab at 1023 kN x 1.2: lift lug flange, plate face, peak": [
+  5.741240244214037,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam edge, mid-plane": [
+  553.2136718693362,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam edge, plate face, peak": [
-  770.550209634131,
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam edge, plate face, peak": [
+  609.3504433093667,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam flange, mid-plane": [
-  570.6353864420432,
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam flange, mid-plane": [
+  478.07762527021674,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam flange, plate face, peak": [
-  649.4221400198961,
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam flange, plate face, peak": [
+  550.2181166490465,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam web, mid-plane": [
-  504.7892756054535,
+ "roll-over to +x, cab at 684 kN x 1.2: hook ring, mid-plane": [
+  167.99348521331777,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: hook ring, plate face, peak": [
+  486.17501061834673,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: main plate, mid-plane": [
+  150.39685052893745,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: main plate, plate face, peak": [
+  401.7280536567283,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam web, mid-plane": [
+  302.8638257107952,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam web, plate face, peak": [
-  556.8591672174473,
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam web, plate face, peak": [
+  331.4781568967351,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: base plate, hook zone, mid-plane": [
-  166.48129271006908,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +x, cab at 809 kN x 1.2: base plate, hook zone, plate face, peak": [
-  441.9939281534468,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam web, root, mid-plane": [
-  260.3684816759062,
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam pad, mid-plane": [
+  242.964286312117,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam web, root, plate face, peak": [
-  388.31414595189983,
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam pad, plate face, peak": [
+  264.32355650755875,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: base plate, middle, mid-plane": [
-  193.64628214312648,
-  650.0,
+ "roll-over to +x, cab at 684 kN x 1.2: hook foot, mid-plane": [
+  160.08946357784038,
+  null,
   "MPa",
-  "OK"
+  ""
  ],
- "roll-over to +x, cab at 809 kN x 1.2: base plate, middle, plate face, peak": [
-  370.6855824865062,
-  650.0,
+ "roll-over to +x, cab at 684 kN x 1.2: hook foot, plate face, peak": [
+  261.46388238257407,
+  null,
   "MPa",
-  "OK"
+  ""
  ],
- "roll-over to +x, cab at 809 kN x 1.2: shoulder cheek, mid-plane": [
-  224.57058533796868,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +x, cab at 809 kN x 1.2: shoulder cheek, plate face, peak": [
-  331.129000141508,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +x, cab at 809 kN x 1.2: hook foot, mid-plane": [
-  129.85135952906396,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +x, cab at 809 kN x 1.2: hook foot, plate face, peak": [
-  312.2845787317381,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +x, cab at 809 kN x 1.2: main plate, mid-plane": [
-  215.0147019577179,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +x, cab at 809 kN x 1.2: main plate, plate face, peak": [
-  298.1521307512607,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam pad, mid-plane": [
-  259.8961182671229,
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam web, root, mid-plane": [
+  131.17191685047712,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam pad, plate face, peak": [
-  291.8842935922431,
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam web, root, plate face, peak": [
+  226.78946765302368,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cheek rear rib, mid-plane": [
-  139.1267260934358,
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, hook zone, mid-plane": [
+  155.47653751124446,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cheek rear rib, plate face, peak": [
-  263.62384543984155,
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, hook zone, plate face, peak": [
+  215.78516354778796,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: shoulder rib, mid-plane": [
-  217.695547562954,
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, middle, mid-plane": [
+  90.08617154022352,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: shoulder rib, plate face, peak": [
-  249.55904326653746,
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, middle, plate face, peak": [
+  177.18949983134908,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: hook ring, mid-plane": [
-  113.85394686114276,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +x, cab at 809 kN x 1.2: hook ring, plate face, peak": [
-  248.88764342430426,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam diaphragm, mid-plane": [
-  139.75581329983348,
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam diaphragm, mid-plane": [
+  171.67067351507345,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cab beam diaphragm, plate face, peak": [
-  207.49797369218493,
+ "roll-over to +x, cab at 684 kN x 1.2: cab beam diaphragm, plate face, peak": [
+  175.0059624452209,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: lift base tube, mid-plane": [
-  109.37879310616796,
+ "roll-over to +x, cab at 684 kN x 1.2: lock lug rib, mid-plane": [
+  84.9314882524737,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: lift base tube, plate face, peak": [
-  165.93441245693268,
+ "roll-over to +x, cab at 684 kN x 1.2: lock lug rib, plate face, peak": [
+  169.9064476290957,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: base plate, front, mid-plane": [
-  127.55179264094468,
+ "roll-over to +x, cab at 684 kN x 1.2: hose plate, mid-plane": [
+  143.75977402362403,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: base plate, front, plate face, peak": [
-  160.0066084141327,
+ "roll-over to +x, cab at 684 kN x 1.2: hose plate, plate face, peak": [
+  146.15865233860202,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: base plate, mid-plane": [
-  104.8962108437616,
+ "roll-over to +x, cab at 684 kN x 1.2: cross plate, mid-plane": [
+  93.441471462836,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: base plate, plate face, peak": [
-  159.15600289516868,
+ "roll-over to +x, cab at 684 kN x 1.2: cross plate, plate face, peak": [
+  138.4795405923055,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cross plate, mid-plane": [
-  122.77653853275508,
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder shelf, mid-plane": [
+  125.43951587707146,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: cross plate, plate face, peak": [
-  143.60991707812752,
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder shelf, plate face, peak": [
+  138.1850319251678,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: shoulder shelf, mid-plane": [
-  129.57524637447835,
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder rib, mid-plane": [
+  109.24096024704755,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: shoulder shelf, plate face, peak": [
-  139.49038873895813,
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder rib, plate face, peak": [
+  126.36028460501718,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: base plate, ring seat, mid-plane": [
-  59.41917972569727,
+ "roll-over to +x, cab at 684 kN x 1.2: top cap, mid-plane": [
+  113.45847014748814,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: base plate, ring seat, plate face, peak": [
-  134.4981644463507,
+ "roll-over to +x, cab at 684 kN x 1.2: top cap, plate face, peak": [
+  119.48065333943853,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: lift lug plate, mid-plane": [
-  111.18317969558575,
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, mid-plane": [
+  56.03384614280386,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: lift lug plate, plate face, peak": [
-  123.26509478025751,
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, plate face, peak": [
+  114.99477553112823,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: top cap, mid-plane": [
-  107.90531555121521,
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder cheek, eye block, mid-plane": [
+  47.88146216160903,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: top cap, plate face, peak": [
-  121.9803400027708,
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder cheek, eye block, plate face, peak": [
+  102.27998876482518,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: crank tube, mid-plane": [
-  35.39696130055289,
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder cheek, mid-plane": [
+  44.080005275650635,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: crank tube, plate face, peak": [
-  71.39025814242336,
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder cheek, plate face, peak": [
+  95.01682064642165,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: rake post box, top, mid-plane": [
-  36.26301801371352,
+ "roll-over to +x, cab at 684 kN x 1.2: cheek rear rib, mid-plane": [
+  60.79241087354063,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: rake post box, top, plate face, peak": [
-  56.45438173603043,
+ "roll-over to +x, cab at 684 kN x 1.2: cheek rear rib, plate face, peak": [
+  89.68655057202903,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: rake post box, mid-plane": [
-  46.062105517719814,
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, inner, mid-plane": [
+  75.20540701403475,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to +x, cab at 809 kN x 1.2: rake post box, plate face, peak": [
-  55.665099225616196,
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, inner, plate face, peak": [
+  87.83349714157916,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam edge, mid-plane": [
-  705.7303138462263,
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder cheek, fillet, mid-plane": [
+  66.89911077826906,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder cheek, fillet, plate face, peak": [
+  86.13286671036393,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, ring seat, mid-plane": [
+  32.912695362610826,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, ring seat, plate face, peak": [
+  81.50329168576523,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift lug plate, mid-plane": [
+  55.304662114651684,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift lug plate, plate face, peak": [
+  78.24052067552881,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: cross plate flange, mid-plane": [
+  59.63134862819428,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: cross plate flange, plate face, peak": [
+  77.86227188252487,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: crank tube, mid-plane": [
+  41.29911056694036,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: crank tube, plate face, peak": [
+  65.86353782451569,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, front part, mid-plane": [
+  25.364580473757158,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, front part, plate face, peak": [
+  61.77293178156434,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift base tube, mid-plane": [
+  41.11113219636722,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift base tube, plate face, peak": [
+  52.94217460629074,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, front, mid-plane": [
+  31.216835930426836,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: base plate, front, plate face, peak": [
+  39.28493224823454,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder cheek, inner eye, mid-plane": [
+  32.59242745870484,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: shoulder cheek, inner eye, plate face, peak": [
+  35.97278493147231,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: rake post box, mid-plane": [
+  25.16764965610906,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: rake post box, plate face, peak": [
+  34.43468201096336,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift base strap, mid-plane": [
+  19.963646654902316,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift base strap, plate face, peak": [
+  27.959935157982667,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift lug plate, eye, mid-plane": [
+  18.364280703959505,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift lug plate, eye, plate face, peak": [
+  25.499135061796874,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift lug flange, lower, mid-plane": [
+  16.693281695459174,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift lug flange, lower, plate face, peak": [
+  18.473479640903204,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift base tube, side, mid-plane": [
+  9.44543876154841,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift base tube, side, plate face, peak": [
+  17.08773437672297,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: rake post box, top, mid-plane": [
+  12.523479545062425,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: rake post box, top, plate face, peak": [
+  13.544603164755525,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift lug flange, mid-plane": [
+  3.9092776511328693,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to +x, cab at 684 kN x 1.2: lift lug flange, plate face, peak": [
+  6.0342105095962335,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam edge, mid-plane": [
+  553.7731625288801,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam edge, plate face, peak": [
-  784.2010897301554,
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam edge, plate face, peak": [
+  609.4620751912312,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam flange, mid-plane": [
-  582.3800508548887,
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam flange, mid-plane": [
+  478.7019478730354,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam flange, plate face, peak": [
-  662.7194030291008,
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam flange, plate face, peak": [
+  551.213678101711,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam web, mid-plane": [
-  505.80169564439814,
+ "roll-over to -x, cab at 684 kN x 1.2: main plate, mid-plane": [
+  133.6414707429813,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: main plate, plate face, peak": [
+  404.32295007222393,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: hook ring, mid-plane": [
+  167.46563433878237,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: hook ring, plate face, peak": [
+  347.6842263382626,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam web, mid-plane": [
+  306.965659745294,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam web, plate face, peak": [
-  566.3318303701949,
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam web, plate face, peak": [
+  335.63550822169015,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam web, root, mid-plane": [
-  261.8026984753712,
+ "roll-over to -x, cab at 684 kN x 1.2: hook foot, mid-plane": [
+  142.0693579076408,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: hook foot, plate face, peak": [
+  281.8212977879318,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam pad, mid-plane": [
+  253.99443610386004,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam web, root, plate face, peak": [
-  391.81687772949886,
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam pad, plate face, peak": [
+  274.53335957140735,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: shoulder cheek, mid-plane": [
-  251.38103268897282,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -x, cab at 809 kN x 1.2: shoulder cheek, plate face, peak": [
-  357.7072284970003,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -x, cab at 809 kN x 1.2: main plate, mid-plane": [
-  178.32012627618278,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -x, cab at 809 kN x 1.2: main plate, plate face, peak": [
-  308.8551576544065,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam pad, mid-plane": [
-  274.3115455179818,
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam web, root, mid-plane": [
+  131.43818057265824,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam pad, plate face, peak": [
-  304.5693232093198,
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam web, root, plate face, peak": [
+  227.3907972689205,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: hook foot, mid-plane": [
-  111.98079583316546,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -x, cab at 809 kN x 1.2: hook foot, plate face, peak": [
-  275.23845880081103,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -x, cab at 809 kN x 1.2: shoulder rib, mid-plane": [
-  217.0589543512095,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -x, cab at 809 kN x 1.2: shoulder rib, plate face, peak": [
-  257.446258482174,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -x, cab at 809 kN x 1.2: cheek rear rib, mid-plane": [
-  125.51949175581505,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -x, cab at 809 kN x 1.2: cheek rear rib, plate face, peak": [
-  246.86375949546132,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam diaphragm, mid-plane": [
-  141.1927738793527,
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam diaphragm, mid-plane": [
+  171.42853834875274,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cab beam diaphragm, plate face, peak": [
-  211.56036845202246,
+ "roll-over to -x, cab at 684 kN x 1.2: cab beam diaphragm, plate face, peak": [
+  175.63402214780618,
   860.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: base plate, hook zone, mid-plane": [
-  121.15174176743963,
+ "roll-over to -x, cab at 684 kN x 1.2: lock lug rib, mid-plane": [
+  88.69325250069775,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: base plate, hook zone, plate face, peak": [
-  209.28072689376557,
+ "roll-over to -x, cab at 684 kN x 1.2: lock lug rib, plate face, peak": [
+  173.49039356025682,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: hook ring, mid-plane": [
-  89.58072567237213,
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, hook zone, mid-plane": [
+  78.7829710811049,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: hook ring, plate face, peak": [
-  183.4450973027497,
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, hook zone, plate face, peak": [
+  157.65415183831132,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: base plate, middle, mid-plane": [
-  105.08673833348126,
+ "roll-over to -x, cab at 684 kN x 1.2: hose plate, mid-plane": [
+  141.58788123632294,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: base plate, middle, plate face, peak": [
-  182.81615393343066,
+ "roll-over to -x, cab at 684 kN x 1.2: hose plate, plate face, peak": [
+  144.02910763399146,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: lift base tube, mid-plane": [
-  117.366054388412,
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder shelf, mid-plane": [
+  124.24841286451873,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: lift base tube, plate face, peak": [
-  178.0686668449419,
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder shelf, plate face, peak": [
+  135.75529848189157,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: base plate, mid-plane": [
-  115.57749523927754,
+ "roll-over to -x, cab at 684 kN x 1.2: top cap, mid-plane": [
+  127.22752993921537,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: base plate, plate face, peak": [
-  168.80049714336354,
+ "roll-over to -x, cab at 684 kN x 1.2: top cap, plate face, peak": [
+  134.0114976433997,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: base plate, front, mid-plane": [
-  117.91758484312496,
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, mid-plane": [
+  62.99737233848574,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: base plate, front, plate face, peak": [
-  150.68732978457768,
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, plate face, peak": [
+  126.0395512484669,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cross plate, mid-plane": [
-  120.21117661781962,
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder rib, mid-plane": [
+  105.72018739507944,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: cross plate, plate face, peak": [
-  146.4783480130745,
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder rib, plate face, peak": [
+  122.24146906049036,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: shoulder shelf, mid-plane": [
-  129.53957893469007,
+ "roll-over to -x, cab at 684 kN x 1.2: cross plate, mid-plane": [
+  84.4299573548144,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: shoulder shelf, plate face, peak": [
-  139.15105516319537,
+ "roll-over to -x, cab at 684 kN x 1.2: cross plate, plate face, peak": [
+  113.82794285991275,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: lift lug plate, mid-plane": [
-  110.78519232708763,
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder cheek, eye block, mid-plane": [
+  53.36099236222777,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: lift lug plate, plate face, peak": [
-  128.06419634016328,
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder cheek, eye block, plate face, peak": [
+  106.47138267362533,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: top cap, mid-plane": [
-  111.78480446692261,
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder cheek, fillet, mid-plane": [
+  80.02940365968327,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: top cap, plate face, peak": [
-  125.55996909391278,
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder cheek, fillet, plate face, peak": [
+  102.00890707734993,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: base plate, ring seat, mid-plane": [
-  42.337805583091246,
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, middle, mid-plane": [
+  60.00077977639517,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: base plate, ring seat, plate face, peak": [
-  106.4829389531671,
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, middle, plate face, peak": [
+  95.81013768595407,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: crank tube, mid-plane": [
-  39.658788984788565,
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder cheek, mid-plane": [
+  67.32899881510984,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: crank tube, plate face, peak": [
-  73.222578571968,
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder cheek, plate face, peak": [
+  93.21154939613537,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: rake post box, top, mid-plane": [
-  40.96013748985133,
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, ring seat, mid-plane": [
+  37.59676620252796,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: rake post box, top, plate face, peak": [
-  63.431029884950874,
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, ring seat, plate face, peak": [
+  81.42351225821679,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: rake post box, mid-plane": [
-  49.77951204418848,
+ "roll-over to -x, cab at 684 kN x 1.2: cross plate flange, mid-plane": [
+  61.72843147562577,
   650.0,
   "MPa",
   "OK"
  ],
- "roll-over to -x, cab at 809 kN x 1.2: rake post box, plate face, peak": [
-  58.58400441484091,
+ "roll-over to -x, cab at 684 kN x 1.2: cross plate flange, plate face, peak": [
+  80.29799491835311,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: base plate, middle, mid-plane": [
-  225.3545996083549,
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, inner, mid-plane": [
+  69.46160148734236,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: base plate, middle, plate face, peak": [
-  552.5323553409819,
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, inner, plate face, peak": [
+  78.30895182099188,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: base plate, hook zone, mid-plane": [
-  284.5711278524815,
+ "roll-over to -x, cab at 684 kN x 1.2: lift lug plate, mid-plane": [
+  57.61037088223022,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: base plate, hook zone, plate face, peak": [
-  506.11316785020233,
+ "roll-over to -x, cab at 684 kN x 1.2: lift lug plate, plate face, peak": [
+  77.74114929834055,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: cross plate, mid-plane": [
-  324.3234002418775,
+ "roll-over to -x, cab at 684 kN x 1.2: crank tube, mid-plane": [
+  51.71320022471041,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: cross plate, plate face, peak": [
-  498.23415992623984,
+ "roll-over to -x, cab at 684 kN x 1.2: crank tube, plate face, peak": [
+  75.1791868190001,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: main plate, mid-plane": [
-  219.88552687168675,
+ "roll-over to -x, cab at 684 kN x 1.2: cheek rear rib, mid-plane": [
+  52.29160921935278,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: main plate, plate face, peak": [
-  411.1073366669428,
+ "roll-over to -x, cab at 684 kN x 1.2: cheek rear rib, plate face, peak": [
+  73.21429024202216,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: hook ring, mid-plane": [
-  217.56518701654952,
+ "roll-over to -x, cab at 684 kN x 1.2: lift base tube, mid-plane": [
+  39.40125692461953,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: hook ring, plate face, peak": [
-  409.44850562227543,
+ "roll-over to -x, cab at 684 kN x 1.2: lift base tube, plate face, peak": [
+  51.78241966610047,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, front part, mid-plane": [
+  21.655811931990634,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, front part, plate face, peak": [
+  35.92610045409515,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, front, mid-plane": [
+  28.268268965395215,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: base plate, front, plate face, peak": [
+  34.60383003383125,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: rake post box, mid-plane": [
+  25.4908639615775,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: rake post box, plate face, peak": [
+  34.06687569911817,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder cheek, inner eye, mid-plane": [
+  26.844414542596155,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: shoulder cheek, inner eye, plate face, peak": [
+  33.291427499193276,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: lift base strap, mid-plane": [
+  20.26679857676658,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: lift base strap, plate face, peak": [
+  28.19588645011601,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: lift lug plate, eye, mid-plane": [
+  17.74016705963983,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: lift lug plate, eye, plate face, peak": [
+  24.672500515376317,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: lift lug flange, lower, mid-plane": [
+  14.166378229265275,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: lift lug flange, lower, plate face, peak": [
+  17.32878309650932,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: rake post box, top, mid-plane": [
+  14.577028850423451,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: rake post box, top, plate face, peak": [
+  15.547779139060172,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: lift base tube, side, mid-plane": [
+  9.290354109669686,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: lift base tube, side, plate face, peak": [
+  15.190613359189685,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: lift lug flange, mid-plane": [
+  3.57993984314646,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll-over to -x, cab at 684 kN x 1.2: lift lug flange, plate face, peak": [
+  5.7387012513916265,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: cab beam edge, mid-plane": [
-  386.57739710955804,
+  453.1072005164382,
   860.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: cab beam edge, plate face, peak": [
-  393.1625372548115,
+  462.14881614299236,
   860.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: cab beam web, mid-plane": [
-  364.2046441812181,
-  860.0,
-  "MPa",
-  "OK"
- ],
- "vertical 1 500 kN: cab beam web, plate face, peak": [
-  387.9157648502995,
-  860.0,
-  "MPa",
-  "OK"
- ],
- "vertical 1 500 kN: base plate, ring seat, mid-plane": [
-  89.20676154619933,
+ "vertical 1 500 kN: cross plate flange, mid-plane": [
+  245.22420469489478,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: base plate, ring seat, plate face, peak": [
-  378.01946577998234,
+ "vertical 1 500 kN: cross plate flange, plate face, peak": [
+  350.17839041614866,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: base plate, mid-plane": [
-  107.72201416215778,
+  108.64976412247914,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: base plate, plate face, peak": [
-  349.86982404149694,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "vertical 1 500 kN: hook foot, mid-plane": [
-  216.89844313085817,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "vertical 1 500 kN: hook foot, plate face, peak": [
-  308.0176322891789,
+  345.3726095139344,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: cab beam flange, mid-plane": [
-  245.7051761438438,
+  302.3542738233338,
   860.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: cab beam flange, plate face, peak": [
-  270.31890569722344,
+  328.7610676054707,
   860.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: shoulder cheek, mid-plane": [
-  128.40930473009357,
+ "vertical 1 500 kN: cross plate, mid-plane": [
+  264.7304488222177,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: shoulder cheek, plate face, peak": [
-  246.13099247792508,
+ "vertical 1 500 kN: cross plate, plate face, peak": [
+  295.08936385275115,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: cheek rear rib, mid-plane": [
-  113.15377539417997,
+ "vertical 1 500 kN: base plate, hook zone, mid-plane": [
+  140.13165345686528,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: cheek rear rib, plate face, peak": [
-  236.2583645055091,
+ "vertical 1 500 kN: base plate, hook zone, plate face, peak": [
+  291.3548695987502,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: cab beam diaphragm, mid-plane": [
-  187.79858939321238,
+ "vertical 1 500 kN: cab beam web, mid-plane": [
+  271.76280360386625,
   860.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: cab beam diaphragm, plate face, peak": [
-  216.32533649125256,
+ "vertical 1 500 kN: cab beam web, plate face, peak": [
+  285.44604312045726,
   860.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: top cap, mid-plane": [
-  159.8520659713947,
-  650.0,
+ "vertical 1 500 kN: hook ring, mid-plane": [
+  165.77914794031716,
+  null,
   "MPa",
-  "OK"
+  ""
  ],
- "vertical 1 500 kN: top cap, plate face, peak": [
-  187.44308206819562,
-  650.0,
+ "vertical 1 500 kN: hook ring, plate face, peak": [
+  269.24769793517834,
+  null,
   "MPa",
-  "OK"
- ],
- "vertical 1 500 kN: crank tube, mid-plane": [
-  41.45696869144583,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "vertical 1 500 kN: crank tube, plate face, peak": [
-  176.52722350031982,
-  650.0,
-  "MPa",
-  "OK"
- ],
- "vertical 1 500 kN: cab beam web, root, mid-plane": [
-  111.57040082842347,
-  860.0,
-  "MPa",
-  "OK"
- ],
- "vertical 1 500 kN: cab beam web, root, plate face, peak": [
-  172.9395711751979,
-  860.0,
-  "MPa",
-  "OK"
+  ""
  ],
  "vertical 1 500 kN: cab beam pad, mid-plane": [
-  161.16094626023713,
+  220.57351036381806,
   860.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: cab beam pad, plate face, peak": [
-  172.78464944575396,
+  256.5090554779431,
   860.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: shoulder rib, mid-plane": [
-  64.55933241940524,
+ "vertical 1 500 kN: main plate, mid-plane": [
+  134.6710820231915,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: shoulder rib, plate face, peak": [
-  94.49993688771423,
+ "vertical 1 500 kN: main plate, plate face, peak": [
+  251.13916195839374,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: lift lug plate, mid-plane": [
-  38.13695251407064,
+ "vertical 1 500 kN: base plate, middle, mid-plane": [
+  124.66663530770475,
   650.0,
   "MPa",
   "OK"
  ],
- "vertical 1 500 kN: lift lug plate, plate face, peak": [
-  61.17561650419483,
+ "vertical 1 500 kN: base plate, middle, plate face, peak": [
+  250.26895275968982,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: hose plate, mid-plane": [
+  201.37634835095756,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: hose plate, plate face, peak": [
+  205.85432193304501,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: cab beam diaphragm, mid-plane": [
+  167.4052491338891,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: cab beam diaphragm, plate face, peak": [
+  181.0295823832801,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: top cap, mid-plane": [
+  149.5298023288587,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: top cap, plate face, peak": [
+  155.58519286936766,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: base plate, ring seat, mid-plane": [
+  60.272350885820444,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: base plate, ring seat, plate face, peak": [
+  149.18161091388296,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: base plate, inner, mid-plane": [
+  99.83382180645755,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: base plate, inner, plate face, peak": [
+  130.6625334007602,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: cheek rear rib, mid-plane": [
+  55.23502194994667,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: cheek rear rib, plate face, peak": [
+  121.13042249233075,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: hook foot, mid-plane": [
+  54.2725236970355,
+  null,
+  "MPa",
+  ""
+ ],
+ "vertical 1 500 kN: hook foot, plate face, peak": [
+  120.8476103762336,
+  null,
+  "MPa",
+  ""
+ ],
+ "vertical 1 500 kN: cab beam web, root, mid-plane": [
+  72.91842699737295,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: cab beam web, root, plate face, peak": [
+  106.95697228312532,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: crank tube, mid-plane": [
+  79.06716484992543,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: crank tube, plate face, peak": [
+  101.08896135405482,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: shoulder cheek, mid-plane": [
+  46.02096664236292,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: shoulder cheek, plate face, peak": [
+  94.9775138232418,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift lug flange, lower, mid-plane": [
+  39.244636356657004,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift lug flange, lower, plate face, peak": [
+  89.67968222532461,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: shoulder shelf, mid-plane": [
-  40.54777395266037,
+  67.36575292227631,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: shoulder shelf, plate face, peak": [
-  56.61566125205916,
+  75.37013922573409,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lock lug rib, mid-plane": [
+  30.707589625365845,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lock lug rib, plate face, peak": [
+  60.8816823537699,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: shoulder rib, mid-plane": [
+  44.39381091972119,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: shoulder rib, plate face, peak": [
+  55.45857341287668,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: base plate, front part, mid-plane": [
+  30.881905543512904,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: base plate, front part, plate face, peak": [
+  46.54573125147557,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: shoulder cheek, fillet, mid-plane": [
+  23.238076158600265,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: shoulder cheek, fillet, plate face, peak": [
+  42.31200218476193,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: shoulder cheek, eye block, mid-plane": [
+  19.367528109560595,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: shoulder cheek, eye block, plate face, peak": [
+  40.01078677893035,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift lug plate, mid-plane": [
+  12.79583251235669,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift lug plate, plate face, peak": [
+  39.66441802183811,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: base plate, front, mid-plane": [
-  25.377530080731695,
+  28.096906961208756,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: base plate, front, plate face, peak": [
-  30.112302024677156,
+  32.33734806273905,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: lift base tube, mid-plane": [
-  17.958497560775893,
+  20.484083363204583,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: lift base tube, plate face, peak": [
-  26.778757396848036,
+  24.76577487087426,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: shoulder cheek, inner eye, mid-plane": [
+  13.222707427425783,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: shoulder cheek, inner eye, plate face, peak": [
+  18.69508872804996,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: rake post box, mid-plane": [
-  8.259284675440371,
+  11.458557293037368,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: rake post box, plate face, peak": [
-  9.333836520757734,
+  14.216088974523501,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift base tube, side, mid-plane": [
+  7.100500797251239,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift base tube, side, plate face, peak": [
+  12.516814451340299,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift base strap, mid-plane": [
+  9.607633980591782,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift base strap, plate face, peak": [
+  12.362814466570603,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift lug plate, eye, mid-plane": [
+  8.227200398782061,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift lug plate, eye, plate face, peak": [
+  12.203190307303426,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: rake post box, top, mid-plane": [
-  7.257983111203291,
+  5.022801213104955,
   650.0,
   "MPa",
   "OK"
  ],
  "vertical 1 500 kN: rake post box, top, plate face, peak": [
-  8.501109576426858,
+  5.333910329184212,
   650.0,
   "MPa",
   "OK"
  ],
+ "vertical 1 500 kN: lift lug flange, mid-plane": [
+  2.0292144022362684,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "vertical 1 500 kN: lift lug flange, plate face, peak": [
+  3.686746827069923,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook ring, mid-plane": [
+  519.6719179558563,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook ring, plate face, peak": [
+  1086.184898367048,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, hook zone, mid-plane": [
+  416.3382025154273,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, hook zone, plate face, peak": [
+  818.1896222968873,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook foot, mid-plane": [
+  470.1215810244034,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook foot, plate face, peak": [
+  747.0769793234546,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, middle, mid-plane": [
+  484.20677502917647,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, middle, plate face, peak": [
+  627.4033590539474,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, mid-plane": [
+  257.6991553195939,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, plate face, peak": [
+  586.2260740851391,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: main plate, mid-plane": [
+  432.1337123581323,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: main plate, plate face, peak": [
+  544.4920821980788,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder rib, mid-plane": [
+  228.92844247413362,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder rib, plate face, peak": [
+  496.21086124059843,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate flange, mid-plane": [
+  396.75673903224595,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate flange, plate face, peak": [
+  493.6033820898905,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lock lug rib, mid-plane": [
+  416.5927171258048,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lock lug rib, plate face, peak": [
+  424.65746946819957,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate, mid-plane": [
+  250.649238387033,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate, plate face, peak": [
+  405.85136355827626,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, mid-plane": [
+  219.7000127677412,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, plate face, peak": [
+  401.64646765098644,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, inner, mid-plane": [
+  318.57528811334197,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, inner, plate face, peak": [
+  400.0196189780771,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, fillet, mid-plane": [
+  298.3791906001312,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, fillet, plate face, peak": [
+  368.4052201284294,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, inner eye, mid-plane": [
+  265.03781348717956,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, inner eye, plate face, peak": [
+  362.4787486341635,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, mid-plane": [
+  332.9666002241518,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, plate face, peak": [
+  338.17644849358845,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, mid-plane": [
+  169.39153150187704,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, plate face, peak": [
+  335.05862977668716,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam edge, mid-plane": [
+  306.0253796410799,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam edge, plate face, peak": [
+  325.863794327575,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: crank tube, mid-plane": [
+  275.02790430402473,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: crank tube, plate face, peak": [
+  317.34646688617926,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hose plate, mid-plane": [
+  237.33147910942063,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hose plate, plate face, peak": [
+  312.2705438200964,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, ring seat, mid-plane": [
+  131.7118005561479,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, ring seat, plate face, peak": [
+  307.23583180146295,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam flange, mid-plane": [
+  272.6367696077946,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam flange, plate face, peak": [
+  306.4021206848744,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, mid-plane": [
+  253.90275694111259,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, plate face, peak": [
+  268.0609078662867,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, eye block, mid-plane": [
+  166.56665515660262,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, eye block, plate face, peak": [
+  266.7915930547199,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, root, mid-plane": [
+  139.33555698589842,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, root, plate face, peak": [
+  245.46502243188453,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front part, mid-plane": [
+  105.11665031689732,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front part, plate face, peak": [
+  243.20428558514803,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cheek rear rib, mid-plane": [
+  140.3520677149763,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cheek rear rib, plate face, peak": [
+  239.38417703292498,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, top, mid-plane": [
+  181.54172378007738,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, top, plate face, peak": [
+  183.44322196717255,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: top cap, mid-plane": [
+  174.17268501892997,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: top cap, plate face, peak": [
+  177.7526939423332,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam diaphragm, mid-plane": [
+  138.8471351486964,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam diaphragm, plate face, peak": [
+  159.33717547546962,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam pad, mid-plane": [
+  134.3154078683124,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam pad, plate face, peak": [
+  158.91842221362043,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, lower, mid-plane": [
+  137.27567047559938,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, lower, plate face, peak": [
+  154.1008668646064,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder shelf, mid-plane": [
+  100.71488935414716,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder shelf, plate face, peak": [
+  126.02387967336345,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, mid-plane": [
+  111.29384860936635,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, plate face, peak": [
+  118.48040202098204,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, eye, mid-plane": [
+  106.96612033559792,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, eye, plate face, peak": [
+  111.93557481906338,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, side, mid-plane": [
+  88.20213281643983,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, side, plate face, peak": [
+  106.29376569927312,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base strap, mid-plane": [
+  78.33738424331794,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base strap, plate face, peak": [
+  92.85783928712263,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, mid-plane": [
+  69.84635030428774,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, plate face, peak": [
+  87.27470450184504,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front, mid-plane": [
+  66.177162059759,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, sideways, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front, plate face, peak": [
+  85.31272683242824,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook ring, mid-plane": [
+  474.56604018675245,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook ring, plate face, peak": [
+  1090.0121193106297,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, hook zone, mid-plane": [
+  429.4203731114386,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, hook zone, plate face, peak": [
+  725.367102092165,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook foot, mid-plane": [
+  451.6667334911535,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook foot, plate face, peak": [
+  716.8621564097826,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, mid-plane": [
+  260.55445361849354,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, plate face, peak": [
+  592.8405599790724,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, middle, mid-plane": [
+  373.9235249490979,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, middle, plate face, peak": [
+  592.6768626368128,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: main plate, mid-plane": [
+  393.4375305083342,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: main plate, plate face, peak": [
+  518.6284578566898,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam edge, mid-plane": [
+  435.0900185495339,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam edge, plate face, peak": [
+  473.83266385714205,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder rib, mid-plane": [
+  194.8491371277825,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder rib, plate face, peak": [
+  463.1738560931975,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate, mid-plane": [
+  295.28387831573247,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate, plate face, peak": [
+  458.8639875051862,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lock lug rib, mid-plane": [
+  423.8880874119145,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lock lug rib, plate face, peak": [
+  431.1663303711837,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam flange, mid-plane": [
+  375.08884920155236,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam flange, plate face, peak": [
+  419.01677676599917,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, inner, mid-plane": [
+  298.04398929018527,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, inner, plate face, peak": [
+  370.0960758437666,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, fillet, mid-plane": [
+  285.0944932117133,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, fillet, plate face, peak": [
+  360.5923662810308,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, mid-plane": [
+  195.4046610022356,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, plate face, peak": [
+  360.3198252895692,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, inner eye, mid-plane": [
+  264.5907781126379,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, inner eye, plate face, peak": [
+  356.62278003378776,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate flange, mid-plane": [
+  266.3920691163622,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate flange, plate face, peak": [
+  343.2761784082611,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, mid-plane": [
+  210.36978612220867,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, plate face, peak": [
+  331.1183460076221,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, mid-plane": [
+  221.4114892627992,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, plate face, peak": [
+  326.7646796961471,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, ring seat, mid-plane": [
+  135.49951590729523,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, ring seat, plate face, peak": [
+  314.6795040578296,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hose plate, mid-plane": [
+  221.00871701458166,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hose plate, plate face, peak": [
+  307.9278873052412,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: crank tube, mid-plane": [
+  266.61621003499084,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: crank tube, plate face, peak": [
+  303.3794073491959,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, eye block, mid-plane": [
+  164.30335046731807,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, eye block, plate face, peak": [
+  295.0996032218224,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front part, mid-plane": [
+  112.33424072827322,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front part, plate face, peak": [
+  253.58306640840993,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, root, mid-plane": [
+  144.6394641192275,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, root, plate face, peak": [
+  246.69031720085252,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, top, mid-plane": [
+  212.97683236893425,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, top, plate face, peak": [
+  229.48968532574952,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, mid-plane": [
+  177.08697605319134,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, plate face, peak": [
+  227.5863612244395,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam pad, mid-plane": [
+  212.54034695706537,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam pad, plate face, peak": [
+  227.07916539001604,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cheek rear rib, mid-plane": [
+  129.8232951129774,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cheek rear rib, plate face, peak": [
+  211.34277005806018,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, lower, mid-plane": [
+  114.61657622287309,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, lower, plate face, peak": [
+  199.56203601639922,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder shelf, mid-plane": [
+  154.10100566553095,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder shelf, plate face, peak": [
+  171.5211631967963,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: top cap, mid-plane": [
+  140.99047549159465,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: top cap, plate face, peak": [
+  142.38041250716068,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam diaphragm, mid-plane": [
+  127.13165143124692,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam diaphragm, plate face, peak": [
+  134.74089637743822,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base strap, mid-plane": [
+  92.28913396459946,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base strap, plate face, peak": [
+  131.37521956504364,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, eye, mid-plane": [
+  96.18240575052418,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, eye, plate face, peak": [
+  124.81759078978034,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, mid-plane": [
+  87.07509247567167,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, plate face, peak": [
+  123.7366154394215,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, side, mid-plane": [
+  74.84556901879746,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, side, plate face, peak": [
+  102.95956132460957,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front, mid-plane": [
+  61.200424978021125,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front, plate face, peak": [
+  82.64250679536426,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, mid-plane": [
+  53.74942106644708,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, other side, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, plate face, peak": [
+  82.00191778880763,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook ring, mid-plane": [
+  187.4482292931016,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook ring, plate face, peak": [
+  809.243026732758,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, hook zone, mid-plane": [
+  372.1225470236796,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, hook zone, plate face, peak": [
+  614.7167306315936,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, middle, mid-plane": [
+  334.1480101924209,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, middle, plate face, peak": [
+  554.1803935396783,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook foot, mid-plane": [
+  263.5349649375261,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook foot, plate face, peak": [
+  409.9912686014544,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, mid-plane": [
+  208.7191431050342,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, plate face, peak": [
+  404.2405220594367,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam flange, mid-plane": [
+  280.7868245180713,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam flange, plate face, peak": [
+  308.0663977139144,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, mid-plane": [
+  237.6969472389929,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, plate face, peak": [
+  285.27289309372094,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, top, mid-plane": [
+  243.12451108661344,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, top, plate face, peak": [
+  265.62151817150084,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, ring seat, mid-plane": [
+  92.11788784912908,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, ring seat, plate face, peak": [
+  236.32986385592278,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder rib, mid-plane": [
+  118.80238490138854,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder rib, plate face, peak": [
+  231.6934596592392,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: main plate, mid-plane": [
+  216.49451980618474,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: main plate, plate face, peak": [
+  227.46713596237115,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam edge, mid-plane": [
+  206.23454530533084,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam edge, plate face, peak": [
+  211.77107835762035,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate, mid-plane": [
+  120.23743882919673,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate, plate face, peak": [
+  202.71144030885011,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, fillet, mid-plane": [
+  175.66727459529505,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, fillet, plate face, peak": [
+  194.4110062803616,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder shelf, mid-plane": [
+  158.36979437552574,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder shelf, plate face, peak": [
+  181.9423211185248,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, eye block, mid-plane": [
+  150.97283572878123,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, eye block, plate face, peak": [
+  174.02438266340508,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, eye, mid-plane": [
+  144.34542279449096,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, eye, plate face, peak": [
+  167.10597586427744,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, inner, mid-plane": [
+  132.2727148352372,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, inner, plate face, peak": [
+  162.18086369600692,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cheek rear rib, mid-plane": [
+  73.84283835214353,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cheek rear rib, plate face, peak": [
+  154.72428645922852,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, root, mid-plane": [
+  113.86993319419267,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, root, plate face, peak": [
+  154.1092976071428,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, mid-plane": [
+  102.95256845635022,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, plate face, peak": [
+  152.00315444024102,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: crank tube, mid-plane": [
+  119.01817801422274,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: crank tube, plate face, peak": [
+  151.94667110921154,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front part, mid-plane": [
+  73.8295208513983,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front part, plate face, peak": [
+  151.54162470044778,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hose plate, mid-plane": [
+  101.58044063612796,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hose plate, plate face, peak": [
+  148.82463195185443,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: top cap, mid-plane": [
+  143.6275634081195,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: top cap, plate face, peak": [
+  144.9906898186537,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, inner eye, mid-plane": [
+  133.21395059834845,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, inner eye, plate face, peak": [
+  141.24578507211396,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, mid-plane": [
+  119.75427762108528,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, plate face, peak": [
+  137.17863555415795,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front, mid-plane": [
+  101.9962105142664,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front, plate face, peak": [
+  134.3110071294039,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, side, mid-plane": [
+  101.2662062011653,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, side, plate face, peak": [
+  120.79754767579665,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base strap, mid-plane": [
+  72.76070003861481,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base strap, plate face, peak": [
+  112.66128844109292,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam pad, mid-plane": [
+  99.61223656064185,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam pad, plate face, peak": [
+  112.46978391488031,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, mid-plane": [
+  83.54391312226713,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, plate face, peak": [
+  104.54210576040508,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, mid-plane": [
+  93.7431582117085,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, plate face, peak": [
+  104.19566395582754,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, lower, mid-plane": [
+  77.18682061189101,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, lower, plate face, peak": [
+  95.85127595042177,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate flange, mid-plane": [
+  62.01278265441648,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate flange, plate face, peak": [
+  76.28811921621858,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam diaphragm, mid-plane": [
+  66.1756245336939,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam diaphragm, plate face, peak": [
+  72.76475168232399,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, mid-plane": [
+  51.71949480519859,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, plate face, peak": [
+  70.75194149122731,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lock lug rib, mid-plane": [
+  13.91634528736461,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, over the back, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lock lug rib, plate face, peak": [
+  14.822022886809101,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook ring, mid-plane": [
+  210.19788455795094,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook ring, plate face, peak": [
+  567.3742376216281,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook foot, mid-plane": [
+  256.82445388032176,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hook foot, plate face, peak": [
+  466.41866782277873,
+  null,
+  "MPa",
+  ""
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, hook zone, mid-plane": [
+  111.23311649309403,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, hook zone, plate face, peak": [
+  235.9311777183637,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, mid-plane": [
+  101.1805399466041,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, plate face, peak": [
+  134.77791187690661,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder rib, mid-plane": [
+  41.771604828130464,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder rib, plate face, peak": [
+  129.27675973029832,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, middle, mid-plane": [
+  69.00585517022301,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, middle, plate face, peak": [
+  108.15250337713921,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, mid-plane": [
+  71.37816269378554,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, plate face, peak": [
+  88.40208220596173,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam flange, mid-plane": [
+  78.42204593742723,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam flange, plate face, peak": [
+  86.47013865893801,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam edge, mid-plane": [
+  77.86426622572975,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam edge, plate face, peak": [
+  80.62834541398416,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, top, mid-plane": [
+  63.781000251360524,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: rake post box, top, plate face, peak": [
+  69.7308394527655,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: main plate, mid-plane": [
+  56.48865063400505,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: main plate, plate face, peak": [
+  58.844803863367986,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder shelf, mid-plane": [
+  48.38146154418805,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder shelf, plate face, peak": [
+  56.83965176398439,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate, mid-plane": [
+  42.611685733141684,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate, plate face, peak": [
+  56.38952504806043,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, eye, mid-plane": [
+  48.50335038335501,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, eye, plate face, peak": [
+  55.79130631240597,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, eye block, mid-plane": [
+  50.399749761305415,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, eye block, plate face, peak": [
+  54.7632214808974,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, fillet, mid-plane": [
+  45.55244062030343,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, fillet, plate face, peak": [
+  51.44768556256779,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, ring seat, mid-plane": [
+  27.57595631401311,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, ring seat, plate face, peak": [
+  51.27704071395872,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, mid-plane": [
+  32.366994052893794,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, plate face, peak": [
+  49.90485217722443,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, root, mid-plane": [
+  34.589314612021234,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, root, plate face, peak": [
+  46.158910353954525,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, mid-plane": [
+  38.47044495576669,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug plate, plate face, peak": [
+  45.16378808312802,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam pad, mid-plane": [
+  37.93678610505509,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam pad, plate face, peak": [
+  42.12681935685007,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, inner eye, mid-plane": [
+  39.05115152328927,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: shoulder cheek, inner eye, plate face, peak": [
+  41.54671196210493,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, inner, mid-plane": [
+  34.122475282847745,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, inner, plate face, peak": [
+  41.34237616577611,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front, mid-plane": [
+  30.423450076163594,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front, plate face, peak": [
+  41.33280386639088,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cheek rear rib, mid-plane": [
+  22.05330903651028,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cheek rear rib, plate face, peak": [
+  40.21891512112285,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hose plate, mid-plane": [
+  29.016605840286463,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: hose plate, plate face, peak": [
+  39.03493418094483,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, side, mid-plane": [
+  31.858013745873563,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, side, plate face, peak": [
+  38.391446334186504,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: crank tube, mid-plane": [
+  29.94084081565522,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: crank tube, plate face, peak": [
+  37.68248575361402,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, mid-plane": [
+  34.64681255371087,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam web, plate face, peak": [
+  37.66834464966958,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front part, mid-plane": [
+  22.827995213049693,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: base plate, front part, plate face, peak": [
+  37.02225575389297,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: top cap, mid-plane": [
+  36.64079383181662,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: top cap, plate face, peak": [
+  36.980142639145484,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base strap, mid-plane": [
+  23.566057767122217,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base strap, plate face, peak": [
+  35.76174461195378,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, mid-plane": [
+  26.519835983779416,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift base tube, plate face, peak": [
+  34.66554581645486,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, lower, mid-plane": [
+  24.12892877809447,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, lower, plate face, peak": [
+  31.177323025419234,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam diaphragm, mid-plane": [
+  23.4510783617622,
+  860.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cab beam diaphragm, plate face, peak": [
+  26.433903924076468,
+  1290.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, mid-plane": [
+  14.114329556178934,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lift lug flange, plate face, peak": [
+  24.233387720679588,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate flange, mid-plane": [
+  16.415697188224133,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: cross plate flange, plate face, peak": [
+  23.42721170477362,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lock lug rib, mid-plane": [
+  4.713466007699402,
+  650.0,
+  "MPa",
+  "OK"
+ ],
+ "roll on the outer frame, pull away, once, with plastic hinges in plate bending: surface limit 1.5 x yield: lock lug rib, plate face, peak": [
+  11.800400523765454,
+  975.0,
+  "MPa",
+  "OK"
+ ],
+ "fatigue, 3 000 h cutting with trips, damage, worst in shoulder cheek, eye block": [
+  1.0263116789867837,
+  1.0,
+  "-",
+  "FAIL"
+ ],
+ "toe fatigue": {
+  "shoulder cheek, eye block": 1.0263116789867837,
+  "shoulder cheek": 0.5994322520996215,
+  "main plate": 0.5229987566782965,
+  "lift lug plate": 0.48567698732643544,
+  "rake post box": 0.37939903510347184,
+  "base plate": 0.3243978590149787,
+  "base plate, ring seat": 0.2414500881976544,
+  "lift lug plate, eye": 0.14821312516885377,
+  "cross plate": 0.14385104528505893,
+  "shoulder cheek, fillet": 0.14146660489113078,
+  "base plate, front part": 0.1274431224979239,
+  "cab beam flange": 0.12689092983072817,
+  "lift base tube": 0.08936606559362376,
+  "hose plate": 0.07323917594768263,
+  "base plate, middle": 0.06125598830517287,
+  "cheek rear rib": 0.05207995121443991,
+  "base plate, inner": 0.041282924222311924,
+  "cab beam web, root": 0.022631692089861218,
+  "cross plate flange": 0.020331499819864464,
+  "lift lug flange": 0.016458960227191895,
+  "cab beam edge": 0.016005294110785485,
+  "top cap": 0.015212173180296926,
+  "shoulder cheek, inner eye": 0.013363486670680632,
+  "lift lug flange, lower": 0.004291173769507199,
+  "crank tube": 0.003637157675319403,
+  "lift base strap": 0.0035165991374518668,
+  "cab beam web": 0.002328607245589284,
+  "base plate, hook zone": 0.0022905583042563617,
+  "shoulder rib": 0.0010876164041191717,
+  "base plate, front": 0.0005324731854250061,
+  "shoulder shelf": 0.00010460934262455172,
+  "lift base tube, side": 3.328727780136749e-05,
+  "rake post box, top": 0.0,
+  "lock lug rib": 0.0,
+  "hook ring": 0.0,
+  "hook foot": 0.0,
+  "cab beam pad": 0.0,
+  "cab beam diaphragm": 0.0
+ },
  "mass": {
-  "base plate": 326.1305389412709,
-  "base plate, front": 96.4234193340595,
-  "base plate, hook zone": 633.8759838208932,
-  "base plate, middle": 168.71050623146806,
-  "base plate, ring seat": 153.37081750556138,
-  "cab beam diaphragm": 68.72832000000005,
-  "cab beam edge": 109.16367000000011,
-  "cab beam flange": 362.0999051485671,
-  "cab beam pad": 104.70330000000004,
-  "cab beam web": 304.2589350000003,
-  "cab beam web, root": 332.3108118750003,
-  "cheek rear rib": 69.46943850000005,
-  "crank tube": 118.42975882579266,
-  "cross plate": 426.2514831999997,
-  "hook foot": 158.84647206993128,
-  "hook ring": 378.82507001231875,
-  "lift base tube": 143.19813,
-  "lift lug plate": 315.7665377248061,
-  "main plate": 618.2191943749999,
-  "rake post box": 363.4128763392857,
-  "rake post box, top": 137.70774187499998,
-  "shoulder cheek": 1005.4951593025771,
-  "shoulder rib": 126.70370999999999,
-  "shoulder shelf": 49.187118749999996,
-  "top cap": 80.44680000000001,
-  "cab mount pads, 45 mm": 110.7792,
-  "deck and edge beam beside the cab, z 2.95": 74.8399375,
-  "side beam, right": 242.47080000000005,
+  "base plate": 272.63121796415743,
+  "base plate, front": 145.2080503475961,
+  "base plate, front part": 181.93443950108306,
+  "base plate, hook zone": 315.7749348612301,
+  "base plate, inner": 154.8297278747987,
+  "base plate, middle": 323.8194066635606,
+  "base plate, ring seat": 153.4269119106361,
+  "cab beam diaphragm": 43.285528000000035,
+  "cab beam edge": 93.92267520000009,
+  "cab beam flange": 328.74991638812185,
+  "cab beam pad": 74.71692800000005,
+  "cab beam web": 285.2274264000002,
+  "cab beam web, root": 533.637976,
+  "cheek rear rib": 127.26090300000008,
+  "crank tube": 89.09902911465466,
+  "cross plate": 407.95382399999994,
+  "cross plate flange": 52.64211899953276,
+  "hook foot": 79.8403786885469,
+  "hook ring": 250.94878931260035,
+  "hose plate": 133.03737237999715,
+  "lift base strap": 65.6522504,
+  "lift base tube": 157.58011499999998,
+  "lift base tube, side": 40.671791999999996,
+  "lift lug flange": 58.09392499999999,
+  "lift lug flange, lower": 50.268083517754015,
+  "lift lug plate": 331.8671001857958,
+  "lift lug plate, eye": 126.14435706172954,
+  "lock lug rib": 20.724000000000004,
+  "main plate": 577.2942124,
+  "rake post box": 333.04092409585354,
+  "rake post box, top": 78.90163739999997,
+  "shoulder cheek": 944.4559233530438,
+  "shoulder cheek, eye block": 743.5371833490118,
+  "shoulder cheek, fillet": 6.206989999296852,
+  "shoulder cheek, inner eye": 82.24415612711829,
+  "shoulder rib": 190.03437000000017,
+  "shoulder shelf": 60.087039999999966,
+  "top cap": 57.462,
+  "cab mount pads, 35 mm": 86.16160000000002,
+  "edge beams and 6082 deck beside the cab, z 2.95": 52.55869375,
+  "platform, right, 6082 aluminium": 75.0,
   "slew crank arms and lugs": 184.85000000000002,
-  "two slew stop lugs with bushes": 72.1284,
+  "closing welds of the hook segments": 8.0,
+  "two slew stop lugs with bushes": 87.64000000000003,
   "shoulder and lift bushes, lock plates": 45.0,
-  "decking, brackets, covers": 240.0,
-  "lifting eyes": 60.0,
-  "weld metal 2 %": 153.63608072663064
+  "decking, brackets, covers, 6082 aluminium": 110.0,
+  "lifting eyes": 45.0,
+  "weld metal 2 %": 173.3284781649224
  },
  "torso frame mass": [
-  7835.440117058163,
+  8839.752386411043,
   null,
   "kg",
   ""

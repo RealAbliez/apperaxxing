@@ -1,7 +1,7 @@
 """Shell models for package A: plates -> gmsh (OCC fragment, quadratic triangles and quads) -> CalculiX S6/S8R -> stress at the integration points, mid-plane and both faces.
 Loads are statically equivalent nodal forces (no rigid patches, so nothing is stiffened by the loading). Units N, mm, MPa. Scratch goes to $MECHA_SCRATCH. Two threads at most."""
 import os,re,math,subprocess,pathlib,numpy as np
-SCR=pathlib.Path(os.environ.get('MECHA_SCRATCH','/tmp/claude-0/s/358939643665/scratchpad/A_legs_structure'))/'fe'; SCR.mkdir(parents=True,exist_ok=True); NT=2
+SCR=pathlib.Path(os.environ.get('MECHA_SCRATCH',__import__('tempfile').gettempdir()+'/A_legs_structure'))/'fe'; SCR.mkdir(parents=True,exist_ok=True); NT=int(os.environ.get('FE_THREADS','1'))      # solver threads; two at most on this machine, so 2 only when nothing else of package A runs
 class Model:
     """plates: dict(name, t, pts=[polygon] or cyl=(x,y,z0,z1,r) or ring=(x,y,z,ro,ri); cuts=[polygons], holes=[(x,y,z,r,axis)], boxcuts=[(x0,x1,y0,y1,z0,z1)])"""
     def __init__(s,plates,size,refine=(),tol=1e-3):
@@ -15,6 +15,7 @@ class Model:
             else: x,y,z,ro,ri=p['ring']; d=occ.cut([(2,occ.addDisk(x,y,z,ro,ro))],[(2,occ.addDisk(x,y,z,ri,ri))])[0]
             for c in p.get('cuts',[]): d=occ.cut(d,[(2,poly(c))])[0]
             for x0,x1,y0,y1,z0,z1 in p.get('boxcuts',[]): d=occ.cut(d,[(3,occ.addBox(x0,y0,z0,x1-x0,y1-y0,z1-z0))])[0]
+            for q,h in p.get('prisms',[]): d=occ.cut(d,[w for w in occ.extrude([(2,poly(q))],0,0,h) if w[0]==3])[0]
             for x,y,z,r,ax in p.get('holes',[]): d=occ.cut(d,[(2,occ.addDisk(x,y,z,r,r,zAxis=ax,xAxis=(ax[1],ax[2],ax[0])))])[0]
             own.append(d)
         allS=[q for d in own for q in d]; _,mp=occ.fragment(allS,[]); occ.synchronize(); tag={}; k=0
@@ -23,8 +24,8 @@ class Model:
                 for q in mp[k]: tag.setdefault(q[1],i)
                 k+=1
         F=gmsh.model.mesh.field; f=[]
-        for b,h in refine:
-            a=F.add('Box'); [F.setNumber(a,n,float(v)) for n,v in zip(('XMin','XMax','YMin','YMax','ZMin','ZMax'),b)]; F.setNumber(a,'VIn',h); F.setNumber(a,'VOut',size); F.setNumber(a,'Thickness',2*size); f.append(a)
+        for b,h,*th_ in refine:
+            a=F.add('Box'); [F.setNumber(a,n,float(v)) for n,v in zip(('XMin','XMax','YMin','YMax','ZMin','ZMax'),b)]; F.setNumber(a,'VIn',h); F.setNumber(a,'VOut',size); F.setNumber(a,'Thickness',th_[0] if th_ else 2*size); f.append(a)
         if f: m=F.add('Min'); F.setNumbers(m,'FieldsList',f); F.setAsBackgroundMesh(m); O('Mesh.MeshSizeExtendFromBoundary',0); O('Mesh.MeshSizeFromPoints',0)
         for n,v in (('Mesh.MeshSizeMax',size),('Mesh.MeshSizeMin',size/12),('Mesh.RecombineAll',1),('Mesh.Algorithm',8),('Mesh.RecombinationAlgorithm',1),('Mesh.SecondOrderIncomplete',1),('Mesh.SecondOrderLinear',1)): O(n,v)
         gmsh.model.mesh.generate(2); gmsh.model.mesh.setOrder(2); ids,xyz,_=gmsh.model.mesh.getNodes(); X=np.zeros((int(ids.max())+1,3)); X[ids.astype(int)]=np.reshape(xyz,(-1,3)); s.E=[]; s.pl=[]
@@ -55,6 +56,15 @@ class Model:
         """nodal forces on nodes ns that equal force F at point p and moment M"""
         x=s.X[ns]; w=np.ones(len(ns)) if w is None else w; w=w/w.sum(); c=(w[:,None]*x).sum(0); r=x-c; F=np.array(F,float); M=np.array(M,float)+np.cross(np.array(p,float)-c,F)
         I=(w[:,None,None]*((r**2).sum(1)[:,None,None]*np.eye(3)-r[:,:,None]*r[:,None,:])).sum(0); th=np.linalg.lstsq(I,M,rcond=None)[0]; return ns,w[:,None]*(F+np.cross(th,r))
+    def edge_weights(s,ns):
+        """shares of an even line load along the free edge that nodes ns form: 1/6, 4/6, 1/6 of each element side. Equal shares per node would pull on the plate in jumps"""
+        ix={n:i for i,n in enumerate(ns)}; w=np.zeros(len(ns))
+        for e in s.E:
+            c=len(e)//2
+            for i in range(c):
+                q=(e[i],e[c+i],e[(i+1)%c])
+                if all(k in ix for k in q): L=np.linalg.norm(s.X[q[0]]-s.X[q[2]]); [w.__setitem__(ix[k],w[ix[k]]+L*f) for k,f in zip(q,(1/6,4/6,1/6))]
+        assert (w>0).all(),'hole nodes without a side'; return w
     def step(s,name,loads): s.sname.append(name); V=np.zeros((len(s.X),3)); [np.add.at(V,n,f) for n,f in loads]; s.steps.append(V)
     def resultant(s,k,p=(0,0,0)): V=s.steps[k]; return np.r_[V.sum(0),np.cross(s.X-np.array(p,float),V).sum(0)]
     def supports(s):

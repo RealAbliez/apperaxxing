@@ -279,9 +279,9 @@
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 15019.6
+  unit_mass_kg: 16539.0
   unit_cost_gbp:
-    value: 300000.0
+    value: 331000.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 36
@@ -330,9 +330,9 @@
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 7835.4
+  unit_mass_kg: 8839.8
   unit_cost_gbp:
-    value: 157000.0
+    value: 177000.0
     basis: 'estimate: GBP 20/kg, params cost_basis, no quotation'
   lead_time_weeks:
     value: 30
@@ -381,7 +381,7 @@
   make_or_buy: make
   maker: to be tendered
   model: drawing
-  unit_mass_kg: 678.5
+  unit_mass_kg: 553.1
   unit_cost_gbp:
     value: 24000
     basis: 'estimate: judgement'
@@ -394,7 +394,7 @@
 - id: A-TS-06
   name: Catcher ring bolts M36 x about 110, 10.9 socket head, with locking
   assembly: TS
-  qty: 84
+  qty: 48
   make_or_buy: buy
   maker: to be selected
   model: M36 10.9
@@ -409,7 +409,7 @@
   source: calc_catcher.py
   status: grade and coating TO VERIFY; needs access holes in package G plates
 - id: A-TS-04
-  name: Slew travel lock, 90 mm pin, spring in, hydraulic out, two position switches
+  name: Slew travel lock, 110 mm pin, spring in, hydraulic out, two position switches
   assembly: TS
   qty: 2
   make_or_buy: make

@@ -1,187 +1,205 @@
 {
  "R": {
-  "frame lip root, 1209 kN on the cab roof, any direction (D: lateral)": [
-   373.67720815000746,
+  "frame lip root, 1023 kN on the cab roof, any direction (D: lateral)": [
+   265.7482022190622,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "frame wall foot, 1209 kN on the cab roof, any direction (D: lateral)": [
-   281.10959604124065,
+  "frame wall foot, 1023 kN on the cab roof, any direction (D: lateral)": [
+   242.78833928361607,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook foot root, 1209 kN on the cab roof, any direction (D: lateral)": [
-   252.06143587413533,
+  "hook foot root, 1023 kN on the cab roof, any direction (D: lateral)": [
+   355.5146406104618,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook flange root, 1209 kN on the cab roof, any direction (D: lateral)": [
-   368.9267288878307,
+  "hook flange root, 1023 kN on the cab roof, any direction (D: lateral)": [
+   214.4245701844591,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook body, 1209 kN on the cab roof, any direction (D: lateral)": [
-   226.55121762796875,
+  "hook body, 1023 kN on the cab roof, any direction (D: lateral)": [
+   430.00253544960145,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "contact pressure on the lip, 1209 kN on the cab roof, any direction (D: lateral)": [
-   160.03508450635792,
+  "contact pressure on the lip, 1023 kN on the cab roof, any direction (D: lateral)": [
+   167.9823548106832,
    859.090909090909,
    "MPa",
    "OK"
   ],
-  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, 1209 kN on the cab roof, any direction (D: lateral)": [
-   0.5535364766466256,
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, 1023 kN on the cab roof, any direction (D: lateral)": [
+   0.6802029009707463,
    1,
    "-",
    "OK"
   ],
-  "bolt shear / resistance, friction ignored, 1209 kN on the cab roof, any direction (D: lateral)": [
-   0.0880711453984992,
+  "bolt shear / resistance, friction ignored, 1023 kN on the cab roof, any direction (D: lateral)": [
+   0.13039340701626315,
    1,
    "-",
    "OK"
   ],
-  "frame lip root, longitudinal 809 kN, plastic load of the cab frame": [
-   277.54125470823465,
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, 1023 kN on the cab roof, any direction (D: lateral)": [
+   0.4547497958929115,
+   1,
+   "-",
+   "OK"
+  ],
+  "frame lip root, longitudinal 684 kN, plastic load of the cab frame": [
+   204.27455743895172,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "frame wall foot, longitudinal 809 kN, plastic load of the cab frame": [
-   218.10193143143337,
+  "frame wall foot, longitudinal 684 kN, plastic load of the cab frame": [
+   184.07369389240313,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook foot root, longitudinal 809 kN, plastic load of the cab frame": [
-   198.7359997034933,
+  "hook foot root, longitudinal 684 kN, plastic load of the cab frame": [
+   245.53539779043285,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook flange root, longitudinal 809 kN, plastic load of the cab frame": [
-   278.5594281846833,
+  "hook flange root, longitudinal 684 kN, plastic load of the cab frame": [
+   154.8109322257138,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook body, longitudinal 809 kN, plastic load of the cab frame": [
-   177.28434553475245,
+  "hook body, longitudinal 684 kN, plastic load of the cab frame": [
+   327.4183813628795,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "contact pressure on the lip, longitudinal 809 kN, plastic load of the cab frame": [
-   121.7400116728531,
+  "contact pressure on the lip, longitudinal 684 kN, plastic load of the cab frame": [
+   132.32017411973203,
    859.090909090909,
    "MPa",
    "OK"
   ],
-  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, longitudinal 809 kN, plastic load of the cab frame": [
-   0.43044212376559826,
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, longitudinal 684 kN, plastic load of the cab frame": [
+   0.5167270393456701,
    1,
    "-",
    "OK"
   ],
-  "bolt shear / resistance, friction ignored, longitudinal 809 kN, plastic load of the cab frame": [
-   0.058940957043772224,
+  "bolt shear / resistance, friction ignored, longitudinal 684 kN, plastic load of the cab frame": [
+   0.08726693106895837,
+   1,
+   "-",
+   "OK"
+  ],
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, longitudinal 684 kN, plastic load of the cab frame": [
+   0.3454579734068171,
    1,
    "-",
    "OK"
   ],
   "frame lip root, 765 kN lateral, ISO 3471 minimum": [
-   266.65230124768533,
+   218.80970855916246,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "frame wall foot, 765 kN lateral, ISO 3471 minimum": [
-   211.17070248580544,
+   201.03321567102603,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook foot root, 765 kN lateral, ISO 3471 minimum": [
-   192.86959431953937,
+   278.46597467848443,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook flange root, 765 kN lateral, ISO 3471 minimum": [
-   268.3458676128732,
+   168.95862037499046,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook body, 765 kN lateral, ISO 3471 minimum": [
-   171.86498644153966,
+   357.35847512535145,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "contact pressure on the lip, 765 kN lateral, ISO 3471 minimum": [
-   117.42284976731231,
+   140.7942833051762,
    859.090909090909,
    "MPa",
    "OK"
   ],
-  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, 765 kN lateral, ISO 3471 minimum": [
-   0.4168992748007079,
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, 765 kN lateral, ISO 3471 minimum": [
+   0.5646942039113486,
    1,
    "-",
    "OK"
   ],
   "bolt shear / resistance, friction ignored, 765 kN lateral, ISO 3471 minimum": [
-   0.05573526840356705,
+   0.09753671970624235,
+   1,
+   "-",
+   "OK"
+  ],
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, 765 kN lateral, ISO 3471 minimum": [
+   0.3775264316046191,
    1,
    "-",
    "OK"
   ],
   "frame lip root, vertical 1 500 kN on the cab": [
-   238.08895475749742,
+   199.37631977970227,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "frame wall foot, vertical 1 500 kN on the cab": [
-   282.3739180759472,
+   269.1498244629241,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook foot root, vertical 1 500 kN on the cab": [
-   69.73697633255551,
+   68.85382272684032,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook flange root, vertical 1 500 kN on the cab": [
-   235.16257228995167,
+   110.45984291230764,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook body, vertical 1 500 kN on the cab": [
-   56.77187434040222,
+   91.04268187021026,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "contact pressure on the lip, vertical 1 500 kN on the cab": [
-   105.70194614104027,
+   123.72970228885175,
    859.090909090909,
    "MPa",
    "OK"
   ],
-  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, vertical 1 500 kN on the cab": [
-   0.11138075278827428,
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, vertical 1 500 kN on the cab": [
+   0.1404999826491603,
    1,
    "-",
    "OK"
@@ -192,267 +210,465 @@
    "-",
    "OK"
   ],
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, vertical 1 500 kN on the cab": [
+   0.09393129364999737,
+   1,
+   "-",
+   "OK"
+  ],
   "frame lip root, machine on its side, torso hanging at 1.5 g": [
-   107.31321407953804,
+   75.5420841679217,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "frame wall foot, machine on its side, torso hanging at 1.5 g": [
-   91.22851991660566,
+   80.39788701584253,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook foot root, machine on its side, torso hanging at 1.5 g": [
-   97.10813412615833,
+   108.46515108553959,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook flange root, machine on its side, torso hanging at 1.5 g": [
-   106.48386188064316,
+   66.24881628585723,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook body, machine on its side, torso hanging at 1.5 g": [
-   80.38072948726204,
+   144.56005193601607,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "contact pressure on the lip, machine on its side, torso hanging at 1.5 g": [
-   46.72760510787049,
+   46.6674744119083,
    859.090909090909,
    "MPa",
    "OK"
   ],
-  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, machine on its side, torso hanging at 1.5 g": [
-   0.165000727580253,
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, machine on its side, torso hanging at 1.5 g": [
+   0.22341567016711728,
    1,
    "-",
    "OK"
   ],
   "bolt shear / resistance, friction ignored, machine on its side, torso hanging at 1.5 g": [
-   0.024738344771813255,
+   0.0432921033506732,
    1,
    "-",
    "OK"
   ],
-  "frame lip root, reserve: 1414 kN, cab roof pushed in 350 mm": [
-   411.21963622661247,
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, machine on its side, torso hanging at 1.5 g": [
+   0.1493645943920255,
+   1,
+   "-",
+   "OK"
+  ],
+  "frame lip root, reserve: 1168 kN, cab roof pushed in 350 mm": [
+   288.00208873269514,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "frame wall foot, reserve: 1414 kN, cab roof pushed in 350 mm": [
-   313.56660232989026,
+  "frame wall foot, reserve: 1168 kN, cab roof pushed in 350 mm": [
+   261.83052849274037,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook foot root, reserve: 1414 kN, cab roof pushed in 350 mm": [
-   279.5325323800899,
+  "hook foot root, reserve: 1168 kN, cab roof pushed in 350 mm": [
+   388.64582078344836,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook flange root, reserve: 1414 kN, cab roof pushed in 350 mm": [
-   405.93256155518054,
+  "hook flange root, reserve: 1168 kN, cab roof pushed in 350 mm": [
+   233.7104825732655,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "hook body, reserve: 1414 kN, cab roof pushed in 350 mm": [
-   251.93264721959457,
+  "hook body, reserve: 1168 kN, cab roof pushed in 350 mm": [
+   462.6212691089225,
    572.7272727272726,
    "MPa",
    "OK"
   ],
-  "contact pressure on the lip, reserve: 1414 kN, cab roof pushed in 350 mm": [
-   176.16893439907005,
+  "contact pressure on the lip, reserve: 1168 kN, cab roof pushed in 350 mm": [
+   181.23144038589695,
    859.090909090909,
    "MPa",
    "OK"
   ],
-  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, reserve: 1414 kN, cab roof pushed in 350 mm": [
-   0.6169393286175046,
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, reserve: 1168 kN, cab roof pushed in 350 mm": [
+   0.731655984549029,
    1,
    "-",
    "OK"
   ],
-  "bolt shear / resistance, friction ignored, reserve: 1414 kN, cab roof pushed in 350 mm": [
-   0.10304831847059509,
+  "bolt shear / resistance, friction ignored, reserve: 1168 kN, cab roof pushed in 350 mm": [
+   0.14893155854753162,
+   1,
+   "-",
+   "OK"
+  ],
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, reserve: 1168 kN, cab roof pushed in 350 mm": [
+   0.48914876599711465,
    1,
    "-",
    "OK"
   ],
   "frame lip root, ring broken, walking at 21 deg lean x 1.3": [
-   109.69730011487657,
+   82.65824633881704,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "frame wall foot, ring broken, walking at 21 deg lean x 1.3": [
-   98.33134259652608,
+   76.35106461399157,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook foot root, ring broken, walking at 21 deg lean x 1.3": [
-   65.59565490329112,
+   65.64768157199124,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook flange root, ring broken, walking at 21 deg lean x 1.3": [
-   119.00468996864517,
+   47.31913520087466,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook body, ring broken, walking at 21 deg lean x 1.3": [
-   53.40046715755326,
+   86.80332658972507,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "contact pressure on the lip, ring broken, walking at 21 deg lean x 1.3": [
-   54.14649796068974,
+   57.038298881721296,
    859.090909090909,
    "MPa",
    "OK"
   ],
-  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, ring broken, walking at 21 deg lean x 1.3": [
-   0.10476648829803696,
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, ring broken, walking at 21 deg lean x 1.3": [
+   0.13396156114271532,
    1,
    "-",
    "OK"
   ],
   "bolt shear / resistance, friction ignored, ring broken, walking at 21 deg lean x 1.3": [
-   0.008230006064978116,
+   0.014402510613711703,
+   1,
+   "-",
+   "OK"
+  ],
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, ring broken, walking at 21 deg lean x 1.3": [
+   0.08956003054412956,
    1,
    "-",
    "OK"
   ],
   "frame lip root, ring broken, M2 stall": [
-   147.30119976142942,
+   131.94057785805973,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "frame wall foot, ring broken, M2 stall": [
-   149.80444892543522,
+   137.68348454065327,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook foot root, ring broken, M2 stall": [
-   115.97714290035373,
+   132.1826494382499,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook flange root, ring broken, M2 stall": [
-   161.74021115859563,
+   72.39381969469203,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook body, ring broken, M2 stall": [
-   98.25593207400182,
+   184.91593882064197,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "contact pressure on the lip, ring broken, M2 stall": [
-   72.99235664462238,
+   91.72964956002042,
    859.090909090909,
    "MPa",
    "OK"
   ],
-  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, ring broken, M2 stall": [
-   0.21375575240856273,
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, ring broken, M2 stall": [
+   0.28814395495664114,
    1,
    "-",
    "OK"
   ],
   "bolt shear / resistance, friction ignored, ring broken, M2 stall": [
-   0.010301917584659322,
+   0.018028355773153815,
+   1,
+   "-",
+   "OK"
+  ],
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, ring broken, M2 stall": [
+   0.19263870312417888,
    1,
    "-",
    "OK"
   ],
   "frame lip root, ring broken, tool force 200 kN": [
-   174.5847163497705,
+   151.57813550419073,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "frame wall foot, ring broken, tool force 200 kN": [
-   175.96008658556931,
+   158.9654855368289,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook foot root, ring broken, tool force 200 kN": [
-   136.86940182650247,
+   159.0568108329365,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook flange root, ring broken, tool force 200 kN": [
-   190.64082095397234,
+   86.21859168479993,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "hook body, ring broken, tool force 200 kN": [
-   118.24507540785004,
+   231.14683935762307,
    572.7272727272726,
    "MPa",
    "OK"
   ],
   "contact pressure on the lip, ring broken, tool force 200 kN": [
-   85.57016829603586,
+   104.75000797240939,
    859.090909090909,
    "MPa",
    "OK"
   ],
-  "lip ring bolts, 84 x M36-10.9 from below, pull with prying about either edge / resistance, ring broken, tool force 200 kN": [
-   0.2690537239225716,
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, ring broken, tool force 200 kN": [
+   0.3623326755681313,
    1,
    "-",
    "OK"
   ],
   "bolt shear / resistance, friction ignored, ring broken, tool force 200 kN": [
-   0.014571312000932563,
+   0.025499796001631988,
+   1,
+   "-",
+   "OK"
+  ],
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, ring broken, tool force 200 kN": [
+   0.24223758826195682,
+   1,
+   "-",
+   "OK"
+  ],
+  "frame lip root, roll on the outer frame, moment of the largest sideways force": [
+   475.09240590950185,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "frame wall foot, roll on the outer frame, moment of the largest sideways force": [
+   356.39961639866306,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "hook foot root, roll on the outer frame, moment of the largest sideways force": [
+   495.94954280956455,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "hook flange root, roll on the outer frame, moment of the largest sideways force": [
+   425.9030262569573,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "hook body, roll on the outer frame, moment of the largest sideways force": [
+   568.9804013935554,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "contact pressure on the lip, roll on the outer frame, moment of the largest sideways force": [
+   285.8177584531702,
+   859.090909090909,
+   "MPa",
+   "OK"
+  ],
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, roll on the outer frame, moment of the largest sideways force": [
+   0.8977931834380775,
+   1,
+   "-",
+   "OK"
+  ],
+  "bolt shear / resistance, friction ignored, roll on the outer frame, moment of the largest sideways force": [
+   0.4136879767242239,
+   1,
+   "-",
+   "OK"
+  ],
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, roll on the outer frame, moment of the largest sideways force": [
+   0.6002198260840285,
+   1,
+   "-",
+   "OK"
+  ],
+  "frame lip root, roll on the outer frame, moment of the largest overturning": [
+   464.6753305187519,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "frame wall foot, roll on the outer frame, moment of the largest overturning": [
+   541.6628005390347,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "hook foot root, roll on the outer frame, moment of the largest overturning": [
+   441.59583524174167,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "hook flange root, roll on the outer frame, moment of the largest overturning": [
+   410.7697238246676,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "hook body, roll on the outer frame, moment of the largest overturning": [
+   519.8509246850282,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "contact pressure on the lip, roll on the outer frame, moment of the largest overturning": [
+   307.66284619898494,
+   859.090909090909,
+   "MPa",
+   "OK"
+  ],
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, roll on the outer frame, moment of the largest overturning": [
+   0.8220429638246303,
+   1,
+   "-",
+   "OK"
+  ],
+  "bolt shear / resistance, friction ignored, roll on the outer frame, moment of the largest overturning": [
+   0.12043270683135132,
+   1,
+   "-",
+   "OK"
+  ],
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, roll on the outer frame, moment of the largest overturning": [
+   0.5495770004522985,
+   1,
+   "-",
+   "OK"
+  ],
+  "frame lip root, roll on the outer frame, moment of the largest pull away": [
+   146.51503696064742,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "frame wall foot, roll on the outer frame, moment of the largest pull away": [
+   237.33334688158615,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "hook foot root, roll on the outer frame, moment of the largest pull away": [
+   308.89845836452866,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "hook flange root, roll on the outer frame, moment of the largest pull away": [
+   112.13223342338576,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "hook body, roll on the outer frame, moment of the largest pull away": [
+   378.03296942696227,
+   572.7272727272726,
+   "MPa",
+   "OK"
+  ],
+  "contact pressure on the lip, roll on the outer frame, moment of the largest pull away": [
+   95.00326192575781,
+   859.090909090909,
+   "MPa",
+   "OK"
+  ],
+  "lip ring bolts, 48 x M36-10.9 from below, pull with prying about either edge / resistance, roll on the outer frame, moment of the largest pull away": [
+   0.5919431842337511,
+   1,
+   "-",
+   "OK"
+  ],
+  "bolt shear / resistance, friction ignored, roll on the outer frame, moment of the largest pull away": [
+   -0.01588973115312332,
+   1,
+   "-",
+   "OK"
+  ],
+  "thread in the 25 mm ring foot, bolt at full resistance / shear resistance of the thread, roll on the outer frame, moment of the largest pull away": [
+   0.3957437432659162,
    1,
    "-",
    "OK"
   ],
   "lip ring, two halves, with bolts": [
-   829.7063647859711,
+   639.4927854950338,
    null,
    "kg",
    ""
   ],
   "frame ring plate under it": [
-   369.6680282561449,
+   229.83731004119022,
    null,
    "kg",
    ""
   ],
   "torso hook ring, welded": [
-   577.5272786967611,
+   353.8905855250711,
    null,
    "kg",
    ""
   ]
  },
  "cases": {
-  "1209 kN on the cab roof, any direction (D: lateral)": {
+  "1023 kN on the cab roof, any direction (D: lateral)": {
    "theta": [
     0.07853981633974483,
     0.23561944901923448,
@@ -492,14 +708,14 @@
     0.0,
     0.0,
     0.0,
+    61542.13355574353,
     0.0,
-    182614.2108375697,
-    438851.9206779478,
-    511125.6168409246
+    358593.0791639921,
+    542749.5239684413
    ],
    "down": [
-    799283.3006895505,
-    446491.32266689045,
+    838975.349841815,
+    237092.26184636267,
     0.0,
     0.0,
     0.0,
@@ -520,8 +736,8 @@
     0.0
    ],
    "side": [
-    593209.9454999772,
-    13403.725429596547,
+    512931.98307640676,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -543,12 +759,12 @@
    ],
    "load": [
     -226365.75,
-    1208829.3132816406,
-    3623080.218221361
+    1022701.569909955,
+    3116215.348724175
    ],
-   "lean_mrad": 2.5306368993043105
+   "lean_mrad": 2.539290491685239
   },
-  "longitudinal 809 kN, plastic load of the cab frame": {
+  "longitudinal 684 kN, plastic load of the cab frame": {
    "theta": [
     0.07853981633974483,
     0.23561944901923448,
@@ -589,13 +805,13 @@
     0.0,
     0.0,
     0.0,
-    28236.79468478549,
-    345820.5454925724,
-    402948.0338536812
+    0.0,
+    234012.4604659706,
+    428848.523843474
    ],
    "down": [
-    608021.4139043785,
-    282166.8351266606,
+    660863.2466091131,
+    115180.6127003315,
     0.0,
     0.0,
     0.0,
@@ -616,7 +832,7 @@
     0.0
    ],
    "side": [
-    405750.7942863028,
+    343284.22758836346,
     0.0,
     0.0,
     0.0,
@@ -639,10 +855,10 @@
    ],
    "load": [
     -226365.75,
-    809000.0,
-    2550738.0000000005
+    684451.9937600542,
+    2211566.857311265
    ],
-   "lean_mrad": 2.471365066396016
+   "lean_mrad": 2.4761160448090664
   },
   "765 kN lateral, ISO 3471 minimum": {
    "theta": [
@@ -685,13 +901,13 @@
     0.0,
     0.0,
     0.0,
-    11248.786801052629,
-    335585.3632310444,
-    391046.492354092
+    0.0,
+    271634.12452814233,
+    461698.68286425155
    ],
    "down": [
-    586459.6705646877,
-    264603.8468215013,
+    703186.5532830091,
+    143329.12910938455,
     0.0,
     0.0,
     0.0,
@@ -712,7 +928,7 @@
     0.0
    ],
    "side": [
-    383682.7659196807,
+    383682.765919681,
     0.0,
     0.0,
     0.0,
@@ -736,9 +952,9 @@
    "load": [
     -226365.75,
     765000.0,
-    2432730.0
+    2426992.5
    ],
-   "lean_mrad": 2.4648589956903457
+   "lean_mrad": 2.4938336715178075
   },
   "vertical 1 500 kN on the cab": {
    "theta": [
@@ -783,12 +999,12 @@
     0.0,
     0.0,
     0.0,
-    146623.0716083102
+    144462.6198960027
    ],
    "down": [
-    527920.4910693398,
-    439725.6971120375,
-    42159.75842693378,
+    617958.7753761578,
+    389686.719519845,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -834,7 +1050,7 @@
     0,
     1766574.6516917986
    ],
-   "lean_mrad": 2.41990493905519
+   "lean_mrad": 2.4071451506885757
   },
   "machine on its side, torso hanging at 1.5 g": {
    "theta": [
@@ -878,11 +1094,11 @@
     0.0,
     0.0,
     0.0,
-    30385.00894431711,
-    202992.53173147625
+    5992.0112973981495,
+    227085.21109950263
    ],
    "down": [
-    233377.5406757937,
+    233077.22239690088,
     0.0,
     0.0,
     0.0,
@@ -904,7 +1120,7 @@
     0.0
    ],
    "side": [
-    170299.28837153522,
+    170299.28837153537,
     0.0,
     0.0,
     0.0,
@@ -930,9 +1146,9 @@
     339548.625,
     720548.625
    ],
-   "lean_mrad": 2.3380719763284117
+   "lean_mrad": 2.340675569375063
   },
-  "reserve: 1414 kN, cab roof pushed in 350 mm": {
+  "reserve: 1168 kN, cab roof pushed in 350 mm": {
    "theta": [
     0.07853981633974483,
     0.23561944901923448,
@@ -972,14 +1188,14 @@
     0.0,
     0.0,
     0.0,
+    118670.05375601517,
     0.0,
-    262012.92344366777,
-    486774.77219226654,
-    566850.8570627798
+    395548.13554699294,
+    579803.3100917574
    ],
    "down": [
-    879862.611375417,
-    548958.8163232962,
+    905146.920171785,
+    302057.4542229805,
     0.0,
     0.0,
     0.0,
@@ -1000,8 +1216,8 @@
     0.0
    ],
    "side": [
-    639883.2611065224,
-    71258.15390184984,
+    558710.2156822501,
+    27831.076306352996,
     0.0,
     0.0,
     0.0,
@@ -1023,10 +1239,10 @@
    ],
    "load": [
     -226365.75,
-    1414400.0,
-    4174420.8000000007
+    1168100.0,
+    3505083.45
    ],
-   "lean_mrad": 2.56168530812329
+   "lean_mrad": 2.561214380544836
   },
   "ring broken, walking at 21 deg lean x 1.3": {
    "theta": [
@@ -1071,11 +1287,11 @@
     0.0,
     0.0,
     0.0,
-    137915.82704669525
+    137735.7946790521
    ],
    "down": [
-    270430.6480313118,
-    14622.916515383647,
+    284873.53217905224,
+    0.0,
     0.0,
     0.0,
     0.0,
@@ -1096,7 +1312,7 @@
     0.0
    ],
    "side": [
-    56655.535731563046,
+    56655.53573156308,
     0.0,
     0.0,
     0.0,
@@ -1122,7 +1338,7 @@
     112961.77124546363,
     653446.479743649
    ],
-   "lean_mrad": 2.3400365428555028
+   "lean_mrad": 2.3337525828862224
   },
   "ring broken, M2 stall": {
    "theta": [
@@ -1166,12 +1382,12 @@
     0.0,
     0.0,
     0.0,
-    87780.62113108856,
-    240320.42146433727
+    53797.42286602358,
+    272713.5033272499
    ],
    "down": [
-    364554.88447412796,
-    147429.03312129807,
+    458136.8972783971,
+    52256.90391487616,
     0.0,
     0.0,
     0.0,
@@ -1192,7 +1408,7 @@
     0.0
    ],
    "side": [
-    70918.61843273585,
+    70918.61843273575,
     0.0,
     0.0,
     0.0,
@@ -1218,7 +1434,7 @@
     141400.0,
     1290000.0
    ],
-   "lean_mrad": 2.3953219353237447
+   "lean_mrad": 2.4041403056698956
   },
   "ring broken, tool force 200 kN": {
    "theta": [
@@ -1262,12 +1478,12 @@
     0.0,
     0.0,
     0.0,
-    155692.1541333206,
-    281341.3692872439
+    111598.76477199409,
+    323691.06618884316
    ],
    "down": [
-    427373.82722785807,
-    222842.5711927068,
+    523166.10684276465,
+    125306.59911807235,
     0.0,
     0.0,
     0.0,
@@ -1288,7 +1504,7 @@
     0.0
    ],
    "side": [
-    100309.21984828268,
+    100309.21984828255,
     0.0,
     0.0,
     0.0,
@@ -1314,7 +1530,295 @@
     200000.0,
     1666714.2857142857
    ],
-   "lean_mrad": 2.4234370813766444
+   "lean_mrad": 2.4367054787524185
+  },
+  "roll on the outer frame, moment of the largest sideways force": {
+   "theta": [
+    0.07853981633974483,
+    0.23561944901923448,
+    0.39269908169872414,
+    0.5497787143782138,
+    0.7068583470577035,
+    0.863937979737193,
+    1.0210176124166828,
+    1.1780972450961724,
+    1.335176877775662,
+    1.4922565104551517,
+    1.6493361431346414,
+    1.806415775814131,
+    1.9634954084936207,
+    2.1205750411731104,
+    2.2776546738526,
+    2.4347343065320897,
+    2.5918139392115793,
+    2.748893571891069,
+    2.9059732045705586,
+    3.0630528372500483
+   ],
+   "up": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    304615.9960937814,
+    0.0,
+    515148.4977273424,
+    699328.4066575798
+   ],
+   "down": [
+    1427495.4899846518,
+    853826.1551321552,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "side": [
+    956444.9306167937,
+    684954.8583220714,
+    3022.8382248389944,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "load": [
+    -1524457.4892762087,
+    3244637.539043433,
+    5755986.229336962
+   ],
+   "lean_mrad": 2.627150124399315
+  },
+  "roll on the outer frame, moment of the largest overturning": {
+   "theta": [
+    0.07853981633974483,
+    0.23561944901923448,
+    0.39269908169872414,
+    0.5497787143782138,
+    0.7068583470577035,
+    0.863937979737193,
+    1.0210176124166828,
+    1.1780972450961724,
+    1.335176877775662,
+    1.4922565104551517,
+    1.6493361431346414,
+    1.806415775814131,
+    1.9634954084936207,
+    2.1205750411731104,
+    2.2776546738526,
+    2.4347343065320897,
+    2.5918139392115793,
+    2.748893571891069,
+    2.9059732045705586,
+    3.0630528372500483
+   ],
+   "up": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    174662.96033628756,
+    0.0,
+    452159.14032394195,
+    648285.7330927814
+   ],
+   "down": [
+    1536599.1524170854,
+    1383945.502568548,
+    0.0,
+    80818.99209207341,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "side": [
+    473749.3141394793,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "load": [
+    -3452511.626649395,
+    944577.8062196546,
+    6485284.263313963
+   ],
+   "lean_mrad": 2.743656966229941
+  },
+  "roll on the outer frame, moment of the largest pull away": {
+   "theta": [
+    0.07853981633974483,
+    0.23561944901923448,
+    0.39269908169872414,
+    0.5497787143782138,
+    0.7068583470577035,
+    0.863937979737193,
+    1.0210176124166828,
+    1.1780972450961724,
+    1.335176877775662,
+    1.4922565104551517,
+    1.6493361431346414,
+    1.806415775814131,
+    1.9634954084936207,
+    2.1205750411731104,
+    2.2776546738526,
+    2.4347343065320897,
+    2.5918139392115793,
+    2.748893571891069,
+    2.9059732045705586,
+    3.0630528372500483
+   ],
+   "up": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    4789.727782560401,
+    0.0,
+    310353.3895967269,
+    474486.71022682445
+   ],
+   "down": [
+    205789.7852236083,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "side": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    62505.85437886415
+   ],
+   "load": [
+    1167680.084765008,
+    -124626.33938017681,
+    1526248.591498629
+   ],
+   "lean_mrad": 2.4796649738864027
   }
  },
  "rc": 0.7755000000000001

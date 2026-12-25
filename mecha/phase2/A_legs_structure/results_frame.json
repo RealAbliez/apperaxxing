@@ -55,19 +55,19 @@
    "OK"
   ],
   "top deck 8 mm between stiffeners at 350 mm: 1.5 x stress / critical": [
-   0.2203048632619851,
+   0.3442263488468516,
    1,
    "-",
    "OK"
   ],
   "bottom deck 8 mm between stiffeners at 300 mm": [
-   0.1618566342332952,
+   0.2529009909895237,
    1,
    "-",
    "OK"
   ],
   "side web 8 mm, 850 deep, shear + bending, one mid stiffener": [
-   0.2376322120578716,
+   0.37130033134042434,
    1,
    "-",
    "OK"
@@ -84,8 +84,8 @@
    "-",
    "G"
   ],
-  "deck stiffener 90 x 8 with 240 mm of deck as a strut, 1.2 m between bulkheads: 1.5 x stress / critical": [
-   0.15821874411911416,
+  "deck stiffener 80 x 6 with 240 mm of 8 mm deck as a strut, 1.2 m between bulkheads: 1.5 x stress / critical": [
+   0.22779768599308578,
    1,
    "-",
    "OK"
@@ -259,7 +259,7 @@
    "OK"
   ],
   "crank tube shear at 350 bar": [
-   76.77137586805559,
+   94.3366666666667,
    103.92304845413264,
    "MPa",
    "OK"
@@ -282,6 +282,12 @@
    "MPa",
    "OK"
   ],
+  "power-pack rails 80 x 80 x 6: 1 381 kg engine and pump line at 3 g on two rails, 1.1 m between bulkheads": [
+   137.0079317116463,
+   180,
+   "MPa",
+   "OK"
+  ],
   "right walkway and ladder": [
    93.53999999999999,
    null,
@@ -289,13 +295,25 @@
    ""
   ],
   "hip frame mass": [
-   16014.881930571739,
+   17343.99288032524,
    null,
    "kg",
    ""
   ],
   "torso frame mass": [
-   7835.440117058163,
+   8839.752386411043,
+   null,
+   "kg",
+   ""
+  ],
+  "hip frame with roll frame mounts, and torso with hook ring, together": [
+   26183.74526673628,
+   null,
+   "kg",
+   ""
+  ],
+  "   of that, roll frame mounts, whole plates": [
+   1049.2173309671011,
    null,
    "kg",
    ""
@@ -308,54 +326,69 @@
   ]
  },
  "frame": {
-  "my plates, from the shell model": 5659.946078809288,
-  "package G bay plates, from the shell model": 7125.7349850358405,
-  "frame ring: slew ring seat and plate for the catcher": 823.2466948849174,
-  "catcher lip ring, two halves, with 84 bolts": 829.7063647859711,
+  "my plates, from the shell model": 5643.514188138241,
+  "roll frame mounts: inserts, foot bulkheads, thick zone from the front hoop to the ring, bulkhead -1.16": 1049.2173309671011,
+  "package G bay plates, from the shell model": 7816.925872984406,
+  "frame ring: slew ring seat and plate for the catcher": 683.4159766699626,
+  "catcher lip ring, two halves, with bolts": 639.4927854950338,
   "ring drum": 143.61539429941269,
-  "slew stop blocks, two lock pins and housings, slew cylinder brackets": 217.07512000000003,
-  "power-pack rails and mounts": 300,
+  "slew stop blocks, two lock pins and housings, slew cylinder brackets, two 25 mm deck inserts at the pins": 286.75512000000003,
+  "power-pack rails 80 x 80 x 6, six mounts, cooler feet, tank cradles, two well inserts": 224.43792,
   "lift, tow and jacking points": 256,
-  "inspection covers, steps, brackets": 180,
+  "inspection covers and steps in 5083 aluminium, brackets": 95,
   "right-hand escape walkway and ladder (CR-D7)": 93.53999999999999,
   "bushes, thrust rings, seals": 72.0,
-  "weld metal 2 %": 314.0172927563086
+  "weld metal 2 %": 340.0782917710832
  },
  "torso": {
-  "base plate": 326.1305389412709,
-  "base plate, front": 96.4234193340595,
-  "base plate, hook zone": 633.8759838208932,
-  "base plate, middle": 168.71050623146806,
-  "base plate, ring seat": 153.37081750556138,
-  "cab beam diaphragm": 68.72832000000005,
-  "cab beam edge": 109.16367000000011,
-  "cab beam flange": 362.0999051485671,
-  "cab beam pad": 104.70330000000004,
-  "cab beam web": 304.2589350000003,
-  "cab beam web, root": 332.3108118750003,
-  "cheek rear rib": 69.46943850000005,
-  "crank tube": 118.42975882579266,
-  "cross plate": 426.2514831999997,
-  "hook foot": 158.84647206993128,
-  "hook ring": 378.82507001231875,
-  "lift base tube": 143.19813,
-  "lift lug plate": 315.7665377248061,
-  "main plate": 618.2191943749999,
-  "rake post box": 363.4128763392857,
-  "rake post box, top": 137.70774187499998,
-  "shoulder cheek": 1005.4951593025771,
-  "shoulder rib": 126.70370999999999,
-  "shoulder shelf": 49.187118749999996,
-  "top cap": 80.44680000000001,
-  "cab mount pads, 45 mm": 110.7792,
-  "deck and edge beam beside the cab, z 2.95": 74.8399375,
-  "side beam, right": 242.47080000000005,
+  "base plate": 272.63121796415743,
+  "base plate, front": 145.2080503475961,
+  "base plate, front part": 181.93443950108306,
+  "base plate, hook zone": 315.7749348612301,
+  "base plate, inner": 154.8297278747987,
+  "base plate, middle": 323.8194066635606,
+  "base plate, ring seat": 153.4269119106361,
+  "cab beam diaphragm": 43.285528000000035,
+  "cab beam edge": 93.92267520000009,
+  "cab beam flange": 328.74991638812185,
+  "cab beam pad": 74.71692800000005,
+  "cab beam web": 285.2274264000002,
+  "cab beam web, root": 533.637976,
+  "cheek rear rib": 127.26090300000008,
+  "crank tube": 89.09902911465466,
+  "cross plate": 407.95382399999994,
+  "cross plate flange": 52.64211899953276,
+  "hook foot": 79.8403786885469,
+  "hook ring": 250.94878931260035,
+  "hose plate": 133.03737237999715,
+  "lift base strap": 65.6522504,
+  "lift base tube": 157.58011499999998,
+  "lift base tube, side": 40.671791999999996,
+  "lift lug flange": 58.09392499999999,
+  "lift lug flange, lower": 50.268083517754015,
+  "lift lug plate": 331.8671001857958,
+  "lift lug plate, eye": 126.14435706172954,
+  "lock lug rib": 20.724000000000004,
+  "main plate": 577.2942124,
+  "rake post box": 333.04092409585354,
+  "rake post box, top": 78.90163739999997,
+  "shoulder cheek": 944.4559233530438,
+  "shoulder cheek, eye block": 743.5371833490118,
+  "shoulder cheek, fillet": 6.206989999296852,
+  "shoulder cheek, inner eye": 82.24415612711829,
+  "shoulder rib": 190.03437000000017,
+  "shoulder shelf": 60.087039999999966,
+  "top cap": 57.462,
+  "cab mount pads, 35 mm": 86.16160000000002,
+  "edge beams and 6082 deck beside the cab, z 2.95": 52.55869375,
+  "platform, right, 6082 aluminium": 75.0,
   "slew crank arms and lugs": 184.85000000000002,
-  "two slew stop lugs with bushes": 72.1284,
+  "closing welds of the hook segments": 8.0,
+  "two slew stop lugs with bushes": 87.64000000000003,
   "shoulder and lift bushes, lock plates": 45.0,
-  "decking, brackets, covers": 240.0,
-  "lifting eyes": 60.0,
-  "weld metal 2 %": 153.63608072663064
+  "decking, brackets, covers, 6082 aluminium": 110.0,
+  "lifting eyes": 45.0,
+  "weld metal 2 %": 173.3284781649224
  },
  "module_t": 21.73932058584215
 }

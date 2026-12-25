@@ -1,141 +1,140 @@
-# Package A: frame, slew ring, torso and ballast, revision 5 (repair attempt 1 of 3)
-Answers review B. Tibia, coxa, yaw brackets, the bulkheads behind them and the ankle neck now belong to package G. Sizes are in `design.py`, sources (S-A#) in `sources.md`. Section 10 says how to rerun everything. **Shell and solid finite elements, prism clash checks and hand formulas; no dynamics, weld model or test.** One slew ring number is still a guide only, until Liebherr answers.
+# Package A: frame, slew ring, torso and ballast, revision 6 (repair attempt 1 of 3)
+**Read this first. Revision 5 of the frame, filed earlier, fails under the common reading rule D-53: 222 MPa at W4 and 245 at the M2 stall, limit 180.** It had passed only because the older reading missed the corners. Revision 6 replaces it.
 
-## 1. Results against tests
+**Loads of this issue are the OLD ones:** W1 263, W4 373, W4D 485 kN on a foot; machine 76.5 t in the walking cases, 80 t in the roll (package D's model). They were replaced by 293 / 440 / 580 kN and 90 t (D-66) while this issue was running. **Nothing here is proven at 90 t.** Package G's bays are those filed before that change. Sizes are in `design.py`, sources (S-A#) in `sources.md`. Shell and solid finite elements, clash checks and hand formulas; no weld model, no test.
+
+## 1. Results against tests, old loads
 | Test | Value | Limit | Status |
 |---|---|---|---|
-| **Machine mass, ready to work, no ballast, no roll frame** | **82.4 t** | 76.5 | **FAIL by 5.9 t; about 88 t with a 5.3 t roll frame** |
-| **Torso at the M2 stall, boom foot and lift base** | 254 mid-plate, 317 surface MPa | 180 | **FAIL. Waits for the new arm (package H)** |
-| Torso at the M2 stall, everywhere else | 176 MPa | 180 | Pass, 2 % |
-| Accidental tool force 200 kN, once: torso | 427 MPa | 537 | Pass |
-| The same: slew stops; ring bolts | 353 MPa; 20 % of preload | 430; 100 % | Pass |
-| Roll-over, cab at 1 209 kN sideways x 1.2: torso | 835 / 631 MPa | 860 S960 / 650 | Pass, 3 % |
-| Cab at 809 kN lengthways x 1.2; 1 500 kN down | 784 of 860; 553 MPa | 860; 650 | Pass |
-| The same three loads: **catcher, ring given nothing** | 374; 278; 282 MPa | 573 | Pass |
-| The same three loads: hip frame | @RS@; @RL@ MPa | 650 | Pass |
-| Hip frame, walking W1; one more leg lost W4 | @W1@; @W4@ MPa | 180 | Pass |
-| Hip frame, sudden loss W4D; M2 stall; lifting | @W4D@; @M2@; @LI@ MPa | 537; 180; 180 | Pass |
-| **Hip frame, fatigue, 5 000 h, damage** | @FAT@ | 1 | **Pass with almost no margin** |
-| Ring seat out of flat under load | @FL@ mm | 0.23 (maker, S-A1b) | **Over in W4 and five-foot walking; ask Liebherr** |
-| **Slew ring static check, radial / axial 0.29-0.53** | 0.54 of the curve at worst | 1.0, valid to 0.25 only | **OPEN: Liebherr must check it** |
-| All-pairs clash test, 2.39 million solid pairs | None below 20 mm except named running gaps | 20 mm | Pass on assumed equipment sizes |
-| Knee pressure W1; hip W4 | 312; 314 bar | 320; 350 | Pass, 2 % |
-| Knee barrel to tibia box, wide range | -24 mm | 10 | **FAIL, package G's part** |
-| Bush pressure W1, hip; R06 foot pressure walking | 104 MPa; 438 kPa | 140; 500 | Pass |
-| R26 dead-machine recovery | Load paths only | - | **Not demonstrated** |
+| Torso, all working static cases (M2 141 kN, rake post) | 101 MPa | 180 | Pass |
+| **Torso, cutting life at toes and corners, pins tight** | **2 923 h** | 3 000 | **FAIL, 1 % in stress, shoulder eye block edge** |
+| **The same with loose pins** | - | 3 000 | **NOT RUN** |
+| Torso, tool force 200 kN once | 27 % used | 537 MPa | Pass |
+| Torso, cab roll-overs | 710 MPa | 860 S960 | Pass |
+| Torso, roll on the outer frame, once | 484 mid, 818 surface | 650, 975 | Pass, see section 3 |
+| Frame, W1; W4 in the gait | 82; 96 MPa | 180 | Pass |
+| Frame, W4 with package G's pose loads, outside its bays | 171 | 180 | Pass, 5 % |
+| **The same, end of my thick zone inside G's L3 bay, x -1.48** | **268** | 180 | **FAIL, found last, not cured** |
+| Frame, M2 stall | 155 | 180 | Pass |
+| Frame, W4D; 200 kN once | 126; 226 | 537 | Pass |
+| Frame, fatigue 5 000 h, damage | 0.9 | 1 | **Pass, too little reserve** |
+| Frame, cab roll-overs through the catcher | 388 | 650 | Pass |
+| Frame, roll on the outer frame, once | 543 mid, 698 surface | 650, 975 | Pass |
+| Roll frame feet, nine rolls | 627 | 650 | **Pass, 4 %. Fails with 818 if points inside the crossing plate count** |
+| **Life of the ring seat and every opening corner, mesh 30 mm** | - | 3 000 / 5 000 h | **NOT RUN as such** |
+| **D-53 demand for two meshes** | one mesh at final sizes | two | **OPEN** |
+| Catcher, all cases, ring given nothing | 569 MPa; bolts 90 % | 573; 100 % | Pass, almost no margin |
+| Slew ring curve, radial / axial 0.29 to 0.53 | 0.54 of the curve | 1.0, valid to 0.25 only | **OPEN, Liebherr must check** |
+| Ring seat out of flat under load | 0.26 to 0.54 mm | 0.23 (S-A1b) | **Over. Ask Liebherr** |
+| Clash test, 2.45 million solid pairs | none under 20 mm except named running gaps | 20 mm | Pass on assumed equipment sizes |
+| Knee pressure W1; lug pin at the relief | 312 bar; 518 MPa | 320; 533 | Pass, 2 to 3 % |
+| **Machine, ready to work, no ballast, with roll frame** | **88.1 t** | 76.5, being replaced by 90 | **FAIL against the old ceiling** |
+| R26 dead-machine recovery | load paths only | - | **Not demonstrated** |
 
 ![Layout](leg_layout.png)
 
-## 2. What was wrong
-- **"No fouling" was false.** I had tested a chosen list and left out coxa box against bracket, which overlap by 30 mm. Now every pair is tested.
-- **The roll-over pass for the slew ring was not valid.** The maker's curve stops at radial / axial 0.25; mine was 3.4. The claim is withdrawn, and so is "yield would need a peak 3.2 times the plate stress".
-- **The hand formulas missed large peaks.** My first shell model of the old frame gave 864 MPa at the M2 stall, against 82 from the beam model. The torso roll-over also failed. Both are redesigned; this is where most of the new mass comes from.
-- **The scripts did not follow the master file.** The frame script counted 15 % growth twice, and the ballast script counted ten blocks already in the list. Both fixed.
-- **The solver gave slightly wrong results.** Package H warned that CalculiX 2.21 goes wrong from the second load step of a job. I ran ten load steps alone and compared them with my many-step jobs. In seven, stresses agreed. In three, all in the frame's antisymmetric half, they moved by up to 2.2 MPa in 190, and up to 56 joint nodes printed wrong displacements (3.3 mm at worst). **All shell cases were then rerun, one job per load case; the figures here are from that rerun.** The torso did not change. The catcher uses its own solver, not CalculiX.
+## 2. The failing checks, read both ways
+D-53 judges mid-plate stress at the smaller of one thickness or half a thickness plus 12 mm from the weld toe. I put the toe at the plate surface and leave out the weld leg, which is on the safe side. Free edges are read right up to the edge, so a free corner can read higher than before. Mid / surface, MPa, limit 180 on mid.
 
-## 3. Slew catcher
-A steel hook ring under the torso runs around a lip ring on the hip frame, all the way round. The slew ring carries normal work. If it yields or breaks, the hooks hold the torso up, down and sideways.
+**The seven torso checks at M2**
 
-| | |
+| Plate | Revision 5, old reading | Revision 5, D-53 | Revision 6, old reading | Revision 6, D-53 |
+|---|---|---|---|---|
+| Shoulder cheek (two of the seven, mid and surface) | 254 / 317 | **377 / 452, still fails** | 63 / 78 | 52 / 76 |
+| Lift lug plate | 128 / 251 | 138 / 164 | 57 / 74 | 36 / 43 |
+| Base plate, front | 153 / 228 | 42 / 92 | 50 / 62 | 17 / 23 |
+| Shoulder rib | 156 / 216 | 103 / 167 | 64 / 73 | 50 / 64 |
+| Base plate, middle | 172 / 194 | 63 / 92 | 66 / 76 | 27 / 56 |
+| Lift base tube | 94 / 191 | 88 / 154 | 63 / 94 | 40 / 47 |
+
+So in revision 5 only the two cheek checks failed under the common rule; the other five were surface peaks at toes.
+
+**The spine**
+
+| Case and plate | Revision 5, old reading | Revision 5, D-53 | Revision 6, D-53 |
+|---|---|---|---|
+| W4, centre stiffener | 166 / 166 | **222 / 222, fails** | under 90, old reading |
+| W4, side web | 153 / 155 | 174 / 176 | 96 / 97 |
+| Five feet, side web | 146 / 147 | 165 / 168 | 98 / 99 |
+| M2, bulkhead 0.15 | 168 / 174 | **245 / 247, fails** | 155 / 161 |
+| M2, bulkhead 1.85 | 140 / 145 | **182 / 190, fails** | 114 / 118 |
+| M2, ring gusset | 142 / 149 | 122 / 123 | 136 / 139 (toe 226 / 247) |
+| W1, stiffener | 103 / 104 | 140 / 141 | 82, old reading |
+| W4 with G's pose loads, bulkhead 3.40 | not run | not run | 171 / 175 |
+| The same, bottom deck at x -4.47 | not run | not run | 170 / 173 |
+| The same, end of the 24 mm zone at x -1.48, y 1.045, z 2.00 | no such plate | no such plate | **268 / 331, fails** |
+
+**Inside package G's bays** my model reads up to 322 MPa at the bracket roots and 283 in the bay web beside my zone, at the same pose loads. My mesh is coarse there and package G judges its bays with a finer one, but the end of my thick zone is mine. It stops square in front of the bracket root; it must taper or run on through the bay.
+
+**First look at 90 t:** with G's pose loads at 440 kN and nothing else changed, bulkhead 3.40 reads 207, bottom deck 205, top deck 201 and side web 190 MPa. **All four fail.** That is the starting point of the next issue.
+
+## 3. How one-time loads and fatigue are read here
+In a shell model two plates meet in a line, so some reading points lie inside the thickness of the crossing plate, where this plate has no surface. For one-time loads and fatigue I now leave those points out. **This is my own reading, not in D-53, and it decides three results.** With the points left in: torso middle base plate 829 instead of 484 MPa (limit 650) in the sideways roll; roll frame foot, on its back, 818 instead of 627; frame ring gusset 605 / 869 instead of 432 / 648, which passes either way. Please confirm or refuse it.
+
+"Once, with plastic hinges" means mid-plate up to 650 MPa and surface up to 1.5 x yield, in the roll on the outer frame only. The deflection after yielding is not calculated.
+
+## 4. Torso, 8 840 kg
+- **Why it got heavier:** it was sized by cutting fatigue, never checked before, not by static load. I ran package H's vibration model for 36 working poses and 8 force lines, 3 000 h plus trips. The first count, on an intermediate shape of this round, gave 175 h.
+- **Life now, pins tight:** eye block edge at x 2.17, z 2.62: 2 923 h; shoulder cheek 5 005; main plate 5 736; lift lug plate 6 177; everything else above 7 900 h.
+- **What this rests on:** the worst force line kept for the whole life (cautious), damping 8 %, class 100 at welds and 125 on ground free edges, factor 1.35. Classes are from knowledge, **TO VERIFY**. At class 90 the eye block edge has about 900 h.
+- **Changed:** 130 mm outer eye blocks with a rounded inner corner, 58 mm lift lug plates, 82 mm strap at the lift base, thicker front base plate. Thrust washer space outside the forks falls to 10.5 mm.
+- **A mistake corrected:** pin loads had been shared equally over the hole nodes, which made false peaks up to 205 MPa at the eyes. They now follow the length of the hole edge.
+
+## 5. Frame, 17 344 kg
+- Fine model: 13 091 shell elements for one half, 6 to 30 mm at 15 chosen corners, true corner radii in the bulkhead openings. The bottom deck corner at x -4.47, at 170 MPa, still has 98 mm elements.
+- New: 14 to 18 mm decks and 16 mm webs beside the ring, inserts at the openings of bulkheads 1.85 and 3.40, 32 mm ring gussets, short deck ribs beside the ring.
+- Fatigue: free edge of the hole in the deck inside the ring, damage 0.9.
+- **Roll frame mounts:** inserts in the side webs, thicker foot bulkheads, a 24 mm zone from the front hoop to the ring, a bulkhead at x -1.16. Whole plates 1 049 kg, **over your 400 kg mark**; about half would remain as plain plate without the roll frame (estimate).
+
+## 6. Roll on the outer frame: forces between frame and torso
+From package D's roll model at 80 t; the peaks do not come together.
+
+| Moment of | Sideways kN | Vertical kN | Overturning kNm | Twist kNm |
+|---|---|---|---|---|
+| Largest sideways force | 3 245 | 1 524, pressing down | 5 563 | 4 632 |
+| Largest overturning | 945 | 3 453, pressing down | 6 424 | 20 |
+| Largest pull away | 125 | 1 168, pulling away | 1 534 | 5 |
+
+- **The 3.4 MN called "lift-off" is the frame pushing the torso up.** The true pull away is 1.17 MN. Package D please confirm the sign.
+- The catcher passes each moment, worst 569 of 573 MPa. **If all three peaks came at once it would fail** (hook body 935 to 948). Lip ring now 48 x M36-10.9, used to 90 %. Travel lock: two 110 mm pins, 87 %.
+- The boom is thrown sideways with 1 638 kN; package H gives 1.6 MN for its fork. No reserve.
+
+## 7. Layout
+X12 with pumps in line, 4.1 m2 cooler (1.96 x 2.10 m), steel tanks and pump line fit. Smallest gap to the roll frame tubes 24 mm at the cooler. The X12 length of 1.25 m is assumed, TO VERIFY. Rear step to pump line 43 mm; package D please cut the step 50 mm.
+
+## 8. Masses, each part once
+| Part | kg |
 |---|---|
-| Free travel | 3 mm up, 4 mm down, 4 mm sideways. In work nothing touches |
-| Lip ring, two bolted halves, S690QL | 830 kg with 84 x M36-10.9 from below |
-| Ring plate under it; hook ring on the torso | 370 kg; 538 kg |
+| Frame, my plates | 5 644 |
+| Package G's bay plates and brackets | 7 817 |
+| Slew ring seat 683, ring drum 144, catcher lip ring with bolts 639 | 1 466 |
+| Stops, brackets, rails, lifting points, covers, walkway, bushes | 1 028 |
+| Weld metal, 2 % | 340 |
+| **Frame without roll frame mounts** | **16 295** |
+| **Roll frame mounts** | **1 049** |
+| **Torso with hook ring** | **8 840** |
+| **Frame, mounts and torso** | **26 184** |
+| Slew set, master list: ring 886 kg, two cylinders, hose loop, lock pins | 1 612 |
+| Outer roll frame (D) | 5 327 |
 
-| Load, slew ring given nothing | Worst steel stress (limit 573) | Bolts used |
-|---|---|---|
-| 1 209 kN sideways, any direction | 374 MPa, lip root | 55 % with prying |
-| 809 kN lengthways, plastic load of the cab | 278 | 43 % |
-| 1 500 kN down | 282 | 11 % |
-| 765 kN, the ISO 3471 minimum | 268 | 42 % |
-| Machine on its side, torso hanging at 1.5 g | 107 | 17 % |
-| Ring broken: walking at 21 deg lean; M2; 200 kN | 119; 162; 191 | 27 % |
+- **This is 1.2 t more than the "about 25 t" in my interim note.** I had not yet added up the final plates. Revision 5 was 23 850.
+- The two lock pins, 32 kg, are in the frame and in the slew set; take them from the slew set.
+- **Machine ready to work, no ballast: 88.1 t,** roll frame, package G's legs and package H's arm included. Ballast needed: none.
+- What could come out later: many torso plates now have two to three times the life they need. Not tried, as you told me to stop weight trials.
 
-- **What it does for the two cases above 0.25** (walking 0.38, M2 0.39): nothing while the ring is whole, because of the free travel. If the ring fails, the torso drops up to 4 mm and stays on. It does not make the ring itself acceptable.
-- **Found on the way:** 12 of the 52 torso ring bolts sit under plates and could not be fitted. They become studs with nuts, reached through twelve 90 x 90 mm arches, which are in the shell model.
-- **Not yet designed:** 1.6 MN from the boom acting as a roll stop, and the 8 200 kN per fork that package D is rerunning.
+## 9. Solver check
+CalculiX goes wrong in jobs with several load steps, so every shell case is its own job. Two thin strips had given false results in earlier models of this round (loose pieces moving by huge amounts); both were removed or are stress-free, and the scripts now stop if any piece moves more than 300 mm. The catcher uses its own solver. The reading order of the integration points was checked for continuity between elements.
 
-**Enquiry for Liebherr, ring KUD01897-040WO15-900-000** (outer ring on the torso, axis upright):
+## 10. Kept from revision 5, not rerun at new loads
+Pins, bushes, reach, foot gauges, walkways, making: unchanged. The slew ring enquiry for Liebherr (cases, radial / axial 0.38, 0.29, 0.53, 0.38, six questions) is still unanswered. The +/-20 % load runs of revision 5 no longer apply to frame and torso and were not repeated.
 
-| Case | Axial kN | Overturning kNm | Radial kN | Radial / axial | How often |
-|---|---|---|---|---|---|
-| M2 stall | 368 | 1 290 | 141 | 0.38 | Up to 1 000 times (assumed) |
-| Cutting | 318 | 970 | 92 | 0.29 | 3 000 h |
-| Tool force 200 kN | 426 | 1 807 | 225 | 0.53 | Once |
-| Walking, 21 deg lean, x 1.3 | 294 | 653 | 113 | 0.38 | Every step on the steepest slope |
+**Order of scripts:** `calc_leg`, `calc_catcher`, `calc_arm_history`, `calc_roll_joint`, `calc_torso_fe 60 solve`, `frame_mesh 110`, `calc_frame_fe`, `calc_frame` (also BAL=14, BAL=0), `calc_slew_clash`, `calc_linkage`, `calc_reach`, `calc_accidental`, `calc_ankle`, `calc_ballast`, `calc_clash`, `make_bom`, `make_figure`. Set FINE=1 for the shell runs of this issue; they take 30 to 60 minutes each. Set MECHA_SCRATCH to one folder for all of them. Package G's plates are read live. The pose loads of W4 are held at 373 kN in `calc_frame_fe.py`.
 
-1. Is the ring good for each case? 2. Is the load factor 1.0 or 1.4 for this type, and does the 1.8 machine factor apply to the curve too (then up to 0.92)? 3. What play and tilt does it have in each case, given 3 mm of catcher travel? 4. If not, is your three-row ring ROD01972-018DA15-900-000 (S-A1) right? 5. What seat flatness is needed under load, against @FL@ mm calculated? 6. How are 52 x M27-10.9 tightened through a 45 mm seat as studs with nuts?
+## 11. Carried into the 90 t issue
+1. End of the 24 mm zone in G's L3 bay: 268 MPa at the old loads.
+1. Shoulder eye block edge: at least 5 % reserve in stress, pins tight and loose.
+2. Deck inside the ring and roll frame feet: real reserve, with D's new feet for 90 t.
+3. Life at every opening corner and at the ring seat, mesh 30 mm or finer, with real radii. The torso's other openings have not been looked at one by one.
+4. Second mesh at final sizes. Bulkheads 3.40, decks and side webs at 440 kN, with G's new bays.
 
-## 4. Torso
-Shell model, 27 695 nodes, 60 mm mesh, loads from package C's table over 208 poses and directions. Mass **7 835 kg** (4 757 before).
-
-- **M2 stall (141 kN) fails around the boom foot only:** shoulder cheek 254 / 317 MPa (mid-plate / surface), lift lug plate 128 / 251, front base plate 153 / 228, shoulder rib 156 / 216, base plate under it 172 / 194, lift base tube 94 / 191. As you told me, I left this area for package H.
-- **H's loads are 6 % higher than those used here:** 1 565 against 1 481 kN a side at M2, 2 119 against 1 996 at 200 kN.
-- **Rake post** at 312 kNm: 170 of 180 MPa.
-- **Cab mounts:** 997 kN pull and 363 kN shear a corner, four M30 each, 45 mm pads. The cab sits 50 mm further back.
-- **If the cab could push 1 209 kN lengthways the torso would fail.** Package D gives 809 as its plastic load; that must stay true.
-- **Mesh:** going from 90 to 60 mm raises the cheek from 195 / 253 to 254 / 317 MPa, so **this peak has not converged and may be higher still.** Two more plates also cross 180 at 60 mm.
-
-## 5. Hip frame
-Half model, 28 312 nodes, 77 load cases combined with every foot load, gait and push direction. Package G's own bay plates are in it. Decks and webs are 10 mm, 14 / 12 mm beside the slew ring. New bulkhead at x -1.16 for the roll frame.
-
-@FRTAB@
-
-- **Fatigue:** worst spot is the bottom deck at @FATAT@. Category 90 is used on the plate surface, factor 1.35, 1.3 on every step, 75/20/5 % of steps at 0/10/25 deg. The spectrum is assumed. **Weld toes are not modelled.**
-- **Mesh:** @MESH@
-
-**Bay loads for package G,** kN, kNm; largest over all cases and both sides:
-
-@BAY@
-
-## 6. Outer roll frame (D-31, D-33): where the frame can take it
-**Best places: x -1.16 and -4.54 m, y +/-1.10 m, on the side web with a full bulkhead behind,** which package D has adopted. Not under the slew ring, and not on package G's bracket bays.
-
-| Roll frame | Push, kN | Frame stress outside the foot zones, MPa (650) | At the feet |
-|---|---|---|---|
-@ROLL@
-
-- **As drawn, the frame carries the 3 t version in sideways rolls, but not the 5.3 t version you chose.** This is elastic; plastic hinges are not yet credited.
-- **Strengthening for 5.3 t will need more than your 400 kg.** My estimate is 0.9 to 1.1 t: 25 mm web inserts at four feet, and 18 mm bulkheads at x -1.16, -1.37 and -4.54. **Not drawn or calculated. Please decide first.** The S960 frame near 4.2 t (D-40) was not checked here.
-
-## 7. Larger cooler, ring line, accumulators (CR-B21)
-**Fits for 3.6 m2 and 7 100 kg,** on envelopes I assumed. Cooler at x -4.05 to -3.55, z 2.18 to 4.00, 2.0 x 1.8 m. Two 76 mm lines inside the frame at y +/-0.085, z 1.665. Two 32 l accumulators on the rear deck at y +/-0.45.
-
-**Had to move:** front 50 l accumulators and valve banks (inside the frame), ballast bolts, slew stops (outside the ring), slew cylinders to z 1.865, ladders (now slide up instead of folding). **The X12 with in-line pumps and 4.1 m2 cooler is not yet laid out;** its pump line is about 1.45 m longer than the engine, so expect the tanks to move.
-
-## 8. Mass and ballast
-| kg | List | Now | Change |
-|---|---|---|---|
-| Hip frame: my plates 5 660, package G's bays 7 126, slew seat, catcher lip, fittings 3 229 | 10 663 | **16 015** | **+5 352** |
-| Torso with hook ring | 4 757 | **7 835** | **+3 078** |
-| Legs as package G has them | 17 936 | 22 298 | +4 362 |
-| Cab, power at 7 100, cylinders, old arm | | | +470 |
-| **Ready to work, no ballast** | 69 121 | **82 384** | **+13 262** |
-
-- **Needed ballast is zero.** With the ten blocks still in the list it would be 87.0 t. The 14-block design (462 kg each) stays available; bolt-hole fatigue damage 0.27.
-- **Not included:** roll frame 5.3 t, its mounts, package H's arm (about the same as the list).
-- **Frame and torso together are 23 850 kg, against the new limit of 22 300 (D-40), before roll frame mounts. FAIL.** Next step. Where it could come out: (1) once the outer roll frame takes the roll, size torso and catcher for the machine on its side instead of 1 209 kN, about 1.5 to 2 t; (2) package G's bays, now 45 % of the frame; (3) S960 in the frame helps static cases only, since fatigue governs the decks. All estimates. An earlier frame with 8 mm decks throughout failed fatigue (damage 1.8), so 8 mm can only go in some bays.
-
-## 9. Kept from revision 4
-- **Pins and bushes, worst use:** knee-cylinder lug pin 518 of 533 MPa at the relief; hip pin 327 of 400 at W1; hip bush 104 of 140 MPa at W1, 118 of 210 at W4. Fatigue life: hip-lug pin 15 000 h, foot rib 15 300 h, against 5 000.
-- **W4D, 485 kN once:** worst part is the ankle socket on two opposite rocks at 88 % of the proposed limit. These limits (EN 13001 factors 1.1 and 1.1) are from knowledge, **not read. TO VERIFY.** After such an event stop, test the hip-lug bosses and check the pins.
-- **Reach:** weakest walking limit 270 kN at 2.03 m, against 208 used by package E; weakest lost-leg limit 361 kN.
-- **Foot load gauges (SF03):** two bridges in a 50 mm bore in the ankle stud, +/-4.3 kN at W1; set the 20 kN test at 25 kN. Maker and PL e TO VERIFY.
-- **Walkways:** ladder 0.42 m from walking legs. The left ladder head is clear only from slew -40 to 0 deg. Drop time not tested.
-- **Making:** S690QL, EN 1090-2 EXC3, preheat 75 deg C over 30 mm and 100 over 44 (S-A4), welds tested after 48 h.
-
-**+20 % load:** these fail: torso boom foot, ring seat plate and cab beams; frame W4 @W4x@ and M2 @M2x@ MPa, frame fatigue @FATx@, femur, hip and knee pressure in W4, knee in W1, foot pressure 526 kPa. -20 %: everything of mine passes except the boom foot and the mass.
-
-## 10. Rerun, assumptions, requests
-**Order:** `calc_leg`, `calc_catcher`, `calc_torso_fe 60 solve`, `frame_mesh 110`, `calc_frame_fe`, `calc_frame` (also with BAL=14 and BAL=0), `calc_slew_clash`, `calc_linkage`, `calc_reach`, `calc_accidental`, `calc_ankle`, `calc_ballast`, `calc_clash`, `make_bom`, `make_figure`. The shell runs take 20 to 60 minutes each; `calc_catcher` 84 s on the shared machine; the rest under a minute. Add 1.2 or 0.8 for sensitivity.
-
-**Assumed:** equipment envelopes; 1 000 stalls; step spectrum; 1.2 on cab loads in the torso; yield at S690 welds 650 and S960 welds 860 MPa. **TO VERIFY:** Liebherr's answers; accidental limits at the standards; bush wear in grit; cylinder dead lengths; EN 1993-1-9 categories.
-
-**Change requests**
-- **CR-A10 (G):** 60 mm access holes for the M36 bolts in the upper plates at L2/R2; thicker deck plates grow inward; bulkheads at L2 cut away above z 1.78; edge zones from |y| 0.60. Knee barrel clearance.
-- **CR-A11 (B):** confirm envelopes, slew cylinder z 1.865, ring line, valve banks at z 1.69-2.01.
-- **CR-A12 (D):** cab 50 mm back, 45 mm pads; foot brackets 500 x 450 mm on the side web; keep the lengthways cab load at 809 kN.
-- **CR-A13 (H):** shoulder and lift base layout, then I rebuild the forks.
-- **CR-A14 (lead):** masses above, ballast zero, **the 76.5 t ceiling**, and more than 400 kg for the roll frame mounts.
-
-**Better if money allows** (rough, no quotations): full-scale fatigue test of one leg, GBP 0.8-1.2 M; strain gauges on the first frame and torso, 0.1-0.2 M; forged nodes at hip lug and boom foot, 0.3-0.5 M; three-row roller ring if Liebherr advises it.
+**Requests.** G: compare its bracket roots and bay web at L3 with section 2; welded inserts for two suction wells; 60 mm holes for the M36 bolts at L2/R2, reached at r 0.800. D: sign of the lift-off force; 50 mm off the rear step. H: thrust washers at 10.5 mm; confirm damping and force histories. B: X12 length, tank shapes. Lead: the reading in section 3.

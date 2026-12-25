@@ -36,19 +36,19 @@
   "OK"
  ],
  "  static safety S0, K_rep 1.8, f1 1.4 accidental tool force 200 kN, once": [
-  1.8709826738150663,
+  1.8494100131374163,
   1.0,
   "-",
   "OK"
  ],
  "  moment / limiting-load curve accidental tool force 200 kN, once": [
-  0.5371859795884855,
+  0.5442990354205108,
   1,
   "-",
   "OK"
  ],
  "  worst bolt working load / M27-10.9 preload 342 kN accidental tool force 200 kN, once": [
-  0.2010281307419181,
+  0.2040074668235238,
   1.0,
   "-",
   "OK"
@@ -84,50 +84,74 @@
   "OK"
  ],
  " stop face pressure": [
-  28.284152029595266,
+  28.54672154104449,
   537.1900826446281,
   "MPa",
   "OK"
  ],
- " lug root bending + shear, 180 x 180 mm, von Mises": [
-  58.501860817763216,
+ " lug root bending + shear, 200 x 180 mm, von Mises": [
+  50.48413250067209,
   429.7520661157025,
   "MPa",
   "OK"
  ],
  " stop block root bending + shear, 180 x 140 mm, von Mises": [
-  86.21971858640394,
+  87.02011979209797,
   429.7520661157025,
   "MPa",
   "OK"
  ],
  " two 16 x 220 mm gussets under the deck at each block, bending": [
-  353.0405649768435,
+  356.3179370037911,
   429.7520661157025,
   "MPa",
   "OK"
  ],
  " stop load at the M2 stall, lug root, bending": [
-  29.625030348035555,
+  24.219038555422316,
   180,
   "MPa",
   "OK"
  ],
- " pin shear (yield 800 at 90 mm)": [
-  67.08567542517936,
+ " pin shear (yield 800 at 110 mm)": [
+  44.908592639996094,
   307.92014356780044,
   "MPa",
   "OK"
  ],
  " pin bending, 60 mm from bush to lug centre": [
-  268.3427017007174,
+  146.9735759127145,
   533.3333333333334,
   "MPa",
   "OK"
  ],
  " pin bearing in the lug, 80 mm deep": [
-  44.45631528964863,
+  36.373348873348874,
   360,
+  "MPa",
+  "OK"
+ ],
+ " lock pin, plastic bending and shear together, once": [
+  0.8727324000937426,
+  1,
+  "-",
+  "OK"
+ ],
+ " lug: tearing beside the 120 mm bush, 80 mm deep": [
+  309.3264760828708,
+  375.27767497325675,
+  "MPa",
+  "OK"
+ ],
+ " pin housing on the 25 mm deck insert, bearing": [
+  439.9309882067497,
+  650,
+  "MPa",
+  "OK"
+ ],
+ " insert to the 8 mm deck, shear along two 0.40 m sides": [
+  309.32647608287084,
+  375.27767497325675,
   "MPa",
   "OK"
  ],

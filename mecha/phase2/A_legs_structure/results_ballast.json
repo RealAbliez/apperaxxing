@@ -54,40 +54,52 @@
   ]
  ],
  "ballast needed for 72 t at the lightest cutting state, today's estimates": [
-  -9360.322047629918,
+  -15432.545266736299,
   6466.431342826534,
   "kg",
   "OK"
  ],
- "needed": -9360.322047629918,
+ "needed": -15432.545266736299,
  "blocks today": 0,
- "lightest cutting weight without ballast": 81360.32204762992,
+ "lightest cutting weight without ballast": 87432.5452667363,
+ "changes": {
+  "hip frame with catcher lip ring (A)": 6680.992880325241,
+  "torso with catcher hook ring (A)": 4082.7523864110426,
+  "stronger cab, 2 507 kg (D)": 107,
+  "power group (B, D-42)": 173,
+  "leg services 1 103 kg a leg (B, D-47)": -896,
+  "water 350 l instead of 700 (D-40)": -350,
+  "rake arm (C, D-46)": -561,
+  "outer roll frame, S960 (D, D-48)": 5327,
+  "legs as package G has them today": 4719.200000000001,
+  "new arm, boom, stick and hitch 6 302 kg (H, D-38)": -298
+ },
  "ready to work with those blocks, tanks full": [
-  82.38372204762992,
+  88.1059452667363,
   76.5,
   "t",
   "FAIL"
  ],
  "list as it stands with ten blocks, tanks full": [
-  87.0026015782203,
+  92.72482479732668,
   76.5,
   "t",
   "FAIL"
  ],
  "all 14 blocks would be over the ceiling by": [
-  12.350153390456443,
+  18.072376609562824,
   null,
   "t",
   ""
  ],
  "cog": {
   "0": [
-   0.3055496050104476,
-   2.1187188348374075
+   0.18980505526293484,
+   2.282735671155145
   ],
   "10": [
-   0.10086240225194278,
-   2.069414097529666
+   0.0035150400926887457,
+   2.2283034904001378
   ]
  },
  "underside of the ballast at nominal stance (E assumes 1.05 m)": [
@@ -133,7 +145,7 @@
   "OK"
  ],
  "deck bending between stiffeners from one bolt at 10 g, 100 mm nut plate": [
-  163.12034950232987,
+  254.87554609739047,
   650,
   "MPa",
   "OK"
@@ -169,7 +181,7 @@
   "OK"
  ],
  "deck bending between stiffeners under that rock load, block bearing on full-face packers": [
-  199.16799363057322,
+  311.19999004777065,
   537.1900826446281,
   "MPa",
   "OK"
