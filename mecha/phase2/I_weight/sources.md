@@ -19,5 +19,6 @@ A = read at the maker's own page. B = search excerpt only. "Knowledge" = clause 
 | S-I14 | EN 1993-1-9 class 125 (machined steel), EN 1993-1-5 buckling | `tibia_fe.py`, `tibia_check.py` | Knowledge, TO VERIFY |
 | S-I15 | Ti-6Al-4V: density 4 430 kg/m3, stiffness 114 GPa, yield about 830 MPa | Pins | Knowledge, TO VERIFY |
 | S-I16 | Packages A, B, C, D, G, H and phase2/loads | Masses, loads, finite element and roll models | Internal, read only |
+| S-I17 | Second study: packages A (`fe.py`, results), B, C (`arm.py`), D (`roll_frame_fe.py`, `roll3d.py`, `frame_study.py`, `visibility.py`, `stability_d.py`), E (`lower_body_results.json`), G (`design.py`, `results_mass.json`, report), H (`design.py`, poses) | Loads, geometry, masses, methods; all `ft_*.py` | Internal, read only |
 
 Liebherr and Ovako sites could not be reached from this network and I did not try to pass that. Nothing about the project or client was sent to any site.

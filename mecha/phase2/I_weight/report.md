@@ -1,6 +1,8 @@
 # Package I: weight
 24 December 2026. Other packages' files are read only and were still changing; masses are as at 17:30. Everything is calculated, nothing built or tested. "Likely" is my best figure; "low" is what I would count on today. Costs and lead times are estimates, no quotations.
 
+**Corrected by `report2.md`, section 6:** the tibia half shells (line 15) rest on 400 MPa at W4 where package G's brief allows 180, so they are an open criterion and not a saving. The 8 mm spine (line 7) is withdrawn. The totals below still contain both.
+
 ## 1. Decision summary
 - **The machine is heavier than the 84 t in the task.** The packages' own files now add up to **88.6 t**. The hip frame has grown to 17.0 t (13.6 in the task) and the torso to 7.8 t (4.8). At 88.6 t the lost-leg foot load is 409 kN against the 373 kN the legs are designed for: **it fails.**
 - **My package takes off about 9.3 t (range 4.7 to 11.4).** From 88.6 t that gives **79.3 t (77.2 to 83.9). The 78 t target is missed by 1.3 t.** From the task's 84 t list it gives **74.5 t (72.4 to 79.1): target met.**

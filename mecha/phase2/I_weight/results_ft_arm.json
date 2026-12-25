@@ -1,0 +1,219 @@
+{
+ "gap to the cab, m, swing at the worst": {
+  "post 1.4, cab 0 back, 0 lower": [
+   -0.4,
+   40
+  ],
+  "post 1.4, cab 0.3 back, 0 lower": [
+   -0.2032184307181313,
+   40
+  ],
+  "post 1.4, cab 0.4 back, 0 lower": [
+   -0.10540254507065028,
+   40
+  ],
+  "post 1.4, cab 0.5 back, 0 lower": [
+   -0.00648718585963981,
+   40
+  ],
+  "post 1.4, cab 0.6 back, 0 lower": [
+   0.09286611704851572,
+   40
+  ],
+  "post 1.4, cab 0.65 back, 0.5 lower": [
+   0.1148166140251978,
+   40
+  ],
+  "post 1.45, cab 0 back, 0 lower": [
+   -0.4,
+   40
+  ],
+  "post 1.45, cab 0.3 back, 0 lower": [
+   -0.19188333783959396,
+   40
+  ],
+  "post 1.45, cab 0.4 back, 0 lower": [
+   -0.09386804302815072,
+   40
+  ],
+  "post 1.45, cab 0.5 back, 0 lower": [
+   0.00511850746422321,
+   40
+  ],
+  "post 1.45, cab 0.6 back, 0 lower": [
+   0.10450494061075921,
+   40
+  ],
+  "post 1.45, cab 0.65 back, 0.5 lower": [
+   0.15202115005312822,
+   40
+  ],
+  "post 1.5, cab 0 back, 0 lower": [
+   -0.4,
+   40
+  ],
+  "post 1.5, cab 0.3 back, 0 lower": [
+   -0.1793267719740523,
+   40
+  ],
+  "post 1.5, cab 0.4 back, 0 lower": [
+   -0.08150281139886384,
+   40
+  ],
+  "post 1.5, cab 0.5 back, 0 lower": [
+   0.017353860322704584,
+   40
+  ],
+  "post 1.5, cab 0.6 back, 0 lower": [
+   0.11665078177207822,
+   40
+  ],
+  "post 1.5, cab 0.65 back, 0.5 lower": [
+   0.1641807539214869,
+   40
+  ],
+  "post 1.6, cab 0 back, 0 lower": [
+   -0.37369374463335286,
+   40
+  ],
+  "post 1.6, cab 0.3 back, 0 lower": [
+   -0.1424926977248081,
+   40
+  ],
+  "post 1.6, cab 0.4 back, 0 lower": [
+   -0.048243113156112793,
+   40
+  ],
+  "post 1.6, cab 0.5 back, 0 lower": [
+   0.04850396225580844,
+   40
+  ],
+  "post 1.6, cab 0.6 back, 0 lower": [
+   0.14642355446687694,
+   40
+  ],
+  "post 1.6, cab 0.65 back, 0.5 lower": [
+   0.19354035181674378,
+   40
+  ]
+ },
+ "half width": {
+  "post 1.0, drum x 5.8": {
+   "0.425": 1.44,
+   "1.0": 2.8,
+   "2.0": 3.6,
+   "3.0": 3.6,
+   "4.5": 3.6,
+   "6.0": 2.56
+  },
+  "post 1.0, drum x 6.2": {
+   "0.425": 0.64,
+   "1.0": 2.56,
+   "2.0": 3.6,
+   "3.0": 3.6,
+   "4.5": 3.36,
+   "6.0": 1.68
+  },
+  "post 1.45, drum x 5.8": {
+   "0.425": 1.36,
+   "1.0": 2.4,
+   "2.0": 3.6,
+   "3.0": 3.6,
+   "4.5": 3.6,
+   "6.0": 2.48
+  },
+  "post 1.45, drum x 6.2": {
+   "0.425": 0.64,
+   "1.0": 2.48,
+   "2.0": 3.44,
+   "3.0": 3.6,
+   "4.5": 3.2,
+   "6.0": 1.6
+  }
+ },
+ "post loads": {
+  "M1, bearings at z 2.28 and 2.98": {
+   "upper bearing kN": 1119,
+   "lower bearing kN": 1142,
+   "upright kN": 184,
+   "swing torque kNm": 245,
+   "overturning kNm": 784
+  },
+  "M2, bearings at z 2.28 and 2.98": {
+   "upper bearing kN": 1551,
+   "lower bearing kN": 1532,
+   "upright kN": 234,
+   "swing torque kNm": 245,
+   "overturning kNm": 1086
+  },
+  "accidental, bearings at z 2.28 and 2.98": {
+   "upper bearing kN": 2060,
+   "lower bearing kN": 1992,
+   "upright kN": 293,
+   "swing torque kNm": 245,
+   "overturning kNm": 1442
+  },
+  "M1, bearings at z 2.28 and 3.1": {
+   "upper bearing kN": 956,
+   "lower bearing kN": 982,
+   "upright kN": 184,
+   "swing torque kNm": 245,
+   "overturning kNm": 784
+  },
+  "M2, bearings at z 2.28 and 3.1": {
+   "upper bearing kN": 1324,
+   "lower bearing kN": 1318,
+   "upright kN": 234,
+   "swing torque kNm": 245,
+   "overturning kNm": 1086
+  },
+  "accidental, bearings at z 2.28 and 3.1": {
+   "upper bearing kN": 1758,
+   "lower bearing kN": 1715,
+   "upright kN": 293,
+   "swing torque kNm": 245,
+   "overturning kNm": 1442
+  }
+ },
+ "swing": {
+  "crank 0.42 m": {
+   "kNm_per_bar": [
+    0.75,
+    1.02
+   ],
+   "bar_for_111_kNm": 147,
+   "bar_for_147": 195,
+   "stroke_m": 0.58,
+   "pin_length_m": [
+    1.94,
+    2.48
+   ]
+  },
+  "crank 0.45 m": {
+   "kNm_per_bar": [
+    0.8,
+    1.1
+   ],
+   "bar_for_111_kNm": 138,
+   "bar_for_147": 183,
+   "stroke_m": 0.61,
+   "pin_length_m": [
+    1.93,
+    2.5
+   ]
+  },
+  "crank 0.5 m": {
+   "kNm_per_bar": [
+    0.89,
+    1.22
+   ],
+   "bar_for_111_kNm": 125,
+   "bar_for_147": 166,
+   "stroke_m": 0.68,
+   "pin_length_m": [
+    1.85,
+    2.49
+   ]
+  }
+ }
+}

@@ -1,0 +1,1019 @@
+{
+ "torso, mesh 70": {
+  "M2 lug force kN": [
+   1551,
+   1532
+  ],
+  "200 kN once lug force kN": [
+   2060,
+   1992
+  ],
+  "M2": {
+   "cab beam flange": {
+    "clear_mid": 6,
+    "mid": 10,
+    "face": 17,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side -99 kN",
+    "at": [
+     913.0,
+     336.0,
+     2450.0
+    ]
+   },
+   "cab beam web": {
+    "clear_mid": 21,
+    "mid": 29,
+    "face": 37,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 0 deg, side 141 kN",
+    "at": [
+     1075.0,
+     -311.0,
+     2352.0
+    ]
+   },
+   "cab outrigger": {
+    "clear_mid": 1,
+    "mid": 5,
+    "face": 5,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 120 deg, side 99 kN",
+    "at": [
+     -675.0,
+     1074.0,
+     2171.0
+    ]
+   },
+   "cross plate": {
+    "clear_mid": 27,
+    "mid": 31,
+    "face": 35,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     550.0,
+     -263.0,
+     2916.0
+    ]
+   },
+   "front plate": {
+    "clear_mid": 70,
+    "mid": 87,
+    "face": 92,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 0 deg, side 141 kN",
+    "at": [
+     1220.0,
+     279.0,
+     2483.0
+    ]
+   },
+   "lug": {
+    "clear_mid": 46,
+    "mid": 84,
+    "face": 210,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     1492.0,
+     -93.0,
+     2885.0
+    ]
+   },
+   "lug rib": {
+    "clear_mid": 26,
+    "mid": 79,
+    "face": 99,
+    "limit": 180.0,
+    "case": "r5.32 z1.0, 270 deg, side 0 kN",
+    "at": [
+     1288.0,
+     190.0,
+     2158.0
+    ]
+   },
+   "lug tail": {
+    "clear_mid": 53,
+    "mid": 68,
+    "face": 73,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side 99 kN",
+    "at": [
+     917.0,
+     -272.0,
+     3075.0
+    ]
+   },
+   "mount rib": {
+    "clear_mid": 7,
+    "mid": 8,
+    "face": 8,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side -99 kN",
+    "at": [
+     1042.0,
+     720.0,
+     2162.0
+    ]
+   },
+   "rear plate": {
+    "clear_mid": 8,
+    "mid": 13,
+    "face": 13,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side 99 kN",
+    "at": [
+     -690.0,
+     -337.0,
+     2164.0
+    ]
+   },
+   "side plate": {
+    "clear_mid": 4,
+    "mid": 7,
+    "face": 8,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side 99 kN",
+    "at": [
+     -682.0,
+     -1050.0,
+     2162.0
+    ]
+   },
+   "torso deck": {
+    "clear_mid": 12,
+    "mid": 60,
+    "face": 74,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 0 deg, side 141 kN",
+    "at": [
+     1204.0,
+     325.0,
+     2450.0
+    ]
+   },
+   "tower back": {
+    "clear_mid": 38,
+    "mid": 42,
+    "face": 45,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     511.0,
+     -41.0,
+     3055.0
+    ]
+   },
+   "tower plate": {
+    "clear_mid": 68,
+    "mid": 76,
+    "face": 90,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 0 deg, side 141 kN",
+    "at": [
+     1195.0,
+     300.0,
+     2480.0
+    ]
+   }
+  },
+  "200 kN once": {
+   "cab beam flange": {
+    "clear_mid": 7,
+    "mid": 14,
+    "face": 24,
+    "limit": 710.7438016528926,
+    "case": "r5.32 z6.0, 300 deg, side -140 kN",
+    "at": [
+     913.0,
+     336.0,
+     2450.0
+    ]
+   },
+   "cab beam web": {
+    "clear_mid": 29,
+    "mid": 41,
+    "face": 52,
+    "limit": 710.7438016528926,
+    "case": "r5.32 z6.0, 0 deg, side 200 kN",
+    "at": [
+     1075.0,
+     -311.0,
+     2352.0
+    ]
+   },
+   "cab outrigger": {
+    "clear_mid": 1,
+    "mid": 6,
+    "face": 7,
+    "limit": 710.7438016528926,
+    "case": "r5.32 z6.0, 120 deg, side 140 kN",
+    "at": [
+     -675.0,
+     1074.0,
+     2171.0
+    ]
+   },
+   "cross plate": {
+    "clear_mid": 38,
+    "mid": 41,
+    "face": 47,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     550.0,
+     -263.0,
+     2916.0
+    ]
+   },
+   "front plate": {
+    "clear_mid": 99,
+    "mid": 121,
+    "face": 129,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 0 deg, side 200 kN",
+    "at": [
+     1220.0,
+     279.0,
+     2483.0
+    ]
+   },
+   "lug": {
+    "clear_mid": 63,
+    "mid": 113,
+    "face": 279,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     1492.0,
+     -93.0,
+     2885.0
+    ]
+   },
+   "lug rib": {
+    "clear_mid": 33,
+    "mid": 100,
+    "face": 125,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z1.0, 270 deg, side 0 kN",
+    "at": [
+     1288.0,
+     190.0,
+     2158.0
+    ]
+   },
+   "lug tail": {
+    "clear_mid": 70,
+    "mid": 91,
+    "face": 97,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side 140 kN",
+    "at": [
+     917.0,
+     -272.0,
+     3075.0
+    ]
+   },
+   "mount rib": {
+    "clear_mid": 9,
+    "mid": 11,
+    "face": 11,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side -140 kN",
+    "at": [
+     1042.0,
+     720.0,
+     2162.0
+    ]
+   },
+   "rear plate": {
+    "clear_mid": 11,
+    "mid": 17,
+    "face": 17,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side 140 kN",
+    "at": [
+     -690.0,
+     -337.0,
+     2164.0
+    ]
+   },
+   "side plate": {
+    "clear_mid": 6,
+    "mid": 10,
+    "face": 10,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side 140 kN",
+    "at": [
+     -682.0,
+     -1050.0,
+     2162.0
+    ]
+   },
+   "torso deck": {
+    "clear_mid": 17,
+    "mid": 85,
+    "face": 104,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 0 deg, side 200 kN",
+    "at": [
+     1204.0,
+     325.0,
+     2450.0
+    ]
+   },
+   "tower back": {
+    "clear_mid": 51,
+    "mid": 56,
+    "face": 59,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     511.0,
+     -41.0,
+     3055.0
+    ]
+   },
+   "tower plate": {
+    "clear_mid": 93,
+    "mid": 103,
+    "face": 126,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 0 deg, side 200 kN",
+    "at": [
+     1195.0,
+     300.0,
+     2480.0
+    ]
+   }
+  },
+  "roll-over": {
+   "cab beam flange": {
+    "clear_mid": 183,
+    "mid": 241,
+    "face": 417,
+    "limit": 710.7438016528926,
+    "case": "cab pushed to the right",
+    "at": [
+     973.0,
+     530.0,
+     2450.0
+    ]
+   },
+   "cab beam web": {
+    "clear_mid": 500,
+    "mid": 583,
+    "face": 701,
+    "limit": 710.7438016528926,
+    "case": "cab pushed to the right",
+    "at": [
+     1075.0,
+     401.0,
+     2423.0
+    ]
+   },
+   "cab outrigger": {
+    "clear_mid": 272,
+    "mid": 474,
+    "face": 486,
+    "limit": 710.7438016528926,
+    "case": "cab pushed to the left",
+    "at": [
+     -675.0,
+     1099.0,
+     2152.0
+    ]
+   },
+   "cross plate": {
+    "clear_mid": 121,
+    "mid": 182,
+    "face": 186,
+    "limit": 537.1900826446281,
+    "case": "cab pushed to the left",
+    "at": [
+     550.0,
+     279.0,
+     2434.0
+    ]
+   },
+   "front plate": {
+    "clear_mid": 309,
+    "mid": 372,
+    "face": 394,
+    "limit": 537.1900826446281,
+    "case": "arm thrown to the right",
+    "at": [
+     1220.0,
+     279.0,
+     2483.0
+    ]
+   },
+   "lug": {
+    "clear_mid": 147,
+    "mid": 198,
+    "face": 430,
+    "limit": 537.1900826446281,
+    "case": "arm thrown to the right",
+    "at": [
+     1535.0,
+     -52.0,
+     3075.0
+    ]
+   },
+   "lug rib": {
+    "clear_mid": 134,
+    "mid": 389,
+    "face": 524,
+    "limit": 537.1900826446281,
+    "case": "arm thrown up",
+    "at": [
+     1288.0,
+     190.0,
+     2158.0
+    ]
+   },
+   "lug tail": {
+    "clear_mid": 116,
+    "mid": 195,
+    "face": 234,
+    "limit": 537.1900826446281,
+    "case": "cab pushed to the left",
+    "at": [
+     889.0,
+     281.0,
+     2375.0
+    ]
+   },
+   "mount rib": {
+    "clear_mid": 78,
+    "mid": 103,
+    "face": 144,
+    "limit": 537.1900826446281,
+    "case": "cab pushed to the right",
+    "at": [
+     975.0,
+     720.0,
+     2418.0
+    ]
+   },
+   "rear plate": {
+    "clear_mid": 284,
+    "mid": 429,
+    "face": 492,
+    "limit": 537.1900826446281,
+    "case": "cab pushed to the right",
+    "at": [
+     -690.0,
+     406.0,
+     2430.0
+    ]
+   },
+   "side plate": {
+    "clear_mid": 156,
+    "mid": 368,
+    "face": 480,
+    "limit": 537.1900826446281,
+    "case": "cab pushed to the left",
+    "at": [
+     -682.0,
+     1050.0,
+     2162.0
+    ]
+   },
+   "torso deck": {
+    "clear_mid": 111,
+    "mid": 326,
+    "face": 345,
+    "limit": 537.1900826446281,
+    "case": "cab pushed to the left",
+    "at": [
+     1101.0,
+     1020.0,
+     2450.0
+    ]
+   },
+   "tower back": {
+    "clear_mid": 76,
+    "mid": 172,
+    "face": 208,
+    "limit": 537.1900826446281,
+    "case": "cab pushed to the left",
+    "at": [
+     -658.0,
+     267.0,
+     2466.0
+    ]
+   },
+   "tower plate": {
+    "clear_mid": 213,
+    "mid": 284,
+    "face": 389,
+    "limit": 537.1900826446281,
+    "case": "arm thrown to the right",
+    "at": [
+     1195.0,
+     300.0,
+     2480.0
+    ]
+   }
+  },
+  "kg": {
+   "cab beam flange": 165,
+   "cab beam web": 357,
+   "cab outrigger": 345,
+   "cross plate": 53,
+   "front plate": 214,
+   "lug": 642,
+   "lug rib": 135,
+   "lug tail": 121,
+   "mount rib": 56,
+   "rear plate": 90,
+   "side plate": 192,
+   "torso deck": 213,
+   "tower back": 78,
+   "tower plate": 556
+  },
+  "total_kg": 3217
+ },
+ "post, mesh 50": {
+  "M2 raised to package H by": 1.109,
+  "M2 shoulder pin kN a side": 1412,
+  "M2 lift base kN each": 765,
+  "200 kN once raised to package H by": 1.099,
+  "200 kN once shoulder pin kN a side": 1928,
+  "200 kN once lift base kN each": 999,
+  "M2": {
+   "eye plate": {
+    "clear_mid": 147,
+    "mid": 379,
+    "face": 589,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     1359.0,
+     46.0,
+     2980.0
+    ]
+   },
+   "eye plate in the post": {
+    "clear_mid": 121,
+    "mid": 199,
+    "face": 291,
+    "limit": 180.0,
+    "case": "r5.32 z0.425, 0 deg, side 141 kN",
+    "at": [
+     1886.0,
+     162.0,
+     2760.0
+    ]
+   },
+   "lift lug": {
+    "clear_mid": 60,
+    "mid": 107,
+    "face": 193,
+    "limit": 180.0,
+    "case": "r5.32 z0.425, 240 deg, side 0 kN",
+    "at": [
+     2450.0,
+     530.0,
+     2342.0
+    ]
+   },
+   "lift tie": {
+    "clear_mid": 24,
+    "mid": 41,
+    "face": 118,
+    "limit": 180.0,
+    "case": "r5.32 z1.0, 0 deg, side 141 kN",
+    "at": [
+     2560.0,
+     325.0,
+     2477.0
+    ]
+   },
+   "post cheek": {
+    "clear_mid": 140,
+    "mid": 194,
+    "face": 396,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 0 deg, side 141 kN",
+    "at": [
+     1911.0,
+     -185.0,
+     3091.0
+    ]
+   },
+   "post floor": {
+    "clear_mid": 66,
+    "mid": 109,
+    "face": 194,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 0 deg, side 141 kN",
+    "at": [
+     1970.0,
+     -443.0,
+     2560.0
+    ]
+   },
+   "post rib": {
+    "clear_mid": 76,
+    "mid": 125,
+    "face": 329,
+    "limit": 180.0,
+    "case": "r5.32 z0.425, 0 deg, side -141 kN",
+    "at": [
+     2290.0,
+     -162.0,
+     2596.0
+    ]
+   },
+   "post web": {
+    "clear_mid": 86,
+    "mid": 206,
+    "face": 275,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side -99 kN",
+    "at": [
+     1665.0,
+     162.0,
+     3000.0
+    ]
+   },
+   "side web": {
+    "clear_mid": 52,
+    "mid": 84,
+    "face": 102,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     2267.0,
+     -530.0,
+     2252.0
+    ]
+   }
+  },
+  "200 kN once": {
+   "eye plate": {
+    "clear_mid": 193,
+    "mid": 499,
+    "face": 775,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     1359.0,
+     46.0,
+     2980.0
+    ]
+   },
+   "eye plate in the post": {
+    "clear_mid": 168,
+    "mid": 277,
+    "face": 407,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z0.425, 0 deg, side 200 kN",
+    "at": [
+     1886.0,
+     162.0,
+     2760.0
+    ]
+   },
+   "lift lug": {
+    "clear_mid": 79,
+    "mid": 142,
+    "face": 250,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z0.425, 240 deg, side 0 kN",
+    "at": [
+     2450.0,
+     530.0,
+     2342.0
+    ]
+   },
+   "lift tie": {
+    "clear_mid": 34,
+    "mid": 58,
+    "face": 165,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z0.425, 0 deg, side -200 kN",
+    "at": [
+     2560.0,
+     -325.0,
+     2477.0
+    ]
+   },
+   "post cheek": {
+    "clear_mid": 196,
+    "mid": 258,
+    "face": 554,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 0 deg, side 200 kN",
+    "at": [
+     1911.0,
+     -185.0,
+     3091.0
+    ]
+   },
+   "post floor": {
+    "clear_mid": 91,
+    "mid": 150,
+    "face": 269,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 0 deg, side 200 kN",
+    "at": [
+     1970.0,
+     -443.0,
+     2560.0
+    ]
+   },
+   "post rib": {
+    "clear_mid": 104,
+    "mid": 172,
+    "face": 458,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z0.425, 0 deg, side -200 kN",
+    "at": [
+     2290.0,
+     -162.0,
+     2596.0
+    ]
+   },
+   "post web": {
+    "clear_mid": 120,
+    "mid": 274,
+    "face": 366,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side -140 kN",
+    "at": [
+     1665.0,
+     162.0,
+     3000.0
+    ]
+   },
+   "side web": {
+    "clear_mid": 71,
+    "mid": 110,
+    "face": 135,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     2267.0,
+     -530.0,
+     2252.0
+    ]
+   }
+  },
+  "kg": {
+   "eye plate": 223,
+   "eye plate in the post": 207,
+   "lift lug": 132,
+   "lift tie": 51,
+   "post cheek": 1002,
+   "post floor": 217,
+   "post rib": 215,
+   "post web": 461,
+   "side web": 109
+  },
+  "total_kg": 2617
+ },
+ "post, mesh 38": {
+  "M2 raised to package H by": 1.109,
+  "M2 shoulder pin kN a side": 1412,
+  "M2 lift base kN each": 765,
+  "200 kN once raised to package H by": 1.099,
+  "200 kN once shoulder pin kN a side": 1928,
+  "200 kN once lift base kN each": 999,
+  "M2": {
+   "eye plate": {
+    "clear_mid": 178,
+    "mid": 290,
+    "face": 317,
+    "limit": 180.0,
+    "case": "r5.32 z0.425, 240 deg, side 99 kN",
+    "at": [
+     1646.0,
+     167.0,
+     2980.0
+    ]
+   },
+   "eye plate in the post": {
+    "clear_mid": 143,
+    "mid": 223,
+    "face": 326,
+    "limit": 180.0,
+    "case": "r5.32 z0.425, 0 deg, side 141 kN",
+    "at": [
+     1892.0,
+     -167.0,
+     2760.0
+    ]
+   },
+   "lift lug": {
+    "clear_mid": 79,
+    "mid": 128,
+    "face": 221,
+    "limit": 180.0,
+    "case": "r5.32 z0.425, 240 deg, side 0 kN",
+    "at": [
+     2427.0,
+     -350.0,
+     2476.0
+    ]
+   },
+   "lift tie": {
+    "clear_mid": 29,
+    "mid": 47,
+    "face": 131,
+    "limit": 180.0,
+    "case": "r5.32 z0.425, 0 deg, side -141 kN",
+    "at": [
+     2560.0,
+     -332.0,
+     2483.0
+    ]
+   },
+   "post cheek": {
+    "clear_mid": 161,
+    "mid": 209,
+    "face": 260,
+    "limit": 180.0,
+    "case": "r5.32 z0.425, 0 deg, side 141 kN",
+    "at": [
+     2260.0,
+     185.0,
+     2625.0
+    ]
+   },
+   "post floor": {
+    "clear_mid": 78,
+    "mid": 114,
+    "face": 202,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 0 deg, side 141 kN",
+    "at": [
+     1969.0,
+     -443.0,
+     2560.0
+    ]
+   },
+   "post rib": {
+    "clear_mid": 86,
+    "mid": 135,
+    "face": 359,
+    "limit": 180.0,
+    "case": "r5.32 z1.0, 0 deg, side 141 kN",
+    "at": [
+     2290.0,
+     166.0,
+     2601.0
+    ]
+   },
+   "post web": {
+    "clear_mid": 85,
+    "mid": 250,
+    "face": 323,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side 99 kN",
+    "at": [
+     1665.0,
+     -170.0,
+     2993.0
+    ]
+   },
+   "side web": {
+    "clear_mid": 70,
+    "mid": 109,
+    "face": 131,
+    "limit": 180.0,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     2275.0,
+     -530.0,
+     2256.0
+    ]
+   }
+  },
+  "200 kN once": {
+   "eye plate": {
+    "clear_mid": 234,
+    "mid": 382,
+    "face": 423,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z0.425, 240 deg, side 140 kN",
+    "at": [
+     1646.0,
+     167.0,
+     2980.0
+    ]
+   },
+   "eye plate in the post": {
+    "clear_mid": 198,
+    "mid": 311,
+    "face": 457,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z0.425, 0 deg, side 200 kN",
+    "at": [
+     1892.0,
+     -167.0,
+     2760.0
+    ]
+   },
+   "lift lug": {
+    "clear_mid": 105,
+    "mid": 170,
+    "face": 286,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z0.425, 240 deg, side 0 kN",
+    "at": [
+     2427.0,
+     -350.0,
+     2476.0
+    ]
+   },
+   "lift tie": {
+    "clear_mid": 40,
+    "mid": 66,
+    "face": 182,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z0.425, 0 deg, side -200 kN",
+    "at": [
+     2560.0,
+     -332.0,
+     2483.0
+    ]
+   },
+   "post cheek": {
+    "clear_mid": 225,
+    "mid": 276,
+    "face": 362,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z0.425, 0 deg, side 200 kN",
+    "at": [
+     2260.0,
+     185.0,
+     2625.0
+    ]
+   },
+   "post floor": {
+    "clear_mid": 107,
+    "mid": 157,
+    "face": 279,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 0 deg, side 200 kN",
+    "at": [
+     1969.0,
+     -443.0,
+     2560.0
+    ]
+   },
+   "post rib": {
+    "clear_mid": 118,
+    "mid": 186,
+    "face": 501,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z0.425, 0 deg, side 200 kN",
+    "at": [
+     2290.0,
+     166.0,
+     2601.0
+    ]
+   },
+   "post web": {
+    "clear_mid": 119,
+    "mid": 331,
+    "face": 431,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side 140 kN",
+    "at": [
+     1665.0,
+     -170.0,
+     2993.0
+    ]
+   },
+   "side web": {
+    "clear_mid": 92,
+    "mid": 143,
+    "face": 173,
+    "limit": 537.1900826446281,
+    "case": "r5.32 z6.0, 300 deg, side 0 kN",
+    "at": [
+     2275.0,
+     -530.0,
+     2256.0
+    ]
+   }
+  },
+  "kg": {
+   "eye plate": 221,
+   "eye plate in the post": 207,
+   "lift lug": 131,
+   "lift tie": 51,
+   "post cheek": 1001,
+   "post floor": 217,
+   "post rib": 215,
+   "post web": 461,
+   "side web": 109
+  },
+  "total_kg": 2613
+ }
+}

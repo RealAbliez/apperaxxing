@@ -1,4 +1,4 @@
-# Interface document, revision P2-3.6 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-3.7 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -109,3 +109,5 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Landing on slopes (B, E, A), D-47, provisional:** press-down 114 l/min over 10 deg, 170 below; slope transfer 0.60 s; LV1, LV3 and pressure switches proven before walking on a slope.
 - **Roll frame, new shape (D, A, E), D-48:** S960, 5 327 kg. Pads x -4.54 and -1.16 at z 5.90, x 3.10 at z 6.40, all y +/-4.20. Foot forces with 1.25, vertical / sideways / lengthways: mid 4 371 / 2 721 / 518 kN, rear 2 288 / 1 771 / 1 611 kN. Cooler moves about 0.03 m; right nose camera to x 5.10, z 1.25; set-backs grow by 0.5 m.
 - **Legs (G, A, B, E), D-50:** ankle ball 1.53 m below the hip pin when the hip pin stands 1.70 m above ground; foot height 0.17 m. This replaces "ankle at ground level" above. Three bay variants: L1/R1, L2/R2, L3/L4/R3/R4. Kingpin 1 538 kN.
+- **Slope walking (E, B, G), D-52:** body shifted 0.30 m uphill on slopes up to 25 deg, trips 0.26 and 0.34 m; 0.18 m when crossing a 0.5 m step. Body not lowered.
+- **Leg plates (G), D-51:** tapered coxa, femur and tibia in work in `G_leg_structure/taper/`; the filed parts stay valid until those are reviewed. All pin positions and outer envelopes unchanged.

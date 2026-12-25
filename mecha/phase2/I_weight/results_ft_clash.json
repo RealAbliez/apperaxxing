@@ -1,0 +1,229 @@
+{
+ "swing 0": [
+  2.47,
+  "high",
+  "gML-cM",
+  0
+ ],
+ "swing 10": [
+  2.36,
+  "r4.4 z4.5",
+  "pMR-fR",
+  -10
+ ],
+ "swing 20": [
+  2.18,
+  "r4.4 z4.5",
+  "pML-fL",
+  20
+ ],
+ "swing 30": [
+  2.01,
+  "r4.4 z4.5",
+  "pMR-fR",
+  -30
+ ],
+ "swing 40": [
+  1.81,
+  "cutting at x 5.8, z 6.0",
+  "pMR-fR",
+  -40
+ ],
+ "rake arm": {
+  "upright, rake arm swung 0": {
+   "first_swing_under_0p10_m": 10,
+   "at_minus_10": [
+    -10,
+    -0.6,
+    "r4.4 z0.425",
+    "rake"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.56,
+    "work r4.95 z2.0",
+    "boom"
+   ]
+  },
+  "upright, rake arm swung -20": {
+   "first_swing_under_0p10_m": -10,
+   "at_minus_10": [
+    -10,
+    -0.19,
+    "work r4.6 z2.0",
+    "rake"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.6,
+    "r5.05 z1.0",
+    "rake"
+   ]
+  },
+  "upright, rake arm swung -40": {
+   "first_swing_under_0p10_m": -20,
+   "at_minus_10": [
+    -10,
+    0.26,
+    "r5.32 z0.425",
+    "boom"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.59,
+    "r5.05 z1.0",
+    "rake"
+   ]
+  },
+  "upright, rake arm swung -60": {
+   "first_swing_under_0p10_m": -25,
+   "at_minus_10": [
+    -10,
+    0.27,
+    "r5.32 z0.425",
+    "boom"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.28,
+    "work r4.95 z0.425",
+    "boom"
+   ]
+  },
+  "upright, rake arm swung -80": {
+   "first_swing_under_0p10_m": -25,
+   "at_minus_10": [
+    -10,
+    0.27,
+    "r5.32 z0.425",
+    "boom"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.25,
+    "r5.32 z0.425",
+    "boom"
+   ]
+  },
+  "travel, rake arm swung 4": {
+   "first_swing_under_0p10_m": 10,
+   "at_minus_10": [
+    -10,
+    -0.59,
+    "r5.05 z1.0",
+    "rake"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.54,
+    "low",
+    "boom"
+   ]
+  },
+  "travel, rake arm swung -20": {
+   "first_swing_under_0p10_m": -10,
+   "at_minus_10": [
+    -10,
+    -0.0,
+    "r5.32 z1.0",
+    "rake"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.53,
+    "r5.32 z1.0",
+    "boom"
+   ]
+  },
+  "travel, rake arm swung -40": {
+   "first_swing_under_0p10_m": -25,
+   "at_minus_10": [
+    -10,
+    0.27,
+    "r5.32 z0.425",
+    "boom"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.34,
+    "work r4.6 z0.425",
+    "boom"
+   ]
+  },
+  "travel, rake arm swung -60": {
+   "first_swing_under_0p10_m": -25,
+   "at_minus_10": [
+    -10,
+    0.27,
+    "r5.32 z0.425",
+    "boom"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.25,
+    "r5.32 z0.425",
+    "boom"
+   ]
+  },
+  "travel, rake arm swung -80": {
+   "first_swing_under_0p10_m": -25,
+   "at_minus_10": [
+    -10,
+    0.27,
+    "r5.32 z0.425",
+    "boom"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.21,
+    "work r4.95 z2.0",
+    "boom"
+   ]
+  },
+  "reaching low, rake arm swung 0": {
+   "first_swing_under_0p10_m": -5,
+   "at_minus_10": [
+    -10,
+    -0.4,
+    "r5.32 z2.0",
+    "stick"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.53,
+    "r5.32 z0.425",
+    "boom"
+   ]
+  },
+  "reaching low, rake arm swung -40": {
+   "first_swing_under_0p10_m": -25,
+   "at_minus_10": [
+    -10,
+    0.27,
+    "r5.32 z0.425",
+    "boom"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.34,
+    "r5.32 z0.425",
+    "boom"
+   ]
+  },
+  "reaching low, rake arm swung -80": {
+   "first_swing_under_0p10_m": -25,
+   "at_minus_10": [
+    -10,
+    0.27,
+    "r5.32 z0.425",
+    "boom"
+   ],
+   "at_minus_40": [
+    -40,
+    -0.2,
+    "work r4.95 z2.5",
+    "boom"
+   ]
+  }
+ }
+}

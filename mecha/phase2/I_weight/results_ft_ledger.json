@@ -1,0 +1,163 @@
+{
+ "base": {
+  "legs": 22298,
+  "leg cylinders and services": 8827,
+  "hip frame, with package G newer bays": 16353,
+  "torso": 7835,
+  "roll frame, D-48": 5327,
+  "roll frame mounts (A, estimate)": 1000,
+  "power": 6773,
+  "cutter": 3650,
+  "arm": 6193,
+  "rake arm, D-46": 2097,
+  "slew set": 1612,
+  "cab, 10 mm, with mounts": 2400,
+  "access, water": 1500,
+  "electrics": 580,
+  "fasteners": 445
+ },
+ "base_total": 86891,
+ "removed": 11461,
+ "new_parts": {
+  "torso box, cab beams, post lugs (calculated)": 3217,
+  "swing post (calculated)": 2617,
+  "weld 2 %": 117,
+  "rake post box (A)": 501,
+  "decking, eyes, shelf, shoulder bushes (A)": 394,
+  "two post pins 170 mm, bushes, thrust washer (estimate)": 165,
+  "two swing cylinders (B)": 260,
+  "cylinder brackets, crank lugs, stops, lock pin (estimate)": 200,
+  "frame deck closed and bulkheads under torso (estimate)": 300
+ },
+ "new_total": 7771,
+ "bays_uncut": 147,
+ "A_low_likely_high": [
+  1359,
+  3060,
+  4226
+ ],
+ "B_low_likely_high": [
+  0,
+  736,
+  886
+ ],
+ "G_tapers": [
+  1200,
+  2400,
+  4800
+ ],
+ "small": {
+  "Dust water 350 l": [
+   0,
+   350,
+   350
+  ],
+  "covers, steps, rails in aluminium": [
+   60,
+   150,
+   240
+  ],
+  "guards, walkways": [
+   80,
+   160,
+   250
+  ],
+  "foot sole 16 mm": [
+   0,
+   151,
+   151
+  ]
+ },
+ "small_total": [
+  140,
+  811,
+  991
+ ],
+ "machine_low_likely_high": [
+  84192,
+  79884,
+  75988
+ ],
+ "note": "low: new parts grow 30 %, likely 10 %, high shrink 5 %; G low is half its own estimate",
+ "frame_torso_mount": {
+  "today": 25801,
+  "fixed, likely": 22740
+ },
+ "stability": {
+  "today": {
+   "ready_t": 86.89,
+   "cog_walk": [
+    0.17,
+    0.0,
+    2.27
+   ],
+   "lost leg": {
+    "25 deg margin m": 0.26,
+    "25 deg worst foot kN, best share": 385,
+    "least-norm share": 406,
+    "10 deg margin m": 0.98,
+    "10 deg worst foot kN": 246
+   },
+   "lightest cutting t": 85.9,
+   "sliding, tipping factor": {
+    "LC1_working, any": [
+     1.642,
+     3.356
+    ],
+    "LC1w_worn_picks, any": [
+     1.393,
+     2.633
+    ],
+    "LC2_stall, any": [
+     1.195,
+     2.175
+    ]
+   },
+   "energy to start a roll kJ": {
+    "0 deg": 1861,
+    "10 deg": 1323
+   }
+  },
+  "fixed torso, likely": {
+   "ready_t": 79.88,
+   "cog_walk": [
+    0.2,
+    0.01,
+    2.24
+   ],
+   "lost leg": {
+    "25 deg margin m": 0.24,
+    "25 deg worst foot kN, best share": 359,
+    "least-norm share": 375,
+    "10 deg margin m": 0.95,
+    "10 deg worst foot kN": 231
+   },
+   "lost leg, body 0.3 m lower": {
+    "25 deg margin m": 0.37,
+    "25 deg worst foot kN, best share": 319,
+    "least-norm share": 348,
+    "10 deg margin m": 0.99,
+    "10 deg worst foot kN": 224
+   },
+   "lightest cutting t": 79.3,
+   "sliding, tipping factor": {
+    "LC1_working, any": [
+     1.562,
+     3.11
+    ],
+    "LC1w_worn_picks, any": [
+     1.314,
+     2.44
+    ],
+    "LC2_stall, any": [
+     1.113,
+     2.016
+    ]
+   },
+   "energy to start a roll kJ": {
+    "0 deg": 1717,
+    "10 deg": 1224
+   }
+  }
+ }
+}

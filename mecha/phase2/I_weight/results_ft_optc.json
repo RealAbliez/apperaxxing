@@ -1,0 +1,32 @@
+{
+ "as filed": {
+  "margin_m": 0.36,
+  "worst_foot_kN_per_t": 4.0,
+  "limit_t": 93.2
+ },
+ "as filed, 0.30 m uphill (package E new setting)": {
+  "margin_m": 0.45,
+  "worst_foot_kN_per_t": 3.81,
+  "limit_t": 97.9
+ },
+ "stations 0.2 m closer (body 0.6 m shorter), 0.30 uphill": {
+  "margin_m": 0.41,
+  "worst_foot_kN_per_t": 3.87,
+  "limit_t": 96.5
+ },
+ "stations 0.4 m closer (body 1.2 m shorter), 0.30 uphill": {
+  "margin_m": 0.37,
+  "worst_foot_kN_per_t": 3.93,
+  "limit_t": 94.9
+ },
+ "feet 0.2 m further in each side, 0.30 uphill": {
+  "margin_m": 0.43,
+  "worst_foot_kN_per_t": 3.84,
+  "limit_t": 97.2
+ },
+ "feet 0.4 m further in each side, 0.30 uphill": {
+  "margin_m": 0.4,
+  "worst_foot_kN_per_t": 3.87,
+  "limit_t": 96.3
+ }
+}
