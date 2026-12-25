@@ -1,4 +1,8 @@
-# Package C bill of materials. Prices and lead times are engineering estimates, not quotations. null = unknown. Package H owns boom, stick, hitch, pins, bushes, hoses on the arm and guards; package H and B own the arm cylinders: items C-ST-01, C-ST-02, C-HI-01, C-PN-01, C-PN-02, C-HO-01, C-GD-01 and the arm cylinders C-CY-01 to 03 are superseded by H's list and must not be counted twice.
+# Package C bill of materials: cutter, dust sprays, rake arm, holding valves and port reliefs. Prices and lead times are engineering estimates, not quotations. null = unknown.
+# Taken off this list because other packages count them:
+#   package H: C-ST-01, C-ST-02, C-HI-01 (weldments), C-CY-01 to 03 (H-CY-01 to 03), C-PN-01, C-PN-02 (pins, sleeves), C-HO-01 (H-HO-01), C-GD-01 (H-GU-01 and H-HO-01), steel of C-HI-02 and C-HI-03 (H-PN-06, H-PN-07)
+#   package E: gauges of the load pins C-HI-02 and C-HI-03 (E-23)
+#   package B: C-HY-01 (B-LV-32), C-HY-02 (B-FI-01), C-HY-03 (B-AC-04)
 items:
 - id: C-CU-01
   name: Chain cutter 150 kW, 800 mm cutting width
@@ -34,195 +38,8 @@ items:
   supplier: KEMROC
   source: S-C1, S-C5
   status: price range 12-30; pick mass and grade for hard limestone TO VERIFY
-- id: C-ST-01
-  name: Boom box 600 x 800, web 18 mm, flange 28 mm over the first 1.45 m from the shoulder and 23 mm beyond, S690QL, length 2.65 m; shoulder bosses R200 x 162 mm, elbow fork cheeks R165 x 138, lift lugs R145 x 176 mm (2 x 88), stick cylinder base lugs R115 x 116 mm; weld toes ground or TIG-dressed
-  assembly: AC
-  qty: 1
-  make_or_buy: make
-  maker: fabricator to be chosen
-  model: C drawing, not issued
-  unit_mass_kg: 2307
-  unit_cost_gbp:
-    value: 31000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 20
-    basis: engineering estimate, no quotation
-  supplier: UK heavy fabricator, welding to EN 1090-2 EXC3 or ISO 5817 B; not selected
-  source: calc.py
-  status: FEA and weld detail check open
-- id: C-ST-02
-  name: Stick box 580 x 740, flange 23, web 16 mm, S690QL, length 1.15 m, with one-piece machined forged tail and elbow node (flange 32.5, web 18 mm); tail lugs R115 x 116, elbow bosses R165 x 138, wrist bosses R140 x 141, tilt base lugs R125 x 164 mm; weld toes ground or TIG-dressed
-  assembly: AC
-  qty: 1
-  make_or_buy: make
-  maker: fabricator to be chosen
-  model: C drawing, not issued
-  unit_mass_kg: 1284
-  unit_cost_gbp:
-    value: 48000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 30
-    basis: engineering estimate, no quotation
-  supplier: UK heavy fabricator, welding to EN 1090-2 EXC3 or ISO 5817 B; not selected
-  source: calc.py
-  status: hand calculation done, FEA open; forging steel, supplier and fatigue class 125 TO VERIFY
-- id: C-HI-01
-  name: Hitch, one-piece machined forging, box 500 x 500 mm, wall 23 mm at the wrist to 20 mm at the cutter; wrist bosses R140 x 141, tilt horn R125 x 164 mm, cutter flange plate 700 x 700 x 36 mm with 340 mm centre hole
-  assembly: AC
-  qty: 1
-  make_or_buy: make
-  maker: fabricator to be chosen
-  model: C drawing, not issued
-  unit_mass_kg: 399
-  unit_cost_gbp:
-    value: 28000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 30
-    basis: engineering estimate, no quotation
-  supplier: UK open-die forge and machine shop; not selected
-  source: calc.py
-  status: KEMROC LB40 bolt pattern and bolt size TO VERIFY; forging steel and supplier TO VERIFY
-- id: C-HI-02
-  name: Two-axis load pin, two separate channels, wrist left and right, diameter 130 mm, about 347 mm long
-  assembly: AC
-  qty: 2
-  make_or_buy: buy
-  maker: not selected
-  model: null
-  unit_mass_kg: 36
-  unit_cost_gbp:
-    value: null
-    basis: counted in package E, two hitch pins
-  lead_time_weeks:
-    value: 16
-    basis: engineering estimate, no quotation
-  supplier: null
-  source: hitch_pins.py
-  status: 'same parts as the two hitch pins in package E''s list: count once; mass from its size as solid steel; maker, range and two-axis version TO VERIFY'
-- id: C-HI-03
-  name: Two-axis load pin, two separate channels, tilt rod eye on the hitch horn, diameter 120 mm, about 344 mm long
-  assembly: AC
-  qty: 1
-  make_or_buy: buy
-  maker: same maker as C-HI-02
-  model: null
-  unit_mass_kg: 31
-  unit_cost_gbp:
-    value: 5000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 20
-    basis: engineering estimate, no quotation
-  supplier: null
-  source: hitch_pins.py
-  status: 'CR-C9 approved: third pin; check it is counted once with package E; TO VERIFY. If only single-axis pins exist: five pins in the rod eyes of the arm cylinders instead, see report section 2'
-- id: C-CY-01
-  name: Lift cylinder 200/140, stroke 1.056 m, pin centres 1.626-2.682 m, 350 bar
-  assembly: AC
-  qty: 2
-  make_or_buy: make to specification
-  maker: Liebherr Components, or Interfluid Hydraulics (UK) made to order
-  model: no standard part number
-  unit_mass_kg: 378
-  unit_cost_gbp:
-    value: 11000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 26
-    basis: engineering estimate, no quotation
-  supplier: Liebherr Components, or Interfluid Hydraulics (UK) made to order
-  source: calc.py, S-B5, S-B6
-  status: 'closed length 1.596 m needed, 1.626 m available: maker to confirm'
-- id: C-CY-02
-  name: Stick cylinder 180/125, stroke 1.117 m, pin centres 2.216-3.334 m, 350 bar
-  assembly: AC
-  qty: 2
-  make_or_buy: make to specification
-  maker: Liebherr Components, or Interfluid Hydraulics (UK) made to order
-  model: no standard part number
-  unit_mass_kg: 311
-  unit_cost_gbp:
-    value: 9500
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 26
-    basis: engineering estimate, no quotation
-  supplier: Liebherr Components, or Interfluid Hydraulics (UK) made to order
-  source: calc.py, S-B5, S-B6
-  status: TO VERIFY
-- id: C-CY-03
-  name: Tilt cylinder 220/140, stroke 0.518 m, pin centres 1.200-1.718 m, 350 bar
-  assembly: AC
-  qty: 1
-  make_or_buy: make to specification
-  maker: Liebherr Components, or Interfluid Hydraulics (UK) made to order
-  model: no standard part number
-  unit_mass_kg: 285
-  unit_cost_gbp:
-    value: 9000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 26
-    basis: engineering estimate, no quotation
-  supplier: Liebherr Components, or Interfluid Hydraulics (UK) made to order
-  source: calc.py, S-B5, S-B6
-  status: TO VERIFY
-- id: C-PN-01
-  name: 'Arm pin and bush set: 160, 140, 130, 110, 100, 120 mm pins, 42CrMo4 QT'
-  assembly: AC
-  qty: 1
-  make_or_buy: make
-  maker: machine shop to be chosen
-  model: C drawing, not issued
-  unit_mass_kg: 304
-  unit_cost_gbp:
-    value: 9000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 14
-    basis: engineering estimate, no quotation
-  supplier: null
-  source: calc.py
-  status: estimated mass, inside the boom and stick assembly figures
-- id: C-PN-02
-  name: Expanded (cold-worked, interference-fit) steel bushes for the wrist, tilt, lift, tail and elbow holes, with fitting and one lug test series
-  assembly: AC
-  qty: 1
-  make_or_buy: buy
-  maker: not selected
-  model: null
-  unit_mass_kg: null
-  unit_cost_gbp:
-    value: 10000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 20
-    basis: engineering estimate, no quotation
-  supplier: null
-  source: lugs_welds.py
-  status: no fatigue credit taken; process for S690 and these sizes TO VERIFY; mass inside C-PN-01
-- id: C-HO-01
-  name: 'Arm hose set: DN38 pressure (420 bar class), DN51 return, case drain, arm lines, water line, clamps and sleeves'
-  assembly: AC
-  qty: 1
-  make_or_buy: buy
-  maker: not selected
-  model: null
-  unit_mass_kg: 250
-  unit_cost_gbp:
-    value: 9000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 10
-    basis: engineering estimate, no quotation
-  supplier: null
-  source: production.py
-  status: hose class and bend radius TO VERIFY
 - id: C-HV-01
-  name: Load-holding valve flanged to each arm and slew cylinder port, six cylinders, with its own relief on the cylinder side, 380 bar
+  name: Load-holding valve flanged to each arm and slew cylinder port, six cylinders (2 lift, 1 stick, 1 tilt, 2 slew), with its own relief on the cylinder side, 380 bar
   assembly: AC
   qty: 12
   make_or_buy: buy
@@ -238,9 +55,9 @@ items:
   supplier: null
   source: S-B4
   mass_basis: allowance, not a maker figure
-  status: flow size TO VERIFY
+  status: 'counted here only, not in the lists of packages B or H; flow size TO VERIFY'
 - id: C-HV-03
-  name: 'Fixed port relief valve, arm cylinders: push lift 130, stick 58, tilt 130 bar; pull lift 122, stick 99, tilt 75 bar (51 until CR-C16 is accepted); sealed settings'
+  name: 'Fixed port relief valve, arm cylinders: push lift 130, stick 58, tilt 130 bar; pull lift 122, stick 99, tilt 75 bar; sealed settings'
   assembly: AC
   qty: 6
   make_or_buy: buy
@@ -256,75 +73,7 @@ items:
   supplier: null
   source: cr_d6.py
   mass_basis: allowance, not a maker figure
-  status: 'same as RV9 in package B''s list: count once'
-- id: C-HY-01
-  name: 'Shared pressure-compensated flow regulator, 12 l/min +/-5 %, in the supply to the three arm feed spools'
-  assembly: AC
-  qty: 1
-  make_or_buy: buy
-  maker: not selected
-  model: null
-  unit_mass_kg: 3
-  unit_cost_gbp:
-    value: 600
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 12
-    basis: engineering estimate, no quotation
-  supplier: null
-  source: jams.py, limiter.py
-  status: 'CR-C16; mass is an allowance; count once with package B; part TO VERIFY'
-- id: C-HY-02
-  name: 'Pressure filter without bypass, 3 micron, high-collapse element, for the 12 l/min arm feed supply, with clogging sensor'
-  assembly: AC
-  qty: 1
-  make_or_buy: buy
-  maker: not selected
-  model: null
-  unit_mass_kg: 6
-  unit_cost_gbp:
-    value: 900
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 10
-    basis: engineering estimate, no quotation
-  supplier: null
-  source: report section 3
-  status: 'CR-C16; mass is an allowance; count once with package B; part TO VERIFY'
-- id: C-HY-03
-  name: 'Slew damper: adjustable orifice and small accumulator on each slew line, tuned near 2.1 Hz'
-  assembly: AC
-  qty: 2
-  make_or_buy: buy
-  maker: not selected
-  model: null
-  unit_mass_kg: 12
-  unit_cost_gbp:
-    value: 1500
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 16
-    basis: engineering estimate, no quotation
-  supplier: null
-  source: slew.py
-  status: 'CR-C16; mass is an allowance; size with package B; part TO VERIFY'
-- id: C-GD-01
-  name: 'Rockfall guards for lift rods, tilt cylinder, hoses and hitch: 12 mm S690, bolted'
-  assembly: AC
-  qty: 1
-  make_or_buy: make
-  maker: fabricator to be chosen
-  model: C drawing, not issued
-  unit_mass_kg: 120
-  unit_cost_gbp:
-    value: 3000
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 12
-    basis: engineering estimate, no quotation
-  supplier: UK heavy fabricator, welding to EN 1090-2 EXC3 or ISO 5817 B; not selected
-  source: production.py
-  status: drop test or FEA open
+  status: 'counted here only: package B''s list no longer carries these reliefs (RV9); tilt pull 75 bar'
 - id: C-WA-01
   name: 'Dust spray set: 4 full-cone nozzles 0.8 l/min at 5-6 bar, 24 V pump, 100 micron filter, chain-pressure interlock, frost drain'
   assembly: AC
@@ -514,3 +263,21 @@ items:
   source: S-B4
   mass_basis: allowance, not a maker figure
   status: TO VERIFY
+- id: C-BR-05
+  name: 'Rake arm reserve, 8 percent, for parts not drawn yet'
+  assembly: AB
+  qty: 1
+  make_or_buy: make
+  maker: null
+  model: null
+  unit_mass_kg: 155
+  unit_cost_gbp:
+    value: null
+    basis: allowance for mass only
+  lead_time_weeks:
+    value: null
+    basis: not applicable
+  supplier: null
+  source: brace.py
+  mass_basis: allowance; brings the rake arm to the 2 097 kg of D-46
+  status: replace by real parts when drawn

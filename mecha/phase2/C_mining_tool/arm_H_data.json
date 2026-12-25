@@ -211,15 +211,15 @@
   "boom_assembly": 3473,
   "saved_vs_budget": -277,
   "parts": {
-   "boom": 2473,
-   "stick": 1169,
-   "liftcyl": 620,
-   "stickcyl": 484,
-   "tiltcyl": 269,
+   "boom": 2637,
+   "stick": 1184,
+   "liftcyl": 748,
+   "stickcyl": 609,
+   "tiltcyl": 300,
    "hoses": 250,
    "guards": 60,
    "cutter": 3650,
-   "hitch": 613
+   "hitch": 649
   }
  },
  "pressures_bar": {
