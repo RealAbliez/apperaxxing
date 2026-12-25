@@ -1,0 +1,164 @@
+{
+ "one body motion, 0.1 m/s too fast, 0 deg, 80 t": {
+  "settled_kN": 249,
+  "peak_kN": 284,
+  "runs": 900,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 90,
+  "worst": [
+   "body 3.9269908169872414",
+   "sideways",
+   0,
+   0,
+   5.6,
+   "L4+R1",
+   0.621,
+   2
+  ]
+ },
+ "one body motion, 0.3 m/s too fast, 0 deg, 80 t": {
+  "settled_kN": 245,
+  "peak_kN": 321,
+  "runs": 900,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 90,
+  "worst": [
+   "body 2.356194490192345",
+   "stop",
+   0,
+   0,
+   9.6,
+   "L4+R1",
+   0.045,
+   4
+  ]
+ },
+ "one body motion, 0.6 m/s too fast, 0 deg, 80 t": {
+  "settled_kN": 236,
+  "peak_kN": 319,
+  "runs": 900,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 90,
+  "worst": [
+   "body 2.356194490192345",
+   "stop",
+   0,
+   0,
+   9.6,
+   "L4+R1",
+   0.02,
+   4
+  ]
+ },
+ "one body motion, 0.1 m/s too fast, 10 deg, 80 t": {
+  "settled_kN": 282,
+  "peak_kN": 316,
+  "runs": 7200,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 720,
+  "worst": [
+   "body 3.9269908169872414",
+   "sideways",
+   10,
+   270,
+   7.6,
+   "L3+R2",
+   0.596,
+   2
+  ]
+ },
+ "one body motion, 0.3 m/s too fast, 10 deg, 80 t": {
+  "settled_kN": 299,
+  "peak_kN": 374,
+  "runs": 7200,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 720,
+  "worst": [
+   "body 3.9269908169872414",
+   "start",
+   10,
+   225,
+   0.3,
+   "L1+R4",
+   0.05,
+   4
+  ]
+ },
+ "one body motion, 0.6 m/s too fast, 10 deg, 80 t": {
+  "settled_kN": 277,
+  "peak_kN": 387,
+  "runs": 7200,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 720,
+  "worst": [
+   "body 2.356194490192345",
+   "turning",
+   10,
+   135,
+   1.6,
+   "L4+R1",
+   0.02,
+   4
+  ]
+ },
+ "one body motion, 0.1 m/s too fast, 25 deg, 80 t": {
+  "settled_kN": 285,
+  "peak_kN": 312,
+  "runs": 4800,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 480,
+  "worst": [
+   "body 4.71238898038469",
+   "sideways",
+   25,
+   45,
+   10.29,
+   "R3",
+   0.276,
+   5
+  ]
+ },
+ "one body motion, 0.3 m/s too fast, 25 deg, 80 t": {
+  "settled_kN": 317,
+  "peak_kN": 325,
+  "runs": 4800,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 480,
+  "worst": [
+   "body 4.71238898038469",
+   "sideways",
+   25,
+   45,
+   10.29,
+   "R3",
+   0.221,
+   2
+  ]
+ },
+ "one body motion, 0.6 m/s too fast, 25 deg, 80 t": {
+  "settled_kN": 296,
+  "peak_kN": 318,
+  "runs": 4800,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 480,
+  "worst": [
+   "body 4.71238898038469",
+   "sideways",
+   25,
+   45,
+   10.29,
+   "R3",
+   0.096,
+   5
+  ]
+ }
+}

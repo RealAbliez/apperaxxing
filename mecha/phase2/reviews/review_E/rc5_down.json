@@ -1,0 +1,1082 @@
+{
+ "0 deg, 80 t, foot at 0 %, asked 0.08 m/s down": {
+  "settled_kN": 133,
+  "peak_kN": 180,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   0,
+   0,
+   5.6,
+   "landed L4+R1",
+   0.025,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 0 %, asked 0.15 m/s down": {
+  "settled_kN": 225,
+  "peak_kN": 270,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 0,-1",
+   "ahead",
+   0,
+   0,
+   5.6,
+   "landed L4+R1",
+   0.02,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 0 %, asked 0.3 m/s down": {
+  "settled_kN": 242,
+  "peak_kN": 285,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   0,
+   0,
+   7.6,
+   "landed L3+R2",
+   0.015,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 0 %, asked 0.6 m/s down": {
+  "settled_kN": 244,
+  "peak_kN": 286,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   0,
+   0,
+   7.6,
+   "landed L3+R2",
+   0.015,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 50 %, asked 0.08 m/s down": {
+  "settled_kN": 174,
+  "peak_kN": 221,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   0,
+   0,
+   5.6,
+   "landed L4+R1",
+   0.02,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 50 %, asked 0.15 m/s down": {
+  "settled_kN": 259,
+  "peak_kN": 301,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 1,0",
+   "stop",
+   0,
+   0,
+   9.6,
+   "landed L4+R1",
+   0.015,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 50 %, asked 0.3 m/s down": {
+  "settled_kN": 275,
+  "peak_kN": 320,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   0,
+   0,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 50 %, asked 0.6 m/s down": {
+  "settled_kN": 277,
+  "peak_kN": 321,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   0,
+   0,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 90 %, asked 0.08 m/s down": {
+  "settled_kN": 198,
+  "peak_kN": 245,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 0,1",
+   "stop",
+   0,
+   0,
+   11.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 90 %, asked 0.15 m/s down": {
+  "settled_kN": 284,
+  "peak_kN": 324,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   0,
+   0,
+   6.6,
+   "landed L2+R3",
+   0.01,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 90 %, asked 0.3 m/s down": {
+  "settled_kN": 313,
+  "peak_kN": 362,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   0,
+   0,
+   6.6,
+   "landed L2+R3",
+   0.01,
+   2
+  ]
+ },
+ "0 deg, 80 t, foot at 90 %, asked 0.6 m/s down": {
+  "settled_kN": 314,
+  "peak_kN": 363,
+  "runs": 90,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 18,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   0,
+   0,
+   6.6,
+   "landed L2+R3",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 0 %, asked 0.08 m/s down": {
+  "settled_kN": 141,
+  "peak_kN": 183,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   10,
+   90,
+   5.6,
+   "landed L4+R1",
+   0.025,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 0 %, asked 0.15 m/s down": {
+  "settled_kN": 248,
+  "peak_kN": 279,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,-1",
+   "ahead",
+   10,
+   225,
+   7.6,
+   "landed L3+R2",
+   0.02,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 0 %, asked 0.3 m/s down": {
+  "settled_kN": 280,
+  "peak_kN": 319,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.015,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 0 %, asked 0.6 m/s down": {
+  "settled_kN": 285,
+  "peak_kN": 321,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.015,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 50 %, asked 0.08 m/s down": {
+  "settled_kN": 183,
+  "peak_kN": 230,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   10,
+   90,
+   5.6,
+   "landed L4+R1",
+   0.02,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 50 %, asked 0.15 m/s down": {
+  "settled_kN": 298,
+  "peak_kN": 334,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.015,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 50 %, asked 0.3 m/s down": {
+  "settled_kN": 333,
+  "peak_kN": 365,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   10,
+   135,
+   6.6,
+   "landed L2+R3",
+   0.015,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 50 %, asked 0.6 m/s down": {
+  "settled_kN": 331,
+  "peak_kN": 366,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 90 %, asked 0.08 m/s down": {
+  "settled_kN": 214,
+  "peak_kN": 265,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 90 %, asked 0.15 m/s down": {
+  "settled_kN": 335,
+  "peak_kN": 371,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,-1",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 90 %, asked 0.3 m/s down": {
+  "settled_kN": 360,
+  "peak_kN": 417,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 80 t, foot at 90 %, asked 0.6 m/s down": {
+  "settled_kN": 362,
+  "peak_kN": 419,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "25 deg, 80 t, foot at 0 %, asked 0.08 m/s down": {
+  "settled_kN": 188,
+  "peak_kN": 200,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   11.58,
+   "landed L1",
+   0.106,
+   2
+  ]
+ },
+ "25 deg, 80 t, foot at 0 %, asked 0.15 m/s down": {
+  "settled_kN": 238,
+  "peak_kN": 252,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 0,-1",
+   "ahead",
+   25,
+   180,
+   9.58,
+   "landed L3",
+   0.02,
+   2
+  ]
+ },
+ "25 deg, 80 t, foot at 0 %, asked 0.3 m/s down": {
+  "settled_kN": 225,
+  "peak_kN": 236,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.015,
+   2
+  ]
+ },
+ "25 deg, 80 t, foot at 0 %, asked 0.6 m/s down": {
+  "settled_kN": 227,
+  "peak_kN": 238,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.015,
+   1
+  ]
+ },
+ "25 deg, 80 t, foot at 50 %, asked 0.08 m/s down": {
+  "settled_kN": 190,
+  "peak_kN": 196,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side -1,0",
+   "ahead",
+   25,
+   180,
+   9.58,
+   "landed L3",
+   0.02,
+   2
+  ]
+ },
+ "25 deg, 80 t, foot at 50 %, asked 0.15 m/s down": {
+  "settled_kN": 273,
+  "peak_kN": 288,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.015,
+   2
+  ]
+ },
+ "25 deg, 80 t, foot at 50 %, asked 0.3 m/s down": {
+  "settled_kN": 275,
+  "peak_kN": 290,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.015,
+   2
+  ]
+ },
+ "25 deg, 80 t, foot at 50 %, asked 0.6 m/s down": {
+  "settled_kN": 278,
+  "peak_kN": 293,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.015,
+   1
+  ]
+ },
+ "25 deg, 80 t, foot at 90 %, asked 0.08 m/s down": {
+  "settled_kN": 217,
+  "peak_kN": 231,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   25,
+   135,
+   13.58,
+   "landed R3",
+   0.01,
+   2
+  ]
+ },
+ "25 deg, 80 t, foot at 90 %, asked 0.15 m/s down": {
+  "settled_kN": 296,
+  "peak_kN": 309,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.01,
+   2
+  ]
+ },
+ "25 deg, 80 t, foot at 90 %, asked 0.3 m/s down": {
+  "settled_kN": 298,
+  "peak_kN": 311,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.01,
+   2
+  ]
+ },
+ "25 deg, 80 t, foot at 90 %, asked 0.6 m/s down": {
+  "settled_kN": 300,
+  "peak_kN": 314,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 0 %, asked 0.08 m/s down": {
+  "settled_kN": 138,
+  "peak_kN": 180,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   10,
+   90,
+   5.6,
+   "landed L4+R1",
+   0.025,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 0 %, asked 0.15 m/s down": {
+  "settled_kN": 251,
+  "peak_kN": 272,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,-1",
+   "ahead",
+   10,
+   225,
+   7.6,
+   "landed L3+R2",
+   0.02,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 0 %, asked 0.3 m/s down": {
+  "settled_kN": 284,
+  "peak_kN": 319,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.015,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 0 %, asked 0.6 m/s down": {
+  "settled_kN": 289,
+  "peak_kN": 321,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.015,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 50 %, asked 0.08 m/s down": {
+  "settled_kN": 181,
+  "peak_kN": 226,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   10,
+   90,
+   5.6,
+   "landed L4+R1",
+   0.02,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 50 %, asked 0.15 m/s down": {
+  "settled_kN": 299,
+  "peak_kN": 332,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,-1",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.015,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 50 %, asked 0.3 m/s down": {
+  "settled_kN": 324,
+  "peak_kN": 362,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 50 %, asked 0.6 m/s down": {
+  "settled_kN": 326,
+  "peak_kN": 364,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 90 %, asked 0.08 m/s down": {
+  "settled_kN": 210,
+  "peak_kN": 258,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 90 %, asked 0.15 m/s down": {
+  "settled_kN": 330,
+  "peak_kN": 367,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   135,
+   7.6,
+   "landed L3+R2",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 90 %, asked 0.3 m/s down": {
+  "settled_kN": 352,
+  "peak_kN": 413,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   225,
+   6.6,
+   "landed L2+R3",
+   0.01,
+   2
+  ]
+ },
+ "10 deg, 76.5 t, foot at 90 %, asked 0.6 m/s down": {
+  "settled_kN": 354,
+  "peak_kN": 415,
+  "runs": 720,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 144,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   10,
+   225,
+   6.6,
+   "landed L2+R3",
+   0.01,
+   2
+  ]
+ },
+ "25 deg, 76.5 t, foot at 0 %, asked 0.08 m/s down": {
+  "settled_kN": 176,
+  "peak_kN": 191,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   11.58,
+   "landed L1",
+   0.096,
+   2
+  ]
+ },
+ "25 deg, 76.5 t, foot at 0 %, asked 0.15 m/s down": {
+  "settled_kN": 240,
+  "peak_kN": 255,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 0,-1",
+   "ahead",
+   25,
+   180,
+   9.58,
+   "landed L3",
+   0.02,
+   2
+  ]
+ },
+ "25 deg, 76.5 t, foot at 0 %, asked 0.3 m/s down": {
+  "settled_kN": 227,
+  "peak_kN": 241,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   9.58,
+   "landed L3",
+   0.015,
+   2
+  ]
+ },
+ "25 deg, 76.5 t, foot at 0 %, asked 0.6 m/s down": {
+  "settled_kN": 230,
+  "peak_kN": 243,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   9.58,
+   "landed L3",
+   0.015,
+   1
+  ]
+ },
+ "25 deg, 76.5 t, foot at 50 %, asked 0.08 m/s down": {
+  "settled_kN": 187,
+  "peak_kN": 195,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 0,0",
+   "ahead",
+   25,
+   180,
+   9.58,
+   "landed L3",
+   0.02,
+   2
+  ]
+ },
+ "25 deg, 76.5 t, foot at 50 %, asked 0.15 m/s down": {
+  "settled_kN": 272,
+  "peak_kN": 285,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.015,
+   2
+  ]
+ },
+ "25 deg, 76.5 t, foot at 50 %, asked 0.3 m/s down": {
+  "settled_kN": 274,
+  "peak_kN": 287,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.015,
+   2
+  ]
+ },
+ "25 deg, 76.5 t, foot at 50 %, asked 0.6 m/s down": {
+  "settled_kN": 276,
+  "peak_kN": 290,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   13.58,
+   "landed R3",
+   0.015,
+   1
+  ]
+ },
+ "25 deg, 76.5 t, foot at 90 %, asked 0.08 m/s down": {
+  "settled_kN": 214,
+  "peak_kN": 227,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 0,1",
+   "ahead",
+   25,
+   135,
+   13.58,
+   "landed R3",
+   0.01,
+   2
+  ]
+ },
+ "25 deg, 76.5 t, foot at 90 %, asked 0.15 m/s down": {
+  "settled_kN": 294,
+  "peak_kN": 306,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   14.58,
+   "landed R2",
+   0.01,
+   2
+  ]
+ },
+ "25 deg, 76.5 t, foot at 90 %, asked 0.3 m/s down": {
+  "settled_kN": 296,
+  "peak_kN": 308,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   14.58,
+   "landed R2",
+   0.01,
+   2
+  ]
+ },
+ "25 deg, 76.5 t, foot at 90 %, asked 0.6 m/s down": {
+  "settled_kN": 301,
+  "peak_kN": 310,
+  "runs": 1440,
+  "over": 0,
+  "poses_over": 0,
+  "poses": 288,
+  "worst": [
+   "side 1,0",
+   "ahead",
+   25,
+   180,
+   14.58,
+   "landed R2",
+   0.01,
+   2
+  ]
+ }
+}

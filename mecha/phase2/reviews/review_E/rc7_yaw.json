@@ -1,0 +1,211 @@
+{
+ "static 78 t": {
+  "real": [
+   224,
+   233,
+   "ahead",
+   195,
+   15.29,
+   "L1 lost",
+   "R2",
+   257,
+   2.16,
+   29
+  ],
+  "any_direction": [
+   74,
+   285,
+   "start",
+   240,
+   3.29,
+   "L2 lost",
+   "L3",
+   336,
+   2.23,
+   17
+  ],
+  "heaviest_feet_real_max": 135.87187968796536,
+  "heaviest_any_max": 284.7131220788223
+ },
+ "static 80 t": {
+  "real": [
+   230,
+   239,
+   "ahead",
+   195,
+   15.29,
+   "L1 lost",
+   "R2",
+   263,
+   2.16,
+   29
+  ],
+  "any_direction": [
+   75,
+   292,
+   "start",
+   240,
+   3.29,
+   "L2 lost",
+   "L3",
+   345,
+   2.23,
+   17
+  ],
+  "heaviest_feet_real_max": 139.35577403893885,
+  "heaviest_any_max": 292.0134585423818
+ },
+ "dynamic 19 no relief": {
+  "yaw_peak_bar": 380.10246334481343,
+  "settled": 343.0707754039083,
+  "peak": 516.220459603416,
+  "foot_moves_mm_by_relief": 0,
+  "body_mm": 63.8801767701514,
+  "opened": 0.0,
+  "cases": 4497,
+  "fell": 0,
+  "at": [
+   "stop",
+   150,
+   22.58,
+   "R2",
+   "R1"
+  ]
+ },
+ "dynamic 19 relief 304": {
+  "yaw_peak_bar": 304.85122592602534,
+  "settled": 343.0707754039083,
+  "peak": 516.220459603416,
+  "foot_moves_mm_by_relief": 62.37951987625277,
+  "body_mm": 69.11488968399647,
+  "opened": 61.0,
+  "cases": 4497,
+  "fell": 0,
+  "at": [
+   "ahead",
+   180,
+   10.58,
+   "L2",
+   "L1"
+  ]
+ },
+ "dynamic 19 relief 289, 5 % low": {
+  "yaw_peak_bar": 290.26479783479687,
+  "settled": 343.0707754039083,
+  "peak": 516.220459603416,
+  "foot_moves_mm_by_relief": 75.79681129449551,
+  "body_mm": 73.10015743260318,
+  "opened": 73.0,
+  "cases": 4497,
+  "fell": 0,
+  "at": [
+   "ahead",
+   180,
+   14.58,
+   "R2",
+   "R1"
+  ]
+ },
+ "dynamic 48 no relief": {
+  "yaw_peak_bar": 381.31328503532893,
+  "settled": 364.71673066154466,
+  "peak": 509.5780042797445,
+  "foot_moves_mm_by_relief": 0,
+  "body_mm": 49.20801444033347,
+  "opened": 0.0,
+  "cases": 4497,
+  "fell": 0,
+  "at": [
+   "stop",
+   150,
+   22.58,
+   "R2",
+   "R1"
+  ]
+ },
+ "dynamic 48 relief 304": {
+  "yaw_peak_bar": 305.21051819610165,
+  "settled": 364.71673066154466,
+  "peak": 509.5780042797445,
+  "foot_moves_mm_by_relief": 51.71116066954547,
+  "body_mm": 55.16815926447549,
+  "opened": 57.0,
+  "cases": 4497,
+  "fell": 0,
+  "at": [
+   "ahead",
+   180,
+   10.58,
+   "L2",
+   "L1"
+  ]
+ },
+ "dynamic 48 relief 289, 5 % low": {
+  "yaw_peak_bar": 290.51520751245494,
+  "settled": 364.71673066154466,
+  "peak": 509.5780042797445,
+  "foot_moves_mm_by_relief": 61.61535199617687,
+  "body_mm": 58.320946546092046,
+  "opened": 72.0,
+  "cases": 4497,
+  "fell": 0,
+  "at": [
+   "ahead",
+   180,
+   10.58,
+   "L2",
+   "L1"
+  ]
+ },
+ "dynamic 200 no relief": {
+  "yaw_peak_bar": 385.50257854514973,
+  "settled": 389.82451885461603,
+  "peak": 500.101563172144,
+  "foot_moves_mm_by_relief": 0,
+  "body_mm": 41.73085081173799,
+  "opened": 0.0,
+  "cases": 4497,
+  "fell": 0,
+  "at": [
+   "ahead",
+   150,
+   14.58,
+   "R2",
+   "R1"
+  ]
+ },
+ "dynamic 200 relief 304": {
+  "yaw_peak_bar": 305.51244726777287,
+  "settled": 389.82451885461603,
+  "peak": 500.101563172144,
+  "foot_moves_mm_by_relief": 47.51368509662334,
+  "body_mm": 48.393646504359026,
+  "opened": 55.0,
+  "cases": 4497,
+  "fell": 0,
+  "at": [
+   "stop",
+   150,
+   22.58,
+   "R2",
+   "R1"
+  ]
+ },
+ "dynamic 200 relief 289, 5 % low": {
+  "yaw_peak_bar": 290.6361748673525,
+  "settled": 389.82451885461603,
+  "peak": 500.101563172144,
+  "foot_moves_mm_by_relief": 55.27738125903458,
+  "body_mm": 51.23775830904066,
+  "opened": 65.0,
+  "cases": 4497,
+  "fell": 0,
+  "at": [
+   "ahead",
+   150,
+   15.29,
+   "R1",
+   "R2"
+  ]
+ }
+}

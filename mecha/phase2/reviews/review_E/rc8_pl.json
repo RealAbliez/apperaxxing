@@ -1,0 +1,242 @@
+{
+ "as filed, V 0.1; beta 0.02; SF01": {
+  "channel_y": [
+   66.1,
+   55.0
+  ],
+  "PFHd": 4.39e-08,
+  "PL": "e"
+ },
+ "as filed, V 0.1; beta 0.02; SF02b": {
+  "channel_y": [
+   37.3,
+   37.3
+  ],
+  "PFHd": 7.65e-08,
+  "PL": "e"
+ },
+ "as filed, V 0.1; beta 0.02; SF04": {
+  "channel_y": [
+   40.0,
+   40.0
+  ],
+  "PFHd": 7.05e-08,
+  "PL": "e"
+ },
+ "as filed, V 0.1; beta 0.02; SF12": {
+  "channel_y": [
+   35.6,
+   35.6
+  ],
+  "PFHd": 8.11e-08,
+  "PL": "e"
+ },
+ "as filed, V 0.1; beta 0.02; SF23": {
+  "channel_y": [
+   33.6,
+   33.6
+  ],
+  "PFHd": 8.69e-08,
+  "PL": "e"
+ },
+ "as filed, V 0.1; beta 0.05; SF01": {
+  "channel_y": [
+   66.1,
+   55.0
+  ],
+  "PFHd": 1e-07,
+  "PL": "d"
+ },
+ "as filed, V 0.1; beta 0.05; SF02b": {
+  "channel_y": [
+   37.3,
+   37.3
+  ],
+  "PFHd": 1.67e-07,
+  "PL": "d"
+ },
+ "as filed, V 0.1; beta 0.05; SF04": {
+  "channel_y": [
+   40.0,
+   40.0
+  ],
+  "PFHd": 1.55e-07,
+  "PL": "d"
+ },
+ "as filed, V 0.1; beta 0.05; SF12": {
+  "channel_y": [
+   35.6,
+   35.6
+  ],
+  "PFHd": 1.76e-07,
+  "PL": "d"
+ },
+ "as filed, V 0.1; beta 0.05; SF23": {
+  "channel_y": [
+   33.6,
+   33.6
+  ],
+  "PFHd": 1.87e-07,
+  "PL": "d"
+ },
+ "every part counted; beta 0.02; SF01": {
+  "channel_y": [
+   35.7,
+   24.9
+  ],
+  "PFHd": 1.02e-07,
+  "PL": "d"
+ },
+ "every part counted; beta 0.02; SF02b": {
+  "channel_y": [
+   27.7,
+   27.7
+  ],
+  "PFHd": 1.1e-07,
+  "PL": "d"
+ },
+ "every part counted; beta 0.02; SF04": {
+  "channel_y": [
+   40.0,
+   40.0
+  ],
+  "PFHd": 7.05e-08,
+  "PL": "e"
+ },
+ "every part counted; beta 0.02; SF12": {
+  "channel_y": [
+   17.8,
+   17.8
+  ],
+  "PFHd": 1.95e-07,
+  "PL": "d"
+ },
+ "every part counted; beta 0.02; SF23": {
+  "channel_y": [
+   17.3,
+   17.3
+  ],
+  "PFHd": 2.03e-07,
+  "PL": "d"
+ },
+ "every part counted; beta 0.05; SF01": {
+  "channel_y": [
+   35.7,
+   24.9
+  ],
+  "PFHd": 2.16e-07,
+  "PL": "d"
+ },
+ "every part counted; beta 0.05; SF02b": {
+  "channel_y": [
+   27.7,
+   27.7
+  ],
+  "PFHd": 2.31e-07,
+  "PL": "d"
+ },
+ "every part counted; beta 0.05; SF04": {
+  "channel_y": [
+   40.0,
+   40.0
+  ],
+  "PFHd": 1.55e-07,
+  "PL": "d"
+ },
+ "every part counted; beta 0.05; SF12": {
+  "channel_y": [
+   17.8,
+   17.8
+  ],
+  "PFHd": 3.81e-07,
+  "PL": "d"
+ },
+ "every part counted; beta 0.05; SF23": {
+  "channel_y": [
+   17.3,
+   17.3
+  ],
+  "PFHd": 3.94e-07,
+  "PL": "d"
+ },
+ "every part counted, better parts (controller 300, angle 726, pressure 2090 y); beta 0.02; SF01": {
+  "channel_y": [
+   79.0,
+   54.4
+  ],
+  "PFHd": 4.04e-08,
+  "PL": "e"
+ },
+ "every part counted, better parts (controller 300, angle 726, pressure 2090 y); beta 0.02; SF02b": {
+  "channel_y": [
+   47.5,
+   47.5
+  ],
+  "PFHd": 5.75e-08,
+  "PL": "e"
+ },
+ "every part counted, better parts (controller 300, angle 726, pressure 2090 y); beta 0.02; SF04": {
+  "channel_y": [
+   54.5,
+   54.5
+  ],
+  "PFHd": 4.91e-08,
+  "PL": "e"
+ },
+ "every part counted, better parts (controller 300, angle 726, pressure 2090 y); beta 0.02; SF12": {
+  "channel_y": [
+   32.5,
+   32.5
+  ],
+  "PFHd": 9.03e-08,
+  "PL": "e"
+ },
+ "every part counted, better parts (controller 300, angle 726, pressure 2090 y); beta 0.02; SF23": {
+  "channel_y": [
+   30.9,
+   30.9
+  ],
+  "PFHd": 9.64e-08,
+  "PL": "e"
+ },
+ "every part counted, better parts (controller 300, angle 726, pressure 2090 y); beta 0.05; SF01": {
+  "channel_y": [
+   79.0,
+   54.4
+  ],
+  "PFHd": 9.31e-08,
+  "PL": "e"
+ },
+ "every part counted, better parts (controller 300, angle 726, pressure 2090 y); beta 0.05; SF02b": {
+  "channel_y": [
+   47.5,
+   47.5
+  ],
+  "PFHd": 1.29e-07,
+  "PL": "d"
+ },
+ "every part counted, better parts (controller 300, angle 726, pressure 2090 y); beta 0.05; SF04": {
+  "channel_y": [
+   54.5,
+   54.5
+  ],
+  "PFHd": 1.11e-07,
+  "PL": "d"
+ },
+ "every part counted, better parts (controller 300, angle 726, pressure 2090 y); beta 0.05; SF12": {
+  "channel_y": [
+   32.5,
+   32.5
+  ],
+  "PFHd": 1.94e-07,
+  "PL": "d"
+ },
+ "every part counted, better parts (controller 300, angle 726, pressure 2090 y); beta 0.05; SF23": {
+  "channel_y": [
+   30.9,
+   30.9
+  ],
+  "PFHd": 2.05e-07,
+  "PL": "d"
+ }
+}

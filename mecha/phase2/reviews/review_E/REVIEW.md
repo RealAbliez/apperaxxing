@@ -275,3 +275,112 @@ My count, controllers included at an assumed 100 years: SF01 1.5e-7, SF02b 1.3e-
 - **Rubble:** E's own figures miss 0.25 m/s at 12 mm of give and fail at 20 mm (0.19-0.21; 0.094 on 25 deg). False stops up to 1.8 an hour, 3.1 on 25 deg. Better than before, still unmeasured soil. Sideways on 25 deg 0.027 m/s, not 0.033.
 
 **Required before the next release:** 1. Bind the landing leg in the command check and rerun 25 deg. 2. Add V3 cap jams to the test and the list. 3. Correct the 10 deg speed and choose the body pose. 4. Ask Danfoss for the stuck-open flow. 5. Keep crew off the walking machine until e is shown.
+
+## Recheck 2
+Package E, repair 3 (`report.md` of 25 December, D-52, D-57, D-58), and package B, repair 9. Own scripts: `own_dyn2.py` (extended), `check_rc4.py` to `check_rc8.py`; results `rc4_*.json` to `rc8_*.json`. Loads are settled / peak in kN at 80 t unless stated, limits 373 / 463. Worst found in short searches, one seed, so lower bounds. Nothing has been tested. ISO 13849-1 and ISO 12100 were not read at source; an assessor must confirm what I say about them.
+
+**Verdict: the landing leg on 25 deg is closed by calculation. Performance level e is not: E's own count gives d once every part is counted. One new gap in the check is open up to 10 deg, with a simple cure.**
+
+| Point | State | Severity of what is left |
+|---|---|---|
+| C1, landing leg on 25 deg | **Closed by calculation** | Minor: rig test |
+| **C2, level e with crew aboard** | **Open.** Not "calculated, not provable": the calculation counts detection twice | **Critical for crew aboard while walking** |
+| Nobody aboard while walking | Right measure, **not enough alone** | Major: leg valves 55 of 65 points |
+| **No upper speed in the command check** | **New.** 385 / 442 on 10 deg | **Major,** one line cures it |
+| 75 ms delay | About 15 ms spare for set faults, none proven | Major until measured |
+| Correct landings refused on rubble | None below 1 s; 0.7 to 4 % when pressing takes 1.5 to 2 s | Minor |
+| Failing combinations | Three of them can have one cause | **Critical** if accepted with people near; see section 3 |
+| **Stuck spool, hidden jam of its own limiter, node lies** | **Not in E's list.** 480 / 513 on 25 deg | Major |
+| Slope and wind table | Confirmed | - |
+| Yaw relief 304 bar | E's 298 is the right static figure. **It still opens at the moment of the loss,** and the machine stands | Minor |
+| Limiters 28, 44 / 78 | Hold, hidden jams included, if a stuck hip limiter passes 130 l/min or less | Major until Danfoss confirms |
+
+### 1. The two Criticals
+**Landing leg, worst commands that pass the filed check, both cylinders in step:**
+
+| Foot already carries | 0 % | 50 % | 90 % | E's worst |
+|---|---|---|---|---|
+| 10 deg | 275 / 286 | 254 / 284 | 234 / 286 | 297 / 324 |
+| 25 deg | 304 / 311 | 250 / 261 | 272 / 280 | 338 / 352 |
+
+Letting the foot itself go sideways until its load is proved changes little (289 / 302 on 25 deg). A single stuck spool of the landing leg gives 319 / 335 with the trip alone. E's figures are higher than mine, so they stand.
+
+**Level e.** `calc_safety.py`, line 16, sets `V=.10`: only a tenth of each angle sensor, and of the other legs' pressure sensors, is counted, because the set compares them with others. The same comparison is then credited again as 99 % coverage. Dangerous failures belong in the failure rate in full; detection enters once, through the coverage. The report does not mention the factor.
+
+| Per hour, shared cause 2 % | E (I get the same with V 0.1) | Every part counted | Better parts* |
+|---|---|---|---|
+| SF01 | 4.4e-8 e | 1.0e-7 **d** (channel 25 years, 30 needed) | 4.0e-8 e |
+| SF02b | 7.7e-8 e | 1.1e-7 **d** (28 years) | 5.8e-8 e |
+| SF04 | 7.1e-8 e | 7.1e-8 e | 4.9e-8 e |
+| SF12 | 8.1e-8 e | 2.0e-7 **d** (18 years) | 9.0e-8 e |
+| SF23 | 8.7e-8 e | 2.0e-7 **d** (17 years) | 9.6e-8 e |
+
+*Controller 300, angle sensor 726, pressure sensor 2 090 years; none confirmed by a maker. With 5 % shared cause every function is d, except SF01 with better parts (9.3e-8).
+
+- **Coverage of 99 %:** arguable for the sensors by comparison, once. For the valves it rests on shutting each stage at every step with a true position reading; the new Sun and HAWE valves have no published closing time. For the controllers it is assumed.
+- **Shared cause:** 55 of 65 points for the leg valves is honestly reported. Below 65 neither category 3 nor 4 may be claimed.
+- **Nobody aboard:** right, and d is then the level needed. **But the uncrewed d functions use the same leg valves, so they lack the 65 points too.** Uncrewed release needs those points, people kept out by the trapped keys and the fence, and SF09 (no detection) limited to the fenced area.
+
+### 2. Trying to break the new check
+- **No upper speed.** The table in section 3 limits the direction of the landing leg, not its speed. E tested only commands that keep hip and knee in step at the limiters. Ask for more and both run at their own limits, so the foot also goes sideways. 10 deg, foot at 90 %, small permitted commands on the other feet:
+
+| Asked, m/s down | 0.15 | 0.18 | 0.20 | 0.30 |
+|---|---|---|---|---|
+| Settled / peak | 364 / 401 | **384 / 438** | **384 / 440** | **385 / 442** |
+
+  At 76.5 t 380 / 441. Level 334 / 384 and 25 deg 351 / 363 pass, and so does any single body motion up to 0.6 m/s too fast (317 / 387). The command must be wrong late in the landing; it is one gait computer fault, up to 10 deg, where crew are planned. *Fix:* refuse any request above what the limiters give, and above 0.15 m/s for the landing foot, then rerun.
+- **Standing feet:** worst passing commands 316 / 333; without the count of gathered travel 316 / 371. My sinking figures of 27 to 33 mm count a single foot that lifts, not the body.
+- **Error shared by both sets, landing foot read 20 to 60 kN low:** 235 to 278 / 293. Passes.
+- **Late landings, set A, V3 open:** 90 % 307 / 355 on 10 deg, 299 / 309 on 25; 110 % 336 / 382 and 323 / 338. Pass.
+- **Delay, set A late in a landing, 10 / 25 deg:** 75 ms 303 / 355, 299 / 309; 90 ms 357 / 410, 368 / 384; **105 ms 395 / 450, 430 / 463, fails.** E's "105 ms, inside" does not include late landings. A slower filter or valve uses the spare up at once.
+- **Correct landings refused, angle errors 0.3 deg, 25 deg:** none up to 1 s, 0.7 % at 1.5 s, 4 % at 2 s. E tested 0.60 s only. Restart the count at each new press.
+
+### 3. The failing combinations
+| Combination | Independent? | Acceptable? |
+|---|---|---|
+| Same error in both sets (E 513 / 574) | **One shared cause** | Never as "two faults". Only by proven diversity, also of specification and parameter file. Not with people aboard or near |
+| Oil holds both stages of a leg open, then a set fault (mine 489 / 603) | **Can be one cause** plus the set | No. Second make, filters on every pilot supply and a contamination test first. Drain-side dirt and varnish remain |
+| LV1 with LV3, then set A (mine 422 / 438) | Independent only with two makes; same oil | Only if all three switches must read shut before ground over 10 deg |
+| One of them stuck and the other stage's 88 cap jammed | Three independent | Yes, if each stage is tested before the walk |
+| Both 56 caps wide open | Alike parts, one make | Only with the standstill test, and it does not see every case (B, 33 bar short) |
+| V3 stuck, then a set fault (mine 339 / 371) | Two; passes | Yes |
+| Frozen load in both sets | Five faults as hardware, **one** through the parameter file | Hardware yes. File: two separate sources and checksums. The weight sum at standstill finds a wrong zero, not a wrong leg geometry |
+
+Independent faults may be left out only where the first is found before the second can come. For all "yes" rows that means a test before each walk that blocks it. What remains is residual risk for the client and an assessor, uncrewed and fenced.
+
+### 4. Slope and wind
+| Case | Foot after a lost leg, kN | Margin, m | E |
+|---|---|---|---|
+| 76.5 / 78 t, 25 deg, calm | 350 / 357 | 0.22 | agrees |
+| **80 t, 25 deg,** calm; 10 m/s; 20 m/s | 366; 369; **379 fails** | 0.22; 0.20; 0.13 | 370; 373; 379 |
+| 80 t, 24 deg, 20 m/s | 369 | 0.17 | agrees |
+| **84 t, 21.5 deg,** calm; 20 m/s | 350; 363 | 0.38; 0.30 | agrees |
+| 78 t, 20 m/s; 76.5 t, 25 m/s, on 25 deg | 369; 370 | 0.12; 0.07 | agrees |
+
+Walking load at 84 t is 261 of 263: nothing to spare. These are static sums. In my model of the loss itself the foot settles at 383 to **390** and peaks at 500 to **516**; B files a peak of 484 against 463, E a settled 382 on rock. **The lost leg at 80 t on 25 deg is over a limit in all three models.**
+
+### 5. Yaw: 298 or 324 bar
+- **E's reading applies.** B puts the worst foot load across the leg. The heaviest foot stands downhill, where its load points along the leg. For feet over 340 kN I get 292 bar in B's way and 139 in the real direction.
+- Every step, mass 80 t, 0.05 g to four sides: **269 bar** without ground steps (E 273). E's 298 comes from crossing a 0.5 m step, which I did not repeat. Spare 2 %.
+- **At the moment of the loss the relief opens all the same:** without it 380 to 386 bar for an instant. It opened in 55 to 61 of 4 497 cases, 65 to 73 with a relief 5 % low.
+- **Then:** pressure stays at 305 bar, a foot moves up to 62 mm (76 with the low relief), the body 5 to 9 mm more, foot loads do not change, no case fell. Nothing moved further in two more seconds, so the relief shuts again. So 304 bar may stay; 76 mm must be allowed for in foot spacing. E's 21 mm is too low.
+
+### 6. Limiters 28 and 44 / 78, and the hidden jam at 80 t
+**Limiters working:** set A 259 / 277, set B 289 / 371, one leg 259 / 300. All inside. B's 0.57 s transfer leaves section 4 unchanged (366 kN, 0.22 m). B's new downhill foot path and the speeds of 0.106 / 0.108 m/s were not checked.
+
+**The hidden jam has now been run at 80 t.** E had run it too (`sf02b_jam_results.json`: hip 354 / 366, knee or yaw 364 / 411) but filed only 76.5 t for the hip.
+
+| One limiter jammed open, plus | Level | 10 deg | 25 deg |
+|---|---|---|---|
+| Set A, hip passes 110 l/min | 269 / 300 | 289 / 322 | 312 / 320 |
+| Set A, hip passes 130 | 288 / 309 | 299 / 329 | 354 / 380 |
+| The same late in a landing, V3 open | 307 / 334 | 338 / 369 | **371 / 388, 2 kN spare** |
+| Set A, hip passes 156 | 304 / 331 | 323 / 350 | **373 / 389, none** |
+| Set B, knee or yaw limiter | 269 / 356 | 305 / 414 | 340 / 375 |
+| Its own spool sticks, node reports it, hip 110; 130 | 277 / 296; 279 / 311 | 314 / 327; 288 / 336 | 344 / 387; 372 / 399 |
+| **Its own spool sticks, node lies** | 310 / 366 | 346 / 406 at 110; 370 / 409 at 130 | **480 / 513 FAILS** |
+
+- **B's limit of 130 l/min is right and has no margin.** The estimate of 110 is not maker data.
+- **Last row:** 263 of 77 760 single commands on 25 deg; 76.5 t 469 / 500. The spool and its false report can be one failed node, so with the hidden jam it is two faults, not three. With a sound limiter it passes (331 / 341). E ran this jam only with a node that reports. *Fix:* limiter test before every walk over 10 deg, or a second reading of the spool or cylinder speed.
+
+**Required before release:** 1. Speed limit in the command check, and rerun. 2. Take out the double credit and file SF01, SF02b, SF12 and SF23 as d; nobody aboard while walking until better parts, 65 points and an assessor give e. 3. The 65 points before uncrewed walking too. 4. Measure the 75 ms with the new valves; refuse release above 90. 5. Limiter test before each walk over 10 deg, and Danfoss's stuck-open flow. 6. Lost leg at 80 t on 25 deg: raise the limits by proof, or lower the mass or the slope.

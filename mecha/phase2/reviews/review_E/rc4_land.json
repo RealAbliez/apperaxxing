@@ -1,0 +1,842 @@
+{
+ "bound landing as filed, 10 deg, 80 t, landing foot at 0 %": {
+  "settled_kN": 275,
+  "peak_kN": 286,
+  "sink_mm": 24.4,
+  "runs": 1738,
+  "poses": 12,
+  "of": 144,
+  "worst": [
+   "start",
+   10,
+   135,
+   1.6,
+   "landed L4+R1",
+   [
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     -1,
+     0,
+     -1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     -1,
+     -1
+    ],
+    [
+     1,
+     0,
+     -1
+    ],
+    [
+     -1,
+     1,
+     -1
+    ],
+    [
+     1,
+     -1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   2.2,
+   2,
+   "R2"
+  ]
+ },
+ "landing foot itself may go sideways until its load is proved, 10 deg, 80 t, landing foot at 0 %": {
+  "settled_kN": 264,
+  "peak_kN": 293,
+  "sink_mm": 26.3,
+  "runs": 3512,
+  "poses": 26,
+  "of": 144,
+  "worst": [
+   "start",
+   10,
+   225,
+   2.6,
+   "landed L2+R3",
+   [
+    [
+     -1,
+     -1,
+     -1
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     -1,
+     -1,
+     -1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     -1
+    ],
+    [
+     1,
+     0,
+     -1
+    ],
+    [
+     1,
+     1,
+     -1
+    ]
+   ],
+   2.29,
+   2,
+   "L1"
+  ]
+ },
+ "sideways a fifth of the down speed (2 x angle error), 10 deg, 80 t, landing foot at 0 %": {
+  "settled_kN": 264,
+  "peak_kN": 293,
+  "sink_mm": 26.3,
+  "runs": 2979,
+  "poses": 22,
+  "of": 144,
+  "worst": [
+   "start",
+   10,
+   225,
+   2.6,
+   "landed L2+R3",
+   [
+    [
+     -1,
+     -1,
+     -1
+    ],
+    [
+     0,
+     -1,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     -1,
+     -1,
+     -1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     -1
+    ],
+    [
+     1,
+     0,
+     -1
+    ],
+    [
+     1,
+     1,
+     -1
+    ]
+   ],
+   2.29,
+   2,
+   "L1"
+  ]
+ },
+ "bound landing as filed, 25 deg, 80 t, landing foot at 0 %": {
+  "settled_kN": 304,
+  "peak_kN": 311,
+  "sink_mm": 22.5,
+  "runs": 4205,
+  "poses": 30,
+  "of": 288,
+  "worst": [
+   "start",
+   25,
+   225,
+   3.58,
+   "landed L1",
+   [
+    [
+     1,
+     1,
+     -1
+    ],
+    [
+     0,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     0,
+     1
+    ],
+    [
+     -1,
+     0,
+     1
+    ],
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     -1
+    ],
+    [
+     0,
+     1,
+     -1
+    ]
+   ],
+   0.26,
+   2,
+   "L2"
+  ]
+ },
+ "landing foot itself may go sideways until its load is proved, 25 deg, 80 t, landing foot at 0 %": {
+  "settled_kN": 289,
+  "peak_kN": 302,
+  "sink_mm": 20.6,
+  "runs": 4316,
+  "poses": 29,
+  "of": 288,
+  "worst": [
+   "start",
+   25,
+   225,
+   3.58,
+   "landed L1",
+   [
+    [
+     1,
+     1,
+     -1
+    ],
+    [
+     -1,
+     1,
+     -1
+    ],
+    [
+     -1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     -1,
+     1
+    ],
+    [
+     -1,
+     -1,
+     1
+    ],
+    [
+     -1,
+     1,
+     -1
+    ],
+    [
+     1,
+     0,
+     -1
+    ]
+   ],
+   0.51,
+   2,
+   "L2"
+  ]
+ },
+ "sideways a fifth of the down speed (2 x angle error), 25 deg, 80 t, landing foot at 0 %": {
+  "settled_kN": 289,
+  "peak_kN": 295,
+  "sink_mm": 20.6,
+  "runs": 3268,
+  "poses": 22,
+  "of": 288,
+  "worst": [
+   "start",
+   25,
+   225,
+   3.58,
+   "landed L1",
+   [
+    [
+     1,
+     1,
+     -1
+    ],
+    [
+     -1,
+     1,
+     -1
+    ],
+    [
+     -1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     0,
+     -1,
+     1
+    ],
+    [
+     -1,
+     -1,
+     1
+    ],
+    [
+     -1,
+     1,
+     -1
+    ],
+    [
+     1,
+     0,
+     -1
+    ]
+   ],
+   0.51,
+   2,
+   "L2"
+  ]
+ },
+ "bound landing as filed, 10 deg, 80 t, landing foot at 50 %": {
+  "settled_kN": 254,
+  "peak_kN": 284,
+  "sink_mm": 25.7,
+  "runs": 2486,
+  "poses": 18,
+  "of": 144,
+  "worst": [
+   "ahead",
+   10,
+   270,
+   6.6,
+   "landed L2+R3",
+   [
+    [
+     1,
+     1,
+     0
+    ],
+    [
+     -1,
+     0,
+     0
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     -1,
+     1,
+     -1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     -1,
+     1
+    ],
+    [
+     -1,
+     0,
+     -1
+    ],
+    [
+     0,
+     0,
+     -1
+    ]
+   ],
+   1.99,
+   2,
+   "L1"
+  ]
+ },
+ "landing foot itself may go sideways until its load is proved, 10 deg, 80 t, landing foot at 50 %": {
+  "settled_kN": 235,
+  "peak_kN": 259,
+  "sink_mm": 25.2,
+  "runs": 2244,
+  "poses": 16,
+  "of": 144,
+  "worst": [
+   "stop",
+   10,
+   180,
+   11.6,
+   "landed L3+R2",
+   [
+    [
+     1,
+     -1,
+     1
+    ],
+    [
+     1,
+     -1,
+     1
+    ],
+    [
+     1,
+     0,
+     -1
+    ],
+    [
+     1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     0,
+     -1
+    ],
+    [
+     0,
+     1,
+     0
+    ],
+    [
+     1,
+     -1,
+     0
+    ],
+    [
+     -1,
+     -1,
+     -1
+    ]
+   ],
+   2.08,
+   2,
+   "R1"
+  ]
+ },
+ "bound landing as filed, 25 deg, 80 t, landing foot at 50 %": {
+  "settled_kN": 250,
+  "peak_kN": 261,
+  "sink_mm": 22.0,
+  "runs": 3642,
+  "poses": 28,
+  "of": 288,
+  "worst": [
+   "start",
+   25,
+   225,
+   3.58,
+   "landed L1",
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    [
+     -1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     -1,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     -1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     1,
+     -1
+    ],
+    [
+     0,
+     1,
+     -1
+    ]
+   ],
+   0.27,
+   2,
+   "L2"
+  ]
+ },
+ "landing foot itself may go sideways until its load is proved, 25 deg, 80 t, landing foot at 50 %": {
+  "settled_kN": 242,
+  "peak_kN": 249,
+  "sink_mm": 20.8,
+  "runs": 3203,
+  "poses": 23,
+  "of": 288,
+  "worst": [
+   "ahead",
+   25,
+   135,
+   10.58,
+   "landed L2",
+   [
+    [
+     1,
+     -1,
+     1
+    ],
+    [
+     1,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     0,
+     1
+    ],
+    [
+     -1,
+     -1,
+     -1
+    ],
+    [
+     1,
+     -1,
+     0
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     0,
+     -1,
+     1
+    ],
+    [
+     0,
+     1,
+     -1
+    ]
+   ],
+   1.73,
+   2,
+   "R1"
+  ]
+ },
+ "bound landing as filed, 10 deg, 80 t, landing foot at 90 %": {
+  "settled_kN": 234,
+  "peak_kN": 286,
+  "sink_mm": 12.3,
+  "runs": 5134,
+  "poses": 40,
+  "of": 144,
+  "worst": [
+   "sideways",
+   10,
+   135,
+   5.6,
+   "landed L4+R1",
+   [
+    [
+     -1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     -1
+    ],
+    [
+     0,
+     -1,
+     1
+    ],
+    [
+     -1,
+     1,
+     1
+    ],
+    [
+     0,
+     -1,
+     1
+    ],
+    [
+     -1,
+     -1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   0.01,
+   2,
+   "R1"
+  ]
+ },
+ "landing foot itself may go sideways until its load is proved, 10 deg, 80 t, landing foot at 90 %": {
+  "settled_kN": 234,
+  "peak_kN": 286,
+  "sink_mm": 14.6,
+  "runs": 4977,
+  "poses": 39,
+  "of": 144,
+  "worst": [
+   "sideways",
+   10,
+   135,
+   5.6,
+   "landed L4+R1",
+   [
+    [
+     -1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     -1
+    ],
+    [
+     0,
+     -1,
+     1
+    ],
+    [
+     -1,
+     1,
+     1
+    ],
+    [
+     0,
+     -1,
+     1
+    ],
+    [
+     -1,
+     -1,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   0.01,
+   2,
+   "R1"
+  ]
+ },
+ "bound landing as filed, 25 deg, 80 t, landing foot at 90 %": {
+  "settled_kN": 272,
+  "peak_kN": 280,
+  "sink_mm": 19.0,
+  "runs": 5304,
+  "poses": 37,
+  "of": 288,
+  "worst": [
+   "ahead",
+   25,
+   135,
+   10.58,
+   "landed L2",
+   [
+    [
+     0,
+     -1,
+     -1
+    ],
+    [
+     0,
+     1,
+     -1
+    ],
+    [
+     0,
+     -1,
+     -1
+    ],
+    [
+     -1,
+     1,
+     1
+    ],
+    [
+     -1,
+     1,
+     1
+    ],
+    [
+     0,
+     1,
+     1
+    ],
+    [
+     1,
+     -1,
+     0
+    ],
+    [
+     -1,
+     1,
+     1
+    ]
+   ],
+   0.35,
+   2,
+   "R3"
+  ]
+ },
+ "landing foot itself may go sideways until its load is proved, 25 deg, 80 t, landing foot at 90 %": {
+  "settled_kN": 253,
+  "peak_kN": 265,
+  "sink_mm": 21.0,
+  "runs": 4347,
+  "poses": 32,
+  "of": 288,
+  "worst": [
+   "ahead",
+   25,
+   135,
+   13.58,
+   "landed R3",
+   [
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     -1,
+     -1
+    ],
+    [
+     0,
+     -1,
+     -1
+    ],
+    [
+     1,
+     1,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     -1,
+     1
+    ],
+    [
+     1,
+     0,
+     1
+    ],
+    [
+     1,
+     1,
+     1
+    ]
+   ],
+   0.01,
+   2,
+   "R3"
+  ]
+ }
+}

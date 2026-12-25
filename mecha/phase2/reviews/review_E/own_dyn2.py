@@ -52,7 +52,7 @@ def sim(rf,N0,Nex,K,J,Kc,TY,U,nn,TT,landed,cmd,sw,cmd2,osc,vext,vret,vland,areas
     seen (n,2): 1 = angles / loads of that leg are alive in the safety sets; 0 = frozen at its first value
     Returns trip time, cause (1 leg, 2 band, 3 lean rate, 4 yaw, 5 predicted, 6 lean, 7 travel, 8 sum), peak and settled foot loads, sink of a standing foot, body movement, travel, largest foot slip, valve movement, largest horizontal foot force, sum trip time"""
     n=len(N0); q=np.zeros(6); v=v0.copy(); on=np.ones(n); f1_=N0.copy(); f2_=N0.copy(); ff=N0.copy(); L=np.zeros((n,3)); F=np.zeros((n,3)); slip=np.zeros((n,3)); pk=N0.copy(); mean=np.zeros(n); nm=0; old=np.zeros((n,3)); Pn=np.zeros((n,3)); P0=np.zeros((n,3))
-    tt=-1.; why=0; ts=tforce; lp=N0.copy(); acc=np.zeros((n,4)); xl=np.zeros((n,2)); tn=0.; lS=0.; ft=N0.copy(); sink=0.; al=2*.05/40.; bod=0.; hz=0.; af=dt/max(filt,dt); M0=np.zeros(3); S0=W*1.; f=np.zeros(3); d=np.zeros(3); now=np.zeros(3); S=np.zeros(3); Mo=np.zeros(3); S0=0.
+    tt=-1.; why=0; ts=tforce; lp=N0.copy(); acc=np.zeros((n,4)); xl=np.zeros((n,2)); tn=0.; lS=0.; ft=N0.copy(); sink=0.; Lc=np.zeros((n,3)); yop=np.zeros(n); ypk=np.zeros(n); al=2*.05/40.; bod=0.; hz=0.; af=dt/max(filt,dt); M0=np.zeros(3); S0=W*1.; f=np.zeros(3); d=np.zeros(3); now=np.zeros(3); S=np.zeros(3); Mo=np.zeros(3); S0=0.
     KT=np.zeros((n,3,2)); DT=np.zeros((n,4))
     for j in range(n):
         F[j,2]=N0[j]; S0+=N0[j]
@@ -95,15 +95,25 @@ def sim(rf,N0,Nex,K,J,Kc,TY,U,nn,TT,landed,cmd,sw,cmd2,osc,vext,vret,vland,areas
             hz=max(hz,math.sqrt(f[0]**2+f[1]**2)); R0=r0+slip[j,0]-q[0]; R1=r1+slip[j,1]-q[1]; R2=r2+slip[j,2]-q[2]
             Mo[0]+=R1*f[2]-R2*f[1]; Mo[1]+=R2*f[0]-R0*f[2]; Mo[2]+=R0*f[1]-R1*f[0]
             for a in range(3): Pn[j,a]=-(J[j,0,a]*f[0]+J[j,1,a]*f[1]+J[j,2,a]*f[2])
+            if rule[4]>0:      # Recheck 2: yaw relief. Opens at rule[4] bar, passes 250 l/min at 12 % over, shuts at rule[5] of the setting; always there, also with the valves shut
+                py=abs(Pn[j,2])*1e3/areas[2]/1e5; ypk[j]=max(ypk[j],py)
+                if py>rule[4]: yop[j]=1.
+                elif py<rule[4]*rule[5]: yop[j]=0.
+                if yop[j]>0: vy=250/6e4/areas[2]*min(1.,max(0.,py-rule[4]*rule[5])/(.12*rule[4])); L[j,2]+=(-vy if Pn[j,2]>0 else vy)*dt; Lc[j,2]+=vy*dt
             if t<ts:
                 for a in range(3):
                     cm=C_[j,a]
                     if cm==0.: L[j,a]+=base[j,a]*dt; continue
                     if cm==2.: L[j,a]+=base[j,a]*(1-rmp)*dt; continue
-                    if cm==3.: L[j,a]+=(base[j,a]+(X[j,a]*(1. if t<rule[1] else 0.)+X[j,3+a]*on[j])*rmp)*dt; continue
+                    if cm==3. and rule[3]>0:      # Recheck 2: the command that passed the check, but each cylinder no faster than its limiters let it; the knee bore of a landing leg also fills from the prefill ring while it needs under 13 bar, then only the 49 l/min rod limiter holds it
+                        vc=base[j,a]+X[j,a]*(1. if t<(rule[2] if (landed[j]>0 and rule[2]>0) else rule[1]) else 0.)+X[j,3+a]*on[j]; Lc[j,a]+=vc*dt
+                        if vc>0: sp=vland if (a==0 and landed[j]>0) else (max(vext[1],rule[3]) if (a==1 and landed[j]>0 and Pn[j,1]*1e3<13e5*areas[1]) else vext[a]); w_=min(vc,sp)
+                        else: w_=max(vc,-vret[a])
+                        L[j,a]+=(base[j,a]+(w_-base[j,a])*rmp)*dt; continue
+                    if cm==3.: L[j,a]+=(base[j,a]+(X[j,a]*(1. if t<(rule[2] if (landed[j]>0 and rule[2]>0) else rule[1]) else 0.)+X[j,3+a]*on[j])*rmp)*dt; continue
                     cm*=sg; P=Pn[j,a]*1e3
                     if a==2: need=P*cm/areas[2]; sp=vext[2]
-                    elif cm>0: need=P/areas[a]; sp=vland if (a==0 and landed[j]>0) else vext[a]
+                    elif cm>0: need=P/areas[a]; sp=vland if (a==0 and landed[j]>0) else (max(vext[1],rule[3]) if (a==1 and landed[j]>0 and need<13e5) else vext[a])
                     else: need=-P/areas[a]-pr*(.27 if a==0 else .47); sp=vret[a]
                     dp=max(0.,(pr-need)/14e5); g=math.sqrt(min(1.,dp))
                     if uncap>0 and a==0 and cm>0 and landed[j]>0: g=min(uncap/sp,math.sqrt(dp))      # press-down path: open spool and bypass, no limiter; uncap = highest speed the rail can feed
@@ -134,13 +144,13 @@ def sim(rf,N0,Nex,K,J,Kc,TY,U,nn,TT,landed,cmd,sw,cmd2,osc,vext,vret,vland,areas
             for j in range(n):
                 me=ft[j] if seen[j,1]>0 else N0[j]; up=0.
                 for a in range(3): up-=(J[j,0,a]*U[0]+J[j,1,a]*U[1]+J[j,2,a]*U[2])*X[j,3+a]
-                on[j]=0. if (rule[0]>0 and ((up>0 and me>Nex[j]+rule[0]) or (up<0 and me<Nex[j]-rule[0]))) else 1.
+                on[j]=0. if (rule[0]>0 and not (landed[j]>0 and rule[2]>0) and ((up>0 and me>Nex[j]+rule[0]) or (up<0 and me<Nex[j]-rule[0]))) else 1.
                 if tt>=0 or trip[0]<=0: continue
                 lp[j]+=(ft[j]-lp[j])*.25
                 if seen[j,0]>0:
                     up=0.; ty=0.
                     for a in range(3):
-                        la=L[j,a]-base[j,a]*tm-(Pn[j,a]-P0[j,a])/Kc[j,a]
+                        la=L[j,a]-(Lc[j,a] if (rule[3]>0 and cmd[j,a]==3.) else base[j,a]*tm)-(Pn[j,a]-P0[j,a])/Kc[j,a]
                         for b in range(3): up-=J[j,b,a]*la*U[b]; ty+=J[j,b,a]*la*TY[j,b]
                     up+=cc*((lp[j] if seen[j,1]>0 else N0[j])-N0[j]); d1=up-xl[j,0]; d2=ty-xl[j,1]; xl[j,0]=up; xl[j,1]=ty
                     acc[j,0]=max(0.,acc[j,0]+d1-trip[1]*.005); acc[j,1]=max(0.,acc[j,1]-d1-trip[1]*.005); acc[j,2]=max(0.,acc[j,2]+d2-trip[7]*.005); acc[j,3]=max(0.,acc[j,3]-d2-trip[7]*.005)
@@ -164,6 +174,7 @@ def sim(rf,N0,Nex,K,J,Kc,TY,U,nn,TT,landed,cmd,sw,cmd2,osc,vext,vret,vland,areas
         it+=1
     sl=0.
     for j in range(n): sl=max(sl,math.sqrt(slip[j,0]**2+slip[j,1]**2+slip[j,2]**2))
+    if rule[4]>0: L[:,0]=ypk; L[:,1]=Lc[:,2]
     return tt,why,pk,mean/nm,max(sink,hl),q,bod,sl,L,hz
 lm=1/6e4
 def limits(kind,tol=1.05,hip=26.,land=170.,rod=49.,level=None):
@@ -173,6 +184,6 @@ AREAS=np.array([2*AbH,AbK,AY])
 def trips(kind): return np.array([.010,.008,90.,130.,0,math.radians(1),.06,.008,.010,100.,100.,.020]) if kind=='level' else np.array([.008,.008,60.,90.,0,math.radians(1),.06,.008,.008,70.,45.,.020])      # package E, repair 2, second layer
 OFF=np.zeros(12)
 NOREC=np.zeros((0,9))
-def run(c,cmd,kind,T=1.6,trip=None,tforce=1e9,lag=.024,chain=.074,lim=None,mu=.7,osc=0.,sw=1e9,cmd2=None,seen=None,jam=(-1,0,0,0),uncap=0.,X=None,rule=(0.,1e9),filt=.015,dt=1e-3,cc=.058e-3,mass=None,rec=None):
+def run(c,cmd,kind,T=1.6,trip=None,tforce=1e9,lag=.024,chain=.074,lim=None,mu=.7,osc=0.,sw=1e9,cmd2=None,seen=None,jam=(-1,0,0,0),uncap=0.,X=None,rule=(0.,1e9),filt=.015,dt=1e-3,cc=.058e-3,mass=None,rec=None,drop=None):
     vx,vr,vl=lim or limits(kind); n=c['n']; cmd=np.asarray(cmd,float); mass=mass or c['mass']
-    return sim(c['rf'],c['N0'],c['Nex'],c['K'],c['J'],c['Kc'],c['T'],c['U'],c['nn'],c['TT'],c['landed'],cmd,sw,cmd if cmd2 is None else np.asarray(cmd2,float),osc,vx,vr,vl,AREAS,mass*G/1e3,mass/1e3,INERT*mass/MASS,mu,dt,T,OFF if trip is None else trip,cc,chain,filt,np.ones((n,2)) if seen is None else seen,300e5,NOREC if rec is None else rec,np.array([-1.,0,0,.1]),c['base'],c['v0'],tforce,lag,np.array(jam,float),uncap,np.zeros((n,6)) if X is None else X,np.array(rule,float))
+    return sim(c['rf'],c['N0'],c['Nex'],c['K'],c['J'],c['Kc'],c['T'],c['U'],c['nn'],c['TT'],c['landed'],cmd,sw,cmd if cmd2 is None else np.asarray(cmd2,float),osc,vx,vr,vl,AREAS,mass*G/1e3,mass/1e3,INERT*mass/MASS,mu,dt,T,OFF if trip is None else trip,cc,chain,filt,np.ones((n,2)) if seen is None else seen,300e5,NOREC if rec is None else rec,np.array([-1.,0,0,.1] if drop is None else drop,float),c['base'],c['v0'],tforce,lag,np.array(jam,float),uncap,np.zeros((n,6)) if X is None else X,np.array((*rule,0.,0.,0.,0.)[:6],float))      # rule: load gate kN, time the sideways part may last s, the same for the landing foot (0: as the others)

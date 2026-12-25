@@ -1,0 +1,1621 @@
+{
+ "set A, 0 deg, 76.5 t": {
+  "settled_kN": 208,
+  "peak_kN": 239,
+  "sink_mm": 2.5,
+  "travel_mm": 16,
+  "runs": 6645,
+  "poses": 90,
+  "of": 90,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "turning",
+    0,
+    0,
+    3.6,
+    "landed L3+R2",
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    0,
+    0,
+    4.0,
+    "L1+R4",
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "ahead",
+    0,
+    0,
+    8.0,
+    "all down",
+    [
+     "+nn",
+     "0nn",
+     "0nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "nnn",
+     "0nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    0,
+    0,
+    4.6,
+    "landed L1+R4",
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "set B, 0 deg, 76.5 t": {
+  "settled_kN": 215,
+  "peak_kN": 310,
+  "sink_mm": 3.6,
+  "travel_mm": 50,
+  "runs": 8356,
+  "poses": 67,
+  "of": 90,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    0,
+    0,
+    7.6,
+    "landed L3+R2",
+    [
+     "n-n",
+     "n++",
+     "n--",
+     "n-n",
+     "n--",
+     "nn-",
+     "n+-",
+     "n+-"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "start",
+    0,
+    0,
+    0.6,
+    "L1+R4",
+    [
+     "n++",
+     "n-+",
+     "n-+",
+     "n+-",
+     "n+-",
+     "n+-"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "turning",
+    0,
+    0,
+    2.0,
+    "all down",
+    [
+     "nnn",
+     "n0-",
+     "nn-",
+     "n-n",
+     "nn0",
+     "n0n",
+     "nn-",
+     "n-n"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    0,
+    0,
+    5.0,
+    "L4+R1",
+    [
+     "n+-",
+     "n+-",
+     "n--",
+     "n-+",
+     "nn+",
+     "n++"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "one leg, all spools, 105 ms or trip, 0 deg, 76.5 t": {
+  "settled_kN": 226,
+  "peak_kN": 262,
+  "sink_mm": 6.3,
+  "travel_mm": 20,
+  "runs": 12022,
+  "poses": 90,
+  "of": 90,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    0,
+    0,
+    7.6,
+    "landed L3+R2",
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "++-",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.015,
+    2
+   ],
+   "peak": [
+    "ahead",
+    0,
+    0,
+    7.6,
+    "landed L3+R2",
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+++",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.015,
+    2
+   ],
+   "sink": [
+    "sideways",
+    0,
+    0,
+    8.0,
+    "all down",
+    [
+     "--0",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    0,
+    0,
+    5.6,
+    "L4+R1",
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "---",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.136,
+    4
+   ]
+  },
+  "ok": true
+ },
+ "set A, 10 deg, 76.5 t": {
+  "settled_kN": 245,
+  "peak_kN": 267,
+  "sink_mm": 2.6,
+  "travel_mm": 20,
+  "runs": 10598,
+  "poses": 200,
+  "of": 720,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    10,
+    135,
+    5.6,
+    "landed L4+R1",
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    10,
+    45,
+    4.0,
+    "L1+R4",
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "ahead",
+    10,
+    90,
+    6.0,
+    "all down",
+    [
+     "nnn",
+     "+nn",
+     "-nn",
+     "0nn",
+     "-nn",
+     "+nn",
+     "nnn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    10,
+    135,
+    5.6,
+    "landed L4+R1",
+    [
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "set B, 10 deg, 76.5 t": {
+  "settled_kN": 263,
+  "peak_kN": 360,
+  "sink_mm": 3.8,
+  "travel_mm": 62,
+  "runs": 9787,
+  "poses": 84,
+  "of": 720,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "turning",
+    10,
+    225,
+    0.0,
+    "L1+R4",
+    [
+     "n+-",
+     "n--",
+     "n-n",
+     "n--",
+     "n+-",
+     "n+-"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    10,
+    90,
+    5.3,
+    "L4+R1",
+    [
+     "n++",
+     "n++",
+     "n++",
+     "n+-",
+     "n-n",
+     "n-n"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "sideways",
+    10,
+    90,
+    4.0,
+    "L1+R4",
+    [
+     "nn-",
+     "n++",
+     "nnn",
+     "n-n",
+     "n-n",
+     "n-n"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    10,
+    0,
+    7.6,
+    "L3+R2",
+    [
+     "n+-",
+     "n+-",
+     "n--",
+     "n-+",
+     "n-+",
+     "n++"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "one leg, all spools, 105 ms or trip, 10 deg, 76.5 t": {
+  "settled_kN": 243,
+  "peak_kN": 289,
+  "sink_mm": 6.1,
+  "travel_mm": 28,
+  "runs": 10430,
+  "poses": 402,
+  "of": 720,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "sideways",
+    10,
+    270,
+    7.6,
+    "landed L3+R2",
+    [
+     "nnn",
+     "nnn",
+     "+++",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.02,
+    2
+   ],
+   "peak": [
+    "ahead",
+    10,
+    225,
+    5.6,
+    "L4+R1",
+    [
+     "++0",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.171,
+    5
+   ],
+   "sink": [
+    "sideways",
+    10,
+    270,
+    5.6,
+    "landed L4+R1",
+    [
+     "nnn",
+     "---",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.075,
+    4
+   ],
+   "travel": [
+    "ahead",
+    10,
+    0,
+    7.6,
+    "landed L3+R2",
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+++",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.015,
+    2
+   ]
+  },
+  "ok": true
+ },
+ "set A, 25 deg, 76.5 t": {
+  "settled_kN": 251,
+  "peak_kN": 267,
+  "sink_mm": 2.2,
+  "travel_mm": 18,
+  "runs": 11974,
+  "poses": 207,
+  "of": 1440,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    25,
+    225,
+    11.58,
+    "landed L1",
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    25,
+    225,
+    11.58,
+    "landed L1",
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "ahead",
+    25,
+    0,
+    15.0,
+    "R1",
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "-nn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    25,
+    180,
+    12.58,
+    "landed R4",
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "set B, 25 deg, 76.5 t": {
+  "settled_kN": 285,
+  "peak_kN": 305,
+  "sink_mm": 3.1,
+  "travel_mm": 29,
+  "runs": 9709,
+  "poses": 70,
+  "of": 1440,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "start",
+    25,
+    225,
+    3.29,
+    "L1",
+    [
+     "n+n",
+     "n--",
+     "n--",
+     "n-+",
+     "n+-",
+     "n+-",
+     "n+-"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "sideways",
+    25,
+    135,
+    15.0,
+    "R1",
+    [
+     "n--",
+     "n++",
+     "n0+",
+     "n++",
+     "n++",
+     "n-+",
+     "n-+"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "turning",
+    25,
+    90,
+    4.58,
+    "landed R4",
+    [
+     "n+n",
+     "n00",
+     "nn-",
+     "n-n",
+     "nnn",
+     "nnn",
+     "n-+",
+     "n-+"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    25,
+    315,
+    12.58,
+    "R4",
+    [
+     "n+-",
+     "n+-",
+     "n--",
+     "n--",
+     "n-n",
+     "n--",
+     "n++"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "one leg, all spools, 105 ms or trip, 25 deg, 76.5 t": {
+  "settled_kN": 251,
+  "peak_kN": 260,
+  "sink_mm": 5.2,
+  "travel_mm": 19,
+  "runs": 8117,
+  "poses": 312,
+  "of": 1440,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "sideways",
+    25,
+    270,
+    8.58,
+    "L1",
+    [
+     "+++",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.055,
+    5
+   ],
+   "peak": [
+    "sideways",
+    25,
+    270,
+    8.58,
+    "L1",
+    [
+     "++-",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.06,
+    5
+   ],
+   "sink": [
+    "sideways",
+    25,
+    90,
+    15.29,
+    "R1",
+    [
+     "--n",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.101,
+    5
+   ],
+   "travel": [
+    "ahead",
+    25,
+    180,
+    9.58,
+    "landed L3",
+    [
+     "nnn",
+     "nnn",
+     "+-+",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.025,
+    2
+   ]
+  },
+  "ok": true
+ },
+ "set A, 0 deg, 80 t": {
+  "settled_kN": 214,
+  "peak_kN": 248,
+  "sink_mm": 2.5,
+  "travel_mm": 16,
+  "runs": 11593,
+  "poses": 90,
+  "of": 90,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "turning",
+    0,
+    0,
+    3.6,
+    "landed L3+R2",
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    0,
+    0,
+    5.6,
+    "L4+R1",
+    [
+     "-nn",
+     "+nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "ahead",
+    0,
+    0,
+    8.0,
+    "all down",
+    [
+     "+nn",
+     "0nn",
+     "0nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "nnn",
+     "0nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    0,
+    0,
+    7.6,
+    "landed L3+R2",
+    [
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "set B, 0 deg, 80 t": {
+  "settled_kN": 221,
+  "peak_kN": 322,
+  "sink_mm": 3.6,
+  "travel_mm": 51,
+  "runs": 12344,
+  "poses": 90,
+  "of": 90,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    0,
+    0,
+    7.6,
+    "landed L3+R2",
+    [
+     "n-n",
+     "n+n",
+     "n--",
+     "n-0",
+     "n--",
+     "nn-",
+     "n+-",
+     "n+-"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    0,
+    0,
+    5.6,
+    "L4+R1",
+    [
+     "n+-",
+     "n--",
+     "n--",
+     "n-+",
+     "nn+",
+     "n++"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "turning",
+    0,
+    0,
+    2.0,
+    "all down",
+    [
+     "nnn",
+     "n0-",
+     "nn-",
+     "n-n",
+     "nn0",
+     "n0n",
+     "nn-",
+     "n-n"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    0,
+    0,
+    5.0,
+    "L4+R1",
+    [
+     "n+-",
+     "n+-",
+     "n--",
+     "n-+",
+     "nn+",
+     "n++"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "one leg, all spools, 105 ms or trip, 0 deg, 80 t": {
+  "settled_kN": 226,
+  "peak_kN": 265,
+  "sink_mm": 6.3,
+  "travel_mm": 20,
+  "runs": 11292,
+  "poses": 90,
+  "of": 90,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    0,
+    0,
+    7.6,
+    "landed L3+R2",
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "++-",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.015,
+    2
+   ],
+   "peak": [
+    "ahead",
+    0,
+    0,
+    5.6,
+    "L4+R1",
+    [
+     "++n",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.141,
+    4
+   ],
+   "sink": [
+    "sideways",
+    0,
+    0,
+    8.0,
+    "all down",
+    [
+     "--0",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    0,
+    0,
+    5.6,
+    "L4+R1",
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "---",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.141,
+    4
+   ]
+  },
+  "ok": true
+ },
+ "set A, 10 deg, 80 t": {
+  "settled_kN": 253,
+  "peak_kN": 277,
+  "sink_mm": 2.6,
+  "travel_mm": 19,
+  "runs": 12491,
+  "poses": 238,
+  "of": 720,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    10,
+    135,
+    5.6,
+    "landed L4+R1",
+    [
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    10,
+    45,
+    4.0,
+    "L1+R4",
+    [
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "ahead",
+    10,
+    90,
+    6.0,
+    "all down",
+    [
+     "nnn",
+     "+nn",
+     "-nn",
+     "0nn",
+     "-nn",
+     "+nn",
+     "nnn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    10,
+    180,
+    5.6,
+    "landed L4+R1",
+    [
+     "-nn",
+     "-nn",
+     "0nn",
+     "+nn",
+     "-nn",
+     "+nn",
+     "+nn",
+     "-nn"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "set B, 10 deg, 80 t": {
+  "settled_kN": 273,
+  "peak_kN": 371,
+  "sink_mm": 3.8,
+  "travel_mm": 45,
+  "runs": 10120,
+  "poses": 87,
+  "of": 720,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "turning",
+    10,
+    225,
+    0.0,
+    "L1+R4",
+    [
+     "n+-",
+     "n--",
+     "n-n",
+     "n--",
+     "n+-",
+     "n+-"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    10,
+    90,
+    5.3,
+    "L4+R1",
+    [
+     "n++",
+     "n++",
+     "n++",
+     "n+-",
+     "n-n",
+     "n-n"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "sideways",
+    10,
+    90,
+    4.0,
+    "L1+R4",
+    [
+     "nnn",
+     "n++",
+     "nnn",
+     "n-n",
+     "n-n",
+     "n-n"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    10,
+    45,
+    7.0,
+    "L3+R2",
+    [
+     "n+-",
+     "n+-",
+     "n--",
+     "n-0",
+     "n-n",
+     "n++"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "one leg, all spools, 105 ms or trip, 10 deg, 80 t": {
+  "settled_kN": 251,
+  "peak_kN": 300,
+  "sink_mm": 6.1,
+  "travel_mm": 26,
+  "runs": 10697,
+  "poses": 414,
+  "of": 720,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    10,
+    225,
+    4.6,
+    "landed L1+R4",
+    [
+     "nnn",
+     "++-",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.07,
+    5
+   ],
+   "peak": [
+    "ahead",
+    10,
+    225,
+    5.6,
+    "L4+R1",
+    [
+     "++n",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.141,
+    4
+   ],
+   "sink": [
+    "sideways",
+    10,
+    270,
+    5.6,
+    "landed L4+R1",
+    [
+     "nnn",
+     "---",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.08,
+    4
+   ],
+   "travel": [
+    "ahead",
+    10,
+    0,
+    7.6,
+    "landed L3+R2",
+    [
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "+++",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.015,
+    2
+   ]
+  },
+  "ok": true
+ },
+ "set A, 25 deg, 80 t": {
+  "settled_kN": 259,
+  "peak_kN": 274,
+  "sink_mm": 2.2,
+  "travel_mm": 17,
+  "runs": 9720,
+  "poses": 168,
+  "of": 1440,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "ahead",
+    25,
+    225,
+    11.58,
+    "landed L1",
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    25,
+    225,
+    11.58,
+    "landed L1",
+    [
+     "-nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "ahead",
+    25,
+    0,
+    10.0,
+    "all down",
+    [
+     "nnn",
+     "0nn",
+     "-nn",
+     "nnn",
+     "-nn",
+     "0nn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    25,
+    180,
+    12.58,
+    "landed R4",
+    [
+     "+nn",
+     "+nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "-nn",
+     "+nn",
+     "+nn"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "set B, 25 deg, 80 t": {
+  "settled_kN": 289,
+  "peak_kN": 317,
+  "sink_mm": 3.1,
+  "travel_mm": 27,
+  "runs": 9311,
+  "poses": 69,
+  "of": 1440,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "sideways",
+    25,
+    270,
+    8.58,
+    "L1",
+    [
+     "n+-",
+     "n--",
+     "n--",
+     "n--",
+     "n-n",
+     "n+-",
+     "n+n"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "sideways",
+    25,
+    135,
+    15.0,
+    "R1",
+    [
+     "n--",
+     "n++",
+     "n0+",
+     "n++",
+     "n++",
+     "n-+",
+     "n-+"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "turning",
+    25,
+    90,
+    4.58,
+    "landed R4",
+    [
+     "n-n",
+     "nnn",
+     "n+n",
+     "n-n",
+     "nn+",
+     "n0+",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    25,
+    315,
+    12.58,
+    "R4",
+    [
+     "n+-",
+     "n-+",
+     "n--",
+     "n+-",
+     "n++",
+     "n-+",
+     "n--"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "one leg, all spools, 105 ms or trip, 25 deg, 80 t": {
+  "settled_kN": 259,
+  "peak_kN": 269,
+  "sink_mm": 5.2,
+  "travel_mm": 18,
+  "runs": 9327,
+  "poses": 358,
+  "of": 1440,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "sideways",
+    25,
+    270,
+    8.58,
+    "L1",
+    [
+     "+++",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.055,
+    5
+   ],
+   "peak": [
+    "sideways",
+    25,
+    270,
+    8.58,
+    "L1",
+    [
+     "++-",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.06,
+    5
+   ],
+   "sink": [
+    "sideways",
+    25,
+    90,
+    15.29,
+    "R1",
+    [
+     "--n",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.106,
+    5
+   ],
+   "travel": [
+    "ahead",
+    25,
+    180,
+    9.58,
+    "landed L3",
+    [
+     "nnn",
+     "nnn",
+     "+-+",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn",
+     "nnn"
+    ],
+    null,
+    0.025,
+    2
+   ]
+  },
+  "ok": true
+ }
+}

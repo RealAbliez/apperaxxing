@@ -1,0 +1,886 @@
+{
+ "0 80000.0 0.0 node lies, load trip only": {
+  "worst": [
+   194,
+   203,
+   "hip",
+   1.0,
+   "sideways",
+   0,
+   "landed L3+R2",
+   0.02,
+   2
+  ],
+  "peak": 223.71235804731612,
+  "runs": 216,
+  "over": 0.0
+ },
+ "0 80000.0 0.0 node reports, 105 ms": {
+  "worst": [
+   194,
+   203,
+   "hip",
+   1.0,
+   "sideways",
+   0,
+   "landed L3+R2",
+   0.02,
+   2
+  ],
+  "peak": 214.29275151146285,
+  "runs": 216,
+  "over": 0.0
+ },
+ "0 80000.0 0.5 node lies, load trip only": {
+  "worst": [
+   232,
+   242,
+   "hip",
+   1.0,
+   "sideways",
+   0,
+   "landed L3+R2",
+   0.015,
+   2
+  ],
+  "peak": 251.15935160610388,
+  "runs": 216,
+  "over": 0.0
+ },
+ "0 80000.0 0.5 node reports, 105 ms": {
+  "worst": [
+   232,
+   242,
+   "hip",
+   1.0,
+   "sideways",
+   0,
+   "landed L3+R2",
+   0.015,
+   2
+  ],
+  "peak": 251.15935160610388,
+  "runs": 216,
+  "over": 0.0
+ },
+ "0 80000.0 0.9 node lies, load trip only": {
+  "worst": [
+   260,
+   271,
+   "hip",
+   1.0,
+   "sideways",
+   0,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 279.86372341566437,
+  "runs": 216,
+  "over": 0.0
+ },
+ "0 80000.0 0.9 node reports, 105 ms": {
+  "worst": [
+   260,
+   271,
+   "hip",
+   1.0,
+   "sideways",
+   0,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 279.86372341566437,
+  "runs": 216,
+  "over": 0.0
+ },
+ "0 80000.0 1.0 node lies, load trip only": {
+  "worst": [
+   270,
+   281,
+   "hip",
+   1.0,
+   "sideways",
+   0,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 289.89374113369684,
+  "runs": 216,
+  "over": 0.0
+ },
+ "0 80000.0 1.0 node reports, 105 ms": {
+  "worst": [
+   270,
+   281,
+   "hip",
+   1.0,
+   "sideways",
+   0,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 289.89374113369684,
+  "runs": 216,
+  "over": 0.0
+ },
+ "set B, landing foot at 90 %, knee from the ring, 0 deg, 80 t": {
+  "settled_kN": 205,
+  "peak_kN": 257,
+  "sink_mm": 3.2,
+  "travel_mm": 40,
+  "runs": 10881,
+  "poses": 18,
+  "of": 18,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "turning",
+    0,
+    0,
+    1.6,
+    "landed L4+R1",
+    [
+     "n+-",
+     "n+-",
+     "n--",
+     "n--",
+     "n--",
+     "n--",
+     "n--",
+     "n+-"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "ahead",
+    0,
+    0,
+    6.6,
+    "landed L2+R3",
+    [
+     "n--",
+     "n--",
+     "n+-",
+     "n+-",
+     "n++",
+     "n-+",
+     "n-+",
+     "n++"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "turning",
+    0,
+    0,
+    2.6,
+    "landed L2+R3",
+    [
+     "nnn",
+     "n-n",
+     "n0-",
+     "n-+",
+     "n-0",
+     "n-0",
+     "nn0",
+     "n+0"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    0,
+    0,
+    5.6,
+    "landed L4+R1",
+    [
+     "n+-",
+     "n--",
+     "n+-",
+     "n+-",
+     "n++",
+     "n-+",
+     "n-+",
+     "n++"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "10 80000.0 0.0 node lies, load trip only": {
+  "worst": [
+   207,
+   215,
+   "hip",
+   1.0,
+   "sideways",
+   270,
+   "landed L3+R2",
+   0.02,
+   2
+  ],
+  "peak": 255.56196777806832,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 80000.0 0.0 node reports, 105 ms": {
+  "worst": [
+   207,
+   215,
+   "hip",
+   1.0,
+   "sideways",
+   270,
+   "landed L3+R2",
+   0.02,
+   2
+  ],
+  "peak": 241.44207932903169,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 80000.0 0.5 node lies, load trip only": {
+  "worst": [
+   240,
+   253,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.015,
+   2
+  ],
+  "peak": 257.52775549413417,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 80000.0 0.5 node reports, 105 ms": {
+  "worst": [
+   240,
+   253,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.015,
+   2
+  ],
+  "peak": 257.52775549413417,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 80000.0 0.9 node lies, load trip only": {
+  "worst": [
+   276,
+   293,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 294.3745090035645,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 80000.0 0.9 node reports, 105 ms": {
+  "worst": [
+   276,
+   293,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 294.3745090035645,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 80000.0 1.0 node lies, load trip only": {
+  "worst": [
+   288,
+   307,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 307.32787053385755,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 80000.0 1.0 node reports, 105 ms": {
+  "worst": [
+   288,
+   307,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 307.32787053385755,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "set B, landing foot at 90 %, knee from the ring, 10 deg, 80 t": {
+  "settled_kN": 239,
+  "peak_kN": 263,
+  "sink_mm": 3.3,
+  "travel_mm": 39,
+  "runs": 8120,
+  "poses": 57,
+  "of": 144,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "turning",
+    10,
+    45,
+    1.6,
+    "landed L4+R1",
+    [
+     "n+-",
+     "n+-",
+     "n-0",
+     "n--",
+     "n--",
+     "n--",
+     "n-0",
+     "n+-"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "sideways",
+    10,
+    90,
+    7.6,
+    "landed L3+R2",
+    [
+     "n-+",
+     "n++",
+     "n++",
+     "n++",
+     "n+n",
+     "n-+",
+     "n-0",
+     "nn+"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "sideways",
+    10,
+    90,
+    7.6,
+    "landed L3+R2",
+    [
+     "n-+",
+     "n++",
+     "nn0",
+     "n++",
+     "n++",
+     "n-+",
+     "n-0",
+     "nn+"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    10,
+    45,
+    5.6,
+    "landed L4+R1",
+    [
+     "n+-",
+     "n+-",
+     "n--",
+     "n-n",
+     "n+-",
+     "n-0",
+     "n-0",
+     "n++"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "10 76500.0 0.0 node lies, load trip only": {
+  "worst": [
+   205,
+   210,
+   "hip",
+   1.0,
+   "sideways",
+   315,
+   "landed L2+R3",
+   0.02,
+   2
+  ],
+  "peak": 245.14602699081587,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 76500.0 0.0 node reports, 105 ms": {
+  "worst": [
+   205,
+   210,
+   "hip",
+   1.0,
+   "sideways",
+   315,
+   "landed L2+R3",
+   0.02,
+   2
+  ],
+  "peak": 232.77873081665012,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 76500.0 0.5 node lies, load trip only": {
+  "worst": [
+   240,
+   255,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.015,
+   2
+  ],
+  "peak": 255.34021637544777,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 76500.0 0.5 node reports, 105 ms": {
+  "worst": [
+   240,
+   255,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.015,
+   2
+  ],
+  "peak": 255.34021637544777,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 76500.0 0.9 node lies, load trip only": {
+  "worst": [
+   273,
+   293,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 293.11547120202965,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 76500.0 0.9 node reports, 105 ms": {
+  "worst": [
+   273,
+   293,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 293.11547120202965,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 76500.0 1.0 node lies, load trip only": {
+  "worst": [
+   285,
+   307,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 307.0506522807201,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "10 76500.0 1.0 node reports, 105 ms": {
+  "worst": [
+   285,
+   307,
+   "hip",
+   1.0,
+   "ahead",
+   225,
+   "landed L3+R2",
+   0.01,
+   2
+  ],
+  "peak": 307.0506522807201,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "set B, landing foot at 90 %, knee from the ring, 10 deg, 76.5 t": {
+  "settled_kN": 235,
+  "peak_kN": 268,
+  "sink_mm": 3.3,
+  "travel_mm": 44,
+  "runs": 10038,
+  "poses": 69,
+  "of": 144,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "sideways",
+    10,
+    135,
+    7.6,
+    "landed L3+R2",
+    [
+     "n-n",
+     "n-+",
+     "n++",
+     "n++",
+     "n++",
+     "n-+",
+     "n-+",
+     "nn+"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "sideways",
+    10,
+    135,
+    7.6,
+    "landed L3+R2",
+    [
+     "n-+",
+     "n++",
+     "n++",
+     "n++",
+     "n++",
+     "n--",
+     "n-n",
+     "nnn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "sideways",
+    10,
+    90,
+    7.6,
+    "landed L3+R2",
+    [
+     "n+-",
+     "n+-",
+     "n+-",
+     "n-+",
+     "n-n",
+     "nn+",
+     "n--",
+     "n+n"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    10,
+    315,
+    5.6,
+    "landed L4+R1",
+    [
+     "n+-",
+     "n+-",
+     "n--",
+     "n-0",
+     "n-n",
+     "n-0",
+     "n-+",
+     "n++"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ },
+ "25 80000.0 0.0 node lies, load trip only": {
+  "worst": [
+   319,
+   335,
+   "hip",
+   1.0,
+   "ahead",
+   135,
+   "landed R1",
+   0.106,
+   2
+  ],
+  "peak": 335.423335170437,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "25 80000.0 0.0 node reports, 105 ms": {
+  "worst": [
+   217,
+   227,
+   "hip",
+   1.0,
+   "ahead",
+   180,
+   "landed R3",
+   0.025,
+   2
+  ],
+  "peak": 227.22841955921666,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "25 80000.0 0.5 node lies, load trip only": {
+  "worst": [
+   241,
+   252,
+   "hip",
+   1.0,
+   "ahead",
+   135,
+   "landed R3",
+   0.02,
+   2
+  ],
+  "peak": 253.58369164743226,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "25 80000.0 0.5 node reports, 105 ms": {
+  "worst": [
+   241,
+   252,
+   "hip",
+   1.0,
+   "ahead",
+   135,
+   "landed R3",
+   0.02,
+   2
+  ],
+  "peak": 253.58369164743226,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "25 80000.0 0.9 node lies, load trip only": {
+  "worst": [
+   269,
+   283,
+   "hip",
+   1.0,
+   "ahead",
+   180,
+   "landed R3",
+   0.01,
+   2
+  ],
+  "peak": 283.114673992313,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "25 80000.0 0.9 node reports, 105 ms": {
+  "worst": [
+   269,
+   283,
+   "hip",
+   1.0,
+   "ahead",
+   180,
+   "landed R3",
+   0.01,
+   2
+  ],
+  "peak": 283.114673992313,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "25 80000.0 1.0 node lies, load trip only": {
+  "worst": [
+   280,
+   291,
+   "hip",
+   1.0,
+   "ahead",
+   135,
+   "landed R3",
+   0.01,
+   2
+  ],
+  "peak": 294.5707226424372,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "25 80000.0 1.0 node reports, 105 ms": {
+  "worst": [
+   280,
+   291,
+   "hip",
+   1.0,
+   "ahead",
+   135,
+   "landed R3",
+   0.01,
+   2
+  ],
+  "peak": 294.5707226424372,
+  "runs": 1728,
+  "over": 0.0
+ },
+ "set B, landing foot at 90 %, knee from the ring, 25 deg, 80 t": {
+  "settled_kN": 247,
+  "peak_kN": 264,
+  "sink_mm": 2.3,
+  "travel_mm": 31,
+  "runs": 6663,
+  "poses": 46,
+  "of": 288,
+  "random_over": 0.0,
+  "worst": {
+   "settled": [
+    "turning",
+    25,
+    45,
+    7.58,
+    "landed R1",
+    [
+     "n+-",
+     "n+-",
+     "n-+",
+     "n-+",
+     "n--",
+     "n--",
+     "n--",
+     "n+-"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "peak": [
+    "turning",
+    25,
+    45,
+    7.58,
+    "landed R1",
+    [
+     "n+-",
+     "n+-",
+     "n-+",
+     "n-+",
+     "n--",
+     "n--",
+     "n-+",
+     "n+-"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "sink": [
+    "turning",
+    25,
+    45,
+    7.58,
+    "landed R1",
+    [
+     "n-n",
+     "n-0",
+     "n+-",
+     "n-+",
+     "n-0",
+     "n-+",
+     "n0n",
+     "nnn"
+    ],
+    null,
+    -1.0,
+    0
+   ],
+   "travel": [
+    "ahead",
+    25,
+    45,
+    15.58,
+    "landed R1",
+    [
+     "n+-",
+     "n+-",
+     "n-+",
+     "n-n",
+     "n--",
+     "n--",
+     "n++",
+     "n-+"
+    ],
+    null,
+    -1.0,
+    0
+   ]
+  },
+  "ok": true
+ }
+}
