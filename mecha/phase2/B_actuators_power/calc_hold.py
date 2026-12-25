@@ -1,10 +1,10 @@
 """Package B, part 3: load holding and limits. Relief window, reaction chain, PL e arithmetic (method of package E, calc_safety.py), prefill interlock and timing,
 single-fault release check with the diagonal controller pairs, power loss in swing, fixed arm reliefs (geometry from package C, read only), drum speed. Needs gait.json and leg.json (calc_gait.py, calc_leg.py). About 10 s."""
 import json,math,sys,time,itertools,numpy as np; from legflow import *
-t0=time.time(); G=json.load(open(HERE/'gait.json')); LD=json.load(open(HERE.parent/'loads/loads.json')); P_=lambda s:print('\n== '+s); O={}
+t0=time.time(); G=json.load(open(HERE/'gait.json')); LD=loads90(); P_=lambda s:print('\n== '+s); O={}
 CD,RHO=.62,870.; qor=lambda d,dp: CD*math.pi/4*(d*1e-3)**2*math.sqrt(2*max(dp,0)*1e5/RHO)*6e4     # orifice flow l/min, d mm, dp bar
-P_('1. LEG PORT RELIEF WINDOW'); W4=LD['joints']['pressure_bar_W4']; W1=LD['joints']['pressure_bar_W1']; LG=json.load(open(HERE/'leg.json')); W4=dict(W4); W4['hip']=round(W4['hip']+LG['rod2_bar'],1); pr=350.; need=W4['hip']*331/326; lo,hi=332.,pr; sett=(lo+hi)/2
-print(f"  must stay shut at: W4 hip {W4['hip']} (with {LG['rod2_bar']} bar for the oil in rod 2), W1 knee {W1['knee']}, W4 knee {W4['knee']}, W1 yaw {LD['joints']['yaw_pressure_bar_W1']} bar; W4 is taken at the 21 deg lean trip; a lean sensor 0.8 deg wrong gives about {need:.0f} (package D's ratio 331/326). Must open by {pr:.0f} bar, the rating of the holding, prefill and relief parts")
+P_('1. LEG PORT RELIEF WINDOW'); W4=LD['joints']['pressure_bar_W4']; W1=LD['joints']['pressure_bar_W1']; LG=json.load(open(HERE/'leg.json')); PR=LG['press']['25 deg, lean 21 deg, shift at its trips | lost | 90 t']; W0_=round(W4['hip']+LG['rod2_bar'],1); W4=dict(hip=float(PR[3]),knee=float(PR[4])); pr=350.; need=W4['hip']*331/326; lo,hi=332.,pr; sett=(lo+hi)/2
+print(f"  must stay shut at, 90 t: lost leg settled at {W4F:.0f} kN in every released pose with a side push of 0.38 any way: hip {W4['hip']} (with {LG['rod2_bar']} bar for the oil in rod 2), knee {W4['knee']}; W1 knee {W1['knee']}, W1 yaw {LD['joints']['yaw_pressure_bar_W1']} bar. {W4F:.0f} kN at the worst reach of loads.json would give {W0_} bar at the hip: package E's foothold rule must bar it. Taken at the 21 deg lean trip; a lean sensor 0.8 deg wrong gives about {need:.0f} (package D's ratio 331/326). Must open by {pr:.0f} bar, the rating of the holding, prefill and relief parts")
 for s,t in ((350,.05),(333,.05),(sett,(hi-lo)/2/sett),(sett,.05)):
     a,b=s*(1-t),s*(1+t); print(f"  set {s:.0f} bar +/-{t*100:.1f} %: opens {a:.0f}-{b:.0f} bar; above W4 by {(a/W4['hip']-1)*100:.1f} %, against {need:.0f} {(a/need-1)*100:+.1f} %; {'inside' if b<=pr+.5 else 'ABOVE'} the {pr:.0f} bar rating -> {'pass' if a>=need and b<=pr+.5 else 'FAIL'}")
 print(f"  chosen: {sett:.0f} bar, opening {lo:.0f}-{hi:.0f} bar proved for every cartridge on a test bench, sealed, and re-checked in the machine with the leg pressure sensors. The data sheet prints no tolerance"); O['rv5']=[sett,lo,hi,W4['hip'],round(need,1)]; print(f"  if W4 is 2 % higher than calculated ({1.02*W4['hip']:.0f} bar) the lowest cartridge opens: the hip then sinks through the 1.5 mm orifice, {qor(1.5,20)/6e4/(2*A['hip'])*1e3*60:.0f} mm of cylinder a minute at 20 bar excess")
@@ -67,16 +67,19 @@ print('  this too is true only with the legs locked. In a moving stance all yaw 
 SL=LG['slip']['new']; print(f"    25 deg, all yaw spools open: {SL[0]:.0f} mm of slip before the valves shut, {SL[1]:.0f} mm with the swing on the oil (calc_leg.py section 5)")
 print('  why: each diagonal pair has one leg on each side; SE1 (stage B) shares one oil supply but SE2 (stage A) does not; pilot block, valve bank and both drains belong to one leg. All yaw holding valves shut by spring when the pilot is vented')
 print(f"  common tank: drains enter the tank separately above the oil, no filter or valve in them. A back pressure of p bar opens a check only if it passes about a third of the load pressure [A: pilot ratio 3:1], {164/3:.0f} bar at the static 164 bar; the tank breather holds well below 1 bar. Dirty oil still reaches every leg and is not excluded")
-P_('6. POWER LOST AT FULL SWING SPEED'); I=G['Iy']; r=K['yaw']['arm_m']; w0=G['vpk']['yaw']/r; a1,b1=AN['yaw'],A['yaw']; Ko=1.2e9; Va,Vb=a1*.21+.0012,b1*.21+.0008
-def stop(qn,pf_t,rod_open=320.,slope=.12):
-    """rod side of one cylinder and bore of the other trapped; relief on the rod passes qn l/min fully open, straight-line above its opening pressure"""
-    w,x=w0,0.; pa,pb=125.,14.; pk=0; dt=2e-5; t=0.
+P_('6. POWER LOST AT FULL SWING SPEED, YAW ROD RELIEF RV8'); I=G['Iy']; r=K['yaw']['arm_m']; w0=G['vpk']['yaw']/r; a1,b1=AN['yaw'],A['yaw']; Ko=1.2e9; Va,Vb=a1*.21+.0012,b1*.21+.0008
+def stop(qn,pf_t,rod_open=320.,slope=.12,shut=.055,k=1.):
+    """rod side of one cylinder and bore of the other trapped; relief on the rod passes qn l/min at `slope` over its opening pressure [A: curve not read], straight line; shut: s until the spools are shut; k: swing speed factor. Returns peak bar, foot run-on m, s, highest relief flow l/min"""
+    w,x=w0*k,0.; pa,pb=125.,14.; pk=qm=0; dt=2e-5; t=0.
     while w>0 and t<1:
-        sh=t>.055; ob=t>pf_t; Q=max(0,min(qn,(pa-rod_open)/(rod_open*slope)*qn))/6e4; Qb=max(0,min(20,(pb-341)/10*20))/6e4
+        sh=t>shut; ob=t>pf_t; Q=max(0,(pa-rod_open)/(rod_open*slope)*qn)/6e4; qm=max(qm,Q*6e4); Qb=max(0,min(20,(pb-341)/10*20))/6e4
         pa+=(Ko*(a1*r*w-Q)/Va*dt/1e5) if sh else 0; pb+=(Ko*(b1*r*w-Qb)/Vb*dt/1e5) if ob else 0; w-=((pa-0)*a1+(pb-14)*b1)*1e5*r/I*dt; x+=w*dt; pk=max(pk,pa,pb); t+=dt
-    return pk,x*(l['nominal_reach_m']+l['coxa_m']),t
+    return pk,x*(l['nominal_reach_m']+l['coxa_m']),t,qm
 for nm,q,tp in (('size-4 relief behind the orifice on the yaw rods',5.,.15),('size-20 relief set 320 bar, 250 l/min, on the yaw rods',250.,.15),('same, prefill valves shut in 0.10 s',250.,.10),('same, prefill valves never shut',250.,9.)):
-    p,x,t=stop(q,tp); print(f"  {nm}: peak {p:.0f} bar, foot runs on {x*1e3:.0f} mm, stopped in {t:.2f} s"); O.setdefault('runon',{})[nm]=[round(p),round(x*1e3)]
+    p,x,t,qm=stop(q,tp); print(f"  {nm}: peak {p:.0f} bar, relief flow {qm:.0f} l/min, foot runs on {x*1e3:.0f} mm, stopped in {t:.2f} s"); O.setdefault('runon',{})[nm]=[round(p),round(x*1e3)]
+print(f"  RV8 SIZE: the rod of one yaw cylinder pushes out {a1*r*w0*6e4:.0f} l/min at full swing speed (235 with the bores of 80 t), more than the 250 l/min of one DBDS 20. Its relief never sees that: oil in the shut line gives way and the leg slows first. Highest flow and pressure over the setting band 304-336 bar and curves of 3 to 12 % rise at 250 l/min:"); O['rv8']={}
+for nm,k_,sh_ in (('spools shut in 55 ms',1.,.055),('10 % faster swing',1.1,.055),('spools shut at once, upper bound',1.,0.)): R_=[stop(250.,9.,ro,sl,sh_,k_) for ro in (304.,320.,336.) for sl in (.03,.12)]; O['rv8'][nm]=[round(max(x[3] for x in R_)),round(max(x[0] for x in R_))]; print(f"    {nm}: {O['rv8'][nm][0]} l/min of 250, {O['rv8'][nm][1]} bar of 400 (rating of DBDS 20)")
+print('    so ONE DBDS 20 a rod stays; a second one or a larger size is not needed. DBDS 30 passes 330 l/min but only up to 315 bar. Curve TO VERIFY with the maker')
 O['yaw_stuck']=[round(G['poses'][k]['yaw']*(a1+b1)/b1) for k in ('25 deg, static','25 deg, 1.3 factor')]; print(f"  yaw rod relief 320 bar +/-5 % = 304-336, above W1 {LD['joints']['yaw_pressure_bar_W1']}. If it sticks open on a stance leg, the other yaw cylinder's bore holds alone: {O['yaw_stuck'][0]} bar static, {O['yaw_stuck'][1]} bar with the 1.3 factor (above its relief, so the leg would yield sideways, not drop)")
 P_('7. ARM RELIEFS, SETTINGS OF PACKAGE C'); sys.path.insert(0,str(HERE.parent/'C_mining_tool')); import arm as AR
 AD=json.load(open(HERE.parent/'C_mining_tool/arm_data.json')); mw=dict(AD['mass_kg']['parts']); mw['stick']+=mw.pop('guards'); J3=(('lift',AR.LIFT,'S'),('stick',AR.STICK,'E'),('tilt',AR.TILT,'W'))

@@ -3,8 +3,8 @@
   341.0,
   332.0,
   350.0,
-  268.6,
-  272.7
+  306.0,
+  310.7
  ],
  "close": {
   "cm3_per_check_for_40ms": 1.39,
@@ -82,7 +82,7 @@
   ]
  },
  "sf02_all": 5.3e-07,
- "yaw_left": 13,
+ "yaw_left": 15,
  "pf": {
   "NG32": [
    40,
@@ -107,19 +107,19 @@
  },
  "swing_start": {
   "level": [
-   0.356,
+   0.364,
    0.53,
-   0.61
+   0.57
   ],
   "25 deg up": [
-   0.558,
-   0.57,
-   0.65
+   0.585,
+   0.6,
+   0.62
   ],
   "25 deg down": [
-   0.565,
-   0.57,
-   0.65
+   0.594,
+   0.6,
+   0.64
   ]
  },
  "faults": [
@@ -140,25 +140,39 @@
  ],
  "runon": {
   "size-4 relief behind the orifice on the yaw rods": [
-   495,
-   172
+   451,
+   162
   ],
   "size-20 relief set 320 bar, 250 l/min, on the yaw rods": [
    339,
-   179
+   166
   ],
   "same, prefill valves shut in 0.10 s": [
    339,
-   177
+   165
   ],
   "same, prefill valves never shut": [
    339,
-   179
+   166
+  ]
+ },
+ "rv8": {
+  "spools shut in 55 ms": [
+   150,
+   355
+  ],
+  "10 % faster swing": [
+   183,
+   360
+  ],
+  "spools shut at once, upper bound": [
+   233,
+   368
   ]
  },
  "yaw_stuck": [
-  256,
-  430
+  255,
+  428
  ],
  "arm": {
   "+5 %": [

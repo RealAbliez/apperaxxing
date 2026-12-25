@@ -1,0 +1,222 @@
+{
+ "bar bores of the 80 t design 80": {
+  "W1, worst reach and height": [
+   257,
+   310,
+   289
+  ],
+  "released poses, walking x 1.3, true directions": [
+   132,
+   135,
+   189
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   231,
+   270,
+   293
+  ],
+  "leg lost, settled, true directions": [
+   178,
+   183,
+   298
+  ],
+  "leg lost, settled, side push any way": [
+   301,
+   280,
+   343
+  ]
+ },
+ "bar bores of the 80 t design 90": {
+  "W1, worst reach and height": [
+   289,
+   349,
+   325
+  ],
+  "released poses, walking x 1.3, true directions": [
+   148,
+   152,
+   212
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   259,
+   303,
+   330
+  ],
+  "leg lost, settled, true directions": [
+   200,
+   205,
+   335
+  ],
+  "leg lost, settled, side push any way": [
+   339,
+   316,
+   386
+  ]
+ },
+ "cap bores of the 80 t design": {
+  "hip, leg lost, side push any way": 88.2,
+  "knee, W1": 85.7,
+  "yaw, leg lost, true directions": 81.6
+ },
+ "moment bores of the 80 t design": 299,
+ "bar FILED BORES 80": {
+  "W1, worst reach and height": [
+   232,
+   283,
+   254
+  ],
+  "released poses, walking x 1.3, true directions": [
+   119,
+   124,
+   166
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   208,
+   276,
+   257
+  ],
+  "leg lost, settled, true directions": [
+   161,
+   167,
+   261
+  ],
+  "leg lost, settled, side push any way": [
+   272,
+   287,
+   301
+  ]
+ },
+ "bar FILED BORES 90": {
+  "W1, worst reach and height": [
+   261,
+   319,
+   285
+  ],
+  "released poses, walking x 1.3, true directions": [
+   134,
+   139,
+   186
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   234,
+   310,
+   289
+  ],
+  "leg lost, settled, true directions": [
+   181,
+   188,
+   294
+  ],
+  "leg lost, settled, side push any way": [
+   306,
+   323,
+   338
+  ]
+ },
+ "cap FILED BORES": {
+  "hip, leg lost, side push any way": 97.7,
+  "knee, W1": 93.7,
+  "yaw, leg lost, true directions": 93.0
+ },
+ "moment FILED BORES": 341,
+ "opt": {
+  "DESIGN: X12, tandem pumps, 90 t": {
+   "vmax": [
+    0.262,
+    0.102,
+    0.104
+   ],
+   "kw": [
+    320,
+    272,
+    237
+   ],
+   "p2": 431,
+   "heat": 285
+  },
+  "86 t": {
+   "vmax": [
+    0.262,
+    0.102,
+    0.104
+   ],
+   "kw": [
+    316,
+    267,
+    233
+   ],
+   "p2": 431,
+   "heat": 281
+  },
+  "110 t": {
+   "vmax": [
+    0.251
+   ],
+   "kw": [
+    342
+   ],
+   "p2": 431,
+   "heat": 307
+  },
+  "X12 with a splitter box (3 % loss)": {
+   "vmax": [
+    0.26
+   ],
+   "kw": [
+    329
+   ],
+   "p2": 431,
+   "heat": 294
+  },
+  "Volvo TAD1385VE, 405 kW, tandem pumps, 1 710 rpm": {
+   "vmax": [
+    0.262
+   ],
+   "kw": [
+    320
+   ],
+   "p2": 431,
+   "heat": 285
+  },
+  "level transfer 0.48 s": {
+   "vmax": [
+    0.269
+   ],
+   "kw": [
+    318
+   ],
+   "p2": 427,
+   "heat": 283
+  },
+  "level transfer 0.44 s, package E on firm ground": {
+   "vmax": [
+    0.271
+   ],
+   "kw": [
+    315
+   ],
+   "p2": 423,
+   "heat": 280
+  }
+ },
+ "pack": {
+  "DESIGN: Cummins X12 930 kg dry, tandem pumps": 6909,
+  "X12 and Liebherr PVG 450 D splitter, 288 kg, four drives, 500 kW": 7167,
+  "X12 at the maker's lower figure, 862 kg": 6841,
+  "Volvo TAD1385VE 1 267 kg wet, aftertreatment scaled to 405 kW [A], tandem pumps": 7272,
+  "Volvo and splitter PVG 450 D": 7530
+ },
+ "tandem": [
+  1596,
+  3156
+ ],
+ "peak": {
+  "hip": 380,
+  "knee": 409,
+  "yaw": 355
+ },
+ "cycles": {
+  "leg_lost": 5,
+  "power_loss": 200
+ }
+}

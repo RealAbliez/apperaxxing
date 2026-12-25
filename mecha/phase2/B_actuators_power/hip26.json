@@ -1,47 +1,17 @@
 {
  "power": {
-  "76.5 t, hip 26": {
+  "76.5 t": {
    "vmax": [
-    0.265,
-    0.106,
-    0.103,
-    0.264
+    0.262,
+    0.102,
+    0.104,
+    0.252
    ],
    "kw": [
-    290,
-    246,
-    203,
-    324
-   ],
-   "share": [
-    0.92,
-    0.79,
-    0.96
-   ],
-   "rail": [
-    180,
-    188,
-    188,
-    244
-   ],
-   "use": [
-    18.3,
-    15.4,
-    7.8
-   ]
-  },
-  "76.5 t, hip 28": {
-   "vmax": [
-    0.265,
-    0.106,
-    0.108,
-    0.264
-   ],
-   "kw": [
-    290,
-    246,
-    203,
-    324
+    306,
+    253,
+    248,
+    341
    ],
    "share": [
     0.78,
@@ -49,59 +19,29 @@
     0.83
    ],
    "rail": [
-    180,
-    188,
-    188,
-    244
+    171,
+    168,
+    219,
+    228
    ],
    "use": [
-    18.3,
-    15.4,
-    7.8
+    20.2,
+    17.1,
+    8.7
    ]
   },
-  "80 t, hip 26": {
+  "90 t": {
    "vmax": [
-    0.265,
-    0.106,
-    0.103,
-    0.261
+    0.262,
+    0.102,
+    0.104,
+    0.239
    ],
    "kw": [
-    293,
-    251,
-    207,
-    329
-   ],
-   "share": [
-    0.92,
-    0.79,
-    0.96
-   ],
-   "rail": [
-    186,
-    195,
-    195,
-    252
-   ],
-   "use": [
-    18.3,
-    15.4,
-    7.8
-   ]
-  },
-  "80 t, hip 28": {
-   "vmax": [
-    0.265,
-    0.106,
-    0.108,
-    0.261
-   ],
-   "kw": [
-    293,
-    251,
-    207,
-    329
+    320,
+    272,
+    237,
+    362
    ],
    "share": [
     0.78,
@@ -109,134 +49,74 @@
     0.83
    ],
    "rail": [
-    186,
-    195,
-    195,
-    252
+    191,
+    193,
+    193,
+    259
    ],
    "use": [
-    18.3,
-    15.4,
-    7.8
+    20.2,
+    17.1,
+    8.7
    ]
   }
  },
  "lim": {
-  "level ahead, hip 26": [
-   0.277,
-   0.265,
-   0.196,
-   0.125
-  ],
-  "level ahead, hip 28": [
-   0.327,
+  "level ahead": [
+   0.326,
    0.293,
    0.222,
    0.151
   ],
-  "10 deg ahead, any slope direction, hip 26": [
-   0.15,
-   0.119,
-   0.088,
-   0.056
-  ],
-  "10 deg ahead, any slope direction, hip 28": [
+  "10 deg ahead, any slope direction": [
    0.161,
    0.13,
    0.099,
    0.068
   ],
-  "10 deg ahead, body kept parallel to the ground, hip 26": [
-   0.277,
-   0.265,
-   0.196,
-   0.125
-  ],
-  "10 deg ahead, body kept parallel to the ground, hip 28": [
-   0.327,
+  "10 deg ahead, body kept parallel to the ground": [
+   0.326,
    0.293,
    0.222,
    0.151
   ],
-  "10 deg straight up or down, hip 26": [
-   0.15,
-   0.119,
-   0.088,
-   0.056
-  ],
-  "10 deg straight up or down, hip 28": [
+  "10 deg straight up or down": [
    0.161,
    0.13,
    0.099,
    0.068
   ],
-  "25 deg ahead, any slope direction, hip 26": [
-   0.106,
-   0.098,
-   0.076,
-   0.047
-  ],
-  "25 deg ahead, any slope direction, hip 28": [
+  "25 deg ahead, any slope direction": [
    0.108,
    0.108,
    0.087,
    0.057
   ],
-  "25 deg straight up or down, hip 26": [
-   0.106,
-   0.098,
-   0.088,
-   0.059
-  ],
-  "25 deg straight up or down, hip 28": [
+  "25 deg straight up or down": [
    0.122,
-   0.115,
+   0.114,
    0.105,
-   0.072
+   0.071
   ],
-  "25 deg straight up or down, stride 1.1 m, hip 26": [
-   0.102,
-   0.094,
-   0.085,
-   0.058
-  ],
-  "25 deg straight up or down, stride 1.1 m, hip 28": [
+  "25 deg straight up or down, stride 1.1 m": [
    0.118,
    0.111,
-   0.102,
+   0.101,
    0.07
   ],
-  "level sideways, hip 26": [
-   0.057,
-   0.045,
-   0.033,
-   0.021
-  ],
-  "level sideways, hip 28": [
+  "level sideways": [
    0.061,
    0.049,
    0.037,
    0.025
   ],
-  "10 deg sideways, hip 26": [
-   0.047,
-   0.037,
-   0.026,
-   0.016
-  ],
-  "10 deg sideways, hip 28": [
+  "10 deg sideways": [
    0.051,
-   0.041,
+   0.04,
    0.03,
    0.019
   ],
-  "25 deg sideways, hip 26": [
-   0.031,
-   0.024,
-   0.017,
-   0.01
-  ],
-  "25 deg sideways, hip 28": [
+  "25 deg sideways": [
    0.033,
    0.027,
    0.02,
@@ -244,207 +124,125 @@
   ]
  },
  "trim": {
-  "level ahead 0.25": [
-   6.2,
-   8.0
-  ],
-  "level ahead 0.26": [
-   5.5,
-   7.3
-  ],
-  "level ahead 0.275": [
-   0.6,
-   6.2
-  ],
-  "10 deg ahead, any slope direction 0.25": [
-   -1.0,
-   -1.0
-  ],
-  "10 deg ahead, any slope direction 0.12": [
-   4.7,
-   6.6
-  ],
-  "10 deg ahead, any slope direction 0.115": [
-   5.5,
-   7.4
-  ],
-  "10 deg ahead, body kept parallel to the ground 0.25": [
-   6.2,
-   8.0
-  ],
-  "10 deg straight up or down 0.25": [
-   -1.0,
-   -1.0
-  ],
-  "10 deg straight up or down 0.14": [
-   1.5,
-   3.4
-  ],
-  "25 deg ahead, any slope direction 0.1": [
-   3.8,
-   7.6
-  ],
-  "25 deg ahead, any slope direction 0.105": [
-   0.5,
-   6.8
-  ],
-  "25 deg ahead, any slope direction 0.106": [
-   -1.0,
-   6.6
-  ],
-  "25 deg straight up or down 0.1": [
-   3.8,
-   10.8
-  ],
-  "25 deg straight up or down 0.105": [
-   0.5,
-   10.0
-  ],
-  "25 deg straight up or down 0.106": [
-   -1.0,
-   9.5
-  ],
-  "25 deg straight up or down, stride 1.1 m 0.1": [
-   1.4,
-   10.5
-  ],
-  "25 deg straight up or down, stride 1.1 m 0.102": [
-   -1.0,
-   9.7
-  ],
-  "level sideways 0.06": [
-   -1.0,
-   0.5
-  ],
-  "10 deg sideways 0.05": [
-   -1.0,
-   0.5
-  ],
-  "10 deg sideways 0.04": [
-   3.4,
-   5.2
-  ],
-  "25 deg sideways 0.046": [
-   -1.0,
-   -1.0
-  ],
-  "25 deg sideways 0.04": [
-   -1.0,
-   -1.0
-  ],
-  "25 deg sideways 0.03": [
-   0.7,
-   2.5
-  ]
+  "level ahead 0.25": 8.0,
+  "level ahead 0.26": 7.3,
+  "level ahead 0.275": 6.2,
+  "10 deg ahead, any slope direction 0.25": -1.0,
+  "10 deg ahead, any slope direction 0.12": 6.6,
+  "10 deg ahead, any slope direction 0.115": 7.4,
+  "10 deg ahead, body kept parallel to the ground 0.25": 8.0,
+  "10 deg straight up or down 0.25": -1.0,
+  "10 deg straight up or down 0.14": 3.4,
+  "25 deg ahead, any slope direction 0.1": 7.6,
+  "25 deg ahead, any slope direction 0.105": 6.8,
+  "25 deg ahead, any slope direction 0.106": 6.6,
+  "25 deg straight up or down 0.1": 10.8,
+  "25 deg straight up or down 0.105": 9.8,
+  "25 deg straight up or down 0.106": 9.4,
+  "25 deg straight up or down, stride 1.1 m 0.1": 10.5,
+  "25 deg straight up or down, stride 1.1 m 0.102": 9.6,
+  "level sideways 0.06": 0.5,
+  "10 deg sideways 0.05": 0.5,
+  "10 deg sideways 0.04": 5.2,
+  "25 deg sideways 0.046": -1.0,
+  "25 deg sideways 0.04": -1.0,
+  "25 deg sideways 0.03": 2.5
  },
  "side": {
-  "swing": 0.042
+  "swing": 0.04
  },
  "time": {
   "76.5 t level": [
-   0.158,
-   0.356,
-   0.147,
-   0.356
+   0.104,
+   0.364
   ],
   "76.5 t 25 deg up": [
-   0.256,
-   0.539,
-   0.238,
-   0.531
+   0.193,
+   0.488
   ],
   "76.5 t 25 deg down": [
-   0.27,
-   0.546,
-   0.251,
-   0.538
+   0.204,
+   0.492
   ],
-  "80 t level": [
-   0.182,
-   0.356,
-   0.169,
-   0.356
+  "90 t level": [
+   0.188,
+   0.364
   ],
-  "80 t 25 deg up": [
-   0.285,
-   0.568,
-   0.264,
-   0.558
+  "90 t 25 deg up": [
+   0.289,
+   0.585
   ],
-  "80 t 25 deg down": [
-   0.3,
-   0.576,
-   0.278,
-   0.565
+  "90 t 25 deg down": [
+   0.306,
+   0.594
   ]
  },
  "open": {
-  "hip: one Danfoss 2CFRC60 or Sun FCDB at 28, 14 bar assumed": 110,
-  "hip: the same if control starts at 10 bar": 130,
-  "hip: the same if control starts at 7 bar": 156,
-  "CHOSEN hip: two Danfoss 2CFRC60 at 14 side by side, one jammed, 14 bar assumed": 69,
-  "the same if control starts at 7 bar": 92,
-  "the same if control starts at 5 bar": 106,
-  "the same at 3.2 bar, the limit for 130 l/min": 129,
-  "both cartridges of the pair jammed (two faults), 14 bar": 110,
-  "knee: one 2CFRC60 at 44": 173,
-  "knee level part: one 2CFRC60 at 34": 134
+  "one cartridge for the whole 31, 14 bar assumed": 122,
+  "DESIGN: 15 and 16 side by side, the 16 jammed, 14 bar assumed": 78,
+  "the same if control starts at 10 bar": 89,
+  "the same at 7 bar": 104,
+  "the same at 5 bar": 120,
+  "the same at 4.2 bar, the limit for 130 l/min": 130,
+  "both jammed (two faults), 14 bar": 122,
+  "knee: one 2CFRC60 at 48": 189,
+  "knee level part: one 2CFRC60 at 37": 145
  },
  "press": {
-  "172, give 0 mm": [
-   0.272,
-   180,
-   181,
-   182,
-   183
+  "188, give 0 mm": [
+   0.278,
+   184,
+   184,
+   186,
+   185
   ],
-  "172, give 12 mm": [
-   0.348,
-   175,
-   177,
+  "188, give 12 mm": [
+   0.356,
    178,
+   179,
+   180,
    180
   ],
-  "172, give 27 mm": [
-   0.444,
-   168,
-   172,
-   173,
-   176
-  ],
-  "230, give 0 mm": [
-   0.253,
-   180,
-   181,
-   182,
-   182
-  ],
-  "230, give 12 mm": [
-   0.31,
-   175,
-   176,
-   177,
-   179
-  ],
-  "230, give 27 mm": [
-   0.381,
-   168,
+  "188, give 27 mm": [
+   0.452,
    170,
    172,
+   174,
    174
+  ],
+  "230, give 0 mm": [
+   0.263,
+   184,
+   184,
+   186,
+   185
+  ],
+  "230, give 12 mm": [
+   0.326,
+   178,
+   178,
+   180,
+   180
+  ],
+  "230, give 27 mm": [
+   0.405,
+   170,
+   172,
+   173,
+   173
   ]
  },
  "ac1": {
-  "20.0": 170,
-  "32.0": 176,
-  "50.0": 180
+  "20.0": 172,
+  "32.0": 179,
+  "50.0": 183
  },
- "loss230": {
-  "spool": 23.3,
-  "V1": 1.1,
-  "V3": 2.6,
-  "checks": 3.2,
-  "hose": 2.8
+ "loss": {
+  "spool": 15.6,
+  "V1": 0.8,
+  "V3": 1.7,
+  "checks": 2.2,
+  "hose": 1.9
  },
- "v3wide": 479
+ "v3wide": 490
 }
