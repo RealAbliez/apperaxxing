@@ -1,0 +1,142 @@
+{
+ "swept, gap m at deg": {
+  "nose above the ear pocket": [
+   0.022,
+   -42
+  ],
+  "cab with its mounts, from z 2.40": [
+   0.072,
+   33
+  ],
+  "cab floor and up, from z 2.55": [
+   0.179,
+   42
+  ],
+  "hip frame deck": [
+   0.049,
+   -42
+  ],
+  "tower of the torso": [
+   0.04,
+   42
+  ],
+  "low torso without its front slots": [
+   0.04,
+   42
+  ],
+  "person on right walkway": [
+   0.973,
+   -42
+  ],
+  "ear in slot: |y| min, max (slot 0.275 to 0.66)": [
+   0.289,
+   0.548
+  ],
+  "ear: furthest back x": [
+   1.035,
+   42
+  ],
+  "legs, all poses, yaw to 35 deg": [
+   0.193,
+   -42
+  ],
+  "roll frame V5": [
+   2.082,
+   -42
+  ],
+  "roll frame D-48": [
+   2.072,
+   -42
+  ]
+ },
+ "arm, gap mm": {
+  "boom": [
+   7.0,
+   "high"
+  ],
+  "elbow pin": [
+   1929.1,
+   "r5.32 z4.5"
+  ],
+  "elbow keepers": [
+   1896.8,
+   "r5.32 z4.5"
+  ],
+  "stick cylinder base pin": [
+   8.0,
+   "r4.75 z0.425"
+  ],
+  "lift pins": [
+   1417.5,
+   "boom -3, tool swept"
+  ],
+  "stick": [
+   1373.7,
+   "range 34/-22"
+  ],
+  "tail pin": [
+   1432.8,
+   "range 34/-22"
+  ],
+  "tilt base pin": [
+   1898.5,
+   "range 41/-22"
+  ],
+  "hitch": [
+   1348.0,
+   "range -3/-101"
+  ],
+  "wrist load pin": [
+   1668.4,
+   "range -3/-101"
+  ],
+  "tilt load pin": [
+   2238.3,
+   "range -3/-101"
+  ],
+  "cutter": [
+   692.2,
+   "range 23/-101"
+  ],
+  "lift cylinder L": [
+   5.0,
+   "high"
+  ],
+  "lift rod L": [
+   201.9,
+   "range -3/-101"
+  ],
+  "lift cylinder R": [
+   5.0,
+   "high"
+  ],
+  "lift rod R": [
+   201.9,
+   "range -3/-101"
+  ],
+  "stick cylinder": [
+   109.2,
+   "boom 78, tool swept"
+  ],
+  "stick rod": [
+   341.2,
+   "range 12/-22"
+  ],
+  "tilt cylinder": [
+   1856.9,
+   "range 41/-22"
+  ],
+  "tilt rod": [
+   2200.2,
+   "range -3/-101"
+  ],
+  "lift cylinder L, behind the fork": [
+   5.0,
+   "high"
+  ],
+  "lift cylinder R, behind the fork": [
+   5.0,
+   "high"
+  ]
+ }
+}

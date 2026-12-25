@@ -1,0 +1,46 @@
+{
+ "new_parts": {
+  "yoke with shoulder, lift lugs, crank ears, rake bracket and housing (calculated)": 3885,
+  "torso with cast nose, swing anchors, cab beams (calculated)": 5044,
+  "frame under the torso, net against A today (calculated)": 1815,
+  "weld 2 %": 150,
+  "decking, eyes, shelf, shoulder bushes (A)": 394,
+  "two swing pins 180 mm, two spherical bearings, washers (estimate)": 190,
+  "two swing cylinders (B)": 260,
+  "stops, lock pin (estimate)": 60,
+  "rake arm grows (C, 25 to 60)": 42
+ },
+ "new_total": 11840,
+ "removed": 11461,
+ "saving_of_fixed_torso_low_likely_high": [
+  -3931,
+  -1416,
+  360
+ ],
+ "with_roll_frame_V5": [
+  -3931,
+  -680,
+  1246
+ ],
+ "second_study_said": [
+  1359,
+  3796,
+  5112
+ ],
+ "machine_low_likely_high": [
+  89482,
+  84360,
+  79854
+ ],
+ "machine_without_fixed_torso": [
+  85551,
+  83680,
+  81100
+ ],
+ "second_study_machine": [
+  84192,
+  79884,
+  75988
+ ],
+ "note": "growth on new parts as in the second study: low +30 %, likely +10 %, high -5 %"
+}

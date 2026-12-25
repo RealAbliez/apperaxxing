@@ -1,0 +1,7262 @@
+{
+ "j25": {
+  "mass_kg": 3885,
+  "centre_mm": [
+   494.0,
+   -150.0,
+   2674.0
+  ],
+  "M1, crank ears with the swing force not capped": {
+   "mid": [
+    {
+     "MPa": 130,
+     "at": [
+      32,
+      -542,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, -92, 0], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 128,
+     "at": [
+      32,
+      542,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, 92, 0], swing -42, pins tight",
+     "t": 110
+    }
+   ]
+  },
+  "M1": {
+   "limit": 180,
+   "mid": [
+    {
+     "MPa": 70,
+     "at": [
+      261,
+      572,
+      2325
+     ],
+     "case": "r5.32 z6.0, force [0, 92, 0], swing -42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 66,
+     "at": [
+      840,
+      -255,
+      2489
+     ],
+     "case": "r5.32 z6.0, force [23, 79, -40], swing 42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 64,
+     "at": [
+      539,
+      -222,
+      2982
+     ],
+     "case": "r5.32 z0.425, force [0, 92, 0], swing 42, pins loose, other way",
+     "t": 100
+    },
+    {
+     "MPa": 60,
+     "at": [
+      840,
+      267,
+      2485
+     ],
+     "case": "r5.32 z6.0, force [23, -79, -40], swing -42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 60,
+     "at": [
+      541,
+      222,
+      2982
+     ],
+     "case": "r5.32 z0.425, force [0, -92, 0], swing -42, pins loose, other way",
+     "t": 100
+    },
+    {
+     "MPa": 59,
+     "at": [
+      840,
+      94,
+      2489
+     ],
+     "case": "r5.32 z0.425, force [0, 92, 0], swing 42, pins loose, other way",
+     "t": 34
+    },
+    {
+     "MPa": 58,
+     "at": [
+      450,
+      363,
+      3080
+     ],
+     "case": "r5.32 z6.0, force [23, -79, -40], swing 42, pins loose, other way",
+     "t": 125
+    },
+    {
+     "MPa": 56,
+     "at": [
+      219,
+      -278,
+      2350
+     ],
+     "case": "r5.32 z6.0, force [0, -92, 0], swing 42, pins loose",
+     "t": 65
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 190,
+     "at": [
+      529,
+      -117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, 92, 0], swing 42, pins tight"
+    },
+    {
+     "MPa": 183,
+     "at": [
+      529,
+      117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, -92, 0], swing -42, pins tight"
+    },
+    {
+     "MPa": 181,
+     "at": [
+      210,
+      -343,
+      3115
+     ],
+     "case": "r5.32 z6.0, force [23, 79, -40], swing 42, pins loose, other way"
+    },
+    {
+     "MPa": 154,
+     "at": [
+      493,
+      352,
+      2932
+     ],
+     "case": "r5.32 z0.425, force [-23, -79, -40], swing -42, pins loose"
+    },
+    {
+     "MPa": 143,
+     "at": [
+      520,
+      -352,
+      2961
+     ],
+     "case": "r5.32 z0.425, force [-23, 79, -40], swing 42, pins loose, other way"
+    }
+   ],
+   "kN": {
+    "upper": 1171,
+    "lower": 1216,
+    "upright": 263,
+    "shoulder_side": 1099,
+    "swing_cylinder": 794
+   }
+  },
+  "M2, crank ears with the swing force not capped": {
+   "mid": [
+    {
+     "MPa": 200,
+     "at": [
+      32,
+      -542,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, -141, 0], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 198,
+     "at": [
+      32,
+      542,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, 141, 0], swing -42, pins tight",
+     "t": 110
+    }
+   ]
+  },
+  "M2": {
+   "limit": 180,
+   "mid": [
+    {
+     "MPa": 108,
+     "at": [
+      261,
+      572,
+      2325
+     ],
+     "case": "r5.32 z6.0, force [0, 141, 0], swing -42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 96,
+     "at": [
+      539,
+      -222,
+      2982
+     ],
+     "case": "r5.32 z0.425, force [0, 141, 0], swing 42, pins loose, other way",
+     "t": 100
+    },
+    {
+     "MPa": 95,
+     "at": [
+      840,
+      -255,
+      2489
+     ],
+     "case": "r5.32 z6.0, force [35, 122, -61], swing 42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 91,
+     "at": [
+      840,
+      94,
+      2489
+     ],
+     "case": "r5.32 z0.425, force [0, 141, 0], swing 42, pins loose, other way",
+     "t": 34
+    },
+    {
+     "MPa": 90,
+     "at": [
+      541,
+      222,
+      2982
+     ],
+     "case": "r5.32 z0.425, force [0, -141, 0], swing -42, pins loose, other way",
+     "t": 100
+    },
+    {
+     "MPa": 86,
+     "at": [
+      840,
+      267,
+      2485
+     ],
+     "case": "r5.32 z6.0, force [35, -122, -61], swing -42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 85,
+     "at": [
+      840,
+      -94,
+      2487
+     ],
+     "case": "r5.32 z0.425, force [0, -141, 0], swing -42, pins loose, other way",
+     "t": 34
+    },
+    {
+     "MPa": 85,
+     "at": [
+      450,
+      363,
+      3080
+     ],
+     "case": "r5.32 z6.0, force [35, -122, -61], swing 42, pins loose, other way",
+     "t": 125
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 282,
+     "at": [
+      529,
+      -117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, 141, 0], swing 42, pins tight"
+    },
+    {
+     "MPa": 274,
+     "at": [
+      529,
+      117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, -141, 0], swing -42, pins tight"
+    },
+    {
+     "MPa": 245,
+     "at": [
+      210,
+      -343,
+      3115
+     ],
+     "case": "r5.32 z6.0, force [35, 122, -61], swing 42, pins loose, other way"
+    },
+    {
+     "MPa": 222,
+     "at": [
+      493,
+      352,
+      2932
+     ],
+     "case": "r5.32 z0.425, force [-35, -122, -61], swing -42, pins loose"
+    },
+    {
+     "MPa": 203,
+     "at": [
+      520,
+      -352,
+      2961
+     ],
+     "case": "r5.32 z0.425, force [-35, 122, -61], swing 42, pins loose, other way"
+    }
+   ],
+   "kN": {
+    "upper": 1570,
+    "lower": 1579,
+    "upright": 313,
+    "shoulder_side": 1568,
+    "swing_cylinder": 1224
+   }
+  },
+  "M2, crank ears, swing relief open at 245 kNm": {
+   "limit": 180,
+   "mid": [
+    {
+     "MPa": 71,
+     "at": [
+      32,
+      -542,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [61, -50, 106], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 71,
+     "at": [
+      32,
+      542,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [61, 50, 106], swing -42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 65,
+     "at": [
+      -29,
+      458,
+      2325
+     ],
+     "case": "r5.32 z0.425, force [61, 50, 106], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 54,
+     "at": [
+      136,
+      -570,
+      2325
+     ],
+     "case": "r5.32 z0.425, force [61, -50, 106], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 54,
+     "at": [
+      36,
+      -416,
+      2325
+     ],
+     "case": "r4.4 z0.425, force [106, -62, 61], swing -42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 54,
+     "at": [
+      136,
+      570,
+      2325
+     ],
+     "case": "r5.32 z0.425, force [61, 50, 106], swing -42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 0,
+     "at": [
+      745,
+      -550,
+      3259
+     ],
+     "case": "high_side_L, force [-61, -59, 106], swing 0, pins tight",
+     "t": 48
+    },
+    {
+     "MPa": 0,
+     "at": [
+      756,
+      -550,
+      3063
+     ],
+     "case": "high_side_L, force [61, -59, -106], swing 42, pins loose",
+     "t": 48
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 135,
+     "at": [
+      86,
+      379,
+      2227
+     ],
+     "case": "r5.32 z0.425, force [0, 50, -122], swing 42, pins loose"
+    },
+    {
+     "MPa": 134,
+     "at": [
+      86,
+      -379,
+      2227
+     ],
+     "case": "high_side_L, force [-122, -59, 0], swing -42, pins loose, other way"
+    },
+    {
+     "MPa": 112,
+     "at": [
+      38,
+      523,
+      2268
+     ],
+     "case": "r5.32 z0.425, force [61, 50, 106], swing -42, pins tight"
+    },
+    {
+     "MPa": 110,
+     "at": [
+      39,
+      -522,
+      2293
+     ],
+     "case": "r4.4 z0.425, force [106, -62, 61], swing 42, pins tight"
+    },
+    {
+     "MPa": 57,
+     "at": [
+      176,
+      -581,
+      2313
+     ],
+     "case": "high_side_L, force [-106, -59, 61], swing 42, pins loose, other way"
+    }
+   ],
+   "kN": {
+    "upper": 1570,
+    "lower": 1579,
+    "upright": 313,
+    "shoulder_side": 1118,
+    "swing_cylinder": 436
+   }
+  },
+  "200 kN, crank ears, swing relief open": {
+   "limit": 521,
+   "mid": [
+    {
+     "MPa": 71,
+     "at": [
+      32,
+      -542,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [87, -50, 150], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 71,
+     "at": [
+      32,
+      542,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [87, 50, 150], swing -42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 65,
+     "at": [
+      -29,
+      458,
+      2325
+     ],
+     "case": "r5.32 z0.425, force [87, 50, 150], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 55,
+     "at": [
+      136,
+      -570,
+      2325
+     ],
+     "case": "r5.32 z0.425, force [87, -50, 150], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 54,
+     "at": [
+      36,
+      -416,
+      2325
+     ],
+     "case": "r4.4 z0.425, force [150, -62, 87], swing -42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 54,
+     "at": [
+      136,
+      570,
+      2325
+     ],
+     "case": "r5.32 z0.425, force [87, 50, 150], swing -42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 0,
+     "at": [
+      745,
+      -550,
+      3259
+     ],
+     "case": "high_side_L, force [-87, -59, 150], swing 0, pins tight",
+     "t": 48
+    },
+    {
+     "MPa": 0,
+     "at": [
+      756,
+      -550,
+      3063
+     ],
+     "case": "high_side_L, force [87, -59, -150], swing 42, pins loose",
+     "t": 48
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 136,
+     "at": [
+      86,
+      379,
+      2227
+     ],
+     "case": "r5.32 z0.425, force [0, 50, -173], swing 42, pins loose"
+    },
+    {
+     "MPa": 135,
+     "at": [
+      86,
+      -379,
+      2227
+     ],
+     "case": "high_side_L, force [-173, -59, 0], swing -42, pins loose, other way"
+    },
+    {
+     "MPa": 112,
+     "at": [
+      38,
+      523,
+      2268
+     ],
+     "case": "r5.32 z0.425, force [87, 50, 150], swing -42, pins loose"
+    },
+    {
+     "MPa": 110,
+     "at": [
+      39,
+      -522,
+      2293
+     ],
+     "case": "r4.4 z0.425, force [150, -62, 87], swing 42, pins tight"
+    },
+    {
+     "MPa": 58,
+     "at": [
+      176,
+      -581,
+      2313
+     ],
+     "case": "high_side_L, force [-150, -59, 87], swing 42, pins loose, other way"
+    }
+   ],
+   "kN": {
+    "upper": 2041,
+    "lower": 2007,
+    "upright": 372,
+    "shoulder_side": 1303,
+    "swing_cylinder": 436
+   }
+  },
+  "raking": {
+   "limit": 180,
+   "mid": [
+    {
+     "MPa": 160,
+     "at": [
+      580,
+      -929,
+      3462
+     ],
+     "case": "raking, rake swing -25, force 180 deg, moment -1, side -1, swing 42, pins loose",
+     "t": 29
+    },
+    {
+     "MPa": 160,
+     "at": [
+      731,
+      -1169,
+      3015
+     ],
+     "case": "raking, rake swing -10, force 180 deg, moment 1, side -1, swing 0, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 139,
+     "at": [
+      567,
+      -1126,
+      3015
+     ],
+     "case": "raking, rake swing -25, force 0 deg, moment -1, side 1, swing -42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 137,
+     "at": [
+      580,
+      -926,
+      3010
+     ],
+     "case": "raking, rake swing -25, force 315 deg, moment -1, side 1, swing 42, pins tight",
+     "t": 29
+    },
+    {
+     "MPa": 132,
+     "at": [
+      860,
+      -930,
+      3470
+     ],
+     "case": "raking, rake swing 14, force 0 deg, moment 1, side 1, swing 42, pins loose, other way",
+     "t": 29
+    },
+    {
+     "MPa": 130,
+     "at": [
+      300,
+      -490,
+      2917
+     ],
+     "case": "raking, rake swing 14, force 270 deg, moment -1, side 1, swing -42, pins loose",
+     "t": 5
+    },
+    {
+     "MPa": 115,
+     "at": [
+      860,
+      -925,
+      3038
+     ],
+     "case": "raking, rake swing -10, force 225 deg, moment 1, side -1, swing -42, pins loose",
+     "t": 29
+    },
+    {
+     "MPa": 113,
+     "at": [
+      580,
+      -717,
+      3210
+     ],
+     "case": "raking, rake swing -25, force 315 deg, moment -1, side 1, swing 42, pins tight",
+     "t": 29
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 361,
+     "at": [
+      589,
+      -951,
+      3500
+     ],
+     "case": "raking, rake swing -25, force 180 deg, moment -1, side -1, swing -42, pins loose"
+    },
+    {
+     "MPa": 357,
+     "at": [
+      843,
+      -542,
+      2861
+     ],
+     "case": "raking, rake swing -25, force 315 deg, moment 1, side 1, swing -42, pins loose, other way"
+    },
+    {
+     "MPa": 322,
+     "at": [
+      210,
+      -343,
+      3115
+     ],
+     "case": "raking, rake swing -25, force 270 deg, moment 1, side 1, swing 42, pins loose, other way"
+    },
+    {
+     "MPa": 289,
+     "at": [
+      595,
+      -565,
+      2870
+     ],
+     "case": "raking, rake swing -25, force 225 deg, moment 1, side -1, swing -42, pins loose"
+    },
+    {
+     "MPa": 279,
+     "at": [
+      824,
+      -1066,
+      3015
+     ],
+     "case": "raking, rake swing -10, force 225 deg, moment 1, side -1, swing -42, pins loose"
+    }
+   ],
+   "kN": {
+    "upper": 824,
+    "lower": 797,
+    "upright": 217,
+    "shoulder_side": 80,
+    "swing_cylinder": 282
+   }
+  },
+  "200 kN once, crank ears with the swing force not capped": {
+   "mid": [
+    {
+     "MPa": 283,
+     "at": [
+      32,
+      -542,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, -200, 0], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 280,
+     "at": [
+      32,
+      542,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, 200, 0], swing -42, pins tight",
+     "t": 110
+    }
+   ]
+  },
+  "200 kN once": {
+   "limit": 521,
+   "mid": [
+    {
+     "MPa": 153,
+     "at": [
+      261,
+      572,
+      2325
+     ],
+     "case": "r5.32 z6.0, force [0, 200, 0], swing -42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 133,
+     "at": [
+      539,
+      -222,
+      2982
+     ],
+     "case": "r5.32 z0.425, force [0, 200, 0], swing 42, pins loose, other way",
+     "t": 100
+    },
+    {
+     "MPa": 130,
+     "at": [
+      840,
+      -255,
+      2489
+     ],
+     "case": "r5.32 z6.0, force [50, 173, -87], swing 42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 127,
+     "at": [
+      840,
+      94,
+      2489
+     ],
+     "case": "r5.32 z0.425, force [0, 200, 0], swing 42, pins loose, other way",
+     "t": 34
+    },
+    {
+     "MPa": 125,
+     "at": [
+      541,
+      222,
+      2982
+     ],
+     "case": "r5.32 z0.425, force [0, -200, 0], swing -42, pins loose, other way",
+     "t": 100
+    },
+    {
+     "MPa": 120,
+     "at": [
+      840,
+      -94,
+      2487
+     ],
+     "case": "r5.32 z0.425, force [0, 200, 0], swing -42, pins loose, other way",
+     "t": 34
+    },
+    {
+     "MPa": 118,
+     "at": [
+      840,
+      267,
+      2485
+     ],
+     "case": "r5.32 z6.0, force [50, -173, -87], swing -42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 116,
+     "at": [
+      450,
+      363,
+      3080
+     ],
+     "case": "r5.32 z6.0, force [50, -173, -87], swing 42, pins loose, other way",
+     "t": 125
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 391,
+     "at": [
+      529,
+      -117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, 200, 0], swing 42, pins tight"
+    },
+    {
+     "MPa": 381,
+     "at": [
+      529,
+      117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, -200, 0], swing -42, pins tight"
+    },
+    {
+     "MPa": 321,
+     "at": [
+      210,
+      -343,
+      3115
+     ],
+     "case": "r5.32 z6.0, force [50, 173, -87], swing 42, pins loose, other way"
+    },
+    {
+     "MPa": 302,
+     "at": [
+      493,
+      352,
+      2932
+     ],
+     "case": "r5.32 z0.425, force [-50, -173, -87], swing -42, pins loose"
+    },
+    {
+     "MPa": 273,
+     "at": [
+      520,
+      -352,
+      2961
+     ],
+     "case": "r5.32 z0.425, force [-50, 173, -87], swing 42, pins loose, other way"
+    }
+   ],
+   "kN": {
+    "upper": 2041,
+    "lower": 2007,
+    "upright": 372,
+    "shoulder_side": 2122,
+    "swing_cylinder": 1732
+   }
+  },
+  "roll-over": {
+   "limit": 521,
+   "mid": [
+    {
+     "MPa": 208,
+     "at": [
+      539,
+      -222,
+      2982
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose",
+     "t": 100
+    },
+    {
+     "MPa": 202,
+     "at": [
+      541,
+      222,
+      2982
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose",
+     "t": 100
+    },
+    {
+     "MPa": 200,
+     "at": [
+      840,
+      81,
+      2491
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose",
+     "t": 34
+    },
+    {
+     "MPa": 192,
+     "at": [
+      395,
+      352,
+      2924
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose",
+     "t": 78
+    },
+    {
+     "MPa": 189,
+     "at": [
+      840,
+      -94,
+      2487
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose",
+     "t": 34
+    },
+    {
+     "MPa": 187,
+     "at": [
+      840,
+      -274,
+      2490
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose",
+     "t": 34
+    },
+    {
+     "MPa": 183,
+     "at": [
+      -11,
+      451,
+      2215
+     ],
+     "case": "arm's share sideways [0, 1455, 0], tight",
+     "t": 110
+    },
+    {
+     "MPa": 171,
+     "at": [
+      88,
+      -352,
+      3115
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose",
+     "t": 130
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 597,
+     "at": [
+      371,
+      117,
+      2985
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose"
+    },
+    {
+     "MPa": 592,
+     "at": [
+      371,
+      -117,
+      2985
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose"
+    },
+    {
+     "MPa": 513,
+     "at": [
+      529,
+      -122,
+      2985
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose"
+    },
+    {
+     "MPa": 512,
+     "at": [
+      529,
+      122,
+      2985
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose"
+    },
+    {
+     "MPa": 448,
+     "at": [
+      397,
+      -352,
+      2940
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose"
+    }
+   ],
+   "kN": {
+    "upper": 3041,
+    "lower": 2453,
+    "upright": 1545,
+    "shoulder_side": 2936,
+    "swing_cylinder": 1746
+   }
+  },
+  "life nominal, pins tight": [
+   {
+    "at": [
+     526,
+     -550,
+     2943
+    ],
+    "life_h": 5439,
+    "stress_reserve": 1.13,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.166,
+     0.386,
+     0.0
+    ],
+    "rake_range": 226
+   },
+   {
+    "at": [
+     766,
+     242,
+     2540
+    ],
+    "life_h": 6101,
+    "stress_reserve": 1.15,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.492,
+     0.0,
+     0.0
+    ],
+    "rake_range": 17
+   },
+   {
+    "at": [
+     598,
+     -150,
+     2877
+    ],
+    "life_h": 6668,
+    "stress_reserve": 1.17,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.448,
+     0.0,
+     0.001
+    ],
+    "rake_range": 28
+   },
+   {
+    "at": [
+     946,
+     380,
+     2451
+    ],
+    "life_h": 6958,
+    "stress_reserve": 1.18,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.431,
+     0.0,
+     0.0
+    ],
+    "rake_range": 2
+   },
+   {
+    "at": [
+     598,
+     150,
+     2877
+    ],
+    "life_h": 7057,
+    "stress_reserve": 1.19,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.424,
+     0.0,
+     0.001
+    ],
+    "rake_range": 17
+   },
+   {
+    "at": [
+     735,
+     222,
+     2650
+    ],
+    "life_h": 7583,
+    "stress_reserve": 1.2,
+    "cls": 100,
+    "damage_cutting_raking_swinging": [
+     0.396,
+     0.0,
+     0.0
+    ],
+    "rake_range": 8
+   },
+   {
+    "at": [
+     395,
+     367,
+     2942
+    ],
+    "life_h": 8460,
+    "stress_reserve": 1.23,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.355,
+     0.0,
+     0.0
+    ],
+    "rake_range": 21
+   },
+   {
+    "at": [
+     840,
+     282,
+     2447
+    ],
+    "life_h": 8620,
+    "stress_reserve": 1.24,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.348,
+     0.0,
+     0.0
+    ],
+    "rake_range": 14
+   }
+  ],
+  "life nominal, pins loose": [
+   {
+    "at": [
+     946,
+     380,
+     2451
+    ],
+    "life_h": 4101,
+    "stress_reserve": 1.06,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.732,
+     0.0,
+     0.0
+    ],
+    "rake_range": 2
+   },
+   {
+    "at": [
+     260,
+     352,
+     3068
+    ],
+    "life_h": 4502,
+    "stress_reserve": 1.08,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.666,
+     0.0,
+     0.0
+    ],
+    "rake_range": 3
+   },
+   {
+    "at": [
+     367,
+     -352,
+     2962
+    ],
+    "life_h": 5024,
+    "stress_reserve": 1.11,
+    "cls": 100,
+    "damage_cutting_raking_swinging": [
+     0.596,
+     0.001,
+     0.0
+    ],
+    "rake_range": 44
+   },
+   {
+    "at": [
+     946,
+     -380,
+     2451
+    ],
+    "life_h": 5210,
+    "stress_reserve": 1.12,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.576,
+     0.0,
+     0.0
+    ],
+    "rake_range": 4
+   },
+   {
+    "at": [
+     395,
+     352,
+     2924
+    ],
+    "life_h": 5672,
+    "stress_reserve": 1.14,
+    "cls": 100,
+    "damage_cutting_raking_swinging": [
+     0.529,
+     0.0,
+     0.0
+    ],
+    "rake_range": 12
+   },
+   {
+    "at": [
+     766,
+     242,
+     2540
+    ],
+    "life_h": 5910,
+    "stress_reserve": 1.15,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.508,
+     0.0,
+     0.0
+    ],
+    "rake_range": 17
+   },
+   {
+    "at": [
+     598,
+     -150,
+     2877
+    ],
+    "life_h": 6739,
+    "stress_reserve": 1.18,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.444,
+     0.0,
+     0.001
+    ],
+    "rake_range": 29
+   },
+   {
+    "at": [
+     972,
+     500,
+     2343
+    ],
+    "life_h": 7002,
+    "stress_reserve": 1.18,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.428,
+     0.0,
+     0.0
+    ],
+    "rake_range": 1
+   }
+  ],
+  "life damp5, pins tight": [
+   {
+    "at": [
+     526,
+     -550,
+     2943
+    ],
+    "life_h": 3077,
+    "stress_reserve": 1.01,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.589,
+     0.386,
+     0.0
+    ],
+    "rake_range": 226
+   },
+   {
+    "at": [
+     598,
+     -150,
+     2877
+    ],
+    "life_h": 4060,
+    "stress_reserve": 1.06,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.737,
+     0.0,
+     0.001
+    ],
+    "rake_range": 28
+   },
+   {
+    "at": [
+     766,
+     242,
+     2540
+    ],
+    "life_h": 4481,
+    "stress_reserve": 1.08,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.67,
+     0.0,
+     0.0
+    ],
+    "rake_range": 17
+   },
+   {
+    "at": [
+     598,
+     150,
+     2877
+    ],
+    "life_h": 4767,
+    "stress_reserve": 1.1,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.628,
+     0.0,
+     0.001
+    ],
+    "rake_range": 17
+   },
+   {
+    "at": [
+     946,
+     380,
+     2451
+    ],
+    "life_h": 5296,
+    "stress_reserve": 1.12,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.566,
+     0.0,
+     0.0
+    ],
+    "rake_range": 2
+   },
+   {
+    "at": [
+     735,
+     222,
+     2650
+    ],
+    "life_h": 5776,
+    "stress_reserve": 1.14,
+    "cls": 100,
+    "damage_cutting_raking_swinging": [
+     0.519,
+     0.0,
+     0.0
+    ],
+    "rake_range": 8
+   },
+   {
+    "at": [
+     395,
+     367,
+     2942
+    ],
+    "life_h": 6122,
+    "stress_reserve": 1.15,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.49,
+     0.0,
+     0.0
+    ],
+    "rake_range": 21
+   },
+   {
+    "at": [
+     840,
+     282,
+     2447
+    ],
+    "life_h": 6490,
+    "stress_reserve": 1.17,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.462,
+     0.0,
+     0.0
+    ],
+    "rake_range": 14
+   }
+  ],
+  "life damp5, pins loose": [
+   {
+    "at": [
+     260,
+     352,
+     3068
+    ],
+    "life_h": 2891,
+    "stress_reserve": 0.99,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     1.038,
+     0.0,
+     0.0
+    ],
+    "rake_range": 3
+   },
+   {
+    "at": [
+     526,
+     -550,
+     2943
+    ],
+    "life_h": 3105,
+    "stress_reserve": 1.01,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.58,
+     0.386,
+     0.0
+    ],
+    "rake_range": 226
+   },
+   {
+    "at": [
+     367,
+     -352,
+     2962
+    ],
+    "life_h": 3152,
+    "stress_reserve": 1.01,
+    "cls": 100,
+    "damage_cutting_raking_swinging": [
+     0.951,
+     0.001,
+     0.0
+    ],
+    "rake_range": 44
+   },
+   {
+    "at": [
+     946,
+     380,
+     2451
+    ],
+    "life_h": 3200,
+    "stress_reserve": 1.01,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.937,
+     0.0,
+     0.0
+    ],
+    "rake_range": 2
+   },
+   {
+    "at": [
+     598,
+     -150,
+     2877
+    ],
+    "life_h": 3865,
+    "stress_reserve": 1.05,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.775,
+     0.0,
+     0.001
+    ],
+    "rake_range": 29
+   },
+   {
+    "at": [
+     946,
+     -380,
+     2451
+    ],
+    "life_h": 3969,
+    "stress_reserve": 1.06,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.756,
+     0.0,
+     0.0
+    ],
+    "rake_range": 4
+   },
+   {
+    "at": [
+     766,
+     242,
+     2540
+    ],
+    "life_h": 4308,
+    "stress_reserve": 1.08,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.696,
+     0.0,
+     0.0
+    ],
+    "rake_range": 17
+   },
+   {
+    "at": [
+     395,
+     352,
+     2924
+    ],
+    "life_h": 4341,
+    "stress_reserve": 1.08,
+    "cls": 100,
+    "damage_cutting_raking_swinging": [
+     0.691,
+     0.0,
+     0.0
+    ],
+    "rake_range": 12
+   }
+  ]
+ },
+ "j50": {
+  "mass_kg": 3885,
+  "centre_mm": [
+   494.0,
+   -150.0,
+   2674.0
+  ],
+  "M1, crank ears with the swing force not capped": {
+   "mid": [
+    {
+     "MPa": 89,
+     "at": [
+      108,
+      -561,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, -92, 0], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 89,
+     "at": [
+      112,
+      561,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, 92, 0], swing -42, pins tight",
+     "t": 110
+    }
+   ]
+  },
+  "M1": {
+   "limit": 180,
+   "mid": [
+    {
+     "MPa": 69,
+     "at": [
+      510,
+      372,
+      2948
+     ],
+     "case": "r5.32 z0.425, force [-23, -79, -40], swing -42, pins loose",
+     "t": 125
+    },
+    {
+     "MPa": 66,
+     "at": [
+      261,
+      561,
+      2325
+     ],
+     "case": "r5.32 z6.0, force [0, 92, 0], swing -42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 60,
+     "at": [
+      840,
+      -269,
+      2476
+     ],
+     "case": "r5.32 z6.0, force [23, 79, -40], swing 42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 56,
+     "at": [
+      840,
+      269,
+      2492
+     ],
+     "case": "r5.32 z6.0, force [23, -79, -40], swing -42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 55,
+     "at": [
+      562,
+      362,
+      3170
+     ],
+     "case": "r5.32 z6.0, force [23, -79, -40], swing 42, pins loose, other way",
+     "t": 126
+    },
+    {
+     "MPa": 52,
+     "at": [
+      840,
+      66,
+      2474
+     ],
+     "case": "r5.32 z0.425, force [0, 92, 0], swing 42, pins loose, other way",
+     "t": 34
+    },
+    {
+     "MPa": 52,
+     "at": [
+      840,
+      -245,
+      2316
+     ],
+     "case": "r5.32 z6.0, force [23, 79, -40], swing 42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 51,
+     "at": [
+      840,
+      245,
+      2341
+     ],
+     "case": "r5.32 z6.0, force [23, -79, -40], swing -42, pins loose",
+     "t": 34
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 204,
+     "at": [
+      529,
+      -117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, 92, 0], swing 42, pins tight"
+    },
+    {
+     "MPa": 195,
+     "at": [
+      529,
+      117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, -92, 0], swing -42, pins tight"
+    },
+    {
+     "MPa": 154,
+     "at": [
+      502,
+      352,
+      2940
+     ],
+     "case": "r5.32 z0.425, force [-23, -79, -40], swing -42, pins loose"
+    },
+    {
+     "MPa": 143,
+     "at": [
+      517,
+      -352,
+      2957
+     ],
+     "case": "r5.32 z0.425, force [-23, 79, -40], swing 42, pins loose, other way"
+    },
+    {
+     "MPa": 136,
+     "at": [
+      373,
+      352,
+      3023
+     ],
+     "case": "r5.32 z0.425, force [-23, -79, -40], swing 42, pins loose, other way"
+    }
+   ],
+   "kN": {
+    "upper": 1171,
+    "lower": 1216,
+    "upright": 263,
+    "shoulder_side": 1099,
+    "swing_cylinder": 794
+   }
+  },
+  "M2, crank ears with the swing force not capped": {
+   "mid": [
+    {
+     "MPa": 138,
+     "at": [
+      108,
+      -561,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, -141, 0], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 137,
+     "at": [
+      112,
+      561,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, 141, 0], swing -42, pins tight",
+     "t": 110
+    }
+   ]
+  },
+  "M2": {
+   "limit": 180,
+   "mid": [
+    {
+     "MPa": 102,
+     "at": [
+      261,
+      561,
+      2325
+     ],
+     "case": "r5.32 z6.0, force [0, 141, 0], swing -42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 100,
+     "at": [
+      510,
+      372,
+      2948
+     ],
+     "case": "r5.32 z0.425, force [-35, -122, -61], swing -42, pins loose",
+     "t": 125
+    },
+    {
+     "MPa": 87,
+     "at": [
+      840,
+      -269,
+      2476
+     ],
+     "case": "r5.32 z6.0, force [35, 122, -61], swing 42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 80,
+     "at": [
+      840,
+      269,
+      2492
+     ],
+     "case": "r5.32 z6.0, force [35, -122, -61], swing -42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 80,
+     "at": [
+      562,
+      362,
+      3170
+     ],
+     "case": "r5.32 z6.0, force [35, -122, -61], swing 42, pins loose, other way",
+     "t": 126
+    },
+    {
+     "MPa": 80,
+     "at": [
+      840,
+      66,
+      2474
+     ],
+     "case": "r5.32 z0.425, force [0, 141, 0], swing 42, pins loose, other way",
+     "t": 34
+    },
+    {
+     "MPa": 79,
+     "at": [
+      235,
+      314,
+      2190
+     ],
+     "case": "r5.32 z6.0, force [0, 141, 0], swing 42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 79,
+     "at": [
+      840,
+      -89,
+      2478
+     ],
+     "case": "r5.32 z0.425, force [0, -141, 0], swing -42, pins loose, other way",
+     "t": 34
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 302,
+     "at": [
+      529,
+      -117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, 141, 0], swing 42, pins tight"
+    },
+    {
+     "MPa": 291,
+     "at": [
+      529,
+      117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, -141, 0], swing -42, pins tight"
+    },
+    {
+     "MPa": 222,
+     "at": [
+      502,
+      352,
+      2940
+     ],
+     "case": "r5.32 z0.425, force [-35, -122, -61], swing -42, pins loose"
+    },
+    {
+     "MPa": 203,
+     "at": [
+      517,
+      -352,
+      2957
+     ],
+     "case": "r5.32 z0.425, force [-35, 122, -61], swing 42, pins loose, other way"
+    },
+    {
+     "MPa": 194,
+     "at": [
+      373,
+      352,
+      3023
+     ],
+     "case": "r5.32 z0.425, force [-35, -122, -61], swing 42, pins loose, other way"
+    }
+   ],
+   "kN": {
+    "upper": 1570,
+    "lower": 1579,
+    "upright": 313,
+    "shoulder_side": 1568,
+    "swing_cylinder": 1225
+   }
+  },
+  "M2, crank ears, swing relief open at 245 kNm": {
+   "limit": 180,
+   "mid": [
+    {
+     "MPa": 49,
+     "at": [
+      108,
+      -561,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [61, -50, 106], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 49,
+     "at": [
+      112,
+      561,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [61, 50, 106], swing -42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 45,
+     "at": [
+      -21,
+      423,
+      2270
+     ],
+     "case": "high_side_L, force [61, 59, -106], swing -42, pins tight",
+     "t": 37
+    },
+    {
+     "MPa": 45,
+     "at": [
+      -7,
+      -417,
+      2261
+     ],
+     "case": "r5.32 z6.0, force [61, -50, -106], swing 42, pins loose",
+     "t": 42
+    },
+    {
+     "MPa": 43,
+     "at": [
+      215,
+      -565,
+      2325
+     ],
+     "case": "high_side_L, force [-61, -59, 106], swing 42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 38,
+     "at": [
+      237,
+      563,
+      2325
+     ],
+     "case": "high_side_L, force [61, 59, -106], swing -42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 37,
+     "at": [
+      -27,
+      575,
+      2305
+     ],
+     "case": "high_side_L, force [61, 59, -106], swing 42, pins tight",
+     "t": 37
+    },
+    {
+     "MPa": 35,
+     "at": [
+      -14,
+      -579,
+      2315
+     ],
+     "case": "r5.32 z6.0, force [61, -50, -106], swing -42, pins loose",
+     "t": 37
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 117,
+     "at": [
+      83,
+      -381,
+      2227
+     ],
+     "case": "high_side_L, force [-122, -59, 0], swing -42, pins loose, other way"
+    },
+    {
+     "MPa": 116,
+     "at": [
+      83,
+      381,
+      2227
+     ],
+     "case": "r5.32 z0.425, force [0, 50, -122], swing 42, pins loose"
+    },
+    {
+     "MPa": 100,
+     "at": [
+      43,
+      -512,
+      2315
+     ],
+     "case": "r5.32 z0.425, force [-61, -50, -106], swing 42, pins loose"
+    },
+    {
+     "MPa": 97,
+     "at": [
+      41,
+      520,
+      2325
+     ],
+     "case": "r4.4 z0.425, force [-61, 62, -106], swing -42, pins tight"
+    },
+    {
+     "MPa": 63,
+     "at": [
+      -60,
+      447,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [61, 50, 106], swing -42, pins tight"
+    }
+   ],
+   "kN": {
+    "upper": 1570,
+    "lower": 1579,
+    "upright": 313,
+    "shoulder_side": 1118,
+    "swing_cylinder": 436
+   }
+  },
+  "200 kN, crank ears, swing relief open": {
+   "limit": 521,
+   "mid": [
+    {
+     "MPa": 50,
+     "at": [
+      108,
+      -561,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [87, -50, 150], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 49,
+     "at": [
+      112,
+      561,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [87, 50, 150], swing -42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 45,
+     "at": [
+      -21,
+      423,
+      2270
+     ],
+     "case": "high_side_L, force [87, 59, -150], swing -42, pins tight",
+     "t": 37
+    },
+    {
+     "MPa": 45,
+     "at": [
+      -7,
+      -417,
+      2261
+     ],
+     "case": "r5.32 z6.0, force [87, -50, -150], swing 42, pins tight",
+     "t": 42
+    },
+    {
+     "MPa": 44,
+     "at": [
+      215,
+      -565,
+      2325
+     ],
+     "case": "high_side_L, force [-87, -59, 150], swing 42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 39,
+     "at": [
+      237,
+      563,
+      2325
+     ],
+     "case": "high_side_L, force [87, 59, -150], swing -42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 37,
+     "at": [
+      -27,
+      575,
+      2305
+     ],
+     "case": "high_side_L, force [87, 59, -150], swing 42, pins tight",
+     "t": 37
+    },
+    {
+     "MPa": 35,
+     "at": [
+      -14,
+      -579,
+      2315
+     ],
+     "case": "r5.32 z6.0, force [87, -50, -150], swing -42, pins loose",
+     "t": 37
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 119,
+     "at": [
+      83,
+      -381,
+      2227
+     ],
+     "case": "high_side_L, force [-173, -59, 0], swing -42, pins loose, other way"
+    },
+    {
+     "MPa": 117,
+     "at": [
+      83,
+      381,
+      2227
+     ],
+     "case": "walking, force [0, 89, -173], swing 42, pins tight"
+    },
+    {
+     "MPa": 100,
+     "at": [
+      43,
+      -512,
+      2315
+     ],
+     "case": "r5.32 z0.425, force [-87, -50, -150], swing 42, pins loose"
+    },
+    {
+     "MPa": 97,
+     "at": [
+      41,
+      520,
+      2325
+     ],
+     "case": "walking, force [0, 89, -173], swing -42, pins tight"
+    },
+    {
+     "MPa": 63,
+     "at": [
+      -60,
+      447,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [87, 50, 150], swing -42, pins loose"
+    }
+   ],
+   "kN": {
+    "upper": 2041,
+    "lower": 2007,
+    "upright": 372,
+    "shoulder_side": 1303,
+    "swing_cylinder": 436
+   }
+  },
+  "raking": {
+   "limit": 180,
+   "mid": [
+    {
+     "MPa": 158,
+     "at": [
+      580,
+      -929,
+      3469
+     ],
+     "case": "raking, rake swing -25, force 180 deg, moment -1, side -1, swing 42, pins loose",
+     "t": 29
+    },
+    {
+     "MPa": 149,
+     "at": [
+      729,
+      -1151,
+      2905
+     ],
+     "case": "raking, rake swing -10, force 180 deg, moment 1, side -1, swing 0, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 133,
+     "at": [
+      860,
+      -929,
+      3469
+     ],
+     "case": "raking, rake swing 14, force 0 deg, moment 1, side 1, swing 42, pins loose, other way",
+     "t": 29
+    },
+    {
+     "MPa": 132,
+     "at": [
+      580,
+      -920,
+      3035
+     ],
+     "case": "raking, rake swing -25, force 315 deg, moment -1, side 1, swing 42, pins tight",
+     "t": 29
+    },
+    {
+     "MPa": 121,
+     "at": [
+      300,
+      -487,
+      2881
+     ],
+     "case": "raking, rake swing 14, force 270 deg, moment -1, side 1, swing -42, pins loose",
+     "t": 5
+    },
+    {
+     "MPa": 113,
+     "at": [
+      550,
+      -502,
+      2964
+     ],
+     "case": "raking, rake swing 14, force 225 deg, moment -1, side -1, swing 42, pins loose",
+     "t": 48
+    },
+    {
+     "MPa": 113,
+     "at": [
+      341,
+      -550,
+      3012
+     ],
+     "case": "raking, rake swing 14, force 270 deg, moment -1, side 1, swing -42, pins loose",
+     "t": 48
+    },
+    {
+     "MPa": 113,
+     "at": [
+      860,
+      -919,
+      3035
+     ],
+     "case": "raking, rake swing -10, force 225 deg, moment 1, side -1, swing -42, pins loose",
+     "t": 29
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 274,
+     "at": [
+      843,
+      -545,
+      2870
+     ],
+     "case": "raking, rake swing -25, force 315 deg, moment 1, side 1, swing -42, pins loose, other way"
+    },
+    {
+     "MPa": 260,
+     "at": [
+      596,
+      -566,
+      2870
+     ],
+     "case": "raking, rake swing -25, force 225 deg, moment 1, side -1, swing -42, pins loose"
+    },
+    {
+     "MPa": 249,
+     "at": [
+      820,
+      -1072,
+      3015
+     ],
+     "case": "raking, rake swing -10, force 225 deg, moment 1, side -1, swing -42, pins loose"
+    },
+    {
+     "MPa": 244,
+     "at": [
+      580,
+      -937,
+      3500
+     ],
+     "case": "raking, rake swing -25, force 180 deg, moment -1, side -1, swing 0, pins tight"
+    },
+    {
+     "MPa": 223,
+     "at": [
+      558,
+      -1022,
+      3015
+     ],
+     "case": "raking, rake swing -25, force 315 deg, moment -1, side 1, swing 42, pins tight"
+    }
+   ],
+   "kN": {
+    "upper": 825,
+    "lower": 797,
+    "upright": 217,
+    "shoulder_side": 80,
+    "swing_cylinder": 285
+   }
+  },
+  "200 kN once, crank ears with the swing force not capped": {
+   "mid": [
+    {
+     "MPa": 195,
+     "at": [
+      108,
+      -561,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, -200, 0], swing 42, pins tight",
+     "t": 110
+    },
+    {
+     "MPa": 194,
+     "at": [
+      112,
+      561,
+      2215
+     ],
+     "case": "r5.32 z0.425, force [0, 200, 0], swing -42, pins tight",
+     "t": 110
+    }
+   ]
+  },
+  "200 kN once": {
+   "limit": 521,
+   "mid": [
+    {
+     "MPa": 144,
+     "at": [
+      261,
+      561,
+      2325
+     ],
+     "case": "r5.32 z6.0, force [0, 200, 0], swing -42, pins loose",
+     "t": 110
+    },
+    {
+     "MPa": 137,
+     "at": [
+      510,
+      372,
+      2948
+     ],
+     "case": "r5.32 z0.425, force [-50, -173, -87], swing -42, pins loose",
+     "t": 125
+    },
+    {
+     "MPa": 119,
+     "at": [
+      840,
+      -269,
+      2476
+     ],
+     "case": "r5.32 z6.0, force [50, 173, -87], swing 42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 112,
+     "at": [
+      840,
+      66,
+      2474
+     ],
+     "case": "r5.32 z0.425, force [0, 200, 0], swing 42, pins loose, other way",
+     "t": 34
+    },
+    {
+     "MPa": 112,
+     "at": [
+      235,
+      314,
+      2190
+     ],
+     "case": "r5.32 z6.0, force [0, 200, 0], swing 42, pins loose",
+     "t": 34
+    },
+    {
+     "MPa": 111,
+     "at": [
+      840,
+      -89,
+      2478
+     ],
+     "case": "r5.32 z0.425, force [0, 200, 0], swing -42, pins loose, other way",
+     "t": 34
+    },
+    {
+     "MPa": 110,
+     "at": [
+      562,
+      362,
+      3170
+     ],
+     "case": "r5.32 z6.0, force [50, -173, -87], swing 42, pins loose, other way",
+     "t": 126
+    },
+    {
+     "MPa": 110,
+     "at": [
+      840,
+      269,
+      2492
+     ],
+     "case": "r5.32 z6.0, force [50, -173, -87], swing -42, pins loose",
+     "t": 34
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 419,
+     "at": [
+      529,
+      -117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, 200, 0], swing 42, pins tight"
+    },
+    {
+     "MPa": 405,
+     "at": [
+      529,
+      117,
+      2985
+     ],
+     "case": "r5.32 z0.425, force [0, -200, 0], swing -42, pins tight"
+    },
+    {
+     "MPa": 302,
+     "at": [
+      502,
+      352,
+      2940
+     ],
+     "case": "r5.32 z0.425, force [-50, -173, -87], swing -42, pins loose"
+    },
+    {
+     "MPa": 273,
+     "at": [
+      517,
+      -352,
+      2957
+     ],
+     "case": "r5.32 z0.425, force [-50, 173, -87], swing 42, pins loose, other way"
+    },
+    {
+     "MPa": 262,
+     "at": [
+      373,
+      352,
+      3023
+     ],
+     "case": "r5.32 z0.425, force [-50, -173, -87], swing 42, pins loose, other way"
+    }
+   ],
+   "kN": {
+    "upper": 2041,
+    "lower": 2007,
+    "upright": 372,
+    "shoulder_side": 2122,
+    "swing_cylinder": 1732
+   }
+  },
+  "roll-over": {
+   "limit": 521,
+   "mid": [
+    {
+     "MPa": 198,
+     "at": [
+      377,
+      430,
+      2940
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose",
+     "t": 78
+    },
+    {
+     "MPa": 175,
+     "at": [
+      840,
+      66,
+      2474
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose",
+     "t": 34
+    },
+    {
+     "MPa": 174,
+     "at": [
+      840,
+      -89,
+      2478
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose",
+     "t": 34
+    },
+    {
+     "MPa": 170,
+     "at": [
+      840,
+      -269,
+      2476
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose",
+     "t": 34
+    },
+    {
+     "MPa": 159,
+     "at": [
+      377,
+      -352,
+      2934
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose",
+     "t": 72
+    },
+    {
+     "MPa": 159,
+     "at": [
+      501,
+      141,
+      2939
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose",
+     "t": 69
+    },
+    {
+     "MPa": 158,
+     "at": [
+      71,
+      -337,
+      2985
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose",
+     "t": 130
+    },
+    {
+     "MPa": 157,
+     "at": [
+      292,
+      24,
+      2417
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose",
+     "t": 46
+    }
+   ],
+   "surface": [
+    {
+     "MPa": 508,
+     "at": [
+      529,
+      -117,
+      2985
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose"
+    },
+    {
+     "MPa": 501,
+     "at": [
+      529,
+      117,
+      2985
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose"
+    },
+    {
+     "MPa": 471,
+     "at": [
+      398,
+      222,
+      2940
+     ],
+     "case": "arm's share sideways [0, 1455, 0], loose"
+    },
+    {
+     "MPa": 454,
+     "at": [
+      371,
+      -117,
+      2985
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose"
+    },
+    {
+     "MPa": 427,
+     "at": [
+      398,
+      -352,
+      2940
+     ],
+     "case": "arm's share sideways [0, -1455, 0], loose"
+    }
+   ],
+   "kN": {
+    "upper": 3040,
+    "lower": 2453,
+    "upright": 1545,
+    "shoulder_side": 2936,
+    "swing_cylinder": 1748
+   }
+  },
+  "life nominal, pins tight": [
+   {
+    "at": [
+     755,
+     244,
+     2540
+    ],
+    "life_h": 5598,
+    "stress_reserve": 1.13,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.536,
+     0.0,
+     0.0
+    ],
+    "rake_range": 18
+   },
+   {
+    "at": [
+     583,
+     -150,
+     2866
+    ],
+    "life_h": 6735,
+    "stress_reserve": 1.18,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.444,
+     0.0,
+     0.001
+    ],
+    "rake_range": 30
+   },
+   {
+    "at": [
+     583,
+     150,
+     2866
+    ],
+    "life_h": 6956,
+    "stress_reserve": 1.18,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.43,
+     0.0,
+     0.001
+    ],
+    "rake_range": 18
+   },
+   {
+    "at": [
+     840,
+     283,
+     2461
+    ],
+    "life_h": 6993,
+    "stress_reserve": 1.18,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.429,
+     0.0,
+     0.0
+    ],
+    "rake_range": 14
+   },
+   {
+    "at": [
+     948,
+     380,
+     2452
+    ],
+    "life_h": 7491,
+    "stress_reserve": 1.2,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.401,
+     0.0,
+     0.0
+    ],
+    "rake_range": 2
+   },
+   {
+    "at": [
+     735,
+     222,
+     2650
+    ],
+    "life_h": 8317,
+    "stress_reserve": 1.23,
+    "cls": 100,
+    "damage_cutting_raking_swinging": [
+     0.361,
+     0.0,
+     0.0
+    ],
+    "rake_range": 9
+   },
+   {
+    "at": [
+     948,
+     -380,
+     2452
+    ],
+    "life_h": 9082,
+    "stress_reserve": 1.25,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.33,
+     0.0,
+     0.0
+    ],
+    "rake_range": 4
+   },
+   {
+    "at": [
+     755,
+     -244,
+     2540
+    ],
+    "life_h": 9475,
+    "stress_reserve": 1.26,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.315,
+     0.0,
+     0.001
+    ],
+    "rake_range": 37
+   }
+  ],
+  "life nominal, pins loose": [
+   {
+    "at": [
+     948,
+     380,
+     2452
+    ],
+    "life_h": 4513,
+    "stress_reserve": 1.09,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.665,
+     0.0,
+     0.0
+    ],
+    "rake_range": 2
+   },
+   {
+    "at": [
+     263,
+     352,
+     3123
+    ],
+    "life_h": 4530,
+    "stress_reserve": 1.09,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.662,
+     0.0,
+     0.0
+    ],
+    "rake_range": 3
+   },
+   {
+    "at": [
+     948,
+     -380,
+     2452
+    ],
+    "life_h": 5393,
+    "stress_reserve": 1.12,
+    "cls": 125,
+    "damage_cutting_raking_swinging": [
+     0.556,
+     0.0,
+     0.0
+    ],
+    "rake_range": 4
+   },
+   {
+    "at": [
+     755,
+     244,
+     2540
+    ],
+    "life_h": 5452,
+    "stress_reserve": 1.13,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.55,
+     0.0,
+     0.0
+    ],
+    "rake_range": 18
+   },
+   {
+    "at": [
+     365,
+     -352,
+     2953
+    ],
+    "life_h": 5677,
+    "stress_reserve": 1.14,
+    "cls": 100,
+    "damage_cutting_raking_swinging": [
+     0.527,
+     0.001,
+     0.0
+    ],
+    "rake_range": 45
+   },
+   {
+    "at": [
+     840,
+     283,
+     2461
+    ],
+    "life_h": 6540,
+    "stress_reserve": 1.17,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.459,
+     0.0,
+     0.0
+    ],
+    "rake_range": 14
+   },
+   {
+    "at": [
+     583,
+     -150,
+     2866
+    ],
+    "life_h": 6610,
+    "stress_reserve": 1.17,
+    "cls": 89,
+    "damage_cutting_raking_swinging": [
+     0.452,
+     0.0,
+     0.001
+    ],
+    "rake_range": 30
+   },
+   {
+    "at": [
+     400,
+     352,
+     2917
+    ],
+    "life_h": 6809,
+    "stress_reserve": 1.18,
+    "cls": 100,
+    "damage_cutting_raking_swinging": [
+     0.441,
+     0.0,
+     0.0
+    ],
+    "rake_range": 12
+   }
+  ],
+  "torso t5 life nominal, pins tight": {
+   "F bay bulkhead 1": {
+    "life_h": 84841,
+    "stress_reserve": 1.95,
+    "one_side_h": 31657,
+    "at": [
+     1230,
+     126,
+     1659
+    ],
+    "cls": 125
+   },
+   "F bay bulkhead 2": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1730,
+     1028,
+     1293
+    ],
+    "cls": 89
+   },
+   "F bay deck zone": {
+    "life_h": 2357832,
+    "stress_reserve": 3.79,
+    "one_side_h": 996415,
+    "at": [
+     1171,
+     1028,
+     1275
+    ],
+    "cls": 86
+   },
+   "F bay web": {
+    "life_h": 19486,
+    "stress_reserve": 1.45,
+    "one_side_h": 9913,
+    "at": [
+     949,
+     1045,
+     1590
+    ],
+    "cls": 89
+   },
+   "F bottom deck": {
+    "life_h": 39164,
+    "stress_reserve": 1.67,
+    "one_side_h": 21318,
+    "at": [
+     3380,
+     -1027,
+     1275
+    ],
+    "cls": 125
+   },
+   "F bottom strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1243,
+     -169,
+     1275
+    ],
+    "cls": 89
+   },
+   "F bulkhead -1.16": {
+    "life_h": 292246,
+    "stress_reserve": 2.5,
+    "one_side_h": 134673,
+    "at": [
+     -1160,
+     356,
+     1863
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     -697,
+     2110
+    ],
+    "cls": 89
+   },
+   "F bulkhead -1.37 rim": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     194,
+     1858
+    ],
+    "cls": 89
+   },
+   "F bulkhead 0.15": {
+    "life_h": 13119,
+    "stress_reserve": 1.34,
+    "one_side_h": 5196,
+    "at": [
+     150,
+     -140,
+     1804
+    ],
+    "cls": 125
+   },
+   "F bulkhead 1.85": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1850,
+     287,
+     1846
+    ],
+    "cls": 89
+   },
+   "F bulkhead 3.40": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     3400,
+     -1027,
+     2107
+    ],
+    "cls": 125
+   },
+   "F deck strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1383,
+     -663,
+     2125
+    ],
+    "cls": 125
+   },
+   "F side web": {
+    "life_h": 18934,
+    "stress_reserve": 1.45,
+    "one_side_h": 9276,
+    "at": [
+     3380,
+     -1045,
+     2107
+    ],
+    "cls": 125
+   },
+   "F stiffener": {
+    "life_h": 198542,
+    "stress_reserve": 2.31,
+    "one_side_h": 131510,
+    "at": [
+     -915,
+     700,
+     2045
+    ],
+    "cls": 89
+   },
+   "F top deck": {
+    "life_h": 34443,
+    "stress_reserve": 1.63,
+    "one_side_h": 16953,
+    "at": [
+     3380,
+     1027,
+     2125
+    ],
+    "cls": 125
+   },
+   "N bulkhead insert": {
+    "life_h": 8754,
+    "stress_reserve": 1.24,
+    "one_side_h": 3056,
+    "at": [
+     1230,
+     -164,
+     2092
+    ],
+    "cls": 83
+   },
+   "N bulkhead insert, rear": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     281,
+     2054
+    ],
+    "cls": 89
+   },
+   "N cross web": {
+    "life_h": 8690,
+    "stress_reserve": 1.24,
+    "one_side_h": 2912,
+    "at": [
+     1180,
+     -179,
+     1881
+    ],
+    "cls": 89
+   },
+   "N cross web, rear": {
+    "life_h": 60918,
+    "stress_reserve": 1.83,
+    "one_side_h": 27174,
+    "at": [
+     -900,
+     331,
+     2092
+    ],
+    "cls": 87
+   },
+   "N deck insert": {
+    "life_h": 7105,
+    "stress_reserve": 1.19,
+    "one_side_h": 2889,
+    "at": [
+     -856,
+     -696,
+     2125
+    ],
+    "cls": 89
+   },
+   "N deck nose": {
+    "life_h": 17279,
+    "stress_reserve": 1.42,
+    "one_side_h": 8617,
+    "at": [
+     1263,
+     -149,
+     2125
+    ],
+    "cls": 83
+   },
+   "N side doubler, cab side": {
+    "life_h": 741410,
+    "stress_reserve": 3.01,
+    "one_side_h": 247137,
+    "at": [
+     -734,
+     1045,
+     2108
+    ],
+    "cls": 89
+   },
+   "N web flange": {
+    "life_h": 7429,
+    "stress_reserve": 1.2,
+    "one_side_h": 4423,
+    "at": [
+     1162,
+     -317,
+     1865
+    ],
+    "cls": 89
+   },
+   "N web under tower": {
+    "life_h": 75576,
+    "stress_reserve": 1.91,
+    "one_side_h": 46634,
+    "at": [
+     1162,
+     -262,
+     1882
+    ],
+    "cls": 89
+   },
+   "cab beam flange": {
+    "life_h": 15515,
+    "stress_reserve": 1.39,
+    "one_side_h": 5682,
+    "at": [
+     1029,
+     307,
+     2450
+    ],
+    "cls": 83
+   },
+   "cab beam web": {
+    "life_h": 5399,
+    "stress_reserve": 1.12,
+    "one_side_h": 1836,
+    "at": [
+     1075,
+     384,
+     2168
+    ],
+    "cls": 80
+   },
+   "cab beam web, rear": {
+    "life_h": 95910,
+    "stress_reserve": 2.0,
+    "one_side_h": 41928,
+    "at": [
+     -675,
+     637,
+     2402
+    ],
+    "cls": 74
+   },
+   "cab outrigger": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -675,
+     1064,
+     2192
+    ],
+    "cls": 87
+   },
+   "cross plate": {
+    "life_h": 1022400,
+    "stress_reserve": 3.21,
+    "one_side_h": 340800,
+    "at": [
+     500,
+     -200,
+     2372
+    ],
+    "cls": 89
+   },
+   "front plate": {
+    "life_h": 7768,
+    "stress_reserve": 1.21,
+    "one_side_h": 2628,
+    "at": [
+     1180,
+     -645,
+     2369
+    ],
+    "cls": 125
+   },
+   "mount rib": {
+    "life_h": 2215328,
+    "stress_reserve": 3.75,
+    "one_side_h": 1300571,
+    "at": [
+     -631,
+     720,
+     2375
+    ],
+    "cls": 87
+   },
+   "nose deck": {
+    "life_h": 8158,
+    "stress_reserve": 1.22,
+    "one_side_h": 2908,
+    "at": [
+     1116,
+     -324,
+     2450
+    ],
+    "cls": 89
+   },
+   "nose front": {
+    "life_h": 21546,
+    "stress_reserve": 1.48,
+    "one_side_h": 8911,
+    "at": [
+     1180,
+     200,
+     2506
+    ],
+    "cls": 89
+   },
+   "nose lug": {
+    "life_h": 6875,
+    "stress_reserve": 1.18,
+    "one_side_h": 2590,
+    "at": [
+     1315,
+     222,
+     2155
+    ],
+    "cls": 89
+   },
+   "nose lug rib": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1118,
+     -185,
+     2289
+    ],
+    "cls": 89
+   },
+   "nose lug tail": {
+    "life_h": 130494,
+    "stress_reserve": 2.13,
+    "one_side_h": 47569,
+    "at": [
+     909,
+     -213,
+     3165
+    ],
+    "cls": 89
+   },
+   "nose tower side": {
+    "life_h": 9995,
+    "stress_reserve": 1.27,
+    "one_side_h": 4063,
+    "at": [
+     1027,
+     -262,
+     2497
+    ],
+    "cls": 89
+   },
+   "rear plate": {
+    "life_h": 299911,
+    "stress_reserve": 2.51,
+    "one_side_h": 115699,
+    "at": [
+     -675,
+     -208,
+     2433
+    ],
+    "cls": 86
+   },
+   "side plate": {
+    "life_h": 22208321,
+    "stress_reserve": 5.94,
+    "one_side_h": 7402774,
+    "at": [
+     1149,
+     1045,
+     2189
+    ],
+    "cls": 89
+   },
+   "swing anchor": {
+    "life_h": 7810,
+    "stress_reserve": 1.21,
+    "one_side_h": 4668,
+    "at": [
+     -706,
+     584,
+     2350
+    ],
+    "cls": 76
+   },
+   "torso deck": {
+    "life_h": 199038,
+    "stress_reserve": 2.31,
+    "one_side_h": 66346,
+    "at": [
+     -398,
+     280,
+     2450
+    ],
+    "cls": 89
+   },
+   "tower back": {
+    "life_h": 68506,
+    "stress_reserve": 1.87,
+    "one_side_h": 27420,
+    "at": [
+     -599,
+     -245,
+     2496
+    ],
+    "cls": 89
+   },
+   "tower plate": {
+    "life_h": 5638,
+    "stress_reserve": 1.13,
+    "one_side_h": 2147,
+    "at": [
+     -447,
+     262,
+     2467
+    ],
+    "cls": 84
+   },
+   "upper swing pin": {
+    "life_h": 12329,
+    "stress_reserve": 1.33,
+    "one_side_h": 12329,
+    "at": [
+     1450,
+     0,
+     3050
+    ],
+    "cls": 160
+   },
+   "lower swing pin": {
+    "life_h": 11032,
+    "stress_reserve": 1.3,
+    "one_side_h": 9943,
+    "at": [
+     1450,
+     0,
+     2270
+    ],
+    "cls": 160
+   },
+   "shoulder pin L": {
+    "life_h": 75523,
+    "stress_reserve": 1.91,
+    "one_side_h": 75523,
+    "at": [
+     1900,
+     284,
+     3000
+    ],
+    "cls": 160
+   },
+   "shoulder pin R": {
+    "life_h": 79271,
+    "stress_reserve": 1.92,
+    "one_side_h": 79271,
+    "at": [
+     1900,
+     -284,
+     3000
+    ],
+    "cls": 160
+   },
+   "lift base pin L": {
+    "life_h": 6175,
+    "stress_reserve": 1.16,
+    "one_side_h": 6175,
+    "at": [
+     2440,
+     440,
+     2410
+    ],
+    "cls": 160
+   },
+   "lift base pin R": {
+    "life_h": 6175,
+    "stress_reserve": 1.16,
+    "one_side_h": 6175,
+    "at": [
+     2440,
+     -440,
+     2410
+    ],
+    "cls": 160
+   }
+  },
+  "torso t5 life nominal, pins loose": {
+   "F bay bulkhead 1": {
+    "life_h": 34167,
+    "stress_reserve": 1.63,
+    "one_side_h": 13827,
+    "at": [
+     1230,
+     126,
+     1659
+    ],
+    "cls": 125
+   },
+   "F bay bulkhead 2": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1730,
+     1028,
+     1293
+    ],
+    "cls": 89
+   },
+   "F bay deck zone": {
+    "life_h": 455613,
+    "stress_reserve": 2.73,
+    "one_side_h": 211610,
+    "at": [
+     1171,
+     1028,
+     1275
+    ],
+    "cls": 86
+   },
+   "F bay web": {
+    "life_h": 9682,
+    "stress_reserve": 1.26,
+    "one_side_h": 5304,
+    "at": [
+     949,
+     1045,
+     1590
+    ],
+    "cls": 89
+   },
+   "F bottom deck": {
+    "life_h": 18530,
+    "stress_reserve": 1.44,
+    "one_side_h": 10446,
+    "at": [
+     3380,
+     -1027,
+     1275
+    ],
+    "cls": 125
+   },
+   "F bottom strip": {
+    "life_h": 17287720,
+    "stress_reserve": 5.65,
+    "one_side_h": 5762573,
+    "at": [
+     1243,
+     -169,
+     1275
+    ],
+    "cls": 89
+   },
+   "F bulkhead -1.16": {
+    "life_h": 88198,
+    "stress_reserve": 1.97,
+    "one_side_h": 44496,
+    "at": [
+     -1160,
+     356,
+     1863
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     -697,
+     2110
+    ],
+    "cls": 89
+   },
+   "F bulkhead -1.37 rim": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     194,
+     1858
+    ],
+    "cls": 89
+   },
+   "F bulkhead 0.15": {
+    "life_h": 7029,
+    "stress_reserve": 1.19,
+    "one_side_h": 2876,
+    "at": [
+     150,
+     -140,
+     1804
+    ],
+    "cls": 125
+   },
+   "F bulkhead 1.85": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1850,
+     287,
+     1846
+    ],
+    "cls": 89
+   },
+   "F bulkhead 3.40": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     3400,
+     -1027,
+     2107
+    ],
+    "cls": 125
+   },
+   "F deck strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1383,
+     -663,
+     2125
+    ],
+    "cls": 125
+   },
+   "F side web": {
+    "life_h": 9887,
+    "stress_reserve": 1.27,
+    "one_side_h": 5015,
+    "at": [
+     3380,
+     -1045,
+     2107
+    ],
+    "cls": 125
+   },
+   "F stiffener": {
+    "life_h": 63828,
+    "stress_reserve": 1.84,
+    "one_side_h": 41467,
+    "at": [
+     -915,
+     700,
+     2045
+    ],
+    "cls": 89
+   },
+   "F top deck": {
+    "life_h": 16456,
+    "stress_reserve": 1.41,
+    "one_side_h": 8451,
+    "at": [
+     3380,
+     1027,
+     2125
+    ],
+    "cls": 125
+   },
+   "N bulkhead insert": {
+    "life_h": 5069,
+    "stress_reserve": 1.11,
+    "one_side_h": 1808,
+    "at": [
+     1230,
+     -164,
+     2092
+    ],
+    "cls": 83
+   },
+   "N bulkhead insert, rear": {
+    "life_h": 83451059,
+    "stress_reserve": 7.74,
+    "one_side_h": 27817020,
+    "at": [
+     -1368,
+     -281,
+     2054
+    ],
+    "cls": 89
+   },
+   "N cross web": {
+    "life_h": 5108,
+    "stress_reserve": 1.11,
+    "one_side_h": 1727,
+    "at": [
+     1180,
+     -179,
+     1881
+    ],
+    "cls": 89
+   },
+   "N cross web, rear": {
+    "life_h": 25168,
+    "stress_reserve": 1.53,
+    "one_side_h": 11985,
+    "at": [
+     -900,
+     331,
+     2092
+    ],
+    "cls": 87
+   },
+   "N deck insert": {
+    "life_h": 4199,
+    "stress_reserve": 1.07,
+    "one_side_h": 1758,
+    "at": [
+     -856,
+     -696,
+     2125
+    ],
+    "cls": 89
+   },
+   "N deck nose": {
+    "life_h": 9199,
+    "stress_reserve": 1.25,
+    "one_side_h": 4739,
+    "at": [
+     1263,
+     -149,
+     2125
+    ],
+    "cls": 83
+   },
+   "N side doubler, cab side": {
+    "life_h": 219636,
+    "stress_reserve": 2.36,
+    "one_side_h": 73719,
+    "at": [
+     -734,
+     1045,
+     2108
+    ],
+    "cls": 89
+   },
+   "N web flange": {
+    "life_h": 4139,
+    "stress_reserve": 1.07,
+    "one_side_h": 2555,
+    "at": [
+     1162,
+     -317,
+     1865
+    ],
+    "cls": 89
+   },
+   "N web under tower": {
+    "life_h": 29046,
+    "stress_reserve": 1.57,
+    "one_side_h": 19156,
+    "at": [
+     1162,
+     -262,
+     1882
+    ],
+    "cls": 89
+   },
+   "cab beam flange": {
+    "life_h": 8368,
+    "stress_reserve": 1.23,
+    "one_side_h": 3133,
+    "at": [
+     1029,
+     307,
+     2450
+    ],
+    "cls": 83
+   },
+   "cab beam web": {
+    "life_h": 3333,
+    "stress_reserve": 1.02,
+    "one_side_h": 1151,
+    "at": [
+     1075,
+     384,
+     2168
+    ],
+    "cls": 80
+   },
+   "cab beam web, rear": {
+    "life_h": 40539,
+    "stress_reserve": 1.68,
+    "one_side_h": 18869,
+    "at": [
+     -675,
+     637,
+     2402
+    ],
+    "cls": 74
+   },
+   "cab outrigger": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -675,
+     1064,
+     2192
+    ],
+    "cls": 87
+   },
+   "cross plate": {
+    "life_h": 263866,
+    "stress_reserve": 2.45,
+    "one_side_h": 87955,
+    "at": [
+     500,
+     -200,
+     2372
+    ],
+    "cls": 89
+   },
+   "front plate": {
+    "life_h": 4611,
+    "stress_reserve": 1.09,
+    "one_side_h": 1581,
+    "at": [
+     1180,
+     -645,
+     2369
+    ],
+    "cls": 125
+   },
+   "mount rib": {
+    "life_h": 562937,
+    "stress_reserve": 2.85,
+    "one_side_h": 331758,
+    "at": [
+     -631,
+     720,
+     2375
+    ],
+    "cls": 87
+   },
+   "nose deck": {
+    "life_h": 4744,
+    "stress_reserve": 1.1,
+    "one_side_h": 1729,
+    "at": [
+     1116,
+     -324,
+     2450
+    ],
+    "cls": 89
+   },
+   "nose front": {
+    "life_h": 10950,
+    "stress_reserve": 1.3,
+    "one_side_h": 4699,
+    "at": [
+     1180,
+     200,
+     2506
+    ],
+    "cls": 89
+   },
+   "nose lug": {
+    "life_h": 4144,
+    "stress_reserve": 1.07,
+    "one_side_h": 1601,
+    "at": [
+     1315,
+     222,
+     2155
+    ],
+    "cls": 89
+   },
+   "nose lug rib": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1118,
+     -185,
+     2289
+    ],
+    "cls": 89
+   },
+   "nose lug tail": {
+    "life_h": 49714,
+    "stress_reserve": 1.75,
+    "one_side_h": 18988,
+    "at": [
+     909,
+     -213,
+     3165
+    ],
+    "cls": 89
+   },
+   "nose tower side": {
+    "life_h": 5481,
+    "stress_reserve": 1.13,
+    "one_side_h": 2324,
+    "at": [
+     1027,
+     -262,
+     2497
+    ],
+    "cls": 89
+   },
+   "rear plate": {
+    "life_h": 92621,
+    "stress_reserve": 1.99,
+    "one_side_h": 37799,
+    "at": [
+     -675,
+     -208,
+     2433
+    ],
+    "cls": 86
+   },
+   "side plate": {
+    "life_h": 2266905,
+    "stress_reserve": 3.76,
+    "one_side_h": 755635,
+    "at": [
+     1149,
+     1045,
+     2189
+    ],
+    "cls": 89
+   },
+   "swing anchor": {
+    "life_h": 4855,
+    "stress_reserve": 1.1,
+    "one_side_h": 2981,
+    "at": [
+     -706,
+     584,
+     2350
+    ],
+    "cls": 76
+   },
+   "torso deck": {
+    "life_h": 75862,
+    "stress_reserve": 1.91,
+    "one_side_h": 25351,
+    "at": [
+     -398,
+     280,
+     2450
+    ],
+    "cls": 89
+   },
+   "tower back": {
+    "life_h": 28637,
+    "stress_reserve": 1.57,
+    "one_side_h": 12222,
+    "at": [
+     -599,
+     -245,
+     2496
+    ],
+    "cls": 89
+   },
+   "tower plate": {
+    "life_h": 3361,
+    "stress_reserve": 1.02,
+    "one_side_h": 1321,
+    "at": [
+     -447,
+     262,
+     2467
+    ],
+    "cls": 84
+   },
+   "upper swing pin": {
+    "life_h": 4940,
+    "stress_reserve": 1.1,
+    "one_side_h": 4934,
+    "at": [
+     1450,
+     0,
+     3050
+    ],
+    "cls": 160
+   },
+   "lower swing pin": {
+    "life_h": 4513,
+    "stress_reserve": 1.09,
+    "one_side_h": 4143,
+    "at": [
+     1450,
+     0,
+     2270
+    ],
+    "cls": 160
+   },
+   "shoulder pin L": {
+    "life_h": 190371,
+    "stress_reserve": 2.29,
+    "one_side_h": 190371,
+    "at": [
+     1900,
+     284,
+     3000
+    ],
+    "cls": 160
+   },
+   "shoulder pin R": {
+    "life_h": 213189,
+    "stress_reserve": 2.35,
+    "one_side_h": 213189,
+    "at": [
+     1900,
+     -284,
+     3000
+    ],
+    "cls": 160
+   },
+   "lift base pin L": {
+    "life_h": 3350,
+    "stress_reserve": 1.02,
+    "one_side_h": 3350,
+    "at": [
+     2440,
+     440,
+     2410
+    ],
+    "cls": 160
+   },
+   "lift base pin R": {
+    "life_h": 3350,
+    "stress_reserve": 1.02,
+    "one_side_h": 3350,
+    "at": [
+     2440,
+     -440,
+     2410
+    ],
+    "cls": 160
+   }
+  },
+  "torso t5f life nominal, pins tight": {
+   "F bay bulkhead 1": {
+    "life_h": 79428,
+    "stress_reserve": 1.93,
+    "one_side_h": 27918,
+    "at": [
+     1230,
+     178,
+     1850
+    ],
+    "cls": 89
+   },
+   "F bay bulkhead 2": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1730,
+     -355,
+     2026
+    ],
+    "cls": 89
+   },
+   "F bay deck zone": {
+    "life_h": 624010,
+    "stress_reserve": 2.91,
+    "one_side_h": 289074,
+    "at": [
+     1190,
+     1001,
+     1275
+    ],
+    "cls": 86
+   },
+   "F bay web": {
+    "life_h": 19528,
+    "stress_reserve": 1.45,
+    "one_side_h": 6821,
+    "at": [
+     1732,
+     1045,
+     1790
+    ],
+    "cls": 89
+   },
+   "F bottom deck": {
+    "life_h": 26522,
+    "stress_reserve": 1.55,
+    "one_side_h": 15199,
+    "at": [
+     3384,
+     -1030,
+     1275
+    ],
+    "cls": 125
+   },
+   "F bottom strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1244,
+     -155,
+     1275
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.16": {
+    "life_h": 140767,
+    "stress_reserve": 2.16,
+    "one_side_h": 80481,
+    "at": [
+     -1160,
+     354,
+     1860
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     614,
+     1848
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37 rim": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     194,
+     1858
+    ],
+    "cls": 89
+   },
+   "F bulkhead 0.15": {
+    "life_h": 6928,
+    "stress_reserve": 1.18,
+    "one_side_h": 2710,
+    "at": [
+     150,
+     -147,
+     1793
+    ],
+    "cls": 125
+   },
+   "F bulkhead 1.85": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1850,
+     276,
+     2111
+    ],
+    "cls": 89
+   },
+   "F bulkhead 3.40": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     3400,
+     1030,
+     2109
+    ],
+    "cls": 125
+   },
+   "F deck strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     2061,
+     -1030,
+     2125
+    ],
+    "cls": 89
+   },
+   "F side web": {
+    "life_h": 15620,
+    "stress_reserve": 1.39,
+    "one_side_h": 7810,
+    "at": [
+     3384,
+     -1045,
+     2109
+    ],
+    "cls": 125
+   },
+   "F stiffener": {
+    "life_h": 1859218,
+    "stress_reserve": 3.62,
+    "one_side_h": 956222,
+    "at": [
+     -866,
+     -700,
+     2042
+    ],
+    "cls": 125
+   },
+   "F top deck": {
+    "life_h": 20427,
+    "stress_reserve": 1.47,
+    "one_side_h": 10401,
+    "at": [
+     3385,
+     1031,
+     2125
+    ],
+    "cls": 125
+   },
+   "N bulkhead insert": {
+    "life_h": 3965,
+    "stress_reserve": 1.06,
+    "one_side_h": 1886,
+    "at": [
+     1230,
+     -195,
+     2089
+    ],
+    "cls": 83
+   },
+   "N bulkhead insert, rear": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     -288,
+     2056
+    ],
+    "cls": 89
+   },
+   "N cross web": {
+    "life_h": 6941,
+    "stress_reserve": 1.18,
+    "one_side_h": 2331,
+    "at": [
+     1180,
+     -176,
+     1880
+    ],
+    "cls": 89
+   },
+   "N cross web, rear": {
+    "life_h": 10895,
+    "stress_reserve": 1.29,
+    "one_side_h": 6551,
+    "at": [
+     -900,
+     330,
+     2103
+    ],
+    "cls": 87
+   },
+   "N deck insert": {
+    "life_h": 17464,
+    "stress_reserve": 1.42,
+    "one_side_h": 9900,
+    "at": [
+     -921,
+     681,
+     2125
+    ],
+    "cls": 89
+   },
+   "N deck nose": {
+    "life_h": 15931,
+    "stress_reserve": 1.4,
+    "one_side_h": 8064,
+    "at": [
+     1264,
+     156,
+     2125
+    ],
+    "cls": 83
+   },
+   "N side doubler, cab side": {
+    "life_h": 791560,
+    "stress_reserve": 3.05,
+    "one_side_h": 263853,
+    "at": [
+     -734,
+     1045,
+     2111
+    ],
+    "cls": 89
+   },
+   "N web flange": {
+    "life_h": 6867,
+    "stress_reserve": 1.18,
+    "one_side_h": 4105,
+    "at": [
+     1164,
+     -317,
+     1865
+    ],
+    "cls": 89
+   },
+   "N web under tower": {
+    "life_h": 14135,
+    "stress_reserve": 1.36,
+    "one_side_h": 5041,
+    "at": [
+     1200,
+     262,
+     2104
+    ],
+    "cls": 89
+   },
+   "cab beam flange": {
+    "life_h": 21378,
+    "stress_reserve": 1.48,
+    "one_side_h": 7588,
+    "at": [
+     1028,
+     -312,
+     2450
+    ],
+    "cls": 83
+   },
+   "cab beam web": {
+    "life_h": 1337,
+    "stress_reserve": 0.85,
+    "one_side_h": 480,
+    "at": [
+     1075,
+     365,
+     2185
+    ],
+    "cls": 80
+   },
+   "cab beam web, rear": {
+    "life_h": 99606,
+    "stress_reserve": 2.01,
+    "one_side_h": 51139,
+    "at": [
+     -675,
+     669,
+     2405
+    ],
+    "cls": 74
+   },
+   "cab outrigger": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -675,
+     1061,
+     2207
+    ],
+    "cls": 87
+   },
+   "cross plate": {
+    "life_h": 4258073,
+    "stress_reserve": 4.27,
+    "one_side_h": 1419358,
+    "at": [
+     500,
+     210,
+     2401
+    ],
+    "cls": 89
+   },
+   "front plate": {
+    "life_h": 2132,
+    "stress_reserve": 0.93,
+    "one_side_h": 754,
+    "at": [
+     1180,
+     -656,
+     2365
+    ],
+    "cls": 125
+   },
+   "mount rib": {
+    "life_h": 1247884,
+    "stress_reserve": 3.34,
+    "one_side_h": 653556,
+    "at": [
+     -624,
+     720,
+     2336
+    ],
+    "cls": 87
+   },
+   "nose deck": {
+    "life_h": 3279,
+    "stress_reserve": 1.02,
+    "one_side_h": 1240,
+    "at": [
+     1133,
+     -311,
+     2450
+    ],
+    "cls": 89
+   },
+   "nose front": {
+    "life_h": 29218,
+    "stress_reserve": 1.58,
+    "one_side_h": 12048,
+    "at": [
+     1180,
+     201,
+     2509
+    ],
+    "cls": 89
+   },
+   "nose lug": {
+    "life_h": 4271,
+    "stress_reserve": 1.07,
+    "one_side_h": 1643,
+    "at": [
+     1292,
+     216,
+     2155
+    ],
+    "cls": 89
+   },
+   "nose lug rib": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1117,
+     -185,
+     2305
+    ],
+    "cls": 89
+   },
+   "nose lug tail": {
+    "life_h": 421699,
+    "stress_reserve": 2.69,
+    "one_side_h": 152730,
+    "at": [
+     899,
+     214,
+     3165
+    ],
+    "cls": 89
+   },
+   "nose tower side": {
+    "life_h": 8618,
+    "stress_reserve": 1.23,
+    "one_side_h": 3486,
+    "at": [
+     1060,
+     262,
+     2505
+    ],
+    "cls": 89
+   },
+   "nose tower side, ear pocket": {
+    "life_h": 74662,
+    "stress_reserve": 1.9,
+    "one_side_h": 24942,
+    "at": [
+     1148,
+     -262,
+     2211
+    ],
+    "cls": 89
+   },
+   "rear plate": {
+    "life_h": 945109,
+    "stress_reserve": 3.16,
+    "one_side_h": 318694,
+    "at": [
+     -675,
+     218,
+     2407
+    ],
+    "cls": 86
+   },
+   "side plate": {
+    "life_h": 16712507,
+    "stress_reserve": 5.61,
+    "one_side_h": 5570836,
+    "at": [
+     1139,
+     -1045,
+     2176
+    ],
+    "cls": 89
+   },
+   "swing anchor": {
+    "life_h": 29031,
+    "stress_reserve": 1.57,
+    "one_side_h": 17205,
+    "at": [
+     -661,
+     577,
+     2350
+    ],
+    "cls": 76
+   },
+   "torso deck": {
+    "life_h": 163328,
+    "stress_reserve": 2.22,
+    "one_side_h": 54443,
+    "at": [
+     -415,
+     281,
+     2450
+    ],
+    "cls": 89
+   },
+   "tower back": {
+    "life_h": 71314,
+    "stress_reserve": 1.88,
+    "one_side_h": 25136,
+    "at": [
+     -548,
+     245,
+     2527
+    ],
+    "cls": 89
+   },
+   "tower plate": {
+    "life_h": 4924,
+    "stress_reserve": 1.1,
+    "one_side_h": 1888,
+    "at": [
+     -450,
+     262,
+     2467
+    ],
+    "cls": 84
+   },
+   "upper swing pin": {
+    "life_h": 12329,
+    "stress_reserve": 1.33,
+    "one_side_h": 12329,
+    "at": [
+     1450,
+     0,
+     3050
+    ],
+    "cls": 160
+   },
+   "lower swing pin": {
+    "life_h": 11032,
+    "stress_reserve": 1.3,
+    "one_side_h": 9943,
+    "at": [
+     1450,
+     0,
+     2270
+    ],
+    "cls": 160
+   },
+   "shoulder pin L": {
+    "life_h": 75523,
+    "stress_reserve": 1.91,
+    "one_side_h": 75523,
+    "at": [
+     1900,
+     284,
+     3000
+    ],
+    "cls": 160
+   },
+   "shoulder pin R": {
+    "life_h": 79271,
+    "stress_reserve": 1.92,
+    "one_side_h": 79271,
+    "at": [
+     1900,
+     -284,
+     3000
+    ],
+    "cls": 160
+   },
+   "lift base pin L": {
+    "life_h": 6175,
+    "stress_reserve": 1.16,
+    "one_side_h": 6175,
+    "at": [
+     2440,
+     440,
+     2410
+    ],
+    "cls": 160
+   },
+   "lift base pin R": {
+    "life_h": 6175,
+    "stress_reserve": 1.16,
+    "one_side_h": 6175,
+    "at": [
+     2440,
+     -440,
+     2410
+    ],
+    "cls": 160
+   }
+  },
+  "torso t5f life nominal, pins loose": {
+   "F bay bulkhead 1": {
+    "life_h": 33389,
+    "stress_reserve": 1.62,
+    "one_side_h": 12416,
+    "at": [
+     1230,
+     178,
+     1850
+    ],
+    "cls": 89
+   },
+   "F bay bulkhead 2": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1730,
+     -355,
+     2026
+    ],
+    "cls": 89
+   },
+   "F bay deck zone": {
+    "life_h": 168682,
+    "stress_reserve": 2.24,
+    "one_side_h": 83982,
+    "at": [
+     1190,
+     1001,
+     1275
+    ],
+    "cls": 86
+   },
+   "F bay web": {
+    "life_h": 10582,
+    "stress_reserve": 1.29,
+    "one_side_h": 3793,
+    "at": [
+     1732,
+     1045,
+     1790
+    ],
+    "cls": 89
+   },
+   "F bottom deck": {
+    "life_h": 13282,
+    "stress_reserve": 1.35,
+    "one_side_h": 7802,
+    "at": [
+     3384,
+     -1030,
+     1275
+    ],
+    "cls": 125
+   },
+   "F bottom strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1244,
+     -155,
+     1275
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.16": {
+    "life_h": 49645,
+    "stress_reserve": 1.75,
+    "one_side_h": 29498,
+    "at": [
+     -1160,
+     354,
+     1860
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     614,
+     1848
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37 rim": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     194,
+     1858
+    ],
+    "cls": 89
+   },
+   "F bulkhead 0.15": {
+    "life_h": 4005,
+    "stress_reserve": 1.06,
+    "one_side_h": 1614,
+    "at": [
+     150,
+     -147,
+     1793
+    ],
+    "cls": 125
+   },
+   "F bulkhead 1.85": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1850,
+     276,
+     2111
+    ],
+    "cls": 89
+   },
+   "F bulkhead 3.40": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     3400,
+     1030,
+     2109
+    ],
+    "cls": 125
+   },
+   "F deck strip": {
+    "life_h": 6764016,
+    "stress_reserve": 4.68,
+    "one_side_h": 2900103,
+    "at": [
+     2061,
+     -1030,
+     2125
+    ],
+    "cls": 89
+   },
+   "F side web": {
+    "life_h": 8368,
+    "stress_reserve": 1.23,
+    "one_side_h": 4327,
+    "at": [
+     3384,
+     -1045,
+     2109
+    ],
+    "cls": 125
+   },
+   "F stiffener": {
+    "life_h": 399796,
+    "stress_reserve": 2.66,
+    "one_side_h": 209927,
+    "at": [
+     -866,
+     -700,
+     2042
+    ],
+    "cls": 125
+   },
+   "F top deck": {
+    "life_h": 10562,
+    "stress_reserve": 1.29,
+    "one_side_h": 5568,
+    "at": [
+     3385,
+     1031,
+     2125
+    ],
+    "cls": 125
+   },
+   "N bulkhead insert": {
+    "life_h": 2422,
+    "stress_reserve": 0.96,
+    "one_side_h": 1181,
+    "at": [
+     1230,
+     -195,
+     2089
+    ],
+    "cls": 83
+   },
+   "N bulkhead insert, rear": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     -288,
+     2056
+    ],
+    "cls": 89
+   },
+   "N cross web": {
+    "life_h": 4176,
+    "stress_reserve": 1.07,
+    "one_side_h": 1418,
+    "at": [
+     1180,
+     -176,
+     1880
+    ],
+    "cls": 89
+   },
+   "N cross web, rear": {
+    "life_h": 5739,
+    "stress_reserve": 1.14,
+    "one_side_h": 3576,
+    "at": [
+     -900,
+     330,
+     2103
+    ],
+    "cls": 87
+   },
+   "N deck insert": {
+    "life_h": 8978,
+    "stress_reserve": 1.25,
+    "one_side_h": 5435,
+    "at": [
+     -921,
+     681,
+     2125
+    ],
+    "cls": 89
+   },
+   "N deck nose": {
+    "life_h": 8596,
+    "stress_reserve": 1.23,
+    "one_side_h": 4463,
+    "at": [
+     1264,
+     156,
+     2125
+    ],
+    "cls": 83
+   },
+   "N side doubler, cab side": {
+    "life_h": 229136,
+    "stress_reserve": 2.38,
+    "one_side_h": 77369,
+    "at": [
+     -734,
+     1045,
+     2111
+    ],
+    "cls": 89
+   },
+   "N web flange": {
+    "life_h": 3854,
+    "stress_reserve": 1.05,
+    "one_side_h": 2387,
+    "at": [
+     1164,
+     -317,
+     1865
+    ],
+    "cls": 89
+   },
+   "N web under tower": {
+    "life_h": 7728,
+    "stress_reserve": 1.21,
+    "one_side_h": 2838,
+    "at": [
+     1200,
+     262,
+     2104
+    ],
+    "cls": 89
+   },
+   "cab beam flange": {
+    "life_h": 11098,
+    "stress_reserve": 1.3,
+    "one_side_h": 4049,
+    "at": [
+     1028,
+     -312,
+     2450
+    ],
+    "cls": 83
+   },
+   "cab beam web": {
+    "life_h": 890,
+    "stress_reserve": 0.78,
+    "one_side_h": 327,
+    "at": [
+     1075,
+     365,
+     2185
+    ],
+    "cls": 80
+   },
+   "cab beam web, rear": {
+    "life_h": 42894,
+    "stress_reserve": 1.7,
+    "one_side_h": 22476,
+    "at": [
+     -675,
+     669,
+     2405
+    ],
+    "cls": 74
+   },
+   "cab outrigger": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -675,
+     1061,
+     2207
+    ],
+    "cls": 87
+   },
+   "cross plate": {
+    "life_h": 809635,
+    "stress_reserve": 3.06,
+    "one_side_h": 269878,
+    "at": [
+     500,
+     210,
+     2401
+    ],
+    "cls": 89
+   },
+   "front plate": {
+    "life_h": 1400,
+    "stress_reserve": 0.86,
+    "one_side_h": 505,
+    "at": [
+     1180,
+     -656,
+     2365
+    ],
+    "cls": 125
+   },
+   "mount rib": {
+    "life_h": 330320,
+    "stress_reserve": 2.56,
+    "one_side_h": 176075,
+    "at": [
+     -624,
+     720,
+     2336
+    ],
+    "cls": 87
+   },
+   "nose deck": {
+    "life_h": 2057,
+    "stress_reserve": 0.93,
+    "one_side_h": 800,
+    "at": [
+     1133,
+     -311,
+     2450
+    ],
+    "cls": 89
+   },
+   "nose front": {
+    "life_h": 14250,
+    "stress_reserve": 1.37,
+    "one_side_h": 6113,
+    "at": [
+     1180,
+     201,
+     2509
+    ],
+    "cls": 89
+   },
+   "nose lug": {
+    "life_h": 2726,
+    "stress_reserve": 0.98,
+    "one_side_h": 1071,
+    "at": [
+     1292,
+     216,
+     2155
+    ],
+    "cls": 89
+   },
+   "nose lug rib": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1117,
+     -185,
+     2305
+    ],
+    "cls": 89
+   },
+   "nose lug tail": {
+    "life_h": 124719,
+    "stress_reserve": 2.11,
+    "one_side_h": 47786,
+    "at": [
+     899,
+     214,
+     3165
+    ],
+    "cls": 89
+   },
+   "nose tower side": {
+    "life_h": 4818,
+    "stress_reserve": 1.1,
+    "one_side_h": 2028,
+    "at": [
+     1060,
+     262,
+     2505
+    ],
+    "cls": 89
+   },
+   "nose tower side, ear pocket": {
+    "life_h": 33865,
+    "stress_reserve": 1.62,
+    "one_side_h": 11384,
+    "at": [
+     1148,
+     -262,
+     2211
+    ],
+    "cls": 89
+   },
+   "rear plate": {
+    "life_h": 252453,
+    "stress_reserve": 2.43,
+    "one_side_h": 88128,
+    "at": [
+     -675,
+     218,
+     2407
+    ],
+    "cls": 86
+   },
+   "side plate": {
+    "life_h": 2265817,
+    "stress_reserve": 3.76,
+    "one_side_h": 755272,
+    "at": [
+     1139,
+     -1045,
+     2176
+    ],
+    "cls": 89
+   },
+   "swing anchor": {
+    "life_h": 15320,
+    "stress_reserve": 1.39,
+    "one_side_h": 9378,
+    "at": [
+     -661,
+     577,
+     2350
+    ],
+    "cls": 76
+   },
+   "torso deck": {
+    "life_h": 65305,
+    "stress_reserve": 1.85,
+    "one_side_h": 21856,
+    "at": [
+     -415,
+     281,
+     2450
+    ],
+    "cls": 89
+   },
+   "tower back": {
+    "life_h": 31349,
+    "stress_reserve": 1.6,
+    "one_side_h": 11574,
+    "at": [
+     -548,
+     245,
+     2527
+    ],
+    "cls": 89
+   },
+   "tower plate": {
+    "life_h": 2966,
+    "stress_reserve": 1.0,
+    "one_side_h": 1174,
+    "at": [
+     -450,
+     262,
+     2467
+    ],
+    "cls": 84
+   },
+   "upper swing pin": {
+    "life_h": 4940,
+    "stress_reserve": 1.1,
+    "one_side_h": 4934,
+    "at": [
+     1450,
+     0,
+     3050
+    ],
+    "cls": 160
+   },
+   "lower swing pin": {
+    "life_h": 4513,
+    "stress_reserve": 1.09,
+    "one_side_h": 4143,
+    "at": [
+     1450,
+     0,
+     2270
+    ],
+    "cls": 160
+   },
+   "shoulder pin L": {
+    "life_h": 190371,
+    "stress_reserve": 2.29,
+    "one_side_h": 190371,
+    "at": [
+     1900,
+     284,
+     3000
+    ],
+    "cls": 160
+   },
+   "shoulder pin R": {
+    "life_h": 213189,
+    "stress_reserve": 2.35,
+    "one_side_h": 213189,
+    "at": [
+     1900,
+     -284,
+     3000
+    ],
+    "cls": 160
+   },
+   "lift base pin L": {
+    "life_h": 3350,
+    "stress_reserve": 1.02,
+    "one_side_h": 3350,
+    "at": [
+     2440,
+     440,
+     2410
+    ],
+    "cls": 160
+   },
+   "lift base pin R": {
+    "life_h": 3350,
+    "stress_reserve": 1.02,
+    "one_side_h": 3350,
+    "at": [
+     2440,
+     -440,
+     2410
+    ],
+    "cls": 160
+   }
+  }
+ },
+ "i50 (earlier yoke, only for the torso trials t3 and t4)": {
+  "torso t3 life nominal, pins tight": {
+   "F bay bulkhead 1": {
+    "life_h": 26710,
+    "stress_reserve": 1.55,
+    "one_side_h": 9038,
+    "at": [
+     1230,
+     93,
+     1680
+    ],
+    "cls": 125
+   },
+   "F bay bulkhead 2": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1730,
+     1028,
+     1293
+    ],
+    "cls": 89
+   },
+   "F bay deck zone": {
+    "life_h": 569584,
+    "stress_reserve": 2.86,
+    "one_side_h": 264185,
+    "at": [
+     1171,
+     1028,
+     1275
+    ],
+    "cls": 86
+   },
+   "F bay web": {
+    "life_h": 13470,
+    "stress_reserve": 1.35,
+    "one_side_h": 7127,
+    "at": [
+     949,
+     1045,
+     1590
+    ],
+    "cls": 89
+   },
+   "F bottom deck": {
+    "life_h": 35814,
+    "stress_reserve": 1.64,
+    "one_side_h": 19758,
+    "at": [
+     3380,
+     -1027,
+     1275
+    ],
+    "cls": 125
+   },
+   "F bottom strip": {
+    "life_h": 23044137,
+    "stress_reserve": 5.99,
+    "one_side_h": 7681379,
+    "at": [
+     1243,
+     -169,
+     1275
+    ],
+    "cls": 89
+   },
+   "F bulkhead -1.16": {
+    "life_h": 121225,
+    "stress_reserve": 2.1,
+    "one_side_h": 69588,
+    "at": [
+     -1160,
+     356,
+     1864
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37": {
+    "life_h": 126013,
+    "stress_reserve": 2.11,
+    "one_side_h": 48876,
+    "at": [
+     -1368,
+     -280,
+     2028
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37 rim": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     195,
+     1841
+    ],
+    "cls": 125
+   },
+   "F bulkhead 0.15": {
+    "life_h": 6770,
+    "stress_reserve": 1.18,
+    "one_side_h": 2671,
+    "at": [
+     150,
+     -141,
+     1802
+    ],
+    "cls": 125
+   },
+   "F bulkhead 1.85": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1850,
+     -301,
+     1853
+    ],
+    "cls": 89
+   },
+   "F bulkhead 3.40": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     3400,
+     -1027,
+     2107
+    ],
+    "cls": 125
+   },
+   "F deck strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1384,
+     -281,
+     2125
+    ],
+    "cls": 125
+   },
+   "F side web": {
+    "life_h": 16678,
+    "stress_reserve": 1.41,
+    "one_side_h": 8382,
+    "at": [
+     3380,
+     -1045,
+     2107
+    ],
+    "cls": 125
+   },
+   "F stiffener": {
+    "life_h": 699060,
+    "stress_reserve": 2.97,
+    "one_side_h": 362002,
+    "at": [
+     -918,
+     -700,
+     2116
+    ],
+    "cls": 89
+   },
+   "F top deck": {
+    "life_h": 29132,
+    "stress_reserve": 1.58,
+    "one_side_h": 14855,
+    "at": [
+     3380,
+     1027,
+     2125
+    ],
+    "cls": 125
+   },
+   "N bulkhead insert": {
+    "life_h": 3931,
+    "stress_reserve": 1.06,
+    "one_side_h": 1421,
+    "at": [
+     1230,
+     -166,
+     2090
+    ],
+    "cls": 85
+   },
+   "N cross web": {
+    "life_h": 4598,
+    "stress_reserve": 1.09,
+    "one_side_h": 1594,
+    "at": [
+     1180,
+     197,
+     1878
+    ],
+    "cls": 89
+   },
+   "N cross web, rear": {
+    "life_h": 28221,
+    "stress_reserve": 1.57,
+    "one_side_h": 10990,
+    "at": [
+     -675,
+     194,
+     1877
+    ],
+    "cls": 87
+   },
+   "N deck insert": {
+    "life_h": 3138,
+    "stress_reserve": 1.01,
+    "one_side_h": 1472,
+    "at": [
+     -840,
+     696,
+     2125
+    ],
+    "cls": 89
+   },
+   "N deck nose": {
+    "life_h": 13192,
+    "stress_reserve": 1.34,
+    "one_side_h": 6305,
+    "at": [
+     1263,
+     -149,
+     2125
+    ],
+    "cls": 83
+   },
+   "N side doubler, cab side": {
+    "life_h": 2673048,
+    "stress_reserve": 3.89,
+    "one_side_h": 891016,
+    "at": [
+     -697,
+     1045,
+     2057
+    ],
+    "cls": 89
+   },
+   "N web flange": {
+    "life_h": 1322,
+    "stress_reserve": 0.85,
+    "one_side_h": 840,
+    "at": [
+     1191,
+     -301,
+     1865
+    ],
+    "cls": 89
+   },
+   "N web under tower": {
+    "life_h": 4133,
+    "stress_reserve": 1.07,
+    "one_side_h": 2565,
+    "at": [
+     1191,
+     -262,
+     1882
+    ],
+    "cls": 89
+   },
+   "cab beam flange": {
+    "life_h": 120352,
+    "stress_reserve": 2.09,
+    "one_side_h": 42390,
+    "at": [
+     1027,
+     315,
+     2450
+    ],
+    "cls": 83
+   },
+   "cab beam web": {
+    "life_h": 3516,
+    "stress_reserve": 1.03,
+    "one_side_h": 1211,
+    "at": [
+     1075,
+     -376,
+     2168
+    ],
+    "cls": 84
+   },
+   "cab beam web, rear": {
+    "life_h": 2670,
+    "stress_reserve": 0.98,
+    "one_side_h": 1174,
+    "at": [
+     -675,
+     623,
+     2369
+    ],
+    "cls": 76
+   },
+   "cab outrigger": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -675,
+     1064,
+     2192
+    ],
+    "cls": 87
+   },
+   "cross plate": {
+    "life_h": 30906,
+    "stress_reserve": 1.59,
+    "one_side_h": 13364,
+    "at": [
+     500,
+     14,
+     2133
+    ],
+    "cls": 89
+   },
+   "front plate": {
+    "life_h": 1350,
+    "stress_reserve": 0.85,
+    "one_side_h": 639,
+    "at": [
+     1180,
+     -218,
+     2521
+    ],
+    "cls": 79
+   },
+   "lug": {
+    "life_h": 482,
+    "stress_reserve": 0.69,
+    "one_side_h": 213,
+    "at": [
+     1268,
+     -234,
+     2165
+    ],
+    "cls": 72
+   },
+   "lug rib": {
+    "life_h": 27835,
+    "stress_reserve": 1.56,
+    "one_side_h": 11322,
+    "at": [
+     1229,
+     185,
+     2321
+    ],
+    "cls": 74
+   },
+   "lug tail": {
+    "life_h": 16734,
+    "stress_reserve": 1.41,
+    "one_side_h": 6103,
+    "at": [
+     910,
+     214,
+     2945
+    ],
+    "cls": 86
+   },
+   "mount rib": {
+    "life_h": 56553,
+    "stress_reserve": 1.8,
+    "one_side_h": 34343,
+    "at": [
+     -631,
+     720,
+     2357
+    ],
+    "cls": 87
+   },
+   "rear plate": {
+    "life_h": 76591,
+    "stress_reserve": 1.91,
+    "one_side_h": 31866,
+    "at": [
+     -675,
+     200,
+     2435
+    ],
+    "cls": 86
+   },
+   "side plate": {
+    "life_h": 20919,
+    "stress_reserve": 1.47,
+    "one_side_h": 7474,
+    "at": [
+     1162,
+     -1045,
+     2138
+    ],
+    "cls": 89
+   },
+   "swing anchor": {
+    "life_h": 82,
+    "stress_reserve": 0.49,
+    "one_side_h": 59,
+    "at": [
+     -701,
+     593,
+     2190
+    ],
+    "cls": 79
+   },
+   "torso deck": {
+    "life_h": 90706,
+    "stress_reserve": 1.98,
+    "one_side_h": 30313,
+    "at": [
+     -410,
+     277,
+     2450
+    ],
+    "cls": 89
+   },
+   "torso deck, front": {
+    "life_h": 1361,
+    "stress_reserve": 0.85,
+    "one_side_h": 604,
+    "at": [
+     1140,
+     307,
+     2450
+    ],
+    "cls": 81
+   },
+   "tower back": {
+    "life_h": 4429,
+    "stress_reserve": 1.08,
+    "one_side_h": 1968,
+    "at": [
+     -623,
+     244,
+     2481
+    ],
+    "cls": 89
+   },
+   "tower plate": {
+    "life_h": 2624,
+    "stress_reserve": 0.97,
+    "one_side_h": 1067,
+    "at": [
+     -453,
+     262,
+     2467
+    ],
+    "cls": 89
+   },
+   "tower plate, front": {
+    "life_h": 632,
+    "stress_reserve": 0.73,
+    "one_side_h": 292,
+    "at": [
+     1110,
+     -262,
+     2495
+    ],
+    "cls": 79
+   },
+   "upper swing pin": {
+    "life_h": 12330,
+    "stress_reserve": 1.33,
+    "one_side_h": 12330,
+    "at": [
+     1450,
+     0,
+     3050
+    ],
+    "cls": 160
+   },
+   "lower swing pin": {
+    "life_h": 11032,
+    "stress_reserve": 1.3,
+    "one_side_h": 9944,
+    "at": [
+     1450,
+     0,
+     2270
+    ],
+    "cls": 160
+   },
+   "shoulder pin L": {
+    "life_h": 75509,
+    "stress_reserve": 1.91,
+    "one_side_h": 75509,
+    "at": [
+     1900,
+     284,
+     3000
+    ],
+    "cls": 160
+   },
+   "shoulder pin R": {
+    "life_h": 79255,
+    "stress_reserve": 1.92,
+    "one_side_h": 79255,
+    "at": [
+     1900,
+     -284,
+     3000
+    ],
+    "cls": 160
+   },
+   "lift base pin L": {
+    "life_h": 6175,
+    "stress_reserve": 1.16,
+    "one_side_h": 6175,
+    "at": [
+     2440,
+     440,
+     2410
+    ],
+    "cls": 160
+   },
+   "lift base pin R": {
+    "life_h": 6175,
+    "stress_reserve": 1.16,
+    "one_side_h": 6175,
+    "at": [
+     2440,
+     -440,
+     2410
+    ],
+    "cls": 160
+   }
+  },
+  "torso t3 life nominal, pins loose": {
+   "F bay bulkhead 1": {
+    "life_h": 13828,
+    "stress_reserve": 1.36,
+    "one_side_h": 4756,
+    "at": [
+     1230,
+     93,
+     1680
+    ],
+    "cls": 125
+   },
+   "F bay bulkhead 2": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1730,
+     1028,
+     1293
+    ],
+    "cls": 89
+   },
+   "F bay deck zone": {
+    "life_h": 156321,
+    "stress_reserve": 2.2,
+    "one_side_h": 77543,
+    "at": [
+     1171,
+     1028,
+     1275
+    ],
+    "cls": 86
+   },
+   "F bay web": {
+    "life_h": 7029,
+    "stress_reserve": 1.19,
+    "one_side_h": 3952,
+    "at": [
+     949,
+     1045,
+     1590
+    ],
+    "cls": 89
+   },
+   "F bottom deck": {
+    "life_h": 17230,
+    "stress_reserve": 1.42,
+    "one_side_h": 9817,
+    "at": [
+     3380,
+     -1027,
+     1275
+    ],
+    "cls": 125
+   },
+   "F bottom strip": {
+    "life_h": 3214728,
+    "stress_reserve": 4.04,
+    "one_side_h": 1135181,
+    "at": [
+     1243,
+     -169,
+     1275
+    ],
+    "cls": 89
+   },
+   "F bulkhead -1.16": {
+    "life_h": 44421,
+    "stress_reserve": 1.71,
+    "one_side_h": 26359,
+    "at": [
+     -1160,
+     356,
+     1864
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37": {
+    "life_h": 46646,
+    "stress_reserve": 1.73,
+    "one_side_h": 19886,
+    "at": [
+     -1368,
+     -280,
+     2028
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37 rim": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     195,
+     1841
+    ],
+    "cls": 125
+   },
+   "F bulkhead 0.15": {
+    "life_h": 3917,
+    "stress_reserve": 1.05,
+    "one_side_h": 1593,
+    "at": [
+     150,
+     -141,
+     1802
+    ],
+    "cls": 125
+   },
+   "F bulkhead 1.85": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1850,
+     -301,
+     1853
+    ],
+    "cls": 89
+   },
+   "F bulkhead 3.40": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     3400,
+     -1027,
+     2107
+    ],
+    "cls": 125
+   },
+   "F deck strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1384,
+     -281,
+     2125
+    ],
+    "cls": 125
+   },
+   "F side web": {
+    "life_h": 8848,
+    "stress_reserve": 1.24,
+    "one_side_h": 4586,
+    "at": [
+     3380,
+     -1045,
+     2107
+    ],
+    "cls": 125
+   },
+   "F stiffener": {
+    "life_h": 165781,
+    "stress_reserve": 2.23,
+    "one_side_h": 98197,
+    "at": [
+     -918,
+     700,
+     2116
+    ],
+    "cls": 89
+   },
+   "F top deck": {
+    "life_h": 14229,
+    "stress_reserve": 1.37,
+    "one_side_h": 7533,
+    "at": [
+     3380,
+     1027,
+     2125
+    ],
+    "cls": 125
+   },
+   "N bulkhead insert": {
+    "life_h": 2468,
+    "stress_reserve": 0.96,
+    "one_side_h": 912,
+    "at": [
+     1230,
+     -166,
+     2090
+    ],
+    "cls": 85
+   },
+   "N cross web": {
+    "life_h": 2860,
+    "stress_reserve": 0.99,
+    "one_side_h": 1010,
+    "at": [
+     1180,
+     197,
+     1878
+    ],
+    "cls": 89
+   },
+   "N cross web, rear": {
+    "life_h": 13825,
+    "stress_reserve": 1.36,
+    "one_side_h": 5619,
+    "at": [
+     -675,
+     194,
+     1877
+    ],
+    "cls": 87
+   },
+   "N deck insert": {
+    "life_h": 1974,
+    "stress_reserve": 0.92,
+    "one_side_h": 961,
+    "at": [
+     -840,
+     696,
+     2125
+    ],
+    "cls": 89
+   },
+   "N deck nose": {
+    "life_h": 7285,
+    "stress_reserve": 1.19,
+    "one_side_h": 3587,
+    "at": [
+     1263,
+     -149,
+     2125
+    ],
+    "cls": 83
+   },
+   "N side doubler, cab side": {
+    "life_h": 623646,
+    "stress_reserve": 2.91,
+    "one_side_h": 207882,
+    "at": [
+     -697,
+     1045,
+     2057
+    ],
+    "cls": 89
+   },
+   "N web flange": {
+    "life_h": 877,
+    "stress_reserve": 0.78,
+    "one_side_h": 565,
+    "at": [
+     1191,
+     -301,
+     1865
+    ],
+    "cls": 89
+   },
+   "N web under tower": {
+    "life_h": 2433,
+    "stress_reserve": 0.96,
+    "one_side_h": 1561,
+    "at": [
+     1191,
+     -262,
+     1882
+    ],
+    "cls": 89
+   },
+   "cab beam flange": {
+    "life_h": 48851,
+    "stress_reserve": 1.75,
+    "one_side_h": 17864,
+    "at": [
+     1027,
+     315,
+     2450
+    ],
+    "cls": 83
+   },
+   "cab beam web": {
+    "life_h": 2239,
+    "stress_reserve": 0.94,
+    "one_side_h": 785,
+    "at": [
+     1075,
+     -376,
+     2168
+    ],
+    "cls": 84
+   },
+   "cab beam web, rear": {
+    "life_h": 1745,
+    "stress_reserve": 0.9,
+    "one_side_h": 797,
+    "at": [
+     -675,
+     623,
+     2369
+    ],
+    "cls": 76
+   },
+   "cab outrigger": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -675,
+     1064,
+     2192
+    ],
+    "cls": 87
+   },
+   "cross plate": {
+    "life_h": 14422,
+    "stress_reserve": 1.37,
+    "one_side_h": 6624,
+    "at": [
+     500,
+     14,
+     2133
+    ],
+    "cls": 89
+   },
+   "front plate": {
+    "life_h": 886,
+    "stress_reserve": 0.78,
+    "one_side_h": 427,
+    "at": [
+     1180,
+     -218,
+     2521
+    ],
+    "cls": 79
+   },
+   "lug": {
+    "life_h": 344,
+    "stress_reserve": 0.65,
+    "one_side_h": 152,
+    "at": [
+     1268,
+     -234,
+     2165
+    ],
+    "cls": 72
+   },
+   "lug rib": {
+    "life_h": 14727,
+    "stress_reserve": 1.37,
+    "one_side_h": 5807,
+    "at": [
+     1229,
+     185,
+     2321
+    ],
+    "cls": 74
+   },
+   "lug tail": {
+    "life_h": 8740,
+    "stress_reserve": 1.24,
+    "one_side_h": 3281,
+    "at": [
+     910,
+     214,
+     2945
+    ],
+    "cls": 86
+   },
+   "mount rib": {
+    "life_h": 28688,
+    "stress_reserve": 1.57,
+    "one_side_h": 18236,
+    "at": [
+     -631,
+     720,
+     2357
+    ],
+    "cls": 87
+   },
+   "rear plate": {
+    "life_h": 31352,
+    "stress_reserve": 1.6,
+    "one_side_h": 13974,
+    "at": [
+     -675,
+     200,
+     2435
+    ],
+    "cls": 86
+   },
+   "side plate": {
+    "life_h": 11073,
+    "stress_reserve": 1.3,
+    "one_side_h": 4100,
+    "at": [
+     1162,
+     -1045,
+     2138
+    ],
+    "cls": 89
+   },
+   "swing anchor": {
+    "life_h": 61,
+    "stress_reserve": 0.46,
+    "one_side_h": 44,
+    "at": [
+     -701,
+     593,
+     2190
+    ],
+    "cls": 79
+   },
+   "torso deck": {
+    "life_h": 40318,
+    "stress_reserve": 1.68,
+    "one_side_h": 13584,
+    "at": [
+     -410,
+     277,
+     2450
+    ],
+    "cls": 89
+   },
+   "torso deck, front": {
+    "life_h": 896,
+    "stress_reserve": 0.79,
+    "one_side_h": 406,
+    "at": [
+     1139,
+     -309,
+     2450
+    ],
+    "cls": 81
+   },
+   "tower back": {
+    "life_h": 2672,
+    "stress_reserve": 0.98,
+    "one_side_h": 1227,
+    "at": [
+     -623,
+     244,
+     2481
+    ],
+    "cls": 89
+   },
+   "tower plate": {
+    "life_h": 1665,
+    "stress_reserve": 0.89,
+    "one_side_h": 698,
+    "at": [
+     -453,
+     262,
+     2467
+    ],
+    "cls": 89
+   },
+   "tower plate, front": {
+    "life_h": 425,
+    "stress_reserve": 0.68,
+    "one_side_h": 199,
+    "at": [
+     1110,
+     -262,
+     2495
+    ],
+    "cls": 79
+   },
+   "upper swing pin": {
+    "life_h": 4941,
+    "stress_reserve": 1.1,
+    "one_side_h": 4934,
+    "at": [
+     1450,
+     0,
+     3050
+    ],
+    "cls": 160
+   },
+   "lower swing pin": {
+    "life_h": 4513,
+    "stress_reserve": 1.09,
+    "one_side_h": 4143,
+    "at": [
+     1450,
+     0,
+     2270
+    ],
+    "cls": 160
+   },
+   "shoulder pin L": {
+    "life_h": 190379,
+    "stress_reserve": 2.29,
+    "one_side_h": 190379,
+    "at": [
+     1900,
+     284,
+     3000
+    ],
+    "cls": 160
+   },
+   "shoulder pin R": {
+    "life_h": 213193,
+    "stress_reserve": 2.35,
+    "one_side_h": 213193,
+    "at": [
+     1900,
+     -284,
+     3000
+    ],
+    "cls": 160
+   },
+   "lift base pin L": {
+    "life_h": 3350,
+    "stress_reserve": 1.02,
+    "one_side_h": 3350,
+    "at": [
+     2440,
+     440,
+     2410
+    ],
+    "cls": 160
+   },
+   "lift base pin R": {
+    "life_h": 3350,
+    "stress_reserve": 1.02,
+    "one_side_h": 3350,
+    "at": [
+     2440,
+     -440,
+     2410
+    ],
+    "cls": 160
+   }
+  },
+  "torso t4 life nominal, pins tight": {
+   "F bay bulkhead 1": {
+    "life_h": 65823,
+    "stress_reserve": 1.85,
+    "one_side_h": 24435,
+    "at": [
+     1230,
+     126,
+     1659
+    ],
+    "cls": 125
+   },
+   "F bay bulkhead 2": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1730,
+     1028,
+     1293
+    ],
+    "cls": 89
+   },
+   "F bay deck zone": {
+    "life_h": 2213427,
+    "stress_reserve": 3.75,
+    "one_side_h": 945228,
+    "at": [
+     1171,
+     1028,
+     1275
+    ],
+    "cls": 86
+   },
+   "F bay web": {
+    "life_h": 34845,
+    "stress_reserve": 1.63,
+    "one_side_h": 20063,
+    "at": [
+     905,
+     -1045,
+     1763
+    ],
+    "cls": 89
+   },
+   "F bottom deck": {
+    "life_h": 39224,
+    "stress_reserve": 1.67,
+    "one_side_h": 21380,
+    "at": [
+     3380,
+     -1027,
+     1275
+    ],
+    "cls": 125
+   },
+   "F bottom strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1243,
+     -169,
+     1275
+    ],
+    "cls": 89
+   },
+   "F bulkhead -1.16": {
+    "life_h": 197847,
+    "stress_reserve": 2.31,
+    "one_side_h": 108728,
+    "at": [
+     -1160,
+     356,
+     1864
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37": {
+    "life_h": 5240,
+    "stress_reserve": 1.12,
+    "one_side_h": 2741,
+    "at": [
+     -1368,
+     -276,
+     2023
+    ],
+    "cls": 89
+   },
+   "F bulkhead -1.37 rim": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     204,
+     1837
+    ],
+    "cls": 125
+   },
+   "F bulkhead 0.15": {
+    "life_h": 12413,
+    "stress_reserve": 1.33,
+    "one_side_h": 4931,
+    "at": [
+     150,
+     -140,
+     1804
+    ],
+    "cls": 125
+   },
+   "F bulkhead 1.85": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     1850,
+     284,
+     1849
+    ],
+    "cls": 89
+   },
+   "F bulkhead 3.40": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     3400,
+     -1027,
+     2107
+    ],
+    "cls": 125
+   },
+   "F deck strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1387,
+     -279,
+     2125
+    ],
+    "cls": 125
+   },
+   "F side web": {
+    "life_h": 18757,
+    "stress_reserve": 1.44,
+    "one_side_h": 9193,
+    "at": [
+     3380,
+     -1045,
+     2107
+    ],
+    "cls": 125
+   },
+   "F stiffener": {
+    "life_h": 169631,
+    "stress_reserve": 2.24,
+    "one_side_h": 106746,
+    "at": [
+     -915,
+     -700,
+     2047
+    ],
+    "cls": 89
+   },
+   "F top deck": {
+    "life_h": 33964,
+    "stress_reserve": 1.62,
+    "one_side_h": 16740,
+    "at": [
+     3380,
+     1027,
+     2125
+    ],
+    "cls": 125
+   },
+   "N bulkhead insert": {
+    "life_h": 7387,
+    "stress_reserve": 1.2,
+    "one_side_h": 2580,
+    "at": [
+     1230,
+     -164,
+     2092
+    ],
+    "cls": 83
+   },
+   "N cross web": {
+    "life_h": 7566,
+    "stress_reserve": 1.2,
+    "one_side_h": 2541,
+    "at": [
+     1180,
+     -179,
+     1881
+    ],
+    "cls": 89
+   },
+   "N cross web, rear": {
+    "life_h": 63296,
+    "stress_reserve": 1.84,
+    "one_side_h": 26715,
+    "at": [
+     -675,
+     351,
+     1882
+    ],
+    "cls": 87
+   },
+   "N deck insert": {
+    "life_h": 6586,
+    "stress_reserve": 1.17,
+    "one_side_h": 2702,
+    "at": [
+     -856,
+     -696,
+     2125
+    ],
+    "cls": 89
+   },
+   "N deck nose": {
+    "life_h": 16762,
+    "stress_reserve": 1.41,
+    "one_side_h": 8187,
+    "at": [
+     1263,
+     -149,
+     2125
+    ],
+    "cls": 83
+   },
+   "N side doubler, cab side": {
+    "life_h": 741890,
+    "stress_reserve": 3.01,
+    "one_side_h": 247297,
+    "at": [
+     -734,
+     1045,
+     2108
+    ],
+    "cls": 89
+   },
+   "N web flange": {
+    "life_h": 7111,
+    "stress_reserve": 1.19,
+    "one_side_h": 4258,
+    "at": [
+     1162,
+     -317,
+     1865
+    ],
+    "cls": 89
+   },
+   "N web under tower": {
+    "life_h": 70571,
+    "stress_reserve": 1.88,
+    "one_side_h": 44170,
+    "at": [
+     1162,
+     -262,
+     1882
+    ],
+    "cls": 89
+   },
+   "cab beam flange": {
+    "life_h": 31954,
+    "stress_reserve": 1.61,
+    "one_side_h": 11302,
+    "at": [
+     1024,
+     -317,
+     2450
+    ],
+    "cls": 83
+   },
+   "cab beam web": {
+    "life_h": 4905,
+    "stress_reserve": 1.1,
+    "one_side_h": 1679,
+    "at": [
+     1075,
+     -614,
+     2168
+    ],
+    "cls": 81
+   },
+   "cab beam web, rear": {
+    "life_h": 82856,
+    "stress_reserve": 1.94,
+    "one_side_h": 36790,
+    "at": [
+     -675,
+     637,
+     2402
+    ],
+    "cls": 74
+   },
+   "cab outrigger": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -675,
+     1064,
+     2192
+    ],
+    "cls": 87
+   },
+   "cross plate": {
+    "life_h": 265498,
+    "stress_reserve": 2.45,
+    "one_side_h": 88499,
+    "at": [
+     500,
+     198,
+     2373
+    ],
+    "cls": 89
+   },
+   "front plate": {
+    "life_h": 6081,
+    "stress_reserve": 1.15,
+    "one_side_h": 2069,
+    "at": [
+     1180,
+     -649,
+     2369
+    ],
+    "cls": 125
+   },
+   "mount rib": {
+    "life_h": 1162793,
+    "stress_reserve": 3.29,
+    "one_side_h": 606491,
+    "at": [
+     -628,
+     720,
+     2334
+    ],
+    "cls": 87
+   },
+   "nose front": {
+    "life_h": 13873,
+    "stress_reserve": 1.36,
+    "one_side_h": 5779,
+    "at": [
+     1180,
+     -197,
+     2511
+    ],
+    "cls": 89
+   },
+   "nose lug": {
+    "life_h": 4793,
+    "stress_reserve": 1.1,
+    "one_side_h": 1853,
+    "at": [
+     1315,
+     222,
+     2158
+    ],
+    "cls": 89
+   },
+   "nose lug rib": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     931,
+     -185,
+     2300
+    ],
+    "cls": 89
+   },
+   "nose lug tail": {
+    "life_h": 67657,
+    "stress_reserve": 1.86,
+    "one_side_h": 25020,
+    "at": [
+     910,
+     214,
+     3162
+    ],
+    "cls": 89
+   },
+   "nose tower side": {
+    "life_h": 3705,
+    "stress_reserve": 1.04,
+    "one_side_h": 1609,
+    "at": [
+     1109,
+     262,
+     2502
+    ],
+    "cls": 89
+   },
+   "rear plate": {
+    "life_h": 193197,
+    "stress_reserve": 2.3,
+    "one_side_h": 72538,
+    "at": [
+     -675,
+     200,
+     2435
+    ],
+    "cls": 86
+   },
+   "side plate": {
+    "life_h": 32445,
+    "stress_reserve": 1.61,
+    "one_side_h": 11014,
+    "at": [
+     1167,
+     1045,
+     2142
+    ],
+    "cls": 89
+   },
+   "swing anchor": {
+    "life_h": 327090,
+    "stress_reserve": 2.56,
+    "one_side_h": 203609,
+    "at": [
+     -717,
+     565,
+     2350
+    ],
+    "cls": 76
+   },
+   "torso deck": {
+    "life_h": 186623,
+    "stress_reserve": 2.28,
+    "one_side_h": 62208,
+    "at": [
+     -403,
+     277,
+     2450
+    ],
+    "cls": 89
+   },
+   "torso deck, front": {
+    "life_h": 2539,
+    "stress_reserve": 0.97,
+    "one_side_h": 1019,
+    "at": [
+     1117,
+     -311,
+     2450
+    ],
+    "cls": 78
+   },
+   "tower back": {
+    "life_h": 10590,
+    "stress_reserve": 1.29,
+    "one_side_h": 4373,
+    "at": [
+     -623,
+     244,
+     2482
+    ],
+    "cls": 89
+   },
+   "tower plate": {
+    "life_h": 5086,
+    "stress_reserve": 1.11,
+    "one_side_h": 1969,
+    "at": [
+     -478,
+     262,
+     2483
+    ],
+    "cls": 86
+   },
+   "upper swing pin": {
+    "life_h": 12330,
+    "stress_reserve": 1.33,
+    "one_side_h": 12330,
+    "at": [
+     1450,
+     0,
+     3050
+    ],
+    "cls": 160
+   },
+   "lower swing pin": {
+    "life_h": 11032,
+    "stress_reserve": 1.3,
+    "one_side_h": 9944,
+    "at": [
+     1450,
+     0,
+     2270
+    ],
+    "cls": 160
+   },
+   "shoulder pin L": {
+    "life_h": 75509,
+    "stress_reserve": 1.91,
+    "one_side_h": 75509,
+    "at": [
+     1900,
+     284,
+     3000
+    ],
+    "cls": 160
+   },
+   "shoulder pin R": {
+    "life_h": 79255,
+    "stress_reserve": 1.92,
+    "one_side_h": 79255,
+    "at": [
+     1900,
+     -284,
+     3000
+    ],
+    "cls": 160
+   },
+   "lift base pin L": {
+    "life_h": 6175,
+    "stress_reserve": 1.16,
+    "one_side_h": 6175,
+    "at": [
+     2440,
+     440,
+     2410
+    ],
+    "cls": 160
+   },
+   "lift base pin R": {
+    "life_h": 6175,
+    "stress_reserve": 1.16,
+    "one_side_h": 6175,
+    "at": [
+     2440,
+     -440,
+     2410
+    ],
+    "cls": 160
+   }
+  },
+  "torso t4 life nominal, pins loose": {
+   "F bay bulkhead 1": {
+    "life_h": 27647,
+    "stress_reserve": 1.56,
+    "one_side_h": 11172,
+    "at": [
+     1230,
+     126,
+     1659
+    ],
+    "cls": 125
+   },
+   "F bay bulkhead 2": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1730,
+     1028,
+     1293
+    ],
+    "cls": 89
+   },
+   "F bay deck zone": {
+    "life_h": 426694,
+    "stress_reserve": 2.7,
+    "one_side_h": 200284,
+    "at": [
+     1171,
+     1028,
+     1275
+    ],
+    "cls": 86
+   },
+   "F bay web": {
+    "life_h": 16211,
+    "stress_reserve": 1.4,
+    "one_side_h": 9534,
+    "at": [
+     905,
+     -1045,
+     1763
+    ],
+    "cls": 89
+   },
+   "F bottom deck": {
+    "life_h": 18554,
+    "stress_reserve": 1.44,
+    "one_side_h": 10470,
+    "at": [
+     3380,
+     -1027,
+     1275
+    ],
+    "cls": 125
+   },
+   "F bottom strip": {
+    "life_h": 14338294,
+    "stress_reserve": 5.44,
+    "one_side_h": 4779431,
+    "at": [
+     1243,
+     -169,
+     1275
+    ],
+    "cls": 89
+   },
+   "F bulkhead -1.16": {
+    "life_h": 64040,
+    "stress_reserve": 1.84,
+    "one_side_h": 37162,
+    "at": [
+     -1160,
+     356,
+     1864
+    ],
+    "cls": 125
+   },
+   "F bulkhead -1.37": {
+    "life_h": 2965,
+    "stress_reserve": 1.0,
+    "one_side_h": 1631,
+    "at": [
+     -1368,
+     -276,
+     2023
+    ],
+    "cls": 89
+   },
+   "F bulkhead -1.37 rim": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1368,
+     204,
+     1837
+    ],
+    "cls": 125
+   },
+   "F bulkhead 0.15": {
+    "life_h": 6695,
+    "stress_reserve": 1.17,
+    "one_side_h": 2745,
+    "at": [
+     150,
+     -140,
+     1804
+    ],
+    "cls": 125
+   },
+   "F bulkhead 1.85": {
+    "life_h": 235243739,
+    "stress_reserve": 9.53,
+    "one_side_h": 78414580,
+    "at": [
+     1850,
+     284,
+     1849
+    ],
+    "cls": 89
+   },
+   "F bulkhead 3.40": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     3400,
+     -1027,
+     2107
+    ],
+    "cls": 125
+   },
+   "F deck strip": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -1387,
+     -279,
+     2125
+    ],
+    "cls": 125
+   },
+   "F side web": {
+    "life_h": 9807,
+    "stress_reserve": 1.27,
+    "one_side_h": 4978,
+    "at": [
+     3380,
+     -1045,
+     2107
+    ],
+    "cls": 125
+   },
+   "F stiffener": {
+    "life_h": 57084,
+    "stress_reserve": 1.8,
+    "one_side_h": 36122,
+    "at": [
+     -915,
+     -700,
+     2047
+    ],
+    "cls": 89
+   },
+   "F top deck": {
+    "life_h": 16261,
+    "stress_reserve": 1.4,
+    "one_side_h": 8358,
+    "at": [
+     3380,
+     1027,
+     2125
+    ],
+    "cls": 125
+   },
+   "N bulkhead insert": {
+    "life_h": 4358,
+    "stress_reserve": 1.08,
+    "one_side_h": 1553,
+    "at": [
+     1230,
+     -164,
+     2092
+    ],
+    "cls": 83
+   },
+   "N cross web": {
+    "life_h": 4504,
+    "stress_reserve": 1.08,
+    "one_side_h": 1530,
+    "at": [
+     1180,
+     -179,
+     1881
+    ],
+    "cls": 89
+   },
+   "N cross web, rear": {
+    "life_h": 26807,
+    "stress_reserve": 1.55,
+    "one_side_h": 11857,
+    "at": [
+     -675,
+     351,
+     1882
+    ],
+    "cls": 87
+   },
+   "N deck insert": {
+    "life_h": 3920,
+    "stress_reserve": 1.05,
+    "one_side_h": 1654,
+    "at": [
+     -856,
+     -696,
+     2125
+    ],
+    "cls": 89
+   },
+   "N deck nose": {
+    "life_h": 8968,
+    "stress_reserve": 1.24,
+    "one_side_h": 4523,
+    "at": [
+     1263,
+     -149,
+     2125
+    ],
+    "cls": 83
+   },
+   "N side doubler, cab side": {
+    "life_h": 219550,
+    "stress_reserve": 2.36,
+    "one_side_h": 73755,
+    "at": [
+     -734,
+     1045,
+     2108
+    ],
+    "cls": 89
+   },
+   "N web flange": {
+    "life_h": 3979,
+    "stress_reserve": 1.06,
+    "one_side_h": 2468,
+    "at": [
+     1162,
+     -317,
+     1865
+    ],
+    "cls": 89
+   },
+   "N web under tower": {
+    "life_h": 27415,
+    "stress_reserve": 1.56,
+    "one_side_h": 18459,
+    "at": [
+     1162,
+     -262,
+     1882
+    ],
+    "cls": 89
+   },
+   "cab beam flange": {
+    "life_h": 15836,
+    "stress_reserve": 1.39,
+    "one_side_h": 5768,
+    "at": [
+     1024,
+     -317,
+     2450
+    ],
+    "cls": 83
+   },
+   "cab beam web": {
+    "life_h": 3033,
+    "stress_reserve": 1.0,
+    "one_side_h": 1057,
+    "at": [
+     1075,
+     -614,
+     2168
+    ],
+    "cls": 81
+   },
+   "cab beam web, rear": {
+    "life_h": 36554,
+    "stress_reserve": 1.65,
+    "one_side_h": 17193,
+    "at": [
+     -675,
+     637,
+     2402
+    ],
+    "cls": 74
+   },
+   "cab outrigger": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     -675,
+     1064,
+     2192
+    ],
+    "cls": 87
+   },
+   "cross plate": {
+    "life_h": 92916,
+    "stress_reserve": 1.99,
+    "one_side_h": 30972,
+    "at": [
+     500,
+     198,
+     2373
+    ],
+    "cls": 89
+   },
+   "front plate": {
+    "life_h": 3697,
+    "stress_reserve": 1.04,
+    "one_side_h": 1277,
+    "at": [
+     1180,
+     -649,
+     2369
+    ],
+    "cls": 125
+   },
+   "mount rib": {
+    "life_h": 305762,
+    "stress_reserve": 2.52,
+    "one_side_h": 166691,
+    "at": [
+     -628,
+     720,
+     2334
+    ],
+    "cls": 87
+   },
+   "nose front": {
+    "life_h": 7367,
+    "stress_reserve": 1.2,
+    "one_side_h": 3178,
+    "at": [
+     1180,
+     -197,
+     2511
+    ],
+    "cls": 89
+   },
+   "nose lug": {
+    "life_h": 2995,
+    "stress_reserve": 1.0,
+    "one_side_h": 1185,
+    "at": [
+     1315,
+     222,
+     2158
+    ],
+    "cls": 89
+   },
+   "nose lug rib": {
+    "life_h": 3000000000000,
+    "stress_reserve": 63.1,
+    "one_side_h": 3000000000000,
+    "at": [
+     931,
+     -185,
+     2300
+    ],
+    "cls": 89
+   },
+   "nose lug tail": {
+    "life_h": 28464,
+    "stress_reserve": 1.57,
+    "one_side_h": 11073,
+    "at": [
+     910,
+     214,
+     3162
+    ],
+    "cls": 89
+   },
+   "nose tower side": {
+    "life_h": 2267,
+    "stress_reserve": 0.95,
+    "one_side_h": 1016,
+    "at": [
+     1109,
+     262,
+     2502
+    ],
+    "cls": 89
+   },
+   "rear plate": {
+    "life_h": 66491,
+    "stress_reserve": 1.86,
+    "one_side_h": 26884,
+    "at": [
+     -675,
+     200,
+     2435
+    ],
+    "cls": 86
+   },
+   "side plate": {
+    "life_h": 16533,
+    "stress_reserve": 1.41,
+    "one_side_h": 5711,
+    "at": [
+     1167,
+     1045,
+     2142
+    ],
+    "cls": 89
+   },
+   "swing anchor": {
+    "life_h": 116221,
+    "stress_reserve": 2.08,
+    "one_side_h": 69614,
+    "at": [
+     -717,
+     565,
+     2350
+    ],
+    "cls": 76
+   },
+   "torso deck": {
+    "life_h": 72087,
+    "stress_reserve": 1.89,
+    "one_side_h": 24095,
+    "at": [
+     -403,
+     277,
+     2450
+    ],
+    "cls": 89
+   },
+   "torso deck, front": {
+    "life_h": 1615,
+    "stress_reserve": 0.88,
+    "one_side_h": 667,
+    "at": [
+     1117,
+     -311,
+     2450
+    ],
+    "cls": 78
+   },
+   "tower back": {
+    "life_h": 5848,
+    "stress_reserve": 1.14,
+    "one_side_h": 2509,
+    "at": [
+     -623,
+     244,
+     2482
+    ],
+    "cls": 89
+   },
+   "tower plate": {
+    "life_h": 3048,
+    "stress_reserve": 1.0,
+    "one_side_h": 1218,
+    "at": [
+     -478,
+     262,
+     2483
+    ],
+    "cls": 86
+   },
+   "upper swing pin": {
+    "life_h": 4941,
+    "stress_reserve": 1.1,
+    "one_side_h": 4934,
+    "at": [
+     1450,
+     0,
+     3050
+    ],
+    "cls": 160
+   },
+   "lower swing pin": {
+    "life_h": 4513,
+    "stress_reserve": 1.09,
+    "one_side_h": 4143,
+    "at": [
+     1450,
+     0,
+     2270
+    ],
+    "cls": 160
+   },
+   "shoulder pin L": {
+    "life_h": 190379,
+    "stress_reserve": 2.29,
+    "one_side_h": 190379,
+    "at": [
+     1900,
+     284,
+     3000
+    ],
+    "cls": 160
+   },
+   "shoulder pin R": {
+    "life_h": 213193,
+    "stress_reserve": 2.35,
+    "one_side_h": 213193,
+    "at": [
+     1900,
+     -284,
+     3000
+    ],
+    "cls": 160
+   },
+   "lift base pin L": {
+    "life_h": 3350,
+    "stress_reserve": 1.02,
+    "one_side_h": 3350,
+    "at": [
+     2440,
+     440,
+     2410
+    ],
+    "cls": 160
+   },
+   "lift base pin R": {
+    "life_h": 3350,
+    "stress_reserve": 1.02,
+    "one_side_h": 3350,
+    "at": [
+     2440,
+     -440,
+     2410
+    ],
+    "cls": 160
+   }
+  }
+ }
+}

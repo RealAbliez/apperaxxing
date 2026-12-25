@@ -20,5 +20,7 @@ A = read at the maker's own page. B = search excerpt only. "Knowledge" = clause 
 | S-I15 | Ti-6Al-4V: density 4 430 kg/m3, stiffness 114 GPa, yield about 830 MPa | Pins | Knowledge, TO VERIFY |
 | S-I16 | Packages A, B, C, D, G, H and phase2/loads | Masses, loads, finite element and roll models | Internal, read only |
 | S-I17 | Second study: packages A (`fe.py`, results), B, C (`arm.py`), D (`roll_frame_fe.py`, `roll3d.py`, `frame_study.py`, `visibility.py`, `stability_d.py`), E (`lower_body_results.json`), G (`design.py`, `results_mass.json`, report), H (`design.py`, poses) | Loads, geometry, masses, methods; all `ft_*.py` | Internal, read only |
+| S-I18 | Third study: packages A (`frame_mesh.py`, `fe.py`), B, C (trial_fixed_torso), D (roll loads), H (copy of its folder of 25 December: loads, vibration model, corrected scatter; its boom has changed slightly since) | Loads, plates, spectrum, gaps | Internal, read only |
+| S-I19 | Fatigue classes 100 cast and ground, 125 machined bore, 160 pin, weld class with (25/t)^0.2; spherical plain bearing 180 x 260 x 105, ISO 12240 type | `yk_check.py`, `yk_torso.py`, `yk_solid.py` | Knowledge, TO VERIFY |
 
 Liebherr and Ovako sites could not be reached from this network and I did not try to pass that. Nothing about the project or client was sent to any site.
