@@ -382,7 +382,11 @@
   "hip: one Danfoss 2CFRC60 or Sun FCDB at 28, 14 bar assumed": 110,
   "hip: the same if control starts at 10 bar": 130,
   "hip: the same if control starts at 7 bar": 156,
-  "hip: two Danfoss FR5-10 side by side, 14 each, one jammed": 79,
+  "CHOSEN hip: two Danfoss 2CFRC60 at 14 side by side, one jammed, 14 bar assumed": 69,
+  "the same if control starts at 7 bar": 92,
+  "the same if control starts at 5 bar": 106,
+  "the same at 3.2 bar, the limit for 130 l/min": 129,
+  "both cartridges of the pair jammed (two faults), 14 bar": 110,
   "knee: one 2CFRC60 at 44": 173,
   "knee level part: one 2CFRC60 at 34": 134
  },

@@ -26,6 +26,13 @@ P_('4. OTHER WAYS, 80 t, 0.8 mm nozzle'); case('foot lift 0.20 m, not 0.25',noz=
 print("  pressing before contact gains nothing: until contact the bores fill from the prefill ring anyway, and the oil that takes the time is what the ground and the leg give under load, after contact")
 P_('5. PRESSURE LEFT FOR THE SECOND CAP STAGE IN SERIES')
 for nm,q,N,rail,PS in (('level',172.,103.,175.,((1.6,H0),)),('25 deg',116.,130.,185.,[(r_,h_) for r_ in (1.3,1.5,1.7,1.87) for h_ in (1.13,1.53,1.93)])):
-    pb=max(float(stance_bar(*[np.asarray(x) for x in torques(l,np.array([r_]),np.array([h_]),0,0)[:2]],N,0.,r_,h_)['hip'][0]) for r_,h_ in PS); q5=q*1.05; ls=B['dp_sec']*(q5/200)**2+8*(q5/640)**2+7*(q5/400)**2+20*(q5/2/300)**2+10*(q5/300)**2+3*(q5/250)**2; O['p '+nm]=[round(pb),round(ls),round(rail-pb-ls)]
-    print(f"  {nm}, {N:.0f} kN: hip bore at most {pb:.0f} bar at the end, lines and valves {ls:.0f}; of {rail:.0f} bar in the dipped rail {rail-pb-ls:.0f} are left; two stages need 28 (14 each) -> {'pass' if rail-pb-ls>=28 else 'FAILS'}")
+    q=q*1.09; pb=max(float(stance_bar(*[np.asarray(x) for x in torques(l,np.array([r_]),np.array([h_]),0,0)[:2]],N,0.,r_,h_)['hip'][0]) for r_,h_ in PS); q5=q; ls=B['dp_sec']*(q5/200)**2+8*(q5/640)**2+7*(q5/400)**2+20*(q5/2/300)**2+10*(q5/300)**2+3*(q5/250)**2; O['p '+nm]=[round(pb),round(ls),round(rail-pb-ls)]
+    print(f"  {nm}, {N:.0f} kN: hip bore at most {pb:.0f} bar at the end, lines and valves {ls:.0f}; of {rail:.0f} bar in the dipped rail {rail-pb-ls:.0f} are left; two stages need 40 (they start to control at 18 to 20 bar each) -> {'pass' if rail-pb-ls>=40 else 'FAILS'}")
+P_('6. V3 CAPS AT BOTH ENDS OF THE MAKER\'S +/-10 %'); LO,HI=88*.9+28*.95,88*1.1+28*1.05; LL,LH=88*.9+56*.95+28*.95,88*1.1+56*1.05+28*1.05; O['ends']=dict(slope=[round(LO,1),round(HI,1)],level=[round(LL,1),round(LH,1)])
+print(f"  FAR1-16 is 88 l/min +/-10 % (maker's sheet), the hip pair and the 56 l/min cap +/-5 % (bench): slopes {LO:.0f} to {HI:.0f} l/min, level {LL:.0f} to {LH:.0f}. Package E ran 116 and 172 with 5 %: it must run {HI:.0f} and {LH:.0f}")
+for m in (76.5,78.,80.): case(f'{m:g} t, caps -10 %: {LO:.0f} l/min',m,LO/TW); case(f'{m:g} t, caps +10 %: {HI:.0f} l/min',m,HI/TW)
+case(f'80 t, caps -10 %, 27 mm',q=LO/TW,give=.027)
+w=json.load(open(HERE/'leg.json'))['land_knee']['level 12']
+for nm,q in (('nominal -5 %',172*TW),('caps -10 %',LL),('caps +10 %',LH)):
+    t_=max(w[7]/q,w[8]/(49*TW))*60; B.update(BASE); base_t=max(w[7]/(172*TW),w[8]/(49*TW))*60; B['tt_level']=BASE['tt_level']+max(0,t_-base_t); G.W=80*g; v_=vmax('level'); B.clear(); B.update(BASE); G.W=W0; O['level '+nm]=[round(t_,3),round(v_,3)]; print(f"  level, 80 t, {nm} ({q:.0f} l/min): foot pressed in {t_:.3f} s; {v_:.3f} m/s of 0.25 needed")
 json.dump(O,open(HERE/'slope_land.json','w'),indent=1,default=float); print(f'\nrun time {time.time()-t0:.0f} s, processor {time.process_time():.0f} s')

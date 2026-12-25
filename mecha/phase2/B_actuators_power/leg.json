@@ -1120,10 +1120,10 @@
   ],
   "hip pair out": [
    68,
-   4.9,
-   14,
-   0.48,
-   2.2
+   6.6,
+   18,
+   0.65,
+   1.6
   ],
   "knee bore out": [
    135,
@@ -1167,8 +1167,8 @@
    2.54,
    1.1
   ],
-  "leg_s": 9.6,
-  "all_s": 77.0,
+  "leg_s": 9.8,
+  "all_s": 79.0,
   "margin": {
    "level": [
     2.41,
@@ -1196,21 +1196,21 @@
    "spool_area_share": 0.063,
    "bar": {
     "good": 80,
-    "open": 244,
-    "shut": 0,
-    "open1": 244
+    "open": 215,
+    "shut": 20,
+    "open1": 215
    },
    "l_min": {
     "good": 28,
-    "open": 49,
-    "shut": 0,
-    "open1": 49
+    "open": 46,
+    "shut": 14,
+    "open1": 46
    },
    "error_1pct": 14,
    "error_2p5pct": 24,
    "error_worst": 46,
-   "gap_open": 81,
-   "gap_shut": 4
+   "gap_open": 48,
+   "gap_shut": -20
   },
   "knee bore": {
    "right_l_min": 44.0,
@@ -1280,73 +1280,77 @@
   "a good": [
    80,
    116,
-   24,
-   -48,
-   -92
+   27,
+   -53,
+   -104
   ],
   "a cap 88 of stage 2 jammed open": [
    176,
    172,
-   33,
-   39,
-   -15
+   41,
+   28,
+   -35
   ],
   "a switch of stage 2 stuck open": [
    176,
    172,
-   33,
-   39,
-   -15
+   41,
+   28,
+   -35
   ],
   "a cap 88 of stage 2 shut": [
    5,
    28,
    21,
-   30,
-   -2
+   27,
+   -8
   ],
   "c good": [
    80,
    172,
-   24,
-   -48,
-   -92
+   27,
+   -53,
+   -104
   ],
   "c one 56 cap jammed open": [
    80,
    172,
-   24,
-   -48,
-   -92
+   27,
+   -53,
+   -104
   ],
   "c both 56 caps jammed open": [
-   154,
-   238,
-   30,
-   19,
-   -33
+   136,
+   225,
+   35,
+   -5,
+   -63
   ],
   "c one 56 cap or switch shut": [
    36,
    116,
    22,
-   -2,
-   -40
+   -6,
+   -48
   ]
  },
+ "caps_stored": [
+  21,
+  4
+ ],
  "partial": [
   40,
-  54
+  51
  ],
  "read_out": {
   "hip pair out": {
    "bar": 68,
-   "seconds": 0.6,
-   "good": 0.48,
-   "open": 1.07,
-   "shut": 0.0,
+   "seconds": 0.8,
+   "good": 0.65,
+   "open": 1.04,
+   "shut": 0.32,
    "error": 0.14,
-   "foot_mm": 14,
+   "foot_mm": 18,
    "ok": true
   },
   "knee bore out": {
@@ -1410,5 +1414,12 @@
    "ok": true
   }
  },
- "dp130": 10.0
+ "partial_out": 63,
+ "dp130": 3.2,
+ "one_open": {
+  "14": 70,
+  "10": 80,
+  "7": 92,
+  "5": 107
+ }
 }

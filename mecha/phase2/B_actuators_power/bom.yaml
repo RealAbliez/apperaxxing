@@ -1,4 +1,4 @@
-# Package B bill of materials, params P2-1.0, INTERFACES P2-3.9, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package B bill of materials, params P2-1.0, INTERFACES P2-3.10, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
 - id: B-AC-01
   name: Accumulator 32 l, swing rail, precharge 160 bar
@@ -121,13 +121,13 @@ items:
   status: mass is an estimate
 - id: B-CY-01
   name: Hip cylinder 190/130, stroke 0.59 m, 350 bar, cushioned both ends, spherical eyes, chrome or HVOF rod, short build; one-piece forged rod and eye in 34CrNiMo6+QT,
-    bored 95 mm from the piston end to 140 mm before the eye end, pointed bore end, sealed plug, no weld
+    bored 95 mm (105 in the nose) from the piston end to 140 mm before the eye end, pointed bore end, sealed plug on a step, no weld
   assembly: LG
   qty: 16
   make_or_buy: make to specification
   maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
   model: 'custom: closed dead length 0.55 m, approved CR-B7; Liebherr 380 bar series needs 0.72-0.75 m'
-  unit_mass_kg: 201.4
+  unit_mass_kg: 202.0
   unit_cost_gbp:
     value: 10500
     basis: engineering estimate, no quotation
@@ -138,14 +138,14 @@ items:
   source: S-B5,S-B6
   status: 'TO VERIFY: a maker must confirm the short build; mass from the project rule'
 - id: B-CY-02
-  name: Knee cylinder 220/160, stroke 0.64 m, 350 bar, cushioned, spherical eyes, short build; one-piece forged rod and eye in 34CrNiMo6+QT, bored 120 mm from the
-    piston end to 140 mm before the eye end, pointed bore end, sealed plug, no weld
+  name: Knee cylinder 220/160, stroke 0.64 m, 350 bar, cushioned, spherical eyes, short build; one-piece forged rod and eye in 34CrNiMo6+QT, bored 120 mm (130 in
+    the nose) from the piston end to 140 mm before the eye end, pointed bore end, sealed plug on a step, no weld
   assembly: LG
   qty: 8
   make_or_buy: make to specification
   maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
   model: 'custom: closed dead length 0.654 m; Liebherr series needs 0.80 m and stops at a 150 mm rod'
-  unit_mass_kg: 284.3
+  unit_mass_kg: 285.4
   unit_cost_gbp:
     value: 14500
     basis: engineering estimate, no quotation
@@ -156,14 +156,14 @@ items:
   source: S-B5,S-B6
   status: 'TO VERIFY: as B-CY-01'
 - id: B-CY-03
-  name: Yaw cylinder 160/110, stroke 0.42 m, 350 bar, cushioned, spherical eyes, short build; one-piece forged rod and eye in 34CrNiMo6+QT, bored 80 mm from the piston
-    end to 140 mm before the eye end, pointed bore end, sealed plug, no weld
+  name: Yaw cylinder 160/110, stroke 0.42 m, 350 bar, cushioned, spherical eyes, short build; one-piece forged rod and eye in 34CrNiMo6+QT, bored 75 mm (81 in the
+    nose) from the piston end to 140 mm before the eye end, pointed bore end, sealed plug on a step, no weld
   assembly: LG
   qty: 16
   make_or_buy: make to specification
   maker: Liebherr Components, Bosch Rexroth or Interfluid Hydraulics (UK)
   model: 'custom: closed dead length about 0.47 m; Liebherr series needs 0.62 m'
-  unit_mass_kg: 127.2
+  unit_mass_kg: 129.4
   unit_cost_gbp:
     value: 8500
     basis: engineering estimate, no quotation
@@ -274,7 +274,8 @@ items:
     basis: engineering estimate, no quotation
   supplier: HYDAC UK
   source: S-B51
-  status: 'filter 2.4 kg from an excerpt, plate 0.5 kg an estimate; TO VERIFY: 3 micron in size 30, loss with cold oil'
+  status: 'part 2062076 with 3 micron BH/HC element (review C); filter 2.4 kg from an excerpt, plate 0.5 kg an estimate; TO VERIFY: 23 or 80 l/min, loss with cold
+    oil'
 - id: B-GD-01
   name: Walk-on cover over the valves on the rear crossing, 2.10 x 0.60 m, two hinged halves, aluminium
   assembly: AC
@@ -378,9 +379,9 @@ items:
   source: S-B3
   status: 'TO VERIFY: closing time, life at 0.68 million cycles'
 - id: B-LV-05
-  name: Holding check, pilot to open, 350 bar, 300 l/min, stage A of knee and rod ports, and hip rod 1
+  name: Holding check, pilot to open, 350 bar, 300 l/min, stages A and B of knee and rod ports, and hip rod 1
   assembly: LG
-  qty: 72
+  qty: 136
   make_or_buy: buy
   maker: Danfoss
   model: 4CK300 cartridge, cavity A6935
@@ -395,9 +396,9 @@ items:
   source: S-B4
   status: 'specified; TO VERIFY: closing time, reliability class'
 - id: B-LV-06
-  name: Holding check, pilot to open, 350 bar, 120 l/min, stage A, hip and yaw bores
+  name: Holding check, pilot to open, 350 bar, 120 l/min, stages A and B, hip and yaw bores
   assembly: LG
-  qty: 32
+  qty: 64
   make_or_buy: buy
   maker: Danfoss
   model: 4CK120 cartridge, cavity A877
@@ -435,7 +436,7 @@ items:
   make_or_buy: make
   maker: machined steel, own drawing
   model: none
-  unit_mass_kg: 7.83
+  unit_mass_kg: 6.7
   unit_cost_gbp:
     value: 1500
     basis: engineering estimate, no quotation
@@ -444,11 +445,11 @@ items:
     basis: engineering estimate, no quotation
   supplier: UK machinist
   source: A
-  status: design in Phase 3; mass is an estimate; two makes of valve, so two cavity types
+  status: design in Phase 3; mass is an estimate; one valve make, two cavity types
 - id: B-LV-10
-  name: Pilot seat valve 3/2, SE2 and WE2 (stage A), coils without rectifier
+  name: Pilot seat valve 3/2, SE1, SE2, WE1, WE2, coils without rectifier
   assembly: PW
-  qty: 16
+  qty: 32
   make_or_buy: buy
   maker: Bosch Rexroth
   model: M-3SEW 6 (RE 22058)
@@ -567,7 +568,7 @@ items:
   status: 'TO VERIFY: measured closing time, 39 ms calculated against 55; cover code; cover and block mass 21.5 kg are estimates'
 - id: B-LV-19
   name: 'Cutting feed valve block: 3 proportional valves with monitored spools, 6 flow controls with rectifier plates (one per cylinder line), two independent pairs
-    of spring-shut seat valves (CR-E17), reducing valve 194 bar, cutter interlock valve, steel block'
+    of spring-shut seat valves (CR-E17), reducing valve 201.7 bar, cutter interlock valve, steel block'
   assembly: PW
   qty: 1
   make_or_buy: make to specification
@@ -650,14 +651,15 @@ items:
     basis: engineering estimate, no quotation
   supplier: Bosch Rexroth
   source: S-B14
-  status: 'TO VERIFY: cover code; mass inside B-CV-02'
+  status: 'TO VERIFY: cover code; no mass here: it is counted in B-CV-02 (15 kg a leg with V1 and pilots in calc_system.py)'
 - id: B-LV-24
-  name: 'Flow limiter cartridge with reverse check, bench-set to +/-5 %: hip and knee, on the coxa, 7 per leg'
+  name: 'Flow limiter cartridge with reverse check, bench-set to +/-5 %: hip and knee, on the coxa, 9 per leg'
   assembly: LG
-  qty: 56
+  qty: 72
   make_or_buy: buy
   maker: Danfoss
-  model: '2CFRC60, cavity A7447, 0.29 kg: range code 4 (4-40) for hip 28, knee level part 34, knee rod 19 and 30; code 6 (6-60) for knee 44'
+  model: '2CFRC60, cavity A7447, 0.29 kg: range code 4 (4-40) for hip 14 (two side by side each way), knee level part 34, knee rod 19 and 30; code 6 (6-60) for knee
+    44'
   unit_mass_kg: 0.3
   unit_cost_gbp:
     value: 150
@@ -667,8 +669,8 @@ items:
     basis: engineering estimate, no quotation
   supplier: Danfoss Power Solutions distributor
   source: S-B44
-  status: 'ranges specified; TO VERIFY with Danfoss: +/-5 % (its curve alone uses about +4/-3), start of control, flow when stuck open (hip at most 130). Second source:
-    Sun FCDB, 45 l/min, T-5A (S-B28)'
+  status: 'ranges specified; TO VERIFY with Danfoss: +/-5 % (its curve alone uses about +4/-3), start of control, flow when stuck open. Second source: Sun FCDB, 45
+    l/min, T-5A (S-B28)'
 - id: B-LV-25
   name: 'Flow limiter cartridge, same type: yaw bores, 8 per leg'
   assembly: PW
@@ -761,7 +763,7 @@ items:
   make_or_buy: make
   maker: machined steel, own drawing
   model: none
-  unit_mass_kg: 11.43
+  unit_mass_kg: 12.17
   unit_cost_gbp:
     value: 1350
     basis: engineering estimate, no quotation
@@ -806,7 +808,7 @@ items:
   source: S-B19
   status: 'specified; TO VERIFY: full type code. Replaces C-HY-01 in package C: count once'
 - id: B-LV-33
-  name: Flow cap of the hip bypass V3, pressure-compensated, reverse free flow, bench-set to 88 l/min +/-5 %, two in series per leg
+  name: Flow cap of the hip bypass V3, pressure-compensated, reverse free flow, 88 l/min +/-10 % (maker), two in series per leg
   assembly: LG
   qty: 16
   make_or_buy: buy
@@ -821,7 +823,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: Danfoss Power Solutions distributor
   source: S-B45
-  status: 'specified; TO VERIFY: +/-5 % after bench setting (sheet +/-10 %), stuck behaviour'
+  status: specified; +/-10 % is used in the calculations (calc_slope_land.py part 6)
 - id: B-LV-34
   name: 'Check in series with hip bypass V3, oil into the leg only: same cartridge as the holding valves, pilot port vented'
   assembly: LG
@@ -873,44 +875,10 @@ items:
   supplier: UK machinist
   source: A
   status: mass is an estimate
-- id: B-LV-37
-  name: Holding check of another make, stage B (CR-E36), pilot to open 3 to 1, 350 bar, 120 l/min, hip and yaw bores
-  assembly: LG
-  qty: 32
-  make_or_buy: buy
-  maker: Sun Hydraulics
-  model: CKEB-XCN, cavity T-2A
-  unit_mass_kg: 0.25
-  unit_cost_gbp:
-    value: 160
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 8
-    basis: engineering estimate, no quotation
-  supplier: Sun Hydraulics distributor
-  source: S-B49
-  status: 'read in search excerpts only; TO VERIFY: closing time, pilot volume, pressure loss, opening pressure (2 or 5 bar listed), reliability class'
-- id: B-LV-38
-  name: Holding check of another make, stage B (CR-E36), pilot to open 3 to 1, 350 bar, 480 l/min, knee and rod ports
-  assembly: LG
-  qty: 64
-  make_or_buy: buy
-  maker: Sun Hydraulics
-  model: CKIB-XCN, cavity T-19A
-  unit_mass_kg: 1.17
-  unit_cost_gbp:
-    value: 320
-    basis: engineering estimate, no quotation
-  lead_time_weeks:
-    value: 8
-    basis: engineering estimate, no quotation
-  supplier: Sun Hydraulics distributor
-  source: S-B49
-  status: 'mass is that of its sister CKIF; TO VERIFY: as B-LV-37'
 - id: B-LV-39
-  name: 'Pilot seat valve 3/2 of another make, NG6: SE1, WE1 of stage B and LV3 (CR-E36)'
+  name: 'Pilot seat valve 3/2 of another make, NG6: LV3 only (CR-E36)'
   assembly: PW
-  qty: 17
+  qty: 1
   make_or_buy: buy
   maker: HAWE
   model: NBVP 16, 24 V DC, 400 bar, 20 l/min (D 7765 N)
@@ -923,7 +891,41 @@ items:
     basis: engineering estimate, no quotation
   supplier: HAWE UK
   source: S-B50
-  status: 'read in search excerpts only; TO VERIFY: type code of the 3/2 symbol, switching time, mass (estimate)'
+  status: 'read in search excerpts only; TO VERIFY: type code of the 3/2 symbol, mass (estimate). Its switching time is not part of a trip'
+- id: B-LV-40
+  name: Second shared flow cap of the arm feed supply, in series behind the filter (D-60), bench-set to 12.9 l/min, 12.5 to 13.4 over 14 to 190 bar, steel housing
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: Danfoss
+  model: 2CFRC60 cartridge, range code 4 (4-40 l/min), cavity A7447
+  unit_mass_kg: 1.2
+  unit_cost_gbp:
+    value: 250
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Danfoss Power Solutions distributor
+  source: S-B44
+  status: 'specified; TO VERIFY: the setting window; housing mass is an estimate'
+- id: B-LV-41
+  name: Test valve TV past the first feed cap, 1.5 mm orifice, and pressure sensor PF between the caps
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: Bosch Rexroth; Danfoss
+  model: M-3SEW 6 (RE 22058); DST P92S
+  unit_mass_kg: 1.8
+  unit_cost_gbp:
+    value: 650
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: Bosch Rexroth; Danfoss
+  source: S-B7,S-E4
+  status: block and orifice mass are estimates
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW

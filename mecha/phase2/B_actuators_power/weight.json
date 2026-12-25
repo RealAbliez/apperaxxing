@@ -1,22 +1,22 @@
 {
  "package_I_sizes": {
   "hip": {
-   "saves": 29.4,
+   "saves": 28.8,
    "stress": 272,
    "ok": true
   },
   "knee": {
-   "saves": 50.7,
+   "saves": 49.8,
    "stress": 233,
    "ok": true
   },
   "yaw": {
-   "saves": 14.8,
+   "saves": 14.6,
    "stress": 230,
    "ok": true
   }
  },
- "package_I_saves": 1113,
+ "package_I_saves": 1093,
  "rods": {
   "hip": {
    "n": 16,
@@ -37,13 +37,18 @@
     15.4,
     11.4
    ],
-   "nose": 160,
+   "nose": 287,
+   "nose_preloaded": 431,
+   "nose_bore_mm": 105,
+   "plug_push_kN": 325,
+   "seat_MPa": 207,
+   "eye_MPa": 59,
    "oil_outside": 221,
    "leak": 123,
-   "plug_mm": 21,
+   "plug_mm": 23,
    "squeeze_um": 69,
    "kg_solid": 233.9,
-   "saves": 32.5,
+   "saves": 31.9,
    "oil_if_leaking_l": 4.6,
    "pass": true
   },
@@ -66,130 +71,155 @@
     21.5,
     15.6
    ],
-   "nose": 122,
+   "nose": 190,
+   "nose_preloaded": 284,
+   "nose_bore_mm": 130,
+   "plug_push_kN": 498,
+   "seat_MPa": 253,
+   "eye_MPa": 79,
    "oil_outside": 220,
    "leak": 134,
-   "plug_mm": 26,
+   "plug_mm": 29,
    "squeeze_um": 93,
    "kg_solid": 339.2,
-   "saves": 54.9,
+   "saves": 53.8,
    "oil_if_leaking_l": 7.9,
    "pass": true
   },
   "yaw": {
    "n": 16,
-   "rod": "110/80",
+   "rod": "110/75",
    "push_kN": 754,
    "pull_kN": 398,
    "stress": [
     143,
-    258
+    230
    ],
-   "axial": 168,
+   "axial": 148,
    "reserve": [
     3.85,
-    2.71
+    3.04
    ],
    "limit": 467,
    "buckling": [
     18.6,
-    13.8
+    14.9
    ],
-   "nose": 176,
-   "oil_outside": 218,
-   "leak": 122,
+   "nose": 186,
+   "nose_preloaded": 280,
+   "nose_bore_mm": 81,
+   "plug_push_kN": 193,
+   "seat_MPa": 263,
+   "eye_MPa": 123,
+   "oil_outside": 192,
+   "leak": 103,
    "plug_mm": 18,
-   "squeeze_um": 58,
+   "squeeze_um": 48,
    "kg_solid": 144.0,
-   "saves": 16.8,
-   "oil_if_leaking_l": 2.4,
+   "saves": 14.6,
+   "oil_if_leaking_l": 2.1,
    "pass": true
   },
   "lift": {
    "n": 2,
-   "rod": "140/70",
+   "rod": "140/0",
    "push_kN": 1271,
    "pull_kN": 1530,
    "stress": [
     184,
-    219
+    184
    ],
-   "axial": 110,
+   "axial": 83,
    "reserve": [
     2.99,
-    3.2
+    3.81
    ],
    "limit": 467,
    "buckling": [
     7.0,
-    6.7
+    7.0
    ],
-   "nose": 176,
-   "oil_outside": 209,
-   "leak": 67,
-   "plug_mm": 16,
-   "squeeze_um": 37,
+   "nose": 122,
+   "nose_preloaded": 183,
+   "nose_bore_mm": 0,
+   "plug_push_kN": 0,
+   "seat_MPa": 0,
+   "eye_MPa": 166,
+   "oil_outside": 125,
+   "leak": 0,
+   "plug_mm": 0,
+   "squeeze_um": 19,
    "kg_solid": 365.7,
-   "saves": 31.8,
-   "oil_if_leaking_l": 4.2,
+   "saves": 0.0,
+   "oil_if_leaking_l": 0.0,
    "pass": true
   },
   "stick": {
    "n": 1,
-   "rod": "180/125",
+   "rod": "180/115",
    "push_kN": 1034,
    "pull_kN": 1299,
    "stress": [
     83,
-    134
+    120
    ],
-   "axial": 78,
+   "axial": 69,
    "reserve": [
     6.03,
-    4.47
+    5.01
    ],
    "limit": 400,
    "buckling": [
     19.7,
-    15.6
+    16.8
    ],
    "nose": 137,
-   "oil_outside": 246,
-   "leak": 135,
+   "nose_preloaded": 206,
+   "nose_bore_mm": 125,
+   "plug_push_kN": 577,
+   "seat_MPa": 306,
+   "eye_MPa": 113,
+   "oil_outside": 215,
+   "leak": 112,
    "plug_mm": 31,
-   "squeeze_um": 103,
+   "squeeze_um": 84,
    "kg_solid": 646.9,
-   "saves": 107.8,
-   "oil_if_leaking_l": 14.8,
+   "saves": 90.8,
+   "oil_if_leaking_l": 12.6,
    "pass": true
   },
   "tilt": {
    "n": 1,
-   "rod": "140/70",
+   "rod": "140/0",
    "push_kN": 1110,
    "pull_kN": 1290,
    "stress": [
     135,
-    163
+    135
    ],
-   "axial": 96,
+   "axial": 72,
    "reserve": [
     4.08,
-    4.29
+    5.19
    ],
    "limit": 467,
    "buckling": [
     33.1,
-    31.2
+    33.1
    ],
-   "nose": 149,
-   "oil_outside": 197,
-   "leak": 72,
-   "plug_mm": 17,
-   "squeeze_um": 39,
+   "nose": 103,
+   "nose_preloaded": 154,
+   "nose_bore_mm": 0,
+   "plug_push_kN": 0,
+   "seat_MPa": 0,
+   "eye_MPa": 140,
+   "oil_outside": 112,
+   "leak": 0,
+   "plug_mm": 0,
+   "squeeze_um": 20,
    "kg_solid": 278.7,
-   "saves": 12.4,
-   "oil_if_leaking_l": 1.8,
+   "saves": 0.0,
+   "oil_if_leaking_l": 0.0,
    "pass": true
   },
   "slew": {
@@ -211,26 +241,31 @@
     10.6,
     8.6
    ],
-   "nose": 80,
+   "nose": 121,
+   "nose_preloaded": 182,
+   "nose_bore_mm": 66,
+   "plug_push_kN": 53,
+   "seat_MPa": 89,
+   "eye_MPa": 43,
    "oil_outside": 83,
    "leak": 40,
-   "plug_mm": 9,
+   "plug_mm": 10,
    "squeeze_um": 15,
    "kg_solid": 153.4,
-   "saves": 19.9,
+   "saves": 19.8,
    "oil_if_leaking_l": 2.6,
    "pass": true
   }
  },
  "saves": {
-  "leg": 1228,
-  "arm": 184,
+  "leg": 1174,
+  "arm": 91,
   "slew": 40
  },
- "saves_per_leg": 153.5,
+ "saves_per_leg": 146.8,
  "lift_stop": {
-  "70": 415,
-  "95": 661
+  "0": 287,
+  "70": 415
  },
  "sensor": {
   "hip": {
@@ -243,7 +278,7 @@
    "tip_ellipse_depth_mm": 95,
    "bore_diameter_20mm_before_tip_mm": 58,
    "solid_to_eye_mm": 140,
-   "plug_mm": 21,
+   "plug_mm": 23,
    "plug_with_20mm_hole_mm": 29,
    "nose_thread_mm": 120.0,
    "eye_pin_radius_mm": 80.0,
@@ -253,7 +288,7 @@
    "tube_first_mode_Hz": 186,
    "oil_in_tube_l": 0.1,
    "oil_if_bore_open_l": 4.4,
-   "added_kg": 1.6
+   "added_kg": 1.4
   },
   "knee": {
    "rod_mm": 160.0,
@@ -265,7 +300,7 @@
    "tip_ellipse_depth_mm": 120,
    "bore_diameter_20mm_before_tip_mm": 66,
    "solid_to_eye_mm": 140,
-   "plug_mm": 26,
+   "plug_mm": 29,
    "plug_with_20mm_hole_mm": 37,
    "nose_thread_mm": 150.0,
    "eye_pin_radius_mm": 75.0,
@@ -275,7 +310,7 @@
    "tube_first_mode_Hz": 159,
    "oil_in_tube_l": 0.1,
    "oil_if_bore_open_l": 7.5,
-   "added_kg": 2.5
+   "added_kg": 2.1
   },
   "softer_if_open": [
    40,
@@ -292,20 +327,12 @@
    1.12
   ],
   "yaw": [
-   1.41,
-   1.13
-  ],
-  "lift": [
-   1.51,
-   1.21
+   1.43,
+   1.15
   ],
   "stick": [
-   1.43,
-   1.14
-  ],
-  "tilt": [
-   1.51,
-   1.21
+   1.45,
+   1.16
   ],
   "slew": [
    1.44,
@@ -314,64 +341,87 @@
  },
  "fatigue": {
   "hip": {
-   "body": 0.049,
-   "bore_end": 0.142,
-   "weld_hollow": 0.918,
-   "weld_solid": 0.063,
-   "nose_thread": 0.044,
+   "plain": 0.142,
+   "body": 0.34,
+   "bore_end": 0.48,
+   "weld_hollow": 2.986,
+   "weld_solid": 0.488,
+   "nose_thread": 0.444,
    "eye_thread": 0,
    "endurance": [
-    100,
+    135,
     184
    ]
   },
   "knee": {
-   "body": 0.0,
-   "bore_end": 0.001,
-   "weld_hollow": 0.039,
-   "weld_solid": 0.0,
+   "plain": 0.001,
+   "body": 0.002,
+   "bore_end": 0.005,
+   "weld_hollow": 0.143,
+   "weld_solid": 0.005,
    "nose_thread": 0.0,
    "eye_thread": 0,
    "endurance": [
-    90,
+    114,
     184
    ]
   },
   "yaw": {
-   "body": 0.034,
-   "bore_end": 0.085,
-   "weld_hollow": 0.525,
-   "weld_solid": 0.032,
-   "nose_thread": 0.064,
+   "plain": 0.05,
+   "body": 0.08,
+   "bore_end": 0.131,
+   "weld_hollow": 0.853,
+   "weld_solid": 0.156,
+   "nose_thread": 0.083,
    "eye_thread": 0.0,
    "endurance": [
-    104,
+    113,
     184
    ]
   },
   "lift": {
-   "damage": 0.74,
-   "largest_range": 59,
+   "damage": 0.6,
+   "without_friction": 0.0,
+   "largest_range": 57,
    "thread": [
-    12.5,
+    8.7,
     18.9
    ]
   },
   "stick": {
-   "damage": 0.36,
-   "largest_range": 50,
+   "damage": 0.55,
+   "without_friction": 0.18,
+   "largest_range": 55,
    "thread": [
     11.2,
     17.7
    ]
   },
   "tilt": {
-   "damage": 0.55,
-   "largest_range": 54,
+   "damage": 0.45,
+   "without_friction": 0.0,
+   "largest_range": 52,
    "thread": [
-    11.5,
+    7.9,
     18.9
    ]
+  }
+ },
+ "bore_choice": {
+  "lift": {
+   "0": 0.6,
+   "70": 2.12
+  },
+  "stick": {
+   "0": 0.0,
+   "100": 0.24,
+   "110": 0.41,
+   "115": 0.55,
+   "125": 1.11
+  },
+  "tilt": {
+   "0": 0.45,
+   "70": 1.58
   }
  },
  "wound_kg": 981,
@@ -460,12 +510,22 @@
    33.5,
    33.5
   ],
+  "new arm, first cap stuck open, second holds 13.4": [
+   24.9,
+   35.5,
+   35.5
+  ],
+  "the same with a fixed Danfoss FR5-10, 14 l/min +10 %": [
+   24.9,
+   40.5,
+   40.5
+  ],
   "old arm, shared cap stuck open": [
    25.0,
    48.7,
    65.9
   ],
-  "new arm, shared cap stuck open": [
+  "new arm, both shared caps stuck open": [
    24.9,
    48.6,
    65.6
@@ -474,8 +534,10 @@
  "jam_kN": {
   "old arm, shared cap 12": 187,
   "new arm, shared cap 12": 186,
+  "new arm, first cap stuck open, second holds 13.4": 188,
+  "the same with a fixed Danfoss FR5-10, 14 l/min +10 %": 203,
   "old arm, shared cap stuck open": 241,
-  "new arm, shared cap stuck open": 240
+  "new arm, both shared caps stuck open": 240
  },
  "descent_mm_s": {
   "old arm, shared cap 12": 12.41,
@@ -486,19 +548,19 @@
   144
  ],
  "arm_kg": {
-  "lift": 310,
-  "stick": 484,
-  "tilt": 269,
+  "lift": 374,
+  "stick": 609,
+  "tilt": 293,
   "slew": 130
  },
  "feed_supply": {
-  "185": [
-   177.6,
-   192.4
-  ],
   "194": [
    186.2,
    201.8
+  ],
+  "201.7": [
+   193.6,
+   209.8
   ]
  }
 }

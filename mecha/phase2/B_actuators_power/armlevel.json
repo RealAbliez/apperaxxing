@@ -1,5 +1,5 @@
 {
- "feed_supply_bar": 194.0,
+ "feed_supply_bar": 201.7,
  "jam": {
   "six line caps only": [
    25,
@@ -16,6 +16,10 @@
    33,
    33
   ]
+ },
+ "cap_test": {
+  "tv_l_min_at_10": 3.2,
+  "tv_l_min_at_100": 10.0
  },
  "slew": {
   "none, body as the bench": [
@@ -160,8 +164,8 @@
   }
  },
  "level_time_station": 71,
- "kg": 29.1,
- "gbp": 4400,
- "feed_kg": 10.3,
+ "kg": 32.1,
+ "gbp": 5300,
+ "feed_kg": 13.3,
  "slew_kg": 18.8
 }
