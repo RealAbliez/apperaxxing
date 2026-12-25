@@ -1,0 +1,8831 @@
+{
+ "drum": {
+  "today | z 0.425 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.59,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.51,
+      "front low L"
+     ],
+     [
+      0.5,
+      "front low R"
+     ],
+     [
+      0.13,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 0.87,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.8,
+      "front low L"
+     ],
+     [
+      0.47,
+      "LF"
+     ],
+     [
+      0.33,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.87,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.8,
+      "front low R"
+     ],
+     [
+      0.47,
+      "RF"
+     ],
+     [
+      0.4,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "today | z 0.425 | swing +20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.34,
+    "cameras": 0.86,
+    "two_cameras": 0.75,
+    "best": [
+     [
+      0.74,
+      "L12"
+     ],
+     [
+      0.72,
+      "front low R"
+     ],
+     [
+      0.57,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.47,
+    "cameras": 0.73,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.73,
+      "L12"
+     ],
+     [
+      0.47,
+      "front low R"
+     ],
+     [
+      0.4,
+      "front low L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      0.8,
+      "front low L"
+     ],
+     [
+      0.6,
+      "L12"
+     ]
+    ]
+   }
+  },
+  "today | z 0.425 | swing +37": {
+   "r_from_post": 5.08,
+   "drum": {
+    "eye": 0.46,
+    "cameras": 0.8,
+    "two_cameras": 0.71,
+    "best": [
+     [
+      0.77,
+      "front low R"
+     ],
+     [
+      0.63,
+      "L12"
+     ],
+     [
+      0.56,
+      "LF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.53,
+    "cameras": 0.6,
+    "two_cameras": 0.33,
+    "best": [
+     [
+      0.4,
+      "front low R"
+     ],
+     [
+      0.4,
+      "L12"
+     ],
+     [
+      0.27,
+      "LF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "LF"
+     ]
+    ]
+   }
+  },
+  "today | z 0.425 | swing -20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.01,
+    "cameras": 0.86,
+    "two_cameras": 0.74,
+    "best": [
+     [
+      0.74,
+      "R12"
+     ],
+     [
+      0.7,
+      "front low L"
+     ],
+     [
+      0.58,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.07,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.87,
+      "front low R"
+     ],
+     [
+      0.6,
+      "R12"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.73,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.73,
+      "R12"
+     ],
+     [
+      0.47,
+      "front low L"
+     ],
+     [
+      0.4,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "today | z 0.425 | swing -37": {
+   "r_from_post": 5.08,
+   "drum": {
+    "eye": 0.26,
+    "cameras": 0.82,
+    "two_cameras": 0.75,
+    "best": [
+     [
+      0.75,
+      "front low L"
+     ],
+     [
+      0.68,
+      "front low R"
+     ],
+     [
+      0.63,
+      "R12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.8,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      0.47,
+      "tool right"
+     ],
+     [
+      0.4,
+      "R12"
+     ],
+     [
+      0.33,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "today | z 1.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.05,
+    "cameras": 0.72,
+    "two_cameras": 0.58,
+    "best": [
+     [
+      0.62,
+      "front low R"
+     ],
+     [
+      0.59,
+      "front low L"
+     ],
+     [
+      0.05,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.27,
+    "cameras": 1.0,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.4,
+      "front low R"
+     ],
+     [
+      0.27,
+      "LF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.07,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      0.93,
+      "front low R"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.33,
+      "tool right"
+     ]
+    ]
+   }
+  },
+  "today | z 1.0 | swing +20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.01,
+    "cameras": 0.85,
+    "two_cameras": 0.78,
+    "best": [
+     [
+      0.82,
+      "front low R"
+     ],
+     [
+      0.67,
+      "front low L"
+     ],
+     [
+      0.53,
+      "L12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 0.67,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      0.53,
+      "front low R"
+     ],
+     [
+      0.47,
+      "front low L"
+     ],
+     [
+      0.47,
+      "L12"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.47,
+      "L12"
+     ]
+    ]
+   }
+  },
+  "today | z 1.0 | swing +37": {
+   "r_from_post": 5.58,
+   "drum": {
+    "eye": 0.29,
+    "cameras": 0.85,
+    "two_cameras": 0.76,
+    "best": [
+     [
+      0.77,
+      "front low R"
+     ],
+     [
+      0.7,
+      "L12"
+     ],
+     [
+      0.68,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.4,
+    "cameras": 0.93,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.67,
+      "L12"
+     ],
+     [
+      0.47,
+      "front low R"
+     ],
+     [
+      0.4,
+      "front low L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "LF"
+     ]
+    ]
+   }
+  },
+  "today | z 1.0 | swing -20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.06,
+    "cameras": 0.83,
+    "two_cameras": 0.72,
+    "best": [
+     [
+      0.73,
+      "front low L"
+     ],
+     [
+      0.71,
+      "front low R"
+     ],
+     [
+      0.53,
+      "R12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.4,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.47,
+      "R12"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.67,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.47,
+      "front low R"
+     ],
+     [
+      0.47,
+      "front low L"
+     ],
+     [
+      0.47,
+      "R12"
+     ]
+    ]
+   }
+  },
+  "today | z 1.0 | swing -37": {
+   "r_from_post": 5.58,
+   "drum": {
+    "eye": 0.03,
+    "cameras": 0.82,
+    "two_cameras": 0.76,
+    "best": [
+     [
+      0.77,
+      "front low R"
+     ],
+     [
+      0.76,
+      "front low L"
+     ],
+     [
+      0.7,
+      "R12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.13,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.73,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.67,
+      "R12"
+     ],
+     [
+      0.47,
+      "front low R"
+     ],
+     [
+      0.47,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "today | z 2.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.56,
+    "cameras": 1.0,
+    "two_cameras": 0.82,
+    "best": [
+     [
+      0.89,
+      "front low R"
+     ],
+     [
+      0.85,
+      "front low L"
+     ],
+     [
+      0.36,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.6,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.6,
+      "front low R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.13,
+    "cameras": 1.0,
+    "two_cameras": 0.8,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.8,
+      "front low R"
+     ],
+     [
+      0.53,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "today | z 2.0 | swing +20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.09,
+    "cameras": 0.93,
+    "two_cameras": 0.85,
+    "best": [
+     [
+      0.91,
+      "front low R"
+     ],
+     [
+      0.85,
+      "front low L"
+     ],
+     [
+      0.59,
+      "LF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.47,
+    "cameras": 0.6,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      0.53,
+      "front low L"
+     ],
+     [
+      0.47,
+      "front low R"
+     ],
+     [
+      0.47,
+      "LF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.13,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.93,
+      "tool right"
+     ]
+    ]
+   }
+  },
+  "today | z 2.0 | swing +37": {
+   "r_from_post": 5.58,
+   "drum": {
+    "eye": 0.48,
+    "cameras": 0.93,
+    "two_cameras": 0.88,
+    "best": [
+     [
+      0.84,
+      "front low R"
+     ],
+     [
+      0.84,
+      "front low L"
+     ],
+     [
+      0.77,
+      "LF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.8,
+    "best": [
+     [
+      0.93,
+      "tool left"
+     ],
+     [
+      0.53,
+      "front low L"
+     ],
+     [
+      0.47,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "today | z 2.0 | swing -20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.56,
+    "cameras": 1.0,
+    "two_cameras": 0.84,
+    "best": [
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.85,
+      "front low R"
+     ],
+     [
+      0.59,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.87,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.87,
+      "front low R"
+     ],
+     [
+      0.27,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.13,
+    "cameras": 1.0,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      0.53,
+      "front low L"
+     ],
+     [
+      0.47,
+      "tool right"
+     ],
+     [
+      0.47,
+      "RF"
+     ]
+    ]
+   }
+  },
+  "today | z 2.0 | swing -37": {
+   "r_from_post": 5.58,
+   "drum": {
+    "eye": 0.48,
+    "cameras": 0.93,
+    "two_cameras": 0.88,
+    "best": [
+     [
+      0.84,
+      "front low L"
+     ],
+     [
+      0.83,
+      "front low R"
+     ],
+     [
+      0.77,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.8,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.53,
+      "front low L"
+     ],
+     [
+      0.47,
+      "RF"
+     ]
+    ]
+   }
+  },
+  "today | z 3.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.63,
+    "cameras": 0.97,
+    "two_cameras": 0.65,
+    "best": [
+     [
+      0.89,
+      "front low L"
+     ],
+     [
+      0.49,
+      "tool right"
+     ],
+     [
+      0.46,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.87,
+    "two_cameras": 0.27,
+    "best": [
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.27,
+      "front low R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.6,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.6,
+      "front low L"
+     ],
+     [
+      0.27,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "today | z 3.0 | swing +20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.63,
+    "cameras": 0.9,
+    "two_cameras": 0.78,
+    "best": [
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.56,
+      "front low R"
+     ],
+     [
+      0.47,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.47,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.47,
+      "LF"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.2,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.6,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "today | z 3.0 | swing +37": {
+   "r_from_post": 5.58,
+   "drum": {
+    "eye": 0.52,
+    "cameras": 0.92,
+    "two_cameras": 0.88,
+    "best": [
+     [
+      0.84,
+      "L12"
+     ],
+     [
+      0.82,
+      "LF"
+     ],
+     [
+      0.76,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.87,
+    "best": [
+     [
+      0.93,
+      "tool left"
+     ],
+     [
+      0.87,
+      "L12"
+     ],
+     [
+      0.53,
+      "LF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "today | z 3.0 | swing -20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.63,
+    "cameras": 1.0,
+    "two_cameras": 0.68,
+    "best": [
+     [
+      0.92,
+      "front low L"
+     ],
+     [
+      0.48,
+      "front low R"
+     ],
+     [
+      0.47,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.4,
+      "front low R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.53,
+      "front low L"
+     ],
+     [
+      0.47,
+      "RF"
+     ]
+    ]
+   }
+  },
+  "today | z 3.0 | swing -37": {
+   "r_from_post": 5.58,
+   "drum": {
+    "eye": 0.52,
+    "cameras": 0.92,
+    "two_cameras": 0.88,
+    "best": [
+     [
+      0.84,
+      "R12"
+     ],
+     [
+      0.82,
+      "front low L"
+     ],
+     [
+      0.82,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.87,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.87,
+      "R12"
+     ],
+     [
+      0.53,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "today | z 4.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.63,
+    "cameras": 0.77,
+    "two_cameras": 0.48,
+    "best": [
+     [
+      0.66,
+      "tool right"
+     ],
+     [
+      0.58,
+      "front low L"
+     ],
+     [
+      0.12,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.33,
+    "two_cameras": 0.07,
+    "best": [
+     [
+      0.33,
+      "front low L"
+     ],
+     [
+      0.07,
+      "front low R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.07,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "today | z 4.0 | swing +20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.61,
+    "cameras": 0.66,
+    "two_cameras": 0.39,
+    "best": [
+     [
+      0.58,
+      "tool right"
+     ],
+     [
+      0.44,
+      "front low L"
+     ],
+     [
+      0.2,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.13,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.13,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.2,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "today | z 4.0 | swing +37": {
+   "r_from_post": 5.58,
+   "drum": {
+    "eye": 0.47,
+    "cameras": 0.84,
+    "two_cameras": 0.82,
+    "best": [
+     [
+      0.73,
+      "L12"
+     ],
+     [
+      0.7,
+      "LF"
+     ],
+     [
+      0.36,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      0.8,
+      "L12"
+     ],
+     [
+      0.47,
+      "LF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.93,
+      "LF"
+     ],
+     [
+      0.87,
+      "L12"
+     ]
+    ]
+   }
+  },
+  "today | z 4.0 | swing -20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.61,
+    "cameras": 0.91,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      0.79,
+      "front low L"
+     ],
+     [
+      0.58,
+      "tool right"
+     ],
+     [
+      0.16,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.2,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.2,
+      "front low R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "today | z 4.0 | swing -37": {
+   "r_from_post": 5.58,
+   "drum": {
+    "eye": 0.47,
+    "cameras": 0.84,
+    "two_cameras": 0.83,
+    "best": [
+     [
+      0.73,
+      "R12"
+     ],
+     [
+      0.72,
+      "front low L"
+     ],
+     [
+      0.7,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.93,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.8,
+      "R12"
+     ],
+     [
+      0.47,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "today | z 5.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.67,
+    "cameras": 0.73,
+    "two_cameras": 0.2,
+    "best": [
+     [
+      0.68,
+      "tool right"
+     ],
+     [
+      0.2,
+      "front low L"
+     ],
+     [
+      0.05,
+      "tool left"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.4,
+    "two_cameras": 0.07,
+    "best": [
+     [
+      0.2,
+      "tool right"
+     ],
+     [
+      0.2,
+      "tool left"
+     ],
+     [
+      0.07,
+      "front low L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.13,
+    "cameras": 1.0,
+    "two_cameras": 0.13,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.13,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "today | z 5.0 | swing +20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.61,
+    "cameras": 0.67,
+    "two_cameras": 0.06,
+    "best": [
+     [
+      0.55,
+      "tool right"
+     ],
+     [
+      0.12,
+      "tool left"
+     ],
+     [
+      0.06,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.6,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.6,
+      "tool left"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.13,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.13,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "today | z 5.0 | swing +37": {
+   "r_from_post": 5.58,
+   "drum": {
+    "eye": 0.62,
+    "cameras": 0.76,
+    "two_cameras": 0.62,
+    "best": [
+     [
+      0.62,
+      "L23"
+     ],
+     [
+      0.55,
+      "L12"
+     ],
+     [
+      0.48,
+      "LF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      1.0,
+      "L23"
+     ],
+     [
+      0.73,
+      "L12"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.2,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.4,
+      "L23"
+     ],
+     [
+      0.4,
+      "L12"
+     ]
+    ]
+   }
+  },
+  "today | z 5.0 | swing -20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.61,
+    "cameras": 0.8,
+    "two_cameras": 0.36,
+    "best": [
+     [
+      0.55,
+      "tool right"
+     ],
+     [
+      0.39,
+      "front low L"
+     ],
+     [
+      0.15,
+      "RB"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.87,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.6,
+      "tool left"
+     ],
+     [
+      0.27,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.2,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.2,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "today | z 5.0 | swing -37": {
+   "r_from_post": 5.58,
+   "drum": {
+    "eye": 0.62,
+    "cameras": 0.76,
+    "two_cameras": 0.73,
+    "best": [
+     [
+      0.62,
+      "R23"
+     ],
+     [
+      0.6,
+      "front low L"
+     ],
+     [
+      0.55,
+      "R12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.4,
+      "R23"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.2,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "R23"
+     ],
+     [
+      0.73,
+      "R12"
+     ]
+    ]
+   }
+  },
+  "today | z 6.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.42,
+    "cameras": 0.73,
+    "two_cameras": 0.02,
+    "best": [
+     [
+      0.48,
+      "tool right"
+     ],
+     [
+      0.26,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.6,
+    "cameras": 1.0,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.93,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   }
+  },
+  "today | z 6.0 | swing +20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.5,
+    "cameras": 0.66,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.42,
+      "tool right"
+     ],
+     [
+      0.24,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.73,
+    "cameras": 1.0,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.13,
+    "cameras": 0.93,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   }
+  },
+  "today | z 6.0 | swing +37": {
+   "r_from_post": 5.18,
+   "drum": {
+    "eye": 0.49,
+    "cameras": 0.64,
+    "two_cameras": 0.24,
+    "best": [
+     [
+      0.28,
+      "tool right"
+     ],
+     [
+      0.22,
+      "tool left"
+     ],
+     [
+      0.22,
+      "L23"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      0.53,
+      "L34"
+     ],
+     [
+      0.4,
+      "L23"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.93,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   }
+  },
+  "today | z 6.0 | swing -20": {
+   "r_from_post": 4.66,
+   "drum": {
+    "eye": 0.5,
+    "cameras": 0.66,
+    "two_cameras": 0.02,
+    "best": [
+     [
+      0.42,
+      "tool right"
+     ],
+     [
+      0.24,
+      "tool left"
+     ],
+     [
+      0.02,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.73,
+    "cameras": 1.0,
+    "two_cameras": 0.07,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      0.07,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.13,
+    "cameras": 0.93,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   }
+  },
+  "today | z 6.0 | swing -37": {
+   "r_from_post": 5.18,
+   "drum": {
+    "eye": 0.49,
+    "cameras": 0.56,
+    "two_cameras": 0.22,
+    "best": [
+     [
+      0.28,
+      "tool right"
+     ],
+     [
+      0.22,
+      "tool left"
+     ],
+     [
+      0.22,
+      "R23"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.07,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      0.07,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.93,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.47,
+      "R34"
+     ],
+     [
+      0.4,
+      "R23"
+     ]
+    ]
+   }
+  },
+  "trial | z 0.425 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.59,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.51,
+      "front low L"
+     ],
+     [
+      0.5,
+      "front low R"
+     ],
+     [
+      0.13,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 0.87,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.8,
+      "front low L"
+     ],
+     [
+      0.47,
+      "LF"
+     ],
+     [
+      0.33,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.87,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.8,
+      "front low R"
+     ],
+     [
+      0.47,
+      "RF"
+     ],
+     [
+      0.4,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial | z 0.425 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.45,
+    "cameras": 0.89,
+    "two_cameras": 0.77,
+    "best": [
+     [
+      0.72,
+      "front low R"
+     ],
+     [
+      0.7,
+      "L12"
+     ],
+     [
+      0.57,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.53,
+    "cameras": 0.8,
+    "two_cameras": 0.6,
+    "best": [
+     [
+      0.73,
+      "L12"
+     ],
+     [
+      0.6,
+      "L high"
+     ],
+     [
+      0.47,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.87,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      0.8,
+      "front low L"
+     ],
+     [
+      0.27,
+      "L12"
+     ]
+    ]
+   }
+  },
+  "trial | z 0.425 | swing +42": {
+   "r_from_post": 5.05,
+   "drum": {
+    "eye": 0.42,
+    "cameras": 0.66,
+    "two_cameras": 0.54,
+    "best": [
+     [
+      0.63,
+      "front low R"
+     ],
+     [
+      0.48,
+      "LF"
+     ],
+     [
+      0.45,
+      "L12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 0.13,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.13,
+      "L12"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.47,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "LF"
+     ]
+    ]
+   }
+  },
+  "trial | z 0.425 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.88,
+    "two_cameras": 0.74,
+    "best": [
+     [
+      0.7,
+      "front low L"
+     ],
+     [
+      0.7,
+      "R12"
+     ],
+     [
+      0.57,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.87,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.8,
+      "front low R"
+     ],
+     [
+      0.27,
+      "R12"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.73,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.73,
+      "R12"
+     ],
+     [
+      0.47,
+      "front low L"
+     ],
+     [
+      0.4,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "trial | z 0.425 | swing -42": {
+   "r_from_post": 5.05,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.68,
+    "two_cameras": 0.59,
+    "best": [
+     [
+      0.62,
+      "front low L"
+     ],
+     [
+      0.56,
+      "front low R"
+     ],
+     [
+      0.48,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.27,
+    "two_cameras": 0.13,
+    "best": [
+     [
+      0.27,
+      "tool right"
+     ],
+     [
+      0.13,
+      "R12"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "trial | z 1.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.02,
+    "cameras": 0.72,
+    "two_cameras": 0.58,
+    "best": [
+     [
+      0.62,
+      "front low R"
+     ],
+     [
+      0.59,
+      "front low L"
+     ],
+     [
+      0.05,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.13,
+    "cameras": 1.0,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.4,
+      "front low R"
+     ],
+     [
+      0.27,
+      "LF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      0.93,
+      "front low R"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.33,
+      "tool right"
+     ]
+    ]
+   }
+  },
+  "trial | z 1.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.04,
+    "cameras": 0.86,
+    "two_cameras": 0.79,
+    "best": [
+     [
+      0.82,
+      "front low R"
+     ],
+     [
+      0.67,
+      "front low L"
+     ],
+     [
+      0.48,
+      "L12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 0.73,
+    "two_cameras": 0.6,
+    "best": [
+     [
+      0.53,
+      "front low R"
+     ],
+     [
+      0.47,
+      "front low L"
+     ],
+     [
+      0.47,
+      "L12"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.4,
+      "tool right"
+     ]
+    ]
+   }
+  },
+  "trial | z 1.0 | swing +42": {
+   "r_from_post": 5.65,
+   "drum": {
+    "eye": 0.4,
+    "cameras": 0.8,
+    "two_cameras": 0.73,
+    "best": [
+     [
+      0.75,
+      "front low R"
+     ],
+     [
+      0.68,
+      "L12"
+     ],
+     [
+      0.64,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.07,
+    "cameras": 0.73,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      0.73,
+      "L12"
+     ],
+     [
+      0.4,
+      "front low R"
+     ],
+     [
+      0.33,
+      "front low L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.33,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "LF"
+     ]
+    ]
+   }
+  },
+  "trial | z 1.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.03,
+    "cameras": 0.84,
+    "two_cameras": 0.71,
+    "best": [
+     [
+      0.73,
+      "front low L"
+     ],
+     [
+      0.69,
+      "front low R"
+     ],
+     [
+      0.48,
+      "R12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.2,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.93,
+      "front low R"
+     ],
+     [
+      0.27,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.67,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.47,
+      "front low R"
+     ],
+     [
+      0.47,
+      "front low L"
+     ],
+     [
+      0.47,
+      "R12"
+     ]
+    ]
+   }
+  },
+  "trial | z 1.0 | swing -42": {
+   "r_from_post": 5.65,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.79,
+    "two_cameras": 0.73,
+    "best": [
+     [
+      0.73,
+      "front low R"
+     ],
+     [
+      0.73,
+      "front low L"
+     ],
+     [
+      0.68,
+      "R12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.73,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      0.73,
+      "R12"
+     ],
+     [
+      0.4,
+      "tool right"
+     ],
+     [
+      0.4,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "trial | z 2.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.56,
+    "cameras": 1.0,
+    "two_cameras": 0.82,
+    "best": [
+     [
+      0.89,
+      "front low R"
+     ],
+     [
+      0.85,
+      "front low L"
+     ],
+     [
+      0.36,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.6,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.6,
+      "front low R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.2,
+    "cameras": 1.0,
+    "two_cameras": 0.8,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.8,
+      "front low R"
+     ],
+     [
+      0.53,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial | z 2.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.38,
+    "cameras": 1.0,
+    "two_cameras": 0.86,
+    "best": [
+     [
+      0.91,
+      "front low R"
+     ],
+     [
+      0.84,
+      "front low L"
+     ],
+     [
+      0.49,
+      "LF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.4,
+    "cameras": 1.0,
+    "two_cameras": 0.6,
+    "best": [
+     [
+      0.53,
+      "front low L"
+     ],
+     [
+      0.47,
+      "front low R"
+     ],
+     [
+      0.47,
+      "LF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.6,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.93,
+      "tool right"
+     ]
+    ]
+   }
+  },
+  "trial | z 2.0 | swing +42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.61,
+    "cameras": 0.93,
+    "two_cameras": 0.92,
+    "best": [
+     [
+      0.82,
+      "front low R"
+     ],
+     [
+      0.82,
+      "front low L"
+     ],
+     [
+      0.75,
+      "LF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.67,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      0.8,
+      "L high"
+     ],
+     [
+      0.73,
+      "tool left"
+     ],
+     [
+      0.47,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.47,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial | z 2.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.11,
+    "cameras": 1.0,
+    "two_cameras": 0.84,
+    "best": [
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.84,
+      "front low R"
+     ],
+     [
+      0.49,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.87,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.87,
+      "front low R"
+     ],
+     [
+      0.07,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      0.53,
+      "front low L"
+     ],
+     [
+      0.47,
+      "tool right"
+     ],
+     [
+      0.47,
+      "RF"
+     ]
+    ]
+   }
+  },
+  "trial | z 2.0 | swing -42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.93,
+    "two_cameras": 0.86,
+    "best": [
+     [
+      0.82,
+      "front low L"
+     ],
+     [
+      0.81,
+      "front low R"
+     ],
+     [
+      0.75,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.8,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.47,
+      "front low L"
+     ],
+     [
+      0.47,
+      "RF"
+     ]
+    ]
+   }
+  },
+  "trial | z 3.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.6,
+    "cameras": 0.97,
+    "two_cameras": 0.68,
+    "best": [
+     [
+      0.89,
+      "front low L"
+     ],
+     [
+      0.49,
+      "tool right"
+     ],
+     [
+      0.46,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.87,
+    "two_cameras": 0.27,
+    "best": [
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.27,
+      "front low R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.27,
+    "cameras": 1.0,
+    "two_cameras": 0.8,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.6,
+      "front low L"
+     ],
+     [
+      0.27,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "trial | z 3.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.85,
+    "cameras": 1.0,
+    "two_cameras": 0.84,
+    "best": [
+     [
+      0.85,
+      "front low L"
+     ],
+     [
+      0.55,
+      "front low R"
+     ],
+     [
+      0.48,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "L high"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.33,
+      "LF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.6,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.8,
+      "front low L"
+     ],
+     [
+      0.6,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "trial | z 3.0 | swing +42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.68,
+    "cameras": 0.86,
+    "two_cameras": 0.86,
+    "best": [
+     [
+      0.75,
+      "LF"
+     ],
+     [
+      0.75,
+      "L12"
+     ],
+     [
+      0.7,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "L high"
+     ],
+     [
+      0.93,
+      "L12"
+     ],
+     [
+      0.87,
+      "L23"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.47,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial | z 3.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.08,
+    "cameras": 1.0,
+    "two_cameras": 0.73,
+    "best": [
+     [
+      0.92,
+      "front low L"
+     ],
+     [
+      0.48,
+      "tool right"
+     ],
+     [
+      0.48,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.8,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.4,
+      "front low R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.53,
+      "front low L"
+     ],
+     [
+      0.33,
+      "RF"
+     ]
+    ]
+   }
+  },
+  "trial | z 3.0 | swing -42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.86,
+    "two_cameras": 0.85,
+    "best": [
+     [
+      0.76,
+      "front low L"
+     ],
+     [
+      0.75,
+      "RF"
+     ],
+     [
+      0.75,
+      "R12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.93,
+      "R12"
+     ],
+     [
+      0.87,
+      "R23"
+     ]
+    ]
+   }
+  },
+  "trial | z 4.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.58,
+    "cameras": 0.77,
+    "two_cameras": 0.48,
+    "best": [
+     [
+      0.66,
+      "tool right"
+     ],
+     [
+      0.58,
+      "front low L"
+     ],
+     [
+      0.12,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.33,
+    "two_cameras": 0.07,
+    "best": [
+     [
+      0.33,
+      "front low L"
+     ],
+     [
+      0.07,
+      "front low R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.07,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "trial | z 4.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.83,
+    "cameras": 0.92,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.59,
+      "tool right"
+     ],
+     [
+      0.46,
+      "front low L"
+     ],
+     [
+      0.42,
+      "L high"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.13,
+    "best": [
+     [
+      1.0,
+      "L high"
+     ],
+     [
+      0.13,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.53,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.2,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "trial | z 4.0 | swing +42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.68,
+    "cameras": 0.81,
+    "two_cameras": 0.81,
+    "best": [
+     [
+      0.65,
+      "L12"
+     ],
+     [
+      0.64,
+      "LF"
+     ],
+     [
+      0.63,
+      "L high"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      1.0,
+      "L23"
+     ],
+     [
+      1.0,
+      "L high"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.4,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.93,
+      "LF"
+     ],
+     [
+      0.67,
+      "L12"
+     ]
+    ]
+   }
+  },
+  "trial | z 4.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.08,
+    "cameras": 0.9,
+    "two_cameras": 0.56,
+    "best": [
+     [
+      0.79,
+      "front low L"
+     ],
+     [
+      0.59,
+      "tool right"
+     ],
+     [
+      0.16,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.8,
+    "cameras": 0.93,
+    "two_cameras": 0.2,
+    "best": [
+     [
+      0.93,
+      "front low L"
+     ],
+     [
+      0.2,
+      "front low R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "trial | z 4.0 | swing -42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.81,
+    "two_cameras": 0.76,
+    "best": [
+     [
+      0.67,
+      "front low L"
+     ],
+     [
+      0.65,
+      "R12"
+     ],
+     [
+      0.64,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.93,
+      "RF"
+     ],
+     [
+      0.67,
+      "R12"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "R23"
+     ],
+     [
+      0.93,
+      "R12"
+     ]
+    ]
+   }
+  },
+  "trial | z 5.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.53,
+    "cameras": 0.68,
+    "two_cameras": 0.2,
+    "best": [
+     [
+      0.68,
+      "tool right"
+     ],
+     [
+      0.2,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.2,
+    "two_cameras": 0.07,
+    "best": [
+     [
+      0.2,
+      "tool right"
+     ],
+     [
+      0.07,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.13,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.13,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "trial | z 5.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.73,
+    "cameras": 0.61,
+    "two_cameras": 0.07,
+    "best": [
+     [
+      0.56,
+      "tool right"
+     ],
+     [
+      0.07,
+      "front low L"
+     ],
+     [
+      0.04,
+      "L high"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 0.2,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.2,
+      "L high"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.47,
+    "cameras": 1.0,
+    "two_cameras": 0.13,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.13,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "trial | z 5.0 | swing +42": {
+   "r_from_post": 5.65,
+   "drum": {
+    "eye": 0.58,
+    "cameras": 0.76,
+    "two_cameras": 0.61,
+    "best": [
+     [
+      0.62,
+      "L high"
+     ],
+     [
+      0.57,
+      "L23"
+     ],
+     [
+      0.54,
+      "L12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      1.0,
+      "L23"
+     ],
+     [
+      1.0,
+      "L high"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.33,
+    "cameras": 1.0,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.53,
+      "L12"
+     ],
+     [
+      0.33,
+      "LF"
+     ]
+    ]
+   }
+  },
+  "trial | z 5.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.07,
+    "cameras": 0.66,
+    "two_cameras": 0.29,
+    "best": [
+     [
+      0.56,
+      "tool right"
+     ],
+     [
+      0.37,
+      "front low L"
+     ],
+     [
+      0.05,
+      "RB"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.67,
+    "cameras": 0.27,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.27,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.13,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.13,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "trial | z 5.0 | swing -42": {
+   "r_from_post": 5.65,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.66,
+    "two_cameras": 0.59,
+    "best": [
+     [
+      0.57,
+      "R23"
+     ],
+     [
+      0.54,
+      "R12"
+     ],
+     [
+      0.48,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 0.8,
+    "two_cameras": 0.53,
+    "best": [
+     [
+      0.8,
+      "front low L"
+     ],
+     [
+      0.53,
+      "R12"
+     ],
+     [
+      0.33,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "R23"
+     ],
+     [
+      0.87,
+      "R12"
+     ]
+    ]
+   }
+  },
+  "trial | z 6.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.32,
+    "cameras": 0.61,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.48,
+      "tool right"
+     ],
+     [
+      0.12,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.47,
+    "cameras": 0.6,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.6,
+      "tool left"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.93,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   }
+  },
+  "trial | z 6.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.5,
+    "cameras": 0.61,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.43,
+      "tool right"
+     ],
+     [
+      0.18,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.4,
+    "cameras": 0.8,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.8,
+      "tool left"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.33,
+    "cameras": 0.93,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   }
+  },
+  "trial | z 6.0 | swing +42": {
+   "r_from_post": 5.2,
+   "drum": {
+    "eye": 0.37,
+    "cameras": 0.72,
+    "two_cameras": 0.5,
+    "best": [
+     [
+      0.58,
+      "L high"
+     ],
+     [
+      0.27,
+      "tool right"
+     ],
+     [
+      0.27,
+      "L34"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.27,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      1.0,
+      "L high"
+     ],
+     [
+      0.6,
+      "L34"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.27,
+    "cameras": 0.93,
+    "two_cameras": 0.2,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.2,
+      "L high"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "trial | z 6.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.05,
+    "cameras": 0.44,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.43,
+      "tool right"
+     ],
+     [
+      0.01,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.4,
+    "cameras": 0.07,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.07,
+      "front low L"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.93,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   }
+  },
+  "trial | z 6.0 | swing -42": {
+   "r_from_post": 5.2,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.39,
+    "two_cameras": 0.25,
+    "best": [
+     [
+      0.27,
+      "tool right"
+     ],
+     [
+      0.27,
+      "R23"
+     ],
+     [
+      0.25,
+      "R34"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 0.0,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ],
+     [
+      0.0,
+      "rear"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.93,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.47,
+      "R34"
+     ],
+     [
+      0.4,
+      "R23"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 0.425 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.59,
+    "two_cameras": 0.51,
+    "best": [
+     [
+      0.51,
+      "front low L"
+     ],
+     [
+      0.5,
+      "front low R"
+     ],
+     [
+      0.13,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 0.87,
+    "two_cameras": 0.6,
+    "best": [
+     [
+      0.8,
+      "front low L"
+     ],
+     [
+      0.47,
+      "LF"
+     ],
+     [
+      0.33,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.87,
+    "two_cameras": 0.6,
+    "best": [
+     [
+      0.8,
+      "front low R"
+     ],
+     [
+      0.47,
+      "RF"
+     ],
+     [
+      0.4,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 0.425 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.45,
+    "cameras": 0.92,
+    "two_cameras": 0.81,
+    "best": [
+     [
+      0.72,
+      "front low R"
+     ],
+     [
+      0.7,
+      "L12"
+     ],
+     [
+      0.57,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.53,
+    "cameras": 1.0,
+    "two_cameras": 0.73,
+    "best": [
+     [
+      0.73,
+      "L12"
+     ],
+     [
+      0.6,
+      "L high"
+     ],
+     [
+      0.47,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.8,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 0.425 | swing +42": {
+   "r_from_post": 5.05,
+   "drum": {
+    "eye": 0.42,
+    "cameras": 0.66,
+    "two_cameras": 0.54,
+    "best": [
+     [
+      0.63,
+      "front low R"
+     ],
+     [
+      0.48,
+      "LF"
+     ],
+     [
+      0.45,
+      "L12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 0.13,
+    "two_cameras": 0.0,
+    "best": [
+     [
+      0.13,
+      "L12"
+     ],
+     [
+      0.0,
+      "tool right"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.47,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "LF"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 0.425 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.91,
+    "two_cameras": 0.75,
+    "best": [
+     [
+      0.7,
+      "front low L"
+     ],
+     [
+      0.7,
+      "R12"
+     ],
+     [
+      0.57,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.8,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.93,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.73,
+      "R12"
+     ],
+     [
+      0.47,
+      "front low L"
+     ],
+     [
+      0.4,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 0.425 | swing -42": {
+   "r_from_post": 5.05,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.68,
+    "two_cameras": 0.59,
+    "best": [
+     [
+      0.62,
+      "front low L"
+     ],
+     [
+      0.56,
+      "front low R"
+     ],
+     [
+      0.48,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 0.27,
+    "two_cameras": 0.13,
+    "best": [
+     [
+      0.27,
+      "tool right"
+     ],
+     [
+      0.13,
+      "R12"
+     ],
+     [
+      0.0,
+      "tool left"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 1.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.02,
+    "cameras": 0.72,
+    "two_cameras": 0.65,
+    "best": [
+     [
+      0.62,
+      "front low R"
+     ],
+     [
+      0.59,
+      "front low L"
+     ],
+     [
+      0.5,
+      "frame R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.13,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.53,
+      "frame L"
+     ],
+     [
+      0.4,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      0.93,
+      "front low R"
+     ],
+     [
+      0.53,
+      "frame R"
+     ],
+     [
+      0.4,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 1.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.04,
+    "cameras": 0.9,
+    "two_cameras": 0.81,
+    "best": [
+     [
+      0.82,
+      "front low R"
+     ],
+     [
+      0.69,
+      "frame R"
+     ],
+     [
+      0.67,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.73,
+    "best": [
+     [
+      0.73,
+      "frame L"
+     ],
+     [
+      0.53,
+      "front low R"
+     ],
+     [
+      0.47,
+      "front low L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.87,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 1.0 | swing +42": {
+   "r_from_post": 5.65,
+   "drum": {
+    "eye": 0.4,
+    "cameras": 0.93,
+    "two_cameras": 0.75,
+    "best": [
+     [
+      0.75,
+      "front low R"
+     ],
+     [
+      0.68,
+      "L12"
+     ],
+     [
+      0.64,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.07,
+    "cameras": 1.0,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.73,
+      "L12"
+     ],
+     [
+      0.4,
+      "front low R"
+     ],
+     [
+      0.33,
+      "front low L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.33,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "frame R"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 1.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.03,
+    "cameras": 0.89,
+    "two_cameras": 0.73,
+    "best": [
+     [
+      0.73,
+      "front low L"
+     ],
+     [
+      0.69,
+      "front low R"
+     ],
+     [
+      0.69,
+      "frame L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.2,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.93,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.6,
+    "best": [
+     [
+      0.47,
+      "front low R"
+     ],
+     [
+      0.47,
+      "front low L"
+     ],
+     [
+      0.47,
+      "frame R"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 1.0 | swing -42": {
+   "r_from_post": 5.65,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.92,
+    "two_cameras": 0.75,
+    "best": [
+     [
+      0.73,
+      "front low R"
+     ],
+     [
+      0.73,
+      "front low L"
+     ],
+     [
+      0.68,
+      "R12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "frame L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.47,
+    "best": [
+     [
+      0.73,
+      "R12"
+     ],
+     [
+      0.4,
+      "tool right"
+     ],
+     [
+      0.4,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 2.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.56,
+    "cameras": 1.0,
+    "two_cameras": 0.89,
+    "best": [
+     [
+      0.89,
+      "front low R"
+     ],
+     [
+      0.85,
+      "front low L"
+     ],
+     [
+      0.59,
+      "frame L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.6,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.2,
+    "cameras": 1.0,
+    "two_cameras": 0.8,
+    "best": [
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.8,
+      "front low R"
+     ],
+     [
+      0.67,
+      "frame R"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 2.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.38,
+    "cameras": 1.0,
+    "two_cameras": 0.92,
+    "best": [
+     [
+      0.91,
+      "front low R"
+     ],
+     [
+      0.84,
+      "front low L"
+     ],
+     [
+      0.64,
+      "frame R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.4,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.53,
+      "front low L"
+     ],
+     [
+      0.47,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.6,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      0.93,
+      "tool right"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 2.0 | swing +42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.61,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      0.82,
+      "front low R"
+     ],
+     [
+      0.82,
+      "front low L"
+     ],
+     [
+      0.75,
+      "LF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.67,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      0.87,
+      "frame L"
+     ],
+     [
+      0.8,
+      "L high"
+     ],
+     [
+      0.73,
+      "tool left"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.47,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 2.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.11,
+    "cameras": 1.0,
+    "two_cameras": 0.94,
+    "best": [
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.84,
+      "front low R"
+     ],
+     [
+      0.67,
+      "frame L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.87,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.53,
+      "front low L"
+     ],
+     [
+      0.47,
+      "tool right"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 2.0 | swing -42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      0.82,
+      "front low L"
+     ],
+     [
+      0.81,
+      "front low R"
+     ],
+     [
+      0.75,
+      "RF"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "frame L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.87,
+      "frame R"
+     ],
+     [
+      0.47,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 3.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.6,
+    "cameras": 1.0,
+    "two_cameras": 0.95,
+    "best": [
+     [
+      0.89,
+      "front low L"
+     ],
+     [
+      0.63,
+      "frame L"
+     ],
+     [
+      0.49,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.87,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.87,
+      "front low L"
+     ],
+     [
+      0.33,
+      "frame R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.27,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.6,
+      "front low L"
+     ],
+     [
+      0.33,
+      "frame L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 3.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.85,
+    "cameras": 1.0,
+    "two_cameras": 0.99,
+    "best": [
+     [
+      0.85,
+      "front low L"
+     ],
+     [
+      0.63,
+      "frame R"
+     ],
+     [
+      0.55,
+      "front low R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      1.0,
+      "L high"
+     ],
+     [
+      0.4,
+      "front low L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.6,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.8,
+      "front low L"
+     ],
+     [
+      0.6,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 3.0 | swing +42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.68,
+    "cameras": 1.0,
+    "two_cameras": 0.88,
+    "best": [
+     [
+      0.75,
+      "LF"
+     ],
+     [
+      0.75,
+      "L12"
+     ],
+     [
+      0.7,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "L high"
+     ],
+     [
+      0.93,
+      "frame L"
+     ],
+     [
+      0.93,
+      "L12"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.47,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 3.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.08,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      0.92,
+      "front low L"
+     ],
+     [
+      0.73,
+      "frame L"
+     ],
+     [
+      0.48,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.8,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.4,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.53,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 3.0 | swing -42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.88,
+    "best": [
+     [
+      0.76,
+      "front low L"
+     ],
+     [
+      0.75,
+      "RF"
+     ],
+     [
+      0.75,
+      "R12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low R"
+     ],
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "frame L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.93,
+      "frame R"
+     ],
+     [
+      0.93,
+      "R12"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 4.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.58,
+    "cameras": 0.99,
+    "two_cameras": 0.77,
+    "best": [
+     [
+      0.66,
+      "tool right"
+     ],
+     [
+      0.6,
+      "frame L"
+     ],
+     [
+      0.58,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.33,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.33,
+      "front low L"
+     ],
+     [
+      0.07,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.4,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 4.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.83,
+    "cameras": 1.0,
+    "two_cameras": 0.85,
+    "best": [
+     [
+      0.59,
+      "tool right"
+     ],
+     [
+      0.48,
+      "frame L"
+     ],
+     [
+      0.46,
+      "front low L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      1.0,
+      "L high"
+     ],
+     [
+      0.33,
+      "frame R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.53,
+    "cameras": 1.0,
+    "two_cameras": 0.6,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.4,
+      "front low L"
+     ],
+     [
+      0.2,
+      "front low R"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 4.0 | swing +42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.68,
+    "cameras": 1.0,
+    "two_cameras": 0.82,
+    "best": [
+     [
+      0.65,
+      "L12"
+     ],
+     [
+      0.64,
+      "LF"
+     ],
+     [
+      0.63,
+      "L high"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      1.0,
+      "L23"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.4,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.93,
+      "LF"
+     ],
+     [
+      0.67,
+      "L12"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 4.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.08,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      0.79,
+      "front low L"
+     ],
+     [
+      0.65,
+      "frame L"
+     ],
+     [
+      0.59,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.8,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.93,
+      "front low L"
+     ],
+     [
+      0.2,
+      "front low R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.4,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 4.0 | swing -42": {
+   "r_from_post": 5.85,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.98,
+    "best": [
+     [
+      0.72,
+      "frame L"
+     ],
+     [
+      0.67,
+      "front low L"
+     ],
+     [
+      0.65,
+      "R12"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "front low L"
+     ],
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.93,
+      "RF"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      1.0,
+      "R23"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 5.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.53,
+    "cameras": 1.0,
+    "two_cameras": 0.76,
+    "best": [
+     [
+      0.68,
+      "tool right"
+     ],
+     [
+      0.66,
+      "frame R"
+     ],
+     [
+      0.66,
+      "frame L"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.33,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.2,
+      "tool right"
+     ],
+     [
+      0.2,
+      "frame R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.2,
+      "frame L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 5.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.73,
+    "cameras": 1.0,
+    "two_cameras": 0.55,
+    "best": [
+     [
+      0.63,
+      "frame L"
+     ],
+     [
+      0.56,
+      "tool right"
+     ],
+     [
+      0.33,
+      "frame R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 0.2,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.2,
+      "L high"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.47,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.13,
+      "front low L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 5.0 | swing +42": {
+   "r_from_post": 5.65,
+   "drum": {
+    "eye": 0.58,
+    "cameras": 1.0,
+    "two_cameras": 0.82,
+    "best": [
+     [
+      0.62,
+      "L high"
+     ],
+     [
+      0.59,
+      "frame L"
+     ],
+     [
+      0.57,
+      "L23"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 1.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      1.0,
+      "L23"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.33,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      0.53,
+      "L12"
+     ],
+     [
+      0.4,
+      "frame R"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 5.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.07,
+    "cameras": 1.0,
+    "two_cameras": 0.75,
+    "best": [
+     [
+      0.68,
+      "frame L"
+     ],
+     [
+      0.63,
+      "frame R"
+     ],
+     [
+      0.56,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.67,
+    "cameras": 1.0,
+    "two_cameras": 0.4,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.27,
+      "front low L"
+     ],
+     [
+      0.13,
+      "frame R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.33,
+      "frame L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 5.0 | swing -42": {
+   "r_from_post": 5.65,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.97,
+    "best": [
+     [
+      0.62,
+      "frame L"
+     ],
+     [
+      0.59,
+      "frame R"
+     ],
+     [
+      0.57,
+      "R23"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.8,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.8,
+      "front low L"
+     ],
+     [
+      0.53,
+      "R12"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool right"
+     ],
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      1.0,
+      "R23"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 6.0 | swing +0": {
+   "r_from_post": 4.35,
+   "drum": {
+    "eye": 0.32,
+    "cameras": 0.99,
+    "two_cameras": 0.73,
+    "best": [
+     [
+      0.7,
+      "frame R"
+     ],
+     [
+      0.7,
+      "frame L"
+     ],
+     [
+      0.48,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.47,
+    "cameras": 1.0,
+    "two_cameras": 0.87,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.6,
+      "tool left"
+     ],
+     [
+      0.27,
+      "frame R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.27,
+      "frame L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 6.0 | swing +20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.5,
+    "cameras": 1.0,
+    "two_cameras": 0.91,
+    "best": [
+     [
+      0.84,
+      "frame R"
+     ],
+     [
+      0.7,
+      "frame L"
+     ],
+     [
+      0.43,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.4,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.8,
+      "tool left"
+     ],
+     [
+      0.27,
+      "frame R"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.33,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.2,
+      "frame L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 6.0 | swing +42": {
+   "r_from_post": 5.2,
+   "drum": {
+    "eye": 0.37,
+    "cameras": 1.0,
+    "two_cameras": 0.85,
+    "best": [
+     [
+      0.61,
+      "frame L"
+     ],
+     [
+      0.58,
+      "L high"
+     ],
+     [
+      0.42,
+      "frame R"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.27,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "tool left"
+     ],
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      1.0,
+      "L high"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.27,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.27,
+      "frame L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 6.0 | swing -20": {
+   "r_from_post": 4.63,
+   "drum": {
+    "eye": 0.05,
+    "cameras": 1.0,
+    "two_cameras": 0.72,
+    "best": [
+     [
+      0.84,
+      "frame L"
+     ],
+     [
+      0.7,
+      "frame R"
+     ],
+     [
+      0.43,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.4,
+    "cameras": 1.0,
+    "two_cameras": 0.27,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.2,
+      "frame R"
+     ],
+     [
+      0.07,
+      "front low L"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.93,
+    "best": [
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.27,
+      "frame L"
+     ]
+    ]
+   }
+  },
+  "trial + 2 frame cameras | z 6.0 | swing -42": {
+   "r_from_post": 5.2,
+   "drum": {
+    "eye": 0.0,
+    "cameras": 0.99,
+    "two_cameras": 0.71,
+    "best": [
+     [
+      0.67,
+      "frame L"
+     ],
+     [
+      0.61,
+      "frame R"
+     ],
+     [
+      0.27,
+      "tool right"
+     ]
+    ]
+   },
+   "left end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 0.27,
+    "best": [
+     [
+      1.0,
+      "frame L"
+     ],
+     [
+      0.27,
+      "frame R"
+     ],
+     [
+      0.0,
+      "tool right"
+     ]
+    ]
+   },
+   "right end": {
+    "eye": 0.0,
+    "cameras": 1.0,
+    "two_cameras": 1.0,
+    "best": [
+     [
+      1.0,
+      "frame R"
+     ],
+     [
+      0.93,
+      "tool right"
+     ],
+     [
+      0.47,
+      "R34"
+     ]
+    ]
+   }
+  }
+ },
+ "options": {
+  "trial as proposed": {
+   "20": [
+    0.45,
+    0.04,
+    0.38,
+    0.85,
+    0.83,
+    0.73,
+    0.5
+   ],
+   "16": [
+    0.21,
+    0.03,
+    0.59,
+    0.85,
+    0.83,
+    0.73,
+    0.48
+   ],
+   "12": [
+    0.02,
+    0.04,
+    0.76,
+    0.81,
+    0.8,
+    0.73,
+    0.47
+   ],
+   "8": [
+    0.0,
+    0.02,
+    0.7,
+    0.74,
+    0.75,
+    0.68,
+    0.4
+   ],
+   "4": [
+    0.0,
+    0.02,
+    0.62,
+    0.64,
+    0.66,
+    0.61,
+    0.36
+   ],
+   "0": [
+    0.0,
+    0.02,
+    0.56,
+    0.6,
+    0.58,
+    0.53,
+    0.32
+   ],
+   "-4": [
+    0.0,
+    0.03,
+    0.52,
+    0.58,
+    0.51,
+    0.46,
+    0.26
+   ],
+   "-8": [
+    0.0,
+    0.03,
+    0.43,
+    0.52,
+    0.41,
+    0.39,
+    0.21
+   ],
+   "-12": [
+    0.0,
+    0.03,
+    0.32,
+    0.39,
+    0.33,
+    0.32,
+    0.16
+   ],
+   "-16": [
+    0.0,
+    0.03,
+    0.23,
+    0.27,
+    0.24,
+    0.24,
+    0.11
+   ],
+   "-20": [
+    0.0,
+    0.03,
+    0.11,
+    0.08,
+    0.08,
+    0.07,
+    0.05
+   ],
+   "-24": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.03
+   ],
+   "-28": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.05
+   ],
+   "-32": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.07,
+    0.07
+   ],
+   "-36": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-40": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cab 0.3 m further left": {
+   "20": [
+    0.57,
+    0.08,
+    0.33,
+    0.84,
+    0.82,
+    0.73,
+    0.5
+   ],
+   "16": [
+    0.34,
+    0.08,
+    0.55,
+    0.84,
+    0.83,
+    0.73,
+    0.5
+   ],
+   "12": [
+    0.17,
+    0.1,
+    0.78,
+    0.84,
+    0.83,
+    0.73,
+    0.5
+   ],
+   "8": [
+    0.0,
+    0.02,
+    0.79,
+    0.85,
+    0.83,
+    0.73,
+    0.5
+   ],
+   "4": [
+    0.0,
+    0.02,
+    0.79,
+    0.83,
+    0.83,
+    0.73,
+    0.49
+   ],
+   "0": [
+    0.0,
+    0.02,
+    0.75,
+    0.78,
+    0.79,
+    0.7,
+    0.46
+   ],
+   "-4": [
+    0.0,
+    0.03,
+    0.73,
+    0.68,
+    0.72,
+    0.65,
+    0.39
+   ],
+   "-8": [
+    0.0,
+    0.03,
+    0.63,
+    0.6,
+    0.61,
+    0.56,
+    0.33
+   ],
+   "-12": [
+    0.0,
+    0.03,
+    0.56,
+    0.55,
+    0.53,
+    0.48,
+    0.28
+   ],
+   "-16": [
+    0.0,
+    0.03,
+    0.48,
+    0.48,
+    0.46,
+    0.4,
+    0.22
+   ],
+   "-20": [
+    0.0,
+    0.03,
+    0.36,
+    0.35,
+    0.35,
+    0.33,
+    0.17
+   ],
+   "-24": [
+    0.0,
+    0.03,
+    0.27,
+    0.27,
+    0.26,
+    0.25,
+    0.12
+   ],
+   "-28": [
+    0.0,
+    0.04,
+    0.13,
+    0.12,
+    0.12,
+    0.12,
+    0.11
+   ],
+   "-32": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-36": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-40": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cab 0.6 m further left": {
+   "20": [
+    0.66,
+    0.06,
+    0.26,
+    0.83,
+    0.82,
+    0.73,
+    0.5
+   ],
+   "16": [
+    0.43,
+    0.05,
+    0.49,
+    0.84,
+    0.82,
+    0.73,
+    0.5
+   ],
+   "12": [
+    0.23,
+    0.09,
+    0.73,
+    0.84,
+    0.82,
+    0.73,
+    0.5
+   ],
+   "8": [
+    0.02,
+    0.02,
+    0.79,
+    0.84,
+    0.82,
+    0.73,
+    0.5
+   ],
+   "4": [
+    0.0,
+    0.02,
+    0.81,
+    0.84,
+    0.82,
+    0.73,
+    0.52
+   ],
+   "0": [
+    0.0,
+    0.02,
+    0.81,
+    0.85,
+    0.83,
+    0.73,
+    0.52
+   ],
+   "-4": [
+    0.0,
+    0.03,
+    0.85,
+    0.84,
+    0.83,
+    0.73,
+    0.5
+   ],
+   "-8": [
+    0.0,
+    0.03,
+    0.81,
+    0.79,
+    0.79,
+    0.7,
+    0.45
+   ],
+   "-12": [
+    0.0,
+    0.03,
+    0.76,
+    0.71,
+    0.72,
+    0.65,
+    0.4
+   ],
+   "-16": [
+    0.0,
+    0.03,
+    0.66,
+    0.61,
+    0.61,
+    0.55,
+    0.33
+   ],
+   "-20": [
+    0.0,
+    0.03,
+    0.5,
+    0.51,
+    0.52,
+    0.47,
+    0.27
+   ],
+   "-24": [
+    0.0,
+    0.03,
+    0.28,
+    0.31,
+    0.31,
+    0.3,
+    0.16
+   ],
+   "-28": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-32": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-36": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.12,
+    0.16
+   ],
+   "-40": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.07,
+    0.23,
+    0.21
+   ]
+  },
+  "cab 0.5 m higher (height as today)": {
+   "20": [
+    0.36,
+    0.05,
+    0.36,
+    0.83,
+    0.76,
+    0.73,
+    0.62
+   ],
+   "16": [
+    0.18,
+    0.05,
+    0.54,
+    0.79,
+    0.76,
+    0.73,
+    0.62
+   ],
+   "12": [
+    0.02,
+    0.04,
+    0.68,
+    0.74,
+    0.73,
+    0.7,
+    0.59
+   ],
+   "8": [
+    0.0,
+    0.03,
+    0.6,
+    0.66,
+    0.66,
+    0.67,
+    0.54
+   ],
+   "4": [
+    0.0,
+    0.05,
+    0.56,
+    0.59,
+    0.58,
+    0.59,
+    0.47
+   ],
+   "0": [
+    0.0,
+    0.05,
+    0.55,
+    0.56,
+    0.5,
+    0.52,
+    0.42
+   ],
+   "-4": [
+    0.0,
+    0.04,
+    0.52,
+    0.51,
+    0.44,
+    0.44,
+    0.38
+   ],
+   "-8": [
+    0.0,
+    0.04,
+    0.48,
+    0.41,
+    0.37,
+    0.38,
+    0.37
+   ],
+   "-12": [
+    0.0,
+    0.04,
+    0.34,
+    0.3,
+    0.31,
+    0.3,
+    0.3
+   ],
+   "-16": [
+    0.0,
+    0.04,
+    0.23,
+    0.23,
+    0.24,
+    0.24,
+    0.38
+   ],
+   "-20": [
+    0.0,
+    0.01,
+    0.04,
+    0.04,
+    0.05,
+    0.08,
+    0.35
+   ],
+   "-24": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.07,
+    0.27
+   ],
+   "-28": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.11,
+    0.24
+   ],
+   "-32": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.11,
+    0.13
+   ],
+   "-36": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-40": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cab 0.5 m further forward (clashes with the arm at left swings)": {
+   "20": [
+    0.36,
+    0.04,
+    0.37,
+    0.84,
+    0.83,
+    0.73,
+    0.48
+   ],
+   "16": [
+    0.19,
+    0.03,
+    0.59,
+    0.84,
+    0.83,
+    0.73,
+    0.47
+   ],
+   "12": [
+    0.02,
+    0.04,
+    0.77,
+    0.83,
+    0.83,
+    0.73,
+    0.46
+   ],
+   "8": [
+    0.0,
+    0.03,
+    0.73,
+    0.79,
+    0.81,
+    0.73,
+    0.44
+   ],
+   "4": [
+    0.0,
+    0.03,
+    0.69,
+    0.73,
+    0.77,
+    0.7,
+    0.41
+   ],
+   "0": [
+    0.0,
+    0.03,
+    0.61,
+    0.65,
+    0.7,
+    0.65,
+    0.36
+   ],
+   "-4": [
+    0.0,
+    0.03,
+    0.58,
+    0.61,
+    0.62,
+    0.58,
+    0.3
+   ],
+   "-8": [
+    0.0,
+    0.03,
+    0.5,
+    0.55,
+    0.55,
+    0.5,
+    0.25
+   ],
+   "-12": [
+    0.0,
+    0.04,
+    0.48,
+    0.51,
+    0.48,
+    0.44,
+    0.22
+   ],
+   "-16": [
+    0.0,
+    0.04,
+    0.43,
+    0.42,
+    0.4,
+    0.37,
+    0.16
+   ],
+   "-20": [
+    0.0,
+    0.04,
+    0.32,
+    0.32,
+    0.32,
+    0.3,
+    0.13
+   ],
+   "-24": [
+    0.0,
+    0.04,
+    0.24,
+    0.25,
+    0.25,
+    0.24,
+    0.09
+   ],
+   "-28": [
+    0.0,
+    0.04,
+    0.12,
+    0.12,
+    0.12,
+    0.1,
+    0.06
+   ],
+   "-32": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-36": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-40": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "glass in the front of the roof": {
+   "20": [
+    0.45,
+    0.04,
+    0.38,
+    0.85,
+    0.83,
+    0.73,
+    0.53
+   ],
+   "16": [
+    0.21,
+    0.03,
+    0.59,
+    0.85,
+    0.83,
+    0.73,
+    0.52
+   ],
+   "12": [
+    0.02,
+    0.04,
+    0.76,
+    0.81,
+    0.8,
+    0.73,
+    0.5
+   ],
+   "8": [
+    0.0,
+    0.02,
+    0.7,
+    0.74,
+    0.75,
+    0.68,
+    0.44
+   ],
+   "4": [
+    0.0,
+    0.02,
+    0.62,
+    0.64,
+    0.66,
+    0.61,
+    0.39
+   ],
+   "0": [
+    0.0,
+    0.02,
+    0.56,
+    0.6,
+    0.58,
+    0.53,
+    0.36
+   ],
+   "-4": [
+    0.0,
+    0.03,
+    0.52,
+    0.58,
+    0.51,
+    0.46,
+    0.3
+   ],
+   "-8": [
+    0.0,
+    0.03,
+    0.43,
+    0.52,
+    0.41,
+    0.39,
+    0.25
+   ],
+   "-12": [
+    0.0,
+    0.03,
+    0.32,
+    0.39,
+    0.33,
+    0.32,
+    0.22
+   ],
+   "-16": [
+    0.0,
+    0.03,
+    0.23,
+    0.27,
+    0.24,
+    0.24,
+    0.18
+   ],
+   "-20": [
+    0.0,
+    0.03,
+    0.11,
+    0.08,
+    0.08,
+    0.07,
+    0.12
+   ],
+   "-24": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.12
+   ],
+   "-28": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.16
+   ],
+   "-32": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.07,
+    0.1
+   ],
+   "-36": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-40": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "cab on the centre line, 1.1 m higher": {
+   "20": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.11,
+    0.27
+   ],
+   "16": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.24
+   ],
+   "12": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.07,
+    0.18
+   ],
+   "8": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "4": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "0": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-4": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-8": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-12": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.07,
+    0.18
+   ],
+   "-16": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.24
+   ],
+   "-20": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.11,
+    0.27
+   ],
+   "-24": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.12,
+    0.29
+   ],
+   "-28": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.05,
+    0.38,
+    0.31
+   ],
+   "-32": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.09,
+    0.36,
+    0.28
+   ],
+   "-36": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.02,
+    0.09,
+    0.04
+   ],
+   "-40": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "rake arm left out": {
+   "20": [
+    0.45,
+    0.04,
+    0.38,
+    0.85,
+    0.83,
+    0.73,
+    0.5
+   ],
+   "16": [
+    0.21,
+    0.03,
+    0.59,
+    0.85,
+    0.83,
+    0.73,
+    0.48
+   ],
+   "12": [
+    0.02,
+    0.04,
+    0.76,
+    0.81,
+    0.8,
+    0.73,
+    0.47
+   ],
+   "8": [
+    0.0,
+    0.02,
+    0.7,
+    0.74,
+    0.75,
+    0.68,
+    0.4
+   ],
+   "4": [
+    0.0,
+    0.02,
+    0.62,
+    0.64,
+    0.66,
+    0.61,
+    0.36
+   ],
+   "0": [
+    0.0,
+    0.02,
+    0.56,
+    0.6,
+    0.58,
+    0.53,
+    0.32
+   ],
+   "-4": [
+    0.0,
+    0.03,
+    0.52,
+    0.58,
+    0.51,
+    0.46,
+    0.26
+   ],
+   "-8": [
+    0.0,
+    0.03,
+    0.43,
+    0.52,
+    0.41,
+    0.39,
+    0.21
+   ],
+   "-12": [
+    0.0,
+    0.03,
+    0.32,
+    0.39,
+    0.33,
+    0.32,
+    0.16
+   ],
+   "-16": [
+    0.0,
+    0.03,
+    0.23,
+    0.27,
+    0.24,
+    0.24,
+    0.11
+   ],
+   "-20": [
+    0.0,
+    0.03,
+    0.11,
+    0.08,
+    0.08,
+    0.07,
+    0.05
+   ],
+   "-24": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.03
+   ],
+   "-28": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.04,
+    0.05
+   ],
+   "-32": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.07,
+    0.07
+   ],
+   "-36": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "-40": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "round": {
+  "today | walk z None swing +0": {
+   "eye: ground 12 m": 0.425,
+   "eye: person 1.5 m at 12 m": 0.678,
+   "widest blind strip at 12 m, m": 9.844,
+   "eye: ground ahead": 0.397,
+   "eye: person ahead": 0.5,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.961,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 0.989,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.38,
+    0.08,
+    0.16,
+    0.16,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "today | cut z 6.0 swing +0": {
+   "eye: ground 12 m": 0.461,
+   "eye: person 1.5 m at 12 m": 0.694,
+   "widest blind strip at 12 m, m": 7.54,
+   "eye: ground ahead": 0.517,
+   "eye: person ahead": 0.612,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.38,
+    0.08,
+    0.16,
+    0.16,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "today | cut z 6.0 swing +20": {
+   "eye: ground 12 m": 0.45,
+   "eye: person 1.5 m at 12 m": 0.686,
+   "widest blind strip at 12 m, m": 7.54,
+   "eye: ground ahead": 0.31,
+   "eye: person ahead": 0.413,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.78,
+    0.06,
+    0.53,
+    0.28,
+    0.0,
+    0.0,
+    0.0,
+    0.17
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "today | cut z 6.0 swing +37": {
+   "eye: ground 12 m": 0.469,
+   "eye: person 1.5 m at 12 m": 0.667,
+   "widest blind strip at 12 m, m": 7.749,
+   "eye: ground ahead": 0.145,
+   "eye: person ahead": 0.331,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.78,
+    0.0,
+    0.72,
+    0.64,
+    0.0,
+    0.0,
+    0.0,
+    0.33
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "today | cut z 6.0 swing -20": {
+   "eye: ground 12 m": 0.5,
+   "eye: person 1.5 m at 12 m": 0.725,
+   "widest blind strip at 12 m, m": 7.54,
+   "eye: ground ahead": 0.619,
+   "eye: person ahead": 0.796,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.68,
+    0.05,
+    0.0,
+    0.34,
+    0.04,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "today | cut z 6.0 swing -37": {
+   "eye: ground 12 m": 0.522,
+   "eye: person 1.5 m at 12 m": 0.722,
+   "widest blind strip at 12 m, m": 8.168,
+   "eye: ground ahead": 0.673,
+   "eye: person ahead": 0.877,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.8,
+    0.0,
+    0.0,
+    0.19,
+    0.25,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "today | cut z 0.425 swing +0": {
+   "eye: ground 12 m": 0.458,
+   "eye: person 1.5 m at 12 m": 0.686,
+   "widest blind strip at 12 m, m": 8.168,
+   "eye: ground ahead": 0.373,
+   "eye: person ahead": 0.492,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 0.996,
+   "same, worst camera lost: 1 m from the machine": 0.965,
+   "eye or camera: ground ahead": 0.989,
+   "same, worst camera lost: ground ahead": 0.987,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.38,
+    0.08,
+    0.16,
+    0.16,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "today | cut z 0.425 swing +37": {
+   "eye: ground 12 m": 0.481,
+   "eye: person 1.5 m at 12 m": 0.675,
+   "widest blind strip at 12 m, m": 7.749,
+   "eye: ground ahead": 0.089,
+   "eye: person ahead": 0.32,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 0.991,
+   "same, worst camera lost: 1 m from the machine": 0.961,
+   "eye or camera: ground ahead": 0.992,
+   "same, worst camera lost: ground ahead": 0.987,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.74,
+    0.0,
+    0.72,
+    0.64,
+    0.0,
+    0.0,
+    0.0,
+    0.33
+   ],
+   "feet, all cameras, worst foot": 0.844,
+   "feet, second-best camera, worst foot": 0.573
+  },
+  "today | cut z 0.425 swing -37": {
+   "eye: ground 12 m": 0.544,
+   "eye: person 1.5 m at 12 m": 0.722,
+   "widest blind strip at 12 m, m": 8.168,
+   "eye: ground ahead": 0.655,
+   "eye: person ahead": 0.84,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 0.987,
+   "same, worst camera lost: 1 m from the machine": 0.957,
+   "eye or camera: ground ahead": 0.99,
+   "same, worst camera lost: ground ahead": 0.982,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.8,
+    0.0,
+    0.0,
+    0.19,
+    0.14,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "feet, all cameras, worst foot": 0.844,
+   "feet, second-best camera, worst foot": 0.573
+  },
+  "trial | walk z None swing +0": {
+   "eye: ground 12 m": 0.608,
+   "eye: person 1.5 m at 12 m": 0.711,
+   "widest blind strip at 12 m, m": 10.053,
+   "eye: ground ahead": 0.284,
+   "eye: person ahead": 0.449,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 0.983,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial | cut z 6.0 swing +0": {
+   "eye: ground 12 m": 0.636,
+   "eye: person 1.5 m at 12 m": 0.739,
+   "widest blind strip at 12 m, m": 7.33,
+   "eye: ground ahead": 0.343,
+   "eye: person ahead": 0.56,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial | cut z 6.0 swing +20": {
+   "eye: ground 12 m": 0.633,
+   "eye: person 1.5 m at 12 m": 0.747,
+   "widest blind strip at 12 m, m": 6.912,
+   "eye: ground ahead": 0.307,
+   "eye: person ahead": 0.514,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial | cut z 6.0 swing +42": {
+   "eye: ground 12 m": 0.628,
+   "eye: person 1.5 m at 12 m": 0.736,
+   "widest blind strip at 12 m, m": 7.749,
+   "eye: ground ahead": 0.26,
+   "eye: person ahead": 0.444,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial | cut z 6.0 swing -20": {
+   "eye: ground 12 m": 0.622,
+   "eye: person 1.5 m at 12 m": 0.725,
+   "widest blind strip at 12 m, m": 9.006,
+   "eye: ground ahead": 0.392,
+   "eye: person ahead": 0.623,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial | cut z 6.0 swing -42": {
+   "eye: ground 12 m": 0.608,
+   "eye: person 1.5 m at 12 m": 0.722,
+   "widest blind strip at 12 m, m": 9.215,
+   "eye: ground ahead": 0.45,
+   "eye: person ahead": 0.749,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial | cut z 0.425 swing +0": {
+   "eye: ground 12 m": 0.606,
+   "eye: person 1.5 m at 12 m": 0.708,
+   "widest blind strip at 12 m, m": 10.263,
+   "eye: ground ahead": 0.277,
+   "eye: person ahead": 0.446,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 0.996,
+   "same, worst camera lost: 1 m from the machine": 0.965,
+   "eye or camera: ground ahead": 0.989,
+   "same, worst camera lost: ground ahead": 0.987,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial | cut z 0.425 swing +42": {
+   "eye: ground 12 m": 0.539,
+   "eye: person 1.5 m at 12 m": 0.7,
+   "widest blind strip at 12 m, m": 7.33,
+   "eye: ground ahead": 0.046,
+   "eye: person ahead": 0.174,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 0.995,
+   "same, worst camera lost: ground ahead": 0.992,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.39,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.833,
+   "feet, second-best camera, worst foot": 0.635
+  },
+  "trial | cut z 0.425 swing -42": {
+   "eye: ground 12 m": 0.608,
+   "eye: person 1.5 m at 12 m": 0.722,
+   "widest blind strip at 12 m, m": 9.215,
+   "eye: ground ahead": 0.45,
+   "eye: person ahead": 0.749,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 0.991,
+   "same, worst camera lost: 1 m from the machine": 0.961,
+   "eye or camera: ground ahead": 0.991,
+   "same, worst camera lost: ground ahead": 0.986,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.75,
+   "feet, second-best camera, worst foot": 0.573
+  },
+  "trial, final cameras | walk z None swing +0": {
+   "eye: ground 12 m": 0.608,
+   "eye: person 1.5 m at 12 m": 0.711,
+   "widest blind strip at 12 m, m": 10.053,
+   "eye: ground ahead": 0.284,
+   "eye: person ahead": 0.449,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial, final cameras | cut z 6.0 swing +0": {
+   "eye: ground 12 m": 0.636,
+   "eye: person 1.5 m at 12 m": 0.739,
+   "widest blind strip at 12 m, m": 7.33,
+   "eye: ground ahead": 0.343,
+   "eye: person ahead": 0.56,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial, final cameras | cut z 6.0 swing +20": {
+   "eye: ground 12 m": 0.633,
+   "eye: person 1.5 m at 12 m": 0.747,
+   "widest blind strip at 12 m, m": 6.912,
+   "eye: ground ahead": 0.307,
+   "eye: person ahead": 0.514,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial, final cameras | cut z 6.0 swing +42": {
+   "eye: ground 12 m": 0.628,
+   "eye: person 1.5 m at 12 m": 0.736,
+   "widest blind strip at 12 m, m": 7.749,
+   "eye: ground ahead": 0.26,
+   "eye: person ahead": 0.444,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial, final cameras | cut z 6.0 swing -20": {
+   "eye: ground 12 m": 0.622,
+   "eye: person 1.5 m at 12 m": 0.725,
+   "widest blind strip at 12 m, m": 9.006,
+   "eye: ground ahead": 0.392,
+   "eye: person ahead": 0.623,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial, final cameras | cut z 6.0 swing -42": {
+   "eye: ground 12 m": 0.608,
+   "eye: person 1.5 m at 12 m": 0.722,
+   "widest blind strip at 12 m, m": 9.215,
+   "eye: ground ahead": 0.45,
+   "eye: person ahead": 0.749,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 1.0,
+   "same, worst camera lost: ground ahead": 1.0,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial, final cameras | cut z 0.425 swing +0": {
+   "eye: ground 12 m": 0.606,
+   "eye: person 1.5 m at 12 m": 0.708,
+   "widest blind strip at 12 m, m": 10.263,
+   "eye: ground ahead": 0.277,
+   "eye: person ahead": 0.446,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 0.991,
+   "same, worst camera lost: ground ahead": 0.989,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.927,
+   "feet, second-best camera, worst foot": 0.708
+  },
+  "trial, final cameras | cut z 0.425 swing +42": {
+   "eye: ground 12 m": 0.539,
+   "eye: person 1.5 m at 12 m": 0.7,
+   "widest blind strip at 12 m, m": 7.33,
+   "eye: ground ahead": 0.046,
+   "eye: person ahead": 0.174,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 0.995,
+   "same, worst camera lost: ground ahead": 0.994,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.39,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.833,
+   "feet, second-best camera, worst foot": 0.677
+  },
+  "trial, final cameras | cut z 0.425 swing -42": {
+   "eye: ground 12 m": 0.608,
+   "eye: person 1.5 m at 12 m": 0.722,
+   "widest blind strip at 12 m, m": 9.215,
+   "eye: ground ahead": 0.45,
+   "eye: person ahead": 0.749,
+   "eye or camera: 12 m": 1.0,
+   "same, worst camera lost: 12 m": 1.0,
+   "eye or camera: 1 m from the machine": 1.0,
+   "same, worst camera lost: 1 m from the machine": 0.97,
+   "eye or camera: ground ahead": 0.993,
+   "same, worst camera lost: ground ahead": 0.991,
+   "feet, eye: L1 L2 L3 L4 R1 R2 R3 R4": [
+    0.44,
+    0.2,
+    0.25,
+    0.14,
+    0.0,
+    0.0,
+    0.0,
+    0.01
+   ],
+   "feet, all cameras, worst foot": 0.812,
+   "feet, second-best camera, worst foot": 0.635
+  }
+ },
+ "final": {
+  "today | z 0.425 | +37.3": [
+   0.46,
+   0.8,
+   0.73,
+   0.77
+  ],
+  "today | z 0.425 | +20.0": [
+   0.34,
+   0.86,
+   0.79,
+   0.74
+  ],
+  "today | z 0.425 | +9.4": [
+   0.0,
+   0.77,
+   0.61,
+   0.63
+  ],
+  "today | z 0.425 | +0.0": [
+   0.0,
+   0.59,
+   0.54,
+   0.51
+  ],
+  "today | z 0.425 | -9.4": [
+   0.0,
+   0.74,
+   0.58,
+   0.6
+  ],
+  "today | z 0.425 | -20.0": [
+   0.01,
+   0.86,
+   0.78,
+   0.74
+  ],
+  "today | z 0.425 | -37.3": [
+   0.26,
+   0.82,
+   0.78,
+   0.75
+  ],
+  "today | z 1.0 | +37.3": [
+   0.29,
+   0.85,
+   0.8,
+   0.77
+  ],
+  "today | z 1.0 | +20.0": [
+   0.01,
+   0.85,
+   0.82,
+   0.82
+  ],
+  "today | z 1.0 | +9.4": [
+   0.04,
+   0.83,
+   0.67,
+   0.74
+  ],
+  "today | z 1.0 | +0.0": [
+   0.05,
+   0.72,
+   0.65,
+   0.62
+  ],
+  "today | z 1.0 | -9.4": [
+   0.05,
+   0.79,
+   0.63,
+   0.7
+  ],
+  "today | z 1.0 | -20.0": [
+   0.06,
+   0.83,
+   0.73,
+   0.73
+  ],
+  "today | z 1.0 | -37.3": [
+   0.03,
+   0.82,
+   0.79,
+   0.77
+  ],
+  "today | z 2.0 | +37.3": [
+   0.48,
+   0.93,
+   0.88,
+   0.84
+  ],
+  "today | z 2.0 | +20.0": [
+   0.09,
+   0.93,
+   0.85,
+   0.91
+  ],
+  "today | z 2.0 | +9.4": [
+   0.56,
+   0.95,
+   0.86,
+   0.92
+  ],
+  "today | z 2.0 | +0.0": [
+   0.56,
+   1.0,
+   0.92,
+   0.89
+  ],
+  "today | z 2.0 | -9.4": [
+   0.56,
+   1.0,
+   0.93,
+   0.86
+  ],
+  "today | z 2.0 | -20.0": [
+   0.56,
+   1.0,
+   0.93,
+   0.87
+  ],
+  "today | z 2.0 | -37.3": [
+   0.48,
+   0.93,
+   0.88,
+   0.84
+  ],
+  "today | z 3.0 | +37.3": [
+   0.52,
+   0.92,
+   0.88,
+   0.84
+  ],
+  "today | z 3.0 | +20.0": [
+   0.63,
+   0.9,
+   0.79,
+   0.87
+  ],
+  "today | z 3.0 | +9.4": [
+   0.63,
+   0.94,
+   0.73,
+   0.87
+  ],
+  "today | z 3.0 | +0.0": [
+   0.63,
+   0.97,
+   0.73,
+   0.89
+  ],
+  "today | z 3.0 | -9.4": [
+   0.63,
+   0.99,
+   0.75,
+   0.91
+  ],
+  "today | z 3.0 | -20.0": [
+   0.63,
+   1.0,
+   0.77,
+   0.92
+  ],
+  "today | z 3.0 | -37.3": [
+   0.52,
+   0.92,
+   0.88,
+   0.84
+  ],
+  "today | z 4.0 | +37.3": [
+   0.47,
+   0.84,
+   0.83,
+   0.73
+  ],
+  "today | z 4.0 | +20.0": [
+   0.61,
+   0.66,
+   0.45,
+   0.58
+  ],
+  "today | z 4.0 | +9.4": [
+   0.63,
+   0.76,
+   0.53,
+   0.65
+  ],
+  "today | z 4.0 | +0.0": [
+   0.63,
+   0.77,
+   0.58,
+   0.66
+  ],
+  "today | z 4.0 | -9.4": [
+   0.63,
+   0.81,
+   0.68,
+   0.7
+  ],
+  "today | z 4.0 | -20.0": [
+   0.61,
+   0.91,
+   0.65,
+   0.79
+  ],
+  "today | z 4.0 | -37.3": [
+   0.47,
+   0.84,
+   0.84,
+   0.73
+  ],
+  "today | z 5.0 | +37.3": [
+   0.62,
+   0.76,
+   0.64,
+   0.62
+  ],
+  "today | z 5.0 | +20.0": [
+   0.61,
+   0.67,
+   0.18,
+   0.55
+  ],
+  "today | z 5.0 | +9.4": [
+   0.65,
+   0.73,
+   0.18,
+   0.66
+  ],
+  "today | z 5.0 | +0.0": [
+   0.67,
+   0.73,
+   0.25,
+   0.68
+  ],
+  "today | z 5.0 | -9.4": [
+   0.65,
+   0.74,
+   0.34,
+   0.66
+  ],
+  "today | z 5.0 | -20.0": [
+   0.61,
+   0.8,
+   0.55,
+   0.55
+  ],
+  "today | z 5.0 | -37.3": [
+   0.62,
+   0.76,
+   0.75,
+   0.62
+  ],
+  "today | z 6.0 | +37.3": [
+   0.49,
+   0.64,
+   0.36,
+   0.28
+  ],
+  "today | z 6.0 | +20.0": [
+   0.5,
+   0.66,
+   0.24,
+   0.42
+  ],
+  "today | z 6.0 | +9.4": [
+   0.41,
+   0.7,
+   0.25,
+   0.45
+  ],
+  "today | z 6.0 | +0.0": [
+   0.42,
+   0.73,
+   0.26,
+   0.48
+  ],
+  "today | z 6.0 | -9.4": [
+   0.41,
+   0.7,
+   0.25,
+   0.45
+  ],
+  "today | z 6.0 | -20.0": [
+   0.5,
+   0.66,
+   0.24,
+   0.42
+  ],
+  "today | z 6.0 | -37.3": [
+   0.49,
+   0.56,
+   0.35,
+   0.28
+  ],
+  "trial | z 0.425 | +42.0": [
+   0.42,
+   0.66,
+   0.57,
+   0.63
+  ],
+  "trial | z 0.425 | +20.0": [
+   0.45,
+   0.92,
+   0.86,
+   0.72
+  ],
+  "trial | z 0.425 | +9.4": [
+   0.0,
+   0.75,
+   0.69,
+   0.62
+  ],
+  "trial | z 0.425 | +0.0": [
+   0.0,
+   0.59,
+   0.56,
+   0.51
+  ],
+  "trial | z 0.425 | -9.4": [
+   0.0,
+   0.74,
+   0.68,
+   0.59
+  ],
+  "trial | z 0.425 | -20.0": [
+   0.0,
+   0.91,
+   0.85,
+   0.7
+  ],
+  "trial | z 0.425 | -42.0": [
+   0.0,
+   0.68,
+   0.63,
+   0.62
+  ],
+  "trial | z 1.0 | +42.0": [
+   0.4,
+   0.93,
+   0.81,
+   0.75
+  ],
+  "trial | z 1.0 | +20.0": [
+   0.04,
+   0.9,
+   0.86,
+   0.82
+  ],
+  "trial | z 1.0 | +9.4": [
+   0.02,
+   0.81,
+   0.71,
+   0.73
+  ],
+  "trial | z 1.0 | +0.0": [
+   0.02,
+   0.72,
+   0.67,
+   0.62
+  ],
+  "trial | z 1.0 | -9.4": [
+   0.03,
+   0.77,
+   0.71,
+   0.7
+  ],
+  "trial | z 1.0 | -20.0": [
+   0.03,
+   0.89,
+   0.81,
+   0.73
+  ],
+  "trial | z 1.0 | -42.0": [
+   0.0,
+   0.92,
+   0.79,
+   0.73
+  ],
+  "trial | z 2.0 | +42.0": [
+   0.61,
+   1.0,
+   0.93,
+   0.82
+  ],
+  "trial | z 2.0 | +20.0": [
+   0.38,
+   1.0,
+   0.92,
+   0.91
+  ],
+  "trial | z 2.0 | +9.4": [
+   0.73,
+   1.0,
+   0.92,
+   0.92
+  ],
+  "trial | z 2.0 | +0.0": [
+   0.56,
+   1.0,
+   0.92,
+   0.89
+  ],
+  "trial | z 2.0 | -9.4": [
+   0.38,
+   1.0,
+   0.93,
+   0.86
+  ],
+  "trial | z 2.0 | -20.0": [
+   0.11,
+   1.0,
+   0.94,
+   0.87
+  ],
+  "trial | z 2.0 | -42.0": [
+   0.0,
+   1.0,
+   0.93,
+   0.82
+  ],
+  "trial | z 3.0 | +42.0": [
+   0.68,
+   1.0,
+   0.88,
+   0.75
+  ],
+  "trial | z 3.0 | +20.0": [
+   0.85,
+   1.0,
+   0.99,
+   0.85
+  ],
+  "trial | z 3.0 | +9.4": [
+   0.76,
+   1.0,
+   0.94,
+   0.88
+  ],
+  "trial | z 3.0 | +0.0": [
+   0.6,
+   1.0,
+   0.97,
+   0.89
+  ],
+  "trial | z 3.0 | -9.4": [
+   0.5,
+   1.0,
+   0.98,
+   0.9
+  ],
+  "trial | z 3.0 | -20.0": [
+   0.08,
+   1.0,
+   1.0,
+   0.92
+  ],
+  "trial | z 3.0 | -42.0": [
+   0.0,
+   1.0,
+   0.88,
+   0.76
+  ],
+  "trial | z 4.0 | +42.0": [
+   0.68,
+   1.0,
+   0.82,
+   0.65
+  ],
+  "trial | z 4.0 | +20.0": [
+   0.83,
+   1.0,
+   0.92,
+   0.59
+  ],
+  "trial | z 4.0 | +9.4": [
+   0.78,
+   1.0,
+   0.84,
+   0.65
+  ],
+  "trial | z 4.0 | +0.0": [
+   0.58,
+   0.99,
+   0.81,
+   0.66
+  ],
+  "trial | z 4.0 | -9.4": [
+   0.38,
+   1.0,
+   0.89,
+   0.7
+  ],
+  "trial | z 4.0 | -20.0": [
+   0.08,
+   1.0,
+   0.93,
+   0.79
+  ],
+  "trial | z 4.0 | -42.0": [
+   0.0,
+   1.0,
+   0.98,
+   0.72
+  ],
+  "trial | z 5.0 | +42.0": [
+   0.58,
+   1.0,
+   0.84,
+   0.62
+  ],
+  "trial | z 5.0 | +20.0": [
+   0.73,
+   1.0,
+   0.67,
+   0.63
+  ],
+  "trial | z 5.0 | +9.4": [
+   0.7,
+   1.0,
+   0.75,
+   0.7
+  ],
+  "trial | z 5.0 | +0.0": [
+   0.53,
+   1.0,
+   0.82,
+   0.68
+  ],
+  "trial | z 5.0 | -9.4": [
+   0.36,
+   1.0,
+   0.87,
+   0.72
+  ],
+  "trial | z 5.0 | -20.0": [
+   0.07,
+   1.0,
+   0.87,
+   0.68
+  ],
+  "trial | z 5.0 | -42.0": [
+   0.0,
+   1.0,
+   0.97,
+   0.62
+  ],
+  "trial | z 6.0 | +42.0": [
+   0.37,
+   1.0,
+   0.93,
+   0.61
+  ],
+  "trial | z 6.0 | +20.0": [
+   0.5,
+   1.0,
+   0.93,
+   0.84
+  ],
+  "trial | z 6.0 | +9.4": [
+   0.42,
+   0.99,
+   0.85,
+   0.68
+  ],
+  "trial | z 6.0 | +0.0": [
+   0.32,
+   0.99,
+   0.87,
+   0.7
+  ],
+  "trial | z 6.0 | -9.4": [
+   0.19,
+   0.99,
+   0.86,
+   0.68
+  ],
+  "trial | z 6.0 | -20.0": [
+   0.05,
+   1.0,
+   0.75,
+   0.84
+  ],
+  "trial | z 6.0 | -42.0": [
+   0.0,
+   0.99,
+   0.75,
+   0.67
+  ],
+  "raking today | blade at y 3.4": {
+   "yoke_or_slew": 40.0,
+   "rake_swing": 9.8,
+   "eye_all_worst": [
+    0.52,
+    0.93,
+    0.9
+   ]
+  },
+  "raking today | blade at y 2.0": {
+   "yoke_or_slew": 40.0,
+   "rake_swing": -4.2,
+   "eye_all_worst": [
+    0.19,
+    0.93,
+    0.93
+   ]
+  },
+  "raking today | blade at y 0.0": {
+   "yoke_or_slew": 19.5,
+   "rake_swing": -6.8,
+   "eye_all_worst": [
+    0.0,
+    0.98,
+    0.95
+   ]
+  },
+  "raking today | blade at y -2.0": {
+   "yoke_or_slew": -5.0,
+   "rake_swing": -6.9,
+   "eye_all_worst": [
+    0.0,
+    0.93,
+    0.9
+   ]
+  },
+  "raking today | blade at y -3.4": {
+   "yoke_or_slew": -19.5,
+   "rake_swing": -6.8,
+   "eye_all_worst": [
+    0.1,
+    0.93,
+    0.9
+   ]
+  },
+  "raking trial | blade at y 3.4": {
+   "yoke_or_slew": 42.0,
+   "rake_swing": 10.8,
+   "eye_all_worst": [
+    0.55,
+    0.93,
+    0.93
+   ]
+  },
+  "raking trial | blade at y 2.0": {
+   "yoke_or_slew": 42.0,
+   "rake_swing": -2.1,
+   "eye_all_worst": [
+    0.64,
+    0.93,
+    0.93
+   ]
+  },
+  "raking trial | blade at y 0.0": {
+   "yoke_or_slew": 22.0,
+   "rake_swing": -7.2,
+   "eye_all_worst": [
+    0.0,
+    0.98,
+    0.98
+   ]
+  },
+  "raking trial | blade at y -2.0": {
+   "yoke_or_slew": -5.5,
+   "rake_swing": -6.9,
+   "eye_all_worst": [
+    0.0,
+    0.93,
+    0.93
+   ]
+  },
+  "raking trial | blade at y -3.4": {
+   "yoke_or_slew": -21.0,
+   "rake_swing": -6.9,
+   "eye_all_worst": [
+    0.0,
+    0.93,
+    0.93
+   ]
+  }
+ }
+}
