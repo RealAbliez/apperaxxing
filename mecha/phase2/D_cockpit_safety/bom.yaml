@@ -1,13 +1,13 @@
 # Package D bill of materials. All prices and lead times are engineering estimates, not quotations. TO VERIFY = not confirmed with the maker.
 items:
 - id: D-01
-  name: Post and ring tube RHS 200 x 150 x 10, S355NH to EN 10210, Charpy tested at -20 deg C
+  name: Post and ring tube RHS 200 x 150 x 12.5, S355NH to EN 10210, Charpy tested at -20 deg C
   assembly: ROPS
   qty: 17
   make_or_buy: buy
   maker: Tata Steel or equal EN 10210 mill
   model: size and Charpy certificate TO VERIFY
-  unit_mass_kg: 51.8
+  unit_mass_kg: 63.8
   unit_cost_gbp:
     value: 200
     basis: engineering estimate, no quotation
@@ -16,7 +16,7 @@ items:
     basis: engineering estimate, no quotation
   supplier: steel stockholder
   source: calc.py section 2
-  status: unit is 1 m; wall 10 mm instead of 12.5 (saves 203 kg), if the rated mass stays at 76.5 t or less; TO VERIFY that the mill rolls this size in S355NH
+  status: unit is 1 m; wall 12.5 mm for the 90 t design mass (D-66), a 10 mm wall fails there; TO VERIFY that the mill rolls this size in S355NH
 - id: D-02
   name: Roof plate 10 mm S355 with hatch frame
   assembly: ROPS
@@ -671,17 +671,18 @@ items:
   qty: 1
   make_or_buy: make
   maker: UK fabricator to EN 1090 or equal
-  model: roll_frame_fe.py, set 107; steel grade, tube sizes and weld strength TO VERIFY
-  unit_mass_kg: 5327
+  model: roll_frame_fe.py, set 108; steel grade, tube sizes and weld strength TO VERIFY
+  unit_mass_kg: 5583
   unit_cost_gbp:
-    value: 107000
+    value: 112000
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 20
     basis: engineering estimate, no quotation
   supplier: fabricator
   source: params rate 20 GBP/kg
-  status: 'rate is for ordinary fabrication; S960 will cost more, TO VERIFY; fallback if the break test fails: same shape in S690, 6 330 kg'
+  status: 'rate is for ordinary fabrication; S960 will cost more, TO VERIFY; fallback if the break test fails: same shape in S690, 6 330 kg at 80 t, not yet sized
+    for 90 t'
 - id: D-41
   name: Frame foot bolts, flange plates, shear keys and lifting points
   assembly: Roll frame

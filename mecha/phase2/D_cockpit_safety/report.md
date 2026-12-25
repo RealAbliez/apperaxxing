@@ -1,70 +1,74 @@
 # Package D: cockpit and safety
-Params P2-1.0 with client decision D-31 (operator stays inside while walking). Cab loads at the 76.5 t ceiling, **roll-over at 78 and 80 t**. Run every other `*.py` first (each 1-70 s; `roll_frame_fe.py` takes 1-5 min a case, `frame_study.py` about 15 min a frame), then `calc.py` (1 s). Sources (S-D#) are in `sources.md`. **Everything here is calculated. Nothing has been built, tested or agreed with an engineer or approved body.**
+Params P2-1.0 with client decision D-31 (operator stays inside while walking). **Update for the 90 t design mass (D-66): roll-over at 78 to 90 t, cab loads at 76.5 and 90 t.** Run every other `*.py` first (each 1-70 s; `roll_frame_fe.py` takes 1-5 min a case, `frame_study.py` about 15 min a frame), then `calc.py` (1 s). Sources (S-D#) are in `sources.md`. **Everything here is calculated. Nothing has been built, tested or agreed with an engineer or approved body.**
 
 ## 1. Decisions
-- **An outer roll frame protects the operator on the level and up to 10 deg.** Without it the cab was hit in 144 of 192 simulated rolls, by up to 2 057 kJ; its own frame can absorb 349.
-- **My earlier recommendation is withdrawn.** It leaned on a boom that package H shows cannot hold. With H's real resistance both the 5.3 t S690 and the 4.2 t S960 frame let the cab be hit. **A new shape in S960 at 5.3 t passes with no help from the arm** (section 2).
+- **An outer roll frame protects the operator on the level and up to 10 deg.** Without it the cab was hit in 144 of 192 simulated rolls, by up to 2 057 kJ; its own frame can absorb 422.
+- **At 90 t the D-48 frame no longer passes.** With five front tube sizes one step up and the front pads 0.1 m higher it does: **5 583 kg, 256 more,** no touch in any run, no help from the arm (section 2).
 - **Still unprotected: a fall over a bench edge, rolling down a slope steeper than 10 deg, and hard knocks inside the cab.** Distance from the edge remains the main protection.
 - **Nobody aboard while walking until** SF02b, SF04 and SF12 are proven, the frame has passed its break and roll tests, and a leg has been lost in an uncrewed test. After that: crew up to 10 deg, radio above.
-- **Dust in the cab is now OPEN,** not a pass, until measured. To meet 100 ug/m3 over a shift the cab needs a protection factor of 36 with drum sprays and 60 without. My old figure of 27 ug/m3 needed 370 and is withdrawn.
-- **Lean, slope and gait-fault trips now reach PL e, and the wind stop PL d, on paper (E).** The rig must prove them.
+- **Dust in the cab is now OPEN,** not a pass, until measured. To meet 100 ug/m3 over a shift the cab needs a protection factor of 36 with drum sprays and 60 without.
 - **People:** a fenced zone with trapped keys and a radio stop is enough for the trial area. It is **not** enough for normal quarry work.
-- **The cab meets ISO 3471 and FOPS level II loads by calculation,** with 9 % in hand lengthways at 10 mm wall, about 2 304 kg (2 507 at 12.5 mm).
+- **The cab goes back to a 12.5 mm wall.** At 90 t the 10 mm wall fails ISO 3471 by hand (-9 % sideways, -7 % lengthways); 12.5 mm has 11 and 12 % in hand. The cab weighs 2 507 kg, 203 more.
 
 ## 2. Protective structure (R17) and roll-over
-Frame: RHS 200 x **150** x 12.5 in S355NH (was 200 x 120), four posts, two rings and a 10 mm roof plate. Hinges are now taken at the full 1.55 m, the low side.
+Frame: RHS 200 x **150** x 12.5 in S355NH (was 200 x 120), four posts, two rings and a 10 mm roof plate.
 
-| Load, in order | Required | Hand calculation | Finite element | Same, 10 mm wall |
+| Load, in order | Need 76.5 t | **Need 90 t** | **12.5 mm wall:** hand; finite element at 90 t | 10 mm wall, the same |
 |---|---|---|---|---|
-| Lateral force | 765 kN | 995 kN | 1 209 kN | 1 023 kN |
-| Lateral energy | 155 kJ | met at 164 mm | met at 147 mm | 174 mm |
-| Vertical | 1 500 kN | 11 538 kN squash | held | held |
-| Longitudinal | 612 kN | **809 kN, 32 % spare**; 10 mm wall 668, 9 % | held at 14 mm | held at 17 mm |
+| Lateral force | 765 kN | **900 kN** | **995 kN; met** | 819, **fails**; met |
+| Lateral energy | 155 kJ | **183 kJ** | 192 mm; 169 mm | 230; 200 mm |
+| Vertical | 1 500 kN | **1 765 kN** | 11 538 kN squash; held | held |
+| Longitudinal | 612 kN | **720 kN** | **809 kN;** held at 17 mm | 668, **fails**; held at 22 mm |
 
-- **10 mm wall instead of 12.5: yes, it saves 203 kg and still meets every load above** and passes 15 % less force to the slew ring. The price: 9 % reserve lengthways by hand (I aimed at 15), so loads 20 % higher fail there (734 kN against 668); and 349 kJ before a post reaches the operator instead of 422.
-- **Operator space.** A post reaches the protected volume at 362 mm of roof movement; most of that volume's size is assumed. Welds, mounts and floor plate are not modelled.
-- **Roof, 11.6 kJ.** It dents 35 mm with 210 mm available.
+- **Energy margin at 90 t:** before a post reaches the operator the 12.5 mm frame takes 422 kJ (352 by hand), **2.3 times the 183 kJ needed;** 10 mm takes 349. My aim of 15 % spare lengthways is missed (12); 14.2 mm gives 25 for 135 kg more.
+- **Operator space.** A post reaches the protected volume at 362 mm of roof movement; most of that volume's size is assumed. Welds, mounts and floor plate are not modelled. **Roof, 11.6 kJ:** it dents 35 mm with 210 mm available.
 - **Mounts.** 997 kN pull and 363 kN shear per corner; four M30 class 10.9 bolts are used to 0.84. **The stronger cab passes more load to the slew ring,** which review B already finds short at 1 054 kN (CR-D17).
 
 ### Roll-over: the outer frame (D-31)
-**What starts a roll.** With any likely set of legs vanishing at once (312 runs, up to 25 deg) the machine dropped on its belly and never touched the cab. Tipping it needs 1 216 kJ on 10 deg; walking holds 2.5. **So up to 10 deg only failing ground starts a roll.** The seat still sees up to 19 g in that drop.
+**What starts a roll.** With any likely set of legs vanishing at once (312 runs, up to 25 deg) the machine dropped on its belly and never touched the cab.  **So up to 10 deg only failing ground starts a roll.** 
 
-**What changed.** The boom gives way at 99 kN backwards and 207 kN downwards, stick and cutter at 260 kN (H). My rolls had credited 1.6 and up to 4.0 MN.
+**Shape.** Two hoops on the hip frame at x -1.16 and -4.54, pads 4.2 m out and 5.9 m up; front pads at x 3.10 m, **now 6.5 m up.** With the machine on its back the front strut and the stay gave way first, so they grew most: strut 200 x 10, stay 180 x 8.8, front tube 180 x 8, top rail 150 x 6.3, plan bracing 140 x 6.3. Width stays 8.4 m, for transport 2.4 m.
 
-**New shape.** Two hoops on the hip frame at x -1.16 and -4.54 as before, pads 4.2 m out and 5.9 m up. **The front pads move to x 3.10 m and 6.4 m up.** Mid posts, plan bracing and long diagonals, which failed first, are stronger; a new stay runs from the front strut to the rear hoop, which gets lighter. Width stays 8.4 m, for transport 2.4 m.
+| Cab touched; most kJ | D-48: 78 t | 86 t | 90 t | **New: 86 t** | **90 t** |
+|---|---|---|---|---|---|
+| 288 rolls, no help from the arm | 0 | 2; <1 | 4; 85 | **0** | **0** |
+| 288 rolls, boom as H built it / against its stop | 0 / 0 | 0 / 0 | 1 / 0; <1 | **0 / 0** | **0 / 0** |
+| 192 directions in between, no arm | 1; <1 | 0 | 0 | **0** | **0** |
+| 416 forward falls, rake blade giving way or holding | 1; <1 | 3; 39 | 3; 64 | **0** | **0** |
+| 432 with torso slewed 20, 40 deg, or on 15 deg | 0 | 1; <1 | 0 | **0** | **0** |
+| Pads 30 % weaker: no arm / as built / stop | 7 / 1 / -; 273 | 12 / 4 / 4; 323 | 16 / 6 / 4; 320 | not run | **11 / 7 / 9; 192** |
+| Largest pad crush; force into the hip frame | 2.7 m; 4.7 MN | 2.7; 4.6 | 2.7; 4.6 | 2.9; 5.5 | **2.9; 5.4** |
 
-| Cab touched, of 288 runs (0 and 10 deg); most energy | S690 5.3 t, old shape | S960 4.2 t (I) | **S960 5.05 t, new** | **S960 5.3 t, new** |
+**My test, unchanged:** no touch, start up to 0.3 rad/s, legs holding or giving way. At 90 t the in-between and forward runs (these up to 0.6 rad/s) are also clear in the other two arm cases. **Lightest change found:** strut and stay alone (5 463 kg) leave one graze, strut alone (5 412) three touches; nothing in between was tried. **With pads 30 % weaker the cab is still hit; the break test decides.** All 120 sideways rolls stop on the side.
+- **S960 against S690.** Yield is taken at 90 % for the soft weld zone. Walls run from 5 to 16 mm, so tubes over 6 mm are folded from plate and seam-welded. My model reaches 10 % strain, about where S960 breaks in a tensile test, after 0.1-0.4 m of push; beyond that it must not tear. **If the break test fails, an S690 version is the fallback (6.3 t at 80 t; heavier at 90 t, not sized).**
+- **Clearances:** hip cylinders 0.09 m, cab at 40 deg slew 0.12, rear door leaf 0.13, walkways 0.24, ladders 0.30, boom over 1.2. **Tight: cooler 0.004,** accumulators 0.03, way from step to walkway 0.03.
+
+**How sure.** Beam model, large bending. Finer mesh lowers energy by 14-25 %; I use 0.8 of the force. **At 90 t the reserve is thin: with 0.75 one graze returns (1 of 288, under 1 kJ).** Past about 1 m of crush the steel strain passes 0.2, so tearing decides, and **only a test can show that.** Wall folding, welds and rock shape are not modelled. **Crew still walk only with the torso locked at 0.** Mass list: old, scaled to 90 t.
+
+**Forces for package A,** at one foot (1.25 for strong steel), vertical / sideways / lengthways: **mid 4 365 / 2 754 / 555 kN, rear 2 292 / 1 772 / 1 638.** They follow the tubes, not the mass. **Seat:** 16 g for 10 ms at 90 t; keep 18 g and the 27 kN belt of the lighter machine. The person may still be hurt.
+
+**Slew joint, corrected.** The 3.4 MN I called "lifting off" **presses the torso onto the frame. Package A is right:** my own run at 80 t gives 1 168 kN pulling away. At 90 t, 10 ms average, all at the same moment:
+
+| Moment of | Vertical, kN | Side, kN | Overturning, kNm | Twist, kNm |
 |---|---|---|---|---|
-| Boom as H built it, 78 t / 80 t | 35 / 38; 568 kJ | 49 / 55; 597 | **0 / 0** | **0 / 0** |
-| Boom against its upper stop, 78 / 80 t | 2 / 3; 43 kJ | 4 / 4; under 1 | **0 / 0** | **0 / 0** |
-| No help from the arm, 78 / 80 t | 102 / 96; 963 kJ | 106 / 101; 1 035 | **0 / 0** | **0 / 0** |
-| Pads 30 % weaker, boom as built / no arm | 60 / - | 68 / - | 4 / 13; 460 kJ | **1 / 7; 273** |
-| 192 runs between those directions, no arm | not run | not run | 2; 129 kJ | **1; under 1** |
-| Sideways rolls that stop on the side, of 120 | 112 | 112 | 120 | **120** |
-| Largest pad crush; force into the hip frame | 2.3 m; 5.5 MN | 2.3; 5.1 | 2.5; 4.5 | **2.5; 4.7** |
+| Largest pressing | **3 481 press** | 922 | 6 429 | 146 |
+| Largest pulling, 288 rolls | **1 374 pull** | 111 | 1 856 | 2 |
+| Largest pulling, forward fall at 0.6 rad/s | **1 668 pull** | 1 247 | 3 981 | 1 197 |
+| Largest sideways | 1 548 press | **3 361** | 5 717 | 4 806 |
 
-**My test, unchanged:** no touch in 288 runs, start up to 0.3 rad/s, legs holding or giving way. **5.05 t is the lightest I found that passes; 4.57 t fails (7 hits). I recommend 5.3 t (5 327 kg),** for the reserve in the last rows. The same shape in S690 passes too, at 6.3 t. The chosen frame also held in 48 runs on 15 deg and 384 with the torso slewed 20 or 40 deg.
-- **S960 against S690.** Yield is taken at 90 % for the soft weld zone. Walls run from 5 to 16 mm, so tubes over 6 mm are folded from plate and seam-welded. My model reaches 10 % strain, about where S960 breaks in a tensile test, after 0.1-0.4 m of push; beyond that it must not tear. **If the break test fails, the 6.3 t S690 version is the fallback.**
-- **Rake arm in C's walking park** (top 5.41 m): no change in sideways rolls. In a forward fall the blade lands first. Whether it lets go at 45 kN or holds up to 2.4 MN, the cab was untouched in 312 runs up to 0.3 rad/s; at 0.6 rad/s one graze in 104. Parked upright: also 0 of 288.
-- **Clearances:** hip cylinders 0.09 m, cab at 40 deg slew 0.12, rear door leaf 0.13, walkways 0.24, ladders 0.31, boom over 1.2. **Tight: cooler 0.004,** accumulators 0.03, way from step to walkway 0.03.
-
-**How sure.** Beam model, large bending. Finer mesh lowers energy by 14-25 %; I use 0.8 of the force, reran the worst case with 0.75 (0 hits), and "30 % weaker" covers the rest. Past about 1 m of crush the steel strain passes 0.2, so tearing decides, and **only a test can show that.** Wall folding, welds and rock shape are not modelled. Friction, weak knees and 83 t changed nothing in the old frame. **Crew still walk only with the torso locked at 0.** Mass list: old, scaled.
-
-**Forces for package A,** at one foot (1.25 for strong steel): **mid feet 4 370 kN up or down** (3 330 in the old 5.3 t frame), 2 720 sideways, 520 lengthways; rear feet 2 290, 1 770 and 1 610. **Seat:** worst 18 g for 10 ms, 11 g for 50 ms. Four-point belt and anchors for 27 kN, side head support. The person may still be hurt.
-
-**What cab, torso and catcher must still carry.** The outer frame stops the ground, not the jolt. The slewing part (about 22 t) must be held: sideways at the slew joint 1.1 MN in the middle run, 2.2 in nine of ten, **3.2 MN at worst** (10 ms; 2.1 averaged over 50 ms); 3.4 MN lifting off; 6.3 MNm overturning. My rigid model errs high. **I cannot support saving 1.5-2 t at torso and catcher:** 1 209 kN is only the middle run. A must recalculate.
-- **ISO 3471** (excludes excavators; 12117-2 stops at 50 t and would give 402 kN and 165 kJ, not read, TO VERIFY; apply the higher): the structure that keeps the operator from being crushed is the ROPS (3.13), tested with its mounts and frame (5.4.1). Name the outer frame as ROPS, and its feet and the hip frame take the test loads (a mid pad alone holds 870 kN sideways against 765, by calculation). The standard then asks no roll load of the cab; FOPS, belt and protected space remain.
-- **Keep the cab's own ISO 3471 proof, at 10 mm wall,** as second barrier if a pad tears, on steeper ground and against rocks between the pads.
+50 ms average: 2 405 pressing, 1 165 pulling, 2 252 sideways. My rigid model errs high.
+- **ISO 3471** (excludes excavators; 12117-2 stops at 50 t and would give 489 kN and 203 kJ at 90 t, not read, TO VERIFY; apply the higher): the structure that keeps the operator from being crushed is the ROPS (3.13), tested with its mounts and frame (5.4.1). Name the outer frame as ROPS, and its feet and the hip frame take the test loads (a mid pad alone holds 909 kN sideways against 900 at 90 t, by calculation). The standard then asks no roll load of the cab; FOPS, belt and protected space remain.
+- **Keep the cab's own ISO 3471 proof, at 12.5 mm wall,** as second barrier if a pad tears, on steeper ground and against rocks between the pads.
 
 **What stays unprotected:** a fall over a bench (6 m is 4.5 MJ), rolling on down a slope over 10 deg (a frame for that needs pads 5 m out, or about 12 t on 25 deg; I advise the radio instead), a sharp rock coming between the pads, neck and head injury, fire or burial after the roll.
 
 **Crew rules**
 - Ground up to 10 deg (E stops at a reading of 9.5), torso locked at 0, arm in walking pose, belt on, doors shut, wind under 20 m/s.
-- **Set-back from a crest:** nearest foot **10.5 m for benches up to 6 m, 15.5 m up to 13.5 m, 16.5 m up to 15 m** (0.5 m more than before, because the front pads stand higher). It assumes an 80 deg face breaking back at 50 deg; the geotechnical engineer may only increase it.
-- Written release of each route, crack and water check every shift and after rain. Movement or a new crack: everybody off. A spotter and surveyed marks keep the line.
+- **Set-back from a crest:** nearest foot **10.5 m for benches up to 6 m, 15.5 m up to 13.5 m, 16.5 m up to 15 m** (unchanged at 90 t). It assumes an 80 deg face breaking back at 50 deg; the geotechnical engineer may only increase it.
+- Written release of each route, crack and water check every shift and after rain. New crack: everybody off.
 - Radio with nobody aboard: over 10 deg, inside the set-back, trials, recovery. After any roll or strike the frame is scrapped.
 
-**Tests before crew:** 1. Break two frames: push side, 45 deg down and upside down to 0.9 m; pass at the calculated force or more, no torn tube, no foot loose. 2. Uncrewed rolls of a full-mass dummy on the level and 10 deg, sideways, diagonal and over the rear; pass if the cab is untouched and dummy loads are acceptable to a specialist. 3. One leg let go, uncrewed, on 0 and 10 deg. Cost: frame about 107 k at 20 GBP/kg, more in S960 (TO VERIFY), tests 1-2 M (estimates).
+**Tests before crew:** 1. Break two frames: push side, 45 deg down and upside down to 0.9 m; pass at the calculated force or more, no torn tube, no foot loose. 2. Uncrewed rolls of a full-mass dummy on the level and 10 deg, sideways, diagonal and over the rear; pass if the cab is untouched and dummy loads are acceptable to a specialist. 3. One leg let go, uncrewed, on 0 and 10 deg. Cost: frame about 112 k at 20 GBP/kg, more in S960 (TO VERIFY), tests 1-2 M (estimates).
 
 ## 3. Lean limit and required levels
 **Lean limit.** Trip 21 deg, uphill shift 0.20 m, trip at 0.16. With both sensors wrong at once and one leg lost, the worst hip reaches 305 bar (E) or 301 (mine). Reliefs open at 332 or more. 0.15 m of margin is left (E).
@@ -91,11 +95,9 @@ An assessor must confirm every line below.
 
 **2. Per leg or per machine? Both.** The machine is designed to stand without any one leg (0.35 m left at the trip), but not without two neighbours (-0.74 m). So "any one leg" may be PL d per machine, and "two neighbours" must be PL e. **This holds only if package G's leg is shown to carry the load,** and with the reach limit SF19.
 
-**3. Jammed feed spool.** If the check misses it, the caps hold 25 mm/s and the PL e force limiter 130 kN (E); the lightest machine slides from 145 kN and tips from about 264.
+**3. Jammed feed spool.** If the check misses it, the caps hold 25 mm/s and the PL e force limiter 130 kN (E); the lightest machine slides from 145 kN and tips from about 264. **4. Reach limit.** Lowered one level (S-D29), like shift and belt, because it matters only if another protected failure also happens.
 
-**4. Reach limit.** Lowered one level (S-D29), like shift and belt, because it matters only if another protected failure also happens.
-
-**5. Wind.** Two sensors of different type on different mounts, read as a 3 s gust; losing one stops work. **For E, the new frame adds 24.8 m2 of drag area (area x drag factor) at 4.8 m height,** more than its 8 m2 allowance: 6.1 kN at 20 m/s, 38 mm of margin. Walking: warn at 16 m/s, stop at 20 and lock. Cutting: stop at 19 m/s with sharp picks, 13 at the change limit. Restart after 10 minutes below 80 %.
+**5. Wind.** Two sensors of different type on different mounts, read as a 3 s gust; losing one stops work. **For E, the new frame adds 26.0 m2 of drag area (area x drag factor) at 4.8 m height,** more than its 8 m2 allowance: 6.4 kN at 20 m/s, 35 mm of margin. Walking: warn at 16 m/s, stop at 20 and lock. Cutting: stop at 19 m/s with sharp picks, 13 at the change limit. Restart after 10 minutes below 80 %.
 
 **7. Own arm.** I scanned all 6 216 arm positions the cylinder strokes allow. **None reaches the cab:** the boom passes 0.15 m beside it. But at 40 deg of slew 24 % of positions touch a front leg, and up to 22 % the hip frame. **Package E prevents this at PL d:** slow at 0.5 m, stop at 0.2 m, arm locked while walking.
 
@@ -190,8 +192,8 @@ The widest blind strip is 5.1-8.1 m with the roll frame (was 4.2-5.9) against HS
 ## 9. Requirements
 | ID | Value | Limit | Margin | Status |
 |---|---|---|---|---|
-| R17 ROPS, 10 mm wall / FOPS | 174 mm / 35 mm; lengthways 668 kN | 362 / 210 mm; 612 kN | 52 / 83 / 9 % | Pass by calculation |
-| **Roll frame, S960 5.3 t, no help from the arm** | 0 hits in 288 runs, 78 and 80 t | 0 | 7 with pads 30 % weaker | Pass by calculation; **break and roll tests needed** |
+| R17 ROPS at 90 t, 12.5 mm wall / FOPS | 169 mm / 35 mm; lengthways 809 kN | 362 / 210 mm; 720 kN | 53 / 83 / 12 % | Pass by calculation |
+| **Roll frame, S960 5.6 t, no help from the arm** | 0 hits in 1 328 runs at 90 t | 0 | 11 of 288 with pads 30 % weaker | Pass by calculation; **break and roll tests needed** |
 | **R18 silica** | 36-202 ug/m3 | 100 | +64 to -102 % | **Open until measured** |
 | R18 vibration | 0.5 m/s2 by cut-off | 0.5 | 0 | Pass by restriction |
 | R19 / R27 | 22-24 s; 27-29 slow | 30 s | 4-11 % slow | Pass by estimate; drill needed |
@@ -200,18 +202,19 @@ The widest blind strip is 5.1-8.1 m with the roll frame (was 4.2-5.9) against HS
 | Lean trip, both wrong | 305 bar | 332 bar | 8 % | Pass |
 | R13 sliding, worn picks | 1.37; 1.22 worn | 1.3 | 5 %; -6 % | Pass with the pick rule |
 | R26 on 25 deg | stands; recovery is a method only | recovered | - | **Not demonstrated** |
-| Cab mass, 10 mm wall | 2 304 kg | 2 600 | 11 % | Pass |
+| Cab mass, 12.5 mm wall | 2 507 kg | 2 600 | 4 % | Pass |
 
 ## 10. +/-20 % and money
-FOPS (39 mm) passes. ROPS at 10 mm wall fails lengthways by hand; at 12.5 mm it passes (172 mm). Escape steps pass, but **+50 % fails** (33-37 s). Cab mass at 10 mm: 2 765 kg, **over budget**. Roll-frame pads 30 % weaker: 7 of 288 runs touch the cab, 273 kJ.
+FOPS (39 mm) passes. **At 90 t, loads 20 % higher fail at 12.5 mm by hand** (1 080 kN against 995). Escape steps pass, but **+50 % fails** (33-37 s). Cab mass 3 008 kg, **over budget**. Roll-frame pads 30 % weaker: 11 of 288 runs touch the cab, 192 kJ.
 
 Better if money allows (GBP estimates): remote cutting station 1-2 M (also removes rockfall, dust and vibration risk); active seat 150-300 k; second cameras with radar 100-200 k; second fire system 80-150 k.
 
 ## 11. Change requests, assumptions, next step
 CR-D16, D17, D19 and D20 stay open. New:
 - **CR-D21 (A):** four frame feet at x -1.16 and -4.54, y +/-1.10, z 2.13, for the forces in section 2. Tank front face to x -1.31, valve cover rear edge to -1.01, accumulators 0.03 m inward, cooler 0.03 m back.
-- **CR-D22 (H, A), changed:** the boom is no longer needed as a roll stop; it must only stay attached. A: catcher and torso for the slew-joint forces in section 2.
-- **CR-D23 (E):** 24.8 m2 drag area; torso-lock interlock at slew 0 for crewed walking.
-- **CR-D24 (lead):** frame mass 5 327 kg at (-1.65, 0, 4.82), S960; set-back 0.5 m longer; cab wall 10 mm; nose camera moved. **At 78 t without ballast the lost-leg margin on 25 deg is 0.18 m, and one foot takes 380 kN against E's agreed 373.**
+- **CR-D22 (H, A):** the boom must only stay attached. A: catcher and torso for the slew-joint forces in section 2.
+- **CR-D23 (E):** 26.0 m2 drag area; torso-lock interlock at slew 0 for crewed walking.
+- **CR-D24 (lead):** frame 5 583 kg at (-1.59, 0, 4.85), front pads z 6.50; cab wall 12.5 mm, 2 507 kg; nose camera moved. **At 90 t the lost-leg margin on 25 deg is 0.17 m and one foot takes 439 kN (D-66: 440).** Mean ground pressure under a foot of 0.6 m2: 488 kPa walking, 733 with a leg lost, 967 at the peak; A's walking limit is 500. **I hold no stopping distance;** SF06 locks the legs at once (E).
+- **Rear step (A):** yes, minus 50 mm (0.27 m deep; pump line gap 43 to 88 mm). Better: cut the outer rear corner 100 x 100 (85 mm). ISO 2867 TO VERIFY.
 
 **Assumed (main ones):** protected-volume size, hard flat ground, pads that keep their mean force, cutter noise and dust, force swing, step times, failure rates. **TO VERIFY first:** ISO 13849-1, 12117-2, 3164; cutter force spectrum. **Next step:** A checks the new foot forces; then a chartered engineer checks section 2 and an assessor section 3 before anything is built.

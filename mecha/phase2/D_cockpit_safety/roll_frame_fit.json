@@ -2,7 +2,7 @@
  "legs: femur": [
   0.406,
   "bBL-gBL",
-  "L4 reach 1.0, height 1.4, yaw 35"
+  "L4 reach 0.9, height 1.4, yaw 35"
  ],
  "legs: tibia": [
   0.975,
@@ -17,12 +17,12 @@
  "legs: hip cylinders": [
   0.091,
   "bBL-qBL",
-  "L4 reach 1.0, height 1.4, yaw 35"
+  "L4 reach 0.9, height 1.4, yaw 35"
  ],
  "legs: coxa": [
   0.176,
   "bBL-gBL",
-  "L4 reach 1.0, height 1.4, yaw -35"
+  "L4 reach 0.9, height 1.4, yaw -35"
  ],
  "cab, slew +/-40": [
   0.115,
@@ -70,7 +70,7 @@
   ""
  ],
  "aftertreatment": [
-  0.463,
+  0.451,
   "qML-gBL",
   ""
  ],
@@ -115,12 +115,12 @@
   ""
  ],
  "person on the left ladder, 0.75 m deep": [
-  0.312,
+  0.302,
   "qML-fL",
   ""
  ],
  "person on the right ladder": [
-  0.312,
+  0.302,
   "qMR-fR",
   ""
  ],
@@ -136,7 +136,7 @@
   ],
   "walk_slew+0/circle_12m_direct_visible_1.5m": [
    0.817,
-   0.732
+   0.726
   ],
   "walk_slew+0/circle_widest_masking_m": [
    4.5,
@@ -172,7 +172,7 @@
   ],
   "high_slew+0/circle_12m_direct_visible_1.5m": [
    0.822,
-   0.738
+   0.732
   ],
   "high_slew+0/circle_widest_masking_m": [
    4.5,
@@ -212,7 +212,7 @@
   ],
   "high_slew+37/circle_12m_direct_visible_1.5m": [
    0.818,
-   0.721
+   0.711
   ],
   "high_slew+37/circle_widest_masking_m": [
    5.86,
@@ -252,11 +252,11 @@
   ],
   "high_slew-37/circle_12m_direct_visible_1.5m": [
    0.84,
-   0.771
+   0.768
   ],
   "high_slew-37/circle_widest_masking_m": [
    4.19,
-   8.06
+   8.27
   ],
   "high_slew-37/perimeter_1m_direct_visible_0m": [
    0.194,

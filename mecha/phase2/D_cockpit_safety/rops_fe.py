@@ -1,7 +1,7 @@
 """Cab ROPS: elastic-plastic, large-displacement beam and shell model in CalculiX (ccx).
 Follows the ISO 3471:2008 order: lateral, vertical, longitudinal, one specimen, no repair between.
 Centre-line model, so plastic hinges form at joint centres (longer lever than the real clear height: conservative).
-Usage: python rops_fe.py [base|plus20|t10]   Scratch files go to the scratchpad."""
+Usage: python rops_fe.py [base|plus20|t10|m90|m90_t10]   Scratch files go to the scratchpad."""
 import re,sys,subprocess,os,json,pathlib,numpy as np
 SCR=pathlib.Path(os.environ.get('MECHA_SCRATCH') or __import__('tempfile').gettempdir())/'fe'
 CAL=0.875                                      # ccx box beam overstates plastic bending by 10-14 % against theory (own cantilever test), so yield is cut by 1/1.14
@@ -86,10 +86,10 @@ def sequence(U_req=153.,F_req=756.,Fv=1482e3,Fl=605e3,fy=355.,t=12.5,plate=10.):
     out['lat_end_mm']=g(near(1.),'LAT',1); out['residual_mm']=g(near(2.),'LAT',1); out['vert_uz_mm']=g(near(3.),'TOP',2); out['vert_uy_mm']=g(near(3.),'LAT',1); out['long_ux_mm']=g(near(5.),'FR',0); out['long_uy_mm']=g(near(5.),'LAT',1)
     return out
 if __name__=='__main__':
-    # usage: rops_fe.py [case] ; cases: base, plus20 (all four ISO loads x 1.2), t10 (10 mm wall). Loads come from phase2/loads/loads.json
+    # usage: rops_fe.py [case] ; cases: base, plus20 (all four ISO loads x 1.2), t10 (10 mm wall), m90 and m90_t10 (loads for the 90 t design mass, D-66). Loads come from phase2/loads/loads.json
     import time; HERE=pathlib.Path(__file__).resolve().parent; q=json.load(open(HERE.parent/'loads/loads.json'))['cab_ROPS_ISO3471_crawler_row_over_59.5t']
-    case=sys.argv[1] if len(sys.argv)>1 else 'base'; k=1.2 if case=='plus20' else 1.; t0=time.time()
-    o=sequence(k*q['lateral_energy_kJ'],k*q['lateral_kN'],k*q['vertical_kN']*1e3,k*q['longitudinal_kN']*1e3,t=10. if case=='t10' else 12.5)
+    case=sys.argv[1] if len(sys.argv)>1 else 'base'; k=1.2 if case=='plus20' else 90/(q['lateral_kN']/10.) if case.startswith('m90') else 1.; t0=time.time()
+    o=sequence(k*q['lateral_energy_kJ'],k*q['lateral_kN'],k*q['vertical_kN']*1e3,k*q['longitudinal_kN']*1e3,t=10. if case.endswith('t10') else 12.5)
     A=o.pop('curve'); o['curve_mm_kN_kJ']=[[round(float(v),1) for v in r] for r in A]; o['completed']=o.get('last_time',0)>4.999
     fn=HERE/'rops_fe.json'; J=json.load(open(fn)) if fn.exists() else {}; J[case]=o; json.dump(J,open(fn,'w'),indent=1)
     print(case,{k:v for k,v in o.items() if k!='curve_mm_kN_kJ'}); print('curve, mm kN kJ:',o['curve_mm_kN_kJ'][::2]); print('%.0f s'%(time.time()-t0))

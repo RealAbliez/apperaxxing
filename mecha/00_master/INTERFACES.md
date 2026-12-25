@@ -1,4 +1,4 @@
-# Interface document, revision P2-3.14 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-3.15 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -121,3 +121,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Fatigue rules (A, G, H), D-70, D-71:** count walking AND cutting for every part that carries both. Stress range at the weld toe extrapolated from 0.4 t and 1.0 t. Butt joints in one plane are welds unless the parts list says the plate is cut in one piece. Class 100 only for full penetration welds, 90 for fillets that carry load, 71 or lower for roots that cannot be welded from inside; all TO VERIFY at source. Damping 5 %. Slew angles in cutting: 85 % of the time equally at -8.6, 0, +8.6 deg, 15 % at +/-37 deg (assumption).
 - **Load cases (A, G):** all eight feet from the same instant, no foot pulling on the ground, friction kept.
 - **One-time loads:** (mid / 650)^2 + bending / 975 at most 1, and the weld throat checked.
+- **Roll frame at 90 t (D, A), D-72:** 5 583 kg, front pads at z 6.50. Foot forces with 1.25, vertical / sideways / lengthways: mid 4 365 / 2 754 / 555 kN, rear 2 292 / 1 772 / 1 638. Slew joint, forces at the same moment, vertical / side kN and moment kNm: pressing 3 481 / 922 / 6 429; pulling in rolls 1 374 / 111 / 1 856; pulling in a forward fall 1 668 / 1 247 / 3 981. Largest sideways 3 361 kN. These replace the P2-3.5 values. Rear step: cut the outer corner 100 x 100 mm, full depth kept.

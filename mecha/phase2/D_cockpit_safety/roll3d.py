@@ -90,7 +90,7 @@ def run(P,CD,m,cg,J,sx,sz,dx,dy,th0,w0,T,dt,mu,weak,sip,tau,v0,AM):
     """dx,dy: tipping direction (unit, also downhill); sx,sz: gravity along downhill and down; th0 start tilt; w0 start rate; weak[leg]: tilt (rad) beyond which that leg carries nothing (-1 from the start, 9 never)
     returns histories: group peak force, group work, frame snapshot, max seat acceleration, final state"""
     # AM: real resistance of the cutting arm, see armdata(); row 0: on/off, largest total force on the boom, on stick-hitch-cutter, free travel of the boom to its upper stop (rad), moment at the stop; rows 1-3: shoulder, elbow, wrist: x, z, moment that lifts the outer part, moment that lowers it
-    n=P.shape[0]; jr=np.zeros(3); real=AM[0,0]>0; tv=np.zeros((n,3)); fs=np.zeros(n); amx=np.zeros(6); sup=AM[4,0]>0; rc=np.array([AM[4,1]-cg[0],AM[4,2]-cg[1],AM[4,3]-cg[2]]); ro=np.array([AM[5,0]-cg[0],AM[5,1]-cg[1],AM[5,2]-cg[2]]); jf=np.zeros(6); jb=np.zeros(2); jpk=np.zeros(9); ax=np.array([-dy,dx,0.]); K=np.array([[0.,-ax[2],ax[1]],[ax[2],0.,-ax[0]],[-ax[1],ax[0],0.]]); R=np.eye(3)+math.sin(th0)*K+(1-math.cos(th0))*(K@K)
+    n=P.shape[0]; jr=np.zeros(3); real=AM[0,0]>0; tv=np.zeros((n,3)); fs=np.zeros(n); amx=np.zeros(6); sup=AM[4,0]>0; rc=np.array([AM[4,1]-cg[0],AM[4,2]-cg[1],AM[4,3]-cg[2]]); ro=np.array([AM[5,0]-cg[0],AM[5,1]-cg[1],AM[5,2]-cg[2]]); jf=np.zeros(6); jb=np.zeros(2); jpk=np.zeros(9); jev=np.zeros((4,7)); ax=np.array([-dy,dx,0.]); K=np.array([[0.,-ax[2],ax[1]],[ax[2],0.,-ax[0]],[-ax[1],ax[0],0.]]); R=np.eye(3)+math.sin(th0)*K+(1-math.cos(th0))*(K@K)
     r=np.empty((n,3)); 
     for i in range(n):
         for a in range(3): r[i,a]=P[i,a]-cg[a]
@@ -175,6 +175,8 @@ def run(P,CD,m,cg,J,sx,sz,dx,dy,th0,w0,T,dt,mu,weak,sip,tau,v0,AM):
                     h[0]-=f0; h[1]-=f1; h[2]-=f2; h[3]-=a1*f2-a2*f1; h[4]-=a2*f0-a0*f2; h[5]-=a0*f1-a1*f0
             jf+=q*(h-jf); a0=math.sqrt(jf[0]**2+jf[1]**2); a1=math.sqrt(jf[3]**2+jf[4]**2)
             jpk[0]=max(jpk[0],a0); jpk[1]=max(jpk[1],abs(jf[0])); jpk[2]=max(jpk[2],abs(jf[1])); jpk[3]=max(jpk[3],jf[2]); jpk[4]=max(jpk[4],-jf[2]); jpk[5]=max(jpk[5],a1); jpk[6]=max(jpk[6],abs(jf[5])); jb+=q*(b[:2]-jb); jpk[7]=max(jpk[7],math.sqrt(jb[0]**2+jb[1]**2))
+            for a,b_ in enumerate((jf[2],-jf[2],a0,a1)):                      # all six joint loads at the moment one of them peaks: pressing down, pulling away, sideways, overturning
+                if b_>jev[a,0]: jev[a,0]=b_; jev[a,1:]=jf
         amag=math.sqrt(asv[0]**2+asv[1]**2+asv[2]**2)
         if amag>amax: amax=amag; on=asv.copy()
         v+=dt*ac; w+=dt*al; x+=dt*v
@@ -187,7 +189,7 @@ def run(P,CD,m,cg,J,sx,sz,dx,dy,th0,w0,T,dt,mu,weak,sip,tau,v0,AM):
             j=s//every; tr[j,0]=s*dt; tr[j,1]=tilt; tr[j,2]=x[2]; tr[j,3]=gt[9]; tr[j,4]=gt[6]; tr[j,5]=math.sqrt((w*w).sum()); tr[j,6]=gt[1]; tr[j,7]=math.sqrt((v*v).sum())
     for i in range(n): gw[int(P[i,5])]+=wk[i]
     e=.5*m*(v@v)+.5*(w@(R@(J@(R.T@w))))
-    return gf,gw,fpk,wk,snap,snapu,amax,on,tcab,umax,sr,e,tr,R,ps,amx,jr,jpk
+    return gf,gw,fpk,wk,snap,snapu,amax,on,tcab,umax,sr,e,tr,R,ps,amx,jr,jpk,jev
 def balance(P,cg,d,al):
     """smallest tilt about the horizontal axis square to d at which the weight passes the lowest point; feet of removed legs are already out of P"""
     for th in np.radians(np.arange(0,120,.05)):
@@ -198,7 +200,7 @@ def go(PP,mcj,phi,al,w0=.05,T=6.,dt=4e-4,mu=.7,weak=None,th0=None,tau=.01,sip=SI
     P,CD=(PP if isinstance(PP,tuple) else (PP,np.zeros((len(PP),3)))); m,cg,J=mcj; d=(math.cos(phi),math.sin(phi)); wk=np.full(8,9.) if weak is None else np.array(weak,float)
     if th0 is None: th0=balance(P,cg,d,al)+1e-3
     o=run(P,CD,m,np.array(cg),J,G*math.sin(al),G*math.cos(al),d[0],d[1],th0,w0,T,dt,mu,wk,np.array(sip,float),tau,v0,np.vstack([np.zeros((4,5)) if arm is None else np.array(arm,float),np.array([[*joint,0.],[1.,0.,2.29,0.,0.]] if joint is not None else np.zeros((2,5)))]))
-    R=o[13]; return dict(force={n:o[0][i]/1e3 for n,i in ID.items()},work={n:o[1][i]/1e3 for n,i in ID.items()},pk=o[2]/1e3,wk=o[3]/1e3,crush=o[14]*1e3,snap=o[4]/1e3,up=o[5],acc=o[6]/G,accv=o[7]/G,tcab=o[8],tilt=math.degrees(o[9]),turn=math.degrees(o[10]),Ekin=o[11]/1e3,tr=o[12],R=R,th0=math.degrees(th0),P=P,armpk=o[15]/1e3,jointturn=np.degrees(o[16]),slew=o[17]/1e3)
+    R=o[13]; return dict(force={n:o[0][i]/1e3 for n,i in ID.items()},work={n:o[1][i]/1e3 for n,i in ID.items()},pk=o[2]/1e3,wk=o[3]/1e3,crush=o[14]*1e3,snap=o[4]/1e3,up=o[5],acc=o[6]/G,accv=o[7]/G,tcab=o[8],tilt=math.degrees(o[9]),turn=math.degrees(o[10]),Ekin=o[11]/1e3,tr=o[12],R=R,th0=math.degrees(th0),P=P,armpk=o[15]/1e3,jointturn=np.degrees(o[16]),slew=o[17]/1e3,jev=o[18]/1e3)
 if __name__=='__main__':
     mcj=mass(); print(f'mass {mcj[0]:.0f} kg, centre {np.round(mcj[1],2)}, inertia roll/pitch/yaw {np.round(np.diag(mcj[2])/1e3)} t m2; knee {KY:.2f}, {KZ:.2f}')
     # check 1: a block that tips about an edge and lands flat: speed from energy, and lost energy, closed form

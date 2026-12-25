@@ -29,9 +29,14 @@ LEV[104]=dict(LEV[103],postM=(170,8.8),strutM=(130,6.3),tieM=(120,6),crossM=(130
 LEV[105]=dict(LEV[102],strut=(120,6.3),tieM=(130,6.3),tie=(110,5),post=(130,6.3),braceM=(110,5),braceR=(90,5),rail=(110,5),fstrut=(180,8.8),frail=(130,6.3),front=(150,8),stay=(150,8.8),_pad=(2.90,6.30))   # S960, only what does not carry the front trimmed
 LEV[106]=dict(LEV[105],postM=(180,10),strutM=(140,7.1),tieM=(120,6),strut=(110,6),tie=(100,5),post=(120,6),foot=(150,10),rail=(100,5),fstrut=(160,8),frail=(120,6),front=(140,8),plan=(120,6),brace=(140,8),stay=(150,8),_pad=(3.00,6.40))   # S960, trimmed further
 LEV[107]=dict(LEV[105],front=(160,8),stay=(160,8.8),fstrut=(180,10),frail=(140,6.3),brace=(160,8.8),crossM=(150,7.1),cross=(130,5),_pad=(3.10,6.40))   # S960, front 10 % stronger and further out, against the last touches between the 15 deg steps
+LEV[108]=dict(LEV[107],front=(180,8),fstrut=(200,10),frail=(150,6.3),stay=(180,8.8),plan=(140,6.3),_pad=(3.10,6.50))   # S960, for 90 t: front, stay and plan bracing up one size
+LEV[109]=dict(LEV[107],front=(180,8),plan=(140,6.3),_pad=(3.10,6.50))   # S960, for 90 t: only front tube and plan bracing up
+LEV[110]=dict(LEV[107],front=(180,8),_pad=(3.10,6.50))   # S960, for 90 t: only the front tube up
+LEV[111]=dict(LEV[107],fstrut=(200,10),stay=(180,8.8),_pad=(3.10,6.50))   # S960, for 90 t: only front strut and stay up, the two that give way with the machine on its back
+LEV[112]=dict(LEV[107],fstrut=(200,10),_pad=(3.10,6.50))   # S960, for 90 t: only the front strut up
 STEEL={'S690':(690.,830.,.08),'S960':(960*.9,1060*.9,.06)}; steel=lambda t:'S960' if t>90 else 'S690'   # S960 cut to 90 % at the joints for the soft zone beside welds (A), as package I did
 front=lambda sec:sec['_pad'] if '_pad' in sec else (XF2,ZF2) if 'fstrut' in sec else (XF,ZT)                                       # x and z of the front pad for a set of tube sizes
-CHOSEN=107; SEC=LEV[CHOSEN]; FIT=1.18                      # FIT: pads, base plates, flanges, gussets and bolts over bare tube (A)
+CHOSEN=108; SEC=LEV[CHOSEN]; FIT=1.18                      # FIT: pads, base plates, flanges, gussets and bolts over bare tube (A)
 def model(sec=SEC):
     N={}; M=[]; fx,fz=front(sec); new='fstrut' in sec
     for s,k in ((1,'L'),(-1,'R')):

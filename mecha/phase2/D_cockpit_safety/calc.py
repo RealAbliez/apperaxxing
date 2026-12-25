@@ -32,7 +32,12 @@ sh('vertical: squash load of 4 posts',r1(4*A*fy/1e3,0),'kN',Fv,4*A*fy/1e3>Fv); s
 for q in (.8,1.2): d=Ul*q/Fp+de/2; sh(f'loads x {q}: lateral, longitudinal use; deflection',f'{Fl*q/Fp:.2f}, {Fx*q/Fpx:.2f}; {d*1e3:.0f} mm')
 t1=10.; F1y,F1z=8*Wp(hh,bb,t1)*fy/1e3/h0,8*Wp(bb,hh,t1)*fy/1e3/h0; A1=hh*bb-(hh-2*t1)*(bb-2*t1); de1=F1y/k
 sh('10 mm wall: lateral / longitudinal plastic load by hand',f'{F1y:.0f} / {F1z:.0f}','kN',f'{Fl:.0f} / {Fx:.0f}',F1y>Fl and F1z>Fx); sh('  in hand lengthways; with loads x 1.2',f'{100*(F1z/Fx-1):.0f} %; {F1z:.0f} against {1.2*Fx:.0f} kN'); sh('  squash load of 4 posts',r1(4*A1*fy/1e3,0),'kN',Fv,4*A1*fy/1e3>Fv); sh('  energy to operator space contact by hand',r1(F1y*(Da-de1/2),0),'kJ',Ul,F1y*(Da-de1/2)>Ul); sh('  mass saved  (17 m of tube)',r1(17*(A-A1)*7.85e-3,0),'kg')
-FE=json.load(open(H/'rops_fe.json'))
+FE=json.load(open(H/'rops_fe.json')); m9=90.; F9,U9,V9,X9=10*m9,2.03*m9,19.61*m9,8*m9
+print(f'  Design mass {m9:.0f} t (D-66): lateral {F9:.0f} kN and {U9:.0f} kJ, vertical {V9:.0f} kN, lengthways {X9:.0f} kN')
+print(f'    ISO 12117-2 equations stretched to {m9:.0f} t, NOT read, TO VERIFY: {35*9**1.2:.0f} kN, {13*9**1.25:.0f} kJ')
+for t_ in (10.,12.5,14.2):
+    a_,b_=8*Wp(hh,bb,t_)*fy/1e3/h0,8*Wp(bb,hh,t_)*fy/1e3/h0; e_=a_*(Da-a_/k/2); u_=np.array(FE['t10' if t_==10 else 'base']['curve_mm_kN_kJ']); ef=float(np.interp(Da*1e3,u_[:,0],u_[:,2])) if t_<14 else None
+    sh(f'  {t_:g} mm wall: lateral / lengthways by hand',f'{a_:.0f} / {b_:.0f} kN, in hand {100*(a_/F9-1):.0f} / {100*(b_/X9-1):.0f} %; energy to operator space {e_:.0f} kJ by hand'+(f', {ef:.0f} FE = {ef/U9:.1f} x the need' if ef else ''),'',f'{F9:.0f} / {X9:.0f}; {U9:.0f}'); print('     ','meets the 90 t loads' if a_>F9 and b_>X9 and e_>U9 else 'DOES NOT meet the 90 t loads by hand')
 for k0,v in FE.items(): print(f'  finite element, {k0}:',{a:([round(x) for x in b] if a=='hit' and b else b) for a,b in v.items() if a!='curve_mm_kN_kJ'})
 cur=np.array(FE['base']['curve_mm_kN_kJ']); Ucap=float(np.interp(Da*1e3,cur[:,0],cur[:,2])); sh('FE lateral energy up to DLV contact',r1(Ucap,0),'kJ',Ul,Ucap>Ul); Fmax=FE['base']['hit'][1]
 print('  ISO 12117-2 (excavators 6-50 t), equations as commonly quoted, NOT read at source, TO VERIFY:'); mm=m/1e4; print(f'    lateral {35*mm**1.2:.0f} kN, {13*mm**1.25:.0f} kJ; vertical {12.75*m/1e3:.0f} kN; longitudinal energy {4.3*mm**1.25:.0f} kJ')
@@ -93,19 +98,37 @@ for nm_,Eo in (('10 deg',E10),('25 deg',Ec)):
 RS=json.load(open(H/'frame_study.json')); FE_=json.load(open(H/'roll_frame_fe.json')); q_=RS['4 t']['no frame']; print('  Outer roll frame on the hip frame (D-31): roll_frame_fe.py and frame_study.py. Runs on the level and on 10 deg, all directions, start 0.05 to 0.3 rad/s')
 print(f"    no frame, 80 t: cab touched in {sum(x['cab_touched'] for al_ in q_ for x in q_[al_].values())} of {sum(x['runs'] for al_ in q_ for x in q_[al_].values())} runs, up to {max(x['cab_work_max_kJ'] for al_ in q_ for x in q_[al_].values())} kJ")
 print('    With the arm as package H built it (parked), with the boom against its upper stop (stop) and with no help from the arm (none). The earlier runs with 1.6 to 4 MN of help are withdrawn')
-for t_,nm_ in (('5 t','S690, old shape, 5 272 kg'),('94 t','S960, old shape, 4 181 kg (package I)'),('105 t','S960, new shape, 5 052 kg'),('107 t','S960, new shape, 5 327 kg, CHOSEN'),('106 t','S960, new shape, lighter'),('66 t','S690, new shape')):
+for t_,nm_ in (('5 t','S690, old shape, 5 272 kg'),('94 t','S960, old shape, 4 181 kg (package I)'),('105 t','S960, new shape, 5 052 kg'),('107 t','S960, new shape, 5 327 kg, D-48'),('108 t','S960, D-48 with stronger front, 5 583 kg, CHOSEN for 90 t'),('106 t','S960, new shape, lighter'),('66 t','S690, new shape')):
     for k_,v_ in RS.get(t_,{}).get('real arm',{}).items(): x=v_['all']; print(f"    {nm_} | {k_}: cab touched in {x['cab_touched']} of {x['runs']}, up to {x['cab_work_max_kJ']} kJ; {x['stop_on_side']} of {x['side_rolls']} side rolls stop; crush up to {x['crush_max_m']} m")
-for k_,x in RS['107 t']['extra, no help from the cutting arm'].items(): print(f"    CHOSEN, no arm, {k_}: cab touched in {x['cab_touched']} of {x['runs']}, up to {x['cab_work_max_kJ']} kJ")
-sh('chosen frame: cab touched, all three arm cases, 78 and 80 t',sum(RS['107 t']['real arm'][f'{a_} | {t_} t | rake walk']['all']['cab_touched'] for a_ in ('none','parked','stop') for t_ in (78,80)),'runs',0,sum(RS['107 t']['real arm'][f'{a_} | {t_} t | rake walk']['all']['cab_touched'] for a_ in ('none','parked','stop') for t_ in (78,80))==0)
-for t_ in ('5 t','94 t','105 t','107 t'):
+for t_ in ('107 t','108 t'):
+    for a_,y_ in RS[t_].items():
+        if a_.startswith('extra'):
+            for k_,x in y_.items(): print(f"    {'CHOSEN' if t_=='108 t' else 'D-48'}, {a_}, {k_}: cab touched in {x['cab_touched']} of {x['runs']}, up to {x['cab_work_max_kJ']} kJ")
+v_=[x['all']['cab_touched'] for k_,x in RS['108 t']['real arm'].items() if ' 90 t | rake walk' in k_ and 'pads' not in k_]+[x['cab_touched'] for a_,y_ in RS['108 t'].items() if a_.startswith('extra') for k_,x in y_.items() if '90 t' in k_]
+sh(f'chosen frame at 90 t: cab touched, 3 x 288 rolls, in-between directions, forward falls, torso slewed, 15 deg ({len(v_)} groups)',sum(v_),'runs',0,sum(v_)==0)
+for t_ in ('5 t','94 t','105 t','107 t','108 t'):
     for ft in ('B','M'): v=[b_ for k_,x in FE_.items() if k_.endswith('| '+t_) for n_,b_ in x['base_at_peak_kN'].items() if n_[1]==ft]; print(f"    {t_}: force at one {'rear' if ft=='B' else 'mid'} foot on the hip frame x 1.25, lengthways / sideways / vertical: {' / '.join(f'{1.25*max(abs(b_[i_]) for b_ in v):.0f}' for i_ in range(3))} kN")
-q_=RS['107 t']['real arm']; g_,g5=(q_['none | 78 t | rake walk'+z_] for z_ in ('',' | 50 ms')); jy=next(k_ for k_ in g_ if k_.startswith('slew joint peak')); jz=next(k_ for k_ in g_ if k_.startswith('slew joint sideways'))
+q_=RS['108 t']['real arm']; g_,g5=(q_['none | 90 t | rake walk'+z_] for z_ in ('',' | 50 ms')); jy=next(k_ for k_ in g_ if k_.startswith('slew joint peak')); jz=next(k_ for k_ in g_ if k_.startswith('slew joint sideways'))
 sh('seat acceleration, 10 / 50 ms, worst run',f"{g_['all']['acc_max_g']} / {g5['all']['acc_max_g']}",'g'); sh('belt load, 100 kg person: 10 ms worst x 1.5 for belt slack and stretch (A)',r1(g_['all']['acc_max_g']*.981*1.5,1),'kN')
-for nm_,x in (('10 ms',g_),('50 ms',g5)): print(f"    slew joint, {nm_} average: sideways median {x[jz][0]:.0f}, 90 % of runs under {x[jz][1]:.0f}, worst {x[jy][0]:.0f} kN; pull up {x[jy][3]:.0f} kN; overturning {x[jy][5]:.0f} kNm")
+for nm_,x in (('10 ms',g_),('50 ms',g5)): print(f"    slew joint, {nm_} average: sideways median {x[jz][0]:.0f}, 90 % of runs under {x[jz][1]:.0f}, worst {x[jy][0]:.0f} kN; pressing the torso on the frame {x[jy][3]:.0f}, pulling it away {x[jy][4]:.0f} kN; overturning {x[jy][5]:.0f} kNm")
+print('    all four at the moment one of them peaks, 90 t (sideways kN, vertical kN with + pressing the torso on the frame, overturning, twist kNm; slope, direction, start, legs giving way):')
+for n_,x in next(v for k_,v in g_.items() if k_.startswith('slew joint at the moment')).items(): print('     ',n_,x)
+for a_,y_ in RS['108 t'].items():
+    for k_,x in y_.items() if a_.startswith('extra') else ():
+        if 'slew_joint_at_each_peak' in x and '90 t' in k_: print(f"      {a_}, {k_}: pressing {x['slew_joint_at_each_peak']['pressing']}, pulling away {x['slew_joint_at_each_peak']['pulling away']}")
+def sgap(q,xp=-.85,yp=.27):                                                             # rear step (package A: x -0.62 to -0.30, y 0.20 to 0.80) against package A's pump line, torso slewed up to 40 deg
+    g_=9.
+    for i_ in range(-400,401,2):
+        c_,s_=math.cos(math.radians(i_/10)),math.sin(math.radians(i_/10))
+        for (x0,y0),(x1,y1) in zip(q,q[1:]+q[:1]):
+            for u_ in np.linspace(0,1,21): x,y=x0+(x1-x0)*u_-1,y0+(y1-y0)*u_; g_=min(g_,math.hypot(max(0,1+c_*x-s_*y-xp),max(0,abs(s_*x+c_*y)-yp)))
+    return g_*1e3
+print('  Rear step to pump line, mm: now',*(f'{n_} {sgap(q):.0f};' for n_,q in (('',[(-.62,.2),(-.3,.2),(-.3,.8),(-.62,.8)]),('50 mm off the depth (0.27 m left)',[(-.57,.2),(-.3,.2),(-.3,.8),(-.57,.8)]),('outer rear corner cut 100 x 100, depth 0.32 m kept',[(-.62,.2),(-.3,.2),(-.3,.8),(-.52,.8),(-.62,.7)]))))
 print('  Set-back from a crest below the machine: width lying on its side + ground that can break away')
-wl=6.4                                                                                     # height of the front pads: the machine on its side reaches 6.4 m (was 5.0 without the roll frame)
+wl=6.5                                                                                     # height of the front pads: the machine on its side reaches 6.5 m (was 5.0 without the roll frame)
 for H_ in (6.,10.,15.):
     z_=[H_*(1/math.tan(math.radians(b))-1/math.tan(math.radians(80))) for b in (60,50)]; print(f'    bench {H_:.0f} m high, face 80 deg, break-back at 60 / 50 deg (A): {z_[0]:.1f} / {z_[1]:.1f} m; crewed set-back {wl+z_[0]:.1f} / {wl+z_[1]:.1f} m; falling over that bench: {m*G*H_/1e6:.1f} MJ')
+print('  Mean ground pressure under one foot, 90 t (loads D-66 over',c['foot_area_m2'],'m2):',{n_:round(q/c['foot_area_m2']) for n_,q in (('walking W1',293),('one leg lost, settled W4',440),('one leg lost, peak W4D',580))},'kPa')
 for sb in (10,15): print(f'    bench width with a face in front and {sb} m behind: 1.19 to the face + {2*Rf+9.5:.1f} over the feet + {sb} = {1.19+2*Rf+9.5+sb:.0f} m')
 W5r=json.load(open(H/'lean_w4.json')); print(f'  mass the frozen legs can still take before a lost leg opens the lowest relief, centre of mass unchanged: {m*(332/W5r["21"][1]-1)/1e3:.1f} t at 21 deg, {m*(332/W5r["21.8"][1]-1)/1e3:.1f} t at 21 deg with the sensor 0.8 deg low')
 # ------------------------------------------------------------------ 5. lean limit
