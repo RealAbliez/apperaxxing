@@ -141,13 +141,13 @@ Bored rods for legs, stick and slew; lift and tilt solid. 34CrNiMo6, rod and eye
 |---|---|---|---|---|---|---|---|
 | Bore/rod x stroke, mm | **200/140 x 590** | **230/175 x 640** | **170/115 x 420** | rod 140 | rod 180 | rod 140 | 140/90 x 870 |
 | Bore in the rod, mm | 105 | 140 | 85 | solid | 115 | solid | 60 |
-| Rod stress at peak / limit, MPa | 296 / 467 | 295 / 400 | 272 / 467 | 184 / 467 | 120 / 400 | 135 / 467 | 131 / 467 |
+| Rod stress at peak / limit, MPa | 296 / 467 | 295 / 400 | 272 / 467 | 184 / 467 | 120 / 400 | 138 / 467 | 131 / 467 |
 | Buckling (3.5 needed) | 13.0 | 16.1 | 14.4 | 7.0 | 16.8 | 33.1 | 8.6 |
-| Fatigue with pin friction (limit 1) | 0.45 | 0.01 | 0.35 | 0.61 | 0.56 | 0.45 | - |
-| Mass (saved by the bore), kg | 224 (38) | 312 (71) | 142 (18) | 374 | 609 (91) | 293 | 130 (20) |
+| Fatigue with pin friction (limit 1) | 0.45 | 0.01 | 0.35 | 0.61 | 0.56 | 0.51 | - |
+| Mass (saved by the bore), kg | 224 (38) | 312 (71) | 142 (18) | 374 | 609 (91) | 300 | 130 (20) |
 | Dead length here; Liebherr series, m | 0.55; 0.75 | 0.654; 0.80 | 0.47; 0.71 | - | - | - | - |
 
-**No maker has confirmed the short builds. 230/175 and 170/115 are not in Liebherr's series:** seals are asked. Steel values and fatigue classes are from memory: **TO VERIFY.** Stainless tanks; 100 l less oil needs a full-size air release test.
+**No maker has confirmed the short builds. 230/175 and 170/115 are not in Liebherr's series:** seals are asked. Steel values and fatigue classes are from memory: **TO VERIFY.** **Package H's requests:** the tilt rod eye takes the 150 mm bore, but only with 280 mm outside, not H's 260 (fatigue 0.49 against 1.63 of 1; +7 kg). The lift barrel can end 185 mm before the rod pin: stroke 1.04 m and buckling 7.0 stay, 11 mm of length to spare on assumed piston and head lengths; maker to confirm. Stainless tanks; 100 l less oil needs a full-size air release test.
 
 ## 6. Slew, cutter and cutting feed (no change with the mass)
 - **Slew relief 140 bar +/-10 %:** holds 147 kNm. **Cutter relief 324 bar:** at most 72 kN. Slew damper, body levelling (35 s each way) and stroke for it as filed (CR-C16, CR-C17; `calc_arm_level.py` rerun at 90 t).
@@ -191,4 +191,4 @@ Questions to makers: `maker_questions.md`, issue 2. Also open: HYDAC (DFZ 30: 23
   5. Slope transfer 0.60 s and the downhill foot path; stride 1.1 m; level transfer 0.48 s.
   6. Walk on rubble; height control 5 mm/s; load from pressure with 0.255, not 0.266.
   7. Signals: 18 filter switches, 8 V3 switches, water sensor, sensor PF and valve TV between the feed caps, feed trip 212 bar.
-- **CR-B40 (lead):** put the D-67 bores in params; power 6 909 kg, leg services 1 207 kg each. It replaces CR-B25 and CR-B37. **CR-B21 (A):** 4.3 m2 of cooler, 1.45 m pump line. **CR-B29 (C):** take C-HY-01 to 03 off the list. **CR-B36 (H, C):** lift 374 kg each, stick 609, tilt 293. **CR-B38 (G):** done by D-67.
+- **CR-B40 (lead):** put the D-67 bores in params; power 6 909 kg, leg services 1 207 kg each. It replaces CR-B25 and CR-B37. **CR-B21 (A):** 4.3 m2 of cooler, 1.45 m pump line. **CR-B29 (C):** take C-HY-01 to 03 off the list. **CR-B36 (H, C):** lift 374 kg each, stick 609, **tilt 300 with a 280 mm rod eye** (H's list). The arm cylinders are counted in H's list only; C's list still shows older ones, C-CY-01 to 03. **CR-B38 (G):** done by D-67.

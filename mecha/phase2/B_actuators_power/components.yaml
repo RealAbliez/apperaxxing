@@ -59,6 +59,10 @@ leg_cylinders:        # n = per machine. calc_weight.py; no maker has confirmed 
   hip:  {n: 16, bore_rod_stroke_mm: "200/140 x 590", rod_bore_mm: 105, mass_kg: 224, design_peak_bar: 380}
   knee: {n: 8, bore_rod_stroke_mm: "230/175 x 640", rod_bore_mm: 140, mass_kg: 312, design_peak_bar: 410}
   yaw:  {n: 16, bore_rod_stroke_mm: "170/115 x 420", rod_bore_mm: 85, mass_kg: 141.6, design_peak_bar: 375}
+arm_cylinders:        # listed and counted in package H's parts list (H-CY-01 to 03); package H's two requests checked in calc_weight.py part 4b
+  lift:  {n: 2, bore_rod_stroke_mm: "200/140 x 1040", pin_to_pin_m: "1.626-2.666", rod: solid, eyes_mm: "110 wide, bore 140, outside 260", barrel_end_to_rod_pin_closed_mm: 185, mass_kg: 374, open: "11 mm of length to spare on assumed piston and head lengths; maker TO VERIFY"}
+  stick: {n: 1, bore_rod_stroke_mm: "260/180 x 1150", pin_to_pin_m: "1.779-2.929", rod_bore_mm: 115, eyes_mm: "150 wide, bores 160 and 150", mass_kg: 609}
+  tilt:  {n: 1, bore_rod_stroke_mm: "240/140 x 400", pin_to_pin_m: "1.068-1.468", rod: solid, eyes_mm: "140 wide, base bore 140, rod eye bore 150, outside 280 (package H drew 260: fails in fatigue by calc_weight.py part 4b)", mass_kg: 300}
 peak_after_lost_leg:  # bar, once in 0.02 to 0.1 s with 580 kN on the foot, then under 332. Reliefs behind a 1.5 mm orifice cannot clip it. calc_loss.py, calc_hold.py section 6
   bores: {hip: 380, knee: 409, yaw_rod: 355}
   published_and_enough: {RV5: "DBDS 4: 500 bar allowed", RV8: "DBDS 20: 400 bar", V1_V2_V3: "LC cartridges: 420 bar (RE 21004-01, 2024-03)", port_sensors: "DST P92S 600 bar range, overload 1 200", leg_cylinders: "designed for 380, 410 and 375"}
