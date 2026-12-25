@@ -1,0 +1,418 @@
+{
+"boom | design place: as H": [
+4199,
+[
+228,
+236,
+-219
+]
+],
+"boom | design place: 4 x finer time steps": [
+4137,
+[
+228,
+236,
+-219
+]
+],
+"boom | design place: 36 directions, 4 x finer": [
+4077,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins: as H": [
+1909,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins: 4 x finer time steps": [
+1884,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins: 36 directions, 4 x finer": [
+1862,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins: other random numbers 11": [
+1915,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins: other random numbers 12": [
+1839,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins: other random numbers 13": [
+1917,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins, weld class 100": [
+1909,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins, weld class 100, legs half as stiff": [
+2207,
+[
+2033,
+179,
+-376
+]
+],
+"boom | worn pins, weld class 100, soft legs": [
+2198,
+[
+2033,
+179,
+-376
+]
+],
+"boom | design place: 50 rpm": [
+5346,
+[
+228,
+236,
+-219
+]
+],
+"boom | design place: 57 rpm": [
+4402,
+[
+2033,
+179,
+-376
+]
+],
+"boom | design place: 60 rpm": [
+3353,
+[
+2033,
+179,
+-376
+]
+],
+"boom | design place: 70 rpm": [
+2952,
+[
+228,
+236,
+-219
+]
+],
+"boom | design place: 73 rpm": [
+2551,
+[
+228,
+236,
+-219
+]
+],
+"boom | design place: extra 0.05 at 4 x drum speed": [
+4065,
+[
+228,
+236,
+-219
+]
+],
+"boom | design place: extra 0.10 at 4 x drum speed": [
+3876,
+[
+228,
+236,
+-219
+]
+],
+"boom | design place: extra 0.20 at 4 x drum speed": [
+1726,
+[
+2033,
+179,
+-376
+]
+],
+"boom | design place: all swing at 4 x, 5 %": [
+40,
+[
+2033,
+179,
+-376
+]
+],
+"boom | design place: all swing at 4 x, 57 rpm": [
+515,
+[
+2033,
+179,
+-376
+]
+],
+"boom | design place: all swing at 4 x, 50 rpm": [
+1883,
+[
+679,
+296,
+367
+]
+],
+"boom | design place: extra 0.15 at 4 x drum speed": [
+2502,
+[
+2033,
+179,
+-376
+]
+],
+"boom | one fork arm alone, 5 %": [
+666,
+[
+2343,
+254,
+-290
+]
+],
+"boom | one fork arm alone, worn pins, 5 %": [
+604,
+[
+2343,
+254,
+-290
+]
+],
+"boom | design place: machined parent class 140, welds 100": [
+2257,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins: machined parent class 140, welds 100": [
+1141,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins, 60 rpm": [
+3186,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins, 73 rpm": [
+1329,
+[
+228,
+236,
+-219
+]
+],
+"boom | design place: mean force x 0.83 (C eases the push at 50 % swing)": [
+11258,
+[
+228,
+236,
+-219
+]
+],
+"boom | worn pins, welds 100: mean force x 0.83": [
+4465,
+[
+228,
+236,
+-219
+]
+],
+"stick | design place: all swing at 4 x, 5 %": [
+35,
+[
+-46,
+186,
+288
+]
+],
+"stick | design place: all swing at 4 x, 57 rpm": [
+359,
+[
+-46,
+186,
+288
+]
+],
+"stick | design place: all swing at 4 x, 50 rpm": [
+1198,
+[
+-776,
+183,
+317
+]
+],
+"stick | design place: extra 0.15 at 4 x drum speed": [
+2383,
+[
+-776,
+183,
+317
+]
+],
+"stick | design place: machined parent class 140, welds 100": [
+2037,
+[
+-776,
+183,
+317
+]
+],
+"stick | worn pins: machined parent class 140, welds 100": [
+1458,
+[
+-776,
+183,
+317
+]
+],
+"stick | worn pins, 60 rpm": [
+2703,
+[
+-776,
+183,
+317
+]
+],
+"stick | worn pins, 73 rpm": [
+1814,
+[
+-554,
+186,
+71
+]
+],
+"stick | design place: mean force x 0.83 (C eases the push at 50 % swing)": [
+9001,
+[
+1011,
+84,
+-129
+]
+],
+"stick | worn pins, welds 100: mean force x 0.83": [
+5764,
+[
+-554,
+186,
+71
+]
+],
+"hitch | design place: all swing at 4 x, 5 %": [
+146,
+[
+-474,
+250,
+430
+]
+],
+"hitch | design place: all swing at 4 x, 57 rpm": [
+604,
+[
+-474,
+250,
+430
+]
+],
+"hitch | design place: all swing at 4 x, 50 rpm": [
+1468,
+[
+-474,
+250,
+430
+]
+],
+"hitch | design place: extra 0.15 at 4 x drum speed": [
+2644,
+[
+-474,
+250,
+430
+]
+],
+"hitch | design place: machined parent class 140, welds 100": [
+1888,
+[
+-391,
+231,
+393
+]
+],
+"hitch | worn pins: machined parent class 140, welds 100": [
+1534,
+[
+-392,
+228,
+395
+]
+],
+"hitch | worn pins, 60 rpm": [
+2811,
+[
+-392,
+228,
+395
+]
+],
+"hitch | worn pins, 73 rpm": [
+2230,
+[
+-392,
+228,
+395
+]
+],
+"hitch | design place: mean force x 0.83 (C eases the push at 50 % swing)": [
+8639,
+[
+-391,
+231,
+393
+]
+],
+"hitch | worn pins, welds 100: mean force x 0.83": [
+6534,
+[
+-392,
+228,
+395
+]
+]
+}

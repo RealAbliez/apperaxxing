@@ -1,0 +1,166 @@
+{
+ "design, heel of the foot": {
+  "life_h": 4271,
+  "at": [
+   227,
+   236,
+   -218
+  ],
+  "range_MPa": 104,
+  "direction": 6
+ },
+ "worn, heel of the foot": {
+  "life_h": 1936,
+  "at": [
+   227,
+   236,
+   -218
+  ],
+  "range_MPa": 119,
+  "direction": 6
+ },
+ "tight, heel of the foot": {
+  "life_h": 2790,
+  "at": [
+   227,
+   236,
+   -218
+  ],
+  "range_MPa": 111,
+  "direction": 6
+ },
+ "worn, shoulder pin tilt 0.6 instead of 2 mrad, heel of the foot": {
+  "life_h": 2512,
+  "at": [
+   227,
+   236,
+   -218
+  ],
+  "range_MPa": 113,
+  "direction": 6
+ },
+ "tight, shoulder pin tilt 0.6 instead of 2 mrad, heel of the foot": {
+  "life_h": 3756,
+  "at": [
+   227,
+   236,
+   -218
+  ],
+  "range_MPa": 106,
+  "direction": 6
+ },
+ "design, heel, 8 %": {
+  "life_h": 9001,
+  "at": [
+   227,
+   236,
+   -218
+  ],
+  "range_MPa": 88,
+  "direction": 6
+ },
+ "design, fork, keepers hold": {
+  "life_h": 2971,
+  "at": [
+   2335,
+   254,
+   -268
+  ],
+  "range_MPa": 116,
+  "direction": 6
+ },
+ "design, fork, one arm alone (keepers loose), 8 %": {
+  "life_h": 885,
+  "at": [
+   2335,
+   254,
+   -268
+  ],
+  "range_MPa": 153,
+  "direction": 6
+ },
+ "design, fork, one arm alone (keepers loose), 5 %": {
+  "life_h": 479,
+  "at": [
+   2335,
+   254,
+   -268
+  ],
+  "range_MPa": 193,
+  "direction": 6
+ },
+ "worn, heel at class 140": {
+  "life_h": 1154,
+  "at": [
+   227,
+   236,
+   -218
+  ],
+  "range_MPa": 119,
+  "direction": 6
+ },
+ "fork, mesh _mc0": {
+  "keepers hold": {
+   "life_h": 5055,
+   "at": [
+    2342,
+    254,
+    -284
+   ],
+   "range_MPa": 104,
+   "direction": 6
+  },
+  "one arm alone": {
+   "life_h": 708,
+   "at": [
+    2342,
+    254,
+    -284
+   ],
+   "range_MPa": 171,
+   "direction": 6
+  },
+  "keepers hold, worn pins": {
+   "life_h": 3669,
+   "at": [
+    2342,
+    254,
+    -284
+   ],
+   "range_MPa": 113,
+   "direction": 6
+  }
+ },
+ "fork, mesh _mcf": {
+  "keepers hold": {
+   "life_h": 2571,
+   "at": [
+    2341,
+    255,
+    -274
+   ],
+   "range_MPa": 120,
+   "direction": 6
+  },
+  "one arm alone": {
+   "life_h": 432,
+   "at": [
+    2336,
+    255,
+    -261
+   ],
+   "range_MPa": 199,
+   "direction": 6
+  },
+  "keepers hold, worn pins": {
+   "life_h": 1879,
+   "at": [
+    2336,
+    255,
+    -261
+   ],
+   "range_MPa": 131,
+   "direction": 6
+  }
+ }
+}

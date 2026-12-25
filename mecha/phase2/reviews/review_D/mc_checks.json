@@ -1,0 +1,113 @@
+{
+ "crown stick elbow M1": {
+  "force_kN": 613,
+  "contact_width_mm": 26.2,
+  "peak_MPa": 252,
+  "seat_width_mm": 95,
+  "wear_for_20mm_flat_mm": 0.017,
+  "wear_that_removes_the_crown_mm": 0.376
+ },
+ "crown stick elbow M2": {
+  "force_kN": 910,
+  "contact_width_mm": 32.0,
+  "peak_MPa": 308,
+  "seat_width_mm": 95,
+  "wear_for_20mm_flat_mm": 0.017,
+  "wear_that_removes_the_crown_mm": 0.376
+ },
+ "crown boom fork M1": {
+  "force_kN": 613,
+  "contact_width_mm": 15.2,
+  "peak_MPa": 437,
+  "seat_width_mm": 68,
+  "wear_for_20mm_flat_mm": 0.05,
+  "wear_that_removes_the_crown_mm": 0.578
+ },
+ "crown boom fork M2": {
+  "force_kN": 910,
+  "contact_width_mm": 18.5,
+  "peak_MPa": 533,
+  "seat_width_mm": 68,
+  "wear_for_20mm_flat_mm": 0.05,
+  "wear_that_removes_the_crown_mm": 0.578
+ },
+ "crown stick wrist M1": {
+  "force_kN": 479,
+  "contact_width_mm": 24.0,
+  "peak_MPa": 231,
+  "seat_width_mm": 105,
+  "wear_for_20mm_flat_mm": 0.017,
+  "wear_that_removes_the_crown_mm": 0.459
+ },
+ "crown stick wrist M2": {
+  "force_kN": 713,
+  "contact_width_mm": 29.3,
+  "peak_MPa": 282,
+  "seat_width_mm": 105,
+  "wear_for_20mm_flat_mm": 0.017,
+  "wear_that_removes_the_crown_mm": 0.459
+ },
+ "crown hitch wrist M1": {
+  "force_kN": 479,
+  "contact_width_mm": 13.9,
+  "peak_MPa": 400,
+  "seat_width_mm": 76,
+  "wear_for_20mm_flat_mm": 0.05,
+  "wear_that_removes_the_crown_mm": 0.722
+ },
+ "crown hitch wrist M2": {
+  "force_kN": 713,
+  "contact_width_mm": 16.9,
+  "peak_MPa": 488,
+  "seat_width_mm": 76,
+  "wear_for_20mm_flat_mm": 0.05,
+  "wear_that_removes_the_crown_mm": 0.722
+ },
+ "crown shoulder M1": {
+  "force_kN": 1113,
+  "contact_width_mm": 34.2,
+  "peak_MPa": 329,
+  "seat_width_mm": 111,
+  "wear_for_20mm_flat_mm": 0.017,
+  "wear_that_removes_the_crown_mm": 0.513
+ },
+ "crown shoulder M2": {
+  "force_kN": 1588,
+  "contact_width_mm": 40.9,
+  "peak_MPa": 393,
+  "seat_width_mm": 111,
+  "wear_for_20mm_flat_mm": 0.017,
+  "wear_that_removes_the_crown_mm": 0.513
+ },
+ "lift stub": {
+  "slope_between": 7.5,
+  "life_at_1_6": 1862,
+  "life_at_2_6_slope_5": 95,
+  "largest_stress_for_3000h_at_2_0_share": 0.75
+ },
+ "wrist pin 302": {
+  "my_force_kN": 1446,
+  "pose": "r4.4 z3.0",
+  "bend_MPa": 733,
+  "bend_first_yield_kN": 288,
+  "plastic_moment_share": 0.72
+ },
+ "fourth mode Hz": [
+  4.19,
+  5.04
+ ],
+ "drum speed at which n x speed meets it, rpm": {
+  "3": [
+   84,
+   101
+  ],
+  "4": [
+   63,
+   76
+  ],
+  "5": [
+   50,
+   60
+  ]
+ }
+}

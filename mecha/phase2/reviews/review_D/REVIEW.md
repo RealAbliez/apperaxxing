@@ -196,3 +196,45 @@ My figure left out that the machine cannot push hard enough to use 150 kW. The l
 - My solid solver agrees with a bar by hand within 1 % and with CalculiX solid elements on the hitch (largest force left over 23 N of 100 000). Hitch at 32 and 24 mm mesh differs by 13 % in range at the low ledge; the boom fork plate was read on one mesh, 30 mm refined to 14.
 - Not checked: roll-over case, the open fork solid model, hoses, slewed clash against legs, welds one by one, life of the stick by my own solid model, cutter bolts, price list, EN standards.
 - Rerun of H's functions (`rc_H_scatter.py`) is H's code, not mine; all else is my own.
+
+# Method check of H repair 1
+Files read 25 Dec 2026 at 07:11 to 07:12 UTC, checked on a copy: `report.md` 07:10:16, `fatigue_solid.json` 07:10:16, `corner.json` 06:53, `pinlife.json` 05:57, `verify.py`, `solid.py` 05:52, `design.py` and STEP file 05:32, `over260.json` 04:53, `pinlife.py` 01:51, `dyn.py` 24 Dec 22:39. H had begun repair 2 (`seams.py` 07:25, not read). Own scripts: `mc_boom.py`, `mc_checks.py` (no H code), `mc_tilt.py`. `mc_variants.py` runs **H's own code** with one assumption changed. A method check, not a full recheck.
+
+**Verdict: the load, vibration and life arithmetic is right. Three things must change before repair 2 is sized (K1 to K3), and one load question should be settled first (K4).**
+
+## K. What would spoil repair 2
+**K1, Critical. The boom does not reach 3 000 h even with new pins at the design place; the mesh hides it.** Spot: inner face of the fork plate beside the lift boss, about (2340, 255, -275). H shows 5 074 h at 5 % (`fatigue_solid.json`, "boom b damp5"). `verify.py:4` refines no zone there: its nearest one is centred about 130 mm away. My own model, 5 % damping, keepers holding:
+
+| Mesh at that spot | Life, new pins | Worn pins |
+|---|---|---|
+| Refined only where H refines nearby | 5 055 h, 104 MPa (H 5 074, 104) | 3 669 h (H 3 664) |
+| 9 mm | **2 971 h**, 116 MPa | - |
+| 6 mm | **2 571 h**, 120 MPa (reserve 0.97) | **1 879 h** |
+
+So "4 114 h, reserve 1.07" and "boom 1.07 to 1.07 from working to finest mesh" (`report.md`, sections 1 and 5) are wrong. This is the same place as my N2. Cure: refine every listed spot, not only the worst one.
+
+**K2, Critical. The wear limit removes the crown that the worn life depends on.** H changes a sleeve at 0.5 mm play or at a flat of 20 mm.
+- A 20 mm flat on a 3 000 mm crown is **0.017 mm** of wear (0.05 mm at 1 000). Under M1 the new sleeve already touches over 24 to 34 mm in the stick tubes and the shoulder. Nobody can judge that limit in service.
+- At 0.5 mm play the crown is gone: an even wear of 0.38 mm (elbow tube), 0.46 (wrist) or 0.51 (shoulder) flattens the whole seat. H's own figure for plain worn bores is **280 h**.
+- Peak contact pressure at M1 is 230 to 330 MPa in the turning seats, 400 to 440 in the fixed ones (Hertz line contact, `mc_checks.py`). H says that pressure is not calculated. Turning under grease at that pressure, the crown will not last.
+So 1 909 / 2 504 / 2 696 h are not lives at the wear limit; they are lives of a slightly worn crown. Fix the joint (bush type, pressure, wear limit that can be measured) before adding steel.
+
+**K3, Major. Lift stub.** 3 018 h rests on a contact factor of 1.5. The stub is an interference fit that bends at the edge of its seat. From memory, DIN 743 gives about 2.6 for a press fit at this strength (**not read, TO VERIFY**). Scaling H's figures: 351 h at 2.0, about 100 h at 2.6. Even at 1.6 it is 1 860 h. Treat it as a fail: at 2.0 the stress must fall by 25 %. The shift of the rod eye force along the stub is left out as well (`solid.py`, `pinfit` skips LF).
+
+**K4, Major, for the lead and package C. The fatigue load contradicts C's limiter.** H uses 50 % swing at the full mean of 73.4 kN. C says that at 50 % swing the controller must ease the push from 52 to 43 kN (C report, section 3). If the whole mean falls in that ratio (0.83, my assumption), H's code gives 4 465 / 5 764 / 6 534 h at H's listed spots with worn crowns and class 100 welds. K1's spot is not in that figure, nor are K2 and K3. Let C confirm the load pair before kilograms are added.
+
+## L. The six points
+1. **My findings.** N1 scatter: **closed**; my model, now with the same band, agrees within 2 %. My `rc_life.py` did stop at 12.5 Hz, as H says; it now runs to 40. N2 corners: closed at the ledges (radii given, none ends in the air, my own hitch model not repeated); **open at the fork**, see K1. N3 pins: steel closed (supplier data), roll-over and stub open. Life not shown: **open**.
+2. **Vibration.** Finer time steps, 36 instead of 8 stress directions and other random numbers change the worst life by 4 % at most. Machine mass in the model is 84 t, not 88 to 90: small.
+   - **The case at 4 x drum speed is a real resonance but an extreme load.** H runs it at 8 %. At the 5 % rule it is **40 / 35 / 146 h**, not 114 / 100 / 391.
+   - The fourth mode (4.2 to 5.0 Hz) is met by 4 x at 63 to 76 rpm and by 5 x at 50 to 60 rpm. C plans 50 to 60 rpm, so 4 x is mostly missed there, but no speed is free. All swing at 4 x: 515 / 359 / 604 h at 57 rpm.
+   - **Usable limit:** a 4 x part of 5 % of the mean force is bearable for the boom (3 876 h), 7.5 % is not (2 502 / 2 383 / 2 644). So the machine can run at 65 rpm only if a measured spectrum shows less than about 5 %.
+   - Speed was not varied by H. Boom with new pins: 5 346 h at 50 rpm, 3 353 at 60, 2 551 at 73 (C's later option); worn 1 329 at 73.
+3. **Fatigue rules, P2-3.14.** Toe reading, walking and direction share: met or stricter. Raking is done by the other arm. Slewing is not counted; at the 147 kNm relief it is about 24 kN at the drum, negligible beside 40 full stops an hour. Class 100: H reports its own fail correctly. **Last box seam:** class 71 gives 1 630 h boom, 1 715 stick; the report shows it only as "0.89". The corner reading still falls with the mesh (1.34, 1.31, 1.24) but has room. **Class 160 governs all three parts with worn pins** and is the highest in the standard, for rolled plate; plate cut and dressed is 140 from memory (TO VERIFY). At 140 with welds at 100: 2 257 / 2 037 / 1 888 h, worn 1 141 / 1 458 / 1 534.
+   - **1 273 h for one fork arm alone is an 8 % figure** (`verify.py`, "nominal"), not labelled. At 5 %: 666 h with H's code, **432 h** on my fine mesh.
+4. **Load place.** Consistent between both bodies of each joint; couples stay in balance. The boom's shift at the shoulder, 12 mm, is half an assumption: 2 mrad of pin tilt, package A to confirm. With 0.6 mrad (tilt of the boom boss in my model) the worn heel rises from 1 936 to 2 512 h.
+5. **Boom, worn pins, foot heel (228, 236, -219): 1 936 h, H 1 909.** New pins 4 271 (4 199), tight 2 790 (2 745). Own solid model, free bodies, vibration and count.
+6. **302 kN: right for new pins, for plates and pins.** My wrist force is 1 446 kN (H 1 497), the pin skin yields from 288 kN (H 278), 0.72 of the plastic moment without shear. With worn sleeves H's own hitch surface figure scales to 679 MPa against 650, so the skin of a plate yields too. "Nothing breaks" is not shown for the cutter bolts, the EK 160, or a cylinder at 640 bar if a relief stays shut.
+
+## M. Not checked
+Stick and hitch by my own solid models, box seams, hitch ledges, roll-over, drawings, mass, clash, EN and DIN texts. One element of my boom mesh has nearly no volume; stresses around the fork spot are smooth. The finest fork mesh is 6 mm and the life still falls a little.
