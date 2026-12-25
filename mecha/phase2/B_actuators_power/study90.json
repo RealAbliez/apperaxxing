@@ -1,0 +1,596 @@
+{
+ "bar present bores 80": {
+  "W1, worst reach and height": [
+   257,
+   310,
+   289
+  ],
+  "released poses, walking x 1.3, true directions": [
+   132,
+   135,
+   189
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   231,
+   270,
+   293
+  ],
+  "released poses, leg lost, settled, true directions": [
+   178,
+   183,
+   298
+  ],
+  "released poses, leg lost, settled, side push any way": [
+   301,
+   280,
+   343
+  ]
+ },
+ "bar present bores 86": {
+  "W1, worst reach and height": [
+   276,
+   333,
+   311
+  ],
+  "released poses, walking x 1.3, true directions": [
+   141,
+   145,
+   203
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   248,
+   290,
+   315
+  ],
+  "released poses, leg lost, settled, true directions": [
+   191,
+   196,
+   320
+  ],
+  "released poses, leg lost, settled, side push any way": [
+   324,
+   301,
+   369
+  ]
+ },
+ "bar present bores 88": {
+  "W1, worst reach and height": [
+   283,
+   341,
+   318
+  ],
+  "released poses, walking x 1.3, true directions": [
+   145,
+   149,
+   208
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   253,
+   296,
+   322
+  ],
+  "released poses, leg lost, settled, true directions": [
+   196,
+   201,
+   328
+  ],
+  "released poses, leg lost, settled, side push any way": [
+   331,
+   309,
+   377
+  ]
+ },
+ "bar present bores 90": {
+  "W1, worst reach and height": [
+   289,
+   349,
+   325
+  ],
+  "released poses, walking x 1.3, true directions": [
+   148,
+   152,
+   212
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   259,
+   303,
+   330
+  ],
+  "released poses, leg lost, settled, true directions": [
+   200,
+   205,
+   335
+  ],
+  "released poses, leg lost, settled, side push any way": [
+   339,
+   316,
+   386
+  ]
+ },
+ "cap present bores": {
+  "hip, settled load, side push any way": 88.2,
+  "knee, W1": 85.7,
+  "yaw, leg lost, true directions": 81.6
+ },
+ "moment present bores": 299,
+ "bar new bores 80": {
+  "W1, worst reach and height": [
+   232,
+   283,
+   254
+  ],
+  "released poses, walking x 1.3, true directions": [
+   119,
+   124,
+   166
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   208,
+   276,
+   257
+  ],
+  "released poses, leg lost, settled, true directions": [
+   161,
+   167,
+   261
+  ],
+  "released poses, leg lost, settled, side push any way": [
+   272,
+   287,
+   301
+  ]
+ },
+ "bar new bores 86": {
+  "W1, worst reach and height": [
+   250,
+   305,
+   273
+  ],
+  "released poses, walking x 1.3, true directions": [
+   128,
+   133,
+   178
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   224,
+   297,
+   276
+  ],
+  "released poses, leg lost, settled, true directions": [
+   173,
+   180,
+   281
+  ],
+  "released poses, leg lost, settled, side push any way": [
+   292,
+   309,
+   323
+  ]
+ },
+ "bar new bores 88": {
+  "W1, worst reach and height": [
+   255,
+   312,
+   279
+  ],
+  "released poses, walking x 1.3, true directions": [
+   131,
+   136,
+   182
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   229,
+   303,
+   283
+  ],
+  "released poses, leg lost, settled, true directions": [
+   177,
+   184,
+   288
+  ],
+  "released poses, leg lost, settled, side push any way": [
+   299,
+   316,
+   331
+  ]
+ },
+ "bar new bores 90": {
+  "W1, worst reach and height": [
+   261,
+   319,
+   285
+  ],
+  "released poses, walking x 1.3, true directions": [
+   134,
+   139,
+   186
+  ],
+  "released poses, walking x 1.3, side push any way": [
+   234,
+   310,
+   289
+  ],
+  "released poses, leg lost, settled, true directions": [
+   181,
+   188,
+   294
+  ],
+  "released poses, leg lost, settled, side push any way": [
+   306,
+   323,
+   338
+  ]
+ },
+ "cap new bores": {
+  "hip, settled load, side push any way": 97.7,
+  "knee, W1": 93.7,
+  "yaw, leg lost, true directions": 93.0
+ },
+ "moment new bores": 341,
+ "loss present bores": {
+  "hip at the rule, design case": [
+   405.55,
+   0.58,
+   0.11,
+   5.96,
+   312.16,
+   0
+  ],
+  "hip, steepest foothold of the gait, relief shuts at 88 %": [
+   403.44,
+   1.85,
+   0.22,
+   13.05,
+   317.18,
+   0
+  ],
+  "knee, any reach, relief shuts at 88 %": [
+   442.62,
+   29.28,
+   3.28,
+   132.39,
+   348.78,
+   11
+  ]
+ },
+ "loss new bores": {
+  "hip at the rule, design case": [
+   371.27,
+   0.16,
+   0.03,
+   1.83,
+   289.95,
+   0
+  ],
+  "hip, steepest foothold of the gait, relief shuts at 88 %": [
+   369.75,
+   0.33,
+   0.06,
+   3.94,
+   283.88,
+   0
+  ],
+  "knee, any reach, relief shuts at 88 %": [
+   407.96,
+   3.28,
+   0.17,
+   10.8,
+   311.79,
+   0
+  ]
+ },
+ "rod present bores hip": {
+  "kg": 202,
+  "stress": 300,
+  "limit": 467,
+  "buckling": 11.4,
+  "nose": 431,
+  "seat": 207,
+  "damage": 0.57,
+  "ok": true
+ },
+ "rod present bores knee": {
+  "kg": 285,
+  "stress": 255,
+  "limit": 467,
+  "buckling": 15.6,
+  "nose": 284,
+  "seat": 253,
+  "damage": 0.01,
+  "ok": true
+ },
+ "rod present bores yaw": {
+  "kg": 129,
+  "stress": 230,
+  "limit": 467,
+  "buckling": 14.9,
+  "nose": 280,
+  "seat": 263,
+  "damage": 0.16,
+  "ok": true
+ },
+ "cyl present bores": 948.2,
+ "rod new bores hip": {
+  "kg": 224,
+  "stress": 292,
+  "limit": 467,
+  "buckling": 13.2,
+  "nose": 420,
+  "seat": 225,
+  "damage": 0.46,
+  "ok": true
+ },
+ "rod new bores knee": {
+  "kg": 312,
+  "stress": 269,
+  "limit": 400,
+  "buckling": 17.6,
+  "nose": 356,
+  "seat": 291,
+  "damage": 0.01,
+  "ok": true
+ },
+ "rod new bores yaw": {
+  "kg": 142,
+  "stress": 272,
+  "limit": 467,
+  "buckling": 14.4,
+  "nose": 444,
+  "seat": 294,
+  "damage": 0.46,
+  "ok": true
+ },
+ "cyl new bores": 1043.0,
+ "mass": {
+  "leg": 1206,
+  "power": 6907
+ },
+ "power present bores 86": {
+  "kw": [
+   299,
+   260,
+   213
+  ],
+  "p2": 395,
+  "heat": 264,
+  "level": 0.265,
+  "spool": 235
+ },
+ "power present bores 88": {
+  "kw": [
+   302,
+   263,
+   214
+  ],
+  "p2": 395,
+  "heat": 267,
+  "level": 0.265,
+  "spool": 235
+ },
+ "power present bores 90": {
+  "kw": [
+   304,
+   266,
+   216
+  ],
+  "p2": 395,
+  "heat": 269,
+  "level": 0.265,
+  "spool": 235
+ },
+ "power new bores 86": {
+  "kw": [
+   316,
+   266,
+   232
+  ],
+  "p2": 431,
+  "heat": 281,
+  "level": 0.262,
+  "spool": 273
+ },
+ "power new bores 88": {
+  "kw": [
+   318,
+   269,
+   234
+  ],
+  "p2": 431,
+  "heat": 283,
+  "level": 0.262,
+  "spool": 273
+ },
+ "power new bores 90": {
+  "kw": [
+   320,
+   272,
+   236
+  ],
+  "p2": 431,
+  "heat": 285,
+  "level": 0.262,
+  "spool": 273
+ },
+ "power new bores 110": {
+  "kw": [
+   342,
+   301,
+   256
+  ],
+  "p2": 431,
+  "heat": 307,
+  "level": 0.251,
+  "spool": 273
+ },
+ "power new bores, structure of a leg 3 200 kg 90": {
+  "kw": [
+   320,
+   272,
+   236
+  ],
+  "p2": 431,
+  "heat": 285,
+  "level": 0.262,
+  "spool": 273
+ },
+ "land": {
+  "present, 86 t, 116 l/min, 12 mm, stride 1.0 m": {
+   "ready": [
+    0.614,
+    0.624
+   ],
+   "speed": [
+    0.102,
+    0.102
+   ]
+  },
+  "present, 88 t, 116 l/min, 12 mm, stride 1.0 m": {
+   "ready": [
+    0.633,
+    0.643
+   ],
+   "speed": [
+    0.1,
+    0.101
+   ]
+  },
+  "present, 90 t, 116 l/min, 12 mm, stride 1.0 m": {
+   "ready": [
+    0.652,
+    0.663
+   ],
+   "speed": [
+    0.099,
+    0.099
+   ]
+  },
+  "new, 86 t, 128 l/min, 12 mm, stride 1.0 m": {
+   "ready": [
+    0.549,
+    0.556
+   ],
+   "speed": [
+    0.108,
+    0.107
+   ]
+  },
+  "new, 88 t, 128 l/min, 12 mm, stride 1.0 m": {
+   "ready": [
+    0.567,
+    0.575
+   ],
+   "speed": [
+    0.106,
+    0.106
+   ]
+  },
+  "new, 90 t, 128 l/min, 12 mm, stride 1.0 m": {
+   "ready": [
+    0.585,
+    0.594
+   ],
+   "speed": [
+    0.103,
+    0.104
+   ]
+  },
+  "new, 93 t, 128 l/min, 12 mm, stride 1.0 m": {
+   "ready": [
+    0.612,
+    0.622
+   ],
+   "speed": [
+    0.1,
+    0.101
+   ]
+  },
+  "new, caps low, 90 t, 123 l/min, 12 mm, stride 1.0 m": {
+   "ready": [
+    0.596,
+    0.605
+   ],
+   "speed": [
+    0.102,
+    0.103
+   ]
+  },
+  "new, caps high, 90 t, 147 l/min, 12 mm, stride 1.0 m": {
+   "ready": [
+    0.55,
+    0.559
+   ],
+   "speed": [
+    0.107,
+    0.107
+   ]
+  },
+  "new, structure of a leg 3 200 kg, 90 t, 128 l/min, 12 mm, stride 1.0 m": {
+   "ready": [
+    0.585,
+    0.594
+   ],
+   "speed": [
+    0.102,
+    0.103
+   ]
+  },
+  "new, 90 t, 128 l/min, 12 mm, stride 1.1 m": {
+   "ready": [
+    0.585,
+    0.594
+   ],
+   "speed": [
+    0.11,
+    0.109
+   ]
+  },
+  "new, soft ground, 90 t, 128 l/min, 27 mm, stride 1.1 m": {
+   "ready": [
+    0.736,
+    0.745
+   ],
+   "speed": [
+    0.099,
+    0.097
+   ]
+  },
+  "new, soft ground, 90 t, 128 l/min, 27 mm, stride 1.0 m": {
+   "ready": [
+    0.736,
+    0.745
+   ],
+   "speed": [
+    0.09,
+    0.092
+   ]
+  }
+ },
+ "press": {
+  "slope": [
+   117,
+   128,
+   139
+  ],
+  "level": [
+   174,
+   188,
+   202
+  ]
+ },
+ "lim": {
+  "slope": {
+   "hip": 31.02493074792244,
+   "knee_in": 48.09090909090909,
+   "knee_out": 48.09090909090909,
+   "knee_rod": 18.562500000000007,
+   "yaw": 29.96136913728586
+  },
+  "level": {
+   "hip": 31.02493074792244,
+   "knee_in": 48.09090909090909,
+   "knee_out": 85.25206611570249,
+   "knee_rod": 18.562500000000007,
+   "yaw": 80.35094450453937
+  }
+ }
+}

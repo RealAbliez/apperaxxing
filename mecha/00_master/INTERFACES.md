@@ -1,4 +1,4 @@
-# Interface document, revision P2-3.11 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-3.12 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -116,3 +116,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Limits from package E, repair 3 (B, G, F), D-57, D-58, provisional:** W4D 485 kN stays, check 498 as a sensitivity. Side moment on a leg at most 299 kNm x cos(yaw) plus the relief's own rise. Limiters hip 28, knee bore 44 / 78 l/min. Wind limits on 25 deg: 76.5 t 25 m/s, 78 t 20, 80 t 10.
 - **Sudden loss of a leg (G, A), D-63:** W4D is 520 kN once (was 485), against the same 537 MPa. Allow 76 mm of foot movement when the yaw relief opens.
 - **Design mass 90 t (all), D-66, provisional:** foot loads W1 293 kN, W4 440 kN settled, W4D 580 kN once; sideways shares as before. These replace 263, 373, 485 and 520 above for all NEW work. Stress limits, 5 000 h (arm 3 000 h) and 25 deg unchanged. The fixed torso trial is closed, the slewing torso stays (D-65).
+- **Leg cylinders at 90 t (B, G, E), D-67:** bore/rod hip 200/140, knee 230/175, yaw 170/115 mm; barrels about 12 mm wider. Side moment on a leg at most 341 kNm x cos(yaw) plus the relief's own rise. Reliefs 332 / 332 / 304 bar unchanged.
