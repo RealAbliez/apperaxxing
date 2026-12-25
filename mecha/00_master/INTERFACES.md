@@ -1,4 +1,4 @@
-# Interface document, revision P2-3.13 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-3.14 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -118,3 +118,6 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Design mass 90 t (all), D-66, provisional:** foot loads W1 293 kN, W4 440 kN settled, W4D 580 kN once; sideways shares as before. These replace 263, 373, 485 and 520 above for all NEW work. Stress limits, 5 000 h (arm 3 000 h) and 25 deg unchanged. The fixed torso trial is closed, the slewing torso stays (D-65).
 - **Leg cylinders at 90 t (B, G, E), D-67:** bore/rod hip 200/140, knee 230/175, yaw 170/115 mm; barrels about 12 mm wider. Side moment on a leg at most 341 kNm x cos(yaw) plus the relief's own rise. Reliefs 332 / 332 / 304 bar unchanged.
 - **Stress reading at crossings (A, G, H), D-68:** in shell models leave out only points inside half the thickness of the crossing plate; read from its weld toe outwards. If this decides a pass, a solid model with the welds must confirm it.
+- **Fatigue rules (A, G, H), D-70, D-71:** count walking AND cutting for every part that carries both. Stress range at the weld toe extrapolated from 0.4 t and 1.0 t. Butt joints in one plane are welds unless the parts list says the plate is cut in one piece. Class 100 only for full penetration welds, 90 for fillets that carry load, 71 or lower for roots that cannot be welded from inside; all TO VERIFY at source. Damping 5 %. Slew angles in cutting: 85 % of the time equally at -8.6, 0, +8.6 deg, 15 % at +/-37 deg (assumption).
+- **Load cases (A, G):** all eight feet from the same instant, no foot pulling on the ground, friction kept.
+- **One-time loads:** (mid / 650)^2 + bending / 975 at most 1, and the weld throat checked.

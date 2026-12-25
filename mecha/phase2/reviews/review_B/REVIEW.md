@@ -230,3 +230,97 @@ Mid-plate, MPa, at least one plate thickness clear of weld toes, as G defines it
 
 ## R7. Not checked
 Femur, ankle, foot socket and pin eyes by a new model; stresses in L1 and L2; solid models of weld corners; the real pin play; hoses; weld class and standards at source. My machine loads for the bay use an 80 t machine with two feet off the ground at a time.
+
+# Method check of A revision 6
+Read on 25 December, 05:30 to 05:50 UTC, on package A's files dated 05:27 and 05:28. This is a check of the method at the old loads, not a full recheck. "Data" below means A's stored unit stresses, load vectors and force histories. Balance, rainflow, joint finding, plastic check and shoulder model are my own code (`a6_*.py`). Three scripts rerun A's own load vectors, and say so in their first lines.
+
+**Verdict: do not start the 90 t revision from this method as it stands. Correct A1 to A4 first.** The reading rule and the direction of the slew joint force are sound.
+
+## Errors that would spoil the 90 t revision
+**A1. Critical. The frame's fatigue sum leaves out cutting.**
+- `calc_frame_fe.py:148-158` adds walking only (three gait cases). The 3 000 h of cutting are missing. A's older beam script has them (`calc_frame.py:120`); the shell model that replaced it does not. The report prints the result as "Frame, fatigue 5 000 h, damage 0.9" and does not say so.
+- I put A's own force histories (`arm_history.npz`, the ones used for the torso) through the ring into the frame, feet in balance, same class 90 and factor 1.35 (`a6_framecut.py`):
+
+| Place | Walking | Cutting, worst force line kept | Cutting, mean of 8 lines |
+|---|---|---|---|
+| Bulkhead 0.15, (150, 749, 1969), arm straight ahead | 0.05 | **3.6** | 1.7 |
+| Ring gusset, (570, 872, 2088), straight ahead | 0.02 | **3.6** | 1.4 |
+| Deck stiffener, (1830, 350, 1343), straight ahead | 0.03 | **3.2** | 1.4 |
+| Ring gusset, arm kept at 40 deg | 0.02 | **12.4** | 6.1 |
+| Bulkhead 0.15, opening corner (150, 179, 1787), 40 deg | 0.22 | **6.9** | 2.8 |
+
+- The limit is 1. So the frame fails under the ring, at places A's sum shows as almost unloaded. The true figure for a mix of slew angles lies between the rows; a slew-angle share must be agreed.
+
+**A2. Critical. Most of "W4 with package G's pose loads" is physically impossible.**
+- `calc_frame_fe.py:54-70` gives one leg a released pose at 373 kN and lets the other feet take up the difference by least change, with no check that they still press on the ground.
+- A's own log prints "least vertical load left on any foot -225 kN" (`ffe110f_final.txt:3`). The report does not mention it. **2 900 of the 3 488 cases have a foot pulling on the ground,** 1 665 by more than 50 kN. In 2 029 cases another standing foot pushes sideways with more than 0.7 of its load.
+- These cases govern. Largest mid-plate stress outside the crossing plates, toes included, all cases / only cases where no foot pulls (`a6_posed.py`): bulkhead 3.40 150 / 98; bottom deck 209 / 153; top deck 181 / 152; hoop zone 254 / 192; side web 226 / 210.
+- So the four plates that "fail at 90 t" (report section 2) are partly a product of the method, and steel would be added for it. Do not simply drop the cases: only 577 remain, too few to size on. Take all eight feet from the same instant, with no foot pulling and friction kept.
+
+**A3. Major. In-plane butt welds are treated as unwelded plate.**
+- `read_toe.py:29` finds a weld only where plates cross at an angle. `calc_torso_fe.py:124` then gives class 125 to everything else. 2 085 torso elements lie beside a joint between two plates in one plane; 1 280 of them touch no crossing plate either.
+- Worst: base plate 28 mm against the 45 mm ring seat, (-49, 31, 2303). A: 9 248 h as "free plate". **At class 90 it is 1 899 h of 3 000,** which A's own log shows as damage 1.58. Other side, (1700, 707): 2 125 to 3 230 h depending on which thickness counts.
+- If ring seat and base plate are cut from one piece, class 125 is right. No drawing or parts list line says so (`bom.yaml:327` calls it a weldment).
+
+**A4. Major. The fatigue stress is not read at the toe.**
+- The torso takes the first integration point outside the crossing plate, wherever the mesh puts it. Class 100 is meant for the stress carried on to the toe (0.4 t and 1.0 t), as package H does.
+- Read that way, weld leg still left out, class 100, worst line (`a6_torsohot.py`): shoulder rib (2110, -328, 2582) **1 527 h**; front cab beam root web (1658, -421, 2932) **1 529 h**; lift lug plate (1795, -530, 2326) **2 287 h**, A 6 177; eye block at the strap (2125, 426, 2601) **2 594 h**; cross plate (218, -551, 2326) 2 917 h, A 20 855. A lists rib and web as "above 7 900 h". Leaving out the weld leg is cautious, so expect somewhat better with it, but five places need a proper hot-spot reading.
+- The frame has the same weakness, with elements up to 98 mm.
+
+**A5. Major. Wrong range formula in the frame.** `calc_frame_fe.py:156` uses half the larger stress range where half the SUM of the two belongs. With two equal ranges it reads half the true value. With the right range (`a6_framefat.py`, which first repeats A's 0.86) the deck inside the ring has damage **1.02, a fail,** and bulkhead 1.85 goes from 0.17 to 0.32. At 90 t the walking part alone rises by (90 / 76.5)^3 = 1.6.
+
+## 1. Reading rules
+- **D-53, static, 180 MPa: right.** Toe at the plate surface without the weld leg is on the safe side.
+- **D-68, static: right.** Both sides of the crossing plate are still read.
+- **D-68, one-time loads: right for the plate, not for the joint.** The hidden stress is a real force entering the weld. Example: torso middle base plate, 829 MPa on 48 mm at (1651, 525) is about 40 kN per mm of weld; 484 is read next to it. Only 2 or 3 elements are concerned. The solid model asked for in D-68 is needed, and a check of the weld throat with it.
+- **D-68, fatigue: right only together with A4.** It moves the main plate at (1618, -300, 2954) from 521 to 5 736 h at class 100. Extrapolated to the toe I get 6 118 h, so here A's result holds.
+- **"Mid-plate 650 and surface 975, once": each is fair alone, not both together.** 1.5 is the full plastic bending of a plate without pull. With pull, (mid / 650)^2 + bending / 975 must stay under 1. Results outside the crossing plates (`a6_plastic.py`, `a6_plastic_frame.py`):
+
+| Roll case | A reports | True section use |
+|---|---|---|
+| Torso, sideways, hook zone plate (1553, -549) | 484 of 650, 818 of 975: 16 % left | **0.99** |
+| Frame, joint lengthways, bulkhead 1.85 | 543 and 698: 16 % left | 0.87 |
+| Front feet, on its back, (-559, 1003, 1275) | 627 of 650 | 0.96 |
+
+Nothing fails at 80 t, but the torso has no reserve. Buckling at these stresses is not checked. Yield for plate over 50 mm is from knowledge.
+
+## 2. Loads into the frame
+- **Sign confirmed.** In package D's `roll3d.py:168-176` the joint force is the mass of the slewing part times (acceleration plus gravity) less its own ground forces, so + is the frame pushing the torso up. In A's stored cases vertical force over vertical acceleration gives 22.0 to 23.3 t each time, the mass of the slewing part. **3.45 MN presses; it does not pull.**
+- **1.17 MN is not the largest pull for the next issue.** D's newest file has at 90 t 1 374 kN in the rolls and **1 668 kN in a forward fall (its case "blade hard"),** with 1 247 sideways, 3 981 kNm overturning and 1 197 kNm twist at the same moment. A's `calc_roll_joint.py:32` runs starts up to 0.3 rad/s only and has no forward fall.
+- Sideways at 90 t is 3 361 kN (3 245 at 80 t). In proportion the catcher goes from 569 to about 589 MPa against 573, and the torso plate goes over 1.
+- **Roll frame feet:** forces, the 1.25 for strong steel and the balance through the machine's inertia agree with D's file. D gives the reaction on the tubes, so the sign on the frame is reversed; this does not change the stress. D's frame for 90 t is a new one.
+- The 373 kN is fixed in `calc_frame_fe.py:56`, and package G's `loads.py` has changed since. Set it, or the next run mixes old and new.
+
+## 3. Torso fatigue set-up
+- **Scatter:** the missing root 2 is now in package H's model (`dyn.py`, function `drive`), and A uses it. Closed.
+- **Worst force line for the whole life:** cautious. At the eye block the mean of the lines is about 2.4 times longer at class 100.
+- **Damping 8 % is an assumption.** At 5 % the eye block falls from 2 923 to **2 399 h**. Show both, as package H does.
+- **Free ground edge 125:** fair for the eye block, which is a cut edge there. **Class 100 at welds:** fair only for full penetration, welded from both sides or ground, with A4. Closed boxes (lift base, rake post) can hardly be welded from inside; their roots need class 71 or lower. All classes from knowledge.
+- The frame uses class 90, the torso 100, for the same kind of joint. Choose one.
+- Loose pins: still not run, and they decided package G's tibia.
+
+## 4. Round 1 findings on frame, torso and catcher
+| Finding | State |
+|---|---|
+| C1, nothing behind the yaw brackets | Closed by G's bays (Recheck 1); the 268 MPa at the end of A's zone is the new open point there |
+| C2, coxa against brackets | Closed |
+| M2, slew ring in the roll | No longer relevant for the roll: the catcher carries it alone. **Open** for work and walking (ratio 0.29 to 0.53, seat 0.26 to 0.54 mm against 0.23), Liebherr |
+| M3, factors 1.1 x 1.1, weld reduction | **Open,** still "not read at source" (`sources.md`, S-A17) |
+| M4, ballast counted twice, 15 % growth | Closed: `calc_ballast.py:11`, `legforce.py:19` |
+| Accidental 155 to 200 kN | Closed |
+| Torso, not checked in round 1 | Now has a model; A3 and A4 open |
+
+## 5. Torso shoulder by my own model
+Own mesh and solver files, A's outlines as data, held at the ring seat, pins as steel beams tight in both eyes (`a6_shoulder.py`).
+
+| Eye block edge, left, x 2.18, z 2.61 | A | Mine, 25 mm | Mine, 14 mm |
+|---|---|---|---|
+| Largest stress range, MPa | 82 | 83 | 87 |
+| Life at class 125, h | 2 923 | 2 864 | 2 419 |
+| Stress per 100 kN of upright lift force, MPa | 5.8 | 5.8 | 6.1 |
+
+- **A's shoulder model is confirmed.** But 28 mm elements are too coarse for this corner: the shortfall is about 4 % in stress, not 1 %.
+- Static at M2 (four force lines only): cheek 43 mid, 97 surface; A 52 and 76. Far under 180.
+
+## 6. Not checked
+Catcher stresses by an own model; cab roll-overs; lifting; bays at 90 t; buckling; real weld sizes; the joint between the two halves of the lip ring; standards at source; slew angles between 0 and 40 deg in A1; force lines out of H's set.
