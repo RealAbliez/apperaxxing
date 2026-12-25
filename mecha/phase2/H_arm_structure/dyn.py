@@ -1,6 +1,5 @@
-"""Vibration model and fatigue life of the arm. 10 freedoms: body 6 on eight leg springs, slew on its cylinders, boom, stick, tool pitch on theirs. Every arm mass is a point mass; its inertia force goes, with the tool force, through the free bodies of statics.py
-and the unit-load stresses of fem.py to the stress beside every weld (straight-line extrapolation to the toe). History = 50 % swing at 1, 2, 3 x drum speed + pick scatter; rainflow count; 3 000 h spread over the 36 cutting-path poses.
-Run: python dyn.py amp   |   python dyn.py life boom60 stick45 hitch40 [variant]"""
+"""Vibration model of the arm: 10 freedoms: body 6 on eight leg springs, slew on its cylinders, boom, stick, tool pitch on theirs. Every arm mass is a point mass; its inertia force goes, with the tool force, through the free bodies of statics.py onto the unit loads of solid.py.
+Also the force history (50 % swing at 1, 2, 3 x drum speed + pick scatter) and the rainflow count. Run: python dyn.py (force amplification and natural frequencies, amplification.json)"""
 import sys,json,math,time,yaml,numpy as np, numba as nb
 from scipy.linalg import eigh
 from scipy.spatial import cKDTree
@@ -53,36 +52,7 @@ def unitmap(R,q,d,share):
         own=b==nm and any(np.hypot(*(p-x))<1e-6 for x in mine)
         for e in np.eye(3): c.append(R.vec(*C.partload(R.part,q,[(b,p,e)],e if own else np.zeros(3),g=g,share=share),a))
     return np.stack(c,1)
-# ------------------------------------------------------------------ stress beside the welds
-def ipts(R):
-    o=[]
-    for c in R.E:
-        x=R.X[c[:len(c)//2]]
-        if len(x)==4: a=.57735; o.append([sum(.25*(1+i*xi)*(1+j*yi)*p for (xi,yi),p in zip(((-1,-1),(1,-1),(1,1),(-1,1)),x)) for i,j in ((-a,-a),(a,-a),(-a,a),(a,a))])
-        else: p=[x[0]*(1-r-t)+x[1]*r+x[2]*t for r,t in ((1/6,1/6),(2/3,1/6),(1/6,2/3))]; o.append(p+[p[2]])
-    return np.array(o)
-def toes(R):
-    """at every weld line segment and plate: unit-step stresses across the weld, along it and shear, both faces, on the line fitted between about 0.4 t and 2 t and read at the toe. Returns stress [2 faces x toes, steps, 3], list of (plate, place, other plates, t)"""
-    P=ipts(R); S=[];info=[]; ns=len(R.names); byp={p:np.nonzero(R.pl==p)[0] for p in np.unique(R.pl)}; el={}
-    for (e,l),m in zip(R.junc,R.jp):
-        a,b=R.X[e[0]],R.X[e[1]]; tdir=(b-a)/np.linalg.norm(b-a); ln=np.linalg.norm(b-a)
-        for i in l:
-            n=R.nrm[i]; v=np.cross(n,tdir); v*=np.sign(v@(R.cen[i]-m)); p=R.pl[i]; t=R.t[p]; h=max(t,.8*np.linalg.norm(R.cen[i]-m)*2); q=byp[p]; q=q[(np.linalg.norm(R.cen[q]-m,axis=1)<3*h+ln)&(abs(R.nrm[q]@n)>.9)]
-            x=(P[q].reshape(-1,3)-m); d=x@v; s=abs(x@tdir); k=np.nonzero((d>.35*t)&(d<max(2*t,1.7*h))&(s<max(.6*ln,.7*t)))[0]
-            if len(k)<3 or np.ptp(d[k])<.3*t: k=np.nonzero((d>0)&(d<2.5*h)&(s<ln))[0]
-            if len(k)==0: continue
-            if np.ptp(d[k])>.3*t and len(k)>3: A=np.stack([np.ones(len(k)),d[k]],1); w=np.linalg.pinv(A)[0]; w=w if abs(w).sum()<3.5 else np.full(len(k),1/len(k))
-            else: w=np.full(len(k),1/len(k))
-            T=0; Q=q[k//4]; ip=k%4
-            sg=np.array([1. if R.nrm[j]@n>0 else -1. for j in Q])
-            for f in (0,2):
-                acc=np.zeros((ns,3))
-                for j,jj,wi,g_ in zip(Q,ip,w,sg):
-                    s6=R.S[:,j,jj,f if g_>0 else 2-f]; ax,ay=R.ax[j]; c1=np.array([v@ax,v@ay]); c1/=np.linalg.norm(c1); c2=np.array([tdir@ax,tdir@ay]); c2/=np.linalg.norm(c2)
-                    sx,sy,sxy=s6[:,0],s6[:,1],s6[:,3]; acc[:,0]+=wi*(sx*c1[0]**2+sy*c1[1]**2+2*sxy*c1[0]*c1[1]); acc[:,1]+=wi*(sx*c2[0]**2+sy*c2[1]**2+2*sxy*c2[0]*c2[1]); acc[:,2]+=wi*(sx*c1[0]*c2[0]+sy*c1[1]*c2[1]+sxy*(c1[0]*c2[1]+c1[1]*c2[0]))
-                S.append(acc)
-            oth=sorted({str(R.el[j]) for j in l if j!=i}); me=str(R.el[i]); one=all(z==me or any({me,z}==set(w) for w in ONE_PIECE[R.part]) for z in oth); fl=(not one) and len(l)==2 and {me,oth[0]} in FLUSH; info.append((str(R.el[i]),np.round(m).astype(int).tolist(),oth,float(t),1 if one else 2 if fl else 0))
-    return np.array(S),info
+# ------------------------------------------------------------------ rainflow count and damage
 @nb.njit(cache=True)
 def damage(x,cat,gam,five):
     """rainflow (four-point) and damage of one history; five: shear curve, slope 5 throughout"""
@@ -111,31 +81,6 @@ def drive(rng,hx,sw,cov=.2,tau=.0104):
 def dirset(q3,side=.2):
     """force line in the tool frame every 45 deg (opposite directions give the same ranges), 20 % sideways to either side"""
     return [(np.array([(e:=u(q3+rad(a)))[0],s*side,e[1]])/math.hypot(1,side),dict(S=float(s),W=float(s),E=0.),(a,s)) for a in (0,45,90,135) for s in (1,-1)]
-NWALK=843750*8
-def screened(R,var='nominal',keep=.2,TS=None,**k):
-    """life with a first pass over six poses that keeps only the worst fifth of the toe points"""
-    S,info=TS or toes(R); _,t=life(R,var,poses=WORK[::6],verbose=False,TS=(S,info),**k); w=t.reshape(-1,2).max(1); q=np.argsort(-w)[:max(60,int(keep*len(w)))]; return life(R,var,TS=(S[np.stack([2*q,2*q+1],1).ravel()],[info[i] for i in q]),**k)
-def life(R,var='nominal',sw=.5,hours=3000.,gam=1.35,poses=None,top=12,verbose=True,TS=None,size=True):
-    S,info=TS or toes(R); v=VAR[var]; hx=v.get('hx',HX); poses=poses or WORK; rng=np.random.default_rng(3); n=len(S); D=np.zeros((8,n,3)); th=np.array([i[3] for i in info]).repeat(2); kd=np.array([i[4] for i in info]).repeat(2); one=kd==1; ks=np.where(one,1.,np.minimum(1,(25/th)**.2)) if size else np.ones(n); cats=[np.where(one,CAT['parent'][c],np.where(kd==2,CAT['flush'][c],CAT['weld'][c])) for c in range(3)]; reps=hours*3600/TT/len(poses); mx=np.zeros((n,3))
-    fi=np.nonzero(FQ<FCUT)[0]
-    for k in poses:
-        q=POSES[k]; d=Dyn(q,**v); Fi=d.force(FQ[fi]); 
-        um={s:unitmap(R,q,d,dict(S=float(s),W=float(s),E=0.)) for s in (1,-1)}
-        for j,(e,sh,_) in enumerate(dirset(q[2])):
-            U=um[int(sh['S'])]; h=(U[:,:3]@e)[None]+(Fi@e)@U[:,3:].T; X=np.zeros((len(FQ),U.shape[0]),complex); X[fi]=h*drive(rng,hx,sw)[fi,None]; Lt=np.fft.irfft(X*NT_/2,NT_,axis=0); st=U[:,:3]@e
-            for c in range(3):
-                H=(S[:,:,c]@Lt.T); D[j,:,c]+=reps*many(H,cats[c]*ks,gam,c==2); mx[:,c]=np.maximum(mx[:,c],np.ptp(H,axis=1)); s0=abs(S[:,:,c]@st)
-                for F,nn in ((2**.5*M1,40*hours),(1.3*M2,5*hours)): D[j,:,c]+=nn/len(poses)*many(np.stack([0*s0,F*s0,0*s0],1),cats[c]*ks,gam,c==2)
-    q=POSES['walking']; g=geo(q); dl=ST.dead_loads(q,g); sw_=C.Sweep(R,{'walking':q},(dict(S=0.,W=0.,E=0.),)); w=.3*abs(np.einsum('nsc,s->nc',S,sw_.M[0][:,3])); 
-    for c in range(3): D[:,:,c]+=NWALK*many(np.stack([0*w[:,c],w[:,c],0*w[:,c]],1),cats[c]*ks,gam,c==2)
-    T=D.max(0); tot=T.max(1); o=np.argsort(-tot); out=[]; seen=[]
-    for i in o:
-        pl,m,oth,t,on1=info[i//2]
-        if any(s[0]==pl and s[2]==oth and np.linalg.norm(np.array(s[1])-m)<150 for s in seen): continue
-        seen.append((pl,m,oth)); c=int(T[i].argmax()); out.append(dict(plate=pl,to='+'.join(oth)+['',' (one piece)',' (flush)'][on1],at=m,kind=('across','along','shear')[c],life_h=round(hours/max(tot[i],1e-9)),need_factor=round(float(tot[i]**.2),2),range_MPa=round(float(mx[i,c])),direction=int(D[:,i,c].argmax())))
-        if len(out)>=top: break
-    if verbose: print(f'{R.name} {var}: '); [print('  ',r) for r in out]
-    return out,tot
 def amp():
     o={}
     for v in ('nominal','damp5','soft','half'):
@@ -147,11 +92,4 @@ def amp():
                 for i in range(3): e=st[i]*np.sign((G@np.linalg.solve(d.K,d.JD.T))[i]); e=e*[1,0,1]/np.hypot(e[0],e[2]); A[i,n-1]=max(A[i,n-1],abs(h[i]@e)/abs((G@np.linalg.solve(d.K,d.JD.T))[i]@e))
         fr=np.array(fr); o[v]=dict(zip(('lift','stick','tilt'),A.round(2).tolist()),lowest_modes_Hz=[[round(float(fr[:,i].min()),2),round(float(fr[:,i].max()),2)] for i in range(10)]); print(v,o[v])
     json.dump(o,open(HERE/'amplification.json','w'),indent=1)
-if __name__=='__main__':
-    if sys.argv[1]=='amp': amp()
-    else:
-        for n in [a for a in sys.argv[2:] if a not in VAR]:
-            R=C.Res(n); t0=time.time(); TS=toes(R); print(len(TS[0]),'toe points',round(time.time()-t0),'s')
-            f=HERE/'fatigue_results.json'
-            for v in [a for a in sys.argv[2:] if a in VAR] or ['nominal']:
-                o,_=screened(R,v,TS=TS); print(round(time.time()-t0),'s',flush=True); J=json.load(open(f)) if f.exists() else {}; J[f'{n} {v}']=o; json.dump(J,open(f,'w'),indent=0)
+if __name__=='__main__': amp()

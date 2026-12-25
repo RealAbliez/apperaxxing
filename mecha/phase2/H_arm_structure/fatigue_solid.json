@@ -1,0 +1,3610 @@
+{
+ "stick a nominal": [
+  {
+   "at": [
+    -776,
+    182,
+    316
+   ],
+   "life_h": 5924,
+   "range_MPa": 113,
+   "cls": 160,
+   "reserve": 1.15,
+   "direction": 5
+  },
+  {
+   "at": [
+    -751,
+    181,
+    419
+   ],
+   "life_h": 6131,
+   "range_MPa": 110,
+   "cls": 160,
+   "reserve": 1.15,
+   "direction": 5
+  },
+  {
+   "at": [
+    1013,
+    79,
+    -129
+   ],
+   "life_h": 6452,
+   "range_MPa": 65,
+   "cls": 107,
+   "reserve": 1.17,
+   "direction": 5
+  },
+  {
+   "at": [
+    -46,
+    186,
+    287
+   ],
+   "life_h": 7085,
+   "range_MPa": 107,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 6
+  },
+  {
+   "at": [
+    -556,
+    186,
+    67
+   ],
+   "life_h": 7575,
+   "range_MPa": 111,
+   "cls": 160,
+   "reserve": 1.2,
+   "direction": 5
+  },
+  {
+   "at": [
+    358,
+    221,
+    -203
+   ],
+   "life_h": 8999,
+   "range_MPa": 61,
+   "cls": 107,
+   "reserve": 1.25,
+   "direction": 5
+  },
+  {
+   "at": [
+    -876,
+    199,
+    335
+   ],
+   "life_h": 9111,
+   "range_MPa": 111,
+   "cls": 160,
+   "reserve": 1.25,
+   "direction": 5
+  },
+  {
+   "at": [
+    632,
+    221,
+    -197
+   ],
+   "life_h": 9127,
+   "range_MPa": 61,
+   "cls": 107,
+   "reserve": 1.25,
+   "direction": 5
+  }
+ ],
+ "stick a damp5": [
+  {
+   "at": [
+    -776,
+    182,
+    316
+   ],
+   "life_h": 4146,
+   "range_MPa": 125,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 5
+  },
+  {
+   "at": [
+    -751,
+    181,
+    419
+   ],
+   "life_h": 4292,
+   "range_MPa": 121,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 5
+  },
+  {
+   "at": [
+    1013,
+    79,
+    -129
+   ],
+   "life_h": 4479,
+   "range_MPa": 71,
+   "cls": 107,
+   "reserve": 1.08,
+   "direction": 5
+  },
+  {
+   "at": [
+    -46,
+    186,
+    287
+   ],
+   "life_h": 5296,
+   "range_MPa": 122,
+   "cls": 160,
+   "reserve": 1.12,
+   "direction": 6
+  },
+  {
+   "at": [
+    -556,
+    186,
+    67
+   ],
+   "life_h": 5314,
+   "range_MPa": 124,
+   "cls": 160,
+   "reserve": 1.12,
+   "direction": 5
+  },
+  {
+   "at": [
+    358,
+    221,
+    -203
+   ],
+   "life_h": 6092,
+   "range_MPa": 67,
+   "cls": 107,
+   "reserve": 1.15,
+   "direction": 5
+  },
+  {
+   "at": [
+    632,
+    221,
+    -197
+   ],
+   "life_h": 6210,
+   "range_MPa": 67,
+   "cls": 107,
+   "reserve": 1.16,
+   "direction": 5
+  },
+  {
+   "at": [
+    -876,
+    199,
+    335
+   ],
+   "life_h": 6302,
+   "range_MPa": 122,
+   "cls": 160,
+   "reserve": 1.16,
+   "direction": 5
+  }
+ ],
+ "stick a pins tight": [
+  {
+   "at": [
+    -776,
+    182,
+    316
+   ],
+   "life_h": 5404,
+   "range_MPa": 115,
+   "cls": 160,
+   "reserve": 1.12,
+   "direction": 5
+  },
+  {
+   "at": [
+    -751,
+    181,
+    419
+   ],
+   "life_h": 5580,
+   "range_MPa": 113,
+   "cls": 160,
+   "reserve": 1.13,
+   "direction": 5
+  },
+  {
+   "at": [
+    -556,
+    186,
+    67
+   ],
+   "life_h": 6442,
+   "range_MPa": 117,
+   "cls": 160,
+   "reserve": 1.17,
+   "direction": 4
+  },
+  {
+   "at": [
+    1156,
+    225,
+    -80
+   ],
+   "life_h": 6891,
+   "range_MPa": 95,
+   "cls": 160,
+   "reserve": 1.18,
+   "direction": 5
+  },
+  {
+   "at": [
+    1013,
+    79,
+    -129
+   ],
+   "life_h": 6927,
+   "range_MPa": 64,
+   "cls": 107,
+   "reserve": 1.18,
+   "direction": 5
+  },
+  {
+   "at": [
+    -46,
+    186,
+    287
+   ],
+   "life_h": 7927,
+   "range_MPa": 106,
+   "cls": 160,
+   "reserve": 1.21,
+   "direction": 6
+  }
+ ],
+ "stick a pins tight shift, mm": {
+  "E": 6.4,
+  "W": 8.8,
+  "TL": -1.1,
+  "TB": -1.4
+ },
+ "stick a pins loose": [
+  {
+   "at": [
+    -556,
+    186,
+    67
+   ],
+   "life_h": 3619,
+   "range_MPa": 138,
+   "cls": 160,
+   "reserve": 1.04,
+   "direction": 4
+  },
+  {
+   "at": [
+    -776,
+    182,
+    316
+   ],
+   "life_h": 3870,
+   "range_MPa": 123,
+   "cls": 160,
+   "reserve": 1.05,
+   "direction": 5
+  },
+  {
+   "at": [
+    -751,
+    181,
+    419
+   ],
+   "life_h": 3902,
+   "range_MPa": 122,
+   "cls": 160,
+   "reserve": 1.05,
+   "direction": 5
+  },
+  {
+   "at": [
+    -496,
+    177,
+    64
+   ],
+   "life_h": 4340,
+   "range_MPa": 133,
+   "cls": 160,
+   "reserve": 1.08,
+   "direction": 4
+  },
+  {
+   "at": [
+    1156,
+    225,
+    -80
+   ],
+   "life_h": 4672,
+   "range_MPa": 102,
+   "cls": 160,
+   "reserve": 1.09,
+   "direction": 5
+  },
+  {
+   "at": [
+    1150,
+    225,
+    80
+   ],
+   "life_h": 6553,
+   "range_MPa": 100,
+   "cls": 160,
+   "reserve": 1.17,
+   "direction": 5
+  }
+ ],
+ "stick a pins loose shift, mm": {
+  "E": 13.5,
+  "W": 16.4,
+  "TL": -5.7,
+  "TB": -6.0
+ },
+ "hitch a nominal": [
+  {
+   "at": [
+    -475,
+    246,
+    430
+   ],
+   "life_h": 4931,
+   "range_MPa": 101,
+   "cls": 160,
+   "reserve": 1.1,
+   "direction": 5
+  },
+  {
+   "at": [
+    -392,
+    230,
+    395
+   ],
+   "life_h": 5159,
+   "range_MPa": 110,
+   "cls": 160,
+   "reserve": 1.11,
+   "direction": 5
+  },
+  {
+   "at": [
+    90,
+    11,
+    -189
+   ],
+   "life_h": 6753,
+   "range_MPa": 57,
+   "cls": 92,
+   "reserve": 1.18,
+   "direction": 4
+  },
+  {
+   "at": [
+    -149,
+    288,
+    420
+   ],
+   "life_h": 7482,
+   "range_MPa": 100,
+   "cls": 160,
+   "reserve": 1.2,
+   "direction": 4
+  },
+  {
+   "at": [
+    90,
+    9,
+    -250
+   ],
+   "life_h": 8215,
+   "range_MPa": 55,
+   "cls": 92,
+   "reserve": 1.22,
+   "direction": 5
+  },
+  {
+   "at": [
+    216,
+    257,
+    343
+   ],
+   "life_h": 9539,
+   "range_MPa": 90,
+   "cls": 160,
+   "reserve": 1.26,
+   "direction": 4
+  },
+  {
+   "at": [
+    61,
+    223,
+    -184
+   ],
+   "life_h": 9592,
+   "range_MPa": 82,
+   "cls": 160,
+   "reserve": 1.26,
+   "direction": 0
+  },
+  {
+   "at": [
+    243,
+    154,
+    430
+   ],
+   "life_h": 10393,
+   "range_MPa": 63,
+   "cls": 112,
+   "reserve": 1.28,
+   "direction": 4
+  }
+ ],
+ "hitch a damp5": [
+  {
+   "at": [
+    -475,
+    246,
+    430
+   ],
+   "life_h": 3509,
+   "range_MPa": 112,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    -392,
+    230,
+    395
+   ],
+   "life_h": 3653,
+   "range_MPa": 120,
+   "cls": 160,
+   "reserve": 1.04,
+   "direction": 5
+  },
+  {
+   "at": [
+    90,
+    11,
+    -189
+   ],
+   "life_h": 4653,
+   "range_MPa": 63,
+   "cls": 92,
+   "reserve": 1.09,
+   "direction": 4
+  },
+  {
+   "at": [
+    61,
+    223,
+    -184
+   ],
+   "life_h": 4962,
+   "range_MPa": 98,
+   "cls": 160,
+   "reserve": 1.11,
+   "direction": 0
+  },
+  {
+   "at": [
+    -149,
+    288,
+    420
+   ],
+   "life_h": 5298,
+   "range_MPa": 108,
+   "cls": 160,
+   "reserve": 1.12,
+   "direction": 4
+  },
+  {
+   "at": [
+    90,
+    9,
+    -250
+   ],
+   "life_h": 5715,
+   "range_MPa": 61,
+   "cls": 92,
+   "reserve": 1.14,
+   "direction": 5
+  },
+  {
+   "at": [
+    216,
+    257,
+    343
+   ],
+   "life_h": 6769,
+   "range_MPa": 99,
+   "cls": 160,
+   "reserve": 1.18,
+   "direction": 4
+  },
+  {
+   "at": [
+    243,
+    154,
+    430
+   ],
+   "life_h": 7430,
+   "range_MPa": 68,
+   "cls": 112,
+   "reserve": 1.2,
+   "direction": 4
+  }
+ ],
+ "hitch a pins tight": [
+  {
+   "at": [
+    -392,
+    230,
+    395
+   ],
+   "life_h": 4786,
+   "range_MPa": 112,
+   "cls": 160,
+   "reserve": 1.1,
+   "direction": 5
+  },
+  {
+   "at": [
+    -475,
+    246,
+    430
+   ],
+   "life_h": 4816,
+   "range_MPa": 102,
+   "cls": 160,
+   "reserve": 1.1,
+   "direction": 5
+  },
+  {
+   "at": [
+    90,
+    11,
+    -189
+   ],
+   "life_h": 7392,
+   "range_MPa": 56,
+   "cls": 92,
+   "reserve": 1.2,
+   "direction": 4
+  },
+  {
+   "at": [
+    61,
+    223,
+    -184
+   ],
+   "life_h": 8562,
+   "range_MPa": 84,
+   "cls": 160,
+   "reserve": 1.23,
+   "direction": 0
+  },
+  {
+   "at": [
+    -149,
+    288,
+    420
+   ],
+   "life_h": 8628,
+   "range_MPa": 98,
+   "cls": 160,
+   "reserve": 1.24,
+   "direction": 4
+  },
+  {
+   "at": [
+    90,
+    9,
+    -250
+   ],
+   "life_h": 9200,
+   "range_MPa": 54,
+   "cls": 92,
+   "reserve": 1.25,
+   "direction": 5
+  }
+ ],
+ "hitch a pins tight shift, mm": {
+  "W": -3.8,
+  "TR": -1.8
+ },
+ "hitch a pins loose": [
+  {
+   "at": [
+    -392,
+    230,
+    395
+   ],
+   "life_h": 3967,
+   "range_MPa": 117,
+   "cls": 160,
+   "reserve": 1.06,
+   "direction": 5
+  },
+  {
+   "at": [
+    -478,
+    218,
+    429
+   ],
+   "life_h": 4351,
+   "range_MPa": 109,
+   "cls": 160,
+   "reserve": 1.08,
+   "direction": 5
+  },
+  {
+   "at": [
+    -207,
+    192,
+    453
+   ],
+   "life_h": 6395,
+   "range_MPa": 113,
+   "cls": 160,
+   "reserve": 1.16,
+   "direction": 5
+  },
+  {
+   "at": [
+    -288,
+    213,
+    478
+   ],
+   "life_h": 7267,
+   "range_MPa": 106,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 5
+  },
+  {
+   "at": [
+    90,
+    11,
+    -189
+   ],
+   "life_h": 7300,
+   "range_MPa": 56,
+   "cls": 92,
+   "reserve": 1.19,
+   "direction": 4
+  },
+  {
+   "at": [
+    61,
+    223,
+    -184
+   ],
+   "life_h": 7635,
+   "range_MPa": 87,
+   "cls": 160,
+   "reserve": 1.21,
+   "direction": 0
+  }
+ ],
+ "hitch a pins loose shift, mm": {
+  "W": -8.0,
+  "TR": -6.1
+ },
+ "boom a nominal": [
+  {
+   "at": [
+    680,
+    296,
+    362
+   ],
+   "life_h": 6672,
+   "range_MPa": 81,
+   "cls": 109,
+   "reserve": 1.17,
+   "direction": 4
+  },
+  {
+   "at": [
+    2035,
+    166,
+    -376
+   ],
+   "life_h": 7153,
+   "range_MPa": 64,
+   "cls": 100,
+   "reserve": 1.19,
+   "direction": 7
+  },
+  {
+   "at": [
+    224,
+    236,
+    -218
+   ],
+   "life_h": 8816,
+   "range_MPa": 89,
+   "cls": 160,
+   "reserve": 1.24,
+   "direction": 6
+  },
+  {
+   "at": [
+    683,
+    268,
+    309
+   ],
+   "life_h": 9257,
+   "range_MPa": 75,
+   "cls": 109,
+   "reserve": 1.25,
+   "direction": 4
+  },
+  {
+   "at": [
+    1747,
+    260,
+    -342
+   ],
+   "life_h": 9919,
+   "range_MPa": 67,
+   "cls": 109,
+   "reserve": 1.27,
+   "direction": 7
+  },
+  {
+   "at": [
+    325,
+    264,
+    513
+   ],
+   "life_h": 13222,
+   "range_MPa": 100,
+   "cls": 160,
+   "reserve": 1.35,
+   "direction": 5
+  },
+  {
+   "at": [
+    488,
+    327,
+    406
+   ],
+   "life_h": 13718,
+   "range_MPa": 100,
+   "cls": 160,
+   "reserve": 1.36,
+   "direction": 4
+  },
+  {
+   "at": [
+    691,
+    296,
+    -305
+   ],
+   "life_h": 14039,
+   "range_MPa": 63,
+   "cls": 109,
+   "reserve": 1.36,
+   "direction": 6
+  }
+ ],
+ "boom a nominal diaphragm toes": [
+  {
+   "at": [
+    1703,
+    268,
+    287
+   ],
+   "life_h": 30656,
+   "range_MPa": 47,
+   "cls": 100,
+   "reserve": 1.59,
+   "direction": 5
+  },
+  {
+   "at": [
+    1703,
+    268,
+    -329
+   ],
+   "life_h": 33867,
+   "range_MPa": 52,
+   "cls": 100,
+   "reserve": 1.62,
+   "direction": 7
+  }
+ ],
+ "boom a damp5": [
+  {
+   "at": [
+    224,
+    236,
+    -218
+   ],
+   "life_h": 4167,
+   "range_MPa": 103,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 6
+  },
+  {
+   "at": [
+    680,
+    296,
+    362
+   ],
+   "life_h": 4573,
+   "range_MPa": 89,
+   "cls": 109,
+   "reserve": 1.09,
+   "direction": 4
+  },
+  {
+   "at": [
+    2035,
+    166,
+    -376
+   ],
+   "life_h": 5469,
+   "range_MPa": 69,
+   "cls": 100,
+   "reserve": 1.13,
+   "direction": 7
+  },
+  {
+   "at": [
+    683,
+    268,
+    309
+   ],
+   "life_h": 6120,
+   "range_MPa": 83,
+   "cls": 109,
+   "reserve": 1.15,
+   "direction": 4
+  },
+  {
+   "at": [
+    1747,
+    260,
+    -342
+   ],
+   "life_h": 7478,
+   "range_MPa": 70,
+   "cls": 109,
+   "reserve": 1.2,
+   "direction": 7
+  },
+  {
+   "at": [
+    291,
+    201,
+    -262
+   ],
+   "life_h": 7523,
+   "range_MPa": 96,
+   "cls": 160,
+   "reserve": 1.2,
+   "direction": 6
+  },
+  {
+   "at": [
+    420,
+    145,
+    -308
+   ],
+   "life_h": 8308,
+   "range_MPa": 62,
+   "cls": 111,
+   "reserve": 1.23,
+   "direction": 6
+  },
+  {
+   "at": [
+    691,
+    296,
+    -305
+   ],
+   "life_h": 9169,
+   "range_MPa": 67,
+   "cls": 109,
+   "reserve": 1.25,
+   "direction": 6
+  }
+ ],
+ "boom a damp5 diaphragm toes": [
+  {
+   "at": [
+    1703,
+    268,
+    287
+   ],
+   "life_h": 16372,
+   "range_MPa": 53,
+   "cls": 100,
+   "reserve": 1.4,
+   "direction": 5
+  },
+  {
+   "at": [
+    1703,
+    268,
+    -329
+   ],
+   "life_h": 22869,
+   "range_MPa": 55,
+   "cls": 100,
+   "reserve": 1.5,
+   "direction": 7
+  }
+ ],
+ "boom a pins tight": [
+  {
+   "at": [
+    224,
+    236,
+    -218
+   ],
+   "life_h": 5353,
+   "range_MPa": 100,
+   "cls": 160,
+   "reserve": 1.12,
+   "direction": 6
+  },
+  {
+   "at": [
+    680,
+    296,
+    362
+   ],
+   "life_h": 6528,
+   "range_MPa": 81,
+   "cls": 109,
+   "reserve": 1.17,
+   "direction": 4
+  },
+  {
+   "at": [
+    2035,
+    166,
+    -376
+   ],
+   "life_h": 7062,
+   "range_MPa": 64,
+   "cls": 100,
+   "reserve": 1.19,
+   "direction": 7
+  },
+  {
+   "at": [
+    683,
+    268,
+    309
+   ],
+   "life_h": 8872,
+   "range_MPa": 75,
+   "cls": 109,
+   "reserve": 1.24,
+   "direction": 4
+  },
+  {
+   "at": [
+    1747,
+    260,
+    -342
+   ],
+   "life_h": 9780,
+   "range_MPa": 67,
+   "cls": 109,
+   "reserve": 1.27,
+   "direction": 7
+  },
+  {
+   "at": [
+    420,
+    145,
+    -308
+   ],
+   "life_h": 11727,
+   "range_MPa": 61,
+   "cls": 111,
+   "reserve": 1.31,
+   "direction": 6
+  }
+ ],
+ "boom a pins tight shift, mm": {
+  "E": -2.6,
+  "S": -6.0,
+  "ST": -1.7
+ },
+ "boom a pins loose": [
+  {
+   "at": [
+    224,
+    236,
+    -218
+   ],
+   "life_h": 3469,
+   "range_MPa": 112,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 6
+  },
+  {
+   "at": [
+    680,
+    296,
+    362
+   ],
+   "life_h": 6392,
+   "range_MPa": 81,
+   "cls": 109,
+   "reserve": 1.16,
+   "direction": 4
+  },
+  {
+   "at": [
+    2035,
+    166,
+    -376
+   ],
+   "life_h": 6910,
+   "range_MPa": 65,
+   "cls": 100,
+   "reserve": 1.18,
+   "direction": 7
+  },
+  {
+   "at": [
+    163,
+    236,
+    -199
+   ],
+   "life_h": 7193,
+   "range_MPa": 100,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 6
+  },
+  {
+   "at": [
+    287,
+    205,
+    -260
+   ],
+   "life_h": 7916,
+   "range_MPa": 91,
+   "cls": 160,
+   "reserve": 1.21,
+   "direction": 6
+  },
+  {
+   "at": [
+    420,
+    145,
+    -308
+   ],
+   "life_h": 9053,
+   "range_MPa": 65,
+   "cls": 111,
+   "reserve": 1.25,
+   "direction": 6
+  }
+ ],
+ "boom a pins loose shift, mm": {
+  "E": -6.8,
+  "S": -12.0,
+  "ST": -5.9
+ },
+ "hitch b nominal": [
+  {
+   "at": [
+    -391,
+    231,
+    393
+   ],
+   "life_h": 4801,
+   "range_MPa": 111,
+   "cls": 160,
+   "reserve": 1.1,
+   "direction": 5
+  },
+  {
+   "at": [
+    -474,
+    250,
+    430
+   ],
+   "life_h": 4887,
+   "range_MPa": 102,
+   "cls": 160,
+   "reserve": 1.1,
+   "direction": 5
+  },
+  {
+   "at": [
+    90,
+    11,
+    -188
+   ],
+   "life_h": 6353,
+   "range_MPa": 57,
+   "cls": 92,
+   "reserve": 1.16,
+   "direction": 4
+  },
+  {
+   "at": [
+    90,
+    9,
+    -250
+   ],
+   "life_h": 7196,
+   "range_MPa": 56,
+   "cls": 92,
+   "reserve": 1.19,
+   "direction": 5
+  },
+  {
+   "at": [
+    -150,
+    290,
+    420
+   ],
+   "life_h": 7255,
+   "range_MPa": 101,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 4
+  },
+  {
+   "at": [
+    215,
+    258,
+    342
+   ],
+   "life_h": 7547,
+   "range_MPa": 94,
+   "cls": 160,
+   "reserve": 1.2,
+   "direction": 4
+  },
+  {
+   "at": [
+    243,
+    149,
+    430
+   ],
+   "life_h": 8790,
+   "range_MPa": 65,
+   "cls": 112,
+   "reserve": 1.24,
+   "direction": 4
+  },
+  {
+   "at": [
+    63,
+    221,
+    -184
+   ],
+   "life_h": 9800,
+   "range_MPa": 82,
+   "cls": 160,
+   "reserve": 1.27,
+   "direction": 0
+  }
+ ],
+ "hitch b damp5": [
+  {
+   "at": [
+    -391,
+    231,
+    393
+   ],
+   "life_h": 3408,
+   "range_MPa": 121,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    -474,
+    250,
+    430
+   ],
+   "life_h": 3473,
+   "range_MPa": 114,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    90,
+    11,
+    -188
+   ],
+   "life_h": 4386,
+   "range_MPa": 64,
+   "cls": 92,
+   "reserve": 1.08,
+   "direction": 4
+  },
+  {
+   "at": [
+    90,
+    2,
+    -248
+   ],
+   "life_h": 5028,
+   "range_MPa": 62,
+   "cls": 92,
+   "reserve": 1.11,
+   "direction": 4
+  },
+  {
+   "at": [
+    63,
+    221,
+    -184
+   ],
+   "life_h": 5042,
+   "range_MPa": 100,
+   "cls": 160,
+   "reserve": 1.11,
+   "direction": 0
+  },
+  {
+   "at": [
+    -150,
+    290,
+    420
+   ],
+   "life_h": 5152,
+   "range_MPa": 108,
+   "cls": 160,
+   "reserve": 1.11,
+   "direction": 4
+  },
+  {
+   "at": [
+    215,
+    258,
+    342
+   ],
+   "life_h": 5429,
+   "range_MPa": 103,
+   "cls": 160,
+   "reserve": 1.13,
+   "direction": 4
+  },
+  {
+   "at": [
+    243,
+    149,
+    430
+   ],
+   "life_h": 6351,
+   "range_MPa": 70,
+   "cls": 112,
+   "reserve": 1.16,
+   "direction": 4
+  }
+ ],
+ "hitch b soft": [
+  {
+   "at": [
+    -391,
+    231,
+    393
+   ],
+   "life_h": 3276,
+   "range_MPa": 129,
+   "cls": 160,
+   "reserve": 1.02,
+   "direction": 5
+  },
+  {
+   "at": [
+    -474,
+    250,
+    430
+   ],
+   "life_h": 3352,
+   "range_MPa": 120,
+   "cls": 160,
+   "reserve": 1.02,
+   "direction": 5
+  },
+  {
+   "at": [
+    90,
+    11,
+    -196
+   ],
+   "life_h": 4642,
+   "range_MPa": 65,
+   "cls": 92,
+   "reserve": 1.09,
+   "direction": 4
+  },
+  {
+   "at": [
+    -150,
+    290,
+    420
+   ],
+   "life_h": 4925,
+   "range_MPa": 114,
+   "cls": 160,
+   "reserve": 1.1,
+   "direction": 4
+  }
+ ],
+ "hitch b half": [
+  {
+   "at": [
+    -391,
+    231,
+    393
+   ],
+   "life_h": 2818,
+   "range_MPa": 131,
+   "cls": 160,
+   "reserve": 0.99,
+   "direction": 5
+  },
+  {
+   "at": [
+    -474,
+    250,
+    430
+   ],
+   "life_h": 2827,
+   "range_MPa": 121,
+   "cls": 160,
+   "reserve": 0.99,
+   "direction": 5
+  },
+  {
+   "at": [
+    -150,
+    290,
+    420
+   ],
+   "life_h": 4287,
+   "range_MPa": 118,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 4
+  },
+  {
+   "at": [
+    243,
+    149,
+    430
+   ],
+   "life_h": 4754,
+   "range_MPa": 76,
+   "cls": 112,
+   "reserve": 1.1,
+   "direction": 4
+  }
+ ],
+ "hitch b x4": [
+  {
+   "at": [
+    -474,
+    250,
+    430
+   ],
+   "life_h": 391,
+   "range_MPa": 143,
+   "cls": 160,
+   "reserve": 0.67,
+   "direction": 5
+  },
+  {
+   "at": [
+    -391,
+    231,
+    393
+   ],
+   "life_h": 412,
+   "range_MPa": 148,
+   "cls": 160,
+   "reserve": 0.67,
+   "direction": 5
+  },
+  {
+   "at": [
+    243,
+    149,
+    430
+   ],
+   "life_h": 584,
+   "range_MPa": 88,
+   "cls": 112,
+   "reserve": 0.72,
+   "direction": 4
+  },
+  {
+   "at": [
+    300,
+    0,
+    -240
+   ],
+   "life_h": 585,
+   "range_MPa": 136,
+   "cls": 160,
+   "reserve": 0.72,
+   "direction": 5
+  }
+ ],
+ "hitch b pins tight": [
+  {
+   "at": [
+    -391,
+    231,
+    393
+   ],
+   "life_h": 4483,
+   "range_MPa": 113,
+   "cls": 160,
+   "reserve": 1.08,
+   "direction": 5
+  },
+  {
+   "at": [
+    -474,
+    250,
+    430
+   ],
+   "life_h": 4874,
+   "range_MPa": 102,
+   "cls": 160,
+   "reserve": 1.1,
+   "direction": 5
+  },
+  {
+   "at": [
+    90,
+    11,
+    -188
+   ],
+   "life_h": 6933,
+   "range_MPa": 57,
+   "cls": 92,
+   "reserve": 1.18,
+   "direction": 4
+  },
+  {
+   "at": [
+    215,
+    258,
+    342
+   ],
+   "life_h": 7443,
+   "range_MPa": 94,
+   "cls": 160,
+   "reserve": 1.2,
+   "direction": 4
+  },
+  {
+   "at": [
+    90,
+    9,
+    -250
+   ],
+   "life_h": 8027,
+   "range_MPa": 55,
+   "cls": 92,
+   "reserve": 1.22,
+   "direction": 5
+  },
+  {
+   "at": [
+    -150,
+    290,
+    420
+   ],
+   "life_h": 8423,
+   "range_MPa": 99,
+   "cls": 160,
+   "reserve": 1.23,
+   "direction": 4
+  }
+ ],
+ "hitch b pins tight damp5": [
+  {
+   "at": [
+    -391,
+    231,
+    393
+   ],
+   "life_h": 3193,
+   "range_MPa": 123,
+   "cls": 160,
+   "reserve": 1.01,
+   "direction": 5
+  },
+  {
+   "at": [
+    -474,
+    250,
+    430
+   ],
+   "life_h": 3464,
+   "range_MPa": 114,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    63,
+    221,
+    -184
+   ],
+   "life_h": 4494,
+   "range_MPa": 101,
+   "cls": 160,
+   "reserve": 1.08,
+   "direction": 0
+  },
+  {
+   "at": [
+    90,
+    11,
+    -188
+   ],
+   "life_h": 4775,
+   "range_MPa": 63,
+   "cls": 92,
+   "reserve": 1.1,
+   "direction": 4
+  }
+ ],
+ "hitch b pins tight shift, mm": {
+  "W": -3.8,
+  "TR": -1.8
+ },
+ "hitch b pins loose": [
+  {
+   "at": [
+    -392,
+    228,
+    395
+   ],
+   "life_h": 3752,
+   "range_MPa": 118,
+   "cls": 160,
+   "reserve": 1.05,
+   "direction": 5
+  },
+  {
+   "at": [
+    -483,
+    221,
+    427
+   ],
+   "life_h": 4216,
+   "range_MPa": 107,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 5
+  },
+  {
+   "at": [
+    -206,
+    191,
+    453
+   ],
+   "life_h": 5924,
+   "range_MPa": 115,
+   "cls": 160,
+   "reserve": 1.15,
+   "direction": 5
+  },
+  {
+   "at": [
+    90,
+    11,
+    -188
+   ],
+   "life_h": 6846,
+   "range_MPa": 57,
+   "cls": 92,
+   "reserve": 1.18,
+   "direction": 4
+  },
+  {
+   "at": [
+    215,
+    258,
+    342
+   ],
+   "life_h": 7158,
+   "range_MPa": 95,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 4
+  },
+  {
+   "at": [
+    -288,
+    213,
+    478
+   ],
+   "life_h": 7309,
+   "range_MPa": 106,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 5
+  }
+ ],
+ "hitch b pins loose damp5": [
+  {
+   "at": [
+    -392,
+    228,
+    395
+   ],
+   "life_h": 2696,
+   "range_MPa": 128,
+   "cls": 160,
+   "reserve": 0.98,
+   "direction": 5
+  },
+  {
+   "at": [
+    -483,
+    221,
+    427
+   ],
+   "life_h": 3038,
+   "range_MPa": 117,
+   "cls": 160,
+   "reserve": 1.0,
+   "direction": 5
+  },
+  {
+   "at": [
+    63,
+    221,
+    -184
+   ],
+   "life_h": 3980,
+   "range_MPa": 107,
+   "cls": 160,
+   "reserve": 1.06,
+   "direction": 0
+  },
+  {
+   "at": [
+    -206,
+    191,
+    453
+   ],
+   "life_h": 4455,
+   "range_MPa": 125,
+   "cls": 160,
+   "reserve": 1.08,
+   "direction": 5
+  }
+ ],
+ "hitch b pins loose shift, mm": {
+  "W": -8.0,
+  "TR": -6.1
+ },
+ "boom b nominal": [
+  {
+   "at": [
+    655,
+    296,
+    367
+   ],
+   "life_h": 5967,
+   "range_MPa": 120,
+   "cls": 160,
+   "reserve": 1.15,
+   "direction": 4
+  },
+  {
+   "at": [
+    2033,
+    179,
+    -376
+   ],
+   "life_h": 6805,
+   "range_MPa": 65,
+   "cls": 100,
+   "reserve": 1.18,
+   "direction": 7
+  },
+  {
+   "at": [
+    1756,
+    258,
+    -342
+   ],
+   "life_h": 8208,
+   "range_MPa": 69,
+   "cls": 109,
+   "reserve": 1.22,
+   "direction": 7
+  },
+  {
+   "at": [
+    682,
+    268,
+    309
+   ],
+   "life_h": 8797,
+   "range_MPa": 75,
+   "cls": 109,
+   "reserve": 1.24,
+   "direction": 4
+  },
+  {
+   "at": [
+    228,
+    236,
+    -219
+   ],
+   "life_h": 8959,
+   "range_MPa": 88,
+   "cls": 160,
+   "reserve": 1.24,
+   "direction": 6
+  },
+  {
+   "at": [
+    2101,
+    256,
+    239
+   ],
+   "life_h": 8995,
+   "range_MPa": 92,
+   "cls": 160,
+   "reserve": 1.25,
+   "direction": 5
+  },
+  {
+   "at": [
+    2343,
+    254,
+    -290
+   ],
+   "life_h": 12844,
+   "range_MPa": 83,
+   "cls": 160,
+   "reserve": 1.34,
+   "direction": 6
+  },
+  {
+   "at": [
+    687,
+    268,
+    -302
+   ],
+   "life_h": 14913,
+   "range_MPa": 62,
+   "cls": 109,
+   "reserve": 1.38,
+   "direction": 6
+  }
+ ],
+ "boom b nominal diaphragm toes": [
+  {
+   "at": [
+    1703,
+    268,
+    -329
+   ],
+   "life_h": 32892,
+   "range_MPa": 52,
+   "cls": 100,
+   "reserve": 1.61,
+   "direction": 7
+  },
+  {
+   "at": [
+    1703,
+    268,
+    287
+   ],
+   "life_h": 41677,
+   "range_MPa": 45,
+   "cls": 100,
+   "reserve": 1.69,
+   "direction": 5
+  }
+ ],
+ "boom b damp5": [
+  {
+   "at": [
+    655,
+    296,
+    367
+   ],
+   "life_h": 4114,
+   "range_MPa": 132,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 4
+  },
+  {
+   "at": [
+    228,
+    236,
+    -219
+   ],
+   "life_h": 4200,
+   "range_MPa": 103,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 6
+  },
+  {
+   "at": [
+    2343,
+    254,
+    -290
+   ],
+   "life_h": 5074,
+   "range_MPa": 104,
+   "cls": 160,
+   "reserve": 1.11,
+   "direction": 6
+  },
+  {
+   "at": [
+    2033,
+    179,
+    -376
+   ],
+   "life_h": 5219,
+   "range_MPa": 69,
+   "cls": 100,
+   "reserve": 1.12,
+   "direction": 7
+  },
+  {
+   "at": [
+    1756,
+    258,
+    -342
+   ],
+   "life_h": 6248,
+   "range_MPa": 73,
+   "cls": 109,
+   "reserve": 1.16,
+   "direction": 7
+  },
+  {
+   "at": [
+    2311,
+    254,
+    -231
+   ],
+   "life_h": 7137,
+   "range_MPa": 97,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 6
+  },
+  {
+   "at": [
+    287,
+    206,
+    -260
+   ],
+   "life_h": 7441,
+   "range_MPa": 96,
+   "cls": 160,
+   "reserve": 1.2,
+   "direction": 6
+  },
+  {
+   "at": [
+    333,
+    143,
+    -260
+   ],
+   "life_h": 9294,
+   "range_MPa": 65,
+   "cls": 111,
+   "reserve": 1.25,
+   "direction": 0
+  }
+ ],
+ "boom b damp5 diaphragm toes": [
+  {
+   "at": [
+    1703,
+    268,
+    287
+   ],
+   "life_h": 20816,
+   "range_MPa": 51,
+   "cls": 100,
+   "reserve": 1.47,
+   "direction": 5
+  },
+  {
+   "at": [
+    1703,
+    268,
+    -329
+   ],
+   "life_h": 22298,
+   "range_MPa": 55,
+   "cls": 100,
+   "reserve": 1.49,
+   "direction": 7
+  }
+ ],
+ "boom b soft": [
+  {
+   "at": [
+    2033,
+    179,
+    -376
+   ],
+   "life_h": 3616,
+   "range_MPa": 84,
+   "cls": 100,
+   "reserve": 1.04,
+   "direction": 7
+  },
+  {
+   "at": [
+    655,
+    296,
+    367
+   ],
+   "life_h": 4197,
+   "range_MPa": 123,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 4
+  },
+  {
+   "at": [
+    1756,
+    258,
+    -342
+   ],
+   "life_h": 4459,
+   "range_MPa": 87,
+   "cls": 109,
+   "reserve": 1.08,
+   "direction": 7
+  },
+  {
+   "at": [
+    682,
+    268,
+    309
+   ],
+   "life_h": 6299,
+   "range_MPa": 77,
+   "cls": 109,
+   "reserve": 1.16,
+   "direction": 4
+  }
+ ],
+ "boom b half": [
+  {
+   "at": [
+    2033,
+    179,
+    -376
+   ],
+   "life_h": 3691,
+   "range_MPa": 76,
+   "cls": 100,
+   "reserve": 1.04,
+   "direction": 7
+  },
+  {
+   "at": [
+    679,
+    296,
+    367
+   ],
+   "life_h": 3828,
+   "range_MPa": 89,
+   "cls": 109,
+   "reserve": 1.05,
+   "direction": 4
+  },
+  {
+   "at": [
+    1756,
+    258,
+    -342
+   ],
+   "life_h": 4800,
+   "range_MPa": 79,
+   "cls": 109,
+   "reserve": 1.1,
+   "direction": 7
+  },
+  {
+   "at": [
+    2101,
+    256,
+    239
+   ],
+   "life_h": 5648,
+   "range_MPa": 102,
+   "cls": 160,
+   "reserve": 1.13,
+   "direction": 5
+  }
+ ],
+ "boom b x4": [
+  {
+   "at": [
+    2033,
+    179,
+    -376
+   ],
+   "life_h": 114,
+   "range_MPa": 112,
+   "cls": 100,
+   "reserve": 0.52,
+   "direction": 7
+  },
+  {
+   "at": [
+    1756,
+    258,
+    -342
+   ],
+   "life_h": 151,
+   "range_MPa": 112,
+   "cls": 109,
+   "reserve": 0.55,
+   "direction": 7
+  },
+  {
+   "at": [
+    2062,
+    13,
+    -419
+   ],
+   "life_h": 177,
+   "range_MPa": 101,
+   "cls": 100,
+   "reserve": 0.57,
+   "direction": 7
+  },
+  {
+   "at": [
+    2023,
+    125,
+    -348
+   ],
+   "life_h": 242,
+   "range_MPa": 88,
+   "cls": 100,
+   "reserve": 0.6,
+   "direction": 7
+  }
+ ],
+ "boom b elbow side force 60/40": [
+  {
+   "at": [
+    655,
+    296,
+    367
+   ],
+   "life_h": 5967,
+   "range_MPa": 120,
+   "cls": 160,
+   "reserve": 1.15,
+   "direction": 4
+  },
+  {
+   "at": [
+    2033,
+    179,
+    -376
+   ],
+   "life_h": 6724,
+   "range_MPa": 65,
+   "cls": 100,
+   "reserve": 1.18,
+   "direction": 7
+  },
+  {
+   "at": [
+    2343,
+    254,
+    -290
+   ],
+   "life_h": 6771,
+   "range_MPa": 94,
+   "cls": 160,
+   "reserve": 1.18,
+   "direction": 6
+  },
+  {
+   "at": [
+    2101,
+    256,
+    239
+   ],
+   "life_h": 7320,
+   "range_MPa": 95,
+   "cls": 160,
+   "reserve": 1.2,
+   "direction": 5
+  }
+ ],
+ "boom b elbow side force on one arm": [
+  {
+   "at": [
+    2343,
+    254,
+    -290
+   ],
+   "life_h": 1273,
+   "range_MPa": 138,
+   "cls": 160,
+   "reserve": 0.84,
+   "direction": 6
+  },
+  {
+   "at": [
+    2311,
+    254,
+    -231
+   ],
+   "life_h": 1737,
+   "range_MPa": 128,
+   "cls": 160,
+   "reserve": 0.9,
+   "direction": 6
+  },
+  {
+   "at": [
+    2101,
+    256,
+    239
+   ],
+   "life_h": 3112,
+   "range_MPa": 110,
+   "cls": 160,
+   "reserve": 1.01,
+   "direction": 5
+  },
+  {
+   "at": [
+    2256,
+    255,
+    -159
+   ],
+   "life_h": 4109,
+   "range_MPa": 107,
+   "cls": 160,
+   "reserve": 1.06,
+   "direction": 6
+  }
+ ],
+ "boom b pins tight": [
+  {
+   "at": [
+    228,
+    236,
+    -219
+   ],
+   "life_h": 5447,
+   "range_MPa": 100,
+   "cls": 160,
+   "reserve": 1.13,
+   "direction": 6
+  },
+  {
+   "at": [
+    655,
+    296,
+    367
+   ],
+   "life_h": 5789,
+   "range_MPa": 120,
+   "cls": 160,
+   "reserve": 1.14,
+   "direction": 4
+  },
+  {
+   "at": [
+    2033,
+    179,
+    -376
+   ],
+   "life_h": 6717,
+   "range_MPa": 65,
+   "cls": 100,
+   "reserve": 1.17,
+   "direction": 7
+  },
+  {
+   "at": [
+    1756,
+    258,
+    -342
+   ],
+   "life_h": 8094,
+   "range_MPa": 69,
+   "cls": 109,
+   "reserve": 1.22,
+   "direction": 7
+  },
+  {
+   "at": [
+    2343,
+    254,
+    -290
+   ],
+   "life_h": 10601,
+   "range_MPa": 87,
+   "cls": 160,
+   "reserve": 1.29,
+   "direction": 6
+  },
+  {
+   "at": [
+    287,
+    206,
+    -260
+   ],
+   "life_h": 11577,
+   "range_MPa": 83,
+   "cls": 160,
+   "reserve": 1.31,
+   "direction": 6
+  }
+ ],
+ "boom b pins tight damp5": [
+  {
+   "at": [
+    228,
+    236,
+    -219
+   ],
+   "life_h": 2745,
+   "range_MPa": 111,
+   "cls": 160,
+   "reserve": 0.98,
+   "direction": 6
+  },
+  {
+   "at": [
+    2343,
+    254,
+    -290
+   ],
+   "life_h": 4524,
+   "range_MPa": 107,
+   "cls": 160,
+   "reserve": 1.09,
+   "direction": 6
+  },
+  {
+   "at": [
+    287,
+    206,
+    -260
+   ],
+   "life_h": 5108,
+   "range_MPa": 102,
+   "cls": 160,
+   "reserve": 1.11,
+   "direction": 6
+  },
+  {
+   "at": [
+    169,
+    236,
+    -201
+   ],
+   "life_h": 5791,
+   "range_MPa": 96,
+   "cls": 160,
+   "reserve": 1.14,
+   "direction": 6
+  }
+ ],
+ "boom b pins tight shift, mm": {
+  "E": -2.6,
+  "S": -6.0,
+  "ST": -1.7
+ },
+ "boom b pins loose": [
+  {
+   "at": [
+    228,
+    236,
+    -219
+   ],
+   "life_h": 3531,
+   "range_MPa": 111,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 6
+  },
+  {
+   "at": [
+    2033,
+    179,
+    -376
+   ],
+   "life_h": 6572,
+   "range_MPa": 65,
+   "cls": 100,
+   "reserve": 1.17,
+   "direction": 7
+  },
+  {
+   "at": [
+    169,
+    236,
+    -201
+   ],
+   "life_h": 6693,
+   "range_MPa": 101,
+   "cls": 160,
+   "reserve": 1.17,
+   "direction": 6
+  },
+  {
+   "at": [
+    2343,
+    254,
+    -290
+   ],
+   "life_h": 7729,
+   "range_MPa": 93,
+   "cls": 160,
+   "reserve": 1.21,
+   "direction": 6
+  },
+  {
+   "at": [
+    287,
+    206,
+    -260
+   ],
+   "life_h": 7730,
+   "range_MPa": 91,
+   "cls": 160,
+   "reserve": 1.21,
+   "direction": 6
+  },
+  {
+   "at": [
+    227,
+    236,
+    -157
+   ],
+   "life_h": 10073,
+   "range_MPa": 92,
+   "cls": 160,
+   "reserve": 1.27,
+   "direction": 6
+  }
+ ],
+ "boom b pins loose damp5": [
+  {
+   "at": [
+    228,
+    236,
+    -219
+   ],
+   "life_h": 1909,
+   "range_MPa": 121,
+   "cls": 160,
+   "reserve": 0.91,
+   "direction": 6
+  },
+  {
+   "at": [
+    169,
+    236,
+    -201
+   ],
+   "life_h": 3511,
+   "range_MPa": 108,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 6
+  },
+  {
+   "at": [
+    287,
+    206,
+    -260
+   ],
+   "life_h": 3645,
+   "range_MPa": 107,
+   "cls": 160,
+   "reserve": 1.04,
+   "direction": 6
+  },
+  {
+   "at": [
+    2343,
+    254,
+    -290
+   ],
+   "life_h": 3664,
+   "range_MPa": 113,
+   "cls": 160,
+   "reserve": 1.04,
+   "direction": 6
+  }
+ ],
+ "boom b pins loose shift, mm": {
+  "E": -6.8,
+  "S": -12.0,
+  "ST": -5.9
+ },
+ "hitch b damp5 welds 100": [
+  {
+   "at": [
+    90,
+    11,
+    -188
+   ],
+   "life_h": 2571,
+   "range_MPa": 64,
+   "cls": 82,
+   "reserve": 0.97,
+   "direction": 4
+  },
+  {
+   "at": [
+    90,
+    9,
+    -250
+   ],
+   "life_h": 2918,
+   "range_MPa": 62,
+   "cls": 82,
+   "reserve": 0.99,
+   "direction": 5
+  },
+  {
+   "at": [
+    -391,
+    231,
+    393
+   ],
+   "life_h": 3408,
+   "range_MPa": 121,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    -474,
+    250,
+    430
+   ],
+   "life_h": 3473,
+   "range_MPa": 114,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    243,
+    149,
+    430
+   ],
+   "life_h": 3619,
+   "range_MPa": 70,
+   "cls": 100,
+   "reserve": 1.04,
+   "direction": 4
+  },
+  {
+   "at": [
+    63,
+    221,
+    -184
+   ],
+   "life_h": 5042,
+   "range_MPa": 100,
+   "cls": 160,
+   "reserve": 1.11,
+   "direction": 0
+  },
+  {
+   "at": [
+    -150,
+    290,
+    420
+   ],
+   "life_h": 5152,
+   "range_MPa": 108,
+   "cls": 160,
+   "reserve": 1.11,
+   "direction": 4
+  },
+  {
+   "at": [
+    215,
+    258,
+    342
+   ],
+   "life_h": 5429,
+   "range_MPa": 103,
+   "cls": 160,
+   "reserve": 1.13,
+   "direction": 4
+  },
+  {
+   "at": [
+    -156,
+    138,
+    451
+   ],
+   "life_h": 7867,
+   "range_MPa": 71,
+   "cls": 100,
+   "reserve": 1.21,
+   "direction": 4
+  },
+  {
+   "at": [
+    -451,
+    213,
+    486
+   ],
+   "life_h": 9571,
+   "range_MPa": 90,
+   "cls": 160,
+   "reserve": 1.26,
+   "direction": 4
+  }
+ ],
+ "stick b nominal": [
+  {
+   "at": [
+    1011,
+    84,
+    -129
+   ],
+   "life_h": 5032,
+   "range_MPa": 68,
+   "cls": 107,
+   "reserve": 1.11,
+   "direction": 5
+  },
+  {
+   "at": [
+    -776,
+    183,
+    317
+   ],
+   "life_h": 5260,
+   "range_MPa": 116,
+   "cls": 160,
+   "reserve": 1.12,
+   "direction": 5
+  },
+  {
+   "at": [
+    -755,
+    227,
+    424
+   ],
+   "life_h": 5959,
+   "range_MPa": 112,
+   "cls": 160,
+   "reserve": 1.15,
+   "direction": 5
+  },
+  {
+   "at": [
+    -46,
+    186,
+    288
+   ],
+   "life_h": 7228,
+   "range_MPa": 107,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 6
+  },
+  {
+   "at": [
+    -554,
+    186,
+    65
+   ],
+   "life_h": 7268,
+   "range_MPa": 113,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 4
+  },
+  {
+   "at": [
+    800,
+    164,
+    -173
+   ],
+   "life_h": 7757,
+   "range_MPa": 62,
+   "cls": 107,
+   "reserve": 1.21,
+   "direction": 5
+  }
+ ],
+ "stick b damp5": [
+  {
+   "at": [
+    1011,
+    84,
+    -129
+   ],
+   "life_h": 3532,
+   "range_MPa": 75,
+   "cls": 107,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    -776,
+    183,
+    317
+   ],
+   "life_h": 3708,
+   "range_MPa": 128,
+   "cls": 160,
+   "reserve": 1.04,
+   "direction": 5
+  },
+  {
+   "at": [
+    -755,
+    227,
+    424
+   ],
+   "life_h": 4170,
+   "range_MPa": 123,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 5
+  },
+  {
+   "at": [
+    -554,
+    186,
+    65
+   ],
+   "life_h": 4902,
+   "range_MPa": 126,
+   "cls": 160,
+   "reserve": 1.1,
+   "direction": 4
+  },
+  {
+   "at": [
+    800,
+    164,
+    -173
+   ],
+   "life_h": 5351,
+   "range_MPa": 68,
+   "cls": 107,
+   "reserve": 1.12,
+   "direction": 5
+  },
+  {
+   "at": [
+    -46,
+    186,
+    288
+   ],
+   "life_h": 5398,
+   "range_MPa": 121,
+   "cls": 160,
+   "reserve": 1.12,
+   "direction": 6
+  }
+ ],
+ "boom b damp5 welds 100": [
+  {
+   "at": [
+    679,
+    296,
+    367
+   ],
+   "life_h": 2641,
+   "range_MPa": 89,
+   "cls": 98,
+   "reserve": 0.97,
+   "direction": 4
+  },
+  {
+   "at": [
+    682,
+    268,
+    309
+   ],
+   "life_h": 3385,
+   "range_MPa": 84,
+   "cls": 98,
+   "reserve": 1.02,
+   "direction": 4
+  },
+  {
+   "at": [
+    1756,
+    258,
+    -342
+   ],
+   "life_h": 3594,
+   "range_MPa": 73,
+   "cls": 98,
+   "reserve": 1.04,
+   "direction": 7
+  },
+  {
+   "at": [
+    228,
+    236,
+    -219
+   ],
+   "life_h": 4199,
+   "range_MPa": 103,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 6
+  },
+  {
+   "at": [
+    2033,
+    191,
+    -376
+   ],
+   "life_h": 4205,
+   "range_MPa": 73,
+   "cls": 99,
+   "reserve": 1.07,
+   "direction": 7
+  },
+  {
+   "at": [
+    2343,
+    254,
+    -290
+   ],
+   "life_h": 5073,
+   "range_MPa": 104,
+   "cls": 160,
+   "reserve": 1.11,
+   "direction": 6
+  },
+  {
+   "at": [
+    333,
+    143,
+    -260
+   ],
+   "life_h": 5075,
+   "range_MPa": 65,
+   "cls": 99,
+   "reserve": 1.11,
+   "direction": 0
+  },
+  {
+   "at": [
+    683,
+    296,
+    -313
+   ],
+   "life_h": 5358,
+   "range_MPa": 66,
+   "cls": 98,
+   "reserve": 1.12,
+   "direction": 6
+  },
+  {
+   "at": [
+    420,
+    141,
+    -308
+   ],
+   "life_h": 5367,
+   "range_MPa": 60,
+   "cls": 99,
+   "reserve": 1.12,
+   "direction": 6
+  },
+  {
+   "at": [
+    2311,
+    254,
+    -231
+   ],
+   "life_h": 7137,
+   "range_MPa": 97,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 6
+  }
+ ],
+ "stick b soft": [
+  {
+   "at": [
+    1011,
+    84,
+    -129
+   ],
+   "life_h": 3452,
+   "range_MPa": 74,
+   "cls": 107,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    -776,
+    183,
+    317
+   ],
+   "life_h": 3534,
+   "range_MPa": 120,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    -755,
+    227,
+    424
+   ],
+   "life_h": 3961,
+   "range_MPa": 116,
+   "cls": 160,
+   "reserve": 1.06,
+   "direction": 5
+  },
+  {
+   "at": [
+    -46,
+    186,
+    288
+   ],
+   "life_h": 4038,
+   "range_MPa": 136,
+   "cls": 160,
+   "reserve": 1.06,
+   "direction": 6
+  },
+  {
+   "at": [
+    -554,
+    186,
+    65
+   ],
+   "life_h": 4926,
+   "range_MPa": 118,
+   "cls": 160,
+   "reserve": 1.1,
+   "direction": 5
+  },
+  {
+   "at": [
+    800,
+    164,
+    -173
+   ],
+   "life_h": 5317,
+   "range_MPa": 68,
+   "cls": 107,
+   "reserve": 1.12,
+   "direction": 5
+  }
+ ],
+ "stick b half": [
+  {
+   "at": [
+    -776,
+    183,
+    317
+   ],
+   "life_h": 2859,
+   "range_MPa": 137,
+   "cls": 160,
+   "reserve": 0.99,
+   "direction": 4
+  },
+  {
+   "at": [
+    -755,
+    227,
+    424
+   ],
+   "life_h": 3198,
+   "range_MPa": 132,
+   "cls": 160,
+   "reserve": 1.01,
+   "direction": 4
+  },
+  {
+   "at": [
+    1011,
+    84,
+    -129
+   ],
+   "life_h": 3310,
+   "range_MPa": 76,
+   "cls": 107,
+   "reserve": 1.02,
+   "direction": 5
+  },
+  {
+   "at": [
+    -46,
+    186,
+    288
+   ],
+   "life_h": 3508,
+   "range_MPa": 127,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 6
+  },
+  {
+   "at": [
+    -554,
+    186,
+    65
+   ],
+   "life_h": 3579,
+   "range_MPa": 130,
+   "cls": 160,
+   "reserve": 1.04,
+   "direction": 5
+  },
+  {
+   "at": [
+    -876,
+    205,
+    336
+   ],
+   "life_h": 4262,
+   "range_MPa": 131,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 4
+  }
+ ],
+ "stick b x4": [
+  {
+   "at": [
+    -46,
+    186,
+    288
+   ],
+   "life_h": 100,
+   "range_MPa": 214,
+   "cls": 160,
+   "reserve": 0.51,
+   "direction": 6
+  },
+  {
+   "at": [
+    -776,
+    183,
+    317
+   ],
+   "life_h": 170,
+   "range_MPa": 165,
+   "cls": 160,
+   "reserve": 0.56,
+   "direction": 7
+  },
+  {
+   "at": [
+    -554,
+    186,
+    65
+   ],
+   "life_h": 174,
+   "range_MPa": 167,
+   "cls": 160,
+   "reserve": 0.57,
+   "direction": 7
+  },
+  {
+   "at": [
+    -755,
+    227,
+    424
+   ],
+   "life_h": 185,
+   "range_MPa": 160,
+   "cls": 160,
+   "reserve": 0.57,
+   "direction": 7
+  }
+ ],
+ "stick b elbow side force 60/40": [
+  {
+   "at": [
+    1011,
+    84,
+    -129
+   ],
+   "life_h": 5032,
+   "range_MPa": 68,
+   "cls": 107,
+   "reserve": 1.11,
+   "direction": 5
+  },
+  {
+   "at": [
+    -776,
+    183,
+    317
+   ],
+   "life_h": 5260,
+   "range_MPa": 116,
+   "cls": 160,
+   "reserve": 1.12,
+   "direction": 5
+  },
+  {
+   "at": [
+    -755,
+    227,
+    424
+   ],
+   "life_h": 5959,
+   "range_MPa": 112,
+   "cls": 160,
+   "reserve": 1.15,
+   "direction": 5
+  },
+  {
+   "at": [
+    -46,
+    186,
+    288
+   ],
+   "life_h": 7229,
+   "range_MPa": 107,
+   "cls": 160,
+   "reserve": 1.19,
+   "direction": 6
+  }
+ ],
+ "stick b pins tight": [
+  {
+   "at": [
+    -776,
+    183,
+    317
+   ],
+   "life_h": 4843,
+   "range_MPa": 118,
+   "cls": 160,
+   "reserve": 1.1,
+   "direction": 5
+  },
+  {
+   "at": [
+    -755,
+    182,
+    425
+   ],
+   "life_h": 5470,
+   "range_MPa": 116,
+   "cls": 160,
+   "reserve": 1.13,
+   "direction": 5
+  },
+  {
+   "at": [
+    1011,
+    84,
+    -129
+   ],
+   "life_h": 5476,
+   "range_MPa": 67,
+   "cls": 107,
+   "reserve": 1.13,
+   "direction": 5
+  },
+  {
+   "at": [
+    1152,
+    225,
+    -82
+   ],
+   "life_h": 5525,
+   "range_MPa": 98,
+   "cls": 160,
+   "reserve": 1.13,
+   "direction": 5
+  },
+  {
+   "at": [
+    -554,
+    186,
+    65
+   ],
+   "life_h": 6045,
+   "range_MPa": 118,
+   "cls": 160,
+   "reserve": 1.15,
+   "direction": 5
+  },
+  {
+   "at": [
+    800,
+    164,
+    -173
+   ],
+   "life_h": 7792,
+   "range_MPa": 62,
+   "cls": 107,
+   "reserve": 1.21,
+   "direction": 5
+  }
+ ],
+ "stick b pins tight damp5": [
+  {
+   "at": [
+    -776,
+    183,
+    317
+   ],
+   "life_h": 3430,
+   "range_MPa": 130,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    1011,
+    84,
+    -129
+   ],
+   "life_h": 3828,
+   "range_MPa": 74,
+   "cls": 107,
+   "reserve": 1.05,
+   "direction": 5
+  },
+  {
+   "at": [
+    -755,
+    182,
+    425
+   ],
+   "life_h": 3855,
+   "range_MPa": 127,
+   "cls": 160,
+   "reserve": 1.05,
+   "direction": 5
+  },
+  {
+   "at": [
+    1152,
+    225,
+    -82
+   ],
+   "life_h": 3946,
+   "range_MPa": 107,
+   "cls": 160,
+   "reserve": 1.06,
+   "direction": 5
+  },
+  {
+   "at": [
+    -554,
+    186,
+    65
+   ],
+   "life_h": 4157,
+   "range_MPa": 132,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 4
+  },
+  {
+   "at": [
+    800,
+    164,
+    -173
+   ],
+   "life_h": 5373,
+   "range_MPa": 68,
+   "cls": 107,
+   "reserve": 1.12,
+   "direction": 5
+  }
+ ],
+ "stick b pins tight shift, mm": {
+  "E": 6.4,
+  "W": 8.8,
+  "TL": -1.1,
+  "TB": -1.4
+ },
+ "stick b pins loose": [
+  {
+   "at": [
+    -554,
+    186,
+    71
+   ],
+   "life_h": 3447,
+   "range_MPa": 139,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    -776,
+    183,
+    317
+   ],
+   "life_h": 3532,
+   "range_MPa": 126,
+   "cls": 160,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    -753,
+    180,
+    421
+   ],
+   "life_h": 3848,
+   "range_MPa": 123,
+   "cls": 160,
+   "reserve": 1.05,
+   "direction": 5
+  },
+  {
+   "at": [
+    1152,
+    225,
+    -82
+   ],
+   "life_h": 4179,
+   "range_MPa": 104,
+   "cls": 160,
+   "reserve": 1.07,
+   "direction": 5
+  },
+  {
+   "at": [
+    -490,
+    174,
+    58
+   ],
+   "life_h": 4413,
+   "range_MPa": 132,
+   "cls": 160,
+   "reserve": 1.08,
+   "direction": 5
+  },
+  {
+   "at": [
+    1011,
+    84,
+    -129
+   ],
+   "life_h": 5901,
+   "range_MPa": 66,
+   "cls": 107,
+   "reserve": 1.14,
+   "direction": 5
+  }
+ ],
+ "stick b pins loose damp5": [
+  {
+   "at": [
+    -554,
+    186,
+    71
+   ],
+   "life_h": 2504,
+   "range_MPa": 154,
+   "cls": 160,
+   "reserve": 0.96,
+   "direction": 4
+  },
+  {
+   "at": [
+    -776,
+    183,
+    317
+   ],
+   "life_h": 2545,
+   "range_MPa": 138,
+   "cls": 160,
+   "reserve": 0.97,
+   "direction": 5
+  },
+  {
+   "at": [
+    -753,
+    180,
+    421
+   ],
+   "life_h": 2765,
+   "range_MPa": 136,
+   "cls": 160,
+   "reserve": 0.98,
+   "direction": 5
+  },
+  {
+   "at": [
+    1152,
+    225,
+    -82
+   ],
+   "life_h": 3020,
+   "range_MPa": 113,
+   "cls": 160,
+   "reserve": 1.0,
+   "direction": 5
+  },
+  {
+   "at": [
+    -490,
+    174,
+    58
+   ],
+   "life_h": 3169,
+   "range_MPa": 148,
+   "cls": 160,
+   "reserve": 1.01,
+   "direction": 4
+  },
+  {
+   "at": [
+    1011,
+    84,
+    -129
+   ],
+   "life_h": 4112,
+   "range_MPa": 73,
+   "cls": 107,
+   "reserve": 1.07,
+   "direction": 5
+  }
+ ],
+ "stick b pins loose shift, mm": {
+  "E": 13.5,
+  "W": 16.4,
+  "TL": -5.7,
+  "TB": -6.0
+ },
+ "stick b damp5 welds 100": [
+  {
+   "at": [
+    1011,
+    84,
+    -129
+   ],
+   "life_h": 2103,
+   "range_MPa": 75,
+   "cls": 95,
+   "reserve": 0.93,
+   "direction": 5
+  },
+  {
+   "at": [
+    800,
+    164,
+    -173
+   ],
+   "life_h": 3085,
+   "range_MPa": 68,
+   "cls": 95,
+   "reserve": 1.01,
+   "direction": 5
+  },
+  {
+   "at": [
+    680,
+    168,
+    -201
+   ],
+   "life_h": 3294,
+   "range_MPa": 68,
+   "cls": 95,
+   "reserve": 1.02,
+   "direction": 5
+  },
+  {
+   "at": [
+    356,
+    221,
+    -200
+   ],
+   "life_h": 3382,
+   "range_MPa": 67,
+   "cls": 95,
+   "reserve": 1.02,
+   "direction": 5
+  },
+  {
+   "at": [
+    611,
+    221,
+    -198
+   ],
+   "life_h": 3519,
+   "range_MPa": 67,
+   "cls": 95,
+   "reserve": 1.03,
+   "direction": 5
+  },
+  {
+   "at": [
+    550,
+    221,
+    -201
+   ],
+   "life_h": 3742,
+   "range_MPa": 66,
+   "cls": 95,
+   "reserve": 1.05,
+   "direction": 5
+  }
+ ],
+ "stick b damp5 box corner at class 71": [
+  {
+   "at": [
+    797,
+    194,
+    -174
+   ],
+   "life_h": 2022,
+   "range_MPa": 55,
+   "cls": 71,
+   "reserve": 0.92,
+   "direction": 5
+  },
+  {
+   "at": [
+    677,
+    194,
+    -201
+   ],
+   "life_h": 2083,
+   "range_MPa": 56,
+   "cls": 71,
+   "reserve": 0.93,
+   "direction": 5
+  },
+  {
+   "at": [
+    545,
+    194,
+    -212
+   ],
+   "life_h": 2084,
+   "range_MPa": 56,
+   "cls": 71,
+   "reserve": 0.93,
+   "direction": 5
+  }
+ ],
+ "stick c damp5 box corner at class 71": [
+  {
+   "at": [
+    677,
+    194,
+    -201
+   ],
+   "life_h": 1715,
+   "range_MPa": 59,
+   "cls": 71,
+   "reserve": 0.89,
+   "direction": 5
+  },
+  {
+   "at": [
+    545,
+    194,
+    -212
+   ],
+   "life_h": 2153,
+   "range_MPa": 55,
+   "cls": 71,
+   "reserve": 0.94,
+   "direction": 5
+  },
+  {
+   "at": [
+    797,
+    194,
+    -174
+   ],
+   "life_h": 2255,
+   "range_MPa": 54,
+   "cls": 71,
+   "reserve": 0.94,
+   "direction": 5
+  }
+ ],
+ "boom b damp5 box corner at class 71": [
+  {
+   "at": [
+    714,
+    268,
+    -316
+   ],
+   "life_h": 1630,
+   "range_MPa": 63,
+   "cls": 71,
+   "reserve": 0.89,
+   "direction": 6
+  },
+  {
+   "at": [
+    714,
+    268,
+    310
+   ],
+   "life_h": 2150,
+   "range_MPa": 68,
+   "cls": 71,
+   "reserve": 0.94,
+   "direction": 4
+  },
+  {
+   "at": [
+    774,
+    268,
+    -317
+   ],
+   "life_h": 2239,
+   "range_MPa": 58,
+   "cls": 71,
+   "reserve": 0.94,
+   "direction": 6
+  }
+ ]
+}

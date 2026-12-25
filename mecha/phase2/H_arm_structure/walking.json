@@ -1,0 +1,68 @@
+{
+ "boom, walking pose": {
+  "range_MPa": 5.7,
+  "cls": 81,
+  "share_of_cut_off": 0.24,
+  "damage": 0.0,
+  "at": [
+   2199.0,
+   -407.0,
+   137.0
+  ]
+ },
+ "boom, every pose": {
+  "range_MPa": 12.6,
+  "cls": 81,
+  "share_of_cut_off": 0.52,
+  "damage": 0.0,
+  "at": [
+   2199.0,
+   -407.0,
+   137.0
+  ]
+ },
+ "stick, walking pose": {
+  "range_MPa": 12.2,
+  "cls": 160,
+  "share_of_cut_off": 0.25,
+  "damage": 0.0,
+  "at": [
+   -46.0,
+   290.0,
+   186.0
+  ]
+ },
+ "stick, every pose": {
+  "range_MPa": 15.6,
+  "cls": 160,
+  "share_of_cut_off": 0.33,
+  "damage": 0.0,
+  "at": [
+   -46.0,
+   290.0,
+   186.0
+  ]
+ },
+ "hitch, walking pose": {
+  "range_MPa": 2.6,
+  "cls": 160,
+  "share_of_cut_off": 0.05,
+  "damage": 0.0,
+  "at": [
+   249.0,
+   451.0,
+   290.0
+  ]
+ },
+ "hitch, every pose": {
+  "range_MPa": 11.0,
+  "cls": 160,
+  "share_of_cut_off": 0.23,
+  "damage": 0.0,
+  "at": [
+   249.0,
+   451.0,
+   290.0
+  ]
+ }
+}

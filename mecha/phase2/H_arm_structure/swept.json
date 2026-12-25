@@ -5,7 +5,7 @@
  "top_mm": 6750.0,
  "bottom_mm": -50.0,
  "largest_abs_y_at_40deg_mm": 4320,
- "triangles": 225316,
+ "triangles": 225240,
  "nearest_radius_by_height_mm": {
   "0-500": 3940,
   "500-1000": 3940,

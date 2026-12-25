@@ -1,432 +1,804 @@
 {
  "reliefs, tilt pull 51 bar": {
-  "into_rock_kN": 227,
-  "pull_back_kN": 492,
-  "hold_cutting_down_back_kN": 91.8,
-  "hold_straight_down_kN": 99.8,
-  "hold_crest_sump_kN": 81.6,
+  "into_rock_kN": 228,
+  "pull_back_kN": 494,
+  "hold_cutting_down_back_kN": 91.9,
+  "hold_straight_down_kN": 100.4,
+  "hold_crest_sump_kN": 82.1,
   "raise_factor": 1.51
  },
  "reliefs, tilt pull 75 bar": {
-  "into_rock_kN": 255,
-  "pull_back_kN": 492,
-  "hold_cutting_down_back_kN": 91.8,
-  "hold_straight_down_kN": 99.8,
-  "hold_crest_sump_kN": 81.6,
-  "raise_factor": 1.62
+  "into_rock_kN": 257,
+  "pull_back_kN": 494,
+  "hold_cutting_down_back_kN": 91.9,
+  "hold_straight_down_kN": 100.4,
+  "hold_crest_sump_kN": 82.1,
+  "raise_factor": 1.6
  },
- "forces": {
-  "W": [
-   1292.400646260623,
-   "r4.4 z3.0"
-  ],
-  "E": [
-   1617.823931048788,
-   "r5.32 z6.0"
-  ],
-  "S": [
-   2684.995291471361,
-   "r5.32 z0.425"
-  ],
-  "lift push": [
-   1270.7537746726705,
-   "r5.32 z0.425",
-   404
-  ],
-  "stick pull": [
-   1298.873598248595,
-   "r4.4 z3.0",
-   470
-  ],
-  "tilt pull": [
-   1290.0199261805053,
-   "r4.4 z3.0",
-   432
-  ],
-  "tilt push": [
-   1129.9364062530422,
-   "work r4.6 z2.5",
-   250
-  ],
-  "stick push": [
-   1067.7309497971585,
-   "r4.4 z3.0",
-   201
-  ],
-  "lift pull": [
-   867.1688376276007,
-   "high_side_R",
-   541
-  ]
- },
- "pins": {
-  "stick cylinder base": {
-   "force_kN": 1299,
-   "d_mm": 160.0,
-   "bend_MPa": 408,
-   "shear_MPa": 50,
-   "eye_bearing_MPa": 54,
-   "boss_bearing_MPa": 51
+ "188 kN": {
+  "forces": {
+   "W": [
+    941,
+    "r4.4 z3.0"
+   ],
+   "E": [
+    1188,
+    "r5.32 z6.0"
+   ],
+   "S": [
+    2035,
+    "r5.32 z0.425"
+   ],
+   "lift push": [
+    988,
+    "r5.32 z0.425",
+    314
+   ],
+   "stick pull": [
+    972,
+    "r4.4 z3.0",
+    351
+   ],
+   "tilt pull": [
+    955,
+    "r4.4 z3.0",
+    320
+   ],
+   "tilt push": [
+    800,
+    "r4.4 z2.0",
+    177
+   ],
+   "stick push": [
+    739,
+    "r4.4 z3.0",
+    139
+   ],
+   "lift pull": [
+    590,
+    "high_side_R",
+    368
+   ]
   },
-  "stick tail": {
-   "force_kN": 1299,
-   "d_mm": 150.0,
-   "bend_MPa": 337,
-   "shear_MPa": 58,
-   "eye_bearing_MPa": 58,
-   "boss_bearing_MPa": 54
+  "share_of_cases_over_380_bar": 0.0,
+  "pins": {
+   "stick cylinder base": {
+    "force_kN": 972,
+    "d_mm": 160.0,
+    "bend_MPa": 319,
+    "shear_MPa": 43,
+    "eye_bearing_MPa": 40,
+    "boss_bearing_MPa": 31,
+    "plastic_use": 0.3
+   },
+   "stick tail": {
+    "force_kN": 972,
+    "d_mm": 150.0,
+    "bend_MPa": 267,
+    "shear_MPa": 51,
+    "eye_bearing_MPa": 43,
+    "boss_bearing_MPa": 40,
+    "plastic_use": 0.26
+   },
+   "tilt base": {
+    "force_kN": 955,
+    "d_mm": 140.0,
+    "bend_MPa": 337,
+    "shear_MPa": 61,
+    "eye_bearing_MPa": 49,
+    "boss_bearing_MPa": 43,
+    "plastic_use": 0.33
+   },
+   "tilt load pin": {
+    "force_kN": 955,
+    "d_mm": 150.0,
+    "bend_MPa": 372,
+    "shear_MPa": 60,
+    "eye_bearing_MPa": 45,
+    "boss_bearing_MPa": 41,
+    "plastic_use": 0.37
+   },
+   "lift stub": {
+    "force_kN": 988,
+    "d_mm": 140.0,
+    "bend_MPa": 425,
+    "shear_MPa": 98,
+    "eye_bearing_MPa": 64,
+    "boss_bearing_MPa": 37,
+    "plastic_use": 0.41
+   },
+   "elbow": {
+    "force_kN": 1188,
+    "d_mm": 150.0,
+    "bend_MPa": 394,
+    "shear_MPa": 125,
+    "eye_bearing_MPa": 79,
+    "boss_bearing_MPa": 116,
+    "plastic_use": 0.43
+   },
+   "wrist load pin": {
+    "force_kN": 941,
+    "d_mm": 140.0,
+    "bend_MPa": 477,
+    "shear_MPa": 166,
+    "eye_bearing_MPa": 67,
+    "boss_bearing_MPa": 88,
+    "plastic_use": 0.56
+   },
+   "shoulder pin (package A), per side": {
+    "force_kN": 2035,
+    "d_mm": 160.0,
+    "bend_MPa": 208,
+    "shear_MPa": 82,
+    "boss_bearing_MPa": 115,
+    "inner_cheek_kN": 1242,
+    "outer_cheek_kN": 793
+   }
   },
-  "tilt base": {
-   "force_kN": 1290,
-   "d_mm": 140.0,
-   "bend_MPa": 421,
-   "shear_MPa": 68,
-   "eye_bearing_MPa": 66,
-   "boss_bearing_MPa": 58
-  },
-  "tilt load pin": {
-   "force_kN": 1290,
-   "d_mm": 140.0,
-   "bend_MPa": 535,
-   "shear_MPa": 68,
-   "eye_bearing_MPa": 66,
-   "boss_bearing_MPa": 54
-  },
-  "lift stub": {
-   "force_kN": 1271,
-   "d_mm": 140.0,
-   "bend_MPa": 391,
-   "shear_MPa": 135,
-   "eye_bearing_MPa": 83,
-   "boss_bearing_MPa": 56
-  },
-  "elbow": {
-   "force_kN": 1618,
-   "d_mm": 150.0,
-   "bend_MPa": 246,
-   "shear_MPa": 145,
-   "eye_bearing_MPa": 108,
-   "boss_bearing_MPa": 159
-  },
-  "wrist load pin": {
-   "force_kN": 1292,
-   "d_mm": 140.0,
-   "bend_MPa": 238,
-   "shear_MPa": 137,
-   "eye_bearing_MPa": 92,
-   "boss_bearing_MPa": 140
-  },
-  "shoulder pin (package A), per side": {
-   "force_kN": 2685,
-   "d_mm": 160.0,
-   "bend_MPa": 272,
-   "shear_MPa": 105,
-   "boss_bearing_MPa": 139,
-   "inner_cheek_kN": 1581,
-   "outer_cheek_kN": 1104
+  "bores": {
+   "lift cross tube bending": 74,
+   "net section beside bore, elbow boss": 81,
+   "wrist boss": 54,
+   "tilt boss": 56,
+   "tail boss": 51,
+   "tilt base boss": 54,
+   "cylinder base boss": 33,
+   "shoulder boss": 99
   }
  },
- "bores": {
-  "lift cross tube bending": 107,
-  "net section beside bore, elbow boss": 99,
-  "wrist boss": 119,
-  "tilt boss": 83,
-  "tail boss": 68,
-  "tilt base boss": 73,
-  "cylinder base boss": 68,
-  "shoulder boss": 106
+ "212 kN": {
+  "forces": {
+   "W": [
+    1058,
+    "r4.4 z3.0"
+   ],
+   "E": [
+    1331,
+    "r5.32 z6.0"
+   ],
+   "S": [
+    2265,
+    "r5.32 z0.425"
+   ],
+   "lift push": [
+    1083,
+    "r5.32 z0.425",
+    345
+   ],
+   "stick pull": [
+    1081,
+    "r4.4 z3.0",
+    391
+   ],
+   "tilt pull": [
+    1067,
+    "r4.4 z3.0",
+    357
+   ],
+   "tilt push": [
+    909,
+    "r4.4 z2.0",
+    201
+   ],
+   "stick push": [
+    849,
+    "r4.4 z3.0",
+    160
+   ],
+   "lift pull": [
+    681,
+    "high_side_R",
+    425
+   ]
+  },
+  "share_of_cases_over_380_bar": 0.004,
+  "pins": {
+   "stick cylinder base": {
+    "force_kN": 1081,
+    "d_mm": 160.0,
+    "bend_MPa": 355,
+    "shear_MPa": 48,
+    "eye_bearing_MPa": 45,
+    "boss_bearing_MPa": 34,
+    "plastic_use": 0.33
+   },
+   "stick tail": {
+    "force_kN": 1081,
+    "d_mm": 150.0,
+    "bend_MPa": 297,
+    "shear_MPa": 57,
+    "eye_bearing_MPa": 48,
+    "boss_bearing_MPa": 45,
+    "plastic_use": 0.29
+   },
+   "tilt base": {
+    "force_kN": 1067,
+    "d_mm": 140.0,
+    "bend_MPa": 377,
+    "shear_MPa": 69,
+    "eye_bearing_MPa": 54,
+    "boss_bearing_MPa": 48,
+    "plastic_use": 0.37
+   },
+   "tilt load pin": {
+    "force_kN": 1067,
+    "d_mm": 150.0,
+    "bend_MPa": 415,
+    "shear_MPa": 67,
+    "eye_bearing_MPa": 51,
+    "boss_bearing_MPa": 46,
+    "plastic_use": 0.41
+   },
+   "lift stub": {
+    "force_kN": 1083,
+    "d_mm": 140.0,
+    "bend_MPa": 466,
+    "shear_MPa": 108,
+    "eye_bearing_MPa": 70,
+    "boss_bearing_MPa": 40,
+    "plastic_use": 0.45
+   },
+   "elbow": {
+    "force_kN": 1331,
+    "d_mm": 150.0,
+    "bend_MPa": 442,
+    "shear_MPa": 140,
+    "eye_bearing_MPa": 89,
+    "boss_bearing_MPa": 131,
+    "plastic_use": 0.48
+   },
+   "wrist load pin": {
+    "force_kN": 1058,
+    "d_mm": 140.0,
+    "bend_MPa": 536,
+    "shear_MPa": 187,
+    "eye_bearing_MPa": 76,
+    "boss_bearing_MPa": 99,
+    "plastic_use": 0.63
+   },
+   "shoulder pin (package A), per side": {
+    "force_kN": 2265,
+    "d_mm": 160.0,
+    "bend_MPa": 231,
+    "shear_MPa": 92,
+    "boss_bearing_MPa": 128,
+    "inner_cheek_kN": 1382,
+    "outer_cheek_kN": 882
+   }
+  },
+  "bores": {
+   "lift cross tube bending": 81,
+   "net section beside bore, elbow boss": 91,
+   "wrist boss": 61,
+   "tilt boss": 63,
+   "tail boss": 56,
+   "tilt base boss": 61,
+   "cylinder base boss": 37,
+   "shoulder boss": 110
+  }
  },
- "boom42": [
-  {
-   "plate": "foot plate",
-   "mid_MPa": 293,
-   "face_MPa": 458,
-   "yield_MPa": 650,
-   "pose": "r5.32 z0.425"
+ "237 kN": {
+  "forces": {
+   "W": [
+    1180,
+    "r4.4 z3.0"
+   ],
+   "E": [
+    1481,
+    "r5.32 z6.0"
+   ],
+   "S": [
+    2504,
+    "r5.32 z0.425"
+   ],
+   "lift push": [
+    1182,
+    "r5.32 z0.425",
+    376
+   ],
+   "stick pull": [
+    1195,
+    "r4.4 z3.0",
+    432
+   ],
+   "tilt pull": [
+    1183,
+    "r4.4 z3.0",
+    396
+   ],
+   "tilt push": [
+    1024,
+    "work r4.6 z2.5",
+    226
+   ],
+   "stick push": [
+    963,
+    "r4.4 z3.0",
+    181
+   ],
+   "lift pull": [
+    777,
+    "high_side_R",
+    485
+   ]
   },
-  {
-   "plate": "shoulder boss",
-   "mid_MPa": 271,
-   "face_MPa": 614,
-   "yield_MPa": 630,
-   "pose": "r5.32 z0.425"
+  "share_of_cases_over_380_bar": 0.017,
+  "pins": {
+   "stick cylinder base": {
+    "force_kN": 1195,
+    "d_mm": 160.0,
+    "bend_MPa": 392,
+    "shear_MPa": 53,
+    "eye_bearing_MPa": 50,
+    "boss_bearing_MPa": 38,
+    "plastic_use": 0.37
+   },
+   "stick tail": {
+    "force_kN": 1195,
+    "d_mm": 150.0,
+    "bend_MPa": 329,
+    "shear_MPa": 63,
+    "eye_bearing_MPa": 53,
+    "boss_bearing_MPa": 50,
+    "plastic_use": 0.32
+   },
+   "tilt base": {
+    "force_kN": 1183,
+    "d_mm": 140.0,
+    "bend_MPa": 418,
+    "shear_MPa": 76,
+    "eye_bearing_MPa": 60,
+    "boss_bearing_MPa": 53,
+    "plastic_use": 0.41
+   },
+   "tilt load pin": {
+    "force_kN": 1183,
+    "d_mm": 150.0,
+    "bend_MPa": 461,
+    "shear_MPa": 75,
+    "eye_bearing_MPa": 56,
+    "boss_bearing_MPa": 51,
+    "plastic_use": 0.46
+   },
+   "lift stub": {
+    "force_kN": 1182,
+    "d_mm": 140.0,
+    "bend_MPa": 509,
+    "shear_MPa": 117,
+    "eye_bearing_MPa": 77,
+    "boss_bearing_MPa": 44,
+    "plastic_use": 0.49
+   },
+   "elbow": {
+    "force_kN": 1481,
+    "d_mm": 150.0,
+    "bend_MPa": 491,
+    "shear_MPa": 156,
+    "eye_bearing_MPa": 99,
+    "boss_bearing_MPa": 145,
+    "plastic_use": 0.53
+   },
+   "wrist load pin": {
+    "force_kN": 1180,
+    "d_mm": 140.0,
+    "bend_MPa": 598,
+    "shear_MPa": 209,
+    "eye_bearing_MPa": 84,
+    "boss_bearing_MPa": 111,
+    "plastic_use": 0.7
+   },
+   "shoulder pin (package A), per side": {
+    "force_kN": 2504,
+    "d_mm": 160.0,
+    "bend_MPa": 256,
+    "shear_MPa": 101,
+    "boss_bearing_MPa": 141,
+    "inner_cheek_kN": 1529,
+    "outer_cheek_kN": 976
+   }
   },
-  {
-   "plate": "elbow boss",
-   "mid_MPa": 227,
-   "face_MPa": 616,
-   "yield_MPa": 650,
-   "pose": "work r4.8 z5.5"
-  },
-  {
-   "plate": "fork plate",
-   "mid_MPa": 207,
-   "face_MPa": 382,
-   "yield_MPa": 690,
-   "pose": "work r4.8 z5.5"
-  },
-  {
-   "plate": "web",
-   "mid_MPa": 200,
-   "face_MPa": 214,
-   "yield_MPa": 690,
-   "pose": "r5.32 z0.425"
-  },
-  {
-   "plate": "bottom flange",
-   "mid_MPa": 163,
-   "face_MPa": 179,
-   "yield_MPa": 690,
-   "pose": "work r4.6 z1.5"
-  },
-  {
-   "plate": "foot diaphragm",
-   "mid_MPa": 148,
-   "face_MPa": 171,
-   "yield_MPa": 690,
-   "pose": "work r4.8 z2.5"
-  },
-  {
-   "plate": "ledge",
-   "mid_MPa": 145,
-   "face_MPa": 165,
-   "yield_MPa": 690,
-   "pose": "r4.4 z4.5"
-  },
-  {
-   "plate": "cylinder base boss",
-   "mid_MPa": 133,
-   "face_MPa": 181,
-   "yield_MPa": 650,
-   "pose": "r4.4 z3.0"
-  },
-  {
-   "plate": "closing plate",
-   "mid_MPa": 138,
-   "face_MPa": 155,
-   "yield_MPa": 690,
-   "pose": "work r4.6 z1.5"
-  },
-  {
-   "plate": "lift boss",
-   "mid_MPa": 128,
-   "face_MPa": 260,
-   "yield_MPa": 650,
-   "pose": "r4.75 z2.0"
-  },
-  {
-   "plate": "top flange",
-   "mid_MPa": 122,
-   "face_MPa": 128,
-   "yield_MPa": 690,
-   "pose": "work r4.6 z5.5"
-  },
-  {
-   "plate": "lift collar",
-   "mid_MPa": 96,
-   "face_MPa": 161,
-   "yield_MPa": 650,
-   "pose": "work r4.8 z2.5"
-  },
-  {
-   "plate": "lift tube",
-   "mid_MPa": 87,
-   "face_MPa": 126,
-   "yield_MPa": 650,
-   "pose": "work r4.95 z2.5"
-  },
-  {
-   "plate": "diaphragm",
-   "mid_MPa": 52,
-   "face_MPa": 55,
-   "yield_MPa": 690,
-   "pose": "work r4.95 z2.0"
+  "bores": {
+   "lift cross tube bending": 89,
+   "net section beside bore, elbow boss": 101,
+   "wrist boss": 68,
+   "tilt boss": 70,
+   "tail boss": 62,
+   "tilt base boss": 67,
+   "cylinder base boss": 41,
+   "shoulder boss": 121
   }
- ],
- "stick34": [
-  {
-   "plate": "web",
-   "mid_MPa": 156,
-   "face_MPa": 164,
-   "yield_MPa": 690,
-   "pose": "r4.4 z3.0"
+ },
+ "260 kN": {
+  "forces": {
+   "W": [
+    1292,
+    "r4.4 z3.0"
+   ],
+   "E": [
+    1618,
+    "r5.32 z6.0"
+   ],
+   "S": [
+    2725,
+    "r5.32 z0.425"
+   ],
+   "lift push": [
+    1273,
+    "r5.32 z0.425",
+    405
+   ],
+   "stick pull": [
+    1299,
+    "r4.4 z3.0",
+    470
+   ],
+   "tilt pull": [
+    1290,
+    "r4.4 z3.0",
+    432
+   ],
+   "tilt push": [
+    1130,
+    "work r4.6 z2.5",
+    250
+   ],
+   "stick push": [
+    1067,
+    "r4.4 z3.0",
+    201
+   ],
+   "lift pull": [
+    865,
+    "high_side_R",
+    540
+   ]
   },
-  {
-   "plate": "wrist cheek",
-   "mid_MPa": 154,
-   "face_MPa": 171,
-   "yield_MPa": 690,
-   "pose": "work r4.8 z0.425"
+  "share_of_cases_over_380_bar": 0.038,
+  "pins": {
+   "stick cylinder base": {
+    "force_kN": 1299,
+    "d_mm": 160.0,
+    "bend_MPa": 427,
+    "shear_MPa": 57,
+    "eye_bearing_MPa": 54,
+    "boss_bearing_MPa": 41,
+    "plastic_use": 0.4
+   },
+   "stick tail": {
+    "force_kN": 1299,
+    "d_mm": 150.0,
+    "bend_MPa": 357,
+    "shear_MPa": 69,
+    "eye_bearing_MPa": 58,
+    "boss_bearing_MPa": 54,
+    "plastic_use": 0.35
+   },
+   "tilt base": {
+    "force_kN": 1290,
+    "d_mm": 140.0,
+    "bend_MPa": 455,
+    "shear_MPa": 83,
+    "eye_bearing_MPa": 66,
+    "boss_bearing_MPa": 58,
+    "plastic_use": 0.45
+   },
+   "tilt load pin": {
+    "force_kN": 1290,
+    "d_mm": 150.0,
+    "bend_MPa": 502,
+    "shear_MPa": 81,
+    "eye_bearing_MPa": 61,
+    "boss_bearing_MPa": 56,
+    "plastic_use": 0.5
+   },
+   "lift stub": {
+    "force_kN": 1273,
+    "d_mm": 140.0,
+    "bend_MPa": 548,
+    "shear_MPa": 126,
+    "eye_bearing_MPa": 83,
+    "boss_bearing_MPa": 47,
+    "plastic_use": 0.53
+   },
+   "elbow": {
+    "force_kN": 1618,
+    "d_mm": 150.0,
+    "bend_MPa": 537,
+    "shear_MPa": 171,
+    "eye_bearing_MPa": 108,
+    "boss_bearing_MPa": 159,
+    "plastic_use": 0.58
+   },
+   "wrist load pin": {
+    "force_kN": 1292,
+    "d_mm": 140.0,
+    "bend_MPa": 655,
+    "shear_MPa": 228,
+    "eye_bearing_MPa": 92,
+    "boss_bearing_MPa": 121,
+    "plastic_use": 0.77
+   },
+   "shoulder pin (package A), per side": {
+    "force_kN": 2725,
+    "d_mm": 160.0,
+    "bend_MPa": 278,
+    "shear_MPa": 110,
+    "boss_bearing_MPa": 153,
+    "inner_cheek_kN": 1663,
+    "outer_cheek_kN": 1062
+   }
   },
-  {
-   "plate": "bottom flange",
-   "mid_MPa": 123,
-   "face_MPa": 126,
-   "yield_MPa": 690,
-   "pose": "r5.32 z6.0"
-  },
-  {
-   "plate": "node plate",
-   "mid_MPa": 121,
-   "face_MPa": 163,
-   "yield_MPa": 690,
-   "pose": "r4.4 z3.0"
-  },
-  {
-   "plate": "ledge",
-   "mid_MPa": 119,
-   "face_MPa": 123,
-   "yield_MPa": 690,
-   "pose": "r5.05 z6.0"
-  },
-  {
-   "plate": "top flange",
-   "mid_MPa": 103,
-   "face_MPa": 110,
-   "yield_MPa": 690,
-   "pose": "work r4.8 z0.425"
-  },
-  {
-   "plate": "tilt base boss",
-   "mid_MPa": 95,
-   "face_MPa": 236,
-   "yield_MPa": 650,
-   "pose": "work r4.6 z2.5"
-  },
-  {
-   "plate": "elbow boss",
-   "mid_MPa": 95,
-   "face_MPa": 108,
-   "yield_MPa": 650,
-   "pose": "r4.4 z4.5"
-  },
-  {
-   "plate": "tail boss",
-   "mid_MPa": 86,
-   "face_MPa": 144,
-   "yield_MPa": 650,
-   "pose": "r4.4 z3.0"
-  },
-  {
-   "plate": "wrist collar",
-   "mid_MPa": 81,
-   "face_MPa": 127,
-   "yield_MPa": 690,
-   "pose": "work r4.8 z0.425"
-  },
-  {
-   "plate": "tip plate",
-   "mid_MPa": 79,
-   "face_MPa": 120,
-   "yield_MPa": 690,
-   "pose": "work r4.8 z0.425"
-  },
-  {
-   "plate": "wrist tube",
-   "mid_MPa": 67,
-   "face_MPa": 124,
-   "yield_MPa": 690,
-   "pose": "work r4.8 z0.425"
-  },
-  {
-   "plate": "rear plate",
-   "mid_MPa": 63,
-   "face_MPa": 69,
-   "yield_MPa": 690,
-   "pose": "work r4.8 z0.425"
-  },
-  {
-   "plate": "wrist boss",
-   "mid_MPa": 59,
-   "face_MPa": 69,
-   "yield_MPa": 690,
-   "pose": "r4.4 z3.0"
-  },
-  {
-   "plate": "diaphragm",
-   "mid_MPa": 51,
-   "face_MPa": 54,
-   "yield_MPa": 690,
-   "pose": "work r4.6 z2.5"
-  },
-  {
-   "plate": "elbow tube",
-   "mid_MPa": 34,
-   "face_MPa": 79,
-   "yield_MPa": 690,
-   "pose": "work r4.8 z0.425"
+  "bores": {
+   "lift cross tube bending": 95,
+   "net section beside bore, elbow boss": 110,
+   "wrist boss": 75,
+   "tilt boss": 76,
+   "tail boss": 68,
+   "tilt base boss": 73,
+   "cylinder base boss": 45,
+   "shoulder boss": 132
   }
- ],
- "hitch28": [
-  {
-   "plate": "low ledge",
-   "mid_MPa": 248,
-   "face_MPa": 314,
-   "yield_MPa": 650,
-   "pose": "r5.05 z6.0"
+ },
+ "271 kN": {
+  "forces": {
+   "W": [
+    1346,
+    "r4.4 z3.0"
+   ],
+   "E": [
+    1684,
+    "r5.32 z6.0"
+   ],
+   "S": [
+    2830,
+    "r5.32 z0.425"
+   ],
+   "lift push": [
+    1317,
+    "r5.32 z0.425",
+    419
+   ],
+   "stick pull": [
+    1349,
+    "r4.4 z3.0",
+    488
+   ],
+   "tilt pull": [
+    1341,
+    "r4.4 z3.0",
+    449
+   ],
+   "tilt push": [
+    1181,
+    "work r4.6 z2.5",
+    261
+   ],
+   "stick push": [
+    1117,
+    "r4.4 z3.0",
+    210
+   ],
+   "lift pull": [
+    907,
+    "high_side_R",
+    566
+   ]
   },
-  {
-   "plate": "tilt boss",
-   "mid_MPa": 242,
-   "face_MPa": 340,
-   "yield_MPa": 650,
-   "pose": "work r4.6 z2.5"
+  "share_of_cases_over_380_bar": 0.054,
+  "pins": {
+   "stick cylinder base": {
+    "force_kN": 1349,
+    "d_mm": 160.0,
+    "bend_MPa": 443,
+    "shear_MPa": 60,
+    "eye_bearing_MPa": 56,
+    "boss_bearing_MPa": 43,
+    "plastic_use": 0.41
+   },
+   "stick tail": {
+    "force_kN": 1349,
+    "d_mm": 150.0,
+    "bend_MPa": 371,
+    "shear_MPa": 71,
+    "eye_bearing_MPa": 60,
+    "boss_bearing_MPa": 56,
+    "plastic_use": 0.36
+   },
+   "tilt base": {
+    "force_kN": 1341,
+    "d_mm": 140.0,
+    "bend_MPa": 474,
+    "shear_MPa": 86,
+    "eye_bearing_MPa": 68,
+    "boss_bearing_MPa": 60,
+    "plastic_use": 0.47
+   },
+   "tilt load pin": {
+    "force_kN": 1341,
+    "d_mm": 150.0,
+    "bend_MPa": 522,
+    "shear_MPa": 84,
+    "eye_bearing_MPa": 64,
+    "boss_bearing_MPa": 58,
+    "plastic_use": 0.52
+   },
+   "lift stub": {
+    "force_kN": 1317,
+    "d_mm": 140.0,
+    "bend_MPa": 567,
+    "shear_MPa": 131,
+    "eye_bearing_MPa": 86,
+    "boss_bearing_MPa": 49,
+    "plastic_use": 0.55
+   },
+   "elbow": {
+    "force_kN": 1684,
+    "d_mm": 150.0,
+    "bend_MPa": 559,
+    "shear_MPa": 178,
+    "eye_bearing_MPa": 112,
+    "boss_bearing_MPa": 165,
+    "plastic_use": 0.61
+   },
+   "wrist load pin": {
+    "force_kN": 1346,
+    "d_mm": 140.0,
+    "bend_MPa": 682,
+    "shear_MPa": 238,
+    "eye_bearing_MPa": 96,
+    "boss_bearing_MPa": 126,
+    "plastic_use": 0.8
+   },
+   "shoulder pin (package A), per side": {
+    "force_kN": 2830,
+    "d_mm": 160.0,
+    "bend_MPa": 289,
+    "shear_MPa": 115,
+    "boss_bearing_MPa": 159,
+    "inner_cheek_kN": 1728,
+    "outer_cheek_kN": 1103
+   }
   },
-  {
-   "plate": "lower plate",
-   "mid_MPa": 205,
-   "face_MPa": 249,
-   "yield_MPa": 650,
-   "pose": "r5.05 z6.0"
-  },
-  {
-   "plate": "wrist boss",
-   "mid_MPa": 131,
-   "face_MPa": 312,
-   "yield_MPa": 650,
-   "pose": "r5.05 z6.0"
-  },
-  {
-   "plate": "side plate",
-   "mid_MPa": 132,
-   "face_MPa": 376,
-   "yield_MPa": 690,
-   "pose": "r5.05 z6.0"
-  },
-  {
-   "plate": "ledge",
-   "mid_MPa": 102,
-   "face_MPa": 211,
-   "yield_MPa": 690,
-   "pose": "work r4.6 z2.5"
-  },
-  {
-   "plate": "side pocket",
-   "mid_MPa": 78,
-   "face_MPa": 147,
-   "yield_MPa": 690,
-   "pose": "r5.32 z6.0"
-  },
-  {
-   "plate": "top plate",
-   "mid_MPa": 70,
-   "face_MPa": 193,
-   "yield_MPa": 690,
-   "pose": "work r4.8 z6.0"
-  },
-  {
-   "plate": "cutter flange",
-   "mid_MPa": 61,
-   "face_MPa": 173,
-   "yield_MPa": 690,
-   "pose": "r5.32 z6.0"
-  },
-  {
-   "plate": "flange upstand",
-   "mid_MPa": 60,
-   "face_MPa": 229,
-   "yield_MPa": 690,
-   "pose": "r5.32 z6.0"
+  "bores": {
+   "lift cross tube bending": 99,
+   "net section beside bore, elbow boss": 115,
+   "wrist boss": 78,
+   "tilt boss": 79,
+   "tail boss": 70,
+   "tilt base boss": 76,
+   "cylinder base boss": 47,
+   "shoulder boss": 137
   }
- ]
+ },
+ "302 kN": {
+  "forces": {
+   "W": [
+    1497,
+    "r4.4 z3.0"
+   ],
+   "E": [
+    1870,
+    "r5.32 z6.0"
+   ],
+   "S": [
+    3127,
+    "r5.32 z0.425"
+   ],
+   "lift push": [
+    1440,
+    "r5.32 z0.425",
+    458
+   ],
+   "stick pull": [
+    1491,
+    "r4.4 z3.0",
+    539
+   ],
+   "tilt pull": [
+    1485,
+    "r4.4 z3.0",
+    497
+   ],
+   "tilt push": [
+    1325,
+    "work r4.6 z2.5",
+    293
+   ],
+   "stick push": [
+    1258,
+    "r4.4 z3.0",
+    237
+   ],
+   "lift pull": [
+    1026,
+    "high_side_R",
+    640
+   ]
+  },
+  "share_of_cases_over_380_bar": 0.113,
+  "pins": {
+   "stick cylinder base": {
+    "force_kN": 1491,
+    "d_mm": 160.0,
+    "bend_MPa": 489,
+    "shear_MPa": 66,
+    "eye_bearing_MPa": 62,
+    "boss_bearing_MPa": 48,
+    "plastic_use": 0.46
+   },
+   "stick tail": {
+    "force_kN": 1491,
+    "d_mm": 150.0,
+    "bend_MPa": 410,
+    "shear_MPa": 79,
+    "eye_bearing_MPa": 66,
+    "boss_bearing_MPa": 62,
+    "plastic_use": 0.4
+   },
+   "tilt base": {
+    "force_kN": 1485,
+    "d_mm": 140.0,
+    "bend_MPa": 524,
+    "shear_MPa": 95,
+    "eye_bearing_MPa": 76,
+    "boss_bearing_MPa": 66,
+    "plastic_use": 0.52
+   },
+   "tilt load pin": {
+    "force_kN": 1485,
+    "d_mm": 150.0,
+    "bend_MPa": 578,
+    "shear_MPa": 94,
+    "eye_bearing_MPa": 71,
+    "boss_bearing_MPa": 64,
+    "plastic_use": 0.57
+   },
+   "lift stub": {
+    "force_kN": 1440,
+    "d_mm": 140.0,
+    "bend_MPa": 619,
+    "shear_MPa": 143,
+    "eye_bearing_MPa": 94,
+    "boss_bearing_MPa": 54,
+    "plastic_use": 0.6
+   },
+   "elbow": {
+    "force_kN": 1870,
+    "d_mm": 150.0,
+    "bend_MPa": 620,
+    "shear_MPa": 197,
+    "eye_bearing_MPa": 125,
+    "boss_bearing_MPa": 183,
+    "plastic_use": 0.67
+   },
+   "wrist load pin": {
+    "force_kN": 1497,
+    "d_mm": 140.0,
+    "bend_MPa": 759,
+    "shear_MPa": 265,
+    "eye_bearing_MPa": 107,
+    "boss_bearing_MPa": 141,
+    "plastic_use": 0.89
+   },
+   "shoulder pin (package A), per side": {
+    "force_kN": 3127,
+    "d_mm": 160.0,
+    "bend_MPa": 319,
+    "shear_MPa": 127,
+    "boss_bearing_MPa": 176,
+    "inner_cheek_kN": 1909,
+    "outer_cheek_kN": 1218
+   }
+  },
+  "bores": {
+   "lift cross tube bending": 108,
+   "net section beside bore, elbow boss": 127,
+   "wrist boss": 86,
+   "tilt boss": 88,
+   "tail boss": 78,
+   "tilt base boss": 84,
+   "cylinder base boss": 51,
+   "shoulder boss": 151
+  }
+ }
 }

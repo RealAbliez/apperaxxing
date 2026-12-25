@@ -1,67 +1,67 @@
 {
  "reach": {
-  "pairs": 426,
-  "boxes_touch": 48,
+  "pairs": 457,
+  "boxes_touch": 51,
   "overlap_mm3": {}
  },
  "high": {
-  "pairs": 426,
-  "boxes_touch": 48,
+  "pairs": 457,
+  "boxes_touch": 52,
   "overlap_mm3": {}
  },
  "walking": {
-  "pairs": 426,
-  "boxes_touch": 48,
+  "pairs": 457,
+  "boxes_touch": 52,
   "overlap_mm3": {}
  },
  "r4.4 z1.0": {
-  "pairs": 426,
-  "boxes_touch": 47,
+  "pairs": 457,
+  "boxes_touch": 51,
   "overlap_mm3": {}
  },
  "r5.32 z6.0": {
-  "pairs": 426,
-  "boxes_touch": 49,
+  "pairs": 457,
+  "boxes_touch": 51,
   "overlap_mm3": {}
  },
  "range -3/-101/-53": {
-  "pairs": 426,
-  "boxes_touch": 52,
+  "pairs": 457,
+  "boxes_touch": 55,
   "overlap_mm3": {}
  },
  "range -3/-101/-11": {
-  "pairs": 426,
-  "boxes_touch": 53,
-  "overlap_mm3": {}
- },
- "range -3/-22/-53": {
-  "pairs": 426,
-  "boxes_touch": 53,
-  "overlap_mm3": {}
- },
- "range -3/-22/-11": {
-  "pairs": 426,
+  "pairs": 457,
   "boxes_touch": 57,
   "overlap_mm3": {}
  },
+ "range -3/-22/-53": {
+  "pairs": 457,
+  "boxes_touch": 58,
+  "overlap_mm3": {}
+ },
+ "range -3/-22/-11": {
+  "pairs": 457,
+  "boxes_touch": 61,
+  "overlap_mm3": {}
+ },
  "range 78/-101/-53": {
-  "pairs": 426,
-  "boxes_touch": 47,
-  "overlap_mm3": {}
- },
- "range 78/-101/-11": {
-  "pairs": 426,
-  "boxes_touch": 52,
-  "overlap_mm3": {}
- },
- "range 78/-22/-53": {
-  "pairs": 426,
+  "pairs": 457,
   "boxes_touch": 50,
   "overlap_mm3": {}
  },
+ "range 78/-101/-11": {
+  "pairs": 457,
+  "boxes_touch": 56,
+  "overlap_mm3": {}
+ },
+ "range 78/-22/-53": {
+  "pairs": 457,
+  "boxes_touch": 54,
+  "overlap_mm3": {}
+ },
  "range 78/-22/-11": {
-  "pairs": 426,
-  "boxes_touch": 55,
+  "pairs": 457,
+  "boxes_touch": 59,
   "overlap_mm3": {}
  }
 }

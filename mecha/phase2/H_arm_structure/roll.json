@@ -1,41 +1,41 @@
 {
  "walking, boom at 66.5 deg; 1.6 MN any direction; at the elbow": {
   "section": [
-   0.41,
+   0.34,
    [
-    -740.0,
-    -1411.0,
-    148.0
+    -908.0,
+    1302.0,
+    204.0
    ]
   ],
   "shoulder_boss": [
-   0.48,
+   0.6,
    [
-    -732.0,
-    1422.0,
-    36.0
+    684.0,
+    1447.0,
+    12.0
    ]
   ],
   "shoulder_pin": [
-   0.77,
+   1.14,
    [
-    -732.0,
-    1422.0,
-    36.0
+    684.0,
+    1447.0,
+    12.0
    ]
   ],
   "shoulder kN a side": [
-   7977,
+   8093,
    [
-    -732.0,
-    1422.0,
-    36.0
+    684.0,
+    1447.0,
+    12.0
    ]
   ],
   "lift push if locked, kN each": [
    3156,
    1004,
-   "stub pin 0.67, rod 0.00, buckling 0.52",
+   "stub pin 1.18, rod 0.00, buckling 0.52",
    [
     1474.0,
     41.0,
@@ -45,7 +45,7 @@
   "lift pull if locked, kN each": [
    3156,
    1970,
-   "stub pin 0.67, rod 0.41, buckling 0.00",
+   "stub pin 1.18, rod 0.41, buckling 0.00",
    [
     -1454.0,
     -9.0,
@@ -55,15 +55,15 @@
  },
  "walking, boom at 66.5 deg; 1.6 MN any direction; at the middle": {
   "section": [
-   0.24,
+   0.22,
    [
-    1062.0,
-    -1179.0,
-    -204.0
+    1353.0,
+    760.0,
+    -388.0
    ]
   ],
   "shoulder_boss": [
-   0.25,
+   0.31,
    [
     684.0,
     1447.0,
@@ -71,7 +71,7 @@
    ]
   ],
   "shoulder_pin": [
-   0.39,
+   0.58,
    [
     684.0,
     1447.0,
@@ -79,7 +79,7 @@
    ]
   ],
   "shoulder kN a side": [
-   4064,
+   4122,
    [
     684.0,
     1447.0,
@@ -89,7 +89,7 @@
   "lift push if locked, kN each": [
    1578,
    502,
-   "stub pin 0.33, rod 0.00, buckling 0.26",
+   "stub pin 0.59, rod 0.00, buckling 0.26",
    [
     1474.0,
     41.0,
@@ -99,7 +99,7 @@
   "lift pull if locked, kN each": [
    1578,
    985,
-   "stub pin 0.33, rod 0.21, buckling 0.00",
+   "stub pin 0.59, rod 0.21, buckling 0.00",
    [
     -1454.0,
     -9.0,
@@ -109,7 +109,7 @@
  },
  "walking, boom at 66.5 deg; forces from the roll runs; at the elbow": {
   "section": [
-   0.15,
+   0.13,
    [
     -767.0,
     360.0,
@@ -117,7 +117,7 @@
    ]
   ],
   "shoulder_boss": [
-   0.17,
+   0.22,
    [
     -767.0,
     360.0,
@@ -125,7 +125,7 @@
    ]
   ],
   "shoulder_pin": [
-   0.27,
+   0.4,
    [
     -767.0,
     360.0,
@@ -133,7 +133,7 @@
    ]
   ],
   "shoulder kN a side": [
-   2858,
+   2887,
    [
     -767.0,
     360.0,
@@ -143,7 +143,7 @@
   "lift push if locked, kN each": [
    1052,
    335,
-   "stub pin 0.22, rod 0.00, buckling 0.17",
+   "stub pin 0.39, rod 0.00, buckling 0.17",
    [
     341.0,
     -32.0,
@@ -153,7 +153,7 @@
   "lift pull if locked, kN each": [
    865,
    540,
-   "stub pin 0.18, rod 0.11, buckling 0.00",
+   "stub pin 0.32, rod 0.11, buckling 0.00",
    [
     -891.0,
     -4.0,
@@ -163,15 +163,15 @@
  },
  "boom against its upper stop, 78.2 deg; 1.6 MN any direction; at the elbow": {
   "section": [
-   0.43,
+   0.36,
    [
-    -925.0,
-    -1305.0,
-    -20.0
+    1138.0,
+    1124.0,
+    -52.0
    ]
   ],
   "shoulder_boss": [
-   0.5,
+   0.62,
    [
     684.0,
     1447.0,
@@ -179,7 +179,7 @@
    ]
   ],
   "shoulder_pin": [
-   0.79,
+   1.16,
    [
     684.0,
     1447.0,
@@ -187,7 +187,7 @@
    ]
   ],
   "shoulder kN a side": [
-   8184,
+   8301,
    [
     684.0,
     1447.0,
@@ -197,7 +197,7 @@
   "lift push if locked, kN each": [
    3586,
    1141,
-   "stub pin 0.76, rod 0.00, buckling 0.65",
+   "stub pin 1.34, rod 0.00, buckling 0.65",
    [
     1559.0,
     -86.0,
@@ -207,7 +207,7 @@
   "lift pull if locked, kN each": [
    3581,
    2235,
-   "stub pin 0.76, rod 0.47, buckling 0.00",
+   "stub pin 1.34, rod 0.47, buckling 0.00",
    [
     -1582.0,
     71.0,
@@ -217,15 +217,15 @@
  },
  "boom against its upper stop, 78.2 deg; 1.6 MN any direction; at the middle": {
   "section": [
-   0.25,
+   0.24,
    [
-    1138.0,
-    1124.0,
-    -52.0
+    1451.0,
+    664.0,
+    -116.0
    ]
   ],
   "shoulder_boss": [
-   0.25,
+   0.31,
    [
     669.0,
     -1443.0,
@@ -233,7 +233,7 @@
    ]
   ],
   "shoulder_pin": [
-   0.4,
+   0.59,
    [
     669.0,
     -1443.0,
@@ -241,7 +241,7 @@
    ]
   ],
   "shoulder kN a side": [
-   4152,
+   4210,
    [
     669.0,
     -1443.0,
@@ -251,7 +251,7 @@
   "lift push if locked, kN each": [
    1793,
    571,
-   "stub pin 0.38, rod 0.00, buckling 0.33",
+   "stub pin 0.67, rod 0.00, buckling 0.33",
    [
     1559.0,
     -86.0,
@@ -261,7 +261,7 @@
   "lift pull if locked, kN each": [
    1790,
    1117,
-   "stub pin 0.38, rod 0.23, buckling 0.00",
+   "stub pin 0.67, rod 0.23, buckling 0.00",
    [
     -1582.0,
     71.0,
@@ -271,7 +271,7 @@
  },
  "boom against its upper stop, 78.2 deg; forces from the roll runs; at the elbow": {
   "section": [
-   0.19,
+   0.17,
    [
     -767.0,
     360.0,
@@ -279,7 +279,7 @@
    ]
   ],
   "shoulder_boss": [
-   0.21,
+   0.26,
    [
     -767.0,
     360.0,
@@ -287,7 +287,7 @@
    ]
   ],
   "shoulder_pin": [
-   0.33,
+   0.49,
    [
     -767.0,
     360.0,
@@ -295,7 +295,7 @@
    ]
   ],
   "shoulder kN a side": [
-   3437,
+   3466,
    [
     -767.0,
     360.0,
@@ -305,7 +305,7 @@
   "lift push if locked, kN each": [
    1002,
    319,
-   "stub pin 0.21, rod 0.00, buckling 0.18",
+   "stub pin 0.37, rod 0.00, buckling 0.18",
    [
     341.0,
     -32.0,
@@ -315,7 +315,7 @@
   "lift pull if locked, kN each": [
    1523,
    951,
-   "stub pin 0.32, rod 0.20, buckling 0.00",
+   "stub pin 0.57, rod 0.20, buckling 0.00",
    [
     -891.0,
     -4.0,
@@ -325,15 +325,15 @@
  },
  "boom sunk to 30 deg; 1.6 MN any direction; at the elbow": {
   "section": [
-   0.39,
+   0.32,
    [
-    411.0,
-    1452.0,
-    -532.0
+    -623.0,
+    -1352.0,
+    588.0
    ]
   ],
   "shoulder_boss": [
-   0.47,
+   0.59,
    [
     380.0,
     -1492.0,
@@ -341,7 +341,7 @@
    ]
   ],
   "shoulder_pin": [
-   0.75,
+   1.11,
    [
     380.0,
     -1492.0,
@@ -349,7 +349,7 @@
    ]
   ],
   "shoulder kN a side": [
-   7802,
+   7922,
    [
     380.0,
     -1492.0,
@@ -359,7 +359,7 @@
   "lift push if locked, kN each": [
    2644,
    842,
-   "stub pin 0.56, rod 0.00, buckling 0.29",
+   "stub pin 0.99, rod 0.00, buckling 0.29",
    [
     885.0,
     53.0,
@@ -369,7 +369,7 @@
   "lift pull if locked, kN each": [
    2650,
    1654,
-   "stub pin 0.56, rod 0.34, buckling 0.00",
+   "stub pin 0.99, rod 0.34, buckling 0.00",
    [
     -809.0,
     21.0,
@@ -379,15 +379,15 @@
  },
  "boom sunk to 30 deg; 1.6 MN any direction; at the middle": {
   "section": [
-   0.23,
+   0.21,
    [
-    -607.0,
-    1277.0,
-    748.0
+    764.0,
+    950.0,
+    -1036.0
    ]
   ],
   "shoulder_boss": [
-   0.24,
+   0.3,
    [
     -536.0,
     -1474.0,
@@ -395,7 +395,7 @@
    ]
   ],
   "shoulder_pin": [
-   0.38,
+   0.56,
    [
     -536.0,
     -1474.0,
@@ -403,7 +403,7 @@
    ]
   ],
   "shoulder kN a side": [
-   3968,
+   4028,
    [
     -536.0,
     -1474.0,
@@ -413,7 +413,7 @@
   "lift push if locked, kN each": [
    1322,
    421,
-   "stub pin 0.28, rod 0.00, buckling 0.14",
+   "stub pin 0.49, rod 0.00, buckling 0.14",
    [
     885.0,
     53.0,
@@ -423,7 +423,7 @@
   "lift pull if locked, kN each": [
    1325,
    827,
-   "stub pin 0.28, rod 0.17, buckling 0.00",
+   "stub pin 0.49, rod 0.17, buckling 0.00",
    [
     -809.0,
     21.0,
@@ -433,7 +433,7 @@
  },
  "boom sunk to 30 deg; forces from the roll runs; at the elbow": {
   "section": [
-   0.13,
+   0.11,
    [
     75.0,
     -374.0,
@@ -441,33 +441,33 @@
    ]
   ],
   "shoulder_boss": [
-   0.15,
+   0.18,
    [
-    75.0,
-    -374.0,
-    -528.0
+    61.0,
+    378.0,
+    -527.0
    ]
   ],
   "shoulder_pin": [
-   0.23,
+   0.34,
    [
-    75.0,
-    -374.0,
-    -528.0
+    61.0,
+    378.0,
+    -527.0
    ]
   ],
   "shoulder kN a side": [
-   2414,
+   2444,
    [
-    75.0,
-    -374.0,
-    -528.0
+    61.0,
+    378.0,
+    -527.0
    ]
   ],
   "lift push if locked, kN each": [
    1238,
    394,
-   "stub pin 0.26, rod 0.00, buckling 0.13",
+   "stub pin 0.46, rod 0.00, buckling 0.13",
    [
     -307.0,
     -2.0,
@@ -477,7 +477,7 @@
   "lift pull if locked, kN each": [
    81,
    26,
-   "stub pin 0.02, rod 0.00, buckling 0.01",
+   "stub pin 0.03, rod 0.00, buckling 0.01",
    [
     -1.0,
     9.0,

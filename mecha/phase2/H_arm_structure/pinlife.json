@@ -1,0 +1,100 @@
+{
+ "stick cylinder base nominal": {
+  "part method, contact factor 1.5, life_h": 28146,
+  "part method, contact factor 2.0, life_h": 2163,
+  "plate class 160, life_h": 215,
+  "largest range, MPa": 284,
+  "largest stress, MPa": 280
+ },
+ "lift stub nominal": {
+  "part method, contact factor 1.5, life_h": 4731,
+  "part method, contact factor 2.0, life_h": 481,
+  "plate class 160, life_h": 145,
+  "largest range, MPa": 316,
+  "largest stress, MPa": 355
+ },
+ "elbow nominal": {
+  "part method, contact factor 1.5, life_h": 700293,
+  "part method, contact factor 2.0, life_h": 52581,
+  "plate class 160, life_h": 649,
+  "largest range, MPa": 190,
+  "largest stress, MPa": 193
+ },
+ "stick tail nominal": {
+  "part method, contact factor 1.5, life_h": 165986,
+  "part method, contact factor 2.0, life_h": 12463,
+  "plate class 160, life_h": 448,
+  "largest range, MPa": 236,
+  "largest stress, MPa": 234
+ },
+ "tilt base nominal": {
+  "part method, contact factor 1.5, life_h": 12925,
+  "part method, contact factor 2.0, life_h": 1052,
+  "plate class 160, life_h": 157,
+  "largest range, MPa": 318,
+  "largest stress, MPa": 309
+ },
+ "wrist load pin nominal": {
+  "part method, contact factor 1.5, life_h": 14827,
+  "part method, contact factor 2.0, life_h": 1151,
+  "plate class 160, life_h": 155,
+  "largest range, MPa": 277,
+  "largest stress, MPa": 279
+ },
+ "tilt load pin nominal": {
+  "part method, contact factor 1.5, life_h": 6409,
+  "part method, contact factor 2.0, life_h": 585,
+  "plate class 160, life_h": 128,
+  "largest range, MPa": 346,
+  "largest stress, MPa": 335
+ },
+ "stick cylinder base damp5": {
+  "part method, contact factor 1.5, life_h": 16351,
+  "part method, contact factor 2.0, life_h": 1322,
+  "plate class 160, life_h": 164,
+  "largest range, MPa": 313,
+  "largest stress, MPa": 289
+ },
+ "lift stub damp5": {
+  "part method, contact factor 1.5, life_h": 3018,
+  "part method, contact factor 2.0, life_h": 351,
+  "plate class 160, life_h": 116,
+  "largest range, MPa": 350,
+  "largest stress, MPa": 361
+ },
+ "elbow damp5": {
+  "part method, contact factor 1.5, life_h": 399260,
+  "part method, contact factor 2.0, life_h": 29978,
+  "plate class 160, life_h": 497,
+  "largest range, MPa": 210,
+  "largest stress, MPa": 201
+ },
+ "stick tail damp5": {
+  "part method, contact factor 1.5, life_h": 97399,
+  "part method, contact factor 2.0, life_h": 7357,
+  "plate class 160, life_h": 346,
+  "largest range, MPa": 259,
+  "largest stress, MPa": 241
+ },
+ "tilt base damp5": {
+  "part method, contact factor 1.5, life_h": 7799,
+  "part method, contact factor 2.0, life_h": 685,
+  "plate class 160, life_h": 120,
+  "largest range, MPa": 347,
+  "largest stress, MPa": 318
+ },
+ "wrist load pin damp5": {
+  "part method, contact factor 1.5, life_h": 8570,
+  "part method, contact factor 2.0, life_h": 715,
+  "plate class 160, life_h": 117,
+  "largest range, MPa": 299,
+  "largest stress, MPa": 288
+ },
+ "tilt load pin damp5": {
+  "part method, contact factor 1.5, life_h": 3916,
+  "part method, contact factor 2.0, life_h": 404,
+  "plate class 160, life_h": 98,
+  "largest range, MPa": 378,
+  "largest stress, MPa": 345
+ }
+}

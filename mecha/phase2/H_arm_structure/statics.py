@@ -5,7 +5,7 @@ MF=HERE/'masses.json'
 MASS=json.load(open(MF)) if MF.exists() else dict(boom=dict(kg=2700,cg=[1.25,0]),stick=dict(kg=1500,cg=[.3,.05]),hitch=dict(kg=620,cg=[.05,.12]),cutter=dict(kg=3650,cg=[LT-.75,EO]),lift=dict(kg=378),stickcyl=dict(kg=690),tiltcyl=dict(kg=305),hoses=dict(kg=250,cg=[1.55,.3]),guards=dict(kg=120,cg=[.5,.3]))
 GROW=1.15
 v3=lambda p,y=0.: np.array([p[0],y,p[1]],float)
-BW=dict(W=.2358,E=.266,S=.2895); PJ=dict(W=('tilt','tool','stick'),E=('stick','stick','boom'),S=('lift','boom','torso'))
+BW=dict(W=.2358,E=.266,S=.2845); PJ=dict(W=('tilt','tool','stick'),E=('stick','stick','boom'),S=('lift','boom','torso'))
 def bodies(q,g):
     """(body, mass kg, point) with each cylinder split between its two pins"""
     a=dict(boom=(g['S'],q[0]),stick=(g['E'],q[1]),tool=(g['W'],q[2])); at=lambda n,b:loc(*a[b],MASS[n]['cg']); m=MASS

@@ -60,12 +60,6 @@
 "slew": 40
 },
 {
-"pair": "stick / hip frame",
-"gap_mm": 70,
-"pose": "r5.32 z0.425",
-"slew": -20
-},
-{
 "pair": "cutter pressure hose DN38 / leg R1",
 "gap_mm": 71,
 "pose": "r4.4 z0.425",
@@ -90,16 +84,22 @@
 "slew": -30
 },
 {
-"pair": "wrist load pins / leg L1",
+"pair": "wrist load pin / leg L1",
 "gap_mm": 103,
 "pose": "r4.4 z0.425",
 "slew": 30
 },
 {
-"pair": "wrist load pins / leg R1",
+"pair": "wrist load pin / leg R1",
 "gap_mm": 103,
 "pose": "r4.4 z0.425",
 "slew": -30
+},
+{
+"pair": "stick / hip frame",
+"gap_mm": 125,
+"pose": "r5.32 z0.425",
+"slew": 20
 },
 {
 "pair": "cutter pressure hose DN38 / hip frame",
@@ -132,28 +132,28 @@
 "slew": 30
 },
 {
-"pair": "wrist load pins / hip frame",
-"gap_mm": 168,
+"pair": "wrist load pin / hip frame",
+"gap_mm": 166,
 "pose": "r5.32 z0.425",
 "slew": -20
 },
 {
+"pair": "boom / hip frame",
+"gap_mm": 221,
+"pose": "r5.32 z0.425",
+"slew": 0
+},
+{
 "pair": "lift rod L / hip frame",
-"gap_mm": 245,
+"gap_mm": 243,
 "pose": "r5.32 z0.425",
 "slew": -40
 },
 {
 "pair": "lift rod R / hip frame",
-"gap_mm": 245,
+"gap_mm": 243,
 "pose": "r5.32 z0.425",
 "slew": 40
-},
-{
-"pair": "boom / hip frame",
-"gap_mm": 261,
-"pose": "r5.32 z0.425",
-"slew": 0
 },
 {
 "pair": "lift pins / hip frame",
@@ -163,13 +163,13 @@
 },
 {
 "pair": "boom / leg L1",
-"gap_mm": 445,
+"gap_mm": 407,
 "pose": "r5.32 z0.425",
 "slew": 30
 },
 {
 "pair": "boom / leg R1",
-"gap_mm": 445,
+"gap_mm": 407,
 "pose": "r5.32 z0.425",
 "slew": -30
 },
@@ -234,38 +234,56 @@
 "slew": -30
 },
 {
+"pair": "elbow keepers / hip frame",
+"gap_mm": 644,
+"pose": "r5.32 z0.425",
+"slew": -30
+},
+{
 "pair": "lift cylinder L / leg R1",
-"gap_mm": 634,
+"gap_mm": 650,
 "pose": "r5.32 z0.425",
 "slew": -30
 },
 {
 "pair": "lift cylinder R / leg L1",
-"gap_mm": 634,
+"gap_mm": 650,
 "pose": "r5.32 z0.425",
 "slew": 30
 },
 {
+"pair": "elbow keepers / leg L1",
+"gap_mm": 651,
+"pose": "r5.32 z0.425",
+"slew": 40
+},
+{
+"pair": "elbow keepers / leg R1",
+"gap_mm": 651,
+"pose": "r5.32 z0.425",
+"slew": -40
+},
+{
 "pair": "lift cylinder L / leg L1",
-"gap_mm": 646,
+"gap_mm": 661,
 "pose": "r5.32 z0.425",
 "slew": 10
 },
 {
 "pair": "lift cylinder R / leg R1",
-"gap_mm": 646,
+"gap_mm": 661,
 "pose": "r5.32 z0.425",
 "slew": -10
 },
 {
 "pair": "tilt load pin / leg L1",
-"gap_mm": 670,
+"gap_mm": 665,
 "pose": "r5.32 z0.425",
 "slew": 30
 },
 {
 "pair": "tilt load pin / leg R1",
-"gap_mm": 670,
+"gap_mm": 665,
 "pose": "r5.32 z0.425",
 "slew": -30
 },
@@ -295,7 +313,7 @@
 },
 {
 "pair": "tilt load pin / hip frame",
-"gap_mm": 727,
+"gap_mm": 722,
 "pose": "r5.32 z0.425",
 "slew": -20
 },
@@ -315,7 +333,7 @@
 "pair": "stick cylinder base pin / hip frame",
 "gap_mm": 1163,
 "pose": "r4.4 z4.5",
-"slew": 20
+"slew": -40
 },
 {
 "pair": "tilt base pin / leg L1",
@@ -385,14 +403,14 @@
 },
 {
 "pair": "stick cylinder base pin / leg L1",
-"gap_mm": 2598,
+"gap_mm": 2596,
 "pose": "r5.32 z0.425",
-"slew": 10
+"slew": 40
 },
 {
 "pair": "stick cylinder base pin / leg R1",
-"gap_mm": 2598,
+"gap_mm": 2596,
 "pose": "r5.32 z0.425",
-"slew": -10
+"slew": -40
 }
 ]

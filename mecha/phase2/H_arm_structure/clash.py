@@ -31,7 +31,7 @@ def objs(q,hose=True):
         for n,(P,r) in hose_lines(q).items(): v,t=capsule(P-np.array([AX*1e3,0,0]),r); add(n,bvh(v,t),np.eye(3),np.zeros(3))
     return o
 HOSE=[r[0] for r in H.RUN]; LINK={**FRAME}
-MATE=[{'lift cylinder L','lift rod L'},{'lift cylinder R','lift rod R'},{'stick cylinder','stick rod'},{'tilt cylinder','tilt rod'},{'lift pins','lift rod L'},{'lift pins','lift rod R'},{'boom','lift rod L'},{'boom','lift rod R'},{'boom','stick'},{'elbow pin','stick'},{'stick cylinder base pin','stick cylinder'},{'boom','stick cylinder'},{'tail pin','stick rod'},{'stick','stick rod'},{'tilt base pin','tilt cylinder'},{'stick','tilt cylinder'},{'stick','hitch'},{'stick','wrist load pins'},{'tilt load pin','tilt rod'},{'hitch','tilt rod'}]      # share a pin: the side gaps there are set by thrust washers
+MATE=[{'lift cylinder L','lift rod L'},{'lift cylinder R','lift rod R'},{'stick cylinder','stick rod'},{'tilt cylinder','tilt rod'},{'lift pins','lift rod L'},{'lift pins','lift rod R'},{'boom','lift rod L'},{'boom','lift rod R'},{'boom','stick'},{'elbow pin','stick'},{'stick cylinder base pin','stick cylinder'},{'boom','stick cylinder'},{'tail pin','stick rod'},{'stick','stick rod'},{'tilt base pin','tilt cylinder'},{'stick','tilt cylinder'},{'stick','hitch'},{'stick','wrist load pin'},{'tilt load pin','tilt rod'},{'hitch','tilt rod'}]      # share a pin: the side gaps there are set by thrust washers
 FIXED=[{'boom','torso shoulder cheeks'},{'boom','torso shoulder pins'},{'lift cylinder L','torso lift base'},{'lift cylinder R','torso lift base'},{'lift cylinder L','lift base pins'},{'lift cylinder R','lift base pins'}]
 def gap(a,b):
     if fcl.collide(a,b,fcl.CollisionRequest(),fcl.CollisionResult()): return 0.
