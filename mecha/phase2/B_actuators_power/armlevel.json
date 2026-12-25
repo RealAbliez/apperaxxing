@@ -84,78 +84,78 @@
  "level": {
   "2": {
    "seconds": 15.0,
-   "flow_l_min": 130,
-   "oil_l": 17.1,
+   "flow_l_min": 127,
+   "oil_l": 16.7,
    "tank_change_l": 0.1,
    "foot_travel_m": 0.2,
    "spare_mm": [
-    188,
-    177,
-    154,
-    283
+    136,
+    227,
+    136,
+    315
    ],
    "spare_lifted_mm": [
-    157,
-    206,
-    134,
-    312
+    104,
+    256,
+    118,
+    343
    ]
   },
   "3": {
    "seconds": 21.8,
-   "flow_l_min": 130,
-   "oil_l": 25.6,
+   "flow_l_min": 127,
+   "oil_l": 25.1,
    "tank_change_l": 0.2,
    "foot_travel_m": 0.3,
    "spare_mm": [
-    157,
-    148,
-    133,
-    253
+    104,
+    197,
+    117,
+    287
    ],
    "spare_lifted_mm": [
-    126,
-    177,
-    114,
-    283
+    73,
+    226,
+    101,
+    316
    ]
   },
   "4": {
    "seconds": 28.5,
-   "flow_l_min": 130,
-   "oil_l": 34.1,
+   "flow_l_min": 127,
+   "oil_l": 33.4,
    "tank_change_l": 0.4,
    "foot_travel_m": 0.41,
    "spare_mm": [
-    126,
-    119,
-    113,
-    222
+    73,
+    168,
+    100,
+    258
    ],
    "spare_lifted_mm": [
-    95,
-    148,
-    95,
-    253
+    43,
+    196,
+    85,
+    288
    ]
   },
   "5": {
    "seconds": 35.3,
-   "flow_l_min": 130,
-   "oil_l": 42.7,
-   "tank_change_l": 0.6,
+   "flow_l_min": 127,
+   "oil_l": 41.8,
+   "tank_change_l": 0.7,
    "foot_travel_m": 0.51,
    "spare_mm": [
-    94,
-    90,
-    94,
-    191
+    43,
+    138,
+    83,
+    229
    ],
    "spare_lifted_mm": [
-    64,
-    118,
-    78,
-    223
+    13,
+    167,
+    70,
+    259
    ]
   }
  },

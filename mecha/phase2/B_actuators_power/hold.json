@@ -67,7 +67,7 @@
   ]
  },
  "sf02_all": 5.3e-07,
- "yaw_left": 11,
+ "yaw_left": 13,
  "pf": {
   "NG32": [
    40,
@@ -94,17 +94,17 @@
   "level": [
    0.356,
    0.53,
-   0.63
+   0.61
   ],
   "25 deg up": [
-   0.581,
-   0.6,
-   0.66
+   0.558,
+   0.57,
+   0.65
   ],
   "25 deg down": [
-   0.593,
-   0.6,
-   0.64
+   0.565,
+   0.57,
+   0.65
   ]
  },
  "faults": [
@@ -125,25 +125,25 @@
  ],
  "runon": {
   "size-4 relief behind the orifice on the yaw rods": [
-   444,
-   161
+   495,
+   172
   ],
   "size-20 relief set 320 bar, 250 l/min, on the yaw rods": [
-   336,
-   165
+   339,
+   179
   ],
   "same, prefill valves shut in 0.10 s": [
-   336,
-   164
+   339,
+   177
   ],
   "same, prefill valves never shut": [
-   336,
-   165
+   339,
+   179
   ]
  },
  "yaw_stuck": [
-  253,
-  424
+  256,
+  430
  ],
  "arm": {
   "+5 %": [

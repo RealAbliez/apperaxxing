@@ -3,12 +3,13 @@ SI inside; flows returned in l/min, pressures in bar. Body moves at constant spe
 import sys,math,pathlib,numpy as np
 HERE=pathlib.Path(__file__).resolve().parent; sys.path[:0]=[str(HERE.parent/'common'),str(HERE.parent/'loads')]; sys.dont_write_bytecode=True
 from machine import f,P,ST,M; from legmodel import torques,area,ann,cyl_mass
-c=M(); l=c['leg_geometry']; K=c['leg_linkage']; g=9.81; KH=f.C['horiz_to_vert_leg_load']; H0=l['femur_joint_height_m']; Y0=l['nominal_reach_m']+l['coxa_m']; SHIFT=-c['gait']['body_shift_xy_per_phase'][0][0]; UPS=c['gait']['uphill_shift_m']
+c=M(); l=c['leg_geometry']; K=c['leg_linkage']; g=9.81; KH=f.C['horiz_to_vert_leg_load']; H0=l['femur_joint_height_m']-.17; Y0=l['nominal_reach_m']+l['coxa_m']; SHIFT=-c['gait']['body_shift_xy_per_phase'][0][0]; UPS=.30
+# H0: ankle ball below the hip pin, 1.53 m: the ball stands 0.17 m above the ground (D-50, INTERFACES P2-3.9). UPS: uphill shift 0.30 m on slopes (D-52, same). params.yaml still has 1.70 at ground level and 0.20
 A={k:area(K[k]['bore']) for k in K}; AN={k:A[k]-math.pi/4*(K[k]['rod']/1e3)**2 for k in K}   # m2
 GROW=1+f.C['mass_growth_allowance']
-# link masses kg before growth: package A results (femur 564, tibia 357, coxa 461, foot 226, pins 471, bearings 34) plus this package's share [A-B1: split of pins, cylinders and valves between links]
-CK={k:cyl_mass(K[k]['bore'],K[k]['stroke_m']) for k in K}
-LINK=dict(coxa=(461+235+34+CK['hip']+2*CK['yaw']*.5+80,.20),femur=(564+160+CK['hip']+.8*CK['knee']+45,1.00),tibia=(357+76+.2*CK['knee']+5,.90),foot=(226+30,1.80))
+# link masses kg before growth: package G results_mass.json, 2 787 kg a leg (femur 666, tibia 465, ankle forging 84, coxa 878, foot 272, pins 388, bearings 34; D-50) plus this package's share, cylinders with bored rods [A-B1: split of pins, cylinders and valves between links]
+CK={k:cyl_mass(K[k]['bore'],K[k]['stroke_m'])-dict(hip=33,knee=55,yaw=17)[k] for k in K}
+LINK=dict(coxa=(878+194+34+CK['hip']+2*CK['yaw']*.5+80,.20),femur=(666+132+CK['hip']+.8*CK['knee']+45,1.00),tibia=(465+63+.2*CK['knee']+5,.90),foot=(84+272+30,1.80))
 def clen(which,ang):   # pin-to-pin length; hip ang = femur angle th, knee ang = fold kn
     k=K[which]; a,b=k['base_arm_m'],k['lug_arm_m']; ph=(math.pi/2-ang if which=='hip' else math.pi-ang)+math.radians(k['offset_deg']); return np.sqrt(a*a+b*b-2*a*b*np.cos(ph))
 def darm(which,ang,e=1e-5): return (clen(which,ang+e)-clen(which,ang-e))/2/e        # dL/dangle, m

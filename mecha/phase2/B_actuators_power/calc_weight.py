@@ -138,6 +138,7 @@ def pose(r,z,b_):
     q=H.ik(r,z,math.radians(b_))
     if q is None: return None
     G_=H.geo(q); Ls=[H.length(G_,k) for k in JN]
+    if not H.LIM['joint_deg']['tool_to_stick'][0]<=math.degrees(q[2]-q[1])<=H.LIM['joint_deg']['tool_to_stick'][1]: return None   # outside, the tilt cylinder is past its dead point (package C, CR-C24)
     if any(not H.LIM[k]['pin_min']-.001<=x<=H.LIM[k]['pin_max']+.001 for k,x in zip(JN,Ls)): return None
     c_=AR.clearance(q,0.); return None if min(c_['frame'],c_['legs'],c_['cab'])<.10 or c_['ground']<-.03 or G_['tilt'][1][0]+.08>r+H.RD-.05 else (G_,Ls)
 for r in (4.4,4.6,4.75,4.9,5.05,5.2,5.3):
@@ -158,7 +159,7 @@ def jam(cb,cr,Q=None):
                     w=max(w,float(np.hypot(*v.T).max()))
         o.append(round(w,1))
     return o
-fb,fr_=np.array(FD['caps']['bore']),np.array(FD['caps']['rod']); ob,or_=fb+[.32,.5,.32],fr_+.2; nb,nr=np.minimum(fb,np.floor(qb*10)/10),np.minimum(fr_,np.floor(qr*10)/10); O['caps'].update(chosen_bore=nb.round(1).tolist(),chosen_rod=nr.round(1).tolist()); nB,nR=nb+[.32,.5,.32],nr+.2; O['jam']={'old arm, shared cap 12':FC.jam(ob,or_,12.32),'new arm, shared cap 12':jam(nB,nR,12.32),'new arm, shared cap 10':jam(nB,nR,10.32),'new arm, shared cap stuck open':jam(nB,nR)}
+fb,fr_=np.array(FD['caps']['bore']),np.array(FD['caps']['rod']); ob,or_=fb+[.32,.5,.32],fr_+.2; nb,nr=np.minimum(fb,np.floor(qb*10)/10),np.minimum(fr_,np.floor(qr*10)/10); O['caps'].update(chosen_bore=nb.round(1).tolist(),chosen_rod=nr.round(1).tolist()); nB,nR=nb+[.32,.5,.32],nr+.2; O['jam']={'old arm, shared cap 12':FC.jam(ob,or_,12.32),'new arm, shared cap 12':jam(nB,nR,12.32),'old arm, shared cap stuck open':FC.jam(ob,or_),'new arm, shared cap stuck open':jam(nB,nR)}
 with contextlib.redirect_stdout(io.StringIO()): AR.RELIEF_BAR=(130,58,130,122,99,75); import limiter as LM
 pk={}
 for k,v in O['jam'].items(): pk[k]=max(float(LM.R(LM.run(v[2]/1e3,gap=g_,delay=.06,trip=96e3,fixed=True,ucs=u_)[2]).max()) for g_ in (None,.01,.03) for u_ in (100.,300.))
@@ -173,8 +174,8 @@ def down(L,ab,arr,Q,v,fb,fr_):
 nan=[np.nan]*3; fo=lambda r,z,b_:nan if (x:=FC.feas(r,z,b_,0.)) is None else x; fn=lambda r,z,b_:nan if (x:=pose(r,z,b_)) is None else x[1]
 for nm,fx,ab,arr,cp_ in (('old arm',fo,FC.Ab,FC.Ar,(fb,fr_)),('new arm',fn,Ab,Ar,(nb,nr))):
     TT=[np.array([[fx(r,z,b_) for b_ in BG] for z in ZG],float) for r in (4.6,4.9)]
-    for Q in (11.68,9.68): O['descent_mm_s'][f'{nm}, shared cap {Q+.32:.0f}']=round(float(np.mean([down(t,ab,arr,Q,.013,*cp_) for t in TT])),2)
-print(f"  mean speed down the face when 13 mm/s is wanted, caps at the low end, pitch free to follow: {O['descent_mm_s']} mm/s. So the shared cap goes from 12 to 10 l/min; package C must rerun its output")
+    for Q in (11.68,): O['descent_mm_s'][f'{nm}, shared cap {Q+.32:.0f}']=round(float(np.mean([down(t,ab,arr,Q,.013,*cp_) for t in TT])),2)
+print(f"  mean speed down the face when 13 mm/s is wanted, caps at the low end, pitch free to follow: {O['descent_mm_s']} mm/s. The shared cap is 12 l/min again (D-46)")
 vol=sum(Ab[i]*H.LIM[k]['stroke'] for i,k in enumerate(JN))*1e3; volo=(OB*[1.056,1.117,.518]).sum()*1e3; O['arm_oil_l']=[round(volo),round(vol)]; print(f"  oil to fill all three bores: {volo:.0f} -> {vol:.0f} l. In 20 s the stick takes {Ab[1]*1.15*6e4/20:.0f} l/min, the tilt {Ab[2]*.40*6e4/20:.0f}, the lift pair {Ab[0]*1.04*6e4/20:.0f}: each inside one 200 l/min spool")
 RB,RP=(130,58,130),(122,99,75); print('  force at the present relief settings, kN, new against old: push',{k:f'{RB[i]*100*Ab[i]:.0f} ({RB[i]*100*OB[i]:.0f})' for i,k in enumerate(JN)},'pull',{k:f'{RP[i]*100*Ar[i]:.0f} ({RP[i]*100*OR[i]:.0f})' for i,k in enumerate(JN)},': the tilt pulls',f"{Ar[2]/OR[2]-1:.0%} harder at the same 75 bar; package H finds 255 kN of static push")
 lk={'lift push':1271e3/ar(.2)/1e5,'stick pull':1299e3/Ar[1]/1e5,'tilt pull':1290e3/Ar[2]/1e5}; print('  LOCKED at 260 kN:',{k:round(v) for k,v in lk.items()},'bar here; package H finds up to 541. The port reliefs RV9 sit between spool and holding valve, so they do NOT protect a locked cylinder. Request to package C: arm holding valves with their own relief on the cylinder side, 380 bar (M2 needs 275), and cylinders proof-tested at 525 bar. Rods pass at 541 bar and more (above); barrel hoop',round(54.1*(1.44+1)/.44),'MPa at 541 bar: tube of 480 MPa yield or better [A], factor 1.6')

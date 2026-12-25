@@ -1,5 +1,5 @@
 # Package B sources
-Grade A: read at source (maker's document). B: search excerpt or product listing. C: trade or distributor data. Read on 24 Dec 2026.
+Grade A: read at source (maker's document). B: search excerpt or product listing. C: trade or distributor data. Read on 24 and 25 Dec 2026.
 
 | ID | Source | Used for | Grade |
 |---|---|---|---|
@@ -49,10 +49,16 @@ Grade A: read at source (maker's document). B: search excerpt or product listing
 | S-B41 | Package H `design.py`, `statics.json`, `amplification.json`, `limits.json`, `report.md` (read only) | New arm geometry, cylinder forces, strokes, end-stop pulls | - |
 | S-B42 | Package A `spectrum.py` (read only) | Load spectrum of the leg steps for rod fatigue | - |
 | S-B43 | EN 10083-3 (34CrNiMo6+QT, 42CrMo4+QT), EN 1993-1-9, EN 1999-1-3, DIN 51524 and ISO 9120 (air release), 5083 and 5454 at 65 C, stainless 1.4301: from memory, not read | Yield, fatigue classes, air release time, tank alloys. **TO VERIFY at the standards** | C |
-| S-B44 | Danfoss 2CFRC60 sheet, BC479461952536en-000102, assets.danfoss.com | Hip limiter candidate, and the 56 l/min level caps in V3 (code 6, 6-60 l/min): fully adjustable, pressure-compensated, reverse free flow; 4-40 l/min (code 4) in steps of 1, 350 bar, 0.29 kg, cavity A7447. The curve bends below about 30 bar. **No accuracy, lowest pressure drop or stuck behaviour given** | A |
+| S-B44 | Danfoss 2CFRC60 sheet, BC479461952536en-000102, assets.danfoss.com | Limiters: code 4 (4-40 l/min) at 28 and 34, code 6 (6-60 l/min) at 44 and for the 56 l/min level caps in V3. Read from its curve: a setting of 40 falls to 37 between 40 and 300 bar, about +4 / -3 % around the middle: fully adjustable, pressure-compensated, reverse free flow; 4-40 l/min (code 4) in steps of 1, 350 bar, 0.29 kg, cavity A7447. The curve bends below about 30 bar. **No accuracy, lowest pressure drop or stuck behaviour given** | A |
 | S-B45 | Danfoss FAR1-16 sheet, BC479462311539en-000301, assets.danfoss.com | V3 caps: 3.8-114 l/min, 350 bar, +/-10 % at 30-114 l/min and 350 bar, reverse check opens at 1.7 bar, 0.67 kg, cavity SDC16-2 | A |
 | S-B46 | Danfoss FR5-10 sheet, BC479381670465en-000101, assets.danfoss.com | Option of two side by side: fixed, 0.4-23 l/min, 350 bar, +/-10 % above 5.7 l/min, 0.12 kg; control starts at about 10 bar at 13 l/min, read from the curve. One way only | A |
 | S-B47 | Package E `report.md`, `gate.py`, `fault_model.py`, `rubble.py` (read only; its poses were rerun from scratch without writing) | Hip limiter 26, height control 5 mm/s, 230 l/min; how its body moves on slopes | - |
 | S-B48 | Review E `REVIEW.md`, recheck 1 (read only) | 130 l/min condition for a jammed hip cartridge; loads with a jammed V3 cap | - |
+| S-B49 | Sun Hydraulics CKEB-XCN and CKIB-XCN, search excerpts of hydraspecma.com listings and third-party copies of the maker's sheets (maker pages not opened) | Second make for holding stage B. CKEB: 120 l/min, 350 bar, 3 to 1, cavity T-2A, 0.24 or 0.25 kg; opening 2 bar in one listing, 5 in another. CKIB: 480 l/min, 350 bar, 3 to 1, cavity T-19A; **its mass was not found**, its sister CKIF is 1.17 kg. Closing time, pilot volume and pressure loss not found | B / C |
+| S-B50 | HAWE D 7765 N (NBVP), search excerpts; onehydraulics.com listing | Seat valve NG6, 400 bar (250 for some symbols), 20 l/min, 3/2 way offered. Another variant is listed at USD 1 022. **Mass, switching time and the exact type code were not found** | B / C |
+| S-B51 | HYDAC DFZ sandwich filter, search excerpts of the maker's pages and a copy of its German sheet | 315 bar, size 30 with element 2.4 kg, element to 210 bar collapse (type BH/HC), indicator at 8 bar. 3 micron was seen in size 110, not in size 30 | B |
+| S-B52 | HYDAC AS 1200 AquaSensor, search excerpts | Water saturation 0 to 100 % and temperature, 4-20 mA, -0.5 to 50 bar; replaces AS 1000. Mass not found | B |
+| S-B53 | Rexroth RE 21468 (SV and SL, 4X), 2024-02, boschrexroth.com | Checked as second make and rejected: sizes 20 and 32 allow only 315 bar and weigh 4.7 and 7.8 kg in a subplate housing | A |
+| S-B54 | Packages C, E, G `report.md`, E `gait_starts.py`, H `limits.json` (read only; E's code run as a scratch copy) | Shared cap and jam loads, limits and fault loads, leg masses, poses with 0.30 m uphill shift, tool angle -53 to -11 deg | - |
 | S-E4, S-E9 | Package E register | Danfoss DST P92S; ISO 13849 method | see E |
 | S1, reviews C and D | Register in `sources/SOURCES.md` and Phase 1 reviews | Earlier swing figures | - |

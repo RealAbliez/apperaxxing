@@ -2,83 +2,83 @@
  "opt": {
   "DESIGN: X12, tandem pumps, 80 t": {
    "vmax": [
-    0.275,
-    0.107,
-    0.104
+    0.265,
+    0.106,
+    0.108
    ],
-   "kw275": 336,
-   "need": 188,
-   "hold": 190,
-   "p2": 450,
-   "share": 0.99
+   "kw275": 354,
+   "need": 215,
+   "hold": 191,
+   "p2": 442,
+   "share": 0.86
   },
   "the same parts at 76.5 t": {
    "vmax": [
-    0.275
+    0.265
    ],
-   "kw275": 332,
-   "need": 188,
-   "hold": 190,
-   "p2": 450,
-   "share": 0.99
+   "kw275": 350,
+   "need": 215,
+   "hold": 191,
+   "p2": 442,
+   "share": 0.86
   },
   "design of repair 3 (315 kW) at 80 t": {
    "vmax": [
     0.258
    ],
-   "kw275": 345,
-   "need": 188,
-   "hold": 172,
-   "p2": 456,
-   "share": 0.99
+   "kw275": 364,
+   "need": 215,
+   "hold": 173,
+   "p2": 447,
+   "share": 0.86
   },
   "X12 with a splitter box (3 % loss)": {
    "vmax": [
-    0.273
+    0.265
    ],
-   "kw275": 345,
-   "need": 188,
-   "hold": 190,
-   "p2": 450,
-   "share": 0.99
+   "kw275": 364,
+   "need": 215,
+   "hold": 191,
+   "p2": 442,
+   "share": 0.86
   },
   "Volvo TAD1385VE, 405 kW, tandem pumps, 1 710 rpm": {
    "vmax": [
-    0.275
+    0.265
    ],
-   "kw275": 336,
-   "need": 188,
-   "hold": 190,
-   "p2": 451,
-   "share": 0.99
+   "kw275": 355,
+   "need": 215,
+   "hold": 191,
+   "p2": 442,
+   "share": 0.86
   },
   "foot path even (rise in half the swing, same speed-up and slow-down)": {
    "vmax": [
-    0.259
+    0.254
    ],
-   "kw275": 373,
-   "need": 235,
-   "hold": 189,
-   "p2": 445,
-   "share": 0.99
-  },
-  "level limits 5 % wider: knee 69 l/min, yaw 62 mm/s (package E would have to agree)": {
-   "vmax": [
-    0.275
-   ],
-   "kw275": 334,
-   "need": 188,
+   "kw275": 383,
+   "need": 255,
    "hold": 190,
-   "p2": 450,
-   "share": 0.95
+   "p2": 436,
+   "share": 0.86
+  },
+  "level limits 5 % wider: knee 82 l/min, yaw 62 mm/s (package E would have to agree)": {
+   "vmax": [
+    0.265
+   ],
+   "kw275": 352,
+   "need": 215,
+   "hold": 191,
+   "p2": 442,
+   "share": 0.81
   }
  },
  "a275": {
-  "shaft": 335.9,
-  "rail_need": 187.5,
-  "rail_lo": 190.4,
-  "q_p2": 450.2,
-  "lim_share": 1.0
+  "shaft": 354.4,
+  "rail_need": 215.1,
+  "rail_lo": 190.8,
+  "q_p2": 441.5,
+  "lim_share": 0.9
  },
  "bar": {
   "hip W1": 259,
@@ -95,11 +95,11 @@
  "settled foot load after a lost leg": 372,
  "peak": 484,
  "pack": {
-  "DESIGN: Cummins X12 930 kg dry, tandem pumps": 6773,
-  "X12 and Liebherr PVG 450 D splitter, 288 kg, four drives, 500 kW": 7031,
-  "X12 at the maker's lower figure, 862 kg": 6705,
-  "Volvo TAD1385VE 1 267 kg wet, aftertreatment scaled to 405 kW [A], tandem pumps": 7137,
-  "Volvo and splitter PVG 450 D": 7395
+  "DESIGN: Cummins X12 930 kg dry, tandem pumps": 6870,
+  "X12 and Liebherr PVG 450 D splitter, 288 kg, four drives, 500 kW": 7128,
+  "X12 at the maker's lower figure, 862 kg": 6802,
+  "Volvo TAD1385VE 1 267 kg wet, aftertreatment scaled to 405 kW [A], tandem pumps": 7234,
+  "Volvo and splitter PVG 450 D": 7492
  },
  "tandem": [
   1596,

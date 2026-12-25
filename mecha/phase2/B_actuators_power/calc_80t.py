@@ -10,7 +10,7 @@ a=case('DESIGN: X12, tandem pumps, 80 t'); O['a275']={k:round(float(a[k]),1) for
 case('the same parts at 76.5 t',m=76.5,only=True); OLD=dict(rail_sw=190.,ac2_p0=145.,p_sw=182.,q_p3=195.,kw_p3=7.,eta_gear=.97,rpm=1.7); case('design of repair 3 (315 kW) at 80 t',315.,only=True,**OLD)
 BOX=dict(eta_gear=.97); case('X12 with a splitter box (3 % loss)',only=True,**BOX); case('Volvo TAD1385VE, 405 kW, tandem pumps, 1 710 rpm',405.,only=True,rpm=1.71,q_p3=.97*223*1710/1500)
 case('foot path even (rise in half the swing, same speed-up and slow-down)',only=True,path=dict(up=.5,rx=.325,rx2=.325))
-LMX={**B['lim'],'level':{**B['lim']['level'],'knee_out':69.,'yaw':62e-3*A['yaw']*6e4}}; case('level limits 5 % wider: knee 69 l/min, yaw 62 mm/s (package E would have to agree)',only=True,lim=LMX)
+LMX={**B['lim'],'level':{**B['lim']['level'],'knee_out':82.,'yaw':62e-3*A['yaw']*6e4}}; case('level limits 5 % wider: knee 82 l/min, yaw 62 mm/s (package E would have to agree)',only=True,lim=LMX)
 P_('2. PRESSURES AND FOOT LOADS, SCALED WITH THE WEIGHT'); PB=LD['joints']; bk=13.5*AN['hip']/2/A['hip']; O['bar']={}
 for nm,a,b,lm in (('hip W1',PB['pressure_bar_W1']['hip'],bk,332),('knee W1',PB['pressure_bar_W1']['knee'],0,332),('hip W4',PB['pressure_bar_W4']['hip'],bk,332),('knee W4',PB['pressure_bar_W4']['knee'],0,332),('yaw W1',PB['yaw_pressure_bar_W1'],0,304)): x=a*KF+b; O['bar'][nm]=round(x); print(f"  {nm}: {a+b:.0f} -> {x:.0f} bar; lowest relief opening {lm}, {(lm/x-1)*100:.0f} % above")
 print(f"  280 bar foothold rule: 387 kN becomes {387*KF:.0f}, so either footholds above {280/387/KF:.3f} bar per kN are refused (the straight gait needs 0.722: FAILS) or the rule moves to {280*KF:.0f} bar"); O['rule']=[round(387*KF),round(280/387/KF,3),round(280*KF)]

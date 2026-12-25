@@ -1,4 +1,4 @@
-# Package B bill of materials, params P2-1.0, INTERFACES P2-3.3, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
+# Package B bill of materials, params P2-1.0, INTERFACES P2-3.9, power group for an 80 t machine. The arm port reliefs are in the package C list. TS items are tests, not machine mass. All prices and lead times are engineering estimates, not quotations. null = unknown.
 items:
 - id: B-AC-01
   name: Accumulator 32 l, swing rail, precharge 160 bar
@@ -69,13 +69,13 @@ items:
   source: S-B38
   status: accumulator 5.4 kg from a listing, block 4 kg an estimate; TO VERIFY. Replaces C-HY-03
 - id: B-CO-01
-  name: Combined cooler 558 kW (oil 316 at 65 C tank and 35 C air in its own air stream, coolant 168, charge air 75), 4.1 m2 of core, reversible hydraulic fans
+  name: Combined cooler 578 kW (oil 335 at 65 C tank and 35 C air in its own air stream, coolant 168, charge air 75), 4.3 m2 of core, reversible hydraulic fans
   assembly: PW
   qty: 1
   make_or_buy: make to specification
   maker: KTR
   model: project-specific (KTR MMC class)
-  unit_mass_kg: 1203
+  unit_mass_kg: 1247
   unit_cost_gbp:
     value: 68000
     basis: engineering estimate, no quotation
@@ -258,6 +258,23 @@ items:
   supplier: HYDAC UK
   source: S-B38
   status: 'TO VERIFY: type code, size, loss at 10 l/min and 200 mm2/s; mass is an estimate. Replaces C-HY-02'
+- id: B-FI-02
+  name: Pilot filter 3 micron, no bypass, one in the supply of each pilot stage of each leg and two for LV1 to LV3, clogging switch, with cover plate (CR-E36)
+  assembly: PW
+  qty: 18
+  make_or_buy: buy
+  maker: HYDAC
+  model: DFZ BH/HC 30 .. 3 sandwich filter, 315 bar, element to 210 bar collapse
+  unit_mass_kg: 2.9
+  unit_cost_gbp:
+    value: 500
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: HYDAC UK
+  source: S-B51
+  status: 'filter 2.4 kg from an excerpt, plate 0.5 kg an estimate; TO VERIFY: 3 micron in size 30, loss with cold oil'
 - id: B-GD-01
   name: Walk-on cover over the valves on the rear crossing, 2.10 x 0.60 m, two hinged halves, aluminium
   assembly: AC
@@ -361,9 +378,9 @@ items:
   source: S-B3
   status: 'TO VERIFY: closing time, life at 0.68 million cycles'
 - id: B-LV-05
-  name: Holding check, pilot to open, 350 bar, 300 l/min, stages A and B, knee and rod ports
+  name: Holding check, pilot to open, 350 bar, 300 l/min, stage A of knee and rod ports, and hip rod 1
   assembly: LG
-  qty: 136
+  qty: 72
   make_or_buy: buy
   maker: Danfoss
   model: 4CK300 cartridge, cavity A6935
@@ -378,9 +395,9 @@ items:
   source: S-B4
   status: 'specified; TO VERIFY: closing time, reliability class'
 - id: B-LV-06
-  name: Holding check, pilot to open, 350 bar, 120 l/min, stages A and B, hip and yaw bores
+  name: Holding check, pilot to open, 350 bar, 120 l/min, stage A, hip and yaw bores
   assembly: LG
-  qty: 64
+  qty: 32
   make_or_buy: buy
   maker: Danfoss
   model: 4CK120 cartridge, cavity A877
@@ -418,20 +435,20 @@ items:
   make_or_buy: make
   maker: machined steel, own drawing
   model: none
-  unit_mass_kg: 6.7
+  unit_mass_kg: 7.83
   unit_cost_gbp:
-    value: 1400
+    value: 1500
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 12
     basis: engineering estimate, no quotation
   supplier: UK machinist
   source: A
-  status: design in Phase 3; mass is an estimate
+  status: design in Phase 3; mass is an estimate; two makes of valve, so two cavity types
 - id: B-LV-10
-  name: Pilot seat valve 3/2, SE1, SE2, WE1, WE2, coils without rectifier
+  name: Pilot seat valve 3/2, SE2 and WE2 (stage A), coils without rectifier
   assembly: PW
-  qty: 32
+  qty: 16
   make_or_buy: buy
   maker: Bosch Rexroth
   model: M-3SEW 6 (RE 22058)
@@ -639,8 +656,8 @@ items:
   assembly: LG
   qty: 56
   make_or_buy: buy
-  maker: Sun Hydraulics
-  model: candidate FCDB, 45 l/min, cavity T-5A
+  maker: Danfoss
+  model: '2CFRC60, cavity A7447, 0.29 kg: range code 4 (4-40) for hip 28, knee level part 34, knee rod 19 and 30; code 6 (6-60) for knee 44'
   unit_mass_kg: 0.3
   unit_cost_gbp:
     value: 150
@@ -648,9 +665,10 @@ items:
   lead_time_weeks:
     value: 8
     basis: engineering estimate, no quotation
-  supplier: Sun Hydraulics distributor
-  source: S-B28
-  status: 'TO VERIFY: type, pressure rating, lowest working pressure, mass (estimate)'
+  supplier: Danfoss Power Solutions distributor
+  source: S-B44
+  status: 'ranges specified; TO VERIFY with Danfoss: +/-5 % (its curve alone uses about +4/-3), start of control, flow when stuck open (hip at most 130). Second source:
+    Sun FCDB, 45 l/min, T-5A (S-B28)'
 - id: B-LV-25
   name: 'Flow limiter cartridge, same type: yaw bores, 8 per leg'
   assembly: PW
@@ -691,21 +709,21 @@ items:
   qty: 8
   make_or_buy: buy
   maker: Bosch Rexroth
-  model: LC 16 cartridge (RE 21004-01) with control cover
-  unit_mass_kg: 0.25
+  model: LC 16 cartridge (RE 21004-01) with control cover and closed-position switch, class LFA..E..QMG24 (RE 21015)
+  unit_mass_kg: 0.55
   unit_cost_gbp:
-    value: 350
+    value: 700
     basis: engineering estimate, no quotation
   lead_time_weeks:
     value: 10
     basis: engineering estimate, no quotation
   supplier: Bosch Rexroth
   source: S-B14
-  status: 'TO VERIFY: cover that blocks both ways'
+  status: 'switch added for CR-E36; TO VERIFY: cover that blocks both ways, cover code, mass of the switch (0.3 kg, estimate)'
 - id: B-LV-28
-  name: 'Pilot valve: LE, 8, central level pair LV1, LV2, and LV3'
+  name: 'Pilot valve: LE, 8, and central level pair LV1, LV2'
   assembly: PW
-  qty: 11
+  qty: 10
   make_or_buy: buy
   maker: Bosch Rexroth
   model: M-3SEW 6 (RE 22058)
@@ -855,6 +873,57 @@ items:
   supplier: UK machinist
   source: A
   status: mass is an estimate
+- id: B-LV-37
+  name: Holding check of another make, stage B (CR-E36), pilot to open 3 to 1, 350 bar, 120 l/min, hip and yaw bores
+  assembly: LG
+  qty: 32
+  make_or_buy: buy
+  maker: Sun Hydraulics
+  model: CKEB-XCN, cavity T-2A
+  unit_mass_kg: 0.25
+  unit_cost_gbp:
+    value: 160
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Sun Hydraulics distributor
+  source: S-B49
+  status: 'read in search excerpts only; TO VERIFY: closing time, pilot volume, pressure loss, opening pressure (2 or 5 bar listed), reliability class'
+- id: B-LV-38
+  name: Holding check of another make, stage B (CR-E36), pilot to open 3 to 1, 350 bar, 480 l/min, knee and rod ports
+  assembly: LG
+  qty: 64
+  make_or_buy: buy
+  maker: Sun Hydraulics
+  model: CKIB-XCN, cavity T-19A
+  unit_mass_kg: 1.17
+  unit_cost_gbp:
+    value: 320
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: Sun Hydraulics distributor
+  source: S-B49
+  status: 'mass is that of its sister CKIF; TO VERIFY: as B-LV-37'
+- id: B-LV-39
+  name: 'Pilot seat valve 3/2 of another make, NG6: SE1, WE1 of stage B and LV3 (CR-E36)'
+  assembly: PW
+  qty: 17
+  make_or_buy: buy
+  maker: HAWE
+  model: NBVP 16, 24 V DC, 400 bar, 20 l/min (D 7765 N)
+  unit_mass_kg: 1.5
+  unit_cost_gbp:
+    value: 800
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 10
+    basis: engineering estimate, no quotation
+  supplier: HAWE UK
+  source: S-B50
+  status: 'read in search excerpts only; TO VERIFY: type code of the 3/2 symbol, switching time, mass (estimate)'
 - id: B-OI-01
   name: Hydraulic oil HVLP 46, zinc-free, litres
   assembly: PW
@@ -992,6 +1061,23 @@ items:
   supplier: to be chosen
   source: A
   status: mass is an estimate
+- id: B-SN-03
+  name: Water-in-oil sensor, 4-20 mA, in the return line beside the particle counter of package E
+  assembly: PW
+  qty: 1
+  make_or_buy: buy
+  maker: HYDAC
+  model: AS 1200 AquaSensor
+  unit_mass_kg: 0.3
+  unit_cost_gbp:
+    value: 700
+    basis: engineering estimate, no quotation
+  lead_time_weeks:
+    value: 8
+    basis: engineering estimate, no quotation
+  supplier: HYDAC UK
+  source: S-B52
+  status: 'TO VERIFY: pressure rating (50 bar in one sheet), mass (estimate). The particle counter CS1000 is E-35 in package E'
 - id: B-TK-01
   name: Oil reservoir, 380 l of oil (shell for 480 l), stainless 1.4301 2.5 mm, pressed ribs every 220 mm, floor 1.2 x 0.8 m, two suction wells 200 mm deep, with
     return filters, breather, level and temperature sensors, heater

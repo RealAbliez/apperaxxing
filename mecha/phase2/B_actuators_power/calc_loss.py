@@ -6,7 +6,7 @@ mt,cg=f.masses(c,'walk'); KF=float(sys.argv[1])/(mt/1e3) if len(sys.argv)>1 else
 m=mt/1e3; W=m*9.81; h=float(cg[2]); LEAN=math.radians(21); ID=[x['id'] for x in c['legs']]; FT=np.array([x['foot'] for x in c['legs']],float); N4=LD['foot']['W4_leg_lost_static_vertical']; PB=LD['joints']['pressure_bar_W4']; 
 P_('1. A STANCE LEG IS LOST AT ONCE ON 25 DEG: DO THE RELIEFS OPEN, AND SHUT AGAIN?')
 SETL,PEAK,SENS=356.*KF,463.*KF,485.*KF      # kN: lead's restated case (package E's highest settled load over every released manoeuvre at the trip, and 1.3 x that); 485 kN of the old 373 kN case kept as a sensitivity
-RULE=280/387.; SHTRIP=.16; KW=PB['knee']/N4      # 280 bar rule as package E enforces it: bar per kN of foot load allowed at a foothold; uphill shift at its own trip; highest knee bar per kN (loads.json, worst reach)
+RULE=280/387.; SHTRIP=.26; KW=PB['knee']/N4      # 280 bar rule as package E enforces it: bar per kN of foot load allowed at a foothold; uphill shift at its own trip; highest knee bar per kN (loads.json, worst reach)
 print(f"  model: rigid machine {m:.1f} t, centre of mass {h:.2f} m high, box inertia as review A, on locked legs that only push, 5 % damping, lean 21 deg, uphill shift at its trip {SHTRIP} m; one leg lifted, then a second lost in no time")
 print(f"  rule: a foothold is refused if 387 kN there would pass 280 bar = {RULE:.3f} bar per kN at the hip. The worst reach of loads.json has {PB['hip']/N4:.3f} and is barred on slopes. Knee, any reach: {KW:.3f}")
 def setup(up,lose,az,KL):
