@@ -324,3 +324,119 @@ Own mesh and solver files, A's outlines as data, held at the ring seat, pins as 
 
 ## 6. Not checked
 Catcher stresses by an own model; cab roll-overs; lifting; bays at 90 t; buckling; real weld sizes; the joint between the two halves of the lip ring; standards at source; slew angles between 0 and 40 deg in A1; force lines out of H's set.
+
+---
+# Review of package D's roll frame at 90 t
+
+**Read:** `D_cockpit_safety/report.md` of 25 Dec 06:03, `roll3d.py`, `frame_study.py`, `roll_frame_fe.py`, `rops_fe.py`, `calc.py` and their json files (05:30 to 06:03), params D-72. Geometry, contact points and masses are read as data (`d1_data.json`). All calculation, no test.
+
+**My models.** (a) `d1_pads.py`: own rigid roll-over with D's pad forces. (b) `d1_roll.py`: **the whole frame, 180 to 290 large-turning tube elements with plastic hinges, rides on the rigid machine and meets the ground tube by tube.** No pad force is assumed. Three steel laws: 0 no folding (as D's beam model); 1 wall folding (own estimate from tube shape); 2 folding, and a tube tears at a hinge turn of 0.1 rad. Law 1 and 2 are estimates. They show direction, not a proof. Results: `d1_worst_results.txt`, `d1_other_results.txt`.
+
+## Verdict
+**Zero touches is a result of D's pad model, not yet a property of the frame. D-72 should not be frozen.** With perfect tubes the frame does its job in every one of my 11 runs up to 0.3 rad/s. It fails in the forward fall to the right at 0.6 rad/s, a case D counts as clear. With folding walls it also fails inside the 288 set. With joints that tear at 0.1 rad it failed in all 8 runs tried.
+
+| # | Item | Severity | Verdict |
+|---|---|---|---|
+| D1 | Forward fall to the right front, 0.6 rad/s | **Critical** | Cab hit, also with perfect steel |
+| D2 | Pad force kept constant to 2.9 m, measured to 0.9 | **Critical** | Not supported; decides the result |
+| D3 | Folding and tearing of S960 | **Critical** | Frame passes only if welds hold; test first |
+| D4 | "No touch" is measured to flat ground, tube thickness left out | Major | Gap is 0.03 m |
+| D5 | Foot forces for package A | Major | Not the largest; see table |
+| D6 | Cab needs no roll load once the outer frame is the ROPS | Major | Right on paper, wrong as protection |
+| D7 | Slew joint pull 1 668 kN | Confirmed | Keep it |
+| D8 | Cab 12.5 mm wall, roof | Confirmed | Reserve 7 to 9 %, not 11 to 12 |
+| D9 | Mass centre, inertia, friction | Confirmed | Little effect |
+
+## 1. The same rolls by my own models
+**With D's pad forces I get D's answer:** 0 of 288 rolls and 0 of 42 forward falls touch. Largest crush 2.87 m (D 2.94), pad force 4.9 MN (D 5.4). At 6 % weaker I get no touch and 0.12 m left; at 15 % weaker 2 of 144 on 10 deg; at 30 % weaker 17 of 144, up to 121 kJ. So D's program is right. The question is the pad force itself.
+
+**Tube by tube, 10 deg slope, no arm:**
+
+| Case | No folding | Folding | Folding and tearing at 0.1 rad |
+|---|---|---|---|
+| 45 deg, 0.3 rad/s (D's graze) | clear, 1.6 m | clear, 1.6 m | **hit, 154 kJ** |
+| -45 deg, 0.3 | clear, 1.5 m | clear, 1.4 m | **hit, 290 kJ** |
+| 135 deg (back left), 0.3 | clear, 1.7 m | **hit, 88 kJ,** and a tube 0.8 m inside the cab space | **hit, 392 kJ** |
+| 225 deg, 0.3 | clear | clear | **hit, 104 kJ** |
+| -150 deg, 0.3 | not run | **graze** | not run |
+| **-30 deg (front right), 0.6** | **hit, 149 kJ** | **hit, 176 kJ** | **hit, 229 kJ** |
+| -45 deg, 0.6 | **hit, 113 kJ** | clear, 0.18 m | not run |
+| 30 deg, 0.6 | clear, 0.23 m | clear, 0.34 m | **hit, 278 kJ** |
+
+- If a tube only tears at 0.3 rad, 135 deg is still hit (379 kJ) and 45 and -45 deg are clear. **So the stretch the joints can take decides the result.**
+- A finer mesh and time step keep both hits: -30 deg without folding 223 kJ; 135 deg a graze, with the tube still 0.8 m in the cab space.
+- Falls within 5 to 10 deg of 135 give very different ends (2.0 m left at 130, a tube in the cab space at 140). **288 rolls on a 15 deg grid with one steel law cannot prove zero.**
+- Straight sideways rolls are very good: the frame hardly yields and the machine stops at 74 to 89 deg.
+- The contact of a tube with the cab is not in D's model nor in mine; I only see that the tube is there.
+- 0.6 rad/s equals the mass centre dropping about 0.5 m before it tips; 0.3 about 0.13 m. A trip at 0.5 m/s gives only about 0.04. **0.3 is a cautious start for a trip or a lost leg; 0.6 is a collapsing edge.** The client must say whether 0.6 belongs to the test. D has already included it.
+
+## 2. Is the pad model sound?
+Mean force in kN, `d1_long.py`, against D's constant (0.8 x mean of the first 0.9 m, `frame_study.py:10-13`):
+
+| Push | D's constant | 0 to 0.9 m: no folding / folding | 0.9 to 1.5 m | 1.5 to 2.4 m |
+|---|---|---|---|---|
+| Sideways, mid pad | 909 | 960 / 725 | 716 / 377 | 728 / 688 |
+| Sideways, rear pad | 447 | 553 / 745 | 254 / 123 | 254 / 191 |
+| Sideways, front pad | 749 | 884 / 708 | 1 011 / 792 | 668 / 706 |
+| 45 deg down, mid pad | 1 115 | 1 038 / 668 | 812 / 389 | 840 / 427 |
+| 45 deg down, rear pad | 447 | 469 / 277 | 350 / 156 | 409 / 103 |
+| On its back, both front pads | 1 790 | 1 475 / 1 467 | 923 / 614 | 782 / 413 |
+| Pitch back, both rear pads | 798 | 884 / 685 | 481 / 243 | 472 / 265 |
+| Pitch forward, front pad | 1 043 | 1 267 / 832 | 1 273 / 818 | 597 / 447 |
+
+- **Up to 0.9 m and without folding the 0.8 is fair** (-18 to +24 %). But D's own finer mesh already uses 0.82 to 0.86 of it (`frame_study.py:10`). Nothing is left for folding, welds or tolerance.
+- **Past 0.9 m the constant force is wrong.** D's own curves end at 409 of 1 341 kN (rear, sideways) and 302 of 2 231 (rear, 45 deg). The runs use pads to 2.9 m. With 60 % of the force after 0.9 m and 35 % after 1.5 m, D's pad model gives **29 touches in 144 rolls on 10 deg, up to 231 kJ, and 8 in 21 forward falls, up to 331 kJ.**
+- In D's favour: the real first peak is higher than the constant force, and more tubes than the six pads reach the ground. That is why the tube-by-tube result is better than this. The pad model is therefore wrong both ways. **Replace it by a coupled model; do not tune it.**
+- **Strain.** D's own curves pass 0.1 within 0.1 to 0.3 m of push at the mid pad and pitching forward (`roll_frame_fe.json`), and reach 0.5. S960 breaks at about 0.10 in a tensile test, with even stretching of only 3 to 6 % (from knowledge). In the soft zone beside a weld it concentrates on a strip a few wall thicknesses wide. The hinges sit at the welded joints, the worst place. Taking 90 % of the yield covers strength, **not stretch.**
+- **Folding.** At 960 MPa only the 200 x 16, 160, 120 and 90 mm tubes are class 1. The 200 x 10, 180 x 8.8, 150 x 7.1 and 130 x 6.3 are class 2; 180 x 8, 140 x 6.3 and 110 x 5 class 3; **150 x 6.3 (front rail) and 130 x 5 (rear cross) class 4.** A tube below class 1 may not be counted on to turn as a plastic hinge. My folding law takes 20 to 41 % off the energy to 0.9 m in six of the eight pushes.
+- **How likely are pads 6 % weaker? Not rare: expect it.** With folding, 6 of my 8 pushes are 14 to 40 % under D's constant. For it: mill steel usually comes 3 to 8 % over nominal (from knowledge).
+- **Weight of reserve.** To stand 15 % or 30 % weaker pads the frame must be 1.18 or 1.43 times as strong. Scaling every tube in size and wall: **about +0.65 t or +1.5 t.** Thicker walls only: +1.0 or +2.4 t, but these fold less. Run tube by tube with folding: +18 % wall cures the back-left case (2.1 m left). **It does not cure the front-right fall (125 kJ); +43 % leaves 0.05 m.** So that case needs a different shape near the right front, not weight. The feet and package A's frame grow with it.
+- **Better than more S960:** a tough steel with 14 % or more stretch (S690 with matching welds, or S500) at the joints, joints stronger than the tubes so that hinges form outside the weld, and class 1 walls. Then the break test.
+
+## 3. Assumptions
+| Change, D's pad model on 10 deg | Touches | Smallest gap, m |
+|---|---|---|
+| As D | 0 | 0.03 |
+| Friction 0.4 / 1.0 | 0 / 0 | 0.44 / 0.08 |
+| Mass centre 0.15 m higher | 0 | 0.04 |
+| Mass centre 0.3 m forward / back | 0 / 0 | 0.16 / 0.29 |
+| Inertia +15 % | 0 | 0.03 |
+| All rolls started at 0.6 rad/s | 0 of 48 | 0.09 |
+
+- **Mass centre:** D (0.28, 2.36 m high); from the present part masses, no ballast, I get (0.22, 2.33) at 86.3 t. Good. The old list scaled to 90 t is acceptable. D has no friction or mass-centre runs for this frame (`frame_study.json`, set 108); these close that gap for the pad model.
+- **Legs holding or giving way:** the worst runs are mostly with legs holding, as D says.
+- **Rock (Major, open).** Ground is flat and hard. D's smallest gap to flat ground is 0.03 m and the next four 0.20 to 0.35 m. A crushed 150 mm tube is not counted, and **a 0.3 m stone under the cab touches it.** In the coupled model without folding the gap is at least 0.6 m up to 0.3 rad/s. Either state "flat ground" in the claim or require at least 0.4 m gap.
+
+## 4. Slew joint
+D 1 668 kN pull (10 deg, 30 deg, 0.6 rad/s, blade holding). My rigid model, same falls, 10 ms average: **1 472** with the blade holding (at -25 deg; with 914 sideways and 3 472 kNm), 1 144 with it giving way. Tube by tube: up to 1 310. Simple check: 5.4 MN on 90 t gives the 24 t slewing part 1.44 MN, plus its weight 0.24 = 1.68 MN. **Right size and sign, on the safe side. Use 1 668 for package A.** It falls at a different moment from the 3 361 kN sideways (mine up to 2 862).
+
+## 5. Cab as second barrier
+- **12.5 mm wall meets the ISO 3471 figures at 90 t.** With the rounded corners of a real tube (D uses sharp ones, `calc.py:21`): 963 kN sideways against 900 (**+7 %**, D +11), 784 lengthways against 720 (**+9 %**, D +12). 341 kJ before the operator space against 183. 14.2 mm gives +18 and +20 % for D's 135 kg: worth it. Roof 35 mm dent: same as D.
+- **Outer frame as ROPS.** My pushes on the frame reach 900 kN sideways at 28 mm (mid pad; peak 1 571 even with folding), 183 kJ at 124 mm, 1 765 kN down and 720 kN lengthways at 52 mm or less, or 148 mm on the front pads. **So it would meet the three loads one by one,** not yet run in sequence. D's "909 against 900" is too modest: it compares a mean with a peak.
+- **But that does not clear the cab.** 183 kJ is about a tenth of what a 10 deg roll puts into the frame (up to 2 to 3 MJ here). The standard does not cover excavators and stops at the test load. With folding, my runs put a tube into the cab space or the cab on the ground at 800 kN a corner. **Decision proposed: the cab keeps its own full ROPS proof at 90 t as a requirement,** not as an extra. The 422 kJ (341 to 352 by hand) would cover most hits above, except that a tube may strike between the posts, where only cladding and glass stand.
+- Whether an approved body accepts the outer frame as ROPS for a slewing cab is open.
+
+## 6. Foot forces for package A
+D takes the forces at the moment of the pad peak in nine slow pushes on one pad or pair (`calc.py`, `base_at_peak`), times 1.25. Rolls load several pads and hit fast. My rolls, 5 ms average, **before** the 1.25:
+
+| Largest at one foot, kN | D before 1.25 | D's list (x 1.25) | Mine, no folding | Mine, folding |
+|---|---|---|---|---|
+| Mid, vertical | 3 492 | 4 365 | 3 705 | **4 867** |
+| Mid, sideways | 2 203 | 2 754 | 2 458 | 2 597 |
+| Mid, lengthways | 444 | 555 | 656 | **1 096** |
+| Rear, vertical | 1 834 | 2 292 | **2 960** | 2 037 |
+| Rear, sideways | 1 418 | 1 772 | 979 | 1 359 |
+| Rear, lengthways | 1 310 | 1 638 | 1 405 | 1 315 |
+
+- **Mid vertical and lengthways and rear vertical are too low;** the rest is fair. Proposed until D reruns, 1.25 included: mid **6 100 / 3 250 / 1 400, rear 3 700 / 1 800 / 1 750.** The vertical values are short peaks in forward falls; my tube mass and ground stiffness make them uncertain by perhaps 20 %.
+- The four feet act together, up and down at once on one hoop (3 412 up on one side, 3 412 down on the other when pushed sideways). Package A needs sets of four, not single maxima.
+- A frame made stronger raises them in proportion.
+
+## 7. What closes this
+1. D: coupled frame and roll model with folding and a stretch limit, 5 deg steps round 135, -150 and -30 deg, tube contact with the cab.
+2. New shape near the right front; class 1 tubes; joints stronger than tubes.
+3. One joint broken first (cheap: mid pad node, 45 deg down), then the whole frame. Push to **2.5 m, not 0.9** as in the report's test 1, or limit the claim to 0.9 m of crush.
+4. Client: is 0.6 rad/s part of the test, and flat ground?
+
+## 8. Not checked
+All 288 rolls tube by tube (each takes about a minute); torso slewed; arm helping; fit and clearances of the frame; bolts and welds of the feet; the cab in the full load sequence by finite elements; ISO texts at source; my folding law against tests; a shell model of one joint.

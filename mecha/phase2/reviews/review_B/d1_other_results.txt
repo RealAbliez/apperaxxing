@@ -1,0 +1,68 @@
+                           mine, law 0: peak 1636, F(.9) 511, energy 375/858, hinge turn at .3/.9 m 0.70/1.07; 7 s
+                           mine, law 1: peak 1571, F(.9) 333, energy 312/649, hinge turn at .3/.9 m 0.90/1.66; 7 s
+--
+                           mine, law 0: peak 1249, F(.9) 180, energy 314/496, hinge turn at .3/.9 m 0.34/1.07; 7 s
+                           mine, law 1: peak 1225, F(.9) 150, energy 303/669, hinge turn at .3/.9 m 0.42/1.11; 5 s
+--
+                           mine, law 0: peak 1054, F(.9) 716, energy 175/787, hinge turn at .3/.9 m 0.05/0.75; 5 s
+                           mine, law 1: peak 1045, F(.9) 449, energy 175/632, hinge turn at .3/.9 m 0.05/0.93; 5 s
+--
+                           mine, law 0: peak 2059, F(.9) 546, energy 431/928, hinge turn at .3/.9 m 0.78/1.24; 5 s
+                           mine, law 1: peak 1704, F(.9) 384, energy 288/597, hinge turn at .3/.9 m 1.00/1.82; 6 s
+--
+                           mine, law 0: peak 1206, F(.9) 206, energy 222/420, hinge turn at .3/.9 m 0.73/1.55; 5 s
+                           mine, law 1: peak 1047, F(.9) 90, energy 159/249, hinge turn at .3/.9 m 1.01/1.80; 5 s
+--
+                           mine, law 0: peak 2779, F(.9) 737, energy 529/1319, hinge turn at .3/.9 m 0.18/0.45; 4 s
+                           mine, law 1: peak 2388, F(.9) 573, energy 486/1314, hinge turn at .3/.9 m 1.45/2.79; 5 s
+--
+                           mine, law 0: peak 1772, F(.9) 363, energy 421/791, hinge turn at .3/.9 m 0.42/0.98; 4 s
+                           mine, law 1: peak 1713, F(.9) 173, energy 396/614, hinge turn at .3/.9 m 0.51/1.21; 4 s
+--
+                           mine, law 0: peak 1536, F(.9) 1072, energy 287/1129, hinge turn at .3/.9 m 0.35/1.13; 5 s
+                           mine, law 1: peak 1117, F(.9) 535, energy 269/743, hinge turn at .3/.9 m 0.38/1.32; 5 s
+sideways, mid pad                      law 0: peak  1636 kN at  76 mm; needed 900 reached at 28 mm, 183 kJ at 124 mm
+sideways, mid pad                      law 1: peak  1571 kN at  52 mm; needed 900 reached at 28 mm, 183 kJ at 124 mm
+sideways, front pad                    law 0: peak  1054 kN at 436 mm; needed 900 reached at 244 mm, 183 kJ at 316 mm
+sideways, front pad                    law 1: peak  1045 kN at 364 mm; needed 900 reached at 244 mm, 183 kJ at 316 mm
+sideways, rear pad                     law 0: peak  1249 kN at 124 mm; needed 900 reached at 52 mm, 183 kJ at 196 mm
+sideways, rear pad                     law 1: peak  1225 kN at 124 mm; needed 900 reached at 52 mm, 183 kJ at 196 mm
+down, four hoop pads                   law 0: peak  5064 kN at  76 mm; needed 1765 reached at 0 mm
+down, four hoop pads                   law 1: peak  4200 kN at  76 mm; needed 1765 reached at 0 mm
+down, front pads                       law 0: peak  2779 kN at 268 mm; needed 1765 reached at 148 mm
+down, front pads                       law 1: peak  2388 kN at 220 mm; needed 1765 reached at 148 mm
+lengthways from the front, front pads  law 0: peak  1336 kN at 196 mm; needed 720 reached at 52 mm
+lengthways from the front, front pads  law 1: peak  1208 kN at 124 mm; needed 720 reached at 52 mm
+lengthways from the rear, rear pads    law 0: peak  2477 kN at 220 mm; needed 720 reached at 28 mm
+lengthways from the rear, rear pads    law 1: peak  2185 kN at 268 mm; needed 720 reached at 28 mm
+lengthways, one front pad              law 0: peak   880 kN at 364 mm; needed 720 reached at 196 mm
+lengthways, one front pad              law 1: peak   811 kN at 268 mm; needed 720 reached at 196 mm
+ten=1,k=.94                                                touched   0 of 144, most    0 kJ; smallest clearance  0.12 m, 5 lowest [0.12, 0.12, 0.14, 0.2, 0.23]; crush 2.94 m, pads 4.1 MN; [] 81 s
+ten=1,k=.85                                                touched   2 of 144, most   23 kJ; smallest clearance -0.08 m, 5 lowest [-0.08, -0.04, 0.01, 0.08, 0.15]; crush 3.14 m, pads 3.8 MN; [(23, (10.0, 45, 0.3, 0)), (0, (10.0, 45, 0.05, 0))] 74 s
+ten=1,k=.7                                                 touched  17 of 144, most  121 kJ; smallest clearance -0.20 m, 5 lowest [-0.2, -0.18, -0.17, -0.15, -0.14]; crush 3.52 m, pads 3.2 MN; [(121, (10.0, 45, 0.3, 1)), (106, (10.0, 135, 0.05, 0)), (90, (10.0, 120, 0.3, 0))] 63 s
+ten=1,f1=.6,f2=.35                                         touched  29 of 144, most  231 kJ; smallest clearance -0.30 m, 5 lowest [-0.3, -0.28, -0.26, -0.25, -0.22]; crush 3.83 m, pads 4.4 MN; [(231, (10.0, 315, 0.3, 0)), (228, (10.0, 195, 0.05, 1)), (194, (10.0, 135, 0.05, 0))] 66 s
+ten=1,fwd=1,f1=.6,f2=.35                                   touched   8 of 21, most  331 kJ; smallest clearance -0.31 m, 5 lowest [-0.31, -0.29, -0.28, -0.26, -0.19]; crush 3.16 m, pads 4.4 MN; [(331, (10.0, -45, 0.6, 0)), (281, (10.0, 45, 0.6, 0)), (231, (10.0, -45, 0.3, 0))] 11 s
+ten=1,mu=.4                                                touched   0 of 144, most    0 kJ; smallest clearance  0.44 m, 5 lowest [0.44, 0.48, 0.5, 0.53, 0.53]; crush 2.86 m, pads 4.9 MN; [] 71 s
+ten=1,mu=1.                                                touched   0 of 144, most    0 kJ; smallest clearance  0.08 m, 5 lowest [0.08, 0.17, 0.33, 0.33, 0.37]; crush 2.85 m, pads 4.2 MN; [] 82 s
+ten=1,dcg=(0,0,.15)                                        touched   0 of 144, most    0 kJ; smallest clearance  0.04 m, 5 lowest [0.04, 0.1, 0.18, 0.22, 0.28]; crush 2.91 m, pads 4.4 MN; [] 75 s
+ten=1,dcg=(.3,0,0)                                         touched   0 of 144, most    0 kJ; smallest clearance  0.16 m, 5 lowest [0.16, 0.17, 0.3, 0.47, 0.51]; crush 2.84 m, pads 4.5 MN; [] 80 s
+ten=1,dcg=(-.3,0,0)                                        touched   0 of 144, most    0 kJ; smallest clearance  0.29 m, 5 lowest [0.29, 0.35, 0.36, 0.42, 0.44]; crush 2.88 m, pads 4.5 MN; [] 67 s
+ten=1,Js=1.15                                              touched   0 of 144, most    0 kJ; smallest clearance  0.03 m, 5 lowest [0.03, 0.2, 0.33, 0.33, 0.37]; crush 2.84 m, pads 4.8 MN; [] 79 s
+ten=1,fast=1                                               touched   0 of 48, most    0 kJ; smallest clearance  0.09 m, 5 lowest [0.09, 0.13, 0.13, 0.15, 0.3]; crush 3.17 m, pads 4.5 MN; [] 25 s
+ten=1,fwd=1,hard=True                                      touched   0 of 21, most    0 kJ; smallest clearance  0.50 m, 5 lowest [0.5, 0.59, 0.61, 0.73, 0.74]; crush 2.50 m, pads 4.9 MN; [] 13 s
+side, mid pad             law 0: mean force kN over 0-0.9   960, 0.9-1.5   716, 1.5-2.4 m   728 | energy at 2.4 m  1934 kJ, D's pad about  2163
+side, mid pad             law 1: mean force kN over 0-0.9   725, 0.9-1.5   377, 1.5-2.4 m   688 | energy at 2.4 m  1484 kJ, D's pad about  2163
+side, rear pad            law 0: mean force kN over 0-0.9   553, 0.9-1.5   254, 1.5-2.4 m   254 | energy at 2.4 m   874 kJ, D's pad about  1064
+side, rear pad            law 1: mean force kN over 0-0.9   745, 0.9-1.5   123, 1.5-2.4 m   191 | energy at 2.4 m   913 kJ, D's pad about  1064
+side, front pad           law 0: mean force kN over 0-0.9   884, 0.9-1.5  1011, 1.5-2.4 m   668 | energy at 2.4 m  1990 kJ, D's pad about  1783
+side, front pad           law 1: mean force kN over 0-0.9   708, 0.9-1.5   792, 1.5-2.4 m   706 | energy at 2.4 m  1734 kJ, D's pad about  1783
+45 deg down, mid pad      law 0: mean force kN over 0-0.9  1038, 0.9-1.5   812, 1.5-2.4 m   840 | energy at 2.4 m  2161 kJ, D's pad about  2654
+45 deg down, mid pad      law 1: mean force kN over 0-0.9   668, 0.9-1.5   389, 1.5-2.4 m   427 | energy at 2.4 m  1211 kJ, D's pad about  2654
+45 deg down, rear pad     law 0: mean force kN over 0-0.9   469, 0.9-1.5   350, 1.5-2.4 m   409 | energy at 2.4 m   992 kJ, D's pad about  1064
+45 deg down, rear pad     law 1: mean force kN over 0-0.9   277, 0.9-1.5   156, 1.5-2.4 m   103 | energy at 2.4 m   434 kJ, D's pad about  1064
+on its back, front pads   law 0: mean force kN over 0-0.9  1475, 0.9-1.5   923, 1.5-2.4 m   782 | energy at 2.4 m  2570 kJ, D's pad about  4260
+on its back, front pads   law 1: mean force kN over 0-0.9  1467, 0.9-1.5   614, 1.5-2.4 m   413 | energy at 2.4 m  2052 kJ, D's pad about  4260
+pitch back, rear pads     law 0: mean force kN over 0-0.9   884, 0.9-1.5   481, 1.5-2.4 m   472 | energy at 2.4 m  1499 kJ, D's pad about  1899
+pitch back, rear pads     law 1: mean force kN over 0-0.9   685, 0.9-1.5   243, 1.5-2.4 m   265 | energy at 2.4 m   995 kJ, D's pad about  1899
+pitch forward, front pad  law 0: mean force kN over 0-0.9  1267, 0.9-1.5  1273, 1.5-2.4 m   597 | energy at 2.4 m  2430 kJ, D's pad about  2483
+pitch forward, front pad  law 1: mean force kN over 0-0.9   832, 0.9-1.5   818, 1.5-2.4 m   447 | energy at 2.4 m  1633 kJ, D's pad about  2483
