@@ -23,6 +23,8 @@ Grade A read at source, B search excerpt only, C trade or marketing data. Read o
 | S4 | Antraquip AQ-4XL data (on file) | 160 kW, 38 125 Nm, 107 kN, 245-495 l/min, 2 220 kg | A |
 | S3 | Erkat brochure (on file) | ER 3000: 200 kW, 98.5 kN, 45 800 Nm, 450/500 l/min, 3 500 kg | A |
 | S-C16 | Trade press on an AQ-4XL in Tennessee limestone of 110-152 MPa, about 19-23 t/h; an ER 3000 in 109 MPa limestone in Kentucky | Only field reports found above 100 MPa. Search excerpts, pages not opened: **TO VERIFY**, not used in any number | B |
+| S-C18 | EP 2324158 B2 (KEMROC type cutter with chain between two heads), data.epo.org | Chain is driven by two pinions with driver pins between chain and heads; chain and head picks form one cylinder. Search excerpt; gives no pick angles, pin count or loop length | B |
+| S-C19 | Cheluszka, Dolipski, Sobota, Mining - Informatics, Automation and Electrical Engineering 2 (2017) 59-68; Actuators 11(3) 83 | Roadheader heads: the drive load has parts tied to head speed and pick spirals. Search excerpts, no amplitudes found; not used in any number | B |
 | S-C17 | Review D (`phase2/reviews/review_D/REVIEW.md`) and package D leg stiffness 1.1 MN/m | Field factors 0.47 / 0.78 / 0.90, sliding case, return pressure | - |
 | S-B4, S-B5, S-B6 | Package B sources | Holding valves; cylinder ranges and UK maker | B, C |
 | Phase 1 model | `phase1/common/firstpass.py`, used unchanged | Output, stability, walking margins | - |
@@ -34,6 +36,7 @@ Grade A read at source, B search excerpt only, C trade or marketing data. Read o
 | www.liebherr.com | Cylinder range and closed lengths |
 | epiroc.com | Epiroc ER and ERC cutter data at source (answered 403, not worked around) |
 | www.constructionequipmentguide.com | AQ-4XL Knoxville job report (S-C16) at source |
+| www.mdpi.com, journals.pan.pl, www.matec-conferences.org, fe.up.pt | Roadheader load spectra at source (S-C19 and similar): size of the part at 4 x head speed |
 | kemroc.com (without www) | Nothing further: www.kemroc.com works |
 
 The EN and IIW fatigue documents are paid or not looked for online; they need buying, not a network change.

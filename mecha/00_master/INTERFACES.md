@@ -1,4 +1,4 @@
-# Interface document, revision P2-3.18 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-3.19 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -125,3 +125,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Who owns what at bay 1 (A, G), D-73:** package A owns ring gusset, ring seat and ring drum everywhere, also inside bay L1/R1; package G owns all other bay plates and brackets. Whoever changes a shared edge tells the lead first.
 - **Kingpin housing tube (G, A), D-75:** outside 270 mm, bore 200, z +/-0.281 to 0.450 m from the hip pin level, welded to both bracket plates and the ribs. Package A puts it into its frame model.
 - **Cutting pattern for life (A, G, H), D-76:** slew 0 / +8.5 / -8.5 deg for 85 % of the time in equal parts, the other 15 % at 37 deg, all on ONE side (worst side); one sensitivity run at 30 %. Hard rock trip 94 kN (B, E, H).
+- **Cutting load for life (H, A, G, E), D-78:** 0.81 of the mean cutting force with 50 % swing, plus 5 % of the mean each at 4 x and 5 x drum speed, 57 rpm, 5 % damping; check 53 rpm too. Report the full mean beside it. Package E must build the push easing, watch it, and bar 60 to 75 rpm.
