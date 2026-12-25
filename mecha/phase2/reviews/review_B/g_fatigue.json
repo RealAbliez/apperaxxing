@@ -1,0 +1,2584 @@
+{
+ "gb_65_32": {
+  "upper rib x 100 at the web": {
+   "leg only, yaw 0": {
+    "life_h": 113898,
+    "range_top": 59,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1045.0,
+     320.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 118077,
+    "range_top": 59,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1045.0,
+     320.0
+    ]
+   },
+   "all": {
+    "life_h": 75967,
+    "range_top": 56,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1045.0,
+     320.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "upper rib x -100 at the web": {
+   "leg only, yaw 0": {
+    "life_h": 83277,
+    "range_top": 63,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1045.0,
+     320.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 68410,
+    "range_top": 62,
+    "leg": "R4",
+    "at": [
+     -100.0,
+     1045.0,
+     320.0
+    ]
+   },
+   "all": {
+    "life_h": 72979,
+    "range_top": 62,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1045.0,
+     320.0
+    ]
+   },
+   "mining damage": 0.001,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib 100 side 1": {
+   "leg only, yaw 0": {
+    "life_h": 26834,
+    "range_top": 95,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 23031,
+    "range_top": 94,
+    "leg": "R4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 19237,
+    "range_top": 97,
+    "leg": "R4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.008,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib 100 side -1": {
+   "leg only, yaw 0": {
+    "life_h": 25289,
+    "range_top": 89,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 22535,
+    "range_top": 101,
+    "leg": "R4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 19804,
+    "range_top": 103,
+    "leg": "R4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.009,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib -100 side 1": {
+   "leg only, yaw 0": {
+    "life_h": 22712,
+    "range_top": 97,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 18112,
+    "range_top": 96,
+    "leg": "R4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 19137,
+    "range_top": 96,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.01,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib -100 side -1": {
+   "leg only, yaw 0": {
+    "life_h": 23927,
+    "range_top": 89,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 24610,
+    "range_top": 89,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 24072,
+    "range_top": 90,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.009,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at the web": {
+   "leg only, yaw 0": {
+    "life_h": 49892,
+    "range_top": 76,
+    "leg": "L4",
+    "at": [
+     -82.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 40034,
+    "range_top": 97,
+    "leg": "R4",
+    "at": [
+     330.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 16490,
+    "range_top": 106,
+    "leg": "L3",
+    "at": [
+     330.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.004,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate lower at the web": {
+   "leg only, yaw 0": {
+    "life_h": 324208,
+    "range_top": 47,
+    "leg": "R4",
+    "at": [
+     82.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 110310,
+    "range_top": 84,
+    "leg": "R4",
+    "at": [
+     -330.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "all": {
+    "life_h": 85203,
+    "range_top": 74,
+    "leg": "R4",
+    "at": [
+     -330.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "mining damage": 0.005,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "web below upper inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 41980,
+    "range_top": 73,
+    "leg": "L4",
+    "at": [
+     82.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 24250,
+    "range_top": 116,
+    "leg": "R4",
+    "at": [
+     330.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 6607,
+    "range_top": 141,
+    "leg": "L3",
+    "at": [
+     330.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.008,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "web above upper inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 243558,
+    "range_top": 60,
+    "leg": "R3",
+    "at": [
+     -330.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 64928,
+    "range_top": 91,
+    "leg": "R4",
+    "at": [
+     330.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 17034,
+    "range_top": 104,
+    "leg": "L3",
+    "at": [
+     330.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.003,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "upper rib x 100 at the inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 177554,
+    "range_top": 52,
+    "leg": "R3",
+    "at": [
+     100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 187263,
+    "range_top": 52,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 128191,
+    "range_top": 50,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "upper rib x -100 at the inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 134477,
+    "range_top": 57,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 84091,
+    "range_top": 54,
+    "leg": "R4",
+    "at": [
+     -100.0,
+     1330.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 108013,
+    "range_top": 56,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "gc_50_28 at 76.5 t": {
+  "side box bottom at the rear wall 1": {
+   "yaw 0": {
+    "life_h": 29473,
+    "range_top": 108,
+    "leg": "L1",
+    "at": [
+     -320.0,
+     240.0,
+     -263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 28872,
+    "range_top": 111,
+    "leg": "L1",
+    "at": [
+     -320.0,
+     240.0,
+     -263.0
+    ]
+   },
+   "mining damage": 0.024,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "side box bottom at the rear wall -1": {
+   "yaw 0": {
+    "life_h": 31480,
+    "range_top": 111,
+    "leg": "L1",
+    "at": [
+     -320.0,
+     -240.0,
+     -263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 31989,
+    "range_top": 106,
+    "leg": "L1",
+    "at": [
+     -320.0,
+     -240.0,
+     -263.0
+    ]
+   },
+   "mining damage": 0.024,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "side box bottom at the cheek 1": {
+   "yaw 0": {
+    "life_h": 376697,
+    "range_top": 61,
+    "leg": "L1",
+    "at": [
+     -271.0,
+     229.0,
+     -263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 375377,
+    "range_top": 61,
+    "leg": "L1",
+    "at": [
+     -271.0,
+     229.0,
+     -263.0
+    ]
+   },
+   "mining damage": 0.002,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "side box bottom at the cheek -1": {
+   "yaw 0": {
+    "life_h": 433733,
+    "range_top": 64,
+    "leg": "L4",
+    "at": [
+     -271.0,
+     -229.0,
+     -263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 436962,
+    "range_top": 63,
+    "leg": "L4",
+    "at": [
+     -271.0,
+     -229.0,
+     -263.0
+    ]
+   },
+   "mining damage": 0.002,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "top deck (14) at the cheek 1": {
+   "yaw 0": {
+    "life_h": 46372,
+    "range_top": 108,
+    "leg": "L1",
+    "at": [
+     -190.0,
+     229.0,
+     263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 46186,
+    "range_top": 108,
+    "leg": "L1",
+    "at": [
+     -190.0,
+     229.0,
+     263.0
+    ]
+   },
+   "mining damage": 0.024,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "top deck (14) at the cheek -1": {
+   "yaw 0": {
+    "life_h": 49779,
+    "range_top": 113,
+    "leg": "L4",
+    "at": [
+     -190.0,
+     -229.0,
+     263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 50190,
+    "range_top": 112,
+    "leg": "L4",
+    "at": [
+     -190.0,
+     -229.0,
+     263.0
+    ]
+   },
+   "mining damage": 0.024,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "arm plate at the cheek 1, outside": {
+   "yaw 0": {
+    "life_h": 153619,
+    "range_top": 98,
+    "leg": "R2",
+    "at": [
+     -330.0,
+     229.0,
+     80.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 174245,
+    "range_top": 92,
+    "leg": "L1",
+    "at": [
+     -330.0,
+     229.0,
+     80.0
+    ]
+   },
+   "mining damage": 0.017,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "arm plate at the cheek -1, outside": {
+   "yaw 0": {
+    "life_h": 161525,
+    "range_top": 92,
+    "leg": "L4",
+    "at": [
+     -330.0,
+     -229.0,
+     80.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 140143,
+    "range_top": 102,
+    "leg": "L4",
+    "at": [
+     -330.0,
+     -229.0,
+     80.0
+    ]
+   },
+   "mining damage": 0.017,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "front flange c at the cheek 1": {
+   "yaw 0": {
+    "life_h": 46597,
+    "range_top": 97,
+    "leg": "L1",
+    "at": [
+     248.0,
+     229.0,
+     380.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 46557,
+    "range_top": 97,
+    "leg": "L1",
+    "at": [
+     248.0,
+     229.0,
+     380.0
+    ]
+   },
+   "mining damage": 0.018,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "front flange c at the cheek -1": {
+   "yaw 0": {
+    "life_h": 44001,
+    "range_top": 94,
+    "leg": "L1",
+    "at": [
+     248.0,
+     -229.0,
+     380.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 44043,
+    "range_top": 94,
+    "leg": "L1",
+    "at": [
+     248.0,
+     -229.0,
+     380.0
+    ]
+   },
+   "mining damage": 0.018,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "gt_45_18 at 76.5 t": {
+  "cheek 1 at the top plate": {
+   "yaw 0": {
+    "life_h": 8439,
+    "range_top": 182,
+    "leg": "R2",
+    "at": [
+     50.0,
+     180.0,
+     245.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 8439,
+    "range_top": 182,
+    "leg": "R2",
+    "at": [
+     50.0,
+     180.0,
+     245.0
+    ]
+   },
+   "mining damage": 0.384,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "cheek -1 at the top plate": {
+   "yaw 0": {
+    "life_h": 9645,
+    "range_top": 180,
+    "leg": "R2",
+    "at": [
+     50.0,
+     180.0,
+     -245.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 9645,
+    "range_top": 180,
+    "leg": "R2",
+    "at": [
+     50.0,
+     180.0,
+     -245.0
+    ]
+   },
+   "mining damage": 0.329,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "cheek 1 at the horn root": {
+   "yaw 0": {
+    "life_h": 114160,
+    "range_top": 93,
+    "leg": "L4",
+    "at": [
+     520.0,
+     -243.0,
+     242.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 114160,
+    "range_top": 93,
+    "leg": "L4",
+    "at": [
+     520.0,
+     -243.0,
+     242.0
+    ]
+   },
+   "mining damage": 0.022,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "cheek -1 at the horn root": {
+   "yaw 0": {
+    "life_h": 112601,
+    "range_top": 93,
+    "leg": "L1",
+    "at": [
+     520.0,
+     -243.0,
+     -242.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 112601,
+    "range_top": 93,
+    "leg": "L1",
+    "at": [
+     520.0,
+     -243.0,
+     -242.0
+    ]
+   },
+   "mining damage": 0.021,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "gt_45_18 at 85 t": {
+  "cheek 1 at the top plate": {
+   "yaw 0": {
+    "life_h": 7452,
+    "range_top": 202,
+    "leg": "R2",
+    "at": [
+     50.0,
+     180.0,
+     245.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 7452,
+    "range_top": 202,
+    "leg": "R2",
+    "at": [
+     50.0,
+     180.0,
+     245.0
+    ]
+   },
+   "mining damage": 0.384,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "cheek -1 at the top plate": {
+   "yaw 0": {
+    "life_h": 8471,
+    "range_top": 200,
+    "leg": "R2",
+    "at": [
+     50.0,
+     180.0,
+     -245.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 8471,
+    "range_top": 200,
+    "leg": "R2",
+    "at": [
+     50.0,
+     180.0,
+     -245.0
+    ]
+   },
+   "mining damage": 0.329,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "cheek 1 at the horn root": {
+   "yaw 0": {
+    "life_h": 93146,
+    "range_top": 103,
+    "leg": "L4",
+    "at": [
+     520.0,
+     -243.0,
+     242.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 93146,
+    "range_top": 103,
+    "leg": "L4",
+    "at": [
+     520.0,
+     -243.0,
+     242.0
+    ]
+   },
+   "mining damage": 0.022,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "cheek -1 at the horn root": {
+   "yaw 0": {
+    "life_h": 90745,
+    "range_top": 103,
+    "leg": "L1",
+    "at": [
+     520.0,
+     -243.0,
+     -242.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 90745,
+    "range_top": 103,
+    "leg": "L1",
+    "at": [
+     520.0,
+     -243.0,
+     -242.0
+    ]
+   },
+   "mining damage": 0.021,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "gb_60_20 at 76.5 t": {
+  "upper rib x 100 at the web": {
+   "leg only, yaw 0": {
+    "life_h": 76688,
+    "range_top": 67,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 78240,
+    "range_top": 67,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "all": {
+    "life_h": 54449,
+    "range_top": 69,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "mining damage": 0.002,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "upper rib x -100 at the web": {
+   "leg only, yaw 0": {
+    "life_h": 62438,
+    "range_top": 67,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 56609,
+    "range_top": 65,
+    "leg": "R4",
+    "at": [
+     -100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "all": {
+    "life_h": 58894,
+    "range_top": 65,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "mining damage": 0.002,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib 100 side 1": {
+   "leg only, yaw 0": {
+    "life_h": 24497,
+    "range_top": 98,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 21301,
+    "range_top": 96,
+    "leg": "R4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 18545,
+    "range_top": 98,
+    "leg": "R4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.009,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib 100 side -1": {
+   "leg only, yaw 0": {
+    "life_h": 25114,
+    "range_top": 89,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 26208,
+    "range_top": 89,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 22097,
+    "range_top": 100,
+    "leg": "R4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.008,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib -100 side 1": {
+   "leg only, yaw 0": {
+    "life_h": 20334,
+    "range_top": 100,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 16354,
+    "range_top": 98,
+    "leg": "R4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 17225,
+    "range_top": 99,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.01,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib -100 side -1": {
+   "leg only, yaw 0": {
+    "life_h": 23818,
+    "range_top": 89,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 24454,
+    "range_top": 90,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 23872,
+    "range_top": 91,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.01,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at the web": {
+   "leg only, yaw 0": {
+    "life_h": 23519,
+    "range_top": 93,
+    "leg": "L4",
+    "at": [
+     -82.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 23803,
+    "range_top": 93,
+    "leg": "L4",
+    "at": [
+     -82.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 22969,
+    "range_top": 95,
+    "leg": "L3",
+    "at": [
+     330.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.011,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate lower at the web": {
+   "leg only, yaw 0": {
+    "life_h": 177104,
+    "range_top": 53,
+    "leg": "R4",
+    "at": [
+     82.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 84542,
+    "range_top": 90,
+    "leg": "R4",
+    "at": [
+     -330.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "all": {
+    "life_h": 63318,
+    "range_top": 79,
+    "leg": "R4",
+    "at": [
+     -330.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "mining damage": 0.003,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "web below upper inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 38841,
+    "range_top": 78,
+    "leg": "L4",
+    "at": [
+     50.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 37963,
+    "range_top": 77,
+    "leg": "R3",
+    "at": [
+     50.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 12936,
+    "range_top": 105,
+    "leg": "L3",
+    "at": [
+     300.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.006,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "web above upper inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 195672,
+    "range_top": 65,
+    "leg": "R3",
+    "at": [
+     -350.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 81657,
+    "range_top": 85,
+    "leg": "R4",
+    "at": [
+     350.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 16372,
+    "range_top": 102,
+    "leg": "L3",
+    "at": [
+     350.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.004,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "web above lower inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 108101,
+    "range_top": 89,
+    "leg": "R4",
+    "at": [
+     -350.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 26988,
+    "range_top": 102,
+    "leg": "R4",
+    "at": [
+     -350.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "all": {
+    "life_h": 35864,
+    "range_top": 84,
+    "leg": "L3",
+    "at": [
+     -350.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "mining damage": 0.01,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "outer bulkhead at the web, front": {
+   "leg only, yaw 0": {
+    "life_h": 50000000,
+    "range_top": 24,
+    "leg": "R3",
+    "at": [
+     462.0,
+     1045.0,
+     285.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 32831046,
+    "range_top": 33,
+    "leg": "R4",
+    "at": [
+     462.0,
+     1045.0,
+     285.0
+    ]
+   },
+   "all": {
+    "life_h": 31310266,
+    "range_top": 33,
+    "leg": "R4",
+    "at": [
+     462.0,
+     1045.0,
+     285.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "outer bulkhead at the web, rear": {
+   "leg only, yaw 0": {
+    "life_h": 50000000,
+    "range_top": 29,
+    "leg": "R4",
+    "at": [
+     -462.0,
+     1045.0,
+     -285.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 28632154,
+    "range_top": 32,
+    "leg": "R4",
+    "at": [
+     -462.0,
+     1045.0,
+     -285.0
+    ]
+   },
+   "all": {
+    "life_h": 11269722,
+    "range_top": 32,
+    "leg": "R4",
+    "at": [
+     -462.0,
+     1045.0,
+     -285.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "upper rib x 100 at the inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 147395,
+    "range_top": 54,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 155852,
+    "range_top": 54,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 106463,
+    "range_top": 52,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "upper rib x -100 at the inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 112609,
+    "range_top": 59,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 81773,
+    "range_top": 58,
+    "leg": "R4",
+    "at": [
+     -100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 92479,
+    "range_top": 58,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "gb_60_20 at 85 t": {
+  "upper rib x 100 at the web": {
+   "leg only, yaw 0": {
+    "life_h": 51067,
+    "range_top": 75,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 51980,
+    "range_top": 74,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "all": {
+    "life_h": 37297,
+    "range_top": 77,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "mining damage": 0.002,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "upper rib x -100 at the web": {
+   "leg only, yaw 0": {
+    "life_h": 42477,
+    "range_top": 75,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 38720,
+    "range_top": 73,
+    "leg": "R4",
+    "at": [
+     -100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "all": {
+    "life_h": 40071,
+    "range_top": 73,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1045.0,
+     313.0
+    ]
+   },
+   "mining damage": 0.002,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib 100 side 1": {
+   "leg only, yaw 0": {
+    "life_h": 17682,
+    "range_top": 109,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 15423,
+    "range_top": 107,
+    "leg": "R4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 13467,
+    "range_top": 109,
+    "leg": "R4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.009,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib 100 side -1": {
+   "leg only, yaw 0": {
+    "life_h": 18102,
+    "range_top": 99,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 18858,
+    "range_top": 99,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 15940,
+    "range_top": 111,
+    "leg": "R4",
+    "at": [
+     100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.008,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib -100 side 1": {
+   "leg only, yaw 0": {
+    "life_h": 14752,
+    "range_top": 111,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 11927,
+    "range_top": 109,
+    "leg": "R4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 12551,
+    "range_top": 110,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.01,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at rib -100 side -1": {
+   "leg only, yaw 0": {
+    "life_h": 17223,
+    "range_top": 99,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 17673,
+    "range_top": 100,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 17236,
+    "range_top": 101,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1060.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.01,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate upper at the web": {
+   "leg only, yaw 0": {
+    "life_h": 17030,
+    "range_top": 103,
+    "leg": "L4",
+    "at": [
+     -82.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 17229,
+    "range_top": 103,
+    "leg": "L4",
+    "at": [
+     -82.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 16452,
+    "range_top": 105,
+    "leg": "L3",
+    "at": [
+     330.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.011,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "inner plate lower at the web": {
+   "leg only, yaw 0": {
+    "life_h": 109017,
+    "range_top": 59,
+    "leg": "R4",
+    "at": [
+     82.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 56307,
+    "range_top": 100,
+    "leg": "R4",
+    "at": [
+     -330.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "all": {
+    "life_h": 42828,
+    "range_top": 88,
+    "leg": "R4",
+    "at": [
+     -330.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "mining damage": 0.003,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "web below upper inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 27160,
+    "range_top": 87,
+    "leg": "L4",
+    "at": [
+     50.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 26626,
+    "range_top": 86,
+    "leg": "R3",
+    "at": [
+     50.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 9433,
+    "range_top": 116,
+    "leg": "L3",
+    "at": [
+     300.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.006,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "web above upper inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 125246,
+    "range_top": 72,
+    "leg": "R3",
+    "at": [
+     -350.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 53663,
+    "range_top": 94,
+    "leg": "R4",
+    "at": [
+     350.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 11858,
+    "range_top": 114,
+    "leg": "L3",
+    "at": [
+     350.0,
+     1045.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.004,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "web above lower inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 74564,
+    "range_top": 99,
+    "leg": "R4",
+    "at": [
+     -350.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 19406,
+    "range_top": 114,
+    "leg": "R4",
+    "at": [
+     -350.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "all": {
+    "life_h": 25087,
+    "range_top": 93,
+    "leg": "L3",
+    "at": [
+     -350.0,
+     1045.0,
+     -306.0
+    ]
+   },
+   "mining damage": 0.01,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "outer bulkhead at the web, front": {
+   "leg only, yaw 0": {
+    "life_h": 50000000,
+    "range_top": 27,
+    "leg": "R3",
+    "at": [
+     462.0,
+     1045.0,
+     285.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 17584684,
+    "range_top": 37,
+    "leg": "R4",
+    "at": [
+     462.0,
+     1045.0,
+     285.0
+    ]
+   },
+   "all": {
+    "life_h": 17191236,
+    "range_top": 37,
+    "leg": "L4",
+    "at": [
+     462.0,
+     1045.0,
+     285.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "outer bulkhead at the web, rear": {
+   "leg only, yaw 0": {
+    "life_h": 35438180,
+    "range_top": 33,
+    "leg": "R4",
+    "at": [
+     -462.0,
+     1045.0,
+     -285.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 8851018,
+    "range_top": 34,
+    "leg": "R4",
+    "at": [
+     -462.0,
+     1045.0,
+     -285.0
+    ]
+   },
+   "all": {
+    "life_h": 3662517,
+    "range_top": 36,
+    "leg": "R4",
+    "at": [
+     -462.0,
+     1045.0,
+     -285.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "outer bulkhead 1 above/below yaw tray 1": {
+   "leg only, yaw 0": {
+    "life_h": 175208,
+    "range_top": 98,
+    "leg": "R3",
+    "at": [
+     462.0,
+     415.0,
+     65.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 200392,
+    "range_top": 94,
+    "leg": "R3",
+    "at": [
+     462.0,
+     415.0,
+     65.0
+    ]
+   },
+   "all": {
+    "life_h": 196879,
+    "range_top": 94,
+    "leg": "L3",
+    "at": [
+     462.0,
+     415.0,
+     65.0
+    ]
+   },
+   "mining damage": 0.011,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "outer bulkhead 1 above/below yaw tray -1": {
+   "leg only, yaw 0": {
+    "life_h": 185550,
+    "range_top": 97,
+    "leg": "R3",
+    "at": [
+     462.0,
+     415.0,
+     -65.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 208980,
+    "range_top": 96,
+    "leg": "R3",
+    "at": [
+     462.0,
+     415.0,
+     -65.0
+    ]
+   },
+   "all": {
+    "life_h": 206735,
+    "range_top": 96,
+    "leg": "R3",
+    "at": [
+     462.0,
+     415.0,
+     -65.0
+    ]
+   },
+   "mining damage": 0.011,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "outer bulkhead -1 above/below yaw tray 1": {
+   "leg only, yaw 0": {
+    "life_h": 191028,
+    "range_top": 83,
+    "leg": "R3",
+    "at": [
+     -462.0,
+     415.0,
+     65.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 220621,
+    "range_top": 79,
+    "leg": "R3",
+    "at": [
+     -462.0,
+     415.0,
+     65.0
+    ]
+   },
+   "all": {
+    "life_h": 291013,
+    "range_top": 78,
+    "leg": "L4",
+    "at": [
+     -462.0,
+     415.0,
+     65.0
+    ]
+   },
+   "mining damage": 0.011,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "outer bulkhead -1 above/below yaw tray -1": {
+   "leg only, yaw 0": {
+    "life_h": 201023,
+    "range_top": 75,
+    "leg": "R3",
+    "at": [
+     -462.0,
+     415.0,
+     -65.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 222155,
+    "range_top": 75,
+    "leg": "R3",
+    "at": [
+     -462.0,
+     415.0,
+     -65.0
+    ]
+   },
+   "all": {
+    "life_h": 220890,
+    "range_top": 73,
+    "leg": "L3",
+    "at": [
+     -462.0,
+     415.0,
+     -65.0
+    ]
+   },
+   "mining damage": 0.013,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "upper rib x 100 at the inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 89076,
+    "range_top": 60,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 93520,
+    "range_top": 60,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 67220,
+    "range_top": 57,
+    "leg": "L4",
+    "at": [
+     100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "upper rib x -100 at the inner plate": {
+   "leg only, yaw 0": {
+    "life_h": 70462,
+    "range_top": 65,
+    "leg": "L4",
+    "at": [
+     -100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "leg with yaw": {
+    "life_h": 53681,
+    "range_top": 64,
+    "leg": "R4",
+    "at": [
+     -100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "all": {
+    "life_h": 59663,
+    "range_top": 64,
+    "leg": "R3",
+    "at": [
+     -100.0,
+     1065.0,
+     306.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "gc_50_28 at 85 t": {
+  "side box bottom at the rear wall 1": {
+   "yaw 0": {
+    "life_h": 21601,
+    "range_top": 120,
+    "leg": "L1",
+    "at": [
+     -320.0,
+     240.0,
+     -263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 21164,
+    "range_top": 124,
+    "leg": "L1",
+    "at": [
+     -320.0,
+     240.0,
+     -263.0
+    ]
+   },
+   "mining damage": 0.024,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "side box bottom at the rear wall -1": {
+   "yaw 0": {
+    "life_h": 23037,
+    "range_top": 124,
+    "leg": "L1",
+    "at": [
+     -320.0,
+     -240.0,
+     -263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 23399,
+    "range_top": 118,
+    "leg": "L1",
+    "at": [
+     -320.0,
+     -240.0,
+     -263.0
+    ]
+   },
+   "mining damage": 0.024,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "side box bottom at the cheek 1": {
+   "yaw 0": {
+    "life_h": 229378,
+    "range_top": 68,
+    "leg": "L1",
+    "at": [
+     -271.0,
+     229.0,
+     -263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 228588,
+    "range_top": 68,
+    "leg": "L1",
+    "at": [
+     -271.0,
+     229.0,
+     -263.0
+    ]
+   },
+   "mining damage": 0.002,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "side box bottom at the cheek -1": {
+   "yaw 0": {
+    "life_h": 264064,
+    "range_top": 71,
+    "leg": "L4",
+    "at": [
+     -271.0,
+     -229.0,
+     -263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 265988,
+    "range_top": 64,
+    "leg": "L4",
+    "at": [
+     40.0,
+     -229.0,
+     -263.0
+    ]
+   },
+   "mining damage": 0.002,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "top deck (14) at the cheek 1": {
+   "yaw 0": {
+    "life_h": 33971,
+    "range_top": 120,
+    "leg": "L1",
+    "at": [
+     -190.0,
+     229.0,
+     263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 33831,
+    "range_top": 120,
+    "leg": "L1",
+    "at": [
+     -190.0,
+     229.0,
+     263.0
+    ]
+   },
+   "mining damage": 0.024,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "top deck (14) at the cheek -1": {
+   "yaw 0": {
+    "life_h": 36486,
+    "range_top": 125,
+    "leg": "L4",
+    "at": [
+     -190.0,
+     -229.0,
+     263.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 36788,
+    "range_top": 124,
+    "leg": "L4",
+    "at": [
+     -190.0,
+     -229.0,
+     263.0
+    ]
+   },
+   "mining damage": 0.024,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "arm plate at the cheek 1, outside": {
+   "yaw 0": {
+    "life_h": 127719,
+    "range_top": 109,
+    "leg": "R2",
+    "at": [
+     -330.0,
+     229.0,
+     80.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 148561,
+    "range_top": 103,
+    "leg": "L1",
+    "at": [
+     -330.0,
+     229.0,
+     80.0
+    ]
+   },
+   "mining damage": 0.017,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "arm plate at the cheek -1, outside": {
+   "yaw 0": {
+    "life_h": 135891,
+    "range_top": 102,
+    "leg": "L4",
+    "at": [
+     -330.0,
+     -229.0,
+     80.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 115094,
+    "range_top": 113,
+    "leg": "L4",
+    "at": [
+     -330.0,
+     -229.0,
+     80.0
+    ]
+   },
+   "mining damage": 0.017,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "front flange c at the cheek 1": {
+   "yaw 0": {
+    "life_h": 33528,
+    "range_top": 107,
+    "leg": "L1",
+    "at": [
+     248.0,
+     229.0,
+     380.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 33500,
+    "range_top": 107,
+    "leg": "L1",
+    "at": [
+     248.0,
+     229.0,
+     380.0
+    ]
+   },
+   "mining damage": 0.018,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "front flange c at the cheek -1": {
+   "yaw 0": {
+    "life_h": 31739,
+    "range_top": 104,
+    "leg": "L1",
+    "at": [
+     248.0,
+     -229.0,
+     380.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 31769,
+    "range_top": 104,
+    "leg": "L1",
+    "at": [
+     248.0,
+     -229.0,
+     380.0
+    ]
+   },
+   "mining damage": 0.018,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "gt_50_25_free at 76.5 t": {
+  "cheek 1 at the top plate": {
+   "yaw 0": {
+    "life_h": 188,
+    "range_top": 375,
+    "leg": "R2",
+    "at": [
+     50.0,
+     180.0,
+     245.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 188,
+    "range_top": 375,
+    "leg": "R2",
+    "at": [
+     50.0,
+     180.0,
+     245.0
+    ]
+   },
+   "mining damage": 3.167,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    21.559
+   ]
+  },
+  "cheek -1 at the top plate": {
+   "yaw 0": {
+    "life_h": 26858665,
+    "range_top": 31,
+    "leg": "L1",
+    "at": [
+     50.0,
+     180.0,
+     -245.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 26858665,
+    "range_top": 31,
+    "leg": "L1",
+    "at": [
+     50.0,
+     180.0,
+     -245.0
+    ]
+   },
+   "mining damage": 0.0,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "cheek 1 at the horn root": {
+   "yaw 0": {
+    "life_h": 45383,
+    "range_top": 117,
+    "leg": "L4",
+    "at": [
+     520.0,
+     -243.0,
+     242.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 45383,
+    "range_top": 117,
+    "leg": "L4",
+    "at": [
+     520.0,
+     -243.0,
+     242.0
+    ]
+   },
+   "mining damage": 0.066,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  },
+  "cheek -1 at the horn root": {
+   "yaw 0": {
+    "life_h": 426991,
+    "range_top": 68,
+    "leg": "L1",
+    "at": [
+     520.0,
+     -243.0,
+     -242.0
+    ]
+   },
+   "with yaw": {
+    "life_h": 426991,
+    "range_top": 68,
+    "leg": "L1",
+    "at": [
+     520.0,
+     -243.0,
+     -242.0
+    ]
+   },
+   "mining damage": 0.004,
+   "ripple damage 0.25 / 0.50 range": [
+    0.0,
+    0.0
+   ]
+  }
+ }
+}

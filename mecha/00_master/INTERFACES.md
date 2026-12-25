@@ -1,4 +1,4 @@
-# Interface document, revision P2-3.7 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-3.8 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -111,3 +111,5 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **Legs (G, A, B, E), D-50:** ankle ball 1.53 m below the hip pin when the hip pin stands 1.70 m above ground; foot height 0.17 m. This replaces "ankle at ground level" above. Three bay variants: L1/R1, L2/R2, L3/L4/R3/R4. Kingpin 1 538 kN.
 - **Slope walking (E, B, G), D-52:** body shifted 0.30 m uphill on slopes up to 25 deg, trips 0.26 and 0.34 m; 0.18 m when crossing a 0.5 m step. Body not lowered.
 - **Leg plates (G), D-51:** tapered coxa, femur and tibia in work in `G_leg_structure/taper/`; the filed parts stay valid until those are reviewed. All pin positions and outer envelopes unchanged.
+- **Stress reading (A, G, H, I), D-53:** 180 MPa is judged on mid-plate stress at the smaller of one plate thickness or half a thickness plus 12 mm from the weld toe, on two meshes, finest at most 30 mm at the governing corner. Toes by fatigue. Report surface stress beside it.
+- **Pins (G, H, B):** every main pin gets a stated fit. Check stress and life with the pin tight and with the largest play the fit allows after wear.

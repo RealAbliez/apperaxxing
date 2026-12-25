@@ -131,3 +131,102 @@ MPa unless noted. "Mid" is the stress at mid-plate, "face" includes local plate 
 - Visibility, escape times, noise and the vibration model: scripts read or run, not rebuilt. Seat weighting not verified.
 - Fatigue sums use A's assumed step spectrum. If it is wrong, both answers are wrong.
 - Makers' data for GGB, SKF, Dafo, Fortress and Magtrol.
+
+# Recheck 1: leg structure by package G
+**State read, 24 Dec 2026:** `G_leg_structure/report.md` 22:42, `design.py` 19:29, params P2-1.0, INTERFACES P2-3.6. Calculation only; nothing is built or tested. Package A's frame, torso and catcher are not in this recheck.
+
+**How I checked.** G's plate outlines and thicknesses were read once as data (`g_dump.py`). Leg statics, whole-machine statics, meshing, stress evaluation, gait, fatigue sum and clash check are my own (`g_*.py`). G's modules are not used in the checks. My meshes are 18 to 28 mm at the worst corners against G's 36 to 60 mm.
+
+## R1. Verdict
+- **All four Criticals are closed.** The load paths now exist, nothing overlaps, and the tibia is a closed box.
+- **Tibia, coxa and bay brackets survive a finer mesh and my loads,** with 1 to 3 % spare against 180 MPa at 373 kN. For the tibia this holds only if the knee pin sits without play in its eyes.
+- **Two new Major findings.** N1: the 7 mm outer bulkhead of the standard bay reaches 210 MPa at W4, 17 % over the limit; G reports 143. N2: with a knee pin that slides in the tibia eyes, the tibia reaches 212 MPa, and its life at the top plate falls to a few hundred hours. No fit is specified. Both have simple cures.
+- Otherwise fatigue lives and masses hold. The W4D stress limit is fair, but the 485 kN load is too low.
+
+## R2. Round 1 leg findings
+| Finding | Now | Evidence |
+|---|---|---|
+| C1 bracket plate on the 8 mm web | **Closed** | Bracket plates 158 to 175 MPa mid at W4 (were 243 to 314). Kingpin bulkhead 154 (was 270 to 727) |
+| C2 coxa and bracket overlap | **Closed** | Clear by 17 mm (L3, L4), 15.0 (L1), 15.5 (L2) with true thickness. Thrust washers must fill this gap; none is drawn |
+| C3 coxa front and cylinder arms | **Closed** | Coxa 174 at W4 (was 255 to 403) |
+| C4 tibia sign error, open section | **Closed** | 178 at W4 (was 265). The butt weld at 0.92 m is gone |
+| M1 ankle neck | **Closed on scaling only** | 110 mm neck instead of 95 cuts nominal stress by 1.61. My 465 MPa becomes 289; G's peak of 377 fits a notch factor of 1.3. No new solid model by me |
+| M3 W4D factors | **Open** | See R6 |
+| Minor 6, accidental tool force | Closed for the legs | G runs 200 kN |
+| Minor 4, rock and hoses in the gaps | Open | No guard; hoses are not drawn |
+
+## R3. Stress, theirs against mine
+Mid-plate, MPa, at least one plate thickness clear of weld toes, as G defines it.
+
+| Part and case | Theirs | Mine, coarse to fine mesh | Result |
+|---|---|---|---|
+| Tibia W1 | 134 | 133 / 135 / 142 (45, 25, 18 mm) | Pass |
+| Tibia W4, pins tight | 173 | 166 / 168 / **178** | Pass, 1 % spare |
+| **Tibia W4, knee pin sliding** | not reported | **212** (25 mm), face 422 | **Fail**, see N2 |
+| Tibia W4D | 217 | 212 / 215 / 225 | Pass |
+| Coxa W1, yaw 0 | 167 | 145 / 144 (45, 28 mm) | Pass |
+| Coxa W4, yaw 0 | 174 | 172 / **174** | Pass, 3 % spare |
+| Coxa W4D, yaw 0 | 259 | 225 / 225 | Pass |
+| Bay L3/L4, highest bracket plate, W4 | 179 | 175 / 174 (32, 20 mm) | Pass, 3 % spare |
+| Bay, lower deck, W4 | 178 | 160 / 158 | Pass |
+| **Bay, outer bulkhead, W1** | 126 | 167 / **178** | Pass, 1 % spare |
+| **Bay, outer bulkhead, W4** | 143 | 194 / **210** | **Fail** |
+| Same, W4, this leg's load alone | 139 | 173 / 193 | **Fail** |
+| Same, W4D | 188 | - / 272 | Pass on strength; buckling see N1 |
+
+- **The rule matters.** At the weld toe itself the same mid-plate stress at W4 is 213 (tibia horn) and 235 (coxa arm plate). params.yaml line 55 calls 180 MPa the *weld* design stress. "One thickness clear of the toe" is written only in G's report. The lead should put it in the master file or withdraw it.
+- **The passes rest on package E's released poses.** With 373 kN in any push direction at the same footholds, the tibia reaches 192 and the coxa 182. If E changes its gate, these margins go.
+- Package E's pose file changed at 23:18, during this recheck (reach now 0.84 to 2.18 m). It moves my tibia and coxa results by less than 1 % (`g_poses.py`). G has not run it.
+- **At 409 kN (88.6 t) my tibia gives 195.** G says the same.
+
+## R4. New findings
+**N1. Major. Standard bay, outer bulkhead at the yaw tray.** Place: x +/-0.4625 m, y 0.268, z +/-0.096, just outside the stiffened rim, where the 16 mm yaw tray lands on 7 mm plate (`design.py`, `blk2=.007`).
+- G refines its mesh only within 0.42 m of the bracket (`fe_bay.py`, `build`). Elements there are about 120 mm, so the peak was missed.
+- It is no artefact of one point: 18 mm from the rim edge I still get 194.
+- G's own buckling use for this plate is 0.72 at 188 MPa in W4D. At my 272 it becomes 1.04, over 1.
+- By simple scaling 9 mm gives about 163 MPa at W4. A wider thick rim out to y 0.45 would also do. **L1 has the same 7 mm rear plate and needs the same look.** L2 has 10 mm.
+
+**N2. Major. The tibia depends on the fit of the knee pin.** G models the pins as "tight in rigid eyes" (report section 3). Then pin and cheeks work as a stiff portal against side load. No fit is given in the report, the parts list or the interfaces, and a pin changed on site normally has play.
+- With both pins free to tilt in the eyes: 175 MPa at W1 and **212 at W4** (tibia horn, x 0.64 m), 422 at the cheek face. With only the lug pin free: 165. **So it is the knee pin.**
+- Fatigue at the cheek to top plate weld (x 0.05 m): 8 400 h tight, about 190 h free.
+- These are the two ends. The truth depends on the play: 0.05 mm over the 50 mm eye already allows 1 mrad of tilt, and I have not calculated the tilt itself.
+- `fe_tibia.py` has this option ("free", called the lower bound of restraint), but the report gives no result for it.
+- Cure: specify a pin without play (expanding or clamped), or stiffen the cheeks above the top plate and check with play. The coxa does not care: 174 either way.
+
+**N3. Minor. Bay fatigue leaves out three loads.** `fat_factors` (`fe_bay.py` line 110) sets the opposite leg and the spine forces to zero and keeps the leg at yaw 0. The spine twist alone swings by about 940 kNm each step, because diagonal legs lift in pairs. At the side web under the end of the upper inner plate (x 0.30 to 0.35, z 0.306) life drops from 38 000 to 12 900 h. Still above 5 000.
+
+**N4. Minor for G, for B and E to settle. Yaw cylinder lever.** The 0.32 m arm is used at every yaw angle (`fe_coxa.py` line 18, `fe_bay.py` line 55). The true lever is 8 % less at 23 deg and 19 % less at 35 deg.
+- G's W4 loads need 337 bar at yaw 0, about 366 at 23 deg and 416 at 35 deg. Package B's yaw relief is 304 bar (B report line 122). **So a leg pushed hard sideways in W4 would turn, not hold.**
+- If the cylinders could hold, the coxa arm plate would reach 196 MPa at 23 deg. At 304 bar it stays near 163.
+- Normal gait on 25 deg with factor 1.3 needs 258 bar at 76.5 t and 286 at 85 t, so walking is covered.
+
+**N5. Minor. Clash results.** `results_clash.json` (17:07) is older than `design.py` (19:29). My own check agrees with it except in one pose group: with the knee cylinder almost fully closed (reach 1.15 m, ankle 0.90 m below the hip pin) the hip-lug pin clears the tibia cheek by **4.4 mm**, under the 10 mm rule. G's W4 stress set contains such poses; its clash set does not. Raise the closed stop or shorten the pin. The coxa deck clears the femur flange by 8 mm at the open end of the hip stroke.
+
+**N6. Minor. One load case dropped without a word.** `loads.py` line 33 leaves out "recovery on seven legs, one more lost", which reaches 410 kN in the same pose file. D-17 may justify it on 25 deg. The report should say so.
+
+## R5. Fatigue, clash, mass
+**Shortest life, h, class 100, factor 1.35:**
+
+| Part | Theirs | Mine at 76.5 t | Mine at 85 t |
+|---|---|---|---|
+| Bay L3/L4, upper rib corner | 6 900 | 54 000 | 37 000 |
+| Bay L3/L4, lowest anywhere I looked | 6 900 | 12 900 | 9 400 |
+| Coxa, side box corner | 7 200 | 28 900 | 21 200 |
+| Tibia, top plate, pins tight | 7 600 | 8 400 | 7 450 |
+
+- G reads the stress exactly at the crossing of four plates, where a shell model is not reliable. I read it 7 to 11 mm away. **G's figures are on the safe side, not wrong.** I use the same assumed slopes, sharing and touchdown factors, so an error in those hits us both.
+- **No root-two error.** Gait scatter goes in as fixed load steps (0.8 to 1.75 times 1.05 to 1.3) on the full stress range. There is no root-mean-square input.
+- **One factor of two, without effect.** Chain ripple is described as +/-25 % but entered as a range of 25 %, not 50 % (`report_fe.py`, `fatigue`; A `spectrum.py` line 48). At my hot spots both values lie below the cut-off, so the damage is zero either way. With a sliding knee pin (N2) it would not be: correct it.
+
+**Clash:** 142 poses of my choice for L3/L4, 31 each for L1 and L2, yaw to +/-35 deg. No contact. Closest besides N5: yaw barrel to side web 9.3 mm (G 10.0; my facets explain the difference).
+
+**Mass from the plates, kg, theirs / mine:** tibia plates 459 / 460; coxa 707 / 710; femur 540 / 541; ankle forging 84.1 / 84.1; king tube 159 / 159; steel over the spine at L3/L4 895 / 897. L1 and L2: plate sums agree in size, trimming at the end plate and ring not repeated. **The plate share of the 2 787 kg a leg is confirmed.** Pins (389), bearings (34) and small foot parts are taken from the lists. Only 13 kg remain to the 2 800 allowance, about 0.5 %.
+
+## R6. Is W4D, 485 kN against 537 MPa, fair?
+- **The stress limit is fair, on the careful side.** It is a once-only load. 537 is 650/1.21, and 650 is the yield for plate over 50 mm; these plates are thinner (690, from knowledge). My highest mid-plate value is 272, G's highest hot spot 510.
+- **The factor 1.21 is still not confirmed** from the standard (round 1, M3).
+- **The load is too low.** D-45 gives 490 kN settled and 546 peak at 80 t for one wrong command on 25 deg. Scaled to 85 t that peak is about 580 kN, 1.2 times W4D. By scaling: plates 326 of 537, pass. Knee pin 658 of 661, nothing left. Bay side web buckling 0.89. N1 must be cured first. Either raise W4D or close D-45.
+- **W4 at 180 MPa is the harsh rule.** At 409 kN these parts keep a factor of about 3.3 against yield. Failing there is failing a rule, not breaking. Changing it is the client's decision.
+
+## R7. Not checked
+Femur, ankle, foot socket and pin eyes by a new model; stresses in L1 and L2; solid models of weld corners; the real pin play; hoses; weld class and standards at source. My machine loads for the bay use an 80 t machine with two feet off the ground at a time.

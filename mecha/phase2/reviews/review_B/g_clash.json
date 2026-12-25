@@ -1,0 +1,1217 @@
+{
+ "bay": {
+  "poses": 142,
+  "closest": [
+   [
+    4.4,
+    "hip-lug pin",
+    "tibia cheeks",
+    [
+     1.15,
+     0.9,
+     0
+    ]
+   ],
+   [
+    8.0,
+    "coxa decks",
+    "femur flanges",
+    [
+     1.15,
+     2.63,
+     0
+    ]
+   ],
+   [
+    9.3,
+    "yaw barrel",
+    "side web",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    10.5,
+    "hip-lug bosses",
+    "tibia cheeks",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    10.7,
+    "coxa decks",
+    "femur webs",
+    [
+     1.15,
+     2.63,
+     0
+    ]
+   ],
+   [
+    11.0,
+    "hip base pins",
+    "femur webs",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    11.5,
+    "coxa cheeks",
+    "hip barrels",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    12.2,
+    "yaw barrel",
+    "yaw tray",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    15.5,
+    "coxa cheeks",
+    "femur webs",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    15.5,
+    "coxa cheeks",
+    "hip hub",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    15.5,
+    "yaw rod",
+    "coxa arms",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    16.0,
+    "femur webs",
+    "hip barrels",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    16.5,
+    "femur webs",
+    "tibia cheeks",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    16.5,
+    "knee hub",
+    "tibia cheeks",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    16.9,
+    "coxa decks",
+    "hip barrels",
+    [
+     1.38,
+     0.77,
+     0
+    ]
+   ],
+   [
+    17.0,
+    "coxa decks",
+    "brackets",
+    [
+     1.27,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    17.5,
+    "coxa webs, flanges",
+    "hip barrels",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    17.5,
+    "tibia cheeks",
+    "hip rods",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    22.5,
+    "hip base pins",
+    "femur flanges",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    22.7,
+    "yaw rod",
+    "coxa rear",
+    [
+     0,
+     0,
+     35
+    ]
+   ],
+   [
+    23.0,
+    "tibia box",
+    "knee barrel",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    25.0,
+    "yaw rod",
+    "coxa cheeks",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    27.0,
+    "coxa cheeks",
+    "femur flanges",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    27.5,
+    "femur flanges",
+    "hip barrels",
+    [
+     1.15,
+     0.9,
+     0
+    ]
+   ],
+   [
+    28.0,
+    "femur flanges",
+    "tibia cheeks",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    29.0,
+    "coxa webs, flanges",
+    "femur webs",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    29.4,
+    "femur flanges",
+    "knee barrel",
+    [
+     1.96,
+     2.63,
+     0
+    ]
+   ],
+   [
+    30.1,
+    "coxa webs, flanges",
+    "brackets",
+    [
+     1.27,
+     0.77,
+     35
+    ]
+   ],
+   [
+    32.9,
+    "yaw barrel",
+    "coxa arms",
+    [
+     0,
+     0,
+     35
+    ]
+   ],
+   [
+    33.2,
+    "femur webs",
+    "tibia box",
+    [
+     1.15,
+     0.9,
+     0
+    ]
+   ],
+   [
+    34.5,
+    "coxa cheeks",
+    "brackets",
+    [
+     1.27,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    34.5,
+    "coxa rear",
+    "brackets",
+    [
+     1.27,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    35.2,
+    "femur flanges",
+    "knee pin",
+    [
+     1.84,
+     1.97,
+     0
+    ]
+   ],
+   [
+    37.6,
+    "tibia box",
+    "knee rod",
+    [
+     1.61,
+     0.77,
+     0
+    ]
+   ],
+   [
+    40.0,
+    "femur flanges",
+    "tibia box",
+    [
+     1.15,
+     0.9,
+     0
+    ]
+   ],
+   [
+    40.5,
+    "coxa webs, flanges",
+    "femur flanges",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    44.0,
+    "femur webs",
+    "knee barrel",
+    [
+     1.96,
+     2.63,
+     0
+    ]
+   ],
+   [
+    50.0,
+    "hip-lug bosses",
+    "hip rods",
+    [
+     1.27,
+     0.77,
+     0
+    ]
+   ],
+   [
+    52.2,
+    "yaw barrel",
+    "bulkheads",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    52.7,
+    "hip-lug bosses",
+    "hip barrels",
+    [
+     1.73,
+     0.77,
+     0
+    ]
+   ]
+  ]
+ },
+ "bayL1": {
+  "poses": 31,
+  "closest": [
+   [
+    9.3,
+    "yaw barrel",
+    "side web",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    12.1,
+    "yaw barrel",
+    "yaw tray",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    15.0,
+    "coxa decks",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    15.5,
+    "yaw rod",
+    "coxa arms",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    22.7,
+    "yaw rod",
+    "coxa rear",
+    [
+     0,
+     0,
+     35
+    ]
+   ],
+   [
+    25.0,
+    "yaw rod",
+    "coxa cheeks",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    28.2,
+    "coxa webs, flanges",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    32.5,
+    "coxa cheeks",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    32.5,
+    "coxa rear",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    32.9,
+    "yaw barrel",
+    "coxa arms",
+    [
+     0,
+     0,
+     35
+    ]
+   ],
+   [
+    52.2,
+    "yaw barrel",
+    "bulkheads",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    90.2,
+    "yaw barrel",
+    "coxa cheeks",
+    [
+     0,
+     0,
+     -25
+    ]
+   ],
+   [
+    93.7,
+    "yaw barrel",
+    "coxa rear",
+    [
+     0,
+     0,
+     -20
+    ]
+   ],
+   [
+    95.2,
+    "yaw rod",
+    "side web",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    118.9,
+    "coxa rear",
+    "side web",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    119.4,
+    "coxa cheeks",
+    "side web",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    120.6,
+    "coxa arms",
+    "side web",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    132.1,
+    "coxa decks",
+    "side web",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    137.7,
+    "yaw rod",
+    "bulkheads",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    138.9,
+    "coxa rear",
+    "bulkheads",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    139.4,
+    "coxa cheeks",
+    "bulkheads",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    142.6,
+    "coxa arms",
+    "bulkheads",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    142.6,
+    "coxa decks",
+    "bulkheads",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    150.3,
+    "yaw rod",
+    "coxa webs, flanges",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    172.0,
+    "yaw barrel",
+    "coxa webs, flanges",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    172.7,
+    "yaw barrel",
+    "coxa decks",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    176.6,
+    "yaw rod",
+    "coxa decks",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    191.0,
+    "coxa arms",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    199.5,
+    "yaw barrel",
+    "brackets",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    210.6,
+    "femur flanges",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     0
+    ]
+   ],
+   [
+    240.5,
+    "yaw rod",
+    "brackets",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    244.3,
+    "hip hub",
+    "brackets",
+    [
+     1.61,
+     1.97,
+     0
+    ]
+   ],
+   [
+    244.6,
+    "coxa webs, flanges",
+    "side web",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    245.1,
+    "femur webs",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     24
+    ]
+   ],
+   [
+    259.5,
+    "knee barrel",
+    "brackets",
+    [
+     1.38,
+     2.57,
+     0
+    ]
+   ],
+   [
+    266.5,
+    "coxa webs, flanges",
+    "bulkheads",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    415.5,
+    "hip barrels",
+    "brackets",
+    [
+     1.61,
+     1.97,
+     35
+    ]
+   ],
+   [
+    442.2,
+    "hip base pins",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     -12
+    ]
+   ],
+   [
+    536.7,
+    "femur webs",
+    "side web",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    551.3,
+    "hip hub",
+    "side web",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ]
+  ]
+ },
+ "bayL2": {
+  "poses": 31,
+  "closest": [
+   [
+    9.3,
+    "yaw barrel",
+    "side web",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    12.1,
+    "yaw barrel",
+    "yaw tray",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    15.5,
+    "coxa decks",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    15.5,
+    "yaw rod",
+    "coxa arms",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    22.7,
+    "yaw rod",
+    "coxa rear",
+    [
+     0,
+     0,
+     35
+    ]
+   ],
+   [
+    25.0,
+    "yaw rod",
+    "coxa cheeks",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    28.7,
+    "coxa webs, flanges",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    32.9,
+    "yaw barrel",
+    "coxa arms",
+    [
+     0,
+     0,
+     35
+    ]
+   ],
+   [
+    33.0,
+    "coxa cheeks",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    33.0,
+    "coxa rear",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    50.7,
+    "yaw barrel",
+    "bulkheads",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    90.2,
+    "yaw barrel",
+    "coxa cheeks",
+    [
+     0,
+     0,
+     -25
+    ]
+   ],
+   [
+    93.7,
+    "yaw barrel",
+    "coxa rear",
+    [
+     0,
+     0,
+     -20
+    ]
+   ],
+   [
+    95.2,
+    "yaw rod",
+    "side web",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    118.9,
+    "coxa rear",
+    "side web",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    119.4,
+    "coxa cheeks",
+    "side web",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    120.6,
+    "coxa arms",
+    "side web",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    127.1,
+    "coxa decks",
+    "side web",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    130.2,
+    "yaw rod",
+    "yaw tray",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    136.8,
+    "yaw rod",
+    "bulkheads",
+    [
+     0,
+     0,
+     0
+    ]
+   ],
+   [
+    138.9,
+    "coxa rear",
+    "bulkheads",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    139.4,
+    "coxa cheeks",
+    "bulkheads",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    142.6,
+    "coxa arms",
+    "bulkheads",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    142.6,
+    "coxa decks",
+    "bulkheads",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    150.3,
+    "yaw rod",
+    "coxa webs, flanges",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    172.0,
+    "yaw barrel",
+    "coxa webs, flanges",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    172.7,
+    "yaw barrel",
+    "coxa decks",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    176.6,
+    "yaw rod",
+    "coxa decks",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    191.5,
+    "coxa arms",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ],
+   [
+    196.5,
+    "coxa arms",
+    "yaw tray",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    200.0,
+    "yaw barrel",
+    "brackets",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    210.8,
+    "femur flanges",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     0
+    ]
+   ],
+   [
+    241.0,
+    "yaw rod",
+    "brackets",
+    [
+     0,
+     0,
+     -35
+    ]
+   ],
+   [
+    244.6,
+    "coxa webs, flanges",
+    "side web",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    244.7,
+    "hip hub",
+    "brackets",
+    [
+     1.61,
+     1.97,
+     0
+    ]
+   ],
+   [
+    245.3,
+    "femur webs",
+    "brackets",
+    [
+     1.38,
+     0.77,
+     24
+    ]
+   ],
+   [
+    259.5,
+    "knee barrel",
+    "brackets",
+    [
+     1.38,
+     2.57,
+     0
+    ]
+   ],
+   [
+    275.2,
+    "coxa webs, flanges",
+    "yaw tray",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    277.9,
+    "coxa webs, flanges",
+    "bulkheads",
+    [
+     1.38,
+     0.77,
+     35
+    ]
+   ],
+   [
+    283.9,
+    "coxa rear",
+    "yaw tray",
+    [
+     1.38,
+     0.77,
+     -35
+    ]
+   ]
+  ]
+ }
+}

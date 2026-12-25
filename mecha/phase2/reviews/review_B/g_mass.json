@@ -1,0 +1,32 @@
+{
+ "tibia": {
+  "plates": 475.7,
+  "weld_length_m": 20.7,
+  "weld_reinforcement": 5.3
+ },
+ "coxa": {
+  "plates": 709.9,
+  "weld_length_m": 21.2,
+  "weld_reinforcement": 9.8
+ },
+ "femur": {
+  "plates": 540.9,
+  "weld_length_m": 19.3,
+  "weld_reinforcement": 8.4
+ },
+ "bay": {
+  "plates": 1520.0,
+  "weld_length_m": 27.3,
+  "weld_reinforcement": 13.5
+ },
+ "bayL1": {
+  "plates": 1616.0,
+  "weld_length_m": 24.3,
+  "weld_reinforcement": 14.4
+ },
+ "bayL2": {
+  "plates": 1614.8,
+  "weld_length_m": 23.5,
+  "weld_reinforcement": 19.8
+ }
+}
