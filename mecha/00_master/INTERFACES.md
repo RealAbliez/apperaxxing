@@ -1,4 +1,4 @@
-# Interface document, revision P2-3.16 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
+# Interface document, revision P2-3.17 (design freeze for Phase 2 review) (lead-owned; change requests to the lead)
 Status: coordinate system and rules fixed. Concept C4b approved. **Loads and interfaces issued for the Phase 2 packages.**
 
 ## 1. Coordinate system (fixed)
@@ -123,3 +123,4 @@ Design limits: params `structure_common` (180 MPa at S690 welds, 320 bar design,
 - **One-time loads:** (mid / 650)^2 + bending / 975 at most 1, and the weld throat checked.
 - **Roll frame at 90 t (D, A), D-72:** 5 583 kg, front pads at z 6.50. Foot forces with 1.25, vertical / sideways / lengthways: mid 4 365 / 2 754 / 555 kN, rear 2 292 / 1 772 / 1 638. Slew joint, forces at the same moment, vertical / side kN and moment kNm: pressing 3 481 / 922 / 6 429; pulling in rolls 1 374 / 111 / 1 856; pulling in a forward fall 1 668 / 1 247 / 3 981. Largest sideways 3 361 kN. These replace the P2-3.5 values. Rear step: cut the outer corner 100 x 100 mm, full depth kept.
 - **Who owns what at bay 1 (A, G), D-73:** package A owns ring gusset, ring seat and ring drum everywhere, also inside bay L1/R1; package G owns all other bay plates and brackets. Whoever changes a shared edge tells the lead first.
+- **Kingpin housing tube (G, A), D-75:** outside 270 mm, bore 200, z +/-0.281 to 0.450 m from the hip pin level, welded to both bracket plates and the ribs. Package A puts it into its frame model.
